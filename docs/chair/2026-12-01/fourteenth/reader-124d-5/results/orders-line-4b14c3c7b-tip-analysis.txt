@@ -1,0 +1,103 @@
+===== line
+   backCopy 326
+   backRecord 573
+   notBackCopy 266
+   notBackRecord 19
+   ref cm0.from ok 1888
+   ref cm1.to ok 1888
+   ref cm2.via ok 1888
+   ref cm3.from ok 1888
+   ref fp0.who ok 1888
+   ref fp1.who(P and Q) ok 1888
+   ref fp2.who(P, power) ok 1888
+   sequences 592
+   sharedDifferLeaves 8055
+   sharedDifferSteps 1780
+   steps 1888
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [b]: ['.relationships[].tension: "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife\'s hold o" -> "Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the al"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [b>f]: ['.relationships[].tension: "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife\'s hold o" -> "Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the al"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [b>fr]: ['.relationships[].tension: "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife\'s hold o" -> "Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the al"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [b>h]: ['.relationships[].tension: "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife\'s hold o" -> "Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the al"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [b>e]: ['.relationships[].tension: "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife\'s hold o" -> "Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the al"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [f>b]: ['.relationships[].tension: "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife\'s hold o" -> "Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the al"']
+===== s14
+   backCopy 461
+   backRecord 501
+   notBackCopy 131
+   notBackRecord 91
+   ref cm0.from ok 1888
+   ref cm1.to ok 1888
+   ref cm2.via ok 1888
+   ref cm3.from ok 1888
+   ref fp0.who ok 1888
+   ref fp1.who(P and Q) not 628
+   ref fp1.who(P and Q) ok 1260
+   ref fp2.who(P, power) not 617
+   ref fp2.who(P, power) ok 1271
+   sequences 592
+   sharedDifferLeaves 1298
+   sharedDifferSteps 1180
+   steps 1888
+   stepsWithDoubledBracket 14
+    ex fp1.who(P and Q) | C dp-hamlet-118 Itzel Hau (the alewife) [b] ->Itzel Hau: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" (card "Itzel Hau")
+    ex fp1.who(P and Q) | C dp-hamlet-118 Itzel Hau (the alewife) [b>f] ->Itzel Hau: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" (card "Itzel Hau")
+    ex fp1.who(P and Q) | C dp-hamlet-118 Itzel Hau (the alewife) [b>f] ->Odalric Venn: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" (card "Odalric Venn")
+    ex fp2.who(P, power) | C dp-hamlet-118 Itzel Hau (the alewife) [b] ->Itzel Hau: "Itzel Hau (the alewife), Free Elder Council" (card "Itzel Hau")
+    ex fp2.who(P, power) | C dp-hamlet-118 Itzel Hau (the alewife) [b>f] ->Itzel Hau: "Itzel Hau (the alewife), Free Elder Council" (card "Itzel Hau")
+    ex fp2.who(P, power) | C dp-hamlet-118 Itzel Hau (the alewife) [b>f] ->Odalric Venn: "Itzel Hau (the alewife), Free Elder Council" (card "Odalric Venn")
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [f>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Odalric Venn resents the council."', '.frictionPoints[].who: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" -> "Odalric Venn and Itzel Hau (the innkeeper)"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [fr>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Odalric Venn (the alewife) resents the council."', '.frictionPoints[].who: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" -> "Odalric Venn (the alewife) and Itzel Hau (the innkeeper)"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [h>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Old Itzel Hau (the alewife) resents the council."', '.frictionPoints[].who: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" -> "Old Itzel Hau (the alewife) and Itzel Hau (the innkeeper)"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [e>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Itzel Hau (the elder) resents the council."', '.frictionPoints[].who: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" -> "Itzel Hau (the elder) and Itzel Hau (the innkeeper)"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>fr]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Odalric Venn resents the council."', '.frictionPoints[].who: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" -> "Odalric Venn and Itzel Hau (the innkeeper)"']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Odalric Venn (the alewife) resents the council."', '.frictionPoints[].who: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" -> "Odalric Venn (the alewife) and Itzel Hau (the innkeeper)"']
+    ex doubled | C dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f] ->Itzel Hau (the alewife): ['Itzel Hau (the alewife) (the alewife) and Itzel Hau (the innkeeper)', 'Itzel Hau (the alewife) (the alewife), Free Elder Council']
+    ex doubled | C dp-hamlet-118 Itzel Hau (the innkeeper) [fr>b>f] ->Itzel Hau (the innkeeper): ['Itzel Hau (the innkeeper) (the innkeeper) and Itzel Hau (the alewife)', 'Itzel Hau (the innkeeper) (the innkeeper), Free Elder Council']
+    ex doubled | C dp-hamlet-139 Fang Sun (the dairy farmer) [fr>b>f] ->Fang Sun (the dairy farmer): ['Fang Sun (the dairy farmer) (the dairy farmer) and Fang Sun (the stable keeper)', 'Fang Sun (the dairy farmer) (the dairy farmer), Feudal Stewardship']
+    ex doubled | C dp-hamlet-139 Fang Sun (the stable keeper) [fr>b>f] ->Fang Sun (the stable keeper): ['Fang Sun (the stable keeper) (the stable keeper) and Fang Sun (the dairy farmer)', 'Fang Sun (the stable keeper) (the stable keeper), Feudal Stewardship']
+    ex doubled | C dp-village-63 Yafang Song (the miller) [fr>b>f] ->Yafang Song (the miller): ['Yafang Song (the miller) (the miller) and Yafang Song (the apothecary)', 'Yafang Song (the miller) (the miller), Religious Authorities']
+    ex doubled | C dp-village-63 Yafang Song (the apothecary) [fr>b>f] ->Yafang Song (the apothecary): ['Yafang Song (the apothecary) (the apothecary) and Yafang Song (the miller)', 'Yafang Song (the apothecary) (the apothecary), Religious Authorities']
+===== tip
+   backCopy 461
+   backRecord 501
+   notBackCopy 131
+   notBackRecord 91
+   ref cm0.from ok 1888
+   ref cm1.to ok 1888
+   ref cm2.via ok 1888
+   ref cm3.from ok 1888
+   ref fp0.who ok 1888
+   ref fp1.who(P and Q) not 1315
+   ref fp1.who(P and Q) ok 573
+   ref fp2.who(P, power) not 1296
+   ref fp2.who(P, power) ok 592
+   sequences 592
+   sharedDifferLeaves 1298
+   sharedDifferSteps 1180
+   steps 1888
+    ex fp1.who(P and Q) | C dp-hamlet-118 Itzel Hau (the alewife) [b] ->Itzel Hau: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" (card "Itzel Hau")
+    ex fp1.who(P and Q) | C dp-hamlet-118 Itzel Hau (the alewife) [f] ->Odalric Venn: "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" (card "Odalric Venn")
+    ex fp1.who(P and Q) | C dp-hamlet-118 Itzel Hau (the alewife) [fr] ->Odalric Venn (the alewife): "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" (card "Odalric Venn (the alewife)")
+    ex fp2.who(P, power) | C dp-hamlet-118 Itzel Hau (the alewife) [b] ->Itzel Hau: "Itzel Hau (the alewife), Free Elder Council" (card "Itzel Hau")
+    ex fp2.who(P, power) | C dp-hamlet-118 Itzel Hau (the alewife) [f] ->Odalric Venn: "Itzel Hau (the alewife), Free Elder Council" (card "Odalric Venn")
+    ex fp2.who(P, power) | C dp-hamlet-118 Itzel Hau (the alewife) [fr] ->Odalric Venn (the alewife): "Itzel Hau (the alewife), Free Elder Council" (card "Odalric Venn (the alewife)")
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [f>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Odalric Venn resents the council."', '.frictionPoints[].what: "Itzel Hau (the alewife) owes Itzel Hau (the innkeeper) a debt." -> "Odalric Venn owes Itzel Hau (the innkeeper) a debt."']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [fr>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Odalric Venn (the alewife) resents the council."', '.frictionPoints[].what: "Itzel Hau (the alewife) owes Itzel Hau (the innkeeper) a debt." -> "Odalric Venn (the alewife) owes Itzel Hau (the innkeeper) a debt."']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [h>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Old Itzel Hau (the alewife) resents the council."', '.frictionPoints[].what: "Itzel Hau (the alewife) owes Itzel Hau (the innkeeper) a debt." -> "Old Itzel Hau (the alewife) owes Itzel Hau (the innkeeper) a debt."']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [e>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Itzel Hau (the elder) resents the council."', '.frictionPoints[].what: "Itzel Hau (the alewife) owes Itzel Hau (the innkeeper) a debt." -> "Itzel Hau (the elder) owes Itzel Hau (the innkeeper) a debt."']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>fr]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Odalric Venn resents the council."', '.frictionPoints[].what: "Itzel Hau (the alewife) owes Itzel Hau (the innkeeper) a debt." -> "Odalric Venn owes Itzel Hau (the innkeeper) a debt."']
+    ex notBackCopy | C dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b]: ['.frictionPoints[].what: "Itzel Hau (the alewife) resents the council." -> "Odalric Venn (the alewife) resents the council."', '.frictionPoints[].what: "Itzel Hau (the alewife) owes Itzel Hau (the innkeeper) a debt." -> "Odalric Venn (the alewife) owes Itzel Hau (the innkeeper) a debt."']
+===== s14 against the line: worse {'fp1.who(P and Q)': 628, 'fp2.who(P, power)': 617, 'doubled bracket': 14} ; better {}
+     C dp-hamlet-118 Itzel Hau (the alewife) [b] ->Itzel Hau fp1.who(P and Q): s14 "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" | line "Itzel Hau and Itzel Hau (the innkeeper)"
+     C dp-hamlet-118 Itzel Hau (the alewife) [b] ->Itzel Hau fp2.who(P, power): s14 "Itzel Hau (the alewife), Free Elder Council" | line "Itzel Hau, Free Elder Council"
+     C dp-hamlet-118 Itzel Hau (the alewife) [b>f] ->Itzel Hau fp1.who(P and Q): s14 "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" | line "Itzel Hau and Itzel Hau (the innkeeper)"
+     C dp-hamlet-118 Itzel Hau (the alewife) [b>f] ->Itzel Hau fp2.who(P, power): s14 "Itzel Hau (the alewife), Free Elder Council" | line "Itzel Hau, Free Elder Council"
+     C dp-hamlet-118 Itzel Hau (the alewife) [b>f] ->Odalric Venn fp1.who(P and Q): s14 "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" | line "Odalric Venn and Itzel Hau (the innkeeper)"
+     C dp-hamlet-118 Itzel Hau (the alewife) [b>f] ->Odalric Venn fp2.who(P, power): s14 "Itzel Hau (the alewife), Free Elder Council" | line "Odalric Venn, Free Elder Council"
+===== tip against the line: worse {'fp1.who(P and Q)': 1315, 'fp2.who(P, power)': 1296} ; better {}
+     C dp-hamlet-118 Itzel Hau (the alewife) [b] ->Itzel Hau fp1.who(P and Q): tip "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" | line "Itzel Hau and Itzel Hau (the innkeeper)"
+     C dp-hamlet-118 Itzel Hau (the alewife) [b] ->Itzel Hau fp2.who(P, power): tip "Itzel Hau (the alewife), Free Elder Council" | line "Itzel Hau, Free Elder Council"
+     C dp-hamlet-118 Itzel Hau (the alewife) [f] ->Odalric Venn fp1.who(P and Q): tip "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" | line "Odalric Venn and Itzel Hau (the innkeeper)"
+     C dp-hamlet-118 Itzel Hau (the alewife) [f] ->Odalric Venn fp2.who(P, power): tip "Itzel Hau (the alewife), Free Elder Council" | line "Odalric Venn, Free Elder Council"
+     C dp-hamlet-118 Itzel Hau (the alewife) [fr] ->Odalric Venn (the alewife) fp1.who(P and Q): tip "Itzel Hau (the alewife) and Itzel Hau (the innkeeper)" | line "Odalric Venn (the alewife) and Itzel Hau (the innkeeper)"
+     C dp-hamlet-118 Itzel Hau (the alewife) [fr] ->Odalric Venn (the alewife) fp2.who(P, power): tip "Itzel Hau (the alewife), Free Elder Council" | line "Odalric Venn (the alewife), Free Elder Council"

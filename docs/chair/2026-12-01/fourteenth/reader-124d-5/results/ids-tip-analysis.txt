@@ -1,0 +1,23 @@
+===== tip
+   ('ADD0', 'A') {'people': 59, 'addedLeaves': 0, 'refs': 15, 'refFollows': 15, 'othersMoved': 0}
+   ('ADD0', 'D') {'people': 86, 'addedLeaves': 0, 'refs': 146, 'refFollows': 146, 'othersMoved': 0}
+   ('ADDEND', 'A') {'people': 59, 'addedLeaves': 0, 'refs': 15, 'refFollows': 15, 'othersMoved': 0}
+   ('ADDEND', 'D') {'people': 86, 'addedLeaves': 0, 'refs': 146, 'refFollows': 146, 'othersMoved': 0}
+   ('LOST0', 'A') {'people': 58, 'addedLeaves': 0, 'refs': 10, 'refFollows': 10, 'othersMoved': 0}
+   ('LOST0', 'D') {'people': 59, 'addedLeaves': 0, 'refs': 11, 'refFollows': 11, 'othersMoved': 0}
+   ('NOIDALL', 'A') {'people': 59, 'addedLeaves': 0, 'refs': 15, 'refStale': 15, 'othersMoved': 0}
+   ('NOIDALL', 'D') {'people': 86, 'addedLeaves': 29, 'refs': 146, 'refStale': 146, 'othersMoved': 0, 'peopleWithAdded': 17}
+   ('NOIDSELF', 'A') {'people': 59, 'addedLeaves': 0, 'refs': 15, 'refStale': 15, 'othersMoved': 0}
+   ('NOIDSELF', 'D') {'people': 86, 'addedLeaves': 29, 'refs': 146, 'refStale': 146, 'othersMoved': 0, 'peopleWithAdded': 17}
+   ('REMADD', 'A') {'people': 58, 'addedLeaves': 0, 'refs': 10, 'refFollows': 10, 'othersMoved': 0}
+   ('REMADD', 'D') {'people': 59, 'addedLeaves': 0, 'refs': 11, 'refFollows': 11, 'othersMoved': 0}
+   ('REORDER', 'A') {'people': 59, 'addedLeaves': 0, 'refs': 15, 'refFollows': 15, 'othersMoved': 0}
+   ('REORDER', 'D') {'people': 86, 'addedLeaves': 0, 'refs': 146, 'refFollows': 146, 'othersMoved': 0}
+   ('REUSE', 'A') {'people': 58, 'addedLeaves': 0, 'refs': 10, 'refFollows': 10, 'othersMoved': 0}
+   ('REUSE', 'D') {'people': 59, 'addedLeaves': 0, 'refs': 11, 'refFollows': 11, 'othersMoved': 0}
+   ('REUSE0', 'A') {'people': 58, 'addedLeaves': 0, 'refs': 10, 'refFollows': 10, 'othersMoved': 0}
+   ('REUSE0', 'D') {'people': 59, 'addedLeaves': 0, 'refs': 11, 'refFollows': 11, 'othersMoved': 0}
+    ex ('NOIDALL', 'D') C dp-village-63 Yafang Song (the apothecary): ['.npcs[].secret.what: record "Knows something about Odalric Venn that Odalric Venn believes no one else knows, and has been deciding for mon" | copy "Knows something about Odalric Venn that she believes no one else knows, and has been deciding for months wheth"'] {'.npcs[].secret.what': 1}
+    ex ('NOIDALL', 'D') C dp-city-14 Zita Moser: ['.npcs[].goal.short: record "Speak for the City Council in one dispute this season where Odalric Venn would usually speak." | copy "Speak for the City Council in one dispute this season where Zita Moser would usually speak."'] {'.npcs[].goal.short': 1, '.relationships[].description': 1}
+    ex ('NOIDSELF', 'D') C dp-village-63 Yafang Song (the apothecary): ['.npcs{}.secret.what: record "Knows something about Odalric Venn that Odalric Venn believes no one else knows, and has been deciding for mon" | copy "Knows something about Odalric Venn that she believes no one else knows, and has been deciding for months wheth"'] {'.npcs{}.secret.what': 1}
+    ex ('NOIDSELF', 'D') C dp-city-14 Zita Moser: ['.npcs{}.goal.short: record "Speak for the City Council in one dispute this season where Odalric Venn would usually speak." | copy "Speak for the City Council in one dispute this season where Zita Moser would usually speak."'] {'.npcs{}.goal.short': 1, '.relationships[].description': 1}

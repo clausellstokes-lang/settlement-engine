@@ -151,3 +151,86 @@ references, any doubled bracket in any reference, the shared leaves; at the end 
   no-id text left at the "b" step stays under the intermediate name ("Odalric Venn resents the council.") after the put-back; the
   copy's own prose (its `frictionPoints[].what`, thesis) is all no-id text, hence its larger share. The record's own L2b class, in an
   order L2b does not name (it names "a drop and a second rename").
+
+## §5 WHAT THE ADDENDUM (2) BOUGHT AND WHAT IT COST: 4b14c3c7b SET BESIDE THE TIP (worktree of 4b14c3c7b, the K12-S14 tip before the addendum)
+
+At 4b14c3c7b a reference leaf that IS the old name moved whole under K12-S14's rule and any OTHER text in a reference home took the
+record's no-id rule (`narrativeMutations.js` there: `v.trim() === oldName ? (reference(path) ? newName : v) : … sentence(v)`).
+CONFIRMED by the holders probe on 4b14c3c7b (`results/holders-4b14c3c7b.jsonl`):
+- **the cost it cured:** V dp-city-5 with a SERVICE named "Messalina Ravilla (the grove elder)" (a holder the rule counts): the drop
+  leaves her five exact references as they stood (blocked by the service); the put-back then walks them as prose (they are no longer
+  exactly the old name, "Messalina Ravilla"), and `storedShieldsOf` drops the service's name because it equals the new name: all five
+  become **"Messalina Ravilla (the grove elder) (the grove elder)"**. At the tip: 0 (left as they stood, then the same). So the
+  addendum's "never walked as prose" has a real case: an exact reference LEFT for a holder and met by a later act.
+- **what it did not need to cost:** at 4b14c3c7b the two-party `who` follows a free name and the drop (by the no-id rule; with a
+  namesake or a power holding the name the rule is null and it is left, never written twice). At the tip it is frozen in every case.
+- So the addendum is TOO WIDE: the doubling it cured lives only in leaves that are a WHOLE name; a reference naming several parties
+  could keep 4b14c3c7b's walk (or be split into its parties, each moved as a whole name). The cure is the chair's to choose.
+
+**THE LINE'S COLUMN FOR EVERY ACT ORDER (CONFIRMED 23:22 UTC; `results/orders-line.jsonl.gz`, `results/orders-line-tip-analysis.txt`):**
+
+| 592 sequences, 1,888 steps | the line 08bbea4e7 | the tip |
+|---|---|---|
+| the five single-name references right | 1,888 | 1,888 |
+| "P and Q" right / "P, <power>" right | 1,888 / 1,888 | **573 / 592** |
+| a doubled bracket in any reference | 0 | 0 |
+| steps where the tip's reference is worse than the line's / better | | **2,611 / 0** (all the two multi-party leaves) |
+| the copy back byte for byte | 326 | 461 |
+| the record back byte for byte | 573 (its sentences never moved) | 501 (K12's sentences; the x > b orders, L2b's class) |
+| shared leaves disagreeing with the record (summed over steps) | 8,055 | 1,298 (the narration's own scrub, constant) |
+
+## §6 THE SHIELDS BY ID (item (4)) — `tools/zz_r5_ids.test.js.txt`, `results/ids-*`
+
+27 towns (every fifth of the 128: 13 C, 14 V), 86 people (59 bracketed and each town's first plain person). The copy built from the
+BORN record by the server's passes (shape X), then the RECORD changed after narration (the copy not), then each act from a fresh open
+(A the drop, bracketed only; D a free name). "Added" = leaves both hold (a card's under its id where it has one), the mark and tokens
+out, that agreed before the act and disagree after it. CONFIRMED 23:29 (tip) and 23:33 (line):
+
+| the record after narration | tip: added after A / D | tip: exact references following (A / D) | the line: added A / D | the line: references |
+|---|---|---|---|---|
+| LOST0 its first card lost (`partyImpact.js`'s shape) | **0 / 0** | 10 of 10 / 11 of 11 | 210 / 213 | all follow |
+| ADD0 a card added at the FRONT | **0 / 0** | 15 / 146 of 146 | 213 / 415 | all follow |
+| ADDEND a card appended | **0 / 0** | all | 213 / 415 | all |
+| REMADD first card removed, a new id appended | **0 / 0** | all | 210 / 213 | all |
+| REUSE first card removed, a new card appended UNDER ITS ID | **0 / 0** | all | 210 / 213 | all |
+| REUSE0 the same, at the removed card's place | **0 / 0** | all | 210 / 213 | all |
+| REORDER the roster reversed | **0 / 0** | all | 213 / 415 | all |
+| NOIDSELF the person's card without `id`, in both | **0 / 29 (17 people)** | **0 of 15 / 0 of 146: all stale** | 213 / 415 | all follow |
+| NOIDALL every card without `id`, in both | **0 / 29 (17 people)** | **0 of 15 / 0 of 146: all stale** | 213 / 415 | all follow |
+
+Other entities' names moved: 0 in every row, both trees. **K12-S15 holds wherever an id match exists: 0 disagreeing leaves after
+every act, in every shape I could plant, ids reused or not.** An entry with NO id takes no shield from the copy (as the TIP says), and
+what follows is unnamed: `personHoldsNameAlone` finds no card under the old name in the record-before (the id-less card is read as the
+renamed record holds it), so EVERY exact reference stays under the old name (the line moves them all), and the copy re-words where
+the record does not (C dp-village-63, Yafang Song (the apothecary), `npcs[].secret.what`: record "… that Odalric Venn believes …", copy
+"… that she believes …"; C dp-city-14, a goal keyed to Zita Moser: record "… where Odalric Venn would usually speak.", copy "… where
+Zita Moser would usually speak."). Reach: no writer of a person card without `id` found (born cards `npc_<n>` since 2026-04-13, DM
+newcomers `dm:minted:…`, event-made people `_idSeed`): PLAUSIBLE, read, so latent.
+
+## §7 STOPPER 2 (sent 23:40 UTC): THE ORDER fr > b > f > back WRITES THE DOUBLED NAME INTO THE RECORD — `tools/zz_r5_frbf.test.js.txt`
+
+CONFIRMED on born records through the real store (the copy a clone), the 16 bracketed people of the nine act-order towns, five
+orders each (`results/frbf-{tip,line}.jsonl`):
+
+| order (then the put-back) | tip: record not back / doubled leaves (people) | line: not back / doubled |
+|---|---|---|
+| fr > b > f | 10 / **26 (9 people)** | 1 / 0 |
+| fr > b | 10 / 0 | 1 / 0 |
+| f > b | 10 / 0 | 1 / 0 |
+| b > fr | 1 / 0 | 1 / 0 |
+| b > f | 1 / 0 | 1 / 0 |
+
+(the line's 1 is V dp-city-143, L2.) THE PRINTED WORDS, the tip's record after "Odalric Venn (the dairy farmer)" > "Fang Sun" >
+"Odalric Venn" > "Fang Sun (the dairy farmer)" (C dp-hamlet-139, beside "Fang Sun (the stable keeper)"): `npcs[].secret.what` "Was
+present when Fang Sun (the dairy farmer) (the dairy farmer) did something they've never accounted for publicly."; the edge between
+the two Fang Suns, `relationships[].description` "Fang Sun (the stable keeper) taught Fang Sun (the dairy farmer) (the dairy farmer)
+everything, …", and its `tension`. C dp-hamlet-118 `pressureSentence` "Itzel Hau (the innkeeper) (the innkeeper) and Jade Ahau
+respect each other, …". The line comes back byte for byte (it moves no sentence). Mechanism (read; the rows agree): the "b" step's
+no-id rule is null (the NEW name is a namesake's printed form, K12-S7), the "f" step's null again (the OLD name is a namesake's form,
+K12-S2 (2)), so those leaves still hold "Odalric Venn (the dairy farmer)"; at the put-back the whole word "Odalric Venn" inside it
+takes the new name. K12-S1's mask covers what a step itself writes, not a leaf an earlier act left holding the new name's bracket.
+The record's cascade is unchanged since 83a2faaa2: not the delta's, the whole tip's. No limit names it.
+
+4b14c3c7b's walk of the copy's multi-party `who` doubles in the same order, in those `who`s ("Itzel Hau (the alewife) (the alewife)
+and Itzel Hau (the innkeeper)"; 14 people, `results/orders-4b14c3c7b.jsonl.gz`); the tip's frozen `who` does not. So stopper 1's
+cure is not 4b14c3c7b's walk: a `who` is a list of parties, each a whole name.

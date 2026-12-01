@@ -1,0 +1,46 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat): THE ORDER fr > b > f > P (a free name with the role's bracket; the bare base a namesake shares; a free
+// name; the put-back), and its neighbours, on every person of the act-order towns: a DOUBLED or APPENDED bracket anywhere in the
+// RECORD or the COPY (a clone of the record) after each step, and what differs at the end. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const DOUBLED = /\(([^()]+)\)\s*\(\1\)/;
+const S = () => useStore.getState(); let SAVE = 's'; let seq = 0;
+function open(rec) { seq += 1; SAVE = `save-frbf-${seq}`; const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(rec), aiDailyLife: null } }; useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e); }
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+it('fr > b > f > P', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  const ORDERS = (process.env.ORDERS || 'fr>b>f,fr>b,f>b,b>fr,b>f').split(',');
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = born.npcs.map((n) => n.name);
+    for (let i = 0; i < people.length; i += 1) {
+      const P = people[i]; const m = BR.exec(P); if (!m) continue;
+      const N = { b: m[1], f: NEW, fr: `${NEW} (${m[2]})` }; const id = born.npcs[i].id;
+      for (const o of ORDERS) {
+        open(born); const steps = [];
+        for (const k of [...o.split('>'), 'P']) {
+          const to = k === 'P' ? P : N[k]; const at = S().settlement.npcs.findIndex((n) => n.id === id);
+          await S().renameNPC(at, to); await settle();
+          const r = clone(S().settlement); const c = clone(S().savedSettlements.find((x) => x.id === SAVE).aiData.aiSettlement);
+          const dr = leaves(r).filter(([, t]) => DOUBLED.test(t)); const dc = leaves(c).filter(([, t]) => DOUBLED.test(t));
+          steps.push({ to, recordDoubled: dr.length, copyDoubled: dc.length, ex: dr.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 160)}`) });
+        }
+        const r = clone(S().settlement); const rb = new Map(leaves(born));
+        const recDiff = leaves(r).filter(([q, t]) => rb.get(q) !== t).map(([q, t]) => `${gen(q)}: "${String(rb.get(q)).slice(0, 110)}" -> "${t.slice(0, 110)}"`);
+        appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, P, order: o, steps, recordBack: JSON.stringify(r) === JSON.stringify(born), recDiffN: recDiff.length, recDiff: recDiff.slice(0, 3) })}\n`);
+      }
+    }
+  }
+}, 3600000);
