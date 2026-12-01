@@ -40,11 +40,6 @@ const TONE_OPTIONS = TONES.map(t => ({ id: t.id, label: t.label }));
 // question and the plan can never disagree about what the answers are.
 const MAGIC_OPTIONS = MAGIC_CHOICES.map(m => ({ id: m.id, label: m.label, description: m.blurb }));
 
-/** A short, human-typeable random seed for the "surprise me" default + reroll. */
-function freshSeed() {
-  return Math.random().toString(36).slice(2, 8) + Math.random().toString(36).slice(2, 6);
-}
-
 export default function InstantWorldEntry({ isMobile, onNavigate }) {
   const mobile = useIsMobile();
   const tier = useStore(s => s.auth?.tier);
@@ -81,7 +76,6 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
   const [realmSize, setRealmSize] = useState(DEFAULT_REALM_SIZE);
   const [tone, setTone] = useState(DEFAULT_TONE);
   const [mapKind, setMapKind] = useState(DEFAULT_MAP_KIND);
-  const [seed, setSeed] = useState(freshSeed);
   const [error, setError] = useState(null);
   // The pre-generation question (MG-1). Interposed between the Generate CTA and
   // the store action: the realm's magic stance is the one knob that cannot be
@@ -109,13 +103,12 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
     setAskMagic(true);
   };
 
-  // VAR-3 — Surprise me rerolls the SEED and every UNPINNED knob; a kept knob
-  // holds ("keep my tone, surprise me otherwise"). Plain Math.random like
-  // freshSeed itself: this rewrites FORM state the DM still confirms by
-  // generating — determinism lives in the seed, not in the dice that pick it.
+  // VAR-3 — Surprise me rerolls every UNPINNED knob; a kept knob holds ("keep
+  // my tone, surprise me otherwise"). Plain Math.random: this rewrites FORM state
+  // the DM still confirms by generating. The form holds no seed (point 129): the
+  // realm mints its own inside the action, as every untyped realm does.
   const surpriseMe = () => {
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    setSeed(freshSeed());
     if (!knobPins.realmSize) setRealmSize(pick(Object.keys(REALM_SIZES)));
     if (!knobPins.tone) setTone(pick(TONES.map(x => x.id)));
     if (!knobPins.mapKind) setMapKind(pick(MAP_KINDS.map(x => x.id)));
@@ -127,7 +120,7 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
     // Remember the answer for this machine BEFORE the long compose, so a
     // navigation away mid-build still pre-selects what the DM last chose.
     setRealmMagicChoice?.(magic);
-    const result = await instantWorld?.({ realmSize, tone, mapKind, magic }, { seed });
+    const result = await instantWorld?.({ realmSize, tone, mapKind, magic });
     if (result?.ok) {
       // Land the user in the freshly staged realm (canonize is their next act).
       onNavigate?.('realm');
@@ -203,17 +196,8 @@ export default function InstantWorldEntry({ isMobile, onNavigate }) {
             </select>
           </Knob>
 
-          <Knob label="Seed" hint="Surprise me rerolls the seed and every unpinned knob. Kept knobs hold. Same seed always rebuilds the same realm.">
+          <Knob hint="Surprise me rerolls every unpinned knob. Kept knobs hold.">
             <div style={{ display: 'flex', gap: SP.sm, alignItems: 'center', flexWrap: 'wrap' }}>
-              <input
-                aria-label="Seed"
-                value={seed}
-                onChange={(e) => setSeed(e.target.value)}
-                style={{
-                  fontFamily: sans, fontSize: FS.sm, color: INK, background: CARD,
-                  border: `1px solid ${BORDER}`, padding: `${SP.xs}px ${SP.sm}px`, minHeight: 34, minWidth: 140,
-                }}
-              />
               <Button variant="ghost" size="sm" onClick={surpriseMe} data-testid="instant-world-surprise">
                 Surprise me
               </Button>
@@ -283,10 +267,12 @@ function Knob({ label, hint, children, action = null }) {
   const mobile = useIsMobile();
   return (
     <div style={{ display: 'grid', gap: SP.xs }}>
-      <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, letterSpacing: 0.4, textTransform: 'uppercase', color: MUTED }}>
-        {label}
-        {action}
-      </span>
+      {(label || action) && (
+        <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, letterSpacing: 0.4, textTransform: 'uppercase', color: MUTED }}>
+          {label}
+          {action}
+        </span>
+      )}
       {children}
       {hint && <span style={{ fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), color: BODY, lineHeight: 1.4 }}>{hint}</span>}
     </div>

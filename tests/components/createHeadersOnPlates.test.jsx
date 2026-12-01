@@ -142,7 +142,7 @@ describe('the configuration before generation: no bare text on the painting', ()
     const { visited, bare } = bareTexts(root);
     // anchored: the walk reached the headers this rule is about.
     for (const must of [
-      'Create a settlement', 'Exact seed', 'reproduce a world: every dial rolls from the seed',
+      'Create a settlement',
       'Character', 'Pick a settlement archetype to shape it in one tap',
       '1 · Foundations', 'size, route, culture: the essentials',
       '2 · Institutions, services & trade', 'force or forbid specifics', 'nothing forced or forbidden yet',
@@ -150,6 +150,8 @@ describe('the configuration before generation: no bare text on the painting', ()
     ]) {
       expect(visited, `the render never drew "${must}"`).toContain(must);
     }
+    // Point 129 (2026-12-01): the exact-seed card is removed, so its header is not drawn.
+    expect(visited, 'the removed exact-seed card is drawn').not.toContain('Exact seed');
     expect(visited.length, 'the walk visited too few text nodes to mean anything').toBeGreaterThanOrEqual(60);
     expect(bare, 'text stands bare on the painted page').toEqual([]);
   });
