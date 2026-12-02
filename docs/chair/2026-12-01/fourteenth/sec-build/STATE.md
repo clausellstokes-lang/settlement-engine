@@ -93,6 +93,10 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   in plain words. 212 test 50/50, register 49/49. The owner's ONE step went by message as bytes: three pastes, a
   pre-check, a CHECK read by values.
 
+- **RULING 130-S12 (2026-12-02), the last for this point:** the loop's and the check's keep test anchored to a bare
+  staff call (`has_role` out); red first by plants; anchor mutants red; 212 test 51/51, register 51/51; PASTE 1
+  re-sent as bytes and rehearsed three ways. Point 130 is closed to new scope.
+
 ## Done
 All of U1 to U7. TIP-130.md is the hand-in.
 
