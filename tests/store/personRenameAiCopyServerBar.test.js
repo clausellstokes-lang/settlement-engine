@@ -181,7 +181,10 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
   it('plan V: every bracketed person, four acts each', async () => { await corpus('V'); }, 1_800_000);
   it('(1) every name-reference leaf that named the person names him as the record\'s card does, where no entity the rename leaves in place held the old name', () => {
     expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
-    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(62);
+    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(63);
+    // JOIN B (the fourteenth chair's ruling JB-6, 2026-12-02): 62 -> 63 by measurement on the joined tree. The 63rd is V dp-town-11
+    // `.connectionsMap[7].from` "Christophoros Comnenus (the master baker)", new in point 127's re-dealt birth of that town; it
+    // follows the rename like the other 62.
     expect(ROWS.agreedLeaves, 'the leaves whose words the narration kept (anti-vacuity for (2))').toBeGreaterThan(10_000);
     expect(ROWS.refWrong, 'a name-reference leaf that did not follow, the old name his alone').toEqual([]);
     expect(ROWS.refLeft, 'left where an entity the rename leaves in place held the old name').toEqual(LEFT_HELD_BY_ANOTHER);
