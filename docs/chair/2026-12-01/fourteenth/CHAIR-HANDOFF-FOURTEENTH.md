@@ -1998,3 +1998,22 @@ finding outside the leak; pull request #74.
 - 06:22 UTC on 2026-12-02: THE SEED PATCH: `tests/lint` whole on its base 198 files, 3,024 tests, all green; on the patch one red, the lighting census (titles
   27,960 to 27,962); refrozen by its own door on the clean tree (2fc6d1f40: titles 27,962, suiteTitles 7,445; files, parked, credited
   unmoved); the walker green without the switch (34 of 34). The branch is being pushed; the pull request follows.
+- 06:42 UTC on 2026-12-02: **`TIP 129 FINAL` 3be7895664c4a2bafa7dc87d69d954ddb8443394 (SEED-CUT, 06:23; read by the chair at 06:41, eighteen minutes late: the chair
+  was inside the seed patch's push; the remote tip checked).** A plain fast-forward from 9885adc1a: the four reverts, the mutation manifest
+  less U6's two entries, the lighting census last (b2e74249917ee31cd17908ae91af1caa3e7fa334; the sha the builder gave earlier was mistyped),
+  then docs only (no source, test, script, public or api line after b2e742499). 14 files, +48 / -460. Its figures: the slice of the reverts'
+  files 655 files, 5,824 passed, the same three red as at 9885adc1a (the line's own); `tests/lint` with the phone census: the line's four.
+  SENT `now` to JOIN A (J3: the merge); READER 129 asked ONE mechanical check (`ADDENDUM 3`). JOIN A's branch is on origin at 8cf885176.
+- 06:42 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-21`; 124e-20 had not reached it: RE-SENT. **ITS MEASURE OF 124e-21 (1,680 cells a new name; 10 old names x
+  forms x 14 positions x the possessive): RULING 124e-22.** "The Iron Hand" and "The Hand": byte for byte 1,120; article only 144 (order A,
+  the head arm first) or 112 (order B); other 416 or 448; "Zyx Quorum" 1,568 / 0 / 112 (the bare limit of 124e-18); over the five proof towns'
+  records and server copies, every power to each "The" name and back: leaves not back 0 under A, 72 under B. "The The" 0 and unstable second
+  round trips 0 under both. **RULED: ORDER A; the bar amended to what was measured:** every miss is one of two NAMED classes, never another
+  power, stable: (i) "The" gained or lost before the power's name (144 cells); (ii) the six short-form powers come back under the other of
+  their two names, the label for the short form or the reverse (416 cells, the right power). The wording for the owner accepted as the
+  builder wrote it. FOR THE OWNER (vetoable): the forward rename is exact; only a put-back from a "The"-opening name is touched.
+- 06:42 UTC on 2026-12-02: **A FIFTH FINDING ON 124d (the reader's own grid, 06:34): RULING K12-S30.** In the copy a bracketed person's FULL-NAME possessive ("Itzel
+  Hau (the alewife)'s") returns after a free name and back as the stripped possessive ("Itzel Hau the alewife's"): 224 of 224 cells; the line
+  byte for byte (3,108 of 3,108); no act refused; the meaning kept; the generator never writes that form. The builder's grid of 182 lacked it.
+  RULED: the form and its siblings join the grid; cured without memory if the two births do not collide on the forward text; otherwise a
+  NAMED LIMIT pinned in the grid's test; the grid extended by every other form the cascade's arms can emit or consume.
