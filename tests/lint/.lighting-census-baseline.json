@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "d512bafccd3671acc273e2e86906979f326cd20b",
-  "measuredBy": "SEED-CUT 129 (session_019yED1NuRp5yGJW2hV6Vns9)",
+  "measuredAtSha": "0a4fe0b19c7c8b746055c235baccca19c8bbc4c5",
+  "measuredBy": "SEED-CUT point 129",
   "date": "2026-12-02",
-  "note": "ruling 129-S4: U4c and U2b add tests (the default name's shape and import, the value bar over both files, the receipt not printed)",
-  "files": 3901,
+  "note": "129-S7, S9, S10, S16 tests added; S12 gate added then reverted (129-S15)",
+  "files": 3908,
   "parked": 521,
-  "credited": 3380,
-  "titles": 32515,
-  "suiteTitles": 9108
+  "credited": 3387,
+  "titles": 32537,
+  "suiteTitles": 9117
 }
