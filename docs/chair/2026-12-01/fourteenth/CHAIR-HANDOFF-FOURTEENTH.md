@@ -2534,3 +2534,16 @@ finding outside the leak; pull request #74.
   of 210 at f6e81a0fa (all five seeds for the first keeper of every town: the office); 0 of 210 at fea8cff6b; 0 of 210 at the line. Neither
   the reader's 440 rerolls (which watched dealing lines and kept cards, not offices) nor births could show it; the join showed it through
   127's test. The builder is taking (3) out (128-S15 (2) to (5)). SAID TO THE OWNER: page truth is "one small change pending", not standing.
+- 14:22 UTC on 2026-12-02: JOIN B's OWN MEASURE (JB-4 (3), 14:10): 128's cure regressed the line BY ITSELF: on f6e81a0fa alone a kept holder of a one-card role gets
+  a second holder in 32 of 360 trials (six towns, 72 cards, five seeds; 7 cards, men among them: V dp-town-45 Idunn Yngvarsson
+  (Captain-Mayor) 5 of 5; C dp-village-86 Hinrik Schneider (Elder) 5 of 5); 0 of those at fea8cff6b and the line. A SECOND, INDEPENDENT
+  CONFIRMATION of the builder's 105 of 210. THE LINE'S OWN: 2 of the 360 trials double a TRADE (V dp-town-45 Ranveig Finsson, the bowyer;
+  V dp-hamlet-75 Komnenissa Bryennios, the stable keeper; seed 4 each), identical on all three trees: queued after the deploy.
+- 14:22 UTC on 2026-12-02: **A JOIN FINDING ON THE WRITER-REACH REGISTER (JOIN B, 14:22; 124d's merge prepared on a side worktree); JB-5.**
+  `scripts/.writer-reach-baseline.json` conflicts: two points froze it by its door (129, in the base; 124d's branch, an earlier seat's
+  freeze); neither side is whole on the joined tree (the base's side reds `long on intent`; 124d's side reds `judgments on
+  generationCoherenceReceipt`); `check-writer-reach.mjs` itself holds (12,726 judged; DARK 1,405; no pending-surface debt). **RULED
+  JB-5:** the door `--write` is run ONCE by the joiner on the FINAL merged tree, in its own commit, before the lighting census;
+  shrink-only; `writerReach.walker` then 52 of 52; the before and after figures and the two rows in the commit; a refusal by its
+  permission check stands and the chair runs it. (The chair's earlier "do not run that door" concerned K12-S36, which is void.) Also from
+  the prepared merge: the three shared files kept both; the observed-shape checker exit 0; A8's scan stays 5 with 124d.
