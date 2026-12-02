@@ -105,6 +105,11 @@ describe('127-31 F3: EVERY READ OF A PERSON\'S `gender` OUTSIDE THE MINT IS ONE 
       [join('src', 'data', 'holderTitleForms.js')]: 4,
       [join('src', 'data', 'people', 'personMention.js')]: 8,
       [join('src', 'domain', 'display', 'galleryVeil.js')]: 1,
+      // RULING 127-42 (the fourteenth chair, 2026-12-02; vetoable, on the owner's list; JOIN B, JB-9 (1b)): 124d's K12-S3
+      // `withLaterMentions` hands the record's cards ({ name, gender, role }) to `personMention.js :: secondMentions` for the
+      // PRONOUN of a later mention, the same use as personMention.js's own listed reads; no title or honorific is formed from
+      // it. Found only at the join (this test is not on 124d's tree).
+      [join('src', 'domain', 'factionRename.js')]: 2,
       [join('src', 'domain', 'npc', 'npcOps.js')]: 5,
       [join('src', 'domain', 'prose', 'entryGround.js')]: 1,
       [join('src', 'domain', 'prose', 'entryWalker.js')]: 13,
