@@ -1780,3 +1780,17 @@ finding outside the leak; pull request #74.
   proposes the contexts; ": " and "; " among them); the undecidable (a capital article mid-clause) comes back as the said form in the rule's
   case, counted and NAMED; while renamed the fresh name stands there; the grid's back in the CI slice, a mutant per arm; if the cure needs
   memory of what stood there, the builder STOPS and the chair rules.
+- 05:23 UTC on 2026-12-02: **A THIRD STOPPER ON 124e (READER 124e-2 on 3e0d0a95d; C dp-town-14, rendered): A CASE VARIANT OF ANOTHER POWER'S NAME PASSES THE GUARD AND
+  STRANDS THE TOKENS, WORSE THAN THE LINE; RULING 124e-17 (it amends 124e-13's line that left case to the matcher).** `lib/entities.js ::
+  factionIdFromName` derives one id for "town mayor" and "Town Mayor"; `factionRename.js :: tokenMoveOf` then HOLDS the power's tokens at that
+  act and the next; after "Merchant Guilds" to "Zyx Quorum" to "town mayor" and back the copy's thesis holds
+  `⟦entity:faction.zyx_quorum|Merchant Guilds⟧`, an id no power bears: one link printed where birth had two, for good; the line returns byte
+  for byte. While the power bears "town mayor" both powers' links vanish on both trees. A spacing variant the same; 30 put-backs in the
+  reader's first 9 powers. **RULED 124e-17 (same tip):** the guard is the null set of EVERY rule that reads a power's name as an identity:
+  (1) the builder lists every function that derives a key, id, slug or token id from a power's name, with its normalisation; (2) the guard
+  also refuses a name whose derived id by each equals another power's, calling the functions themselves; (3) the power's own variants allowed;
+  (4) the walk gains case and spacing variants (another power's, its own, a house's, a person's) and checks after every act by render: every
+  token resolves to the power it named at birth, links per leaf as at birth; a stranded id after a chain with no refused act is a failure,
+  124e-9 / 124e-10's acceptance covering only a merge already stored; (5) stored towns already holding two powers of one id: renamable away,
+  links resolving after. THREE STOPPERS IN THE FIRST FORTY MINUTES OF THIS READING, two of them worse than the line: NOTED FOR THE CUT QUESTION
+  if a fourth class appears after the builder's tip.
