@@ -52,7 +52,7 @@ export default function CovenantPage() {
 
       <LegalSection heading="No lock-in" id="covenant-nolockin">
         <LegalP>
-          The simulation is deterministic: the same seed makes the same world, everywhere. Your
+          The simulation is deterministic: a saved world rebuilds the same way, every time. Your
           data is not a hostage and your history is not a trade secret. If a receipt ever fails to
           trace, that is a bug we want to hear about. See the{' '}
           <a href="/bounty" style={linkStyle}>Contradiction Bounty</a>.

@@ -93,7 +93,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
           settlement or map to the public gallery, you make that shared version
           visible to others and grant us permission to display it within the
           service. Shared surfaces show a sanitized, public projection: the
-          generation seed and private configuration are never exposed on them.
+          generation seed and private configuration are not shown on them.
           You can unpublish gallery content from your account.
         </LegalP>
         <LegalP>
