@@ -396,3 +396,11 @@ describe('K12-S38: a word of his OWN present name standing in ANOTHER\'s text is
     await viaThenWord(born.hamlet139, STABLE, 'Every Fang Sun', 'Every');
   });
 });
+
+describe('K12-S41: THE NAMED LIMIT the deletion brings (a printed refusal rather than text silently moved)', () => {
+  it('C dp-hamlet-118: "Jade Ahau" to "Ahau" (his surname alone) is REFUSED: his own later mention "Ahau" stands in `prominentRelationship.full`, a home that does not say by id it means him', async () => {
+    const rec = born.hamlet118;
+    expect(String(rec.prominentRelationship?.full || ''), 'the premise: his later mention in the prominent tie').toMatch(/(?<![\p{L}])Ahau(?![\p{L}])/u);
+    expect((await refused(rec, 'Jade Ahau', 'Ahau')).kind).toBe('text');
+  });
+});
