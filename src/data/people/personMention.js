@@ -332,7 +332,7 @@ export function qualifiedPossessives(text, cards) {
  * quote. `secondMentions` splits by it (the break kept, at the odd places), and so does a person's rename where it follows a later
  * mention (`domain/factionRename.js`, K12-S3): the one spelling.
  */
-export const SENTENCE_BREAK = /((?<=[.!?…]["”')]?)\s+(?=["“'(]?\p{Lu}))/u;
+export const SENTENCE_BREAK = /((?<=[.!?…][\x22”\x27)]?)\s+(?=[\x22“\x27(]?\p{Lu}))/u; // JOIN B (JB-9 (1a)): the straight quotes written as \x22 and \x27, the same matches, because the closed-list reader of storedTitleHonorific127 (`codeOf`) knows no regex literal and read a quote here as a string's opening
 
 /**
  * A composed text with every person's later mention in each sentence changed (the rule in the header); the first
