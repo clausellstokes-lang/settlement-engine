@@ -1664,3 +1664,19 @@ finding outside the leak; pull request #74.
   the final tip, one `TIP? 129`.
 - 04:33 UTC on 2026-12-02: READER 127's fifth seat is session_019yED1Qj1ZJ9qXdbcNKz58i (`lane/reader-127-5-2026-12-02`). CULTURE-TITLES 3 told to HOLD its tip until
   FINAL 5 is forwarded.
+- 04:38 UTC on 2026-12-02: **`TIP? 124e` 3e0d0a95d6f470203193081c30a5bf0adb3a3d25 (POWER-CASCADE 2; 124e-10's guard built; the remote tip checked by the chair); SIGNED
+  124e-11; PASSED to a fresh READER 124e, second seat (`prompts/START-READER-124E-2.txt`, Opus max, `lane/reader-124e-2-2026-12-02`); NO shards
+  (the economy rule).** Its claims: the guard one leaf `domain/powerNameHeld.js` (red 5 of 17 at 65a7f965c; mutants g1 to g10 killed): refused,
+  the record untouched, for another power's exact name or a person's exact full name; a house's name, a fresh name, the own name put back allowed;
+  taken by the Workbench field, the queue's availability (admission and before apply), `renameFactionImpl`, the Edit Names row, `applyRename`,
+  `withFactionRenamed`, the event composer's add-a-power list; NOT by births, the pulse, coup and occupation, import, the replaying
+  `ADD_FACTION` mutator. The walk's 2,538 chains: 1,938 stop at the refusal (950 a power's name, 988 a person's); the 600 left: record 0, copy 0,
+  doubled 0, stranded 0. Stored at the line (20 towns in 3 states), opened and renamed at the tip: broken 0, newly doubled 0; lines changed beyond
+  names 160 / 155 / 0 against the line's 213 / 197 / 59. Births 1,800 of 1,800; `tests/lint` the line's three; the census last. NAMED: the compare
+  is exact (another capitalisation allowed); words the line's rename already doubled into a stored record stay. **FOR THE OWNER'S VETO, as printed:**
+  "Another power here is already called “Merchant Guilds”. Choose a different name: powers that share one name would be merged into one." and
+  "“Decimia Silanus” is the name of a person here. Choose a different name, so this power is never mistaken for them."
+  **SIGNED 124e-11 (vetoable; on the owner's list of sizes): first paint up to +700 raw** (measured +652 / +260 gzip / +336 Brotli: the cascade
+  +357, the guard +295). Why: the guard is the chair's own ruling on the owner's word, and a refusal at the store's writer must be in the eager
+  path to refuse before a save moves; the reader attributes the +295 and says whether any of it can leave first paint. The register is not moved
+  by a point (127-38). The builder HOLDS its tip for the reader's FINAL.
