@@ -1,0 +1,224 @@
+# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570
+
+The independent reader of point 130 (the security read's cures in code), for the fourteenth chair
+(session_019yED1NvWK6am5kNmc2radA). Tip judged: `lane/sec-build-130-2026-12-01` at
+60536f570488db8e3695ff39f26590d1e34247ca; base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
+db832c892. **This repository is public (COMMON rule 13):** this file says what each statement does and whether it
+holds, never how an open door could be used. Every new finding and every variation that shows a door's shape went
+to the chair BY MESSAGE ONLY; here they are named by place and verdict. CONFIRMED = executed by me; PLAUSIBLE = read,
+not executed; UNVERIFIED = not executed. Hours are UTC on 2026-12-02 from `date -u`.
+
+**Method (no recipe).** (a) My own PGlite harness: the line's platform model only, taken from the BASE tree (the
+builder did not touch it), explicit file lists so production's chain (master 001..203) and the line's (tip
+001..212) stay separate, snapshots of each "before" chain, one probe script with my own fixture (8 accounts of
+every role, a public and a private town and map, three comments, a held seat, 18 stored objects) run on 15 chain
+variants. (b) My own Node harness for `generate-narrative`: the handler bundled by esbuild, remote imports stubbed,
+a minimal `Deno` global, driven in the repository's mocked form (injected clients, stubbed provider). NOT Deno.
+
+## FINDINGS (numbered; CONFIRMED only where executed)
+
+| # | where (`path :: symbol`) | what | status |
+|---|---|---|---|
+| F1 | `supabase/functions/generate-narrative/index.ts :: handleGenerateNarrative` | RULE 2 holds in every case the builder's tests exercise; ONE further reachable case where it does not hold was found. It is pre-existing (the same on master and the base): the point neither opens nor closes it. Sent to the chair by message (rule 13), with a suggested cure. | CONFIRMED on Node (master, base, tip alike); real Deno UNVERIFIED |
+| F2, F3, F4 | (by message only) | Three siblings of the classes in (4). Each sent to the chair by message at once (rule 13). | CONFIRMED, both chains |
+| F5 | the corrected standing check (`for-the-owner/step-10-…sql`, `FOR-THE-OWNER-GRANTS/7-standing-check.sql`, `hostedDefaultHarness.js :: standingCheckSql`) | It returns a row when U1 is re-opened (to the visitor role: 1 row; through PUBLIC: 1 row) and when part 5's function is granted to signed-in users (1 row), and NONE when U2's, U3's or U4's rule is re-created on the whole chain. It is blind to three of the four doors. | CONFIRMED |
+| F6 | 212 parts 2 to 4; the owner's earlier step; the builder's step | Each closes a rule BY ITS NAME. If the live project holds a rule under another name (028's and 044's own headers name the dashboard as the fallback way to make them), 212's `drop policy if exists` does nothing and a permissive rule stays; the earlier step's `alter policy` instead fails loudly. Needs the live catalogue. | PLAUSIBLE (read) |
+| F7 | 212 as one file; the owner's one-paste steps | If the hosted role may not manage rules on `storage.objects`, part 4 raises and the whole file rolls back (parts 1 to 3 and 5 with it) and the deploy stops; a one-paste step rolls back whole the same way. For it: production's own chain made and dropped rules on that table in 028, 044 and 195. | UNVERIFIED (hosted only) |
+| F8 | RULING 130-S1's stated cause | The edge file went from 2,057 to 2,036 lines (not "a line shorter"); the cited line 2037 is past the end only at the tip. The three rows can never clear by themselves (the citing files are frozen). | CONFIRMED (`wc -l` on master, base, tip) |
+| F9 | `tests/lint/readerShapeResolver.test.js` ("versions a pulse-like mutable pipeline…") | Reds (260 > 256) whenever TMPDIR is a long path, on the base and the tip alike; green with the default TMPDIR. The line's, not the point's: an environment-sensitive bound. | CONFIRMED |
+| F10 | `tests/security/migration212AccessClosures.pglite.test.js` | My mutant MM3 (the staff list widened to the support role) survives every one of the builder's tests (no test refuses a support-role caller); my harness kills it. | CONFIRMED |
+
+## (1) EACH DOOR, by my own harness
+Fifteen chain variants: production before (P0 = master 001..203), the line before (L0 = tip 001..211), P0 + 212,
+P0 + 212 twice, P0 + 212 pasted as one batch twice, L0 + 212, L0 + 212 twice, L0 + 212 pasted twice, the owner's
+earlier step alone, it pasted twice, it then 204..212, it + the builder's step + 204..212, the builder's step alone
+(twice), it then 204..212, and L0 + the earlier step + 212. P0 equals L0 on every probe but the two that 211
+already closes on the line (the old claim function's execute for the visitor and signed-in roles, open at 203);
+EVERY "after" variant equals the line's whole chain on every one of 189 probes (0 differing keys, 9 variants).
+The steps ALONE (the earlier step; the builder's step, applied twice) close every visitor door; they differ from the
+whole chain only where 212 adds the functions' own NULL-safe test (the service role and an account with no
+profile are then refused by the function) and in the rules' names.
+
+| door | probes | open before (P0, L0), as the role the chair named | closed after (every after-variant) | variations beyond the builder's test |
+|---|---|---|---|---|
+| U1 the three staff functions | 88 | OPEN | a visitor: `permission denied` on all three; PUBLIC holds nothing; no other form of the names | other roles (a no-profile account, support, the town's own non-staff owner, the service role); other call shapes; a NULL where a value is expected; another row |
+| U2 the comment update rule | 27 | OPEN | 0 rows on every direct write; the rule is gone | other roles (another user, a visitor, an admin); several columns; the comment functions as the road |
+| U3 the seat update rule | 47 | OPEN | 0 rows on every direct write; the rule is gone | other roles (another user, a visitor, support); several columns and statement shapes; another seat |
+| U4 the three bucket read rules | 12 | OPEN | a visitor, another user, an admin, a no-profile account list nothing; the owner lists only their own folder | nested folders; a top-level file; an upper-case folder name; a private bucket; a rename into another's folder |
+| part 5 the request claim | 15 | (new) | four-argument form only; service role only; a visitor and a signed-in caller refused; keys per user; a missing fingerprint never "same"; a lapsed key is fresh; an empty key a no-op | named-argument call; null fingerprints both sides; another account's same key |
+
+## (2) THE LEGITIMATE ROADS (callers listed on master AND the tip; `src/` and `supabase/functions/`)
+- U1: `src/lib/gallery.js :: setCurated, setFeatured`, `src/lib/galleryUnlisted.js :: setFeaturedMap` (signed-in RPC,
+  named arguments). After 212 a signed-in admin and a developer feature, unfeature, curate (CONFIRMED). No edge
+  function calls them; the service role is now refused by the function itself (no caller loses a road).
+- U2: no direct table write anywhere; the pages use `add_gallery_comment`, `list_gallery_comments`,
+  `delete_gallery_comment`, `report_gallery_comment`; staff hide through `admin-actions` (service role). All work after
+  212 (CONFIRMED: add, list as a visitor, delete by the author, refused for another user).
+- U3: no page writes the seat; `stripe-webhook` and `founder-transfer` write it with the service role (CONFIRMED
+  still writes); `set_founder_display_optin` works for the holder and refuses a non-holder (CONFIRMED). No page calls it.
+- U4: `src/lib/imageUpload.js`, `src/lib/avatarUpload.js`: upload (upsert), remove, public link only. The owner's
+  insert, upsert and remove with a returning clause in their own folder work after 212 (CONFIRMED); writing into
+  another's folder stays refused. The public-URL GET is the storage server's, outside PGlite (UNVERIFIED).
+- Part 5: `generate-narrative` is the only caller. No page sends a request key (`src/` on both trees). The old
+  handler's call shape still works after 212 (its own behaviour on a repeat stays until the new handler is
+  deployed); the new handler before 212 gets an RPC error and fails open (charges once, as before 119). CONFIRMED.
+  So the edge function should go out with 212 or after it.
+
+## (3) THE MIGRATION AS A STATEMENT
+- Whole-catalogue diff, line 211 against line 211 + 212: of 1,551 objects (functions with ACL, definer, search path,
+  owner and body hash; every rule; every table and column ACL; triggers; default ACLs) exactly 14 differ, all inside
+  the five parts; NO grant is added (the three functions keep `authenticated` and the service role, lose PUBLIC and
+  the visitor; the claim keeps postgres and the service role). CONFIRMED.
+- Guards and idempotence: 212 applied twice and pasted twice as one batch: 0 failures, identical end state.
+  Part 1's `create or replace` keeps parameter names, defaults, return type, definer rights and
+  `search_path = public, pg_temp`. CONFIRMED.
+- Order against the owner's earlier pasted step: earlier step → 204..212, and earlier step → builder's step →
+  204..212: 0 failures, the same end state as the line's chain, never an old and a new bucket rule at once.
+  CONFIRMED. The earlier step pasted a second time ERRORS (its two drops are unguarded) and rolls back whole: harmless,
+  but not "safe twice" in the no-error sense. CONFIRMED.
+- The chair's open line, now MEASURED: after the earlier step ALONE a signed-in admin still runs all three
+  functions, under the modelled hosted grants AND on a chain built without them (each function carries an explicit
+  grant to signed-in users from its own migration). CONFIRMED.
+- What I could not model: the hosted role's right to manage rules on `storage.objects` (F7); rules the live project
+  may hold under other names (F6); roles PGlite lacks (only the three platform roles are modelled).
+
+## (4) THE SAME CLASS, ELSEWHERE (the tip's whole chain)
+113 functions a visitor may execute (39 write); every staff-gated one refuses a visitor and a no-profile account
+(their helpers are EXISTS-based); 29 write rules for end users read with the columns each lets them write and the
+triggers that guard them; every bucket rule read. THREE siblings found (F2, F3, F4), each sent by message at once
+(rule 13: nothing more about them here).
+
+## (5) THE STANDING CHECK
+The corrected check returns the three U1 rows on the line at 211 and on production after the full pack's steps 3,
+4, 6, 8; none after 212, after the earlier step, or after the deploy. The pack's CURRENT step 10 returns no row in
+every one of those states: it permitted what U1 closes (SECURITY-READ's word, CONFIRMED). But see F5: blind to U2 to
+U4. THE 59 tolerated USER functions, each called by me as a visitor with null arguments: (i) predicates the rules
+and functions call as the caller (account_is_active, current_user_*, has_*_entitlement, is_current_session,
+founder_*_enabled, surveyor_stage_enabled): a visitor running them is needed and gets false; `has_role` is the named
+residual (G2); (ii) a signed-in user's own actions: each refuses a visitor inside; (iii) staff reads and actions:
+each refuses a visitor; (iv) the caller's own lists: empty for a visitor; (v) gallery imports and pricing: no write for
+a visitor (measured). None gives a visitor anything beyond the named residual.
+
+## (6) THE EDGE FUNCTION'S TWO RULES (handler read whole, lines 949 to 2030)
+- RULE 1 holds (CONFIRMED on Node): a repeat of a claimed key, the same request or another, is refused with 400
+  before any charge; nothing is spent, claimed, attached or refunded; the reservation is released (2 of 2). The
+  refusal reads only the caller's own key space (another account's same key proceeds). Two requests with one key at
+  once: one proceeds, one is refused (in my in-memory claim; the database's guarantee is the claim table's primary key
+  under INSERT … ON CONFLICT, which only a real concurrent transaction shows). A refund requested twice lands once
+  (PGlite: one refund row, balance restored once). No key leaks; no refund twice.
+- RULE 2 holds in every case the builder's tests exercise (4 streamed + 1 failed: no refund; none streamed: one
+  refund, against the captured spend). It does NOT hold in the case of F1 (sent by message). Neither rule OPENS a
+  door: every arm of my harness that differs between master and the tip moves toward refusing or not refunding.
+- Only real Deno or the edge runtime can show: the runtime's own stream and abort behaviour (F1's premise rests on
+  the streams specification, which Node follows); `deno check`, `deno test`, `deno lint` were not run.
+
+## (7) THE TESTS
+Every new or changed test read: the 212 test (21), the claim tests (+7), the register test (+2), and the three edge
+files (31 on my Node shim, as the builder's count). MY OWN MUTANTS: see the table below.
+
+TWENTY OWN MUTANTS (scratch worktree at the tip; each one exact replacement, the file restored byte-identical
+after each, CONFIRMED by `git status` clean). "builder" = red tests among the builder's three PGlite files (212,
+claim, register) or the three edge files on my Node shim; "mine" = differing probes of my own harness.
+
+| id | where | mutation | builder | mine | verdict |
+|---|---|---|---|---|---|
+| MM1 | 212 part 1 | one function revoked from the visitor role only (PUBLIC keeps it) | 4 | 11 | killed |
+| MM2 | 212 part 1 | the explicit grant to signed-in users removed | 0 | 0 | EQUIVALENT: the grant already exists from 011/168, in both grant models (measured) |
+| MM3 | 212 part 1 | the staff list widened to the support role | 0 | 6 | killed by mine only: a HOLE in the builder's tests (F10) |
+| MM4 | 212 part 1 | the NULL-safe test removed from one function | 2 | 5 | killed |
+| MM5 | 212 part 4 | one bucket's read rule scoped to the bucket alone | 2 | 6 | killed |
+| MM6 | 212 part 4 | one bucket's read rule also admits a file with no folder | 0 | 6 | killed by mine only: a HOLE (F10) |
+| MM7 | 212 part 4 | the old read rule of one bucket not dropped | 2 | 6 | killed |
+| MM8 | 212 part 2 | the comment rule dropped from the wrong table | 1 | 8 | killed |
+| MM9 | 212 part 3 | the seat drop's existence guard misspelt (never runs) | 1 | 6 | killed |
+| MM10 | 212 part 5 | `same_request` NULL-unsafe | 1 | 2 | killed |
+| MM11 | 212 part 5 | the claim granted to signed-in users | 3 | 2 | killed |
+| MM12 | 212 part 5 | the stale-row prune deletes fresh claims | 4 | 5 | killed |
+| MM13 | 212 part 5 | a repeat overwrites the stored fingerprint | 4 | 4 | killed |
+| HM1 | `index.ts` | a repeat of the SAME request proceeds | 1 | 2 | killed |
+| HM2 | `requestFingerprint.ts` | the guidance left out of the fingerprint | 1 | 0 | killed (builder only) |
+| HM3 | `requestFingerprint.ts` | the two refusal messages swapped | 2 | 0 | killed (builder only) |
+| HM4 | `refundPolicy.ts` | daily life refunds unless all five streamed | 2 | 2 | killed |
+| HM5 | `index.ts` | the failure line says refunded whenever charged | 1 | 1 | killed |
+| HM6 | `index.ts` | an empty paragraph counts as streamed | 1 | 0 | killed (builder only) |
+| HM7 | `index.ts` | a claim RPC error refuses instead of failing open | 0 | 0 | SURVIVES BOTH: a HOLE (no test pins the fail-open on a claim error; latent while no page sends a key) |
+
+Twenty: 16 killed by the builder's tests, 2 more by mine only (holes), 1 equivalent, 1 surviving both (a hole).
+The builder's own mutants were not re-run (they are claims; mine are different by construction).
+
+## (8) NOTHING ELSE MOVED
+- `tests/security` whole on the tip: 168 files passed, 1 skipped; 2,136 tests passed (exit 0). CONFIRMED.
+- `tests/lint` whole on the tip: 4 failed files / 5 failed tests of 3,462; four of them are the line's own
+  (`proseComposed` 1, `proseCorpusBytes` 2, `siteCoherenceRatchet` 1: red on the base by the same names, CONFIRMED);
+  the fifth is F9 (my TMPDIR; green with the default). CONFIRMED.
+- Typechecks on the tip: `typecheck:ratchet` 167 of ceiling 167; `typecheck:domain:strict` 1,113 of 1,113; ESLint on
+  every JS file the point touches: exit 0. CONFIRMED.
+- The rehearsal's tests (`tests/ops/migrationRehearsal.test.js`): 15 of 15. CONFIRMED.
+- The point changes NO file under `src/` (0 files, `git diff --name-only`). Births on corpus C, 100 towns (every
+  ninth row of `plan-C.json`: 17 thorps, 17 hamlets, 16 villages, 17 towns, 17 cities, 16 metropolises), base
+  against tip with the eleventh chair's `births.mjs`: 100 of 100 records byte-equal (100 distinct hashes). CONFIRMED.
+- The urgent pack's 105 functions (the chair's "confirm"): 69 open at 210 and on production's 203, 0 at 211 and at
+  212 (one absent at 212: the replaced three-argument claim). CONFIRMED.
+
+## (9) FOR THE OWNER
+- THE EARLIER STEP (21:52, as the owner holds it; its bytes came in the chair's message): CORRECT: every door
+  closed on production's chain (001..203); it differs from the line's end state only in what 212 adds (the
+  functions' own NULL-safe test, the rules' new names). The signed-in admin and developer keep their road, in both
+  grant models. MINIMAL: six statements, each a narrowing, nothing granted. SAFE on production as it stands: one
+  batch, 0 failures, all or nothing; pasted a second time it errors on its first unguarded drop and changes nothing.
+  The deploy's 204..212 then applies with 0 failures and the line's end state. CONFIRMED.
+- THE BUILDER'S STEP: its bytes did not reach me. I judged a reconstruction from 212's own guarded lines (the three
+  guarded revoke-and-grant blocks, the two guarded drops, part 4 verbatim): correct, minimal, safe twice with no
+  error, the same end state before or after the earlier step; the deploy after it applies with 0 failures.
+  CONFIRMED for the reconstruction; the real bytes UNVERIFIED.
+- THE BUILDER'S READ-ONLY CHECK ("8 rows before, 6 after"): NOT judged (bytes not received). To be enough it must
+  show (F5, F6): every rule on the two tables, by ANY name; every read rule on `storage.objects` that names one of
+  the three buckets, by ANY name, with its condition; EXECUTE for the visitor role and PUBLIC on the three
+  functions.
+- ADVICE (vetoable): paste the storage lines as a step of their own, LAST (F7), so that a refusal on that table
+  leaves the other doors closed instead of rolling them back with it (the dashboard's storage policies page is the
+  fallback); deploy the edge function WITH or AFTER 212, never before ((2) above).
+- THE PLAIN WORDS: the builder's STATE and TIP words are true as executed for U1 to U5 and rule 1; rule 2's "a
+  paragraph the user already received is kept and charged" is not true in F1's case. The owner's own plain-words
+  text did not reach me: NOT judged.
+
+## (10) THE WHOLE WORD, AND THE CHAIR'S RULINGS
+**STANDS WITH NAMED LIMITS.** 212 closes the four doors on both chains, twice, pasted, and in every order with the
+owner's steps; it changes nothing else (14 of 1,551 catalogue objects, all inside its five parts; no grant added);
+every legitimate road works; rule 1 holds; the suites and the typechecks sit where the line's do; nothing else moved.
+THE LIMITS, each to be cured before landing or named for the owner (the chair's call):
+1. F1: rule 2 does not hold in one case (pre-existing; a small cure in the same function). Since the point claims
+   the rule, I would add the cure to point 130, red first, before landing.
+2. F5: the standing check cannot see U2 to U4. Add a read-only rules check (by any name) beside it.
+3. F6 and F7: closing by name, and one file rolling back whole. The owner's check by any name; the storage lines
+   pasted on their own.
+4. F10 and HM7: three test holes (a support-role caller refused; a top-level object not listed; a claim error
+   failing open).
+5. Rule 1's refusal gives up 119's lost-stream retry (a paid run whose stream was lost cannot be fetched again by
+   its key): latent while no page sends a key; the builder named it (its call 1).
+6. F2 to F4 (by message): outside this point's doors; each the chair's to route.
+
+THE CHAIR'S RULINGS ON THIS POINT:
+- **130-S1: RIGHT in effect** (a frozen archival record, one cause, signed and recorded), but its stated cause is
+  imprecise and its rows are permanent (F8), and it overrides the baseline's own law ("To add one: you cannot"):
+  it belongs on the owner's veto list as such.
+- **"212 needs no change" (23:33): TOO NARROW.** True for every order rehearsed (CONFIRMED), blind to F6 and F7 (the
+  live project's rule names; the storage table's ownership) and to F1 on the edge half.
+- **CHAIR-READ-211 §6 accepted as wrong for unpinned UPDATE rules: RIGHT, and TOO NARROW** (the class reaches
+  further: see the siblings sent by message).
+- **The intake ("the standing check no longer permits what the migration closes"): BLIND to the rule doors.** A
+  function-grant check cannot see rules (F5); the ruling should have asked for a rules check as well.
+- The chair's 21:31 grep (no browser call among the 105): consistent with my reading; I re-executed only the 105's
+  state (69 to 0).
+- The particulars' "the public-URL GET does not go through these rules": the storage server's behaviour, not
+  checkable here (UNVERIFIED).
+
+## WHAT I DID NOT CHECK
+- Anything hosted: the live catalogue (rule names, owners, grants), the storage server and its public road, the SQL
+  editor's rights on `storage.objects`, the API layer between a page and the tables, the edge runtime. No request
+  was sent to anything hosted.
+- Deno (`deno check`, `deno test`, `deno lint`) and the edge runtime's own stream and abort behaviour.
+- True concurrency of the claim (PGlite is one connection).
+- The builder's U7 step and check BYTES (a reconstruction was judged); the owner's plain-words text.
+- The whole suite (the chair's four shards run it), the build, e2e, a browser.
+- Other edge functions' money paths (only `generate-narrative`'s handler was read whole); the payment webhook.
