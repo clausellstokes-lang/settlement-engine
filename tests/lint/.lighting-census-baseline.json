@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "9cca702368211557aeb110cf0543ec5e54502fda",
-  "measuredBy": "PERSON-RENAME 4 (point 124d, fourteenth chair)",
+  "measuredAtSha": "e8cfb13373af8d93a5e2379e33a9246f45eb0c38",
+  "measuredBy": "PERSON-RENAME 4 (124d)",
   "date": "2026-12-02",
-  "note": "K12-S37: the four shapes that hold his own name and the put-back, the mask held to the cascade, the surname kept in another text (personRenameGuardWide)",
+  "note": "K12-S38 and K12-S41: four new literal titles in tests/store/personRenameGuardWide.test.js (the three recipes, the L19/L22 pin): titles 32,669 to 32,673",
   "files": 3912,
   "parked": 522,
   "credited": 3390,
-  "titles": 32669,
-  "suiteTitles": 9158
+  "titles": 32673,
+  "suiteTitles": 9160
 }
