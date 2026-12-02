@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "a4c2b3cad73e6debf8ef4f2f14582cd704eff6e8",
-  "measuredBy": "LEDGER-LEAK REBUILD 7 (6n)",
-  "date": "2026-11-30",
-  "note": "6n's two new test files and arms",
+  "measuredAtSha": "430c99be09eba6974b5ad5754303b1133bff78de",
+  "measuredBy": "chair-seed-patch-2026-12-02",
+  "date": "2026-12-02",
+  "note": "the seed patch for master: U3 and U4 add and change test titles (the exact-seed field removed; the plain default realm name)",
   "files": 2950,
   "parked": 370,
   "credited": 2580,
-  "titles": 27960,
-  "suiteTitles": 7444
+  "titles": 27962,
+  "suiteTitles": 7445
 }

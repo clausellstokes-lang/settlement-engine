@@ -92,25 +92,23 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     expect(stepViews().some(([, p]) => p.step_id === 'trade')).toBe(true);
   });
 
-  // ⭐ THE ADDRESS HAS A DECLARED LENGTH (owner-signed, ODQ §934.72).
-  // SeedField carried NO `maxLength` at all, which is how a signed-in fork seed
-  // reached ~48 characters with nothing noticing: §7a row 1 calls a fork seed "the
-  // address … typeable in the `SeedField`", and the pin that was supposed to hold
-  // that had no field limit to read. The limit is DERIVED in lib/anonForkSalt.js
-  // from the card seeds plus the fork suffix, so this arm asserts the two agree by
-  // construction — a literal here would just be the second spelling that drifts.
-  it('the exact-seed field declares the fork address ceiling as its maxLength', () => {
+  // POINT 129 (the owner, 2026-12-01): the product gives no person a way to type a
+  // seed in to generate. The exact-seed field that stood at the top of the Advanced
+  // panel is removed with its "Current draft seed" line and its Copy button; a new
+  // town mints its seed exactly as an untyped one always did.
+  it('the Advanced panel offers no field to type a seed and prints no seed', () => {
     render(<LayeredConfigurationPanel mode="advanced" />);
-    const field = screen.getByLabelText('Exact seed');
-    // Guard-the-guard: an absent attribute reads -1 in jsdom, so assert the field
-    // really carries one before comparing it to anything.
-    expect(field.maxLength, 'the exact-seed field declares no maxLength').toBeGreaterThan(0);
-    expect(field.maxLength).toBe(FORK_SEED_MAX);
+    expect(screen.queryByLabelText(/seed/i), 'a seed field is offered').toBeNull();
+    expect(screen.queryByPlaceholderText(/seed/i), 'a seed placeholder is offered').toBeNull();
+    expect(screen.queryByRole('button', { name: /forge seed/i }), 'a seed forge button is offered').toBeNull();
+    expect(screen.queryByText(/seed/i), 'the panel prints the word seed').toBeNull();
+    // anchored: the Advanced panel did render (its Foundations band is drawn).
+    expect(screen.getByText('1 · Foundations')).toBeTruthy();
   });
 
-  it('that ceiling admits every seed the product can hand the reader back', () => {
-    // The field may never clip a seed the engine itself minted or forked, which is
-    // the failure a bare number in the JSX would have shipped unnoticed.
+  it('the fork address ceiling admits every seed the product mints or forks', () => {
+    // ODQ §934.72's declared length outlives the field it was first read by: a minted
+    // or forked seed may never exceed the address ceiling lib/anonForkSalt.js derives.
     for (const sample of SAMPLE_SETTLEMENTS) {
       for (const who of [null, '7c9e6679-7425-40de-944b-e07fc1f90ae7']) {
         const seed = forkSeedFor(sample, forkIdentity(who));

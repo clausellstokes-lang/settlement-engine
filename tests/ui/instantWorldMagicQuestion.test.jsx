@@ -195,3 +195,22 @@ describe('VAR-3 — keep my tone, surprise me otherwise', () => {
     }
   });
 });
+
+describe('the realm form takes no seed (point 129)', () => {
+  test('there is no Seed field, and Surprise me keeps its plain hint', () => {
+    mount();
+    expect(screen.queryByLabelText(/seed/i), 'the realm form offers a seed field').toBeNull();
+    expect(screen.queryByText(/seed/i), 'the realm form prints the word seed').toBeNull();
+    // anchored: the knob row that held the field still offers the reroll.
+    expect(screen.getByTestId('instant-world-surprise')).toBeTruthy();
+    expect(screen.getByText('Surprise me rerolls every unpinned knob. Kept knobs hold.')).toBeTruthy();
+  });
+
+  test('Generate hands the action no seed: the realm mints its own', async () => {
+    const { instantWorld } = mount();
+    fireEvent.click(screen.getByTestId('instant-world-generate'));
+    fireEvent.click(screen.getByRole('button', { name: /A world of magic/ }));
+    await waitFor(() => expect(instantWorld).toHaveBeenCalledTimes(1));
+    expect(instantWorld.mock.calls[0][1]?.seed, 'the form passed a seed').toBeUndefined();
+  });
+});

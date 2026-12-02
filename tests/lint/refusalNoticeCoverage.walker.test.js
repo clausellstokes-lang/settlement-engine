@@ -451,7 +451,7 @@ describe('THE REFUSAL REGISTER — every reason has words, a raiser and a render
   test('6b. GUARD-THE-GUARD: the key detectors convict a planted half-join', () => {
     const planted = [
       { rel: 'src/components/PlantedBoth.jsx', src: 'generate(s, { at: REFUSAL_SURFACES.HOME_HERO });\nraisedHere(r, REFUSAL_SURFACES.HOME_HERO)' },
-      { rel: 'src/components/PlantedPassOnly.jsx', src: 'generate(s, { at: REFUSAL_SURFACES.SEED_FIELD });' },
+      { rel: 'src/components/PlantedPassOnly.jsx', src: 'generate(s, { at: REFUSAL_SURFACES.FOUNDING_WORLDS });' },
       { rel: 'src/components/PlantedCompareOnly.jsx', src: 'raisedHere(r, REFUSAL_SURFACES.GENERATE_WIZARD)' },
       // A file that only TALKS about a key is prose, not a join.
       { rel: 'src/components/PlantedProse.jsx', src: '// at: REFUSAL_SURFACES.HOME_HERO is passed by the hero' },
@@ -459,7 +459,7 @@ describe('THE REFUSAL REGISTER — every reason has words, a raiser and a render
     expect(
       [...keysBy(planted, PASSES_KEY_RE).entries()].sort(),
       'the PASSES detector stopped seeing an `at:` key, or it now reads a comment',
-    ).toEqual([['HOME_HERO', ['src/components/PlantedBoth.jsx']], ['SEED_FIELD', ['src/components/PlantedPassOnly.jsx']]]);
+    ).toEqual([['FOUNDING_WORLDS', ['src/components/PlantedPassOnly.jsx']], ['HOME_HERO', ['src/components/PlantedBoth.jsx']]]);
     expect(
       [...keysBy(planted, COMPARES_KEY_RE).entries()].sort(),
       'the COMPARES detector stopped seeing a `raisedHere` key',

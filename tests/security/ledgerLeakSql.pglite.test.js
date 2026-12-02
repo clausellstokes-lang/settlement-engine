@@ -204,5 +204,5 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
     expect([Number(after.snapshots_to_rewrite), Number(after.public_dm_wide_snapshots)]).toEqual([0, 0]);
     const second = await db.query(update);
     expect(second.affectedRows).toBe(0);
-  });
+  }, 60_000); // The backfill's rewrite over the whole chain runs about 16 s here; the 20 s default cut it at 20.95 s on a slow CI runner.
 });

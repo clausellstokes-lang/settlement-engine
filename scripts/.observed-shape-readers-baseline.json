@@ -119,7 +119,7 @@
   "untouched) brings both shapes back and creates nothing new. The crisis cast's temporary person",
   "is DECLARED (`temporary`, `temporaryKind`, `crisisIds on npcs`; the fifth class), and the",
   "window's other new and grown rows are ADMITTED as ordinary debt under attributed review notes.",
-  "SCHEMA 28 = schema 27's topology, tag law, thirteen-identity roster and register, ALL UNCHANGED,",
+  "SCHEMA 28 (RETIRED) held schema 27's topology, tag law, thirteen-identity roster and register, ALL UNCHANGED,",
   "re-governed to THE TIER-CHANGE COVERAGE PASS (the chair's corpus-coverage ruling of 2026-11-06,",
   "the militia precedent). LANDING-7 lane B's R-B1 (2168ffdba) made the promotion window read the",
   "next tier's stamp cut; producer 2's populations never move within twelve intervals, so its pulse",
@@ -129,6 +129,17 @@
   "own one-save pulse over `osr-tier-14`, a town generated over the city cut that the stamp law",
   "promotes at interval 5, entering roots only as a bounded view of its tier candidates. The live",
   "scan reproduces the schema-27 register: the reconciliation is EMPTY, so no row moves.",
+  "SCHEMA 29 = schema 28's topology, tag law, thirteen-identity roster and register, ALL UNCHANGED,",
+  "re-governed to THE 2026-12 `ws` ADVISORY LOCKFILE BUMP (the fourteenth chair's order of",
+  "2026-12-02, under the schema-25 precedent and through it the schema-13 precedent TE-MINT-1).",
+  "`npm audit --audit-level=high --omit=dev` turned CI's Gate / validation red on every branch on",
+  "an advisory published after the last green run: ws 8.0.0-8.22.2 (high, GHSA-37g9-w4hg-h9qr,",
+  "memory exhaustion DoS via unbounded automatic pong responses), reached through",
+  "@supabase/supabase-js > @supabase/realtime-js. package-lock.json moves ws 8.21.0 -> 8.23.1",
+  "(version, resolved, integrity; nothing else) and package.json stays BYTE-IDENTICAL. The lockfile",
+  "is a DELIBERATE detector source (\"a dependency bump can move the parser\"), so only a migration",
+  "binds its new bytes. Verdict-only like 25 and 13: the reconciliation is EMPTY, so no row,",
+  "ceiling, identity or bank figure moves.",
   "Of the thirteen declared bank entries TWELVE bank reads today; `isCriminal on incomeSources`",
   "has banked nothing since schema 17 made its writer observable, and banked is always a",
   "subset of declared. This envelope banks 76 banked read(s) across 50 tagged address(es).",
@@ -139,7 +150,7 @@
   "An untagged row means: a guarded read, of a real record rather than browser or language surface,",
   "of a key no writer the corpus runs produces and no declared out-of-corpus writer explains.",
   "A tagged row stays visible as governed explained-writer debt under its numeric ceiling and reason.",
-  "Schemas 4–27 are the RETIRED numeric predecessors."
+  "Schemas 4–28 are the RETIRED numeric predecessors."
  ],
  "corpusMeta": {
   "configs": 4,
@@ -155,14 +166,14 @@
  "digests": {
   "corpusMeta": "9bb16c3ef8ee03e9da654079cb80ca6fa10721759d089fd1cbea5a7a85b05062",
   "inventory": "b82c9d9f768b02b0452e59413d7bbc7f29e323d3680c58974ed10c90f5c954e4",
-  "manifests": "872fa77d5507c0fcbfee2b64d4b64215d64cec9860dcc3f9ecf9619dccbde1a3",
-  "migrationReview": "ada908cf672ceffc7cb2d2a3ee15051f3270cdbe0759a6b367742123a39f310b",
+  "manifests": "f78ad73316c2058e90174b614291ad73f52bc00adf04e96f90fdf39f52ad19ce",
+  "migrationReview": "40975d141b4ab1610ae2ee6178025e64681e14f9a1555dd41d03a55e2d36dee6",
   "rowTags": "54feb30c6a02c0444f9ccfa32939089efc93b02dc4c7de75c000ad0489ecfbf1",
-  "scanStats": "7570e69679bf4f604f2f92f5e93b51ab3c365fc11aca29d6d0cf7ff38b00c07a",
-  "sentinel": "1da2a743afaef2f653d989c53bcdfa15325cd058ad83dfdc821e3e1ee850669d"
+  "scanStats": "c09cac99fff2c81d92e1dbe199b41f71378bd1c0ff889918d4525fcc246c00d9",
+  "sentinel": "277528fa0e9f37ea0b290b57ace482591eca704fc784e89513b88b218378a85a"
  },
- "frozen": "2026-11-07",
- "frozenAtSha": "b35a25ec9d524f1d082e42411792eba98c3b505f",
+ "frozen": "2026-12-02",
+ "frozenAtSha": "066002723fcb99b16bef935600fa57011acf0764",
  "identities": 1450,
  "inventory": {
   "src/components/BuyThisDossier.jsx": {
@@ -2419,12 +2430,12 @@
  "manifests": {
   "detectorTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "bfd92ce7fdc94b550dafe1cc38e462d470fd370a91c4440f2fdc83ba9fd1341e",
+   "digest": "d60b84559ca0abd7ab4eab800c89a689207e6a1511f0e1eace2a77287ce51f86",
    "entries": [
     {
      "mode": "100644",
      "path": "package-lock.json",
-     "sha256": "dec2a79368974327c8b0d32b8c299e04ae7d70d0983f09e9d4489b2bef7e1178",
+     "sha256": "bb61eaf19d72ed52f3bca20de0cde9921aa8a677eae96bde8397521a58dd4a5c",
      "size": 330256,
      "type": "file"
     },
@@ -2438,8 +2449,8 @@
     {
      "mode": "100644",
      "path": "scripts/check-observed-shape-readers.mjs",
-     "sha256": "f4d183d8db26495502befe97d57df179523f0b006428e4bdba0b2f30dff7dc96",
-     "size": 202737,
+     "sha256": "9db06d96d9204be787e7c33ea3ca8750c8222fca9a38f710b4cce22882df59be",
+     "size": 204359,
      "type": "file"
     },
     {
@@ -2459,8 +2470,8 @@
     {
      "mode": "100644",
      "path": "scripts/lib/observed-shape-baseline.mjs",
-     "sha256": "6b9d54aa3a342e179a434d1f4dd34cf697d5b2500d924d44f539c26c52a608b2",
-     "size": 76497,
+     "sha256": "adea0cc47f9268f962e463d6a353f30daf0233f2234e80df53509fcf83f32020",
+     "size": 78656,
      "type": "file"
     },
     {
@@ -2487,8 +2498,8 @@
     {
      "mode": "100644",
      "path": "scripts/migrate-observed-shape-readers.mjs",
-     "sha256": "cfa4bb5aa1ba041c9773e4536e829eae02a5ba094f148a3783e6ce2278389c33",
-     "size": 215475,
+     "sha256": "8b98aefcf4b2ff890d43bb0a5da3928a45693f2fbdb4cabf38d547f4da11f038",
+     "size": 222770,
      "type": "file"
     },
     {
@@ -2502,12 +2513,12 @@
   },
   "executionTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "fc5efb07e00865067967de26deb6ea1304e83d00b24a495db2d1abfdd0faf363",
+   "digest": "2f84350114ced5b129a21a600716e9eb216b947b92485e259631100b09d56af0",
    "entries": [
     {
      "mode": "100644",
      "path": "package-lock.json",
-     "sha256": "dec2a79368974327c8b0d32b8c299e04ae7d70d0983f09e9d4489b2bef7e1178",
+     "sha256": "bb61eaf19d72ed52f3bca20de0cde9921aa8a677eae96bde8397521a58dd4a5c",
      "size": 330256,
      "type": "file"
     },
@@ -2521,8 +2532,8 @@
     {
      "mode": "100644",
      "path": "scripts/check-observed-shape-readers.mjs",
-     "sha256": "f4d183d8db26495502befe97d57df179523f0b006428e4bdba0b2f30dff7dc96",
-     "size": 202737,
+     "sha256": "9db06d96d9204be787e7c33ea3ca8750c8222fca9a38f710b4cce22882df59be",
+     "size": 204359,
      "type": "file"
     },
     {
@@ -2542,8 +2553,8 @@
     {
      "mode": "100644",
      "path": "scripts/lib/observed-shape-baseline.mjs",
-     "sha256": "6b9d54aa3a342e179a434d1f4dd34cf697d5b2500d924d44f539c26c52a608b2",
-     "size": 76497,
+     "sha256": "adea0cc47f9268f962e463d6a353f30daf0233f2234e80df53509fcf83f32020",
+     "size": 78656,
      "type": "file"
     },
     {
@@ -2570,8 +2581,8 @@
     {
      "mode": "100644",
      "path": "scripts/migrate-observed-shape-readers.mjs",
-     "sha256": "cfa4bb5aa1ba041c9773e4536e829eae02a5ba094f148a3783e6ce2278389c33",
-     "size": 215475,
+     "sha256": "8b98aefcf4b2ff890d43bb0a5da3928a45693f2fbdb4cabf38d547f4da11f038",
+     "size": 222770,
      "type": "file"
     },
     {
@@ -3004,8 +3015,8 @@
     {
      "mode": "100644",
      "path": "src/components/ShareToGallery.jsx",
-     "sha256": "635278a661f129d3083856f57101002f018e33ac3ee84aa66d50a4fc47ee12fc",
-     "size": 30798,
+     "sha256": "b77109e8a629a8d3dc13581cd58acea334ca0df0366a4313af13eecb70e1e5cb",
+     "size": 31774,
      "type": "file"
     },
     {
@@ -4040,8 +4051,8 @@
     {
      "mode": "100644",
      "path": "src/components/gallery/CampaignWorldView.jsx",
-     "sha256": "2fc33a376606baa4dbfb77d97593a675b818b27373a7dbeb1ba206c2f1f6e0dc",
-     "size": 15701,
+     "sha256": "671bc4b8561755154159c2a8eaf33f90b536ef223de973c7fe317928cea0a017",
+     "size": 16301,
      "type": "file"
     },
     {
@@ -4187,15 +4198,15 @@
     {
      "mode": "100644",
      "path": "src/components/gallery/MapShareEditor.jsx",
-     "sha256": "d5fda6e4f5eb4ca4b6a1499b059cf8d24ae436d11a90a91cedbe56d137918341",
-     "size": 25717,
+     "sha256": "ac5cf8e9bd207ee35bfd501765b385707550a985bd2b0d56d65fd7f3b98b81db",
+     "size": 26185,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/components/gallery/UnlistedShareBar.jsx",
-     "sha256": "989cebf0d30a80c4a947de54861f65ad703e7591d779e3db1555d156d56034b1",
-     "size": 2333,
+     "sha256": "f043a431159db60e53f915f7e8aaba570afc2ed282b8cd010901ef5a6d1e4820",
+     "size": 2442,
      "type": "file"
     },
     {
@@ -8624,6 +8635,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/criminalIncome.js",
+     "sha256": "bb67b89a76a42259e78166f18e28ce7c6e480b6ce35730ddee6dd0283a05682f",
+     "size": 5344,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/criminalOpRole.js",
      "sha256": "8f547ef96cfd9e4f440142b8804366d1eaa7e28677c3d81420259530f8299423",
      "size": 3075,
@@ -8632,8 +8650,8 @@
     {
      "mode": "100644",
      "path": "src/domain/crisis/crisisCast.js",
-     "sha256": "81baf10800e4bd1399f777a6fecf7be764b7085d9e0f9110a3b14a263a4ce0ee",
-     "size": 52630,
+     "sha256": "6edcaa310211e206fc4e5cf69049388cfc3e92f7fb41856e14ce3772a0eed789",
+     "size": 52858,
      "type": "file"
     },
     {
@@ -9115,8 +9133,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/galleryVeil.js",
-     "sha256": "b79011e01e29fc73b6a8cfc7c72474e9f106d114a5fe5efa41147f7f95f92f95",
-     "size": 55427,
+     "sha256": "8036704b9d8f71209b2786882ccea62856149f5ffec268a849c1ae466436213a",
+     "size": 64793,
      "type": "file"
     },
     {
@@ -9339,8 +9357,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/publicSafe.js",
-     "sha256": "0ee3c15dc3a36848313e63bf7347087c0ca5d4546c8fb16072b3ffffcfc596a6",
-     "size": 31749,
+     "sha256": "b57fd1da7008050e8b851d11b353867c3d03bb8cef45743551d0bb379124722f",
+     "size": 39333,
      "type": "file"
     },
     {
@@ -9681,6 +9699,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/display/veilWithheld.js",
+     "sha256": "e449bdc4212cf0f722ab63557e7bd04443e935a0aff52216582e8a162523dcbc",
+     "size": 14224,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/display/viabilityFilter.js",
      "sha256": "5c18dafc34fd9d4e756a59b477a12c03e5d9b050183193d790fe5f79dde7f916",
      "size": 3315,
@@ -9822,8 +9847,8 @@
     {
      "mode": "100644",
      "path": "src/domain/dossier/powerSupport.js",
-     "sha256": "bfb939634017f957f417a89f906a0e6078928bbb1b440f671696f083476fd48a",
-     "size": 20881,
+     "sha256": "f50e87151320b94073d0c793c58b8b7e71295759a5fdb84539e8205c9624a277",
+     "size": 20958,
      "type": "file"
     },
     {
@@ -11256,6 +11281,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/servedEditRecords.js",
+     "sha256": "7d6f865ce9ecfd5a175ed5f3fd57eeac5d1a650e20480c1e38a98e1e46a6a76a",
+     "size": 3709,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/settlement.schema.js",
      "sha256": "db733d43d366df2eb92fd8ade13a1e5f6e871c26f11f93a6ab5c723390d420dc",
      "size": 79453,
@@ -12391,8 +12423,8 @@
     {
      "mode": "100644",
      "path": "src/domain/userEdits.js",
-     "sha256": "23a50b7ea1a8b31d8b7e06684bd59955c5c3965ed84a355226e1ae4014215f1b",
-     "size": 18383,
+     "sha256": "9069906a64e36549e573c7d3323d8dffb866adb2cd3e9540b12878030aaa4b9b",
+     "size": 18987,
      "type": "file"
     },
     {
@@ -15772,8 +15804,8 @@
     {
      "mode": "100644",
      "path": "src/generators/economy/economicState.js",
-     "sha256": "1d2f3d09b5e986ae5a74ca17feefc0fb649fa9d67bfe79fccc9b72f0c5533759",
-     "size": 41828,
+     "sha256": "5ca703a998b3ef2eccb48f1e6d6516c696a98427db6bb7d66e7328ccadf60ed4",
+     "size": 43098,
      "type": "file"
     },
     {
@@ -16577,8 +16609,8 @@
     {
      "mode": "100644",
      "path": "src/hooks/useGalleryShareControls.js",
-     "sha256": "ffda275b4bc31a3d374c5ae8f07519d8e5be749d9d163d18adec321175de0350",
-     "size": 4647,
+     "sha256": "e71c04540547a0befcaa240911b14ba17ed8fd4c7d33bc47a2e846d963564af5",
+     "size": 5538,
      "type": "file"
     },
     {
@@ -16752,8 +16784,8 @@
     {
      "mode": "100644",
      "path": "src/kernel/prng.js",
-     "sha256": "464603cd8f546f7c159e04f42951c75463ecbe3f62cc450f1f1c29820f22deef",
-     "size": 11533,
+     "sha256": "5401f5a3ae4e049d791458b68508f0fd805cc9fe95079dd7f3a7fa813b65d568",
+     "size": 11966,
      "type": "file"
     },
     {
@@ -17459,8 +17491,8 @@
     {
      "mode": "100644",
      "path": "src/lib/gallery.js",
-     "sha256": "320599b8ba1fcfe645bc67105a35911d5d5df82a5e48c2eb877dd226ac135618",
-     "size": 63262,
+     "sha256": "2510606048ab740abc6ef2c2347341d10c4a5bf10fe8b47777e4046fe07d9aa7",
+     "size": 64212,
      "type": "file"
     },
     {
@@ -17599,8 +17631,8 @@
     {
      "mode": "100644",
      "path": "src/lib/importScrub.js",
-     "sha256": "f7a0b02c00d40bdd52f09f4b3714a0e60cd4eed8a16a73b9ba451b3e891cc0d9",
-     "size": 13588,
+     "sha256": "c484a69069325e3826e23db9d6bf2134b4c92ffc01c978886fb6ec43a173ffda",
+     "size": 14222,
      "type": "file"
     },
     {
@@ -19245,7 +19277,7 @@
   },
   "scanTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "9463f94207fc52fee4378dd5fbd1148a0b04192647cbe5c2ef200178d6979527",
+   "digest": "24e3b7a8747f3fbbd8f3081384e7efe12838d4b2bfcdeb7b49ad24f8783f78f9",
    "entries": [
     {
      "mode": "100644",
@@ -19677,8 +19709,8 @@
     {
      "mode": "100644",
      "path": "src/components/ShareToGallery.jsx",
-     "sha256": "635278a661f129d3083856f57101002f018e33ac3ee84aa66d50a4fc47ee12fc",
-     "size": 30798,
+     "sha256": "b77109e8a629a8d3dc13581cd58acea334ca0df0366a4313af13eecb70e1e5cb",
+     "size": 31774,
      "type": "file"
     },
     {
@@ -20713,8 +20745,8 @@
     {
      "mode": "100644",
      "path": "src/components/gallery/CampaignWorldView.jsx",
-     "sha256": "2fc33a376606baa4dbfb77d97593a675b818b27373a7dbeb1ba206c2f1f6e0dc",
-     "size": 15701,
+     "sha256": "671bc4b8561755154159c2a8eaf33f90b536ef223de973c7fe317928cea0a017",
+     "size": 16301,
      "type": "file"
     },
     {
@@ -20860,15 +20892,15 @@
     {
      "mode": "100644",
      "path": "src/components/gallery/MapShareEditor.jsx",
-     "sha256": "d5fda6e4f5eb4ca4b6a1499b059cf8d24ae436d11a90a91cedbe56d137918341",
-     "size": 25717,
+     "sha256": "ac5cf8e9bd207ee35bfd501765b385707550a985bd2b0d56d65fd7f3b98b81db",
+     "size": 26185,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/components/gallery/UnlistedShareBar.jsx",
-     "sha256": "989cebf0d30a80c4a947de54861f65ad703e7591d779e3db1555d156d56034b1",
-     "size": 2333,
+     "sha256": "f043a431159db60e53f915f7e8aaba570afc2ed282b8cd010901ef5a6d1e4820",
+     "size": 2442,
      "type": "file"
     },
     {
@@ -25185,6 +25217,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/criminalIncome.js",
+     "sha256": "bb67b89a76a42259e78166f18e28ce7c6e480b6ce35730ddee6dd0283a05682f",
+     "size": 5344,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/criminalOpRole.js",
      "sha256": "8f547ef96cfd9e4f440142b8804366d1eaa7e28677c3d81420259530f8299423",
      "size": 3075,
@@ -25193,8 +25232,8 @@
     {
      "mode": "100644",
      "path": "src/domain/crisis/crisisCast.js",
-     "sha256": "81baf10800e4bd1399f777a6fecf7be764b7085d9e0f9110a3b14a263a4ce0ee",
-     "size": 52630,
+     "sha256": "6edcaa310211e206fc4e5cf69049388cfc3e92f7fb41856e14ce3772a0eed789",
+     "size": 52858,
      "type": "file"
     },
     {
@@ -25669,8 +25708,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/galleryVeil.js",
-     "sha256": "b79011e01e29fc73b6a8cfc7c72474e9f106d114a5fe5efa41147f7f95f92f95",
-     "size": 55427,
+     "sha256": "8036704b9d8f71209b2786882ccea62856149f5ffec268a849c1ae466436213a",
+     "size": 64793,
      "type": "file"
     },
     {
@@ -25893,8 +25932,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/publicSafe.js",
-     "sha256": "0ee3c15dc3a36848313e63bf7347087c0ca5d4546c8fb16072b3ffffcfc596a6",
-     "size": 31749,
+     "sha256": "b57fd1da7008050e8b851d11b353867c3d03bb8cef45743551d0bb379124722f",
+     "size": 39333,
      "type": "file"
     },
     {
@@ -26235,6 +26274,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/display/veilWithheld.js",
+     "sha256": "e449bdc4212cf0f722ab63557e7bd04443e935a0aff52216582e8a162523dcbc",
+     "size": 14224,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/display/viabilityFilter.js",
      "sha256": "5c18dafc34fd9d4e756a59b477a12c03e5d9b050183193d790fe5f79dde7f916",
      "size": 3315,
@@ -26376,8 +26422,8 @@
     {
      "mode": "100644",
      "path": "src/domain/dossier/powerSupport.js",
-     "sha256": "bfb939634017f957f417a89f906a0e6078928bbb1b440f671696f083476fd48a",
-     "size": 20881,
+     "sha256": "f50e87151320b94073d0c793c58b8b7e71295759a5fdb84539e8205c9624a277",
+     "size": 20958,
      "type": "file"
     },
     {
@@ -27810,6 +27856,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/servedEditRecords.js",
+     "sha256": "7d6f865ce9ecfd5a175ed5f3fd57eeac5d1a650e20480c1e38a98e1e46a6a76a",
+     "size": 3709,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/settlement.schema.js",
      "sha256": "db733d43d366df2eb92fd8ade13a1e5f6e871c26f11f93a6ab5c723390d420dc",
      "size": 79453,
@@ -28945,8 +28998,8 @@
     {
      "mode": "100644",
      "path": "src/domain/userEdits.js",
-     "sha256": "23a50b7ea1a8b31d8b7e06684bd59955c5c3965ed84a355226e1ae4014215f1b",
-     "size": 18383,
+     "sha256": "9069906a64e36549e573c7d3323d8dffb866adb2cd3e9540b12878030aaa4b9b",
+     "size": 18987,
      "type": "file"
     },
     {
@@ -32326,8 +32379,8 @@
     {
      "mode": "100644",
      "path": "src/generators/economy/economicState.js",
-     "sha256": "1d2f3d09b5e986ae5a74ca17feefc0fb649fa9d67bfe79fccc9b72f0c5533759",
-     "size": 41828,
+     "sha256": "5ca703a998b3ef2eccb48f1e6d6516c696a98427db6bb7d66e7328ccadf60ed4",
+     "size": 43098,
      "type": "file"
     },
     {
@@ -33131,8 +33184,8 @@
     {
      "mode": "100644",
      "path": "src/hooks/useGalleryShareControls.js",
-     "sha256": "ffda275b4bc31a3d374c5ae8f07519d8e5be749d9d163d18adec321175de0350",
-     "size": 4647,
+     "sha256": "e71c04540547a0befcaa240911b14ba17ed8fd4c7d33bc47a2e846d963564af5",
+     "size": 5538,
      "type": "file"
     },
     {
@@ -33306,8 +33359,8 @@
     {
      "mode": "100644",
      "path": "src/kernel/prng.js",
-     "sha256": "464603cd8f546f7c159e04f42951c75463ecbe3f62cc450f1f1c29820f22deef",
-     "size": 11533,
+     "sha256": "5401f5a3ae4e049d791458b68508f0fd805cc9fe95079dd7f3a7fa813b65d568",
+     "size": 11966,
      "type": "file"
     },
     {
@@ -34013,8 +34066,8 @@
     {
      "mode": "100644",
      "path": "src/lib/gallery.js",
-     "sha256": "320599b8ba1fcfe645bc67105a35911d5d5df82a5e48c2eb877dd226ac135618",
-     "size": 63262,
+     "sha256": "2510606048ab740abc6ef2c2347341d10c4a5bf10fe8b47777e4046fe07d9aa7",
+     "size": 64212,
      "type": "file"
     },
     {
@@ -34153,8 +34206,8 @@
     {
      "mode": "100644",
      "path": "src/lib/importScrub.js",
-     "sha256": "f7a0b02c00d40bdd52f09f4b3714a0e60cd4eed8a16a73b9ba451b3e891cc0d9",
-     "size": 13588,
+     "sha256": "c484a69069325e3826e23db9d6bf2134b4c92ffc01c978886fb6ec43a173ffda",
+     "size": 14222,
      "type": "file"
     },
     {
@@ -35792,7 +35845,7 @@
   },
   "sourceTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "588aace852c017bf34236fd11913b312811cbf1439a37175d287e9c274f45202",
+   "digest": "7b2d5b7a0585b3cd29957f19f4692cc858371560af50465a366f2a610e9c095d",
    "entries": [
     {
      "mode": "100644",
@@ -36224,8 +36277,8 @@
     {
      "mode": "100644",
      "path": "src/components/ShareToGallery.jsx",
-     "sha256": "635278a661f129d3083856f57101002f018e33ac3ee84aa66d50a4fc47ee12fc",
-     "size": 30798,
+     "sha256": "b77109e8a629a8d3dc13581cd58acea334ca0df0366a4313af13eecb70e1e5cb",
+     "size": 31774,
      "type": "file"
     },
     {
@@ -37260,8 +37313,8 @@
     {
      "mode": "100644",
      "path": "src/components/gallery/CampaignWorldView.jsx",
-     "sha256": "2fc33a376606baa4dbfb77d97593a675b818b27373a7dbeb1ba206c2f1f6e0dc",
-     "size": 15701,
+     "sha256": "671bc4b8561755154159c2a8eaf33f90b536ef223de973c7fe317928cea0a017",
+     "size": 16301,
      "type": "file"
     },
     {
@@ -37407,15 +37460,15 @@
     {
      "mode": "100644",
      "path": "src/components/gallery/MapShareEditor.jsx",
-     "sha256": "d5fda6e4f5eb4ca4b6a1499b059cf8d24ae436d11a90a91cedbe56d137918341",
-     "size": 25717,
+     "sha256": "ac5cf8e9bd207ee35bfd501765b385707550a985bd2b0d56d65fd7f3b98b81db",
+     "size": 26185,
      "type": "file"
     },
     {
      "mode": "100644",
      "path": "src/components/gallery/UnlistedShareBar.jsx",
-     "sha256": "989cebf0d30a80c4a947de54861f65ad703e7591d779e3db1555d156d56034b1",
-     "size": 2333,
+     "sha256": "f043a431159db60e53f915f7e8aaba570afc2ed282b8cd010901ef5a6d1e4820",
+     "size": 2442,
      "type": "file"
     },
     {
@@ -41844,6 +41897,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/criminalIncome.js",
+     "sha256": "bb67b89a76a42259e78166f18e28ce7c6e480b6ce35730ddee6dd0283a05682f",
+     "size": 5344,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/criminalOpRole.js",
      "sha256": "8f547ef96cfd9e4f440142b8804366d1eaa7e28677c3d81420259530f8299423",
      "size": 3075,
@@ -41852,8 +41912,8 @@
     {
      "mode": "100644",
      "path": "src/domain/crisis/crisisCast.js",
-     "sha256": "81baf10800e4bd1399f777a6fecf7be764b7085d9e0f9110a3b14a263a4ce0ee",
-     "size": 52630,
+     "sha256": "6edcaa310211e206fc4e5cf69049388cfc3e92f7fb41856e14ce3772a0eed789",
+     "size": 52858,
      "type": "file"
     },
     {
@@ -42335,8 +42395,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/galleryVeil.js",
-     "sha256": "b79011e01e29fc73b6a8cfc7c72474e9f106d114a5fe5efa41147f7f95f92f95",
-     "size": 55427,
+     "sha256": "8036704b9d8f71209b2786882ccea62856149f5ffec268a849c1ae466436213a",
+     "size": 64793,
      "type": "file"
     },
     {
@@ -42559,8 +42619,8 @@
     {
      "mode": "100644",
      "path": "src/domain/display/publicSafe.js",
-     "sha256": "0ee3c15dc3a36848313e63bf7347087c0ca5d4546c8fb16072b3ffffcfc596a6",
-     "size": 31749,
+     "sha256": "b57fd1da7008050e8b851d11b353867c3d03bb8cef45743551d0bb379124722f",
+     "size": 39333,
      "type": "file"
     },
     {
@@ -42901,6 +42961,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/display/veilWithheld.js",
+     "sha256": "e449bdc4212cf0f722ab63557e7bd04443e935a0aff52216582e8a162523dcbc",
+     "size": 14224,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/display/viabilityFilter.js",
      "sha256": "5c18dafc34fd9d4e756a59b477a12c03e5d9b050183193d790fe5f79dde7f916",
      "size": 3315,
@@ -43042,8 +43109,8 @@
     {
      "mode": "100644",
      "path": "src/domain/dossier/powerSupport.js",
-     "sha256": "bfb939634017f957f417a89f906a0e6078928bbb1b440f671696f083476fd48a",
-     "size": 20881,
+     "sha256": "f50e87151320b94073d0c793c58b8b7e71295759a5fdb84539e8205c9624a277",
+     "size": 20958,
      "type": "file"
     },
     {
@@ -44476,6 +44543,13 @@
     },
     {
      "mode": "100644",
+     "path": "src/domain/servedEditRecords.js",
+     "sha256": "7d6f865ce9ecfd5a175ed5f3fd57eeac5d1a650e20480c1e38a98e1e46a6a76a",
+     "size": 3709,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
      "path": "src/domain/settlement.schema.js",
      "sha256": "db733d43d366df2eb92fd8ade13a1e5f6e871c26f11f93a6ab5c723390d420dc",
      "size": 79453,
@@ -45611,8 +45685,8 @@
     {
      "mode": "100644",
      "path": "src/domain/userEdits.js",
-     "sha256": "23a50b7ea1a8b31d8b7e06684bd59955c5c3965ed84a355226e1ae4014215f1b",
-     "size": 18383,
+     "sha256": "9069906a64e36549e573c7d3323d8dffb866adb2cd3e9540b12878030aaa4b9b",
+     "size": 18987,
      "type": "file"
     },
     {
@@ -48992,8 +49066,8 @@
     {
      "mode": "100644",
      "path": "src/generators/economy/economicState.js",
-     "sha256": "1d2f3d09b5e986ae5a74ca17feefc0fb649fa9d67bfe79fccc9b72f0c5533759",
-     "size": 41828,
+     "sha256": "5ca703a998b3ef2eccb48f1e6d6516c696a98427db6bb7d66e7328ccadf60ed4",
+     "size": 43098,
      "type": "file"
     },
     {
@@ -49797,8 +49871,8 @@
     {
      "mode": "100644",
      "path": "src/hooks/useGalleryShareControls.js",
-     "sha256": "ffda275b4bc31a3d374c5ae8f07519d8e5be749d9d163d18adec321175de0350",
-     "size": 4647,
+     "sha256": "e71c04540547a0befcaa240911b14ba17ed8fd4c7d33bc47a2e846d963564af5",
+     "size": 5538,
      "type": "file"
     },
     {
@@ -49972,8 +50046,8 @@
     {
      "mode": "100644",
      "path": "src/kernel/prng.js",
-     "sha256": "464603cd8f546f7c159e04f42951c75463ecbe3f62cc450f1f1c29820f22deef",
-     "size": 11533,
+     "sha256": "5401f5a3ae4e049d791458b68508f0fd805cc9fe95079dd7f3a7fa813b65d568",
+     "size": 11966,
      "type": "file"
     },
     {
@@ -50679,8 +50753,8 @@
     {
      "mode": "100644",
      "path": "src/lib/gallery.js",
-     "sha256": "320599b8ba1fcfe645bc67105a35911d5d5df82a5e48c2eb877dd226ac135618",
-     "size": 63262,
+     "sha256": "2510606048ab740abc6ef2c2347341d10c4a5bf10fe8b47777e4046fe07d9aa7",
+     "size": 64212,
      "type": "file"
     },
     {
@@ -50819,8 +50893,8 @@
     {
      "mode": "100644",
      "path": "src/lib/importScrub.js",
-     "sha256": "f7a0b02c00d40bdd52f09f4b3714a0e60cd4eed8a16a73b9ba451b3e891cc0d9",
-     "size": 13588,
+     "sha256": "c484a69069325e3826e23db9d6bf2134b4c92ffc01c978886fb6ec43a173ffda",
+     "size": 14222,
      "type": "file"
     },
     {
@@ -52458,29 +52532,29 @@
   }
  },
  "migrationReview": {
-  "bundleDigest": "34cd73f4267e4607c7d7c4ff86fea53147be24961c87f52135bca1eab5b66e49",
+  "bundleDigest": "04644d6ed710edeb3cc27f0a8759557834f03cf5cf60b209655c46bf086578e1",
   "corpusDigest": "03a0d64bb8f52217b8aa44e9ec1ed78944d5fdc28bef11f633aa596fe281afff",
-  "currentArtifactDigest": "43bd902feeae65724b114dd1bf20e9dd9cb1b0b29daf2bfad4a2eba132845aa1",
-  "currentDetectorDigest": "bfd92ce7fdc94b550dafe1cc38e462d470fd370a91c4440f2fdc83ba9fd1341e",
-  "currentFindingsDigest": "5e401d33123f1e5bfa6b0160a060e355dcc6d3765d3322ef31ff1edcf89fac0f",
-  "currentScannerSha": "0e7f12b01407c0fba7d56279f85c9a7cc0edd7bf",
-  "currentScannerToolDigest": "1cfe1c83c91b4541ad9b0d456a7941179b801edb54161de6b367a77adb6604c4",
-  "detectorTreeDigest": "bfd92ce7fdc94b550dafe1cc38e462d470fd370a91c4440f2fdc83ba9fd1341e",
-  "executionTreeDigest": "248dc3894fb0c4e7fc371f8ef9f0477ca0002869b78505471e25c68011894df1",
+  "currentArtifactDigest": "991b68dc7953030c91be2365308e94337196b4547e9f5ef345e304f783a00209",
+  "currentDetectorDigest": "d60b84559ca0abd7ab4eab800c89a689207e6a1511f0e1eace2a77287ce51f86",
+  "currentFindingsDigest": "5f99626398c83367556c593a1d591b3e3cbed5aed21b6fac1ce8fa7d401c0435",
+  "currentScannerSha": "066002723fcb99b16bef935600fa57011acf0764",
+  "currentScannerToolDigest": "85cfd1d743cca410b3b2ebadc2c9a1846aa7167d9ce22130d0751dc674931bc0",
+  "detectorTreeDigest": "d60b84559ca0abd7ab4eab800c89a689207e6a1511f0e1eace2a77287ce51f86",
+  "executionTreeDigest": "2f84350114ced5b129a21a600716e9eb216b947b92485e259631100b09d56af0",
   "legacyAlgorithmBaseSha": "6e7acc4dd88a43cb608f40bc77db3b2130a1e2de",
-  "legacyArtifactDigest": "43bd902feeae65724b114dd1bf20e9dd9cb1b0b29daf2bfad4a2eba132845aa1",
-  "legacyDetectorDigest": "bfd92ce7fdc94b550dafe1cc38e462d470fd370a91c4440f2fdc83ba9fd1341e",
-  "legacyScannerSha": "0e7f12b01407c0fba7d56279f85c9a7cc0edd7bf",
-  "legacyScannerToolDigest": "1cfe1c83c91b4541ad9b0d456a7941179b801edb54161de6b367a77adb6604c4",
-  "predecessorBaselineDigest": "b5d98a44638ef5a7a82fc7dbfc7b1d93fec4dc69193e06f527c045474a363bf6",
-  "predecessorBaselineTextSha256": "a46d33b55e50d6f668607c7983f2927babcfd15cfae3c07b511f89185f30cc05",
+  "legacyArtifactDigest": "991b68dc7953030c91be2365308e94337196b4547e9f5ef345e304f783a00209",
+  "legacyDetectorDigest": "d60b84559ca0abd7ab4eab800c89a689207e6a1511f0e1eace2a77287ce51f86",
+  "legacyScannerSha": "066002723fcb99b16bef935600fa57011acf0764",
+  "legacyScannerToolDigest": "85cfd1d743cca410b3b2ebadc2c9a1846aa7167d9ce22130d0751dc674931bc0",
+  "predecessorBaselineDigest": "5ef9d5524a2cf3664b7dfee978994aabda1ee578192651c9c941a646942270e8",
+  "predecessorBaselineTextSha256": "d46f8ed6dc3e7b734c359448ca4594d9265239a9ec8e841bb90fddf8db89b62c",
   "predecessorInventoryDigest": "b82c9d9f768b02b0452e59413d7bbc7f29e323d3680c58974ed10c90f5c954e4",
-  "reportDigest": "8e844ee20eccbeb1f8e5410508bb1dec2d23db05c1099883ec056094ce4b79c0",
-  "reviewDigest": "8a359ce5359ad67ed9271f40ee0600bdb9b3dd45504fc58571b7474d6ac935ca",
+  "reportDigest": "d3a3548e8e5c584fcdc424dfed09943799a1e4279f2cad796876d211cf420811",
+  "reviewDigest": "2e613502dc9d7efcb48cf58eb5ad703e77f10d49193d0a60c251e3a36b19daf1",
   "scanConfigDigest": "cef0ab59a909576cf6a8820ada14f6afba8acad45fe13dd7b91b60f4c63335fc",
-  "scanTreeDigest": "9463f94207fc52fee4378dd5fbd1148a0b04192647cbe5c2ef200178d6979527",
-  "sourceTreeDigest": "758a94d06aff35c2a2a5623c6b1988a5800271e2f31f9ee1fb0120cba2d27d4a",
-  "subjectSha": "0e7f12b01407c0fba7d56279f85c9a7cc0edd7bf",
+  "scanTreeDigest": "24e3b7a8747f3fbbd8f3081384e7efe12838d4b2bfcdeb7b49ad24f8783f78f9",
+  "sourceTreeDigest": "7b2d5b7a0585b3cd29957f19f4692cc858371560af50465a366f2a610e9c095d",
+  "subjectSha": "066002723fcb99b16bef935600fa57011acf0764",
   "targetInventoryDigest": "b82c9d9f768b02b0452e59413d7bbc7f29e323d3680c58974ed10c90f5c954e4"
  },
  "minRows": 40,
@@ -52774,21 +52848,21 @@
   }
  },
  "scanStats": {
-  "files": 2363,
-  "reads": 136414,
-  "resolved": 10521,
-  "unresolved": 125893
+  "files": 2366,
+  "reads": 136537,
+  "resolved": 10543,
+  "unresolved": 125994
  },
  "scannerProvenance": {
-  "detectorDigest": "bfd92ce7fdc94b550dafe1cc38e462d470fd370a91c4440f2fdc83ba9fd1341e",
-  "executionTreeDigest": "fc5efb07e00865067967de26deb6ea1304e83d00b24a495db2d1abfdd0faf363",
-  "scanTreeDigest": "9463f94207fc52fee4378dd5fbd1148a0b04192647cbe5c2ef200178d6979527",
-  "sourceTreeDigest": "588aace852c017bf34236fd11913b312811cbf1439a37175d287e9c274f45202",
+  "detectorDigest": "d60b84559ca0abd7ab4eab800c89a689207e6a1511f0e1eace2a77287ce51f86",
+  "executionTreeDigest": "2f84350114ced5b129a21a600716e9eb216b947b92485e259631100b09d56af0",
+  "scanTreeDigest": "24e3b7a8747f3fbbd8f3081384e7efe12838d4b2bfcdeb7b49ad24f8783f78f9",
+  "sourceTreeDigest": "7b2d5b7a0585b3cd29957f19f4692cc858371560af50465a366f2a610e9c095d",
   "unscannedInputDigest": "efd409593db6db675754b4f80433aafe3544ec00d222a75ed2eec03be8e00b1c"
  },
- "schema": 28,
+ "schema": 29,
  "sentinel": {
-  "resolvedReads": 10521,
+  "resolvedReads": 10543,
   "totalKeys": 6691,
   "usableShapes": 355
  },

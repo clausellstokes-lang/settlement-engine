@@ -170,8 +170,6 @@ export const REFUSAL_SURFACES = Object.freeze({
   LANDING_ARTIFACTS: 'landingArtifacts',
   /** The wizard's own Generate + the dossier's Regenerate (components/GenerateWizard.jsx). */
   GENERATE_WIZARD: 'generateWizard',
-  /** The exact-seed forge (components/generate/LayeredConfigurationPanel.jsx). */
-  SEED_FIELD: 'seedField',
   /**
    * The editor's Forge control on an off-stage counterparty's row
    * (components/edit/EditModeShell.jsx, EM-F3). It reaches the SAME generation lane as
