@@ -43,6 +43,18 @@ const heirAfter = (/** @type {any} */ t) => {
 };
 
 describe('127-33: a role handed on is the stored base word; each holder prints it as she holds it', () => {
+  // 127-40 N6 (READER 127-5's M21, `rulingPower.js` the hat-off branch): the GIVER, her hat off, takes back her card's own word, which
+  // for a 127 face is the face word the line writes ("the priest"), never her stored title's form ("the priestess"). Her printed
+  // word goes through the door. RED with M21 (the branch reverted to the line's `role: n.title`).
+  test('the giver, her hat off: her stored role is her face word, "the priest" (the line\'s), and she prints "the priestess"', () => {
+    const giver = born.npcs.find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
+    expect([giver?.title, giver?.institution?.title], 'anti-vacuity: a 127 face whose title is her form').toEqual(['the priestess', 'the priest']);
+    const { settlement } = transferRulingPower(planted(), 'Religious Authorities', { cause: 'succession' });
+    const after = (settlement.npcs || []).find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
+    expect(after?.memberships?.some((/** @type {any} */ m) => m?.power === born.powerStructure?.governingName), 'anti-vacuity: her hat is off').toBe(false);
+    expect(after?.role, 'the stored role: the face word, as the line writes it').toBe('the priest');
+    expect(officeAsHeld(after), 'printed through the door: her form').toBe('the priestess');
+  });
   test('from a woman to a MAN: the plant\'s kept transfer hands "Elder Priest", and he prints it so', () => {
     const giver = born.npcs.find((/** @type {any} */ n) => n.name === 'Eadgyth Klein');
     expect(giver?.role, 'the giver\'s STORED office, the base word').toBe('Elder Priest');
