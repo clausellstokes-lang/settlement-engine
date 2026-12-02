@@ -275,33 +275,7 @@ oceanLayers
   .attr("width", graphWidth)
   .attr("height", graphHeight);
 
-// ── THE PRODUCT'S OWN FRAME, OR NOTHING (point 129, ruling 129-S12 (A)) ─────
-// sf-origin.js decides whether this page is the product's frame. Anything else (a
-// visit to the bare address, a stranger's frame, with or without `?seed=`) gets one
-// sentence instead of the editor: nothing is generated, no field is shown, no file
-// is loaded, and the hotkeys that would regenerate or load are detached.
-function sfIsProductFrame() {
-  return Boolean(window.__sfBridgeOrigin && window.__sfBridgeOrigin.productFrame === true);
-}
-function sfRefuseOutsideProductFrame() {
-  if (sfIsProductFrame()) return false;
-  try {
-    if (typeof handleKeydown === "function") document.removeEventListener("keydown", handleKeydown);
-    if (typeof handleKeyup === "function") document.removeEventListener("keyup", handleKeyup);
-  } catch (_) {
-    /* nothing to detach */
-  }
-  document.body.innerHTML = "";
-  const note = document.createElement("p");
-  note.id = "sfRefusal";
-  note.textContent = "The map editor opens from inside SettlementForge.";
-  note.style.cssText = "font: 16px/1.5 Georgia, serif; margin: 3em auto; max-width: 32em; padding: 0 1em; color: #2b2118;";
-  document.body.appendChild(note);
-  return true;
-}
-
 document.addEventListener("DOMContentLoaded", async () => {
-  if (sfRefuseOutsideProductFrame()) return;
   if (!location.hostname) {
     const wiki = "https://github.com/Azgaar/Fantasy-Map-Generator/wiki/Run-FMG-locally";
     alertMessage.innerHTML = /* html */ `SettlementForge Map cannot run serverless. Follow the <a href="${wiki}" target="_blank">instructions</a> on how you can easily run a local web-server`;
@@ -635,7 +609,6 @@ void (function addDragToUpload() {
   document.addEventListener("drop", function (e) {
     e.stopPropagation();
     e.preventDefault();
-    if (!sfIsProductFrame()) return; // point 129 (129-S12 (A)): no file loads outside the product's frame
 
     const overlay = byId("mapOverlay");
     overlay.style.display = "none";
@@ -714,10 +687,34 @@ void (function addDragToUpload() {
       console.warn('[sfBridge] sf drop handler threw:', err);
     }
 
-    // point 129 (129-S12): a dropped FILE never loads. The generator's own drop-to-open path
-    // adopted the file's seed as the editor's seed, a way to put a seed in from inside the
-    // product's frame. The product never opens a map this way (its maps load through the
-    // bridge's loadSnapshot), so only the settlement palette's drop above is kept.
+    if (e.dataTransfer.items == null || e.dataTransfer.items.length !== 1) return; // no files or more than one
+    const file = e.dataTransfer.items[0].getAsFile();
+    if (!file) return; // non-file drag (e.g. text/url) — not ours to handle
+
+    if (!file.name.endsWith(".map") && !file.name.endsWith(".gz")) {
+      alertMessage.innerHTML =
+        "Please upload a map file (<i>.map</i> or <i>.gz</i> formats) you have previously downloaded";
+      $("#alert").dialog({
+        resizable: false,
+        title: "Invalid file format",
+        position: {my: "center", at: "center", of: "svg"},
+        buttons: {
+          Close: function () {
+            $(this).dialog("close");
+          }
+        }
+      });
+      return;
+    }
+
+    // all good - show uploading text and load the map
+    overlay.style.display = null;
+    overlay.innerHTML = "Uploading<span>.</span><span>.</span><span>.</span>";
+    if (closeDialogs) closeDialogs();
+    uploadMap(file, () => {
+      overlay.style.display = "none";
+      overlay.innerHTML = "Drop a map file to open";
+    });
   });
 })();
 
