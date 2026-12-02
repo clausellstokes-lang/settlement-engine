@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "9f63c1ab0e932cfd34f777ed76adf4b7a5e4aeb6",
-  "measuredBy": "SEC-BUILD (point 130, rulings 130-S3 and 130-S4)",
+  "measuredAtSha": "355a70a9a88677c534bddc1da65da5e204ec9692",
+  "measuredBy": "SEC-BUILD (point 130, rulings 130-S5 to 130-S9)",
   "date": "2026-12-02",
-  "note": "130-S3/S4: the 212 test's new cases (the comment insert rule, the ticket's staff-owned columns) and the standing check's planted-rule case",
+  "note": "130-S5 to S9: the 212 test's new cases (function-fronted tables, the loop, tickets, the storage refusal) and the register's per-door cases",
   "files": 3898,
-  "parked": 519,
-  "credited": 3379,
-  "titles": 32545,
-  "suiteTitles": 9112
+  "parked": 520,
+  "credited": 3378,
+  "titles": 32534,
+  "suiteTitles": 9109
 }
