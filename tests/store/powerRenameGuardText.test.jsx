@@ -23,6 +23,9 @@ import { createAiSlice } from '../../src/store/aiSlice.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
+import { applyFactionRenameToSettlement, FACTION_RENAME_SURFACES } from '../../src/domain/factionRename.js';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import SettlementDetailEditNames from '../../src/components/settlementDetail/SettlementDetailEditNames.jsx';
 import { powerNameHeldBy, withoutNamesHeld } from '../../src/domain/powerNameHeld.js';
 import { factionCompendium } from '../../src/domain/factions/factionCatalog.js';
@@ -89,6 +92,37 @@ describe('124e-19 (1): a new name must be new to this town\'s text', () => {
     const save = st.getState().savedSettlements[0];
     expect(withFactionRenamed(save, true, town.name, OWN, COPY_ONLY)).toBe(save);
   }, HEAVY);
+});
+
+describe('124e-20: the door\'s scan reads the cascade\'s own homes (one list)', () => {
+  it('every leaf the cascade moves in C dp-town-14, every power renamed, is a declared home (the stored kind aside); the scan builds from that list', () => {
+    const homes = new Set(FACTION_RENAME_SURFACES.map((h) => h.path));
+    /** @param {unknown} v @param {string} p @param {string} g @param {Array<[string, string, string]>} o @returns {Array<[string, string, string]>} */
+    const leaves = (v, p = '', g = '', o = []) => {
+      if (typeof v === 'string') o.push([p, g, v]);
+      else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, `${g}[]`, o));
+      else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, p ? `${p}.${k}` : k, g ? `${g}.${k}` : k, o);
+      return o;
+    };
+    const born = new Map(leaves(town).map(([p, , v]) => [p, v]));
+    /** @type {string[]} */ const undeclared = [];
+    let moved = 0;
+    for (const f of town.powerStructure.factions) {
+      const r = clone(town);
+      applyFactionRenameToSettlement(r, f.faction, 'Zyx Quorum', { storeKind: true });
+      for (const [p, g, v] of leaves(r)) {
+        if (born.get(p) === v) continue;
+        moved += 1;
+        // the stored kind (124b K3) is written once beside the new name: verdicts, never a name, never read by the door
+        if (!homes.has(g) && !g.startsWith('powerStructure.factions[].kind')) undeclared.push(g);
+      }
+    }
+    expect(moved).toBeGreaterThan(20);
+    expect([...new Set(undeclared)]).toEqual([]);
+    const src = readFileSync(resolve(__dirname, '../../src/domain/powerNameHeld.js'), 'utf8');
+    expect(src).toContain("import { FACTION_RENAME_SURFACES, NON_CASCADED_SURFACES } from './factionRename.js';");
+    expect(src).toContain('const PROSE_HOMES = new Set(FACTION_RENAME_SURFACES.filter(');
+  });
 });
 
 describe('124e-19 (1): every door reads the save\'s copy', () => {
