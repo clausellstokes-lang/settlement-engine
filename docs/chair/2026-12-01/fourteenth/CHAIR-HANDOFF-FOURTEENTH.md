@@ -2175,3 +2175,18 @@ finding outside the leak; pull request #74.
   the text arm's homes are the cascade's own list (the daily life and a partner town if the cascade runs over them); the lower-case prose
   word cured at the door if the wrapper's matcher can be asked in a few lines, else named with a count; stopper 5 by K12-S30. Then the ONE
   tip, read once more; THE CUT RULE.
+- 09:03 UTC on 2026-12-02: #77's RE-RUN: `Gate / test ratchet` GREEN (42 minutes, no timeout) and `Chromium end-to-end` GREEN: both earlier reds were the slow
+  runner. The ONE red left is `Gate / validation` (the `ws` advisory), which alone holds `Validate, test, build` red. Master's CI on the
+  merge commit b709a3136: the same picture (the audit job red; the test ratchet still running).
+- 09:03 UTC on 2026-12-02: **`TIP? 124e` a3fce78636e60ea00477efc440896f5ce98335dc (POWER-CASCADE 2; 124e-12 to 124e-24 in ONE tip; the remote tip checked by the
+  chair); PASSED to READER 124e-2 for ITS ONE ADDENDUM, THE LAST READING (the cut rule).** Its claims: the READER's own walk tool, 57 powers:
+  1,958 nodes let through, 7,262 refused; bad leaves only in two named classes (the bare short form 70; the plural possessive 40); stranded
+  tokens 0. Its own walk (20 powers, conservation after every act): 23,736 acts; other entities' leaves moved 0 / 0; links 0; backs 904 of 904
+  outside the named limits. BORN PUT-BACKS still refused after 124e-20: 116 of 6,678, all the house class (the 147 the chair asked about:
+  none). PRODUCTION RENAMES opened at the tip (124e-23): the old name refused 9 of 398 (2.3 per cent), all the house class, every road; a
+  third name moves nothing else. The six short-form powers: 389 of 900 census towns; the forward rename exact in all. Mutants 42 of 43 (R-G4
+  equivalent, named). Births 1,800 of 1,800; 111,321 renames with the record's figures unchanged. FIRST PAINT +657 raw / +272 gzip / +268
+  Brotli (was +1,922 at 28159759d; cured at 785fc5465; inside the +700 signed). `tests/lint` the line's three; F7 cured (122fd1705); the
+  wiring census and the lighting census by their doors, last. The reader's asks: its walk at the tip with every failing node classed against
+  the accepted limits; THE CUT RULE's question in its first line; the plural possessive (not yet ruled by the chair); the door refusing
+  nothing a DM plainly should be able to type; F5, F7, F8, F9 and the seven mutants; nothing else moved.
