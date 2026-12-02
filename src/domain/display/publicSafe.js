@@ -884,19 +884,10 @@ export function carryCanonicalWords(served, source) {
     }
   }
   const people = served.npcs;
-  /** @param {unknown} factions */
-  const carryRoster = (factions) => {
-    for (const faction of Array.isArray(factions) ? recordsOf(factions) : []) {
-      for (const member of Array.isArray(faction.members) ? recordsOf(faction.members) : []) {
-        const person = onlyMatch(people, 'id', member.id);
-        carryKey(member, person, 'role');
-        carryKey(member, person, 'personality');
-      }
-    }
-  };
-  // factions[].members[] is the one roster home a generator writes (factionGrouping): a
-  // powerStructure faction carries no member list on any generated world.
-  carryRoster(served.factions);
+  // THE CLOSE (2026-12-02): master's LL-10 roster carry (`factions[].members[]`) is not run on the working
+  // line: the line retired the top-level grouping (PEOPLE-LAND M-2), the public allowlist drops it before this
+  // pass, so no served record carries it (tests/lint/noLegacyFactionReaders: no reader of the retired key).
+  // The tie roles and the crisis copies below are carried as master carries them.
   for (const tie of Array.isArray(served.relationships) ? recordsOf(served.relationships) : []) {
     for (const side of ['1', '2']) {
       const key = `npc${side}Role`;

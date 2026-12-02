@@ -98,6 +98,7 @@ const EXEMPT = Object.freeze({
   'src/pdf/lib/viewModel.js': [1, 'a logic read (`isArcaneChain`: the label\'s magic words), which stays on the record by the chair\'s ruling'],
   'src/domain/display/stateProse/generalStateProse.js': [1, 'a logic read (`homeFedChain`: the resource against the worked land), which stays on the record'],
   'src/domain/content/customSupplyChainActivation.js': [4, 'the custom chains\' review blockers, the user\'s own chain names'],
+  'src/domain/display/veilWithheld.js': [1, 'THE CLOSE (2026-12-02): master\'s ledger-leak cure (6c, LL-7): the gallery veil reads a chain\'s label only to WITHHOLD a chain a hidden house names (withholdHiddenHousesInEconomy); it prints nothing'],
   'src/domain/magicReliance.js': [1, 'a logic read (`chainNeedsMagic`: the label\'s magic words)'],
   'src/domain/region/propagation.js': [3, 'a logic read (`matchingGoods`: the resource against the goods catalogue)'],
   'src/domain/worldPulse/resourceDynamicsKernel.js': [1, 'a logic read (`resourceProjection`: the record\'s fields compared across a transition)'],

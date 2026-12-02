@@ -86,6 +86,8 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     expect(before).toContain('THE ENGINE WORDS');
     // anchored: the line above shows the replaced words served on the chain without 214
     expect(JSON.stringify(after)).not.toContain('THE ENGINE WORDS');
+    expect(before).toContain('2026-11-30T00:00:00.000Z');
+    // anchored: the line above shows the edit's time served on the chain without 214
     expect(JSON.stringify(after)).not.toContain('2026-11-30T00:00:00.000Z');
     expect(after.institutions[0]._userEdits).toEqual({ desc: {} });
   });
