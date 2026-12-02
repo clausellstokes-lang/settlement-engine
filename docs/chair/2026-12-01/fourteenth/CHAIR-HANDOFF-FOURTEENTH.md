@@ -1252,3 +1252,7 @@ finding outside the leak; pull request #74.
   message is a MEASURED table of every door by which a person's name changes. THE SIXTH READING is asked of READER
   124d's fifth seat, which holds the walk. 124e (which stands alone) and 124d touch the same three files: whichever
   lands second merges the first; settled at the join. THE RELEASE IS AGAIN: 128, 127, 124d, 124e, 129, 130.
+- 02:25 UTC on 2026-12-02: PERSON-RENAME 4 is session_019yED1RZqC29GvvcPGCqwQ6 (`lane/stack-124d-person-rename-2026-11-30`, Opus high, seated 02:24). READER 124d's
+  fifth seat (session_019yED1RxwjRaW6sMxMYCJDV) was told CUT-3, pointed at the builder's brief, asked for the sixth
+  reading when the tip comes, and asked to say at once if it sees a door the guard will miss or a failing chain that
+  holds neither of the two acts.
