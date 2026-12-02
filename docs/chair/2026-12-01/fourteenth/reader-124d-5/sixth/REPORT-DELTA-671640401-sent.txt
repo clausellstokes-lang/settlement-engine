@@ -1,0 +1,16 @@
+READER 124d DELTA: STANDS WITH NAMED LIMITS on 671640401
+
+(i) HOLDS. `diff -r` of the tip's src against my cure8 tree: comment lines only. The code line is byte-equal (`const steps = personStepsOf(after, to, NEXT_STAND_IN) || [];`). So cure8's findings stand for this code: the recipes refused, 89 of 92 put-backs (Rong Xu L3), planted names 552 of 552, plain typing identical, L19 (= L22) 4 and L20 (= L23) 65 of 762.
+
+(ii) HOLDS. With the filter put back, exactly the 4 new tests are RED (the three recipes and the L19 pin) and 31 stay green; at the tip, 35 of 35. `personRenameDuringAdvance` passes 3 of 3. Its `selfId` edit pins the call 3ee4b445c and 81fdbffcb already made (red there by my runs; `settlementRenameHelpers.js` unchanged since). `personRenameAiCopyServerBar` is unedited and passes 8 of 8 at 3ee4b445c, at 81fdbffcb and at the tip.
+
+(iii) Touching set at the tip: 136 files, 1,515 of 1,519. The builder records 1,514 of 1,518 at 987a5568e4; no test file changed since, so the one more is unexplained. The reds are the builder's by name:
+- `editCorpusRatchet` A3, A4, A7: the line's (red at 08bbea4e7).
+- The phone census, "/settlements floored 866 -> 867": 124d's own (green at 08bbea4e7; CUT-3's refusal line, older than this delta), named by the builder for JB-3, not re-recorded.
+`tests/lint`: 3,458 of 3,462, exactly the line's four by name. The lighting census is green: the builder's fifth at 987a5568e4 was cured by this sha's re-record.
+
+(iv) Births: 1,800 of 1,800 equal to the line's.
+
+Fault of mine: two heavy runs overlapped from 16:38 to 16:42 UTC, timing only.
+Not checked: a walk on this sha (the code is byte-equal to cure8's), the typechecks.
+Record: lane/reader-124d-5-2026-12-01 at 74ed4f2322, sixth/DELTA-671640401-READER-124D.md.

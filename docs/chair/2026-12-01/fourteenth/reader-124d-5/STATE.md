@@ -129,6 +129,7 @@
 | (iii) the builder's touching set at the tip by name (`s40-touching-files.txt`; 17:01 to 17:20 UTC) | 136 files, 1,515 of 1,519 (the builder records 1,514 of 1,518 at 987a5568e4; no test file changed since; the one more not explained by an edit). The 4 reds, by name the builder's: `editCorpusRatchet` A3, A4, A7 (the line's) and the phone census (124d's own, named for JB-3) |
 | `tests/lint` whole at the tip (17:20 to 17:41 UTC) | 3,458 of 3,462: the line's four by name, as at 81fdbffcb and 3ee4b445c; the lighting census green (the builder's fifth at 987a5568e4 cured by this sha's re-record) |
 | `sixth/DELTA-671640401-READER-124D.md` written (about 17:42 UTC) | STANDS WITH NAMED LIMITS on 671640401: (i) to (iv) hold; the phone census 124d's own (named for JB-3), `editCorpusRatchet` A3, A4, A7 the line's |
+| **THE DELTA's MESSAGE SENT at about 17:45 UTC (delivered)** | first line `READER 124d DELTA: STANDS WITH NAMED LIMITS on 671640401`, naming this branch at 74ed4f2322 |
 
 ## NEXT
-- Send the DELTA's ONE message (first line `READER 124d DELTA: STANDS WITH NAMED LIMITS on 671640401`), naming this branch's pushed head; then mark it sent; then wait for the chair.
+- Wait for the chair.
