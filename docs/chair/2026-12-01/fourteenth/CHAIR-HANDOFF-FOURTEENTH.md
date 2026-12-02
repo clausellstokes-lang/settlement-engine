@@ -1056,3 +1056,20 @@ finding outside the leak; pull request #74.
   typed name touched; NAMED for him: the update is all-or-nothing (one row the table's guard trigger rejects aborts it
   whole, 0 rows changed), and three kinds of row it does not reach. FOR THE OWNER, said in chat: on PRODUCTION TODAY the
   served value plus the two seed fields is the very road his rule was about; the cut closes it by removing the fields.
+- 01:14 UTC on 2026-12-02: PERSON-RENAME 3: `TIP? 124d` 96e6b30f7 (K12-S17 only: the composed reference by the record's keyed rule; a free name 0 worse, 63 better;
+  what remained after a drop K12-S7's class; births 1,800; first paint +914; `tests/lint` the line's four) crossed
+  CUT-2; then `ACK CUT-2`: K12-S18, K12-S19 and K12-S20 had reached it only at 01:09, all together; the TIP is
+  WITHDRAWN by it; it pushes HAND-OVER-TO-IDS.md and a last STATE entry and stops. The branch is kept at that work.
+- 01:14 UTC on 2026-12-02: **READER 130's FINAL ON 805e068ea: STANDS WITH NAMED LIMITS (it supersedes its 00:57 FINAL; 60536f570's word unchanged; its record
+  91dcae30d); RULING 130-S8 (by message).** CONFIRMED: the cure of 130-S2 holds for what it names (the builder's tests
+  6 red before, 73 of 73 after); the builder's step for the owner equals the reader's reconstruction line for line:
+  correct, minimal, safe twice, in any order; its check 8 rows before and 6 after on both chains; 130-S1's rows cleared
+  (the walker 18 of 18, the lighting census 34 of 34); no other charging function has the same shape; its corrections
+  on reach, already recorded. ITS FINDINGS on the delta: the opposite arm (ruled 130-S7); what the browser keeps of a run
+  that ends early (the owner's trade, put to him); one mutant of five surviving; the check blind to one way a rule may
+  be written. ITS WORD: 130-S2 right and too narrow by the opposite arm; 130-S4's second part RIGHT to leave unbuilt;
+  130-S3, S4's first part and S5 not yet judged, the enumeration its own census expects being exactly the builder's.
+  NOT CHECKED: anything hosted; Deno; the runtime's behaviour on a disconnect; true concurrency; `tests/security` and
+  the whole `tests/lint` at 805e068ea; the next tip. **RULED 130-S8, into the same last tip:** every filter on a rule's
+  command (the owner's check, the standing check, the by-property loop) reads the command as a set that includes the
+  all-commands form, with a plant and a mutant; the surviving mutant killed by a test at exactly one delivered line.
