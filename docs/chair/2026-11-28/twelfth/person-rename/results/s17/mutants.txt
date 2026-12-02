@@ -1,0 +1,17 @@
+## BASE (no mutant), the near files: exit 0; ['Tests  63 passed (63)']
+## M17-a a two-party reference never follows (a9652ae56's rule): RED, exit 1; ['Tests  2 failed | 61 passed (63)']
+  × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a "who" naming him BESIDE another party follows by the record's keyed rule (K12-S17, the fif
+  × C dp-hamlet-118 shape: "Itzel Hau (the alewife) and Jade Ahau" beside the namesake "Itzel Hau (the innkeeper)": the drop, the put-back, the drop again, then a free name: the two-party who follows ea
+## M17-b the doubling guard dropped: the near files exit 0 ['Tests  63 passed (63)']; THE BAR: exit 0; ['Tests  14 passed (14)']
+## M17-c a two-party reference takes the no-id rule (null after a drop to a namesake's base): RED, exit 1; ['Tests  1 failed | 62 passed (63)']
+  × C dp-hamlet-118 shape: "Itzel Hau (the alewife) and Jade Ahau" beside the namesake "Itzel Hau (the innkeeper)": the drop, the put-back, the drop again, then a free name: the two-party who follows ea
+## M17-d a two-party reference follows whoever else held the name: the near files exit 0 ['Tests  63 passed (63)']; THE BAR: exit 0; ['Tests  14 passed (14)']
+restored; git status of the scratch worktree: ?? node_modules
+exit=0
+Wed Dec  2 00:13:44 UTC 2026
+
+## M17-d killed by a new assertion (00:14 UTC): each holder case gains a two-party who (a service is the one holder the keyed rule itself does not refuse)
+     × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 34ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 26 passed (27)
+## M17-b (the doubling guard dropped): EQUIVALENT by reading. A reference the drop left unmoved is one whose exact old (bracketed) name a non-person entity held (K12-S14's guard); that entity's stored name then shields the full name in the put-back's keyed rule, so nothing is written twice with or without the guard; the server bar's (5) and the hamlet case find no doubled bracket under the mutant.

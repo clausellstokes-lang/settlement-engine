@@ -254,10 +254,11 @@ describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the c
     const rec = clone(born.thorp109); plant(rec);
     const c0 = clone(rec);
     REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
+    REFINEMENT_PASSES.frictionPoints.apply(c0, { items: [{ who: 'Gregor Weber and Florentin Schneider', what: 'An old debt.' }] });
     open(rec, c0);
     await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
     const c = copy();
-    expect(c.connectionsMap[0].from, 'left as it stood').toBe('Gregor Weber');
+    expect([c.connectionsMap[0].from, c.frictionPoints[0].who], 'left as it stood, the two-party who too (K12-S17)').toEqual(['Gregor Weber', 'Gregor Weber and Florentin Schneider']);
     expect(c.npcs[idx(rec, 'Gregor Weber')].name, 'the card follows').toBe(NEW);
   };
   it('C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows', async () => {
