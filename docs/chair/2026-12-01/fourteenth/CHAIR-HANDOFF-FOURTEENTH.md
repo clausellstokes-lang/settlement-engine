@@ -1907,3 +1907,12 @@ finding outside the leak; pull request #74.
   NEXT rename would run over (the record's declared homes from the cascade's own surface list; the copy's homes and its own prose), masked by
   what the power's own rename rewrites; ledgers are not read. Conditions: one list shared with the cascade (a test, a mutant); what a ledger
   shows after a rename named as the line's own limit.
+- 05:54 UTC on 2026-12-02: **A FOURTH STOPPER ON 124d (05:49; CONFIRMED, `zz_r6_reverse`): THE REVERSE DOOR; RULING K12-S27.** The guard asks whether the NEW name
+  is another's name or form, never whether another card's CURRENT name is a form of the new one: C dp-hamlet-139 "Wen Wang" to "Peiyun Yang
+  (the smith)" is not refused although "Peiyun Yang" lives there; "Peiyun Yang" to "Odalric Venn" then leaves 6 of his 13 record leaves under
+  "Peiyun Yang", now the smith's bare base (`relationships[1].description` "Peiyun Yang (the smith) and Peiyun Yang trade favours…"), and
+  his own born name is then refused; 4 of 4 C act-order towns pass act 1 (leaves left 6, 6, 1, 0). A DM makes L3's born collision by hand.
+  **RULED K12-S27:** BOTH DIRECTIONS, as ONE symmetric predicate: the form sets of N and of every other card, computed by the cascade's own
+  form function, must not intersect; and every form derived from N is run against the text (K12-S26); a test with both directions, a mutant
+  that drops one; the two acts added to the walk. FOUR STOPPERS in the sixth reading's first twenty minutes; all four inside the delta now
+  being built (K12-S25 / 26 / 27); the cut rule applies to the tip that follows.
