@@ -301,7 +301,10 @@ closes five paths: `set_featured`, `set_featured_map` and `set_curated` are revo
 and `anon` and refuse a caller with no role; the direct UPDATE rules of `gallery_comments` and
 `founder_seats` are removed; the read rules of the `gallery-images`, `map-backdrops` and `avatars`
 buckets are scoped to the caller's own folder (the buckets stay public); `ai_request_claims` gains
-`request_fingerprint` and `claim_ai_request` takes it as a fourth argument. No row changes. Deploy
+`request_fingerprint` and `claim_ai_request` takes it as a fourth argument; the direct INSERT rule
+of `gallery_comments` is removed too, and the direct INSERT rule of `support_messages` requires a
+new ticket's defaults in the columns staff own while its trigger mints every user's ticket number.
+No row changes. Deploy
 the `generate-narrative` edge function with it: the function passes the fingerprint and refuses a
 repeated request key. The owner's read-only checks come by message from the chair.
 

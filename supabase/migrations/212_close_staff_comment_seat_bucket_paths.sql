@@ -9,7 +9,8 @@
 --           itself. Execute is revoked from public and anon; authenticated keeps it (staff call
 --           them signed in, from the browser).
 --   PART 2  public.gallery_comments: the author's direct UPDATE rule ("Users can soft delete their
---           own gallery comments", 019, re-made in 059) is removed. Comments are written through
+--           own gallery comments", 019, re-made in 059) and the direct INSERT rule ("Users can comment
+--           on public settlements", 019, re-made in 059) are removed. Comments are written through
 --           add_gallery_comment and delete_gallery_comment (definer), as the pages already do.
 --   PART 3  public.founder_seats: the holder's direct UPDATE rule ("Holder updates own founder
 --           seat", 137) is removed. The holder writes through set_founder_display_optin (definer);
@@ -23,6 +24,11 @@
 --           fingerprints match (same_request). The three-argument form is replaced (a second
 --           overload would make the named-argument call ambiguous). generate-narrative refuses
 --           every repeat of a claimed key; see its index.ts.
+--   PART 6  public.support_messages: the direct INSERT rule ("Users create support messages", 002)
+--           also requires a new ticket's defaults in the columns staff own (status 'new', priority
+--           'normal', no assignee, no linked FAQ); and support_ticket_assign_number (055) mints the
+--           ticket number for every direct insert by anon or authenticated (the service role and
+--           definer writers keep a number they supply).
 --
 -- Pinned by: tests/security/migration212AccessClosures.pglite.test.js (parts 1 to 4, each shown
 --   before and after on the hosted-default chain, with its legitimate road),
@@ -32,12 +38,15 @@
 --   reversed by hand, eyes open).
 --   PART 1: grant execute on function public.set_featured(uuid,boolean,integer) to anon;
 --           (the same for set_featured_map and set_curated); the NULL-safe test may stay.
---   PART 2: re-run 059's create policy "Users can soft delete their own gallery comments".
+--   PART 2: re-run 059's two create policy statements ("Users can soft delete their own gallery
+--           comments", "Users can comment on public settlements").
 --   PART 3: re-run 137's create policy "Holder updates own founder seat".
 --   PART 4: drop the three "... read own folder" policies and re-run the three "... publicly
 --           readable" policies of 028, 044 and 195.
 --   PART 5: drop function public.claim_ai_request(uuid,text,integer,text); re-run 119's
 --           claim_ai_request; the column may stay (nothing else reads it).
+--   PART 6: re-run 002's create policy "Users create support messages" (after dropping this one)
+--           and 055's support_ticket_assign_number.
 -- ────────────────────────────────────────────────────────────────────────────
 
 -- ════ PART 1: the featuring and curating functions ════
@@ -197,6 +206,7 @@ do $$ begin if to_regprocedure('public.set_curated(uuid,boolean,integer)') is no
 
 -- ════ PART 2: gallery_comments, the author's direct update rule is removed ════
 do $$ begin if to_regclass('public.gallery_comments') is not null then drop policy if exists "Users can soft delete their own gallery comments" on public.gallery_comments; end if; end $$;
+do $$ begin if to_regclass('public.gallery_comments') is not null then drop policy if exists "Users can comment on public settlements" on public.gallery_comments; end if; end $$;
 
 -- ════ PART 3: founder_seats, the holder's direct update rule is removed ════
 do $$ begin if to_regclass('public.founder_seats') is not null then drop policy if exists "Holder updates own founder seat" on public.founder_seats; end if; end $$;
@@ -284,3 +294,38 @@ grant execute on function public.claim_ai_request(uuid, text, integer, text) to 
 
 comment on function public.claim_ai_request(uuid, text, integer, text) is
   'Atomically claim a logical AI request (119, 212): prunes a stale (> p_ttl_seconds) row for (p_user,p_key), then INSERT ... ON CONFLICT DO NOTHING, storing p_fingerprint. Returns {duplicate:false} for the winner, or {duplicate:true, spend_id, same_request} for a repeat within the TTL (same_request: both fingerprints present and equal). Service-role only.';
+
+-- ════ PART 6: support_messages, a new ticket's staff-owned columns ════
+-- The user UPDATE rule (055, "Users update own support ticket") already holds status, priority, assignee,
+-- ticket_number, linked_faq and user_id; the INSERT rule now requires a new ticket's defaults in the first
+-- four of them that a rule can check (user_id stays the caller's own). ticket_number is minted by the
+-- trigger, which runs before the rule's check sees the row: so the trigger mints for every direct insert
+-- by anon or authenticated.
+do $$ begin if to_regclass('public.support_messages') is not null then
+  drop policy if exists "Users create support messages" on public.support_messages;
+  create policy "Users create support messages" on public.support_messages
+    for insert
+    with check (
+      auth.uid() = user_id
+      and status = 'new'
+      and priority = 'normal'
+      and assignee is null
+      and linked_faq is null
+    );
+end if; end $$;
+
+-- 055's body, with the ticket number minted for every direct insert by anon or authenticated.
+create or replace function public.support_ticket_assign_number()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+begin
+  if new.ticket_number is null or current_user in ('anon', 'authenticated') then
+    new.ticket_number := public.format_ticket_number(nextval('public.support_ticket_seq'));
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$$;
+

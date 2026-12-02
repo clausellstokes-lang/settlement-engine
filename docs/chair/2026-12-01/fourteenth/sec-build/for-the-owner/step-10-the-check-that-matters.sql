@@ -2,7 +2,9 @@
 -- A row is a function of schema public that a visitor or a signed-in user can execute although the register
 -- (tests/security/functionGrantClasses.js) does not class it as theirs: a new server-only function that part B
 -- did not close, or any later drift. A row is also any function the register lists as SIGNED_IN_ONLY (staff
--- call it signed in; migration 212 closes it to visitors) that a visitor can execute.
+-- call it signed in; migration 212 closes it to visitors) that a visitor can execute, and any direct write rule
+-- for visitors or signed-in users on a table pages write only through functions (gallery_comments), or a
+-- support_messages insert rule that does not hold a new ticket's staff-owned columns at their defaults.
 -- GENERATED from the register; regenerate it when the register changes.
 select regexp_replace(p.oid::regprocedure::text, '^public\.', '') as function,
        has_function_privilege('anon', p.oid, 'execute') as visitor_can_execute,
@@ -156,4 +158,11 @@ select regexp_replace(p.oid::regprocedure::text, '^public\.', '') as function,
     ('set_featured(uuid,boolean,integer)'),
     ('set_featured_map(uuid,boolean,integer)')
   ) as signed_in_only(sig))))
+union all
+select 'rule ' || p.tablename || ': ' || p.policyname, null::boolean, null::boolean
+  from pg_policies p
+ where p.schemaname = 'public' and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
+   and p.roles && array['public', 'anon', 'authenticated']::name[]
+   and (p.tablename in ('gallery_comments')
+     or (p.tablename = 'support_messages' and p.cmd = 'INSERT' and not (position('(status = ''new''::text)' in coalesce(p.with_check, '')) > 0 and position('(priority = ''normal''::text)' in coalesce(p.with_check, '')) > 0 and position('(assignee IS NULL)' in coalesce(p.with_check, '')) > 0 and position('(linked_faq IS NULL)' in coalesce(p.with_check, '')) > 0)))
  order by 1;

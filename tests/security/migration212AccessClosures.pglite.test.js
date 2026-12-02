@@ -187,6 +187,29 @@ describe("2. gallery_comments: the author's direct-update rule", () => {
   });
 });
 
+describe("2b. gallery_comments: the direct insert rule", () => {
+  const RULE = 'Users can comment on public settlements';
+  it('before 212: the rule stands, and the town\'s author adds a comment row directly', async () => {
+    expect(await policyNames(before.db, 'public', 'gallery_comments')).toContain(RULE);
+    const r = await as(before.db, 'authenticated', AUTHOR, 'insert into public.gallery_comments (settlement_id, user_id, body) values ($1, $2, $3)', [TOWN, AUTHOR, 'Hello.']);
+    expect(r).toMatchObject({ count: 1 });
+  });
+  it('after 212: the rule is removed, and the same direct insert is refused', async () => {
+    expectPresentThenAbsent(await policyNames(before.db, 'public', 'gallery_comments'), await policyNames(after.db, 'public', 'gallery_comments'), RULE);
+    const r = await as(after.db, 'authenticated', AUTHOR, 'insert into public.gallery_comments (settlement_id, user_id, body) values ($1, $2, $3)', [TOWN, AUTHOR, 'Hello.']);
+    expect(r.error).toMatch(/row-level security/);
+  });
+  it('after 212: a signed-in user comments through the function, and another reports it through the function', async () => {
+    const added = await as(after.db, 'authenticated', OTHER, 'select public.add_gallery_comment($1, $2) as r', [TOWN, 'A word through the function.']);
+    expect(added.error).toBeUndefined();
+    const row = await one(after.db, `select id from public.gallery_comments where user_id = '${OTHER}' and body = 'A word through the function.'`);
+    expect(row?.id).toBeTruthy();
+    const reported = await as(after.db, 'authenticated', AUTHOR, 'select public.report_gallery_comment($1, $2, $3)', [row.id, 'spam', 'Reported through the function.']);
+    expect(reported.error).toBeUndefined();
+    expect((await one(after.db, `select count(*)::int as n from public.gallery_comment_reports where comment_id = '${row.id}' and user_id = '${AUTHOR}'`)).n).toBe(1);
+  });
+});
+
 describe("3. founder_seats: the holder's direct-update rule", () => {
   const RULE = 'Holder updates own founder seat';
   it('before 212: the rule stands, and the holder changes their seat row directly', async () => {
@@ -261,3 +284,41 @@ describe('4. storage.objects: the read rules of the three image buckets', () => 
     expect(rows).toEqual([...BUCKETS].sort().map((id) => ({ id, public: true })));
   });
 });
+
+describe('5. support_messages: a new ticket\'s staff-owned columns', () => {
+  const ticket = (extra = '') => `insert into public.support_messages (user_id, email, subject, message, category${extra ? ', ' + extra.split('=')[0] : ''})
+    values ('${OTHER}', 'other@example.test', 'In-app feedback', 'Hello.', 'other'${extra ? ', ' + extra.split('=').slice(1).join('=') : ''}) returning ticket_number, status, priority, assignee, linked_faq`;
+  const STAFF_VALUES = [`status='resolved'`, `priority='urgent'`, `assignee='${ADMIN}'`, `linked_faq='faq-212'`];
+  it('before 212: a signed-in user\'s direct insert may set each staff-owned column of a new ticket', async () => {
+    for (const v of STAFF_VALUES) expect(await as(before.db, 'authenticated', OTHER, ticket(v))).toMatchObject({ count: 1 });
+    const chosen = await as(before.db, 'authenticated', OTHER, ticket(`ticket_number='SF-212999'`));
+    expect(chosen.rows).toEqual([expect.objectContaining({ ticket_number: 'SF-212999' })]);
+  });
+  it('after 212: each staff-owned value is refused on a direct insert', async () => {
+    for (const v of STAFF_VALUES) expect((await as(after.db, 'authenticated', OTHER, ticket(v))).error).toMatch(/row-level security/);
+  });
+  it('after 212: a chosen ticket number is replaced by a minted one', async () => {
+    const r = await as(after.db, 'authenticated', OTHER, ticket(`ticket_number='SF-212999'`));
+    expect(r.count).toBe(1);
+    expect(r.rows[0].ticket_number).toMatch(/^SF-\d+$/);
+    expect(r.rows[0].ticket_number).not.toBe('SF-212999'); // anchored: the same row's minted number is matched by the line above
+  });
+  it("after 212: the two pages' inserts (in-app feedback, the founder's letter) are accepted with a new ticket's defaults", async () => {
+    const feedback = await as(after.db, 'authenticated', OTHER, `insert into public.support_messages (user_id, email, subject, message, category, generation_ref)
+      values ('${OTHER}', 'other@example.test', 'In-app feedback', 'Hello.', 'other', 'gen-212') returning ticket_number, status, priority, assignee, linked_faq`);
+    const letter = await as(after.db, 'authenticated', OTHER, `insert into public.support_messages (user_id, email, subject, message, category, metadata)
+      values ('${OTHER}', 'other@example.test', 'A letter', 'Hello.', 'other', '{"tag":"hall-request"}'::jsonb) returning ticket_number, status, priority, assignee, linked_faq`);
+    for (const r of [feedback, letter]) {
+      expect(r.count).toBe(1);
+      expect(r.rows[0]).toMatchObject({ status: 'new', priority: 'normal', assignee: null, linked_faq: null });
+      expect(r.rows[0].ticket_number).toMatch(/^SF-\d+$/);
+    }
+  });
+  it('after 212: the service role keeps the values it writes, its ticket number included', async () => {
+    const r = await as(after.db, 'service_role', null, ticket(`ticket_number='SF-212888'`).replace("'other')", "'other')").replace('category, ticket_number', 'category, ticket_number'));
+    expect(r.rows).toEqual([expect.objectContaining({ ticket_number: 'SF-212888' })]);
+    const staffSet = await as(after.db, 'service_role', null, ticket(`status='resolved'`));
+    expect(staffSet.rows).toEqual([expect.objectContaining({ status: 'resolved' })]);
+  });
+});
+

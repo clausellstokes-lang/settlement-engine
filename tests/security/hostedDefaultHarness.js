@@ -180,10 +180,27 @@ export const OWNER_DEFAULT_READ_SQL = `select current_user as running_as,
     as new_function_handed_to_signed_in_user;`;
 
 /**
+ * Tables a page writes only through SECURITY DEFINER functions (212): a direct write rule on one of them
+ * for public, anon or authenticated is a row of the standing check.
+ */
+export const FUNCTION_ONLY_TABLES = Object.freeze(['gallery_comments']);
+
+/**
+ * INSERT rules that must hold a new row's staff-owned columns at their defaults (212): an INSERT rule on the
+ * table for public, anon or authenticated whose check lacks one of these terms (as Postgres prints it) is a
+ * row of the standing check.
+ */
+export const PINNED_INSERT_RULES = Object.freeze({
+  support_messages: Object.freeze(["(status = 'new'::text)", "(priority = 'normal'::text)", '(assignee IS NULL)', '(linked_faq IS NULL)']),
+});
+
+/**
  * THE STANDING CHECK (read only; EXPECT NO ROW): every function of schema public that a visitor or a
  * signed-in user can execute and that the register does not class as theirs (USER, ANYONE, or
  * KEPT_OPEN with its reason), AND every function of the register's SIGNED_IN_ONLY list that a visitor
- * can execute. Trigger functions and extension members are left out.
+ * can execute, AND every direct write rule for public, anon or authenticated on a FUNCTION_ONLY_TABLES table
+ * or a PINNED_INSERT_RULES INSERT rule missing one of its terms. Trigger functions and extension members are
+ * left out.
  * @param {Record<string, string>} classes the register (tests/security/functionGrantClasses.js)
  * @param {Record<string, string> | string[]} signedInOnly the register's SIGNED_IN_ONLY (keys or a list)
  */
@@ -208,5 +225,12 @@ export function standingCheckSql(classes, signedInOnly) {
         and regexp_replace(p.oid::regprocedure::text, '^public\\.', '') in (select sig from (values
     ${staff.join(',\n    ')}
   ) as signed_in_only(sig))))
+union all
+select 'rule ' || p.tablename || ': ' || p.policyname, null::boolean, null::boolean
+  from pg_policies p
+ where p.schemaname = 'public' and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
+   and p.roles && array['public', 'anon', 'authenticated']::name[]
+   and (p.tablename in (${FUNCTION_ONLY_TABLES.map((t) => `'${t}'`).join(', ')})
+${Object.entries(PINNED_INSERT_RULES).map(([t, terms]) => `     or (p.tablename = '${t}' and p.cmd = 'INSERT' and not (${terms.map((x) => `position('${x.replace(/'/g, "''")}' in coalesce(p.with_check, '')) > 0`).join(' and ')}))`).join('\n')})
  order by 1;`;
 }

@@ -878,11 +878,14 @@ export const MIGRATION_WAVES = Object.freeze([
     to: 212,
     purpose: '212 — five closures (point 130). PART 1 re-states set_featured, set_featured_map and set_curated '
       + 'with a NULL-safe staff test and revokes their execute from public and anon (authenticated keeps it). '
-      + 'PART 2 removes the author\'s direct UPDATE rule on public.gallery_comments; PART 3 removes the holder\'s '
+      + 'PART 2 removes the direct UPDATE and INSERT rules on public.gallery_comments; PART 3 removes the holder\'s '
       + 'direct UPDATE rule on public.founder_seats. PART 4 replaces the SELECT rules of the gallery-images, '
       + 'map-backdrops and avatars buckets on storage.objects with rules scoped to the bucket and the caller\'s own '
       + 'folder (the buckets stay public). PART 5 adds request_fingerprint to public.ai_request_claims and replaces '
-      + 'claim_ai_request(uuid,text,integer) with a four-argument form that stores it. No row is written or deleted. '
+      + 'claim_ai_request(uuid,text,integer) with a four-argument form that stores it. PART 6 makes the direct INSERT '
+      + 'rule on public.support_messages require a new ticket\'s defaults in the staff-owned columns and re-states '
+      + 'support_ticket_assign_number so a direct insert by anon or authenticated always gets a minted number. '
+      + 'No row is written or deleted. '
       + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
     rollback: Object.freeze({
       mode: 'forward-only',

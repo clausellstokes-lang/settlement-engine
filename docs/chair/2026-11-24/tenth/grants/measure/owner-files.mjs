@@ -63,7 +63,9 @@ files['7-standing-check.sql'] = ['-- READS ONLY. THE STANDING CHECK: run it afte
   '-- A row is a function of schema public that a visitor or a signed-in user can execute although the register',
   '-- (tests/security/functionGrantClasses.js) does not class it as theirs: a new server-only function that part B',
   '-- did not close, or any later drift. A row is also any function the register lists as SIGNED_IN_ONLY (staff',
-  '-- call it signed in; migration 212 closes it to visitors) that a visitor can execute.',
+  '-- call it signed in; migration 212 closes it to visitors) that a visitor can execute, and any direct write rule',
+  '-- for visitors or signed-in users on a table pages write only through functions (gallery_comments), or a',
+  '-- support_messages insert rule that does not hold a new ticket\'s staff-owned columns at their defaults.',
   '-- GENERATED from the register; regenerate it when the register changes.',
   standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY), ''].join('\n');
 files['6a-read-after-part-c-profiles.sql'] = ['-- READS ONLY, after file 3. Every column of public.profiles, and whether a signed-in user may UPDATE it.',
