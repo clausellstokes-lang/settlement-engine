@@ -27,6 +27,8 @@ function server(record) {
   wrapEntityRefsInProse(c);
   return c;
 }
+const TOKG = /\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7/gu;
+import { factionIdFromName } from 'TREE/src/lib/entities.js';
 const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
 const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
 const gen = (p) => p.replace(/\[\d+\]/g, '[]');
@@ -35,7 +37,7 @@ const count = (t, n) => (n ? (t.match(new RegExp(`(?<![\\p{L}\\p{N}_])${esc(n)}(
 const DOUBLE = /(?<![\p{L}])(\p{Lu}[\p{L}'’-]+)\s+\1(?![\p{L}])|(?<![\p{L}])[Tt]he\s+[Tt]he(?![\p{L}])/u;
 function classify(bornV, nowV, others) {
   const b = new Map(leaves(bornV)); const n = leaves(nowV);
-  const out = { differ: 0, doubled: 0, wrongEntity: 0, broken: 0, ex: [] };
+  const out = { differ: 0, doubled: 0, wrongEntity: 0, broken: 0, ex: [], paths: [] };
   if (n.length !== b.size) { out.differ = -1; return out; }
   for (const [p, t] of n) {
     const o = b.get(p); if (o === t) continue;
@@ -44,6 +46,7 @@ function classify(bornV, nowV, others) {
     if (DOUBLE.test(t) && !DOUBLE.test(o ?? '')) cls = 'doubled';
     else if (others.some((x) => count(t, x) !== count(o ?? '', x))) cls = 'wrongEntity';
     out[cls] += 1;
+    out.paths.push([p, cls, String(o).slice(0, 240), t.slice(0, 240)]);
     if (out.ex.length < 2) out.ex.push(`${cls} ${gen(p)}: ${String(o).slice(0, 110)} => ${t.slice(0, 130)}`);
   }
   return out;
@@ -83,8 +86,15 @@ it('walk', async () => {
         let s = { rec: born, ai: copy0 };
         for (const k of chain) s = act(s, fi, A[k]);
         const r = classify(noKind(born), noKind(s.rec), others);
+        // the copy's tokens at the end: their row at birth, their row now (-1: resolves to none)
+        const rowOf = (st, id) => { const rs = st?.powerStructure?.factions || []; const i = rs.findIndex((f) => factionIdFromName(String(f.faction ?? f.name)) === id); return i >= 0 ? i : rs.findIndex((f) => f?.id === id); };
+        const toks0 = [...JSON.stringify(copy0.aiSettlement).matchAll(TOKG)].map((m) => [m[2], m[3]]);
+        const toks1 = [...JSON.stringify(s.ai.aiSettlement).matchAll(TOKG)].map((m) => [m[2], m[3]]);
+        const tk = { n: toks1.length, none: 0, otherRow: 0, ex: null, staleShown: 0, staleEx: null };
+        const labels = new Set((s.ai.aiSettlement?.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name).toLowerCase()));
+        toks1.forEach(([id, shown], k) => { if (!id.startsWith('faction.')) return; const was = rowOf(copy0.aiSettlement, toks0[k]?.[0]); const now = rowOf(s.ai.aiSettlement, id); if (was < 0) return; if (now < 0) { tk.none += 1; tk.ex ||= `${toks0[k][0]}|${toks0[k][1]} => ${id}|${shown}`; if (!labels.has(shown.toLowerCase().replace(/^the /, '')) && !labels.has(shown.toLowerCase())) { tk.staleShown += 1; tk.staleEx ||= `${toks0[k][1]} => prints ${shown}`; } } else if (now !== was) tk.otherRow += 1; });
         const a = classify(noKind(copy0.aiSettlement), noKind(s.ai.aiSettlement), others);
-        appendFileSync(process.env.OUT, `${JSON.stringify({ town: `${K}:${seed}`, P, chain: chain.join('>'), rec: r, copy: a })}\n`);
+        appendFileSync(process.env.OUT, `${JSON.stringify({ town: `${K}:${seed}`, P, chain: chain.join('>'), rec: r, copy: a, tk })}\n`);
       }
     }
   }
