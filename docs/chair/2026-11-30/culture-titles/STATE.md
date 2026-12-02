@@ -1,3 +1,17 @@
+# CULTURE-TITLES 3: STATE at 04:06 UTC on 2026-12-02 (`date -u`). 127-33 TO 127-38 DONE; THE CENSUS LAST, THEN ONE `TIP? 127`
+
+DONE AND PUSHED since 01:10: the bars, the plants, the render arm, first paint (+2,201 / +855 / +801, signed 127-37/38; the register
+red at the line, not moved), the slice (1,176 files; every red run at the line test for test: the line's own named, mine cured:
+seatHolder 464da8ec2, observed-shape 996e59281, two row pins f4437c5f0, the faction row 94f93b0bb; safetyReaderBytes' one extra
+surface is 127's signed U5 house name), tests/lint whole (mine 3 cured at 5d987cd3c). TIP-127.md's last rows hold every figure.
+NEXT: the lighting census by its own door (titles 32,563 -> 32,571), its verification run, ONE `TIP? 127 <sha>` to the chair.
+
+LESSONS (this stretch): (3) a line-keyed register (noLegacyFactionReaders' OTHER_SHAPES, proseNumerics) reds on a moved line: keep
+an added read on the line it joins; (4) run tests/lint WHOLE after the last src edit; (5) a shared helper handed the town's people
+merges shapes for the observed-shape resolver: read locally.
+
+---
+
 # CULTURE-TITLES 3: STATE at 01:10 UTC on 2026-12-02 (`date -u`). 127-34, 127-35, 127-36 BUILT; THE BARS RUNNING
 
 Rulings since 127-33: 127-34 (READER 127's FINAL 4: F2, the census, the render oracle in the test, the narrator), 127-35 (`role`
