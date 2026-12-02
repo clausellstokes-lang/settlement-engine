@@ -196,9 +196,9 @@ export function powerNameHeldSentence(held) {
   if (held.kind === 'carried' && held.carrier === null) return `“${held.name}” is already written in this town's text. Choose a different name, so renaming this power never rewrites it.`;
   if (held.kind === 'carried') {
     // a house's, a quarter's or the town's WHOLE name says so plainly (124e-13 (e): the first sentence's shape, the carried ending)
-    const whole = held.name === held.carrier ? { house: 'a house', quarter: 'a quarter', town: 'this town' }[/** @type {string} */ (held.of)] : null;
+    const whole = held.name === held.carrier ? { house: 'the name of a house here', quarter: 'the name of a quarter here', town: 'this town\'s name' }[/** @type {string} */ (held.of)] : null;
     return whole
-      ? `“${held.name}” is already the name of ${whole} here. Choose a different name, so renaming this power never rewrites that name.`
+      ? `“${held.name}” is already ${whole}. Choose a different name, so renaming this power never rewrites that name.`
       : `“${held.name}” is written in the name “${held.carrier}” here. Choose a different name, so renaming this power never rewrites that name.`;
   }
   return held.kind === 'power'
