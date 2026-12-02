@@ -1484,11 +1484,23 @@ export async function handleGenerateNarrative(
     const encoder = new TextEncoder();
     const stream = new ReadableStream({
       async start(controller) {
+        // How many CONTENT lines (a field's value, or the final result) the stream accepted. Counted
+        // only after the write succeeds: a refund needs nothing delivered.
+        let contentDelivered = 0;
         const send = (obj: unknown) => {
           try {
             controller.enqueue(encoder.encode(JSON.stringify(obj) + '\n'));
+            const line = obj as { field?: unknown; value?: unknown; done?: unknown } | null;
+            if (line && ((line.field !== undefined && line.value !== undefined) || line.done === true)) contentDelivered += 1;
           } catch (_) { /* controller already closed */ }
         };
+        // The stream's close is guarded as `send` is: a body the client has already cancelled
+        // must not throw into the failure path below.
+        const close = () => {
+          try { controller.close(); } catch (_) { /* the client already cancelled the body */ }
+        };
+        // The handler refunds (or releases) at most once per run.
+        let refundAttempted = false;
 
         const refund = async () => {
           // MONEY-SAFETY (migration 119): refund/release ONLY for a charge or free
@@ -1499,6 +1511,8 @@ export async function handleGenerateNarrative(
           // free claim it never held. This single guard is the whole crux.
           if (!chargedThisAttempt) return;
           if (isElevated) return;
+          if (refundAttempted) return;
+          refundAttempted = true;
           // FREE NARRATIVE (migration 118): a claimed free run has no spend to refund —
           // instead RELEASE the claim so the user keeps their free taste. Handled here,
           // under the SAME shouldRefundOnFailure gating as a paid refund, so a PARTIAL
@@ -1588,9 +1602,9 @@ export async function handleGenerateNarrative(
 
             if (firstError) {
               // dailyLife has no thesis, and each paragraph was streamed as it finished:
-              // the run refunds only when NOTHING was streamed. A paragraph the user
+              // the run refunds only when NOTHING was delivered. A paragraph the user
               // already received is kept and charged (shouldRefundDailyLifeRun).
-              const refundsThisRun = shouldRefundDailyLifeRun(Object.keys(results).length);
+              const refundsThisRun = shouldRefundDailyLifeRun(contentDelivered);
               if (refundsThisRun) await refund();
               const aiUsage = aggregateAiUsage(usageTelemetry);
               console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
@@ -1608,7 +1622,7 @@ export async function handleGenerateNarrative(
                 aiUsage,
               });
             }
-            controller.close();
+            close();
             return;
           }
 
@@ -1659,7 +1673,7 @@ export async function handleGenerateNarrative(
               console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
               logError('generate-narrative', user.id, `progression thesis failed: ${(e as Error).message}`, { stage: 'stream' });
               send({ error: 'Progression thesis failed. No new credits were charged.', refunded: refundedFlag, aiUsage });
-              controller.close();
+              close();
               return;
             }
 
@@ -1756,7 +1770,7 @@ export async function handleGenerateNarrative(
                 if (sig.count > 0) console.warn('[generate-narrative] ai_invention_signal', JSON.stringify({ where: 'progression', count: sig.count, samples: sig.samples }));
               }
             } catch { /* advisory only — must never affect generation or the money path */ }
-            controller.close();
+            close();
             return;
           }
 
@@ -1791,7 +1805,7 @@ export async function handleGenerateNarrative(
             const aiUsage = aggregateAiUsage(usageTelemetry);
             console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
             send({ error: 'Thesis generation failed.', refunded: refundedFlag, aiUsage });
-            controller.close();
+            close();
             return;
           }
 
@@ -1937,15 +1951,18 @@ export async function handleGenerateNarrative(
               if (sig.count > 0) console.warn('[generate-narrative] ai_invention_signal', JSON.stringify({ where: 'narrative', count: sig.count, samples: sig.samples }));
             }
           } catch { /* advisory only — must never affect generation or the money path */ }
-          controller.close();
+          close();
         } catch (err) {
-          await refund();
+          // A failure refunds only when nothing was delivered: content the user already
+          // received is kept and charged.
+          const refundsHere = contentDelivered === 0;
+          if (refundsHere) await refund();
           const msg = err instanceof Error ? err.message : 'Unknown error';
           console.error('[generate-narrative] stream error:', msg);
           const aiUsage = aggregateAiUsage(usageTelemetry);
           console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
-          send({ error: msg, refunded: refundedFlag, aiUsage });
-          controller.close();
+          send({ error: msg, refunded: refundsHere && refundedFlag, aiUsage });
+          close();
         } finally {
           // COGS metering: persist EVERY provider call (success or failure) into
           // ai_usage_events via the service-role admin client. This runs once

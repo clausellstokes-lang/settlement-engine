@@ -58,7 +58,7 @@ function makeUserClient(spendResult: Record<string, unknown>) {
 
 /** Admin (service-role) stub: gate + refund + spend-cap + a `from()` that pins the
  *  server-resolved model preference via a system_config forced_override. */
-function makeAdminClient(forcedOverride: string) {
+function makeAdminClient(forcedOverride: string, onRpc?: (fn: string) => void) {
   const rpc: Array<{ fn: string; args: unknown }> = [];
   // deno-lint-ignore no-explicit-any
   const from = (table: string): any => ({
@@ -80,6 +80,7 @@ function makeAdminClient(forcedOverride: string) {
     from,
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
+      onRpc?.(fn);
       if (fn === 'account_is_active') return Promise.resolve({ data: true, error: null });
       if (fn === 'reserve_ai_spend') {
         return Promise.resolve({ data: { allowed: true, reservation_id: 'res_stub' }, error: null });
@@ -314,4 +315,220 @@ scopedEnv.test('a DAILY-LIFE run that streamed NOTHING refunds in full', async (
     assertEquals((refunds[0].args as { spend_ledger_row: string }).spend_ledger_row, SPEND_ID);
     assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
   });
+});
+
+
+// ── A client that stops reading: the stream's close is guarded, and a refund needs nothing delivered ──
+// Each case below cancels the response body from the client's side at a chosen point, using gated
+// provider calls to place the cut. A paid run whose content already went out keeps its charge; a run
+// that delivered nothing and fails is refunded exactly once; a cut after the result line changes nothing.
+
+const providerText = (text: string) => new Response(
+  JSON.stringify({ content: [{ type: 'text', text }], usage: { input_tokens: 500, output_tokens: text.trim() ? 20 : 0 } }),
+  { status: 200, headers: { 'Content-Type': 'application/json' } },
+);
+const openAiJson = () => new Response(
+  JSON.stringify({ status: 'completed', output_text: '{"thesis":"A frontier village clinging to the hills."}', usage: { input_tokens: 500, output_tokens: 40 } }),
+  { status: 200, headers: { 'Content-Type': 'application/json' } },
+);
+
+/** A gate the test opens: provider calls past `free` wait for it. */
+function gate() {
+  let open!: () => void;
+  const opened = new Promise<void>((r) => { open = r; });
+  return { open, opened };
+}
+
+/** Read NDJSON lines from `reader` until `want` lines satisfy `pred`. */
+async function readUntil(reader: ReadableStreamDefaultReader<Uint8Array>, pred: (l: Record<string, unknown>) => boolean, want: number) {
+  const dec = new TextDecoder();
+  let buf = '';
+  let seen = 0;
+  const lines: Record<string, unknown>[] = [];
+  while (seen < want) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const line = JSON.parse(buf.slice(0, i));
+      buf = buf.slice(i + 1);
+      lines.push(line);
+      if (pred(line)) seen += 1;
+    }
+  }
+  return lines;
+}
+
+/** Run `body` with console.error recorded (and console.info passed through `onInfo`). */
+async function withConsole(onInfo: ((msg: unknown) => void) | null, body: (errors: unknown[][]) => Promise<void>) {
+  const realError = console.error;
+  const realInfo = console.info;
+  const errors: unknown[][] = [];
+  console.error = (...args: unknown[]) => { errors.push(args); };
+  if (onInfo) console.info = (...args: unknown[]) => { onInfo(args[0]); };
+  try { await body(errors); } finally { console.error = realError; console.info = realInfo; }
+}
+
+const isParagraph = (l: Record<string, unknown>) => typeof l.field === 'string' && l.value !== undefined;
+const isParagraphError = (l: Record<string, unknown>) => typeof l.field === 'string' && typeof l.error === 'string';
+const enteredFailurePath = (errors: unknown[][]) => errors.some((a) => String(a[0]).includes('stream error'));
+
+/** Start a paid run whose admin stub resolves `finished` when the stream's last step (the reservation release) runs. */
+async function paidRun(provider: string, body: Record<string, unknown>) {
+  let finish!: () => void;
+  const finished = new Promise<void>((r) => { finish = r; });
+  const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
+  const admin = makeAdminClient(provider, (fn) => { if (fn === 'release_ai_spend_reservation') finish(); });
+  const res = await handleGenerateNarrative(req(body), { userClient: user.userClient, adminClient: admin.adminClient });
+  return { user, admin, res, finished };
+}
+const refunds = (admin: ReturnType<typeof makeAdminClient>) => admin.rpc.filter((c) => c.fn === 'refund_credits').length;
+
+scopedEnv.test('a paid DAILY-LIFE run cut by the client after four paragraphs is not refunded', async () => {
+  const g = gate();
+  let calls = 0;
+  await withFetch((url) => {
+    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
+    calls += 1;
+    if (calls <= 4) return providerText('At dawn the bakers light the first ovens.');
+    return g.opened.then(() => providerText('At night the watch walks the wall.')) as unknown as Response;
+  }, () => withConsole(null, async (errors) => {
+    const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+    const reader = run.res.body!.getReader();
+    await readUntil(reader, isParagraph, 4);
+    await reader.cancel();
+    g.open();
+    await run.finished;
+    assertEquals(refunds(run.admin), 0);
+    assertEquals(run.user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+    assertEquals(enteredFailurePath(errors), false);
+  }));
+});
+
+scopedEnv.test('a paid DAILY-LIFE run cut after all five paragraphs, before its result line, is not refunded', async () => {
+  const g = gate();
+  let reader: ReadableStreamDefaultReader<Uint8Array> | null = null;
+  await withFetch((url) => {
+    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
+    return g.opened.then(() => providerText('At dawn the bakers light the first ovens.')) as unknown as Response;
+  }, () => withConsole((msg) => {
+    // The usage line is logged after the last paragraph and before the result line: the cut goes here.
+    if (String(msg).includes('ai_usage') && reader) void reader.cancel();
+  }, async (errors) => {
+    const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+    reader = run.res.body!.getReader();
+    g.open();
+    await run.finished;
+    assertEquals(refunds(run.admin), 0);
+    assertEquals(enteredFailurePath(errors), false);
+  }));
+});
+
+scopedEnv.test('a paid NARRATIVE run cut by the client after its thesis is not refunded', async () => {
+  const g = gate();
+  let calls = 0;
+  await withFetch((url) => {
+    if (!url.includes('api.openai.com')) return new Response('{}', { status: 200 });
+    calls += 1;
+    if (calls === 1) return openAiJson();
+    return g.opened.then(() => openAiJson()) as unknown as Response;
+  }, () => withConsole(null, async (errors) => {
+    const run = await paidRun('openai_gpt_5_2', { type: 'narrative', settlement: SETTLEMENT });
+    const reader = run.res.body!.getReader();
+    await readUntil(reader, (l) => l.field === 'thesis' && l.value !== undefined, 1);
+    await reader.cancel();
+    g.open();
+    await run.finished;
+    assertEquals(refunds(run.admin), 0);
+    assertEquals(enteredFailurePath(errors), false);
+  }));
+});
+
+scopedEnv.test('a DAILY-LIFE run that fails with nothing delivered, then is cut, is refunded exactly once', async () => {
+  const g = gate();
+  let calls = 0;
+  await withFetch((url) => {
+    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
+    calls += 1;
+    if (calls <= 4) return providerText('   ');
+    return g.opened.then(() => providerText('   ')) as unknown as Response;
+  }, () => withConsole(null, async () => {
+    const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+    const reader = run.res.body!.getReader();
+    await readUntil(reader, isParagraphError, 4);
+    await reader.cancel();
+    g.open();
+    await run.finished;
+    assertEquals(refunds(run.admin), 1);
+    assertEquals((run.admin.rpc.find((c) => c.fn === 'refund_credits')!.args as { spend_ledger_row: string }).spend_ledger_row, SPEND_ID);
+  }));
+});
+
+scopedEnv.test('a DAILY-LIFE run cut before any paragraph went out, whose paragraphs then partly fail, is refunded once', async () => {
+  const g = gate();
+  let calls = 0;
+  await withFetch((url) => {
+    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
+    calls += 1;
+    const n = calls;
+    return g.opened.then(() => providerText(n === 1 ? 'At dawn the bakers light the first ovens.' : '   ')) as unknown as Response;
+  }, () => withConsole(null, async () => {
+    const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+    const reader = run.res.body!.getReader();
+    await reader.cancel();
+    g.open();
+    await run.finished;
+    assertEquals(refunds(run.admin), 1);
+  }));
+});
+
+scopedEnv.test('a paid DAILY-LIFE run that fails after all its paragraphs were delivered is not refunded, and its failure line says so', async () => {
+  let thrown = false;
+  await withFetch(() => providerText('At dawn the bakers light the first ovens.'), () => withConsole((msg) => {
+    // An unexpected failure after the last paragraph went out and before the result line.
+    if (String(msg).includes('ai_usage') && !thrown) { thrown = true; throw new Error('unexpected failure after delivery'); }
+  }, async () => {
+    const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+    const lines = await drain(run.res);
+    await run.finished;
+    assertEquals(lines.filter(isParagraph).length, 5);
+    const errLine = lines.find((l) => typeof l.error === 'string' && l.field === undefined);
+    assertEquals(errLine !== undefined, true);
+    assertEquals(errLine!.refunded, false);
+    assertEquals(refunds(run.admin), 0);
+  }));
+});
+
+scopedEnv.test('a cut after the result line changes nothing: the paid run is not refunded', async () => {
+  await withFetch(() => providerText('At dawn the bakers light the first ovens.'), () => withConsole(null, async (errors) => {
+    const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+    const reader = run.res.body!.getReader();
+    const lines = await readUntil(reader, (l) => l.done === true, 1);
+    await reader.cancel();
+    await run.finished;
+    assertEquals(lines.some((l) => l.done === true), true);
+    assertEquals(refunds(run.admin), 0);
+    assertEquals(enteredFailurePath(errors), false);
+  }));
+});
+
+scopedEnv.test('a DAILY-LIFE run that fails with nothing delivered, then fails again on its way out, is refunded exactly once', async () => {
+  const realWarn = console.warn;
+  let thrown = false;
+  console.warn = (...args: unknown[]) => {
+    // An unexpected failure after the run's own refund, before its failure line.
+    if (String(args[0]).includes('ai_usage_failed') && !thrown) { thrown = true; throw new Error('unexpected failure after the refund'); }
+  };
+  try {
+    await withFetch(() => providerText('   '), () => withConsole(null, async () => {
+      const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+      await drain(run.res);
+      await run.finished;
+      assertEquals(thrown, true);
+      assertEquals(refunds(run.admin), 1);
+    }));
+  } finally {
+    console.warn = realWarn;
+  }
 });
