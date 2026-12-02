@@ -344,6 +344,22 @@ describe("2e. 212's by-property drop keeps a rule only when BOTH its expressions
   });
 });
 
+describe("2f. 212's by-property drop keeps a rule only when each expression IS a bare staff call", () => {
+  it('it drops a rule that ORs a staff call with an end-user branch, and one written with has_role; a bare staff rule is kept', async () => {
+    await after.db.exec(`create policy zz_or on public.gallery_comments for update
+        using (public.current_user_is_support_or_higher() or auth.uid() = user_id)
+        with check (public.current_user_is_support_or_higher() or auth.uid() = user_id);
+      create policy zz_has_role on public.gallery_votes for delete using (public.has_role(auth.uid(), array['admin']));
+      create policy zz_bare on public.gallery_reports for update using (public.current_user_is_privileged()) with check (public.current_user_is_privileged());`);
+    try {
+      expect(dropsIn(await noticesOf(after.db, LOOP_212))).toEqual(['gallery_comments UPDATE zz_or', 'gallery_votes DELETE zz_has_role']);
+      expect((await after.db.query("select policyname from pg_policies where policyname in ('zz_or', 'zz_has_role', 'zz_bare')")).rows.map((r) => r.policyname)).toEqual(['zz_bare']);
+    } finally {
+      await after.db.exec('drop policy if exists zz_or on public.gallery_comments; drop policy if exists zz_has_role on public.gallery_votes; drop policy if exists zz_bare on public.gallery_reports;');
+    }
+  });
+});
+
 describe("3. founder_seats: the holder's direct-update rule", () => {
   const RULE = 'Holder updates own founder seat';
   it('before 212: the rule stands, and the holder changes their seat row directly', async () => {

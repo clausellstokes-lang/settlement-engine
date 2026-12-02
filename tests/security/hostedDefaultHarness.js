@@ -181,8 +181,8 @@ export const OWNER_DEFAULT_READ_SQL = `select current_user as running_as,
 
 /**
  * Tables a page writes only through SECURITY DEFINER functions (212 PART 2): an INSERT, UPDATE, DELETE or ALL
- * rule on one of them for public, anon or authenticated is a row of the standing check, unless every
- * expression of the rule calls a staff test (STAFF_TEST).
+ * rule on one of them for public, anon or authenticated is a row of the standing check, unless each
+ * expression of the rule IS a bare staff call (STAFF_TEST).
  */
 export const FUNCTION_ONLY_TABLES = Object.freeze(['gallery_comments', 'founder_seats', 'gallery_votes', 'gallery_reactions',
   'gallery_reports', 'gallery_map_reports', 'gallery_comment_reports']);
@@ -190,8 +190,8 @@ export const FUNCTION_ONLY_TABLES = Object.freeze(['gallery_comments', 'founder_
 /** Commands no page performs on a table that pages otherwise write (212 PART 6): an end-user rule for one is a row. */
 export const UNUSED_END_USER_COMMANDS = Object.freeze({ support_messages: Object.freeze(['UPDATE', 'DELETE']) });
 
-/** A staff test, as a rule's expression calls it: a rule all of whose expressions match is staff-only. */
-export const STAFF_TEST = '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\\(';
+/** A bare staff call, anchored (an expression that IS the call, nothing else): a rule all of whose expressions match is staff-only. */
+export const STAFF_TEST = '^(public\\.)?(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest)\\(\\)$';
 
 /**
  * INSERT rules that must hold a new row's staff-owned columns at their defaults (212): an INSERT (or ALL) rule on

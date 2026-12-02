@@ -12,7 +12,7 @@
 --           gallery_votes, gallery_reactions, gallery_reports, gallery_map_reports and
 --           gallery_comment_reports. Every INSERT, UPDATE, DELETE or ALL rule on them for public, anon
 --           or authenticated is dropped BY PROPERTY (whatever its name), each drop named in a NOTICE; a
---           rule whose every expression calls a staff test is kept. The pages write these tables
+--           rule each of whose expressions IS a bare staff call is kept. The pages write these tables
 --           through SECURITY DEFINER functions (add_gallery_comment, delete_gallery_comment,
 --           set_founder_display_optin, toggle_gallery_vote, toggle_gallery_reaction,
 --           report_gallery_dossier, report_gallery_map, report_gallery_comment), and the server as the
@@ -225,9 +225,9 @@ begin
                            'gallery_reports', 'gallery_map_reports', 'gallery_comment_reports')
        and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
        and p.roles && array['public', 'anon', 'authenticated']::name[]
-       -- kept: a rule whose every expression calls a staff test
-       and not (coalesce(p.qual, p.with_check) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\('
-                and coalesce(p.with_check, p.qual) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\(')
+       -- kept: a rule each of whose expressions IS a bare staff call (nothing else in it)
+       and not (coalesce(p.qual, p.with_check) ~ '^(public\.)?(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest)\(\)$'
+                and coalesce(p.with_check, p.qual) ~ '^(public\.)?(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest)\(\)$')
      order by 1, 2
   loop
     execute format('drop policy %I on public.%I', r.policyname, r.tablename);

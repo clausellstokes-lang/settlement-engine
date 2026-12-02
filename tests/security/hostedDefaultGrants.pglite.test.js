@@ -295,6 +295,12 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
   it('re-opened, S11 a rule whose USING calls a staff test but whose CHECK does not: the check returns its row', () => reopened(
     'create policy zz_s11half on public.gallery_reports for update using (public.current_user_is_support_or_higher()) with check (true)',
     'drop policy zz_s11half on public.gallery_reports', 'rule public.gallery_reports [UPDATE]: zz_s11half'));
+  it('re-opened, S12 a rule that ORs a staff call with an end-user branch: the check returns its row', () => reopened(
+    'create policy zz_s12or on public.gallery_comments for update using (public.current_user_is_support_or_higher() or auth.uid() = user_id)',
+    'drop policy zz_s12or on public.gallery_comments', 'rule public.gallery_comments [UPDATE]: zz_s12or'));
+  it('re-opened, S12 a rule written with has_role: the check returns its row', () => reopened(
+    "create policy zz_s12hr on public.gallery_votes for delete using (public.has_role(auth.uid(), array['admin']))",
+    'drop policy zz_s12hr on public.gallery_votes', 'rule public.gallery_votes [DELETE]: zz_s12hr'));
   it('a staff-only rule on one of those tables is not a row (every expression calls a staff test)', async () => {
     await chain.db.exec('create policy zz_staff on public.gallery_comments for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())');
     try {
