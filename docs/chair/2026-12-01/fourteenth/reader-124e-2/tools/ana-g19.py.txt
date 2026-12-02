@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+# READER 124e-2: the walk's failing chains against the chair's 124e-19 guard, emulated (g19table.jsonl): a chain is CLOSED if an
+# act in it is refused at its door (an act's name at the born door; the put-back at the door after P > N), else RESIDUAL.
+# Failing as in ana-final.py: a bad record or copy leaf, or (put-back) the copy's tokens stranded / pointing elsewhere.
+import json,sys,collections
+SEEN=set()
+g={}
+for l in open(sys.argv[1]):
+    r=json.loads(l); g[(r['town'],r['P'])]=r
+done={}; rows=[]
+for f in sys.argv[2:]:
+    for l in open(f):
+        r=json.loads(l)
+        if r.get('done'): done[(r['town'],r['P'])]=r
+        elif 'chain' in r and 'refused' not in r:
+            k=(r['town'],r['P'],r['chain'])
+            if k in SEEN: continue  # a row written twice (a worker stopped after starting a power another walked)
+            SEEN.add(k); rows.append(r)
+res=collections.Counter(); resEx={}; closedBy=collections.Counter(); fails=0; nog=set()
+pbRefusedPowers=set()
+for r in rows:
+    key=(r['town'],r['P'])
+    if key not in done: continue
+    pb=r['putBack']
+    recF=r['rec']['bad']>0; tokF=pb and (r['copy']['tok']['stranded']>0 or r['copy']['tok']['otherRow']>0)
+    copF=r['copy']['bad']>0 or tokF
+    if not (recF or copF): continue
+    fails+=1
+    t=g.get(key)
+    if not t: nog.add(key); continue
+    acts=r['chain'].split('>')
+    closed=None
+    for i,a in enumerate(acts):
+        if a=='P':
+            if t['putBackAfterN']['refused']: closed='P(put-back refused)'; pbRefusedPowers.add(key); break
+            continue
+        if a in t['atBirth'] and t['atBirth'][a]['refused']: closed=a; break
+    if closed: closedBy[closed]+=1; continue
+    cls='+'.join(sorted(set(a for a in acts if a not in ('N','X','P')))) or 'fresh'
+    side=('rec' if recF else '')+('copy' if copF else '')
+    tags=collections.Counter()
+    for s in ('rec','copy'):
+        for k,v in r[s]['tags'].items(): tags[k]+=v
+    k2=(cls,'PB' if pb else 'mid',side)
+    res[k2]+=1
+    resEx.setdefault(k2,[]).append((r['town'],r['P'],r['chain'],dict(tags),(r['rec']['ex'] or r['copy']['ex'] or [str(r['copy']['tok'])])[:1]))
+print('failing nodes', fails, '; powers without a g19 row', len(nog))
+print('closed by', dict(closedBy))
+print('RESIDUAL (no act the 124e-19 guard refuses):')
+for k,v in sorted(res.items()): print(' ',k,v)
+print('powers per residual class:')
+for k,v in sorted(resEx.items()):
+    pw=collections.Counter((x[0],x[1]) for x in v)
+    print(' ',k, dict(pw))
+    for x in v[:2]: print('     ',str(x)[:420])

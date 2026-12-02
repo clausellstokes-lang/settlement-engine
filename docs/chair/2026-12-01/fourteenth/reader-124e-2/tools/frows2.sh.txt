@@ -1,0 +1,11 @@
+#!/bin/sh
+# READER 124e-2 (4): the first reader's own tools at the tip and the line, one at a time (subsets named in the FINAL)
+S=/tmp/claude-0/-home-user-settlement-engine/3f125a45-017a-57a9-a672-3173e61f3025/scratchpad
+L=$S/logs/frows.log
+run() { echo "$(date -u +%T) START $1" >> $L; }
+fin() { echo "$(date -u +%T) DONE $1 $(tail -1 $S/logs/$1.log)" >> $L; }
+for T in tip base; do run u3-$T; cd /home/user/$T && PLAN=$S/plan-CV.json STEP=15 PLANTS=1 OUT=$S/out/u3-$T.jsonl $S/run.sh /home/user/$T $S/probes/u3-$T.test.js $S/logs/u3-$T.log jsdom; fin u3-$T; done
+SH=old,ii,of,the,twice,lower,thelow,bracket,slash,guard,one,article,other,person,house,z1
+for T in tip base; do run u1-$T; cd /home/user/$T && PLAN=$S/plan-CV.json STEP=30 SHAPES=$SH OUT=$S/out/u1-$T.jsonl $S/run.sh /home/user/$T $S/probes/u1-$T.test.js $S/logs/u1-$T.log jsdom; fin u1-$T; done
+for T in tip base; do run u1dom-$T; cd /home/user/$T && PLAN=$S/plan-CV.json STEP=15 SHAPES=person,z1,the,lower,old OUT=$S/out/u1dom-$T.jsonl $S/run.sh /home/user/$T $S/probes/u1dom-$T.test.js $S/logs/u1dom-$T.log; fin u1dom-$T; done
+echo "$(date -u +%T) FROWS2 END" >> $L

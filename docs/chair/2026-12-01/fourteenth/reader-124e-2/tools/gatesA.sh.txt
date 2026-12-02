@@ -1,0 +1,14 @@
+#!/bin/sh
+# READER 124e-2: the deterministic gates (typechecks at the tip; builds of line, tip and pre-guard tip with first-paint sizes),
+# one step at a time; each step's exit to its own log and to gates.log
+S=/tmp/claude-0/-home-user-settlement-engine/3f125a45-017a-57a9-a672-3173e61f3025/scratchpad
+L=$S/logs/gates.log
+step() { echo "$(date -u +%T) START $1" >> $L; }
+done_() { echo "$(date -u +%T) DONE $1 exit $2" >> $L; }
+step typecheck-ratchet-tip; cd /home/user/tip && npm run typecheck:ratchet > $S/logs/typecheck-ratchet-tip.log 2>&1; e=$?; echo "EXIT $e" >> $S/logs/typecheck-ratchet-tip.log; done_ typecheck-ratchet-tip $e
+step typecheck-strict-tip; cd /home/user/tip && npm run typecheck:domain:strict > $S/logs/typecheck-strict-tip.log 2>&1; e=$?; echo "EXIT $e" >> $S/logs/typecheck-strict-tip.log; done_ typecheck-strict-tip $e
+for T in base tip preguard; do
+  step build-$T; cd /home/user/$T && rm -rf dist && npm run build > $S/logs/build-$T.log 2>&1; e=$?; echo "EXIT $e" >> $S/logs/build-$T.log; done_ build-$T $e
+  node $S/sizes.mjs /home/user/$T/dist > $S/out/sizes-$T.json 2>> $S/logs/build-$T.log
+done
+echo "$(date -u +%T) GATES-A END" >> $L

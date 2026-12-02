@@ -1,0 +1,31 @@
+import json,sys,collections
+def load(f):
+    births={}; car=[]
+    for l in open(f):
+        r=json.loads(l)
+        if 'birth' in r: births[r['birth']]=r['sha']
+        else: car.append(r)
+    return births,car
+bt,ct=load(sys.argv[1]); bb,cb=load(sys.argv[2])
+eq=sum(1 for k in bt if bb.get(k)==bt[k]); print(f"births: tip {len(bt)}, line {len(bb)}, byte-equal {eq}")
+diff=[k for k in bt if bb.get(k)!=bt[k]]; print('  differing:', diff[:5])
+for name,car in (('tip',ct),('line',cb)):
+    exact=[r for r in car if r['carriedBy']]; fold=[r for r in car if not r['carriedBy'] and r['carriedFolded']]
+    kinds=collections.Counter(x.split(':')[0] for r in exact for x in r['carriedBy'])
+    fk=collections.Counter(x.split(':')[0] for r in fold for x in r['carriedFolded'])
+    byname=collections.Counter((r['P'], tuple(r['carriedBy'])) for r in exact)
+    towns=collections.Counter(r['town'].split(':')[0] for r in exact)
+    print(f"{name}: carried (case kept) {len(exact)} powers in {len(set(r['town'] for r in exact))} towns {dict(towns)}, by kind {dict(kinds)}; case-folded only {len(fold)} ({dict(fk)})")
+    print('   by name:', collections.Counter(r['P']+' <- '+','.join(sorted(set(x.split(':')[0]+':'+(x.split(':',1)[1] if x.split(':',1)[1]!=r['P'] else '=') for x in r['carriedBy']))) for r in exact).most_common(10))
+    print('   folded by name:', collections.Counter(r['P']+' <- '+','.join(sorted(set(r['carriedFolded']))) for r in fold).most_common(8))
+    for grp,rows in (('exact',exact),('folded',fold)):
+        s=collections.Counter()
+        for r in rows:
+            s['recMovedFwd']+=r['recCarrierLeavesMovedForward']; s['copyMovedFwd']+=r['copyCarrierLeavesMovedForward']
+            s['recBackUnlike']+=r['recBackUnlike']; s['copyBackUnlike']+=r['copyBackUnlike']
+            if r['recBackUnlike'] or r['copyBackUnlike']: s['powersNotBack']+=1
+        print(f"   {grp}: {dict(s)}")
+    ex=[r for r in car if r['recBackUnlike'] or r['copyBackUnlike']][:2]
+    for r in ex: print('   EX not back:', r['town'], r['P'], r['backEx'])
+    exf=[r for r in exact if r['recEx'] or r['copyEx']][:2]
+    for r in exf: print('   EX forward:', r['town'], r['P'], (r['recEx']+r['copyEx'])[:2])

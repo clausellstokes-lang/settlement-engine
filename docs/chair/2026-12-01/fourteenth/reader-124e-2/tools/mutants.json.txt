@@ -1,0 +1,177 @@
+[
+ {
+  "id": "R-G1",
+  "what": "the guard does not trim the names it compares",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "const text = (v) => (typeof v === 'string' ? v.trim() : '');",
+  "new": "const text = (v) => (typeof v === 'string' ? v : '');"
+ },
+ {
+  "id": "R-G2",
+  "what": "the guard compares powers' names case-insensitively (stricter than the named limit)",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "    if (label && label === name) return { kind: 'power', name };",
+  "new": "    if (label && label.toLowerCase() === name.toLowerCase()) return { kind: 'power', name };"
+ },
+ {
+  "id": "R-G3",
+  "what": "the queue's availability does not ask the guard (admission and before apply)",
+  "file": "src/store/settlementPendingEdits.js",
+  "old": "    const held = powerNameHeldBy(settlement, target.currentName, payload.newName);",
+  "new": "    const held = null;"
+ },
+ {
+  "id": "R-G4",
+  "what": "the store's writer does not re-ask inside its producer",
+  "file": "src/store/settlementRenameHelpers.js",
+  "old": "    if (powerNameHeldBy(state.settlement, oldName, trimmed)) return; // 124e-10 (3), re-read inside the producer",
+  "new": ""
+ },
+ {
+  "id": "R-G5",
+  "what": "the Workbench field asks with the names swapped",
+  "file": "src/components/dossier/WorkbenchFactionRename.jsx",
+  "old": "    const held = powerNameHeldBy(settlement, currentName, draft);",
+  "new": "    const held = powerNameHeldBy(settlement, draft, currentName);"
+ },
+ {
+  "id": "R-G6",
+  "what": "the guard reads only the first person",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  const people = Array.isArray(s.npcs) ? s.npcs : [];",
+  "new": "  const people = Array.isArray(s.npcs) ? s.npcs.slice(0, 1) : [];"
+ },
+ {
+  "id": "R-G7",
+  "what": "the guard reads only the first two powers",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  const rows = Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [];",
+  "new": "  const rows = Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions.slice(0, 2) : [];"
+ },
+ {
+  "id": "R-T1",
+  "what": "a token moves though another power derives the OLD name's id",
+  "file": "src/domain/factionRename.js",
+  "old": "  return others.includes(idOld) || others.includes(idNew) ? HOLD_TOKENS : { move: true };",
+  "new": "  return others.includes(idNew) ? HOLD_TOKENS : { move: true };"
+ },
+ {
+  "id": "R-T2",
+  "what": "a token moves though another power derives the NEW name's id",
+  "file": "src/domain/factionRename.js",
+  "old": "  return others.includes(idOld) || others.includes(idNew) ? HOLD_TOKENS : { move: true };",
+  "new": "  return others.includes(idOld) ? HOLD_TOKENS : { move: true };"
+ },
+ {
+  "id": "R-T3",
+  "what": "a token shown in upper case takes the new name by the prose rule",
+  "file": "src/domain/factionRename.js",
+  "old": " : token[3] === oldName.toUpperCase() ? newName.toUpperCase()",
+  "new": ""
+ },
+ {
+  "id": "R-C1",
+  "what": "the copy's list entries matched to the record's by position only, never by id",
+  "file": "src/domain/factionRename.js",
+  "old": "          const match = typeof id === 'string' && id ? twins.find((t) => isRecord(t) && t.id === id) : twins[i];",
+  "new": "          const match = twins[i];"
+ },
+ {
+  "id": "R-C2",
+  "what": "the tension follows a title only as written, never capitalised at a sentence's head",
+  "file": "src/domain/factionRename.js",
+  "old": "    if (!moves.has(cap(was))) moves.set(cap(was), cap(now));",
+  "new": ""
+ },
+ {
+  "id": "R-C3",
+  "what": "a text that IS the old name takes it whole only when not padded",
+  "file": "src/domain/factionRename.js",
+  "old": "  if (text.trim() === oldName) return text.replace(oldName, () => newName);",
+  "new": "  if (text === oldName) return newName;"
+ },
+ {
+  "id": "R-C4",
+  "what": "the head-of-sentence article form dropped",
+  "file": "src/domain/factionRename.js",
+  "old": "    ...(wholeFirst ? [whole, head] : [head, whole]),",
+  "new": "    whole,"
+ },
+ {
+  "id": "R-C5",
+  "what": "a neighbour's copy takes the host's whole cascade",
+  "file": "src/domain/factionRename.js",
+  "old": "    if (typeof opts.host === 'string') {",
+  "new": "    if (false) {"
+ },
+ {
+  "id": "R-C6",
+  "what": "the store hands a neighbour save the host's options (no host)",
+  "file": "src/store/settlementRenameHelpers.js",
+  "old": "    const power = saveId === activeSaveId ? { storeKind: true } : { host: hostName };",
+  "new": "    const power = { storeKind: true };"
+ },
+ {
+  "id": "B-a1",
+  "what": "(builder) the copy's leaf equal to the record's takes the prose rule too",
+  "file": "src/domain/factionRename.js",
+  "old": "        if (v === twin || COPY_HOMES.has(path)) return v;",
+  "new": "        if (COPY_HOMES.has(path)) return v;"
+ },
+ {
+  "id": "B-a3",
+  "what": "(builder) no cascade on the copy",
+  "file": "src/domain/factionRename.js",
+  "old": "    let changed = copy ? applyFactionRenameToSettlement(copy, oldName, newName, { storeKind: !!opts.storeKind }).changed : false;",
+  "new": "    let changed = false;"
+ },
+ {
+  "id": "B-a7",
+  "what": "(builder) the daily life not walked",
+  "file": "src/domain/factionRename.js",
+  "old": "    const daily = aiDailyLife == null ? aiDailyLife : own(deepClone(aiDailyLife), undefined, '\\u0000');",
+  "new": "    const daily = aiDailyLife;"
+ },
+ {
+  "id": "B-t3",
+  "what": "(builder) the cascade's homes hold tokens out but never move them",
+  "file": "src/domain/factionRename.js",
+  "old": "  const tokens = tokenMoveOf(power, oldName, newName);",
+  "new": "  const tokens = HOLD_TOKENS;"
+ },
+ {
+  "id": "B-t4",
+  "what": "(builder) the token keeps its old id",
+  "file": "src/domain/factionRename.js",
+  "old": "    return `\\u27E6${token[1]}:${factionIdFromName(newName)}|${shown}\\u27E7`;",
+  "new": "    return `\\u27E6${token[1]}:${idOld}|${shown}\\u27E7`;"
+ },
+ {
+  "id": "B-t5",
+  "what": "(builder) tokens not held out",
+  "file": "src/domain/factionRename.js",
+  "old": "  if (!text.includes('\\u27E6')) return substituteCore(text, oldName, newName);",
+  "new": "  return substituteCore(text, oldName, newName);"
+ },
+ {
+  "id": "F-M5",
+  "what": "(first reader's M5) the said-form arm dropped from the substitution",
+  "file": "src/domain/factionRename.js",
+  "old": "    saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(saidOld)})${WORD_ENDS}` : null,",
+  "new": "    null,"
+ },
+ {
+  "id": "F-M8",
+  "what": "(first reader's M8) the whole name without its word-start boundary",
+  "file": "src/domain/factionRename.js",
+  "old": "  const whole = `${WORD_STARTS}(?<whole>${escapeForRegex(oldName)})${WORD_ENDS}`;",
+  "new": "  const whole = `(?<whole>${escapeForRegex(oldName)})${WORD_ENDS}`;"
+ },
+ {
+  "id": "F-M12",
+  "what": "(first reader's M12) the library lane passes no power kind to the AI copy",
+  "file": "src/components/settlements/helpers.js",
+  "old": "  return { saveId, oldName, newName, kind: 'power', power: String(saveId) === String(hostSaveId) ? {} : { host: hostName } };",
+  "new": "  return { saveId, oldName, newName };"
+ }
+]

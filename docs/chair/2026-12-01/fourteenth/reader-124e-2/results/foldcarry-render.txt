@@ -1,0 +1,10 @@
+tip house=Merchant guilds (3-8)
+  born  : Stalls at the ⟦entity:faction.merchant_guilds|Merchant guilds⟧ (3-8) close at dusk; ⟦entity:faction.merchant_guilds|Merchant Guilds⟧ set the hours.
+     printed {"printed":"Stalls at the Merchant Guilds (3-8) close at dusk; Merchant Guilds set the hours.","links":["Merchant Guilds","Merchant Guilds"]}
+  renamed "Zyx Quorum": Stalls at the ⟦entity:faction.zyx_quorum|Merchant guilds⟧ (3-8) close at dusk; ⟦entity:faction.zyx_quorum|Zyx Quorum⟧ set the hours.
+     printed {"printed":"Stalls at the Zyx Quorum (3-8) close at dusk; Zyx Quorum set the hours.","links":["Zyx Quorum","Zyx Quorum"]}
+base house=Merchant guilds (3-8)
+  born  : Stalls at the ⟦entity:faction.merchant_guilds|Merchant guilds⟧ (3-8) close at dusk; ⟦entity:faction.merchant_guilds|Merchant Guilds⟧ set the hours.
+     printed {"printed":"Stalls at the Merchant Guilds (3-8) close at dusk; Merchant Guilds set the hours.","links":["Merchant Guilds","Merchant Guilds"]}
+  renamed "Zyx Quorum": Stalls at the ⟦entity:faction.merchant_guilds|Merchant guilds⟧ (3-8) close at dusk; ⟦entity:faction.merchant_guilds|Zyx Quorum⟧ set the hours.
+     printed {"printed":"Stalls at the Merchant guilds (3-8) close at dusk; Zyx Quorum set the hours.","links":[]}

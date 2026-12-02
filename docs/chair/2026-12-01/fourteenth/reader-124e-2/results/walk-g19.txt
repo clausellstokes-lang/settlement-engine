@@ -1,0 +1,24 @@
+failing nodes 226885 ; powers without a g19 row 0
+closed by {'H': 39917, 'T': 37238, 'L': 32089, 'S': 39981, 'Aps': 35843, 'B': 39057, 'P(put-back refused)': 2612}
+RESIDUAL (no act the 124e-19 guard refuses):
+  ('T', 'PB', 'copy') 20
+  ('T', 'mid', 'copy') 48
+  ('fresh', 'PB', 'copy') 40
+  ('fresh', 'mid', 'copy') 24
+  ('fresh', 'mid', 'reccopy') 16
+powers per residual class:
+  ('T', 'PB', 'copy') {('soak:soak1k-268', 'Monster Hunters / Adventurers'): 20}
+      ('soak:soak1k-268', 'Monster Hunters / Adventurers', 'N>X>T>P', {'other': 2}, ['.thesis [other]: ⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:factio => ⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:facti
+      ('soak:soak1k-268', 'Monster Hunters / Adventurers', 'N>T>N>P', {'other': 2}, ['.thesis [other]: ⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:factio => ⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:facti
+  ('T', 'mid', 'copy') {('soak:soak1k-268', 'Monster Hunters / Adventurers'): 48}
+      ('soak:soak1k-268', 'Monster Hunters / Adventurers', 'N>X>N>T', {'other': 2}, ['.thesis [other]: ⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:factio => ⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:facti
+      ('soak:soak1k-268', 'Monster Hunters / Adventurers', 'N>X>T', {'other': 2}, ['.thesis [other]: ⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:factio => ⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:faction
+  ('fresh', 'PB', 'copy') {('C:dp-town-14', 'Military/Guard'): 10, ('V:dp-village-96', 'Third Bloc (Neutrals)'): 10, ('soak:soak1k-268', 'Monster Hunters / Adventurers'): 10, ('C:dp-town-15', 'Military/Guard'): 10}
+      ('C:dp-town-14', 'Military/Guard', 'N>X>N>P', {'other': 1}, ['.thesis [other]: ⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authorities⟧, ⟦entity: => ⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authorities⟧, ⟦entity:faction.military_
+      ('C:dp-town-14', 'Military/Guard', 'N>X>P', {'other': 1}, ['.thesis [other]: ⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authorities⟧, ⟦entity: => ⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authorities⟧, ⟦entity:faction.military_gu
+  ('fresh', 'mid', 'copy') {('soak:soak1k-268', 'Craft Guilds'): 8, ('C:dp-town-33', 'Craft Guilds'): 8, ('C:dp-town-15', 'Merchant Guilds'): 8}
+      ('soak:soak1k-268', 'Craft Guilds', 'N', {'other': 1}, ['.npcs[4].goal.short [other]: Collect what is owed to the ⟦entity:faction.craft_guilds|craft guilds⟧ before the season is out. ⟨r⟩ => Collect what is owed to the ⟦entity:faction.zyx_quorum|zyx quorum⟧ before the season is out. ⟨r⟩'])
+      ('soak:soak1k-268', 'Craft Guilds', 'N>X', {'other': 1}, ['.npcs[4].goal.short [other]: Collect what is owed to the ⟦entity:faction.craft_guilds|craft guilds⟧ before the season is out. ⟨r⟩ => Collect what is owed to the ⟦entity:faction.ashen_hand|ashen hand⟧ before the season is out. ⟨r⟩'])
+  ('fresh', 'mid', 'reccopy') {('V:dp-city-32', 'Council of Syndics'): 8, ('V:dp-city-87', 'Council of Syndics'): 8}
+      ('V:dp-city-32', 'Council of Syndics', 'N', {'possessive': 2}, [".pressureSentence [possessive]: The Council of Syndics' hold on Wuzhen is weaker than it looks from outside. => The Zyx Quorum' hold on Wuzhen is weaker than it looks from outside."])
+      ('V:dp-city-32', 'Council of Syndics', 'N>X', {'possessive': 2}, [".pressureSentence [possessive]: The Council of Syndics' hold on Wuzhen is weaker than it looks from outside. => The Ashen Hand' hold on Wuzhen is weaker than it looks from outside."])

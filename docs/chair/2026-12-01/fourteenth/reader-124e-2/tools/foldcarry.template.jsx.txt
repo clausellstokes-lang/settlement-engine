@@ -1,0 +1,31 @@
+/** @vitest-environment jsdom */
+// READER 124e-2: a house whose name carries a power's name in another case ("Merchant guilds (3-8)" / "Merchant Guilds"), C dp-town-2.
+// The server's wrapper (case-insensitive) wraps the house's words as the power's token; then ONE plain fresh rename of the power.
+import { it, afterEach } from 'vitest';
+import { render, cleanup } from '@testing-library/react';
+import { appendFileSync, readFileSync } from 'node:fs';
+import ProseParagraph from 'TREE/src/components/ProseParagraph.jsx';
+import { DossierEntityContext } from 'TREE/src/components/dossier/DossierEntityContext.jsx';
+import { buildDossierEntityIndex } from 'TREE/src/domain/dossier/entityLinks.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+afterEach(cleanup);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const page = (s, text) => { const { container } = render(<DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(s), navigateToEntity: () => {}, scope: null }}><ProseParagraph text={text} /></DossierEntityContext.Provider>); const o = { printed: container.textContent, links: [...container.querySelectorAll('button, a')].map((b) => b.textContent) }; cleanup(); return o; };
+it('fold carry', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8'));
+  const row = plan.find((r) => r.seed === 'dp-town-2');
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const P = 'Merchant Guilds'; const house = born.institutions.map((i) => i.name).find((n) => /^Merchant guilds/.test(n));
+  const copy0 = clone(born);
+  copy0.thesis = `Stalls at the ${house} close at dusk; ${P} set the hours.`;
+  wrapEntityRefsInProse(copy0);
+  const rec = clone(born); FR.applyFactionRenameToSettlement(rec, P, 'Zyx Quorum', { storeKind: true });
+  const ai = { aiSettlement: copy0, aiDailyLife: null };
+  const next = typeof FR.powerRenameOfAiCopy === 'function' ? NM.applyPowerRenameToAiData(ai, FR.powerRenameOfAiCopy(rec, P, 'Zyx Quorum', { storeKind: true })) : NM.applyRenameToAiData(ai, P, 'Zyx Quorum');
+  appendFileSync(process.env.OUT, `TREE house=${house}\n  born  : ${copy0.thesis}\n     printed ${JSON.stringify(page(copy0, copy0.thesis))}\n  renamed "Zyx Quorum": ${next.aiSettlement.thesis}\n     printed ${JSON.stringify(page(next.aiSettlement, next.aiSettlement.thesis))}\n`);
+}, 600000);

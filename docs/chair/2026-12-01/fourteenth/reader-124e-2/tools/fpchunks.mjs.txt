@@ -1,0 +1,7 @@
+// READER 124e-2: first-paint chunks of a dist, raw bytes each, by name prefix
+import { readFileSync } from 'node:fs'; import { join } from 'node:path';
+const D = process.argv[2];
+const html = readFileSync(join(D, 'index.html'), 'utf8');
+const fp = [...html.matchAll(/<script[^>]*type="module"[^>]*src="([^"]+)"/g), ...html.matchAll(/<link[^>]*rel="modulepreload"[^>]*href="([^"]+)"/g)].map((m) => m[1].replace(/^\//, ''));
+const out = {}; for (const f of fp) out[f.replace(/-[A-Za-z0-9_-]{8}\.js$/, '')] = readFileSync(join(D, f)).length;
+console.log(JSON.stringify(out));

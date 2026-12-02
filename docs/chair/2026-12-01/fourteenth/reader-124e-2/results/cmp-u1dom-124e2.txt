@@ -1,0 +1,14 @@
+z2: {"tip":452,"paired":452,"fwdRecordEqual":452,"backRecordEqual":452,"fwdCopyEqual":452,"collFwdBoth":1}
+person: {"tip":452,"paired":452,"fwdRecordEqual":452,"backRecordEqual":452,"fwdCopyEqual":452,"backBoth":358,"backSameLeaves":358,"collBackBoth":358,"collFwdBoth":1}
+z1: {"tip":452,"paired":452,"fwdRecordEqual":452,"backRecordEqual":452,"fwdCopyEqual":452,"collFwdBoth":1}
+the: {"tip":394,"paired":394,"fwdRecordEqual":83,"backRecordEqual":381,"fwdCopyEqual":394,"fwdRecordDiffer":311,"backRecordDiffer":13,"backCured":13,"backBoth":2,"backSameLeaves":2,"collBackBoth":2}
+   the:backCured C:dp-city-0 Military/Guard -> The Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   the:backCured C:dp-city-15 Military/Guard -> The Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   the:backCured C:dp-city-60 Military/Guard -> The Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   the:backCured C:dp-city-75 Military/Guard -> The Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+lower: {"tip":452,"paired":452,"fwdRecordEqual":452,"backRecordEqual":452,"fwdCopyEqual":452,"backBoth":151,"backSameLeaves":151,"collFwdBoth":1}
+old: {"tip":452,"paired":452,"fwdRecordEqual":99,"backRecordEqual":99,"fwdCopyEqual":452,"fwdRecordDiffer":353,"backRecordDiffer":353,"backCured":353}
+   old:backCured C:dp-thorp-45 Feudal Stewardship -> Old Feudal Stewardship: base 1: .npcs[].goal.long: Lead the Feudal Stewardship one day, with Wissam ibn Rashid's blessing or without it. => Lead the Old Feudal Stewardship one day, with Wissam ibn Rashid's blessing or without it.
+   old:backCured C:dp-hamlet-0 Elder Council -> Old Elder Council: base 2: .npcs[].goal.short: Win two more people in the Elder Council over to their side before Hristina Lebedev notices. => Win two more people in the Old Elder Council over to their side before Hristina Lebedev notices.
+   old:backCured C:dp-hamlet-15 Headman's Authority -> Old Headman's Authority: base 2: .npcs[].goal.long: Leave the Headman's Authority stronger than they found it, with Lakin Ek still second and content. => Leave the Old Headman's Authority stronger than they found it, with Lakin Ek still second and content.
+   old:backCured C:dp-hamlet-30 Elder Council -> Old Elder Council: base 2: .npcs[].goal.short: Show the rest of the Elder Council that Uinal Chel can be wrong, without ever saying so aloud. => Show the rest of the Old Elder Council that Uinal Chel can be wrong, without ever saying so aloud.

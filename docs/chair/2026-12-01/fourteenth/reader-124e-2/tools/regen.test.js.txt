@@ -1,0 +1,26 @@
+/** @vitest-environment jsdom */
+// READER 124e-2 (2): a regenerate that keeps the powers ("npcs", "history" sections) on towns stored at the LINE merged (S2) or
+// with a power named as a person (S3), opened at the tip: does it throw; the roster after; then a rename at the tip.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('/home/user/tip/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '/home/user/tip/src/store/index.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const S = () => useStore.getState();
+const tick = async (n = 10) => { for (let k = 0; k < n; k += 1) await new Promise((r) => setTimeout(r, 15)); };
+let seq = 0;
+it('regen on stored towns', async () => {
+  const rows = readFileSync(process.env.IN, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => (r.state === 'S2' || r.state === 'S3') && /town-14|village-90|city-60/.test(r.town));
+  for (const row of rows) {
+    for (const section of ['npcs', 'history']) {
+      seq += 1; const id = `save-rg-${seq}`;
+      const e = { id, name: row.settlement.name, tier: row.settlement.tier, settlement: clone(row.settlement), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: clone(row.aiData) };
+      useStore.setState((s) => { s.savedSettlements = [e]; s.activeSaveId = id; });
+      S().hydrateFromSave(e); useStore.setState((s) => { s.activeSaveId = id; });
+      let err = null; try { await S().regenSection(section, { remote: false }); await tick(); } catch (x) { err = String(x?.message || x).slice(0, 160); }
+      const roster = S().settlement.powerStructure.factions.map((f) => f.faction);
+      const r = await S().renameFaction(1, 'Ashen Hand'); await tick();
+      appendFileSync(process.env.OUT, JSON.stringify({ town: row.town, state: row.state, section, threw: err, rosterAfterRegen: roster, renameAfter: r?.changed ? 'changed' : r?.refused ? `refused:${r.refused.kind}` : 'idle', rosterAfterRename: S().settlement.powerStructure.factions.map((f) => f.faction) }) + '\n');
+    }
+  }
+}, 1800000);

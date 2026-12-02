@@ -1,0 +1,7 @@
+tip {"towns":120,"C":60,"V":60,"renameMovedTowns":{"C":0,"V":0},"renameMovedCards":0,"reloadMovedTowns":0,"quotes":620} 
+  
+PLANTS {"towns":120,"removeFirstTowns":80,"removeFirstMovedPower":134,"removeFirstMovedOther":80,"removeMidTowns":44,"coupKeptPositions":37,"coupTowns":80,"coupMovedPowerTowns":65,"coupAppended":43,"coupRenamedInPlace":43,"occTowns":120,"occAppendedAfter":0,"libMoved":70,"occAddShifted":120,"occAddRedealt":46,"addAtEnd":120,"addMovedPower":4,"dupHoldsDupIds":0,"dupHoldsLost":0,"dupHeldMoved":0} 
+ OCC-ADD C:dp-thorp-30: Harrow Lodge 2->1, quote null -> npc_shepherd_collective|SAID.power.seat-secure.14; moved Iron Legion Authority, Harrow Lodge
+OCC-ADD C:dp-thorp-45: Harrow Lodge 2->1, quote null -> npc_lord_s_reeve|SAID.power.seat-secure.3; moved Iron Legion Authority, Harrow Lodge
+OCC-ADD C:dp-thorp-60: Harrow Lodge 2->1, quote null -> npc_shepherd_collective|SAID.power.seat-secure.14; moved Iron Legion Authority, Harrow Lodge
+OCC-ADD C:dp-thorp-90: Harrow Lodge 2->1, quote null -> npc_shepherd_collective|SAID.power.seat-secure.5; moved Iron Legion Authority, Harrow Lodge

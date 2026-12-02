@@ -1,7 +1,7 @@
 # READER 124e, SECOND SEAT — STATE
 
 Seat: READER 124e (a power's rename carried through), second seat, for the fourteenth chair (session_019yED1NvWK6am5kNmc2radA).
-Start file: `docs/chair/2026-12-01/fourteenth/prompts/START-READER-124E-2.txt` on `lane/chair-2026-11-08`. Opus, max effort.
+Start file: `docs/chair/2026-12-01/fourteenth/prompts/START-READER-124E-2.txt` on `lane/chair-2026-11-08`.
 Judged: `lane/stack-124e-power-cascade-2026-11-30` at exactly 3e0d0a95d6f470203193081c30a5bf0adb3a3d25, against the line
 `lane/join-2026-11-14` at 08bbea4e7. Worktrees (scratch, outside the repository): `/home/user/tip` (3e0d0a95d), `/home/user/base`
 (08bbea4e7), `/home/user/chair` (the chair's record, read-only). CONFIRMED = executed or rendered by this seat; UNVERIFIED otherwise.
@@ -26,7 +26,13 @@ Judged: `lane/stack-124e-power-cascade-2026-11-30` at exactly 3e0d0a95d6f4702031
 - The doors (2) measured: `NOTES.md` D1 to D8, rows `results/doors-{tip,base}.jsonl`.
 - The walk running in four workers (`towns-w1..w4`: the builder's 7 towns whole, 36 more powers of C, V and the soak).
 
+- 05:39 UTC the INTERIM sent (born carries; case-folded carries; failing acts; 124e-13's wording).
+- 06:17 UTC **STOPPER 4 SENT** (CONFIRMED through the real store, `results/store-the.txt`): a FRESH name opening with "The",
+  put back, adds "The" where the power's bare name opens a sentence of the copy; the line byte for byte.
+- 06:03 to 07:20 UTC: the chair's 124e-19 emulated; anything born (all 1,800 births); the record's said-form positions; the
+  walk ended (55 powers); the first reader's tools re-run (`u3`, `u1`, `u1dom`); the token count over every born power; builds,
+  first paint, typechecks; the slice and tests/lint at tip and line. Everything in `NOTES.md`, rows under `results/`.
+- The FINAL: `FINAL-2-READER-124E.md`.
+
 ## NEXT
-- The census of power names (running), then the walk over the builder's 20 powers and 30+ more (C, V, the soak), three workers.
-- Then (2) the guard at every door, (3) stored records, (4)-(5) F1-F7 and the tokens, (6) births, (7)-(8) tests, mutants, slice,
-  gates, sizes, (9)-(10) the FINAL.
+- A short addendum on the builder's new sha, when the chair asks.

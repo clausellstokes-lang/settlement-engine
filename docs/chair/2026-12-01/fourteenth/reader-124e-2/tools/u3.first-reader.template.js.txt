@@ -1,0 +1,128 @@
+/** @vitest-environment jsdom */
+// READER 124e, U3: the voices' power card key under a DM's renames and the roads that move rows, through the REAL store
+// (`useStore`, only lib/saves.js stubbed) and the pulse's own appliers. Reads only; one jsonl line per town to $OUT.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from 'TREE/src/store/index.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { voicePlanOf, OWNER_AUDIENCE } from 'TREE/src/domain/voices/voicePlan.js';
+import { governingFactionOf, nameOf, transferRulingPower } from 'TREE/src/domain/rulingPower.js';
+import { installOccupationAuthority, liftOccupationAuthority } from 'TREE/src/domain/worldPulse/applyWorldPulseOccupationAuthority.js';
+import { occupationLiftTransfer } from 'TREE/src/domain/worldPulse/occupation.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let seq = 0; let SAVE = '';
+function open(rec) {
+  seq += 1; SAVE = `save-u3-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const names = (rec) => (rec?.powerStructure?.factions || []).map((f) => String(f?.faction ?? f?.name ?? ''));
+// a plan keyed two ways: power cards by position (`@i`) and by name (`#name`); other cards by kind:id
+function planOf(rec) {
+  const p = voicePlanOf(rec, { audience: OWNER_AUDIENCE });
+  const roster = names(rec);
+  const byId = new Map(p.cards.map((c) => [`${c.kind}:${c.id}`, c]));
+  const pos = {}; const nam = {}; const ids = p.cards.map((c) => `${c.kind}:${c.id}`);
+  for (const q of p.quotes.values()) {
+    const c = byId.get(`${q.kind}:${q.id}`); const v = `${q.speaker.id}|${q.lineId}`;
+    if (q.kind === 'power') { pos[`@${roster.indexOf(String(c?.label ?? ''))}`] = v; nam[`#${c?.label}`] = v; } else { pos[`${q.kind}:${q.id}`] = v; nam[`${q.kind}:${q.id}`] = v; }
+  }
+  const powerIds = p.cards.filter((c) => c.kind === 'power').map((c) => c.id);
+  return { pos, nam, dupIds: powerIds.length - new Set(powerIds).size, n: p.quotes.size, ids };
+}
+const diff = (a, b) => { const out = []; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (a[k] !== b[k]) out.push(k); return out; };
+const ADJ = ['Harrow', 'Lattice', 'Brindle', 'Quillon', 'Marrow', 'Tessel', 'Vantage', 'Corbel', 'Plinth', 'Gimlet', 'Sorrel', 'Fathom'];
+it('u3', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const STEP = Number(process.env.STEP || 3); const PART = Number(process.env.PART || 0); const PARTS = Number(process.env.PARTS || 1);
+  const PLANTS = process.env.PLANTS === '1';
+  for (let i = 0; i < plan.length; i += STEP) {
+    if (Math.floor(i / STEP) % PARTS !== PART) continue;
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const roster = names(born);
+    const o = { seed: row.key ?? row.seed, powers: roster.length };
+    open(born); const P0 = planOf(S().settlement);
+    o.quotes = P0.n;
+    // (1) every power renamed through the store's action
+    for (let k = 0; k < roster.length; k += 1) await S().renameFaction(k, `${ADJ[k % ADJ.length]} Moot${k >= ADJ.length ? ` ${k}` : ''}`);
+    const P1 = planOf(S().settlement);
+    o.renameMoved = diff(P0.pos, P1.pos);
+    { const r = clone(S().settlement); for (const f of r?.powerStructure?.factions || []) delete f.kind; o.hRenamed = createHash('sha256').update(JSON.stringify(r)).digest('hex').slice(0, 16); }
+    // save and load again (the record as the store holds it, through a fresh hydrate), twice
+    const rec1 = clone(S().settlement); open(rec1); const L1 = planOf(S().settlement); open(clone(S().settlement)); const L2 = planOf(S().settlement);
+    o.reloadMoved = diff(P1.pos, L1.pos).length + diff(L1.pos, L2.pos).length;
+    if (PLANTS) {
+      // (2) a row removed (a plant: no DM road), the first and the middle
+      for (const k of [0, Math.floor(roster.length / 2)]) {
+        const r = clone(born); r.powerStructure.factions.splice(k, 1);
+        const P = planOf(r);
+        const moved = diff(P0.nam, P.nam);
+        o[`remove${k === 0 ? 'First' : 'Mid'}`] = { k, removed: roster[k], movedPower: moved.filter((x) => x.startsWith('#') && x !== `#${roster[k]}`).map((x) => `${roster.indexOf(x.slice(1))}`), movedOther: moved.filter((x) => !x.startsWith('#')).length };
+      }
+      // (3) a coup (transferRulingPower, the CHANGE_RULING_POWER event's own path)
+      const gov = governingFactionOf(born);
+      const pick = (born.powerStructure?.factions || []).filter((f) => f !== gov && f?.isGoverning !== true).sort((a, b) => Number(b.power) - Number(a.power))[0];
+      if (pick) {
+        const c = transferRulingPower(clone(born), nameOf(pick), { cause: 'coup', demoteIncumbent: true });
+        if (!c.error) { const after = names(c.settlement); o.coup = { kept: roster.every((n, j) => after[j] === n), before: roster.length, after: after.length, renamedInPlace: roster.map((n, j) => (after[j] !== n ? `${j}:${n}->${after[j]}` : null)).filter(Boolean), movedPower: diff(P0.nam, planOf(c.settlement).nam).filter((x) => x.startsWith('#')).length };
+        } else o.coup = { error: String(c.error) };
+      }
+      // (4) a conquest and a liberation, by the pulse's own appliers (applyWorldPulse.js order)
+      const OCC = 'Iron Legion Authority';
+      let w = installOccupationAuthority(clone(born), OCC);
+      const t1 = transferRulingPower(w, OCC, { cause: 'conquest' });
+      if (!t1.error) {
+        w = t1.settlement; const afterConquest = names(w);
+        // the liberation as applyWorldPulse.js applies it: the pulse's own transfer (occupation.js :: occupationLiftTransfer, the
+        // foreign-seat key on), then liftOccupationAuthority, then transferRulingPower to the remnant
+        const tr = occupationLiftTransfer({ simulationRules: { foreignSeatEnabled: true } }, { settlement: w }, 7);
+        const lifted = tr ? liftOccupationAuthority(w, tr) : w;
+        const t2 = tr ? transferRulingPower(lifted, tr.toPowerName, { cause: tr.cause, tick: tr.tick }) : { error: 'no transfer' };
+        const libRec = t2.error ? lifted : t2.settlement; const afterLib = names(libRec);
+        const PC = planOf(w); const PL = planOf(libRec);
+        const appendedAfterOcc = afterConquest.slice(afterConquest.indexOf(OCC) + 1);
+        o.occupation = { born: roster, afterConquest, afterLib, occAt: afterConquest.indexOf(OCC), appendedAfterOcc, to: tr?.toPowerName ?? null,
+          libMovedVsConquest: diff(PC.pos, PL.pos).filter((x) => x.startsWith('@')).length, libError: t2.error ? String(t2.error) : null };
+        // a DM adds a power DURING the occupation (the store's ADD_FACTION), then the liberation: does the added row's position move?
+        open(w);
+        S().applyEvent({ id: `evt-occ-add-${seq}`, type: 'ADD_FACTION', targetId: 'Harrow Lodge', description: 'A new power.', payload: { name: 'Harrow Lodge' } });
+        const w2 = clone(S().settlement);
+        const tr2 = occupationLiftTransfer({ simulationRules: { foreignSeatEnabled: true } }, { settlement: w2 }, 8);
+        if (tr2) {
+          const lifted2 = liftOccupationAuthority(w2, tr2);
+          const t3 = transferRulingPower(lifted2, tr2.toPowerName, { cause: tr2.cause, tick: tr2.tick });
+          const lib2 = t3.error ? lifted2 : t3.settlement;
+          const P2 = planOf(w2); const P3 = planOf(lib2);
+          const before = names(w2).indexOf('Harrow Lodge'); const after = names(lib2).indexOf('Harrow Lodge');
+          o.occAdd = { before, after, rows: [names(w2).length, names(lib2).length], addedQuoteBefore: P2.nam['#Harrow Lodge'] ?? null, addedQuoteAfter: P3.nam['#Harrow Lodge'] ?? null,
+            movedByName: diff(P2.nam, P3.nam).filter((x) => x.startsWith('#')).map((x) => x.slice(1)), positionTakenBy: names(lib2)[before] ?? null };
+        }
+      } else o.occupation = { error: String(t1.error) };
+      // (5) a power added by the DM's event, then undone
+      open(born);
+      S().applyEvent({ id: `evt-add-${seq}`, type: 'ADD_FACTION', targetId: 'Harrow Lodge', description: 'A new power.', payload: { name: 'Harrow Lodge' } });
+      const addRec = clone(S().settlement); const PA = planOf(addRec);
+      o.add = { rows: names(addRec).length, at: names(addRec).indexOf('Harrow Lodge'), movedPower: diff(P0.pos, PA.pos).filter((x) => x.startsWith('@') && x !== `@${names(addRec).indexOf('Harrow Lodge')}`).length };
+      if (typeof S().undoLastEvent === 'function') { S().undoLastEvent(); o.add.undoMovedPower = diff(P0.pos, planOf(clone(S().settlement)).pos).filter((x) => x.startsWith('@')).length; o.add.undoRows = names(S().settlement).length; }
+      // (6) a rename to a name another power HOLDS (two rows one name), and to a name another power HELD
+      if (roster.length >= 2) {
+        open(born); await S().renameFaction(1, roster[0]);
+        const PD = planOf(clone(S().settlement));
+        o.dupHolds = { dupIds: PD.dupIds, rows: names(S().settlement).filter((n) => n === roster[0]).length, quotes: PD.n, lost: P0.n - PD.n };
+        open(born); await S().renameFaction(0, 'Harrow Moot'); await S().renameFaction(1, roster[0]);
+        const PH = planOf(clone(S().settlement));
+        o.dupHeld = { movedPower: diff(P0.pos, PH.pos).filter((x) => x.startsWith('@')).map((x) => x.slice(1)) };
+      }
+    }
+    say(o);
+  }
+}, 14_400_000);

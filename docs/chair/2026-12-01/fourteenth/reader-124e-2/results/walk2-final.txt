@@ -1,0 +1,16 @@
+powers 7; nodes 10241; refused {} = 0; clean nodes 1242
+('fresh', 'PB') {'unclean': 653, 'fail': 653, 'copyFail': 653, 'recFail': 500, 'worseLeafChain': 100, 'worseCopy': 16}
+('fresh', 'mid') {'unclean': 8346, 'fail': 7030, 'copyFail': 7030, 'recFail': 6044, 'worseCopy': 21}
+--- fresh-only failing powers:
+   85 ('C:dp-town-14', 'Town Mayor')
+   121 ('C:dp-town-14', 'Military/Guard')
+   85 ('V:dp-city-32', 'Council of Syndics')
+   85 ('V:dp-city-32', "Thieves' Guild")
+   96 ('C:dp-city-39', 'Merchant Guilds')
+   96 ('C:dp-city-39', "The Mages' Compact")
+   85 ('soak:soak1k-316', 'City Council')
+--- examples
+  ('fresh', 'PB', 'fail') ('C:dp-town-14', 'Town Mayor', 'N>Town>P', ['.arrivalScene [otherEntity]: Ripacolonia has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a bench beside a house. The gatehouse arch => Town Mayor has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a ben
+  ('fresh', 'PB', 'worseCopy') ('C:dp-town-14', 'Military/Guard', 'N>PerL>P', ['.thesis: born ⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Au | line ⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authorities
+  ('fresh', 'mid', 'fail') ('C:dp-town-14', 'Town Mayor', 'N>Town>N', ['.arrivalScene [otherEntity]: Ripacolonia has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a bench beside a house. The gatehouse arch => Zyx Quorum has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a ben
+  ('fresh', 'mid', 'worseCopy') ('C:dp-city-39', "The Mages' Compact", 'N>PerL>The', [".npcs[19].goal.long [doubled]: Outlast Sita Sahu in the Mages' Compact, and be ready when the place falls empty. => Outlast Sita Sahu in the The, and be ready when the place falls empty."])

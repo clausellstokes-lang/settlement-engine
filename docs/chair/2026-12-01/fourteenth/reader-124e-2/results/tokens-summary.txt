@@ -1,0 +1,5 @@
+towns 1800, powers 6678; the power's own tokens before 29600; moved to the new id 29600; left on the old id 0 (powers whose id another power shares: 0); faction tokens resolving to no power after the rename 0; copy back byte for byte (kind aside) 6030 of 6678
+tokens whose shown words are not the power's own forms (case kept): 40 on 40 powers; most common [('Merchant guilds', 40)]
+left on old id ex []
+unresolved ex []
+back fails ex [('C:dp-hamlet-23', 'Military/Guard'), ('C:dp-hamlet-38', 'Military/Guard'), ('C:dp-hamlet-43', 'Military/Guard'), ('C:dp-village-24', 'Military/Guard'), ('C:dp-village-34', 'Military/Guard'), ('C:dp-village-47', 'Military/Guard'), ('C:dp-village-90', 'Military/Guard'), ('C:dp-village-107', 'Military/Guard')] 648

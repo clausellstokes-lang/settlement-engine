@@ -1,0 +1,60 @@
+// READER 124e (second seat): THE RECORD's OWN PROSE, every power of every birth of C and V (1,800 towns, the tip's pipeline).
+// (a) SHAPES: where the record writes the power's forms, by position (a text that IS the name aside): the said form at a
+//     sentence's head; the said form capitalised NOT at a head (after a comma, colon, semicolon or a word); "the <body>" inside;
+//     the label opening a sentence (its bare name at a head); a said form without "The" (a slash or bracket name's first part).
+// (b) EFFECT: the tip's rename of the record to a fresh name opening with "The" ("The Iron Hand") and back, and to a fresh
+//     slash name ("Wardens / Scouts") and back: byte for byte or not (the stored kind aside). FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip/src/domain/density/densityCreateBoundary.js';
+import * as FRT from '/home/user/tip/src/domain/factionRename.js';
+import { powerSentenceName, powerNameAfterArticle } from '/home/user/tip/src/data/people/powerSentenceName.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const KIND_PATH = /^\.powerStructure\.factions\[\d+\]\.kind(\.|\[|$)/;
+const HEAD = /(^|[.?!…]["”')]?\s+)$/u;
+const WS = '(?<![\\p{L}\\p{N}\\p{M}_])'; const WE = '(?![\\p{L}\\p{N}\\p{M}_])';
+it('the record\'s own prose: said-form positions and fresh shapes put back', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8')) };
+  for (const K of ['C', 'V']) {
+    for (const row of plans[K]) {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const bl = leaves(born).filter(([p]) => !KIND_PATH.test(p)); const blm = new Map(bl);
+      const rows = [];
+      born.powerStructure.factions.forEach((f, fi) => {
+        const P = String(f.faction ?? f.name ?? ''); if (!P) return;
+        const said = powerSentenceName(P); const body = powerNameAfterArticle(P);
+        const shapes = { saidHead: 0, saidMidCap: 0, inside: 0, labelHead: 0, labelMid: 0, bareSaid: 0 }; const ex = {};
+        const note = (k, p, t) => { shapes[k] += 1; ex[k] ||= `${p}: ${t.slice(0, 160)}`; };
+        for (const [p, t] of bl) {
+          if (t.trim() === P) continue;
+          if (said !== P) {
+            const re = new RegExp(`${WS}${esc(said)}${WE}`, 'gu'); let x;
+            while ((x = re.exec(t))) {
+              // the said form inside the label itself ("The Guard" in "Military/Guard"? never; skip a hit inside the label)
+              const lab = t.indexOf(P, Math.max(0, x.index - P.length)); if (lab >= 0 && lab <= x.index && lab + P.length >= x.index + said.length) continue;
+              if (/^The /.test(said)) { if (HEAD.test(t.slice(0, x.index))) note('saidHead', p, t); else note('saidMidCap', p, t); }
+              else note('bareSaid', p, t);
+            }
+          }
+          if (body) { const ri = new RegExp(`${WS}the ${esc(body)}${WE}`, 'gu'); while (ri.exec(t)) note('inside', p, t); }
+          if (!/^The /.test(P)) { const rl = new RegExp(`${WS}${esc(P)}${WE}`, 'gu'); let y; while ((y = rl.exec(t))) { if (HEAD.test(t.slice(0, y.index))) note('labelHead', p, t); else note('labelMid', p, t); } }
+        }
+        const eff = {};
+        for (const F of ['The Iron Hand', 'Wardens / Scouts']) {
+          const r = clone(born);
+          FRT.applyFactionRenameToSettlement(r, P, F, { storeKind: true });
+          FRT.applyFactionRenameToSettlement(r, F, P, { storeKind: true });
+          const bad = leaves(r).filter(([p, t]) => !KIND_PATH.test(p) && blm.get(p) !== t);
+          eff[F] = { bad: bad.length, ex: bad.slice(0, 1).map(([p, t]) => `${p}: ${String(blm.get(p)).slice(0, 140)} => ${t.slice(0, 140)}`) };
+        }
+        rows.push({ fi, P, said, shapes, ex, eff });
+      });
+      say({ town: `${K}:${row.seed}`, rows });
+    }
+  }
+}, 86_400_000);

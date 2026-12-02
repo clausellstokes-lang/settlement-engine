@@ -1,0 +1,108 @@
+{"town":"C:dp-town-14","P":"Town Mayor","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Town Mayor","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Town Mayor","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Town Mayor","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Merchant Guilds","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Merchant Guilds","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Merchant Guilds","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Merchant Guilds","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Religious Authorities","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Religious Authorities","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Religious Authorities","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Religious Authorities","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Military/Guard","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":1,"ex":[".history.currentTensions[0].factions[0]: Military/Guard => The Guard"]}}
+{"town":"C:dp-town-14","P":"Military/Guard","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Military/Guard","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-14","P":"Military/Guard","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Council of Syndics","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Council of Syndics","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Council of Syndics","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Council of Syndics","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Thieves' Guild","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":1,"ex":[".history.currentTensions[0].factions[2]: Thieves' Guild => The Thieves' Guild"]}}
+{"town":"V:dp-city-32","P":"Thieves' Guild","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Thieves' Guild","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Thieves' Guild","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Merchant Guilds","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Merchant Guilds","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Merchant Guilds","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Merchant Guilds","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Religious Authorities","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Religious Authorities","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Religious Authorities","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"Religious Authorities","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"The Devout Circle","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"The Devout Circle","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"The Devout Circle","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-city-32","P":"The Devout Circle","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Merchant Guilds","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":1,"ex":[".history.currentTensions[1].factions[0]: Merchant Guilds => The Merchant Guilds"]}}
+{"town":"C:dp-city-39","P":"Merchant Guilds","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Merchant Guilds","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Merchant Guilds","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Religious Authorities","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":1,"ex":[".history.currentTensions[0].factions[2]: Religious Authorities => The Religious Authorities"]}}
+{"town":"C:dp-city-39","P":"Religious Authorities","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Religious Authorities","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Religious Authorities","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Noble Families","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Noble Families","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Noble Families","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Noble Families","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Merchant Guild Council","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":1,"ex":[".history.currentTensions[0].factions[0]: Merchant Guild Council => The Merchant Guild Council"]}}
+{"town":"C:dp-city-39","P":"Merchant Guild Council","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Merchant Guild Council","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Merchant Guild Council","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Arcane Orders","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Arcane Orders","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Arcane Orders","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"Arcane Orders","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"The Mages' Compact","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"The Mages' Compact","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"The Mages' Compact","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"The Mages' Compact","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"The Merchant Bloc","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"The Merchant Bloc","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"The Merchant Bloc","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-city-39","P":"The Merchant Bloc","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Feudal Appointee","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Feudal Appointee","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Feudal Appointee","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Feudal Appointee","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Landed Gentry","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Landed Gentry","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Landed Gentry","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Landed Gentry","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Merchant Guilds","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Merchant Guilds","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Merchant Guilds","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Merchant Guilds","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Religious Authorities","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Religious Authorities","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Religious Authorities","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Religious Authorities","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Military/Guard","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Military/Guard","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Military/Guard","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-15","P":"Military/Guard","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"The Independent Bloc","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"The Independent Bloc","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"The Independent Bloc","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"The Independent Bloc","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"Third Bloc (Neutrals)","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"Third Bloc (Neutrals)","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"Third Bloc (Neutrals)","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"Third Bloc (Neutrals)","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"Elder Council","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"Elder Council","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"Elder Council","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"V:dp-village-96","P":"Elder Council","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Guild Council","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Guild Council","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Guild Council","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Guild Council","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Merchant Guilds","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":1,"ex":[".history.currentTensions[0].factions[0]: Merchant Guilds => The Merchant Guilds"]}}
+{"town":"C:dp-town-2","P":"Merchant Guilds","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Merchant Guilds","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Merchant Guilds","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Military/Guard","F":"The Iron Hand","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Military/Guard","F":"Zyx Quorum","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Military/Guard","F":"Wardens / Scouts","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}
+{"town":"C:dp-town-2","P":"Military/Guard","F":"Sable Court (Exiles)","tip":{"bad":0,"ex":[]},"line":{"bad":0,"ex":[]}}

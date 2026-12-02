@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+# READER 124e-2: saidpos.jsonl tables: the record's own prose, said-form positions by class; fresh shapes put back
+import json,sys,collections
+towns=0; powers=0
+sh=collections.Counter(); shPw=collections.Counter(); shEx={}
+saidNe=0; saidNePw=collections.Counter()
+eff=collections.Counter(); effEx={}
+for l in open(sys.argv[1]):
+    t=json.loads(l); towns+=1
+    for r in t['rows']:
+        powers+=1
+        if r['said']!=r['P']: saidNe+=1; saidNePw[r['P']]+=1
+        for k,v in r['shapes'].items():
+            if v: sh[k]+=v; shPw[k]+=1; shEx.setdefault(k,(t['town'],r['P'],r['ex'].get(k)))
+        for F,v in r['eff'].items():
+            eff[(F,'fail' if v['bad'] else 'clean')]+=1
+            if v['bad']: effEx.setdefault(F,[]).append((t['town'],r['P'],v['bad'],v['ex'][:1]))
+print(f'towns {towns}, powers {powers}; powers whose said form differs from the label: {saidNe} {dict(saidNePw)}')
+for k in ['saidHead','saidMidCap','bareSaid','inside','labelHead','labelMid']:
+    print(f'  {k}: {sh[k]} occurrences on {shPw[k]} powers; ex {shEx.get(k)}')
+for k in sorted(eff): print(' ',k,eff[k])
+for F,v in effEx.items():
+    print('  FAIL',F,len(v),'powers;', v[:4])

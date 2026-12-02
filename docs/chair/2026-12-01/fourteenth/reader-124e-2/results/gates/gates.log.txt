@@ -1,0 +1,19 @@
+06:18:35 START typecheck-ratchet-tip
+06:19:57 DONE typecheck-ratchet-tip exit 0
+06:19:57 START typecheck-strict-tip
+06:21:17 DONE typecheck-strict-tip exit 0
+06:21:17 START build-base
+06:22:40 DONE build-base exit 137
+06:22:41 START build-tip
+06:22:58 gatesA and frows2 stopped (memory: the line's build was killed by the kernel, exit 137); both to be re-run when the walk ends
+06:56:15 START build-base
+06:57:37 DONE build-base exit 0
+06:58:48 START build-tip
+06:59:51 DONE build-tip exit 0
+07:01:03 START build-preguard
+07:02:04 DONE build-preguard exit 0
+07:03:14 START slice-tip
+07:17:29 gatesB's shell stopped (its slice-tip child left running, its exit read from slice-tip.log); slice-base and lint now in parallel (gatesC)
+07:17:29 START slice-base
+07:19:16 START lint-tip (beside slice-base)
+07:19:26 gatesC's shell stopped (slice-base child left running, exit read from its log; lint-base to follow by hand)

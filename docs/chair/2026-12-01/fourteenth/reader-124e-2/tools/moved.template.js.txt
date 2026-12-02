@@ -1,0 +1,90 @@
+/** @vitest-environment jsdom */
+// READER 124e (second seat), (6) NOTHING ELSE MOVED, one tree a run (TREE); rows hashed, compared across trees after.
+//  (a) every 15th birth of C and V (120): a TOWN's rename (`renameSettlement`) and a PERSON's rename (`renameNPC`) through the
+//      REAL store, the save carrying a server-built copy: record and copy hashed after each;
+//  (b) an advance of 50 ticks (50 one-week pulses, commit, now pinned) of a two-town realm (C dp-town-14, C dp-town-15), first
+//      as born, then with dp-town-14's "Merchant Guilds" renamed "Zyx Quorum" by TREE's cascade before the advance;
+//  (c) the world export (dm and player variants) of that renamed realm, before and after the advance;
+//  (d) a plain reroll: the same plan rows born again by a fresh pipeline call (every 15th), hashed.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from 'TREE/src/store/index.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { applyFactionRenameToSettlement } from 'TREE/src/domain/factionRename.js';
+import { simulateCampaignWorldPulse } from 'TREE/src/domain/worldPulse/advanceCampaignWorld.js';
+import { SIMULATION_RULE_PRESETS } from 'TREE/src/domain/worldPulse/simulationRules.js';
+import { ensureRegionalGraph } from 'TREE/src/domain/region/index.js';
+import { buildWorldExport } from 'TREE/src/lib/worldExport.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const sha = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 20);
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+const tick = async (n = 10) => { for (let k = 0; k < n; k += 1) await new Promise((r) => setTimeout(r, 10)); };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `${v} ⟨r⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function narrate(record) {
+  const c = clone(record);
+  c.thesis = `${(record.npcs || []).slice(0, 4).map((n) => n.name).join(', ')} and ${(record.powerStructure?.factions || []).map((x) => x.faction || x.name).join(', ')} hold ${record.name}. ⟨r⟩`;
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, Array.isArray(payload) ? { items: refine(payload) } : refine(payload)); } catch { /* shape */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+let seq = 0;
+function open(rec, copy) {
+  seq += 1; const id = `save-mv-${seq}`;
+  const e = { id, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: { morning: `${rec.name} wakes.` } } };
+  useStore.setState((s) => { s.savedSettlements = [e]; s.activeSaveId = id; });
+  S().hydrateFromSave(e); useStore.setState((s) => { s.activeSaveId = id; });
+  return id;
+}
+const NOW = '2026-07-12T00:00:00.000Z';
+it('nothing else moved', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8')) };
+  // (a) and (d)
+  for (const K of ['C', 'V']) {
+    for (let i = 0; i < plans[K].length; i += 15) {
+      const row = plans[K][i];
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const again = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const copy = narrate(born);
+      let id = open(born, copy);
+      await S().renameSettlement(id, `${born.name}ford`); await tick();
+      const town = { rec: sha(S().savedSettlements.find((x) => x.id === id)?.settlement), copy: sha(S().savedSettlements.find((x) => x.id === id)?.aiData) };
+      id = open(born, copy);
+      const pi = (born.npcs || []).findIndex((n) => typeof n?.name === 'string' && n.name.trim());
+      if (pi >= 0) { await S().renameNPC(pi, `${born.npcs[pi].name.split(' ')[0]} Quillane`); await tick(); }
+      const person = { rec: sha(S().settlement), copy: sha(S().savedSettlements.find((x) => x.id === id)?.aiData) };
+      say({ part: 'a', town: `${K}:${row.seed}`, born: sha(born), reroll: sha(again), townRename: town, personRename: person });
+    }
+  }
+  // (b) and (c)
+  const row14 = plans.C.find((r) => r.seed === 'dp-town-14'); const row15 = plans.C.find((r) => r.seed === 'dp-town-15');
+  const t14 = generateSettlementPipeline(birthConfig(row14.config), null, { seed: row14.seed, customContent: {} });
+  const t15 = generateSettlementPipeline(birthConfig(row15.config), null, { seed: row15.seed, customContent: {} });
+  for (const variant of ['born', 'renamed']) {
+    const a = clone(t14); if (variant === 'renamed') applyFactionRenameToSettlement(a, 'Merchant Guilds', 'Zyx Quorum', { storeKind: true });
+    let saves = [{ id: 's14', name: a.name, phase: 'canon', settlement: a, campaignState: { phase: 'canon', eventLog: [], locks: {} } }, { id: 's15', name: t15.name, phase: 'canon', settlement: clone(t15), campaignState: { phase: 'canon', eventLog: [], locks: {} } }];
+    let campaign = { id: 'r124e2', name: 'Reader Realm', settlementIds: ['s14', 's15'], regionalGraph: ensureRegionalGraph({ edges: [{ id: 'edge.s14.s15', from: 's14', to: 's15', relationshipType: 'trade_partner' }], channels: [] }, { now: NOW }), wizardNews: { currentTick: 0, entries: [] }, worldState: { rngSeed: 'r124e2', tick: 0, canonizedAt: NOW, simulationRules: SIMULATION_RULE_PRESETS.full_simulation.rules } };
+    const exportBefore = { dm: sha(buildWorldExport({ name: campaign.name, settlements: saves, worldState: campaign.worldState, regionalGraph: campaign.regionalGraph }, { variant: 'dm', generatedAt: NOW })), player: sha(buildWorldExport({ name: campaign.name, settlements: saves, worldState: campaign.worldState, regionalGraph: campaign.regionalGraph }, { variant: 'player', generatedAt: NOW })) };
+    let ticks = 0; let err = null;
+    try {
+      for (let k = 0; k < 50; k += 1) {
+        const result = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_week', commit: true, now: NOW, autoResolve: true });
+        campaign = { ...campaign, worldState: result.worldState ?? campaign.worldState, regionalGraph: result.regionalGraph ?? campaign.regionalGraph, wizardNews: result.wizardNews ?? campaign.wizardNews };
+        if (Array.isArray(result.settlementUpdates)) { const byId = new Map(result.settlementUpdates.map((u) => [String(u.saveId), u.settlement])); saves = saves.map((s) => (byId.has(s.id) ? { ...s, settlement: byId.get(s.id) } : s)); }
+        ticks += 1;
+      }
+    } catch (e) { err = String(e?.message || e).slice(0, 200); }
+    const exportAfter = { dm: sha(buildWorldExport({ name: campaign.name, settlements: saves, worldState: campaign.worldState, regionalGraph: campaign.regionalGraph }, { variant: 'dm', generatedAt: NOW })), player: sha(buildWorldExport({ name: campaign.name, settlements: saves, worldState: campaign.worldState, regionalGraph: campaign.regionalGraph }, { variant: 'player', generatedAt: NOW })) };
+    say({ part: 'b', variant, ticks, err, tick: campaign.worldState?.tick, world: sha(campaign.worldState), graph: sha(campaign.regionalGraph), towns: saves.map((s) => sha(s.settlement)), roster14: saves[0].settlement.powerStructure.factions.map((f) => f.faction), exportBefore, exportAfter });
+  }
+}, 7200000);

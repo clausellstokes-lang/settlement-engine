@@ -1,0 +1,30 @@
+import json,sys,collections
+for f in sys.argv[1:]:
+    rows=[json.loads(l) for l in open(f)]
+    print(f.split('/')[-1], len(rows), 'rows')
+    agg=collections.Counter()
+    for r in rows:
+        st=r['state']; o=r['open']
+        agg[(st,'rows')]+=1
+        bad=o['raw']['badN']+(o.get('narrated',{}).get('badN',0))
+        if bad: agg[(st,'badOpen')]+=1
+        if r['tokOpen']['unresolved']: agg[(st,'tokUnresolvedOpen')]+=r['tokOpen']['unresolved']
+        if r['tokOpen']['emptyShown']: agg[(st,'tokEmpty')]+=r['tokOpen']['emptyShown']
+        agg[(st,'tokens')]+=r['tokOpen']['faction']
+        a=r.get('afterRename')
+        if a:
+            b2=a['raw']['badN']+a.get('narrated',{}).get('badN',0)
+            if b2: agg[(st,'badAfter')]+=1
+            agg[(st,'tokUnresolvedAfter')]+=r['tokAfter']['unresolved']
+        if st=='S1':
+            agg[(st,'backRecordEqual')]+=1 if r.get('backRecordEqual') else 0
+            agg[(st,'backCopyEqual')]+=1 if r.get('backCopyEqual') else 0
+        if st=='S2':
+            ra=r.get('rosterAfter') or []
+            agg[(st,'stillMerged')]+=1 if len(ra)!=len(set(ra)) else 0
+        if st=='S3' and r.get('personLeaves'):
+            pl=r['personLeaves']; agg[(st,'personLeavesLost')]+=max(0,pl['opened']-pl['afterRenameAway']); agg[(st,'personCopyLeavesLost')]+=max(0,pl['copyOpened']-pl['copyAfter'])
+    for k in sorted(agg): print('  ',k,agg[k])
+    for r in rows:
+        if r['open']['raw']['badN'] or r['open'].get('narrated',{}).get('badN',0):
+            print('   BAD', r['town'], r['state'], r['open']['raw']['bad'][:2], r['open'].get('narrated',{}).get('bad',[])[:2]); break

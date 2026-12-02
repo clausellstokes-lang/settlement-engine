@@ -1,0 +1,25 @@
+dist/assets/SettlementPDF-J5CDHFsP.js                             196.29 kB │ gzip:  61.48 kB
+dist/assets/convergence-D-AYdwxU.js                               198.46 kB │ gzip:  68.13 kB
+dist/assets/vendor-html2canvas-DXEQVQnt.js                        201.04 kB │ gzip:  47.43 kB
+dist/assets/SettlementsPanel-CC6rgRP-.js                          252.41 kB │ gzip:  76.96 kB
+dist/assets/applyWorldPulse-m43PvgL9.js                           274.23 kB │ gzip:  92.74 kB
+dist/assets/npcComponents-CdQ2WvSZ.js                             289.32 kB │ gzip:  73.26 kB
+dist/assets/coherence-lazy-DfsSn7Fw.js                            308.51 kB │ gzip: 104.91 kB
+dist/assets/engine-core-BdKIKSaD.js                               329.71 kB │ gzip: 106.14 kB
+dist/assets/advanceInterval-GDLIRgJu.js                           471.39 kB │ gzip: 155.90 kB
+dist/assets/index-lQOUGGEF.js                                     493.67 kB │ gzip: 157.57 kB
+dist/assets/engine-Du5Tejxu.js                                    938.02 kB │ gzip: 307.72 kB
+dist/assets/vendor-pdf-Ds4WO0z-.js                              1,852.24 kB │ gzip: 616.94 kB
+dist/assets/data-lazy-B5qDW-YW.js                               2,032.54 kB │ gzip: 525.40 kB
+
+(!) Some chunks are larger than 2000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 58.56s
+
+> settlementforge@1.0.0 postbuild
+> node scripts/prerender-routes.mjs
+
+[prerender] wrote 313 static route documents (13 views + 15 gallery hubs + 274 compendium entries + 11 compendium sections) under dist/
+EXIT 0

@@ -1,0 +1,30 @@
+tip C:dp-town-14 Merchant Guilds
+  born : Merchant Guilds hold the market at Ripacolonia. Ask anyone in the square: Merchant Guilds set the price.
+  The Iron Hand: changed | thesis: The Iron Hand hold the market at Ripacolonia. Ask anyone in the square: The Iron Hand set the price.
+  Merchant Guilds: changed | thesis: The Merchant Guilds hold the market at Ripacolonia. Ask anyone in the square: Merchant Guilds set the price.
+  back byte for byte: false
+tip C:dp-town-14 Town Mayor
+  born : Town Mayor hold the market at Ripacolonia. Ask anyone in the square: Town Mayor set the price.
+  The Iron Hand: changed | thesis: The Iron Hand hold the market at Ripacolonia. Ask anyone in the square: The Iron Hand set the price.
+  Town Mayor: changed | thesis: The Town Mayor hold the market at Ripacolonia. Ask anyone in the square: Town Mayor set the price.
+  back byte for byte: false
+tip V:dp-city-32 Council of Syndics
+  born : Council of Syndics hold the market at Wuzhen. Ask anyone in the square: Council of Syndics set the price.
+  The Iron Hand: changed | thesis: The Iron Hand hold the market at Wuzhen. Ask anyone in the square: The Iron Hand set the price.
+  Council of Syndics: changed | thesis: The Council of Syndics hold the market at Wuzhen. Ask anyone in the square: Council of Syndics set the price.
+  back byte for byte: false
+base C:dp-town-14 Merchant Guilds
+  born : Merchant Guilds hold the market at Ripacolonia. Ask anyone in the square: Merchant Guilds set the price.
+  The Iron Hand: changed | thesis: The Iron Hand hold the market at Ripacolonia. Ask anyone in the square: The Iron Hand set the price.
+  Merchant Guilds: changed | thesis: Merchant Guilds hold the market at Ripacolonia. Ask anyone in the square: Merchant Guilds set the price.
+  back byte for byte: true
+base C:dp-town-14 Town Mayor
+  born : Town Mayor hold the market at Ripacolonia. Ask anyone in the square: Town Mayor set the price.
+  The Iron Hand: changed | thesis: The Iron Hand hold the market at Ripacolonia. Ask anyone in the square: The Iron Hand set the price.
+  Town Mayor: changed | thesis: Town Mayor hold the market at Ripacolonia. Ask anyone in the square: Town Mayor set the price.
+  back byte for byte: true
+base V:dp-city-32 Council of Syndics
+  born : Council of Syndics hold the market at Wuzhen. Ask anyone in the square: Council of Syndics set the price.
+  The Iron Hand: changed | thesis: The Iron Hand hold the market at Wuzhen. Ask anyone in the square: The Iron Hand set the price.
+  Council of Syndics: changed | thesis: Council of Syndics hold the market at Wuzhen. Ask anyone in the square: Council of Syndics set the price.
+  back byte for byte: true

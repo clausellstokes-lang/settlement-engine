@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+# READER 124e-2: bornarms.jsonl tables
+import json,sys,collections
+towns=0; powers=0
+hitK=collections.Counter(); hitArm=collections.Counter(); hitPw=set(); hitEx={}
+ciK=collections.Counter(); ciPw=set(); ciEx={}
+movedK=collections.Counter(); movedPw=set(); movedEx={}
+notBack=0; notBackEx=[]; notExact=0
+g19=0; g19Arms=collections.Counter(); g19Ex=collections.Counter(); g19Kinds=collections.Counter()
+for l in open(sys.argv[1]):
+    t=json.loads(l); towns+=1
+    for r in t['rows']:
+        powers+=1; key=(t['town'],r['P'])
+        for k,E,arm in r['hits']:
+            hitK[k]+=1; hitArm[(k,arm)]+=1; hitPw.add(key); hitEx.setdefault((k,arm),(t['town'],r['P'],E))
+        for k,E in r['ci']:
+            ciK[k]+=1; ciPw.add(key); ciEx.setdefault(k,(t['town'],r['P'],E))
+        for k,E,A in r['moved']:
+            movedK[k]+=1; movedPw.add(key); movedEx.setdefault(k,[]).append((t['town'],r['P'],E,A))
+        if not r['backClean']: notBack+=1; notBackEx.append((t['town'],r['P']))
+        if not r['backExact']: notExact+=1
+        if r['g19Back']>0:
+            g19+=1
+            for a,n in r['g19Arms'].items(): g19Arms[a]+=1
+            p=(r['g19Ex'] or '').split(':')[0]
+            import re
+            g19Kinds[re.sub(r'\[\d+\]','[]',p)]+=1
+print(f'towns {towns}, powers {powers}')
+print(f"(a) the born name's arms hit inside another entity's NAME: {len(hitPw)} powers; by kind {dict(hitK)}; by kind+arm {dict(hitArm)}")
+for k,v in hitEx.items(): print('     ex',k,v)
+print(f"    only case-folded: {len(ciPw)} powers; by kind {dict(ciK)}")
+for k,v in ciEx.items(): print('     ex',k,v)
+print(f"(b) a fresh rename moved another entity's NAME FIELD: {len(movedPw)} powers; by kind {dict(movedK)}")
+for k,v in movedEx.items(): print('     ex',k,v[:3])
+print(f"(c) fresh rename and back, record byte for byte (kind aside): {powers-notBack} of {powers}; not: {notBack} {notBackEx[:5]}; exact incl. kind: {powers-notExact}")
+print(f"(d) 124e-19 at the put-back door (born name's arms anywhere in the renamed record): refused {g19} of {powers}; arms (powers) {dict(g19Arms)}")
+for k,v in g19Kinds.most_common(12): print('     first hit at',k,v)

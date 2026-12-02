@@ -1,0 +1,95 @@
+// READER 124e (second seat): BORN CARRIES (the chair's interim (b)) and the births (6), one tree a run.
+// For every birth of C and V: the record's sha256; every power's born name searched WHOLE-WORD (case kept, and case folded) inside
+// every OTHER entity's name: other powers, people, houses/institutions, quarters, the town, neighbours; an exact equality counts.
+// For each power that is carried: ONE plain fresh rename ("Zyx Quorum") and back, by TREE's cascade (record) and TREE's copy rule
+// (a copy built by the server's passes over answers naming every entity, with its tokens): forward, every OTHER entity's name
+// counted in every leaf (a fall = a leaf of that entity moved); back, leaves unlike birth (the stored kind aside).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ww = (n, flags = 'gu') => new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(n)}(?![\\p{L}\\p{N}\\p{M}_])`, flags);
+const cnt = (t, re) => { re.lastIndex = 0; return (String(t).match(re) || []).length; };
+const KIND = /^\.powerStructure\.factions\[\d+\]\.kind(\.|\[|$)/;
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `${v} ⟨r⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answer(key, payload) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  if (key === 'connectionsMap') return { items: f.slice(0, 6).map((x, j) => ({ from: n[j]?.name || x.name, to: x.name, via: i[j % Math.max(1, i.length)]?.name || '', nature: 'reports to' })) };
+  if (key === 'frictionPoints') return { items: f.slice(0, 4).map((x, j) => ({ who: x.name, what: `${x.name} resents ${i[j]?.name || n[j]?.name || 'the reeve'} for an old slight. ⟨r⟩` })) };
+  if (key === 'tabNotes') return { power: `${f.map((x) => x.name).join(' and ')} weigh on the town. ⟨r⟩`, npcs: `${n.map((x) => x.name).join(', ')} hold the threads. ⟨r⟩` };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record) {
+  const c = clone(record);
+  c.thesis = `${(record.powerStructure?.factions || []).map((x) => x.faction || x.name).join(', ')} and ${(record.institutions || []).slice(0, 4).map((x) => x.name).join(', ')} hold the town. ⟨r⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, answer(key, payload)); } catch { /* shape */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+const nameAt = (rec, fi) => String(rec.powerStructure.factions[fi].faction ?? rec.powerStructure.factions[fi].name);
+function others(rec, fi) {
+  const E = [];
+  (rec.powerStructure?.factions || []).forEach((f, j) => { if (j !== fi) E.push(['power', String(f.faction ?? f.name ?? '')]); });
+  for (const n of rec.npcs || []) E.push(['person', String(n?.name || '')]);
+  for (const n of rec.institutions || []) E.push(['house', String(n?.name || '')]);
+  for (const q of rec.spatialLayout?.quarters || rec.quarters || []) E.push(['quarter', String(q?.name || '')]);
+  for (const q of rec.districts || []) E.push(['quarter', String(q?.name || '')]);
+  E.push(['town', String(rec.name || '')]);
+  for (const n of rec.neighbourNetwork || []) E.push(['neighbour', String(n?.neighbourName || n?.name || '')]);
+  for (const r of rec.interSettlementRelationships || []) E.push(['neighbour', String(r?.partnerSettlement || '')]);
+  return E.filter(([, n]) => n.trim());
+}
+function step(rec, copy, from, to) {
+  const r = clone(rec); FR.applyFactionRenameToSettlement(r, from, to, { storeKind: true });
+  const ai = { aiSettlement: copy, aiDailyLife: null };
+  const next = typeof FR.powerRenameOfAiCopy === 'function' ? NM.applyPowerRenameToAiData(ai, FR.powerRenameOfAiCopy(r, from, to, { storeKind: true })) : NM.applyRenameToAiData(ai, from, to);
+  return [r, next.aiSettlement];
+}
+it('carries and births', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-${K}.json`, 'utf8'));
+    for (const row of plan.slice(0, Number(process.env.LIMIT || plan.length))) {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      say({ birth: `${K}:${row.seed}`, sha: createHash('sha256').update(JSON.stringify(born)).digest('hex') });
+      const names = (born.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name ?? ''));
+      let copy0 = null;
+      for (let fi = 0; fi < names.length; fi += 1) {
+        const P = names[fi]; if (!P.trim()) continue;
+        const E = others(born, fi);
+        const hits = E.filter(([, n]) => cnt(n, ww(P)) > 0);
+        const hitsFold = E.filter(([, n]) => cnt(n, ww(P, 'giu')) > 0 && !hits.some(([, m]) => m === n));
+        if (!hits.length && !hitsFold.length) continue;
+        copy0 ||= narrate(born);
+        const out = { town: `${K}:${row.seed}`, fi, P, carriedBy: hits.map(([k, n]) => `${k}:${n}`), carriedFolded: hitsFold.map(([k, n]) => `${k}:${n}`) };
+        // forward: every carrier's whole-word count in every leaf, before and after
+        const [r1, c1] = step(born, copy0, P, 'Zyx Quorum');
+        for (const [side, b, a] of [['rec', born, r1], ['copy', copy0, c1]]) {
+          const bl = new Map(leaves(b)); let fell = 0; const ex = [];
+          for (const [p, t] of leaves(a)) { const o = bl.get(p); if (o === undefined || o === t) continue; for (const [, n] of [...hits, ...hitsFold]) { if (cnt(t, ww(n)) < cnt(o, ww(n))) { fell += 1; if (ex.length < 2) ex.push(`${p}: ${o.slice(0, 120)} => ${t.slice(0, 120)}`); break; } } }
+          out[`${side}CarrierLeavesMovedForward`] = fell; out[`${side}Ex`] = ex;
+        }
+        const [r2, c2] = step(r1, c1, 'Zyx Quorum', P);
+        const unlike = (b, a) => { const bl = new Map(leaves(noKind(b))); return leaves(noKind(a)).filter(([p, t]) => bl.get(p) !== t).map(([p]) => p); };
+        out.recBackUnlike = unlike(born, r2).length; out.copyBackUnlike = unlike(copy0, c2).length;
+        out.backEx = [...unlike(born, r2).slice(0, 1), ...unlike(copy0, c2).slice(0, 1)];
+        say(out);
+      }
+    }
+  }
+}, 14400000);

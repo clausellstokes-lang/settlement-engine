@@ -1,0 +1,11 @@
+#!/bin/sh
+# READER 124e-2: the line's slice, then tests/lint at tip and line, beside the tip's slice (gatesB's) still running
+S=/tmp/claude-0/-home-user-settlement-engine/3f125a45-017a-57a9-a672-3173e61f3025/scratchpad
+L=$S/logs/gates.log
+step() { echo "$(date -u +%T) START $1" >> $L; }
+done_() { echo "$(date -u +%T) DONE $1 exit $2" >> $L; }
+step slice-base; cd /home/user/base && sh scripts/gate-tail.sh -n 120 npx vitest run $(cat $S/slice-files-base.txt | tr '\n' ' ') > $S/logs/slice-base.log 2>&1; e=$?; echo "EXIT $e" >> $S/logs/slice-base.log; done_ slice-base $e
+for T in base; do
+  step lint-$T; cd /home/user/$T && sh scripts/gate-tail.sh -n 80 npx vitest run tests/lint > $S/logs/lint-$T.log 2>&1; e=$?; echo "EXIT $e" >> $S/logs/lint-$T.log; done_ lint-$T $e
+done
+echo "$(date -u +%T) GATES-C END" >> $L

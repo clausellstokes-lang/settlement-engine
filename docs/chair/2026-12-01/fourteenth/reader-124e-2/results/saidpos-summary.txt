@@ -1,0 +1,9 @@
+towns 1800, powers 6678; powers whose said form differs from the label: 738 {'Military/Guard': 728, 'Crown Creditors (Noble Coalition)': 1, 'Third Bloc (Neutrals)': 6, 'Monster Hunters / Adventurers': 1, 'Noble Claimant (Senior Line)': 1, 'Noble Claimant (Reform Line)': 1}
+  saidHead: 578 occurrences on 380 powers; ex ('C:dp-hamlet-23', 'Military/Guard', ".powerStructure.factionRelationships[0].narrative: The Guard carries out what the Headman's Authority decides.")
+  saidMidCap: 0 occurrences on 0 powers; ex None
+  bareSaid: 2 occurrences on 2 powers; ex ('C:dp-city-113', 'Crown Creditors (Noble Coalition)', '.npcs[4].goal.long: Stay at the head of the Crown Creditors until they choose who comes after them.')
+  inside: 49400 occurrences on 5891 powers; ex ('C:dp-thorp-1', 'Occupation Authority', '.powerStructure.factionRelationships[0].narrative: The Elder Council carries out what the Occupation Authority decides.')
+  labelHead: 389 occurrences on 290 powers; ex ('C:dp-town-4', 'Religious Authorities', '.simulationTrace[50].causes[0].reason: Religious Authorities had enough power + the right archetype to demand "Almshouse" as an institutional ally.')
+  labelMid: 53006 occurrences on 4863 powers; ex ('C:dp-thorp-0', 'Elder Council', ".simulationTrace[14].causes[1].reason: As the governing power, Elder Council inherits the settlement's public-legitimacy score (38).")
+  ('The Iron Hand', 'clean') 6678
+  ('Wardens / Scouts', 'clean') 6678

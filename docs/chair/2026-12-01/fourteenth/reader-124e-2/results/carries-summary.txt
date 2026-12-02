@@ -1,0 +1,16 @@
+births: tip 1800, line 1800, byte-equal 1800
+  differing: []
+tip: carried (case kept) 116 powers in 116 towns {'C': 62, 'V': 54}, by kind {'house': 116}; case-folded only 1096 ({'house': 1096})
+   by name: [('Merchant oligarchy <- house:=', 82), ('Democratic assembly <- house:=', 34)]
+   folded by name: [('Merchant Guilds <- house:Merchant guilds (50-100+)', 263), ('Merchant Guilds <- house:Merchant guilds (15-40)', 237), ('Merchant Guilds <- house:Merchant guilds (3-8)', 176), ('Craft Guilds <- house:Craft guilds (100-150+)', 142), ('Craft Guilds <- house:Craft guilds (5-15)', 97), ('Craft Guilds <- house:Craft guilds (30-80)', 85), ('Town Council <- house:Town council', 45), ("Thieves' Guild <- house:Thieves' guild (powerful)", 36)]
+   exact: {'recMovedFwd': 7296, 'copyMovedFwd': 7876, 'recBackUnlike': 0, 'copyBackUnlike': 0}
+   folded: {'recMovedFwd': 0, 'copyMovedFwd': 0, 'recBackUnlike': 0, 'copyBackUnlike': 0}
+   EX forward: C:dp-town-10 Merchant oligarchy ['.powerStructure.factions[0].desc: The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic acce => The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic acce', '.powerStructure.factions[2].faction: Merchant oligarchy => Zyx Quorum']
+   EX forward: C:dp-town-11 Merchant oligarchy ['.powerStructure.factions[2].faction: Merchant oligarchy => Zyx Quorum', '.powerStructure.governingName: Merchant oligarchy => Zyx Quorum']
+line: carried (case kept) 116 powers in 116 towns {'C': 62, 'V': 54}, by kind {'house': 116}; case-folded only 1096 ({'house': 1096})
+   by name: [('Merchant oligarchy <- house:=', 82), ('Democratic assembly <- house:=', 34)]
+   folded by name: [('Merchant Guilds <- house:Merchant guilds (50-100+)', 263), ('Merchant Guilds <- house:Merchant guilds (15-40)', 237), ('Merchant Guilds <- house:Merchant guilds (3-8)', 176), ('Craft Guilds <- house:Craft guilds (100-150+)', 142), ('Craft Guilds <- house:Craft guilds (5-15)', 97), ('Craft Guilds <- house:Craft guilds (30-80)', 85), ('Town Council <- house:Town council', 45), ("Thieves' Guild <- house:Thieves' guild (powerful)", 36)]
+   exact: {'recMovedFwd': 7296, 'copyMovedFwd': 8245, 'recBackUnlike': 0, 'copyBackUnlike': 0}
+   folded: {'recMovedFwd': 0, 'copyMovedFwd': 0, 'recBackUnlike': 0, 'copyBackUnlike': 0}
+   EX forward: C:dp-town-10 Merchant oligarchy ['.powerStructure.factions[0].desc: The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic acce => The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic acce', '.powerStructure.factions[2].faction: Merchant oligarchy => Zyx Quorum']
+   EX forward: C:dp-town-11 Merchant oligarchy ['.powerStructure.factions[2].faction: Merchant oligarchy => Zyx Quorum', '.powerStructure.governingName: Merchant oligarchy => Zyx Quorum']

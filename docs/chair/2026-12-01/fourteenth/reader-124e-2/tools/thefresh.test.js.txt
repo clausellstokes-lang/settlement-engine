@@ -1,0 +1,36 @@
+// READER 124e (second seat): a FRESH name that opens with "The", renamed and put back (record, tip and line), on the walk's towns
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip/src/domain/density/densityCreateBoundary.js';
+import * as FRT from '/home/user/tip/src/domain/factionRename.js';
+import * as FRL from '/home/user/base/src/domain/factionRename.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const KIND_PATH = /^\.powerStructure\.factions\[\d+\]\.kind(\.|\[|$)/;
+const FRESH = (process.env.FRESH || 'The Iron Hand|Zyx Quorum|Wardens / Scouts|Sable Court (Exiles)').split('|');
+it('fresh names of every shape, put back', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8')) };
+  const towns = JSON.parse(process.env.TOWNS);
+  for (const [K, seed] of towns) {
+    const row = plans[K].find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const bl = new Map(leaves(born));
+    born.powerStructure.factions.forEach((f, fi) => {
+      const P = String(f.faction ?? f.name);
+      for (const F of FRESH) {
+        const out = { town: `${K}:${seed}`, P, F };
+        for (const [tag, FR] of [['tip', FRT], ['line', FRL]]) {
+          const r = clone(born);
+          FR.applyFactionRenameToSettlement(r, P, F, { storeKind: true });
+          FR.applyFactionRenameToSettlement(r, F, P, { storeKind: true });
+          const bad = leaves(r).filter(([p, t]) => !KIND_PATH.test(p) && bl.get(p) !== t);
+          out[tag] = { bad: bad.length, ex: bad.slice(0, 2).map(([p, t]) => `${p}: ${String(bl.get(p)).slice(0, 140)} => ${t.slice(0, 140)}`) };
+        }
+        say(out);
+      }
+    });
+  }
+}, 86_400_000);

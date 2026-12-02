@@ -1,0 +1,28 @@
+// READER 124e-2 (9): the named limit "words the line's rename already doubled into a stored record stay as written".
+// At the LINE every power P of C dp-town-14 and C dp-city-39 renamed "Old P" (the line's doubling written in); then, on that
+// stored record, P's row renamed "Zyx Quorum" by the TIP and, for comparison, by the LINE. Doubled forms counted before and after.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip/src/domain/density/densityCreateBoundary.js';
+import * as FRT from '/home/user/tip/src/domain/factionRename.js';
+import * as FRL from '/home/user/base/src/domain/factionRename.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const DBL = /(?<![\p{L}])(\p{Lu}[\p{L}'’-]+)\s+\1(?![\p{L}])/gu;
+const dbl = (r) => leaves(r).reduce((n, [, t]) => n + ((t.match(DBL) || []).length), 0);
+it('old doubled', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8'));
+  for (const seed of ['dp-town-14', 'dp-city-39']) {
+    const born = generateSettlementPipeline(birthConfig(plan.find((r) => r.seed === seed).config), null, { seed, customContent: {} });
+    const names = born.powerStructure.factions.map((f) => String(f.faction));
+    const stored = clone(born);
+    for (const P of names) FRL.applyFactionRenameToSettlement(stored, P, `Old ${P}`, { storeKind: true });
+    const d0 = dbl(born); const d1 = dbl(stored);
+    const tip = clone(stored); const line = clone(stored);
+    for (const P of names) { FRT.applyFactionRenameToSettlement(tip, `Old ${P}`, `Zyx ${P.length}`, { storeKind: true }); FRL.applyFactionRenameToSettlement(line, `Old ${P}`, `Zyx ${P.length}`, { storeKind: true }); }
+    const ex = leaves(tip).filter(([, t]) => DBL.test(t)).slice(0, 2).map(([p, t]) => `${p}: ${t.slice(0, 120)}`); DBL.lastIndex = 0;
+    appendFileSync(process.env.OUT, JSON.stringify({ seed, bornDoubled: d0, storedAtLineDoubled: d1, afterTipRename: dbl(tip), afterLineRename: dbl(line), oldOldAfterTip: leaves(tip).filter(([, t]) => /Old Old|Old Zyx/.test(t)).length, ex }) + '\n');
+  }
+}, 600000);

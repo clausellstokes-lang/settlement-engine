@@ -1,0 +1,83 @@
+// READER 124e (second seat): ANYTHING BORN. Every power of every birth of C and V (1,800 towns, the tip's pipeline): where the
+// arms the tip's cascade runs for the power's BORN name (`factionRename.js :: substituteCore`, built here verbatim) hit inside
+// another entity's NAME (another power, a person, a house, a quarter, the town), and where they hit it only case-folded (the
+// narrative server's wrapper is case-insensitive); then the tip's own rename of the record to a fresh name: which other
+// entities' NAME FIELDS moved, the rename back byte for byte or not, and whether the chair's 124e-19 guard ("new to this town's
+// text") would refuse that put-back (the born name's arms hitting the renamed record anywhere; the stored kind set aside).
+// Record only (no copy). FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip/src/domain/density/densityCreateBoundary.js';
+import * as FRT from '/home/user/tip/src/domain/factionRename.js';
+import { powerSentenceName, powerNameAfterArticle } from '/home/user/tip/src/data/people/powerSentenceName.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const KIND_PATH = /^\.powerStructure\.factions\[\d+\]\.kind(\.|\[|$)/;
+const SENT = 'Qqx Sentinel';
+const SENTENCE_HEAD = /(^|[.?!…]["”')]?\s+)/u.source;
+const WORD_ENDS = /(?![\p{L}\p{N}\p{M}_])/u.source;
+const WORD_STARTS = /(?<![\p{L}\p{N}\p{M}_])/u.source;
+function armsRe(oldName, flags = 'gu') {
+  const bodyOld = powerNameAfterArticle(oldName); const bodyNew = powerNameAfterArticle(SENT); const saidOld = powerSentenceName(oldName);
+  const articles = !!(bodyOld && bodyNew);
+  const head = articles ? `(?<=${SENTENCE_HEAD})(?<head>The ${esc(bodyOld)})${WORD_ENDS}` : null;
+  const whole = `${WORD_STARTS}(?<whole>${esc(oldName)})${WORD_ENDS}`;
+  const wholeFirst = oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`);
+  const forms = [articles ? `${WORD_STARTS}(?<inside>the ${esc(bodyOld)})${WORD_ENDS}` : null, ...(wholeFirst ? [whole, head] : [head, whole]), saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${esc(saidOld)})${WORD_ENDS}` : null].filter(Boolean);
+  return new RegExp(forms.join('|'), flags);
+}
+const armOf = (x) => { const g = x.groups || {}; return g.inside !== undefined ? 'inside' : g.head !== undefined ? 'head' : g.whole !== undefined ? 'whole' : 'said'; };
+const entities = (rec) => {
+  const out = [];
+  (rec.powerStructure?.factions || []).forEach((f, j) => out.push(['power', j, String(f.faction ?? f.name ?? '')]));
+  (rec.npcs || []).forEach((n, j) => out.push(['person', j, String(n?.name || '')]));
+  (rec.institutions || []).forEach((n, j) => out.push(['house', j, String(n?.name || '')]));
+  (rec.spatialLayout?.quarters || []).forEach((q, j) => out.push(['quarter', j, String(q?.name || '')]));
+  out.push(['town', 0, String(rec.name || '')]);
+  return out;
+};
+
+it('anything born', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8')) };
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || 900);
+  for (const K of ['C', 'V']) {
+    for (const row of plans[K].slice(from, to)) {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const bornJson = JSON.stringify(born);
+      const ents = entities(born);
+      const powers = ents.filter(([k]) => k === 'power');
+      const town = { town: `${K}:${row.seed}`, powers: powers.length, rows: [] };
+      for (const [, fi, P] of powers) {
+        if (!P) continue;
+        const re = armsRe(P); const reCi = new RegExp(`${WORD_STARTS}${esc(P)}${WORD_ENDS}`, 'iu');
+        const hits = []; const ci = [];
+        for (const [k, j, E] of ents) {
+          if (!E || (k === 'power' && j === fi)) continue;
+          re.lastIndex = 0; const x = re.exec(E); re.lastIndex = 0;
+          if (x) hits.push([k, E, armOf(x)]); else if (reCi.test(E)) ci.push([k, E]);
+        }
+        const rec = clone(born);
+        FRT.applyFactionRenameToSettlement(rec, P, 'Zyx Quorum', { storeKind: true });
+        const after = entities(rec);
+        const moved = [];
+        ents.forEach(([k, j, E], i) => { if (k === 'power' && j === fi) return; const a = after.find(([k2, j2]) => k2 === k && j2 === j); if (!a || a[2] !== E) moved.push([k, E, a ? a[2] : null]); });
+        // 124e-19 at the put-back door: the born name's arms anywhere in the renamed record (the stored kind aside)
+        const reB = armsRe(P); let g = 0; const gArms = {}; let gEx = null;
+        for (const [p, t] of leaves(rec)) { if (KIND_PATH.test(p)) continue; reB.lastIndex = 0; let y; while ((y = reB.exec(t))) { g += 1; const a = armOf(y); gArms[a] = (gArms[a] || 0) + 1; gEx ||= `${p}: ${t.slice(0, 160)}`; } }
+        const back = clone(rec);
+        FRT.applyFactionRenameToSettlement(back, 'Zyx Quorum', P, { storeKind: true });
+        const strip = (o) => JSON.stringify(leaves(o).filter(([p]) => !KIND_PATH.test(p)));
+        const backClean = strip(back) === strip(born);
+        const backExact = JSON.stringify(back) === bornJson;
+        const r = { fi, P, hits, ci, moved, g19Back: g, g19Arms: gArms, g19Ex: gEx, backClean, backExact };
+        town.rows.push(r);
+      }
+      say(town);
+    }
+  }
+}, 86_400_000);

@@ -1,0 +1,13 @@
+towns 1800, powers 6678
+(a) the born name's arms hit inside another entity's NAME: 116 powers; by kind {'house': 116}; by kind+arm {('house', 'whole'): 116}
+     ex ('house', 'whole') ('C:dp-town-10', 'Merchant oligarchy', 'Merchant oligarchy')
+    only case-folded: 1096 powers; by kind {'house': 1096}
+     ex house ('C:dp-town-2', 'Merchant Guilds', 'Merchant guilds (3-8)')
+(b) a fresh rename moved another entity's NAME FIELD: 0 powers; by kind {}
+(c) fresh rename and back, record byte for byte (kind aside): 6678 of 6678; not: 0 []; exact incl. kind: 0
+(d) 124e-19 at the put-back door (born name's arms anywhere in the renamed record): refused 2186 of 6678; arms (powers) {'whole': 2150, 'head': 36}
+     first hit at .simulationTrace[].causes[].reason 1923
+     first hit at .institutions[].name 116
+     first hit at .simulationTrace[].downstreamEffects[].target 96
+     first hit at .economicState.safetyProfile.criminalInstitutions[] 42
+     first hit at .economicState.incomeSources[].source 9

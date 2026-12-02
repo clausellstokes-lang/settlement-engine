@@ -1,0 +1,74 @@
+[gate-tail] start:  07:03:14 up  2:21,  0 user,  load average: 2.60, 4.45, 6.72 · cores: 4
+
+ RUN  v4.1.8 /home/user/tip
+
+ ❯ tests/property/editCorpusRatchet.test.js (8 tests | 3 failed) 891192ms
+     × A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group 28ms
+     × A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named 3ms
+     × A7 the honesty figures are re-measured and the ride-along has its first population in the chain 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group
+AssertionError: the instrument is not idle: expected 328 to be 327 // Object.is equality
+
+- Expected
++ Received
+
+- 327
++ 328
+
+ ❯ tests/property/editCorpusRatchet.test.js:407:99
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named
+AssertionError: expected { E7: 29, E8: 10 } to deeply equal { E7: 29, E8: 9 }
+
+- Expected
++ Received
+
+  {
+    "E7": 29,
+-   "E8": 9,
++   "E8": 10,
+  }
+
+ ❯ tests/property/editCorpusRatchet.test.js:453:103
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A7 the honesty figures are re-measured and the ride-along has its first population in the chain
+AssertionError: the edits that DO reach a reading: expected [ 697, 282, 2791 ] to deeply equal [ 695, 275, 2179 ]
+
+- Expected
++ Received
+
+  [
+-   695,
+-   275,
+-   2179,
++   697,
++   282,
++   2791,
+  ]
+
+ ❯ tests/property/editCorpusRatchet.test.js:615:81
+    613|     // received value at the landings' tip cc11c9504 (points 54 to 70 …
+    614|     // points 54 to 70 (the re-dealt readings E6 reaches: the goals, t…
+    615|     expect([taken.E1, taken.E5, taken.E6], 'the edits that DO reach a …
+       |                                                                                 ^
+    616|     // an npc ROLE reached ZERO readings over the whole corpus until C…
+    617|     // 2026-11-05 (LANDING-6, the same bisection): 0 → 48 CRISIS (d3e0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 101 passed (102)
+      Tests  3 failed | 1050 passed | 11 skipped (1064)
+   Start at  07:03:16
+   Duration  897.29s (transform 41.09s, setup 3.46s, import 147.14s, tests 1218.62s, environment 29.89s)
+
+[gate-tail] end:  07:18:14 up  2:36,  0 user,  load average: 3.39, 2.62, 4.30

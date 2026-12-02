@@ -1,0 +1,18 @@
+#!/bin/sh
+# READER 124e-2: builds (line, tip, pre-guard tip) with first-paint sizes, then the timing-sensitive gates (slice at tip and
+# line; tests/lint at tip and line), one step at a time on a quiet machine; each step's exit to its own log and to gates.log
+S=/tmp/claude-0/-home-user-settlement-engine/3f125a45-017a-57a9-a672-3173e61f3025/scratchpad
+L=$S/logs/gates.log
+step() { echo "$(date -u +%T) START $1" >> $L; }
+done_() { echo "$(date -u +%T) DONE $1 exit $2" >> $L; }
+for T in base tip preguard; do
+  step build-$T; cd /home/user/$T && rm -rf dist && npm run build > $S/logs/build-$T.log 2>&1; e=$?; echo "EXIT $e" >> $S/logs/build-$T.log; done_ build-$T $e
+  node $S/sizes.mjs /home/user/$T/dist > $S/out/sizes-$T.json 2>> $S/logs/build-$T.log
+done
+for T in tip base; do
+  step slice-$T; cd /home/user/$T && sh scripts/gate-tail.sh npx vitest run $(cat $S/slice-files-$T.txt | tr '\n' ' ') > $S/logs/slice-$T.log 2>&1; e=$?; echo "EXIT $e" >> $S/logs/slice-$T.log; done_ slice-$T $e
+done
+for T in tip base; do
+  step lint-$T; cd /home/user/$T && sh scripts/gate-tail.sh npx vitest run tests/lint > $S/logs/lint-$T.log 2>&1; e=$?; echo "EXIT $e" >> $S/logs/lint-$T.log; done_ lint-$T $e
+done
+echo "$(date -u +%T) GATES-B END" >> $L

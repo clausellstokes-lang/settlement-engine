@@ -1,0 +1,11 @@
+base {"towns":120,"C":60,"V":60,"renameMovedTowns":{"C":48,"V":40},"renameMovedCards":239,"reloadMovedTowns":0,"quotes":633} 
+ C:dp-thorp-60: @0
+C:dp-thorp-90: @0 tradition:founding.procession
+C:dp-thorp-105: @0
+C:dp-hamlet-0: @0
+C:dp-hamlet-45: @0 
+PLANTS {"towns":120,"removeFirstTowns":70,"removeFirstMovedPower":71,"removeFirstMovedOther":64,"removeMidTowns":24,"coupKeptPositions":37,"coupTowns":80,"coupMovedPowerTowns":61,"coupAppended":43,"coupRenamedInPlace":43,"occTowns":120,"occAppendedAfter":0,"libMoved":71,"occAddShifted":120,"occAddRedealt":23,"addAtEnd":120,"addMovedPower":4,"dupHoldsDupIds":80,"dupHoldsLost":30,"dupHeldMoved":65} 
+ OCC-ADD C:dp-thorp-30: Harrow Lodge 2->1, quote null -> npc_shepherd_collective|SAID.power.seat-secure.14; moved Harrow Lodge
+OCC-ADD C:dp-thorp-60: Harrow Lodge 2->1, quote null -> npc_shepherd_collective|SAID.power.seat-secure.10; moved Iron Legion Authority, Harrow Lodge
+OCC-ADD C:dp-thorp-105: Harrow Lodge 2->1, quote null -> npc_shepherd_collective|SAID.power.seat-secure.10; moved Iron Legion Authority, Harrow Lodge
+OCC-ADD C:dp-thorp-135: Harrow Lodge 2->1, quote null -> npc_shepherd_collective|SAID.power.seat-secure.13; moved Harrow Lodge
