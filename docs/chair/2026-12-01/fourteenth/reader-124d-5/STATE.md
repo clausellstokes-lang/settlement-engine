@@ -27,6 +27,7 @@
 | (9) | +914 raw / +551 gzip / +542 Brotli against the line (fresh builds); `personRename.js` lazy (VERIFY_DIST 39 of 39) |
 | stopper 2's reach over the 263 | 39 people, 32 towns, 75 record leaves |
 | **THE FINAL** | `FINAL-5-READER-124D.md`: **DOES NOT STAND on a9652ae56**, by F1 (the delta's multi-party `who`) and F2 (the record's doubled name in the order fr > b > f > back) |
+| **THE REPORT SENT 00:56 UTC 2026-12-02 (delivered)** | the one report to the chair, 399 words, first line `READER 124d FINAL 5: DOES NOT STAND on a9652ae56`, naming this branch at 6fd2d9e21d |
 
 ## NEXT
-- The ONE report to the chair (first line `READER 124d FINAL 5: DOES NOT STAND on a9652ae56`), with this branch's head. Then idle (no polling, no interim message) until the chair passes a new tip or asks.
+- Idle (no polling, no interim message) until the chair passes a new tip or asks. The report is sent; nothing of this seat is owed.
