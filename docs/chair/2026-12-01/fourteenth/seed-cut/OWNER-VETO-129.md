@@ -27,3 +27,40 @@ Line 8's summary says "what you share is exactly what the table gets". With the 
 | `docs/CREATOR_KIT.md` §1 | "That makes a **curated seed** the most honest marketing asset there is: anyone can paste it and get the exact town in the screenshot." | "That makes a **curated seed** the most honest marketing asset there is: the town in the screenshot is one the product keeps in its committed showcase set and rebuilds exactly, every time." |
 | `docs/CREATOR_KIT.md` §2 | "Each captured from a **curated seed** so the caption can name the seed and a reader can reproduce it." | "Each captured from a **curated seed**, so the shot is one the product can rebuild exactly." |
 | The Bounty page (`BountyPage.jsx`) | "Include the world seed and what you were looking at, if you can. The seed is the world, bit for bit, so a seed lets us stand exactly where you stood." | "Tell us what you were looking at, and send it from the feedback button inside that town." |
+
+## Under the owner's word of 2026-12-02 (SEED-5): what changed for his users, and what is left
+
+His bar: no easily accessible manual way, on the website, to put a seed in and generate. TIP-129.md's last section lists every way a person could hand the website a seed and what each does now; none is honoured.
+
+**What an honest DM loses (CONFIRMED by runs; each is the price of closing a road):**
+- An off-stage counterparty (a "phantom") imported from the DM's own account export becomes a different town when forged than it would have before the export. The import drops its seed, and the Forge mints a new one.
+- An account export made before this point keeps each version-history snapshot's seed. Imported now, such a snapshot comes back without it: reverting to it and then regenerating builds a different world than the original, and a history reroll words its events differently. An export made now loses nothing new; its snapshots already leave without their seed.
+- Map work (the gallery's map page and map import, the map editor) is tabled as the owner's separate program (129-S13); what is built there is pushed and held for his word.
+
+**Left as they are (inert, because nothing on the website accepts a seed):**
+- A realm imported from an older account file keeps the old default name it was stored with. It prints as plain "Instant Realm" everywhere he sees it.
+- His first pair of statements (the count and the UPDATE for stored default realm names) does not reach those imported rows, a seed typed with trailing whitespace, or a legacy row's inner name.
+- Both pairs of statements are OPTIONAL tidying. TIP-129.md says what the UPDATE does if it meets a row it cannot change: it stops, and it changes nothing.
+
+## More lines that rest on a seed (found after the first list; untouched)
+
+| # | where it prints | the line, as printed |
+|---|---|---|
+| 12 | About, the tick diagram's first input box (`aboutSchematics.jsx`) | "seed" |
+| 13 | The pantheon author's latent-pantheon heading (`src/copy/deityAuthoring.js` `latentLabel`) | "Latent pantheon in every seed" |
+| 14 | Its detail line (`deityAuthoring.js` `latentDetail`) | "Every settlement is generated with gods already latent in its seed, identical for every account. Tier never touches generation." |
+| 15 | Status page, the generation row (`public/status.html`) | "Forging a settlement from a seed." |
+| 16 | The content sample's receipt (`ContentSampleReceipt.jsx`) | "Unsaved sample settlement · same seed before and after" |
+| 17 | The admin trends panel, staff only (`AdminTrendsPanel.jsx`) | "Pick a config signature to see the output spread across seeds." |
+
+**MARKED, then CHANGED on his deferral (below): the Covenant page, "No lock-in" (line 9 above).** "The simulation is deterministic: the same seed makes the same world, everywhere." After this point a person can neither see nor type a seed. A promise that rests on him holding one, and carrying it elsewhere, is a promise he cannot use. The product still keeps each world exactly as it was made; the sentence now describes something he cannot reach. The owner's to reword or keep.
+
+## Words changed on the owner's deferral (129-S14; the chair's words, 2026-12-02)
+
+| page | before | after |
+|---|---|---|
+| Terms (`TermsPage.jsx`) | "Shared surfaces show a sanitized, public projection: the generation seed and private configuration are never exposed on them." | "Shared surfaces show a sanitized, public projection: the generation seed and private configuration are not shown on them." |
+| Privacy (`PrivacyPage.jsx`) | "Generation seeds and private configuration are never exposed on shared or gallery surfaces." | "Generation seeds and private configuration are not shown on shared or gallery pages." |
+| Covenant, "No lock-in" (`CovenantPage.jsx`, line 9 of the first list) | "The simulation is deterministic: the same seed makes the same world, everywhere." | "The simulation is deterministic: a saved world rebuilds the same way, every time." (the rest of the paragraph stands) |
+
+The other lines that rest on a seed (the first list, and lines 12 to 17) stay untouched, the owner's.

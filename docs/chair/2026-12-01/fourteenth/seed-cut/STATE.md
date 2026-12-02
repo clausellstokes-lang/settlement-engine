@@ -10,11 +10,10 @@ Branch `lane/seed-cut-129-2026-12-01`, started at the line `lane/join-2026-11-14
 
 **Ruling 129-S4, done (TIP-129.md's last section):** U4c cc0c36bb8; U2b ed382e24c with its seed-loop fix 965351de7; writer-reach d512bafcc and the lighting census LAST 531c3fda9 by their doors. CONFIRMED: the value search over 1,800 towns and 50 realms 0 at the tip (every town twice at f362a9561); red at f362a9561, green, mutants red; a re-imported town behaves as at f362a9561; the import-graph slice of the changed files the same nine reds at f362a9561 and the tip (the line's own, one date-driven); births 1,800 of 1,800; `tests/lint` with the phone census the line's own four; typechecks at their ceilings; first paint a fall against the line; cherry-picks clean in sequence on master. By message only: the owner's second count and UPDATE; one served-data note.
 
-**Rulings 129-S5 to 129-S12, IN PROGRESS (not yet a TIP):**
-- built and pushed: 13dea33fc, b5f236ea2, e545e14d2, bbdd2412b, 29398dbe1, 781f406f5, 873f3fb51, 0c49dd33e, 0a7ba7362;
-- the TIP's master section is rewritten (129-S11 (3)).
+**Rulings 129-S5 to 129-S16 (TIP-129.md's last section):**
+- in the tip: 129-S7 13dea33fc, 129-S9 e545e14d2, 129-S10 bbdd2412b, the walk 29398dbe1 (+ c8aabb86e), the round-trip arm 781f406f5, 129-S14 216d3ba94, 129-S16 23fc4638a and 24a979e8d;
+- REVERTED: 129-S12's map editor gate 0a7ba7362, by 64d7338ea (the owner's word on the map);
+- HELD for the owner's word: U6 9732464f1, 129-S6 (1) b5f236ea2, 129-S11 (2) 873f3fb51, and the `GalleryMaps.jsx` half of 0c49dd33e; their reverts are ready on the local side branch `local/129-map-held-reverts`, not pushed;
+- registers by their doors: presumed-things 0a4fe0b19; the lighting census LAST 8428d58b4.
 
-**Next step:**
-1. the slices of the changed files, the whole lint, the lighting census LAST, first paint;
-2. TIP-129.md's section for these rulings and OWNER-VETO-129.md's additions;
-3. one `TIP? 129`.
+**Next step:** the chair's reading of `TIP? 129`.
