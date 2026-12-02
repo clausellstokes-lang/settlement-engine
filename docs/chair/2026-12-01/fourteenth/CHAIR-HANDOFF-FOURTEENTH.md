@@ -2043,3 +2043,9 @@ finding outside the leak; pull request #74.
   the lighting census, the manifest (exactly U6's two entries), two docs; the seed work an empty diff on every path; eight seed test files 43
   of 43 at both shas; `tests/lint` the line's four; the three map files equal the line's byte for byte. Its item (4) by message only (the
   four are reverted; what the product does there is the line's and master's own again; for PLAT, said to the owner in chat).
+- 07:12 UTC on 2026-12-02: **PULL REQUEST #77 IS OPEN (a DRAFT, at the owner's word of 06:05): THE SEED PATCH, `lane/seed-patch-master-2026-12-02` (2fc6d1f40) into
+  `master`, STACKED ON #76** (its branch starts at #76's head; it lists #76's commits until #76 merges: 54 commits, 108 files shown; its own
+  four commits, nine source and test files and the census). The pre-push hook on it: typecheck ratchet 167 at its ceiling; strict domain types
+  1,113 at their ceiling; THE WHOLE SUITE 0 failures of 36,370 tests; the strict built-bundle check 60 files, 568 tests, 0 failed. NOT run
+  locally: the browser jobs (the phone census among them); CI on #77 is their first run. The chair is subscribed to #77's activity. OD-5's
+  second condition (after #76 merges) was set aside by the owner's word; the body says: merge #76 first. Merging is the owner's hand.
