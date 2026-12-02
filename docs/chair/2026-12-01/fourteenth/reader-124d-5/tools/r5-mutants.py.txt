@@ -13,6 +13,7 @@ PAIR = "      return r.map((x) => { const k = idOf(x); return k ? back(x, (pool.
 SERV = "    ? Object.values(rec.availableServices).flatMap((l) => (Array.isArray(l) ? l.map((x) => text(x?.name)) : [])) : [];"
 REFS = "    references: PERSON_COPY_NAME_REFERENCES,"
 FOLLOWS = "    referenceFollows: personHoldsNameAlone(namesFrom, oldName),"
+POOLLINE = '      for (const x of Array.isArray(c) ? c : []) { const k = idOf(x); if (k) pool.set(k, [...(pool.get(k) || []), x]); }'
 M = [
  ('X1', '`connectionsMap[].from` not in the list', [(FR, LIST, LIST.replace("'connectionsMap[].from', ", ''))]),
  ('X2', '`connectionsMap[].to` not in the list', [(FR, LIST, LIST.replace("'connectionsMap[].to', ", ''))]),
@@ -29,6 +30,11 @@ M = [
  ('X16', 'only the first service category counted', [(PR, SERV, "    ? Object.values(rec.availableServices).slice(0, 1).flatMap((l) => (Array.isArray(l) ? l.map((x) => text(x?.name)) : [])) : [];")]),
  ('X18', 'the list not handed to the copy\'s walk (references walked as prose, exact names frozen)', [(FR, REFS, "    references: new Set(),")]),
  ('X19', 'the holders asked of the COPY, not of the record before the rename', [(FR, FOLLOWS, "    referenceFollows: personHoldsNameAlone(isRecord(copy) ? copy : {}, oldName),")]),
+ ('X23', 'the holders asked of the NEW name', [(FR, FOLLOWS, "    referenceFollows: personHoldsNameAlone(namesFrom, newName),")]),
+ ('X24', 'the list matched by a path without its brackets (never matches)', [(NM, REFLEAF, REFLEAF.replace('references.has(path)', "references.has(path.replace(/\\[\\]/g, ''))"))]),
+ ('X28', 'the id pool built from the RECORD, not the copy (nothing read back)', [(PR, POOLLINE, POOLLINE.replace('Array.isArray(c) ? c : []', 'Array.isArray(r) ? r : []'))]),
+ ('X29', 'an id match read against nothing (the list entries never read back)', [(PR, PAIR, PAIR.replace('back(x, (pool.get(k) || []).shift())', 'back(x, undefined)'))]),
+ ('X33', 'the services read by `label`, not `name`', [(PR, SERV, SERV.replace('text(x?.name)', 'text(x?.label)'))]),
 ]
 near = ['tests/store/personRenameAiCopyHomes.test.js', 'tests/store/personRenameAiCopy.test.js', 'tests/store/aiCopyRenamesInOrder.test.js', 'tests/lib/narrativeMutations.test.js']
 bars = ['tests/store/personRenameAiCopyBar.test.js', 'tests/store/personRenameAiCopyServerBar.test.js']

@@ -51,7 +51,7 @@ party stays under the old name (§2).
 **HOW THE LIST IS KEPT COMPLETE: NOTHING BUT A COMMENT.** No test reads `PERSON_COPY_NAME_REFERENCES` (grep over `tests/`: 0 files);
 the server bar carries its own copy of the four paths (`NAME_REFERENCE`); no test walks `REFINEMENT_PASSES`' outputs against the list. A
 fifth reference field added to a pass would be walked as prose, its exact-name leaves frozen under the old name (the K12-S14 class),
-and nothing would go red. (Executed as plant P-SCHEMA in §7.)
+and nothing would go red (CONFIRMED by grep over `tests/`: no file names the list or walks the passes' output keys).
 
 ## §2 THE BAR ON SERVER-BUILT COPIES, BY MY OWN COUNT (item (2)) — `tools/zz_r5_refs.test.js.txt`, `tools/analyze-refs.py.txt`
 
@@ -276,3 +276,59 @@ name; his `from` and `who` planted by the server's apply. CONFIRMED (`results/in
   `results/power-C-step5-*.jsonl.gz`): every rename and every back taken; the record's and the copy's hashes after both acts
   identical at the tip and 5f510d6e7, 699 of 699; the copy back byte for byte 699 of 699 on both; the record 0 of 699 on both
   (124b's `kind` stamp).
+
+## §10 NOTHING ELSE MOVED (item (8)) AND L15'S COUNT
+
+- **Births** (`zz_r124d_births`, BIRTHS_ONLY; every town of C and V born on the line and on the tip, sha1 by seed; CONFIRMED 00:12 UTC,
+  `results/births-*`): **C 900 of 900, V 900 of 900 equal.**
+- **The record's own behaviour against 5f510d6e7's on the 263:** 1,052 of 1,052 whole-JSON hashes equal (§8).
+- **L15** (the same run on the tip, SCRUB): `scrubClerkRegister` changes **1,932 born leaves in 1,224 towns** (C 834 in 545, V 1,098 in
+  679): `economicState.economicComplexity` 923, `safetyProfile.safetyLabel` 557, `powerStructure.stability` 354,
+  `foodSecurity.label` 45, `settlementReason[]` 27, `primaryExports[]` 26; **0 person sentences, 0 leaves naming a person.** The TIP's
+  figures to the leaf.
+
+## §11 THE TESTS OF THE DELTA AND THE COST (items (7), (9))
+
+- **The delta's tests at the tip** (CONFIRMED, `results/q4`-style logs summarised here): the near files (`personRenameAiCopyHomes`,
+  `personRenameAiCopy`, `aiCopyRenamesInOrder`, `lib/narrativeMutations`, and the lighting census walker
+  `tests/lint/sovereigntyLightingContract.walker.test.js`) 96 of 96, exit 0; `personRenameAiCopyBar.test.js` (the clone bar and the
+  K12-S15 lost card) 6 of 6, exit 0, 739 s; `personRenameAiCopyServerBar.test.js` 7 of 7, exit 0, 492 s.
+- **Red first:** the tip's `personRenameAiCopyHomes.test.js` on 5f510d6e7's `src`: 6 of 26 red, each a K12-S14 / K12-S15 case (the
+  exact references; the factor's four acts; the twin; R15 into a house's name; R15's contract; F2's lost card). The holder cases pass
+  there trivially (5f510d6e7 left every exact reference).
+- **The census by its door:** files 3,905 to 3,906, credited +1, titles +23, suite titles +6: exactly the delta's new `it`s (7 + 13 + 3)
+  and `describe`s (2 + 3 + 1), and the one new file.
+- **The cost** (fresh `npm run build` of the line and the tip, one after the other, both exit 0; first paint by the fourth seat's
+  reader and by the builder's tool, which agree): the line **1,211,785 / 386,830 / 324,619**, the tip **1,212,699 / 387,381 /
+  325,161**: **+914 raw / +551 gzip / +542 Brotli**, the builder's figures to the byte, inside the +1,000 raw signed. Per file: `data`
+  +203, `engine-core` +5,653, `index` −4,942, the other five byte-equal. The eager module set identical (348); the lazy rows 75 to 76
+  (`personRename.js`'s). `VERIFY_DIST=1`: the tip 39 of 39 (`personRenameLazy`, `engineChunkLazy`, `factionRenameDoorLazy`); the line
+  36 of 36 (no `personRenameLazy` there). The new rules' strings (`connectionsMap[].via`, the `holder:` key) stand in the lazy
+  `coherence-lazy` chunk, not in first paint. `personRename.js` is still lazy.
+
+## §12 STOPPER 2's REACH OVER THE 263 (CONFIRMED 00:46 UTC, `results/frbf-263-tip-*.jsonl.gz`)
+
+The order fr > b > f > back on every bracketed person of the 128 towns, at the tip: **39 of 263 people, 32 towns, 75 doubled leaves
+in the record** (seen in `npcs[].secret.what`, `.secret.stakes`, `pressureSentence`, `prominentRelationship.full` / `.phrasing`,
+`relationships[].description` / `.tension`).
+
+## §13 MY MUTANTS (item (7)) — `tools/r5-mutants.py.txt`, `results/mutants.txt`
+
+Twenty of my own, none one of the builder's seventeen, each planted alone in a scratch worktree of the tip and restored (clean after):
+stage 1 the near files (62 tests: `personRenameAiCopyHomes`, `personRenameAiCopy`, `aiCopyRenamesInOrder`, `lib/narrativeMutations`).
+
+| mutant | result |
+|---|---|
+| X1 `from` out of the list / X2 `to` out / X18 the list not handed / X24 the list matched by a bracket-less path | RED (4 / 1 / 4 / 4 cases) |
+| X4 a power's label no holder / X5 institutions no holders / X6 quarters no holders / X16 only the first service category / X33 services read by `label` | RED (1 case each) |
+| X23 the holders asked of the NEW name | RED (4) |
+| X28 the id pool built from the record / X29 an id match read against nothing | RED (14 / 14) |
+| X7 a lever's `holderId` no identity | survives; EQUIVALENT by reading (a lever's name reaches no rule: `storedShieldsOf` drops it either way) |
+| X9 a repeated id paired last-first / X10 never consumed | survive; EQUIVALENT in practice (the rows of one id are one person; crosswise they read the same names) |
+| X3 the person-holds guard dropped | survives: HOLE (no case where no card held the old name; it is the guard that leaves an id-less card's references stale, F4) |
+| X11 a reference matched case-blind / X12 untrimmed | survive: HOLES (no case-shifted or padded reference anywhere) |
+| X13 a blocked reference home falls to the prose walk | survives: HOLE (no case with a holder AND a multi-party reference) |
+| X19 the holders asked of the COPY | survives: HOLE (every holder case plants the holder in both; none where a holder came or went after narration) |
+
+**12 of 20 killed by an assertion.** The two bars cannot kill the eight by construction (their copies hold no holder, no id-less card,
+no case- or space-shifted reference), so they were not spent on them.

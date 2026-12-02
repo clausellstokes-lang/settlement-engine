@@ -1,0 +1,9 @@
+// READER 124d (fourth seat): births of two trees set side by side, seed by seed. usage: node compare-births.mjs <dirA> <dirB> <probe>
+import { readFileSync } from 'node:fs';
+const [a, b, P] = process.argv.slice(2);
+for (const K of ['C', 'V']) {
+  const rd = (d) => readFileSync(`${d}/${P}-${K}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const A = rd(a); const B = rd(b); const m = new Map(A.map((r) => [r.seed, r.bornSha]));
+  const scrub = B.filter((r) => r.scrub).reduce((o, r) => { o.towns += r.scrub.leaves ? 1 : 0; o.leaves += r.scrub.leaves; o.names += r.scrub.names.length; o.personSentences += r.scrub.personSentences; o.personNamed += r.scrub.personNamed; for (const p of r.scrub.paths) o.paths[p] = (o.paths[p] || 0) + 1; if (r.scrub.names.length && o.nameEx.length < 4) o.nameEx.push(`${r.seed}: ${r.scrub.names[0]}`); return o; }, { towns: 0, leaves: 0, names: 0, personSentences: 0, personNamed: 0, paths: {}, nameEx: [] });
+  console.log(JSON.stringify({ K, a: A.length, b: B.length, equal: B.filter((r) => m.get(r.seed) === r.bornSha).length, firstUnequal: (B.find((r) => m.get(r.seed) !== r.bornSha) || {}).seed || null, scrub }));
+}
