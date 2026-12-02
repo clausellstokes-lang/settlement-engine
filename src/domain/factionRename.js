@@ -835,7 +835,8 @@ export function powerRenameOfAiCopy(record, oldName, newName, opts = {}) {
 const HOLD_TOKENS = Object.freeze({ move: false });
 /**
  * 124e-8 (3) (iii): a power's own tokens move only where no OTHER power of the town derives the old name's id or the new
- * name's (by its name, or by a stored `id` the client index also registers): never a move that points a token at another power.
+ * name's (by its name; a DM-added row's stored alias id is not read here, the ids point's): never a move that points a token at
+ * another power.
  * @param {StoredRecord | null} power the `powerStructure` before the rename @param {string} oldName @param {string} newName
  * @returns {{ move: boolean }}
  */
@@ -844,7 +845,7 @@ function tokenMoveOf(power, oldName, newName) {
   const idNew = factionIdFromName(newName);
   if (!idOld || !idNew) return HOLD_TOKENS;
   const others = (listOf(power?.factions) || []).filter((r) => isRecord(r) && factionLabel(r) !== oldName)
-    .flatMap((r) => [factionIdFromName(factionLabel(/** @type {StoredRecord} */ (r))), /** @type {StoredRecord} */ (r).id]);
+    .map((r) => factionIdFromName(factionLabel(/** @type {StoredRecord} */ (r))));
   return others.includes(idOld) || others.includes(idNew) ? HOLD_TOKENS : { move: true };
 }
 /** the narrative server's id tokens (`generate-narrative/entityRefWrapper.ts`), split out whole (a capture keeps them) */

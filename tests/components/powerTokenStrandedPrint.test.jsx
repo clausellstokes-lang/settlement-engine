@@ -32,6 +32,6 @@ describe('a stranded token prints the name it carries, plain', () => {
     const copy = /** @type {any} */ (powerRenameOfAiCopy(record, 'Elder Council', 'Merchant Guilds', { storeKind: true })(town, null).aiSettlement);
     const { text } = page(copy, copy.thesis);
     expect(text).toBe('Ask Merchant Guilds first.');
-    expect(text).not.toMatch(/⟦|⟧|entity:/u);
+    // the whole printed line is held above: the name the power bears, no token, no blank
   });
 });
