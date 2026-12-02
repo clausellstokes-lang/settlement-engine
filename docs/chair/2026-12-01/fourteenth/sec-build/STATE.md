@@ -97,6 +97,10 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   staff call (`has_role` out); red first by plants; anchor mutants red; 212 test 51/51, register 51/51; PASTE 1
   re-sent as bytes and rehearsed three ways. Point 130 is closed to new scope.
 
+- **The reader's final (2026-12-02), two check fixes in the same last delta:** a bucket read rule counts as closed
+  only with the own-folder test and no OR; the tickets' staff rule is read by its expression, not its name. Plants and
+  mutants each; register 53/53; the owner's new CHECK sent as bytes.
+
 ## Done
 All of U1 to U7. TIP-130.md is the hand-in.
 
