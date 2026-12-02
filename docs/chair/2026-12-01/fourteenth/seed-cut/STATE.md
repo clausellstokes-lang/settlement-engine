@@ -1,4 +1,4 @@
-# SEED-CUT (point 129) STATE (updated 2026-12-02, 01:29 UTC by `date -u`)
+# SEED-CUT (point 129) STATE (updated 2026-12-02, 02:40 UTC by `date -u`)
 
 Branch `lane/seed-cut-129-2026-12-01`, started at the line `lane/join-2026-11-14` 08bbea4e7. `TIP-129.md` holds the units, the measures and the registers.
 
@@ -8,8 +8,6 @@ Branch `lane/seed-cut-129-2026-12-01`, started at the line `lane/join-2026-11-14
 
 **By message only (rule 13):** D10; the owner's count and UPDATE for stored default realm names; the note on U4's commit message.
 
-**Ruling 129-S4 (the reader's two findings on f362a9561), in progress:**
-- Committed and pushed: U4c cc0c36bb8 (a stored default realm name imports plain, and prints plain by its one shape where no record is at hand); U2b ed382e24c (both export files carry no seed by value: the receipt's seed and its evidence value leave, every seed value inside a string is redacted).
-- CONFIRMED: the value search over all 1,800 C and V towns and 50 realms: 0 hits at the tip, every town hit twice at f362a9561; red at f362a9561 (6 tests), green after, 5 mutants red; a re-imported town behaves as at f362a9561 (restore, reroll, history page, PDF: equal on three births); the owner's second count and UPDATE rehearsed on PGlite and sent by message; U4c and U2b cherry-pick cleanly onto master in sequence.
-- Running: the import-graph slice of the changed files at the tip, then at f362a9561 (the first run was lost to a container restart).
-- Next: births, `tests/lint` with the phone census, typechecks, registers by their doors (the lighting census last), the TIP.
+**Ruling 129-S4, done (TIP-129.md's last section):** U4c cc0c36bb8; U2b ed382e24c with its seed-loop fix 965351de7; writer-reach d512bafcc and the lighting census LAST 531c3fda9 by their doors. CONFIRMED: the value search over 1,800 towns and 50 realms 0 at the tip (every town twice at f362a9561); red at f362a9561, green, mutants red; a re-imported town behaves as at f362a9561; the import-graph slice of the changed files the same nine reds at f362a9561 and the tip (the line's own, one date-driven); births 1,800 of 1,800; `tests/lint` with the phone census the line's own four; typechecks at their ceilings; first paint a fall against the line; cherry-picks clean in sequence on master. By message only: the owner's second count and UPDATE; one served-data note.
+
+**Next step:** none owed; the chair's reading of the TIP.
