@@ -2322,3 +2322,17 @@ finding outside the leak; pull request #74.
   LOOK.** Found at 11:24 by the missing branches; both told `now` (a work branch, pushed by refspec). Cost: about one hour fifty minutes
   on the join's landing. A RULE FROM NOW: when one shard of a set reports a set-up refusal, the chair reads the state of the other three at
   once; and a shard file says "if you stop early, SEND the chair a message" before its final words.
+- 11:36 UTC on 2026-12-02: **#77 on d4d133613: `Validate, test, build` GREEN (the audit job green with the rung in; the test ratchet, lint, types, build green); the
+  Deno job green; `Chromium end-to-end` CANCELLED AGAIN at its 25-minute limit: "Install Playwright browsers" took 19 minutes (10:19:58 to
+  10:39:06), as on the first run of 2fc6d1f40: A PATTERN OF THE RUNNER'S INSTALL STEP ON A FIRST ATTEMPT (the morning's re-run took 10
+  minutes for the whole job).** ONE re-run requested at 11:28; a watcher on it; the merge follows at the owner's word. FOR THE OWNER: every
+  merge to master may need that re-run until the install step is faster or the limit is raised; a CI change is offered, not made.
+- 11:36 UTC on 2026-12-02: **`TIP? 127` 9220b607e76e209c770f90827f08cbc5ee060db3 (CULTURE-TITLES 3; 127-39 and 127-40; the remote tip checked by the chair; 15
+  files, +255 / -23 against c89b504dc); PASSED to READER 127-5 for its short addendum.** N0 CURED (the door at the landing script;
+  `landingFixtureFreshness` green, the fixture unchanged; outside `src`: 1 cured, 7 named; 169 spawning tests at tip and line by name: the
+  same 27 reds, 0 the line lacks); N3 CURED (`rosterIdentity` stores the line's word; births against the line stay 1,115; 0 of 1,800 moved
+  against c89b504dc: the ledger is written by the pulse); N4 CURED (the contact writers store the line's words; the tab re-composes only on
+  an exact match with the composer's own output); N5 (a) a face's place, CURED through the door; (b) the honorific NAMED (born 0; plants 6
+  of 6); N6 pinned by the reader's plant; M19 and M20 killed; N7, N1, N2 named (N1 and N2 in OWNER-VETO section 8, the release note); the
+  two unprintable forms off the veto list; `safetyReaderBytes` left to the close; first paint +2,201 raw / +870 / +823 (inside +2,250);
+  `tests/lint` the line's four; typechecks at their ceilings.
