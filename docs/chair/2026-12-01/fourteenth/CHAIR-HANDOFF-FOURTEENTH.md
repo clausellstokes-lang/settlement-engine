@@ -918,3 +918,29 @@ finding outside the leak; pull request #74.
   the tip still to come) are judged by the reader and by the files each delta can move; no second full set is seated
   unless a delta touches `src/` or a shared test helper. SEC-BUILD `ACK 130-S3` and `ACK 130-S4` (both had reached it
   after its S2-only tip went): the next tip carries them on top, the roads measured first.
+- 00:53 UTC on 2026-12-02: **RULING 130-S5 (by message; rule 13: nothing of the findings here).** SEC-BUILD reported (a) the form its 130-S4 cure must take, ACCEPTED
+  as it proposed; (b) that 130-S3's road is measured and the cure can go as ruled; (c) from the sweep 130-S3 asked for,
+  further members of the same class on five more tables, by a stated method over the whole chain and both trees.
+  RULED: the chair's word to widen the migration to exactly that enumerated class and no further (one class, one
+  statement shape, each legitimate road shown working after it, a stop for any table a page or an edge function writes
+  directly); the standing check gains one general row; one guarded step for the owner covering everything new since the
+  builder's first step, rehearsed three ways. A DISCREPANCY between the builder's measurement and one line of the
+  reader's "checked and sound" list is being settled by both sending their exact statements. The second part of 130-S4
+  stays unbuilt and named.
+- 00:53 UTC on 2026-12-02: **READER 129 SENT TWO RULE-13 FINDINGS ON f362a9561, both CONFIRMED by execution on a local app; THE TIP DOES NOT LAND AS IT IS; RULING
+  129-S4 (by message).** One: the second unit's claim does not hold (its test's fixture lacked a part every born town
+  has). Two: the measure's unpushed finding survives the cut by one road the exact comparison of SEED-4 cannot reach,
+  and the owner's two statements do not reach it either. RULED: (A) the bar for a file becomes a VALUE search over every
+  proof town's and 50 realms' files (hits = 0, red first), not a list of keys; what leaves the files, and what a
+  re-imported town then costs, measured; the stored record unchanged (SEED-1); (B) the road closed at its entry by exact
+  comparison, and for rows already there by a SHAPE match through U4b's one function (a deliberate, narrow widening of
+  SEED-4, with planted near misses left alone), plus a second count and update for the owner by that shape; (C) tests
+  red first, the registers by their doors; (D) the four shards on f362a9561 stand for all but the delta; the builder
+  gives the import-graph slice at the base and the tip. The reader goes on, and was asked for two lists BEFORE its
+  FINAL (its own value search over everything served or shown that is not a file, the served-not-printed part listed
+  apart as outside V-BAR; and every other derived string of that kind) so the next tip answers the whole class at once.
+  Also seen by the reader, pre-existing, not this point's: a large realm's account export cannot be re-imported on
+  either tree (a node limit): named for the queue.
+- 00:53 UTC on 2026-12-02: A CHANGE TO HOW THE CHAIR SPENDS THE ACCOUNT, said to the owner: a point's landing candidate gets its reader and, for a delta after a
+  full shard set, the files the delta can move (the builder's import-graph slice at base and tip, re-run by the reader);
+  ONE full four-shard set is then run on the JOINED tip of the points that stand, before the line is fast-forwarded.
