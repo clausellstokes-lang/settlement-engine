@@ -2285,3 +2285,25 @@ finding outside the leak; pull request #74.
   (scripts, api, the edge functions read only, fixture generators, prerender and share-card scripts), in a table; EVERY test that spawns a
   script or a child process (outside any import-graph slice) run at the tip and at the line by name. A NOTE FOR EVERY POINT AND FOR THE
   JOIN: an import-graph slice does not see a test that spawns a script; the whole-suite shards do.
+- 10:54 UTC on 2026-12-02: CULTURE-TITLES 3 `ACK 127-39` (10:29). **READER 127's FINAL 5: DOES NOT STAND ON c89b504dc FOR ONE RED THE LINE LACKS (N0, 127-39);
+  "CURED, IT STANDS WITH NAMED LIMITS"; ITS DESIGN WORD: THE DESIGN HOLDS (its record `lane/reader-127-5-2026-12-02` 04f44218f); RULING
+  127-40.** CONFIRMED by its own runs: stored role leaves 0 of 162,775 differing outside the 45 re-dealt towns; forms-off 0; the reroll 0 of
+  26,900 seed for seed; title-roles 11 = 11 of 1,200; the wound heals 158 of 158; its twin 0 over 489 towns and 36 arms; 900 ticks, 0 role
+  writes; 144 office and 813 title-role women over about 30 million lines: wrong 0, doubled 0; H1 to H7 counted; line-saved towns 0 faults;
+  master-saved: the veto rows only; 17 plants: never a DM's title in a role's place; both searches (1,303 people in 857 towns by both words);
+  the narrator handed the base word (19 of 20 towns), the limit true; 22 mutants, 19 killed (M19, M20, M21 survive); the oracle independent;
+  births 1,115 = 45 + 19 veto pairs; the slice 1,259 files: the line's 42 known and N0; `safetyReaderBytes`: 380 surfaces move with the
+  veto words, its stale record counts 1; `tests/lint` 4 = 4; the line 1,211,785 / 386,830 / 324,619 (+36,293 past its register: A SECOND
+  MEASURE, EQUAL TO THE FIRST); the tip +2,201 / +872 / +828. ITS FINDINGS: N1 THE ROLL-BACK (a town saved at the tip opened at the line:
+  `npcAgency.js :: inferRoleArchetype` moves 1,199 cards in 900 towns; two words for 84 of 107 people); N2 saves of 61c58ed56 at the tip
+  (lane-only); N3 `envoyCasting.js :: rosterIdentity` stores her form in the ledger, 122 of 122 (breaks 127-35 (3)); N4 the players'
+  RelationshipsTab prints "(Elder Priest)" above "(Elder Priestess)", 144 of 144; N5 `traditionDescription.js :: presiderOf` prints a
+  DM's title and gives a typed title the man's honorific; N6 `rulingPower.js:743` unpinned (M21; its plant reds it, 7 of 77 women); N7 THE
+  LAZY ENGINE CHUNK'S CEILING 909,928: the line measures 938,024, the tip 938,445 (A SECOND REGISTER THE LINE IS PAST: +28,096 UNRECORDED; A
+  DEBT OF THE CLOSE). The veto list: "the elder priestess" prints 0 times, "Keeper of the Sick X" never. ITS WORD ON THE CHAIR: 127-33 blind
+  across trees; 127-34's arm too narrow; 127-35 (3) too wide and (6) too narrow; 127-36 blind to title readers; 127-37 and 127-38 right, 38
+  too narrow (N7). NOT checked: a browser, Foundry, the PDF binary, AI narration, the edge runtime, hosted records, the editors driven, the
+  whole suite. **RULED 127-40 (sent `now`):** one table; N0 by 127-39; N3 cured (the line's word stored, the door where it is shown; the
+  births' new figure); N4 cured by a render; N5 answered (a title's place or a role's) then cured or named; N6 pinned by the reader's plant;
+  N7, N1, N2 named (N1 for the owner's release note); the veto list corrected; M19 and M20 killed or named; `safetyReaderBytes` left to
+  the close. Then ONE tip and a short addendum.
