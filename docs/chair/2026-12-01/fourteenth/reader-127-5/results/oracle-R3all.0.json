@@ -1,0 +1,145 @@
+{
+ "towns": 714,
+ "surfaces": 2148,
+ "lines": 9523096,
+ "errors": [],
+ "people": {
+  "office_w": 8,
+  "office_m": 0,
+  "face_w": 805,
+  "face_m": 146,
+  "face_any": 205
+ },
+ "named": {
+  "office_w": 0,
+  "office_m": 0,
+  "face_w": 21506,
+  "face_m": 6272,
+  "face_any": 0
+ },
+ "right": {
+  "office_w": 0,
+  "office_m": 0,
+  "face_w": 1856,
+  "face_m": 467,
+  "face_any": 0
+ },
+ "wrong": [],
+ "wrongCount": 0,
+ "doubled": [],
+ "tieRows": {
+  "expected": 2474,
+  "found": 0,
+  "missing": [
+   "C/dp-city-10: want \"the senior priestess · lifelong · the fuller\"",
+   "C/dp-city-10: want \"the master furrier · formal · the chief priestess\"",
+   "C/dp-city-10: want \"the chief priestess · genuine · the whisper broker\"",
+   "C/dp-city-100: want \"the senior priestess · formal · the watch commander\"",
+   "C/dp-city-100: want \"the potter · devoted · the senior priestess\"",
+   "C/dp-city-102: want \"the senior priestess · mild · the innkeeper\"",
+   "C/dp-city-102: want \"the vintner · devoted · the senior priestess\"",
+   "C/dp-city-102: want \"the almoner · personal · the senior priestess\"",
+   "C/dp-city-104: want \"the master baker · weak · the senior priestess\"",
+   "C/dp-city-104: want \"the senior priestess · strong · the apothecary\"",
+   "C/dp-city-106: want \"the senior priest · moderate · the brewer\"",
+   "C/dp-city-106: want \"the guild archmage · substantial · the senior priest\"",
+   "C/dp-city-106: want \"the chief priestess · convenience · the lanista\"",
+   "C/dp-city-108: want \"the senior priestess · lifelong · the warehouse factor\"",
+   "C/dp-city-110: want \"the senior priestess · unbreakable · the castellan\"",
+   "C/dp-city-110: want \"the almoner · unbreakable · the senior priestess\"",
+   "C/dp-city-113: want \"the monarch · substantial · the chief priest\"",
+   "C/dp-city-113: want \"the senior priestess · serious · the chief priest\"",
+   "C/dp-city-113: want \"the theatre manager · minor · the chief priest\"",
+   "C/dp-city-113: want \"the chief priest · genuine · the beast master\""
+  ],
+  "stale": []
+ },
+ "perSurface": {
+  "pdfvm": {
+   "surfaces": 179,
+   "lines": 8401298,
+   "named": 17269,
+   "wrong": 0
+  },
+  "foundryDraft": {
+   "surfaces": 179,
+   "lines": 3095,
+   "named": 850,
+   "wrong": 0
+  },
+  "worldBook": {
+   "surfaces": 179,
+   "lines": 13288,
+   "named": 295,
+   "wrong": 0
+  },
+  "worldBookPlayer": {
+   "surfaces": 179,
+   "lines": 13288,
+   "named": 295,
+   "wrong": 0
+  },
+  "tonightPlayers": {
+   "surfaces": 179,
+   "lines": 4760,
+   "named": 196,
+   "wrong": 0
+  },
+  "foundry": {
+   "surfaces": 179,
+   "lines": 3095,
+   "named": 850,
+   "wrong": 0
+  },
+  "pdf": {
+   "surfaces": 179,
+   "lines": 707887,
+   "named": 3408,
+   "wrong": 0
+  },
+  "tonight": {
+   "surfaces": 179,
+   "lines": 5750,
+   "named": 207,
+   "wrong": 0
+  },
+  "grounding": {
+   "surfaces": 179,
+   "lines": 273442,
+   "named": 700,
+   "wrong": 0
+  },
+  "voices": {
+   "surfaces": 179,
+   "lines": 1453,
+   "named": 65,
+   "wrong": 0
+  },
+  "search": {
+   "surfaces": 179,
+   "lines": 79728,
+   "named": 3317,
+   "wrong": 0
+  },
+  "session": {
+   "surfaces": 179,
+   "lines": 16012,
+   "named": 326,
+   "wrong": 0
+  }
+ },
+ "anti": {
+  "foundryDraft": 448,
+  "worldBook": 293,
+  "worldBookPlayer": 293,
+  "foundry": 448,
+  "voices": 65,
+  "pdfvm": 506,
+  "pdf": 118,
+  "grounding": 29,
+  "search": 119,
+  "tonightPlayers": 2,
+  "tonight": 1,
+  "session": 1
+ }
+}

@@ -1,0 +1,155 @@
+{
+ "towns": 144,
+ "surfaces": 10486,
+ "lines": 1726003,
+ "errors": [],
+ "people": {
+  "office_w": 144,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 14
+ },
+ "named": {
+  "office_w": 34447,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 2041
+ },
+ "right": {
+  "office_w": 4399,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 202
+ },
+ "wrong": [],
+ "wrongCount": 0,
+ "doubled": [],
+ "tieRows": {
+  "expected": 445,
+  "found": 433,
+  "missing": [
+   "S/soak1k-824: want \"the occupying governor · weak · Elder Priestess\"",
+   "S/soak1k-824: want \"the miller · minor · Elder Priestess\"",
+   "S/soak1k-824: want \"the master fishmonger · minor · Elder Priestess\"",
+   "H/r4h-village-latin-succession_void: want \"the lord · moderate · Elder Priestess\"",
+   "H/r4h-village-latin-succession_void: want \"the dairy farmer · crushing · Elder Priestess\"",
+   "H/r4h-village-latin-succession_void: want \"the bowyer · lifelong · Elder Priestess\"",
+   "H/r4h-village-latin-succession_void: want \"the scribe · substantial · Elder Priestess\"",
+   "H/r4h-village-slavic-succession_void: want \"the innkeeper · lifelong · Elder Priestess\"",
+   "H/r4h-village-slavic-succession_void: want \"the head shepherd · minor · Elder Priestess\"",
+   "H/r4h-village-slavic-succession_void: want \"the dairy farmer · minor · Elder Priestess\"",
+   "H/r4h-village-slavic-succession_void: want \"the horse-coper · formal · Elder Priestess\"",
+   "H2/r5h2-village-norse-succession_void: want \"the cartographer · devoted · Elder Priestess\""
+  ],
+  "stale": []
+ },
+ "perSurface": {
+  "views": {
+   "surfaces": 3304,
+   "lines": 86957,
+   "named": 3518,
+   "wrong": 0
+  },
+  "shareViews": {
+   "surfaces": 2718,
+   "lines": 74027,
+   "named": 2711,
+   "wrong": 0
+  },
+  "dmShareViews": {
+   "surfaces": 2736,
+   "lines": 80917,
+   "named": 3068,
+   "wrong": 0
+  },
+  "pdfvm": {
+   "surfaces": 144,
+   "lines": 1213846,
+   "named": 14924,
+   "wrong": 0
+  },
+  "foundryDraft": {
+   "surfaces": 144,
+   "lines": 2582,
+   "named": 2036,
+   "wrong": 0
+  },
+  "worldBook": {
+   "surfaces": 144,
+   "lines": 1122,
+   "named": 158,
+   "wrong": 0
+  },
+  "worldBookPlayer": {
+   "surfaces": 144,
+   "lines": 1122,
+   "named": 158,
+   "wrong": 0
+  },
+  "tonightPlayers": {
+   "surfaces": 144,
+   "lines": 4577,
+   "named": 444,
+   "wrong": 0
+  },
+  "foundry": {
+   "surfaces": 144,
+   "lines": 2582,
+   "named": 2036,
+   "wrong": 0
+  },
+  "pdf": {
+   "surfaces": 144,
+   "lines": 159288,
+   "named": 3512,
+   "wrong": 0
+  },
+  "tonight": {
+   "surfaces": 144,
+   "lines": 5561,
+   "named": 586,
+   "wrong": 0
+  },
+  "grounding": {
+   "surfaces": 144,
+   "lines": 75346,
+   "named": 751,
+   "wrong": 0
+  },
+  "voices": {
+   "surfaces": 144,
+   "lines": 586,
+   "named": 121,
+   "wrong": 0
+  },
+  "search": {
+   "surfaces": 144,
+   "lines": 6731,
+   "named": 1849,
+   "wrong": 0
+  },
+  "session": {
+   "surfaces": 144,
+   "lines": 10759,
+   "named": 616,
+   "wrong": 0
+  }
+ },
+ "anti": {
+  "views": 772,
+  "shareViews": 460,
+  "dmShareViews": 460,
+  "pdfvm": 487,
+  "foundryDraft": 770,
+  "worldBook": 158,
+  "worldBookPlayer": 158,
+  "foundry": 770,
+  "pdf": 436,
+  "voices": 121,
+  "grounding": 1,
+  "search": 8
+ }
+}

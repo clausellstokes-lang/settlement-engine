@@ -1,0 +1,61 @@
+{
+ "towns": 368,
+ "surfaces": 21924,
+ "lines": 1856985,
+ "errors": [],
+ "people": {
+  "office_w": 8,
+  "office_m": 0,
+  "face_w": 408,
+  "face_m": 78,
+  "face_any": 101
+ },
+ "named": {
+  "office_w": 448,
+  "office_m": 0,
+  "face_w": 16087,
+  "face_m": 3302,
+  "face_any": 4694
+ },
+ "right": {
+  "office_w": 90,
+  "office_m": 0,
+  "face_w": 1892,
+  "face_m": 343,
+  "face_any": 508
+ },
+ "wrong": [],
+ "wrongCount": 0,
+ "doubled": [],
+ "tieRows": {
+  "expected": 1269,
+  "found": 1269,
+  "missing": [],
+  "stale": []
+ },
+ "perSurface": {
+  "views": {
+   "surfaces": 8204,
+   "lines": 660881,
+   "named": 8949,
+   "wrong": 0
+  },
+  "shareViews": {
+   "surfaces": 6728,
+   "lines": 553313,
+   "named": 7232,
+   "wrong": 0
+  },
+  "dmShareViews": {
+   "surfaces": 6992,
+   "lines": 642791,
+   "named": 8350,
+   "wrong": 0
+  }
+ },
+ "anti": {
+  "views": 1310,
+  "shareViews": 759,
+  "dmShareViews": 764
+ }
+}

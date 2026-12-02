@@ -90,3 +90,30 @@ Notifications read after set-up: none.
 - TIP-SAVED at the line (roll-back): office 15,800 identical; title-roles 11 = 11.
 - 61c58ed56-SAVED at the tip: office women: her landing differs on 7,700 of 7,700 seeds, TWO HOLDERS on 811 (tip-born 13); men 0.
   Title-roles: duplicate faces 702 of 1,200 (tip-born 11), 36 towns worse. (F1's class on a role stored in her form.)
+
+## (2) THE RENDER ARM, MY ORACLE (oracle5.mjs: my table from OWNER-VETO-127.md; a word-bounded window around every mention)
+- R1, the office, EVERY woman holder of my corpora (144: C/V 8, soak 6, H 63, H2 67; all 11 cultures, thorp to village, 16 crisis
+  settings), the tip: owner's page, players' share, DM's share (every tab walked), PDF model, PDF as rendered, Foundry draft and
+  full, World Book DM and players, Tonight owner and players, the grounding, voices, search, the session: 10,486 surfaces,
+  1,726,003 lines; 34,447 windows naming her; her form shown 4,399; the man's office word or form, the line's word, her form for a
+  man: 0; doubled 0; her tie rows 445 of 445 as my table prints them (12 in the keeper's form "Acting Elder Priestess", §5b3).
+  (First pass flagged 12 + 262 by MY tool's faults: a 70-character window cut "priestess" to "priest", and `includes()` matched
+  "· Elder Priest" inside "· Elder Priestess"; both fixed, re-run.)
+- R1 extra surfaces (surfaces5.jsx): the jsPDF CAMPAIGN BOOK painted to a file and read back (both towns' contacts), the owner's
+  Relationships tab, the quick guide, the template narrator's context, the persona slice, the event log ("Npc parish church took up
+  Elder Priestess." / "Popular new Elder Priestess Eadgyth Klein is widely accepted."), the successor prompt ("Eadgyth Klein -
+  Elder Priestess is gone."; payload `outgoingRole` "Elder Priest"), the gallery list, the names editor, the chronicle modal: 0
+  wrong. THE PLAYERS' Relationships tab: the linked partner prints "(Elder Priest)" in 144 of 144 while the stored contact
+  sentence on the same card prints "(Elder Priestess)" (H1: two words for one woman on one screen).
+- R2, the seat empty (54 towns): "Acting Elder Priestess" in all 54 (680 lines), 0 wrong, 0 doubled.
+- H2 (h2plant5.jsx, NeighbourLinkCard, planted: no writer in src): the page's own woman prints her form; a neighbour's prints the
+  stored "Elder Priest". H6 prints an archetype noun (NPC_ROLE_NOUN), never an office word. H4/H5 follow the ledger's road.
+- (10) printed words, line vs tip, 93 non-re-dealt towns, PDF model/Foundry/World Book/Tonight/grounding/voices (printwords5 +
+  pwcmp5): every changed word is a veto-list word (forms, honorifics, "Priest => Priestess" inside the office, house labels,
+  Faith words, Temple Tithes); none unlisted.
+- R3, the title-roles, pages (368 C+V towns; 408 women and 78 men of the dean/bishop/priest, 101 holders of the sexless faces, 8
+  office women; owner's, players' and DM-shared pages, every tab walked): 21,924 surfaces, 1,856,985 lines, 16,087 windows naming
+  a woman: wrong 0, doubled 0; tie rows 1,269 of 1,269 as my table prints them.
+- R3all, the surfaces, EVERY C+V town holding a woman of the dean, bishop or priest (714 towns: 813 women, 146 men, 205 sexless-face
+  holders; PDF model, PDF, Foundry draft and full, World Book DM and players, Tonight both, grounding, voices, search, session):
+  8,568 surfaces, 26,444,876 lines, 78,410 windows naming a woman: wrong 0, doubled 0.

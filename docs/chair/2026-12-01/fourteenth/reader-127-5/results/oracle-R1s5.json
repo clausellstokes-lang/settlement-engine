@@ -1,0 +1,204 @@
+{
+ "towns": 144,
+ "surfaces": 1728,
+ "lines": 294451,
+ "errors": [],
+ "people": {
+  "office_w": 144,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 14
+ },
+ "named": {
+  "office_w": 4780,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 185
+ },
+ "right": {
+  "office_w": 1936,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 21
+ },
+ "wrong": [
+  "V/dp-village-126 [linkStored] Eadgyth Klein (office_w; title \"the priestess\"): man's office word :: Eadgyth Klein | Elder Priest | Matrona Kamytzes | Elder Priest | Eadgyth Klein (Elder Priestess) maintains trade connect",
+  "V/dp-village-126 [linkStored] Eadgyth Klein (office_w; title \"the priestess\"): man's office word :: th Klein | Elder Priest | Matrona Kamytzes | Elder Priest | Eadgyth Klein (Elder Priestess) maintains trade connections with Matrona Kamytzes (Elder Priestess) in Athenadion.",
+  "V/dp-village-126 [linkStored] Eadgyth Klein (office_w; title \"the priestess\"): man's office word :: Matrona Kamytzes | Elder Priest | Eadgyth Klein | Elder Priest | Matrona Kamytzes (Elder Priestess) maintains trade connections with Eadgyth Klein (Elder ",
+  "V/dp-village-126 [relPlayers] Eadgyth Klein (office_w; title \"the priestess\"): man's office word :: Eadgyth Klein(Elder Priestess)↔Matrona Kamytzes(Elder Priest)Athenadion",
+  "V/dp-village-127 [linkStored] Matrona Kamytzes (office_w; title \"the priestess\"): man's office word :: Matrona Kamytzes | Elder Priest | Nawal ibn Rashid | Elder Priest | Matrona Kamytzes (Elder Priestess) maintains trade c",
+  "V/dp-village-127 [linkStored] Matrona Kamytzes (office_w; title \"the priestess\"): man's office word :: Kamytzes | Elder Priest | Nawal ibn Rashid | Elder Priest | Matrona Kamytzes (Elder Priestess) maintains trade connections with Nawal ibn Rashid (Elder Priestess) in Shattpatan.",
+  "V/dp-village-127 [linkStored] Matrona Kamytzes (office_w; title \"the priestess\"): man's office word :: Nawal ibn Rashid | Elder Priest | Matrona Kamytzes | Elder Priest | Nawal ibn Rashid (Elder Priestess) maintains trade connections with Matrona Kamytzes (",
+  "V/dp-village-127 [relPlayers] Matrona Kamytzes (office_w; title \"the priestess\"): man's office word :: Matrona Kamytzes(Elder Priestess)↔Nawal ibn Rashid(Elder Priest)Shattpatan",
+  "V/dp-village-148 [linkStored] Nawal ibn Rashid (office_w; title \"the priestess\"): man's office word :: Nawal ibn Rashid | Elder Priest | Yanjmaa Kiyad | Elder Priest | Nawal ibn Rashid (Elder Priestess) maintains trade conn",
+  "V/dp-village-148 [linkStored] Nawal ibn Rashid (office_w; title \"the priestess\"): man's office word ::  ibn Rashid | Elder Priest | Yanjmaa Kiyad | Elder Priest | Nawal ibn Rashid (Elder Priestess) maintains trade connections with Yanjmaa Kiyad (Elder Priestess) in Temürobo.",
+  "V/dp-village-148 [linkStored] Nawal ibn Rashid (office_w; title \"the priestess\"): man's office word :: Yanjmaa Kiyad | Elder Priest | Nawal ibn Rashid | Elder Priest | Yanjmaa Kiyad (Elder Priestess) maintains trade connections with Nawal ibn Rashid (Eld",
+  "V/dp-village-148 [relPlayers] Nawal ibn Rashid (office_w; title \"the priestess\"): man's office word :: Nawal ibn Rashid(Elder Priestess)↔Yanjmaa Kiyad(Elder Priest)Temürobo",
+  "V/dp-village-16 [linkStored] Yanjmaa Kiyad (office_w; title \"the priestess\"): man's office word :: Yanjmaa Kiyad | Elder Priest | Jun He | Elder Priest | Yanjmaa Kiyad (Elder Priestess) maintains trade connections with ",
+  "V/dp-village-16 [linkStored] Yanjmaa Kiyad (office_w; title \"the priestess\"): man's office word :: Yanjmaa Kiyad | Elder Priest | Jun He | Elder Priest | Yanjmaa Kiyad (Elder Priestess) maintains trade connections with Jun He (Elder Priestess) in Yuzhou.",
+  "V/dp-village-16 [linkStored] Yanjmaa Kiyad (office_w; title \"the priestess\"): man's office word :: Jun He | Elder Priest | Yanjmaa Kiyad | Elder Priest | Jun He (Elder Priestess) maintains trade connections with Yanjmaa Kiyad (Elder Priestess)",
+  "V/dp-village-16 [relPlayers] Yanjmaa Kiyad (office_w; title \"the priestess\"): man's office word :: Yanjmaa Kiyad(Elder Priestess)↔Jun He(Elder Priest)Yuzhou",
+  "V/dp-village-31 [linkStored] Jun He (office_w; title \"the priestess\"): man's office word :: Jun He | Elder Priest | Purevdulam Jalayir | Elder Priest | Jun He (Elder Priestess) maintains trade connections with Pu",
+  "V/dp-village-31 [linkStored] Jun He (office_w; title \"the priestess\"): man's office word :: Jun He | Elder Priest | Purevdulam Jalayir | Elder Priest | Jun He (Elder Priestess) maintains trade connections with Purevdulam Jalayir (Elder Priestess) in Qaragol.",
+  "V/dp-village-31 [linkStored] Jun He (office_w; title \"the priestess\"): man's office word :: Purevdulam Jalayir | Elder Priest | Jun He | Elder Priest | Purevdulam Jalayir (Elder Priestess) maintains trade connections with Jun He (Elder Priestess) i",
+  "V/dp-village-31 [relPlayers] Jun He (office_w; title \"the priestess\"): man's office word :: Jun He(Elder Priestess)↔Purevdulam Jalayir(Elder Priest)Qaragol",
+  "V/dp-village-49 [linkStored] Purevdulam Jalayir (office_w; title \"the priestess\"): man's office word :: Purevdulam Jalayir | Elder Priest | Rania al-Din | Elder Priest | Purevdulam Jalayir (Elder Priestess) maintains trade c",
+  "V/dp-village-49 [linkStored] Purevdulam Jalayir (office_w; title \"the priestess\"): man's office word :: ulam Jalayir | Elder Priest | Rania al-Din | Elder Priest | Purevdulam Jalayir (Elder Priestess) maintains trade connections with Rania al-Din (Elder Priestess) in Raskot.",
+  "V/dp-village-49 [linkStored] Purevdulam Jalayir (office_w; title \"the priestess\"): man's office word :: Rania al-Din | Elder Priest | Purevdulam Jalayir | Elder Priest | Rania al-Din (Elder Priestess) maintains trade connections with Purevdulam Jalayir (",
+  "V/dp-village-49 [relPlayers] Purevdulam Jalayir (office_w; title \"the priestess\"): man's office word :: Purevdulam Jalayir(Elder Priestess)↔Rania al-Din(Elder Priest)Raskot",
+  "V/dp-village-51 [linkStored] Rania al-Din (office_w; title \"the priestess\"): man's office word :: Rania al-Din | Elder Priest | Zenobia Julianus | Elder Priest | Rania al-Din (Elder Priestess) maintains trade connectio",
+  "V/dp-village-51 [linkStored] Rania al-Din (office_w; title \"the priestess\"): man's office word :: a al-Din | Elder Priest | Zenobia Julianus | Elder Priest | Rania al-Din (Elder Priestess) maintains trade connections with Zenobia Julianus (Elder Priestess) in Terrasaltus.",
+  "V/dp-village-51 [linkStored] Rania al-Din (office_w; title \"the priestess\"): man's office word :: Zenobia Julianus | Elder Priest | Rania al-Din | Elder Priest | Zenobia Julianus (Elder Priestess) maintains trade connections with Rania al-Din (Elder Pr",
+  "V/dp-village-51 [relPlayers] Rania al-Din (office_w; title \"the priestess\"): man's office word :: Rania al-Din(Elder Priestess)↔Zenobia Julianus(Elder Priest)Terrasaltus",
+  "V/dp-village-70 [linkStored] Zenobia Julianus (office_w; title \"the priestess\"): man's office word :: Zenobia Julianus | Elder Priest | Lujain al-Kindi | Elder Priest | Zenobia Julianus (Elder Priestess) maintains trade co",
+  "V/dp-village-70 [linkStored] Zenobia Julianus (office_w; title \"the priestess\"): man's office word ::  Julianus | Elder Priest | Lujain al-Kindi | Elder Priest | Zenobia Julianus (Elder Priestess) maintains trade connections with Lujain al-Kindi (Elder Priestess) in Raasabad.",
+  "V/dp-village-70 [linkStored] Zenobia Julianus (office_w; title \"the priestess\"): man's office word :: Lujain al-Kindi | Elder Priest | Zenobia Julianus | Elder Priest | Lujain al-Kindi (Elder Priestess) maintains trade connections with Zenobia Julianus (E",
+  "V/dp-village-70 [relPlayers] Zenobia Julianus (office_w; title \"the priestess\"): man's office word :: Zenobia Julianus(Elder Priestess)↔Lujain al-Kindi(Elder Priest)Raasabad",
+  "S/soak1k-122 [linkStored] Lujain al-Kindi (office_w; title \"the priestess\"): man's office word :: Lujain al-Kindi | Elder Priest | Bixia Song | Elder Priest | Lujain al-Kindi (Elder Priestess) maintains trade connectio",
+  "S/soak1k-122 [linkStored] Lujain al-Kindi (office_w; title \"the priestess\"): man's office word :: ujain al-Kindi | Elder Priest | Bixia Song | Elder Priest | Lujain al-Kindi (Elder Priestess) maintains trade connections with Bixia Song (Elder Priestess) in Jindao.",
+  "S/soak1k-122 [linkStored] Lujain al-Kindi (office_w; title \"the priestess\"): man's office word :: Bixia Song | Elder Priest | Lujain al-Kindi | Elder Priest | Bixia Song (Elder Priestess) maintains trade connections with Lujain al-Kindi (Elder Pr",
+  "S/soak1k-122 [relPlayers] Lujain al-Kindi (office_w; title \"the priestess\"): man's office word :: Lujain al-Kindi(Elder Priestess)↔Bixia Song(Elder Priest)Jindao",
+  "S/soak1k-266 [linkStored] Bixia Song (office_w; title \"the priestess\"): man's office word :: Bixia Song | Elder Priest | Itzpapalotl Moo | Elder Priest | Bixia Song (Elder Priestess) maintains trade connections wi",
+  "S/soak1k-266 [linkStored] Bixia Song (office_w; title \"the priestess\"): man's office word :: ixia Song | Elder Priest | Itzpapalotl Moo | Elder Priest | Bixia Song (Elder Priestess) maintains trade connections with Itzpapalotl Moo (Elder Priestess) in Mayancoatl.",
+  "S/soak1k-266 [linkStored] Bixia Song (office_w; title \"the priestess\"): man's office word :: Itzpapalotl Moo | Elder Priest | Bixia Song | Elder Priest | Itzpapalotl Moo (Elder Priestess) maintains trade connections with Bixia Song (Elder Prieste",
+  "S/soak1k-266 [relPlayers] Bixia Song (office_w; title \"the priestess\"): man's office word :: Bixia Song(Elder Priestess)↔Itzpapalotl Moo(Elder Priest)Mayancoatl",
+  "S/soak1k-440 [linkStored] Itzpapalotl Moo (office_w; title \"the priestess\"): man's office word :: Itzpapalotl Moo | Elder Priest | Diya Acharya | Elder Priest | Itzpapalotl Moo (Elder Priestess) maintains trade connect",
+  "S/soak1k-440 [linkStored] Itzpapalotl Moo (office_w; title \"the priestess\"): man's office word :: papalotl Moo | Elder Priest | Diya Acharya | Elder Priest | Itzpapalotl Moo (Elder Priestess) maintains trade connections with Diya Acharya (Elder Priestess) in Navagiri.",
+  "S/soak1k-440 [linkStored] Itzpapalotl Moo (office_w; title \"the priestess\"): man's office word :: Diya Acharya | Elder Priest | Itzpapalotl Moo | Elder Priest | Diya Acharya (Elder Priestess) maintains trade connections with Itzpapalotl Moo (Elder ",
+  "S/soak1k-440 [relPlayers] Itzpapalotl Moo (office_w; title \"the priestess\"): man's office word :: Itzpapalotl Moo(Elder Priestess)↔Diya Acharya(Elder Priest)Navagiri",
+  "S/soak1k-524 [linkStored] Diya Acharya (office_w; title \"the priestess\"): man's office word :: Diya Acharya | Elder Priest | Fang Huang | Elder Priest | Diya Acharya (Elder Priestess) maintains trade connections wit",
+  "S/soak1k-524 [linkStored] Diya Acharya (office_w; title \"the priestess\"): man's office word :: Diya Acharya | Elder Priest | Fang Huang | Elder Priest | Diya Acharya (Elder Priestess) maintains trade connections with Fang Huang (Elder Priestess) in Wuhu.",
+  "S/soak1k-524 [linkStored] Diya Acharya (office_w; title \"the priestess\"): man's office word :: Fang Huang | Elder Priest | Diya Acharya | Elder Priest | Fang Huang (Elder Priestess) maintains trade connections with Diya Acharya (Elder Priestes",
+  "S/soak1k-524 [relPlayers] Diya Acharya (office_w; title \"the priestess\"): man's office word :: Diya Acharya(Elder Priestess)↔Fang Huang(Elder Priest)Wuhu",
+  "S/soak1k-824 [linkStored] Fang Huang (office_w; title \"the priestess\"): man's office word :: Fang Huang | Elder Priest | Rong Hu | Elder Priest | Fang Huang (Elder Priestess) maintains trade connections with Rong ",
+  "S/soak1k-824 [linkStored] Fang Huang (office_w; title \"the priestess\"): man's office word :: Fang Huang | Elder Priest | Rong Hu | Elder Priest | Fang Huang (Elder Priestess) maintains trade connections with Rong Hu (Elder Priestess) in Beiguan.",
+  "S/soak1k-824 [linkStored] Fang Huang (office_w; title \"the priestess\"): man's office word :: Rong Hu | Elder Priest | Fang Huang | Elder Priest | Rong Hu (Elder Priestess) maintains trade connections with Fang Huang (Elder Priestess) in W",
+  "S/soak1k-824 [relPlayers] Fang Huang (office_w; title \"the priestess\"): man's office word :: Fang Huang(Elder Priestess)↔Rong Hu(Elder Priest)Beiguan",
+  "S/soak1k-992 [linkStored] Rong Hu (office_w; title \"the priestess\"): man's office word :: Rong Hu | Elder Priest | Sabah al-Masri | Elder Priest | Rong Hu (Elder Priestess) maintains trade connections with Saba",
+  "S/soak1k-992 [linkStored] Rong Hu (office_w; title \"the priestess\"): man's office word :: Rong Hu | Elder Priest | Sabah al-Masri | Elder Priest | Rong Hu (Elder Priestess) maintains trade connections with Sabah al-Masri (Elder Priestess) in Burjnagar.",
+  "S/soak1k-992 [linkStored] Rong Hu (office_w; title \"the priestess\"): man's office word :: Sabah al-Masri | Elder Priest | Rong Hu | Elder Priest | Sabah al-Masri (Elder Priestess) maintains trade connections with Rong Hu (Elder Priestess) in ",
+  "S/soak1k-992 [relPlayers] Rong Hu (office_w; title \"the priestess\"): man's office word :: Rong Hu(Elder Priestess)↔Sabah al-Masri(Elder Priest)Burjnagar",
+  "H/r4h-village-arabic-famine [linkStored] Sabah al-Masri (office_w; title \"the priestess\"): man's office word :: Sabah al-Masri | Elder Priest | Karima al-Nuri | Elder Priest | Sabah al-Masri (Elder Priestess) maintains trade connect",
+  "H/r4h-village-arabic-famine [linkStored] Sabah al-Masri (office_w; title \"the priestess\"): man's office word :: h al-Masri | Elder Priest | Karima al-Nuri | Elder Priest | Sabah al-Masri (Elder Priestess) maintains trade connections with Karima al-Nuri (Elder Priestess) in Sahlmahal.",
+  "H/r4h-village-arabic-famine [linkStored] Sabah al-Masri (office_w; title \"the priestess\"): man's office word :: Karima al-Nuri | Elder Priest | Sabah al-Masri | Elder Priest | Karima al-Nuri (Elder Priestess) maintains trade connections with Sabah al-Masri (Elder ",
+  "H/r4h-village-arabic-famine [relPlayers] Sabah al-Masri (office_w; title \"the priestess\"): man's office word :: Sabah al-Masri(Elder Priestess)↔Karima al-Nuri(Elder Priest)Sahlmahal"
+ ],
+ "wrongCount": 576,
+ "doubled": [],
+ "tieRows": {
+  "expected": 445,
+  "found": 0,
+  "missing": [
+   "V/dp-village-126: want \"Elder Priestess · lifelong · the quarry master\"",
+   "V/dp-village-126: want \"the innkeeper · lifelong · Elder Priestess\"",
+   "V/dp-village-127: want \"Elder Priestess · devoted · the waystation keeper\"",
+   "V/dp-village-127: want \"the potter · crushing · Elder Priestess\"",
+   "V/dp-village-127: want \"the miller · devoted · Elder Priestess\"",
+   "V/dp-village-148: want \"Elder Priestess · formal · the salt master\"",
+   "V/dp-village-148: want \"the salt master · minor · Elder Priestess\"",
+   "V/dp-village-148: want \"the boat-master · devoted · Elder Priestess\"",
+   "V/dp-village-148: want \"the ferryman · crushing · Elder Priestess\"",
+   "V/dp-village-16: want \"Elder Priestess · crushing · the ferry keeper\"",
+   "V/dp-village-16: want \"the ferry keeper · crushing · Elder Priestess\"",
+   "V/dp-village-31: want \"Elder Priestess · crushing · the miller\"",
+   "V/dp-village-31: want \"the miller · minor · Elder Priestess\"",
+   "V/dp-village-49: want \"Elder Priestess · substantial · the miller\"",
+   "V/dp-village-49: want \"the innkeeper · crushing · Elder Priestess\"",
+   "V/dp-village-51: want \"Elder Priestess · lifelong · the caravanserai keeper\"",
+   "V/dp-village-51: want \"the caravanserai keeper · lifelong · Elder Priestess\"",
+   "V/dp-village-70: want \"Elder Priestess · devoted · the brewster\"",
+   "V/dp-village-70: want \"the newcomers' speaker · crushing · Elder Priestess\"",
+   "V/dp-village-70: want \"the dairy farmer · devoted · Elder Priestess\""
+  ],
+  "stale": []
+ },
+ "perSurface": {
+  "linkStored": {
+   "surfaces": 144,
+   "lines": 288,
+   "named": 576,
+   "wrong": 432
+  },
+  "campaignPdf": {
+   "surfaces": 144,
+   "lines": 250155,
+   "named": 483,
+   "wrong": 0
+  },
+  "relOwner": {
+   "surfaces": 144,
+   "lines": 6475,
+   "named": 1729,
+   "wrong": 0
+  },
+  "relPlayers": {
+   "surfaces": 144,
+   "lines": 4255,
+   "named": 738,
+   "wrong": 144
+  },
+  "quickGuide": {
+   "surfaces": 144,
+   "lines": 5174,
+   "named": 259,
+   "wrong": 0
+  },
+  "templateNarr": {
+   "surfaces": 144,
+   "lines": 7626,
+   "named": 144,
+   "wrong": 0
+  },
+  "persona": {
+   "surfaces": 144,
+   "lines": 9953,
+   "named": 146,
+   "wrong": 0
+  },
+  "events": {
+   "surfaces": 144,
+   "lines": 576,
+   "named": 144,
+   "wrong": 0
+  },
+  "successor": {
+   "surfaces": 144,
+   "lines": 1008,
+   "named": 144,
+   "wrong": 0
+  },
+  "gallery": {
+   "surfaces": 144,
+   "lines": 1410,
+   "named": 158,
+   "wrong": 0
+  },
+  "editNames": {
+   "surfaces": 144,
+   "lines": 1934,
+   "named": 158,
+   "wrong": 0
+  },
+  "chronicle": {
+   "surfaces": 144,
+   "lines": 5597,
+   "named": 286,
+   "wrong": 0
+  }
+ },
+ "anti": {
+  "linkStored": 483,
+  "relOwner": 295,
+  "relPlayers": 288,
+  "templateNarr": 144,
+  "events": 144,
+  "successor": 144,
+  "gallery": 144,
+  "editNames": 144,
+  "chronicle": 158,
+  "quickGuide": 13
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "towns": 54,
+ "surfaces": 3283,
+ "lines": 91105,
+ "errors": [],
+ "people": {
+  "office_w": 54,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 3
+ },
+ "named": {
+  "office_w": 3116,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 102
+ },
+ "right": {
+  "office_w": 557,
+  "office_m": 0,
+  "face_w": 0,
+  "face_m": 0,
+  "face_any": 14
+ },
+ "wrong": [],
+ "wrongCount": 0,
+ "doubled": [],
+ "tieRows": {
+  "expected": 155,
+  "found": 58,
+  "missing": [
+   "V/dp-village-126#vacant: want \"the innkeeper · lifelong · Elder Priestess\"",
+   "V/dp-village-127#vacant: want \"the potter · crushing · Elder Priestess\"",
+   "V/dp-village-127#vacant: want \"the miller · devoted · Elder Priestess\"",
+   "V/dp-village-148#vacant: want \"the salt master · minor · Elder Priestess\"",
+   "V/dp-village-148#vacant: want \"the boat-master · devoted · Elder Priestess\"",
+   "V/dp-village-148#vacant: want \"the ferryman · crushing · Elder Priestess\"",
+   "V/dp-village-16#vacant: want \"the ferry keeper · crushing · Elder Priestess\"",
+   "V/dp-village-31#vacant: want \"the miller · minor · Elder Priestess\"",
+   "V/dp-village-49#vacant: want \"the innkeeper · crushing · Elder Priestess\"",
+   "V/dp-village-51#vacant: want \"the caravanserai keeper · lifelong · Elder Priestess\"",
+   "V/dp-village-70#vacant: want \"the newcomers' speaker · crushing · Elder Priestess\"",
+   "V/dp-village-70#vacant: want \"the dairy farmer · devoted · Elder Priestess\"",
+   "V/dp-village-70#vacant: want \"the horse-coper · crushing · Elder Priestess\"",
+   "S/soak1k-266#vacant: want \"the waystation keeper · devoted · Elder Priestess\"",
+   "S/soak1k-440#vacant: want \"the ferryman · substantial · Elder Priestess\"",
+   "S/soak1k-440#vacant: want \"the innkeeper · formal · Elder Priestess\"",
+   "S/soak1k-524#vacant: want \"the midwife · lifelong · Elder Priestess\"",
+   "S/soak1k-524#vacant: want \"the smith · crushing · Elder Priestess\"",
+   "S/soak1k-524#vacant: want \"the cobbler · formal · Elder Priestess\"",
+   "S/soak1k-824#vacant: want \"the occupying governor · weak · Elder Priestess\""
+  ],
+  "stale": []
+ },
+ "perSurface": {
+  "views": {
+   "surfaces": 1238,
+   "lines": 32673,
+   "named": 1192,
+   "wrong": 0
+  },
+  "shareViews": {
+   "surfaces": 1019,
+   "lines": 27908,
+   "named": 953,
+   "wrong": 0
+  },
+  "dmShareViews": {
+   "surfaces": 1026,
+   "lines": 30524,
+   "named": 1073,
+   "wrong": 0
+  }
+ },
+ "anti": {
+  "views": 235,
+  "shareViews": 168,
+  "dmShareViews": 168
+ }
+}
