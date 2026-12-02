@@ -5,6 +5,9 @@
 // also `scrubImportedConfig`'s JSDoc and must abut its function.)
 import { LIVING_CONTENT_LAW_CONFIG_KEY } from '../domain/content/livingContentLawVersion.js';
 import { withoutOwnerMark } from '../domain/townRename.js'; // point 124c (C): the owner's rename mark
+// point 129 (129-S9): the save layer's own phantom predicate (a zero-import module, already on
+// every import's path; its spelling is joined to the editor leaf's by tests/store/phantomQuota.test.js).
+import { isPhantomSave } from './saveAccess.js';
 
 /**
  * importScrub.js — the SINGLE writer for the imported-settlement dormancy strip.
@@ -26,6 +29,8 @@ import { withoutOwnerMark } from '../domain/townRename.js'; // point 124c (C): t
  *     marker). Its own note says why it is gallery-scoped and why the account path
  *     must NOT share it.
  *   • `scrubImportedEditState` — over the SETTLEMENT (the editor's two private keys).
+ *   • `scrubImportedPhantomSeed` — over the SETTLEMENT, on the ACCOUNT import (point 129,
+ *     ruling 129-S9): a phantom record's own seed, which the Forge would generate from.
  *
  * The keys dropped, and why each is a dormancy hazard:
  *   • primaryDeitySnapshot / cultDeitySnapshots — the religion subsystem gate flips
@@ -220,6 +225,35 @@ export function scrubImportedEditState(settlement) {
   const {
     // eslint-disable-next-line no-unused-vars -- intentional drop of the editor's two private keys
     dmLayer, decrees,
+    ...rest
+  } = /** @type {Record<string, any>} */ (settlement);
+  return rest;
+}
+
+/**
+ * AN IMPORTED PHANTOM ARRIVES WITHOUT ITS SEED (point 129, ruling 129-S9).
+ *
+ * A phantom record (an off-stage counterparty, `domain/edit/phantoms.js`) carries its own
+ * `seed`, and the Forge promotes the phantom into the settlement that seed names
+ * (`store/settlementGenerateAction.js`). A town row's seeds are dropped on import (`_seed`
+ * above, the envelope's column, `config._seed`), but this one key was not, so a seed written
+ * into an account file survived the import and the Forge generated from it: a manual way to
+ * put a seed in. The record is KEPT (an honest export holds a DM's off-stage counterparties;
+ * refusing the row would lose them); only its seed goes, and the Forge mints one for a phantom
+ * that carries none. The cost, named: an imported phantom forges a different town than the
+ * same phantom would have before the export.
+ *
+ * Pure, and REFERENCE-IDENTICAL for anything that is not a phantom record holding a seed.
+ *
+ * @param {Record<string, any>|null|undefined} settlement
+ * @returns {Record<string, any>|null|undefined}
+ */
+export function scrubImportedPhantomSeed(settlement) {
+  if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return settlement;
+  if (!isPhantomSave({ settlement }) || !Object.hasOwn(settlement, 'seed')) return settlement;
+  const {
+    // eslint-disable-next-line no-unused-vars -- intentional drop of the phantom's own seed
+    seed,
     ...rest
   } = /** @type {Record<string, any>} */ (settlement);
   return rest;

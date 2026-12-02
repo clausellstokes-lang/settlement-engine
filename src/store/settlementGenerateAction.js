@@ -466,7 +466,17 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // is carried so promotion can forge the same world from it"), and reading a caller's
   // `seedOverride` here would let one mistyped argument mint a DIFFERENT world onto the
   // row and still call it the same settlement.
-  const seed = phantom ? String(phantom.seed) : (seedOverride || generateSeed());
+  //
+  // ⛔ AND A PHANTOM WITH NO SEED IS FORGED FROM A MINTED ONE (point 129, ruling 129-S9). An
+  // imported phantom arrives without its seed (lib/importScrub.js :: scrubImportedPhantomSeed),
+  // so no seed a file names reaches this forge; `String(undefined)` would have forged every such
+  // phantom from one fixed literal, so the engine mints, and the caller's argument is still
+  // never read for a promotion.
+  const { seed: phantomSeed } = /** @type {{ seed?: unknown }} */ (phantom || {});
+  const phantomHasSeed = (typeof phantomSeed === 'string' && phantomSeed !== '') || typeof phantomSeed === 'number';
+  const seed = phantom
+    ? (phantomHasSeed ? String(phantomSeed) : generateSeed())
+    : (seedOverride || generateSeed());
 
   const birthInputs = { ...config };
   delete birthInputs.seed;

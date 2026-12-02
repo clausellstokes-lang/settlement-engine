@@ -55,7 +55,7 @@
  * already in the importer's library.
  */
 
-import { scrubImportedConfig, scrubImportedTreasury, scrubImportedEditState } from './importScrub.js';
+import { scrubImportedConfig, scrubImportedTreasury, scrubImportedEditState, scrubImportedPhantomSeed } from './importScrub.js';
 import { admitSavedSettlementEntries } from './saveAdmission.js';
 import {
   validateCustomContentArchive,
@@ -658,7 +658,9 @@ export function prepareSettlementEntry(rawEntry, meta = {}) {
   // tick of this campaign ever minted and the pulse writer that enforces the
   // no-backfill law never sees an import. Reference-identical when there is nothing
   // to strip, which is every settlement in every dark campaign.
-  const settlement = scrubImportedEditState(scrubImportedTreasury({
+  // …and a PHANTOM record's own seed with them (point 129, ruling 129-S9): the record is kept,
+  // its seed is not, so no seed a file names reaches the Forge.
+  const settlement = scrubImportedPhantomSeed(scrubImportedEditState(scrubImportedTreasury({
     ...normalized,
     neighbourNetwork: [],
     neighborRelationship: null,
@@ -672,7 +674,7 @@ export function prepareSettlementEntry(rawEntry, meta = {}) {
       ...(meta.sourceChecksum ? { sourceChecksum: meta.sourceChecksum } : {}),
       ...(meta.sourceId ? { sourceId: String(meta.sourceId) } : {}),
     },
-  }));
+  })));
 
   // On the ACCOUNT surface the file is the user's OWN exporter-produced estate,
   // so their lived history is restored through the per-field admission wall
