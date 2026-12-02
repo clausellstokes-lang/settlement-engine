@@ -2556,3 +2556,13 @@ finding outside the leak; pull request #74.
   / +192 Brotli. NAMED: "After a people reroll with kept cards, one dealing line can still print twice where the kept card displaces a
   fresh one (1 unforced in 440 rerolls)." The reader is asked the one-holder rule by a wider plant of its own (an office, a title-row
   face, a trade; 30 towns; four trees) and one line on what its reading did not check. JOIN B's branch is at 34ae450dd.
+- 14:57 UTC on 2026-12-02: **`TIP? 124d` 81fdbffcbefeddadc904303eb4f754b66077e202 (PERSON-RENAME 4; K12-S37; the remote tip checked by the chair; 8 files, +107 /
+  -11 against 3ee4b445c; the only source change 7 lines in `src/domain/personRename.js`); PASSED to READER 124d for a mechanical
+  confirmation AND SENT to JOIN B to merge fourth without waiting.** The text arm masks what his own rename would rewrite
+  (`personRewriteFormsOf` of his present name: the cascade's own steps) before it looks for the new name; red first on "Old / Sir / <P>
+  the Elder / Young" then the put-back, a plain and a bracketed person: refused at 3ee4b445c, taken now; mutants: no mask red; "mask every
+  form of his name" killed by "Yang Clan" refused where "The Yang Clan holds the ford" (58 planted, 57 red, 1 equivalent); the stoppers'
+  tests green; `writerReach` 52 of 52; births 1,800 of 1,800; first paint +1,259 raw; `tests/lint` the line's four and nothing else;
+  the touching set 43 files, 514 of 514; the census by its door, last (titles 32,665 to 32,669). JOIN B's ORDER AFTER THE FOURTH MERGE:
+  A8's count (JB-2); the `editCorpusRatchet` pair (JB-1 (4)); the phone-floor rows (JB-3); the writer-reach door (JB-5); the lighting
+  census last; then its gates and `JOIN B <sha>`.
