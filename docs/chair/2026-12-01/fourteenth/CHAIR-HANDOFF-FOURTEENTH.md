@@ -1381,3 +1381,14 @@ finding outside the leak; pull request #74.
   find: a planted, recognisable value in every place of an import file where such a value can sit; import; the whole
   stored state of the account walked for it; every survivor listed with its reader and what that reader can generate;
   a survivor something generates from is cured in this tip; the table is the point's proof of the owner's bar.
+- 02:50 UTC on 2026-12-02: SEED-CUT `ACK 129-S10`: 129-S9's cure committed locally (e545e14d2: red by its chain, two mutants, the honest cost measured); building
+  the second cure as its own commit, then the planted-value walk; one TIP after.
+- 02:50 UTC on 2026-12-02: PERSON-RENAME 4 `ACK K12-S22`; G1's red-first commit b046533b2. **ITS SURPRISE ON K12-S22 (3), AND RULING K12-S23:** to veto an added
+  person "as the faction door does" would put the refusal in the EAGER mutator that also REPLAYS stored event logs
+  (undo, rerun): it would drop a person an existing campaign already holds (a history rewrite) and need an eager copy of
+  the lazy rule's shields (first paint; drift from "by construction"). RULED, on its recommendation: the two naming
+  doors refuse AT AUTHORING (the event composer's Apply calls the lazy domain check before the event is applied and
+  refuses in its own box; the editor's add-person decree refuses at staging); the mutator is untouched: a replay of a
+  stored log holding a now-colliding added person replays whole and byte-equal (a test); a test and a mutant per
+  authoring door. NAMED: an event already queued on a clock-bound town is not re-checked at the tick; every other
+  caller that applies an add-person event listed by a search and classed as authoring (takes the check) or replay.
