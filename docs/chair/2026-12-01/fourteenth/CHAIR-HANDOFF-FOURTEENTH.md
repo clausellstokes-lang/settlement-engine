@@ -2160,3 +2160,18 @@ finding outside the leak; pull request #74.
   and for everything after it. PLAN, unchanged in substance: DEPS-WS's branch merged into #77's with the 60 s budget commit (b51f4fe23,
   local), the lighting census by its door if titles move, ONE push (the hook's whole suite), CI; when the three required checks are green
   the chair merges #77 at this same word of the owner's, unless he says otherwise before then.
+- 08:46 UTC on 2026-12-02: PERSON-RENAME 4 `ACK K12-S33` (08:20). **READER 124d's ADDENDUM 6 ON 412d798ac (K12-S29 / 32 / 33 emulated arm by arm; its record
+  220b7557e1); RULING K12-S34; THE BUILDER'S HOLD LIFTED.** Under the predicate as built, stoppers 1 to 4 CLOSE. STILL FAILING WITH NO
+  REFUSAL: stopper 5 alone (a bracketed full-name possessive in the copy back stripped, 224 of 224; no name predicate closes it: cured or
+  named, K12-S30). The open letters (a fresh name, the put-back, another's base plus a new bracket, a shared surname or given name), 15
+  people, length 3: 2,325 nodes, 0 leaves of another entity moved in record or copy at any act; 375 of 375 put-backs; a positive control
+  fires. OPEN UNLESS THE GUARD READS THEM (read, not executed): a case variant of a name QUEUED for another person; the daily life and a
+  partner town if the text arm reads only the record and the copy. A name whose lower case alone stands in the prose ("hope") passes a
+  case-kept text arm; a later narration's wrapper makes the word the person's token: a mis-link, not a rewrite. The born token case on a
+  person: NONE (2,800 towns, 82,099 people). L18 CONFIRMED by its own run: 2,587 of 2,588 before the id-homes skip, 796 after; narrated 2,588
+  of 2,588 before the skip. The lookups, with a case twin standing, CONFIRMED: `findNpc` (KILL_NPC by name kills the twin standing first),
+  `computePendingSuccession`, `rekeyBacksLine` (renaming one re-keys both), `localNpcId`; the workbench route fails closed; no person
+  lookup folds accents. **RULED K12-S34 (sent `now`):** the lookup arm holds each of those four with a test apiece and reads the queue;
+  the text arm's homes are the cascade's own list (the daily life and a partner town if the cascade runs over them); the lower-case prose
+  word cured at the door if the wrapper's matcher can be asked in a few lines, else named with a count; stopper 5 by K12-S30. Then the ONE
+  tip, read once more; THE CUT RULE.
