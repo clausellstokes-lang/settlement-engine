@@ -44,6 +44,7 @@ vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 
 import OutputContainer from '../../src/components/OutputContainer.jsx';
+import { NPCCategoryGroup } from '../../src/components/new/npcComponents.jsx';
 import PartyLinkView from '../../src/components/PartyLinkView.jsx';
 import SessionMode from '../../src/components/session/SessionMode.jsx';
 import { fetchPublicDossier } from '../../src/lib/gallery.js';
@@ -138,14 +139,38 @@ describe('127-25 / 127-33: on a newborn town, ONE office word for her on every s
     // the World Book, the DM's and the players' (127-33: one of the fifteen)
     surfaces.worldBook = ['dm', 'player'].flatMap((mode) => flatText(collectWorldBook({ settlementIds: ['save-1'] }, [{ id: 'save-1', name: town.name, settlement: town }], { mode }).dossiers));
     surfaces.voices = Object.values(printedQuotesOf(town) || {}).map((/** @type {any} */ q) => `${q.name}, ${q.role}`);
-    const found = searchDossier(town, HOLDER, {}, {});
-    expect((found.groups || []).flatMap((/** @type {any} */ g) => g.objects || []).length, 'anti-vacuity: the search found her').toBeGreaterThanOrEqual(1);
-    // the search's printed result: every group's objects without the stored record each carries (`raw`) and the town itself
-    surfaces.search = flatText((found.groups || []).map((/** @type {any} */ g) => ({ ...g, objects: (g.objects || []).map((/** @type {any} */ o) => ({ ...o, raw: null })) })));
+    // 127-35 (5): the dossier search INDEXES her role by both words (printed and stored), so it is no print surface here: a DM who
+    // types her form or the base word finds her (the people list's box: the next test)
+    const hits = (/** @type {string} */ q) => (searchDossier(town, q, {}, {}).groups || []).flatMap((/** @type {any} */ g) => g.objects || []).filter((/** @type {any} */ o) => o.type === 'npc' && (o.names || []).includes(HOLDER));
+    expect(hits('Elder Priestess').length, 'the search finds her by her printed office').toBeGreaterThanOrEqual(1);
+    expect(hits('Elder Priest').length, 'the search finds her by the stored word').toBeGreaterThanOrEqual(1);
     mocks.store = storeFor(town, vi.fn);
     surfaces.session = linesOf(render(<SessionMode settlement={town} onClose={vi.fn()} />).container); cleanup();
 
     for (const s of ['owner', 'players', 'pdf', 'foundry', 'worldBook']) expect(surfaces[s].some((l) => HER_WORD.test(l)), `anti-vacuity: the ${s} surface prints her office`).toBe(true);
     expect(Object.entries(surfaces).flatMap(([s, lines]) => manLines(s, lines))).toEqual([]);
   }, 900_000);
+});
+
+describe('127-35 (5): the people list\'s search box finds her by her printed office and by the stored word', () => {
+  test('V dp-village-126: "Elder Priestess" and "Elder Priest" each keep Eadgyth Klein in the list; "Lord Mayor" does not', async () => {
+    await loadGenerationLawPayloads();
+    const row = JSON.parse(readFileSync(PLAN_V, 'utf8')).find((/** @type {any} */ r) => r.seed === 'dp-village-126');
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const town = withPublicProse(born, composePublicProse(born));
+    const her = (town.npcs || []).find((/** @type {any} */ n) => n.name === HOLDER);
+    mocks.store = storeFor(town, vi.fn);
+    const shown = (/** @type {string} */ q) => { const t = render(<NPCCategoryGroup category={her.category || 'notable'} group={[her]} search={q} pinnedIds={[]} onTogglePin={vi.fn()} settlement={town} />).container.textContent || ''; cleanup(); return t.includes(HOLDER); };
+    expect(shown('Elder Priestess'), 'by her printed office').toBe(true);
+    expect(shown('Elder Priest'), 'by the stored word').toBe(true);
+    expect(shown('Lord Mayor'), 'anti-vacuity: another office hides her').toBe(false);
+    // a woman dean as 127-35 births her: role the face word "the dean" (the line's), title "the senior priestess" (127's form)
+    const dean = { ...her, role: 'the dean', title: 'the senior priestess', institution: { ...her.institution, title: 'the dean' }, memberships: [] };
+    const shownDean = (/** @type {string} */ q) => { const t = render(<NPCCategoryGroup category={dean.category || 'notable'} group={[dean]} search={q} pinnedIds={[]} onTogglePin={vi.fn()} settlement={town} />).container.textContent || ''; cleanup(); return t.includes(HOLDER); };
+    expect(shownDean('senior priestess'), 'a dean by her printed title-role').toBe(true);
+    expect(shownDean('the dean'), 'a dean by the stored word').toBe(true);
+    const deanHits = (/** @type {string} */ q) => (searchDossier({ ...town, npcs: town.npcs.map((/** @type {any} */ n) => (n.name === HOLDER ? dean : n)) }, q, {}, {}).groups || []).flatMap((/** @type {any} */ g) => g.objects || []).filter((/** @type {any} */ o) => o.type === 'npc' && (o.names || []).includes(HOLDER));
+    expect(deanHits('senior priestess').length, 'the dossier search: by her printed title-role').toBeGreaterThanOrEqual(1);
+    expect(deanHits('the dean').length, 'the dossier search: by the stored word').toBeGreaterThanOrEqual(1);
+  }, 600_000);
 });

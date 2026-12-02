@@ -56,7 +56,7 @@ import { hookPoolFor, poolFor, seatPoolFor, settleTitleLines } from './poolMap.j
 
 import { resolveGenerationContentProfile } from '../../domain/generationContentProfile.js';
 import { seatMintTitleFor } from './mintTitles.js';
-import { titleForHolder } from '../../data/holderTitleForms.js'; // TAIL-TITLES K-C
+import { titleForHolder } from '../../data/holderTitleForms.js'; import { FACES_127 } from '../../data/officeHolderForms.js'; // TAIL-TITLES K-C; CULTURE-TRUE 127 (127-35): 127's faces, one keyed list
 import { CIVIC_OFFICE_BY_SIZE, OFFICE_TITLES } from '../../data/officeTitles.js';
 import { storedFormOf } from '../../domain/facts/powerKind.js'; // R2: a renamed seat's stored form
 import { backingArchetypeOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
@@ -568,7 +568,9 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   drawCardHooks(cards, (card) => hookPools.get(card.id) || 'other', root.fork(HOOKS_FORK_LABEL), npcConfig, hookRegistry, { worldLaw, institutions, tier });
   // TAIL-TITLES K-C: the face's word in its holder's drawn form, after every draw the face keys; the role with it (M-1b:
   // role and title stay one word); `institution.title` keeps the face (data/holderTitleForms.js :: faceOfRole)
-  for (const card of cards) { const t = titleForHolder(card.title, card.gender); if (t !== card.title) { card.title = t; if (card.role === card.institution?.title) card.role = t; } }
+  // CULTURE-TRUE 127 (the fourteenth chair's 127-35): a 127 face's ROLE keeps the face word, as on the line (a rule reads it: a kept
+  // person's reroll slot); her TITLE takes the form, and the print door prints it (officeHolderForms.js :: officeAsHeld)
+  for (const card of cards) { const t = titleForHolder(card.title, card.gender); if (t !== card.title) { const face = card.institution?.title; card.title = t; if (card.role === face && !Object.hasOwn(FACES_127, String(face))) card.role = t; } }
 
   // Draw-free: a name shared by two cards takes a role qualifier, never a second draw.
   return disambiguateNPCDisplayNames(cards);

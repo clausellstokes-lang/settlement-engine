@@ -23,7 +23,7 @@ import { deriveHookOrigin } from '../../src/domain/hookEscalation.js';
 import { crisisHolderAdmits } from '../../src/data/stressInstitutionEffects.js';
 import { SOVEREIGN_WORDS, sovereignOf } from '../../src/domain/facts/sovereign.js';
 import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
-import { OFFICE_HOLDER_FORMS, WOMAN_TITLES, officeAsHeld } from '../../src/data/officeHolderForms.js';
+import { FACES_127, OFFICE_HOLDER_FORMS, WOMAN_TITLES, officeAsHeld, roleSearchWordsOf } from '../../src/data/officeHolderForms.js';
 import { copiedRoleAsHeld } from '../../src/data/copiedRoleAsHeld.js';
 
 /** every (face, form) pair of 127 */
@@ -82,7 +82,6 @@ const EXEMPT = Object.freeze({
   'src/domain/events/factionResponses.js': { count: 1, reason: 'inert: a DM\'s assigned role tested for captain|commander|sheriff' },
   'src/domain/entities/npcs.js': { count: 3, reason: 'inert, and in first paint (so it imports no forms table): inferImportance returns the card\'s stamped importance before it reads a role, and every born card carries one (C 900 + V 900: 53,609 cards, 0 without); the role is read only for a DM\'s own person (no face) or a save older than the stamp (its words older than 127\'s forms)' },
   'src/domain/facts/magic.js': { count: 1, reason: 'inert: MAGE_ROLE (mage, wizard, sorcerer …)' },
-  'src/domain/npc/npcBank.js': { count: 1, reason: 'not a word test: a typeof check' },
   'src/domain/roles/roleClass.js': { count: 3, reason: 'inert: exact role keys (ROLE_CLASS, SEAT_ROLE), case-sensitive HOLDS_OFFICE, and a class compared to "other"; measured 0 differ face against form' },
   'src/domain/worldPulse/envoyCasting.js': { count: 1, reason: 'inert: the envoy words (envoy, legate, steward, council, mayor, lord, lady …) hold none of 127\'s words' },
   'src/generators/economy/foodBalance.js': { count: 1, reason: 'not a person: a warning\'s title' },
@@ -167,5 +166,38 @@ describe('127-33: THE ONE PRINT DOOR OF A PERSON\'S OFFICE (officeHolderForms.js
     }
     expect(officeAsHeld({ role: 'Lord Mayor', title: 'the priestess', institution: { title: 'the priest' } }), 'an office with no woman\'s form').toBe('Lord Mayor');
     expect(readFileSync('src/data/officeHolderForms.js', 'utf8'), 'the door reads no gender').not.toMatch(/\bgender\b/);
+  });
+});
+
+describe('127-35: a 127 face\'s ROLE keeps the face word; the door prints her title; every printable form maps back for a rule', () => {
+  /** every form the door can print, WRITTEN HERE (the veto list's words; an oracle independent of src's tables, 127-34 (b)) -> the word a rule must read */
+  const PRINTED_TO_KEY = Object.freeze({
+    'Elder Priestess': 'Elder Priest', 'the senior priestess': 'the dean', 'the senior priest': 'the dean', 'the chief priestess': 'the bishop',
+    'the chief priest': 'the bishop', 'the keeper of the sick': 'the hospitaller', 'the overseer': 'the reeve', 'the granary keeper': 'the granary reeve',
+    'the peat-master': 'the peat-reeve', 'the priestess': 'the priest', 'the elder priestess': 'the elder priest',
+  });
+  test('FACES_127 is EXACTLY 127\'s faces of the forms table (the leaf is in first paint; the table is not)', () => {
+    expect(Object.keys(FACES_127).sort()).toEqual([...CULTURE_TRUE_127_FACES].sort());
+  });
+  test('the door: a 127 face\'s role prints as her stored title; an older form\'s role, and a title that is the face, as stored', () => {
+    for (const face of CULTURE_TRUE_127_FACES) for (const form of Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face)) {
+      const card = { role: face, title: form, institution: { kind: 'house', key: 'House', title: face } };
+      expect(officeAsHeld(card), `${face}: ${form}`).toBe(form);
+      expect(officeAsHeld({ ...card, title: face }), `${face}: a title that is the face`).toBe(face);
+      expect(roleSearchWordsOf(card), `${face}: a search finds her by both words`).toEqual([form, face]);
+    }
+    expect(officeAsHeld({ role: 'the ferryman', title: 'the ferry keeper', institution: { title: 'the ferryman' } }), 'an older form is no 127 face: as stored').toBe('the ferryman');
+  });
+  test('(4) every form the door can print maps back to its key through the title door (the door\'s own tables AND the table written here)', () => {
+    /** @type {Array<[string, string]>} */ const fromSrc = [
+      ...Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => /** @type {[string, string]} */ ([form, office]))),
+      ...CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => /** @type {[string, string]} */ ([form, face]))),
+    ];
+    expect(fromSrc.length, 'anti-vacuity').toBeGreaterThanOrEqual(10);
+    for (const [form, key] of [...fromSrc, ...Object.entries(PRINTED_TO_KEY)]) {
+      expect(titleWordKey(form), form).toBe(key);
+      expect(titleWordKey(`Ask ${form} about the stores.`), form).toBe(`Ask ${key} about the stores.`);
+    }
+    expect(Object.fromEntries(fromSrc), 'the table written here is the door\'s own, form for form').toEqual({ ...PRINTED_TO_KEY });
   });
 });

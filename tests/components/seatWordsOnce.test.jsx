@@ -74,7 +74,9 @@ function n6MissesOf(s, key) {
   const holder = name ? (s.npcs || []).find((c) => c.name === name) : null;
   // CULTURE-TRUE 127 (127-33): the office as the page prints it, through the one print door (her stored title's form), never a
   // second reading of the stored word
-  const office = holder && holder.institution?.kind === 'house' && holder.role !== holder.title ? officeAsHeld(holder) : null;
+  // 127-35: an office is a role that is neither the title nor the house's face (cardPowers.js :: cardOfficeOf's pair): a 127 face's
+  // role is its face word beside a minted title, and holds no office
+  const office = holder && holder.institution?.kind === 'house' && holder.role !== holder.title && holder.role !== holder.institution?.title ? officeAsHeld(holder) : null;
   if (!office) return [];
   const c = render(<InstitutionsTab settlement={s} />).container;
   const rows = [...c.querySelectorAll('[data-testid="institution-face"]')].map((r) => r.textContent || '').filter((t) => t.includes(name));

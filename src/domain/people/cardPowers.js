@@ -145,7 +145,8 @@ export function cardHatsOf(card) {
   if (office && lastWordOf(cardInstitutionOf(card)?.title || title) === lastWordOf(office)) return held ? '' : title;
   if (office) return held ? officeAsHeld(card, office) : `${title} and ${officeAsHeld(card, office)}`; // 127-33: printed through the door
   const role = String(c.role || '').trim();
-  return nameHoldsRole(c.name, role) || (held && role === title) ? '' : officeAsHeld(card, role); // 127-33: printed through the door
+  const shown = officeAsHeld(card, role); // 127-33, 127-35: the role as printed (a 127 face's role prints as her title)
+  return nameHoldsRole(c.name, shown) || (held && shown === title) ? '' : shown;
 }
 
 /** A title's last word, lower case, a hyphened word's last part ("the boat-headman" → "headman"). @param {string} words */

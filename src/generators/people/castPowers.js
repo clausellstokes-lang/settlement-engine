@@ -52,7 +52,7 @@ import { hookPoolFor, POWER_BANDS, seatPoolFor } from './poolMap.js';
 import { powerBandOfRole } from '../npcGenerator.js';
 import { drawCardHooks, dualHatHouseOf, HOOKS_FORK_LABEL, houseKindOf, mintPowerFace, officeTitleFor, onStream, seatHouseOf, SEAT_CARD_ID } from './representatives.js';
 import { OTHER_CARD_PREFIX, otherMintRowFor } from './mintTitles.js';
-import { titleForHolder } from '../../data/holderTitleForms.js'; // TAIL-TITLES K-C
+import { titleForHolder } from '../../data/holderTitleForms.js'; import { FACES_127 } from '../../data/officeHolderForms.js'; // TAIL-TITLES K-C; CULTURE-TRUE 127 (127-35): 127's faces, one keyed list
 import { CLAIMANT_FACE, HOUSELESS_CRIMINAL_FACE } from '../../data/stressPowerFaces.js';
 import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
 import { isHideableHouse, isVeiledPower, veiledCardIdFor } from '../../domain/people/cardVeil.js';
@@ -348,7 +348,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
       }
       card.id = id;
       card.title = titleForHolder(row.title, card.gender); // TAIL-TITLES K-C: the holder's form, after the draw
-      card.role = card.title; // M-1b: the role IS the title (the face stays on `institution.title`)
+      card.role = Object.hasOwn(FACES_127, String(row.title)) ? row.title : card.title; // M-1b: the role IS the title (the face stays on `institution.title`); 127-35: a 127 face's role keeps the face word, as on the line
       // FIX-PUBLIC-VEIL: the veil bit at birth — a hidden power's mint (the stress infiltrator) or a criminal one's
       card.institution = { kind: 'power', key: name, family: null, title: row.title, veiled: isVeiledPower(f) };
       card.memberships = [];

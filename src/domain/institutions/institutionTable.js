@@ -393,7 +393,7 @@ export function officesOf(settlement) {
   /** @type {Set<string>} */
   const offices = new Set();
   for (const npc of npcs) {
-    const role = text(npc?.role);
+    const role = text(officeAsHeld(npc)); // 127-35: the offices column prints the role as held
     const title = text(npc?.title);
     if (role) offices.add(role);
     if (title) offices.add(title);
@@ -604,3 +604,4 @@ export function columnCensus(table) {
     };
   });
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves

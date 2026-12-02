@@ -28,7 +28,7 @@ import { cardInstitutionDoorOf } from '../../domain/people/cardDoor.js';
 import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf } from '../../domain/people/allegiance.js';
-import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
+import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld, roleSearchWordsOf } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
 import {
   NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf,
 } from '../../domain/npc/npcBank.js';
@@ -91,7 +91,7 @@ export function NPCCategoryGroup({
     if (search) {
       const q = search.toLowerCase();
       return (npc.name||'').toLowerCase().includes(q) ||
-             (officeAsHeld(npc)||'').toLowerCase().includes(q) || // 127-33: the office as printed
+             roleSearchWordsOf(npc).some((w) => w.toLowerCase().includes(q)) || // 127-35 (5): the role as printed, and as stored
              cardPowerNames(npc).some(p => p.toLowerCase().includes(q)) ||
              (cardHouseOf(npc)||'').toLowerCase().includes(q);
     }

@@ -35,6 +35,7 @@
 
 import { factionArchetype, FACTION_ARCHETYPES } from './factionArchetypes.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
+import { FACES_127 } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35): a 127 face's role is its face word (the zero-import leaf: first paint holds no forms table)
 // ⚠ THE DENSITY LAW'S OWN GATE, NOT A SECOND DIAL. `rollsRegisterVii` reads the version
 // a world was BORN under, so a save, a load, a same-seed regen and an undo all replay the
 // law the world was born under (densityLaw.js property 3). It costs this module nothing at
@@ -725,7 +726,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
 
   // U5-STALE: the kept form's hat moves off the old house's person to the winner's first (see the header)
   /** @typedef {{ power?: unknown, rank?: unknown }} HatRow */
-  /** @typedef {{ memberships?: HatRow[], role?: unknown, title?: unknown, ousted?: unknown }} HatCard */
+  /** @typedef {{ memberships?: HatRow[], role?: unknown, title?: unknown, ousted?: unknown, institution?: { title?: string } }} HatCard */
   const raw = /** @type {{ npcs?: unknown }} */ (settlement).npcs;
   const cards = kept && Array.isArray(raw) ? /** @type {HatCard[]} */ (raw) : null;
   /** @param {HatCard} n @param {string} p */
@@ -734,9 +735,12 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   const worn = cards ? cards.filter(n => !!n && n !== heir && first(n, fromGovernment)
     && (n.memberships || []).some(m => m?.rank === 1 && m.power !== fromGovernment && m.power !== winnerName)) : [];
   const hat = worn.length ? (worn[0].memberships || []).find(m => m?.rank === 1 && m.power === fromGovernment) : null;
-  const office = worn.length && worn[0].title && worn[0].role !== worn[0].title ? worn[0].role : null;
+  // CULTURE-TRUE 127 (127-35): a 127 face's role is its face word beside a minted title, which is no office (cardPowers.js ::
+  // cardOfficeOf reads the same pair): the office is a role that is neither the title nor the house's face
+  const office = worn.length && worn[0].title && worn[0].role !== worn[0].title && worn[0].role !== worn[0].institution?.title ? worn[0].role : null;
   const npcs = cards && hat ? cards.map(n => (worn.includes(n)
-    ? { ...n, ...(n.title ? { role: n.title } : {}), memberships: (n.memberships || []).filter(m => m?.power !== fromGovernment) }
+    // 127-35: the hat off, the role returns to the card's own word: a 127 face's face word (as on the line), else its title (M-1b)
+    ? { ...n, ...(n.title ? { role: Object.hasOwn(FACES_127, String(n.institution?.title)) ? String(n.institution?.title) : n.title } : {}), memberships: (n.memberships || []).filter(m => m?.power !== fromGovernment) }
     : n === heir && !first(n, fromGovernment) ? { ...n, ...(office ? { role: office } : {}), memberships: [...(n.memberships || []), { ...hat }] } : n)) : null;
 
   return {

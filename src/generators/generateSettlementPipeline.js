@@ -15,7 +15,7 @@ import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-1
 import { createPRNG, generateSeed } from '../kernel/prng.js';
 import { setActiveRng, clearActiveRng, getActiveRng } from '../kernel/rngContext.js';
 import { runPipeline } from './pipeline.js';
-import { drawTies } from './people/ties.js';
+import { drawTies, tieRoleOf } from './people/ties.js'; // 127-35: tieRoleOf, a tie's stored copy of a role
 import { generateRepresentatives } from './people/representatives.js';
 import { dealGoals, refuseWantsBesideSecrets } from './people/goals.js'; // GOALS-2: the want refused beside the secret, a post-pass (twice)
 import { dealRareSecrets } from './people/rareSecrets.js'; // SECRETS-1: the very rare secrets, beside the goals
@@ -55,7 +55,7 @@ import { withRecordTroubleLaw } from '../domain/trouble/troubleLaw.js'; // K4-JO
 // Side-effect: registers all pipeline steps
 import './steps/index.js';
 import { takeAllegianceReceipts } from '../domain/people/allegiance.js';
-import { styledTitleOf } from '../data/faceHonorifics.js'; import { boundReflexives } from '../data/people/personMention.js'; import { dealingLinesOfTown } from './people/dealingLinesOfTown.js'; // E8b (WORDS-1, G20) and E13b (G39): the regen's bound card lines and dealing lines
+import { boundReflexives } from '../data/people/personMention.js'; import { dealingLinesOfTown } from './people/dealingLinesOfTown.js'; // E8b (WORDS-1, G20) and E13b (G39): the regen's bound card lines and dealing lines
 
 /**
  * Generate a complete settlement using the pipeline.
@@ -257,9 +257,9 @@ function refreshRelationshipProjections(relationships, npcs, institutions) {
     const next = {
       ...rel,
       npc1Name: first?.name  ?? rel.npc1Name,
-      npc1Role: first?.role != null ? styledTitleOf(first.role, first.gender) : rel.npc1Role, // COHERENCE-POWERS-8 (R2): the styled title, one home
+      npc1Role: first?.role != null ? tieRoleOf(first) : rel.npc1Role, // COHERENCE-POWERS-8 (R2): the styled title, one home; 127-35 (people/ties.js :: tieRoleOf)
       npc2Name: second?.name ?? rel.npc2Name,
-      npc2Role: second?.role != null ? styledTitleOf(second.role, second.gender) : rel.npc2Role,
+      npc2Role: second?.role != null ? tieRoleOf(second) : rel.npc2Role,
     };
     // Directed order matters: the generator built these as desc(npc1, npc2).
     // A legacy edge carrying no archetypeKey keeps the prose it shipped with.

@@ -122,7 +122,7 @@ function inferNpcFacet(npc, facetKind) {
       return typeof t === 'string' && t !== '' ? t : null;
     }
     case 'role': {
-      const r = npc.role || npc.category;
+      const r = officeAsHeld(npc) || npc.category; // 127-35: the role facet as printed (the AI grounding's)
       return typeof r === 'string' && r !== '' ? r : null;
     }
     case 'goal': {
@@ -185,3 +185,4 @@ export function roleInstitutionLegal(role, institutionNature) {
   if (!allowed) return true; // unknown role ⇒ unconstrained
   return allowed.includes(institutionNature);
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves

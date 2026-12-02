@@ -42,6 +42,10 @@ import { pairSharesPlaceOf } from './pairPlace.js';
 import { sharesPower } from '../../domain/facts/sharedPower.js';
 import { tieArchetype } from '../npc/tieKind.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
+import { FACES_127 } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35): 127's faces, one keyed list
+/** A tie's STORED copy of a person's role (127-35): a 127 face's role as stored (the face word, the line's; the print door prints
+ *  her form from her stored title), any other styled as before. @param {{ role?: unknown, gender?: unknown }} card @returns {any} */
+export const tieRoleOf = (card) => (Object.hasOwn(FACES_127, String(card.role)) ? card.role : styledTitleOf(card.role, card.gender));
 
 /** The keyed fork family the ties draw under (declared in the fork census). */
 export const TIES_FORK_LABEL = 'people-ties';
@@ -205,8 +209,8 @@ export function drawTies(cards, place, rng, only = {}) {
       strength,
       npc1Name: from.name,
       npc2Name: to.name,
-      npc1Role: styledTitleOf(from.role, from.gender), // COHERENCE-POWERS-8 (R2): the role word her card styles her by
-      npc2Role: styledTitleOf(to.role, to.gender),
+      npc1Role: tieRoleOf(from), // COHERENCE-POWERS-8 (R2): the role word her card styles her by; 127-35: a 127 face's, the line's word
+      npc2Role: tieRoleOf(to),
       archetypeKey,
       proseVariant,
       flagDriven: stressFlags.anyActive && FLAG_DRIVEN.has(archetype),

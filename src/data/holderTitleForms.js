@@ -11,6 +11,8 @@
  * (`faceOfRole`). Pure data, no draw.
  */
 
+import { OFFICE_HOLDER_FORMS } from './officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (4)): the title door maps the office forms back
+
 /** CULTURE-TRUE 127's six faces and their forms (one source: `CULTURE_TRUE_127_FACES` is its keys). @type {Readonly<Record<string, Readonly<{ female?: string, male?: string, any?: string }>>>} */
 const CULTURE_TRUE_127_FORMS = Object.freeze({
   // CULTURE-TRUE 127 (Q-F, the thirteenth chair's 127-2 of 2026-11-30, on the owner's "setting agnostic"): a face whose own word
@@ -131,7 +133,10 @@ export function cultureTrueFaceOfTitle(card) {
 }
 
 /** 127's printed form (lower-cased) -> its face. @type {ReadonlyMap<string, string>} */
-const FORM_TO_FACE = new Map(Object.entries(CULTURE_TRUE_127_FORMS).flatMap(([face, f]) => Object.values(f).filter((x) => x !== face).map((form) => /** @type {[string, string]} */ ([form, face]))));
+const FORM_TO_FACE = new Map([...Object.entries(CULTURE_TRUE_127_FORMS).flatMap(([face, f]) => Object.values(f).filter((x) => x !== face).map((form) => /** @type {[string, string]} */ ([form, face]))),
+  // 127-35 (4): every OFFICE form the print door can print reads as its office ("Elder Priestess" -> "Elder Priest"): a rule fed by
+  // printed text (deriveHookOrigin, inferRoleArchetype, registeredWords) answers for her as for him
+  ...Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => /** @type {[string, string]} */ ([form.toLowerCase(), office])))]);
 const FORM_RE = new RegExp(`\\b(${[...FORM_TO_FACE.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&')).join('|')})\\b`, 'gi');
 
 /**

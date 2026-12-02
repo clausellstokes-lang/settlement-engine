@@ -92,7 +92,7 @@ export function rosterIdentity(npc) {
   return {
     rosterId: text(npc.id || npc.npcId),
     name: text(npc.name),
-    role: text(npc.role || npc.title),
+    role: text(officeAsHeld(npc) || npc.title), // 127-35: as printed (the diplomatic regex below agrees for both words)
   };
 }
 
@@ -233,3 +233,4 @@ export function envoyCandidate(worldState, settlementId, settlement) {
       ));
   return candidates[0] || null;
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves

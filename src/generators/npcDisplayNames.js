@@ -49,7 +49,7 @@ const ROMAN_ORDINALS = [
  */
 export const disambiguateNPCDisplayNames = npcs => {
   const normalizedName = npc => String(npc?.name || '').trim().toLowerCase();
-  const normalizedRole = npc => String(npc?.role || 'local figure').trim().toLowerCase();
+  const normalizedRole = npc => String(officeAsHeld(npc) || 'local figure').trim().toLowerCase(); // 127-35: the role as printed (the qualifier below prints it)
   const nameCounts = new Map();
   const roleCountsByName = new Map();
 
@@ -87,7 +87,7 @@ export const disambiguateNPCDisplayNames = npcs => {
       return { ...npc, name: `${String(npc.name).trim()} ${veiledEpithetFor(rankOf.get(npc) ?? 0, nameCounts.get(nameKey) || 2)}` };
     }
 
-    const role = String(npc.role || 'Local Figure').trim() || 'Local Figure';
+    const role = String(officeAsHeld(npc) || 'Local Figure').trim() || 'Local Figure'; // 127-35: the qualifier prints the role as held
     const roleKey = normalizedRole(npc);
     const occurrenceKey = `${nameKey}::${roleKey}`;
     const occurrence = (roleOccurrences.get(occurrenceKey) || 0) + 1;
@@ -99,3 +99,4 @@ export const disambiguateNPCDisplayNames = npcs => {
     return { ...npc, name: `${String(npc.name).trim()} (${qualifier})` };
   });
 };
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
