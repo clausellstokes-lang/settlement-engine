@@ -1392,3 +1392,15 @@ finding outside the leak; pull request #74.
   stored log holding a now-colliding added person replays whole and byte-equal (a test); a test and a mutant per
   authoring door. NAMED: an event already queued on a clock-bound town is not re-checked at the tick; every other
   caller that applies an add-person event listed by a search and classed as authoring (takes the check) or replay.
+- 02:53 UTC on 2026-12-02: **PERSON-RENAME 4: THE COUNTS K12-S21 ASKED FOR (executed on 900 C, 900 V and 1,000 soak births, the rule's own shields).** NAMES THE GUARD
+  CLOSES IN A TOWN: median 71 / 73.5 / 73.5 (the tenth centile 18, the ninetieth about 320, the most 394); by kind, a
+  town on average: another person's first name or surname standing alone about 45; an institution's name about 38;
+  another person's full name about 30; a power's article or sentence forms about 12; a power's name or label about 4; a
+  quarter about 3.5; the town 1; a bare base 0.08; a stripped possessive 0.14. WHAT A DM WOULD MEET beyond the two acts
+  first named: a ONE-WORD name equal to someone's given name or surname, or a house's or a power's name; ANY TWO-WORD
+  FREE NAME IS OPEN. BORN COLLISIONS (a person born under another entity's printed form; each a bare base): C 0; V 1
+  (dp-city-143); the soak 4 (soak1k-749, -814, -863, -995): 5 of 2,800 births. EXACT TWINS AT BIRTH: 0 on all three.
+  NOT measured: twins drawn later by successors and tick founders. The cost of the 5 after a plain rename against the
+  line comes with the walk. G1 for the three RENAMES is built and green in its tree (the store, the Library, which now
+  says its refusal, and the editor's `name_taken`: ONE new word, not two, carrying what the name collides with; the
+  frozen set 7 to 8). The naming doors wait on K12-S23 (sent 02:51). The counts were told to the owner.
