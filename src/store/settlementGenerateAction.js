@@ -474,9 +474,10 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // never read for a promotion.
   const { seed: phantomSeed } = /** @type {{ seed?: unknown }} */ (phantom || {});
   const phantomHasSeed = (typeof phantomSeed === 'string' && phantomSeed !== '') || typeof phantomSeed === 'number';
-  const seed = phantom
-    ? (phantomHasSeed ? String(phantomSeed) : generateSeed())
-    : (seedOverride || generateSeed());
+  // One mint for both roads (the entropy census pins the call sites): a promotion offers its own
+  // seed or nothing, an ordinary forge offers the caller's argument or nothing.
+  const offered = phantom ? (phantomHasSeed ? String(phantomSeed) : '') : seedOverride;
+  const seed = offered || generateSeed();
 
   const birthInputs = { ...config };
   delete birthInputs.seed;
