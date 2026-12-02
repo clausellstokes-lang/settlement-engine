@@ -44,6 +44,7 @@
  */
 import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord, renameTownInCampaign, campaignOtherNames, renameTownInEventLog, townNameRewrite } from '../domain/townRename.js'; // point 124 K2; 124c K2-12, (A)
 import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
+import { powerNameHeldBy } from '../domain/powerNameHeld.js'; // 124e-10 (3): the door refuses a name another entity goes by
 
 // NO STATIC IMPORT OF ../domain/factionRename.js — see the FIRST-PAINT note on
 // renameFactionImpl. This module is reached from the EAGER settlementSlice, so a
@@ -407,6 +408,10 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   const resolved = resolveFactionForRename(get().settlement, factionIndex);
   if (!resolved || resolved.currentName === trimmed) return idle;
   const oldName = resolved.currentName;
+  // POINT 124e (the fourteenth chair's ruling 124e-10 (3)): a name another power or a person already goes by is REFUSED, the
+  // record untouched; the caller says why (`powerNameHeld.js :: powerNameHeldSentence`)
+  const held = powerNameHeldBy(get().settlement, oldName, trimmed);
+  if (held) return { ...idle, refused: held };
 
   // K4 (point 124b): a share's stored hides are keyed on the power's name; the record before the rename is kept, only where
   // the active save holds share overrides, so they can be carried to the new key below
@@ -424,6 +429,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     // long as the roster has not moved under a concurrent write.
     const target = resolveFactionForRename(state.settlement, factionIndex);
     if (!target || target.currentName !== oldName) return;
+    if (powerNameHeldBy(state.settlement, oldName, trimmed)) return; // 124e-10 (3), re-read inside the producer
     // POINT 124b K3 (A2): the DM's rename, and only it, writes down the power's kind beside the new name (`storeKind`)
     const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true });
     if (!result.changed) return;

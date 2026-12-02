@@ -1,3 +1,4 @@
+import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import {
   applyFactionRenameToPartner,
   applyNpcRenameToPartner,
@@ -57,6 +58,8 @@ export function withSettlementChanges(save, changes) {
  * @param {string} newName
  */
 export function withFactionRenamed(save, isHost, hostName, oldName, newName) {
+  // POINT 124e (ruling 124e-10 (3)): the host refuses a name another power or a person goes by; the save comes back unmoved
+  if (isHost && powerNameHeldBy(save?.settlement, oldName, newName)) return save;
   if (!isHost) {
     const partner = applyFactionRenameToPartner(save?.settlement, hostName, oldName, newName);
     return partner.changed ? { ...save, settlement: partner.settlement } : save;

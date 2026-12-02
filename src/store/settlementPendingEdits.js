@@ -26,6 +26,7 @@ import {
 import { applyEditOp } from './settlementPendingEditWriters.js';
 import { getEffectiveValue, isEditablePath } from '../domain/userEdits.js';
 import { resolveFactionForRename } from '../domain/factionRename.js';
+import { powerNameHeldBy } from '../domain/powerNameHeld.js';
 import { _resolveEntity } from './settlementSliceHelpers.js'; import { renameTownInRecord } from '../domain/townRename.js'; // point 124 K2
 
 const RECEIPT_LIMIT = 100;
@@ -172,6 +173,9 @@ function availability(kind, payload, state) {
     if (target.currentName === String(payload.newName || '')) {
       return { ok: false, reason: 'no_effect' };
     }
+    // POINT 124e (ruling 124e-10 (3)): a name another power or a person goes by, at admission and again before apply
+    const held = powerNameHeldBy(settlement, target.currentName, payload.newName);
+    if (held) return { ok: false, reason: held.kind === 'power' ? 'name_held_by_power' : 'name_held_by_person' };
     return { ok: true };
   }
 

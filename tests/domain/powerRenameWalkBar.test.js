@@ -18,6 +18,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { applyFactionRenameToSettlement, powerRenameOfAiCopy } from '../../src/domain/factionRename.js';
 import { applyPowerRenameToAiData } from '../../src/lib/narrativeMutations.js';
 import { factionIdFromName } from '../../src/lib/entities.js';
+import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
 import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
 
@@ -105,5 +106,24 @@ describe('the walk\'s bar, chains through no other power\'s name', () => {
       expect(failures.slice(0, 8)).toEqual([]);
       expect(chains).toBeGreaterThanOrEqual(30 * 4);
     }, HEAVY);
+  }
+});
+
+describe('the walk\'s refused acts (ruling 124e-10 (3)): a chain through a name another power or a person goes by stops there', () => {
+  for (const town of ['C dp-town-14', 'V dp-city-32']) {
+    test(`${town}: every power renamed to every other power's name and every person's full name is refused, the record unmoved`, () => {
+      const rec = born[town];
+      const save = { id: 's', settlement: rec };
+      const powers = rec.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+      const people = rec.npcs.map((/** @type {any} */ n) => n.name).filter(Boolean);
+      /** @type {string[]} */ const moved = [];
+      let acts = 0;
+      for (const P of powers) for (const to of [...powers.filter((/** @type {string} */ n) => n !== P), ...people]) {
+        acts += 1;
+        if (withFactionRenamed(save, true, rec.name, P, to) !== save) moved.push(`${P} -> ${to}`);
+      }
+      expect(moved.slice(0, 5)).toEqual([]);
+      expect(acts).toBeGreaterThan(powers.length * 5);
+    });
   }
 });

@@ -1,3 +1,4 @@
+import { powerNameHeldBy } from '../domain/powerNameHeld.js';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { FolderPlus, Plus } from 'lucide-react';
 
@@ -473,6 +474,8 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // the draft phase are unaffected.
     if ((type === 'npc' || type === 'faction') && canonPhaseOf(detail?.saveData) === 'canon') return;
     const trimmed = newName.trim();
+    // POINT 124e (ruling 124e-10 (3)): no save moves when the host refuses the name (the Edit Names row said why)
+    if (type === 'faction' && powerNameHeldBy(detail?.settlement, oldName, trimmed)) return;
     const saveId = detail?.saveData?.id;
     // Owner queue #14: BOTH arms route ENTIRELY through the ONE converged writer
     // (domain/factionRename.js), which the store lane calls too, so a rename

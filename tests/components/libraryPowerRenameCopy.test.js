@@ -35,5 +35,8 @@ describe('(b) the library lane makes that call', () => {
     expect(body.length, 'applyRename found').toBeGreaterThan(200);
     expect(body.match(/applyCosmeticRename\(/g), 'one call').toHaveLength(1);
     expect(body).toMatch(/for \(const mid of modifiedIds\) \{[^}]*applyCosmeticRename\(cosmeticRenameOf\(type, mid, saveId, detail\.settlement\.name, oldName, trimmed\)\);/s);
+    // ruling 124e-10 (3): the host's refusal stops the whole rename before any save is moved
+    expect(body.indexOf("if (type === 'faction' && powerNameHeldBy(detail?.settlement, oldName, trimmed)) return;")).toBeGreaterThan(0);
+    expect(body.indexOf("if (type === 'faction' && powerNameHeldBy(detail?.settlement, oldName, trimmed)) return;")).toBeLessThan(body.indexOf('saves.map('));
   });
 });
