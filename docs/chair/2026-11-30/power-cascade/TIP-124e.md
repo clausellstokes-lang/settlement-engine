@@ -220,3 +220,58 @@ New: `tests/domain/powerRenameWritesOnce.test.js`, `tests/store/powerRenameAiCop
 `tests/domain/powerRenameWalkBar.test.js`. Changed: `tests/domain/factionRename.test.js` (the totality fixture's tension prints an
 end's title, 124e-7 (c)), `tests/domain/voicePlan.test.js` and `tests/domain/voices/voicesRulesHeld.test.js` (124e-5's witnesses),
 `tests/property/editCorpusRatchet.test.js` (A8's ledger count by import), `tests/lint/.lighting-census-baseline.json` (by its door).
+
+### RULING 124e-10: THE GUARD AT THE RENAME's DOOR (the owner's word of 2026-12-02 for people, applied to powers; FLAGGED to him, vetoable)
+A power's rename is REFUSED, the record untouched, when the new name is ANOTHER POWER's exact name (until now a silent merge) or
+a PERSON's exact full name. Not refused: a house's name, a fresh name, the power's own name put back. One leaf,
+`src/domain/powerNameHeld.js`, asked at every AUTHORING door; red first 65a7f965c (5 of 17), cure 7e3756381 and the commits after
+it; mutants g1-g10 killed (`results/mutants-guard.jsonl`).
+
+| door that names a power | the check |
+|---|---|
+| Workbench "Rename this power" (Entity Inspector) | the field prints the sentence, nothing queued; the staged queue's availability refuses it at admission and again before apply (`name_held_by_power` / `name_held_by_person`); the writer `renameFactionImpl` refuses (`{ changed: false, refused: { kind, name } }`) |
+| Library "Edit Names" | the row prints the sentence, nothing applied; `SettlementsPanel.applyRename` stops before any save moves; `withFactionRenamed` returns the save unmoved |
+| Event composer "add a power" (ADD_FACTION authoring) | the list offers no catalogue or Compendium power a person here goes by (another power's name was already left out, and vetoed) |
+| not doors (named): births and the world pulse (names from their own tables); a coup or an occupation (picks a power that exists; the engine's "Occupation Authority"); an imported town (copies its names); a REPLAY of a stored log (the ADD_FACTION mutator is NOT touched) | none |
+
+THE SENTENCES, AS PRINTED (both doors print the same; rendered, `results/guard/sentence-render.txt`), for the owner's veto list:
+- "Another power here is already called “Merchant Guilds”. Choose a different name: powers that share one name would be merged into one."
+- "“Decimia Silanus” is the name of a person here. Choose a different name, so this power is never mistaken for them."
+
+THE WALK AGAIN, with the guard (the same 2,538 chains): 1,938 stop at the refusal (950 at another power's name, 988 at a person's),
+the record as it stood before it; the 600 that remain (200 fresh names, 400 through a house's name): record 0 and copy 0 unlike
+birth after the put-back, 0 doubled, 0 stranded tokens. The CI slice (`powerRenameWalkBar`) gains the refused acts: every power
+of C dp-town-14 and V dp-city-32 renamed to every other power's name and every person's name, refused by the library's writer.
+Towns stored before the guard (two powers already merged; a power already named as a person) stay loadable and editable: each
+renames to a fresh name (`powerRenameGuard` (f)). NAMED: the guard compares exactly (a case variant, "merchant guilds", is a
+different name and is not refused); a DM-added row's stored alias id is not consulted.
+
+STORED RECORDS (`results/guard/`): 20 towns (C and V, birth index 45 mod 90) saved at the LINE three ways (never renamed; every
+power renamed "Old <P>" on the line, which writes the line's doubling into the record: 254 doubled lines; every power renamed
+on the line), opened at the TIP through its load migration (`migrateSettlementToLatest`), the owner's page walked (every group,
+tab and disclosure), every power renamed a fresh name by the store's cascade, walked again; the same renamed at the line for
+comparison. Nothing broken (0 lines with a raw token, "undefined", "[object", "NaN" or "null", on both trees); nothing newly
+doubled (after: the born records' own 9 lines, a person "Alexios Alexios" and "Church Tithes Tithes", on both trees); lines
+changed beyond the renamed names, the names mapped back: tip 160 / 155 / 0 (never renamed / "Old" / renamed), line 213 / 197 /
+59. The tip's 160 and 155 are the FIRST DM rename's stored kind (124b K3: "Uncontested" shown, "The shape of authority" heading
+left), the line's own and fewer at the tip; the line's further lines are quotes re-dealt by name (U3). NAMED: words the line's
+rename already doubled into a stored record stay as written ("the Old Old Elder Council" becomes "the Old Zyx Quorum 1"); the
+tip writes no new ones and does not repair old ones.
+
+THE GATES AT THE GUARDED TIP (`results/retake/` and `results/guard/`): births 1,800 of 1,800 byte-equal to the line; tests/lint
+whole: the line's three (blocks identical, 90 lines) and the lighting census (by its door, the last commit); the wiring census by
+its door (65a1327ba: producerIndexFiles 1,492 -> 1,493, the guard's leaf); observedShapeReaders, presumedThings,
+negativeAssertionAnchor green; typecheck:ratchet and typecheck:domain:strict exit 0. FIRST PAINT, fresh builds: 1,211,785 ->
+1,212,437 B raw (+652; gzip +260, Brotli +336): PAST the signed +500, BACK TO THE CHAIR: 124e before the guard +357; the guard
++295 (the store's writer refuses before its producer runs; its leaf loads lazily, as the cascade does; the sentences, the Edit
+Names and Workbench checks and the composer's filter ride lazy chunks). Generation worker +2,679, PDF worker +224, engine 0,
+advance worker 0.
+
+THE TEST FILES ADDED BY 124e-10: `tests/store/powerRenameGuard.test.jsx`; changed: `tests/components/workbenchFactionRename.test.jsx`
+(a refusal case added), `tests/domain/powerRenameWalkBar.test.js` (the refused acts), `tests/components/libraryPowerRenameCopy.test.js`
+(the panel's guard pinned before any save moves).
+
+THE LIMITS, IN PLAIN WORDS FOR THE OWNER (replacing the first two lines of the list above): renaming a power to the exact name of
+another power, or of a person, is now refused with a sentence that says why; towns saved with two powers already merged, or a
+power already named as a person, still open and can be renamed to a fresh name; the check is exact, so a different spelling or
+capitalisation is allowed.

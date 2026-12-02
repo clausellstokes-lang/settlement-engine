@@ -71,3 +71,11 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
 - (4) the re-take at 65c73ddb3 (`results/retake/`): births 1,800 of 1,800; U1 the same; U3 0 of 600; store F1/F2 0; tokens as
   before; tests/lint whole: the line's three + three of mine (two cured since, the census last); first paint +357 B raw.
 - NEXT: the lighting census by its door (last); push; `TIP? 124e <sha>`.
+
+## RULING 124e-10 (03:05 UTC): the guard at the rename's door; built
+- (2a), (2b) accepted and named. (3) THE GUARD: red 65a7f965c, cure 7e3756381 and after; leaf `domain/powerNameHeld.js` at every
+  authoring door; mutants g1-g10 killed; the walk with it: 1,938 chains stop at the refusal, the 600 that remain 0 / 0 / 0 / 0;
+  stored records (20 towns saved at the line three ways, opened and renamed at the tip): nothing broken or newly doubled.
+- Gates: births 1,800/1,800; lint: the line's three + the census; wiring census by its door; typechecks 0; first paint +652 B
+  raw (past +500: to the chair).
+- NEXT: the lighting census by its door (last); push; `TIP? 124e <sha>`.
