@@ -889,3 +889,7 @@ finding outside the leak; pull request #74.
   edits). **SIGNED 129-S3 (vetoable):** the `/settlements` phone floor 866 to 865 for the Provenance chip's removal, by
   its own door and commit. NOTE FOR THE MERGE: point 128 signs the same row 866 to 867 (128-S6); when both land the row
   is re-measured ONCE at the joined tip by its door, the two causes named.
+- 00:35 UTC on 2026-12-02: READER 129 is session_019yED1PmuAZdggCZFaiVuLP (`lane/reader-129-2026-12-02`, Opus max, seated 00:34; the measure's one unpushed finding
+  sent by message at 00:36). Shards LAND129 1 to 4 on f362a9561: session_019yED1QDoQEc9PakBqgYTNG,
+  session_019yED1SB7U86JepPDpmCCyN, session_019yED1QghQKsSJeK1nAzmt2, session_019yED1QKn53HquePA6f1kYE (Sonnet, seated
+  00:35). Compare with `sh /home/user/shards/cmp.sh LAND129`.
