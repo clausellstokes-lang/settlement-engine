@@ -214,8 +214,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
 
   // The row's "world" after the interpunct — its owning campaign's name (the
   // ledger idiom "name · world"), resolved from the campaigns roster. Null for an
-  // unassigned row (no campaign ⇒ just the name).
-  const campaignName = currentCampaignId ? (campaigns || []).find(c => c.id === currentCampaignId)?.name : null;
+  // unassigned row (no campaign ⇒ just the name). A stored default realm name prints
+  // plain: the found campaign is printed by realmNameOf (point 129).
+  const campaignName = currentCampaignId ? (realmNameOf((campaigns || []).find(c => c.id === currentCampaignId)) || null) : null;
 
   // Whole-row click is a MOUSE-ONLY convenience: the explicit Open button (and,
   // in select mode, the checkbox) is the real accessible affordance, so the row

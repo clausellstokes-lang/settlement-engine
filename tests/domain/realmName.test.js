@@ -118,6 +118,31 @@ describe('every printing site asks realmNameOf', () => {
     expect(files.length, 'anchor: the printing trees were walked').toBeGreaterThan(500);
   });
 
+  // A campaign FOUND in a roster and read for its name (`campaigns.find(...)?.name`) is a
+  // print site the direct-read pattern cannot see (ruling 129-S7: SettlementCard's
+  // "name · world" line). The two sites named below print a found campaign's name and are
+  // OUTSIDE ruling 129-S7's scope ("nothing else of the display side is chased"); they are
+  // named here so the list can only shrink, and the chair rules on them.
+  const FOUND_READ = /\bcampaigns\b[^;\n]*?\.find\([^)]*\)\??\.name\b/g;
+  const FOUND_READ_NAMED = Object.freeze([
+    'src/components/generate/PlaceInRegionCard.jsx',
+    'src/components/generate/WizardCloseout.jsx',
+  ]);
+
+  it('no printing tree reads a found campaign\'s name directly, beyond the named sites', () => {
+    const found = [];
+    for (const abs of files) {
+      const src = readFileSync(abs, 'utf8').split('\n');
+      src.forEach((line, i) => {
+        if (/^\s*(\/\/|\*)/.test(line)) return;
+        for (const m of line.matchAll(FOUND_READ)) found.push(`${relative(ROOT, abs)}:${i + 1} ${m[0]}`);
+      });
+    }
+    const files_ = [...new Set(found.map((f) => f.split(':')[0]))].sort();
+    expect(files_).toEqual([...FOUND_READ_NAMED].sort());
+    expect(found.length, 'anchor: the pattern still sees the named sites').toBe(FOUND_READ_NAMED.length);
+  });
+
   it('each campaign list routes its labels through realmNameOf', () => {
     for (const [rel, n] of Object.entries(CAMPAIGN_LIST_FILES)) {
       const src = readFileSync(join(ROOT, rel), 'utf8');
