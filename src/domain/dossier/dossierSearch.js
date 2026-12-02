@@ -273,7 +273,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, ...roleSearchWordsOf(npc), ...cardPowerNames(npc), // 127-35 (5): the role as printed, and as stored: the office as printed (the one print door)
+        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), // 127-35 (5): the role as printed, and as stored (read here, not through the shared helper: the observed-shape resolver unifies a shared helper's parameter across its callers): the office as printed (the one print door)
         cardHouseOf(npc), npc.structuralPosition,
         ...traits.map((t) => (t ? t.value : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npc.goal)?.short, npc.goal] : []),
@@ -591,4 +591,4 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
   const enumeration = enumerateDossierObjects(settlement, viewer, options);
   return { settlement: enumeration.settlement, ...rankDossierObjects(enumeration, query, options) };
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; import { roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
