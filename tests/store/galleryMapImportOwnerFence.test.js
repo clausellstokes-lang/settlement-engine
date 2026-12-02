@@ -35,8 +35,7 @@ vi.mock('../../src/lib/campaigns.js', () => ({
 }));
 
 vi.mock('../../src/lib/gallery.js', () => ({
-  // The import reads through the server's gate (point 129, unit 6): the gated read is mocked.
-  fetchGalleryMapForImport: (...args) => h.fetchGalleryMap(...args),
+  fetchGalleryMap: (...args) => h.fetchGalleryMap(...args),
 }));
 
 vi.mock('../../src/lib/analytics.js', () => ({

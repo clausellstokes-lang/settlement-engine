@@ -131,13 +131,11 @@ export async function importGalleryMapImpl(get, slug, expectedSession = null) {
   const session = expectedSession || captureGalleryImportSession(initialState);
   assertGalleryImportSession(get, session);
 
-  // The import reads through the server's gate: a map whose owner did not allow import
-  // comes back null, exactly like one that is gone (point 129, unit 6).
-  const { fetchGalleryMapForImport } = await import('../lib/gallery.js');
-  const shared = await fetchGalleryMapForImport(slug);
+  const { fetchGalleryMap } = await import('../lib/gallery.js');
+  const shared = await fetchGalleryMap(slug);
   assertGalleryImportSession(get, session);
   if (!shared) {
-    throw new Error('That shared map is not open to import.');
+    throw new Error('That shared map is no longer available.');
   }
 
   const backdrop = shared.backdrop || {};
@@ -236,11 +234,11 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
   const saveOptions = { expectedOwnerId: session.ownerId, isSessionCurrent };
   assertGalleryImportSession(get, session);
 
-  const { fetchGalleryMapForImport } = await import('../lib/gallery.js');
-  const payload = await fetchGalleryMapForImport(slug);
+  const { fetchGalleryMap } = await import('../lib/gallery.js');
+  const payload = await fetchGalleryMap(slug);
   assertGalleryImportSession(get, session);
   if (!payload) {
-    throw new Error('That shared campaign is not open to import.');
+    throw new Error('That shared campaign is no longer available.');
   }
   if (payload.kind !== 'map_with_campaign') {
     return importGalleryMapImpl(get, slug, session);
