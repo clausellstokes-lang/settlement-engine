@@ -1753,3 +1753,15 @@ finding outside the leak; pull request #74.
   long it stays reachable; if it does not restore, the builder stops; the NAMED LIMIT in plain words with its count: in the 116 towns a DM who
   renames the power cannot TYPE its born name back (the door refuses with the carried sentence), undo restores it while undo reaches; a test
   holds the refusal as printed; in the walk a refused put-back is a refused act. FOR THE OWNER (vetoable): this trade.
+- 05:17 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-14` (05:12). **ITS STOP ON 124e-14 (1) (05:16): THE SNAPSHOT UNDO RESTORES THE RECORD, NOT THE AI COPY; RULING
+  124e-15.** Measured through the Workbench's door (queueEdit, commitPendingEdits, then revertToSnapshot, what "Undo last batch" and the
+  Versions tab call) on a saved, active, narrated town, 12 of the 116 and 12 others, byte for byte against the state before the rename, tip /
+  line: the live record back 24 of 24 / 24 of 24; the save's record 24 / 24; the save's AI copy 0 of 24 / 0 of 24; the live AI copy 0 / 0; the
+  born name typed back refused 12 of 12 of the 116 at the tip (open on the line). Why: the snapshot holds `settlement` only; the copy is the
+  save's `aiData`, never snapshotted. THE LINE'S OWN GAP ON EVERY TOWN: an undone power rename leaves the narrative naming a power no record
+  bears. Reach (read, not measured across a reload): "Undo last batch" in the session's receipts (not persisted); the Versions tab's revert
+  in the save's versionHistory (the last 50 snapshots). **RULED 124e-15: (B) NAME IT in this tip; (A) "an undo of a rename restores the
+  narrative too" QUEUED as its own point after the deploy (the version-history lane; every kind of rename); (C) a stored born name stays
+  refused.** The limit in plain words in the TIP; the measurement as a table; no test that blesses the stale copy; nothing built in the
+  snapshot lane. FOR THE OWNER (vetoable). ADDED TO THE QUEUE AFTER DEPLOY: the undo and the narrative. TO CHECK AT 124d's READING: the same
+  gap for a person's rename (expected, the line's).
