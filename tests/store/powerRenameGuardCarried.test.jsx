@@ -27,6 +27,7 @@ import { createAiSlice } from '../../src/store/aiSlice.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { substitutePowerName } from '../../src/domain/powerNameMatch.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import SettlementDetailEditNames from '../../src/components/settlementDetail/SettlementDetailEditNames.jsx';
 import { powerNameHeldBy, powerNameHeldSentence, withoutNamesHeld } from '../../src/domain/powerNameHeld.js';
@@ -119,6 +120,8 @@ describe('(4) near-twins of a carried name', () => {
     }
     // THE NAMED LIMIT: case is the matcher's own; "guard" moves only "guard", never "Guard"
     expect(powerNameHeldBy(town, OWN, 'guard')).toBe(null);
+    // a word the name only begins (the matcher's word boundary): "Merchant Guild" is not in "Merchant Guilds"
+    expect(powerNameHeldBy(town, OWN, 'Merchant Guild')).toBe(null);
     // the power's OWN name is no other entity's: "Military/Guard" may take its own half
     expect(powerNameHeldBy(town, 'Military/Guard', 'Guard')).toBe(null);
   });
@@ -142,6 +145,19 @@ describe('(2) one matcher: the door asks the cascade\'s own', () => {
     expect(src('factionRename.js').includes('function substituteCore')).toBe(false);
     expect(src('powerNameHeld.js')).toMatch(/import \{ powerNameHits \} from '\.\/powerNameMatch\.js'/);
     expect(/new RegExp|\.test\(|\.match\(|\.replace\(/.test(src('powerNameHeld.js'))).toBe(false);
+  });
+  it('by identity: the cascade\'s prose rule IS the shared substitution, every power of the town over every form a sentence writes', () => {
+    const powers = town.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+    const texts = powers.flatMap((/** @type {string} */ p) => [`Ask anyone; ${p} answers.`, `${powerSentenceName(p)} answers.`, `Ask anyone; The ${powerNameAfterArticle(p)} answers.`,
+      `about the ${powerNameAfterArticle(p)}'s men`, `${powerPossessive(p)} men`, `A list: ${powers.join('; ')}.`]);
+    /** @type {string[]} */ const unlike = [];
+    for (const old of powers) {
+      const probe = { name: '', powerStructure: { factions: [{ faction: old }] }, coherenceNotes: texts.map((note) => ({ note })) };
+      applyFactionRenameToSettlement(probe, old, 'Zyx Quorum');
+      probe.coherenceNotes.forEach((x, k) => { if (x.note !== substitutePowerName(texts[k], old, 'Zyx Quorum')) unlike.push(`${old}: ${texts[k]} -> ${x.note}`); });
+    }
+    expect(unlike).toEqual([]);
+    expect(texts.some((t, k) => substitutePowerName(t, 'Military/Guard', 'Zyx Quorum') !== texts[k] && t.includes('The Guard'))).toBe(true);
   });
   it('by behaviour: every word run of every name here is refused as carried exactly where the cascade, renaming a power so named, would move another entity\'s name', () => {
     const all = entities(town);

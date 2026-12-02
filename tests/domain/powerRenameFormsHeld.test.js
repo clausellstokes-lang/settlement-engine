@@ -25,11 +25,13 @@ describe('M5: the said form follows', () => {
     expect(blurb(there)).toBe('Merchants pay Zyx before the harvest.');
     expect(rename(there, 'Zyx/Quorum', 'Crown Creditors (Noble Coalition)')).toEqual(born);
   });
-  // (no back here: "Iron Watch" is its own said form, so the way back writes the whole name, as the record's own sentences do)
-  test('"Military/Guard" renamed "Iron Watch": "The Guard" inside a sentence (not at its head) takes the new said form', () => {
+  // re-stated by the chair's ruling 124e-16: the article is kept as written wherever "The <body>" stands, so the way back finds
+  // it and writes the said form, never the bare label (before: "Stop Iron Watch ..." and back "Stop Military/Guard ...")
+  test('"Military/Guard" renamed "Iron Watch": "The Guard" inside a sentence (not at its head) takes the new name with its article; back byte for byte', () => {
     const born = town('Military/Guard', 'Stop The Guard from closing the gate.');
     const there = rename(born, 'Military/Guard', 'Iron Watch');
-    expect(blurb(there)).toBe('Stop Iron Watch from closing the gate.');
+    expect(blurb(there)).toBe('Stop The Iron Watch from closing the gate.');
+    expect(rename(there, 'Iron Watch', 'Military/Guard')).toEqual(born);
   });
 });
 
