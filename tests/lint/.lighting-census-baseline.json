@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "430c99be09eba6974b5ad5754303b1133bff78de",
-  "measuredBy": "chair-seed-patch-2026-12-02",
+  "measuredAtSha": "f258275f54dde3a6b2340b801b8f74095ca7fb07",
+  "measuredBy": "chair-git-fixture-door-2026-12-02",
   "date": "2026-12-02",
-  "note": "the seed patch for master: U3 and U4 add and change test titles (the exact-seed field removed; the plain default realm name)",
-  "files": 2950,
+  "note": "the git-fixture door brought onto master ee77c6715: one test file added (tests/helpers/gitFixture.test.js) and its titles",
+  "files": 2951,
   "parked": 370,
-  "credited": 2580,
-  "titles": 27962,
-  "suiteTitles": 7445
+  "credited": 2581,
+  "titles": 27971,
+  "suiteTitles": 7446
 }
