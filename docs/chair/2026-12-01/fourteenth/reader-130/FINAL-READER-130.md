@@ -1,11 +1,12 @@
-# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its deltas 805e068ea, 43789fc0d and d852428a8
+# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its deltas 805e068ea, 43789fc0d, d852428a8 and 3da5eed3f
 
 The independent reader of point 130 (the security read's cures in code), for the fourteenth chair
 (session_019yED1NvWK6am5kNmc2radA). Tip judged: `lane/sec-build-130-2026-12-01` at
 60536f570488db8e3695ff39f26590d1e34247ca, then its delta to 805e068ea5d4aa28e77853a12ff8629eb905c65b (RULING
 130-S2, the section "THE DELTA" below), then the delta to 43789fc0d7e67edda52c95ff1d0e1f38a3ae4a17 (RULINGS 130-S3
 and 130-S4 (b), the section "THE SECOND DELTA"), then the delta to d852428a8cf9ecf913d9bf8b5dc883476a0a0d01 (RULINGS
-130-S5 to 130-S9, the section "THE LAST DELTA"); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
+130-S5 to 130-S9, the section "THE LAST DELTA"), then the point's last tip 3da5eed3f290ff0cc04fa534112d0200fde3bd51 (RULINGS
+130-S10 and 130-S11, and the owner's one step as bytes: the section "THE LAST TIP AND THE OWNER'S STEP"); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
 db832c892. **This repository is public (COMMON rule 13):** this file says what each statement does and whether it
 holds, never how an open door could be used. Every new finding and every variation that shows a door's shape went
 to the chair BY MESSAGE ONLY; here they are named by place and verdict. CONFIRMED = executed by me; PLAUSIBLE = read,
@@ -42,6 +43,7 @@ a minimal `Deno` global, driven in the repository's mocked form (injected client
 | F20 | 212 PART 4's statements themselves (with or without the catch) | A misspelt relation in a `drop policy if exists` only prints "does not exist, skipping" (the old rule stays; the standing check shows it); a misspelt bucket id or a missing bucket never fails (no statement reads the bucket list), and for a misspelt id the check shows no row. | CONFIRMED (planted typos) |
 | F21 | the ticket trigger (212 PART 6) at d852428a8 | It takes no number for a refusal it checks itself; a refusal it does not check (an unknown category, a null message) still uses one. The pages' payloads meet neither. My T3 (the visitor role left out of the checked branch) survives the builder's tests; my probe kills it. | CONFIRMED |
 | F22 | outside the point: `supabase/functions/admin-actions/index.ts :: list_ticket_pool` | The staff page's pool listing calls the function through the service-role client, and the function requires a signed-in staff caller: refused before 212 and after (unchanged; a signed-in support caller is served). | CONFIRMED (PGlite, reading); hosted UNVERIFIED |
+| F23 | the owner's read-only CHECK for his step (its bytes, sent by the chair), and the standing check | Every one of the CHECK's ten row groups goes wrong when its own door is re-opened (one plant each; rows 8 and 10 two ways). It still reads every row as it must be in six planted re-openings or breakages, all of logic and none of formatting: a branch added inside a bucket's read rule; a read rule that covers the buckets without naming them; the staff status rule loosened (the check skips it by name); the number trigger keeping its words while its logic changes; a staff function's test words left in a comment; the ticket insert rule inverted (which breaks the pages' road). The standing check catches the second and the third only. Rows 5, 6 and 8 read printed rule text: a different printing would make them read wrong, loudly, never right by accident. | CONFIRMED (planted, on the step's end state and on the deployed chain) |
 
 ## (1) EACH DOOR, by my own harness
 Fifteen chain variants: production before (P0 = master 001..203), the line before (L0 = tip 001..211), P0 + 212,
@@ -237,7 +239,8 @@ THE CHAIR'S RULINGS ON THIS POINT:
 - **130-S3: RIGHT** (judged at 43789fc0d, "THE SECOND DELTA": the comment road is unchanged for every role; no
   caller loses a road). **130-S4 (b): RIGHT, with named limits** (the same section: F14, by message; F15's
   holes; F16's blind arms). **130-S5, 130-S7, 130-S8, 130-S9: RIGHT; 130-S6: RIGHT with named limits** (judged at d852428a8, "THE LAST
-  DELTA": F17 to F21). By my census
+  DELTA": F17 to F21). **130-S10 and 130-S11: RIGHT** (judged at 3da5eed3f: every mutant of mine that had survived is now
+  killed by the builder's tests). By my census
   of the 29 end-user write rules at 60536f570, the tables with a write rule open to an ORDINARY signed-in user, a
   fronting definer function, and no direct page or edge write on either tree are exactly the comment table, the
   three report tables, the vote table and the reaction table (CONFIRMED by grep over `src/` and
@@ -362,6 +365,50 @@ the SQL editor runs them (one implicit transaction a paste). Outcomes at d852428
 - NOT JUDGED: the builder's new CHECK's bytes; whether the dashboard's SQL editor shows NOTICEs and WARNINGs;
   anything hosted (ownership, the editor's rights); the last small delta (130-S10) has not reached me.
 
+## THE LAST TIP AND THE OWNER'S STEP: d852428a8 → 3da5eed3f (RULINGS 130-S10, 130-S11)
+The delta touches tests, the standing check, the records and the census only: the migration, the edge function and
+`src/` are byte-identical to d852428a8 (CONFIRMED by `git diff`). The pushed paragraph on the unbuilt residual no
+longer states its effect. Gates: the builder's changed files 133 of 133 (`migration212AccessClosures` 47,
+`hostedDefaultGrants` 48, the census walker). Every mutant of mine that had survived a builder test (the ticket insert
+rule without its owner test; a missing number not minted for the server's writers; a second draw per insert; the
+bucket catch widened to every error; the visitor role left out of the trigger's checked branch; the loop's keep test
+satisfied by one expression) is now killed by the builder's tests (CONFIRMED, six re-runs, each restored).
+
+**The owner's one step, three pastes, assembled by me from the migration's lines at this sha** (PASTE A = PART 1
+whole; PASTE 1 = PART 2's loop and PART 6; PASTE 2 = PART 4, separate and last; PART 5 goes with the release), each
+run as one transaction, alone on production's 001..203, after the owner's 21:52 bytes and after the builder's first
+step, each twice: never an error. Printed: PASTE A nothing; PASTE 1 the loop's 10 drop NOTICEs (8 after either
+earlier step), then on a second run one "does not exist, skipping"; PASTE 2 three such skips each time; no WARNING.
+204..212 then apply with 0 failures and the end equals the line's chain on all 1,536 catalogue entries on every
+path; every road (49 lines as the real roles) is identical to the line's after it. PASTE A changes only the staff
+test line of the three functions' bodies (diffed against production's): for a signed-in admin nothing (allowed), for a
+signed-in non-admin nothing (refused by the function), for a visitor nothing beyond the grants (refused), and for a
+signed-in user with no profile row the refusal moves into the function: on production the function's own test lets
+that caller through but the table's account trigger refuses the write. The builder's word on it is right, and on
+production it was not an open door.
+
+**The two read-only queries, as bytes.** The PRE-CHECK reads its 15 rows on production as expected (one owner,
+no table forcing row security, eight definers). The CHECK (26 rows): alone, 22 rows are not as they must be before
+the step; PASTE A turns the function rows right, PASTE 1 the write-rule and ticket rows, PASTE 2 the bucket rows; after
+either earlier step, PASTE A and PASTE 1 finish it. After PASTE 2, and after 204..212, every row is as it must be on
+every path, and the standing check reads 0. F23 names what it cannot see.
+
+**For the owner, in one list (the limits of point 130 at 3da5eed3f):**
+1. The CHECK and the standing check read text: the re-openings named in F23 pass one or both. Read them as a guard
+   against drift, not as proof.
+2. Not verified here, only on the live project: the PRE-CHECK's 15 rows (every road after the loop depends on one
+   owner and no forced row security); whether the SQL editor shows the NOTICEs; whether the editor may change the
+   bucket rules (if not, PASTE 2 prints three WARNINGs, the bucket rules stay as they were, and the CHECK's bucket rows
+   read wrong).
+3. One further finding is the owner's product question (F14, by message).
+4. The stream cure's costs, named by the builder and measured here: a user whose connection drops after some text
+   pays and keeps nothing on today's page; a client that stops reading but stays connected pays for nothing read; a
+   retry during a database hiccup on the request claim can be charged twice (the claim fails open by design).
+5. Deploy the edge function with the release's client (the live Daily Life case before it).
+6. The residual 130-S4 (a), named for the owner by the chair, is not built.
+7. Ticket numbers skip where an insert is refused by a table constraint (cosmetic).
+8. Outside the point: the staff page's pool listing is refused on its own road (F22).
+
 ## WHAT I DID NOT CHECK
 - Anything hosted: the live catalogue (rule names, owners, grants), the storage server and its public road, the SQL
   editor's rights on `storage.objects`, the API layer between a page and the tables, the edge runtime. No request
@@ -372,6 +419,7 @@ the SQL editor runs them (one implicit transaction a paste). Outcomes at d852428
 - At 805e068ea: `tests/security` and the whole `tests/lint` (only the two walkers its files touch). At 43789fc0d:
   the rest of `tests/security` and `tests/lint` (only the builder's two changed files), and the owner's lines for
   130-S3 and 130-S4 (b) (their bytes did not reach me). At d852428a8: the builder's new CHECK's bytes; the rest of
-  `tests/security` and `tests/lint`. The last small delta (130-S10) has not reached me.
+  `tests/security` and `tests/lint`. At 3da5eed3f: the rest of `tests/security` and `tests/lint` (the builder reports
+  2,185 and the line's four; the chair's shards run the whole suite).
 - The whole suite (the chair's four shards run it), the build, e2e, a browser.
 - Other edge functions' money paths (only `generate-narrative`'s handler was read whole); the payment webhook.
