@@ -2354,3 +2354,12 @@ finding outside the leak; pull request #74.
   when he says 204 is applied; AT THE CLOSE the working line merges master (ee77c6715): the line's own `ws` rung, its register ladder
   against master's schema 29, and the seed patch's two units against point 129's own (the same commits by content: expect a clean take of the
   line's side).
+- 11:49 UTC on 2026-12-02: ON MASTER'S MERGE COMMIT ee77c6715: `Gate / validation` GREEN; Cloudflare Pages "success"; Vercel (settlementforge) "Deployment rate
+  limited" (so that project DOES attempt master's builds: the chair's earlier reading, "Canceled by Ignored Build Step" on b709a3136, held
+  for that commit only; said to the owner). The rest of master's CI running.
+- 11:49 UTC on 2026-12-02: **OD-6 UNDER WAY: #74's WORK BROUGHT UP TO DATE ON MASTER ee77c6715 (branch `lane/git-fixture-door-master-2026-12-02`, by the chair in
+  the master-based clone).** Its three functional commits cherry-picked cleanly (cdeceb1f8, d62566852, f258275f5; the authors and trailers
+  kept); its own census commit left out and the lighting census re-run by its door on the new base (122e8208a: files 2,950 to 2,951,
+  credited 2,580 to 2,581, titles 27,962 to 27,971, suiteTitles 7,445 to 7,446). EXECUTED: its five changed test files 125 of 125;
+  `tests/lint` 198 files, 3,024 of 3,024. The push began 11:48 (the hook's whole suite, through the NEW pre-push hook this branch
+  carries); the pull request follows; #74 itself is left as it is for the owner to close.
