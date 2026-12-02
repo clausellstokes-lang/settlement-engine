@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "5f9c58a7feb9981bb3fd9e61d0603c0da99fa576",
+ "frozenAtSha": "965351de7a996c524f8ad217364662b1da73faab",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -24,7 +24,7 @@
  },
  "shapesDigest": "76c3328f29b5839fe75ce216097da837ec7fc19a477210d6826a37ed0c525173",
  "detectorDigest": "214200f1f4fc1927fcd3df9df5c549500e9b758eb2eae8b6ddeb7e82b1937730",
- "verdictDigest": "1a597ab4ae046476fe157385c2bc37fce806ccda0c6837a9dbf7c228adb8c52a",
+ "verdictDigest": "421d181b82c65e09d8332c449acfbd166b921c1191cbacdb2dbf39d404ae6ca0",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -75,8 +75,8 @@
   "web-display": 815,
   "web-transitive": 1132,
   "dossier-pdf": 692,
-  "campaign-pdf": 236,
-  "world-book": 251,
+  "campaign-pdf": 237,
+  "world-book": 252,
   "foundry": 545,
   "json-export": 13,
   "news": 29
@@ -92,13 +92,13 @@
  },
  "scanStats": {
   "files": 1948,
-  "sites": 46519,
-  "propRead": 44213,
+  "sites": 46462,
+  "propRead": 44140,
   "elemRead": 2,
-  "destructure": 2277,
+  "destructure": 2293,
   "inOp": 27,
   "rGrades": 8259,
-  "nGrades": 2232112,
+  "nGrades": 2220759,
   "resolvedReceivers": 9161
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
@@ -9438,7 +9438,7 @@
   "checks on generationCoherenceReceipt": "dossier-pdf=R foundry=R web-display=R",
   "contentProfile on generationCoherenceReceipt": "dossier-pdf=R foundry=R web-display=R",
   "cultureProfile on generationCoherenceReceipt": "dossier-pdf=R foundry=R web-display=R",
-  "judgments on generationCoherenceReceipt": "dossier-pdf=R foundry=R web-display=R",
+  "judgments on generationCoherenceReceipt": "dossier-pdf=R foundry=R web-display=R web-transitive=N",
   "repairs on generationCoherenceReceipt": "dossier-pdf=R foundry=R web-display=R",
   "seed on generationCoherenceReceipt": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N news=N web-display=R web-transitive=N world-book=N",
   "status on generationCoherenceReceipt": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N news=N web-display=R web-transitive=N world-book=N",
@@ -20640,7 +20640,7 @@
   "defenseProfile on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R world-book=R",
   "economicState on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A news=R web-display=R web-transitive=R world-book=R",
   "economicViability on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-display=R web-transitive=R world-book=R",
-  "generationCoherenceReceipt on settlement": "dossier-pdf=R foundry=R web-display=R",
+  "generationCoherenceReceipt on settlement": "dossier-pdf=R foundry=R web-display=R web-transitive=N",
   "generatorVersion on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A web-transitive=R world-book=R",
   "history on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A news=R web-display=R web-transitive=R world-book=R",
   "id on settlement": "campaign-pdf=R dossier-pdf=R foundry=R json-export=A news=R web-display=R web-transitive=R world-book=R",
