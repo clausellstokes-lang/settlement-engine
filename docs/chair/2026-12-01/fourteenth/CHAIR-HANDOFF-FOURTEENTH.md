@@ -2427,3 +2427,16 @@ finding outside the leak; pull request #74.
   Mutants 55 of 56 (W4 equivalent). Births 1,800 of 1,800; first paint +1,259 raw (K12-S35); typecheck 167 / 1,113; its touching set 43
   files, 510 of 510; `tests/lint` the line's four and the one ruled red (K12-S36), the census by its door last (3,912 files).
   UNVERIFIED by it: act orders beyond length 3; a real model's narration; L5's tick-named newcomers.
+- 12:45 UTC on 2026-12-02: **`TIP? 127` e123fd768cf7323c4d87f774ae48a2501780ae59 (CULTURE-TITLES 3; 127-41; the remote tip checked by the chair; 6 files, +110 /
+  -15 against 9220b607e); PASSED to READER 127-5 for the one mechanical confirmation.** The wanderer row CURED (a74d0cbef:
+  `UnaffiliatesSection` prints the row through `copiedRoleAsHeld` by the page's card; a render test red at 9220b607e on both pages; a
+  mutant); the one look: the ledger's role reaches a screen only through `projectRecord` to `rowOf`; its other printer, the realm's
+  register, shows no card of hers; Brotli corrected to +898 (its own tool then read +954; the gap not traced; the reader's build settles
+  it); the Foundry script named; `tests/lint` the line's four; the census last (3,922 files, 32,584 titles).
+- 12:45 UTC on 2026-12-02: **JOIN B's START FILE WRITTEN (`prompts/START-JOIN-B.txt`) AND THE SEAT ORDERED NOW, ahead of the last two words, to save the wait:** it
+  starts on the line 3b04efafc and merges 128 (f6e81a0fa) and 124e (a3fce7863) at once, then 127 and 124d on the chair's messages (124d's
+  message may be its cut). Its rules: one point at a time with that point's own tests and births after each; a register conflict by its
+  door, the census last; the three files 124d and 124e share: both kept, shown as a diff; any other source or test conflict STOPS it;
+  the spawning tests run by name (a slice does not see them); the writer-reach door (K12-S36) tried, the chair runs it if refused; the
+  first-paint sum against the points' own figures. 124e is joined under 124e-25 with the owner's veto open: if he vetoes, it comes out by a
+  revert of its merge commit before the landing.
