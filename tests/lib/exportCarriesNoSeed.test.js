@@ -191,7 +191,8 @@ describe('both files carry no seed VALUE (ruling 129-S4)', async () => {
   }
 
   it('the fixture is live: the stored records carry each seed by value', () => {
-    for (const t of towns) expect(JSON.stringify(t.settlement.generationCoherenceReceipt)).toContain(t.seed);
+    const missing = towns.filter((t) => !JSON.stringify(t.settlement.generationCoherenceReceipt).includes(t.seed)).map((t) => t.seed);
+    expect(missing, 'towns whose stored receipt does not hold their seed').toEqual([]);
     expect(members.length).toBeGreaterThan(1);
     expect(members.every((m) => String(m.seed).startsWith(`${REALM_SEED}::iw`))).toBe(true);
   });
@@ -202,7 +203,7 @@ describe('both files carry no seed VALUE (ruling 129-S4)', async () => {
       savedSettlements: [...towns, ...members],
       campaigns: [realm.campaign],
     });
-    for (const { json } of downloads) expect(seedHits(json)).toEqual([]);
+    expect(downloads.flatMap(({ filename, json }) => seedHits(json).map((seed) => `${filename}: ${seed}`))).toEqual([]);
     expect(downloads[0].json, 'anchor: the towns travel').toContain(towns[0].name);
   });
 
