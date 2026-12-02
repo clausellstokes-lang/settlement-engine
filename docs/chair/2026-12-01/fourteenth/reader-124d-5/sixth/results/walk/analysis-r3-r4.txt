@@ -1,0 +1,33 @@
+==============================================================================================================
+TREE tip people 15
+   refused acts 1200
+   refused b (person, form) 560
+   refused b (person, held) 40
+   refused x (person, held) 600
+   surviving nodes 1800
+   [plain] linkGained 140, linkGained nodes 80, nodes 450, put-backs 150
+   [h] linkGained 280, linkGained nodes 160, nodes 1350, put-backs 300
+     ex linkGained plain | dp-hamlet-118 Itzel Hau (the alewife) [f] 
+     ex linkGained plain | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f] 
+     ex linkGained h | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>h>f] 
+     ex linkGained h | dp-hamlet-118 Itzel Hau (the alewife) [f>P>h>f] 
+==============================================================================================================
+TREE line people 15
+   surviving nodes 1800
+   [plain] linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 450, put-backs 150
+   [h] linkGained 140, linkGained nodes 70, linkLost 4480, linkLost nodes 1050, nodes 1350, put-backs 300
+     ex linkGained plain | dp-city-143 Rong Xu (the lady) [f] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained plain | dp-city-143 Rong Xu (the lady) [f>fr] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h | dp-city-143 Rong Xu (the lady) [f>fr>f>h] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h | dp-city-143 Rong Xu (the lady) [f>fr>P>h] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+==============================================================================================================
+THE TIP AGAINST THE LINE, the chains that survive the guard (leaf-nodes, or nodes where said)
+  WORSE:
+    [h] render links gained above the line 160
+    [plain] render links gained above the line 80
+  BETTER:
+    [h] copy 910
+    [h] record 4900
+    [plain] copy 260
+    [plain] record 1400
+  WORSE BY PATH (top 25):
