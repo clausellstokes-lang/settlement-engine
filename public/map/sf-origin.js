@@ -7,6 +7,40 @@
 // Localhost alone retains the same-origin fallback used by Vite development and
 // the browser harnesses.
 
+// ── THE PRODUCT'S OWN FRAME, OR NOTHING (point 129, ruling 129-S12 (A)) ─────
+// This page is the map editor the product frames. Opened any other way (a visit
+// to its bare address, a stranger's frame) it would be a public map generator that
+// takes a seed: a field, `?seed=`, a dropped `.map` file. It runs only as the
+// product's frame: framed, the handshake naming a product origin, and the real
+// embedding ancestor (`location.ancestorOrigins`, else the referrer's origin)
+// equal to that handshake. A stranger can name any origin in the query string;
+// he cannot be the ancestor the browser reports. Every other case is refused,
+// and main.js shows one sentence instead of the editor.
+var SF_PRODUCT_ORIGINS = ['https://settlementforge.com', 'https://www.settlementforge.com'];
+
+/**
+ * @param {{ framed: boolean, parentOrigin: string|null, selfOrigin: string,
+ *   ancestorOrigin: string|null, referrer: string }} env
+ * @returns {boolean} true only for the product's own frame
+ */
+function sfMapFrameVerdict(env) {
+  if (!env || env.framed !== true) return false;
+  var claimed = env.parentOrigin;
+  if (!claimed) return false;
+  var loopback = false;
+  try {
+    var host = new URL(claimed).hostname.replace(/^\[|\]$/g, '').toLowerCase();
+    loopback = host === 'localhost' || host === '127.0.0.1' || host === '::1';
+  } catch (_) { return false; }
+  var named = SF_PRODUCT_ORIGINS.indexOf(claimed) !== -1 || claimed === env.selfOrigin || loopback;
+  if (!named) return false;
+  var actual = env.ancestorOrigin || null;
+  if (!actual && env.referrer) {
+    try { actual = new URL(env.referrer).origin; } catch (_) { actual = null; }
+  }
+  return actual === claimed;
+}
+
 (function initSettlementForgeOriginContract() {
   'use strict';
 
@@ -50,7 +84,23 @@
     return normalizeParentOrigin(window.location.origin);
   }
 
-  const parentOrigin = resolveParentOrigin();
+  const claimedOrigin = resolveParentOrigin();
+  let ancestorOrigin = null;
+  try {
+    const ancestors = window.location.ancestorOrigins;
+    if (ancestors && ancestors.length > 0) ancestorOrigin = ancestors[0];
+  } catch (_) { ancestorOrigin = null; }
+  let framed = false;
+  try { framed = window.parent !== window; } catch (_) { framed = true; }
+  const productFrame = sfMapFrameVerdict({
+    framed,
+    parentOrigin: claimedOrigin,
+    selfOrigin: window.location.origin,
+    ancestorOrigin,
+    referrer: document.referrer || '',
+  });
+  // The bridge talks only to a verified product parent.
+  const parentOrigin = productFrame ? claimedOrigin : null;
 
   function postToParent(message) {
     if (!parentOrigin || window.parent === window) return false;
@@ -65,5 +115,6 @@
   window.__sfBridgeOrigin = Object.freeze({
     parentOrigin,
     postToParent,
+    productFrame,
   });
 })();
