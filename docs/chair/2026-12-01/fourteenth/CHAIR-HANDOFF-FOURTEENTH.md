@@ -2072,3 +2072,23 @@ finding outside the leak; pull request #74.
   release may be refused the old name back (about 1 in 3 unnarrated; every narrated one renamed in the card editor); any other new name
   works. If the owner holds that put-back non-negotiable, the point is cut (no memory-free cure). Two more rows asked: a third fresh name on
   such a person; the 793's commonest homes. **124e-23:** POWER-CASCADE 2 asked the same measure for a power, in its tip.
+- 07:46 UTC on 2026-12-02: **READER 124e's FINAL 2: DOES NOT STAND ON 3e0d0a95d (its record `lane/reader-124e-2-2026-12-02` da7d2e0d20,
+  FINAL-2-READER-124E.md; all confirmed); RULING 124e-24: THE BUILDER'S ONE TIP ANSWERS EVERY ROW.** F1 names carrying or shadowing another
+  entity's pass `powerNameHeld.js :: powerNameHeldBy`; F2 fresh names only: the copy's said form returns as the label (classes: mid-sentence;
+  "The Military/Guard" back as "The Guard", 644 of 728 powers; a said form lacking "The"); the record none (6,678 powers); F3 a case variant
+  strands tokens; F4 a fresh "The …" name's put-back adds "The" at the copy's sentence heads (46 of 61 powers; the line 0); F5 born: 1,096
+  powers' case-folded house wrapped as their token; F6 a house's exact name unsafe in the copy; F7 the queue's second refusal unsaid; F8
+  merged towns unsplittable; F9 a person's mentions rewritten; F11 seven mutants survive (R-G1 to R-G4, R-T3, R-C1, R-C3); F10: 124e-19
+  EMULATED closes F1, F3, F6 (all but 148 of 226,885 failing walk nodes), leaves F2, F4, F5 and the possessive, and read literally refuses
+  the put-back of 2,186 of 6,678 born powers (the simulation trace 1,923). Its numbered answers: 55 powers, 253,640 nodes, 64,410 refusals,
+  the record unmoved at each; every door refuses the exact names with its sentence; near-twins pass; UNDO STRANDS 6 TOKENS; line and master
+  saves open clean, a roll-back clean; the first reader's F1, F3, F7 cured; 29,600 tokens moved, 0 unresolved; the copy back 6,030 of 6,678;
+  births 1,800 of 1,800; town and person renames, a reroll, 50 ticks, an export: tip = line; 88 point tests green; 25 mutants, 18 killed; 0
+  new reds (slice 3 = the line's 3; `tests/lint` the line's 4); first paint +652 / +260 / +336; "the P" keeps "the" in 192 of 220 daily
+  lives (the line 0). ITS WORD ON THE CHAIR: 124e-7 too wide; 124e-8 blind; 124e-9 and 124e-10 too narrow; 124e-11 right; 124e-19 right on
+  collisions, blind to F2 and F4, too wide on the put-back. NOT checked: a real model's prose; 124e-19 as built; chains over four; the card
+  editor, import, AI suggestions, Foundry (read only). **RULED 124e-24 (sent `now`):** one table in the TIP, each row CURED (commit, red
+  first, mutant) or NAMED (predicate, count, printed example); F7 cured; F8 cured if the door blocks the split, named with its count if the
+  record does; the reader's walk tool run on the tip, its 148 nodes to 0 or to named classes; the born put-backs still refused after 124e-20
+  counted by class (the 116 known; any other class comes to the chair before the tip); the seven mutants; the undo's 6 tokens with 124e-15.
+  Then ONE addendum by the reader; THE CUT RULE.
