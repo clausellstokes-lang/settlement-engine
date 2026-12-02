@@ -1,0 +1,30 @@
+    "E7": 29,
+-   "E8": 9,
++   "E8": 10,
+  }
+ ❯ tests/property/editCorpusRatchet.test.js:453:103
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A7 the honesty figures are re-measured and the ride-along has its first population in the chain
+AssertionError: the edits that DO reach a reading: expected [ 697, 282, 2791 ] to deeply equal [ 695, 275, 2179 ]
+- Expected
++ Received
+  [
+-   695,
+-   275,
+-   2179,
++   697,
++   282,
++   2791,
+  ]
+ ❯ tests/property/editCorpusRatchet.test.js:615:81
+    613|     // received value at the landings' tip cc11c9504 (points 54 to 70 …
+    614|     // points 54 to 70 (the re-dealt readings E6 reaches: the goals, t…
+    615|     expect([taken.E1, taken.E5, taken.E6], 'the edits that DO reach a …
+       |                                                                                 ^
+    616|     // an npc ROLE reached ZERO readings over the whole corpus until C…
+    617|     // 2026-11-05 (LANDING-6, the same bisection): 0 → 48 CRISIS (d3e0…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 14 passed (17)
+   Start at  16:45:12
+   Duration  953.56s (transform 3.04s, setup 77ms, import 11.40s, tests 941.44s, environment 0ms)
