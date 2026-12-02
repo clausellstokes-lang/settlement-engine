@@ -17,6 +17,15 @@ Judged: `lane/stack-124e-power-cascade-2026-11-30` at exactly 3e0d0a95d6f4702031
   chains over fresh names only: clean; every near-twin act, the bare word and the house's name: failing chains with no refused act.
   A case variant ("town mayor") leaves 9 copy tokens on a stale id after the put-back, where the line comes back byte for byte.
 
+- 05:1x UTC **STOPPER 2 SENT** (CONFIRMED through the real store on tip and line, `results/store-said.txt`): a chain of FRESH
+  names only fails the copy's put-back where the copy writes a power's said form capitalised inside a sentence ("Ask anyone; The
+  Guard answers …" > "Zyx Quorum" > back = "… Military/Guard answers …"); the line comes back byte for byte.
+- 05:2x UTC **STOPPER 3 SENT** (CONFIRMED by render, `results/tokrender.txt`): a chain through a case variant of another power's
+  name ("town mayor") leaves the power's tokens on a stale id after the put-back: the page prints the power plain, no link; the
+  line restores the link. While the power bears the variant, both powers' links vanish (both trees).
+- The doors (2) measured: `NOTES.md` D1 to D8, rows `results/doors-{tip,base}.jsonl`.
+- The walk running in four workers (`towns-w1..w4`: the builder's 7 towns whole, 36 more powers of C, V and the soak).
+
 ## NEXT
 - The census of power names (running), then the walk over the builder's 20 powers and 30+ more (C, V, the soak), three workers.
 - Then (2) the guard at every door, (3) stored records, (4)-(5) F1-F7 and the tokens, (6) births, (7)-(8) tests, mutants, slice,

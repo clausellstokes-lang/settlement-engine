@@ -1,0 +1,20 @@
+tip V:dp-village-96 Third Bloc (Neutrals)
+  born : Three powers hold Warmbrunn: The Neutrals, the reeve and the guilds. Ask anyone; The Neutrals answers to no one here.
+  Zyx Quorum: changed | thesis: Three powers hold Warmbrunn: Zyx Quorum, the reeve and the guilds. Ask anyone; Zyx Quorum answers to no one here.
+  Third Bloc (Neutrals): changed | thesis: Three powers hold Warmbrunn: Third Bloc (Neutrals), the reeve and the guilds. Ask anyone; Third Bloc (Neutrals) answers to no one here.
+  back byte for byte: false
+tip C:dp-town-14 Military/Guard
+  born : Three powers hold Ripacolonia: The Guard, the reeve and the guilds. Ask anyone; The Guard answers to no one here.
+  Zyx Quorum: changed | thesis: Three powers hold Ripacolonia: Zyx Quorum, the reeve and the guilds. Ask anyone; Zyx Quorum answers to no one here.
+  Military/Guard: changed | thesis: Three powers hold Ripacolonia: Military/Guard, the reeve and the guilds. Ask anyone; Military/Guard answers to no one here.
+  back byte for byte: false
+base V:dp-village-96 Third Bloc (Neutrals)
+  born : Three powers hold Warmbrunn: The Neutrals, the reeve and the guilds. Ask anyone; The Neutrals answers to no one here.
+  Zyx Quorum: changed | thesis: Three powers hold Warmbrunn: The Neutrals, the reeve and the guilds. Ask anyone; The Neutrals answers to no one here.
+  Third Bloc (Neutrals): changed | thesis: Three powers hold Warmbrunn: The Neutrals, the reeve and the guilds. Ask anyone; The Neutrals answers to no one here.
+  back byte for byte: true
+base C:dp-town-14 Military/Guard
+  born : Three powers hold Ripacolonia: The Guard, the reeve and the guilds. Ask anyone; The Guard answers to no one here.
+  Zyx Quorum: changed | thesis: Three powers hold Ripacolonia: The Guard, the reeve and the guilds. Ask anyone; The Guard answers to no one here.
+  Military/Guard: changed | thesis: Three powers hold Ripacolonia: The Guard, the reeve and the guilds. Ask anyone; The Guard answers to no one here.
+  back byte for byte: true

@@ -1,0 +1,78 @@
+/** @vitest-environment jsdom */
+// READER 124e (second seat), (3) STORED RECORDS, THE OPENING: each saved row of $IN opened by TREE (its load migration),
+// the owner's page rendered raw and narrated (every group, tab and disclosure: TREE's own walkDossier); bad lines counted (a raw
+// token, "undefined", "[object", "NaN", a bare "null"); the copy's power tokens that resolve to no power of the record, and their
+// shown text; then a rename AT TREE by its cascade (record) and its copy rule: S1 power 0 to "Zyx Quorum" and back; S2 power 1
+// (merged) to "Ashen Hand"; S3 power 1 (named as a person) to "Ashen Hand"; rendered again. FACTS only.
+import { afterEach, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { createElement } from 'react';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = 'TREE'; const S = `${TREE}/src/`;
+const mocks = { store: {} };
+vi.doMock(`${S}store/index.js`, () => { const useStore = (sel) => (sel ? sel(mocks.store) : mocks.store); useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; useStore.setState = () => {}; return { useStore, default: useStore }; });
+vi.doMock(`${S}lib/supabase.js`, () => ({ supabase: {}, isConfigured: false }));
+vi.doMock(`${S}generators/aiLayer.js`, () => ({ runTemplateNarrative: vi.fn() }));
+vi.doMock(`${S}lib/analytics.js`, () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), { SF_CONTROLLED: true });
+afterEach(cleanup);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const TOK = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]*)⟧/gu;
+const BAD = (l) => /⟦|⟧|undefined|\[object|NaN/.test(l) || /(^|\s)null(\s|$)/.test(l);
+let M = null;
+const load = async () => {
+  if (M) return M;
+  const [oc, pub, ppc, walk, fr, nm, mig, ent] = await Promise.all([
+    import(/* @vite-ignore */ `${S}components/OutputContainer.jsx`), import(/* @vite-ignore */ `${S}domain/display/publicProse.js`),
+    import(/* @vite-ignore */ `${S}components/new/publicProseCompose.js`), import(/* @vite-ignore */ `${TREE}/tests/components/pageCensusWalk.shared.mjs`),
+    import(/* @vite-ignore */ `${S}domain/factionRename.js`), import(/* @vite-ignore */ `${S}lib/narrativeMutations.js`),
+    import(/* @vite-ignore */ `${S}domain/settlementMigrations.js`), import(/* @vite-ignore */ `${S}lib/entities.js`)]);
+  M = { OC: oc.default, wpp: pub.withPublicProse, cpp: ppc.composePublicProse, storeFor: walk.storeFor, walk: walk.walkDossier, fr, nm, mig: mig.migrateSettlementToLatest, fid: ent.factionIdFromName };
+  return M;
+};
+async function pages(m, rec, copy) {
+  const t = m.wpp(rec, m.cpp(rec));
+  const out = {};
+  for (const [mode, extra] of [['raw', {}], ['narrated', { aiSettlement: copy, showNarrative: true }]]) {
+    if (mode === 'narrated' && !copy) continue;
+    mocks.store = { ...m.storeFor(t, vi.fn), ...extra };
+    const { container } = render(createElement(m.OC, { settlement: t, saveId: 'save-1' }));
+    const v = await m.walk(container, { fireEvent, waitFor, expect });
+    cleanup();
+    const lines = Object.entries(v).flatMap(([k, ls]) => ls.map((l) => `${k}: ${l}`));
+    out[mode] = { lines: lines.length, views: Object.keys(v).length, bad: lines.filter(BAD).slice(0, 6), badN: lines.filter(BAD).length };
+  }
+  return out;
+}
+function tokens(m, rec, copy) {
+  const ids = new Set((rec.powerStructure?.factions || []).map((f) => m.fid(String(f.faction ?? f.name ?? ''))));
+  const all = [...JSON.stringify(copy || {}).matchAll(TOK)].filter((x) => x[1] === 'entity' && x[2].startsWith('faction.'));
+  const none = all.filter((x) => !ids.has(x[2]));
+  return { faction: all.length, unresolved: none.length, emptyShown: all.filter((x) => !x[3].trim()).length, ex: [...new Set(none.map((x) => `${x[2]}|${x[3]}`))].slice(0, 4) };
+}
+function renameAt(m, rec, copy, from, to) {
+  const r = clone(rec); m.fr.applyFactionRenameToSettlement(r, from, to, { storeKind: true });
+  const ai = { aiSettlement: copy, aiDailyLife: null };
+  const next = typeof m.fr.powerRenameOfAiCopy === 'function' ? m.nm.applyPowerRenameToAiData(ai, m.fr.powerRenameOfAiCopy(r, from, to, { storeKind: true })) : m.nm.applyRenameToAiData(ai, from, to);
+  return [r, next.aiSettlement];
+}
+const ROWS = readFileSync(String(process.env.IN), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r) => !process.env.STATES || process.env.STATES.split(',').includes(r.state));
+for (const row of ROWS) {
+  test(`${row.tree} ${row.town} ${row.state}`, async () => {
+    const m = await load();
+    const rec = m.mig(clone(row.settlement)); const copy = row.aiData?.aiSettlement ? clone(row.aiData.aiSettlement) : null;
+    const res = { saved: row.tree, opened: TREE.split('/').pop(), town: row.town, state: row.state, act: row.act ?? row.acts ?? null };
+    res.roster = (rec.powerStructure?.factions || []).map((f) => f.faction ?? f.name);
+    res.copyRoster = (copy?.powerStructure?.factions || []).map((f) => f.faction ?? f.name);
+    res.open = await pages(m, rec, copy);
+    res.tokOpen = tokens(m, rec, copy);
+    let r = rec; let c = copy; const steps = [];
+    if (row.state === 'S1') { const from = res.roster[0]; [r, c] = renameAt(m, r, c, from, 'Zyx Quorum'); steps.push(`${from} > Zyx Quorum`); res.afterRename = await pages(m, r, c); res.tokAfter = tokens(m, r, c); res.copyRosterAfter = (c?.powerStructure?.factions || []).map((f) => f.faction ?? f.name); [r, c] = renameAt(m, r, c, 'Zyx Quorum', from); steps.push(`Zyx Quorum > ${from}`); res.backRecordEqual = JSON.stringify(noKind(r)) === JSON.stringify(noKind(rec)); res.backCopyEqual = JSON.stringify(noKind(c)) === JSON.stringify(noKind(copy)); if (!res.backCopyEqual) { const b = new Map(leaves(noKind(copy))); res.backCopyDiff = leaves(noKind(c)).filter(([p, t]) => b.get(p) !== t).slice(0, 3).map(([p, t]) => `${p}: ${String(b.get(p)).slice(0, 100)} => ${t.slice(0, 100)}`); } }
+    if (row.state === 'S2' || row.state === 'S3') { const from = res.roster[1]; [r, c] = renameAt(m, r, c, from, 'Ashen Hand'); steps.push(`${from} > Ashen Hand`); res.afterRename = await pages(m, r, c); res.tokAfter = tokens(m, r, c); res.rosterAfter = (r.powerStructure?.factions || []).map((f) => f.faction ?? f.name); if (row.state === 'S3') { const person = row.asPerson?.[1]; const has = (v) => leaves(v).filter(([p, t]) => t.includes(person) && !/\.powerStructure\.factions\[1\]/.test(p)).length; res.personLeaves = { opened: has(rec), afterRenameAway: has(r), copyOpened: has(copy), copyAfter: has(c) }; } }
+    res.steps = steps;
+    appendFileSync(String(process.env.OUT), `${JSON.stringify(res)}\n`);
+  }, 900000);
+}

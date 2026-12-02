@@ -1,0 +1,52 @@
+/** @vitest-environment jsdom */
+// READER 124e-2 (1)(5): what the page PRINTS for the copy's power tokens after renames through a case variant of another power's
+// name (allowed by the guard): P renamed "Zyx Quorum", then Q's name in lower case, then back. TREE's own index and paragraph.
+import { it, afterEach } from 'vitest';
+import { render, cleanup } from '@testing-library/react';
+import { appendFileSync, readFileSync } from 'node:fs';
+import ProseParagraph from 'TREE/src/components/ProseParagraph.jsx';
+import { DossierEntityContext } from 'TREE/src/components/dossier/DossierEntityContext.jsx';
+import { buildDossierEntityIndex } from 'TREE/src/domain/dossier/entityLinks.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+afterEach(cleanup);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const page = (settlement, text) => {
+  let nav = null;
+  const { container } = render(<DossierEntityContext.Provider value={{ index: buildDossierEntityIndex(settlement), navigateToEntity: (id) => { nav = id; }, scope: null }}><ProseParagraph text={text} /></DossierEntityContext.Provider>);
+  const links = [...container.querySelectorAll('button, a')].map((b) => b.textContent);
+  const out = { printed: container.textContent, links };
+  cleanup();
+  return out;
+};
+function act(rec, copy, from, to) {
+  const r = clone(rec); FR.applyFactionRenameToSettlement(r, from, to, { storeKind: true });
+  const ai = { aiSettlement: copy, aiDailyLife: null };
+  const next = typeof FR.powerRenameOfAiCopy === 'function' ? NM.applyPowerRenameToAiData(ai, FR.powerRenameOfAiCopy(r, from, to, { storeKind: true })) : NM.applyRenameToAiData(ai, from, to);
+  return [r, next.aiSettlement];
+}
+it('tokens printed', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8'));
+  const row = plan.find((r) => r.seed === 'dp-town-14');
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const out = [];
+  for (const [fi, qi] of [[1, 0], [0, 1]]) {
+    const P = born.powerStructure.factions[fi].faction; const Q = born.powerStructure.factions[qi].faction;
+    const tP = `⟦entity:${'faction.' + P.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase()}|${P}⟧`;
+    const tQ = `⟦entity:${'faction.' + Q.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase()}|${Q}⟧`;
+    const copy0 = clone(born); copy0.thesis = `Ask ${tP} first, then ${tQ}.`;
+    let rec = born; let copy = copy0;
+    out.push(`TREE P=${P} (row ${fi}) Q=${Q} (row ${qi})`);
+    out.push(`  birth: ${JSON.stringify(page(copy, copy.thesis))}`);
+    for (const to of ['Zyx Quorum', Q.toLowerCase(), P]) {
+      const from = rec.powerStructure.factions[fi].faction;
+      [rec, copy] = act(rec, copy, from, to);
+      out.push(`  ${from} > ${to}: thesis ${copy.thesis}\n     printed ${JSON.stringify(page(copy, copy.thesis))}`);
+    }
+    out.push(`  back byte for byte: ${copy.thesis === copy0.thesis}`);
+  }
+  appendFileSync(process.env.OUT, out.join('\n') + '\n');
+}, 600000);

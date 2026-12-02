@@ -1,0 +1,22 @@
+// READER 124e-2: a census of power names (every 3rd birth of C and V, every 4th of the soak 1,000) to pick the walk's powers
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip/src/domain/density/densityCreateBoundary.js';
+import { cellFor } from '/home/user/tip/scripts/audit/soak-review/corpus.mjs';
+it('census', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-${K}.json`, 'utf8'));
+    for (let i = 0; i < plan.length; i += 3) {
+      const row = plan[i];
+      const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      appendFileSync(process.env.OUT, JSON.stringify({ town: `${K}:${row.seed}`, powers: (b.powerStructure?.factions || []).map((f) => f.faction ?? f.name), people: (b.npcs || []).length, houses: (b.institutions || []).length }) + '\n');
+    }
+  }
+  for (let i = 0; i < 1000; i += 4) {
+    const cell = cellFor(i);
+    const b = generateSettlementPipeline(birthConfig(cell.input), null, { seed: cell.seed });
+    appendFileSync(process.env.OUT, JSON.stringify({ town: `soak:${cell.seed}`, powers: (b.powerStructure?.factions || []).map((f) => f.faction ?? f.name), people: (b.npcs || []).length, houses: (b.institutions || []).length }) + '\n');
+  }
+}, 7200000);

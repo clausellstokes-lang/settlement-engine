@@ -1,0 +1,16 @@
+// READER 124e (second seat), (6): births on C and V (all 1,800) by this tree: sha256 of the born record, one row a birth.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+it('births', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-${K}.json`, 'utf8'));
+    for (const row of plan) {
+      const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      appendFileSync(process.env.OUT, `${JSON.stringify({ town: `${K}:${row.seed}`, sha: createHash('sha256').update(JSON.stringify(b)).digest('hex') })}\n`);
+    }
+  }
+}, 14400000);

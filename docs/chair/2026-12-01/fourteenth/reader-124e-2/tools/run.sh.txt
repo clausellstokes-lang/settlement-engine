@@ -1,10 +1,14 @@
 #!/bin/sh
-# run.sh <tree> <abs probe> <log> [env] : one probe, vitest root = tree, the exit code appended to the log
+# run.sh <tree> <abs probe> <log> [env] : one probe, vitest root = tree, bare imports of the probe resolved in the tree's
+# node_modules; the exit code appended to the log
 TREE="$1"; FILE="$2"; LOG="$3"; ENVN="${4:-node}"
 S=/tmp/claude-0/-home-user-settlement-engine/3f125a45-017a-57a9-a672-3173e61f3025/scratchpad
 CFG="$S/cfg/cfg.$(basename "$FILE").$(basename "$TREE").mjs"
 cat > "$CFG" <<CFGEOF
 import react from '$TREE/node_modules/@vitejs/plugin-react/dist/index.js';
-export default { root: '$TREE', plugins: [react()], server: { fs: { allow: ['$TREE', '$S', '/home/user/base', '/home/user/tip', '/home/user/chair', '/home/user/master'] } }, test: { environment: '$ENVN', include: ['$FILE'], testTimeout: 14400000, hookTimeout: 14400000, pool: 'forks', fileParallelism: false } };
+export default { root: '$TREE', plugins: [react()],
+  resolve: { alias: [{ find: /^(@testing-library\/react|@testing-library\/jest-dom|react|react-dom|react-dom\/client|react\/jsx-dev-runtime|react\/jsx-runtime|zustand|zustand\/middleware\/immer)$/, replacement: '$TREE/node_modules/\$1' }] },
+  server: { fs: { allow: ['$TREE', '$S', '/home/user/base', '/home/user/tip', '/home/user/chair', '/home/user/master'] } },
+  test: { environment: '$ENVN', include: ['$FILE'], testTimeout: 14400000, hookTimeout: 14400000, pool: 'forks', fileParallelism: false } };
 CFGEOF
 cd "$TREE" && npx vitest run --config "$CFG" > "$LOG" 2>&1; echo "EXIT $?" >> "$LOG"

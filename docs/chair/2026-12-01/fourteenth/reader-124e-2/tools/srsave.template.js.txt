@@ -1,0 +1,74 @@
+/** @vitest-environment jsdom */
+// READER 124e (second seat), (3) STORED RECORDS, THE SAVE: towns born and narrated by TREE, renamed through TREE's REAL store
+// (`useStore.renameFaction`, the AI copy on the save), saved as rows { town, state, settlement, aiData } to $OUT.
+//   S0 born, narrated, never renamed; S1 every power renamed once (a fresh name); S2 power 1 renamed to power 0's exact name (a
+//   merge; refused at the tip, so the tip saves no S2); S3 power 1 renamed to a person's exact full name (refused at the tip).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from 'TREE/src/store/index.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const S = () => useStore.getState();
+const tick = async (n = 8) => { for (let k = 0; k < n; k += 1) await new Promise((r) => setTimeout(r, 10)); };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `${v} ⟨r⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answer(key, payload) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  if (key === 'connectionsMap') return { items: f.slice(0, 5).map((x, j) => ({ from: n[j]?.name || x.name, to: x.name, via: i[j % Math.max(1, i.length)]?.name || '', nature: 'reports to' })) };
+  if (key === 'frictionPoints') return { items: f.slice(0, 3).map((x, j) => ({ who: x.name, what: `The ${x.name.replace(/^The /, '')} resents ${n[j]?.name || 'the reeve'} for an old slight. ⟨r⟩` })) };
+  if (key === 'tabNotes') return { power: `${f.map((x) => x.name).join(' and ')} weigh on the town. ⟨r⟩`, npcs: `${n.map((x) => x.name).join(', ')} hold the threads. ⟨r⟩` };
+  if (key === 'identityMarkers') return { items: ['a bell that rings at noon ⟨r⟩'] };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record) {
+  const c = clone(record);
+  const f = (record.powerStructure?.factions || []).map((x) => x.faction || x.name);
+  c.thesis = `${f.join(', ')}: these powers hold the town. The ${String(f[0] || '').replace(/^The /, '')} keeps the gate. ⟨r⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, answer(key, payload)); } catch { /* shape */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+let seq = 0;
+function open(rec, aiData) {
+  seq += 1; const id = `save-sr-${seq}`;
+  const e = { id, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: clone(aiData) };
+  useStore.setState((s) => { s.savedSettlements = [e]; s.activeSaveId = id; });
+  S().hydrateFromSave(e);
+  useStore.setState((s) => { s.activeSaveId = id; });
+  return id;
+}
+const FRESH = ['Harrow Moot', 'Lattice Moot', 'Brindle Moot', 'Quillon Moot', 'Marrow Moot', 'Tessel Moot', 'Vantage Moot', 'Corbel Moot', 'Plinth Moot', 'Gimlet Moot'];
+it('save', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8')) };
+  const TOWNS = JSON.parse(process.env.TOWNS);
+  for (const [K, seed] of TOWNS) {
+    const row = plans[K].find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const aiData = { narrativeMode: 'narrated', aiSettlement: narrate(born), aiDailyLife: { morning: `Word of ${(born.powerStructure?.factions || []).map((f) => f.faction ?? f.name).join(', ')} goes round.` } };
+    const save = (state, extra = {}) => { const e = S().savedSettlements.find((x) => x.id === S().activeSaveId); appendFileSync(process.env.OUT, `${JSON.stringify({ tree: 'TREE', town: `${K}:${seed}`, state, settlement: S().settlement, aiData: e?.aiData ?? null, ...extra })}\n`); };
+    open(born, aiData); save('S0');
+    const names = (born.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name));
+    open(born, aiData);
+    const acts = [];
+    for (let fi = 0; fi < names.length; fi += 1) { const r = await S().renameFaction(fi, FRESH[fi % FRESH.length]); await tick(); acts.push(r?.changed ? 'changed' : r?.refused ? `refused:${r.refused.kind}` : 'idle'); }
+    await tick(20); save('S1', { acts, map: names.map((n, fi) => [n, FRESH[fi % FRESH.length]]) });
+    if (names.length >= 2) {
+      open(born, aiData);
+      const r = await S().renameFaction(1, names[0]); await tick(20);
+      save('S2', { act: r?.changed ? 'changed' : r?.refused ? `refused:${r.refused.kind}` : 'idle', merged: [names[1], names[0]] });
+      const person = (born.npcs || []).map((x) => x?.name).find(Boolean);
+      open(born, aiData);
+      const r3 = await S().renameFaction(1, person); await tick(20);
+      save('S3', { act: r3?.changed ? 'changed' : r3?.refused ? `refused:${r3.refused.kind}` : 'idle', asPerson: [names[1], person] });
+    }
+  }
+}, 7200000);

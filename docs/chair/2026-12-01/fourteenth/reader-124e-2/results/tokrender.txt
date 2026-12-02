@@ -1,0 +1,36 @@
+tip P=Merchant Guilds (row 1) Q=Town Mayor (row 0)
+  birth: {"printed":"Ask Merchant Guilds first, then Town Mayor.","links":["Merchant Guilds","Town Mayor"]}
+  Merchant Guilds > Zyx Quorum: thesis Ask ⟦entity:faction.zyx_quorum|Zyx Quorum⟧ first, then ⟦entity:faction.town_mayor|Town Mayor⟧.
+     printed {"printed":"Ask Zyx Quorum first, then Town Mayor.","links":["Zyx Quorum","Town Mayor"]}
+  Zyx Quorum > town mayor: thesis Ask ⟦entity:faction.zyx_quorum|town mayor⟧ first, then ⟦entity:faction.town_mayor|Town Mayor⟧.
+     printed {"printed":"Ask town mayor first, then Town Mayor.","links":[]}
+  town mayor > Merchant Guilds: thesis Ask ⟦entity:faction.zyx_quorum|Merchant Guilds⟧ first, then ⟦entity:faction.town_mayor|Town Mayor⟧.
+     printed {"printed":"Ask Merchant Guilds first, then Town Mayor.","links":["Town Mayor"]}
+  back byte for byte: false
+tip P=Town Mayor (row 0) Q=Merchant Guilds (row 1)
+  birth: {"printed":"Ask Town Mayor first, then Merchant Guilds.","links":["Town Mayor","Merchant Guilds"]}
+  Town Mayor > Zyx Quorum: thesis Ask ⟦entity:faction.zyx_quorum|Zyx Quorum⟧ first, then ⟦entity:faction.merchant_guilds|Merchant Guilds⟧.
+     printed {"printed":"Ask Zyx Quorum first, then Merchant Guilds.","links":["Zyx Quorum","Merchant Guilds"]}
+  Zyx Quorum > merchant guilds: thesis Ask ⟦entity:faction.zyx_quorum|merchant guilds⟧ first, then ⟦entity:faction.merchant_guilds|Merchant Guilds⟧.
+     printed {"printed":"Ask merchant guilds first, then Merchant Guilds.","links":[]}
+  merchant guilds > Town Mayor: thesis Ask ⟦entity:faction.zyx_quorum|Town Mayor⟧ first, then ⟦entity:faction.merchant_guilds|Merchant Guilds⟧.
+     printed {"printed":"Ask Town Mayor first, then Merchant Guilds.","links":["Merchant Guilds"]}
+  back byte for byte: false
+base P=Merchant Guilds (row 1) Q=Town Mayor (row 0)
+  birth: {"printed":"Ask Merchant Guilds first, then Town Mayor.","links":["Merchant Guilds","Town Mayor"]}
+  Merchant Guilds > Zyx Quorum: thesis Ask ⟦entity:faction.merchant_guilds|Zyx Quorum⟧ first, then ⟦entity:faction.town_mayor|Town Mayor⟧.
+     printed {"printed":"Ask Zyx Quorum first, then Town Mayor.","links":["Town Mayor"]}
+  Zyx Quorum > town mayor: thesis Ask ⟦entity:faction.merchant_guilds|town mayor⟧ first, then ⟦entity:faction.town_mayor|Town Mayor⟧.
+     printed {"printed":"Ask town mayor first, then Town Mayor.","links":[]}
+  town mayor > Merchant Guilds: thesis Ask ⟦entity:faction.merchant_guilds|Merchant Guilds⟧ first, then ⟦entity:faction.town_mayor|Town Mayor⟧.
+     printed {"printed":"Ask Merchant Guilds first, then Town Mayor.","links":["Merchant Guilds","Town Mayor"]}
+  back byte for byte: true
+base P=Town Mayor (row 0) Q=Merchant Guilds (row 1)
+  birth: {"printed":"Ask Town Mayor first, then Merchant Guilds.","links":["Town Mayor","Merchant Guilds"]}
+  Town Mayor > Zyx Quorum: thesis Ask ⟦entity:faction.town_mayor|Zyx Quorum⟧ first, then ⟦entity:faction.merchant_guilds|Merchant Guilds⟧.
+     printed {"printed":"Ask Zyx Quorum first, then Merchant Guilds.","links":["Merchant Guilds"]}
+  Zyx Quorum > merchant guilds: thesis Ask ⟦entity:faction.town_mayor|merchant guilds⟧ first, then ⟦entity:faction.merchant_guilds|Merchant Guilds⟧.
+     printed {"printed":"Ask merchant guilds first, then Merchant Guilds.","links":[]}
+  merchant guilds > Town Mayor: thesis Ask ⟦entity:faction.town_mayor|Town Mayor⟧ first, then ⟦entity:faction.merchant_guilds|Merchant Guilds⟧.
+     printed {"printed":"Ask Town Mayor first, then Merchant Guilds.","links":["Town Mayor","Merchant Guilds"]}
+  back byte for byte: true

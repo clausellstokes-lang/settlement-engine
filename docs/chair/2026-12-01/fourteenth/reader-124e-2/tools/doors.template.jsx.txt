@@ -1,0 +1,211 @@
+/** @vitest-environment jsdom */
+// READER 124e (second seat), (2) THE GUARD AT EVERY DOOR. TREE is the worktree. FACTS only.
+// D1 the comparison table: every candidate name at the store's writer, the library's writer, the queue's admission, the Edit
+//    Names row (rendered) and the Workbench field (rendered). D2 two queued renames to one name, committed; what the bar says.
+// D3 Undo last batch after a committed rename on a narrated save: record and copy. D4 a stored town with two powers of one name:
+//    loads; the Workbench row; the Edit Names rename; the store's rename by index. D5 a stored power named as a person: renamed
+//    away, the person's mentions. D6 ADD_FACTION authored and replayed with a held name. D7 a person renamed to a power's exact
+//    name, then the power renamed (the reverse collision). D8 a person's near-twins at the power's writer.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from 'TREE/src/store/index.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { withFactionRenamed } from 'TREE/src/components/settlements/helpers.js';
+import SettlementDetailEditNames from 'TREE/src/components/settlementDetail/SettlementDetailEditNames.jsx';
+import WorkbenchFactionRename from 'TREE/src/components/dossier/WorkbenchFactionRename.jsx';
+import PendingChangesBar from 'TREE/src/components/dossier/PendingChangesBar.jsx';
+import { mutateSettlementChecked } from 'TREE/src/domain/events/mutate.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+let GUARD = null; try { GUARD = await import('TREE/src/domain/powerNameHeld.js'); } catch { /* the line has none */ }
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const tick = async (n = 6) => { for (let k = 0; k < n; k += 1) await new Promise((r) => setTimeout(r, 15)); };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `${v} ⟨r⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function narrate(record) {
+  const c = clone(record);
+  const f = (record.powerStructure?.factions || []).map((x) => x.faction || x.name);
+  c.thesis = `${f.join(', ')}: these powers hold the town. The ${f[0]} keeps the gate. ⟨r⟩`;
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, Array.isArray(payload) ? { items: refine(payload) } : refine(payload)); } catch { /* shape */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+let seq = 0;
+function open(rec, { narrated = false } = {}) {
+  seq += 1; const id = `save-doors-${seq}`;
+  const e = { id, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: narrated ? { narrativeMode: 'narrated', aiSettlement: narrate(rec), aiDailyLife: null } : null };
+  useStore.setState((s) => { s.savedSettlements = [e]; s.activeSaveId = id; s.pendingEditsQueue = []; s.pendingEditReceipts = []; });
+  S().hydrateFromSave(e);
+  useStore.setState((s) => { s.activeSaveId = id; });
+  return id;
+}
+const nameAt = (rec, fi) => String(rec.powerStructure.factions[fi].faction ?? rec.powerStructure.factions[fi].name);
+
+it('the doors', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8'));
+  const row = plan.find((r) => r.seed === 'dp-town-14');
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const names = born.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+  const fi = names.indexOf('Town Mayor'); const Q = 'Merchant Guilds'; const person = born.npcs[0].name; const [first, ...rest] = person.split(' ');
+  const house = born.institutions.map((x) => x.name).find((n) => n && !names.includes(n));
+  const CANDIDATES = [
+    ['another power, exact', Q], ['another power, padded', `  ${Q} `], ['another power, lower case', Q.toLowerCase()], ['another power, upper case', Q.toUpperCase()],
+    ['another power, "The" added', `The ${Q}`], ['another power, possessive', `${Q}'`], ['another power, possessive s', `${Q}'s`], ['another power, double space', Q.replace(' ', '  ')],
+    ['another power, hyphen', Q.replace(' ', '-')], ['another power, singular', Q.replace(/s$/, '')], ['another power, a bare word', Q.split(' ')[0]],
+    ['the slash power, said form', 'The Guard'], ['the slash power, bare word', 'Guard'],
+    ['a person, exact', person], ['a person, lower case', person.toLowerCase()], ['a person, padded', ` ${person} `], ['a person, first name', first], ['a person, last name', rest.join(' ')],
+    ['a house, exact', house], ['a fresh name', 'Zyx Quorum'], ['its own name', 'Town Mayor'], ['its own name, lower case', 'town mayor'], ['empty after trim', '   '],
+  ];
+  // D1
+  for (const [label, to] of CANDIDATES) {
+    const out = { door: 'D1', label, to };
+    if (GUARD) { const h = GUARD.powerNameHeldBy(born, 'Town Mayor', to); out.guard = h ? h.kind : null; if (h) out.sentence = GUARD.powerNameHeldSentence(h); }
+    open(born);
+    const before = JSON.stringify(S().settlement);
+    const r = await S().renameFaction(fi, to); await tick(2);
+    out.store = r?.refused ? `refused:${r.refused.kind}` : r?.changed ? 'changed' : 'idle';
+    out.storeRecordUnmoved = JSON.stringify(S().settlement) === before;
+    const save = { id: 'h', settlement: clone(born) };
+    const lib = withFactionRenamed(save, true, born.name, 'Town Mayor', to);
+    out.library = lib === save ? 'unmoved' : 'moved';
+    open(born);
+    const intent = await S().queueEdit('rename-faction', { factionIndex: fi, newName: to });
+    out.queueAdmission = intent ? 'queued' : 'refused';
+    // the Edit Names row, rendered
+    const apply = vi.fn();
+    render(<SettlementDetailEditNames settlement={born} editNamesOpen setEditNamesOpen={() => {}} editingName={{ type: 'faction', id: 'Town Mayor', oldName: 'Town Mayor' }} setEditingName={() => {}} editDraft={to} setEditDraft={() => {}} isCanonLocked={false} handleApplyRename={apply} />);
+    fireEvent.click(screen.getByText('Save'));
+    out.editNames = apply.mock.calls.length ? `applied(${JSON.stringify(apply.mock.calls[0].slice(2))})` : `said: ${screen.queryByRole('alert')?.textContent ?? '(nothing printed)'}`;
+    cleanup();
+    // the Workbench field, rendered on the real store
+    open(born);
+    const entry = { id: 'faction_x', type: 'faction', label: 'Town Mayor', currentName: 'Town Mayor', identity: { interactive: true }, raw: S().settlement.powerStructure.factions[fi] };
+    render(<WorkbenchFactionRename entry={entry} />);
+    fireEvent.click(screen.getByText('Rename this power'));
+    fireEvent.change(screen.getByLabelText('New name for the power'), { target: { value: to } });
+    const btn = screen.getAllByRole('button').find((b) => /queue|rename|save/i.test(b.textContent) && b.textContent !== 'Rename this power');
+    await act(async () => { fireEvent.click(btn); await tick(3); });
+    out.workbench = `${btn?.textContent} -> ${[...document.querySelectorAll('p,[role=status],[role=alert],[role=note]')].map((n) => n.textContent).filter((t) => /name|queued|Queued|person|power/i.test(t) && !/staged for review first/.test(t)).join(' | ') || '(nothing printed)'}; queue ${S().pendingEditsQueue.length}`;
+    cleanup();
+    say(out);
+  }
+  // D2: two queued renames to one fresh name, committed
+  {
+    open(born);
+    const a = await S().queueEdit('rename-faction', { factionIndex: 0, newName: 'Iron Watch' });
+    const b = await S().queueEdit('rename-faction', { factionIndex: 1, newName: 'Iron Watch' });
+    const result = await S().commitPendingEdits({ intentIds: S().pendingEditsQueue.map((x) => x.id) }); await tick(4);
+    const q = S().pendingEditsQueue.map((x) => ({ kind: x.kind, newName: x.payload?.newName, status: x.status, failureReason: x.failureReason }));
+    render(<PendingChangesBar />);
+    const bar = document.body.textContent;
+    cleanup();
+    const ref = await S().refreshPendingEdits({ intentIds: S().pendingEditsQueue.filter((x) => x.status === 'failed' || x.status === 'stale').map((x) => x.id) });
+    say({ door: 'D2', admitted: [!!a, !!b], commit: result?.status, applied: result?.applied?.length, failed: result?.failed, queue: q, roster: S().settlement.powerStructure.factions.map((f) => f.faction), bar: bar.slice(0, 400), refresh: ref?.status, refreshFailed: ref?.failed, queueAfter: S().pendingEditsQueue.map((x) => ({ status: x.status, failureReason: x.failureReason })) });
+  }
+  // D3: Undo last batch after a committed rename, narrated save
+  {
+    const id = open(born, { narrated: true });
+    await S().queueEdit('rename-faction', { factionIndex: fi, newName: 'Zyx Quorum' });
+    const result = await S().commitPendingEdits({ intentIds: S().pendingEditsQueue.map((x) => x.id) }); await tick(10);
+    const tok = S().pendingEditReceipts.find((x) => x?.undoToken?.kind === 'snapshot')?.undoToken;
+    const entryA = S().savedSettlements.find((x) => x.id === id);
+    const copyAfter = JSON.stringify(entryA.aiData?.aiSettlement || {});
+    const reverted = tok ? S().revertToSnapshot({ saveId: id, snapshotId: tok.snapshotId }) : 'no token'; await tick(4);
+    const entryB = S().savedSettlements.find((x) => x.id === id);
+    const rec = S().settlement; const copy = entryB.aiData?.aiSettlement;
+    const recNames = rec.powerStructure.factions.map((f) => f.faction); const copyNames = (copy?.powerStructure?.factions || []).map((f) => f.faction);
+    const bornCopy = narrate(born);
+    const copyDiffBirth = leaves(copy).filter(([p, t]) => new Map(leaves(bornCopy)).get(p) !== t).length;
+    say({ door: 'D3', commit: result?.status, undoToken: !!tok, reverted, recordNames: recNames, copyNames, recordEqualsBirth: JSON.stringify(rec.powerStructure.factions.map((f) => f.faction)) === JSON.stringify(names), copyLeavesUnlikeBirth: copyDiffBirth, copyMentionsZyx: (JSON.stringify(copy).match(/Zyx Quorum/g) || []).length, recordMentionsZyx: (JSON.stringify(rec).match(/Zyx Quorum/g) || []).length, copyTokensZyx: (JSON.stringify(copy).match(/faction\.zyx_quorum/g) || []).length, copyChangedByRename: copyAfter !== JSON.stringify(bornCopy) });
+  }
+  // D4: a stored town with two powers of one name
+  {
+    const merged = clone(born); merged.powerStructure.factions[1].faction = names[0]; merged.powerStructure.factions[1].name = names[0];
+    open(merged);
+    const entry = { id: 'faction_1', type: 'faction', label: names[0], currentName: names[0], identity: { interactive: true }, raw: S().settlement.powerStructure.factions[1] };
+    render(<WorkbenchFactionRename entry={entry} />);
+    const wbRef = document.body.textContent.includes('cannot be uniquely matched') ? 'disabled (cannot be uniquely matched)' : 'offered';
+    cleanup();
+    const entry2 = { ...entry, raw: { faction: names[0] } };
+    render(<WorkbenchFactionRename entry={entry2} />);
+    const wbName = document.body.textContent.includes('cannot be uniquely matched') ? 'disabled (cannot be uniquely matched)' : 'offered';
+    cleanup();
+    const r = await S().renameFaction(1, 'Zyx Quorum'); await tick(2);
+    const after = S().settlement.powerStructure.factions.map((f) => f.faction);
+    const save = { id: 'h', settlement: clone(merged) };
+    const lib = withFactionRenamed(save, true, born.name, names[0], 'Ashen Hand');
+    say({ door: 'D4', roster: merged.powerStructure.factions.map((f) => f.faction), workbenchByRef: wbRef, workbenchByName: wbName, storeRename: r?.changed ? 'changed' : r?.refused ? 'refused' : 'idle', rosterAfterStoreRename: after, libraryRosterAfter: lib.settlement.powerStructure.factions.map((f) => f.faction) });
+  }
+  // D5: a stored power named as a person, renamed away
+  {
+    const asPerson = clone(born);
+    const pFi = 1; const pOld = names[pFi];
+    // as the line's rename would have written it: the cascade itself
+    const FR = await import('TREE/src/domain/factionRename.js');
+    FR.applyFactionRenameToSettlement(asPerson, pOld, person, { storeKind: true });
+    const personMentions = (rec) => leaves(rec).filter(([p, t]) => t.includes(person) && !/\.powerStructure\.factions\[1\]\.(faction|name)$/.test(p)).length;
+    const m0 = personMentions(born); const m1 = personMentions(asPerson);
+    open(asPerson);
+    const r = await S().renameFaction(pFi, 'Ashen Hand'); await tick(2);
+    const m2 = personMentions(S().settlement);
+    const lost = leaves(born).filter(([p, t]) => t.includes(person)).map(([p]) => p).filter((p) => !(new Map(leaves(S().settlement)).get(p) || '').includes(person));
+    say({ door: 'D5', person, storeRename: r?.changed ? 'changed' : r?.refused ? 'refused' : 'idle', personMentionLeavesAtBirth: m0, afterLineRenameToPerson: m1, afterRenameAway: m2, bornPersonLeavesNowWithoutThePerson: lost.length, ex: lost.slice(0, 3).map((p) => `${p}: ${new Map(leaves(born)).get(p).slice(0, 120)} => ${(new Map(leaves(S().settlement)).get(p) || '').slice(0, 120)}`) });
+  }
+  // D6: ADD_FACTION authored (composer list) and replayed with held names
+  {
+    const ev = (name) => ({ id: `ev-${name}`, type: 'ADD_FACTION', targetId: null, payload: { name }, description: '' });
+    const outs = {};
+    for (const nm of [Q, Q.toLowerCase(), person, house, 'Zyx Quorum']) {
+      try { const r = mutateSettlementChecked({ settlement: clone(born), event: ev(nm) }); outs[nm] = r?.veto ? `veto:${JSON.stringify(r.veto).slice(0, 100)}` : `added (${r.settlement.powerStructure.factions.length} rows; ${r.settlement.npcs.length} people)`; } catch (e) { outs[nm] = `THROWS ${e.message}`; }
+    }
+    say({ door: 'D6', replay: outs });
+  }
+  // D7: a person renamed to a power's exact name, then the power renamed fresh
+  {
+    open(born, { narrated: true });
+    const pIdx = 0;
+    await S().renameNPC(pIdx, Q); await tick(6);
+    const held = GUARD ? GUARD.powerNameHeldBy(S().settlement, Q, 'Zyx Quorum') : null;
+    const qi = names.indexOf(Q);
+    const r = await S().renameFaction(qi, 'Zyx Quorum'); await tick(8);
+    const rec = S().settlement;
+    const personNow = rec.npcs[pIdx].name;
+    const personLeaves = leaves(rec).filter(([p, t]) => /Zyx Quorum/.test(t) && /\.npcs\[0\]\./.test(p)).map(([p, t]) => `${p}: ${t.slice(0, 100)}`);
+    say({ door: 'D7', personRenamedTo: Q, powerRename: r?.changed ? 'changed' : r?.refused ? `refused:${r.refused.kind}` : 'idle', guardOnPowerRename: held, personNameAfter: personNow, personOwnLeavesNamingZyx: personLeaves.length, ex: personLeaves.slice(0, 3) });
+  }
+  // D7b: the same, counted: the leaves that named the person at birth (by the born name), after the person's rename to the
+  // power's exact name, then after the power's rename: which no longer carry the person's present name
+  {
+    open(born, { narrated: true });
+    await S().renameNPC(0, Q); await tick(6);
+    const mid = new Map(leaves(S().settlement));
+    const personLeaves = leaves(born).filter(([, t]) => t.includes(person)).map(([p]) => p).filter((p) => (mid.get(p) || '').includes(Q));
+    const qi = names.indexOf(Q);
+    await S().renameFaction(qi, 'Zyx Quorum'); await tick(8);
+    const end = new Map(leaves(S().settlement));
+    const lost = personLeaves.filter((p) => !(end.get(p) || '').includes(Q));
+    say({ door: 'D7b', personLeavesAtBirth: leaves(born).filter(([, t]) => t.includes(person)).length, carryingThePersonsNewName: personLeaves.length, thatLoseItToThePowersRename: lost.length, ex: lost.slice(0, 3).map((p) => `${p}: ${new Map(leaves(born)).get(p).slice(0, 110)} => ${(end.get(p) || '').slice(0, 110)}`) });
+  }
+  // D8: the power renamed to a person's FIRST name (allowed), then to a fresh name: the person's full name nested
+  {
+    open(born, { narrated: true });
+    const id8 = S().activeSaveId;
+    await S().renameFaction(fi, first); await tick(6);
+    await S().renameFaction(fi, 'Zyx Quorum'); await tick(10);
+    const rec = S().settlement; const cp = S().savedSettlements.find((x) => x.id === id8)?.aiData?.aiSettlement;
+    const nest = `Zyx Quorum ${rest.join(' ')}`;
+    const recN = leaves(rec).filter(([, t]) => t.includes(nest)); const cpN = leaves(cp).filter(([, t]) => t.includes(nest));
+    say({ door: 'D8', chain: `Town Mayor > ${first} > Zyx Quorum`, recordLeavesWithNested: recN.length, copyLeavesWithNested: cpN.length, ex: [...recN.slice(0, 2), ...cpN.slice(0, 1)].map(([p, t]) => `${p}: ${t.slice(0, 140)}`) });
+  }
+}, 1800000);
