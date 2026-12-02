@@ -766,7 +766,7 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // src/generators/power/factionLabelClose.js, which imports `applyFactionRenameToSettlement` (the rename cascade) and
     // no NON_CASCADED surface; the file is created by that commit (git log --diff-filter=A).
     // JOIN B (the fourteenth chair's ruling JB-2, 2026-12-02): 4 -> 5, by measurement on the joined tree: point 124e (124e-10's
-    // guard, 7e3756381) adds src/domain/powerNameHeld.js, which imports the one matcher's door from factionRename.js.
+    // guard, 7e3756381) adds src/domain/powerNameHeld.js, whose import of the ledger is the chair's grant 124e-26 (below).
     expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(5);
     // THE POSITIVE CONTROL. `importers.length` proves the importer SCAN is live; nothing proved the
     // CLAUSE READER would fire on a real violation — a renamed ledger export, a dropped `NPC_`
@@ -781,6 +781,15 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     expect(ledgerExports, 'the ledger still spells both surfaces the reader looks for').toEqual(['NON_CASCADED_SURFACES', 'NPC_NON_CASCADED_SURFACES']);
     expect(ledgerExports.map((name) => readsClause(`${importers[0].clause[1]} ${name} `)), 'THE CONTROL: the clause reader FIRES on a real importer clause that gained each surface').toEqual([true, true]);
     // anchored: a faction roster row that GAINS a reader without declaring `readable` reds here.
-    expect(importers.filter((each) => readsClause(each.clause[1])).map((each) => each.rel)).toEqual([]);
+    // THE FOURTEENTH CHAIR'S GRANT 124e-26 (2026-12-02; vetoable, on the owner's list; JOIN B, JB-7): 124e-10/124e-19's guard
+    // (src/domain/powerNameHeld.js) imports the ledger's PATH LIST to EXCLUDE those homes (the trace, the receipts: never
+    // rewritten, so never read) from its scan of the copy's own prose; it reads no row's content in any record. Placed at
+    // 124e's tip a3fce7863, where the importer count arm failed first and hid this one. The grant is for that one use: the pin
+    // below holds the guard's source to that line, and the identifier `NON_CASCADED_SURFACES` (as a whole word, comments
+    // included) to its 2 occurrences as measured at the join: the import and that line.
+    expect(importers.filter((each) => readsClause(each.clause[1])).map((each) => each.rel)).toEqual(['domain/powerNameHeld.js']);
+    const heldSrc = readFileSync(resolve(ROOT, 'src/domain/powerNameHeld.js'), 'utf8');
+    expect(heldSrc.includes('const LEDGERS = new Set(NON_CASCADED_SURFACES.map((h) => h.path));'), 'grant 124e-26: the guard reads the ledger only as its path list').toBe(true);
+    expect((heldSrc.match(/\bNON_CASCADED_SURFACES\b/g) || []).length, 'grant 124e-26: the import and that one line, no other use').toBe(2);
   }, ARM_TIMEOUT);
 });
