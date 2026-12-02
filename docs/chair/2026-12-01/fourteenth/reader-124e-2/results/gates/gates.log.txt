@@ -20,3 +20,4 @@
 07:33:39 DONE slice-base exit 1 (read from its log: 3 reds, the line's known A3/A4/A7)
 07:33:39 START lint-base (by hand)
 07:40:53 DONE lint-tip exit 1
+07:54:47 DONE lint-base exit 1

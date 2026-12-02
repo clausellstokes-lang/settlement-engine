@@ -125,3 +125,8 @@ After a tip rename and back the copy is byte for byte but the stored kind.
   Brotli; the guard +295 raw, all in `assets/index`). `CLOSURE_BUDGET_BYTES` 1_175_492 on all three. Typechecks at the tip:
   ratchet 167/167, domain strict 1113/1113, exit 0 each. The line's first build was killed by the kernel for memory (exit 137)
   at 06:22 while the walk ran; re-run at 06:56 alone with the walk's tail.
+
+## After the FINAL (sent 07:4x UTC on da7d2e0d20)
+- 07:54 UTC the line's tests/lint ended (`results/gates/lint-base.*`): 237 files, 4 tests red of 3,462, the same four known
+  reds as the tip's (proseComposed.walker A0b, proseCorpusBytes RAW and GZIP, siteCoherenceRatchet C1), their assertion
+  messages identical to the tip's line for line. Tip = line on tests/lint. (The FINAL, as sent, says this run was not read.)
