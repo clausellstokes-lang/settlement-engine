@@ -1,7 +1,7 @@
 {
   "_law": "ONLY SHRINKS. Every row is a <path>:<line> citation in a LIVE document whose line is PAST THE END of the file it addresses — an address that cannot be right, whatever it meant to name. A citation not listed here FAILS tests/lint/sourceCitationIntegrity.walker.test.js; a listed row that has gone also fails, with 'delete its entry', so the set can only fall. It holds the SET, never counts: a count assertion would red every time a doc legitimately re-states an address it already carries, and a gate that reds on correct behaviour gets turned off. THE DOOR: re-address the citation to the symbol it names and DELETE its row. A row is NEVER silenced by editing a document's path into the archival rule — that rule is measured and listed in the walker's header.",
   "_door": "To clear a row: open the citing document, find the symbol the sentence names, locate it in the target, write the true line, delete the row here. To add one: you cannot — a new past-EOF citation in a live document is a RED, not a baseline entry. src/, tests/ and scripts/ have NO baseline at all: past-EOF there is always red.",
-  "_growth2026-12-01-point-130-ruling-130-S1": "2026-12-01, point 130 (SEC-BUILD), signed by the fourteenth chair as RULING 130-S1, for this cause only: three rows enter (six findings, each file citing the address twice) because the edge function's file is one line shorter than the cited line 2037 by point 130's cure (2,036 lines); the three citing files are the tenth chair's frozen measure of 2026-11-24 and cite master's tree, where line 2037 still exists. Nothing in the citing files moves; the archival roster is not widened.",
+  "_growth2026-12-01-point-130-ruling-130-S1": "2026-12-01, point 130 (SEC-BUILD), signed by the fourteenth chair as RULING 130-S1, for this cause only: three rows enter (six findings, each file citing the address twice) because the edge function's file is one line shorter than the cited line 2037 by point 130's cure (2,036 lines); the three citing files are the tenth chair's frozen measure of 2026-11-24 and cite master's tree, where line 2037 still exists. Nothing in the citing files moves; the archival roster is not widened. CLEARED the same night (2026-12-02, RULING 130-S2's cure lengthened the file to 2,052 lines): the three rows were deleted by the door, the set is empty again.",
   "_burnedToZero": "FIX-C2b, 2026-09-20, branch fix-citations-2b-2026-09-20 at ee2406191 (ODQ §934.47 addenda 44/63/70/72/79). All 47 rows across 25 documents were re-addressed to the symbols their sentences name, or — where the symbol no longer exists at this tip — STRUCK with a dated one-line note naming what replaced it. The set is now EMPTY and the arm is a pure ratchet at zero: the next past-EOF citation written into a live document is a RED, with no baseline to absorb it. ⛔ DO NOT RE-POPULATE. Nine of the 47 were not line drift at all but MODULE MOVES behind a barrel (advanceCampaignWorld.js, economicGenerator.js, powerGenerator.js and mutate.js are re-export shims of 13-40 lines; relationshipEvolution.js shed its rules into relationshipRules*.js), which is why the cure is a symbol read and never an arithmetic shift.",
   "frozenAt": {
     "date": "2026-09-20",
@@ -542,24 +542,5 @@
     "_rosterGrowth2026-11-12-style-2-merge-record-44": "ONE document JOINED the roster by being BORN into it (STYLE-2-MERGE-9, session session_01FbPLbdUQbeQr7ykQ2RmCNG): `tree` 177 -> 178, docs/shift-records/2026-11-12-style-2-merge-44-visible-bugs.json, record 44, born into the tree class; measured once by this walker; nothing changed class.",
     "_rosterGrowth2026-11-13-style-2-merge-record-47": "ONE document JOINED the roster by being BORN into it (STYLE-2-MERGE-11, session session_01FE9mEsxftDmtjaG4sFvepX): `tree` 179 -> 180, docs/shift-records/2026-11-13-style-2-merge-47-coherence-agree.json, record 47, born into the tree class; measured once by this walker; nothing changed class."
   },
-  "rows": [
-    {
-      "from": "docs/chair/2026-11-24/tenth/grants/FOR-THE-OWNER-URGENT-CHECKS.md",
-      "cite": "supabase/functions/generate-narrative/index.ts:2037",
-      "target": "supabase/functions/generate-narrative/index.ts",
-      "targetLines": 2036
-    },
-    {
-      "from": "docs/chair/2026-11-24/tenth/grants/measure/out/parta-checks.json",
-      "cite": "supabase/functions/generate-narrative/index.ts:2037",
-      "target": "supabase/functions/generate-narrative/index.ts",
-      "targetLines": 2036
-    },
-    {
-      "from": "docs/chair/2026-11-24/tenth/grants/measure/out/urgent-checks.json",
-      "cite": "supabase/functions/generate-narrative/index.ts:2037",
-      "target": "supabase/functions/generate-narrative/index.ts",
-      "targetLines": 2036
-    }
-  ]
+  "rows": []
 }
