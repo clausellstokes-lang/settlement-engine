@@ -29,7 +29,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import SettlementDetailEditNames from '../../src/components/settlementDetail/SettlementDetailEditNames.jsx';
-import { powerNameHeldBy, powerNameHeldSentence } from '../../src/domain/powerNameHeld.js';
+import { powerNameHeldBy, powerNameHeldSentence, withoutNamesHeld } from '../../src/domain/powerNameHeld.js';
+import { factionCompendium } from '../../src/domain/factions/factionCatalog.js';
 import { powerNameAfterArticle, powerSentenceName, powerPossessive } from '../../src/domain/display/powerSentenceName.js';
 
 const HEAVY = 300_000;
@@ -116,6 +117,17 @@ describe('(4) near-twins of a carried name', () => {
     }
     // THE NAMED LIMIT: case is the matcher's own; "guard" moves only "guard", never "Guard"
     expect(powerNameHeldBy(town, OWN, 'guard')).toBe(null);
+  });
+});
+
+describe('(2) the event composer\'s "add a power" list offers no name the door would refuse', () => {
+  it('a catalogue power whose name a house here carries is not offered; the rest are', () => {
+    const all = factionCompendium({ powerStructure: { factions: [] }, npcs: [] }).flatMap((g) => g.options.map((o) => o.name));
+    const town2 = { powerStructure: { factions: [] }, npcs: [], institutions: [{ name: `${all[0]} Hall` }] };
+    const offered = withoutNamesHeld(factionCompendium(town2), town2).flatMap((g) => g.options.map((o) => o.name));
+    expect(offered[0]).toBe(all.filter((n) => !powerNameHeldBy(town2, '', n))[0]);
+    expect(offered.length).toBeLessThan(all.length);
+    expect(offered.includes(all[0])).toBe(false);
   });
 });
 
