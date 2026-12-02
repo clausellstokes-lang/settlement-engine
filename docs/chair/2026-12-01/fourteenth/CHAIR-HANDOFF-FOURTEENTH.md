@@ -1181,3 +1181,12 @@ finding outside the leak; pull request #74.
   uncured door belongs in no pushed file; the paragraph is reworded in a new commit to say only that a residual is named
   for the owner by message (no history rewrite). THE RULE, restated for every seat: a door a point CLOSES may be named
   by what its statement does; a door it leaves OPEN is named nowhere but by message.
+- 01:55 UTC on 2026-12-02: **READER 129's THIRD MESSAGE (CONFIRMED by render at f362a9561); RULING 129-S7 (small).** The unit that prints a stored default name plain
+  misses ONE print site on the owner's own Library page (a town card's world line; its realm census: 864 visible hits,
+  all on that one component, 0 elsewhere; the World Book, the Player Book and the campaign PDF plain); the builder's
+  census could not see the read's shape. Under SEED-5 a value merely shown on the owner's own page holds nothing back
+  (his first words on 2026-12-01 excepted "the main users page" by name); but the unit CLAIMS every owner surface and
+  one line makes the claim true: RULED: that read goes through the unit's one function, the census gains an arm for the
+  shape, red first by a render, a mutant; nothing else of the display side is chased; it rides in the same tip as
+  129-S5's and 129-S6's items, with the import-graph slice of that file at base and tip. SEED-CUT has not yet
+  acknowledged 129-S5 or 129-S6 (asked again in one line).
