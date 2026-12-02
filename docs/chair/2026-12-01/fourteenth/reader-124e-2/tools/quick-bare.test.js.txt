@@ -1,0 +1,43 @@
+// READER 124e-2: a quick look at chains through a BARE WORD another power's name carries, tip and line side by side.
+import { it } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip/src/domain/density/densityCreateBoundary.js';
+import * as FRT from '/home/user/tip/src/domain/factionRename.js';
+import * as FRL from '/home/user/base/src/domain/factionRename.js';
+import * as G from '/home/user/tip/src/domain/powerNameHeld.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const nameAt = (rec, fi) => String(rec.powerStructure.factions[fi].faction ?? rec.powerStructure.factions[fi].name);
+it('bare', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8'));
+  const out = [];
+  for (const seed of ['dp-town-14', 'dp-city-39']) {
+    const row = plan.find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const names = born.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+    out.push(`${seed} powers: ${JSON.stringify(names)}`);
+    out.push(`${seed} people: ${JSON.stringify((born.npcs||[]).slice(0,6).map(n=>n.name))}`);
+    for (let fi = 0; fi < names.length; fi += 1) {
+      const qi = (fi + 1) % names.length; const Q = names[qi];
+      const words = Q.replace(/^The /, '').split(/[\s/()]+/).filter((w) => w.length >= 3 && !/^(of|and|the)$/i.test(w));
+      for (const B of words.slice(0, 2)) {
+        for (const [tag, FR] of [['tip', FRT], ['line', FRL]]) {
+          let rec = clone(born); const chain = [B, 'Zyx Quorum', names[fi]];
+          let refused = null;
+          for (const to of chain) {
+            const cur = nameAt(rec, fi);
+            if (tag === 'tip' && G.powerNameHeldBy(rec, cur, to)) { refused = to; break; }
+            FR.applyFactionRenameToSettlement(rec, cur, to, { storeKind: true });
+          }
+          const b = new Map(leaves(born)); let diff = 0; const ex = [];
+          for (const [p, t] of leaves(rec)) { if (b.get(p) !== t && !/\.kind$/.test(p)) { diff += 1; if (ex.length < 3) ex.push(`${p}: ${String(b.get(p)).slice(0, 140)} => ${t.slice(0, 140)}`); } }
+          out.push(`${tag} ${seed} P=${names[fi]} Q=${Q} chain ${chain.join(' > ')} refused=${refused} leavesUnlikeBirth=${diff}`);
+          ex.forEach((e) => out.push(`    ${e}`));
+        }
+      }
+    }
+  }
+  writeFileSync(process.env.OUT, out.join('\n') + '\n');
+}, 600000);

@@ -1,0 +1,50 @@
+C:dp-town-14 P=Merchant Guilds chain Merchant Guilds > Religious > Merchant Guilds acts Religious:changed Merchant Guilds:changed | record leaves unlike birth 2, copy 3
+   rec .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Religious Authorities tell people that the Town Mayor's rule is right and ordained. Each pro
+     => The Town Mayor holds the seat and collects the taxes; the Merchant Guilds Authorities tell people that the Town Mayor's rule is right and ordained. Ea
+   rec .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and ne
+     => The money of the Merchant Guilds pays for the charity of the Merchant Guilds Authorities, and the charity keeps the poor quiet. Each needs the other, 
+   copy .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Religious Authorities tell people that the Town Mayor's rule is right and ordained. Each pro
+     => The Town Mayor holds the seat and collects the taxes; the Merchant Guilds Authorities tell people that the Town Mayor's rule is right and ordained. Ea
+   copy .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and ne
+     => The money of the Merchant Guilds pays for the charity of the Merchant Guilds Authorities, and the charity keeps the poor quiet. Each needs the other, 
+   copy .thesis: R⟨⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authoritie
+     => R⟨⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Merchant Guilds Auth
+C:dp-town-14 P=Merchant Guilds chain Merchant Guilds > Authorities > Zyx Quorum > Merchant Guilds acts Authorities:changed Zyx Quorum:changed Merchant Guilds:changed | record leaves unlike birth 2, copy 3
+   rec .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Religious Authorities tell people that the Town Mayor's rule is right and ordained. Each pro
+     => The Town Mayor holds the seat and collects the taxes; the Religious Merchant Guilds tell people that the Town Mayor's rule is right and ordained. Each
+   rec .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and ne
+     => The money of the Merchant Guilds pays for the charity of the Religious Merchant Guilds, and the charity keeps the poor quiet. Each needs the other, an
+   copy .powerStructure.factionRelationships[2].narrative: The Town Mayor holds the seat and collects the taxes; the Religious Authorities tell people that the Town Mayor's rule is right and ordained. Each pro
+     => The Town Mayor holds the seat and collects the taxes; the Religious Merchant Guilds tell people that the Town Mayor's rule is right and ordained. Each
+   copy .powerStructure.factionRelationships[3].narrative: The money of the Merchant Guilds pays for the charity of the Religious Authorities, and the charity keeps the poor quiet. Each needs the other, and ne
+     => The money of the Merchant Guilds pays for the charity of the Religious Merchant Guilds, and the charity keeps the poor quiet. Each needs the other, an
+   copy .thesis: R⟨⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authoritie
+     => R⟨⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Merchant G
+C:dp-town-14 P=Religious Authorities chain Religious Authorities > Guard > Religious Authorities acts Guard:changed Religious Authorities:changed | record leaves unlike birth 2, copy 3
+   rec .powerStructure.factionRelationships[0].narrative: The Town Mayor gives the orders and the Guard carries them out; each needs the other to stay strong.
+     => The Town Mayor gives the orders and the Religious Authorities carries them out; each needs the other to stay strong.
+   rec .history.currentTensions[0].factions[0]: Military/Guard
+     => Military/Religious Authorities
+   copy .powerStructure.factionRelationships[0].narrative: The Town Mayor gives the orders and the Guard carries them out; each needs the other to stay strong.
+     => The Town Mayor gives the orders and the Religious Authorities carries them out; each needs the other to stay strong.
+   copy .history.currentTensions[0].factions[0]: Military/Guard
+     => Military/Religious Authorities
+   copy .thesis: R⟨⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authoritie
+     => R⟨⟦entity:faction.town_mayor|Town Mayor⟧, ⟦entity:faction.merchant_guilds|Merchant Guilds⟧, ⟦entity:faction.religious_authorities|Religious Authoritie
+C:dp-town-14 P=Military/Guard chain Military/Guard > Mayor > Military/Guard acts Mayor:changed Military/Guard:changed | record leaves unlike birth 16, copy 17
+   rec .powerStructure.factions[1].desc: Established merchant community; fund civic works. They sit in the Town Mayor themselves, and its rulings are their own.
+     => Established merchant community; fund civic works. They sit in the Town Military/Guard themselves, and its rulings are their own.
+   rec .powerStructure.recentConflict: The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled yet
+     => The Town Military/Guard has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been se
+   rec .powerStructure.factionRelationships[0].narrative: The Town Mayor gives the orders and the Guard carries them out; each needs the other to stay strong.
+     => The Town Military/Guard gives the orders and the Guard carries them out; each needs the other to stay strong.
+   rec .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.
+     => It is the Merchant Guilds who sit in the Town Military/Guard. Even so, the two are now at odds over weights and measures used in trade.
+   copy .powerStructure.factions[1].desc: R⟨Established merchant community; fund civic works. They sit in the Town Mayor themselves, and its rulings are their own.⟩
+     => R⟨Established merchant community; fund civic works. They sit in the Town Military/Guard themselves, and its rulings are their own.⟩
+   copy .powerStructure.recentConflict: R⟨The Town Mayor has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been settled y
+     => R⟨The Town Military/Guard has been debating market levies for three months. The merchants have argued against every one of them, and nothing has been 
+   copy .powerStructure.factionRelationships[0].narrative: The Town Mayor gives the orders and the Guard carries them out; each needs the other to stay strong.
+     => The Town Military/Guard gives the orders and the Guard carries them out; each needs the other to stay strong.
+   copy .powerStructure.factionRelationships[1].narrative: It is the Merchant Guilds who sit in the Town Mayor. Even so, the two are now at odds over weights and measures used in trade.
+     => It is the Merchant Guilds who sit in the Town Military/Guard. Even so, the two are now at odds over weights and measures used in trade.

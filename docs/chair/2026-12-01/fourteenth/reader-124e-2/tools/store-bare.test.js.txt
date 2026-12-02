@@ -1,0 +1,60 @@
+/** @vitest-environment jsdom */
+// READER 124e-2: the bare-word chain through the REAL store (useStore.renameFaction, the door the Workbench queue applies through),
+// with an AI copy built by the narrative server's own passes; record and copy after the chain against birth.
+import { it, vi } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+vi.mock('/home/user/tip/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '/home/user/tip/src/store/index.js';
+import { generateSettlementPipeline } from '/home/user/tip/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip/src/domain/density/densityCreateBoundary.js';
+import { REFINEMENT_PASSES } from '/home/user/tip/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '/home/user/tip/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const S = () => useStore.getState();
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function narrate(record) {
+  const c = clone(record);
+  const f = (record.powerStructure?.factions || []).map((x) => x.faction || x.name);
+  c.thesis = `R⟨${f.join(', ')}: these powers hold the town. The ${f[1] || f[0]} answer to ${f[0]}.⟩`;
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, Array.isArray(payload) ? { items: refine(payload) } : refine(payload)); } catch { /* shape */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+let seq = 0;
+it('store bare-word chains', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8'));
+  const row = plan.find((r) => r.seed === 'dp-town-14');
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const copy0 = narrate(born);
+  const out = [];
+  const CASES = [[1, ['Religious', 'Merchant Guilds']], [1, ['Authorities', 'Zyx Quorum', 'Merchant Guilds']], [2, ['Guard', 'Religious Authorities']], [3, ['Mayor', 'Military/Guard']]];
+  for (const [fi, chain] of CASES) {
+    seq += 1; const id = `save-bare-${seq}`;
+    const e = { id, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy0), aiDailyLife: null } };
+    useStore.setState((s) => { s.savedSettlements = [e]; s.activeSaveId = id; });
+    S().hydrateFromSave(e);
+    useStore.setState((s) => { s.activeSaveId = id; });
+    const P = String(born.powerStructure.factions[fi].faction);
+    const results = [];
+    for (const to of chain) {
+      const r = await S().renameFaction(fi, to);
+      await new Promise((res) => setTimeout(res, 30));
+      results.push(`${to}:${r?.changed ? 'changed' : r?.refused ? `REFUSED(${r.refused.kind})` : 'idle'}`);
+    }
+    for (let k = 0; k < 10; k += 1) await new Promise((res) => setTimeout(res, 20));
+    const entry = S().savedSettlements.find((x) => x.id === id);
+    const recB = new Map(leaves(born)); const cpB = new Map(leaves(copy0));
+    const rd = leaves(S().settlement).filter(([p, t]) => recB.get(p) !== t && !/\.kind(\.|$|\[)/.test(p));
+    const cd = leaves(entry.aiData.aiSettlement).filter(([p, t]) => cpB.get(p) !== t && !/\.kind(\.|$|\[)/.test(p));
+    out.push(`C:dp-town-14 P=${P} chain ${P} > ${chain.join(' > ')} acts ${results.join(' ')} | record leaves unlike birth ${rd.length}, copy ${cd.length}`);
+    for (const [p, t] of rd.slice(0, 4)) out.push(`   rec ${p}: ${String(recB.get(p)).slice(0, 150)}\n     => ${t.slice(0, 150)}`);
+    for (const [p, t] of cd.slice(0, 4)) out.push(`   copy ${p}: ${String(cpB.get(p)).slice(0, 150)}\n     => ${t.slice(0, 150)}`);
+  }
+  writeFileSync(process.env.OUT, out.join('\n') + '\n');
+}, 600000);
