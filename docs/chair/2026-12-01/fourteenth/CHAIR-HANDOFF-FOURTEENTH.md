@@ -1701,3 +1701,17 @@ finding outside the leak; pull request #74.
   STOPS the builder: a door guard cannot close it; the chair rules between a shield in the cascade and a named limit; (6) towns already holding
   a carried name stay editable and renamable away; (7) first paint inside +700 or the figure first. The reader finishes its list on 3e0d0a95d
   (its FINAL there), sends ONE interim with the complete predicate and the born carries, and gives an addendum on the new sha.
+- 04:56 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-12` (04:52): measuring first; `G 124e-12` before any build.
+- 04:56 UTC on 2026-12-02: **READER 128 DELTA's INTERIM ON ab01c1481 (executed): THE STORED-RECORD CLASS OF 128-S10 IS CLEAN BEYOND THE SIX; RULING 128-S12.** 1,800
+  line-born records of C and V opened by the tip's code on the owner's page, the session screen and the players' page: 749 towns move, every
+  moved line one of three: a players' Foundations grade row (U2, derived at view), 696 towns; the Systems/Power advisory, 61 towns, each the
+  line's text less "; every one of them is a thread the party can pull."; the occupation hook, the 6 of 128-S9 (their PDF prints the doubled
+  sentence too). Session screen 0. Campaign time made on the line and opened on the tip: the PDF Timeline prints the line's 15 stored seeds
+  exactly; a stored lit town's Plot Hooks tab prints 128b's 12 hooks in the tip's words. The fourth unit: a stored town prints its stored
+  dealing lines exactly (149 towns print one twice, the line's own; newborns 31). A GUARD FINDING: of the builder's 7 "pigeonholes" after a
+  people reroll, 2 are UNFORCED (440 rerolls with five DM-kept cards; a titled face's own row is never guarded; the held set counts the fresh
+  card a keeper displaces). NOT covered by the reader: an advance run; the import's normaliser; the AI copy. **RULED 128-S12 (to PAGE-TRUTH 3,
+  an ACK asked):** its own 1,800 run may stop where it agrees, a disagreement comes to the chair first; the 128-S9 cure shows the PDF clean too;
+  the two unforced causes cured red first if a few lines each inside the fourth unit's guard with births unmoved, else named with count and
+  predicate, the word "pigeonholes" corrected either way, the guard not widened beyond the two; the advisory's dropped clause confirmed on the
+  veto list as printed; then ONE `TIP? 128`.
