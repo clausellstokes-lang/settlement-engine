@@ -29,9 +29,12 @@ describe('a stored default realm name prints plain', () => {
   });
 
   it('only the realm\'s own record matches; with nothing to compare the name prints as stored', () => {
-    expect(realmNameOf(storedDefault({ instantWorld: { seed: 'another' } }))).toBe(`Instant Realm ${STORED}`);
-    expect(realmNameOf(storedDefault({ instantWorld: undefined }))).toBe(`Instant Realm ${STORED}`);
-    expect(realmNameOf(storedDefault({ instantWorld: { seed: '' } }))).toBe(`Instant Realm ${STORED}`);
+    // A typed seed (outside the generated shape, ruling 129-S4) isolates the exact arm.
+    const typed = (extra) => ({ id: 'c1', name: 'Instant Realm River-7', settlementIds: [], ...extra });
+    expect(realmNameOf(typed({ instantWorld: { seed: 'River-7' } }))).toBe('Instant Realm');
+    expect(realmNameOf(typed({ instantWorld: { seed: 'another' } }))).toBe('Instant Realm River-7');
+    expect(realmNameOf(typed({ instantWorld: undefined }))).toBe('Instant Realm River-7');
+    expect(realmNameOf(typed({ instantWorld: { seed: '' } }))).toBe('Instant Realm River-7');
   });
 
   it('a missing campaign or name prints the caller\'s fallback', () => {
@@ -43,6 +46,33 @@ describe('a stored default realm name prints plain', () => {
     const book = collectWorldBook(storedDefault(), []);
     expect(book.title).toBe('Instant Realm');
     expect(collectWorldBook(storedDefault({ name: 'The Marches' }), []).title).toBe('The Marches');
+  });
+});
+
+describe('a stored default with no record to compare prints plain by its one shape (ruling 129-S4)', () => {
+  const noRecord = (name) => ({ id: 'c9', name, settlementIds: [] });
+
+  it('the words and one generated token, with any number of " (imported)", print plain', () => {
+    expect(realmNameOf(noRecord('Instant Realm k3x9q2m1ab'))).toBe('Instant Realm');
+    expect(realmNameOf(noRecord('Instant Realm k3x9q2m1ab (imported)'))).toBe('Instant Realm (imported)');
+    expect(realmNameOf(noRecord('Instant Realm k3x9q2m1ab (imported) (imported)'))).toBe('Instant Realm (imported) (imported)');
+    expect(realmNameOf(noRecord('Instant Realm mx4zsgk30004abc12'))).toBe('Instant Realm');
+  });
+
+  it('every near miss prints as typed', () => {
+    for (const name of [
+      'Instant Realm of the North',
+      'Instant Realm k3x9q2m1a',
+      'Instant Realm k3x9q2m1abc',
+      'Instant Realm k3x9q2m1ab and the Coast',
+      'The Instant Realm k3x9q2m1ab',
+      'Realm Instant k3x9q2m1ab',
+      'Instant Realm K3X9Q2M1AB',
+      'Instant Realm k3x9q2m1ab (copy)',
+      'Instant  Realm k3x9q2m1ab',
+    ]) {
+      expect(realmNameOf(noRecord(name)), name).toBe(name);
+    }
   });
 });
 

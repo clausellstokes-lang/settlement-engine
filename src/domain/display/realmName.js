@@ -6,14 +6,20 @@
  * rewritten here: every place the owner's realm name prints asks this one function, and
  * a stored default prints as "Instant Realm".
  *
- * EXACT, NEVER A PATTERN: only the exact stored default, compared against the realm's own
- * stored record, prints plain. A name a DM typed prints as typed, whatever it starts with.
- * Where the record holds nothing to compare, the name prints as stored.
+ * EXACT FIRST: the exact stored default, compared against the realm's own stored record,
+ * prints plain. THEN ONE SHAPE (ruling 129-S4, a deliberate widening for a record that holds
+ * nothing to compare, an imported copy above all): the fixed words, one space, one token of a
+ * generated default's own alphabet and full length, then zero or more " (imported)" suffixes,
+ * and nothing else, prints as the plain words with the same suffixes. Any other name a DM typed
+ * prints as typed, whatever it starts with.
  *
  * Pure. Reads by destructure only.
  */
 
 export const PLAIN_REALM_NAME = 'Instant Realm';
+
+/** The one shape a stored default takes: the words, a generated token, then " (imported)" × n. */
+const STORED_DEFAULT_SHAPE = /^Instant Realm (?:[0-9a-z]{10}|[0-9a-z]{17})((?: \(imported\))*)$/;
 
 /**
  * The realm's name as it prints.
@@ -33,5 +39,7 @@ export function realmNameOf(campaign, fallback = '') {
   if ((typeof seed === 'string' || typeof seed === 'number') && String(seed) !== '' && stored === `${PLAIN_REALM_NAME} ${seed}`) {
     return PLAIN_REALM_NAME;
   }
+  const shaped = STORED_DEFAULT_SHAPE.exec(stored);
+  if (shaped) return `${PLAIN_REALM_NAME}${shaped[1]}`;
   return stored;
 }
