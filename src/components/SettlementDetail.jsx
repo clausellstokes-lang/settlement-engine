@@ -363,7 +363,7 @@ export default function SettlementDetail({
     if (isCanonLocked && (type === 'npc' || type === 'faction')) return;
     // CUT-3 (point 124d): a person's name another entity of the town goes by is refused by the domain's guard (the library lane's
     // `npcRenameChanges` refuses it too); the row stays open and says why, never a silent nothing
-    const refused = type === 'npc' ? npcRenameRefusalLine(currentSettlement, oldName, newName) : null;
+    const refused = type === 'npc' ? npcRenameRefusalLine(currentSettlement, oldName, newName, detail?.saveData?.aiData) : null;
     if (refused) { setRenameRefusal({ id, line: refused }); return; }
     setRenameRefusal(null);
     applyRename(type, id, oldName, newName);

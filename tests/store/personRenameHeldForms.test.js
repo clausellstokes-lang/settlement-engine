@@ -58,7 +58,7 @@ describe('K12-S2: the shield knows another name by every form the generator prin
     const factorsGoals = keyedTo(live(), factor.id);
     expect(factorsGoals.some((g) => /Masao Deng(?! \()/.test(g)), 'the premise: a goal keyed to the factor names his bare base').toBe(true);
     await refusedThenAsTheLine(useStore, idx(live(), 'Masao Deng (the warehouse factor)'), 'Masao Deng');
-    await S().renameNPC(idx(live(), 'Masao Deng'), NEW);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Masao Deng'), NEW);
     const after = live();
     expect(strings(after).filter((t) => t.includes(`${NEW} the brewer's`)), 'the other man\'s possessive').toEqual([]);
     expect(keyedTo(after, brewer.id), 'every goal keyed to the brewer').toEqual(brewersGoals);
@@ -70,7 +70,7 @@ describe('K12-S2: the shield knows another name by every form the generator prin
     const factorsGoals = keyedTo(live(), factor.id);
     expect(factorsGoals.some((g) => g.includes('Masao Deng')), 'the premise: a goal keyed to the factor names Masao Deng').toBe(true);
     await refusedThenAsTheLine(useStore, idx(live(), 'Masao Deng (the brewer)'), 'Masao Deng');
-    await S().renameNPC(idx(live(), 'Masao Deng'), NEW);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Masao Deng'), NEW);
     expect(keyedTo(live(), factor.id), 'every goal keyed to the warehouse factor').toEqual(factorsGoals);
   });
   it('C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move', async () => {
@@ -79,7 +79,7 @@ describe('K12-S2: the shield knows another name by every form the generator prin
     const farmersGoals = keyedTo(live(), farmer.id);
     expect(farmersGoals.filter((g) => g.includes('Fang Sun')).length, 'the premise: goals keyed to the farmer name Fang Sun').toBeGreaterThan(0);
     await refusedThenAsTheLine(useStore, idx(live(), 'Fang Sun (the stable keeper)'), 'Fang Sun');
-    await S().renameNPC(idx(live(), 'Fang Sun'), NEW);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Fang Sun'), NEW);
     expect(keyedTo(live(), farmer.id), 'every goal keyed to the dairy farmer').toEqual(farmersGoals);
   });
   it('V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power\'s name moves in NO form', async () => {
@@ -88,7 +88,7 @@ describe('K12-S2: the shield knows another name by every form the generator prin
     expect(fi >= 0 && idx(live(), 'Tukaram Kapoor') >= 0, 'the premise: the Elder Council and Tukaram Kapoor').toBe(true);
     await S().renameFaction(fi, 'The Tukaram Kapoor Company');
     expect(strings(live()).some((t) => t.includes('the Tukaram Kapoor Company')), 'the premise: a sentence prints the power\'s article form').toBe(true);
-    await S().renameNPC(idx(live(), 'Tukaram Kapoor'), NEW);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Tukaram Kapoor'), NEW);
     const after = live();
     expect(after.powerStructure.factions[fi].faction).toBe('The Tukaram Kapoor Company');
     expect(strings(after).filter((t) => t.includes(`${NEW} Company`)), 'the power\'s name, in any form').toEqual([]);
@@ -98,7 +98,7 @@ describe('K12-S2: the shield knows another name by every form the generator prin
     const line = strings(live()).find((t) => /Vasili Petrov's position, and Petrov wants/.test(t));
     expect(line && idx(live(), 'Vesna Aleksandrov') >= 0, 'the premise: Vasili Petrov\'s later mention, and Vesna Aleksandrov').toBeTruthy();
     await refusedThenAsTheLine(useStore, idx(live(), 'Vesna Aleksandrov'), 'Petrov');
-    await S().renameNPC(idx(live(), 'Petrov'), 'Bjorn Halvard');
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Petrov'), 'Bjorn Halvard');
     expect(strings(live()).filter((t) => t.includes('Bjorn Halvard wants')), 'another man\'s later mention').toEqual([]);
     expect(strings(live()).includes(/** @type {string} */ (line)), 'the sentence stands as born').toBe(true);
   });
@@ -114,7 +114,7 @@ describe('K12-S4 (row 8): a rename to a name another stored entity holds runs no
       await renameAsTheLineWhereRefused(useStore, i, target);
       expect(live().npcs[i].name, 'the card\'s name moves').toBe(target);
       expect(strings(live()).filter((t) => t !== who && t.includes(who)).length, 'no sentence moved').toBe(strings(pre).filter((t) => t !== who && t.includes(who)).length);
-      await S().renameNPC(i, who);
+      await renameAsTheLineWhereRefused(useStore, i, who);
       expect(JSON.stringify(live()), 'and back, byte for byte').toBe(JSON.stringify(pre));
     });
   }
@@ -143,14 +143,14 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
   it('step 2, THE PUT-BACK: the brewer\'s forms and keyed goals moved 0; the factor\'s keyed goals come back byte for byte', async () => {
     open(born.town2); const pre = live(); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR);
     await refusedThenAsTheLine(useStore, idx(pre, FACTOR), 'Masao Deng');
-    await S().renameNPC(idx(live(), 'Masao Deng'), FACTOR);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Masao Deng'), FACTOR);
     expect(brewerPrint(live(), brewer.id)).toBe(brewerPrint(pre, brewer.id));
     expect(keyedTo(live(), factor.id)).toEqual(keyedTo(pre, factor.id));
   });
   it('step 3, THE SECOND RENAME (drop, then a free name): another person\'s sentences rewritten 0', async () => {
     open(born.town2); const pre = live(); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER);
     await refusedThenAsTheLine(useStore, idx(pre, FACTOR), 'Masao Deng');
-    await S().renameNPC(idx(live(), 'Masao Deng'), NEW);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Masao Deng'), NEW);
     expect(brewerPrint(live(), brewer.id)).toBe(brewerPrint(pre, brewer.id));
   });
   it('L2 IN ONE ACT (V dp-city-143): "Rong Xu (the lady)" renamed "Rong Xu", the FULL stored name of a plain Rong Xu: the card\'s name moves and no sentence moves (the do-nothing rule)', async () => {
@@ -193,14 +193,14 @@ describe('K12-S6: an EDGE sentence says whom it means by the edge\'s own ids (th
     const mine = edgesOf(pre, factor.id, brewer.id);
     expect(mine.flat().filter((t) => String(t).includes(FACTOR)).length, 'the premise: the factor\'s edges name him in full').toBeGreaterThan(0);
     await refusedThenAsTheLine(useStore, idx(pre, FACTOR), 'Masao Deng');
-    await S().renameNPC(idx(live(), 'Masao Deng'), FACTOR);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Masao Deng'), FACTOR);
     expect(edgesOf(live(), factor.id, brewer.id)).toEqual(mine);
     expect(both(live(), factor.id, brewer.id), 'an edge holding both: never moved').toEqual(both(pre, factor.id, brewer.id));
   });
   it('the SECOND RENAME after a drop: the factor\'s edge sentences (edges without the brewer) follow to the new name', async () => {
     open(born.town2); const pre = live(); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER);
     await refusedThenAsTheLine(useStore, idx(pre, FACTOR), 'Masao Deng');
-    await S().renameNPC(idx(live(), 'Masao Deng'), NEW);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Masao Deng'), NEW);
     const after = edgesOf(live(), factor.id, brewer.id).flat().map(String);
     expect(after.filter((t) => /Masao Deng(?! \()/.test(t.replace(new RegExp(BREWER.replace(/[()]/g, '\\$&'), 'g'), '').replace(/Masao Deng the brewer's/g, ''))), 'the factor\'s own edge sentences left under the bare base').toEqual([]);
     expect(after.some((t) => t.includes(NEW)), 'they say the new name').toBe(true);
@@ -226,7 +226,7 @@ describe('K12-S7: in a home with NO id, a leaf is never half-rewritten (the thir
     expect(leaves.length, 'the premise: another person\'s secret names the stable keeper in full').toBeGreaterThan(0);
     await refusedThenAsTheLine(useStore, self, 'Fang Sun');
     expect(now(live(), leaves), 'after the drop: as born, never "Fang Sun" alone beside the dairy farmer').toEqual(leaves);
-    await S().renameNPC(idx(live(), 'Fang Sun'), KEEPER);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Fang Sun'), KEEPER);
     expect(now(live(), leaves), 'after the put-back: as born').toEqual(leaves);
   });
   it('C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town\'s PRESSURE SENTENCE is as born after each act', async () => {
@@ -236,17 +236,17 @@ describe('K12-S7: in a home with NO id, a leaf is never half-rewritten (the thir
     expect(leaves.length, 'the premise: the pressure sentence names the innkeeper in full').toBe(1);
     await refusedThenAsTheLine(useStore, self, 'Itzel Hau');
     expect(now(live(), leaves), 'after the drop: as born').toEqual(leaves);
-    await S().renameNPC(idx(live(), 'Itzel Hau'), INNKEEPER);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Itzel Hau'), INNKEEPER);
     expect(now(live(), leaves), 'after the put-back: as born').toEqual(leaves);
   });
   it('C dp-hamlet-118: "Itzel Hau (the innkeeper)" renamed to a FREE name, then back: the pressure sentence moves WHOLE and returns WHOLE', async () => {
     const INNKEEPER = 'Itzel Hau (the innkeeper)';
     open(born.hamlet118); const pre = live(); const self = idx(pre, INNKEEPER);
     const leaves = noIdLeaves(pre, INNKEEPER, self).filter(([path]) => path === 'pressureSentence');
-    await S().renameNPC(self, NEW);
+    await renameAsTheLineWhereRefused(useStore, self, NEW);
     const moved = String(live().pressureSentence);
     expect(moved.includes(NEW) && !moved.includes('Itzel Hau (the innkeeper)'), 'moved whole').toBe(true);
-    await S().renameNPC(idx(live(), NEW), INNKEEPER);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), NEW), INNKEEPER);
     expect(now(live(), leaves), 'returned whole').toEqual(leaves);
   });
 });

@@ -8,7 +8,8 @@
  * Pure: the record handed in is never mutated.
  */
 import { bareNameOf, qualifiedPossessiveOf } from '../data/people/personMention.js'; // K12-S2: the printed forms, by the leaf that prints them
-import { otherNamesOf, printedFormsOf, ruleOf, stepOver, storedShieldsOf, text } from './townRename.js';
+import { otherNamesOf, printedFormsOf, ruleOf, stepOver, storedNamesOf, storedShieldsOf, text } from './townRename.js';
+import { slugify } from '../kernel/slugify.js'; // K12-S25: the kernel's slug, the coarsest fold any person lookup by name makes
 
 /** @typedef {import('./townRename.js').RenameStep} RenameStep */
 
@@ -91,9 +92,19 @@ export function personHoldsNameAlone(record, oldName) {
   const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown, availableServices?: unknown }} */ (record);
   const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
   if (!people.includes(from)) return false;
+  return !personOtherHolders(rec).includes(from);
+}
+
+/**
+ * THE HOLDERS `personHoldsNameAlone` COUNTS, as one list (K12-S26: the guard asks the same): every stored name of an entity that
+ * is no person: the houses, the powers (name and label), the quarters (`otherNamesOf`), the services, the town.
+ * @param {unknown} record @returns {string[]}
+ */
+export function personOtherHolders(record) {
+  const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown, availableServices?: unknown }} */ (record && typeof record === 'object' ? record : {});
   const services = rec.availableServices && typeof rec.availableServices === 'object'
     ? Object.values(rec.availableServices).flatMap((l) => (Array.isArray(l) ? l.map((x) => text(x?.name)) : [])) : [];
-  return ![...otherNamesOf({ ...rec, npcs: [] }), ...services, text(rec.name)].includes(from);
+  return [...otherNamesOf({ ...rec, npcs: [] }), ...services, text(rec.name)].filter(Boolean);
 }
 
 /**
@@ -229,6 +240,11 @@ function holderOf(rec, from, to) {
 
 /** the stand-in a new person's card takes while its name is checked (a name no record holds: the private use range) */
 const STAND_IN = '';
+/** the name the guard's NEXT rename runs to: another name no record holds, outside the mask's range (`townRename.js`: a step to a
+ * name in it fails closed) */
+const NEXT_STAND_IN = '\uF8FE';
+/** the mask's range (`townRename.js :: MASK_RANGE`): a string holding it is one the rule leaves alone */
+const MASK = /[\uE000-\uE0FF]/u;
 
 /**
  * THE SAME GUARD AT A DOOR THAT GIVES A NEW PERSON A NAME (K12-S22 (3), K12-S23: the editor's add-person decree; the event that
@@ -237,10 +253,127 @@ const STAND_IN = '';
  * the new person STANDING IN the town (a card of a name no record holds, renamed to the new name), so every other card, the dead
  * included, and every house, power, quarter and the town are its holders, as for a rename. Pure.
  * @param {unknown} settlement the town's record before the new person @param {string} newName
- * @returns {ReturnType<typeof personRenameCollision>}
+ * @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null} [copies] the save's AI copy (K12-S26: the town's text)
+ * @returns {ReturnType<typeof personNameRefusal>}
  */
-export function personNamingCollision(settlement, newName) {
+export function personNamingCollision(settlement, newName, copies = null) {
   if (!settlement || typeof settlement !== 'object') return null;
   const rec = /** @type {Record<string, unknown>} */ (settlement);
-  return personRenameCollision({ ...rec, npcs: [...(Array.isArray(rec.npcs) ? rec.npcs : []), { name: STAND_IN }] }, STAND_IN, newName);
+  return personNameRefusal({ ...rec, npcs: [...(Array.isArray(rec.npcs) ? rec.npcs : []), { name: STAND_IN }] }, copies, STAND_IN, newName);
+}
+
+/**
+ * EVERY FORM THE CASCADE CONSULTS FOR A PERSON's NAME (K12-S27): the name, its stripped possessive, its bare base, its given name
+ * and surname alone: the shields' own printer (`townRename.js :: printedFormsOf`), the very list the sentence rule's do-nothing
+ * reads (`personStepsOf`: an old or new name that IS one of another's forms goes null).
+ * @param {unknown} name @returns {string[]}
+ */
+export function personFormsOf(name) {
+  const n = text(name);
+  return n ? [...new Set([n, ...printedFormsOf({ npcs: [{ name: n }] }).people])] : [];
+}
+
+/**
+ * THE FORMS THE NEXT RENAME WOULD REWRITE (K12-S28 (2), the fourteenth chair's ruling of 06:00 UTC on 2026-12-02): the steps
+ * `personStepsOf` builds for a person of this name as the OLD name: the full name, and its stripped possessive where it holds a
+ * bracket. A given name, a surname or a bare base alone is never rewritten by a rename (the grid: left under the old word, tip =
+ * line), so no text that holds one can be moved by it, and it closes no name.
+ * @param {unknown} name @returns {string[]}
+ */
+export function personRewriteFormsOf(name) {
+  const n = text(name);
+  return n ? [n, qualifiedPossessiveOf(n)].filter(Boolean) : [];
+}
+
+/**
+ * DO TWO CARDS COLLIDE? (K12-S27, both directions; K12-S28 (2): only forms that are rewritten or consulted). One symmetric
+ * predicate: a form the next rename of EITHER would rewrite is a form the cascade consults for the OTHER (`personFormsOf`), less
+ * the forms the renamed person's own present name already has (`own`: his own words; a born collision is a named limit, L3).
+ * "Peiyun Yang (the smith)" beside "Peiyun Yang" collides (his name is the other's base); "Li Yang" beside "Peiyun Yang" does not
+ * (a shared surname is neither rewritten nor consulted against a full name).
+ * @param {string} a @param {string} b @param {ReadonlySet<string>} [own] @returns {boolean}
+ */
+export function personCardsCollide(a, b, own = new Set()) {
+  return personNameReadsAs(a, b, own) || personNameReadsAs(b, a, own);
+}
+
+/**
+ * ONE DIRECTION of `personCardsCollide`: a form the next rename of `x` would rewrite is a form the cascade consults for `y` (`x`
+ * would read as `y`: "Peiyun Yang" as "Peiyun Yang (the smith)", whose base it is). Forms in `own` are no hit.
+ * @param {string} x @param {string} y @param {ReadonlySet<string>} [own] @returns {boolean}
+ */
+export function personNameReadsAs(x, y, own = new Set()) {
+  const ys = personFormsOf(y);
+  return personRewriteFormsOf(x).some((f) => !own.has(f) && ys.includes(f));
+}
+
+/**
+ * THE KEY EVERY LOOKUP OF A PERSON BY NAME FOLDS ONTO (K12-S25): the kernel's slug (`kernel/slugify.js`: case, every kind of white
+ * space, every punctuation mark, look-alike or not) over the name's decomposition with its marks dropped (accents), the coarsest of the
+ * lookups' folds (`findNpc`, `localNpcId`, the crisis page, the tonight sheet, the search, the ids and keys minted from a name;
+ * pinned by `personRenameGuardWide.test.js`). A name with no Latin letter or digit keeps its case-folded, space-collapsed form.
+ * @param {unknown} name @returns {string}
+ */
+export function personLookupKey(name) {
+  const n = text(name);
+  return n ? slugify(n.normalize('NFKD').replace(/\p{M}/gu, '')) || n.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ') : '';
+}
+
+/** every string of a value @param {unknown} v @param {string[]} [out] @returns {string[]} */
+const stringsOf = (v, out = []) => {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) for (const x of v) stringsOf(x, out);
+  else if (v && typeof v === 'object') for (const x of Object.values(v)) stringsOf(x, out);
+  return out;
+};
+
+/**
+ * THE GUARD AT A PERSON's NAME DOOR, WHOLE (K12-S21, K12-S25, K12-S26, K12-S27): A NEW NAME MUST BE NEW TO THIS TOWN. Refused
+ * (the record and the AI copy untouched), in this order, where:
+ *   1. the sentence rule would go null for the new name (`personRenameCollision`, K12-S21);
+ *   2. a lookup that finds a person by name folds it onto another card (`personLookupKey`, K12-S25): x's sentence;
+ *   3. it and another card collide, in EITHER direction (`personCardsCollide`, K12-S27, K12-S28 (2));
+ *   4. a holder the cascade consults holds it (`personOtherHolders`; every stored name, `storedNamesOf`);
+ *   5. a step the cascade would run for it as an old name at the next rename (`personStepsOf`, its shields and all) moves a word
+ *      of the town's record or the save's AI copy (K12-S26; K12-S28 (2): only what that rename would rewrite).
+ * The person's OWN present forms are no hit (his own words), and his own name's case or spacing variant is allowed where no other
+ * card folds onto it. Pure.
+ * @param {unknown} record the town's record at the door @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null | undefined} copies the save's AI copy
+ * @param {string} oldName @param {string} newName
+ * @returns {{ name: string, held: boolean, holder: string, kind: string, readsAs?: boolean } | null} `readsAs`: the other
+ *   card's name (`holder`) would read as the new name (the reverse door)
+ */
+export function personNameRefusal(record, copies, oldName, newName) {
+  if (!record || typeof record !== 'object') return null;
+  const from = text(oldName); const to = text(newName);
+  if (!from || !to || from === to) return null;
+  const rec = /** @type {{ npcs?: unknown }} */ (record);
+  const collision = personRenameCollision(record, from, to);
+  if (collision) return collision;
+  const cards = (Array.isArray(rec.npcs) ? rec.npcs : []).map((n) => text(n?.name)).filter((n) => n && n !== from);
+  const key = personLookupKey(to);
+  const folded = cards.find((n) => personLookupKey(n) === key);
+  if (folded) return { name: to, held: true, holder: folded, kind: 'person' };
+  if (key === personLookupKey(from)) return null; // his own name, a case or spacing variant of it
+  const own = new Set(personFormsOf(from));
+  const crossed = cards.find((n) => personCardsCollide(to, n, own));
+  // the new name reads as the other card (a form of his: x's form sentence); else the other card's name reads as the new one
+  if (crossed) return { name: to, held: false, holder: crossed, kind: 'person', ...(personNameReadsAs(to, crossed, own) ? {} : { readsAs: true }) };
+  if ([...personOtherHolders(record), ...storedNamesOf(record)].some((n) => n === to && n !== from)) {
+    // a house, power, quarter or the town is said by whose name it is; any other stored name (a service, a history event, a
+    // tradition, a chain) by the text sentence: it is a name the town's text uses
+    const named = [...otherNamesOf({ .../** @type {Parameters<typeof otherNamesOf>[0]} */ (rec), npcs: [] }), text(/** @type {{ name?: unknown }} */ (rec).name)];
+    return named.includes(to) ? { name: to, held: true, ...holderOf(/** @type {Parameters<typeof holderOf>[0]} */ (record), from, to) } : { name: to, held: false, holder: to, kind: 'text' };
+  }
+  // 5. the text: the steps the NEXT rename of this person would run (`personStepsOf` on the record with the card renamed, to a
+  // name no record holds), its shields and all, over every string of the record and the AI copy; a form his own present name
+  // already has is no hit
+  const after = { ...rec, npcs: (Array.isArray(rec.npcs) ? rec.npcs : []).map((n) => (text(n?.name) === from ? { ...n, name: to } : n)) };
+  const steps = (personStepsOf(after, to, NEXT_STAND_IN) || []).filter((st) => !own.has(st.from));
+  if (!steps.length) return null;
+  // a string holding the mask's range is one the rule fails closed on (`townRename.js`: K2-9 (b)), so it is no hit; joined whole,
+  // one such string (a new person's stand-in) would close the arm for every other
+  const hay = [record, copies?.aiSettlement, copies?.aiDailyLife].flatMap((v) => stringsOf(v)).filter((x) => !MASK.test(x)).join('\u0000');
+  const hit = steps.find((st) => ruleOf([st])(hay) !== hay);
+  return hit ? { name: to, held: false, holder: hit.from, kind: 'text' } : null;
 }

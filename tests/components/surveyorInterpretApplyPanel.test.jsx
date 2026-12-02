@@ -83,6 +83,18 @@ describe('InterpretApplyPanel', () => {
     expect(res.textContent).toMatch(/npc_name_taken/);
   });
 
+  it('K12-S26: the Surveyor reads the save\'s AI copy too: a newcomer named for a phrase only the narration uses is refused', async () => {
+    storeRef.current = { ...storeRef.current, settlement: { id: 's1', name: 'Greenhollow', npcs: [{ id: 'n1', name: 'Fang Sun (the stable keeper)' }] }, aiSettlement: { thesis: 'The Ashen Pact still binds the valley.' } };
+    compileRef.fn = vi.fn(async () => ({ ok: true, interpretation: { ops: [{ opType: 'ADD_NPC', family: 'canon_event', params: { targetId: 'The Ashen Pact' }, label: 'required', protectedFlags: [] }] }, seed: 'seed-xyz', interpretRef: 'ref-1', musings: [], byok: false, earlyAccess: true }));
+    interpret();
+    await waitFor(() => screen.getByTestId('op-0'));
+    fireEvent.click(screen.getAllByRole('button', { name: /approve this op/i })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /apply accepted ops/i }));
+    const res = await waitFor(() => screen.getByTestId('apply-result'));
+    expect(applyEventRef.fn).toHaveBeenCalledTimes(0);
+    expect(res.textContent).toMatch(/npc_name_taken/);
+  });
+
   it('renders proposed ops with the protected marker + consent tick', async () => {
     interpret();
     await waitFor(() => screen.getByTestId('op-0'));

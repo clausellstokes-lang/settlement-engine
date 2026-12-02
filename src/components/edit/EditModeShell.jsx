@@ -528,7 +528,7 @@ export default function EditModeShell() {
     /** @param {Record<string, string>} values @param {object} pools */
     (values, pools) => stageAddDecreeIntent(
       // CUT-3 (K12-S23): the new person's name is checked at staging by the domain's own guard (this leaf is lazy)
-      useStore.getState, useStore.setState, { cardType, values, pools, namingCollision: personNamingCollision },
+      useStore.getState, useStore.setState, { cardType, values, pools, namingCollision: (rec, name) => personNamingCollision(rec, name, useStore.getState()) },
     )
   );
 

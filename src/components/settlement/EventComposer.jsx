@@ -738,7 +738,7 @@ export default function EventComposer({ onLink = null }) {
         pendingPreview={pendingPreview}
         dismissPreview={dismissPreview}
         onPreview={onPreview}
-        onApply={() => withNamingGuard(settlement, [assembleEvent()], (c) => setApplyRefusal(applyRefusalPayload({ veto: { code: 'npc_name_taken', detail: namingTakenLine(c) } }, currentKey)), onApply)} // CUT-3 (K12-S23)
+        onApply={() => withNamingGuard(settlement, [assembleEvent()], (c) => setApplyRefusal(applyRefusalPayload({ veto: { code: 'npc_name_taken', detail: namingTakenLine(c) } }, currentKey)), onApply, useStore.getState())} // CUT-3 (K12-S23, K12-S26: the copy's text too)
         onAddToBatch={() => { setStaged(prev => [...prev, assembleEvent()]); setTarget(''); setDesc(''); setPartyCaused(false); setSwapWithNpcId(''); setCustomResourceName(''); setSessionEventId(mintComposeEventId()); }}
       />
 
@@ -779,7 +779,7 @@ export default function EventComposer({ onLink = null }) {
             setBatchRefusal(null);
             if (o.fireStale && narrated) setStaleNotice({ label: `${staged.length} changes` });
             setStaged([]);
-          })}
+          }, useStore.getState())}
         />
       )}
 

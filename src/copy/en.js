@@ -1882,6 +1882,12 @@ export const en = Object.freeze({
       // CUT-3 (K12-S22 (3)): the same refusal at a door that names a NEW person (the add-person decree; an event adding one).
       namingRefusedHeld:       '{name} is already the name of {who}, so the new person needs another name.',
       namingRefusedForm:       '{name} is already how this town names {holder}, so the new person needs another name.',
+      // K12-S26: a name (or one of its forms) the town's text already uses, held by no entity the sentences above can name
+      refusalNameText:         '{name} already appears in this town\'s text, so {field} is unchanged.',
+      namingRefusedText:       '{name} already appears in this town\'s text, so the new person needs another name.',
+      // K12-S27: the reverse door: another person's name is a form of the new one ("Peiyun Yang" is "Peiyun Yang (the smith)"'s base)
+      refusalNameReadsAs:      '{holder} would also read as {name}, so {field} is unchanged.',
+      namingRefusedReadsAs:    '{holder} would also read as {name}, so the new person needs another name.',
       nameHolder: {
         person:      'another person here',
         institution: 'an institution here',

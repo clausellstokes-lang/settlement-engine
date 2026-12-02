@@ -3,7 +3,7 @@ import {
   applyNpcRenameToPartner,
   factionRenameChanges,
   npcRenameChanges,
-  personRenameCollision,
+  personNameRefusal,
 } from '../../domain/factionRename.js'; import { configWithOwnerName, renameTownInRecord } from '../../domain/townRename.js'; // point 124 K2; 124c (D)
 import { nameTakenLine } from '../edit/personNameRefusal.js'; // CUT-3: a refused person's name, worded once
 
@@ -86,7 +86,7 @@ export function withNpcRenamed(save, isHost, hostName, oldName, newName) {
     const partner = applyNpcRenameToPartner(save?.settlement, hostName, oldName, newName);
     return partner.changed ? { ...save, settlement: partner.settlement } : save;
   }
-  const { changed, changes } = npcRenameChanges(save?.settlement, oldName, newName);
+  const { changed, changes } = npcRenameChanges(save?.settlement, oldName, newName, save?.aiData);
   return changed ? withSettlementChanges(save, changes) : save;
 }
 
@@ -94,10 +94,11 @@ export function withNpcRenamed(save, isHost, hostName, oldName, newName) {
  * CUT-3 (point 124d; K12-S21, K12-S22 (3)): the guard at a person's rename door, asked by the Library's "Edit names" row BEFORE the
  * rename so the row can say why (`npcRenameChanges` refuses the same rename by the same domain function): the refusal's line, or
  * null where the rename may go on.
- * @param {any} settlement @param {string} oldName @param {string} newName @returns {string | null}
+ * @param {any} settlement @param {string} oldName @param {string} newName @param {any} [copies] the save's AI copy (K12-S26)
+ * @returns {string | null}
  */
-export function npcRenameRefusalLine(settlement, oldName, newName) {
-  const refused = personRenameCollision(settlement, oldName, newName);
+export function npcRenameRefusalLine(settlement, oldName, newName, copies = null) {
+  const refused = personNameRefusal(settlement, copies, oldName, newName);
   return refused ? nameTakenLine(refused, 'the name') : null;
 }
 

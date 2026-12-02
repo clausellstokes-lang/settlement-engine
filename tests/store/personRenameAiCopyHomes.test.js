@@ -64,7 +64,7 @@ describe('probe 21: a goal keyed BY ID to the renamed person follows in the copy
     const keyed = pre.npcs.flatMap((/** @type {any} */ n, /** @type {number} */ j) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id === who.id && String(n.goal[w]).includes('Fang Sun')).map((w) => [j, w]));
     expect(keyed.length, 'the premise: goals keyed by id to her, under the bare base').toBeGreaterThan(0);
     await refusedThenAsTheLine(useStore, idx(pre, DAIRY), 'Fang Sun'); await settle();
-    await S().renameNPC(idx(record(), 'Fang Sun'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Fang Sun'), NEW); await settle();
     const rec = record(); const cp = copy();
     const texts = (/** @type {any} */ r) => keyed.map(([j, w]) => r.npcs[j].goal[w]);
     expect(texts(rec).every((t) => t.includes(NEW)), 'the record: they follow').toBe(true);
@@ -77,7 +77,7 @@ describe('probe 22: another entity of the person\'s very name is not renamed in 
   it('C dp-thorp-109: an institution named "Gregor Weber" beside the man; the man renamed to a free name: the copy keeps the institution\'s name, as the record does; the copy equals the record', async () => {
     const rec = clone(born.thorp109); rec.institutions = [...(rec.institutions || []), { name: 'Gregor Weber', category: 'Civic' }]; const k = rec.institutions.length - 1;
     open(rec); const who = record().npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber'); const before = copy();
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     expect(record().institutions[k].name, 'the record keeps it').toBe('Gregor Weber');
     expect(copy().institutions[k].name, 'the copy keeps it').toBe('Gregor Weber');
     expect(copy().npcs.find((/** @type {any} */ n) => n.id === who.id).name, 'the copy\'s card takes the name').toBe(NEW);
@@ -90,7 +90,7 @@ describe('probe 22: another entity of the person\'s very name is not renamed in 
     const rec = clone(born.thorp109); rec.availableServices.equipment = [...rec.availableServices.equipment, { name: 'Gregor Weber', desc: 'Weaving to order.', institution: 'Shepherd collective' }];
     const k = rec.availableServices.equipment.length - 1;
     open(rec); const who = record().npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber'); const before = copy();
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     expect(record().availableServices.equipment[k].name, 'the record keeps it').toBe('Gregor Weber');
     expect(copy().availableServices.equipment[k].name, 'the copy keeps it').toBe('Gregor Weber');
     expect(otherNamesMoved(before, copy(), who.id).moved, 'other entities\' names moved in the copy').toEqual([]);
@@ -103,7 +103,7 @@ describe('probe 22: another entity of the person\'s very name is not renamed in 
     const homes = at(before);
     expect(homes.some((q) => q.startsWith('.institutions[')) && homes.some((q) => q.startsWith('.availableServices.')), 'the premise: an institution and a service named "Weekly market"').toBe(true);
     await refusedThenAsTheLine(useStore, idx(pre, FACTOR), 'Weekly market'); await settle();
-    await S().renameNPC(idx(record(), 'Weekly market'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Weekly market'), NEW); await settle();
     expect(at(record()), 'the record keeps them').toEqual(homes);
     expect(at(copy()), 'the copy keeps them').toEqual(homes);
     expect(copy().npcs.find((/** @type {any} */ n) => n.id === who.id).name, 'the copy\'s card takes the name').toBe(NEW);
@@ -142,7 +142,7 @@ describe('the copy\'s own prose takes the record\'s no-id rule (one pass; null w
     for (const next of [NEW, 'Old Gregor Weber']) {
       open(rec, { ...clone(rec), ...own('Gregor Weber') });
       useStore.setState((s) => { const e = s.savedSettlements.find((/** @type {any} */ x) => x.id === SAVE); e.aiData.aiDailyLife = daily('Gregor Weber'); });
-      await S().renameNPC(idx(record(), 'Gregor Weber'), next); await settle();
+      await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), next); await settle();
       const { thesis, ...rest } = copy();
       expect(thesis, `the copy's own prose under "${next}", written once`).toBe(own(next).thesis);
       expect(aiData().aiDailyLife, 'the daily life').toEqual(daily(next));
@@ -155,7 +155,7 @@ describe('the copy\'s own prose takes the record\'s no-id rule (one pass; null w
     expect(at, 'the premise: an edge sentence with the later mention').toBeTruthy();
     const [path, said] = /** @type {[string, string]} */ (at);
     open(rec, { ...clone(rec), thesis: said });
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     const now = new Map(leaves(record())).get(path);
     expect(now, 'the record\'s sentence: its later mention follows').toMatch(/; Venn\b/);
     expect(copy().thesis, 'the copy\'s own prose: the record\'s words').toBe(now);
@@ -167,7 +167,7 @@ describe('the copy\'s own prose takes the record\'s no-id rule (one pass; null w
     expect(!!said && j >= 0, 'the premise: the sentence, and a goal keyed to him').toBe(true);
     rec.npcs[j].goal.long = said;
     open(rec);
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     expect(record().npcs[j].goal.long, 'the record: the later mention follows').toBe(String(said).split('Gregor Weber').join(NEW).replace(/; Weber\b/, '; Venn'));
     expect(copy(), 'the copy equals the record').toEqual(record());
   });
@@ -178,7 +178,7 @@ describe('the copy\'s own prose takes the record\'s no-id rule (one pass; null w
     const typed = 'Gregor Weber owes me, says the DM.';
     applyUserEdit(rec.npcs[j], 'goal.long', typed, { editedAt: '2026-12-01T00:00:00.000Z' });
     open(rec);
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     const c = copy();
     expect(c.npcs[j].goal.long, 'the field: the DM\'s words').toBe(typed);
     expect(c.npcs[j]._userEdits['goal.long'].value, 'the ledger value: the DM\'s words').toBe(typed);
@@ -207,7 +207,7 @@ describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].
   it('C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power\'s stays; a "who" naming him BESIDE another party follows by the record\'s keyed rule (K12-S17, the fifth reader\'s stopper; it re-pins this branch\'s own K12-S15 pin); the rest of the copy equals the record', async () => {
     const rec = born.thorp109; const power = rec.powerStructure.factions[0].faction;
     open(rec, narrated(rec, [{ from: 'Gregor Weber', to: power }, { from: power, to: 'Gregor Weber', via: 'Gregor Weber' }], ['Gregor Weber', 'Gregor Weber and Florentin Schneider']));
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     const { connectionsMap, frictionPoints, ...rest } = copy();
     expect(connectionsMap.map((/** @type {any} */ e) => [e.from, e.to, e.via]), 'the connections').toEqual([[NEW, power, ''], [power, NEW, NEW]]);
     expect(frictionPoints.map((/** @type {any} */ f) => f.who), 'the friction points\' parties: the whole name and the two-party text follow').toEqual([NEW, `${NEW} and Florentin Schneider`]);
@@ -235,13 +235,13 @@ describe('K12-S14: the copy\'s NAME REFERENCES (the server\'s `connectionsMap[].
       await renameAsTheLineWhereRefused(useStore, idx(record(), cur), next); await settle();
       expect(copy().frictionPoints.map((/** @type {any} */ f) => f.who), `after "${cur}" -> "${next}"`).toEqual([`${next} and ${other}`, `${Q} and ${other}`]);
     }
-    await S().renameNPC(idx(record(), NEW), P); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), NEW), P); await settle();
     expect(copy().frictionPoints, 'back byte for byte').toEqual(c0.frictionPoints);
   });
   it('C dp-thorp-109: the old name ALSO an institution\'s exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution\'s name kept', async () => {
     const rec = clone(born.thorp109); rec.institutions = [...(rec.institutions || []), { name: 'Gregor Weber', category: 'Civic' }];
     open(rec, narrated(rec, [{ from: 'Gregor Weber', to: rec.powerStructure.factions[0].faction }], ['Gregor Weber', 'Gregor Weber and Florentin Schneider']));
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     const c = copy();
     expect([c.connectionsMap[0].from, c.frictionPoints[0].who, c.frictionPoints[1].who], 'left as it stood, the two-party who too (K12-S17)').toEqual(['Gregor Weber', 'Gregor Weber', 'Gregor Weber and Florentin Schneider']);
     expect(c.institutions.at(-1).name, 'the institution keeps its name').toBe('Gregor Weber');
@@ -257,7 +257,7 @@ describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the c
     REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
     REFINEMENT_PASSES.frictionPoints.apply(c0, { items: [{ who: 'Gregor Weber and Florentin Schneider', what: 'An old debt.' }] });
     open(rec, c0);
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     const c = copy();
     expect([c.connectionsMap[0].from, c.frictionPoints[0].who], 'left as it stood, the two-party who too (K12-S17)').toEqual(['Gregor Weber', 'Gregor Weber and Florentin Schneider']);
     expect(c.npcs[idx(rec, 'Gregor Weber')].name, 'the card follows').toBe(NEW);
@@ -279,7 +279,7 @@ describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the c
     const c0 = clone(rec);
     REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
     open(rec, c0);
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     expect(record().npcs.filter((/** @type {any} */ n) => n.name === NEW).length, 'the premise: the record renames both (L2)').toBe(2);
     expect(copy().connectionsMap[0].from, 'the reference follows every holder of the old name').toBe(NEW);
   });
@@ -325,7 +325,7 @@ describe('K12-S15: the reader\'s holes R9, R15, R19 and the shields read BY ID (
     expect(disagree(record(), copy()), 'the premise: they agree where both hold a leaf').toEqual([]);
     await renameAsTheLineWhereRefused(useStore, idx(record(), FACTOR), 'Masao Deng'); await settle(); // R19: the brewer lost, no namesake remains, so the drop is not refused
     expect(disagree(record(), copy()), 'after the drop').toEqual([]);
-    await S().renameNPC(idx(record(), 'Masao Deng'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Masao Deng'), NEW); await settle();
     expect(disagree(record(), copy()), 'after a free name').toEqual([]);
   };
   it('F2: C dp-town-2, a copy narrated before the record LOST its first card (which stands before the factor): the factor\'s drop, then a free name: every leaf the copy and the record both hold agrees (the shields read by id, not by place)', async () => {
@@ -345,9 +345,9 @@ describe('the id tokens (`⟦entity:<id>|Name⟧`): the person\'s moves BY ID, a
     open(rec, ai);
     await refusedThenAsTheLine(useStore, idx(record(), FACTOR), 'Masao Deng'); await settle();
     expect(copy().thesis, 'the drop: the factor\'s token by id; the brewer\'s as it stood').toBe(thesis('Masao Deng'));
-    await S().renameNPC(idx(record(), 'Masao Deng'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Masao Deng'), NEW); await settle();
     expect(copy().thesis, 'a free name: the factor\'s token by id').toBe(thesis(NEW));
-    await S().renameNPC(idx(record(), NEW), FACTOR); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), NEW), FACTOR); await settle();
     expect(copy().thesis, 'the put-back: byte for byte').toBe(thesis(FACTOR));
     const { thesis: _t, ...rest } = copy();
     expect(rest, 'the rest of the copy equals the record').toEqual(record());
@@ -357,7 +357,7 @@ describe('the id tokens (`⟦entity:<id>|Name⟧`): the person\'s moves BY ID, a
     const other = rec.npcs.find((/** @type {any} */ n) => n.id !== who.id);
     const ai = { ...clone(rec), thesis: `⟦entity:${other.id}|Gregor Weber⟧ and ⟦entity:${who.id}|Gregor Weber⟧ met.` };
     open(rec, ai);
-    await S().renameNPC(idx(record(), 'Gregor Weber'), NEW); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
     expect(copy().thesis).toBe(`⟦entity:${other.id}|Gregor Weber⟧ and ⟦entity:${who.id}|${NEW}⟧ met.`);
   });
 });

@@ -153,11 +153,11 @@ async function corpus(plan) {
           if (cm.get(q) !== t && rm.get(q) === r0.get(q)) (OTHERS[act] = OTHERS[act] || []).push(`${plan} ${seed} ${name}: ${gen(q)} "${t}" -> "${cm.get(q)}"`);
         }
       };
-      open(born, copy0); let pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} D a free name at once`, pre);
+      open(born, copy0); let pre = record(); await renameAsTheLineWhereRefused(useStore, i, NEW); await settle(); check(`${plan} D a free name at once`, pre);
       open(born, copy0); pre = record(); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); check(`${plan} A the bracket dropped`, pre);
-      pre = record(); await S().renameNPC(i, name); await settle(); check(`${plan} B then put back`, pre);
+      pre = record(); await renameAsTheLineWhereRefused(useStore, i, name); await settle(); check(`${plan} B then put back`, pre);
       if (JSON.stringify(copy()) === JSON.stringify(copy0)) ROWS.backByteForByte += 1; else ROWS.backNot.push(`${plan} ${seed} ${name}`);
-      open(born, copy0); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} C dropped, then a free name`, pre);
+      open(born, copy0); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); pre = record(); await renameAsTheLineWhereRefused(useStore, i, NEW); await settle(); check(`${plan} C dropped, then a free name`, pre);
     }
   }
 }
@@ -168,7 +168,7 @@ describe('K12-S14\'s addendum: V dp-city-5, a name reference is never walked as 
     const born = birth('V', 'dp-city-5'); const copy0 = narrate(born); const WHO = 'Messalina Ravilla (the grove elder)';
     const i = born.npcs.findIndex((/** @type {any} */ n) => n.name === WHO);
     expect(i >= 0 && leaves(copy0).some(([q, t]) => NAME_REFERENCE.test(gen(q)) && t === WHO), 'the premise: a reference names her').toBe(true);
-    open(born, copy0); await S().renameNPC(i, 'Messalina Ravilla'); await settle(); await S().renameNPC(i, WHO); await settle();
+    open(born, copy0); await renameAsTheLineWhereRefused(useStore, i, 'Messalina Ravilla'); await settle(); await renameAsTheLineWhereRefused(useStore, i, WHO); await settle();
     expect(leaves(copy()).filter(([, t]) => t.includes('(the grove elder) (the grove elder)')).map(([q]) => q), 'a bracket appended twice').toEqual([]);
     expect(copy(), 'byte for byte').toEqual(copy0);
   }, 120_000);

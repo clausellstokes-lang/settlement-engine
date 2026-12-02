@@ -13,7 +13,8 @@ import CardEditorDialog from '../../src/components/edit/CardEditorDialog.jsx';
 import SettlementDetailEditNames from '../../src/components/settlementDetail/SettlementDetailEditNames.jsx';
 import { nameTakenLine } from '../../src/components/edit/personNameRefusal.js';
 import { personRenameCollision } from '../../src/domain/factionRename.js';
-import { npcRenameRefusalLine } from '../../src/components/settlements/helpers.js';
+import { readFileSync } from 'node:fs';
+import { npcRenameRefusalLine, withNpcRenamed } from '../../src/components/settlements/helpers.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { t } from '../../src/copy/index.js';
@@ -73,6 +74,18 @@ describe('G2: the Library\'s "Edit names" row says the refusal under the open ro
     const quiet = render(<SettlementDetailEditNames settlement={rec} editNamesOpen setEditNamesOpen={() => {}} editingName={{ type: 'npc', id: dairy.id, oldName: DAIRY }}
       setEditingName={() => {}} editDraft="Odalric Venn" setEditDraft={() => {}} isCanonLocked={false} handleApplyRename={() => {}} renameRefusal={null} />);
     expect(quiet.container.querySelectorAll('[role="alert"]').length).toBe(0);
+  });
+
+  it('K12-S26: the row and the Library\'s rename read the save\'s AI copy (a name only the narration uses)', () => {
+    const aiData = { aiSettlement: { ...JSON.parse(JSON.stringify(rec)), thesis: 'The Ashen Pact still binds the valley.' }, aiDailyLife: null };
+    expect(npcRenameRefusalLine(rec, DAIRY, 'The Ashen Pact'), 'the premise: the record alone does not use it').toBe(null);
+    expect(npcRenameRefusalLine(rec, DAIRY, 'The Ashen Pact', aiData)).toBe('The Ashen Pact already appears in this town\'s text, so the name is unchanged.');
+    const save = { id: 's', settlement: JSON.parse(JSON.stringify(rec)), aiData };
+    expect(withNpcRenamed(save, true, rec.name, DAIRY, 'The Ashen Pact'), 'the Library\'s rename: refused, the save handed back as it was').toBe(save);
+    expect(withNpcRenamed(save, true, rec.name, DAIRY, 'Odalric Venn')).not.toBe(save);
+    // the detail page asks the row's line with the save it shows (a source scan, anchored: the page has no rename harness)
+    const page = readFileSync('src/components/SettlementDetail.jsx', 'utf8');
+    expect(page).toContain("npcRenameRefusalLine(currentSettlement, oldName, newName, detail?.saveData?.aiData)");
   });
 
   it('each kind a held name names is worded (another person, an institution, a power, a quarter, this town)', () => {

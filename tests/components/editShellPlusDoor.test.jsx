@@ -252,6 +252,21 @@ describe('EM-D1c — the plus opens the door, and a new roster row waits in the 
     expect(screen.queryAllByText(t('edit.dialog.title')).length > 0, 'and the door stays open').toBe(true);
   });
 
+  it('D2c (K12-S26): the guard the shell hands in reads the save\'s AI copy too: a name only the narration uses is refused at staging', async () => {
+    storeState.aiSettlement = { thesis: 'The Ashen Pact still binds the valley.' };
+    try {
+      const { container } = await openPlus('npc');
+      const roles = poolValues('npc.role', storeState.settlement);
+      fireEvent.change(fieldAt(container, 0), { target: { value: 'The Ashen Pact' } });
+      fireEvent.change(fieldAt(container, 1), { target: { value: roles[0] } });
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: t('edit.dialog.confirm') }));
+      });
+      expect(selectDecrees(storeState), 'nothing was ordered').toEqual([]);
+      expect(container.textContent.includes(t('edit.dialog.namingRefusedText', { name: 'The Ashen Pact' })), 'the text line').toBe(true);
+    } finally { delete storeState.aiSettlement; }
+  });
+
   it('D2: Confirm stages ONE add-decree through the real store, and the page of decrees shows it waiting', async () => {
     const { container } = await openPlus('npc');
     expect(selectDecrees(storeState), 'nothing is ordered before the DM confirms').toEqual([]);

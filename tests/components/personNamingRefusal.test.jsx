@@ -97,6 +97,27 @@ describe('the event composer refuses at authoring, in its own box; nothing reach
   });
 });
 
+describe('K12-S26: the composer reads the save\'s AI copy too (a name only the narration uses)', () => {
+  const typeName = (name) => {
+    fireEvent.change(screen.getByLabelText('Event type'), { target: { value: 'ADD_NPC' } });
+    fireEvent.change(screen.getByPlaceholderText(EVENT_REGISTRY.ADD_NPC.targetPrompt), { target: { value: name } });
+  };
+  const PACT = 'The Ashen Pact already appears in this town\'s text, so the new person needs another name.';
+  test('Apply and the batch cart: "The Ashen Pact", a name the copy\'s thesis uses, refused with the text line', () => {
+    state = baseState({ aiSettlement: { ...TOWN(), thesis: 'The Ashen Pact still binds the valley.' } });
+    expect(personNamingCollision(TOWN(), 'The Ashen Pact'), 'the premise: the record alone does not use it').toBe(null);
+    const { container } = render(<EventComposer />);
+    typeName('The Ashen Pact');
+    fireEvent.click(screen.getByRole('button', { name: /Apply to Timeline/ }));
+    expect(state.applyEvent).not.toHaveBeenCalled();
+    expect(container.textContent).toContain(`✕ The world refuses: ${PACT}`);
+    fireEvent.click(screen.getByRole('button', { name: /Add to batch/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Apply 1 to timeline/ }));
+    expect(state.applyEventBatch).not.toHaveBeenCalled();
+    expect(container.textContent).toContain(`✕ ${PACT}`);
+  });
+});
+
 describe('the card editor\'s add-person errand says the refusal in its line', () => {
   test('a create refused `name_taken` shows the naming line, the door open', async () => {
     const collision = personNamingCollision(TOWN(), 'Fang Sun');

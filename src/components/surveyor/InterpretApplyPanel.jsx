@@ -160,7 +160,7 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
   // CUT-3 (point 124d; K12-S23): an accepted proposal is AUTHORED here, so an event naming a NEW person into a name the town
   // already goes by is refused before the store (the composer's own check: a veto `npc_name_taken`, the line its detail)
   const applyEvent = useCallback((event, options) => withNamingGuard(useStore.getState().settlement, [event],
-    (c) => ({ ok: false, veto: { code: 'npc_name_taken', detail: namingTakenLine(c) } }), () => storeApplyEvent(event, options)), [storeApplyEvent]);
+    (c) => ({ ok: false, veto: { code: 'npc_name_taken', detail: namingTakenLine(c) } }), () => storeApplyEvent(event, options), useStore.getState()), [storeApplyEvent]);
   const recordPartyImpact = useStore((s) => s.recordPartyImpact);
   // Wave R-1 (named-fate consent): the lifecycle phase feeds the protected context the
   // compile POSTs and the client-side identity-flag hardening below.

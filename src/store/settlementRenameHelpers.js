@@ -520,7 +520,7 @@ export async function renameNpcImpl(get, set, npcIndex, newName) {
     if (state.phase === 'canon') return;
     if (state.settlement?.npcs?.[npcIndex]?.name !== oldName) return;
     // CUT-3 (K12-S21): the domain's guarded rename: a name another entity of the town goes by is refused, nothing touched
-    ({ changed, refused } = applyPersonRename(state.settlement, oldName, trimmed));
+    ({ changed, refused } = applyPersonRename(state.settlement, oldName, trimmed, state));
   });
   if (refused) return { refused };
   // Persist so the rename survives reload instead of ghosting until some later

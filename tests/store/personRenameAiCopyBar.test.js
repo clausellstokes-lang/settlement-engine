@@ -79,12 +79,12 @@ async function corpus(plan) {
       const keyed = leaves(born).filter(([q, t]) => { const g = /^\.npcs\[(\d+)\]\.goal\.(short|long)$/.exec(q); const tg = g && born.npcs[Number(g[1])]?.goal?.intent?.[g[2]]?.target; return !!tg && tg.kind === 'npc' && tg.id === selfId && t.includes(base); }).map(([q]) => q);
       ROWS.keyedGoals += keyed.length;
       // D: a free name at once
-      open(born); await S().renameNPC(i, NEW); await settle(); note(`${plan} D a free name at once`, differing(record(), copy()));
+      open(born); await renameAsTheLineWhereRefused(useStore, i, NEW); await settle(); note(`${plan} D a free name at once`, differing(record(), copy()));
       // A: the bracket dropped; B: then put back
       open(born); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); note(`${plan} A the bracket dropped`, differing(record(), copy()));
-      await S().renameNPC(i, name); await settle(); note(`${plan} B then put back`, differing(record(), copy()));
+      await renameAsTheLineWhereRefused(useStore, i, name); await settle(); note(`${plan} B then put back`, differing(record(), copy()));
       // C: the bracket dropped, then a free name
-      open(born); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); await S().renameNPC(i, NEW); await settle();
+      open(born); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); await renameAsTheLineWhereRefused(useStore, i, NEW); await settle();
       const rec = record(); const cp = copy(); note(`${plan} C dropped, then a free name`, differing(rec, cp));
       const rm = new Map(leaves(rec)); const cm = new Map(leaves(cp));
       ROWS.keyedGoalsFollowInTheRecord += keyed.filter((q) => String(rm.get(q)).includes(NEW)).length;
@@ -139,7 +139,7 @@ async function lostCard(plan) {
       open(rec); useStore.setState((s) => { const e = s.savedSettlements.find((/** @type {any} */ x) => x.id === SAVE); e.aiData.aiSettlement = clone(born); });
       let before = disagreeing(record(), copy()); await renameAsTheLineWhereRefused(useStore, at(), m[1]); await settle(); note2(`${plan} the drop`, before);
       open(rec); useStore.setState((s) => { const e = s.savedSettlements.find((/** @type {any} */ x) => x.id === SAVE); e.aiData.aiSettlement = clone(born); });
-      before = disagreeing(record(), copy()); await S().renameNPC(at(), NEW); await settle(); note2(`${plan} a free name`, before);
+      before = disagreeing(record(), copy()); await renameAsTheLineWhereRefused(useStore, at(), NEW); await settle(); note2(`${plan} a free name`, before);
     }
   }
 }

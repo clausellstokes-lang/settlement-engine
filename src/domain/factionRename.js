@@ -94,7 +94,7 @@
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
 import { printedFormsOf, storedNamesOf } from './townRename.js';
-import { personBareNameRewrite, personHoldsNameAlone, personNameRewrite, personNamesBefore, personRenameCollision } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
+import { personBareNameRewrite, personHoldsNameAlone, personNameRefusal, personNameRewrite, personNamesBefore, personRenameCollision } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
 import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
@@ -1497,17 +1497,18 @@ const PERSON_COPY_HOMES = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFA
  * the AI copy takes it after the record has moved, and a record an earlier line left with a twin or a dropped bracket stays
  * loadable and editable.
  */
-export { personRenameCollision };
+export { personNameRefusal, personRenameCollision };
 
 /**
  * THE PERSON's RENAME AT A DM's DOOR, GUARDED (CUT-3): the guard (`personRenameCollision`), then, where it does not refuse, the
  * cascade (`applyNpcRenameToSettlement`). The store's `renameNpcImpl` calls this one name (first paint: the eager store names one
  * lazy export, never two). Mutates `settlement` in place where the rename goes on; a refused rename touches nothing.
  * @param {unknown} settlement @param {string} oldName @param {string} newName
- * @returns {{ changed: boolean, touched: string[], refused?: NonNullable<ReturnType<typeof personRenameCollision>> }}
+ * @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null} [copies] the save's AI copy (K12-S26: the town's text; the store hands its state)
+ * @returns {{ changed: boolean, touched: string[], refused?: NonNullable<ReturnType<typeof personNameRefusal>> }}
  */
-export function applyPersonRename(settlement, oldName, newName) {
-  const refused = personRenameCollision(settlement, oldName, newName);
+export function applyPersonRename(settlement, oldName, newName, copies = null) {
+  const refused = personNameRefusal(settlement, copies, oldName, newName);
   return refused ? { changed: false, touched: [], refused } : applyNpcRenameToSettlement(settlement, oldName, newName);
 }
 
@@ -1519,11 +1520,12 @@ export function applyPersonRename(settlement, oldName, newName) {
  * @param {unknown} settlement
  * @param {string} oldName
  * @param {string} newName
- * @returns {{ changed: boolean, touched: string[], changes: StoredRecord, refused?: NonNullable<ReturnType<typeof personRenameCollision>> }}
+ * @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null} [copies] the save's AI copy (K12-S26)
+ * @returns {{ changed: boolean, touched: string[], changes: StoredRecord, refused?: NonNullable<ReturnType<typeof personNameRefusal>> }}
  */
-export function npcRenameChanges(settlement, oldName, newName) {
+export function npcRenameChanges(settlement, oldName, newName, copies = null) {
   if (!isRecord(settlement)) return { changed: false, touched: [], changes: {} };
-  const refused = personRenameCollision(settlement, oldName, newName);
+  const refused = personNameRefusal(settlement, copies, oldName, newName);
   if (refused) return { changed: false, touched: [], changes: {}, refused };
   /** @type {StoredRecord} */
   const draft = {};

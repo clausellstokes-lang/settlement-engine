@@ -36,15 +36,15 @@ export async function refusedThenAsTheLine(store, npcIndex, newName) {
 
 /**
  * A SET-UP LOOP over acts some of which the guard refuses (a walk of acts; a bar over every bracketed person): each act the guard
- * refuses (the domain's own verdict, `personRenameCollision`, on the record as it stands) is asserted refused by the store and then
+ * refuses (the domain's own verdict, `personNameRefusal`, on the record and the AI copy as they stand: K12-S26) is asserted refused by the store and then
  * taken by the line's road (`refusedThenAsTheLine`); every other act goes through the store as before.
  * @param {{ getState: () => any, setState: (fn: (s: any) => void) => void }} store @param {number} npcIndex @param {string} newName
  * @returns {Promise<unknown>}
  */
 export async function renameAsTheLineWhereRefused(store, npcIndex, newName) {
-  const { personRenameCollision } = await import('../../src/domain/factionRename.js');
+  const { personNameRefusal } = await import('../../src/domain/factionRename.js');
   const rec = store.getState().settlement;
-  return personRenameCollision(rec, String(rec?.npcs?.[npcIndex]?.name || ''), newName)
+  return personNameRefusal(rec, store.getState(), String(rec?.npcs?.[npcIndex]?.name || ''), newName)
     ? refusedThenAsTheLine(store, npcIndex, newName)
     : store.getState().renameNPC(npcIndex, newName);
 }
