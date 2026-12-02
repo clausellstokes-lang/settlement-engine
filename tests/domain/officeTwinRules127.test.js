@@ -15,6 +15,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline, regenNPCsPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { OFFICE_HOLDER_FORMS, officeAsHeld } from '../../src/data/officeHolderForms.js';
+import { rosterIdentity } from '../../src/domain/worldPulse/envoyCasting.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
 /** every holder form of an office (src's own table) */
@@ -35,7 +36,10 @@ describe('127-33: STORED, the base word; PRINTED, her form through the one door'
   for (const seed of ['dp-village-127', 'dp-village-126']) {
     test(`V ${seed}: no stored role leaf holds a holder form; the woman holder prints hers`, () => {
       const t = born[seed];
-      const leaves = [...(t.npcs || []).map((/** @type {any} */ n) => n.role), ...(t.relationships || []).flatMap((/** @type {any} */ r) => [r.npc1Role, r.npc2Role])];
+      // 127-40 N3: and the identity an envoy road writes into the realm's ledger (`envoyCasting.js :: rosterIdentity`,
+      // graduated as `identityFacets.role` by `envoyDiplomacy.js`): the line's word, never the door's
+      const leaves = [...(t.npcs || []).map((/** @type {any} */ n) => n.role), ...(t.relationships || []).flatMap((/** @type {any} */ r) => [r.npc1Role, r.npc2Role]),
+        ...(t.npcs || []).map((/** @type {any} */ n) => rosterIdentity(n).role)];
       expect(leaves.filter((w) => FORMS.has(w)), 'no stored role leaf is a holder form').toEqual([]);
       const holders = (t.npcs || []).filter((/** @type {any} */ n) => OFFICE_OF(n.role) && officeAsHeld(n) !== n.role);
       expect(holders.length, 'anti-vacuity: one woman holder prints her form').toBe(1);

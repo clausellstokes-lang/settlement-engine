@@ -92,7 +92,7 @@ export function rosterIdentity(npc) {
   return {
     rosterId: text(npc.id || npc.npcId),
     name: text(npc.name),
-    role: text(officeAsHeld(npc) || npc.title), // 127-35: as printed (the diplomatic regex below agrees for both words)
+    role: text(npc.role || npc.title), // 127-40 N3: the line's word: this identity is WRITTEN into the realm's ledger (`identityFacets.role`) and read by the diplomatic regex below
   };
 }
 
@@ -233,4 +233,3 @@ export function envoyCandidate(worldState, settlementId, settlement) {
       ));
   return candidates[0] || null;
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
