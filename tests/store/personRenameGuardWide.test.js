@@ -372,3 +372,27 @@ describe('K12-S37: A NAME THAT HOLDS HIS OWN NAME, AND THE PUT-BACK ("Old <P>", 
     }
   });
 });
+
+describe('K12-S38: a word of his OWN present name standing in ANOTHER\'s text is no exemption (the mask works by occurrence, never by word)', () => {
+  /** @param {any} rec @param {string} P @param {string} via @param {string} word */
+  async function viaThenWord(rec, P, via, word) {
+    open(rec);
+    const id = S().settlement.npcs.find((/** @type {any} */ n) => n.name === P).id;
+    const at = () => S().settlement.npcs.findIndex((/** @type {any} */ n) => n.id === id);
+    expect(await S().renameNPC(at(), via), `"${P}" to "${via}": taken`).toBe(true);
+    await vi.waitFor(() => expect(S().aiSettlement.npcs.find((/** @type {any} */ n) => n.id === id).name).toBe(via));
+    const before = snap();
+    const out = await S().renameNPC(at(), word);
+    expect(out?.refused, `"${via}" to "${word}": refused (the word stands in another's text)`).toMatchObject({ name: word, kind: 'text' });
+    expect(snap(), 'nothing moved').toBe(before);
+  }
+  it('C dp-town-2, the brewer: "Old Base", then "Base" (the simulation trace\'s "Base chance 19% lifted ...")', async () => {
+    await viaThenWord(born.town2, 'Masao Deng (the brewer)', 'Old Base', 'Base');
+  });
+  it('C dp-town-2, the warehouse factor: "Base the Elder", then "Base"', async () => {
+    await viaThenWord(born.town2, 'Masao Deng (the warehouse factor)', 'Base the Elder', 'Base');
+  });
+  it('C dp-hamlet-139, the stable keeper: "Every Fang Sun", then "Every" (another\'s impression "Every favour has a fee", a history effect, the trace)', async () => {
+    await viaThenWord(born.hamlet139, STABLE, 'Every Fang Sun', 'Every');
+  });
+});
