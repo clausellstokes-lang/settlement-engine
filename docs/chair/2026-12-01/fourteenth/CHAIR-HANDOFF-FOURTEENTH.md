@@ -1470,3 +1470,35 @@ finding outside the leak; pull request #74.
   changes for four kinds of caller on production's chain; the CHECK before, between and after, each row re-opened by a
   plant, and whether any row could read right while a door is open on a server that prints a rule's text differently;
   its WHOLE WORD on point 130. THE STEP GOES TO THE OWNER ONLY AFTER THAT ADDENDUM.
+- 03:11 UTC on 2026-12-02: **`TIP? 130` 3da5eed3f (SEC-BUILD; 130-S10 and 130-S11); RULING 130-S12, THE LAST FOR THIS POINT.** Its claims: the reader's three
+  surviving mutants killed (the migration's test 50 of 50; the register test 49 of 49; mutants red); the three pastes,
+  the pre-check and the check rehearsed three ways, each paste twice in its own transaction: every check row as it must
+  be after the pastes and after the rest of the chain; the pre-check's 15 rows with one owner; two properties corrected
+  and named; `tests/security` 2,189; `tests/lint` the line's own four; the lighting census last. By message it said
+  how it would firm the one textual test the reader named and what that costs. RULED 130-S12: BUILD it (it fails
+  closed and changes nothing on either chain today), red first by a plant, a mutant; the one paste it moves re-sent as
+  bytes and re-rehearsed three ways. **AFTER THIS, POINT 130 IS CLOSED TO NEW SCOPE:** anything further goes to the
+  queue for after the deploy unless a typical user can open it. The reader judges that sha as its last.
+- 03:11 UTC on 2026-12-02: **THE THREE-HOURLY CHECK-IN (due 03:10 UTC on 2026-12-02).** The line `lane/join-2026-11-14` 08bbea4e7: STILL NOTHING LANDED. Master
+  db832c892; #76 open and clean, the owner's. In the last three hours: the owner's two words (the seed's bar narrowed
+  to the INPUT side, SEED-5; road B for 124d, CUT-3); CUT-2 made and reversed on the cost the reader then measured; two
+  whole-suite readings clean (LAND130 and LAND129: the line's 60 exactly); five "stands with named limits" on point 130
+  and its deltas; three stoppers by readers (124d twice, 128's stored records) and two by a builder under the owner's
+  bar (129).
+
+  | point | builder (session) | tip | reader | next |
+  |---|---|---|---|---|
+  | 124d | PERSON-RENAME 4 (…RZqC29GvvcPGCqwQ6), seated 02:24 | on 20017cd49; the guard for the three renames built; the two naming doors at authoring (K12-S23) | READER 124d-5 (…RxwjRaW6sMxMYCJDV) holds the walk; the sixth reading asked of it | the walk with the guard; `TIP? 124d` |
+  | 124e | POWER-CASCADE 2 (…RWUH8RxCcXRz7F85p) | 63cd227d1, then the guard (124e-10) | none yet | `TIP? 124e`; a fresh reader (start file to write) |
+  | 127 | CULTURE-TITLES 3 (…PXzzGNQ7A8TVnHgab) | 3af273ef5 and on; first paint signed (127-37, 127-38) | a FIFTH reader to seat on its tip (start file to write; the STORED-RECORD class in it) | `TIP? 127` |
+  | 128 | PAGE-TRUTH 3 (…SnxVcNFGYw4MM69tZ) | ab01c1481 DOES NOT LAND (128-S10, S11); the cure built; the 1,800 stored-record render running | READER 128 delta (…Pv9FyyAR4YB7khYwV) running the class too | its finds; `TIP? 128` |
+  | 129 | SEED-CUT (…NuRp5yGJW2hV6Vns9) | 39ff911a4 pushed; 129-S6, S7, S9, S10 committed locally; 129-S11's typed door being measured | READER 129 (…PmuAZdggCZFaiVuLP): its FINAL superseded by itself; judging by the owner's bar | ONE `TIP? 129` with the planted-value walk; the reader's corrected FINAL |
+  | 130 | SEC-BUILD (…QmSAgtpncExhDmKNi) | 3da5eed3f; 130-S12 owed (two lines) | READER 130 (…SrLtoiL78H9ER8awP): stands with named limits on every tip so far | the last sha; its whole word; THEN THE OWNER'S STEP AS BYTES |
+
+  THE JOIN (after the points stand): 124d and 124e touch the same three files; 128 and 129 the same phone-floor row;
+  ONE full four-shard set on the joined tip; then the merge of master (only once #76 is in it), the close (the
+  first-paint register's unrecorded +36,293 attributed landing by landing), the acceptance read of 20 by V-BAR opening
+  STORED line-born and master-born towns. WITH THE OWNER: the SQL (his 21:52 bytes superseded by the three pastes when
+  the reader has judged them); the repository private; #76 + deploy + 204; "patch"; #74; and newly: the refund trade on
+  the stream cure; the Terms / Privacy sentence and the Covenant's "No lock-in"; the guard's refusal sentences for
+  people and for powers; the staff queue's listing to check on the live site; the first page load's size at the close.
