@@ -55,7 +55,7 @@
  * already in the importer's library.
  */
 
-import { scrubImportedConfig, scrubImportedTreasury, scrubImportedEditState, scrubImportedPhantomSeed } from './importScrub.js';
+import { scrubImportedConfig, scrubImportedTreasury, scrubImportedEditState, scrubImportedSeeds } from './importScrub.js';
 import { admitSavedSettlementEntries } from './saveAdmission.js';
 import {
   validateCustomContentArchive,
@@ -580,7 +580,9 @@ function scrubRestoredHistoryEditState(versionHistory) {
     if (!isPlainRecord(element)) return element;
     const { settlement } = element;
     if (!isPlainRecord(settlement)) return element;
-    const scrubbed = scrubImportedEditState(settlement);
+    // …and the live record's seed scrub (point 129, ruling 129-S10): a revert promotes this
+    // snapshot onto the live record, so a seed left here is one click from the live world.
+    const scrubbed = scrubImportedSeeds(scrubImportedEditState(settlement));
     if (scrubbed === settlement) return element;
     moved = true;
     return { ...element, settlement: scrubbed };
@@ -658,9 +660,10 @@ export function prepareSettlementEntry(rawEntry, meta = {}) {
   // tick of this campaign ever minted and the pulse writer that enforces the
   // no-backfill law never sees an import. Reference-identical when there is nothing
   // to strip, which is every settlement in every dark campaign.
-  // …and a PHANTOM record's own seed with them (point 129, ruling 129-S9): the record is kept,
-  // its seed is not, so no seed a file names reaches the Forge.
-  const settlement = scrubImportedPhantomSeed(scrubImportedEditState(scrubImportedTreasury({
+  // …and EVERY seed the record carries with them (point 129, rulings 129-S9 and 129-S10): a
+  // PHANTOM record's own seed (the record is kept, its seed is not, so no seed a file names
+  // reaches the Forge), and the seed keys of `config` and the saved configuration `_config`.
+  const settlement = scrubImportedSeeds(scrubImportedEditState(scrubImportedTreasury({
     ...normalized,
     neighbourNetwork: [],
     neighborRelationship: null,
