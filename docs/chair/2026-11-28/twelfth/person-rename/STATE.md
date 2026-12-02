@@ -1,3 +1,12 @@
+# PERSON-RENAME 4 — LIVE STATE, updated 13:40 UTC on 2026-12-02: K12-S37 BUILT; THE TIP IS THIS COMMIT
+
+- **READER 124d ADDENDUM 7 on 3ee4b445c: STANDS WITH NAMED LIMITS** (the cut rule met; 124d stays in the release). One finding, ruled CURED (K12-S37): a name that holds his own name ("Old <P>", "Sir <P>", "<P> the Elder", "Young <P>"), then the put-back, was refused. The text arm now masks what his own rename rewrites (`personRewriteFormsOf`, the cascade's own steps) before it looks for the new name. Red first `results/cut3/s37-red-first.txt`; mutants M37, M37b red (58 planted, 57 red, W4 equivalent).
+- **K12-S37 (2), CORRECTED:** `writerReach` was never red at the tip and no register was touched; this seat read the assertion backwards (TIP, gates).
+- **CONFIRMED at this commit's code:** births 1,800 of 1,800; first paint +1,259 raw (K12-S35); typecheck 167 / strict 1,113; `tests/lint` the line's 4 plus the census (by its door, last: 3,912 files, titles 32,669); the touching set 43 files, 514 of 514.
+- **Next:** "TIP? 124d <sha>" with `git diff --stat 3ee4b445c <sha>`; then idle.
+
+---
+
 # PERSON-RENAME 4 — LIVE STATE, updated 12:50 UTC on 2026-12-02: K12-S25 TO K12-S36 BUILT; FINAL 6 AND ADDENDUM 6 ANSWERED IN ONE TABLE; THE TIP IS THIS COMMIT
 
 - **The TIP's section** "K12-S25 TO K12-S34" (`TIP-124d.md`) holds the rule, the sentences for the owner's veto, the measures, the grid, the walk, production's towns (L16), the ONE TABLE answering every row of FINAL 6 and ADDENDUM 6, the mutants, the gates, and the limits renumbered L1 to L21.
