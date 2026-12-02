@@ -2528,3 +2528,9 @@ finding outside the leak; pull request #74.
   at 3ee4b445c it is 52 of 52 green, as the reader found. The `--write` it asked for was never needed; its permission check refused it
   rightly. JOIN B told. `ACK K12-S37`: the text arm masks the forms his own next rename would rewrite before it looks for N.
 - 14:08 UTC on 2026-12-02: PAGE-TRUTH 3 `ACK 128-S15` (14:04): measuring first (a kept-office reroll, 21 towns x 5 seeds, at f6e81a0fa, fea8cff6b and the line).
+- 14:12 UTC on 2026-12-02: **128-S15 (1) MEASURED (PAGE-TRUTH 3, 14:07): 128's TIP f6e81a0fa ALONE DOUBLES AN OFFICE: THE CHAIR'S 128-S14 (3) REGRESSED THE LINE BY
+  ITSELF, AND THE POINT DID NOT STAND AT f6e81a0fa THOUGH ITS READER AND THE CHAIR SAID SO.** 21 V villages (dp-village-126 and 100 to 119),
+  the first two unique-role cards kept in turn (42 keepers), five reroll seeds, 210 rerolls: a second holder of the kept card's role in 105
+  of 210 at f6e81a0fa (all five seeds for the first keeper of every town: the office); 0 of 210 at fea8cff6b; 0 of 210 at the line. Neither
+  the reader's 440 rerolls (which watched dealing lines and kept cards, not offices) nor births could show it; the join showed it through
+  127's test. The builder is taking (3) out (128-S15 (2) to (5)). SAID TO THE OWNER: page truth is "one small change pending", not standing.
