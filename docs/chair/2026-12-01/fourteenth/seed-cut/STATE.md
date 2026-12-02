@@ -1,4 +1,4 @@
-# SEED-CUT (point 129) STATE (updated 2026-12-02, 00:27 UTC by `date -u`)
+# SEED-CUT (point 129) STATE (updated 2026-12-02, 01:29 UTC by `date -u`)
 
 Branch `lane/seed-cut-129-2026-12-01`, started at the line `lane/join-2026-11-14` 08bbea4e7. `TIP-129.md` holds the units, the measures and the registers.
 
@@ -8,4 +8,8 @@ Branch `lane/seed-cut-129-2026-12-01`, started at the line `lane/join-2026-11-14
 
 **By message only (rule 13):** D10; the owner's count and UPDATE for stored default realm names; the note on U4's commit message.
 
-**Next step:** none owed; the chair's reading of the TIP.
+**Ruling 129-S4 (the reader's two findings on f362a9561), in progress:**
+- Committed and pushed: U4c cc0c36bb8 (a stored default realm name imports plain, and prints plain by its one shape where no record is at hand); U2b ed382e24c (both export files carry no seed by value: the receipt's seed and its evidence value leave, every seed value inside a string is redacted).
+- CONFIRMED: the value search over all 1,800 C and V towns and 50 realms: 0 hits at the tip, every town hit twice at f362a9561; red at f362a9561 (6 tests), green after, 5 mutants red; a re-imported town behaves as at f362a9561 (restore, reroll, history page, PDF: equal on three births); the owner's second count and UPDATE rehearsed on PGlite and sent by message; U4c and U2b cherry-pick cleanly onto master in sequence.
+- Running: the import-graph slice of the changed files at the tip, then at f362a9561 (the first run was lost to a container restart).
+- Next: births, `tests/lint` with the phone census, typechecks, registers by their doors (the lighting census last), the TIP.
