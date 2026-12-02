@@ -67,3 +67,30 @@ describe('124e-16: the said form comes back as written, after a fresh rename and
     });
   }
 });
+
+/**
+ * THE NAMED LIMIT (the chair's ruling 124e-18 (2), (3)): an ARTICLELESS said form written bare ("Monster Hunters answer", for
+ * "Monster Hunters / Adventurers"; "Crown Creditors", for "Crown Creditors (Noble Coalition)") cannot be told from its label on
+ * the way back: the fresh name stands for either, so the back writes the FULL LABEL where the short form stood (the right power,
+ * a longer name). Held here as the limit, by name, so that a later cure turns this test, not a regression. 2 powers x 14
+ * positions x the possessive = 28 cells a power, 56 in all. The record's own homes write the form with "the", which comes back.
+ */
+describe('124e-18: THE LIMIT, named: an articleless said form written bare comes back as the full label', () => {
+  const BARE = Object.entries(PROSE_FORMS).filter(([label, said]) => said !== label && !/^the /i.test(said));
+  test('the two powers, and 56 cells', () => {
+    expect(BARE.map(([label]) => label)).toEqual(['Monster Hunters / Adventurers', 'Crown Creditors (Noble Coalition)']);
+    expect(BARE.length * Object.keys(POSITIONS).length * 2).toBe(56);
+  });
+  for (const [label, said] of BARE) {
+    test(`${label}: "${said}" written bare, renamed and back, reads the full label in every position`, () => {
+      for (const make of Object.values(POSITIONS)) for (const poss of ['', '\'s']) {
+        const text = make(`${said}${poss}`);
+        const record = { name: 'Ripacolonia', powerStructure: { factions: [{ faction: label }] }, coherenceNotes: [{ note: text }] };
+        const r1 = structuredClone(record);
+        applyFactionRenameToSettlement(r1, label, FRESH, { storeKind: true });
+        applyFactionRenameToSettlement(r1, FRESH, label, { storeKind: true });
+        expect(r1.coherenceNotes[0].note).toBe(make(`${label}${poss}`));
+      }
+    });
+  }
+});
