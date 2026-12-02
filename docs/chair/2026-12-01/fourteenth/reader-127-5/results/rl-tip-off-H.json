@@ -1,0 +1,30 @@
+{
+ "towns": 528,
+ "missing": 0,
+ "leavesA": 8818,
+ "leavesB": 8818,
+ "differ": 0,
+ "onlyA": 0,
+ "onlyB": 0,
+ "townsDiffer": 0,
+ "govTowns": 0,
+ "govTownsDiffer": 0,
+ "nonGovTownsDiffer": 0,
+ "byKey": {
+  "role": {
+   "leaves": 4664,
+   "differ": 0
+  },
+  "npc1Role": {
+   "leaves": 2077,
+   "differ": 0
+  },
+  "npc2Role": {
+   "leaves": 2077,
+   "differ": 0
+  }
+ },
+ "pairs": {},
+ "nonGovEx": [],
+ "govList": []
+}
