@@ -18,6 +18,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { presentationOnce } from '../../../src/generators/npc/dealingGuard.js';
 import { NPC_PRESENTATION_MODES } from '../../../src/data/npcData.js';
 import { getStressHistory } from '../../../src/generators/npcGenerator.js';
+import { enrichNpcCoherence } from '../../../src/generators/narrativeGenerator.js';
 import { titleLinesFor } from '../../../src/generators/people/poolMap.js';
 import { DEALING_POOL_OF_FIRST_LINE } from '../../../src/data/people/dealingLines.js';
 import { applyUserEdit } from '../../../src/domain/userEdits.js';
@@ -221,5 +222,30 @@ describe('POINT 128 U4 (128-S14 (3)): the merge removes exactly the cards the gu
     const out = regenNPCsPipeline(edited, edited.config, { seed: 'rdd-C-dp-city-23-1' });
     expect(unforcedRepeats(out.npcs || [])).toEqual([]);
   });
+});
+
+/**
+ * THE DISPLACED CARD HOLDS NOTHING FROM THE START (READER 128 DELTA's surviving mutant E08; the chair's ruling 128-S14 (6)).
+ * The overlay's starting held set counts every card's line but the displaced one's: the card a keeper replaces leaves the
+ * town, so its line is free to the cards dealt before it as well as after. A staying card's line is not. One town
+ * (C dp-town-27), its first three cards, each given a secret of selling information (the dangerous mode, three rows, so
+ * never all held), the LAST card wearing that mode's first row (the cards before it are dealt while it still stands in
+ * the starting set); the overlay run on 24 streams. THE MUTANT E08 (the displaced card's line counted again at the
+ * start) deals that row to neither card before it.
+ */
+describe('POINT 128 U4 (128-S14 (6), E08): the displaced card\'s line is free to the town from the overlay\'s first deal', () => {
+  it('C town dp-town-27: with the last card displaced a card before it is dealt its row; with it staying none is', () => {
+    const town = born('town', 'dp-town-27');
+    const row = NPC_PRESENTATION_MODES.dangerous_presents_safe[0];
+    expect(NPC_PRESENTATION_MODES.dangerous_presents_safe.length).toBe(3);
+    const npcs = town.npcs.slice(0, 3).map((n, i) => ({ ...n, secret: { ...(n.secret || {}), what: 'Has been selling information to a rival town.' }, ...(i === 2 ? { presentation: row } : {}) }));
+    expect(npcs.slice(0, 2).filter((n) => n?.presentation?.behaviour === row.behaviour)).toEqual([]);
+    const dealtAgain = (displaced) => ['e08-a', 'e08-b', 'e08-c', 'e08-d', 'e08-e', 'e08-f', 'e08-g', 'e08-h', 'e08-i', 'e08-j', 'e08-k', 'e08-l',
+      'e08-m', 'e08-n', 'e08-o', 'e08-p', 'e08-q', 'e08-r', 'e08-s', 'e08-t', 'e08-u', 'e08-v', 'e08-w', 'e08-x']
+      .filter((label) => onStream(label, () => enrichNpcCoherence({ ...town, npcs }, { displaced }))
+        .out.some((n) => n?.id !== npcs[2].id && n?.presentation?.behaviour === row.behaviour));
+    expect(dealtAgain(new Set()), 'the last card stays: its row is held').toEqual([]);
+    expect(dealtAgain(new Set([2])).length, 'the last card displaced: its row is free').toBeGreaterThan(0);
+  }, 120_000);
 });
 

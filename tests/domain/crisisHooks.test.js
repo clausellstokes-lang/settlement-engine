@@ -307,7 +307,7 @@ describe('R1: the next-in-line note of a stored cast reason is never printed in 
  * POINT 128 U1, THE RULE "NO NEW FACT" (READER 128's finding 5; the chair's ruling 128-S7 F5, 2026-12-01). U1 turned the
  * occupation's "someone the players will recognise" into "someone everyone here knows": a fact the town never gave (C
  * dp-city-23 printed "…include Pilgrim Noll, someone everyone here knows." of a luxury merchant of minor importance). Now the
- * line names the person and stops; with no collaborator cast, "someone here". And U1 turned the succession's "have each
+ * line names the person and stops; with no collaborator cast, no filler: the hook ends at "known faces." (128-S8, 128-S9). And U1 turned the succession's "have each
  * approached the players for support" into "are each gathering support", the clause the town's own tension already prints
  * (tensionCauses, historyData), so a page said it three times (C dp-city-34): the party clause is now deleted whole.
  * Red at edcb04ae2 on all three; THE MUTANT: either old wording put back reds its arm.
