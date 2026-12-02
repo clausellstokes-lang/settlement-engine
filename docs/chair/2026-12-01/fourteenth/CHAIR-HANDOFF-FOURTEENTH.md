@@ -1981,3 +1981,20 @@ finding outside the leak; pull request #74.
   06:13 message shows K12-S28 read). THE JOIN: JOIN A seated 06:11. THE SEED PATCH: cut, its lint pair running, the pull request next. WITH
   THE OWNER, unchanged: #76's merge, the deploy, migration 204; the security SQL step (v2 file); the repository's visibility (public at
   04:36); his vetoes. Re-armed: a one-shot at 09:14 UTC (trig_01SwJ4ggtutY9SbM8B9UXN7T).
+- 06:22 UTC on 2026-12-02: **A FOURTH STOPPER ON 124e (READER 124e-2 on 3e0d0a95d, 06:17; through `useStore.renameFaction`, tip and line): A FRESH NAME THAT OPENS
+  WITH "The", RENAMED AND PUT BACK, ADDS "The" AT A SENTENCE HEAD OF THE COPY; RULING 124e-21.** C dp-town-14, copy thesis "Merchant Guilds
+  hold the market at Ripacolonia. …" to "The Iron Hand" and back = "The Merchant Guilds hold the market at Ripacolonia. …"; Town Mayor and V
+  dp-city-32 Council of Syndics the same; the line byte for byte. Cause: `factionRename.js :: substituteCore`, the head arm, now run on the
+  copy's prose. 46 of the reader's 61 powers fail that put-back in the copy; the record clean. No refused act; the name is new, and a DM typing
+  "The <something>" is ordinary: THE DOOR DOES NOT REFUSE IT. The chair's reading: at a sentence head "The Iron Hand" stands for two births
+  (with and without the article); without memory one of them loses an article whichever arm wins. **RULED 124e-21 (sent `now`, same tip):**
+  measured over the copies and the extended grid for both arm orders; the order that leaves fewer is built; THE BAR for this class: every leaf
+  equals birth except that an article "The" may be gained or lost at a sentence head; never "The The"; the power the same; a second round trip
+  changes nothing more; counted and NAMED in plain words; a test pins it as a limit; no memory built. FOR THE OWNER (vetoable).
+- 06:22 UTC on 2026-12-02: READER 124d's CORRECTION to its STOPPER 1: stoppers 1, 2 and 4 are THE LINE'S CLASSES left open by the guard, not "worse than the line"
+  (its walk, both trees, 15 people, length 3: a service's name: the tip fails 225 nodes, its put-backs alone, 7 leaves each; the line 1,800,
+  1 leaf each; a history event's name: the tip 720 nodes in 6 people; the line 1,800 in 15; no such letter: 5,985 nodes, 0 failing on either
+  tree). They fail the bar's absolute terms; the widened guard closes them. Noted; no ruling.
+- 06:22 UTC on 2026-12-02: THE SEED PATCH: `tests/lint` whole on its base 198 files, 3,024 tests, all green; on the patch one red, the lighting census (titles
+  27,960 to 27,962); refrozen by its own door on the clean tree (2fc6d1f40: titles 27,962, suiteTitles 7,445; files, parked, credited
+  unmoved); the walker green without the switch (34 of 34). The branch is being pushed; the pull request follows.
