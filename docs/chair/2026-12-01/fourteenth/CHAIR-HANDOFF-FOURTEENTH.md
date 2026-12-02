@@ -1744,3 +1744,12 @@ finding outside the leak; pull request #74.
   true); (2) the 3.9 per cent a NAMED LIMIT under SEED-5; (3) the held reverts pushed as a SECOND branch
   `lane/seed-cut-129-held-reverts-2026-12-02` (the four reverts and the registers they move), checked mechanically by the reader, so the
   owner's answer either way lands a tip already read; (4) the tip held at 9885adc1a.
+- 05:06 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-13` (04:59). **ITS STOPPER ON 124e-13 (c) (05:06): THE RECORD HOLDS NO BORN NAME; RULING 124e-14; THE CHAIR'S (c)
+  ASSUMED A STORED NAME THAT DOES NOT EXIST.** A power's row keeps only its present name. The one structural reading (the governing power may
+  take its government house's name) excepts the 116 rightly and 1,180 other towns wrongly ("Elder Council" could take "Household elder").
+  Its options: (i) strike (c), the DM's undo being the queue's snapshot undo, which never asks the door (read, not yet measured); (ii) store the
+  old name owner-only at the first rename (a persistence-shape change). **RULED 124e-14: (i).** No exception at the door, no new stored key in
+  this point. Conditions: the snapshot undo MEASURED byte for byte on a committed rename (10 of the 116 and 10 others, record and copy) and how
+  long it stays reachable; if it does not restore, the builder stops; the NAMED LIMIT in plain words with its count: in the 116 towns a DM who
+  renames the power cannot TYPE its born name back (the door refuses with the carried sentence), undo restores it while undo reaches; a test
+  holds the refusal as printed; in the walk a refused put-back is a refused act. FOR THE OWNER (vetoable): this trade.
