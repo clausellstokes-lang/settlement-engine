@@ -1680,3 +1680,5 @@ finding outside the leak; pull request #74.
   +357, the guard +295). Why: the guard is the chair's own ruling on the owner's word, and a refusal at the store's writer must be in the eager
   path to refuse before a save moves; the reader attributes the +295 and says whether any of it can leave first paint. The register is not moved
   by a point (127-38). The builder HOLDS its tip for the reader's FINAL.
+- 04:41 UTC on 2026-12-02: READER 124e's second seat is session_019yED1RKANmqAM2Y2nFk7D2 (`lane/reader-124e-2-2026-12-02`). POWER-CASCADE 2 told 124e-11 and to HOLD
+  its tip until the reader's FINAL is forwarded.
