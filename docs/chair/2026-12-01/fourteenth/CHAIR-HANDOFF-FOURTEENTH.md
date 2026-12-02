@@ -2415,3 +2415,15 @@ finding outside the leak; pull request #74.
   the refusal stands; the guard is not reshaped to hide the read. FOR JOIN B: the chair (who holds the signings) runs that door on the
   joined tip, a clean tree, shrink-only. Births 1,800 of 1,800; first paint +1,259 (K12-S35). The builder told the line moved to 3b04efafc
   and NOT to merge it (its tip is judged against 08bbea4e7; the join seat merges).
+- 12:40 UTC on 2026-12-02: **`TIP? 124d` 3ee4b445c53b5c8efcc0f48a8509556d32de3ba8 (PERSON-RENAME 4; K12-S25 to K12-S36 in ONE tip; the remote tip checked by the
+  chair; base 08bbea4e7); PASSED to READER 124d for ITS ONE ADDENDUM, THE LAST READING (the cut rule).** Its claims: rows 1 to 4 CURED
+  (`personNameRefusal`'s holder, text, lookup and collision arms at every door; the AI copy and its daily life read); row 5 NAMED L17 (the
+  bracket-kept possessive; both births collide on the forward text); the batch door's sentence on the receipt; the queue read at authoring
+  (exact, form, case and spacing variants); twins renamed apart by card id (by-name homes stay: L1, narrowed); L2 rewritten, L8 gone; Y15
+  and Y19 killed; 25,208 lower-case names refused, 753 open, 0 of them a card's lookup key. **THE DOOR'S COST TO A DM, under the predicate as
+  built: born names 0.07 per cent refused; typed pairs 0; the family case 0; the door's median 27 ms.** L16 (the production put-back): 793
+  of 2,578 unnarrated; 2,578 of 2,578 narrated via the card editor. Its walk: 45 people, 23 letters, length 3: 11,490 nodes; 30,774 refused
+  acts, all byte for byte; 0 unexpected outcomes and 0 conservation breaks outside L3's one born collision; 1,585 of 1,585 put-backs.
+  Mutants 55 of 56 (W4 equivalent). Births 1,800 of 1,800; first paint +1,259 raw (K12-S35); typecheck 167 / 1,113; its touching set 43
+  files, 510 of 510; `tests/lint` the line's four and the one ruled red (K12-S36), the census by its door last (3,912 files).
+  UNVERIFIED by it: act orders beyond length 3; a real model's narration; L5's tick-named newcomers.
