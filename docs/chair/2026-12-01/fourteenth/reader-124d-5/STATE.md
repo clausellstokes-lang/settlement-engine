@@ -37,6 +37,8 @@
 | the h walk ("Old <name>"; queues 13 and 14, the `half` kind corrected twice) | the tip's I1 only in h > b > P > f and h > b > P > h (26 record / 68 copy each: "Old Odalric Venn", "Old Old ..."); the what-if equal to the tip node for node (the invariant does not touch it); I2 0 never twinned; every failing tip sequence of both alphabets holds b (or x) |
 | **THE ADDENDUM** | `ADDENDUM-5-READER-124D.md`: not closable by one invariant on the text; one guard on the act (b and x refused or kept qualified, the owner's product rule) closes the walk but for F1; otherwise ids |
 | **THE ADDENDUM MESSAGE SENT 02:09 UTC (delivered)** | 399 words, first line `READER 124d ADDENDUM 5 on a9652ae56`, naming this branch at 92a12f063b |
+| the chair's two later messages (read 02:12 UTC) | 01:05 UTC (delivered late): RULING CUT-2, 124d cut from this release, the long addendum not to be run (it had already run). 02:10 UTC: the addendum received; three roads put to the owner: (A) keep the cut; (B) the product's guard plus a sixth tip on 96e6b30f7 with this seat's walk as the bar; (C) no guard, the planted invariant and the drop chain named as one limit for ids. Nothing more asked; the seat stays idle, and would take the sixth reading under (B) or (C) |
+| one line sent 02:13 UTC (delivered) | road (C) is not clean: under the invariant the drop chain still shows broken names (h > b > P > f, h > b > P > h: 26 record / 68 copy leaves each) and six short put-backs; its limit must name broken forms, or the stop rule fires |
 
 ## NEXT
 - Idle (no polling, no interim message) until the chair passes a new tip or asks. The FINAL and the ADDENDUM are sent; nothing of this seat is owed.
