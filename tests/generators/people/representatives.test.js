@@ -24,6 +24,9 @@ import { isVeiledPower, veiledOfInstitution } from '../../../src/domain/people/c
 import { leaderHouseOf, officeLiteralOf } from '../../helpers/dualHatOracle.js'; // COHERENCE-POWERS-3 (F9): the expectation's own oracle, literals
 import { backingArchetypeOf } from '../../../src/domain/dossier/powerSupport.js';
 
+/** 127's eight faces, WRITTEN HERE (127-35; an oracle independent of src's table, 127-34 (b)) */
+const FACES_127_IN_TEST = Object.freeze(['the dean', 'the bishop', 'the hospitaller', 'the reeve', 'the granary reeve', 'the peat-reeve', 'the priest', 'the elder priest']);
+
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /**
  * PEOPLE-0 §1 on the soak 1,000: the FACE column's minimum, and its maximum plus the JUDGMENT
@@ -80,6 +83,9 @@ function assertCast(s, label) {
     // office in its `role` beside its house's title; every other card's role is its title (M-1b)
     if (hat && card.memberships.some((m) => m.power === governingName && m.rank === 1)) {
       expect(card.role, `${label}: ${card.id} the leader's office`).toBe(officeLiteralOf(governingName, s.tier));
+    } else if (FACES_127_IN_TEST.includes(card.institution?.title)) {
+      // CULTURE-TRUE 127 (the fourteenth chair's 127-35): a 127 face's ROLE keeps the face word, as on the line; its title takes the form
+      expect(card.role, `${label}: ${card.id} a 127 face's role is the face word (127-35)`).toBe(card.institution.title);
     } else expect(card.role, `${label}: ${card.id} role is the title (M-1b)`).toBe(card.title);
     // FIX-PUBLIC-VEIL: the veil bit is stamped at birth, a boolean, and equal to the one predicate read on the FINAL record
     expect(typeof card.institution.veiled, `${label}: ${card.id} carries the veil bit`).toBe('boolean');

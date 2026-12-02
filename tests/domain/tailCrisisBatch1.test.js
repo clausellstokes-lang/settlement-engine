@@ -57,7 +57,8 @@ const hooks = (s) => (s.economicViability?.plotHooks || []).map((/** @type {any}
 /** [seed, surface, sentence that must NOT print, what prints in its place] */
 const FALSE = [
   ['r2s-plague_onset-hamlet-1', faith, 'Devotion runs deep, and the rites set the rhythm of the week.', 'Devotion runs deep, but while the quarantine holds the rites are kept at home, not together.'],
-  ['r2s-plague_onset-hamlet-0', faith, 'its people walk to the next village’s parish church for the rites', 'In better times the hamlet’s people walk to the next village for the rites; while the quarantine holds, they do not.'],
+  // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
+  ['r2s-plague_onset-hamlet-0', faith, 'its people walk to the next village’s house of worship for the rites', 'In better times the hamlet’s people walk to the next village for the rites; while the quarantine holds, they do not.'],
   ['r2r-thorp-58', faith, 'Most folk attend the rites through the year.', 'In better times most folk attend the rites through the year; while the road is barred they keep them at home.'],
   ['r2r-thorp-41', faith, 'Devotion runs through every part of life here, and few miss a rite.', 'while the quarantine holds the rites are kept at home, and few miss one.'],
   ['r2s-insurgency-hamlet-0', summary, 'has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits.', 'have stopped obeying the government. They stall, their taxes go unpaid, and they wait.'],
@@ -79,8 +80,8 @@ const FALSE = [
 
 /** [seed, surface, true sibling that must still print] */
 const KEEP = [
-  ['r2r-thorp-0', faith, 'The thorp has no church of its own; its people walk to the next village’s parish church for the rites.'],
-  ['r2r-thorp-58', faith, 'the siege keeps its people from the next village’s parish church'],
+  ['r2r-thorp-0', faith, 'The thorp has no house of worship of its own; its people walk to the next village’s house of worship for the rites.'],
+  ['r2r-thorp-58', faith, 'the siege keeps its people from the next village’s house of worship'],
   ['r2s-monster_pressure-city-0', summary, 'caravans go missing, and a farmstead was lost to fire last week. Its defences were built for quieter times.'],
   ['r2s-slave_revolt-town-0', summary, 'Whole work gangs have downed tools and will not take them up again.'],
   ['r2r-thorp-16', summary, 'The governing authority is demanding sacrifice while certain families are quietly thriving on contracts.'],

@@ -76,7 +76,7 @@ export default function SettlementDetailEditNames({
                       they're renaming — so it reads at BODY (AA), not chrome
                       MUTED (P7). */}
                   <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY,minWidth:130,flexShrink:0}}>
-                    {npc.role}
+                    {officeAsHeld(npc)}
                   </span>
                   {isEditing
                     ? <><input
@@ -170,3 +170,4 @@ export default function SettlementDetailEditNames({
       </div>
   );
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33, 127-34): the one print door of a person's office; at the end of the file, so no cited line moves

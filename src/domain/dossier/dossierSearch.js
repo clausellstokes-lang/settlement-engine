@@ -273,7 +273,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition,
+        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? t.value : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npc.goal)?.short, npc.goal] : []),
       ],
@@ -348,13 +348,16 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       raw: row, meta: {},
     });
   }
+  // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role is indexed as it prints, through the one print door, by the tie's
+  // person (this town's card, by id, else by name)
+  const personOf = (/** @type {unknown} */ id, /** @type {unknown} */ name) => people.find((p) => id != null && asRecord(p)?.id === id) || people.find((p) => asRecord(p)?.name === name) || null;
   asList(view.relationships).forEach((tie, i) => {
     const rel = asRecord(tie);
     if (!rel) return;
     push({
       type: 'tie', key: `tie:${i}`, tab: 'relationships', id: null,
       names: [rel.npc1Name, rel.npc2Name],
-      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, rel.npc1Role, rel.npc2Role],
+      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, officeAsHeld(personOf(rel.from, rel.npc1Name), rel.npc1Role), officeAsHeld(personOf(rel.to, rel.npc2Name), rel.npc2Role), rel.npc1Role, rel.npc2Role], // 127-35 (5): printed, and stored
       prominence: 0,
       raw: rel, meta: { tieType: asText(rel.type) },
     });
@@ -587,3 +590,4 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
   const enumeration = enumerateDossierObjects(settlement, viewer, options);
   return { settlement: enumeration.settlement, ...rankDossierObjects(enumeration, query, options) };
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

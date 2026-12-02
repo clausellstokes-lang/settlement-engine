@@ -1209,8 +1209,8 @@
   "src/generators/factionDynamics.js": {
    "faith": [
     {
-     "line": "const govIsTheocratic = (gov.faction || '').toLowerCase().includes('church') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "const govIsTheocratic = governmentMatchName(gov.faction || '').toLowerCase().includes('church') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"const govIsTheocratic = (gov.faction || '').toLowerCase().includes('church') ||\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
      "line": "const isRel = n.includes('religious') || n.includes('church') || n.includes('clergy');",
@@ -1321,8 +1321,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "factions.find(f => f.faction?.toLowerCase().includes('religious') || f.faction?.toLowerCase().includes('church'))",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "factions.find(f => f.faction?.toLowerCase().includes('religious') || governmentMatchName(f.faction).toLowerCase().includes('church'))",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"factions.find(f => f.faction?.toLowerCase().includes('religious') || f.faction?.toLowerCase().includes('church'))\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
      "line": "i => (i.name || '').toLowerCase().includes('church') || (i.name || '').toLowerCase().includes('parish'),",
@@ -1557,8 +1557,8 @@
   "src/generators/legacyGenerator.js": {
    "faith": [
     {
-     "line": "const relPow = factionStrength(factions, f => f.faction?.toLowerCase().match(/church|religio|clergy|temple/));",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "const relPow = factionStrength(factions, f => governmentMatchName(f.faction).toLowerCase().match(/church|religio|clergy|temple/));",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"const relPow = factionStrength(factions, f => f.faction?.toLowerCase().match(/church|religio|clergy|temple/));\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     }
    ],
    "magic": [
@@ -1601,12 +1601,12 @@
   "src/generators/narrativeGenerator.js": {
    "faith": [
     {
-     "line": "!govFaction.faction.toLowerCase().includes('church') &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "!governmentMatchName(govFaction.faction).toLowerCase().includes('church') &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"!govFaction.faction.toLowerCase().includes('church') &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
-     "line": "!govFaction.faction.toLowerCase().includes('temple') &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "!governmentMatchName(govFaction.faction).toLowerCase().includes('temple') &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"!govFaction.faction.toLowerCase().includes('temple') &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
      "line": ": hasInst('church') || hasInst('cathedral') || hasInst('parish')",
@@ -1617,8 +1617,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "f.faction?.toLowerCase().includes('church') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "governmentMatchName(f.faction).toLowerCase().includes('church') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"f.faction?.toLowerCase().includes('church') ||\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     }
    ],
    "healer": [
@@ -1697,12 +1697,12 @@
   "src/generators/npcGenerator.js": {
    "faith": [
     {
-     "line": "f.faction?.toLowerCase().includes('church') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "governmentMatchName(f.faction).toLowerCase().includes('church') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"f.faction?.toLowerCase().includes('church') ||\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
-     "line": "f.faction?.toLowerCase().includes('temple') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "governmentMatchName(f.faction).toLowerCase().includes('temple') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"f.faction?.toLowerCase().includes('temple') ||\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     }
    ],
    "docks": [
@@ -1899,8 +1899,8 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": ": governingFaction && governingFaction.includes('Church Council')",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": ": governingFaction && governmentMatchName(governingFaction).includes('Church Council')",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \": governingFaction && governingFaction.includes('Church Council')\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
      "line": "name.includes('cathedral') ||",
@@ -1957,31 +1957,31 @@
   "src/generators/power/stressFactions.js": {
    "faith": [
     {
-     "line": "(De.faction.toLowerCase().includes('religious') || De.faction.toLowerCase().includes('church')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(De.faction.toLowerCase().includes('religious') || governmentMatchName(De.faction).toLowerCase().includes('church')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(De.faction.toLowerCase().includes('religious') || De.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
-     "line": "(N.faction.toLowerCase().includes('religious') || N.faction.toLowerCase().includes('church')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(N.faction.toLowerCase().includes('religious') || governmentMatchName(N.faction).toLowerCase().includes('church')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(N.faction.toLowerCase().includes('religious') || N.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
-     "line": "(he.faction.toLowerCase().includes('religious') || he.faction.toLowerCase().includes('church')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "(he.faction.toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"(he.faction.toLowerCase().includes('religious') || he.faction.toLowerCase().includes('church')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
-     "line": "he.faction.toLowerCase().includes('church') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "governmentMatchName(he.faction).toLowerCase().includes('church') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"he.faction.toLowerCase().includes('church') ||\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
-     "line": "he.faction.toLowerCase().includes('church') ||",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
+     "line": "governmentMatchName(he.faction).toLowerCase().includes('church') ||",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"he.faction.toLowerCase().includes('church') ||\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
+    },
+    {
+     "line": "governmentMatchName(he.faction).toLowerCase().includes('temple')) &&",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason — CULTURE-TRUE 127 (the chair's 127-19, 2026-11-30): RE-WORDED from \"he.faction.toLowerCase().includes('temple')) &&\" by 127-13's door (the power's name read through governmentMatchName): the same fact, the same layer, banked by hand; the old line goes out by the door"
     },
     {
      "line": "he.faction.toLowerCase().includes('monastery')) &&",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
-     "line": "he.faction.toLowerCase().includes('temple')) &&",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     }
    ],

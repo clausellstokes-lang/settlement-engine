@@ -16,6 +16,7 @@
  */
 import { STRESS_ECONOMIC_EFFECTS } from '../../data/npcData.js';
 import { resolveTieKey } from '../../domain/roles/roleClass.js';
+import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i))
 
 /**
  * @param {any} archetype the kind `computeRelTension` drew (a STRESS_ECONOMIC_EFFECTS entry)
@@ -28,8 +29,8 @@ export function tieArchetype(archetype, npc, partner) {
   if (!key) return archetype;
   const { key: resolved, refused } = resolveTieKey(
     key,
-    { role: String(npc?.role ?? ''), npc },
-    { role: String(partner?.role ?? ''), npc: partner },
+    { role: String(cultureTrueFaceOfRole(npc) ?? ''), npc }, // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (cultureTrueFaceOfRole/cultureTrueFaceOfTitle, TAIL-TITLES K-C's law), today's answers kept
+    { role: String(cultureTrueFaceOfRole(partner) ?? ''), npc: partner },
     `${String(npc?.id ?? '')}>${String(partner?.id ?? '')}`,
   );
   return refused ? /** @type {Record<string, unknown>} */ (STRESS_ECONOMIC_EFFECTS)[resolved] : archetype;

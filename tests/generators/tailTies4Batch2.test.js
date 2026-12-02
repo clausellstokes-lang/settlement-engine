@@ -43,7 +43,10 @@ const NOT = [
   ['r2r-city-14', 'are never searched on', 'Hired blades', 'are never troubled by anyone who answers to'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-45's and r2r-city-1's ties lit draw other lines; the lowest r2r-city whose tie draws each reworded
   // line is city-20 (20 23 26 59 80 87 of 200) and city-35 (35 39 40 42 64 73 of 200), the house the one its military end holds
-  ['r2r-city-20', 'needs a prisoner released', 'Professional city watch', 'needs a blind eye,'],
+  // RE-PICKED (CULTURE-TRUE 127, 127-16): r2r-city-20 is governed by "High Temple Council", the renamed government whose towns
+  // U6b re-deals (the chair's 127-11), and its watch's tie now draws another line; the lowest r2r-city whose tie draws the
+  // reworded line with its military end the Professional city watch is city-26 (23 and 59 hold it on other houses)
+  ['r2r-city-26', 'needs a prisoner released', 'Professional city watch', 'needs a blind eye,'],
   ['r2r-city-17', 'commands the patrols and', "Veteran's lodge", "people go, and"],
   ['r2r-city-17', 'awkward questions about how few arrests are made', 'Mercenary quarter', "people never meet any trouble"],
   ['r2r-town-26', 'arrest records against the coin', "Warden's Lodge", 'against what'],

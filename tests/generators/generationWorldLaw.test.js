@@ -622,7 +622,7 @@ describe('full-pipeline world-law enforcement', () => {
     expectAbsentWithAnchor(
       mundaneSettlement.npcs.map(npc => npc.title),
       'the wizard',
-      'the dean',
+      'the senior priest', // CULTURE-TRUE 127 (U3 (ii), the chair's 127-3): the dean's card, measured present on this seed, prints the dean's form (a man here)
       'magic-disabled cast titles',
     );
     expectAbsentWithAnchor(

@@ -65,6 +65,7 @@ export const CRISIS_CAST_TUNING = Object.freeze({
     temporary: 1,
   }),
 });
+import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i)): a matcher reads the face key
 
 // ── The vocabulary ────────────────────────────────────────────────────────────────────────
 
@@ -702,7 +703,7 @@ export function bruntCandidates(s, kind, stakes) {
     for (const f of hit) {
       const members = membersOf(s, factionName(f)).reverse(); // the least powerful first
       const least = leastSayOf(members);
-      const touching = members.filter((n) => base.role.test(str(n.role)));
+      const touching = members.filter((n) => base.role.test(str(cultureTrueFaceOfRole(n)))); // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM; a matcher reads the FACE KEY (cultureTrueFaceOfRole/cultureTrueFaceOfTitle, TAIL-TITLES K-C's law), today's answers kept
       for (const n of touching) out.push(npcRow(n, 'brunt', resolveSibling(CAST_REASONS.bruntBase[sys] || least, BRUNT_SIBLINGS, defence)));
       for (const n of members) if (!touching.includes(n)) out.push(npcRow(n, 'brunt', least));
       out.push(factionRow(f, 'brunt', resolveSibling(CAST_REASONS.bruntBase[sys] || CAST_REASONS.bruntLeast, BRUNT_SIBLINGS, defence)));
@@ -937,7 +938,7 @@ export function defenderCandidates(s) {
   for (const f of factionsOf(s).filter((x) => factionArchetype(x) === A.MILITARY)) {
     for (const n of membersOf(s, factionName(f))) out.push(npcRow(n, 'defender', CAST_REASONS.defenderMilitary));
   }
-  for (const n of rosterOf(s).filter((x) => /captain|guard|watch|marshal|warden|sergeant|commander/i.test(str(x.role)))) {
+  for (const n of rosterOf(s).filter((x) => /captain|guard|watch|marshal|warden|sergeant|commander/i.test(str(cultureTrueFaceOfRole(x))))) { // CULTURE-TRUE 127 (U3 (i)): the face key
     // F10 unit 4, CENSUS-1c: "holds the garrison's office" only where a garrison stands (CAST_REASON_SIBLINGS).
     out.push(npcRow(n, 'defender', resolveSibling(CAST_REASONS.defenderOffice, CAST_REASON_SIBLINGS, castReasonOptions(s))));
   }
@@ -975,7 +976,7 @@ export function treaterCandidates(s) {
   const out = [];
   if (legitimacyContested(s)) {
     for (const f of factionsOf(s).filter((x) => factionArchetype(x) === A.MERCHANT)) {
-      for (const n of membersOf(s, factionName(f))) out.push(npcRow(n, 'treater', TRADE_ROLE.test(str(n.role)) ? CAST_REASONS.treaterMerchant : CAST_REASONS.treaterMerchantMember));
+      for (const n of membersOf(s, factionName(f))) out.push(npcRow(n, 'treater', TRADE_ROLE.test(str(cultureTrueFaceOfRole(n))) ? CAST_REASONS.treaterMerchant : CAST_REASONS.treaterMerchantMember));
     }
   }
   out.push(...seatRows(s, 'treater', CAST_REASONS.treaterSeat, CAST_REASONS.treaterSeat));

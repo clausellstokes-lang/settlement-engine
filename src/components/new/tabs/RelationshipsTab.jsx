@@ -42,6 +42,9 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
   const campaigns = useStore(s => s.campaigns);
   const savedSettlements = useStore(s => s.savedSettlements);
   const includeGroundTruth = !playerView && !publicDossier;
+  // CULTURE-TRUE 127 (127-33): a link's copy of a person's role prints through the one door, by that person (the partner town's
+  // card from the saved towns, where the page holds them)
+  const partnerPeople = (/** @type {unknown} */ town) => (savedSettlements || []).find(x => (x?.settlement?.name || x?.name) === town)?.settlement?.npcs;
   // `sid` is derived OUTSIDE the memo deliberately: it keeps `r` out of the memo
   // body entirely, so the inferred dependency is this one string rather than the
   // whole settlement object that re-allocates on unrelated state changes.
@@ -156,13 +159,13 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
             return <div key={i} style={{border:`1px solid ${c}30`,borderLeft:`3px solid ${c}`,padding:'10px 14px',background:`${c}08`}}>
               <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4,flexWrap:'wrap'}}>
                 <span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{isr.npcName}</span>
-                {isr.npcRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({isr.npcRole})</span>}
+                {isr.npcRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole)})</span>}
                 <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,margin:'0 2px'}}>↔</span>
                 <span style={{fontSize:FS.sm,fontWeight:700,color:c}}>{isr.partnerName}</span>
-                {isr.partnerRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({isr.partnerRole})</span>}
+                {isr.partnerRole&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag3}}>({copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole)})</span>}
                 <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,marginLeft:'auto',fontStyle:'italic',flexShrink:0}}>{isr.partnerSettlement}</span>
               </div>
-              {isr.description&&<div style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag2,lineHeight:1.45,fontStyle:'italic'}}>{isr.description}</div>}
+              {isr.description&&<div style={{fontSize:proseFontSize(FS.xs,mobile),color:swatch.inkMag2,lineHeight:1.45,fontStyle:'italic'}}>{contactDescriptionAsHeld(isr,copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))}</div>}
               <div style={{marginTop:4}}>
                 <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:c,background:`${c}18`,border:`1px solid ${c}40`,padding:'1px 8px'}}>
                   {(isr.relType||'linked').replace(/_/g,' ')}
@@ -190,10 +193,10 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
                       <span style={{fontSize:FS.sm,fontWeight:700,color:col}}>{c.partnerFactionName}</span>
                       <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,fontStyle:'italic'}}>({c.partnerSettlement})</span></>
                   : <><span style={{fontSize:FS.sm,fontWeight:700,color:swatch.inkMag}}>{c.npcName}</span>
-                      <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>({c.npcRole})</span>
+                      <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>({copiedRoleAsHeld(r?.npcs,{id:c.npcId,name:c.npcName},c.npcRole)})</span>
                       <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>vs</span>
                       <span style={{fontSize:FS.sm,fontWeight:700,color:col}}>{c.partnerName}</span>
-                      <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>({c.partnerRole}, {c.partnerSettlement})</span></>}
+                      <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, {c.partnerSettlement})</span></>}
                 <span style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:col,background:`${col}18`,border:`1px solid ${col}40`,padding:'1px 7px',marginLeft:'auto',flexShrink:0}}>
                   {isFaction ? 'power' : (c.conflictNature ? plainConflictNature(c.conflictNature) : 'conflict')}
                 </span>
@@ -238,7 +241,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
         </div>}
 
         {/* Relationship cards */}
-        {filteredRels.map((rel,i)=><NPCRelCard2 key={`rel_${i}`} rel={rel} style={styleFor(rel.type)}/>)}
+        {filteredRels.map((rel,i)=><NPCRelCard2 key={`rel_${i}`} rel={rel} style={styleFor(rel.type)} settlement={r}/>)}
       </Section>}
 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components
@@ -268,3 +271,5 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 }
 
 export default React.memo(RelationshipsTab);
+import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { contactDescriptionAsHeld } from '../../../domain/relationships/neighbourBackLink.js'; // 127-40 N4: the stored contact sentence, as the card prints its two people

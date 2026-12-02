@@ -214,3 +214,20 @@ export function liveNeighbourEngagements(settlement) {
     return NO_LIVE_ENGAGEMENTS;
   }
 }
+/**
+ * CULTURE-TRUE 127 (127-40 N4): THE STORED CONTACT SENTENCE, AS ITS TWO PEOPLE ARE PRINTED ON THE SAME CARD. The writers above store
+ * the line's words (127-35 (3): a string written into the record never takes the door's output). A printer passes the two words it
+ * prints for the row's two people; the sentence is re-composed with them ONLY when it equals, byte for byte, this module's own
+ * composition from the row's stored words (the row's relation, or `neutral`, `SettlementDetail.jsx`'s fallback): a sentence a DM
+ * edited, or one stored by an earlier tree, prints as it stands. Print only; no rule reads it.
+ * @param {{ description?: unknown, relType?: unknown, npcName?: unknown, npcRole?: unknown, partnerName?: unknown, partnerRole?: unknown, partnerSettlement?: unknown } | null | undefined} row
+ * @param {unknown} ownShown @param {unknown} partnerShown @returns {unknown}
+ */
+export function contactDescriptionAsHeld(row, ownShown, partnerShown) {
+  const d = row?.description;
+  if (typeof d !== 'string') return d;
+  for (const fn of new Set([CONTACT_DESC[String(row?.relType)], CONTACT_DESC.neutral])) {
+    if (row && fn && fn(row.npcName, row.npcRole, row.partnerName, row.partnerRole, row.partnerSettlement) === d) return fn(row.npcName, ownShown, row.partnerName, partnerShown, row.partnerSettlement);
+  }
+  return d;
+}

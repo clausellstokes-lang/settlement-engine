@@ -19,6 +19,7 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { styledTitleOf } from '../../../src/data/faceHonorifics.js';
+import { officeAsHeld } from '../../../src/data/officeHolderForms.js';
 
 const DIALS = Object.freeze({
   tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat',
@@ -45,12 +46,16 @@ describe('COHERENCE-POWERS-8 R2 · the styled title, in its home', () => {
     expect(styledTitleOf('the abbot', 'female')).toBe('the abbess');
     expect(styledTitleOf('the senior abbot', 'female')).toBe('the senior abbess');
     expect(styledTitleOf('the high priest', 'female')).toBe('the high priestess');
+    // CULTURE-TRUE 127 (A1, the thirteenth chair's 127-2 of 2026-11-30): the priest's pool is the one gendered form
+    // Priest / Priestess (no longer Father / Mother), so a woman priest's tie row reads "the priestess" (127-35: as PRINTED; it stores "the priest") (measured: 132 of
+    // 1,800 C+V births move, all villages, every moved line a tie's npc1Role / npc2Role "the priest" -> "the priestess")
+    expect(styledTitleOf('the priest', 'female')).toBe('the priestess');
   });
   it('a man, a title with no gendered form whose last word is the office, and a missing role keep what they had', () => {
     expect(styledTitleOf('the lord', 'male')).toBe('the lord');
     expect(styledTitleOf('the lord', undefined)).toBe('the lord');
     expect(styledTitleOf('the monarch', 'female')).toBe('the monarch');
-    expect(styledTitleOf('the priest', 'female')).toBe('the priest');
+    expect(styledTitleOf('the innkeeper', 'female')).toBe('the innkeeper'); // 127: the specimen the priest was (a gendered form, Landlord / Landlady, whose last word is not the title's)
     expect(styledTitleOf("the circle's first", 'female')).toBe("the circle's first");
     expect(styledTitleOf('the midwife', 'male')).toBe('the midwife');
     expect(styledTitleOf("the lord's appointee", 'female')).toBe("the lord's appointee");
@@ -92,7 +97,11 @@ describe('COHERENCE-POWERS-8 R2 · a woman\'s row agrees with her card', () => {
         // RE-KEYED BY IDENTITY (TAIL-TITLES K-C): the exposure is the FACE she holds (`institution.title`); her role now bears its form
         const face = String(c.institution?.title ?? c.role);
         if (/^the (?:lord|abbot|senior abbot)$/.test(face)) gendered++;
-        return word !== styledTitleOf(c.role, 'female') || (/^the (?:lord|abbot|senior abbot)$/.test(face) && MASCULINE.test(word));
+        // RE-POINTED BY MEANING (CULTURE-TRUE 127, the fourteenth chair's 127-35 of 2026-12-01): a 127 face's row STORES the line's
+        // face word ("the dean", as her `role` does) and PRINTS her form through the one door (`officeAsHeld`): the row as printed
+        // is what agrees with her card. Red at 996e59281 on p8-town-10, p8-city-3, p8-city-1 (9 ends: "the dean", "the granary reeve").
+        const shown = officeAsHeld(c, word);
+        return shown !== styledTitleOf(c.role, 'female') || (/^the (?:lord|abbot|senior abbot)$/.test(face) && MASCULINE.test(shown));
       }).map(([c, word]) => `${c.name}: "${word}"`);
       expect(wrong, seed).toEqual([]);
     });

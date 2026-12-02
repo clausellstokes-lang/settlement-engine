@@ -97,7 +97,11 @@ const BREWER_TOWNS = ['r2r-town-39', 'r2r-city-1', 'r2r-metropolis-3'];
 // Markaztappa (r2r-city-12) lit hold no tie at the adversarial rung; the lowest bar0-metropolis-calm-rand and r2r-city whose
 // hall hunts an underworld at that rung, its only competitive tie, are rand-4 (Yekekotan; 4 21 23 28 30 31 33 35 of 200) and
 // city-16 (Copantzin; 16 22 23 34 43 55 65 113 of 200)
-const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2s-slave_revolt-town-3', 'r2r-city-16', 'r2r-metropolis-10'];
+// CULTURE-TRUE 127 (U6b, the thirteenth chair's 127-11, 2026-11-30): r2s-slave_revolt-town-3 (Zhongba) was governed by the Church
+// Council, which is born the Temple Council now; a renamed government re-deals its town (127-11 (1)), and Zhongba's hall no longer
+// hunts at the adversarial rung (hunted 0). The town-size seat is taken by the lowest r2r-town whose hall does, measured:
+// r2r-town-58 (Ainkarez; 58 145 171 of 200), the arm's own earlier specimen, back at that rung.
+const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2r-town-58', 'r2r-city-16', 'r2r-metropolis-10'];
 const HOLD_ALONE = /make its orders hold alone|can no longer make them hold alone/;
 /** @param {any} s */
 const brewerStands = (s) => (s.institutions || []).some((/** @type {any} */ i) => /^brew/i.test(String(i?.name || '')));

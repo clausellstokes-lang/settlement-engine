@@ -549,7 +549,7 @@ function peopleOf(source) {
   const emptySeatKeeper = seatKeeperOf(source);
   const emptySeatForm = emptySeatKeeper ? keeperFormOf(source) : '';
   /** @param {TonightNpc} npc @returns {string} */
-  const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(npc.role || npc.title));
+  const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(officeAsHeld(npc) || npc.title)); // 127-33: the one print door
   /** @param {{ npc: TonightNpc, index: number }} row @param {'seat'|'secret'|'cleric'|'cast'} why @param {string} line @param {string} [castLabel] @param {'want'|'secret'|'temperament'} [says] @param {{ castId: string, castKind: string }} [castOf] */
   const add = (row, why, line, castLabel, says = why === 'secret' ? 'secret' : 'want', castOf = undefined) => {
     const name = clean(row.npc.name);
@@ -751,3 +751,4 @@ function sentence(text) {
   const lead = text[0].toUpperCase() + text.slice(1);
   return /[.!?]$/.test(lead) ? lead : `${lead}.`;
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

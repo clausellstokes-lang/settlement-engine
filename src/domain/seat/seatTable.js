@@ -124,10 +124,10 @@ export const SEAT_TABLE = Object.freeze({
     { 'Grand Merchant Senate': 2, 'Merchant City Council': 1, 'Merchant oligarchy': 1, 'Grand Merchant Oligarchy': 1,
       'Merchant Guild Council': 1, 'Grand Guild Consortium': 1, 'Guild Authority': 1, 'Grand Guild Council': 1 },
     { 'Royal Authority': 'trade_wealth', 'Ducal Governorship': 'trade_wealth' }),
-  [A.RELIGIOUS]: row('temple_authority', 'temple_authority', 'Ecclesiastical Council',
-    { 'Church Council': 2, 'Priestly Guidance': 1 },
-    { 'Theocratic Council': 2, 'Church Council': 1 },
-    { 'High Theocratic Council': 2, 'Ecclesiastical Council': 1 }),
+  [A.RELIGIOUS]: row('temple_authority', 'temple_authority', 'High Temple Council', // CULTURE-TRUE 127 (U6b): the old names read through governmentNameAliases.js
+    { 'Temple Council': 2, 'Priestly Guidance': 1 },
+    { 'Theocratic Council': 2, 'Temple Council': 1 },
+    { 'High Theocratic Council': 2, 'High Temple Council': 1 }),
   [A.ARCANE]: row('arcane_magocracy', 'arcane_magocracy', null,
     { 'Circle of Adepts': 2 },
     { 'Arcane Council': 2 },
@@ -231,7 +231,7 @@ export function oldLawFamilyOf(kind) {
 
 /** A form's own name, without the transfer's " Ascendant" collision suffix.
  *  @param {unknown} form @returns {string} */
-const bareForm = (form) => String(form ?? '').trim().replace(/ Ascendant$/, '');
+const bareForm = (form) => String(currentGovernmentName(String(form ?? '').trim())).replace(/ Ascendant$/, ''); // CULTURE-TRUE 127 (U6b): an old name reads as the new
 
 /** Every form a row holds as its own: its bands and its alternate.
  *  @param {SeatRow} r @returns {string[]} */
@@ -324,3 +324,5 @@ export function ownKindOf(power) {
   if (powerKindOf(p)?.craftPower ?? /craft|artisan/i.test(String(p.faction || ''))) return A.CRAFT; // K3-2 (4): the stored verdict first
   return kind === A.CIVIC ? A.GOVERNMENT : kind;
 }
+
+import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table

@@ -1,0 +1,66 @@
+/** @vitest-environment jsdom */
+/**
+ * cultureTrueGrid.owner.test.jsx — POINT 127, ARM B (the owner's page): the 24 towns of cultureTrueGrid.shared.mjs born
+ * as the census births them, rendered through the real OutputContainer as the owner sees it, walked (every group, sub-tab
+ * and disclosure: pageCensusWalk.shared.mjs :: walkDossier), and judged: no printed line holds a frozen word
+ * (tests/helpers/cultureTrueWords.js) beyond a culture's own word and the named SHRINK-ONLY allowances (127b, 127c).
+ * The ruling: the thirteenth chair's 127-2 (2026-11-30). Its twin for the players' page: cultureTrueGrid.players.test.jsx.
+ */
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { storeFor, walkDossier } from './pageCensusWalk.shared.mjs';
+import { ALLOWANCES, ALLOWANCE_CEILING, GRID, judgePage } from './cultureTrueGrid.shared.mjs';
+import { FROZEN_WORD_RE } from '../helpers/cultureTrueWords.js';
+
+const mocks = vi.hoisted(() => ({ store: {} }));
+vi.mock('../../src/store/index.js', () => {
+  const useStore = (selector) => selector(mocks.store);
+  useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store;
+  return { useStore };
+});
+vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+
+import OutputContainer from '../../src/components/OutputContainer.jsx';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
+import { resolveSettlementCulture } from '../../src/domain/resolveCulture.js';
+import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), { SF_CONTROLLED: true });
+afterEach(cleanup);
+
+const used = new Set(); let quotesSeen = 0;
+describe('127 arm B, the owner\'s page: no frozen word prints in the grid (a culture\'s own word and the shrink-only allowances excepted)', () => {
+  for (const row of GRID) {
+    test(`${row.seed} (${row.culture})`, async () => {
+      await loadGenerationLawPayloads();
+      const born = generateSettlementPipeline(birthConfig({ settType: row.size }), null, { seed: row.seed, customContent: {} });
+      expect(resolveSettlementCulture(born), 'the grid row\'s culture is pinned').toBe(row.culture);
+      const town = withPublicProse(born, composePublicProse(born));
+      mocks.store = { ...storeFor(town, vi.fn), systemState: deriveSystemState(born) };
+      const { container } = render(<OutputContainer settlement={town} />);
+      const views = await walkDossier(container, { fireEvent, waitFor, expect });
+      expect(Object.keys(views).length, 'anti-vacuity: the walk reached the tabs').toBeGreaterThanOrEqual(15);
+      // THE VOICES (the thirteenth chair, 10:44 and 14:20, 2026-11-30: "arm B must walk the quotes"; point 126b): every quote the
+      // owner's cards print and its byline "<Name>, <role>" (the byline reads the card's STORED title: voicePlan.js :: speakerOf),
+      // judged by the same law; they load lazily on the page, so they are read from their one source here
+      const quotes = Object.values(printedQuotesOf(town));
+      quotesSeen += quotes.length;
+      views.voices = quotes.flatMap((q) => [q.text, q.role ? `${q.name}, ${q.role}` : q.name]);
+      const { violations, used: u } = judgePage(views, row.culture, FROZEN_WORD_RE);
+      for (const id of u) used.add(id);
+      expect(violations.length, `the frozen words this page prints:\n${violations.join('\n')}`).toBe(0);
+    }, 300000);
+  }
+  test('the allowances are shrink-only: never above the ceiling, and every one naming this page is read here', () => {
+    expect(quotesSeen, 'anti-vacuity: the grid\'s owner pages print quotes').toBeGreaterThan(0);
+    expect(ALLOWANCES.length).toBeLessThanOrEqual(ALLOWANCE_CEILING);
+    expect(ALLOWANCES.filter((a) => a.pages.includes('owner') && !used.has(a.id)).map((a) => a.id)).toEqual([]);
+  });
+});

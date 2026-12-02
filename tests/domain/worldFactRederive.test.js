@@ -194,6 +194,15 @@ const CULTURE_READERS = Object.freeze([
   'src/generators/steps/resolveConfig.js',
   'src/generators/steps/resolveCrisisCast.js',
   'src/generators/steps/stepMetadata.js',
+  // 2026-11-30 (CULTURE-TRUE 127, U3 (i) and (ii); the thirteenth chair's 127-16): five files JOINED the set through the word
+  // "culture" in the face-key door's NAME (`cultureTrueFaceOfRole` / `cultureTrueFaceOfTitle`, data/holderTitleForms.js, which
+  // maps 127's printed holder forms back to their face). They read no culture: the door reads the card's role, title and
+  // institution title alone (the foodLand.js precedent: reported, not filtered).
+  'src/generators/factionRoles.js',
+  'src/generators/npc/tieKind.js',
+  'src/generators/npcStructure.js',
+  'src/generators/people/rareSecrets.js',
+  'src/generators/power/relationshipArchetypes.js',
 ]);
 
 describe('EM-B2b — world facts by consequence: the route, the refusals and the stated radius', () => {

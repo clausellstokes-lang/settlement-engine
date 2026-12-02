@@ -76,11 +76,11 @@ const BIRTH_FORMS = Object.freeze({
   'Merchant oligarchy': 'merchant', 'Grand Merchant Senate': 'merchant', 'Merchant City Council': 'merchant',
   'Merchant Council': 'merchant',
   'Grand Military Council': 'military', 'Military City Council': 'military', 'Military Council': 'military',
-  'High Theocratic Council': 'religious', 'Ecclesiastical Council': 'religious', 'Church Council': 'religious',
+  'High Theocratic Council': 'religious', 'High Temple Council': 'religious', 'Temple Council': 'religious', // CULTURE-TRUE 127 (U6b, 127-11): the birth's new names (the old read through governmentNameAliases.js)
   'Priestly Guidance': 'religious',
   'Shadow Senate': 'criminal', 'Corrupt City Council': 'criminal', 'Corrupt Council': 'criminal',
   // R24-C1 (CLOSE-7 BATCH): the bought hall's names at birth, given on drawCouncilOfAKind's return line
-  'Council of Aldermen': 'criminal', 'Council of Syndics': 'criminal', Senate: 'criminal',
+  'Council of Notables': 'criminal', 'Council of Syndics': 'criminal', Senate: 'criminal', // CULTURE-TRUE 127 (U6b): the town's hall's birth name
   'Arcane Senate': 'arcane', 'Arcane Council': 'arcane',
 });
 
@@ -88,7 +88,7 @@ const BIRTH_FORMS = Object.freeze({
  *  alternate), with the kind the one table reads it as. A taken alternate falls to "<form> Ascendant". */
 const TRANSFER_FORMS = Object.freeze({
   'Militia Command': 'military', 'Military Council': 'military', 'Grand Military Council': 'military', 'Garrison Command': 'military',
-  'Church Council': 'religious', 'Theocratic Council': 'religious', 'High Theocratic Council': 'religious', 'Ecclesiastical Council': 'religious',
+  'Temple Council': 'religious', 'Theocratic Council': 'religious', 'High Theocratic Council': 'religious', 'High Temple Council': 'religious', // CULTURE-TRUE 127 (U6b)
   'Merchant Council': 'merchant', 'Merchant City Council': 'merchant', 'Grand Merchant Senate': 'merchant', 'Merchant oligarchy': 'merchant',
   'Feudal Stewardship': 'noble', 'Ducal Governorship': 'noble', 'Royal Authority': 'noble', 'Noble Regency': 'noble',
   'Circle of Adepts': 'arcane', 'Arcane Council': 'arcane', 'Grand Arcane Council': 'arcane',
@@ -173,7 +173,7 @@ describe('(1) every form the two emitters can emit has a kind in the one table',
 /** `rulingPower.js :: GOVERNMENT_PREFERENCES` as it stood before U2 (base fd5323d05), copied as text. */
 const TODAY = Object.freeze({
   military:   { small: 'Militia Command',        town: 'Military Council',       large: 'Grand Military Council' },
-  religious:  { small: 'Church Council',         town: 'Theocratic Council',     large: 'High Theocratic Council' },
+  religious:  { small: 'Temple Council',         town: 'Theocratic Council',     large: 'High Theocratic Council' }, // CULTURE-TRUE 127 (U6b): the Church Council's place
   merchant:   { small: 'Merchant Council',       town: 'Merchant City Council',  large: 'Grand Merchant Senate' },
   noble:      { small: 'Feudal Stewardship',     town: 'Ducal Governorship',     large: 'Royal Authority' },
   arcane:     { small: 'Circle of Adepts',       town: 'Arcane Council',         large: 'Grand Arcane Council' },
@@ -189,7 +189,7 @@ const TODAY = Object.freeze({
 /** `rulingPower.js :: ALT_GOVERNMENT_LABELS` as it stood before U2. */
 const TODAY_ALT = Object.freeze({
   merchant: 'Merchant oligarchy', noble: 'Noble Regency', military: 'Garrison Command',
-  religious: 'Ecclesiastical Council', occupation: 'Martial Administration',
+  religious: 'High Temple Council', occupation: 'Martial Administration', // CULTURE-TRUE 127 (U6b): the Ecclesiastical Council's place
 });
 const BAND_OF_TIER = Object.freeze({ thorp: 'small', hamlet: 'small', village: 'small', town: 'town', city: 'large', metropolis: 'large' });
 /** The one line `rulingPower.js` may hold the old name on: the re-export of the one table's view. */

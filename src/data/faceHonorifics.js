@@ -33,14 +33,14 @@ export const FACE_HONORIFICS = Object.freeze({
   "the head shepherd": ["Head Shepherd", "Master Shepherd"],
   "the camp foreman": [{ male: "Foreman", female: "Overseer" }, "Camp Master"], // TAIL-TITLES-2 KT1: her title "the camp overseer"
   "the eldest": ["Elder", "Eldest"],
-  "the eldest householder": ["Elder", { male: "Goodman", female: "Goodwife" }], // BAR3-PEOPLE-2 (P6, C33899 C35020): a personal honorific that names a sex takes the holder's form
-  "the reeve": ["Reeve"],
+  "the eldest householder": ["Elder", "Householder"], // CULTURE-TRUE 127 (D1; the chair's 127-2): "Goodman"/"Goodwife" are English forms of address; the plain word of the house
+  "the reeve": ["Overseer"], // CULTURE-TRUE 127 (D2): "Reeve" is an Old English office
   "the household elder": ["Elder", "Head of the Household"],
   "the fence": ["Fence"],
   "the outlaw host": ["Captain", "Outlaw Chief"],
   "the dairy farmer": [{ male: "Dairyman", female: "Dairy Farmer" }, "Dairy Farmer"], // BAR3-PEOPLE-2 (P6, C33899 C35020): a personal honorific that names a sex takes the holder's form
   "the collier": ["Collier", "Master Collier"],
-  "the peat-reeve": ["Peat-Reeve", "Reeve"],
+  "the peat-reeve": ["Peat-Master"], // CULTURE-TRUE 127 (D2)
   "the mine captain": ["Mine Captain", "Captain", "Mine-Master"],
   "the quarry master": ["Quarrymaster", "Master Quarrier"],
   "the salt master": ["Saltmaster", "Master of the Saltworks"],
@@ -84,11 +84,11 @@ export const FACE_HONORIFICS = Object.freeze({
   "the brickmaker": ["Brickmaker", "Master Brickmaker"],
   "the cobbler": ["Cobbler", "Master Cobbler"],
   "the tailor": ["Tailor", "Master Tailor"],
-  "the midwife": [{ male: "Goodman", female: "Midwife" }, { male: "Goodman", female: "Goodwife" }], // COHERENCE-POWERS-7 (cold list #543 #569 #593 #657): a man is no Goodwife; POWERS-9 (pf#288, the chair's ruling): nor a Midwife
+  "the midwife": [{ male: "Birth-Attendant", female: "Midwife" }, "Birth-Attendant"], // COHERENCE-POWERS-7 (cold list #543 #569 #593 #657): a man is no Goodwife; POWERS-9 (pf#288, the chair's ruling): nor a Midwife; CULTURE-TRUE 127 (D1): nor a "Goodman" (an English form of address)
   "the woodcarver": ["Woodcarver", "Master Carver"],
   "the scribe": ["Scribe", "Clerk"],
   "the cartographer": ["Cartographer", "Mapmaker"],
-  "the priest": ["Pastor", { male: "Father", female: "Mother" }, "Vicar", "Reverend"],
+  "the priest": [{ male: "Priest", female: "Priestess" }], // CULTURE-TRUE 127 (A1; the chair's 127-2): Pastor, Father/Mother, Vicar and Reverend are one faith's forms. "Pastor" was the owner's own example of 2026-11-07 (the header): first on his veto list, OWNER-VETO-127.md
   "the archdruid": ["Archdruid"],
   "the village elder": ["Elder", "Village Elder"],
   "the watch sergeant": ["Sergeant", "Sergeant of the Watch"],
@@ -109,7 +109,7 @@ export const FACE_HONORIFICS = Object.freeze({
   "the wharfinger": ["Wharfinger", "Wharfmaster"],
   "the harbour master": ["Harbourmaster", "Master of the Harbour"],
   "the customs collector": ["Collector", "Searcher", "Collector of Customs"],
-  "the granary reeve": ["Granary Reeve", "Granger"],
+  "the granary reeve": ["Granary Keeper", "Granger"], // CULTURE-TRUE 127 (D2)
   "the warehouse factor": ["Factor", "Warehouse Master"],
   "the bath-keeper": ["Bath-Keeper", "Bathmaster"],
   "the slaver": ["Slaver"],
@@ -132,9 +132,9 @@ export const FACE_HONORIFICS = Object.freeze({
   "the printer": ["Printer", "Master Printer"],
   "the senior craft-guild master": ["Guildmaster", "Master of the Guild"],
   "the alchemist": ["Alchemist", "Master Alchemist"],
-  "the dean": ["Dean"],
-  "the abbot": [{ male: "Abbot", female: "Abbess" }, { male: "Father Abbot", female: "Mother Abbess" }],
-  "the hospitaller": ["Hospitaller", { male: "Brother Hospitaller", female: "Sister Hospitaller" }], // BAR3-PEOPLE-2 (P6, C33899 C35020): a personal honorific that names a sex takes the holder's form
+  "the dean": [{ male: "Senior Priest", female: "Senior Priestess" }], // CULTURE-TRUE 127 (A7)
+  "the abbot": [{ male: "Abbot", female: "Abbess" }], // CULTURE-TRUE 127 (A3): Abbot and Abbess are kept (A4: an abbot heads a Buddhist house as well); "Father Abbot"/"Mother Abbess" are Christian forms
+  "the hospitaller": ["Infirmarian", "Keeper of the Sick"], // CULTURE-TRUE 127 (A9): "Hospitaller" names a Christian order
   "the almoner": ["Almoner"],
   "the foundling-mother": [{ male: "Keeper", female: "Mother" }, { male: "Keeper", female: "Matron" }], // TAIL-TITLES-2 KT1: his title "the foundling-keeper"
   "the grove elder": ["Elder", "Grove-Warden"],
@@ -175,8 +175,8 @@ export const FACE_HONORIFICS = Object.freeze({
   "the chronicler": ["Chronicler"],
   "the master metalworker": ["Master Metalworker"],
   "the luxury merchant": ["Merchant", { male: "Merchant Prince", female: "Merchant Princess" }], // BAR3-PEOPLE-2 (P6, C33899 C35020): a personal honorific that names a sex takes the holder's form
-  "the senior abbot": [{ male: "Lord Abbot", female: "Lady Abbess" }, { male: "Abbot", female: "Abbess" }],
-  "the bishop": ["Bishop", "Lord Bishop"],
+  "the senior abbot": [{ male: "Abbot", female: "Abbess" }, { male: "Senior Abbot", female: "Senior Abbess" }], // CULTURE-TRUE 127 (A3): not "Lord Abbot"/"Lady Abbess"
+  "the bishop": [{ male: "Chief Priest", female: "Chief Priestess" }], // CULTURE-TRUE 127 (A5): a temple's head in plain English
   "the hospital's master": ["Master", "Master of the Hospital"],
   "the governor": ["Governor", "Lord Governor"],
   "the chief administrator": ["Chief Administrator", "Administrator"],
@@ -219,7 +219,7 @@ export const FACE_HONORIFICS = Object.freeze({
   "the war-leader": ["War-Leader", "Warlord"],
   "the occupying governor": ["Governor", "Military Governor"],
   "the high priest": [{ male: "High Priest", female: "High Priestess" }],
-  "the elder priest": ["Elder Priest", { male: "Father", female: "Mother" }],
+  "the elder priest": [{ male: "Elder Priest", female: "Elder Priestess" }], // CULTURE-TRUE 127 (A2)
   "the guildmaster": ["Guildmaster", "Master of the Guild"],
   "the council's fixer": ["Fixer"],
   "the guild master": ["Guildmaster", "Master of the Guild"],
@@ -368,6 +368,35 @@ export const ownOfficeForms = (title, pool) => { const kept = pool.filter((h) =>
 
 /** The seat mint's fallback title, "the head of <power>" (mintTitles.js :: headOf). */
 const HEAD_OF = /^the head of (.+)$/i;
+
+/**
+ * A SAVED TOWN'S OLD TITLE KEEPS ITS OLD HONORIFIC (CULTURE-TRUE 127: the thirteenth chair's 127-17 (6) and 127-18, reader
+ * 127's F5). A card born before 127 stores its face's own word ("the dean"); a birth since 127 never does (each of these
+ * faces has its mint forms, holderTitleForms.js :: CULTURE_TRUE_127_FORMS). Under that stored word the honorific is the one
+ * the town printed before 127: these pools as they stood at b340f50a0, picked as `honorificOfTitle` picks, at the same seed.
+ * The stored word holds no sex and the honorific reads no gender, so a gendered pick prints the pool's sex-free word
+ * ("Hospitaller"). Read only through `savedFaceHonorific`; a new birth never meets these words.
+ */
+const FACE_HONORIFICS_SAVED_BEFORE_127 = Object.freeze({
+  'the dean': Object.freeze(['Dean']),
+  'the bishop': Object.freeze(['Bishop', 'Lord Bishop']),
+  'the hospitaller': Object.freeze(['Hospitaller', Object.freeze({ male: 'Brother Hospitaller', female: 'Sister Hospitaller' })]),
+  'the reeve': Object.freeze(['Reeve']),
+  'the granary reeve': Object.freeze(['Granary Reeve', 'Granger']),
+  'the peat-reeve': Object.freeze(['Peat-Reeve', 'Reeve']),
+});
+
+/**
+ * The honorific of a card whose STORED title is its face's own pre-127 word; null for every other card (a 127 birth, any
+ * other face), which reads `honorificOfTitle`. @param {unknown} face the card's `institution.title` @param {unknown} storedTitle
+ * the card's own `title` @param {string} seed `honorificOfTitle`'s seed @returns {string | null}
+ */
+export function savedFaceHonorific(face, storedTitle, seed) {
+  if (typeof face !== 'string' || storedTitle !== face || !Object.hasOwn(FACE_HONORIFICS_SAVED_BEFORE_127, face)) return null;
+  const pool = /** @type {Honorific[]} */ ([...FACE_HONORIFICS_SAVED_BEFORE_127[face]]);
+  const h = /** @type {Honorific} */ (pickVariant(ownOfficeForms(face, pool), seed));
+  return typeof h === 'string' ? h : /** @type {string} */ (pool.find((x) => typeof x === 'string'));
+}
 
 /**
  * THE HONORIFIC OF A TITLE: the form `seed` picks from the title's pool (index 0 for no seed), by

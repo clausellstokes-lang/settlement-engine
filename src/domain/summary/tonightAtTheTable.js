@@ -127,7 +127,7 @@ export function tonightAtTheTable(settlement) {
     return (INFLUENCE_RANK[/** @type {keyof typeof INFLUENCE_RANK} */ (a.influence)] ?? 3) - (INFLUENCE_RANK[/** @type {keyof typeof INFLUENCE_RANK} */ (b.influence)] ?? 3);
   });
   for (const npc of ranked.slice(0, 2)) {
-    const role = (npc.role || npc.title || '').toLowerCase();
+    const role = (officeAsHeld(npc) || npc.title || '').toLowerCase(); // 127-34: the one print door
     const secret = npcSecretText(npc);
     const want = npc.goal?.short || npc.want || '';
     const trait = secret
@@ -190,4 +190,4 @@ export function tonightAtTheTable(settlement) {
 
   return out.slice(0, MAX_ENTRIES);
 }
-
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves

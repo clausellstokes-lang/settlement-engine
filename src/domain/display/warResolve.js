@@ -231,7 +231,7 @@ function readLeadership(settlement) {
       || (num(b?.power, 0) - num(a?.power, 0))
       || (npcInfluenceRank(b) - npcInfluenceRank(a)))
     .slice(0, 3)
-    .map((n) => ({ name: n?.name || null, role: n?.role || n?.title || null, temperament: n?.temperament || null }));
+    .map((n) => ({ name: n?.name || null, role: officeAsHeld(n) || n?.title || null, temperament: n?.temperament || null })); // 127-34: the one print door
   return {
     government: government || null,
     governingFaction: gov ? { name: gov.faction || gov.name || null, power: num(gov.power, 0) } : null,
@@ -381,3 +381,4 @@ export function realmResolveSignals({ saves, worldState, regionalGraph } = {}) {
     warResolveSignal({ settlement: byId.get(id), saveId: id, worldState, regionalGraph, capacityOf, settlementOf }),
   );
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves

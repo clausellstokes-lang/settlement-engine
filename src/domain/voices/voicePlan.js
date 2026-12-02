@@ -147,7 +147,7 @@ export function temperOf(npc) {
 }
 
 /** @param {Record<string, unknown>} npc @returns {{ id: string, name: string, role: string, temper: string }} */
-const speakerOf = (npc) => ({ id: str(npc.id), name: str(npc.name), role: str(npc.title) || str(npc.role), temper: temperOf(npc) });
+const speakerOf = (npc) => ({ id: str(npc.id), name: str(npc.name), role: str(npc.title) || str(officeAsHeld(npc)), temper: temperOf(npc) });
 
 /**
  * Whether a line's speaker rule takes this person on this card (the writer's `speaker` column; an unknown mouth takes no
@@ -476,3 +476,4 @@ function composePlan(s, options) {
   }
   return { quotes, outcome, speakers, order, cards };
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

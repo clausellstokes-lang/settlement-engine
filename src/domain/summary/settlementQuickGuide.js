@@ -1177,7 +1177,7 @@ function selectImportantPeople(settlement) {
     .map(({ npc, index }) => ({
       id: cleanText(npc.id) || `npc-${index + 1}`,
       name: cleanText(npc.name) || 'Unnamed person',
-      role: cleanText(npc.role || npc.title) || 'Notable local',
+      role: cleanText(officeAsHeld(npc) || npc.title) || 'Notable local', // 127-33: the one print door
       detail: personDetail(npc),
       sourcePath: `npcs[${index}]`,
     }));
@@ -1293,3 +1293,4 @@ function sentence(value) {
   if (!text) return '';
   return /[.!?]$/.test(text) ? text : `${text}.`;
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

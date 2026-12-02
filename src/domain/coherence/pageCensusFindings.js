@@ -312,7 +312,7 @@ export function pageCensusFindings(settlement, views) {
     return /wharf/.test(first) && /trading port|maritime hub|naval base|natural harbour|shipwright/.test(origin) ? [first, `Origin: ${origin}`] : null;
   });
   run('P8any', () => {
-    const noChurch = all.find((l) => /has no church of its own/.test(l));
+    const noChurch = all.find((l) => /has no (?:church|house of worship) of its own/.test(l)); // CULTURE-TRUE 127 (127-4's words; a saved town's old ones too)
     if (!noChurch) return null;
     const income = E.find((l) => houses.some((p) => p.re.test(l)));
     const at = E.findIndex((l) => /^Faith & Worship/.test(l));

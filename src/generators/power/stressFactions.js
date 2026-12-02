@@ -228,7 +228,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
               (De.modifiers = [...(De.modifiers || []), 'contested legitimacy'])),
               (De.faction.toLowerCase().includes('thieves') || De.faction.toLowerCase().includes('criminal')) &&
                 (De.power = Math.round(De.power * 1.3)),
-              (De.faction.toLowerCase().includes('religious') || De.faction.toLowerCase().includes('church')) &&
+              (De.faction.toLowerCase().includes('religious') || governmentMatchName(De.faction).toLowerCase().includes('church')) &&
                 ((De.power = Math.round(De.power * 1.15)),
                 (De.desc =
                   (De.desc || '') +
@@ -267,7 +267,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             }),
             factions.forEach(function (he) {
               ((he.faction.toLowerCase().includes('religious') ||
-                he.faction.toLowerCase().includes('church') ||
+                governmentMatchName(he.faction).toLowerCase().includes('church') ||
                 he.faction.toLowerCase().includes('monastery')) &&
                 ((he.power = Math.round(he.power * 1.3)),
                 (he.desc =
@@ -330,7 +330,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                     (isCriminalOrThievesPower(he) // the crime home's reader (TAIL-CLOSE-SRC-4)
                       ? ' Shortage and requisition have pushed trade into the black market, where the guild takes its cut.'
                       : ' Trade disruption and requisition are hurting the bottom line. The power is lobbying for compensation and receiving promises.')))),
-            (he.faction.toLowerCase().includes('religious') || he.faction.toLowerCase().includes('church')) &&
+            (he.faction.toLowerCase().includes('religious') || governmentMatchName(he.faction).toLowerCase().includes('church')) &&
               ((he.power = Math.round(he.power * 1.2)),
               (he.desc =
                 (he.desc || '') +
@@ -364,9 +364,9 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           ye = N ? N.length % 3 : Math.floor(_rng() * 3);
         (factions.forEach(function (he) {
           ((he.faction.toLowerCase().includes('religious') ||
-            he.faction.toLowerCase().includes('church') ||
+            governmentMatchName(he.faction).toLowerCase().includes('church') ||
             he.faction.toLowerCase().includes('clergy') ||
-            he.faction.toLowerCase().includes('temple')) &&
+            governmentMatchName(he.faction).toLowerCase().includes('temple')) &&
             ((he.power = Math.round(he.power * (ye === 2 ? 0.5 : 0.7))),
             (he.modifiers = [...(he.modifiers || []), 'contested legitimacy']),
             (he.desc =
@@ -433,7 +433,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                 (N.desc =
                   (N.desc || '') +
                   ' The revolt has disrupted labour supply and market operations. The power is divided between those demanding immediate suppression and those quietly calculating whether a negotiated settlement might be cheaper.')),
-              (N.faction.toLowerCase().includes('religious') || N.faction.toLowerCase().includes('church')) &&
+              (N.faction.toLowerCase().includes('religious') || governmentMatchName(N.faction).toLowerCase().includes('church')) &&
                 ((N.power = Math.round(N.power * 1.2)),
                 (N.desc =
                   (N.desc || '') +
@@ -461,3 +461,5 @@ const WARTIME_SOVEREIGN_MILITARY = Object.freeze({
   text: ' Wartime has turned this power from a civic institution into an arm of the war. Authority over the war flows through military channels now.', // BAR3-POWERS (C9941): no rank
   needs: Object.freeze(['crisis: wartime']),
 });
+
+import { governmentMatchName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name

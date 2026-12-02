@@ -12,23 +12,27 @@
 import { describe, expect, it } from 'vitest';
 import { FACE_HONORIFICS, honorificOfTitle } from '../../src/data/faceHonorifics.js';
 
+// CULTURE-TRUE 127 (the chair's 127-2, D1; re-pointed by meaning): "Goodman"/"Goodwife" are English forms of address, so the
+// pool's two places are now the gendered { male: "Birth-Attendant", female: "Midwife" } and the plain "Birth-Attendant" (a
+// word for either sex). The law pinned is unchanged: no word that names a sex the card does not have, at either place.
 describe('COHERENCE-POWERS-7 · the midwife\'s honorific reads the card\'s gender', () => {
   // POWERS-9 (re-keyed by identity, the cause: the chair's ruling, no "midwife" of a man, pf#288): the first place is
   // gendered too, a woman's "Midwife" and a man's "Goodman"
-  it('the pool keeps two places: "Midwife" (a man: "Goodman"), then the gendered good-wife/good-man form', () => {
+  it('the pool keeps two places: "Midwife" (a man: "Birth-Attendant"), then the plain "Birth-Attendant"', () => {
     expect(FACE_HONORIFICS['the midwife']).toHaveLength(2);
-    expect(FACE_HONORIFICS['the midwife'][0]).toEqual({ male: 'Goodman', female: 'Midwife' });
+    expect(FACE_HONORIFICS['the midwife'][0]).toEqual({ male: 'Birth-Attendant', female: 'Midwife' });
+    expect(FACE_HONORIFICS['the midwife'][1]).toBe('Birth-Attendant');
   });
-  it('every seed that picks the second form gives a man "Goodman" and a woman "Goodwife"', () => {
+  it('every seed gives a man "Birth-Attendant", and a woman "Midwife" or (the second place) "Birth-Attendant"', () => {
     let second = 0;
     for (let i = 0; i < 200; i += 1) {
       const seed = `npc_midwife_${i}::Midwife`;
       const man = honorificOfTitle('the midwife', 'male', seed);
       const woman = honorificOfTitle('the midwife', 'female', seed);
-      expect(man).toBe('Goodman'); // POWERS-9: neither "Goodwife" nor "Midwife" for a man, at either place
+      expect(man).toBe('Birth-Attendant'); // POWERS-9: no "Midwife" for a man, at either place; CULTURE-TRUE 127: no "Goodman"
       if (woman === 'Midwife') continue;
       second += 1;
-      expect(woman).toBe('Goodwife');
+      expect(woman).toBe('Birth-Attendant');
     }
     expect(second, 'non-vacuity: the second form is picked').toBeGreaterThan(20);
   });

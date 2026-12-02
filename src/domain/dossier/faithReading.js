@@ -153,10 +153,16 @@ const KINDS = Object.freeze([
   { kind: 'shrine', re: /\bshrine\b/i },
 ]);
 
-/** @type {Readonly<Record<ChurchKind, readonly [string, string]>>} singular · plural */
+/**
+ * The words the prose speaks the kinds in. CULTURE-TRUE 127 (the thirteenth chair's 127-2, rows B1 and C1, on the owner's
+ * "setting agnostic"): the parish church is a "house of worship" (ODQ §934.13's own label) and the cathedral a "great
+ * temple", so the Faith tab names no one faith's buildings; the KINDS above still read the catalogue's raw names (a match
+ * never goes through a label). A DM's own house named "… Chapel" is still spoken "chapel": the DM's word.
+ * @type {Readonly<Record<ChurchKind, readonly [string, string]>>} singular · plural
+ */
 const KIND_WORDS = Object.freeze({
-  cathedral: /** @type {const} */ (['cathedral', 'cathedrals']),
-  parish: /** @type {const} */ (['parish church', 'parish churches']),
+  cathedral: /** @type {const} */ (['great temple', 'great temples']),
+  parish: /** @type {const} */ (['house of worship', 'houses of worship']),
   monastery: /** @type {const} */ (['monastery', 'monasteries']),
   temple: /** @type {const} */ (['temple', 'temples']),
   chapel: /** @type {const} */ (['chapel', 'chapels']),
@@ -245,7 +251,7 @@ function wordsFor(houses) {
   return series(houses.map((h) => {
     const [one, many] = KIND_WORDS[h.kind];
     if (h.plural) return many;
-    const noun = h.great ? `great ${one}` : one;
+    const noun = h.great ? (h.kind === 'cathedral' ? 'grand temple' : `great ${one}`) : one; // CULTURE-TRUE 127: the Great cathedral is a grand temple
     return `a ${noun}`;
   }));
 }
@@ -264,7 +270,7 @@ function seniorClericOf(s) {
     // A roster row that carries the role where a name belongs ("The High Priestess") has
     // no personal name to print.
     const personal = name && !/^the\s/i.test(name) && name.toLowerCase() !== role.toLowerCase() ? name : null;
-    best = { rank, cleric: { name: personal, role: spoken } };
+    best = { rank, cleric: { name: personal, role: officeAsHeld(npc, spoken) } }; // 127-34: `role` is the role as the prose speaks it (printed only: the facts read the cleric's presence, goals its name)
   }
   return best ? best.cleric : null;
 }
@@ -359,7 +365,7 @@ export function faithHasChurchEvidence(reading) {
 // ── THE LINE ─────────────────────────────────────────────────────────────────────────────
 
 /** The god and the name are the DM's: said once, plainly, never as an apology. */
-export const FAITH_YOURS_LINE = 'The faith’s god and the church’s name are yours to set.';
+export const FAITH_YOURS_LINE = 'The faith’s god and the name of its house of worship are yours to set.'; // CULTURE-TRUE 127 (C1)
 
 /** The quiet-observances line, carried verbatim from the teaser it replaces. */
 export const QUIET_OBSERVANCES_LINE = 'The people keep their own quiet observances. No single creed holds sway, and the shrines answer to no named god.';
@@ -459,20 +465,20 @@ export function faithLinesOf(reading, { tierNoun = null } = {}) {
   const faction = reading.religiousFaction;
 
   if (reading.hasChurch) {
-    const single = !/ and |,|churches|monasteries|cathedrals|temples|chapels/.test(reading.churchWords);
+    const single = !/ and |,|churches|monasteries|cathedrals|temples|chapels|houses/.test(reading.churchWords);
     out.push(`${cap(reading.churchWords)} ${single ? 'keeps' : 'keep'} the faith in ${place}.`);
     if (cleric) out.push(clericLead(cleric));
   } else if (reading.accessOnly) {
     out.push(reading.roadBarred
-      ? `${cap(place)} has no church of its own, and the siege keeps its people from the next village’s parish church.`
+      ? `${cap(place)} has no house of worship of its own, and the siege keeps its people from the next village’s house of worship.`
       // TAIL-CRISIS K2 (READ-ALL B19735 B21207): no walk to a neighbour's church while the quarantine holds.
       : reading.quarantined
         ? `In better times ${place}’s people walk to the next village for the rites; while the quarantine holds, they do not.`
-        : `${cap(place)} has no church of its own; its people walk to the next village’s parish church for the rites.`);
+        : `${cap(place)} has no house of worship of its own; its people walk to the next village’s house of worship for the rites.`);
     const clericNoun = String(cleric?.role || '').replace(/^the\s+/i, ''); // M-1b: the role carries its article
     if (cleric) out.push(cleric.name ? `${cleric.name}, the ${clericNoun}, lives here.` : `A ${clericNoun} lives here.`);
   } else if (faithHasChurchEvidence(reading)) {
-    out.push(`No church building stands in ${place}, but the faith is organised here.`);
+    out.push(`No house of worship stands in ${place}, but the faith is organised here.`);
     if (cleric) out.push(clericLead(cleric));
   } else {
     return Object.freeze([quietOf(reading.dial, reading.shrine)]);
@@ -498,3 +504,4 @@ export function faithLinesOf(reading, { tierNoun = null } = {}) {
 export function faithHintOf(reading) {
   return faithHasChurchEvidence(reading) ? FAITH_YOURS_LINE : null;
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves

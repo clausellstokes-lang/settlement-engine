@@ -7,7 +7,7 @@
 import { cardInstitutionOf } from './cardPowers.js';
 import { entityIdFor } from '../dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
-import { honorificOfTitle } from '../../data/faceHonorifics.js';
+import { honorificOfTitle, savedFaceHonorific } from '../../data/faceHonorifics.js';
 import { waterOf } from '../facts/water.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
 
@@ -52,7 +52,8 @@ export function cardHonorificOf(card, settlement) {
   const place = settlement && typeof settlement === 'object'
     ? { coastal: waterOf(/** @type {import('../facts/terrain.js').TerrainRecord} */ (settlement)).coast, culture: resolveSettlementCulture(/** @type {object} */ (settlement)) }
     : {};
-  return honorificOfTitle(inst.title, c.gender, `${String(c.id || c.name || '')}::${inst.name}`, place);
+  const seed = `${String(c.id || c.name || '')}::${inst.name}`;
+  return savedFaceHonorific(inst.title, c.title, seed) ?? honorificOfTitle(inst.title, honorificSexOf(c), seed, place); // 127-14: the sex from the stored title (both pages alike); 127-17 (6): a saved town's old title, its old honorific
 }
 
 /**
@@ -65,3 +66,5 @@ export function faceNameOf(card, settlement) {
   const honorific = cardHonorificOf(card, settlement);
   return honorific && name ? `${honorific} ${name}` : name;
 }
+
+import { honorificSexOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14)

@@ -1,0 +1,507 @@
+# CULTURE-TITLES 127 CENSUS — SAMPLES for the false-hit read: ten owner's-page lines a word, spread evenly over the towns that print it (one line a town, the first), then three from the players' page. The hit is [[bracketed]].
+
+## Dean (title) (A clergy title (Christian)) — owner towns 900
+- C dp-city-0 (arabic) [Systems/Institutions]: Connection: [[Dean]] Zayd al-Rahman ⟵ house: "One per neighborhood."
+- C dp-city-45 (mesoamerican) [Systems/Institutions]: Connection: [[Dean]] Star Batab ⟵ house: "A house of worship to every quarter."
+- C dp-metropolis-125 (greek) [Systems/Institutions]: Connection: [[Dean]] Tyche Kataphloron ⟵ house: "Parishes by the score, anywhere from fifty to past a hundred. No stree"
+- C dp-metropolis-72 (celtic) [Systems/Institutions]: Connection: [[Dean]] Órlaith MacTaggart ⟵ house: "Scores of parishes, from fifty to a hundred and more. The faith reache"
+- C dp-town-18 (south_asian) [Systems/Institutions]: Connection: [[Dean]] Rajani Patil ⟵ house: "The town divided among a handful of congregations."
+- V dp-city-0 (celtic) [Systems/Institutions]: Connection: [[Dean]] Niall MacCarthy ⟵ house: "One per neighborhood."
+- V dp-city-45 (steppe) [Systems/Institutions]: Connection: [[Dean]] Purevdorj Jadaran ⟵ house: "A house of worship to every quarter."
+- V dp-metropolis-125 (slavic) [Systems/Institutions]: Connection: [[Dean]] Biljana Kudryavtsev ⟵ house: "Parishes by the score, anywhere from fifty to past a hundred. No stree"
+- V dp-metropolis-72 (arabic) [Systems/Institutions]: Connection: Lord Protector of the Faith Tamara al-Sahli, [[the dean]] ⟵ house: "A standing body of officials, clerks, and ward officers carries out th"
+- V dp-town-18 (slavic) [Systems/Institutions]: Connection: [[Dean]] Zhanna Semyonov ⟵ house: "The town divided among a handful of congregations."
+- PLAYERS C dp-city-0 (arabic) [Systems/Institutions]: Connection: [[Dean]] Zayd al-Rahman ⟵ house: "One per neighborhood."
+- PLAYERS C dp-town-0 (east_asian) [Systems/Institutions]: Connection: [[Dean]] Umeko Yang ⟵ house: "Several houses of worship within town."
+- PLAYERS V dp-metropolis-0 (east_asian) [Systems/Institutions]: Connection: [[Dean]] Emiko He ⟵ house: "Every quarter keeps its own parish, so that faith runs through every p"
+
+## Abbots? (A clergy title (Christian)) — owner towns 321
+- C dp-city-0 (arabic) [Systems/Institutions]: Connection: Lord [[Abbot]] Ziyad al-Hassan ⟵ house: "Different religious orders."
+- C dp-city-24 (norse) [Systems/Institutions]: Connection: Lord [[Abbot]] Raud Randversson ⟵ house: "Different religious orders."
+- C dp-city-86 (latin) [Systems/Institutions]: Connection: Lord [[Abbot]] Varus Nero ⟵ house: "Different religious orders."
+- C dp-metropolis-148 (norse) [Systems/Institutions]: Connection: Lord [[Abbot]] Ingvar Kolbeinsson ⟵ house: "Five to ten major monastic houses: scholarly, contemplative, and chari"
+- C dp-metropolis-64 (latin) [Systems/Institutions]: Connection: Lord [[Abbot]] Decius Rutilius ⟵ house: "Five to ten major monasteries, their scholarly, contemplative, and cha"
+- C dp-town-137 (latin) [Systems/Institutions]: Connection: Father [[Abbot]] Falco Corvinus ⟵ house: "Religious community. May operate hospital/school."
+- V dp-city-121 (latin) [Systems/Institutions]: Connection: Lord [[Abbot]] Octavius Opimius ⟵ house: "More than one monastery, and no two of the same order."
+- V dp-city-51 (norse) [World/Traditions]: …ses the furrows. It is in the keeping of the monasteries, with Astrid Finsson, the senior [[abbot]], presiding.
+- V dp-metropolis-135 (east_asian) [Systems/Institutions]: Connection: Lord [[Abbot]] Tianhao Dong ⟵ house: "Between five and ten great monastic houses, each given to scholarship,"
+- V dp-metropolis-67 (east_asian) [Systems/Institutions]: Connection: Lord [[Abbot]] Peng Kimura ⟵ house: "Between five and ten great monastic houses, each given to scholarship,"
+- PLAYERS C dp-city-0 (arabic) [Systems/Institutions]: Connection: Lord [[Abbot]] Ziyad al-Hassan ⟵ house: "Different religious orders."
+- PLAYERS C dp-metropolis-27 (celtic) [Systems/Institutions]: Connection: Lord [[Abbot]] Meadhbh MacBride ⟵ house: "Five to ten major monastic houses: scholarly, contemplative, and chari"
+- PLAYERS V dp-city-46 (steppe) [Systems/Institutions]: Connection: Lord [[Abbot]] Otgontuya Jalayir ⟵ house: "Several houses, each of a different order."
+
+## Bishops? (A clergy title (Christian)) — owner towns 308
+- C dp-city-10 (mesoamerican) [Systems/Institutions]: [[Bishop]]'s seat. Defines major city status.
+- C dp-metropolis-103 (steppe) [Systems/Institutions]: Connection: [[Bishop]] Chino-Ujin Zunghar ⟵ house: "The great church of the metropolis. The region's chief religious autho"
+- C dp-metropolis-131 (arabic) [Summary/Overview]: … The metropolis keeps its own court and its own gaol. The metropolis keeps a cathedral, a [[bishop]]'s church that the clergy of the whole district answer to. Robed monks and nuns are a comm…
+- C dp-metropolis-27 (celtic) [Summary/Overview]: …polis is visibly governed: a hall of justice, a gaol. The metropolis keeps a cathedral, a [[bishop]]'s church that the clergy of the whole district answer to. The monks keep their own hours.
+- C dp-metropolis-56 (norse) [Systems/Institutions]: Connection: [[Bishop]] Sigurd Nidudsson ⟵ house: "The metropolitan cathedral, seat of the region's highest prelate and a"
+- C dp-metropolis-85 (slavic) [Systems/Institutions]: Connection: [[Bishop]] Kateryna Matić ⟵ house: "The great church of the metropolis. The region's chief religious autho"
+- V dp-city-30 (norse) [Systems/Institutions]: Seat of a [[bishop]], and the mark of a first-rank city.
+- V dp-metropolis-123 (celtic) [Systems/Institutions]: Connection: [[Bishop]] Cairbre MacIntyre ⟵ house: "Metropolitan cathedral. Seat of the highest regional religious authori"
+- V dp-metropolis-28 (greek) [Systems/Institutions]: Connection: [[Bishop]] Prokopios Hexamilites ⟵ house: "The metropolitan cathedral, seat of the region's highest prelate and a"
+- V dp-metropolis-62 (east_asian) [Summary/Overview]: … The metropolis keeps its own court and its own gaol. The metropolis keeps a cathedral, a [[bishop]]'s church that the clergy of the whole district answer to. Robed monks and nuns are a comm…
+- PLAYERS C dp-city-10 (mesoamerican) [Systems/Institutions]: [[Bishop]]'s seat. Defines major city status.
+- PLAYERS C dp-metropolis-36 (norse) [Systems/Institutions]: Connection: [[Bishop]] Bodvar Ketilsson ⟵ house: "The great church of the metropolis. The region's chief religious autho"
+- PLAYERS V dp-metropolis-11 (mesoamerican) [Systems/Institutions]: Connection: [[Bishop]] Thunder Chuc ⟵ house: "The great church of the metropolis. The region's chief religious autho"
+
+## Sexton (A clergy title (Christian)) — owner towns 300
+- C dp-town-0 (east_asian) [Systems/Institutions]: Each congregation buries its own, and the [[sexton]] keeps the roll that inheritance disputes are settled from. Guilds buy plots together so t…
+- C dp-town-125 (slavic) [Systems/Institutions]: Each congregation buries its own, and the [[sexton]] keeps the roll that inheritance disputes are settled from. Guilds buy plots together so t…
+- C dp-town-18 (south_asian) [Systems/Institutions]: …nd for each congregation, and burial out beyond the houses where a ground has filled. The [[sexton]]'s register of who lies where is the town's longest unbroken record.
+- C dp-town-45 (greek) [Systems/Institutions]: …ial ground, and one that has filled its ground buries beyond the town's edge instead. The [[sexton]] holds the register of who lies where, which is the town's longest unbroken record and the…
+- C dp-town-72 (east_asian) [Systems/Institutions]: …nd for each congregation, and burial out beyond the houses where a ground has filled. The [[sexton]]'s register of who lies where is the town's longest unbroken record.
+- V dp-town-0 (arabic) [Systems/Institutions]: Each congregation buries its own, and the [[sexton]] keeps the roll that inheritance disputes are settled from. Guilds buy plots together so t…
+- V dp-town-125 (steppe) [Systems/Institutions]: Each congregation buries its own, and the [[sexton]] keeps the roll that inheritance disputes are settled from. Guilds buy plots together so t…
+- V dp-town-18 (slavic) [Systems/Institutions]: …nd for each congregation, and burial out beyond the houses where a ground has filled. The [[sexton]]'s register of who lies where is the town's longest unbroken record.
+- V dp-town-45 (norse) [Systems/Institutions]: …ial ground, and one that has filled its ground buries beyond the town's edge instead. The [[sexton]] holds the register of who lies where, which is the town's longest unbroken record and the…
+- V dp-town-72 (slavic) [Systems/Institutions]: …nd for each congregation, and burial out beyond the houses where a ground has filled. The [[sexton]]'s register of who lies where is the town's longest unbroken record.
+- PLAYERS C dp-town-0 (east_asian) [Systems/Institutions]: Each congregation buries its own, and the [[sexton]] keeps the roll that inheritance disputes are settled from. Guilds buy plots together so t…
+- PLAYERS C dp-town-54 (south_asian) [Systems/Institutions]: Each congregation buries its own, and the [[sexton]] keeps the roll that inheritance disputes are settled from. Guilds buy plots together so t…
+- PLAYERS V dp-town-143 (norse) [Systems/Institutions]: …ial ground, and one that has filled its ground buries beyond the town's edge instead. The [[sexton]] holds the register of who lies where, which is the town's longest unbroken record and the…
+
+## Abbess(?:es)? (A clergy title (Christian)) — owner towns 238
+- C dp-city-10 (mesoamerican) [Systems/Institutions]: Connection: Lady [[Abbess]] Huana Nah ⟵ house: "More than one monastery, and no two of the same order."
+- C dp-city-26 (steppe) [Systems/Institutions]: Connection: Lady [[Abbess]] Altan-Gua Dörbete ⟵ house: "Different religious orders."
+- C dp-city-85 (slavic) [Systems/Institutions]: Connection: Lady [[Abbess]] Sonya Lazić ⟵ house: "More than one monastery, and no two of the same order."
+- C dp-metropolis-130 (arabic) [Systems/Institutions]: Connection: Lady [[Abbess]] Wajiha al-Tusi ⟵ house: "Five to ten major monastic houses: scholarly, contemplative, and chari"
+- C dp-metropolis-44 (arabic) [Systems/Institutions]: Connection: Lady [[Abbess]] Lina al-Fasi ⟵ house: "Five to ten major monastic houses: scholarly, contemplative, and chari"
+- C dp-metropolis-96 (east_asian) [Systems/Institutions]: Connection: Lady [[Abbess]] Keiko Kim ⟵ house: "Between five and ten great monastic houses, each given to scholarship,"
+- V dp-city-133 (mesoamerican) [Systems/Institutions]: Connection: Lady [[Abbess]] Owl Itzam ⟵ house: "Several houses, each of a different order."
+- V dp-city-69 (greek) [Summary/Plot Hooks]: Konstantina Lekapenos (the senior [[abbess]])
+- V dp-metropolis-132 (greek) [Systems/Institutions]: Connection: Lady [[Abbess]] Komnenissa Choniates ⟵ house: "Five to ten major monastic houses: scholarly, contemplative, and chari"
+- V dp-metropolis-63 (germanic) [Systems/Institutions]: Connection: Lady [[Abbess]] Berta Schwarz ⟵ house: "Five to ten major monastic houses: scholarly, contemplative, and chari"
+- PLAYERS C dp-city-10 (mesoamerican) [World/Relationships]: the senior [[abbess]] · strong · the enchanter
+- PLAYERS C dp-metropolis-141 (south_asian) [World/Relationships]: the senior [[abbess]] · distant · the librarian
+- PLAYERS V dp-city-47 (arabic) [World/Relationships]: the cooper · serious · the senior [[abbess]]
+
+## Vicar (A clergy title (Christian)) — owner towns 139
+- C dp-village-0 (germanic) [Systems/Institutions]: Connection: [[Vicar]] Wilhelmina Huber ⟵ house: "Center of village life. Stone construction. Mandatory tithes."
+- C dp-village-119 (greek) [Systems/Institutions]: Connection: [[Vicar]] Despoina Kamytzes ⟵ house: "Stone-built and central to everything. Tithing is not optional."
+- C dp-village-140 (latin) [Systems/Institutions]: Connection: [[Vicar]] Mamercus Gallus ⟵ house: "Stone-built and central to everything. Tithing is not optional."
+- C dp-village-34 (germanic) [Systems/Institutions]: Connection: [[Vicar]] Oda Lehmann ⟵ house: "Center of village life. Stone construction. Mandatory tithes."
+- C dp-village-62 (latin) [Systems/Institutions]: Connection: [[Vicar]] Sabina Cicero ⟵ house: "Stone-built and central to everything. Tithing is not optional."
+- C dp-village-97 (slavic) [Systems/Institutions]: Connection: [[Vicar]] Filip Popov ⟵ house: "The hub of village life. Built in stone. Tithes are compulsory."
+- V dp-village-13 (germanic) [Systems/Institutions]: Connection: [[Vicar]] Burkhard Schneider ⟵ house: "Center of village life. Stone construction. Mandatory tithes."
+- V dp-village-25 (latin) [Systems/Institutions]: Connection: [[Vicar]] Vita Denter ⟵ house: "Center of village life. Stone construction. Mandatory tithes."
+- V dp-village-53 (east_asian) [Systems/Institutions]: Connection: [[Vicar]] Cheol Tang ⟵ house: "Center of village life. Stone construction. Mandatory tithes."
+- V dp-village-81 (slavic) [Systems/Institutions]: Connection: [[Vicar]] Maxim Sokolov ⟵ house: "Stone-built and central to everything. Tithing is not optional."
+- PLAYERS C dp-village-0 (germanic) [Systems/Institutions]: Connection: [[Vicar]] Wilhelmina Huber ⟵ house: "Center of village life. Stone construction. Mandatory tithes."
+- PLAYERS C dp-village-50 (germanic) [Systems/Institutions]: Connection: [[Vicar]] Trude Braun ⟵ house: "Center of village life. Stone construction. Mandatory tithes."
+- PLAYERS V dp-village-15 (germanic) [Systems/Institutions]: Connection: [[Vicar]] Ingrid Weber ⟵ house: "Stone-built and central to everything. Tithing is not optional."
+
+## Almoner (A clergy title (Christian)) — owner towns 95
+- C dp-city-102 (norse) [Systems/Institutions]: Connection: [[Almoner]] Amleth Nidudsson ⟵ house: "A charity house sheltering the destitute poor, the aged, and the disab"
+- C dp-city-14 (germanic) [Systems/Institutions]: Connection: [[Almoner]] Peppo Krüger ⟵ house: "Charitable house for the destitute poor, aged, and disabled who cannot"
+- C dp-city-79 (greek) [Systems/Institutions]: Connection: [[Almoner]] Hypatia Nikerites ⟵ house: "Kept for the poor, the old, and the crippled who have no work in them,"
+- C dp-town-100 (greek) [Systems/Institutions]: Connection: [[Almoner]] Laskaris Drimys ⟵ house: "Charitable house for the destitute poor, aged, and disabled who cannot"
+- C dp-town-4 (germanic) [Systems/Institutions]: Connection: [[Almoner]] Uto Schneider ⟵ house: "Charitable house for the destitute poor, aged, and disabled who cannot"
+- C dp-town-76 (arabic) [Systems/Institutions]: Connection: [[Almoner]] Uzma al-Basri ⟵ house: "Charitable house for the destitute poor, aged, and disabled who cannot"
+- V dp-city-146 (norse) [Systems/Institutions]: Connection: [[Almoner]] Unnr Randversson ⟵ house: "A charity house sheltering the destitute poor, the aged, and the disab"
+- V dp-city-9 (germanic) [Systems/Institutions]: Connection: [[Almoner]] Devota Köhler ⟵ house: "Charitable house for the destitute poor, aged, and disabled who cannot"
+- V dp-metropolis-9 (steppe) [Systems/Institutions]: Connection: [[Almoner]] Güchlüg Fergana ⟵ house: "Charitable house for the destitute poor, aged, and disabled who cannot"
+- V dp-town-49 (south_asian) [Systems/Institutions]: Connection: [[Almoner]] Ishan Dutta ⟵ house: "Kept for the poor, the old, and the crippled who have no work in them,"
+- PLAYERS C dp-city-102 (norse) [Systems/Institutions]: Connection: [[Almoner]] Amleth Nidudsson ⟵ house: "A charity house sheltering the destitute poor, the aged, and the disab"
+- PLAYERS C dp-town-130 (steppe) [Systems/Institutions]: Connection: [[Almoner]] Tuyaa Chagatai ⟵ house: "A charity house sheltering the destitute poor, the aged, and the disab"
+- PLAYERS V dp-city-67 (germanic) [Systems/Institutions]: Connection: [[Almoner]] Hinrik Waldmann ⟵ house: "Charitable house for the destitute poor, aged, and disabled who cannot"
+
+## Prelate (A clergy title (Christian)) — owner towns 68
+- C dp-metropolis-0 (arabic) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- C dp-metropolis-115 (latin) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- C dp-metropolis-141 (south_asian) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- C dp-metropolis-18 (norse) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- C dp-metropolis-6 (mesoamerican) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- C dp-metropolis-86 (celtic) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- C dp-metropolis-96 (east_asian) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- V dp-metropolis-118 (slavic) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- V dp-metropolis-20 (arabic) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- V dp-metropolis-61 (arabic) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- PLAYERS C dp-metropolis-0 (arabic) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- PLAYERS C dp-metropolis-25 (mesoamerican) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+- PLAYERS V dp-metropolis-111 (latin) [Systems/Institutions]: The metropolitan cathedral, seat of the region's highest [[prelate]] and a draw for pilgrims.
+
+## Father Abbot/Mother Abbess (A clergy title (Christian)) — owner towns 62
+- C dp-town-10 (east_asian) [Systems/Institutions]: Connection: [[Father Abbot]] Zhu Lu ⟵ house: "An order living in common. It may keep a hospital or a school."
+- C dp-town-126 (arabic) [Systems/Institutions]: Connection: [[Mother Abbess]] Nada ibn Rushd ⟵ house: "An order living in common. It may keep a hospital or a school."
+- C dp-town-139 (mesoamerican) [Systems/Institutions]: Connection: [[Mother Abbess]] Dzizib Kanil ⟵ house: "A community of the religious. Sometimes runs a hospital or school."
+- C dp-town-21 (celtic) [Systems/Institutions]: Connection: [[Father Abbot]] Háken Doherty ⟵ house: "Religious community. May operate hospital/school."
+- C dp-town-53 (south_asian) [Systems/Institutions]: Connection: [[Mother Abbess]] Anusaya Panda ⟵ house: "A community of the religious. Sometimes runs a hospital or school."
+- C dp-town-88 (mesoamerican) [Systems/Institutions]: Connection: [[Father Abbot]] Hunab Chi ⟵ house: "Religious community. May operate hospital/school."
+- V dp-town-120 (south_asian) [Systems/Institutions]: Connection: [[Father Abbot]] Bharat Balan ⟵ house: "Religious community. May operate hospital/school."
+- V dp-town-138 (norse) [Systems/Institutions]: Connection: [[Mother Abbess]] Bera Bodvarsson ⟵ house: "Religious community. May operate hospital/school."
+- V dp-town-46 (east_asian) [Systems/Institutions]: Connection: [[Mother Abbess]] Xia Kimura ⟵ house: "An order living in common. It may keep a hospital or a school."
+- V dp-town-71 (norse) [Systems/Institutions]: Connection: [[Mother Abbess]] Vigdis Dagsson ⟵ house: "A community of the religious. Sometimes runs a hospital or school."
+- PLAYERS C dp-town-10 (east_asian) [Systems/Institutions]: Connection: [[Father Abbot]] Zhu Lu ⟵ house: "An order living in common. It may keep a hospital or a school."
+- PLAYERS C dp-town-25 (norse) [Systems/Institutions]: Connection: [[Father Abbot]] Refr Sigvaldsson ⟵ house: "Religious community. May operate hospital/school."
+- PLAYERS V dp-town-135 (latin) [Systems/Institutions]: Connection: [[Father Abbot]] Zosimus Metellus ⟵ house: "An order living in common. It may keep a hospital or a school."
+
+## Father/Mother before a name (priest, elder priest; or the foundling-mother) (A clergy title (Christian)) — owner towns 36
+- C dp-city-10 (mesoamerican) [Systems/Institutions]: Connection: [[Mother Te]]yacapan Puc ⟵ house: "Receives abandoned infants and young children, providing basic care un"
+- C dp-city-145 (germanic) [Systems/Institutions]: Connection: [[Mother Ot]]tilie Müller ⟵ house: "Receives abandoned infants and young children, providing basic care un"
+- C dp-city-64 (latin) [Systems/Institutions]: Connection: [[Mother Xe]]nia Regulus ⟵ house: "Takes in abandoned infants and small children and keeps them in basic "
+- C dp-city-83 (germanic) [Systems/Institutions]: Connection: [[Mother Be]]rchta Jäger ⟵ house: "Abandoned babies and young children are received here and given plain "
+- V dp-city-11 (celtic) [Systems/Institutions]: Connection: [[Mother Ao]]ife Flaherty ⟵ house: "Takes in abandoned infants and small children and keeps them in basic "
+- V dp-city-41 (arabic) [Systems/Institutions]: Connection: [[Mother Na]]wal al-Karimi ⟵ house: "Abandoned babies and young children are received here and given plain "
+- V dp-city-55 (east_asian) [Systems/Institutions]: Connection: [[Mother Li]] Song ⟵ house: "Receives abandoned infants and young children, providing basic care un"
+- V dp-city-79 (east_asian) [Systems/Institutions]: Connection: [[Mother Ju]]n Jang ⟵ house: "Receives abandoned infants and young children, providing basic care un"
+- V dp-city-87 (slavic) [Systems/Institutions]: Connection: [[Mother Ul]]jana Zhukova ⟵ house: "Takes in abandoned infants and small children and keeps them in basic "
+- V dp-metropolis-23 (germanic) [Systems/Institutions]: Connection: [[Mother Be]]rtha Maier ⟵ house: "Receives abandoned infants and young children, providing basic care un"
+
+## Hospitaller (A clergy title (Christian)) — owner towns 28
+- C dp-town-118 (arabic) [Systems/Institutions]: Connection: [[Hospitaller]] Ola al-Hassan ⟵ house: "The ailing poor are nursed here, most often by a religious order."
+- C dp-town-14 (latin) [Systems/Institutions]: Connection: [[Hospitaller]] Moderatus Metellus ⟵ house: "Tends the sick poor. Generally in religious hands."
+- C dp-town-3 (slavic) [Systems/Institutions]: Connection: [[Hospitaller]] Stanislav Klimov ⟵ house: "Care for sick poor. Usually religious-run."
+- C dp-town-35 (greek) [Systems/Institutions]: Connection: [[Hospitaller]] Isaakios Melas ⟵ house: "Tends the sick poor. Generally in religious hands."
+- C dp-town-90 (slavic) [Systems/Institutions]: Connection: [[Hospitaller]] Zorya Orlov ⟵ house: "Care for sick poor. Usually religious-run."
+- V dp-town-12 (mesoamerican) [Systems/Institutions]: Connection: [[Hospitaller]] Daniyya Pech ⟵ house: "Care for sick poor. Usually religious-run."
+- V dp-town-146 (mesoamerican) [Systems/Institutions]: Connection: [[Hospitaller]] Quetzal Xoc ⟵ house: "The ailing poor are nursed here, most often by a religious order."
+- V dp-town-22 (mesoamerican) [Systems/Institutions]: Connection: [[Hospitaller]] Metztli Nauat ⟵ house: "The ailing poor are nursed here, most often by a religious order."
+- V dp-town-37 (celtic) [Systems/Institutions]: Connection: [[Hospitaller]] Bronwyn Hayes ⟵ house: "Care for sick poor. Usually religious-run."
+- V dp-town-67 (arabic) [Systems/Institutions]: Connection: [[Hospitaller]] Musa al-Din ⟵ house: "Tends the sick poor. Generally in religious hands."
+- PLAYERS C dp-town-118 (arabic) [Systems/Institutions]: Connection: [[Hospitaller]] Ola al-Hassan ⟵ house: "The ailing poor are nursed here, most often by a religious order."
+- PLAYERS C dp-town-62 (celtic) [Systems/Institutions]: Connection: [[Hospitaller]] Illann O'Donnell ⟵ house: "The ailing poor are nursed here, most often by a religious order."
+- PLAYERS V dp-town-149 (slavic) [Systems/Institutions]: Connection: [[Hospitaller]] Rumena Medvedev ⟵ house: "Care for sick poor. Usually religious-run."
+
+## Chaplains? (A clergy title (Christian)) — owner towns 7
+- V dp-city-144 (south_asian) [Summary/Plot Hooks]: The garrison [[chaplain]] and the commander are the same person, who is authorizing military action for reasons tha…
+- V dp-city-65 (steppe) [Summary/Plot Hooks]: The garrison [[chaplain]] and the commander are the same person, who is authorizing military action for reasons tha…
+- V dp-city-78 (mesoamerican) [Summary/Plot Hooks]: The garrison [[chaplain]] and the commander are the same person, who is authorizing military action for reasons tha…
+- V dp-city-84 (east_asian) [Summary/Plot Hooks]: The garrison [[chaplain]] and the commander are the same person, who is authorizing military action for reasons tha…
+- V dp-metropolis-126 (arabic) [Summary/Plot Hooks]: The garrison [[chaplain]] and the commander are the same person, who is authorizing military action for reasons tha…
+- V dp-metropolis-57 (germanic) [Summary/Plot Hooks]: The garrison [[chaplain]] and the commander are the same person, who is authorizing military action for reasons tha…
+- V dp-metropolis-7 (steppe) [Summary/Plot Hooks]: The garrison [[chaplain]] and the commander are the same person, who is authorizing military action for reasons tha…
+
+## parish (B building (Christian)) — owner towns 1741
+- C dp-city-0 (arabic) [Systems/Services]: Every [[parish]] served. Religious observance accessible to all.
+- C dp-hamlet-12 (south_asian) [World/Faith]: The hamlet has no church of its own; its people walk to the next village’s [[parish]] church for the rites. Most folk attend the rites through the year.
+- C dp-metropolis-142 (south_asian) [World/Faith]: [[Parish]] churches keep the faith in the metropolis. A voice in the metropolis’s affairs belongs to…
+- C dp-thorp-41 (east_asian) [World/Faith]: The thorp has no church of its own; its people walk to the next village’s [[parish]] church for the rites. Most folk attend the rites through the year.
+- C dp-town-65 (mesoamerican) [World/Faith]: [[Parish]] churches keep the faith in the town. Real political weight rests with the Religious Autho…
+- C dp-village-87 (norse) [World/Faith]: A [[parish]] church keeps the faith in the village. A voice in the village’s affairs belongs to the Re…
+- V dp-hamlet-107 (celtic) [World/Faith]: The hamlet has no church of its own; its people walk to the next village’s [[parish]] church for the rites. Few folk keep the rites beyond weddings and burials.
+- V dp-metropolis-130 (mesoamerican) [World/Faith]: A great cathedral, [[parish]] churches and monasteries keep the faith in the metropolis. Real political weight rests wi…
+- V dp-thorp-41 (slavic) [World/Faith]: The thorp has no church of its own; its people walk to the next village’s [[parish]] church for the rites. Devotion runs deep, and the rites set the rhythm of the week.
+- V dp-town-77 (arabic) [World/Faith]: [[Parish]] churches and a monastery keep the faith in the town. A voice in the town’s affairs belong…
+- PLAYERS C dp-city-0 (arabic) [Systems/Services]: Every [[parish]] served. Religious observance accessible to all.
+- PLAYERS C dp-hamlet-62 (east_asian) [Systems/Services]: Funeral rites, said by the [[parish]] priest, who comes or is sent for.
+- PLAYERS V dp-city-34 (latin) [Systems/Services]: Every [[parish]] served. Religious observance accessible to all.
+
+## ecclesiastical (B building (Christian)) — owner towns 484
+- C dp-city-0 (arabic) [Systems/Institutions]: Commercial, criminal, and [[ecclesiastical]] courts.
+- C dp-city-36 (east_asian) [Systems/Institutions]: Commercial, criminal, and [[ecclesiastical]] courts.
+- C dp-metropolis-104 (arabic) [Systems/Institutions]: Specialized courts (commercial, criminal, appellate, [[ecclesiastical]]) operating simultaneously.
+- C dp-metropolis-149 (steppe) [Systems/Institutions]: Commercial, criminal, appellate, and [[ecclesiastical]] courts, all in session at the same time.
+- C dp-metropolis-58 (celtic) [Systems/Institutions]: Specialized courts (commercial, criminal, appellate, [[ecclesiastical]]) operating simultaneously.
+- V dp-city-102 (norse) [Systems/Institutions]: Commercial, criminal, and [[ecclesiastical]] courts.
+- V dp-city-36 (steppe) [Systems/Institutions]: Commercial, criminal, and [[ecclesiastical]] courts.
+- V dp-metropolis-103 (south_asian) [Systems/Institutions]: Specialized courts (commercial, criminal, appellate, [[ecclesiastical]]) operating simultaneously.
+- V dp-metropolis-148 (norse) [Systems/Institutions]: Specialized courts (commercial, criminal, appellate, [[ecclesiastical]]) operating simultaneously.
+- V dp-metropolis-57 (germanic) [Systems/Institutions]: Several courts sitting at once, each to its province: commercial, criminal, appellate, [[ecclesiastical]].
+- PLAYERS C dp-city-0 (arabic) [Systems/Institutions]: Commercial, criminal, and [[ecclesiastical]] courts.
+- PLAYERS C dp-metropolis-29 (celtic) [Systems/Institutions]: Commercial, criminal, appellate, and [[ecclesiastical]] courts, all in session at the same time.
+- PLAYERS V dp-city-86 (east_asian) [Systems/Institutions]: Commercial, criminal, and [[ecclesiastical]] benches, each in its own house.
+
+## cathedrals? (B building (Christian)) — owner towns 350
+- C dp-city-10 (mesoamerican) [Summary/Overview]: …a building of its own. Ask the way anywhere in Uaymtzal and you will be given it from the [[cathedral]].
+- C dp-metropolis-105 (east_asian) [Summary/Overview]: …ps a building of its own. Ask the way anywhere in Xinba and you will be given it from the [[cathedral]]. Robed monks and nuns are a common sight on the way into Xinba.
+- C dp-metropolis-137 (greek) [Summary/Overview]: …ilrema while its driver talks to someone over a fence, and nobody minds going round it. A [[cathedral]] dominates the skyline. Larger than anything else in the settlement, which may say somethi…
+- C dp-metropolis-36 (norse) [Summary/Overview]: …hile its driver talks to someone over a fence, and nobody minds going round it. The great [[cathedral]]'s spire is the tallest thing for miles. The rasp of the saws carries from yard to yard al…
+- C dp-metropolis-7 (steppe) [Summary/Overview]: …its. In Temürkum the law keeps a building of its own. The metropolis sets its days by the [[cathedral]] bells: the feasts, the burials and the hours of work all follow them. The monks answer to…
+- C dp-town-123 (arabic) [World/History]: …ambitious stone construction transformed the settlement's character. Civic buildings or a [[cathedral]] raised from local quarry stone. The quarry workers became a political force.
+- V dp-city-27 (latin) [Summary/Overview]: …r being chased by something (unclear which). Nobody in the street pays attention. A stone [[cathedral]] anchors the high ground. More than one person you pass has the burn-scarred hands of some…
+- V dp-metropolis-121 (east_asian) [Summary/Overview]: …he morning air, and the roofs show through it one at a time as you come closer. The great [[cathedral]]'s spire is the tallest thing for miles. Forge smoke hangs over everything here, and the r…
+- V dp-metropolis-30 (arabic) [Summary/Overview]: …people live and work and argue and sleep, which is most of what places are for. The great [[cathedral]]'s spire is the tallest thing for miles. The bells of Qaryahshahr answer one another acros…
+- V dp-metropolis-69 (south_asian) [Summary/Overview]: … great many small ones: a mended fence, a painted door, a bench beside a house. The great [[cathedral]]'s spire is the tallest thing for miles. The smell of sawn timber is everywhere in Mahakot…
+- PLAYERS C dp-city-10 (mesoamerican) [Summary/Overview]: …a building of its own. Ask the way anywhere in Uaymtzal and you will be given it from the [[cathedral]].
+- PLAYERS C dp-metropolis-47 (latin) [Summary/Overview]: …people live and work and argue and sleep, which is most of what places are for. The great [[cathedral]]'s spire is the tallest thing for miles. Soot from the forges has darkened the house front…
+- PLAYERS V dp-metropolis-104 (mesoamerican) [Summary/Overview]: …ourt and its own gaol. Ask the way anywhere in Kaantlan and you will be given it from the [[cathedral]]. The monks keep their own hours.
+
+## parishes (B building (Christian)) — owner towns 194
+- C dp-metropolis-100 (arabic) [Systems/Institutions]: Scores of [[parishes]], from fifty to a hundred and more. The faith reaches every street of the city.
+- C dp-metropolis-128 (east_asian) [Systems/Institutions]: Scores of [[parishes]], from fifty to a hundred and more. The faith reaches every street of the city.
+- C dp-metropolis-20 (slavic) [Systems/Institutions]: [[Parishes]] by the score, anywhere from fifty to past a hundred. No street of the city is far from th…
+- C dp-metropolis-47 (latin) [Systems/Institutions]: [[Parishes]] by the score, anywhere from fifty to past a hundred. No street of the city is far from th…
+- C dp-metropolis-7 (steppe) [Systems/Institutions]: [[Parishes]] by the score, anywhere from fifty to past a hundred. No street of the city is far from th…
+- V dp-metropolis-100 (mesoamerican) [Systems/Institutions]: Scores of [[parishes]], from fifty to a hundred and more. The faith reaches every street of the city.
+- V dp-metropolis-128 (norse) [Systems/Institutions]: Scores of [[parishes]], from fifty to a hundred and more. The faith reaches every street of the city.
+- V dp-metropolis-20 (arabic) [Systems/Institutions]: [[Parishes]] by the score, anywhere from fifty to past a hundred. No street of the city is far from th…
+- V dp-metropolis-47 (norse) [Systems/Institutions]: [[Parishes]] by the score, anywhere from fifty to past a hundred. No street of the city is far from th…
+- V dp-metropolis-7 (steppe) [Systems/Institutions]: [[Parishes]] by the score, anywhere from fifty to past a hundred. No street of the city is far from th…
+- PLAYERS C dp-metropolis-100 (arabic) [Systems/Institutions]: Scores of [[parishes]], from fifty to a hundred and more. The faith reaches every street of the city.
+- PLAYERS C dp-metropolis-54 (south_asian) [Systems/Institutions]: Scores of [[parishes]], from fifty to a hundred and more. The faith reaches every street of the city.
+- PLAYERS V dp-metropolis-144 (slavic) [Systems/Institutions]: [[Parishes]] by the score, anywhere from fifty to past a hundred. No street of the city is far from th…
+
+## parishioners? (B building (Christian)) — owner towns 65
+- C dp-city-13 (greek) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- C dp-metropolis-0 (arabic) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- C dp-metropolis-5 (germanic) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- C dp-metropolis-91 (arabic) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- C dp-village-149 (east_asian) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- V dp-city-102 (norse) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- V dp-city-83 (latin) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- V dp-metropolis-140 (south_asian) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- V dp-metropolis-91 (arabic) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+- V dp-town-26 (south_asian) [Summary/Plot Hooks]: A [[parishioner]] confessed something to them three months ago. The information is dangerous. They cannot a…
+
+## friary (B building (Christian)) — owner towns 62
+- C dp-town-10 (east_asian) [Systems/Services]: Monastery or [[friary]]
+- C dp-town-126 (arabic) [Systems/Services]: Monastery or [[friary]]
+- C dp-town-139 (mesoamerican) [Systems/Economics]: Houses of worship · Monastery or [[friary]]
+- C dp-town-21 (celtic) [Systems/Services]: Monastery or [[friary]]
+- C dp-town-53 (south_asian) [Systems/Services]: Monastery or [[friary]]
+- C dp-town-88 (mesoamerican) [Systems/Economics]: Houses of worship · Monastery or [[friary]]
+- V dp-town-120 (south_asian) [Systems/Services]: Monastery or [[friary]]
+- V dp-town-138 (norse) [Systems/Services]: Monastery or [[friary]]
+- V dp-town-46 (east_asian) [Systems/Services]: Monastery or [[friary]]
+- V dp-town-71 (norse) [Systems/Services]: Monastery or [[friary]]
+- PLAYERS C dp-town-10 (east_asian) [Systems/Services]: Monastery or [[friary]]
+- PLAYERS C dp-town-25 (norse) [Systems/Economics]: Houses of worship · Monastery or [[friary]]
+- PLAYERS V dp-town-135 (latin) [Systems/Services]: Monastery or [[friary]]
+
+## church (C the word "church") — owner towns 1746
+- C dp-city-0 (arabic) [World/NPCs]: Constraint: Has no say over the [[church]] or its clergy; whatever the seat wants from the faith, it must ask for.
+- C dp-hamlet-12 (south_asian) [World/Faith]: The hamlet has no [[church]] of its own; its people walk to the next village’s parish church for the rites. Most folk …
+- C dp-metropolis-142 (south_asian) [Systems/Institutions]: … charity house sheltering the destitute poor, the aged, and the disabled who cannot work. [[Church]] endowment and wealthy donors pay for it. Board and lodging are given; prayers for the ben…
+- C dp-thorp-4 (mesoamerican) [World/Faith]: The thorp has no [[church]] of its own; its people walk to the next village’s parish church for the rites. Most folk …
+- C dp-town-64 (south_asian) [Systems/Institutions]: …dles, religious figures, furniture inlays. Produces sacred images and reliquaries for the [[church]].
+- C dp-village-87 (norse) [Systems/Institutions]: Consecrated earth ringing the [[church]].
+- V dp-hamlet-107 (celtic) [World/Faith]: The hamlet has no [[church]] of its own; its people walk to the next village’s parish church for the rites. Few folk k…
+- V dp-metropolis-13 (slavic) [World/Faith]: The faith’s god and the [[church]]’s name are yours to set.
+- V dp-thorp-40 (celtic) [World/Faith]: The thorp has no [[church]] of its own; its people walk to the next village’s parish church for the rites. Most folk …
+- V dp-town-77 (arabic) [Systems/Economics]: [[Church]] Tithes Tithes, offerings, and fees for burial and sacramental services collected by resid…
+- PLAYERS C dp-city-1 (mesoamerican) [Systems/Institutions]: …apprenticeship, a family placement, or a childhood spent in the house itself. Generally a [[church]] foundation. The wheel in the wall admits a child by night, no name asked.
+- PLAYERS C dp-town-40 (germanic) [Systems/Power]: …es want the same households' money: tithes on one side, debts and contracts on the other. [[Church]] land exemptions and the church's rules on lending are a standing grievance with the merch…
+- PLAYERS V dp-metropolis-114 (east_asian) [Systems/Institutions]: …dles, religious figures, furniture inlays. Produces sacred images and reliquaries for the [[church]].
+
+## churches (C the word "church") — owner towns 900
+- C dp-city-0 (arabic) [World/Faith]: Parish [[churches]] and monasteries keep the faith in the city. A voice in the city’s affairs belongs to the …
+- C dp-city-45 (mesoamerican) [World/Faith]: A cathedral, parish [[churches]] and monasteries keep the faith in the city. A voice in the city’s affairs belongs to the …
+- C dp-metropolis-125 (greek) [World/Faith]: A great cathedral, parish [[churches]] and monasteries keep the faith in the metropolis. A small voice in the metropolis’s affai…
+- C dp-metropolis-72 (celtic) [World/Faith]: A great cathedral, parish [[churches]] and monasteries keep the faith in the metropolis. A small voice in the metropolis’s affai…
+- C dp-town-18 (south_asian) [World/Faith]: Parish [[churches]] keep the faith in the town. A voice in the town’s affairs belongs to the Religious Author…
+- V dp-city-0 (celtic) [World/Faith]: Parish [[churches]] and monasteries keep the faith in the city. A small voice in the city’s affairs belongs t…
+- V dp-city-45 (steppe) [World/Faith]: Parish [[churches]] keep the faith in the city. Few folk keep the rites beyond weddings and burials.
+- V dp-metropolis-125 (slavic) [World/Faith]: Parish [[churches]] keep the faith in the metropolis. Folk attend on the great feast days and keep the lesser…
+- V dp-metropolis-72 (arabic) [World/Faith]: A great cathedral, parish [[churches]] and monasteries keep the faith in the metropolis. The metropolis is governed by the High …
+- V dp-town-18 (slavic) [World/Faith]: Parish [[churches]] keep the faith in the town. A voice in the town’s affairs belongs to the Religious Author…
+- PLAYERS C dp-city-23 (germanic) [Systems/Power]: …nt Guilds now have more money than the Religious Authorities have sway. Merchants pay for [[churches]], charities and indulgences, and they set the terms.
+- PLAYERS V dp-city-63 (greek) [Systems/Power]: …nt Guilds now have more money than the Religious Authorities have sway. Merchants pay for [[churches]], hospitals and indulgences, and they set the terms.
+- PLAYERS V dp-metropolis-95 (east_asian) [Systems/Power]: …nt Guilds now have more money than the Religious Authorities have sway. Merchants pay for [[churches]], hospitals and indulgences, and they set the terms.
+
+## Reeves? (D civic office (English)) — owner towns 436
+- C dp-hamlet-109 (greek) [Systems/Institutions]: Connection: Peat-[[Reeve]] Manouel Alexios ⟵ house: "Failing: a failed venture. Cuts and dries peat blocks from nearby mars"
+- C dp-town-107 (latin) [Systems/Institutions]: Connection: Granary [[Reeve]] Tertullian Regulus ⟵ house: "Grain kept in common, a hedge against lean harvests and hunger."
+- C dp-town-147 (east_asian) [Systems/Institutions]: Connection: Granary [[Reeve]] Narae Hayashi ⟵ house: "Communal grain storage. Buffers harvests, prevents famine."
+- C dp-town-51 (east_asian) [Systems/Institutions]: Connection: Granary [[Reeve]] Setsuko Li ⟵ house: "Shared grain stores that even out the harvests and hold off famine."
+- C dp-town-91 (mesoamerican) [Systems/Institutions]: Connection: Granary [[Reeve]] Ome Xul ⟵ house: "Communal grain storage. Buffers harvests, prevents famine."
+- C dp-village-92 (celtic) [Systems/Institutions]: Connection: Peat-[[Reeve]] Caoilfhinn Burke ⟵ house: "Cuts and dries peat blocks from nearby marshland for domestic fuel. Se"
+- V dp-town-107 (norse) [Systems/Institutions]: Connection: Granary [[Reeve]] Jormundr Leidolfsson ⟵ house: "Grain kept in common, a hedge against lean harvests and hunger."
+- V dp-town-147 (greek) [Systems/Institutions]: Connection: Granary [[Reeve]] Penelope Nikerites ⟵ house: "Communal grain storage. Buffers harvests, prevents famine."
+- V dp-town-51 (arabic) [Systems/Institutions]: Connection: Granary [[Reeve]] Razan ibn Ahmed ⟵ house: "Shared grain stores that even out the harvests and hold off famine."
+- V dp-town-91 (germanic) [Systems/Institutions]: Connection: Granary [[Reeve]] Werner Rosenfeld ⟵ house: "Communal grain storage. Buffers harvests, prevents famine."
+- PLAYERS C dp-hamlet-109 (greek) [Systems/Institutions]: Connection: Peat-[[Reeve]] Manouel Alexios ⟵ house: "Failing: a failed venture. Cuts and dries peat blocks from nearby mars"
+- PLAYERS C dp-town-65 (mesoamerican) [Systems/Institutions]: Connection: Granary [[Reeve]] Calli Yam ⟵ house: "Grain kept in common, a hedge against lean harvests and hunger."
+- PLAYERS V dp-town-133 (latin) [Systems/Institutions]: Connection: Granary [[Reeve]] Plancus Crispus ⟵ house: "Communal grain storage. Buffers harvests, prevents famine."
+
+## Mayor (D civic office (English)) — owner towns 298
+- C dp-city-0 (arabic) [Systems/Institutions]: Connection: Lord [[Mayor]] Nada al-Baghdadi, the senior guild master ⟵ house: "They handle much of the city's trade."
+- C dp-city-43 (germanic) [Systems/Institutions]: Connection: Lord [[Mayor]] Petrissa Schulz, the senior guild master ⟵ house: "Much of the city's trade is in their hands."
+- C dp-metropolis-134 (germanic) [Systems/Institutions]: Connection: Lord [[Mayor]] Theodor Krüger, the exchange master ⟵ house: "Where foreign merchant agents gather, trade disputes are arbitrated, a"
+- C dp-town-1 (latin) [Summary/Overview]: …ce built in masonry around a civic square, and run by patronage and law. Governed by Town [[Mayor]] · Tense (the creed is contested)
+- C dp-town-139 (mesoamerican) [Systems/Institutions]: Connection: [[Mayor]] Sky Woman Nauat, the senior craft-guild master ⟵ house: "Quality, price, and apprenticeship all fall under their rule."
+- C dp-town-52 (south_asian) [Systems/Institutions]: Connection: [[Mayor]] Hema Pandey, the warehouse factor ⟵ house: "Warehouses where traders keep stock awaiting sale, shipment, or season"
+- C dp-town-94 (steppe) [Summary/Overview]: …nspired. Ask about the place and you are told it is built on clan lines. Governed by Town [[Mayor]] · Strained — the creditors have a say in every decision
+- V dp-city-60 (latin) [Systems/Institutions]: Connection: Lord [[Mayor]] Zona Laenas, the senior craft-guild master ⟵ house: "Specialisation carried to an extreme, down to gold-beaters and mirror-"
+- V dp-metropolis-64 (norse) [Systems/Institutions]: [[Mayor]] and councilGovernment
+- V dp-town-27 (steppe) [Systems/Institutions]: [[Mayor]] and councilGovernment
+- PLAYERS C dp-city-0 (arabic) [Systems/Institutions]: Connection: Lord [[Mayor]] Nada al-Baghdadi, the senior guild master ⟵ house: "They handle much of the city's trade."
+- PLAYERS C dp-town-111 (norse) [Summary/Overview]: …and it shows: built around the Town hall, on kin, oath and the assembly. Governed by Town [[Mayor]] · Stable
+- PLAYERS V dp-city-22 (slavic) [Systems/Institutions]: Connection: Lord [[Mayor]] Vaclav Obradović, the senior guild master ⟵ house: "They handle much of the city's trade."
+
+## Goodman (D civic office (English)) — owner towns 293
+- C dp-city-100 (celtic) [Systems/Institutions]: Connection: [[Goodman]] Donal MacQuarrie ⟵ house: "Sees mothers through childbirth, works the difficult deliveries, and t"
+- C dp-city-32 (germanic) [Systems/Institutions]: Connection: [[Goodman]] Gregor Moser ⟵ house: "Assists with births, manages difficult labours, and provides basic gyn"
+- C dp-metropolis-112 (south_asian) [Systems/Institutions]: Connection: [[Goodman]] Suresh Seth ⟵ house: "Attends births, handles the hard labours, and gives what women's care "
+- C dp-metropolis-30 (east_asian) [Systems/Institutions]: Connection: [[Goodman]] Jong Yamada ⟵ house: "Attends births, handles the hard labours, and gives what women's care "
+- C dp-metropolis-79 (greek) [Systems/Institutions]: Connection: [[Goodman]] Panteleimon Hyaleas ⟵ house: "Attends births, handles the hard labours, and gives what women's care "
+- C dp-village-37 (south_asian) [Systems/Institutions]: Connection: [[Goodman]] Murugan Desai ⟵ house: "Sees mothers through childbirth, works the difficult deliveries, and t"
+- V dp-city-27 (latin) [Systems/Institutions]: Connection: [[Goodman]] Varro Laenas ⟵ house: "Assists with births, manages difficult labours, and provides basic gyn"
+- V dp-metropolis-113 (mesoamerican) [Systems/Institutions]: Connection: [[Goodman]] Nezahualcoyotl Dzunum ⟵ house: "Attends births, handles the hard labours, and gives what women's care "
+- V dp-metropolis-31 (mesoamerican) [Systems/Institutions]: Connection: [[Goodman]] Wind Batab ⟵ house: "Assists with births, manages difficult labours, and provides basic gyn"
+- V dp-metropolis-81 (norse) [Systems/Institutions]: Connection: [[Goodman]] Skallag Njálsson ⟵ house: "Sees mothers through childbirth, works the difficult deliveries, and t"
+- PLAYERS C dp-city-0 (arabic) [Systems/Institutions]: Connection: [[Goodman]] Thuraya al-Iraqi ⟵ house: "Sees mothers through childbirth, works the difficult deliveries, and t"
+- PLAYERS C dp-metropolis-56 (norse) [Systems/Institutions]: Connection: [[Goodman]] Nanna Helgason ⟵ house: "Assists with births, manages difficult labours, and provides basic gyn"
+- PLAYERS V dp-city-95 (south_asian) [Systems/Institutions]: Connection: [[Goodman]] Dev Shastri ⟵ house: "Sees mothers through childbirth, works the difficult deliveries, and t"
+
+## Goodwife (D civic office (English)) — owner towns 260
+- C dp-city-0 (arabic) [Systems/Institutions]: Connection: [[Goodwife]] Thuraya al-Iraqi ⟵ house: "Sees mothers through childbirth, works the difficult deliveries, and t"
+- C dp-city-65 (south_asian) [Systems/Institutions]: Connection: [[Goodwife]] Padmini Sharma ⟵ house: "Attends births, handles the hard labours, and gives what women's care "
+- C dp-metropolis-120 (south_asian) [Systems/Institutions]: Connection: [[Goodwife]] Renuka Nayak ⟵ house: "Sees mothers through childbirth, works the difficult deliveries, and t"
+- C dp-metropolis-5 (germanic) [Systems/Institutions]: Connection: [[Goodwife]] Wendelgard Pfeiffer ⟵ house: "Assists with births, manages difficult labours, and provides basic gyn"
+- C dp-town-10 (east_asian) [Systems/Institutions]: Connection: [[Goodwife]] Ji Liang ⟵ house: "Assists with births, manages difficult labours, and provides basic gyn"
+- C dp-village-62 (latin) [Systems/Institutions]: Connection: [[Goodwife]] Maesia Capito ⟵ house: "Assists with births, manages difficult labours, and provides basic gyn"
+- V dp-city-31 (slavic) [Systems/Institutions]: Connection: [[Goodwife]] Hristina Alexeyev ⟵ house: "Attends births, handles the hard labours, and gives what women's care "
+- V dp-metropolis-11 (mesoamerican) [Systems/Institutions]: Connection: [[Goodwife]] Tun Tut ⟵ house: "Attends births, handles the hard labours, and gives what women's care "
+- V dp-metropolis-40 (mesoamerican) [Systems/Institutions]: Connection: [[Goodwife]] Yax Ahau ⟵ house: "Assists with births, manages difficult labours, and provides basic gyn"
+- V dp-metropolis-97 (slavic) [Systems/Institutions]: Connection: [[Goodwife]] Tatiana Morozov ⟵ house: "Sees mothers through childbirth, works the difficult deliveries, and t"
+
+## Lord Mayor (D civic office (English)) — owner towns 114
+- C dp-city-0 (arabic) [Systems/Institutions]: Connection: [[Lord Mayor]] Nada al-Baghdadi, the senior guild master ⟵ house: "They handle much of the city's trade."
+- C dp-city-132 (slavic) [Systems/Institutions]: Connection: [[Lord Mayor]] Gordana Vorobev, the senior guild master ⟵ house: "Much of the city's trade is in their hands."
+- C dp-city-26 (steppe) [Systems/Institutions]: Connection: [[Lord Mayor]] Namsrai Salji'ud, the senior guild master ⟵ house: "Much of the city's trade is in their hands."
+- C dp-city-60 (east_asian) [Systems/Institutions]: Connection: [[Lord Mayor]] Ming Yamamoto, the senior guild master ⟵ house: "They handle much of the city's trade."
+- C dp-city-92 (latin) [Systems/Institutions]: Connection: [[Lord Mayor]] Isidora Laenas, the senior guild master ⟵ house: "Much of the city's trade is in their hands."
+- C dp-metropolis-128 (east_asian) [Systems/Institutions]: Connection: Acting [[Lord Mayor]] Reiko Nakamura, the exchange master ⟵ house: "Hub for international merchant representatives, trade arbitration, and"
+- C dp-metropolis-26 (steppe) [Systems/Institutions]: Connection: [[Lord Mayor]] Sübetei Uzbek, the exchange master ⟵ house: "A centre for overseas trade representatives, the settling of commercia"
+- C dp-metropolis-60 (arabic) [Systems/Institutions]: Connection: [[Lord Mayor]] Zahra al-Zahir, the exchange master ⟵ house: "A centre for overseas trade representatives, the settling of commercia"
+- V dp-city-12 (greek) [Systems/Institutions]: Connection: [[Lord Mayor]] Ioanna Lekapenos, the senior guild master ⟵ house: "They handle much of the city's trade."
+- V dp-city-68 (latin) [Systems/Institutions]: Connection: [[Lord Mayor]] Valeria Gratus, the senior guild master ⟵ house: "Between them they handle much of the city's trade."
+- PLAYERS C dp-city-0 (arabic) [Systems/Institutions]: Connection: [[Lord Mayor]] Nada al-Baghdadi, the senior guild master ⟵ house: "They handle much of the city's trade."
+- PLAYERS C dp-city-7 (steppe) [Systems/Institutions]: Connection: [[Lord Mayor]] Abu Said Olqunu'ud, the senior guild master ⟵ house: "Between them they handle much of the city's trade."
+- PLAYERS C dp-metropolis-54 (south_asian) [Systems/Institutions]: Connection: [[Lord Mayor]] Omkara Verma, the exchange master ⟵ house: "Where foreign merchant agents gather, trade disputes are arbitrated, a"
+
+## Aldermen (D civic office (English)) — owner towns 81
+- C dp-city-0 (arabic) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- C dp-city-121 (norse) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- C dp-city-138 (germanic) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- C dp-city-33 (latin) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- C dp-city-59 (slavic) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- C dp-city-71 (east_asian) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- V dp-city-110 (slavic) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- V dp-city-57 (south_asian) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- V dp-town-104 (arabic) [Summary/Overview]: …uilt around courtyards, on endowed institutions and the sea trade. Governed by Council of [[Aldermen]] · Strained — the creditors have a say in every decision
+- V dp-town-41 (norse) [Summary/Overview]: …around the Town hall and the water, on kin, oath and the assembly. Governed by Council of [[Aldermen]] · Tense (requisition and conscription)
+- PLAYERS C dp-city-0 (arabic) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- PLAYERS C dp-city-41 (steppe) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+- PLAYERS V dp-city-34 (latin) [Systems/Power]: A full council governs the city: [[aldermen]], guild masters and appointed officials see to its taxes, its laws and its streets.
+
+## Alderman (D civic office (English)) — owner towns 56
+- C dp-town-112 (celtic) [Systems/Institutions]: Connection: [[Alderman]] Uilliam O'Riordan, the warehouse factor ⟵ house: "Storage for merchants' goods held back for sale, transit, or the seaso"
+- C dp-town-131 (arabic) [Systems/Institutions]: Connection: [[Alderman]] Umar al-Rashidi, the innkeeper ⟵ house: "Lodging for traveling merchants."
+- C dp-town-21 (celtic) [Systems/Institutions]: Connection: [[Alderman]] Nechtan Quinn, the warehouse factor ⟵ house: "Warehouses where traders keep stock awaiting sale, shipment, or season"
+- C dp-town-57 (south_asian) [Systems/Institutions]: Connection: [[Alderman]] Lakshmi Nayak, the senior guild master ⟵ house: "Control trade in specific goods."
+- C dp-town-84 (east_asian) [Systems/Institutions]: Connection: [[Alderman]] Juan Luo, the warehouse factor ⟵ house: "Storage for merchants' goods held back for sale, transit, or the seaso"
+- V dp-town-111 (east_asian) [Systems/Institutions]: Connection: [[Alderman]] Tian Yang, the senior guild master ⟵ house: "Control trade in specific goods."
+- V dp-town-137 (germanic) [Systems/Institutions]: Connection: [[Alderman]] Judith Steiner (the senior guild master) ⟵ house: "Trade in certain goods runs through their hands alone."
+- V dp-town-18 (slavic) [Systems/Institutions]: Connection: [[Alderman]] Larisa Orlov, the wharfinger ⟵ house: "Coastal or riverside wharfage, without which no heavy water-borne trad"
+- V dp-town-39 (east_asian) [Systems/Institutions]: Connection: [[Alderman]] Fumiko Sasaki, the senior guild master ⟵ house: "Each holds a grip on the trade in its particular wares."
+- V dp-town-70 (germanic) [Systems/Institutions]: Connection: Acting [[Alderman]] Wilhelm Krüger, the senior guild master ⟵ house: "Trade in certain goods runs through their hands alone."
+- PLAYERS C dp-town-112 (celtic) [Systems/Institutions]: Connection: [[Alderman]] Uilliam O'Riordan, the warehouse factor ⟵ house: "Storage for merchants' goods held back for sale, transit, or the seaso"
+- PLAYERS C dp-town-66 (germanic) [Systems/Institutions]: Connection: [[Alderman]] Xavier Brauer, the innkeeper ⟵ house: "Beds for merchants on the road."
+- PLAYERS V dp-town-148 (south_asian) [Systems/Institutions]: Connection: [[Alderman]] Pooja Banerjee, the senior guild master ⟵ house: "Trade in certain goods runs through their hands alone."
+
+## Bailiffs? (D civic office (English)) — owner towns 23
+- C dp-town-105 (arabic) [Systems/Institutions]: Connection: [[Bailiff]] Duha ibn Rushd ⟵ house: "Rule falls to the lord's appointee, whose noble warrant stands above l"
+- C dp-town-133 (germanic) [Systems/Institutions]: Connection: Acting [[Bailiff]] Ulrike Jung ⟵ house: "Rule falls to the lord's appointee, whose noble warrant stands above l"
+- C dp-town-15 (celtic) [Systems/Institutions]: Connection: [[Bailiff]] Orla Farrell ⟵ house: "Rule falls to the lord's appointee, whose noble warrant stands above l"
+- C dp-town-23 (slavic) [Systems/Institutions]: Connection: [[Bailiff]] Dragana Klimov ⟵ house: "One of the lord's choosing governs, and noble authority overrides what"
+- C dp-town-4 (germanic) [Systems/Institutions]: Connection: [[Bailiff]] Dietrich Werner ⟵ house: "A lord's appointed official governs; noble authority supersedes local "
+- C dp-town-6 (norse) [Systems/Institutions]: Connection: [[Bailiff]] Edda Thorsson ⟵ house: "Rule falls to the lord's appointee, whose noble warrant stands above l"
+- V dp-town-110 (south_asian) [Systems/Institutions]: Connection: [[Bailiff]] Anusaya Choudhry ⟵ house: "A lord's appointed official governs; noble authority supersedes local "
+- V dp-town-14 (steppe) [Systems/Institutions]: Connection: [[Bailiff]] Naya Jalayir ⟵ house: "One of the lord's choosing governs, and noble authority overrides what"
+- V dp-town-22 (mesoamerican) [Systems/Institutions]: Connection: [[Bailiff]] Coatl Balam ⟵ house: "Rule falls to the lord's appointee, whose noble warrant stands above l"
+- V dp-town-77 (arabic) [Systems/Institutions]: Connection: [[Bailiff]] Maha ibn Zuhr ⟵ house: "A lord's appointed official governs; noble authority supersedes local "
+- PLAYERS C dp-town-105 (arabic) [Systems/Institutions]: Connection: [[Bailiff]] Duha ibn Rushd ⟵ house: "Rule falls to the lord's appointee, whose noble warrant stands above l"
+- PLAYERS C dp-town-29 (south_asian) [Systems/Institutions]: Connection: [[Bailiff]] Rohini Bhatt ⟵ house: "One of the lord's choosing governs, and noble authority overrides what"
+- PLAYERS V dp-town-128 (arabic) [Systems/Institutions]: Connection: [[Bailiff]] Asma al-Din ⟵ house: "One of the lord's choosing governs, and noble authority overrides what"
+
+## Burgomaster (E another nation's word in the neutral base) — owner towns 25
+- V dp-city-11 (celtic) [Systems/Institutions]: Connection: Lord [[Burgomaster]] Aoife MacRae, the senior guild master ⟵ house: "They handle much of the city's trade."
+- V dp-city-14 (greek) [Systems/Institutions]: Connection: Lord [[Burgomaster]] Irini Laskaris, the senior guild master ⟵ house: "They handle much of the city's trade."
+- V dp-city-73 (latin) [Systems/Institutions]: Connection: Lord [[Burgomaster]] Gratidia Geminus, the senior guild master ⟵ house: "They handle much of the city's trade."
+- V dp-town-100 (greek) [Systems/Institutions]: Connection: [[Burgomaster]] Laskaris Hyaleas, the senior guild master ⟵ house: "Control trade in specific goods."
+- V dp-town-109 (latin) [Systems/Institutions]: Connection: [[Burgomaster]] Scipio Serranus, the senior guild master ⟵ house: "Control trade in specific goods."
+- V dp-town-119 (south_asian) [Systems/Institutions]: Connection: [[Burgomaster]] Karan Mukherjee, the master fishmonger ⟵ house: "A covered fish market under the market wardens. Salted, smoked and dri"
+- V dp-town-144 (east_asian) [Systems/Institutions]: Connection: Acting [[Burgomaster]] Akira Inoue, the senior guild master ⟵ house: "Each holds a grip on the trade in its particular wares."
+- V dp-town-20 (steppe) [Systems/Institutions]: Connection: [[Burgomaster]] Günji Borjigin, the senior guild master ⟵ house: "Each holds a grip on the trade in its particular wares."
+- V dp-town-4 (south_asian) [Systems/Institutions]: Connection: [[Burgomaster]] Pooja Mishra, the senior guild master ⟵ house: "Control trade in specific goods."
+- V dp-town-6 (mesoamerican) [Systems/Institutions]: Connection: [[Burgomaster]] Kanleox Kanil, the wharfinger ⟵ house: "A dock on river or coast. Bulk trade and river carriage depend on it."
+- PLAYERS V dp-city-11 (celtic) [Systems/Institutions]: Connection: Lord [[Burgomaster]] Aoife MacRae, the senior guild master ⟵ house: "They handle much of the city's trade."
+- PLAYERS V dp-town-102 (germanic) [Systems/Institutions]: Connection: [[Burgomaster]] Albrecht Köhler, the senior guild master ⟵ house: "Control trade in specific goods."
+- PLAYERS V dp-town-17 (celtic) [Systems/Institutions]: Connection: [[Burgomaster]] Pól O'Flaherty, the senior guild master ⟵ house: "Trade in certain goods runs through their hands alone."
+
+## Doge (E another nation's word in the neutral base) — owner towns 8
+- V dp-metropolis-106 (celtic) [Systems/Institutions]: Connection: [[Doge]] Malcolm Flaherty, the exchange master ⟵ house: "Hub for international merchant representatives, trade arbitration, and"
+- V dp-metropolis-143 (slavic) [Systems/Institutions]: Connection: [[Doge]] Nataša Vinogradov, the exchange master ⟵ house: "Where foreign merchant agents gather, trade disputes are arbitrated, a"
+- V dp-metropolis-22 (south_asian) [Systems/Institutions]: Connection: [[Doge]] Shiv Hazra, the exchange master ⟵ house: "Where foreign merchant agents gather, trade disputes are arbitrated, a"
+- V dp-metropolis-27 (arabic) [Systems/Institutions]: Connection: [[Doge]] Samir al-Masri, the exchange master ⟵ house: "Hub for international merchant representatives, trade arbitration, and"
+- V dp-metropolis-32 (slavic) [Systems/Institutions]: Connection: [[Doge]] Elica Saveliev, the exchange master ⟵ house: "Where foreign merchant agents gather, trade disputes are arbitrated, a"
+- V dp-metropolis-51 (south_asian) [Systems/Institutions]: Connection: [[Doge]] Renuka Kumar, the exchange master ⟵ house: "A centre for overseas trade representatives, the settling of commercia"
+- V dp-metropolis-53 (arabic) [Systems/Institutions]: Connection: [[Doge]] Ishaq al-Halabi, the exchange master ⟵ house: "A centre for overseas trade representatives, the settling of commercia"
+- V dp-metropolis-57 (germanic) [Systems/Institutions]: Connection: [[Doge]] Josef Forster, the exchange master ⟵ house: "Hub for international merchant representatives, trade arbitration, and"
+- PLAYERS V dp-metropolis-106 (celtic) [Systems/Institutions]: Connection: [[Doge]] Malcolm Flaherty, the exchange master ⟵ house: "Hub for international merchant representatives, trade arbitration, and"
+- PLAYERS V dp-metropolis-22 (south_asian) [Systems/Institutions]: Connection: [[Doge]] Shiv Hazra, the exchange master ⟵ house: "Where foreign merchant agents gather, trade disputes are arbitrated, a"
+- PLAYERS V dp-metropolis-51 (south_asian) [Systems/Institutions]: Connection: [[Doge]] Renuka Kumar, the exchange master ⟵ house: "A centre for overseas trade representatives, the settling of commercia"
+
+## Lord Burgomaster (E another nation's word in the neutral base) — owner towns 7
+- V dp-city-11 (celtic) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Aoife MacRae, the senior guild master ⟵ house: "They handle much of the city's trade."
+- V dp-city-133 (mesoamerican) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Huitzilxochitl Nah, the senior guild master ⟵ house: "Much of the city's trade is in their hands."
+- V dp-city-14 (greek) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Irini Laskaris, the senior guild master ⟵ house: "They handle much of the city's trade."
+- V dp-city-24 (greek) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Agamemnon Niketas, the senior guild master ⟵ house: "Between them they handle much of the city's trade."
+- V dp-city-42 (latin) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Jucundus Lepidus, the senior guild master ⟵ house: "Between them they handle much of the city's trade."
+- V dp-city-73 (latin) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Gratidia Geminus, the senior guild master ⟵ house: "They handle much of the city's trade."
+- V dp-city-85 (celtic) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Lorcan Murphy, the senior guild master ⟵ house: "Much of the city's trade is in their hands."
+- PLAYERS V dp-city-11 (celtic) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Aoife MacRae, the senior guild master ⟵ house: "They handle much of the city's trade."
+- PLAYERS V dp-city-14 (greek) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Irini Laskaris, the senior guild master ⟵ house: "They handle much of the city's trade."
+- PLAYERS V dp-city-42 (latin) [Systems/Institutions]: Connection: [[Lord Burgomaster]] Jucundus Lepidus, the senior guild master ⟵ house: "Between them they handle much of the city's trade."
+
+## monaster(?:y|ies) (F monastic (cross-faith word; listed, not counted as a leak)) — owner towns 514
+- C dp-city-0 (arabic) [Systems/Services]: Multiple [[monasteries]]
+- C dp-city-35 (east_asian) [Systems/Institutions]: More than one [[monastery]], and no two of the same order.
+- C dp-metropolis-10 (slavic) [Systems/Institutions]: Five to ten major [[monasteries]], their scholarly, contemplative, and charitable work carried out on a grand scale.
+- C dp-metropolis-15 (slavic) [Systems/Services]: Major [[monasteries]]
+- C dp-metropolis-63 (latin) [Systems/Services]: Major [[monasteries]]
+- C dp-town-141 (steppe) [Systems/Institutions]: [[Monastery]] or friaryReligious
+- V dp-city-132 (arabic) [Systems/Services]: Multiple [[monasteries]]
+- V dp-city-75 (slavic) [Systems/Services]: Multiple [[monasteries]]
+- V dp-metropolis-16 (norse) [Systems/Institutions]: Five to ten major [[monasteries]], their scholarly, contemplative, and charitable work carried out on a grand scale.
+- V dp-metropolis-77 (east_asian) [Systems/Services]: Major [[monasteries]]
+- PLAYERS C dp-city-0 (arabic) [Systems/Services]: Multiple [[monasteries]]
+- PLAYERS C dp-metropolis-31 (greek) [Systems/Services]: Major [[monasteries]]
+- PLAYERS V dp-city-47 (arabic) [Systems/Services]: Multiple [[monasteries]]
+
+## monks? (F monastic (cross-faith word; listed, not counted as a leak)) — owner towns 312
+- C dp-metropolis-0 (arabic) [Summary/Overview]: …l. Ask the way anywhere in Qaryahmandi and you will be given it from the cathedral. Robed [[monks]] and nuns are a common sight on the way into Qaryahmandi.
+- C dp-metropolis-126 (steppe) [Summary/Overview]: …eps a cathedral, a bishop's church that the clergy of the whole district answer to. Robed [[monks]] and nuns are a common sight on the way into Zoltankotan.
+- C dp-metropolis-22 (east_asian) [Summary/Overview]: … hall of justice, a gaol. The cathedral stands taller than anything else in Qingshan. The [[monks]] keep their own hours.
+- C dp-metropolis-52 (east_asian) [Summary/Overview]: …eps a cathedral, a bishop's church that the clergy of the whole district answer to. Robed [[monks]] and nuns are a common sight on the way into Nishiyuan.
+- C dp-metropolis-80 (south_asian) [Summary/Overview]: …keeps a cathedral, a bishop's church that the clergy of the whole district answer to. The [[monks]] answer to their own order before they answer to whoever governs Somaganj.
+- C dp-town-139 (mesoamerican) [Summary/Overview]: … carry the town's dealings outward. The town keeps people under arms for its defence. The [[monks]] answer to their own order before they answer to whoever governs Tzulcalco.
+- V dp-metropolis-110 (mesoamerican) [Summary/Overview]: …ps a building of its own. The cathedral stands taller than anything else in Kabahmul. The [[monks]] keep their own hours.
+- V dp-metropolis-21 (steppe) [Summary/Overview]: …nd sell it when the price suits. The metropolis keeps its own court and its own gaol. The [[monks]] answer to their own order before they answer to whoever governs Nokhoiserai.
+- V dp-metropolis-57 (germanic) [Summary/Overview]: … gaol. Ask the way anywhere in Steinfurt and you will be given it from the cathedral. The [[monks]] keep their own hours.
+- V dp-metropolis-96 (celtic) [Summary/Overview]: …l. Ask the way anywhere in Neadthwaite and you will be given it from the cathedral. Robed [[monks]] and nuns are a common sight on the way into Neadthwaite.
+- PLAYERS C dp-metropolis-0 (arabic) [Summary/Overview]: …l. Ask the way anywhere in Qaryahmandi and you will be given it from the cathedral. Robed [[monks]] and nuns are a common sight on the way into Qaryahmandi.
+- PLAYERS C dp-metropolis-62 (east_asian) [Summary/Overview]: … sell it when the price suits. The metropolis keeps its own court and its own gaol. Robed [[monks]] and nuns are a common sight on the way into Dongjin.
+- PLAYERS V dp-metropolis-139 (celtic) [Summary/Overview]: …n court and its own gaol. The cathedral stands taller than anything else in Fionnham. The [[monks]] keep their own hours.
+
+## monastic (F monastic (cross-faith word; listed, not counted as a leak)) — owner towns 282
+- C dp-city-0 (arabic) [Systems/Services]: [[Monastic]] schools provide literacy and basic education across districts.
+- C dp-city-4 (mesoamerican) [Systems/Services]: [[Monastic]] schools provide literacy and basic education across districts.
+- C dp-metropolis-104 (arabic) [Systems/Institutions]: Between five and ten great [[monastic]] houses, each given to scholarship, contemplation, and charity at scale.
+- C dp-metropolis-144 (mesoamerican) [Systems/Institutions]: Five to ten major [[monastic]] houses: scholarly, contemplative, and charitable functions at scale.
+- C dp-metropolis-50 (steppe) [Systems/Institutions]: Five to ten major [[monastic]] houses: scholarly, contemplative, and charitable functions at scale.
+- C dp-metropolis-86 (celtic) [Systems/Institutions]: Between five and ten great [[monastic]] houses, each given to scholarship, contemplation, and charity at scale.
+- V dp-city-137 (south_asian) [Systems/Services]: [[Monastic]] schools provide literacy and basic education across districts.
+- V dp-city-90 (celtic) [Systems/Services]: [[Monastic]] schools provide literacy and basic education across districts.
+- V dp-metropolis-144 (slavic) [Systems/Institutions]: Five to ten major [[monastic]] houses: scholarly, contemplative, and charitable functions at scale.
+- V dp-metropolis-57 (germanic) [Systems/Institutions]: Between five and ten great [[monastic]] houses, each given to scholarship, contemplation, and charity at scale.
+- PLAYERS C dp-city-0 (arabic) [Systems/Services]: [[Monastic]] schools provide literacy and basic education across districts.
+- PLAYERS C dp-metropolis-26 (steppe) [Systems/Institutions]: Five to ten major [[monastic]] houses: scholarly, contemplative, and charitable functions at scale.
+- PLAYERS V dp-city-52 (greek) [Systems/Services]: [[Monastic]] schools provide literacy and basic education across districts.
+
+## nuns? (F monastic (cross-faith word; listed, not counted as a leak)) — owner towns 101
+- C dp-metropolis-0 (arabic) [Summary/Overview]: … way anywhere in Qaryahmandi and you will be given it from the cathedral. Robed monks and [[nuns]] are a common sight on the way into Qaryahmandi.
+- C dp-metropolis-118 (latin) [Summary/Overview]: …the way anywhere in Altaurbs and you will be given it from the cathedral. Robed monks and [[nuns]] are a common sight on the way into Altaurbs.
+- C dp-metropolis-149 (steppe) [Summary/Overview]: …edral, a bishop's church that the clergy of the whole district answer to. Robed monks and [[nuns]] are a common sight on the way into Gantulgakotan.
+- C dp-metropolis-51 (celtic) [Summary/Overview]: …the way anywhere in Balhurst and you will be given it from the cathedral. Robed monks and [[nuns]] are a common sight on the way into Balhurst.
+- C dp-metropolis-8 (mesoamerican) [Summary/Overview]: …g of its own. The cathedral stands taller than anything else in Izamahau. Robed monks and [[nuns]] are a common sight on the way into Izamahau.
+- C dp-town-126 (arabic) [Summary/Overview]: …before it lends. The town is visibly governed: a hall of justice, a gaol. Robed monks and [[nuns]] are a common sight on the way into Khanserai.
+- C dp-town-95 (celtic) [Summary/Overview]: …s bank. The town pays wages for its defense as well as keeping its walls. Robed monks and [[nuns]] are a common sight on the way into Llanton.
+- V dp-metropolis-131 (mesoamerican) [Summary/Overview]: …edral, a bishop's church that the clergy of the whole district answer to. Robed monks and [[nuns]] are a common sight on the way into Petencoatl.
+- V dp-metropolis-48 (east_asian) [Summary/Overview]: …edral, a bishop's church that the clergy of the whole district answer to. Robed monks and [[nuns]] are a common sight on the way into Yuntian.
+- V dp-metropolis-86 (steppe) [Summary/Overview]: …the way anywhere in Jalalüüd and you will be given it from the cathedral. Robed monks and [[nuns]] are a common sight on the way into Jalalüüd.
+- PLAYERS C dp-metropolis-0 (arabic) [Summary/Overview]: … way anywhere in Qaryahmandi and you will be given it from the cathedral. Robed monks and [[nuns]] are a common sight on the way into Qaryahmandi.
+- PLAYERS C dp-metropolis-62 (east_asian) [Summary/Overview]: …hen the price suits. The metropolis keeps its own court and its own gaol. Robed monks and [[nuns]] are a common sight on the way into Dongjin.
+- PLAYERS V dp-metropolis-118 (slavic) [Summary/Overview]: …he way anywhere in Staroburg and you will be given it from the cathedral. Robed monks and [[nuns]] are a common sight on the way into Staroburg.
+

@@ -84,7 +84,7 @@ export function NeighbourLinkCard({link,settlement,styleFor}) {
                         : conn.primaryNPCName;
                     })()}
                   </div>
-                  <div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:swatch.inkMag3}}>{conn.primaryNPCRole}{settlement?.name?` · ${settlement.name}`:''}</div>
+                  <div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:swatch.inkMag3}}>{copiedRoleAsHeld(settlement?.npcs,{name:conn.primaryNPCName},conn.primaryNPCRole)}{settlement?.name?` · ${settlement.name}`:''}</div>
                 </div>
                 <span style={{fontSize: FS['14'],color:MUTED,padding:'4px 0',flexShrink:0}}>↔</span>
                 <div style={{background:swatch['#EEF0FF'],border:'1px solid #c0c8e8',padding:'5px 9px',flexShrink:0}}>
@@ -107,3 +107,4 @@ export function NeighbourLinkCard({link,settlement,styleFor}) {
     </div>
   );
 }
+import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33, 127-34): the one print door of a person's office; at the end of the file, so no cited line moves

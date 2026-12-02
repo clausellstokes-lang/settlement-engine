@@ -142,7 +142,7 @@ export default function SuccessorPrompt() {
           }}>
             <strong>{pending.outgoingNpcName}</strong>
             {pending.outgoingRole && (
-              <> - {pending.outgoingRole}</>
+              <> - {copiedRoleAsHeld(settlement?.npcs, { id: pending.outgoingNpcId, name: pending.outgoingNpcName }, pending.outgoingRole)}</>
             )}{' '}
             is gone. <strong>{institutionName}</strong> has lost its leader.
             Who steps into the role?
@@ -164,7 +164,7 @@ export default function SuccessorPrompt() {
                         {npc.name}
                       </div>
                       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, fontFamily: sans, marginTop: 2 }}>
-                        {npc.role || 'Notable figure'}
+                        {officeAsHeld(npc) || 'Notable figure'}
                         {npc.importance ? ` · ${npc.importance}` : ''}
                       </div>
                     </div>
@@ -255,3 +255,4 @@ const footerStyle = {
   borderTop: `1px solid ${BORDER}`,
   display: 'flex', justifyContent: 'center',
 };
+import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-34): the one print door (prints only: the staged roles stay the stored word); at the end of the file

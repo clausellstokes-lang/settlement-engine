@@ -109,7 +109,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
           {e.incomeSources.map((s, i) => (
             <View key={`inc-${i}`} style={{ marginBottom: 3 }} wrap={false}>
               <BarMeter
-                label={cap(s.source || s.name || 'Source')}
+                label={cap(incomeDisplayName(s) || s.name || 'Source')} /* CULTURE-TRUE 127 (C2): the label, the key stays */
                 value={s.percentage || 0}
                 sublabel={`${num(s.percentage || 0)}%`}
                 tone={s.isCriminal ? 'bad' : 'gold'}
@@ -615,3 +615,4 @@ import { criticalImportsShown } from '../../domain/display/criticalImportsShown.
 import { ordinaryTimesOnPage } from '../lib/crisisMarksOnPage.js';
 import { incomeDescShown } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L1: the tab's income row
 import { ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js'; // PDF-2b item 4: the trade's ordinary line, the tab's reading
+import { incomeDisplayName } from '../../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays

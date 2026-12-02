@@ -166,7 +166,7 @@ const genSettSummary = settlement => {
     factions.find(
       f =>
         f.faction?.toLowerCase().includes('religious') ||
-        f.faction?.toLowerCase().includes('church') ||
+        governmentMatchName(f.faction).toLowerCase().includes('church') ||
         f.faction?.toLowerCase().includes('quarantine'),
     )?.faction || null;
 
@@ -194,7 +194,7 @@ const genSettSummary = settlement => {
     relFaction,
     age: history.age || 100,
     access: config.tradeRouteAccess || 'road',
-    npcNames: npcs.slice(0, 6).map(n => ({ name: n.name, role: n.role })),
+    npcNames: npcs.slice(0, 6).map(n => ({ name: n.name, role: officeAsHeld(n) })), // 127-35: as printed
     pickNPC: (exclude = -1) => {
       const pool = npcs.slice(0, 6).filter((_, i) => i !== exclude);
       return pool.length > 0 ? pickRandom2(pool) : null;
@@ -548,7 +548,7 @@ const genPressureDetail = settlement => {
     // FIX-PUBLIC-VEIL (the second seat): a VEILED top card's title would name its hidden house in the public
     // pressure sentence ("Qian Deng, the smuggler, knows more…"), so neither is handed over and each template
     // takes its own anonymous fallback ("the most senior official"); an open card's lines are unchanged.
-    topNPCRole: topCardVeiled ? null : (String(npcs?.[0]?.role || '').replace(/^the\s+/i, '') || null),
+    topNPCRole: topCardVeiled ? null : (String(officeAsHeld(npcs?.[0]) || '').replace(/^the\s+/i, '') || null), // 127-35 (6): the composer prints through the door
     topNPCName: topCardVeiled ? null : (npcs?.[0]?.name || null),
     viabilityIssues: economicViability?.issues || [],
     isViable: economicViability?.viable !== false,
@@ -631,8 +631,8 @@ const genCoherence = settlement => {
   const churchControlsEcon = economicState.safetyProfile?.flags?.theocraticEconomy === true;
   const govIsSecular =
     govFaction &&
-    !govFaction.faction.toLowerCase().includes('church') &&
-    !govFaction.faction.toLowerCase().includes('temple') &&
+    !governmentMatchName(govFaction.faction).toLowerCase().includes('church') &&
+    !governmentMatchName(govFaction.faction).toLowerCase().includes('temple') &&
     !govFaction.faction.toLowerCase().includes('clergy') &&
     !govFaction.faction.toLowerCase().includes('order');
   if (churchControlsEcon && govIsSecular) {
@@ -1121,3 +1121,6 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   };
 };
 import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'; // D4 (RULING G2): at the file's end, so no cited line moves
+
+import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves

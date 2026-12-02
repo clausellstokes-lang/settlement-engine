@@ -2027,7 +2027,7 @@
    ["threat","none","The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.","1775747a779825d8"]
   ],
   "src/generators/power/governanceNarrative.js": [
-   ["office","none"," is the normalized display label interpolated into\n * prose. They ordinarily agree, but they have distinct upstream prov","8fa89dc0e712482f"],
+   ["office","none"," is the normalized display label interpolated into\n * prose. They ordinarily agree, but they have distinct upstream prov","557f43187b373379"],
    ["office","none",", factionCategories.js), not its name sniffed for \"garrison\"; measured equal over the 720\n    seatIsMilitary: factions.f","b20c525896500e37"],
    ["office","none","Several households disappeared following a tax audit. The garrison commander has not been available for comment.","bd3bae1f4216b53a"],
    ["office","none","The commander-prelate has declared a heresy investigation into a rival settlement. The garrison is mobilizing.","c569631ebc99e1ad"],

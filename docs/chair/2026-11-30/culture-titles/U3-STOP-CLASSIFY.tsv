@@ -1,0 +1,551 @@
+C:dp-village-76		stress,stressors
+C:dp-town-6	npcs-order-only	relationships
+C:dp-town-10		npcs,relationships
+C:dp-town-18		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+C:dp-town-22	npcs-order-only	relationships
+C:dp-town-34	npcs-order-only	relationships
+C:dp-town-54		npcs,relationships,prominentRelationship
+C:dp-town-58		npcs
+C:dp-town-62		powerStructure,npcs,relationships,conflicts,pressureSentence,generationCoherenceReceipt
+C:dp-town-74	npcs-order-only	relationships
+C:dp-town-78		npcs,relationships,stress,stressors,prominentRelationship
+C:dp-town-86		stress,stressors
+C:dp-town-94	npcs-order-only	powerStructure,relationships,conflicts
+C:dp-town-110	npcs-order-only	relationships
+C:dp-town-122		powerStructure,npcs,relationships,conflicts,prominentRelationship,generationCoherenceReceipt
+C:dp-town-126		npcs,relationships,pressureSentence
+C:dp-town-138		npcs,relationships
+C:dp-town-142	npcs-order-only	relationships
+C:dp-town-146		npcs,relationships
+C:dp-city-20		npcs,relationships
+C:dp-city-24		npcs,relationships
+C:dp-city-28	npcs-order-only	relationships
+C:dp-city-32		powerStructure,npcs,relationships,conflicts,prominentRelationship,pressureSentence
+C:dp-city-36		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+C:dp-city-44		npcs,relationships
+C:dp-city-48		npcs,relationships
+C:dp-city-56		npcs,relationships
+C:dp-city-64		npcs,relationships
+C:dp-city-72	npcs-order-only	relationships,stress,stressors,prominentRelationship,pressureSentence
+C:dp-city-76	npcs-order-only	relationships
+C:dp-city-92		npcs,relationships
+C:dp-city-100		npcs,relationships
+C:dp-city-104		npcs,relationships,prominentRelationship
+C:dp-city-112		npcs,relationships
+C:dp-city-116		npcs,relationships,pressureSentence
+C:dp-city-132		npcs,relationships
+C:dp-city-136		npcs,relationships
+C:dp-city-144		npcs,relationships,prominentRelationship,pressureSentence
+C:dp-city-148	npcs-order-only	relationships
+C:dp-metropolis-6		npcs,relationships
+C:dp-metropolis-14		powerStructure,npcs,relationships,conflicts,prominentRelationship
+C:dp-metropolis-18	npcs-order-only	relationships
+C:dp-metropolis-22		npcs,relationships,prominentRelationship
+C:dp-metropolis-26	npcs-order-only	relationships
+C:dp-metropolis-30		npcs,relationships,pressureSentence
+C:dp-metropolis-34		npcs,relationships
+C:dp-metropolis-38		powerStructure,npcs,relationships,conflicts
+C:dp-metropolis-42		npcs,relationships,prominentRelationship
+C:dp-metropolis-46		npcs,relationships,prominentRelationship
+C:dp-metropolis-50		npcs,relationships
+C:dp-metropolis-54		npcs,relationships,stress,stressors
+C:dp-metropolis-58	npcs-order-only	relationships,pressureSentence
+C:dp-metropolis-66	npcs-order-only	relationships
+C:dp-metropolis-70		npcs,relationships
+C:dp-metropolis-78		npcs,relationships,prominentRelationship
+C:dp-metropolis-82		npcs,relationships,prominentRelationship
+C:dp-metropolis-86	npcs-order-only	relationships
+C:dp-metropolis-94	npcs-order-only	relationships
+C:dp-metropolis-98		npcs,relationships,prominentRelationship
+C:dp-metropolis-106	npcs-order-only	relationships
+C:dp-metropolis-110		npcs,relationships
+C:dp-metropolis-114		npcs,relationships
+C:dp-metropolis-118		powerStructure,npcs,relationships,conflicts
+C:dp-metropolis-122	npcs-order-only	relationships
+C:dp-metropolis-126		npcs,relationships,prominentRelationship
+C:dp-metropolis-130	npcs-order-only	relationships
+C:dp-metropolis-134	npcs-order-only	relationships
+C:dp-metropolis-138		npcs,relationships
+C:dp-metropolis-142		npcs,relationships,pressureSentence
+C:dp-metropolis-146		npcs,relationships
+V:dp-town-18		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+V:dp-town-22		npcs,relationships
+V:dp-town-30		npcs,relationships
+V:dp-town-42	npcs-order-only	relationships
+V:dp-town-54		npcs,relationships
+V:dp-town-58		npcs
+V:dp-town-66		npcs,relationships,pressureSentence
+V:dp-town-78		npcs,relationships
+V:dp-town-86		stress,stressors
+V:dp-town-90		npcs,relationships
+V:dp-town-102	npcs-order-only	relationships
+V:dp-town-142		npcs,relationships
+V:dp-town-146		npcs,relationships
+V:dp-city-12		npcs,relationships,prominentRelationship
+V:dp-city-16		npcs,relationships,pressureSentence
+V:dp-city-24		npcs,relationships
+V:dp-city-28		npcs,relationships
+V:dp-city-32		npcs,relationships,prominentRelationship
+V:dp-city-44		npcs,relationships
+V:dp-city-48		powerStructure,npcs,relationships,conflicts
+V:dp-city-52		npcs,relationships,pressureSentence
+V:dp-city-56		npcs,relationships
+V:dp-city-64	npcs-order-only	relationships,pressureSentence
+V:dp-city-72		npcs,relationships,prominentRelationship
+V:dp-city-76		npcs,relationships
+V:dp-city-80		npcs,relationships,pressureSentence
+V:dp-city-88		npcs,relationships
+V:dp-city-92		npcs,relationships
+V:dp-city-100		npcs,relationships
+V:dp-city-108		npcs,relationships
+V:dp-city-112		npcs,relationships,prominentRelationship
+V:dp-city-116		npcs,relationships,prominentRelationship,pressureSentence
+V:dp-city-120		npcs,relationships
+V:dp-city-132		npcs,relationships
+V:dp-city-140	npcs-order-only	relationships
+V:dp-city-144		npcs,relationships
+V:dp-city-148		npcs,relationships
+V:dp-metropolis-6		npcs,relationships
+V:dp-metropolis-10		npcs,relationships
+V:dp-metropolis-14		powerStructure,npcs,relationships,conflicts,prominentRelationship
+V:dp-metropolis-18		npcs,relationships
+V:dp-metropolis-26	npcs-order-only	relationships
+V:dp-metropolis-34	npcs-order-only	relationships
+V:dp-metropolis-38		npcs,relationships
+V:dp-metropolis-46		powerStructure,npcs,relationships,conflicts
+V:dp-metropolis-50		npcs,relationships
+V:dp-metropolis-54		stress,stressors
+V:dp-metropolis-62	npcs-order-only	relationships,prominentRelationship
+V:dp-metropolis-66		npcs,relationships,prominentRelationship
+V:dp-metropolis-70		npcs,relationships
+V:dp-metropolis-78		npcs,relationships
+V:dp-metropolis-82		npcs,relationships,prominentRelationship
+V:dp-metropolis-90	npcs-order-only	relationships
+V:dp-metropolis-94		npcs,relationships,prominentRelationship
+V:dp-metropolis-102		npcs,relationships
+V:dp-metropolis-106		npcs,relationships
+V:dp-metropolis-114		npcs,relationships
+V:dp-metropolis-118		npcs,relationships
+V:dp-metropolis-122		powerStructure,npcs,relationships,conflicts
+V:dp-metropolis-126		npcs,relationships
+V:dp-metropolis-134	npcs-order-only	relationships
+V:dp-metropolis-142		powerStructure,npcs,relationships,conflicts
+V:dp-metropolis-146		npcs,relationships
+C:dp-village-33		institutions
+C:dp-town-11		npcs
+C:dp-town-15		npcs,relationships
+C:dp-town-23		npcs,relationships
+C:dp-town-27	npcs-order-only	relationships
+C:dp-town-31		npcs,relationships,pressureSentence
+C:dp-town-35		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+C:dp-town-43		npcs,relationships,prominentRelationship,pressureSentence
+C:dp-town-87		npcs,relationships
+C:dp-town-95	npcs-order-only	relationships
+C:dp-town-107		npcs,relationships
+C:dp-town-119		npcs,relationships,pressureSentence
+C:dp-town-123		npcs,relationships
+C:dp-town-127		npcs,relationships
+C:dp-town-131		npcs,relationships,pressureSentence
+C:dp-town-143	npcs-order-only	relationships
+C:dp-city-5	npcs-order-only	relationships,stress,stressors
+C:dp-city-13		npcs,relationships
+C:dp-city-21		powerStructure,npcs,relationships,conflicts
+C:dp-city-25		npcs,relationships,pressureSentence
+C:dp-city-29		npcs,relationships,prominentRelationship,pressureSentence
+C:dp-city-37		powerStructure,npcs,relationships,conflicts
+C:dp-city-41	npcs-order-only	relationships,stress,stressors
+C:dp-city-45		npcs,relationships
+C:dp-city-49	npcs-order-only	relationships,pressureSentence
+C:dp-city-77		npcs,relationships
+C:dp-city-85		npcs,relationships
+C:dp-city-89		npcs,relationships,prominentRelationship
+C:dp-city-93		npcs,relationships,prominentRelationship
+C:dp-city-101		npcs,relationships
+C:dp-city-109		npcs,relationships
+C:dp-city-113		npcs,relationships
+C:dp-city-117		powerStructure,npcs,relationships,conflicts,prominentRelationship,generationCoherenceReceipt
+C:dp-city-125		npcs,relationships,pressureSentence
+C:dp-city-129		npcs,relationships
+C:dp-city-137		npcs,relationships,prominentRelationship,pressureSentence
+C:dp-city-145		npcs,relationships
+C:dp-metropolis-3		npcs,relationships,stress,stressors
+C:dp-metropolis-7		npcs,relationships
+C:dp-metropolis-11		npcs,relationships
+C:dp-metropolis-15		npcs,relationships
+C:dp-metropolis-19	npcs-order-only	relationships
+C:dp-metropolis-23		npcs,relationships
+C:dp-metropolis-27		npcs,relationships
+C:dp-metropolis-31	npcs-order-only	relationships
+C:dp-metropolis-35	npcs-order-only	powerStructure,relationships,conflicts,pressureSentence
+C:dp-metropolis-43		npcs,relationships
+C:dp-metropolis-51		npcs,relationships
+C:dp-metropolis-55		npcs,relationships,pressureSentence
+C:dp-metropolis-67		npcs,relationships,pressureSentence
+C:dp-metropolis-71	npcs-order-only	relationships,pressureSentence
+C:dp-metropolis-75		npcs,relationships
+C:dp-metropolis-83		npcs,relationships
+C:dp-metropolis-87		npcs,relationships
+C:dp-metropolis-91		powerStructure,npcs,relationships,conflicts
+C:dp-metropolis-103		npcs,relationships
+C:dp-metropolis-107		npcs,relationships
+C:dp-metropolis-111		npcs,relationships
+C:dp-metropolis-115	npcs-order-only	relationships
+C:dp-metropolis-119		npcs,relationships,prominentRelationship
+C:dp-metropolis-123		npcs,relationships
+C:dp-metropolis-127		npcs,relationships
+C:dp-metropolis-131		npcs,relationships,prominentRelationship
+C:dp-metropolis-135		npcs,relationships
+C:dp-metropolis-143		npcs,relationships
+V:dp-town-19		npcs,relationships
+V:dp-town-31		powerStructure,npcs,relationships,conflicts,pressureSentence,generationCoherenceReceipt
+V:dp-town-35		stress,stressors
+V:dp-town-79		npcs,relationships
+V:dp-town-95	npcs-order-only	relationships
+V:dp-town-99		stress,stressors
+V:dp-town-103	npcs-order-only	relationships
+V:dp-town-111		npcs,relationships
+V:dp-town-127		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+V:dp-town-143	npcs-order-only	relationships
+V:dp-town-147		npcs,relationships,pressureSentence
+V:dp-city-5		npcs,relationships
+V:dp-city-9		npcs,relationships,prominentRelationship
+V:dp-city-13	npcs-order-only	relationships
+V:dp-city-21		npcs,relationships
+V:dp-city-25		npcs,relationships
+V:dp-city-37		npcs,relationships
+V:dp-city-41		npcs,relationships,stress,stressors
+V:dp-city-45		npcs,relationships,prominentRelationship
+V:dp-city-53		npcs,relationships,prominentRelationship
+V:dp-city-57	npcs-order-only	relationships
+V:dp-city-61		npcs,relationships
+V:dp-city-77		npcs,relationships
+V:dp-city-81		npcs,relationships
+V:dp-city-89	npcs-order-only	relationships,prominentRelationship
+V:dp-city-93		npcs,relationships
+V:dp-city-97		npcs,relationships
+V:dp-city-105		npcs,relationships,prominentRelationship
+V:dp-city-113		npcs,relationships
+V:dp-city-117		npcs,relationships,prominentRelationship
+V:dp-city-121		npcs,relationships
+V:dp-city-125	npcs-order-only	powerStructure,relationships,conflicts
+V:dp-city-129		npcs,relationships
+V:dp-city-133		npcs,relationships
+V:dp-city-137		npcs,relationships,prominentRelationship
+V:dp-city-141		npcs,relationships,pressureSentence
+V:dp-city-149		npcs,relationships,prominentRelationship
+V:dp-metropolis-3	npcs-order-only	relationships,prominentRelationship
+V:dp-metropolis-7		npcs,relationships
+V:dp-metropolis-11		npcs,relationships
+V:dp-metropolis-15	npcs-order-only	relationships
+V:dp-metropolis-19		npcs,relationships,prominentRelationship
+V:dp-metropolis-23		npcs,relationships
+V:dp-metropolis-35	npcs-order-only	relationships
+V:dp-metropolis-39		npcs,relationships,pressureSentence
+V:dp-metropolis-43		npcs,relationships
+V:dp-metropolis-51		npcs,relationships
+V:dp-metropolis-55		npcs,relationships,prominentRelationship
+V:dp-metropolis-59	npcs-order-only	relationships
+V:dp-metropolis-63	npcs-order-only	relationships
+V:dp-metropolis-67		npcs,relationships,pressureSentence
+V:dp-metropolis-71	npcs-order-only	relationships
+V:dp-metropolis-75		npcs,relationships
+V:dp-metropolis-79		npcs,relationships
+V:dp-metropolis-91		npcs,relationships
+V:dp-metropolis-95		npcs,relationships,prominentRelationship
+V:dp-metropolis-99		powerStructure,npcs,relationships,conflicts,prominentRelationship
+V:dp-metropolis-107		npcs,relationships
+V:dp-metropolis-111		npcs,relationships
+V:dp-metropolis-115		powerStructure,npcs,relationships,conflicts
+V:dp-metropolis-119		npcs,relationships
+V:dp-metropolis-123		npcs,relationships
+V:dp-metropolis-127	npcs-order-only	relationships
+V:dp-metropolis-131		npcs,relationships
+V:dp-metropolis-135		powerStructure,npcs,relationships,conflicts
+V:dp-metropolis-139		npcs,relationships
+V:dp-metropolis-143	npcs-order-only	relationships
+V:dp-metropolis-147	npcs-order-only	relationships
+C:dp-town-0		stress,stressors
+C:dp-town-4		stress,stressors
+C:dp-town-8		npcs,relationships
+C:dp-town-48		npcs,relationships,pressureSentence
+C:dp-town-68		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+C:dp-town-80		npcs
+C:dp-town-84		npcs,relationships
+C:dp-town-92		npcs
+C:dp-town-96	npcs-order-only	relationships
+C:dp-town-108		npcs,relationships
+C:dp-town-112		npcs,relationships
+C:dp-town-116		npcs,relationships
+C:dp-town-136		stress,stressors
+C:dp-town-144		npcs,relationships
+C:dp-city-2		npcs,relationships,pressureSentence
+C:dp-city-6		npcs,relationships
+C:dp-city-26		npcs,relationships,prominentRelationship
+C:dp-city-30		npcs,relationships
+C:dp-city-34		powerStructure,npcs,relationships,conflicts
+C:dp-city-42		npcs,relationships
+C:dp-city-46		stress,stressors
+C:dp-city-54		npcs,relationships
+C:dp-city-58		npcs,relationships,pressureSentence
+C:dp-city-66		npcs,relationships
+C:dp-city-70		npcs,relationships
+C:dp-city-74		npcs,relationships
+C:dp-city-78		npcs,relationships,pressureSentence
+C:dp-city-82		npcs,relationships
+C:dp-city-86		npcs,relationships
+C:dp-city-90	npcs-order-only	relationships
+C:dp-city-94		npcs,relationships
+C:dp-city-98		npcs,relationships
+C:dp-city-102		npcs,relationships
+C:dp-city-106	npcs-order-only	powerStructure,relationships,conflicts
+C:dp-city-114		npcs,relationships
+C:dp-city-118	npcs-order-only	relationships,prominentRelationship
+C:dp-city-122		npcs,relationships
+C:dp-city-126		npcs,relationships
+C:dp-city-130	npcs-order-only	relationships
+C:dp-city-146		powerStructure,npcs,relationships,conflicts
+C:dp-metropolis-0		npcs,relationships,prominentRelationship
+C:dp-metropolis-4	npcs-order-only	relationships
+C:dp-metropolis-8		npcs,relationships,prominentRelationship,pressureSentence
+C:dp-metropolis-12		npcs,relationships
+C:dp-metropolis-20		npcs,relationships
+C:dp-metropolis-24	npcs-order-only	relationships
+C:dp-metropolis-28		npcs,relationships
+C:dp-metropolis-32	npcs-order-only	relationships
+C:dp-metropolis-36	npcs-order-only	relationships
+C:dp-metropolis-40		npcs,relationships
+C:dp-metropolis-44		npcs,relationships
+C:dp-metropolis-56		npcs,relationships
+C:dp-metropolis-64	npcs-order-only	relationships
+C:dp-metropolis-68		npcs,relationships
+C:dp-metropolis-72		npcs,relationships
+C:dp-metropolis-76		npcs,relationships
+C:dp-metropolis-80		npcs,relationships,prominentRelationship
+C:dp-metropolis-88		powerStructure,npcs,relationships,conflicts,prominentRelationship
+C:dp-metropolis-92		powerStructure,npcs,relationships,conflicts
+C:dp-metropolis-100		npcs,relationships
+C:dp-metropolis-104	npcs-order-only	relationships,prominentRelationship
+C:dp-metropolis-108	npcs-order-only	relationships
+C:dp-metropolis-120		npcs,relationships
+C:dp-metropolis-132		powerStructure,npcs,relationships,conflicts
+C:dp-metropolis-140		npcs,relationships
+C:dp-metropolis-144		npcs,relationships
+C:dp-metropolis-148		npcs,relationships
+V:dp-thorp-90		stress,stressors
+V:dp-hamlet-16		stress,stressors
+V:dp-town-0		npcs,stress,stressors
+V:dp-town-4		powerStructure,npcs,relationships,conflicts,prominentRelationship,generationCoherenceReceipt
+V:dp-town-16	npcs-order-only	relationships
+V:dp-town-20		powerStructure,npcs,relationships,conflicts
+V:dp-town-24		npcs,relationships
+V:dp-town-44		npcs,relationships,prominentRelationship
+V:dp-town-52	npcs-order-only	relationships
+V:dp-town-56	npcs-order-only	relationships,prominentRelationship,pressureSentence
+V:dp-town-60		npcs
+V:dp-town-68		npcs,relationships
+V:dp-town-72		npcs,relationships
+V:dp-town-92		powerStructure,npcs,relationships,conflicts,prominentRelationship,pressureSentence,generationCoherenceReceipt
+V:dp-town-96		npcs,relationships,prominentRelationship
+V:dp-town-116		npcs,relationships
+V:dp-town-124		npcs,relationships
+V:dp-town-128		npcs,relationships,prominentRelationship
+V:dp-town-132		npcs,relationships
+V:dp-town-136		stress,stressors
+V:dp-city-6		npcs,relationships
+V:dp-city-10		npcs,relationships,stress,stressors
+V:dp-city-18		npcs,relationships,pressureSentence
+V:dp-city-26		npcs,relationships
+V:dp-city-30		npcs,relationships
+V:dp-city-42		npcs,relationships
+V:dp-city-50		npcs,relationships
+V:dp-city-54		npcs,relationships
+V:dp-city-58	npcs-order-only	relationships
+V:dp-city-62	npcs-order-only	relationships
+V:dp-city-70		npcs,relationships
+V:dp-city-74		npcs,relationships
+V:dp-city-78		npcs,relationships
+V:dp-city-82		npcs,relationships
+V:dp-city-86	npcs-order-only	relationships
+V:dp-city-94		npcs,relationships,prominentRelationship
+V:dp-city-102		npcs,relationships
+V:dp-city-106	npcs-order-only	relationships
+V:dp-city-110		powerStructure,npcs,relationships,conflicts
+V:dp-city-118	npcs-order-only	relationships,prominentRelationship
+V:dp-city-122		npcs,relationships
+V:dp-city-126		npcs,relationships
+V:dp-city-130		npcs,relationships,stress,stressors
+V:dp-city-138		npcs,relationships
+V:dp-city-142		npcs,relationships
+V:dp-metropolis-4	npcs-order-only	relationships
+V:dp-metropolis-8		npcs,relationships
+V:dp-metropolis-12		npcs,relationships
+V:dp-metropolis-20		npcs,relationships
+V:dp-metropolis-24		npcs,relationships
+V:dp-metropolis-32		npcs,relationships
+V:dp-metropolis-36	npcs-order-only	relationships
+V:dp-metropolis-44	npcs-order-only	relationships
+V:dp-metropolis-52		npcs,relationships,prominentRelationship
+V:dp-metropolis-56		npcs,relationships
+V:dp-metropolis-60		npcs,relationships,pressureSentence
+V:dp-metropolis-64	npcs-order-only	relationships
+V:dp-metropolis-68		npcs,relationships
+V:dp-metropolis-76		npcs,relationships,prominentRelationship
+V:dp-metropolis-80		npcs,relationships
+V:dp-metropolis-84		npcs,relationships
+V:dp-metropolis-88		npcs,relationships
+V:dp-metropolis-92		npcs,relationships
+V:dp-metropolis-96		npcs,relationships,prominentRelationship
+V:dp-metropolis-104		npcs,relationships
+V:dp-metropolis-108		npcs,relationships
+V:dp-metropolis-112		npcs,relationships
+V:dp-metropolis-116		npcs,relationships
+V:dp-metropolis-120		npcs,relationships
+V:dp-metropolis-124		npcs,relationships
+V:dp-metropolis-128		powerStructure,npcs,relationships,conflicts
+V:dp-metropolis-132		npcs,relationships
+V:dp-metropolis-148		npcs,relationships
+C:dp-town-13	npcs-order-only	relationships,prominentRelationship
+C:dp-town-21	npcs-order-only	relationships
+C:dp-town-33		npcs,relationships
+C:dp-town-41		npcs,relationships
+C:dp-town-53		npcs
+C:dp-town-57	npcs-order-only	relationships
+C:dp-town-81		npcs,relationships
+C:dp-town-85		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+C:dp-town-97		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+C:dp-town-109	npcs-order-only	relationships,prominentRelationship
+C:dp-town-117		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+C:dp-town-121		powerStructure,npcs,relationships,conflicts
+C:dp-town-129		npcs,relationships,pressureSentence
+C:dp-town-137		npcs,relationships
+C:dp-town-141	npcs-order-only	relationships,pressureSentence
+C:dp-town-149		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+C:dp-city-7	npcs-order-only	relationships
+C:dp-city-11		npcs,relationships
+C:dp-city-15	npcs-order-only	relationships,prominentRelationship
+C:dp-city-23		npcs,relationships
+C:dp-city-27		npcs,relationships
+C:dp-city-31		npcs,relationships,pressureSentence
+C:dp-city-35		npcs,relationships,prominentRelationship,pressureSentence
+C:dp-city-51		npcs,relationships
+C:dp-city-55		npcs,relationships,prominentRelationship
+C:dp-city-59		npcs,relationships
+C:dp-city-63	npcs-order-only	relationships
+C:dp-city-71		npcs,relationships
+C:dp-city-75		npcs,relationships
+C:dp-city-79		powerStructure,npcs,relationships,conflicts,pressureSentence
+C:dp-city-83		npcs,relationships
+C:dp-city-87		npcs,relationships
+C:dp-city-95	npcs-order-only	relationships
+C:dp-city-115		npcs,relationships
+C:dp-city-127		npcs,relationships
+C:dp-city-131		npcs,relationships
+C:dp-city-135		npcs,relationships,prominentRelationship
+C:dp-metropolis-1		npcs,relationships,prominentRelationship
+C:dp-metropolis-5		npcs,relationships
+C:dp-metropolis-9		npcs,relationships
+C:dp-metropolis-13		npcs,relationships
+C:dp-metropolis-17		npcs,relationships
+C:dp-metropolis-21		npcs,relationships
+C:dp-metropolis-25		npcs,relationships
+C:dp-metropolis-29	npcs-order-only	relationships
+C:dp-metropolis-33		npcs,relationships,pressureSentence
+C:dp-metropolis-37		npcs,relationships
+C:dp-metropolis-41		npcs,relationships,prominentRelationship
+C:dp-metropolis-45		npcs,relationships,prominentRelationship
+C:dp-metropolis-49		npcs,relationships
+C:dp-metropolis-53		npcs,relationships
+C:dp-metropolis-57		npcs,relationships
+C:dp-metropolis-61		npcs,relationships,prominentRelationship
+C:dp-metropolis-65	npcs-order-only	relationships
+C:dp-metropolis-73		npcs,relationships
+C:dp-metropolis-77		npcs,relationships
+C:dp-metropolis-81		relationships
+C:dp-metropolis-85		npcs,relationships,prominentRelationship
+C:dp-metropolis-89		npcs,relationships
+C:dp-metropolis-93		npcs,relationships,pressureSentence
+C:dp-metropolis-97		npcs,relationships
+C:dp-metropolis-101		npcs,relationships
+C:dp-metropolis-105	npcs-order-only	relationships
+C:dp-metropolis-113		npcs,relationships
+C:dp-metropolis-121		npcs,relationships,prominentRelationship,pressureSentence
+C:dp-metropolis-125		powerStructure,npcs,relationships,conflicts,pressureSentence
+C:dp-metropolis-129		npcs,relationships
+C:dp-metropolis-137	npcs-order-only	relationships
+C:dp-metropolis-141		npcs,relationships
+C:dp-metropolis-145		npcs,relationships
+C:dp-metropolis-149	npcs-order-only	relationships
+V:dp-thorp-135		stress,stressors
+V:dp-town-33	npcs-order-only	relationships,prominentRelationship
+V:dp-town-37		npcs,relationships,pressureSentence
+V:dp-town-45	npcs-order-only	relationships
+V:dp-town-53		npcs,relationships
+V:dp-town-61		npcs,relationships
+V:dp-town-65		npcs
+V:dp-town-69	npcs-order-only	relationships
+V:dp-town-77	npcs-order-only	relationships
+V:dp-town-93		npcs,relationships
+V:dp-town-101		npcs,relationships,prominentRelationship
+V:dp-town-109		stress,stressors
+V:dp-town-129		powerStructure,npcs,relationships,conflicts
+V:dp-town-133		powerStructure,npcs,relationships,conflicts
+V:dp-town-149	npcs-order-only	powerStructure,relationships,conflicts
+V:dp-city-3		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+V:dp-city-11		npcs,relationships,prominentRelationship
+V:dp-city-15		npcs,relationships,prominentRelationship
+V:dp-city-23		npcs,relationships,prominentRelationship
+V:dp-city-31		npcs,relationships
+V:dp-city-39		npcs,relationships
+V:dp-city-43	npcs-order-only	relationships
+V:dp-city-47		npcs,relationships
+V:dp-city-51		npcs,relationships
+V:dp-city-55		npcs,relationships
+V:dp-city-59		npcs,relationships
+V:dp-city-63	npcs-order-only	relationships
+V:dp-city-67	npcs-order-only	relationships
+V:dp-city-75		npcs,relationships,pressureSentence
+V:dp-city-79		npcs,relationships
+V:dp-city-83		npcs,relationships
+V:dp-city-87		powerStructure,npcs,relationships,conflicts,prominentRelationship,generationCoherenceReceipt
+V:dp-city-91		powerStructure,npcs,relationships,conflicts
+V:dp-city-99		npcs,relationships,pressureSentence
+V:dp-city-103		npcs,relationships
+V:dp-city-107		npcs,relationships
+V:dp-city-111		npcs,relationships,prominentRelationship
+V:dp-city-119		npcs,relationships,prominentRelationship
+V:dp-city-123		powerStructure,npcs,relationships,conflicts,pressureSentence,generationCoherenceReceipt
+V:dp-city-127		npcs,relationships
+V:dp-city-131		powerStructure,npcs,relationships,conflicts,generationCoherenceReceipt
+V:dp-city-135		npcs,relationships,prominentRelationship,pressureSentence
+V:dp-city-139		npcs,relationships,pressureSentence
+V:dp-city-143		npcs,relationships
+V:dp-city-147		npcs,relationships
+V:dp-metropolis-1		npcs,relationships,prominentRelationship
+V:dp-metropolis-9	npcs-order-only	relationships
+V:dp-metropolis-13		powerStructure,npcs,relationships,conflicts
+V:dp-metropolis-17		npcs,relationships
+V:dp-metropolis-21		npcs,relationships,prominentRelationship
+V:dp-metropolis-25		npcs,relationships
+V:dp-metropolis-33		npcs,relationships
+V:dp-metropolis-37	npcs-order-only	relationships
+V:dp-metropolis-41		npcs,relationships
+V:dp-metropolis-45		npcs,relationships,prominentRelationship
+V:dp-metropolis-61		npcs,relationships
+V:dp-metropolis-65		powerStructure,npcs,relationships,conflicts
+V:dp-metropolis-73		npcs,relationships
+V:dp-metropolis-77	npcs-order-only	relationships
+V:dp-metropolis-81		npcs,relationships
+V:dp-metropolis-89		npcs,relationships
+V:dp-metropolis-93		npcs,relationships
+V:dp-metropolis-101		npcs,relationships
+V:dp-metropolis-105		npcs,relationships,pressureSentence
+V:dp-metropolis-109		npcs,relationships
+V:dp-metropolis-113		npcs,relationships
+V:dp-metropolis-117		npcs,relationships
+V:dp-metropolis-121		npcs,relationships,pressureSentence
+V:dp-metropolis-125	npcs-order-only	relationships
+V:dp-metropolis-129	npcs-order-only	relationships
+V:dp-metropolis-137		npcs,relationships
+V:dp-metropolis-141		npcs,relationships
+V:dp-metropolis-145		powerStructure,npcs,relationships,conflicts,prominentRelationship
+V:dp-metropolis-149		npcs,relationships

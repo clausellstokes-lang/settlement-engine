@@ -28,7 +28,7 @@ import { cardInstitutionDoorOf } from '../../domain/people/cardDoor.js';
 import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf } from '../../domain/people/allegiance.js';
-import { rowMarkText } from '../../domain/display/crisisStoppedRow.js';
+import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
 import {
   NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf,
 } from '../../domain/npc/npcBank.js';
@@ -91,7 +91,7 @@ export function NPCCategoryGroup({
     if (search) {
       const q = search.toLowerCase();
       return (npc.name||'').toLowerCase().includes(q) ||
-             (npc.role||'').toLowerCase().includes(q) ||
+             roleSearchWordsOf(npc).some((w) => w.toLowerCase().includes(q)) || // 127-35 (5): the role as printed, and as stored
              cardPowerNames(npc).some(p => p.toLowerCase().includes(q)) ||
              (cardHouseOf(npc)||'').toLowerCase().includes(q);
     }
@@ -129,14 +129,14 @@ export function NPCCategoryGroup({
 }
 
 
-export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e0d0b0'}}) {
+export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e0d0b0'}, settlement=null}) {
   // R2-CODE-B round 3 (the increment's #pf-717 #pf-718, the chair's ruling): the keeper of an EMPTY seat is styled as the
   // Power tab styles it ("Acting First Magnate"), from the powers lane's one home (people/seatKeeper.js), never by the
   // bare title of the office no one holds. The stored role is read unchanged for everyone else.
   const keeperSettlement = useStore(s => s.settlement);
   const seatKeeper = seatKeeperOf(keeperSettlement);
   const seatKeeperForm = seatKeeper ? keeperFormOf(keeperSettlement) : '';
-  const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : stored);
+  const people = (settlement || keeperSettlement)?.npcs; const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : copiedRoleAsHeld(people, { id, name }, stored)); // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role prints through the one door, by the tie's person (the page's own town where the caller passes it: the players' page holds no store town); one line, so no cited line below moves
   const [open,setOpen]=useState(false);
   // THE TWO PHONE FLOORS — the card's two paragraphs take the PROSE floor; the
   // role line beneath the names takes the CHROME floor.
@@ -164,7 +164,7 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
           {rel.flagDriven&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:swatch.magic,background:swatch['#F0EBFF'],padding:'1px 6px',textTransform:'uppercase'}}>◆ Emergent</span>}
         </div>
         <button type="button" aria-expanded={open} aria-label={`Toggle relationship between ${rel.npc1Name} and ${rel.npc2Name}`} onClick={()=>setOpen(v=>!v)} style={{width:'100%',display:'flex',alignItems:'flex-start',gap:8,background:'none',border:'none',cursor:'pointer',padding:'0 14px 10px',textAlign:'left',WebkitTapHighlightColor:'transparent'}}>
-          <div data-sf-chrome="" style={{flex:1,fontSize:chromeFontSize(FS.xs,mobile),color:MUTED}}>{roleShown(rel.from, rel.npc1Role)} · {rel.strength} · {roleShown(rel.to, rel.npc2Role)}</div>
+          <div data-sf-chrome="" style={{flex:1,fontSize:chromeFontSize(FS.xs,mobile),color:MUTED}}>{roleShown(rel.from, rel.npc1Role, rel.npc1Name)} · {rel.strength} · {roleShown(rel.to, rel.npc2Role, rel.npc2Name)}</div>
           <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,flexShrink:0,paddingTop:2}}>{open?'▲':'▼'}</span>
         </button>
       </div>
@@ -315,7 +315,7 @@ export function NPCInlineCard({
   const honorific = shownHonorificOf(npc, settlement, placeSettlement || settlement); // COHERENCE-POWERS-3 (F7): an empty seat's keeper
   const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role)
     ? humanizeNpcFacet(npc.role)
-    : (npc.role || '');
+    : (officeAsHeld(npc) || ''); // 127-33: printed through the door
   const showRoleArchetype = roleArchetype
     && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(nativeRole || showRoleArchetype || cardLineTail || honorific);

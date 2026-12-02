@@ -17,6 +17,7 @@ import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { CAST_EDIT_PATH, formatCastRoles } from '../../src/domain/crisis/crisisCast.js';
 import { composeCrisisPage } from '../../src/domain/crisis/crisisPage.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { titleWordKey } from '../../src/data/holderTitleForms.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const KINDS = Object.keys(STRESS_TYPE_MAP);
@@ -158,7 +159,7 @@ describe('a generated crisis adds the hooks its cast derives', () => {
     // apothecary on its roster is a healer and is still named, in the twin's own words
     expect(plague.crisisHook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural. Reaching them means crossing a quarantine that is not being enforced consistently.');
     const first = plague.cast.roles.find((r) => r.role === 'lever');
-    const healer = t.npcs.find((n) => !n.temporary && n.name && n.name !== first.name && heals.test(String(n.role)));
+    const healer = t.npcs.find((n) => !n.temporary && n.name && n.name !== first.name && heals.test(titleWordKey(String(n.role)))); // 127-17 (3): the office asked through the title door, as the product's slot asks it (a hospitaller prints "the keeper of the sick")
     applyUserEdit(plague, CAST_EDIT_PATH, formatCastRoles([{ role: 'lever', kind: 'npc', id: healer.id || healer.name }]), { editedAt: '2026-11-04T00:00:00Z' });
     const named = `${healer.name}, the healer who first named the outbreak,`;
     expect(composeCrisisPage(t)[0].hook).toContain(named);

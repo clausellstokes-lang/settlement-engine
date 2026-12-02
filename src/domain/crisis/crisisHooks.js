@@ -375,7 +375,7 @@ export function slotCrisisHook(kind, text, cast, roster = []) {
   const named = new Set();
   for (const slot of slots) {
     const row = roles.find((r) => r.role === slot.role && slot.kinds.includes(r.kind) && !!str(r.name)
-      && (!slot.holds || slot.holds.test(rosterRoleOf(r))));
+      && (!slot.holds || slot.holds.test(titleWordKey(rosterRoleOf(r))))); // CULTURE-TRUE 127 (127-17): a rule reads 127's printed forms as their faces (the title door)
     // A STORED HOOK THAT ALREADY CARRIES THE SLOT'S SENTENCE (128-S10): a town saved before 128-S8 stores the line's text,
     // its collaborator sentence included ("…include someone the players will recognise."). It prints as the line printed
     // it: the holder's name before the stored words, as the line's slot put it; with no holder, as stored. The slot adds
@@ -418,3 +418,5 @@ export function crisisHookFor(settlement, entry) {
   return slotCrisisHook(str(entry.type), hook, cast, s.npcs);
 }
 import { STRESS_TYPE_PRINT_SIBLINGS, OCCUPIED_COLLABORATOR_SENTENCE } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves
+
+import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17 (3))

@@ -22,7 +22,8 @@ describe('access to a church is access to a church', () => {
     expect(lines(thorp([{ name: 'Wayside shrine' }]))).toMatch(/the shrines answer to no named god/);
   });
   test('an access to the parish church keeps the walk, by its key or the seam\'s label', () => {
-    expect(lines(thorp([{ name: 'Access to parish church' }]))).toMatch(/walk to the next village’s parish church/);
-    expect(lines(thorp([{ name: 'Access to a house of worship' }]))).toMatch(/walk to the next village’s parish church/);
+    // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
+    expect(lines(thorp([{ name: 'Access to parish church' }]))).toMatch(/walk to the next village’s house of worship/);
+    expect(lines(thorp([{ name: 'Access to a house of worship' }]))).toMatch(/walk to the next village’s house of worship/);
   });
 });

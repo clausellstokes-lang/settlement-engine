@@ -43,7 +43,10 @@ const MILLER = {
   institution: { kind: 'house', key: 'Mill', family: 'mills', title: 'the miller', veiled: false }, memberships: [],
 };
 const REEVE = {
-  id: 'npc_seat', name: 'Osric Vane', role: 'the reeve', title: 'the reeve', category: 'government',
+  // CULTURE-TRUE 127 (127-17 (6), re-pointed by meaning): a reeve born since 127 holds the mint form "the overseer" (its face
+  // stays "the reeve"); a card still holding "the reeve" is a town saved before 127 and prints its old "Reeve"
+  // (tests/domain/storedTitleHonorific127.test.js)
+  id: 'npc_seat', name: 'Osric Vane', role: 'the overseer', title: 'the overseer', category: 'government',
   institution: { kind: 'power', key: 'Village Moot', family: null, title: 'the reeve', veiled: false }, memberships: [{ power: 'Village Moot', rank: 1 }],
 };
 const STRANGER = { id: 'npc_dm', name: 'Wynn Tallow', role: 'traveller', category: 'other', institution: null };
@@ -192,32 +195,38 @@ describe('4. the veil and the public projection hide the join as they hide the c
   });
 });
 
-describe('5. step 2: the honorific (the owner: "Pastor Robert Thomas" on the institution card; the name alone on the NPC card, the role on its own row)', () => {
+// CULTURE-TRUE 127 (the chair's 127-2, re-pointed by meaning): the owner's example of 2026-11-07 read "Pastor Robert Thomas"; the
+// setting-agnostic pool (his word of 2026-11-30) reads "Priest Robert Thomas". The law pinned is unchanged: the honorific, then
+// the full name, at the institution's door; "Pastor" is first on his veto list (docs/chair/2026-11-30/culture-titles/OWNER-VETO-127.md).
+describe('5. step 2: the honorific (the owner: "Priest Robert Thomas" on the institution card; the name alone on the NPC card, the role on its own row)', () => {
   const PASTOR = {
     id: 'npc_parish-church', name: 'Robert Thomas', role: 'the priest', title: 'the priest', category: 'religious', gender: 'male',
     institution: { kind: 'house', key: 'Parish church', family: 'parish', title: 'the priest', veiled: false }, memberships: [],
   };
-  const ABBESS = { ...PASTOR, id: 'npc_abbey', name: 'Hild Wren', gender: 'female', institution: { kind: 'house', key: 'Abbey', family: 'monastery', title: 'the abbot' } };
+  const ABBESS = { ...PASTOR, id: 'npc_abbey', name: 'Hild Wren', gender: 'female', role: 'the abbess', title: 'the abbess', institution: { kind: 'house', key: 'Abbey', family: 'monastery', title: 'the abbot' } }; // 127-14: the card carries the title a woman holder is born with (the door reads the sex from it)
   const CHURCHED = { ...SETTLEMENT, institutions: [...SETTLEMENT.institutions, { name: 'Parish church', category: 'Religious', desc: 'Stone and a bell.' }], npcs: [...SETTLEMENT.npcs, PASTOR] };
 
   it('the resolvers: the registry form, by gender; nothing for a card with no institution', () => {
-    expect(cardHonorificOf(PASTOR)).toBe('Pastor');
-    expect(faceNameOf(PASTOR)).toBe('Pastor Robert Thomas');
-    expect(cardHonorificOf(ABBESS)).toBe('Mother Abbess'); // the pool's pick for npc_abbey::Abbey, the feminine form
+    expect(cardHonorificOf(PASTOR)).toBe('Priest');
+    expect(faceNameOf(PASTOR)).toBe('Priest Robert Thomas');
+    expect(cardHonorificOf(ABBESS)).toBe('Abbess'); // the pool's one form, the feminine (CULTURE-TRUE 127: no "Mother Abbess")
     // the pick is a pure function of the card's id and its house: stable, and the same on every call
     expect(cardHonorificOf({ ...PASTOR })).toBe(cardHonorificOf(PASTOR));
-    expect(cardHonorificOf({ ...PASTOR, id: 'npc_robert' })).toBe('Reverend');
-    expect(cardHonorificOf(REEVE)).toBe('Reeve');
+    // the priest's pool is one gendered form: every id reads it, by the card's gender
+    expect(cardHonorificOf({ ...PASTOR, id: 'npc_robert' })).toBe('Priest');
+    expect(cardHonorificOf({ ...PASTOR, gender: 'female', role: 'the priestess', title: 'the priestess' })).toBe('Priestess'); // 127-14 / 127-15: a woman priest is born "the priestess"; the door reads the sex from that title
+    expect(cardHonorificOf({ ...PASTOR, gender: 'female' })).toBe('Priest'); // 127-15 (e): a town saved before keeps "the priest" and prints "Priest" on both pages
+    expect(cardHonorificOf(REEVE)).toBe('Overseer');
     expect(faceNameOf(STRANGER)).toBe('Wynn Tallow');
     expect(cardHonorificOf(STRANGER)).toBe('');
   });
 
-  it('the institution card prints "Pastor Robert Thomas" as the door', () => {
+  it('the institution card prints "Priest Robert Thomas" as the door', () => {
     act(() => { useStore.setState({ settlement: CHURCHED }); });
     const setActiveTab = vi.fn();
     const { container } = render(<Dossier settlement={CHURCHED} setActiveTab={setActiveTab}><InstitutionsTab settlement={CHURCHED} /></Dossier>);
     const row = within(cardOf(container, 'Stone and a bell.')).getByTestId('institution-face');
-    expect(row.textContent).toBe('Connection: Pastor Robert Thomas'); // re-keyed OWNER-WORDS-DOSSIER item 1 (the row opens on "Connection:")
+    expect(row.textContent).toBe('Connection: Priest Robert Thomas'); // re-keyed OWNER-WORDS-DOSSIER item 1 (the row opens on "Connection:")
     fireEvent.click(within(row).getByRole('button', { name: 'Go to Robert Thomas' }));
     expect(useStore.getState().focusedEntity?.id).toBe(entityIdFor('npc', PASTOR));
   });
@@ -229,7 +238,7 @@ describe('5. step 2: the honorific (the owner: "Pastor Robert Thomas" on the ins
     expect(heading.parentElement.textContent.startsWith('Robert Thomas')).toBe(true);
     expectAbsentWithAnchor([...heading.parentElement.children].map((n) => n.textContent), 'the priest', 'Robert Thomas', 'no title beside the name');
     // the role row reads the SAME picked form as the institution card's row
-    expect(getByTestId('npc-role').textContent).toBe('Pastor');
+    expect(getByTestId('npc-role').textContent).toBe('Priest');
     expect(faceNameOf(PASTOR)).toBe(`${getByTestId('npc-role').textContent} Robert Thomas`);
     // the role row follows the line holding the door
     expect(getByTestId('npc-institution-door').closest('div').nextElementSibling).toBe(getByTestId('npc-role'));
@@ -240,7 +249,7 @@ describe('5. step 2: the honorific (the owner: "Pastor Robert Thomas" on the ins
 
   it('a minted face\'s role row reads its mint title\'s honorific; a DM\'s person has no role row', () => {
     const minted = render(<Dossier settlement={SETTLEMENT} setActiveTab={vi.fn()}><NPCInlineCard npc={REEVE} /></Dossier>);
-    expect(minted.getByTestId('npc-role').textContent).toBe('Reeve');
+    expect(minted.getByTestId('npc-role').textContent).toBe('Overseer');
     cleanup();
     const dm = render(<Dossier settlement={SETTLEMENT} setActiveTab={vi.fn()}><NPCInlineCard npc={STRANGER} /></Dossier>);
     expect(dm.container.textContent).toContain('Wynn Tallow');
@@ -254,13 +263,13 @@ describe('5. step 2: the honorific (the owner: "Pastor Robert Thomas" on the ins
     expect(cardHonorificOf(v)).toBe('');
     // FIX-PUBLIC-VEIL: an open house's honorific prints on the public card as on the DM's
     const pub = toPublicSafe(CHURCHED).npcs.find((n) => n.name === 'Robert Thomas');
-    expect(faceNameOf(pub)).toBe('Pastor Robert Thomas');
+    expect(faceNameOf(pub)).toBe('Priest Robert Thomas');
     // a veiled house's face is bare on the public card
     const hidden = { ...CHURCHED, npcs: CHURCHED.npcs.map((n) => (n.id === 'npc_parish-church' ? { ...n, institution: { ...n.institution, veiled: true } } : n)) };
     const pubHidden = toPublicSafe(hidden).npcs.find((n) => n.name === 'Robert Thomas');
     expect(faceNameOf(pubHidden)).toBe('Robert Thomas');
     expect(cardHonorificOf(pubHidden)).toBe('');
     // the unveiled control
-    expect(faceNameOf(CHURCHED.npcs.find((n) => n.id === 'npc_parish-church'))).toBe('Pastor Robert Thomas');
+    expect(faceNameOf(CHURCHED.npcs.find((n) => n.id === 'npc_parish-church'))).toBe('Priest Robert Thomas');
   });
 });

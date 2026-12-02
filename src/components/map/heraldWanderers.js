@@ -146,7 +146,7 @@ function restingLabel(elapsedTicks) {
  * gets an honest plain word instead of an empty parenthesis.
  * @param {string} role @returns {string}
  */
-function formerTitle(role) {
+export function formerTitle(role) {
   const r = String(role || '').trim();
   return r ? `former ${r}` : 'no office in the realm';
 }
@@ -167,6 +167,7 @@ function shutDoorsLine(shutDoors, nameFor) {
  * @property {string} key            a stable React key; NEVER rendered
  * @property {string} name
  * @property {string} title          the "(former ...)" line
+ * @property {string} role           the ledger's stored role (127-41: a page that holds the person's card prints it through the door)
  * @property {boolean} roaming       false ⇒ hosted somewhere (jailed, or settled again)
  * @property {string} whyLine        the one-line why (design §6c)
  * @property {string} notorietyLine  what people say
@@ -241,6 +242,7 @@ function rowOf(person, nameFor, roaming) {
     key: String(person.wnpcId || ''),
     name: String(person.name || '') || 'An unnamed traveller',
     title: formerTitle(String(person.role || '')),
+    role: String(person.role || ''),
     roaming,
     whyLine: heldAbroad
       ? 'They were stopped while carrying the realm\'s business.'

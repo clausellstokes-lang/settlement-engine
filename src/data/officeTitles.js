@@ -4,6 +4,8 @@
  * honorific row reads the same table the leader's office is written from.
  */
 
+import { OFFICE_HOLDER_FORMS } from './officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): read by OFFICE_WORDS below
+
 /**
  * THE LEADER'S OFFICE TITLE (COHERENCE-POWERS; the table the chair ruled on 2026-11-11, vetoable by the
  * owner): the title a dual-hat leader carries beside its house's, written to the card's `role` (its
@@ -15,7 +17,7 @@ export const OFFICE_TITLES = Object.freeze({
   "Headman's Authority": 'Headman', 'Elected Reeve': 'Reeve', 'Priestly Guidance': 'Elder Priest',
   'Town Mayor': 'Mayor', 'Town Council': 'Mayor', 'City Council': 'Lord Mayor', 'Grand Council': 'Lord Mayor',
   'Democratic assembly': 'Speaker of the Assembly', 'City-State Council': 'First Councillor',
-  'Church Council': 'Warden of the Council', 'Ecclesiastical Council': 'Lord Warden', 'Theocratic Council': 'Lord Warden',
+  'Temple Council': 'Warden of the Council', 'High Temple Council': 'Lord Warden', 'Theocratic Council': 'Lord Warden', // CULTURE-TRUE 127 (U6b): keyed by the new names; readers resolve an old one (governmentNameAliases.js)
   'High Theocratic Council': 'Lord Protector of the Faith',
   'Militia Command': 'Captain of the Muster', 'Military Council': 'Captain-Mayor', 'Military City Council': 'Lord Marshal',
   'Grand Military Council': 'Lord Marshal', 'Garrison Command': 'Lord Marshal',
@@ -31,4 +33,4 @@ export const CIVIC_OFFICE_BY_SIZE = Object.freeze({ thorp: 'Elder', hamlet: 'Eld
 
 /** Every word the table can write as an office (the governments' titles and the sizes' civic titles). */
 /** @type {ReadonlyArray<string>} */
-export const OFFICE_WORDS = Object.freeze([...new Set([...Object.values(OFFICE_TITLES), ...Object.values(CIVIC_OFFICE_BY_SIZE)])]);
+export const OFFICE_WORDS = Object.freeze([...new Set([...Object.values(OFFICE_TITLES), ...Object.values(CIVIC_OFFICE_BY_SIZE), ...Object.values(OFFICE_HOLDER_FORMS).flatMap((f) => Object.values(f))])]); // 127-33: and the holder forms the print door prints (a printed honorific is matched against these)

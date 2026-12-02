@@ -99,7 +99,16 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Mills (2-5)':                'Mills',
   // The parentheticals below were CONDITIONS, and the registry now enforces both
   // (`minPopulation: 10000`; `requiresAny: ['Town walls']`), so a reader needs the noun only.
-  'Cathedral (10,000+ only)':   'Cathedral',
+  // CULTURE-TRUE 127 (the thirteenth chair's 127-2, rows B3, B4, D3, on the owner's "setting agnostic"): the cathedral,
+  // the friary and the reeve are one faith's or one nation's words, so the reader sees the plain one. The keys stay the
+  // identifiers every table joins on. MEASURED FIRST (C 900 + V 900): three generators read this seam into stored
+  // sentences (viability.js, resourceGenerator.js, people/goals.js), and these rows move 199 births, every one an NPC goal
+  // that names the house ("the monastery or friary" -> "the monastery"); the chair accepted that move as this point's.
+  'Cathedral (10,000+ only)':   'Great temple',
+  'Great cathedral':            'Grand temple',
+  'Monastery or friary':        'Monastic house', // the chair's word was "Monastery", which IS another key (a service row of institutionServices.js): the collision guard
+  "Lord's reeve":               "Lord's overseer", // the chair's word was "Lord's steward", which IS another house of the catalogue (the collision guard, institutionDisplayName.test.js): its face is "the reeve", honoured "Overseer"
+  'Village reeve':              'Village overseer',
   'Gates (if walled)':          'Town gates',
   // SW-8 RENAME-POWERS (2026-11-09, the owner's map row A12): the retired word left the reader's
   // page. The key stays the identifier every table joins on; a saved world renders the new label

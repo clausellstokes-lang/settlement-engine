@@ -1,7 +1,8 @@
 /**
  * data/boughtHallNames.js — THE BOUGHT HALL'S BIRTH NAMES, IN ONE HOME (C1B, point 117; the tenth chair's RULING-R24 R24r
  * item 4). C1 (R24-C1, R24g (2), R24m) gave the hall a criminal interest has bought a plain name at birth, so that a player's
- * page no longer announces the crime: "Corrupt Council" -> "Council of Aldermen" (a town), "Corrupt City Council" ->
+ * page no longer announces the crime: "Corrupt Council" -> "Council of Notables" (a town; born "Council of Aldermen" until
+ * CULTURE-TRUE 127, U6b: that name reads as this one through data/governmentNameAliases.js), "Corrupt City Council" ->
  * "Council of Syndics" (a city), "Shadow Senate" -> "Senate" (a metropolis). The old names stay readable for saved places.
  * The meaning the old names carried by their WORDS ("corrupt", "shadow") is now carried by the EXACT birth name, and every
  * reader that took that meaning from the words reads the birth name AS IT READS THE OLD NAME this table pairs it with:
@@ -10,7 +11,7 @@
  * return, keeps its own literal rename: that module stands at its 800-line ceiling.) A reader that uses a power's name as an arbitrary key
  * may re-deal (R24m), and reads nothing here.
  *
- * WHY THE DATA LAYER: a pure leaf (no imports) that a domain file and a generator file may both import without a new layer
+ * WHY THE DATA LAYER: a leaf (its one import the alias leaf governmentNameAliases.js) that a domain file and a generator file may both import without a new layer
  * edge (`engine-core` -> `data` is the lawful direction; cf. `data/people/powerSentenceName.js`).
  *
  * ⛔ NEVER A USER'S OWN ROW: the exact-name reading never applies to a power the record marks as the user's own
@@ -29,7 +30,7 @@
 
 /** The three birth names, each with the old name it replaces (town, city, metropolis). @type {ReadonlyArray<BoughtHall>} */
 export const BOUGHT_HALL_NAMES = Object.freeze([
-  Object.freeze({ birthName: 'Council of Aldermen', oldName: 'Corrupt Council' }),
+  Object.freeze({ birthName: 'Council of Notables', oldName: 'Corrupt Council' }),
   Object.freeze({ birthName: 'Council of Syndics', oldName: 'Corrupt City Council' }),
   Object.freeze({ birthName: 'Senate', oldName: 'Shadow Senate' }),
 ]);
@@ -37,7 +38,7 @@ export const BOUGHT_HALL_NAMES = Object.freeze([
 /** The old name a birth name replaces, for the EXACT birth name (trimmed; case and any suffix kept), else null.
  *  @param {unknown} name @returns {string | null} */
 export function boughtHallOldName(name) {
-  const n = typeof name === 'string' ? name.trim() : '';
+  const n = typeof name === 'string' ? String(currentGovernmentName(name.trim())) : ''; // CULTURE-TRUE 127 (U6b): "Council of Aldermen" reads as the new birth name
   return BOUGHT_HALL_NAMES.find((h) => h.birthName === n)?.oldName ?? null;
 }
 
@@ -75,3 +76,5 @@ export function boughtHallOldNameOfRow(row) {
 export function boughtHallOldNameOfCriminalRow(row) {
   return row && typeof row === 'object' && categoryOf(row) === 'criminal' ? boughtHallOldNameOfRow(row) : null;
 }
+
+import { currentGovernmentName } from './governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table

@@ -32,6 +32,7 @@ import { allegianceOf, criminalPowersOf, hiddenMembershipOf, isCriminalPower } f
 import { CAPTURE_LINES, CAPTURE_RUNG_LABELS, PATRONAGE_LINES } from '../../data/people/dmPowerLines.js';
 import { keeperFormOf } from './seatKeeper.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
+import { honorificSexOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-18): the sex from the stored title
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {1 | 2 | 3 | 'steward'} PatronRank */
@@ -193,7 +194,7 @@ export const VIA_WORDS = Object.freeze({
 const faceOf = (card) => ({
   id: String(card.id ?? ''),
   name: String(card.name ?? ''),
-  title: String(styledTitleOf(card.title ?? card.role ?? '', card.gender)), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too
+  title: String(styledTitleOf(card.title ?? card.role ?? '', honorificSexOf(card))), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too; CULTURE-TRUE 127 (127-18): the sex from the STORED title, as cardHonorificOf reads it
   house: String(rec(card.institution).key ?? ''),
 });
 

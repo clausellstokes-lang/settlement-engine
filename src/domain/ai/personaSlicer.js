@@ -97,7 +97,7 @@ function personFacets(entity, npcState, entityId, lens) {
   const values = {
     alignment: derived.word ?? entity?.alignment ?? npcState?.alignment ?? p.alignment ?? null,
     temperament: p.dominant ?? entity?.temperament ?? p.temperament ?? null,
-    role: entity?.role ?? npcState?.role ?? null,
+    role: (entity ? officeAsHeld(entity) : undefined) ?? npcState?.role ?? null, // 127-34: the AI persona reads the office as printed
     goal: (typeof goal === 'object' && goal ? goal.short : undefined) ?? npcState?.shortGoal ?? goal ?? null,
   };
   return PERSON_FACET_KEYS.map((k) => facet(k, entityId, k, { [k]: values[k] }));
@@ -241,3 +241,4 @@ export function sliceCoversManifest(slice) {
   const have = new Set(sliceManifestKeys(slice));
   return requiredManifestKeys(slice?.entityClass || 'npc').every((k) => have.has(k));
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves

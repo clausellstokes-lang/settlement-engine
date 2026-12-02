@@ -155,7 +155,7 @@ export function categoryArchetypeOf(faction) {
  * @returns {string}
  */
 function inferFromText(text, catalogArcaneTag = ARCANE_IDENTITY.UNKNOWN) {
-  const t = String(text || '').toLowerCase();
+  const t = governmentMatchName(text || '').toLowerCase(); // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike)
   if (!t.trim()) return A.OTHER;
   for (const rule of NAME_RULES) {
     // The arcane slot keeps its ORDERING (arcane before academic, before military) but no
@@ -177,3 +177,5 @@ function inferFromText(text, catalogArcaneTag = ARCANE_IDENTITY.UNKNOWN) {
 export function supportedFactionArchetypes() {
   return Object.values(FACTION_ARCHETYPES);
 }
+
+import { governmentMatchName } from '../data/governmentNameAliases.js';

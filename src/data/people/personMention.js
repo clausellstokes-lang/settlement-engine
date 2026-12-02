@@ -314,7 +314,7 @@ export function secondMentions(text, cards) {
     if (!name || people.some((p) => p.card === c)) continue;
     const twin = people.find((p) => p.name === name);
     if (twin) { twin.shared = true; continue; }
-    people.push({ name, gender: str(c?.gender), role: str(c?.role), shared: false, card: c });
+    people.push({ name, gender: str(c?.gender), role: str(officeAsHeld(c)), shared: false, card: c }); // 127-35: a second mention by the role word as printed
   }
   if (people.length === 0) return text;
   // a sentence ends at . ! or ? (a closing quote kept with it) before a capital or an opening quote
@@ -322,3 +322,4 @@ export function secondMentions(text, cards) {
   // NAMES-3 (item 3 (d)): a first mention's possessive of a qualified name opens its bracket (`qualifiedPossessives`)
   return qualifiedPossessives(parts.map((part, i) => (i % 2 === 1 ? part : oneSentence(part, people))).join(''), cards);
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves

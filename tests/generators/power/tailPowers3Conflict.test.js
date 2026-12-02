@@ -38,7 +38,7 @@ describe("TAIL-POWERS-3 · batch 2: a conflict line about the seat's rival needs
   const CURED = /** @type {Record<string, [string, string]>} */ ({
     'r2r-city-18': ['The commander-prelate has declared a heresy investigation', 'A noble house has begun recruiting its own soldiers'],
     'r2r-metropolis-29': ['The commander-prelate has declared a heresy investigation', 'The merchant class is outbuying noble landholdings'],
-    'r2r-city-20': ['The church is demanding veto power over council appointments', 'Ecclesiastical Council has been debating market levies'],
+    'r2r-city-20': ['The church is demanding veto power over council appointments', 'High Temple Council has been debating market levies' /* CULTURE-TRUE 127 (U6b, 127-11): the Ecclesiastical Council is born the High Temple Council */],
     'r2r-hamlet-41': ['The church is demanding veto power over council appointments', 'The most devout households want a say over who may trade and when'],
     'r2r-city-6': ['The military commanders are pushing for expanded authority over civilian courts', 'Military City Council has been debating market levies'],
     'r2r-metropolis-53': ['The military commanders are pushing for expanded authority over civilian courts', 'The church is demanding veto power over council appointments'],

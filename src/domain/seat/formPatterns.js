@@ -53,19 +53,19 @@ export const HOUSEHOLD_FORM = 'Household Council';
 
 /** @param {unknown} label @returns {FormOrder} */
 export function orderOfLabel(label) {
-  const g = String(label ?? '');
+  const g = governmentMatchName(label); // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike)
   return LAWFUL_GOVERNMENT_PATTERN.test(g) ? 'lawful' : ANARCHIC_GOVERNMENT_PATTERN.test(g) ? 'anarchic' : 'none';
 }
 
 /** @param {unknown} label @returns {FormWar} */
 export function warOfLabel(label) {
-  const g = String(label ?? '');
+  const g = governmentMatchName(label); // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike)
   return MARTIAL_GOVERNMENT_PATTERN.test(g) ? 'martial' : PACIFIST_GOVERNMENT_PATTERN.test(g) ? 'pacifist' : 'none';
 }
 
 /** @param {unknown} label @returns {FormFaith} */
 export function faithOfLabel(label) {
-  const g = String(label || '').toLowerCase();
+  const g = governmentMatchName(label || '').toLowerCase(); // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike)
   /** @type {FormFaith['law']} */
   let law = 'none';
   for (const [re, cls] of GOVERNMENT_LAW_CLASSES) if (re.test(g)) { law = cls; break; }
@@ -85,3 +85,5 @@ export function faithOf(government) {
   if (government && typeof government === 'object' && typeof (/** @type {{ law?: unknown }} */ (government)).law === 'string') return /** @type {FormFaith} */ (government);
   return faithOfLabel(government);
 }
+
+import { governmentMatchName } from '../../data/governmentNameAliases.js';

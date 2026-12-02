@@ -245,7 +245,7 @@ function FullEntryModal({ entry, onClose }) {
               @enforced-by tests/ui/chronicleSnapshotShape.test.jsx */}
           {renderList('Institutions', s.institutions, (it) => labelled(it?.name || 'Unnamed', it?.desc || it?.description || ''))}
           {renderList('NPCs', s.npcs, (n) => labelled(
-            `${n?.name || 'Unnamed'}${n?.role ? ` (${n.role})` : ''}`,
+            `${n?.name || 'Unnamed'}${n?.role ? ` (${officeAsHeld(n)})` : ''}`, // 127-34: the one print door
             // goal.short then secret.what — the two fields the narrative pass actually
             // refines for an NPC (prompts.ts npcs apply()). Structural office-holders
             // have neither and correctly render as a bare name.
@@ -417,3 +417,4 @@ export default function ChroniclePanel({ entries }) {
     </div>
   );
 }
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33, 127-34): the one print door of a person's office; at the end of the file, so no cited line moves

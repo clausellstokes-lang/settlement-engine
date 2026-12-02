@@ -90,8 +90,19 @@ export function sovereignOf(record) {
     text(ps.government), text(ps.governingName),
     ...bornRows.map((f) => text(f?.faction)),
     ...liveNamesOf(record),
-    ...(Array.isArray(record.npcs) ? record.npcs.flatMap((/** @type {SovereignPerson} */ n) => [text(n?.role), text(n?.title)]) : []),
+    // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM ("the reeve" prints
+    // "the overseer"); this leaf imports nothing (EG1), so it reads the FACE itself beside the role and the title, and a card
+    // whose face is a sovereign word ("the reeve") answers as it did before the forms; 127-23 (e): the face is kept by a TEST, not
+    // read off a match's `.input` (a key the writer-reach walker reads by name as `input on supplyShipments`)
+    ...(Array.isArray(record.npcs) ? record.npcs.flatMap((/** @type {SovereignPerson & { institution?: { title?: unknown } | null }} */ n) => [text(n?.role), text(n?.title), ((t) => (CULTURE_TRUE_127_SOVEREIGN_FACE.test(t) ? t : ''))(text(n?.institution?.title))]) : []),
     text(record.history?.founding),
   ].map(unnamed);
   return sources.some((s) => s.trim() !== '' && SOVEREIGN_WORDS.test(s));
 }
+
+/** CULTURE-TRUE 127 (127-17 (7)): of 127's eight faces, the ones whose OWN word is a sovereign word: the reeve's three ("the reeve",
+ *  "the granary reeve", "the peat-reeve"; the dean, the bishop, the hospitaller and the priests hold none). Only these faces are read
+ *  beside the role and the title, so an older holder form ("the lady" of "the lord") answers as it did before 127. A test, not a
+ *  list, because this leaf is in first paint and imports nothing (EG1); tests/domain/titleKeyDoor127.test.js holds it to exactly
+ *  those faces of holderTitleForms.js :: CULTURE_TRUE_127_FACES and to no other face of the registries. */
+const CULTURE_TRUE_127_SOVEREIGN_FACE = /\breeve\b/;

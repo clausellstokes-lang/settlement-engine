@@ -610,7 +610,7 @@ export function crisisHolderAdmits(holder, card) {
   const h = /** @type {{ roles?: string[], category?: string[], notRoles?: string[], notCategory?: string[], notHouses?: string[], keepsHouse?: boolean }} */ (holder);
   const c = /** @type {{ role?: unknown, category?: unknown, institution?: { kind?: unknown, key?: unknown } }} */ (card && typeof card === 'object' ? card : {});
   if (h.keepsHouse && c.institution?.kind !== 'house') return false;
-  const role = ` ${String(c.role ?? '').toLowerCase()} `;
+  const role = ` ${String(cultureTrueFaceOfRole(c) ?? '').toLowerCase()} `; // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): the FACE KEY, never the face's printed words (a reeve printed "the overseer" still holds the reeve's office)
   const category = String(c.category ?? '').toLowerCase();
   if (h.roles || h.category) {
     const byRole = !!h.roles && crisisHolderWords(h.roles).test(role);
@@ -622,3 +622,4 @@ export function crisisHolderAdmits(holder, card) {
   if (h.notHouses && crisisHolderWords(h.notHouses).test(` ${String(c.institution?.key ?? '').toLowerCase()} `)) return false;
   return true;
 }
+import { cultureTrueFaceOfRole } from './holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (i)): 127's face key only (today's answers kept), a zero-import leaf

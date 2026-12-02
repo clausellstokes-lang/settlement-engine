@@ -390,6 +390,22 @@ describe('F8 (second read) — "the church\'s name" names no church here', () =>
     expect(thingsNamedIn('Everyone in the hamlet knows the church\'s name and its saint.')).toEqual(['temple']);
     expect(thingsNamedIn('The church\'s name was changed when the new priest came.')).toEqual(['temple']);
   });
+  /**
+   * CULTURE-TRUE 127 (the thirteenth chair's 127-2, C1): the invitation now reads "The faith's god and the name of its house
+   * of worship are yours to set." (faithReading.js :: FAITH_YOURS_LINE). Its spare MOVED to the word that reads it
+   * (`religiousHouses`) with the SAME scope: only the invitation is spared, and every claim about a house of worship's name
+   * still names one. The old wording's spare stands as well (the tests above): nothing is loosened.
+   */
+  test('127: the new invitation is spared; a claim about the house of worship\'s name names one', () => {
+    // `religiousHouses` is a hand cure's word: read by `newWordsNamedIn` (the things' matcher reads none of it)
+    for (const invite of ['The faith’s god and the name of its house of worship are yours to set.', 'The faith\'s god and the name of its house of worship are yours to set.']) {
+      expect(thingsNamedIn(invite)).toEqual([]);
+      expect(newWordsNamedIn(invite)).not.toContain('religiousHouses'); // anchored: the lines after the loop read 'religiousHouses' from the same matcher
+    }
+    expect(newWordsNamedIn('The name of the house of worship is carved over its door.')).toContain('religiousHouses');
+    expect(newWordsNamedIn('Everyone in the hamlet knows the house of worship and its saint.')).toContain('religiousHouses');
+    expect(newWordsNamedIn('The houses of worship ring their bells at noon.')).toContain('religiousHouses');
+  });
 });
 
 /**

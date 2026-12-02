@@ -177,7 +177,7 @@ const ORIGIN_RULES = [
  * @returns {string}
  */
 export function deriveHookOrigin(hookText) {
-  const text = String(hookText || '');
+  const text = titleWordKey(String(hookText || '')); // CULTURE-TRUE 127 (127-17): a rule reads 127's printed forms as their faces (the title door)
   if (!text) return 'other';
   for (const rule of ORIGIN_RULES) {
     if (rule.test.test(text)) return rule.origin;
@@ -607,3 +607,5 @@ export function structuredHookOriginBreakdown(settlement) {
   }
   return out;
 }
+
+import { titleWordKey } from '../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-18): deriveHookOrigin's rule reads faces

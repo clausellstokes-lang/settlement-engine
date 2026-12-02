@@ -92,7 +92,7 @@ export function rosterIdentity(npc) {
   return {
     rosterId: text(npc.id || npc.npcId),
     name: text(npc.name),
-    role: text(npc.role || npc.title),
+    role: text(npc.role || npc.title), // 127-40 N3: the line's word: this identity is WRITTEN into the realm's ledger (`identityFacets.role`) and read by the diplomatic regex below
   };
 }
 

@@ -1,0 +1,203 @@
+# CULTURE-TITLES 127 CENSUS — towns: C 900, V 900; player rows 1800 (owner rows with no player row: 0)
+Towns by culture (C+V): germanic 162, latin 172, celtic 166, arabic 183, norse 148, slavic 174, east_asian 159, mesoamerican 161, south_asian 161, steppe 155, greek 159; other 0
+
+## 1. Share of towns printing the word, by surface and corpus
+"held" = of the towns whose OWNER page prints the word, the share whose born RECORD holds it in a string field (case-blind: u12-births.mjs ATTRIB=1). Held is necessary for a birth to move, not proof that the PRINTED line comes from the record: a display leaf can print a word the record also holds (section 4 names the fields).
+
+| family | word | C owner | V owner | C session | V session | C players | V players | cultures (owner, of 11) | held in record | top tabs (owner, line hits) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| A clergy title (Christian) | Dean (title) | 50.0% | 50.0% | 44.9% | 43.2% | 50.0% | 50.0% | 11 | 100.0% | World/Relationships 2154; World/NPCs 953; Systems/Institutions 900 |
+| A clergy title (Christian) | Abbots? | 19.8% | 15.9% | 1.8% | 2.2% | 30.9% | 24.8% | 11 | 100.0% | World/Relationships 642; Systems/Institutions 263; World/NPCs 263 |
+| A clergy title (Christian) | Bishops? | 18.9% | 15.3% | 10.3% | 11.0% | 18.9% | 15.3% | 11 | 100.0% | World/Relationships 875; Systems/Institutions 358; World/NPCs 323 |
+| A clergy title (Christian) | Sexton | 16.7% | 16.7% | 0.0% | 0.0% | 16.7% | 16.7% | 11 | 100.0% | Systems/Institutions 300; Systems/Services 141 |
+| A clergy title (Christian) | Abbess(?:es)? | 14.7% | 11.8% | 1.3% | 1.6% | 14.4% | 11.4% | 11 | 100.0% | World/Relationships 574; World/NPCs 240; Systems/Institutions 238 |
+| A clergy title (Christian) | Vicar | 7.9% | 7.6% | 0.0% | 0.0% | 7.9% | 7.6% | 5 | 0.0% | World/NPCs 139; Systems/Institutions 132 |
+| A clergy title (Christian) | Almoner | 5.8% | 4.8% | 1.6% | 1.4% | 5.8% | 4.8% | 11 | 100.0% | World/Relationships 171; Systems/Institutions 95; World/NPCs 95 |
+| A clergy title (Christian) | Prelate | 4.7% | 2.9% | 0.0% | 0.0% | 4.7% | 2.9% | 11 | 100.0% | Systems/Institutions 68 |
+| A clergy title (Christian) | Father Abbot/Mother Abbess | 3.8% | 3.1% | 0.0% | 0.0% | 3.8% | 3.1% | 11 | 0.0% | Systems/Institutions 62; World/NPCs 62 |
+| A clergy title (Christian) | Father/Mother before a name (priest, elder priest; or the foundling-mother) | 1.4% | 2.6% | 0.0% | 0.0% | 0.0% | 0.0% | 11 | 0.0% | Systems/Institutions 36 |
+| A clergy title (Christian) | Hospitaller | 1.3% | 1.8% | 0.8% | 0.9% | 1.3% | 1.8% | 11 | 100.0% | World/Relationships 49; Systems/Institutions 28; World/NPCs 28 |
+| A clergy title (Christian) | Chaplains? | 0.0% | 0.8% | 0.0% | 0.8% | 0.0% | 0.0% | 6 | 100.0% | Summary/Plot Hooks 7 |
+| B building (Christian) | parish | 98.2% | 95.2% | 66.7% | 66.7% | 31.6% | 28.9% | 11 | 100.0% | World/Faith 1738; Systems/Services 420; Systems/Institutions 124 |
+| B building (Christian) | ecclesiastical | 26.6% | 27.2% | 0.0% | 1.2% | 26.6% | 27.2% | 11 | 100.0% | Systems/Institutions 478; World/NPCs 232; Systems/Power 117 |
+| B building (Christian) | cathedrals? | 21.2% | 17.7% | 18.9% | 15.3% | 21.2% | 17.7% | 11 | 100.0% | Systems/Economics 862; Summary/Overview 531; World/NPCs 394 |
+| B building (Christian) | parishes | 10.8% | 10.8% | 0.0% | 0.0% | 10.8% | 10.8% | 11 | 100.0% | Systems/Institutions 194 |
+| B building (Christian) | parishioners? | 3.6% | 3.7% | 0.9% | 0.9% | 0.0% | 0.0% | 11 | 100.0% | Summary/Plot Hooks 65 |
+| B building (Christian) | friary | 3.8% | 3.1% | 0.6% | 0.4% | 3.8% | 3.1% | 11 | 100.0% | Systems/Economics 125; World/NPCs 80; Systems/Power 61 |
+| C the word "church" | church | 98.6% | 95.4% | 16.7% | 20.0% | 52.9% | 50.4% | 11 | 100.0% | World/Faith 2632; Systems/Institutions 870; Systems/Power 714 |
+| C the word "church" | churches | 50.0% | 50.0% | 50.0% | 50.0% | 0.1% | 4.4% | 11 | 100.0% | World/Faith 900; Systems/Power 41 |
+| D civic office (English) | Reeves? | 24.4% | 24.0% | 14.2% | 13.1% | 24.4% | 24.0% | 11 | 100.0% | World/Relationships 1110; Systems/Power 824; World/NPCs 748 |
+| D civic office (English) | Mayor | 20.4% | 12.7% | 20.4% | 8.7% | 20.4% | 12.7% | 11 | 100.0% | Systems/Power 1357; World/NPCs 994; World/Relationships 933 |
+| D civic office (English) | Goodman | 17.0% | 15.6% | 0.0% | 0.0% | 31.7% | 29.8% | 11 | 0.0% | Systems/Institutions 293; World/NPCs 293 |
+| D civic office (English) | Goodwife | 14.7% | 14.2% | 0.0% | 0.0% | 0.0% | 0.0% | 11 | 0.0% | Systems/Institutions 260; World/NPCs 260 |
+| D civic office (English) | Lord Mayor | 9.8% | 2.9% | 9.8% | 2.1% | 9.8% | 2.9% | 11 | 93.9% | World/Relationships 441; Systems/Power 214; Systems/Institutions 114 |
+| D civic office (English) | Aldermen | 5.2% | 3.8% | 0.0% | 1.9% | 5.2% | 3.8% | 11 | 100.0% | World/NPCs 316; Systems/Power 277; Summary/Overview 37 |
+| D civic office (English) | Alderman | 2.9% | 3.3% | 2.9% | 3.3% | 2.9% | 3.3% | 11 | 100.0% | World/Relationships 153; Systems/Power 112; Systems/Institutions 56 |
+| D civic office (English) | Bailiffs? | 1.4% | 1.1% | 0.0% | 0.0% | 1.4% | 1.1% | 11 | 0.0% | Systems/Institutions 23; World/NPCs 23; World/Relationships 3 |
+| E another nation's word in the neutral base | Burgomaster | 0.0% | 2.8% | 0.0% | 2.8% | 0.0% | 2.8% | 10 | 100.0% | World/Relationships 71; Systems/Power 50; Systems/Institutions 25 |
+| E another nation's word in the neutral base | Doge | 0.0% | 0.9% | 0.0% | 0.9% | 0.0% | 0.9% | 5 | 100.0% | World/Relationships 30; Systems/Power 16; Systems/Institutions 8 |
+| E another nation's word in the neutral base | Lord Burgomaster | 0.0% | 0.8% | 0.0% | 0.8% | 0.0% | 0.8% | 4 | 100.0% | World/Relationships 19; Systems/Power 14; Systems/Institutions 7 |
+| F monastic (cross-faith word; listed, not counted as a leak) | monaster(?:y|ies) | 31.7% | 25.4% | 30.9% | 24.8% | 31.7% | 25.4% | 11 | 100.0% | Systems/Economics 823; World/NPCs 663; World/Faith 501 |
+| F monastic (cross-faith word; listed, not counted as a leak) | monks? | 19.8% | 14.9% | 0.0% | 0.0% | 19.8% | 14.9% | 11 | 0.0% | Summary/Overview 312 |
+| F monastic (cross-faith word; listed, not counted as a leak) | monastic | 17.0% | 14.3% | 0.0% | 0.0% | 17.0% | 14.3% | 11 | 100.0% | Systems/Institutions 182; Systems/Services 100 |
+| F monastic (cross-faith word; listed, not counted as a leak) | nuns? | 6.8% | 4.4% | 0.0% | 0.0% | 6.8% | 4.4% | 11 | 0.0% | Summary/Overview 101 |
+
+## 2. By culture, OWNER page (C+V pooled, share of that culture's towns)
+| word | germanic | latin | celtic | arabic | norse | slavic | east_asian | mesoamerican | south_asian | steppe | greek |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dean (title) | 46.3% | 47.7% | 44.0% | 51.4% | 58.1% | 50.0% | 53.5% | 46.0% | 50.9% | 49.0% | 54.1% |
+| Abbots? | 19.8% | 18.6% | 18.1% | 14.8% | 23.0% | 12.1% | 15.1% | 19.9% | 17.4% | 20.0% | 18.9% |
+| Bishops? | 13.0% | 15.7% | 13.3% | 17.5% | 21.6% | 21.3% | 16.4% | 20.5% | 19.3% | 16.1% | 13.8% |
+| Sexton | 17.3% | 14.5% | 16.3% | 20.2% | 18.2% | 16.1% | 14.5% | 13.7% | 19.3% | 12.9% | 20.1% |
+| Abbess(?:es)? | 9.3% | 8.1% | 5.4% | 16.9% | 16.9% | 13.8% | 19.5% | 17.4% | 12.4% | 12.9% | 13.2% |
+| Vicar | 14.2% | 21.5% | 0.0% | 0.0% | 0.0% | 17.2% | 12.6% | 0.0% | 0.0% | 0.0% | 18.2% |
+| Almoner | 5.6% | 5.2% | 3.6% | 3.3% | 10.1% | 5.2% | 6.3% | 3.1% | 4.3% | 6.5% | 5.7% |
+| Prelate | 3.7% | 2.9% | 3.0% | 6.0% | 4.7% | 2.9% | 3.8% | 4.3% | 3.7% | 3.2% | 3.1% |
+| Father Abbot/Mother Abbess | 3.1% | 2.3% | 3.0% | 3.8% | 4.7% | 1.7% | 2.5% | 5.6% | 4.3% | 3.9% | 3.1% |
+| Father/Mother before a name (priest, elder priest; or the foundling-mother) | 1.9% | 2.3% | 2.4% | 1.6% | 1.4% | 1.1% | 3.1% | 0.6% | 1.9% | 1.9% | 3.8% |
+| Hospitaller | 0.6% | 1.7% | 2.4% | 1.1% | 0.7% | 1.7% | 1.9% | 2.5% | 1.9% | 1.3% | 1.3% |
+| Chaplains? | 0.6% | 0.0% | 0.0% | 0.5% | 0.0% | 0.0% | 0.6% | 0.6% | 0.6% | 1.3% | 0.0% |
+| parish | 95.1% | 96.5% | 98.2% | 96.7% | 96.6% | 96.0% | 95.6% | 97.5% | 96.3% | 96.1% | 99.4% |
+| ecclesiastical | 21.0% | 28.5% | 22.9% | 26.8% | 33.1% | 27.0% | 29.6% | 24.8% | 27.3% | 29.0% | 26.4% |
+| cathedrals? | 15.4% | 17.4% | 16.3% | 19.7% | 23.6% | 24.7% | 19.5% | 21.7% | 21.7% | 17.4% | 16.4% |
+| parishes | 8.0% | 5.8% | 7.8% | 9.8% | 12.8% | 11.5% | 8.8% | 16.1% | 14.9% | 12.9% | 10.7% |
+| parishioners? | 4.3% | 3.5% | 2.4% | 5.5% | 6.1% | 3.4% | 3.8% | 4.3% | 3.1% | 1.3% | 1.9% |
+| friary | 3.1% | 2.3% | 3.0% | 3.8% | 4.7% | 1.7% | 2.5% | 5.6% | 4.3% | 3.9% | 3.1% |
+| church | 95.1% | 96.5% | 98.2% | 96.7% | 98.0% | 96.0% | 96.9% | 98.1% | 96.3% | 96.1% | 99.4% |
+| churches | 46.3% | 47.7% | 44.0% | 51.4% | 58.1% | 50.0% | 53.5% | 46.0% | 50.9% | 49.0% | 54.1% |
+| Reeves? | 26.5% | 20.9% | 22.3% | 28.4% | 24.3% | 21.8% | 20.8% | 22.4% | 28.0% | 24.5% | 26.4% |
+| Mayor | 11.1% | 19.8% | 18.1% | 20.2% | 16.9% | 18.4% | 15.7% | 13.0% | 14.9% | 15.5% | 17.6% |
+| Goodman | 14.8% | 17.4% | 11.4% | 18.6% | 23.0% | 16.1% | 16.4% | 15.5% | 16.1% | 14.8% | 15.1% |
+| Goodwife | 14.2% | 13.4% | 15.1% | 10.9% | 16.2% | 16.7% | 13.8% | 12.4% | 16.1% | 16.8% | 13.8% |
+| Lord Mayor | 4.9% | 11.6% | 6.0% | 4.9% | 6.8% | 6.3% | 7.5% | 3.7% | 6.2% | 8.4% | 3.1% |
+| Aldermen | 3.7% | 9.9% | 3.0% | 4.9% | 4.7% | 5.2% | 4.4% | 1.9% | 3.1% | 3.2% | 5.0% |
+| Alderman | 5.6% | 1.7% | 2.4% | 2.7% | 4.1% | 1.7% | 3.1% | 1.2% | 5.0% | 3.2% | 3.8% |
+| Bailiffs? | 1.9% | 0.6% | 1.2% | 1.6% | 1.4% | 0.6% | 1.3% | 1.9% | 1.2% | 1.3% | 1.3% |
+| Burgomaster | 0.6% | 2.3% | 1.8% | 0.0% | 1.4% | 1.1% | 0.6% | 1.2% | 1.2% | 1.9% | 3.1% |
+| Doge | 0.6% | 0.0% | 0.6% | 1.1% | 0.0% | 1.1% | 0.0% | 0.0% | 1.2% | 0.0% | 0.0% |
+| Lord Burgomaster | 0.0% | 1.2% | 1.2% | 0.0% | 0.0% | 0.0% | 0.0% | 0.6% | 0.0% | 0.0% | 1.3% |
+| monaster(?:y|ies) | 25.9% | 26.7% | 23.5% | 27.3% | 35.8% | 27.0% | 31.4% | 32.3% | 28.0% | 29.7% | 27.7% |
+| monks? | 13.6% | 12.8% | 13.3% | 18.6% | 20.3% | 19.0% | 16.4% | 23.6% | 21.1% | 18.1% | 14.5% |
+| monastic | 11.7% | 13.4% | 14.5% | 18.0% | 19.6% | 13.8% | 13.8% | 19.9% | 15.5% | 17.4% | 15.1% |
+| nuns? | 2.5% | 4.7% | 5.4% | 8.7% | 4.1% | 4.6% | 9.4% | 6.8% | 5.6% | 5.8% | 3.8% |
+
+## 3. By culture, PLAYERS' page (C+V pooled, share of that culture's towns)
+| word | germanic | latin | celtic | arabic | norse | slavic | east_asian | mesoamerican | south_asian | steppe | greek |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Dean (title) | 46.3% | 47.7% | 44.0% | 51.4% | 58.1% | 50.0% | 53.5% | 46.0% | 50.9% | 49.0% | 54.1% |
+| Abbots? | 25.3% | 26.2% | 22.3% | 27.3% | 35.8% | 25.3% | 29.6% | 32.3% | 27.3% | 29.0% | 27.0% |
+| Bishops? | 13.0% | 15.7% | 13.3% | 17.5% | 21.6% | 21.3% | 16.4% | 20.5% | 19.3% | 16.1% | 13.8% |
+| Sexton | 17.3% | 14.5% | 16.3% | 20.2% | 18.2% | 16.1% | 14.5% | 13.7% | 19.3% | 12.9% | 20.1% |
+| Abbess(?:es)? | 8.6% | 8.1% | 5.4% | 16.9% | 16.2% | 13.8% | 18.2% | 17.4% | 11.8% | 12.9% | 13.2% |
+| Vicar | 14.2% | 21.5% | 0.0% | 0.0% | 0.0% | 17.2% | 12.6% | 0.0% | 0.0% | 0.0% | 18.2% |
+| Almoner | 5.6% | 5.2% | 3.6% | 3.3% | 10.1% | 5.2% | 6.3% | 3.1% | 4.3% | 6.5% | 5.7% |
+| Prelate | 3.7% | 2.9% | 3.0% | 6.0% | 4.7% | 2.9% | 3.8% | 4.3% | 3.7% | 3.2% | 3.1% |
+| Father Abbot/Mother Abbess | 3.1% | 2.3% | 3.0% | 3.8% | 4.7% | 1.7% | 2.5% | 5.6% | 4.3% | 3.9% | 3.1% |
+| Father/Mother before a name (priest, elder priest; or the foundling-mother) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Hospitaller | 0.6% | 1.7% | 2.4% | 1.1% | 0.7% | 1.7% | 1.9% | 2.5% | 1.9% | 1.3% | 1.3% |
+| Chaplains? | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| parish | 30.2% | 34.9% | 25.9% | 30.1% | 34.5% | 29.9% | 37.7% | 24.2% | 22.4% | 30.3% | 32.7% |
+| ecclesiastical | 21.0% | 28.5% | 22.9% | 26.8% | 33.1% | 27.0% | 29.6% | 24.8% | 27.3% | 29.0% | 26.4% |
+| cathedrals? | 15.4% | 17.4% | 16.3% | 19.7% | 23.6% | 24.7% | 19.5% | 21.7% | 21.7% | 17.4% | 16.4% |
+| parishes | 8.0% | 5.8% | 7.8% | 9.8% | 12.8% | 11.5% | 8.8% | 16.1% | 14.9% | 12.9% | 10.7% |
+| parishioners? | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| friary | 3.1% | 2.3% | 3.0% | 3.8% | 4.7% | 1.7% | 2.5% | 5.6% | 4.3% | 3.9% | 3.1% |
+| church | 48.8% | 50.6% | 45.2% | 50.3% | 64.2% | 54.6% | 49.7% | 46.6% | 51.6% | 55.5% | 52.8% |
+| churches | 3.7% | 1.2% | 2.4% | 1.6% | 3.4% | 4.0% | 1.3% | 0.6% | 4.3% | 0.0% | 2.5% |
+| Reeves? | 26.5% | 20.9% | 22.3% | 28.4% | 24.3% | 21.8% | 20.8% | 22.4% | 28.0% | 24.5% | 26.4% |
+| Mayor | 11.1% | 19.8% | 18.1% | 20.2% | 16.9% | 18.4% | 15.7% | 13.0% | 14.9% | 15.5% | 17.6% |
+| Goodman | 29.0% | 30.8% | 26.5% | 29.5% | 39.2% | 32.8% | 30.2% | 28.0% | 32.3% | 31.6% | 28.9% |
+| Goodwife | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Lord Mayor | 4.9% | 11.6% | 6.0% | 4.9% | 6.8% | 6.3% | 7.5% | 3.7% | 6.2% | 8.4% | 3.1% |
+| Aldermen | 3.7% | 9.9% | 3.0% | 4.9% | 4.7% | 5.2% | 4.4% | 1.9% | 3.1% | 3.2% | 5.0% |
+| Alderman | 5.6% | 1.7% | 2.4% | 2.7% | 4.1% | 1.7% | 3.1% | 1.2% | 5.0% | 3.2% | 3.8% |
+| Bailiffs? | 1.9% | 0.6% | 1.2% | 1.6% | 1.4% | 0.6% | 1.3% | 1.9% | 1.2% | 1.3% | 1.3% |
+| Burgomaster | 0.6% | 2.3% | 1.8% | 0.0% | 1.4% | 1.1% | 0.6% | 1.2% | 1.2% | 1.9% | 3.1% |
+| Doge | 0.6% | 0.0% | 0.6% | 1.1% | 0.0% | 1.1% | 0.0% | 0.0% | 1.2% | 0.0% | 0.0% |
+| Lord Burgomaster | 0.0% | 1.2% | 1.2% | 0.0% | 0.0% | 0.0% | 0.0% | 0.6% | 0.0% | 0.0% | 1.3% |
+| monaster(?:y|ies) | 25.9% | 26.7% | 23.5% | 27.3% | 35.8% | 27.0% | 31.4% | 32.3% | 28.0% | 29.7% | 27.7% |
+| monks? | 13.6% | 12.8% | 13.3% | 18.6% | 20.3% | 19.0% | 16.4% | 23.6% | 21.1% | 18.1% | 14.5% |
+| monastic | 11.7% | 13.4% | 14.5% | 18.0% | 19.6% | 13.8% | 13.8% | 19.9% | 15.5% | 17.4% | 15.1% |
+| nuns? | 2.5% | 4.7% | 5.4% | 8.7% | 4.1% | 4.6% | 9.4% | 6.8% | 5.6% | 5.8% | 3.8% |
+
+## 4. The record fields that hold the word (owner-printing towns whose record holds it there; top five)
+- **Dean (title)** (held 900 of 900): npcs[].title 900; npcs[].institution.title 900; npcs[].role 867; relationships[].npc1Role 867; relationships[].npc2Role 584
+- **Abbots?** (held 321 of 321): npcs[].institution.title 321; npcs[].role 263; npcs[].title 263; relationships[].npc1Role 263; relationships[].npc2Role 186
+- **Bishops?** (held 308 of 308): npcs[].role 308; npcs[].title 308; npcs[].institution.title 308; relationships[].npc1Role 308; relationships[].npc2Role 227
+- **Sexton** (held 300 of 300): institutions[].desc 300; availableServices.information[].desc 141
+- **Abbess(?:es)?** (held 238 of 238): npcs[].role 238; npcs[].title 238; relationships[].npc1Role 238; relationships[].npc2Role 158; relationships[].description 43
+- **Vicar** (held 0 of 139): NONE (display only)
+- **Almoner** (held 95 of 95): npcs[].role 95; npcs[].title 95; npcs[].institution.title 95; relationships[].npc1Role 95; relationships[].npc2Role 38
+- **Prelate** (held 68 of 68): institutions[].desc 68
+- **Father Abbot/Mother Abbess** (held 0 of 62): NONE (display only)
+- **Father/Mother before a name (priest, elder priest; or the foundling-mother)** (held 0 of 36): NONE (display only)
+- **Hospitaller** (held 28 of 28): npcs[].role 28; npcs[].title 28; npcs[].institution.title 28; relationships[].npc1Role 28; relationships[].npc2Role 11
+- **Chaplains?** (held 7 of 7): economicState.safetyProfile.plotHooks[] 7
+- **parish** (held 1741 of 1741): institutions[].name 1741; economicState.compound.inst.names[] 1741; economicState.safetyProfile.compound.inst.names[] 1741; economicState.activeChains[].chainId 1741; economicState.activeChains[].processingInstitutions[] 1741
+- **ecclesiastical** (held 484 of 484): institutions[].desc 478; powerStructure.recentConflict 9; powerStructure.factions[].faction 8; powerStructure.factions[].desc 8; powerStructure.governingName 8
+- **cathedrals?** (held 350 of 350): institutions[].name 308; economicState.compound.inst.names[] 308; economicState.safetyProfile.compound.inst.names[] 308; economicState.institutionalServices[].institutions[] 308; economicState.activeChains[].processingInstitutions[] 308
+- **parishes** (held 194 of 194): institutions[].desc 194
+- **parishioners?** (held 65 of 65): npcs[].plotHooks[] 65
+- **friary** (held 62 of 62): institutions[].name 62; economicState.compound.inst.names[] 62; economicState.safetyProfile.compound.inst.names[] 62; economicState.institutionalServices[].institutions[] 62; npcs[].institution.key 62
+- **church** (held 1746 of 1746): institutions[].tags[] 1746; economicState.activeChains[].processingInstitutions[] 1746; simulationTrace[].causes[].source 1746; simulationTrace[].causes[].reason 1746; simulationTrace[].downstreamEffects[].target 1458
+- **churches** (held 900 of 900): institutions[].name 900; economicState.compound.inst.names[] 900; economicState.safetyProfile.compound.inst.names[] 900; spatialLayout.quarters[].landmarks[] 900; availableServices.healing[].institution 900
+- **Reeves?** (held 436 of 436): npcs[].role 413; relationships[].npc1Role 404; npcs[].title 384; npcs[].institution.title 384; relationships[].npc2Role 322
+- **Mayor** (held 298 of 298): npcs[].role 254; relationships[].npc1Role 254; relationships[].npc2Role 230; institutions[].name 123; economicState.compound.inst.names[] 123
+- **Goodman** (held 0 of 293): NONE (display only)
+- **Goodwife** (held 0 of 260): NONE (display only)
+- **Lord Mayor** (held 107 of 114): npcs[].role 107; relationships[].npc1Role 107; relationships[].npc2Role 103
+- **Aldermen** (held 81 of 81): powerStructure.factions[].desc 70; powerStructure.factions[].faction 18; powerStructure.governingName 18; powerStructure.government 18; npcs[].goal.short 18
+- **Alderman** (held 56 of 56): npcs[].role 56; relationships[].npc1Role 56; relationships[].npc2Role 47
+- **Bailiffs?** (held 0 of 23): NONE (display only)
+- **Burgomaster** (held 25 of 25): npcs[].role 25; relationships[].npc1Role 25; relationships[].npc2Role 22
+- **Doge** (held 8 of 8): npcs[].role 8; relationships[].npc1Role 8; relationships[].npc2Role 7
+- **Lord Burgomaster** (held 7 of 7): npcs[].role 7; relationships[].npc1Role 7; relationships[].npc2Role 7
+- **monaster(?:y|ies)** (held 514 of 514): institutions[].name 501; institutions[].tags[] 501; economicState.compound.inst.names[] 501; economicState.safetyProfile.compound.inst.names[] 501; economicState.activeChains[].processingInstitutions[] 501
+- **monks?** (held 0 of 312): NONE (display only)
+- **monastic** (held 282 of 282): institutions[].desc 182; availableServices.information[].desc 100
+- **nuns?** (held 0 of 101): NONE (display only)
+
+## 5. Players' page tabs (line hits, top three)
+- **Dean (title)**: World/Relationships 2106; World/NPCs 905; Systems/Institutions 900
+- **Abbots?**: World/Relationships 627; Systems/Institutions 501; World/NPCs 501
+- **Bishops?**: World/Relationships 853; Systems/Institutions 358; World/NPCs 312
+- **Sexton**: Systems/Institutions 300; Systems/Services 141
+- **Abbess(?:es)?**: World/Relationships 548; Systems/Institutions 1; Systems/Power 1
+- **Vicar**: World/NPCs 139; Systems/Institutions 132
+- **Almoner**: World/Relationships 166; Systems/Institutions 95; World/NPCs 95
+- **Prelate**: Systems/Institutions 68
+- **Father Abbot/Mother Abbess**: Systems/Institutions 62; World/NPCs 62
+- **Hospitaller**: World/Relationships 49; Systems/Institutions 28; World/NPCs 28
+- **parish**: Systems/Services 420; Systems/Institutions 124
+- **ecclesiastical**: Systems/Institutions 478; World/NPCs 190; Systems/Power 89
+- **cathedrals?**: Systems/Economics 862; Summary/Overview 531; Systems/Services 308
+- **parishes**: Systems/Institutions 194
+- **friary**: Systems/Economics 125; World/NPCs 62; Systems/Power 60
+- **church**: Systems/Institutions 870; Systems/Power 668; Systems/Economics 307
+- **churches**: Systems/Power 41
+- **Reeves?**: World/Relationships 1103; World/NPCs 678; Systems/Institutions 480
+- **Mayor**: Systems/Power 1082; World/Relationships 925; World/NPCs 665
+- **Goodman**: Systems/Institutions 553; World/NPCs 553
+- **Lord Mayor**: World/Relationships 433; Systems/Power 207; Systems/Institutions 114
+- **Aldermen**: Systems/Power 187; Summary/Overview 37; Systems/Institutions 36
+- **Alderman**: World/Relationships 153; Systems/Power 108; Systems/Institutions 56
+- **Bailiffs?**: Systems/Institutions 23; World/NPCs 23; Systems/Power 1
+- **Burgomaster**: World/Relationships 70; Systems/Power 48; Systems/Institutions 25
+- **Doge**: World/Relationships 30; Systems/Power 16; Systems/Institutions 8
+- **Lord Burgomaster**: World/Relationships 18; Systems/Power 14; Systems/Institutions 7
+- **monaster(?:y|ies)**: Systems/Economics 823; World/NPCs 501; Systems/Services 486
+- **monks?**: Summary/Overview 312
+- **monastic**: Systems/Institutions 182; Systems/Services 100
+- **nuns?**: Summary/Overview 101
+
+## 6. Families (share of towns printing ANY word of the family)
+| family | C owner | V owner | C players | V players |
+|---|---:|---:|---:|---:|
+| A clergy title (Christian) | 57.9% | 57.6% | 57.9% | 57.6% |
+| B building (Christian) | 98.2% | 95.2% | 47.6% | 44.1% |
+| C the word "church" | 98.6% | 95.4% | 53.0% | 51.3% |
+| D civic office (English) | 54.2% | 52.1% | 54.2% | 52.1% |
+| E another nation's word in the neutral base | 0.0% | 3.7% | 0.0% | 3.7% |
+| F monastic (cross-faith word; listed, not counted as a leak) | 31.7% | 25.4% | 31.7% | 25.4% |
+| **ANY of A clergy title (Christian), B building (Christian), C the word "church", D civic office (English), E another nation's word in the neutral base** | 98.8% | 95.9% | 75.3% | 72.7% |
+| **ANY of the same, without the word "church"** | 98.4% | 95.8% | 71.4% | 69.0% |

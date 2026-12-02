@@ -43,6 +43,9 @@ export const RULER_KINDS = Object.freeze(['elder', 'lord', 'priest', 'mayor', 'o
  */
 export function rulerKindOfLabel(label) {
   if (typeof label !== 'string' || label.trim() === '') return null;
-  for (const [kind, re] of KIND_RULES) if (re.test(label)) return kind;
+  label = governmentMatchName(label); // CULTURE-TRUE 127 (127-13): the name through the one door (an old and a new government name read alike); the label is still the one tested (124b's walker reads this helper)
+  for (const [kind, re] of KIND_RULES) if (re.test(String(label))) return kind;
   return 'council';
 }
+
+import { governmentMatchName } from '../../data/governmentNameAliases.js';

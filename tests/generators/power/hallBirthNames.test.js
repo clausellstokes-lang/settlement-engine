@@ -17,7 +17,7 @@ import { withPublicProse } from '../../../src/domain/display/publicProse.js';
 const visitor = (seed) => generateSettlementPipeline(
   birthConfig({ ...DEFAULT_CONFIG, settType: String(seed.split('-')[1]), _randomizePriorities: true }), null, { seed, customContent: {} });
 /** one V birth of each size that governs by the bought hall (close-7/batch/c1-births.census.jsx's carriers) */
-const BORN = { 'dp-town-57': 'Council of Aldermen', 'dp-city-87': 'Council of Syndics', 'dp-metropolis-9': 'Senate' };
+const BORN = { 'dp-town-57': 'Council of Notables', /* CULTURE-TRUE 127 (U6b, 127-11): the town's hall, born the Council of Aldermen before 127 */ 'dp-city-87': 'Council of Syndics', 'dp-metropolis-9': 'Senate' };
 const OLD = ['Corrupt Council', 'Corrupt City Council', 'Shadow Senate'];
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
@@ -33,10 +33,10 @@ describe('C1: the bought hall is born under a plain name', () => {
       expect([s.powerStructure.governingName, gov.faction, gov.category]).toEqual([name, name, 'criminal']);
       expect(OLD.filter((o) => JSON.stringify(toPublicSafe(withPublicProse(s))).includes(o))).toEqual([]);
       expect(JSON.stringify(s)).toContain(name);
-      expect(JSON.stringify(s)).not.toMatch(/Council of Aldermen of Aldermen|Council of Syndics of Syndics/); // anchored: the same record holds the hall's name (the line above)
+      expect(JSON.stringify(s)).not.toMatch(/Council of Notables of Notables|Council of Aldermen of Aldermen|Council of Syndics of Syndics/); // anchored: the same record holds the hall's name (the line above)
     });
   }
   test('dp-town-57: the recent conflict names the hall once', () => {
-    expect(born['dp-town-57'].powerStructure.recentConflict).toContain('inside the Council of Aldermen.');
+    expect(born['dp-town-57'].powerStructure.recentConflict).toContain('inside the Council of Notables.'); // CULTURE-TRUE 127 (U6b, 127-11): the birth writes the plain name
   });
 });

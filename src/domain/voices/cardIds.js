@@ -34,7 +34,10 @@ export const powerCardId = (name, settlement) => {
   const roster = /** @type {unknown[]} */ (Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : []);
   // the roster's display name (`.faction`, the legacy `.name` where it has none: rulingPower.js :: nameOf's law)
   const at = roster.findIndex((f) => { const row = /** @type {{ faction?: unknown, name?: unknown } | null} */ (f); return (str(row?.faction) || str(row?.name)) === n; });
-  return at >= 0 ? `power.${at}` : factionIdFromName(n) || n;
+  // JOIN B (the fourteenth chair's ruling JB-1 (2)): 124e's road first (the roster index when a settlement is given and the
+  // power is found there); the fallback is 127's key (127-13: a renamed government keys on its alias key, so its old and new
+  // name draw alike). A name alone therefore gets exactly 127's id; a power found in the given roster, exactly 124e's.
+  return at >= 0 ? `power.${at}` : factionIdFromName(governmentMatchName(n)) || n;
 };
 /** @param {{ type?: unknown } | null | undefined} tension @returns {string} */
 export const tensionCardId = (tension) => str(tension?.type);
@@ -48,3 +51,5 @@ export const traditionCardId = (rec, lit) => (lit && str(rec?.id) ? str(rec?.id)
 export const crisisCardId = (section) => str(section?.id);
 /** @param {{ id?: unknown } | null | undefined} npc @returns {string} */
 export const personCardId = (npc) => str(npc?.id);
+
+import { governmentMatchName } from '../../data/governmentNameAliases.js';

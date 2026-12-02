@@ -148,7 +148,7 @@ function scoreEvent(ev, legState, prosState, foodState, factions, magicFunctions
   const sev  = ev.severity || 'minor';
   const sevBonus = sev === 'catastrophic' ? 15 : sev === 'major' ? 8 : 0;
 
-  const relPow  = factionStrength(factions, f => f.faction?.toLowerCase().match(/church|religio|clergy|temple/));
+  const relPow  = factionStrength(factions, f => governmentMatchName(f.faction).toLowerCase().match(/church|religio|clergy|temple/));
   const mercPow = factionStrength(factions, f => f.category === 'economy' || f.faction?.toLowerCase().includes('merchant'));
   const arcPow  = factionStrength(factions, f => f.category === 'magic'   || f.faction?.toLowerCase().includes('arcane'));
 
@@ -301,3 +301,5 @@ export function deriveLegacyAnnotations(history, settlement) {
 }
 import { UNRESOLVED_LEGACY_WORDINGS } from '../data/legacyUnresolvedWordings.js'; // FORTUNE U5a (condition 4): the unresolved line's ONE list (a data leaf, read by the fortune merits too), at the END so no line moves
 export { UNRESOLVED_LEGACY_WORDINGS };
+
+import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (127-13): the one door

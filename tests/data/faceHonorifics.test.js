@@ -12,6 +12,7 @@ import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
 import { faceRows } from '../../src/data/institutionalCatalog.js';
 import { SEAT_MINT_TITLES, OTHER_MINT_ROWS, headOf } from '../../src/generators/people/mintTitles.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { titleForHolder } from '../../src/data/holderTitleForms.js';
 
 const bornTitles = () => {
   const out = new Set();
@@ -39,28 +40,34 @@ describe('the honorific registry', () => {
         forms += 1;
       }
     }
-    expect(forms).toBe(373);
+    expect(forms).toBe(366); // CULTURE-TRUE 127 (the chair's 127-2): 373 less seven one-faith forms (the priest's Pastor, Vicar, Reverend; the elder priest's, the abbot's and the bishop's second forms; the peat-reeve's "Reeve")
   });
 
+  // CULTURE-TRUE 127 (re-pointed by meaning): the priest's pool is one gendered form now, so the pick's reach is read on a
+  // pool that still holds several (the innkeeper's: Innkeeper, Landlord/Landlady, Host), gendered forms included
   it('the pick is deterministic and reaches every form of a pool', () => {
     const seen = new Set();
-    for (let i = 0; i < 200; i += 1) seen.add(honorificOfTitle('the priest', 'male', `npc_${i}::Parish church`));
-    expect([...seen].sort()).toEqual(['Father', 'Pastor', 'Reverend', 'Vicar']);
-    expect(honorificOfTitle('the priest', 'male', 'npc_robert::Parish church')).toBe(honorificOfTitle('the priest', 'male', 'npc_robert::Parish church'));
+    for (let i = 0; i < 200; i += 1) seen.add(honorificOfTitle('the innkeeper', 'male', `npc_${i}::Inn (multiple)`));
+    expect([...seen].sort()).toEqual(['Host', 'Innkeeper', 'Landlord']);
+    expect(honorificOfTitle('the innkeeper', 'male', 'npc_robert::Inn (multiple)')).toBe(honorificOfTitle('the innkeeper', 'male', 'npc_robert::Inn (multiple)'));
     const seenF = new Set();
-    for (let i = 0; i < 200; i += 1) seenF.add(honorificOfTitle('the priest', 'female', `npc_${i}::Parish church`));
-    expect([...seenF].sort()).toEqual(['Mother', 'Pastor', 'Reverend', 'Vicar']);
+    for (let i = 0; i < 200; i += 1) seenF.add(honorificOfTitle('the innkeeper', 'female', `npc_${i}::Inn (multiple)`));
+    expect([...seenF].sort()).toEqual(['Host', 'Innkeeper', 'Landlady']);
+    // and the priest's one form follows the person: a man is a Priest, a woman a Priestess, on every seed
+    expect(new Set(Array.from({ length: 50 }, (_, i) => honorificOfTitle('the priest', 'female', `npc_${i}::Parish church`)))).toEqual(new Set(['Priestess']));
   });
 
   it("pins the owner's and the chair's named forms as each pool's canonical (seedless) form", () => {
     const want = {
-      'the priest': 'Pastor', 'the mayor': 'Mayor', 'the abbot': 'Abbot', 'the bishop': 'Bishop',
+      // CULTURE-TRUE 127 (the chair's 127-2): the owner's "Pastor" (2026-11-07) gives way to the setting-agnostic "Priest"
+      // (his word of 2026-11-30); "Pastor" is first on his veto list (OWNER-VETO-127.md). The bishop is a Chief Priest; the reeve an Overseer
+      'the priest': 'Priest', 'the mayor': 'Mayor', 'the abbot': 'Abbot', 'the bishop': 'Chief Priest',
       'the militia captain': 'Captain', 'the watch captain': 'Captain', 'the watch sergeant': 'Sergeant',
       'the watch commander': 'Commander', 'the garrison commander': 'Commander', 'the castellan': 'Castellan',
       'the magistrate': 'Magistrate', 'the harbour master': 'Harbourmaster', 'the customs collector': 'Collector',
       'the mint master': 'Mintmaster', 'the senior guild master': 'Guildmaster', 'the master smith': 'Master Smith',
       'the master weaver': 'Master Weaver', 'the master baker': 'Master Baker', 'the steward': 'Steward',
-      'the reeve': 'Reeve', 'the headman': 'Headman', 'the eldest': 'Elder', 'the innkeeper': 'Innkeeper',
+      'the reeve': 'Overseer', 'the headman': 'Headman', 'the eldest': 'Elder', 'the innkeeper': 'Innkeeper',
       'the ferryman': 'Ferryman', 'the guildmaster of thieves': 'Guildmaster',
       'the fence': 'Fence', 'the smuggler': 'Smuggler', "the revolt's leader": 'Leader of the revolt',
     };
@@ -131,24 +138,24 @@ describe("the settlement's culture picks its own word for the office (item 14)",
   });
   it("a title the culture names no form for reads the registry's pool", () => {
     expect(formsOf('the mayor', 'male', { culture: 'celtic' })).toEqual(formsOf('the mayor', 'male'));
-    expect(formsOf('the priest', 'male', { culture: 'germanic' })).toEqual(['Father', 'Pastor', 'Reverend', 'Vicar']);
+    expect(formsOf('the priest', 'male', { culture: 'germanic' })).toEqual(['Priest']); // CULTURE-TRUE 127: the registry's pool
   });
   it("a culture with no pool, 'mixed', an unknown key and no culture all read the registry's pool", () => {
     for (const culture of ['mixed', 'random_culture', 'atlantean', null, undefined]) {
       expect(formsOf('the lord', 'female', { culture }), String(culture)).toEqual(['Lady']);
-      expect(formsOf('the priest', 'male', { culture }), String(culture)).toEqual(['Father', 'Pastor', 'Reverend', 'Vicar']);
+      expect(formsOf('the priest', 'male', { culture }), String(culture)).toEqual(['Priest']);
     }
     expect(formsOf('the lord', 'female')).toEqual(['Lady']);
     // east_asian names the lord alone: its priest reads the registry
-    expect(formsOf('the priest', 'male', { culture: 'east_asian' })).toEqual(['Father', 'Pastor', 'Reverend', 'Vicar']);
+    expect(formsOf('the priest', 'male', { culture: 'east_asian' })).toEqual(['Priest']);
   });
   it('the coast guard and the culture read compose: an inland Norse harbour master is still a Dockmaster or Wharfinger', () => {
     expect(formsOf('the harbour master', null, { coastal: false, culture: 'norse' })).toEqual(['Dockmaster']); // BAR6-PEOPLE (2026-11-16, 10c): Wharfinger is the docks' office
   });
   it("the card door reads the settlement's culture through the one culture read, and falls back without one", () => {
-    const lordCard = { id: 'npc_l', name: 'Sigrid Ulfsdottir', gender: 'female', institution: { kind: 'power', key: 'Noble Houses', name: 'Noble Houses', title: 'the lord' } };
+    const lordCard = { id: 'npc_l', name: 'Sigrid Ulfsdottir', gender: 'female', title: 'the lady', institution: { kind: 'power', key: 'Noble Houses', name: 'Noble Houses', title: 'the lord' } }; // 127-14: the card carries the title a woman holder is born with (the door reads the sex from it)
     const priestCard = { id: 'npc_p', name: 'Bran Mac Lir', gender: 'male', institution: { kind: 'house', key: 'Parish church', name: 'Parish church', title: 'the priest' } };
-    expect(cardHonorificOf({ ...lordCard, gender: 'male' }, { config: { culture: 'norse' }, institutions: [] })).toBe('Jarl');
+    expect(cardHonorificOf({ ...lordCard, gender: 'male', title: 'the lord' }, { config: { culture: 'norse' }, institutions: [] })).toBe('Jarl');
     expect(cardHonorificOf(lordCard, { config: { culture: 'steppe' }, institutions: [] })).toBe('Khatun');
     // the materialized identity is the second leg, for a config-stripped save
     expect(cardHonorificOf(priestCard, { culturalIdentity: { key: 'celtic' }, institutions: [] })).toBe('Druid');
@@ -228,7 +235,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
         expect([...new Set(seeds.map((seed) => honorificOfTitle(title, 'male', seed, { culture })))], at).toEqual([male]);
         expect([...new Set(seeds.map((seed) => honorificOfTitle(title, 'female', seed, { culture })))], at).toEqual([female]);
         expect(honorificOfTitle(title, undefined, undefined, { culture }), at).toBe(male);
-        const card = { id: 'npc_x', name: 'A B', gender: 'female', institution: { kind: 'house', key: 'K', name: 'K', title } };
+        const card = { id: 'npc_x', name: 'A B', gender: 'female', title: titleForHolder(title, 'female'), institution: { kind: 'house', key: 'K', name: 'K', title } }; // 127-14: the card carries the title a woman holder is born with (the door reads the sex from it)
         expect(cardHonorificOf(card, { config: { culture }, institutions: [] }), at).toBe(female);
         // the same card on a settlement with no culture reads the registry's pool, never the culture's form
         const fallback = cardHonorificOf(card, { config: {}, institutions: [] });

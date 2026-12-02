@@ -527,7 +527,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     (npc.plotHooks || []).forEach((hook) => push(hooks, {
       text: onFinal(plotHookText(hook), { kind: 'npc' }),
       source: npc.name || 'NPC',
-      role: npc.role || npc.title || '',
+      role: officeAsHeld(npc) || npc.title || '', // 127-33: the office as printed (the one print door)
       sub: [
         firstPowerOf(npc, settlement),
         npc.influence === 'high' ? 'High influence' : npc.influence === 'moderate' ? 'Moderate influence' : null,
@@ -688,3 +688,4 @@ export function countPlotHookCategories(hooks = []) {
     return acc;
   }, {});
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

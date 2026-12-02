@@ -722,13 +722,14 @@ describe('⭐ THE PATRON-LESS TOWN — what the deity-free review corpus renders
       npcs: [{ name: 'Aldous Wren', role: 'Village Priest' }],
       powerStructure: { factions: [{ faction: 'Parish Council', category: 'religious', power: 20 }] } };
     const reading = faithPanelModel(church).reading;
-    expect(reading).toMatchObject({ hasChurch: true, churchWords: 'a parish church',
+    // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
+    expect(reading).toMatchObject({ hasChurch: true, churchWords: 'a house of worship',
       seniorCleric: { role: 'Village Priest' }, religiousFaction: { name: 'Parish Council' } });
     // The four members, computed through the shipped pool and filled with the READING's own facts
     // (proseDrawnAnchors: a literal state-prose sentence may not be an anchor).
     const allowed = poolMemberTexts({
       leaf: 'warFaith', blockId: 'DS-FTH-2', poolKey: 'PRIVATE DOSSIER',
-      slots: { settlement: 'Kirkby', houses: 'a parish church', cleric: 'Village Priest',
+      slots: { settlement: 'Kirkby', houses: 'a house of worship', cleric: 'Village Priest',
         faction: 'Parish Council', observance: 'through the year' },
     });
     // 4 -> 10 at point 89 (BUILD-1's six appended observance members, v5..v10): every member still renders from the reading.

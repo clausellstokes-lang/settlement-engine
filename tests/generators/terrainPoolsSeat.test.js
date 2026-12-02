@@ -44,11 +44,11 @@ describe('the council case, hand-built (was soak1k-694)', () => {
     cities = SEEDS.map((seed) => generateSettlementPipeline(COUNCIL_CITY, null, { seed, customContent: {} }));
   }, 120_000);
 
-  it('is the case: an Ecclesiastical Council city whose pool offers no Mayor, on every seed', () => {
+  it('is the case: a High Temple Council city (the Ecclesiastical Council before 127) whose pool offers no Mayor, on every seed', () => {
     expect(GOVERNMENT_OFFERING.length).toBeGreaterThanOrEqual(9); // the Government shelf at least
     for (const s of cities) {
       expect(s.tier).toBe('city');
-      expect(governingFactionOf(s)?.faction).toBe('Ecclesiastical Council');
+      expect(governingFactionOf(s)?.faction).toBe('High Temple Council'); // CULTURE-TRUE 127 (U6b, 127-11): the birth writes the plain name (was the Ecclesiastical Council)
       const pool = getUpgradeOpportunities(s.institutions, s.tier, {}).map((c) => c.role);
       expect(pool.length).toBeGreaterThan(0);
       expect(pool).not.toContain('Mayor'); // anchored: the line above proves the upgrade pool is live
@@ -62,7 +62,7 @@ describe('the council case, hand-built (was soak1k-694)', () => {
       const seated = (s.npcs || []).find((n) => n.name === chain.npc?.name);
       // RE-KEYED BY IDENTITY 2026-11-12, COHERENCE-POWERS (the owner's dual-hat law, 2026-11-11): where a house of the town
       // leads (representatives.js :: dualHatHouseOf), its face keeps its title and its role is the office (officeTitleFor:
-      // an Ecclesiastical Council city's 'Lord Warden'); where none does, the role is still the title.
+      // a High Temple Council city's 'Lord Warden', the Ecclesiastical Council's before 127); where none does, the role is still the title.
       const hat = leaderHouseOf(s.institutions || [], nameOf(governingFactionOf(s)), backingArchetypeOf(governingFactionOf(s)));
       expect(seated?.role).toBe(hat && seated?.institution?.key === hat ? officeLiteralOf(String(governingFactionOf(s)?.faction || ''), s.tier) : seated?.title);
       expect((seated?.memberships || []).some((m) => m.rank === 1 && m.power === String(chain.faction?.faction || chain.faction?.name || ''))).toBe(true);

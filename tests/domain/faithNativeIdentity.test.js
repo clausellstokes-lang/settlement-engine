@@ -16,7 +16,7 @@ describe('a house is a church by what it is, not by what it is called', () => {
   });
   test('a native church the user renamed is still a church', () => {
     const renamed = { name: 'Old Saint Brannoc', catalogId: 'parish_church' };
-    expect(faithReadingOf({ institutions: [renamed] })).toMatchObject({ hasChurch: true, churchWords: 'a parish church' });
+    expect(faithReadingOf({ institutions: [renamed] })).toMatchObject({ hasChurch: true, churchWords: 'a house of worship' }); // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
   });
   test('a renamed road to a neighbour\'s church is still that road', () => {
     expect(faithReadingOf({ institutions: [{ name: 'The Pilgrim Path', catalogId: 'access_to_parish_church' }] })).toMatchObject({ hasChurch: false, accessOnly: true });

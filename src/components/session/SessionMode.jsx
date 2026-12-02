@@ -443,7 +443,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
                         <span style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: INK }}>{n?.name || 'Unnamed'}</span>
                         <span style={{ fontSize: chromeFontSize(FS.nano, mobile), fontWeight: 800, color: MUTED, flexShrink: 0 }}>PWR {n?.power || 0}</span>
                       </div>
-                      {(n?.role || n?.title) && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginBottom: 3 }}>{n.role || n.title}</div>}
+                      {(n?.role || n?.title) && <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, marginBottom: 3 }}>{officeAsHeld(n) || n.title}</div>}
                       {/* THE CARD'S ONE QUOTE (S-G1), as the dossier's person card carries it */}
                       <CardVoice kind="person" id={personCardId(n)} dm={false} />
                       {temperament && <div style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.45 }}>{temperament}</div>}
@@ -494,3 +494,4 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
   );
 }
 import { collectPlotHooksShown } from '../../domain/dossier/storedHookShown.js'; import { printRecordOf } from '../../domain/display/printRecord.js'; // SURVEY S-A-2: at the END, so no cited line moves
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves

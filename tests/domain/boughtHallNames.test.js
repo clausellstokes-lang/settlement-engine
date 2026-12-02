@@ -18,7 +18,7 @@ import { formKindOf, pairLicense } from '../../src/domain/seat/seatTable.js';
 describe('the one home', () => {
   test('three rows, frozen, each a birth name and the old name it replaces', () => {
     expect(BOUGHT_HALL_NAMES.map((h) => [h.oldName, h.birthName])).toEqual([
-      ['Corrupt Council', 'Council of Aldermen'], ['Corrupt City Council', 'Council of Syndics'], ['Shadow Senate', 'Senate'],
+      ['Corrupt Council', 'Council of Notables'], ['Corrupt City Council', 'Council of Syndics'] /* CULTURE-TRUE 127 (U6b, 127-11): the town's birth name; 'Council of Aldermen' reads as it through governmentNameAliases.js */, ['Shadow Senate', 'Senate'],
     ]);
     expect(Object.isFrozen(BOUGHT_HALL_NAMES) && BOUGHT_HALL_NAMES.every((h) => Object.isFrozen(h))).toBe(true);
   });
@@ -39,7 +39,7 @@ describe('the one home', () => {
     for (const file of ['src/domain/factionArchetypes.js', 'src/generators/power/factionCategories.js', 'src/domain/seat/seatTable.js', 'src/domain/worldPulse/thievesGuild.js']) {
       const src = readFileSync(file, 'utf8');
       expect(src, file).toMatch(/from '(?:\.\.\/)+data\/boughtHallNames\.js'/);
-      expect(src.match(/'Council of Aldermen'|'Council of Syndics'|CRIMINAL_BIRTH_NAMES|CRIMINAL_BY_NAME|BIRTH_NAMED_FORMS/g), file).toBe(null); // ('Senate' alone is a keyword of factionCategories' own lists)
+      expect(src.match(/'Council of Notables'|'Council of Aldermen'|'Council of Syndics'|CRIMINAL_BIRTH_NAMES|CRIMINAL_BY_NAME|BIRTH_NAMED_FORMS/g), file).toBe(null); // ('Senate' alone is a keyword of factionCategories' own lists)
     }
   });
 });

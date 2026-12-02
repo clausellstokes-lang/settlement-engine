@@ -337,7 +337,7 @@ export function assignNpcToRole({ npc, institutionId, role, quality, factionAlig
         type: 'legitimacy',
         severity: -Q.legitimacyBoost,  // negative severity = bonus
         causeEventId: eventId,
-        description: `Popular new ${role || 'leader'} ${updated.name} is widely accepted.`,
+        description: `Popular new ${officeAsHeld(updated, role) || 'leader'} ${updated.name} is widely accepted.`, // 127-34: printed (a legitimacy line; the staffing line above stays the stored word, a rule reads it)
       },
     });
   }
@@ -397,3 +397,4 @@ function shortHash(s) {
 function dedupeIds(arr) {
   return [...new Set(arr.filter(Boolean))];
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves
