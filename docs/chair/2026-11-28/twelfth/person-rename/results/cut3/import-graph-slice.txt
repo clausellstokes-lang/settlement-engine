@@ -1,19 +1,19 @@
-# the import-graph slice of every src file CUT-3 touches: eager (first paint) or lazy, read from each tree's own vite.config.js EAGER_FIRST_PAINT_MODULES (tools on lane/reader-124d-5-2026-12-01: eager-set.mjs), the line 08bbea4e7 and the tip 72a05c06d
-# eager sets: the line 348, the tip 348, identical (diff empty); lazy rows 75 -> 76 (personRename.js's, K12-SIZE, unchanged by CUT-3)
+# the import-graph slice of every src file CUT-3 touches: eager (first paint) or lazy, read from each tree's own vite.config.js EAGER_FIRST_PAINT_MODULES (eager-set.mjs, lane/reader-124d-5-2026-12-01), the line 08bbea4e7 and the tip's src (the final layout)
+# eager sets: the line 348, the tip 348, identical (diff empty); lazy rows 75 -> 76 (personRename.js's, K12-SIZE, not CUT-3's)
+# in the emitted build: one new lazy chunk, personNameRefusal-<hash>.js; personRename.js rides the lazy coherence chunk as before
 src/domain/personRename.js	line:absent	tip:lazy
 src/domain/factionRename.js	line:lazy	tip:lazy
 src/store/settlementRenameHelpers.js	line:eager	tip:eager
 src/store/editSlice.js	line:lazy	tip:lazy
 src/copy/en.js	line:lazy	tip:lazy
-src/components/edit/nameTakenLine.js	line:absent	tip:lazy
+src/components/edit/personNameRefusal.js	line:absent	tip:lazy
 src/components/edit/CardEditorDialog.jsx	line:lazy	tip:lazy
 src/components/edit/EditModeShell.jsx	line:lazy	tip:lazy
 src/components/SettlementDetail.jsx	line:lazy	tip:lazy
 src/components/settlements/helpers.js	line:lazy	tip:lazy
 src/components/settlementDetail/SettlementDetailEditNames.jsx	line:lazy	tip:lazy
 src/components/settlement/EventComposer.jsx	line:lazy	tip:lazy
-src/components/settlement/eventComposer/namingRefusal.js	line:absent	tip:lazy
 src/components/settlement/eventComposer/applyOutcome.js	line:lazy	tip:lazy
 src/components/surveyor/InterpretApplyPanel.jsx	line:lazy	tip:lazy
 src/domain/events/affordanceManifest.js	line:lazy	tip:lazy
-src/domain/events/namingGuard.js	line:absent	tip:lazy
+# the one eager file, settlementRenameHelpers.js: renameNpcImpl names ONE lazy export (applyPersonRename) where it named one before (applyNpcRenameToSettlement), and returns { refused }

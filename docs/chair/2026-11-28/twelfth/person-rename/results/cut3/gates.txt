@@ -45,9 +45,59 @@ the 13 reds are the SAME by title on both trees (the committed generation bundle
      × the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets the fence constant (known-stale rule)
      × the generation worker bundle stays under its measured ceiling (monotone-down; WORKER_BUNDLE_CEILING_BYTES)
 
-## tests/lint whole at 6d12faec9 (04:3x-04:50 UTC): Test Files 7 failed | 230 passed (237); Tests 13 failed | 3449 passed (3462)
+## tests/lint whole at 46151e8c9 (04:3x-04:50 UTC): Test Files 7 failed | 230 passed (237); Tests 13 failed | 3449 passed (3462)
 the line's 4 (proseComposed A0b, proseCorpusBytes RAW / GZIP, siteCoherenceRatchet C1); the lighting census (its door, last); and THREE of mine, each cured at the next commit by the code, no register moved:
 - domainAnyCastBaseline: personRename.js 2 any-holes (holderOf's record typed as Record<string, any>) -> a declared shape
 - ruinFilterRoster: personRename.js read the raw .institutions roster (holderOf) -> it reads none: what the rule holds and no person, power, quarter or the town names is a house
 - observedShapeReaders: personRename.js read factions[].name (no writer) -> the label (faction) only
 the three files then 78 of 78; check-observed-shape-readers exit 0.
+
+## tests/lint whole at f31d53dbb (05:0x-05:18 UTC): Test Files 3 failed | 234 passed (237); Tests 4 failed | 3458 passed (3462): the line's 4 by name:
+ FAIL  tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both di
+
+## the touching set at f31d53dbb: 40 files, Test Files 40 passed (40), Tests 448 passed (448), exit 0:
+tests/components/cardEditorDialog.test.jsx
+tests/components/editNamesFactionRoster.test.jsx
+tests/components/editShellPlusDoor.test.jsx
+tests/components/eventComposerApplyFlow.test.jsx
+tests/components/personNamingRefusal.test.jsx
+tests/components/personRenameRefusalLine.test.jsx
+tests/components/surveyorInterpretApplyPanel.test.jsx
+tests/domain/crisisRenameCascade.test.js
+tests/domain/determinismLeaks.test.js
+tests/domain/dmEditKeysFollowRename.test.js
+tests/domain/editOperations.test.js
+tests/domain/events/predicateParity.walker.test.js
+tests/domain/npcRename.test.js
+tests/domain/pendingEdits.test.js
+tests/domain/personRenameReachesSentences.test.js
+tests/domain/renameKeepsThePage.test.js
+tests/foundry/personRenamePrints.test.js
+tests/lib/editFingerprint.test.js
+tests/lib/narrativeMutations.test.js
+tests/security/intentCorpusAtlas.pglite.test.js
+tests/security/retentionNumbers.pglite.test.js
+tests/store/addDecreeIntent.test.js
+tests/store/aiCopyRenamesInOrder.test.js
+tests/store/commitPendingEditsTotality.walker.test.js
+tests/store/editActionPersist.test.js
+tests/store/editSlice.test.js
+tests/store/npcOpsCovenant.test.js
+tests/store/pendingEditTransaction.test.js
+tests/store/personRenameAiCopy.test.js
+tests/store/personRenameAiCopyBar.test.js
+tests/store/personRenameAiCopyHomes.test.js
+tests/store/personRenameAiCopyServerBar.test.js
+tests/store/personRenameCopyReferences.test.js
+tests/store/personRenameGuard.test.js
+tests/store/personRenameHeldForms.test.js
+tests/store/settlementSlice.test.js
+tests/store/tableEventCommit.test.js
+tests/ui/eventComposer.smoke.test.jsx
+tests/ui/eventComposerDecomp.smoke.test.jsx
+tests/ui/settlementdetail.smoke.test.jsx
+
+## typecheck:ratchet 167 of 167; typecheck:domain:strict 1,113 of 1,113 (at 572c034e0's src)

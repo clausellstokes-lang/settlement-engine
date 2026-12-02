@@ -1,3 +1,12 @@
+# PERSON-RENAME 4 — LIVE STATE, updated 05:29 UTC on 2026-12-02: CUT-3 BUILT; THE TIP IS THIS COMMIT
+
+- **CUT-3 (the guard at a person's rename door), with K12-S21, K12-S22 and K12-S23**, built and proven; the TIP's section "CUT-3: the guard" (`TIP-124d.md`) holds the rule, the words for the owner's veto, the bar, the set-ups, the mutants, the gates and the limits renumbered L1 to L16.
+- **CONFIRMED (executed at the tip's code):** the walk with the guard (45 people: the reader's 15 and 30 more; 5,400 refused acts each byte for byte; on 1,350 surviving nodes I1 0 / 0, I2 0 / 0, worse than the line 0 / 0, better 3,620 / 520; put-backs 450 of 450 byte for byte); the K12-S21 census (closed names per town median 71 / 73.5 / 73.5; born collisions 0 / 1 / 4, their cost 15 copy leaf-acts, named L3; exact twins at birth 0); 27 mutants, 27 red; births 1,800 of 1,800; first paint +989 raw (signed +1,000); typecheck 167 / strict 1,113; `tests/lint` whole the line's 4; VERIFY_DIST tests/build the line's 13 by title; the touching set 40 files, 448 of 448; the lighting census by its door last (f31d53dbb).
+- **UNVERIFIED:** the four shards (the chair's); a real model's narration; act orders beyond length 4 and two-person interleavings; successors and tick founders as twin sources; how often a DM would queue a newcomer on a clock-bound town (L6).
+- **Next:** "TIP? 124d <sha>" to the chair with this push; then idle for the sixth reading.
+
+---
+
 # PERSON-RENAME 4 — LIVE STATE, updated 03:20 UTC on 2026-12-02: G1 (renames) AND G2 (their words) BUILT; the naming doors next
 
 - **Rulings since G0:** K12-S21 (the guard IS the rule's own null set: `personShieldsOf`'s held and forms), K12-S22 (the dead count; set-ups by the line's road; the naming doors guarded; the words), K12-S23 (the naming doors refuse AT AUTHORING; a replay test; a caller census). All ACKed.
