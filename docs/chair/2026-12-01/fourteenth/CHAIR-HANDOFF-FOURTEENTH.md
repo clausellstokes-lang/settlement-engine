@@ -1949,3 +1949,35 @@ finding outside the leak; pull request #74.
   gave no word to keep them); SEED-CUT pushes its prepared reverts onto its own branch as a fast-forward and sends the final sha; READER 129
   checks it mechanically; one word from the owner puts any of them back. The economy rule amended: this partial landing takes one shard set
   now; the remaining points take one more at their own join.
+- 06:13 UTC on 2026-12-02: JOIN A is session_019yED1SPf2aDU3iK5sqkE5U (`lane/join-a-2026-12-02`, Opus high). SEED-CUT told 129-S19 (`now`): push the prepared
+  reverts onto its own branch, then `TIP 129 FINAL <sha>`.
+- 06:13 UTC on 2026-12-02: **THE SEED PATCH FOR MASTER IS CUT (by the chair, in a master-based clone): branch `lane/seed-patch-master-2026-12-02`, three commits on
+  the head of #76's branch (67e9ec480, which holds master db832c892 and the runner fix production's CI needs):** 7bcc35f12 U3 (727d31652 with
+  the builder's two hand resolutions: the panel keeps master's theme import less `CARD` and `sans`; `createHeadersOnPlates.test.jsx` is not
+  on master and is not added), 11a74531a U3's anchors (6c6eb36a6, the half for a file master has), 430c99be0 U4 (d12674fcc, clean). Nine
+  files, +83 / -187. EXECUTED by the chair: eslint on the four source files 0 errors; the five test files 67 of 67 green; `tests/lint` whole
+  on the patch and on its base running (the registers that move on master's own figures to be found from that pair). Nothing of the map.
+- 06:13 UTC on 2026-12-02: **PERSON-RENAME 4's SURPRISE (06:06) and its word on K12-S28 (06:13); RULING K12-S29.** Built literally (every form of N in the text; the
+  two cards' form sets intersect), K12-S26 / S27 REFUSE THE PUT-BACK ("Fang Sun (the dairy farmer)" back from a free name: her base and the
+  words "Fang" and "Sun" are the stable keeper's forms) and every shared surname; born towns are full of them. THE CHAIR'S WORDING WAS TOO WIDE
+  (the third time today a wording of the chair's is corrected by the seat that builds it). **RULED K12-S29, the builder's predicate:** two
+  cards collide when a form EITHER card's next rename would REWRITE (its full name; its stripped possessive) is a form the cascade CONSULTS
+  for the other (`personFormsOf`); a text hit counts unless the hit form is another living person's printed form that the rule's own shield
+  protects; the lookup arm as K12-S25. OPEN: the put-back; a shared surname or given name; another's base plus a new bracket (pinned as
+  allowed, its chain the reason: 0 leaves of another entity moved after each act, the record to birth, on C dp-hamlet-139 and dp-town-2).
+  REFUSED: the reverse door; another's full name minus its bracket; a service's, an event's, a house's name; a prose word; the four case and
+  space variants. Conditions: the base-plus-bracket chain on the COPY too before it is pinned; every such act in the walk with its expected
+  outcome; the 200-town shares after the predicate (the two family shares 0 expected).
+- 06:13 UTC on 2026-12-02: **THE 06:12 CHECK-IN (the table).**
+  | point | builder | tip | reader | next |
+  |---|---|---|---|---|
+  | 130 | SEC-BUILD (…QmSAgtpncExhDmKNi), done | 6b7fd57b1 STANDS, read | READER 130 done | JOIN A merges it first |
+  | 129 | SEED-CUT (…NuRp5yGJW2hV6Vns9) | 9885adc1a STANDS WITH NAMED LIMITS; the four map-adjacent commits coming out (129-S19) | READER 129: a mechanical check of the final sha | `TIP 129 FINAL`; JOIN A merges it; four shards on the joined tip; the line fast-forwarded |
+  | 128 | PAGE-TRUTH 3 (…SnxVcNFGYw4MM69tZ) | ab01c1481 does not land; its cure at cde2d9345; 128-S12 acknowledged | READER 128 DELTA (…Pv9FyyAR4YB7khYwV) running on ab01c1481 | ONE `TIP? 128`; the reader's FINAL; an addendum on the new sha |
+  | 127 | CULTURE-TITLES 3 (…PXzzGNQ7A8TVnHgab), tip held | c89b504dc | READER 127-5 (…Qj1ZJ9qXdbcNKz58i) since 04:33 | FINAL 5 |
+  | 124e | POWER-CASCADE 2 (…RWUH8RxCcXRz7F85p), building 124e-12 to 124e-20, tip held | 3e0d0a95d does not stand (three stoppers and an interim) | READER 124e-2 (…RKANmqAM2Y2nFk7D2) finishing its list | the reader's FINAL; the builder's ONE tip; ONE addendum; THE CUT RULE |
+  | 124d | PERSON-RENAME 4 (…RZqC29GvvcPGCqwQ6), building K12-S25 to K12-S29, tip held | 412d798ac does not stand (four stoppers) | READER 124d-5 (…RxwjRaW6sMxMYCJDV), the sixth reading | FINAL 6; the builder's ONE tip; ONE addendum; THE CUT RULE |
+  EVERY GATING RULING ACKNOWLEDGED except: 124e-18 and 124e-20 (no ACK asked), K12-S27 and K12-S29 (sent at 05:5x and 06:13; the builder's
+  06:13 message shows K12-S28 read). THE JOIN: JOIN A seated 06:11. THE SEED PATCH: cut, its lint pair running, the pull request next. WITH
+  THE OWNER, unchanged: #76's merge, the deploy, migration 204; the security SQL step (v2 file); the repository's visibility (public at
+  04:36); his vetoes. Re-armed: a one-shot at 09:14 UTC (trig_01SwJ4ggtutY9SbM8B9UXN7T).
