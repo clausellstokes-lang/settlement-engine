@@ -1,0 +1,72 @@
+// POWER-CASCADE 2, ruling 124e-23: A POWER RENAMED ON PRODUCTION, OPENED AT THE TIP. Master db832c892's own births (the proof towns
+// and every 18th birth of C and V); each power renamed "Zyx Quorum" by EACH of master's own roads: the STORE's (`renameFaction`,
+// a saved active town, its cosmetic copy pass) and the LIBRARY's ("Edit names": `withFactionRenamed` and the copy's
+// `applyRenameToAiData`), unnarrated and narrated (the copy built by master's server code). Then, the record and copy as master
+// left them, at the TIP: (a) the old name typed back: the door's answer, and where the old name's arms still hit; (b) a third
+// fresh name ("Ashen Hand") through the tip's cascade and copy pass: leaves holding another entity's name moved. Reads only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('/home/user/master/src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice as M_settlement } from '/home/user/master/src/store/settlementSlice.js';
+import { createAiSlice as M_ai } from '/home/user/master/src/store/aiSlice.js';
+import { generateSettlementPipeline as M_gen } from '/home/user/master/src/generators/generateSettlementPipeline.js';
+import { birthConfig as M_birth, loadGenerationLawPayloads as M_load } from '/home/user/master/src/domain/density/densityCreateBoundary.js';
+import { withFactionRenamed as M_lib } from '/home/user/master/src/components/settlements/helpers.js';
+import { applyRenameToAiData as M_copy } from '/home/user/master/src/lib/narrativeMutations.js';
+import { REFINEMENT_PASSES as M_PASSES } from '/home/user/master/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse as M_wrap } from '/home/user/master/supabase/functions/generate-narrative/entityRefWrapper.ts';
+import { powerNameHeldBy } from '/home/user/settlement-engine/src/domain/powerNameHeld.js';
+import { powerNameHits, substitutePowerName } from '/home/user/settlement-engine/src/domain/powerNameMatch.js';
+import * as FR from '/home/user/settlement-engine/src/domain/factionRename.js';
+import * as NM from '/home/user/settlement-engine/src/lib/narrativeMutations.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const refine = (v) => (typeof v === 'string' ? `R⟨${v}⟩` : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : refine(x)])) : v);
+function server(record) { const c = clone(record); c.thesis = `R⟨${(record.powerStructure?.factions || []).map((f) => f.faction).join('; ')}⟩`; for (const [, spec] of Object.entries(M_PASSES)) { let p; try { p = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; } if (p == null) continue; try { spec.apply(c, refine(p)); } catch { /* shape */ } } M_wrap(c); return c; }
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+const settle = () => new Promise((r) => setTimeout(r, 300));
+const leaves = (v, p = '', g = '', o = []) => { if (typeof v === 'string') o.push([p, g, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, `${g}[]`, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, p ? `${p}.${k}` : k, g ? `${g}.${k}` : k, o); return o; };
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+it('prod', async () => {
+  await M_load();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const PROOF = new Set(['C:dp-town-14', 'V:dp-city-32', 'C:dp-city-39', 'C:dp-hamlet-66', 'C:dp-thorp-24', 'C:dp-hamlet-2', 'C:dp-town-15']);
+  const rows = plan.filter((r, i) => PROOF.has(r.key) || i % 18 === 0);
+  for (const row of rows) {
+    const born = M_gen(M_birth(row.config), null, { seed: row.seed, customContent: {} });
+    const copy0 = server(born);
+    const names = born.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+    const ents = [...names.map((n) => ['power', n]), ...(born.npcs || []).map((n) => ['person', n?.name]), ...(born.institutions || []).map((n) => ['house', n?.name]), ['town', born.name]].filter(([, n]) => n);
+    for (const [fi, P] of names.entries()) {
+      for (const narrated of [false, true]) for (const road of ['store', 'library']) {
+        let rec; let ai;
+        if (road === 'store') {
+          const aiData = narrated ? { aiSettlement: clone(copy0), aiDailyLife: { morning: `${born.name} wakes; the ${P} opens the gate.` }, narrativeMode: 'narrated' } : null;
+          const st = create(immer((...a) => ({ ...stub(), ...M_ai(...a), ...M_settlement(...a) })));
+          st.setState((s) => { s.settlement = clone(born); s.savedSettlements = [{ id: 'save-1', name: born.name, tier: born.tier, settlement: clone(born), aiData: aiData ? clone(aiData) : null, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' }]; s.activeSaveId = 'save-1'; s.phase = 'draft'; s.eventLog = []; s.systemState = {}; if (aiData) { s.aiSettlement = clone(aiData.aiSettlement); s.aiDailyLife = clone(aiData.aiDailyLife); } });
+          await st.getState().renameFaction(fi, 'Zyx Quorum'); await settle();
+          rec = clone(st.getState().settlement); ai = st.getState().savedSettlements[0].aiData ? clone(st.getState().savedSettlements[0].aiData) : null;
+        } else {
+          const save = { id: 'h', settlement: clone(born), aiData: narrated ? { aiSettlement: clone(copy0), aiDailyLife: { morning: `${born.name} wakes; the ${P} opens the gate.` }, narrativeMode: 'narrated' } : null };
+          const moved = M_lib(save, true, born.name, P, 'Zyx Quorum');
+          rec = clone(moved.settlement); ai = save.aiData ? M_copy(save.aiData, P, 'Zyx Quorum') : null;
+        }
+        if (rec.powerStructure.factions[fi].faction !== 'Zyx Quorum') { appendFileSync(process.env.OUT, `${JSON.stringify({ key: row.key, P, road, narrated, renamed: false })}\n`); continue; }
+        // (a) the old name typed back, at the tip
+        const held = powerNameHeldBy(rec, 'Zyx Quorum', P, ai);
+        const hits = [];
+        if (held) for (const [side, v] of [['rec', rec], ['copy', ai?.aiSettlement], ['daily', ai?.aiDailyLife]]) for (const [, g, t] of leaves(v)) if (powerNameHits(substitutePowerName(t, 'Zyx Quorum', '\u0002'), P)) hits.push(`${side}:${g}`);
+        // (b) a third fresh name at the tip
+        const r3 = clone(rec); FR.applyFactionRenameToSettlement(r3, 'Zyx Quorum', 'Ashen Hand', { storeKind: true });
+        const a3 = ai ? NM.applyPowerRenameToAiData(ai, FR.powerRenameOfAiCopy(r3, 'Zyx Quorum', 'Ashen Hand', { storeKind: true })) : null;
+        let otherMoved = 0; let movedLeaves = 0; const ex = [];
+        for (const [before, after] of [[noKind(rec), noKind(r3)], ...(ai ? [[ai, a3]] : [])]) {
+          const bm = new Map(leaves(before).map(([p, , t]) => [p, t]));
+          for (const [p, , t] of leaves(after)) { const o = bm.get(p) ?? ''; if (o === t) continue; movedLeaves += 1; for (const [k, n] of ents) { if (n === P) continue; const os = o.split('Zyx Quorum').join('\u0002'); const ts = t.split('Ashen Hand').join('\u0002'); if (os.includes(n) !== ts.includes(n)) { otherMoved += 1; if (ex.length < 2) ex.push(`${k} ${n} ${p}`); break; } } }
+        }
+        appendFileSync(process.env.OUT, `${JSON.stringify({ key: row.key, P, road, narrated, renamed: true, held: held ? `${held.kind}:${held.of ?? ''}` : null, hits: [...new Set(hits)].slice(0, 10), third: { movedLeaves, otherMoved, ex } })}\n`);
+      }
+    }
+  }
+}, 14_400_000);

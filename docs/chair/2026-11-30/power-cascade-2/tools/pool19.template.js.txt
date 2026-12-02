@@ -1,0 +1,55 @@
+// POWER-CASCADE 2, ruling 124e-19 (4) and (1)'s cost. THE ENGINE's OWN NAME POOL: every distinct born power name of C and V (1,800
+// births); each tried as a new name for one power (the first) in each of 200 towns (every 9th birth), the save narrated (the copy
+// built by the server's own code): the share the door refuses, by kind, and the names most often refused. THE COST: the door on
+// the largest proof towns, first call (the town's text joined) and after (cached), in ms. Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { powerNameHeldBy } from 'TREE/src/domain/powerNameHeld.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const refine = (v) => (typeof v === 'string' ? `R⟨${v}⟩` : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : refine(x)])) : v);
+function server(record) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.powerStructure?.factions || []).map((f) => f.faction).join('; ')}⟩`;
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) { let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; } if (payload == null) continue; try { spec.apply(c, refine(payload)); } catch { /* shape */ } }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+it('pool', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const pool = new Set(); const towns = [];
+  for (const [i, row] of plan.entries()) {
+    const s = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    for (const f of s.powerStructure.factions) pool.add(String(f.faction ?? f.name));
+    if (i % 9 === 0 && towns.length < 200) towns.push([row.key, s]);
+  }
+  const names = [...pool];
+  const refusedBy = {}; const byKind = {}; let tries = 0; let refused = 0;
+  for (const [key, s] of towns) {
+    const copy = { aiSettlement: server(s), aiDailyLife: null };
+    const P = String(s.powerStructure.factions[0].faction ?? s.powerStructure.factions[0].name);
+    for (const n of names) {
+      if (n === P) continue;
+      tries += 1;
+      const h = powerNameHeldBy(s, P, n, copy);
+      if (!h) continue;
+      refused += 1; refusedBy[n] = (refusedBy[n] || 0) + 1;
+      const k = h.kind === 'carried' ? `carried:${h.of}` : h.kind; byKind[k] = (byKind[k] || 0) + 1;
+    }
+  }
+  const top = Object.entries(refusedBy).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  appendFileSync(process.env.OUT, `${JSON.stringify({ t: 'pool', poolSize: names.length, towns: towns.length, tries, refused, share: refused / tries, byKind, top })}\n`);
+  // THE COST, on the largest proof towns
+  for (const [cfg, seed] of [[{ settType: 'city' }, 'dp-city-39'], [{ settType: 'metropolis' }, 'dp-metropolis-75'], [{ settType: 'town' }, 'dp-town-14']]) {
+    const s = generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+    const copy = { aiSettlement: server(s), aiDailyLife: null };
+    const P = String(s.powerStructure.factions[0].faction ?? s.powerStructure.factions[0].name);
+    const t0 = performance.now(); powerNameHeldBy(s, P, 'Zyx Quorum', copy); const first = performance.now() - t0;
+    const t1 = performance.now(); for (let k = 0; k < 20; k += 1) powerNameHeldBy(s, P, `Zyx Quorum ${k}`, copy); const after = (performance.now() - t1) / 20;
+    appendFileSync(process.env.OUT, `${JSON.stringify({ t: 'cost', seed, chars: JSON.stringify(s).length + JSON.stringify(copy).length, firstMs: +first.toFixed(1), cachedMs: +after.toFixed(2) })}\n`);
+  }
+}, 14_400_000);

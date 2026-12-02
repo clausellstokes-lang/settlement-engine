@@ -1,0 +1,13 @@
+import { it } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+it('n', async () => {
+  await loadGenerationLawPayloads();
+  const out = {};
+  for (const [seed, t] of [['dp-town-14','town'],['dp-thorp-24','thorp']]) {
+    const s = generateSettlementPipeline(birthConfig({ settType: t }), null, { seed, customContent: {} });
+    out[seed] = { town: s.name, powers: s.powerStructure.factions.map((f) => f.faction), people: s.npcs.slice(0, 4).map((n) => n.name), houses: s.institutions.slice(0, 6).map((i) => i.name), quarters: (s.spatialLayout?.quarters || []).map((q) => q.name) };
+  }
+  writeFileSync('/home/user/scratch/out/names14.json', JSON.stringify(out, null, 1));
+});

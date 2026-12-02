@@ -1,0 +1,20 @@
+// POWER-CASCADE 2, ruling 124e-13 (c): can a power's BORN name be read off the record? For every birth: the governing row, the
+// houses of the government group (exclusiveGroup 'government'), and every power whose born name equals a house's whole name.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+const label = (f) => String(f?.faction ?? f?.name ?? '').trim();
+it('g', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    const s = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const rows = s.powerStructure?.factions || [];
+    const gov = rows.filter((f) => f.isGoverning).map(label);
+    const govHouses = (s.institutions || []).filter((i) => i?.exclusiveGroup === 'government').map((i) => String(i.name));
+    const houses = new Set((s.institutions || []).map((i) => String(i?.name ?? '')));
+    const asHouse = rows.filter((f) => houses.has(label(f))).map((f) => ({ P: label(f), gov: !!f.isGoverning, govGroup: govHouses.includes(label(f)) }));
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.key, gov, govHouses, asHouse })}\n`);
+  }
+}, 14_400_000);

@@ -1,0 +1,54 @@
+z2: {"tip":6678,"paired":6678,"fwdRecordEqual":6673,"backRecordEqual":6678,"fwdCopyEqual":6678,"fwdRecordDiffer":5,"collFwdBoth":29}
+old: {"tip":6678,"paired":6678,"fwdRecordEqual":1438,"backRecordEqual":1438,"fwdCopyEqual":6678,"fwdRecordDiffer":5240,"backRecordDiffer":5240,"backCured":5240}
+   old:backCured C:dp-thorp-24 Elder Council -> Old Elder Council: base 1: .pressureSentence: The Elder Council is playing the outbreak down, and what people are told is no longer what is true. => The Old Elder Council is playing the outbreak down, and what people are told is no longer what is true.
+   old:backCured C:dp-thorp-36 Elder Council -> Old Elder Council: base 1: .pressureSentence: The bounty the Elder Council posted for the creature has attracted the wrong sort of help to Nahrabad: hunters => The bounty the Old Elder Council posted for the creature has attracted the wrong sort of help to Nahrabad: hunters who are more dangerous t
+   old:backCured C:dp-thorp-52 Household Council -> Old Household Council: base 1: .pressureSentence: Every capable pair of hands Linmiao could spare, and several it could not, has gone to the war; what remains i => Every capable pair of hands Linmiao could spare, and several it could not, has gone to the war; what remains is losing people and r
+   old:backCured C:dp-thorp-88 Household Council -> Old Household Council: base 1: .pressureSentence: The Household Council took the loans and is now repaying them, and nobody here has forgotten whose decision th => The Old Household Council took the loans and is now repaying them, and nobody here has forgotten whose decision the borrowing was.
+ii: {"tip":6678,"paired":6678,"fwdRecordEqual":2112,"backRecordEqual":6496,"fwdCopyEqual":6678,"fwdRecordDiffer":4566,"backRecordDiffer":182,"backCured":178,"backBoth":32,"backSameLeaves":28,"collBackBoth":32,"backFewerLeaves":4}
+   ii:backCured C:dp-town-14 Military/Guard -> Military/Guard II: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   ii:backCured C:dp-town-58 Military/Guard -> Military/Guard II: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   ii:backCured C:dp-town-66 Military/Guard -> Military/Guard II: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   ii:backCured C:dp-town-146 Military/Guard -> Military/Guard II: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+of: {"tip":6678,"paired":6678,"fwdRecordEqual":2112,"backRecordEqual":6496,"fwdCopyEqual":6678,"fwdRecordDiffer":4566,"backRecordDiffer":182,"backCured":178,"backBoth":32,"backSameLeaves":28,"collBackBoth":32,"backFewerLeaves":4}
+   of:backCured C:dp-town-14 Military/Guard -> Military/Guard of Ripacolonia: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   of:backCured C:dp-town-58 Military/Guard -> Military/Guard of Nanfeng: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   of:backCured C:dp-town-66 Military/Guard -> Military/Guard of Obergrund: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   of:backCured C:dp-town-146 Military/Guard -> Military/Guard of Jómsvik: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+the: {"tip":5724,"paired":5724,"fwdRecordEqual":1183,"backRecordEqual":5545,"fwdCopyEqual":5724,"fwdRecordDiffer":4541,"backRecordDiffer":179,"backCured":177,"backBoth":20,"backSameLeaves":18,"collBackBoth":20,"backFewerLeaves":2}
+   the:backCured C:dp-town-14 Military/Guard -> The Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   the:backCured C:dp-town-58 Military/Guard -> The Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   the:backCured C:dp-town-66 Military/Guard -> The Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   the:backCured C:dp-town-146 Military/Guard -> The Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+twice: {"tip":6678,"paired":6678,"fwdRecordEqual":1437,"backRecordEqual":1258,"fwdCopyEqual":6678,"fwdRecordDiffer":5241,"backRecordDiffer":5420,"backCured":5416,"backBoth":32,"backSameLeaves":28,"collBackBoth":32,"backFewerLeaves":4}
+   twice:backCured C:dp-thorp-24 Elder Council -> Elder Council and Elder Council: base 1: .pressureSentence: The Elder Council is playing the outbreak down, and what people are told is no longer what is true. => The Elder Council and Elder Council is playing the outbreak down, and what people are told is no longer what is true.
+   twice:backCured C:dp-thorp-36 Elder Council -> Elder Council and Elder Council: base 1: .pressureSentence: The bounty the Elder Council posted for the creature has attracted the wrong sort of help to Nahrabad: hunters => The bounty the Elder Council and Elder Council posted for the creature has attracted the wrong sort of help to Nahrabad: hunt
+   twice:backCured C:dp-thorp-52 Household Council -> Household Council and Household Council: base 1: .pressureSentence: Every capable pair of hands Linmiao could spare, and several it could not, has gone to the war; what remains i => Every capable pair of hands Linmiao could spare, and several it could not, has gone to the war; what remains is l
+   twice:backCured C:dp-thorp-88 Household Council -> Household Council and Household Council: base 1: .pressureSentence: The Household Council took the loans and is now repaying them, and nobody here has forgotten whose decision th => The Household Council and Household Council took the loans and is now repaying them, and nobody here has forgotte
+lower: {"tip":6678,"paired":6678,"fwdRecordEqual":6673,"backRecordEqual":6678,"fwdCopyEqual":6678,"fwdRecordDiffer":5,"backBoth":2082,"backSameLeaves":2082,"collFwdBoth":29}
+thelow: {"tip":6678,"paired":6678,"fwdRecordEqual":2113,"backRecordEqual":5807,"fwdCopyEqual":6678,"fwdRecordDiffer":4565,"backRecordDiffer":871,"backCured":868,"backBoth":20,"backSameLeaves":18,"collBackBoth":20,"backFewerLeaves":2,"BACK-REGRESSED":1}
+   thelow:backCured C:dp-hamlet-2 The Highborn Circle -> Highborn Circle: base 5: .npcs[].goal.long: Bring the Headman's Authority under the sway of the Highborn Circle, one member at a time. => Bring the Headman's Authority under the sway of the The Highborn Circle, one member at a time.
+   thelow:backCured C:dp-town-14 Military/Guard -> the Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => the Guard/Guard
+   thelow:backCured C:dp-town-58 Military/Guard -> the Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => the Guard/Guard
+   thelow:backCured C:dp-town-66 Military/Guard -> the Military/Guard: base 1: .history.currentTensions[].factions[]: Military/Guard => the Guard/Guard
+   thelow:BACK-REGRESSED V:dp-city-32 Council of Syndics -> the Council of Syndics: tip 6 base 0: .npcs[].role: the head of Council of Syndics => the head of the Council of Syndics
+bracket: {"tip":6678,"paired":6678,"fwdRecordEqual":2112,"backRecordEqual":6497,"fwdCopyEqual":6678,"fwdRecordDiffer":4566,"backRecordDiffer":181,"backCured":177,"backBoth":32,"backSameLeaves":28,"collBackBoth":32,"backFewerLeaves":4}
+   bracket:backCured C:dp-town-14 Military/Guard -> Military/Guard (Reformed): base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   bracket:backCured C:dp-town-58 Military/Guard -> Military/Guard (Reformed): base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   bracket:backCured C:dp-town-66 Military/Guard -> Military/Guard (Reformed): base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   bracket:backCured C:dp-town-146 Military/Guard -> Military/Guard (Reformed): base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+slash: {"tip":6678,"paired":6678,"fwdRecordEqual":2115,"backRecordEqual":6499,"fwdCopyEqual":6678,"fwdRecordDiffer":4563,"backRecordDiffer":179,"backCured":175,"backBoth":32,"backSameLeaves":28,"collBackBoth":32,"backFewerLeaves":4}
+   slash:backCured C:dp-town-14 Military/Guard -> Military/Guard/Watch: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   slash:backCured C:dp-town-58 Military/Guard -> Military/Guard/Watch: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   slash:backCured C:dp-town-66 Military/Guard -> Military/Guard/Watch: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+   slash:backCured C:dp-town-146 Military/Guard -> Military/Guard/Watch: base 1: .history.currentTensions[].factions[]: Military/Guard => The Guard/Guard
+guard: {"tip":5950,"paired":5950,"fwdRecordEqual":5945,"backRecordEqual":5950,"fwdCopyEqual":5950,"fwdRecordDiffer":5,"backBoth":3713,"backSameLeaves":3713,"collBackBoth":3713,"collFwdBoth":29}
+one: {"tip":6678,"paired":6678,"fwdRecordEqual":6673,"backRecordEqual":6678,"fwdCopyEqual":6678,"fwdRecordDiffer":5,"collFwdBoth":29}
+article: {"tip":6678,"paired":6678,"fwdRecordEqual":6673,"backRecordEqual":3947,"fwdCopyEqual":6678,"backBoth":6667,"backSameLeaves":4685,"backRecordDiffer":2731,"backFewerLeaves":1982,"fwdRecordDiffer":5,"collBackBoth":86,"collFwdBoth":29}
+person: {"tip":6678,"paired":6678,"fwdRecordEqual":6673,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":5134,"backSameLeaves":5134,"collBackBoth":5128,"fwdRecordDiffer":5,"collFwdBoth":29}
+house: {"tip":6678,"paired":6678,"fwdRecordEqual":6673,"backRecordEqual":6678,"fwdCopyEqual":6678,"fwdRecordDiffer":5,"collFwdBoth":29}
+z1: {"tip":6678,"paired":6678,"fwdRecordEqual":6673,"backRecordEqual":6678,"fwdCopyEqual":6678,"fwdRecordDiffer":5,"collFwdBoth":29}
+other: {"tip":6155,"paired":6155,"fwdRecordEqual":6150,"backRecordEqual":6141,"fwdCopyEqual":6155,"backBoth":6155,"backSameLeaves":6143,"collBackBoth":6155,"fwdRecordDiffer":5,"backRecordDiffer":14,"backFewerLeaves":8,"collFwdBoth":29,"BACK-MORE-LEAVES":4}
+   other:BACK-MORE-LEAVES V:dp-city-32 Thieves' Guild -> Council of Syndics: tip 76 base 75: .powerStructure.factions[].faction: Council of Syndics => Thieves' Guild
+   other:BACK-MORE-LEAVES V:dp-city-32 Merchant Guilds -> Council of Syndics: tip 76 base 75: .powerStructure.factions[].faction: Council of Syndics => Merchant Guilds
+   other:BACK-MORE-LEAVES V:dp-city-32 Religious Authorities -> Council of Syndics: tip 76 base 75: .powerStructure.factions[].faction: Council of Syndics => Religious Authorities
+   other:BACK-MORE-LEAVES V:dp-city-32 The Devout Circle -> Council of Syndics: tip 76 base 75: .powerStructure.factions[].faction: Council of Syndics => The Devout Circle

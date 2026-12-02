@@ -1,0 +1,139 @@
+{
+ "towns": 6,
+ "powers": 20,
+ "actsLetThrough": 23736,
+ "freeActsRefused": 4138,
+ "conservation": {
+  "recordMoved": 0,
+  "copyMoved": 0,
+  "apart": 0
+ },
+ "linksMovedLeaves": 0,
+ "linksMovedActs": 0,
+ "doubledNotViaCase": 0,
+ "doubled": 0,
+ "stranded": 0,
+ "strandedPrintingNoPower": 0,
+ "backs": {
+  "all": 3744,
+  "notThroughL": 904,
+  "notThroughLBad": 0,
+  "throughTheName": 931,
+  "throughTheNameUnlikeLeaves": 188,
+  "throughTheNameOutsideLimit": 0,
+  "throughL": 1909,
+  "throughLBad": 189
+ },
+ "refusedCandidates": {
+  "all": 86257,
+  "notRefused": 0,
+  "saveMoved": 0,
+  "byAct": {
+   "Cpow": {
+    "n": 4077,
+    "refused": 4077,
+    "unmoved": 4077
+   },
+   "Cper": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "Chouse": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "Cq": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "Ct": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "Hx": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "Opow": {
+    "n": 4077,
+    "refused": 4077,
+    "unmoved": 4077
+   },
+   "Oper": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "TwThe": {
+    "n": 4077,
+    "refused": 4077,
+    "unmoved": 4077
+   },
+   "TwSlash": {
+    "n": 636,
+    "refused": 636,
+    "unmoved": 636
+   },
+   "TwPoss": {
+    "n": 4077,
+    "refused": 4077,
+    "unmoved": 4077
+   },
+   "Vc": {
+    "n": 4077,
+    "refused": 4077,
+    "unmoved": 4077
+   },
+   "Vs": {
+    "n": 4077,
+    "refused": 4077,
+    "unmoved": 4077
+   },
+   "Pc": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "T": {
+    "n": 3706,
+    "refused": 3706,
+    "unmoved": 3706
+   },
+   "B": {
+    "n": 4077,
+    "refused": 4077,
+    "unmoved": 4077
+   },
+   "PerFirst": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "PerLast": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "HouseWord": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "Common": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   },
+   "The": {
+    "n": 4448,
+    "refused": 4448,
+    "unmoved": 4448
+   }
+  }
+ }
+}

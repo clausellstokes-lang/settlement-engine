@@ -275,3 +275,256 @@ THE LIMITS, IN PLAIN WORDS FOR THE OWNER (replacing the first two lines of the l
 another power, or of a person, is now refused with a sentence that says why; towns saved with two powers already merged, or a
 power already named as a person, still open and can be renamed to a fresh name; the check is exact, so a different spelling or
 capitalisation is allowed.
+
+### RULINGS 124e-12 TO 124e-21 (READER 124e-2's four stoppers and its interim; this section supersedes 124e-10's guard as built)
+
+THE COMMITS (red first, each cure after its red): eabfcfdbd, 9ba04bcd1, cc365d748 (red) and 382d89856 (cure): the one matcher and the
+carried guard (124e-12, 124e-13, 124e-14); 0c21a3e4e (red), 3ee374a7b (cure): the said form (124e-16); 8894ab6b5 (red), 6639ebc31
+(cure): the identity rules (124e-17); 33c1648ed (red), b06374ad5 (cure): the born token (124e-19 (3)); a57666a61 (red), 913a21d0b
+(cure): the town's text (124e-19 (1), (2), read by 124e-20); adb23aa2d, 1c839a6c0, 65b55b2c6, d13c2ce37, 28159759d: tests that pin
+limits, the doors' copy, the "The"-opening names, the one list, the last three mutants (124e-18 to 124e-21); 36393a3a4: the town's
+whole-name sentence reworded.
+
+#### THE ONE MATCHER (124e-12 (2))
+`src/domain/powerNameMatch.js` (new leaf): the cascade's substitution of a power's name in text (`substitutePowerName`, moved whole
+from `factionRename.js`), and `powerNameHits(text, old)`, the same substitution run to a name no text holds. The cascade substitutes
+through it; the door hits through it. Held one by `powerRenameGuardCarried` (by source; by behaviour: every word run of the town's
+names refused exactly where the cascade would move another entity's name; by identity: the cascade's prose rule IS the shared
+substitution over every power's forms). Its compiled forms are cached (a rename runs one pair over every leaf).
+
+#### THE DOOR, AS IT NOW STANDS (one leaf, `src/domain/powerNameHeld.js`; lazy, never in first paint)
+A rename to N is REFUSED, the record untouched, in this order:
+1. N is another power's exact name, or an IDENTITY RULE folds N into another power's (124e-17: `factionIdFromName`,
+   `stablePart`, `ladderFactionKey`, called themselves; case, spacing, punctuation): the first sentence, naming that power;
+2. N is a person's full name, in any case (124e-17: the narrative server dedupes people and powers in one lower-cased set): the
+   person's sentence;
+3. the matcher the cascade would run for N hits inside the name of another power (its prose and article forms too), a person, a
+   house, a quarter or the town, or their possessives (124e-12, 124e-13): the carried sentence, naming the carrier; a house's,
+   quarter's or the town's WHOLE name takes the first sentence's shape with the carried ending (124e-13 (e), my choice); a house's
+   name is read through `institutionRoster.js :: liveInstitutions` (a ruined house's name is refused only where the town's text still
+   holds it);
+4. the matcher hits the TEXT THE NEXT RENAME WOULD RUN OVER (124e-19 (1), read by 124e-20): the record's declared prose homes
+   (`FACTION_RENAME_SURFACES`, the cascade's own list; a key home only where it IS N; the tension only inside its titles), the
+   save's AI copy's homes and its own prose, the daily life; masked first by the power's own name in all its forms and by every
+   token the cascade never rewrites. Ledgers (`NON_CASCADED_SURFACES`, the birth's trace) are not read.
+No exception: the born name put back is refused where a house holds it (124e-14 strikes 124e-13 (c)).
+THE DOORS, each reading the save's copy: the store's writer (`renameFactionImpl`) and the staged queue's availability (the active
+save's aiData), the library's writer (`withFactionRenamed`) and `SettlementsPanel.applyRename` (the host save's aiData), the
+library's Edit Names row (an aiData prop from `SettlementDetail`), the Workbench's rename field and the event composer's "add a
+power" list (the store's copy). A replay of a stored log never asks it.
+THE COST (`results/124e-19/name-pool-and-cost.jsonl`): the largest proof towns, a narrated save: C dp-city-39 36 ms first (its text
+joined) and 19 ms after; dp-metropolis-75 32 / 16 ms; C dp-town-14 12 / 5 ms.
+
+THE SENTENCES, AS PRINTED (for the owner's veto list):
+- "Another power here is already called “Merchant Guilds”. Choose a different name: powers that share one name would be merged into one."
+- "“Decimia Silanus” is the name of a person here. Choose a different name, so this power is never mistaken for them."
+- "“Guard” is written in the name “Military/Guard” here. Choose a different name, so renaming this power never rewrites that name."
+- "“Merchant oligarchy” is already the name of a house here. Choose a different name, so renaming this power never rewrites that name." (a quarter: "“Market Quarter” is already the name of a part of this town. …"; the town: "“Ripacolonia” is already this town's name. …")
+- "“Quillfeather” is already written in this town's text. Choose a different name, so renaming this power never rewrites it."
+
+#### THE BORN CARRIES, NAMED (124e-13 (a); `results/124e-13/born-carries-*.jsonl`)
+116 powers in 116 towns are born under their government house's exact name ("Merchant oligarchy" 82, "Democratic assembly" 34;
+C 62, V 54). A fresh rename moves the prose that names either (7,296 leaves, the same leaves on the line); the house's own name row
+never moves; the back restores birth, 0 unlike. No shield is built.
+
+#### THE BORN NAME PUT BACK, AND THE UNDO (124e-14, 124e-15; `results/124e-13/undo14-*.jsonl`)
+A saved, active, narrated town; a power renamed "Zyx Quorum" through the Workbench's door (queueEdit, commitPendingEdits); the
+commit's undo token reverted (`revertToSnapshot`, what "Undo last batch" and the Versions tab call); byte for byte against the
+state before the rename:
+
+| 12 of the 116 + 12 others | tip | line 08bbea4e7 |
+|---|---|---|
+| the live record back | 24 of 24 | 24 of 24 |
+| the save's record back | 24 of 24 | 24 of 24 |
+| the save's AI copy back | 0 of 24 | 0 of 24 |
+| the live AI copy back | 0 of 24 | 0 of 24 |
+| the born name typed back refused | 12 of 12 of the 116 | open |
+
+THE REACH (READ in the code, NOT measured across a reload): "Undo last batch" lives in the session's receipts (not persisted); the
+Versions tab's revert lives in the save's versionHistory (persisted with the save, the last 50 snapshots).
+THE NAMED LIMIT, as ruled: "In the 116 towns whose power is born under its house's name, a DM who renames that power cannot type the
+old name back: the door refuses it. Undo returns the town's record; a narrated town's narrative keeps the new name until it is
+narrated again, as an undone rename already does on the line." (124e-15 (A), "an undo of a rename restores the narrative too", is
+queued as its own point after the deploy.) The refusal as printed, held on C dp-town-10 (`powerRenameGuardCarried`).
+
+#### THE SAID FORM (124e-16, 124e-18; `results/124e-16/`)
+THE GRID: the 6 PROSE_FORMS powers whose said form differs from the label x 14 position classes (a leaf's start; after ". ", "! ",
+"? ", ": ", "; ", ", "; an opening quote, a straight quote, a bracket; a spaced, a closed and a hyphen dash; mid-clause after a
+word) x "The"/"the" x the possessive (and the articleless said forms bare), planted in the copy and the record's prose home:
+
+| 392 cells | line copy | tip 3e0d0a95d | now |
+|---|---|---|---|
+| byte for byte after the back | 392 (never moves it: stale while renamed, 392) | 216 | 336 |
+| the bare label where the said form stood | 0 | 176 | 56 (the named limit below) |
+
+THE CURE: the arm for "The <body>" stands wherever it is written, not only at a sentence's head; the written article is the memory.
+THE FORWARD keeps the article as written: "The Guard answers" becomes "The Zyx Quorum answers". THE LIMIT, in one line (124e-18 (1)):
+a fresh name that reads oddly after "The" (a possessive name, "Mother's Hand") is printed "The Mother's Hand" wherever the old name
+was written "The <body>"; it can touch every power whose text writes a capital "The" before its name outside a sentence's head: in the born RECORDS 0
+of 6,678 powers of C and V and 0 of 3,470 of the census plan (k5, 900 births), so only an AI copy's own prose meets it. 0 cells with the article's case changed; (c)'s set empty.
+THE BARE CLASS, NAMED (124e-18 (2)): an ARTICLELESS said form written bare ("Monster Hunters answer", for "Monster Hunters /
+Adventurers"; "Crown Creditors", for "Crown Creditors (Noble Coalition)") cannot be told from the label on the way back: the full
+label comes back where the short form stood (the right power, a longer name). 56 cells. Towns holding each: "Monster Hunters / Adventurers" C 0, V 1, the census plan 0; "Crown Creditors (Noble Coalition)" C 1, V 0,
+the census plan 1 (`results/124e-16/bare-and-article-counts.jsonl`). The
+record's own homes write the form with "the", which comes back whole. Pinned as the limit (`powerRenameSaidForms`).
+
+#### THE IDENTITY RULES (124e-17; `results/124e-17/census.md`)
+The census lists every function deriving a key, id or slug from a power's name; the door calls the three coarsest
+(`factionIdFromName`, `stablePart`, `ladderFactionKey`, which `factionOwnerKey` matches); every other folds less. The narrative
+server's `collectEntityNameRefs` folds people and powers in one lower-cased set, so a person's name in any case is refused; no rule
+puts a house's name in a power's key space. The power's own variants are allowed where new to the town's text (124e-19 re-states the
+lower-case one: "merchant guilds" is refused in C dp-town-14, whose goals read "the merchant guilds"). A stored town already
+holding two powers of one id renames the variant away, and both resolve in the dossier's index after (`powerRenameGuardKeys` (5)).
+
+#### THE BORN TOKEN CASE (124e-19 (3); `results/124e-19/born-tokens-*.jsonl`)
+The server's wrapper matches names case-insensitively, so a house carrying a power's name case-folded becomes that power's token
+("Stalls at the ⟦entity:faction.merchant_guilds|Merchant guilds⟧ (3-8) close", C dp-town-2). The rename now moves only a token whose
+shown words are the power's own form, case kept. Measured over 1,800 births: 1,096 such houses in 723 towns ("Merchant guilds (…)"
+676, "Craft guilds (…)" 324, "Town council" 45, "Thieves' guild (…)" 51); a planted sentence in 216 of them (60, 60, 45, 51 towns):
+the tip prints what the line prints 216 of 216, 0 tokens moved. NAMED (the line's own, at birth): such a house's words print as a
+link to the power until the power is renamed.
+
+#### THE OWNER's MEASURE (124e-19 (4); `results/124e-19/name-pool-and-cost.jsonl`)
+The engine's own pool, every distinct born power name of C and V: 93 names. Each tried for one power in each of 200 towns (a narrated
+save): 18,400 tries, 553 refused (3.0%): 543 another power's name already there (exact or folded), 6 carried in another power's name,
+3 already in the town's text, 1 a house's name. The ten most often refused: Religious Authorities 84, Merchant Guilds 83,
+Military/Guard 76, Arcane Orders 45, Craft Guilds 41, Noble Houses 21, Thieves' Guild 19, Elder Council 16, Noble Families 14, The
+Merchant Bloc 11. A DM typing an ordinary faction name meets the door about one try in thirty, almost always because the town has
+that power already.
+
+#### NAMED LIMITS OF THE DOOR (124e-19 (5), 124e-20)
+Text that arrives AFTER the rename (an event, a new narration, the DM's own prose) can hold the name; the door cannot see it. A ledger
+the cascade never rewrites keeps the born name after a rename (the birth's trace: "As the governing power, Town Mayor inherits …"),
+the line's own; the door does not read ledgers, so a name standing only there does not close it. Case stays the matcher's own: a
+lower-case name is open where the town's text does not already hold it in lower case.
+
+#### "THE"-OPENING NAMES (124e-21; `results/124e-21/`)
+"Merchant Guilds hold the market." and "The Merchant Guilds hold the market." both become "The Iron Hand hold the market."; no order
+separates the two births without memory. Measured, both orders at a sentence's head:
+
+| per new name, 1,680 grid cells (10 old names x 4 forms x 14 positions x possessive x record and copy) | order A (built) | order B |
+|---|---|---|
+| "The Iron Hand": byte / article only / short form for label or back | 1,120 / 144 / 416 | 1,120 / 112 / 448 |
+| "The Hand" | 1,120 / 144 / 416 | 1,120 / 112 / 448 |
+| "Zyx Quorum" | 1,568 / 0 / 112 (the bare limit) | the same |
+| 5 proof towns' records and server copies, every power to each "The" name and back: leaves not back | 0 | 72 |
+
+Built: order A (the capital article arm first at a sentence's head; the whole name first inside a sentence where the old name is
+itself "The <body>"). "The The" 0; a second round trip moves nothing more (0). THE NAMED LIMIT: "After a power is renamed to a name
+that begins with 'The' and back, a sentence of the narrative that named it may gain or lose the word 'The' before its name, and a
+power with a short form ('the Guard' for 'Military/Guard') may come back under the other of its two names." Pinned
+(`powerRenameTheNames`). The door does not refuse a "The"-opening name; the reader's T (another power's name with "The") stays
+refused by the town's text.
+
+#### THE WALK (124e-13 (d), 124e-17 (4), 124e-19 (6), 124e-21 (5); `results/124e-21/walk-summary.json`, at 36393a3a4's code)
+20 powers of 6 proof towns (C dp-town-14, V dp-city-32, C dp-city-39, C dp-hamlet-66, C dp-thorp-24, C dp-hamlet-2), the record and
+the AI copy built by the server's own code. Every chain of 1 to 4 acts, each unlike the last, the first not the power's own name,
+over the acts the door may let through: three fresh names ("Zyx Quorum", "Ashen Hand", "Brass Lantern"), a "The"-opening fresh name
+("The Iron Hand"), back, the power's own case and spacing variants (where it bears its own name), a carried word in another case, a
+house's name in lower case. At every state, every act the door must refuse: a bare word of another power's, a person's, a house's, a
+quarter's and the town's name; a house's, another power's and a person's whole name; another power's name in another case and spaced;
+a person's name in lower case; "The" + another power's name (T), its possessive (S), its lower-case prose form (B), its prose form with
+"The", a "/" half; a person's first and last name; a house's word; the town's name; a common capitalised word of the prose; "The".
+
+| | |
+|---|---|
+| acts the door let through | 23,736 |
+| after EVERY act: another entity's leaf moved (record / copy) | 0 / 0 |
+| after every act, by the dossier's index: leaves whose links differ from birth's | 0 |
+| doubled forms / stranded power tokens | 0 / 0 |
+| backs byte for byte (record and copy), outside the named limits | 904 of 904 |
+| backs through "The Iron Hand": leaves unlike birth / outside the 124e-21 limit | 188 / 0 |
+| backs through a lower-case name (the case limit: the word's ordinary uses move) | 189 of 1,909 unlike birth |
+| acts the door must refuse: refused, the save unmoved | 86,257 of 86,257 |
+| acts the door may let through that it refused (the town's text holds them in lower case) | 4,138 |
+
+(A refused put-back counts as a refused act, 124e-14 (4): none of the 20 is one of the 116. The reader's letter T is built from a
+power not already named "The …"; on 913a21d0b the walk built "The The Independent Bloc", let through as new to the text: 240 acts.)
+(124e-19 (5): no act of the walk brings new text; text arriving after a rename is the named limit, not counted here.)
+
+THE BAR IN CI (`powerRenameWalkBar`): every power of C dp-town-14 and V dp-city-32; chains of 1 to 4 over three fresh names and back,
+the own case and spacing variants, and the reader's near acts (T, S, B, a common word, "The", a house's word, the town's name: each
+refused or moving no other entity's leaf); after every act conservation, tokens, links by the index, doubled forms; the refused acts of
+every kind. The grids: `powerRenameSaidForms` (336 + the bare limit), `powerRenameTheNames` (the "The" limit).
+
+#### THE READER's FINAL 2, ROW BY ROW (124e-24: each row CURED or NAMED)
+
+| row | answer |
+|---|---|
+| F1 a name that carries or shadows another entity's | CURED. The door asks the cascade's own matcher (382d89856, red eabfcfdbd/9ba04bcd1; mutants f1-f12) and the text the next rename would run over (913a21d0b, red a57666a61; t1-t7, d1-d6, h1-h2). The reader's walk at the tip: every act of the class refused (B, S, L, Aps, H, the person's and house's words, the town's name, "Watch", "The"); THE READER's OWN WALK TOOL run at the tip (adapted only to pass the save's copy to the door and to name powers; `tools/reader-walk-adapted.test.js.txt`, `results/124e-24/reader-walk/`): its 57 powers, 1,958 nodes let through, 7,262 acts refused; a bad leaf only in the two named classes (soak1k-268 "Monster Hunters / Adventurers", the articleless short form, 70; the plural possessive, V dp-city-32 and V dp-city-87 "Council of Syndics", 40); every other flagged node is the line moving a ledger home of the COPY that the tip leaves as born (the trace's reasons and targets, the income sources, the criminal institutions, a house row: 124e-7 (a), the copy keeps the record's ledgers; 124e-20); stranded or other-row tokens 0. |
+| F2 the copy's said form back as the label | (a) mid-sentence capital "The <body>": CURED (3ee374a7b, red 0c21a3e4e; s1-s4): 336 of 336 grid cells. (b) "The Military/Guard …" back as "The Guard …" (644 of 728): NAMED with 124e-22's class (ii), a short-form power comes back under the other of its two names; the forward is exact. (c) an articleless said form written bare: NAMED (124e-18): 2 powers, 56 cells; C 1, V 1, census 1 town. The reader's walk: the three F2 powers fail 0 nodes; soak1k-268 "Monster Hunters / Adventurers" 70, all class (c). |
+| F3 a case variant strands tokens | CURED (6639ebc31, red 8894ab6b5; k1-k3): a name an identity rule folds into another power's is refused; the reader's walk: L and S refused at every power; stranded tokens 0. |
+| F4 a fresh "The …" name's put-back | NAMED (124e-21, 124e-22): order A built (0 leaves on the proof towns' records and server copies; B 72); the two classes pinned (65b55b2c6, r1 killed by 28159759d). |
+| F5 the 1,096 born case-folded houses | CURED (b06374ad5, red 33c1648ed; b1): 216 of 216 planted cases print as the line; tokens moved 0. NAMED: at birth the server's wrapper links such a house's words to the power (the line's own). |
+| F6 a house's exact name unsafe in the copy | CURED (124e-13 (b): a house's exact name refused; 124e-19: its words in the copy refused). |
+| F7 the queue's second refusal unsaid | CURED (122fd1705, red b2d86c9d8): the sentence at admission, before apply and on a re-review; the bar prints it. |
+| F8 merged towns unsplittable | NAMED: two powers of one name are one power to the record (every rule joins rows by name; the cascade renames every row of the name), not a door's rule; a split would need a row's own id. Births 0 of 1,800 (the door now refuses the merge); the stored towns it can touch: those merged by a rename before this release (the reader's sets: 10 of 10 line-saved, 11 of 11 master-saved merged towns stay merged; production's count is not measured here: no hosted database). The variant spelling of 124e-17 (5) renames away and both links resolve (powerRenameGuardKeys (5)). |
+| F9 a person's mentions rewritten | NAMED: a power STORED under a person's name (a rename before this release; the door now refuses it), renamed away, moves that person's own mentions (C dp-town-14: 3 of 13 leaves). The old name is the cascade's input; no door can screen it. Births 0; stored towns: those renamed so before this release (not measured: no hosted database). |
+| F10 the reader's emulation's 148 nodes; the born put-backs | The reader's walk run at the tip (THE READER's OWN WALK TOOL run at the tip (adapted only to pass the save's copy to the door and to name powers; `tools/reader-walk-adapted.test.js.txt`, `results/124e-24/reader-walk/`): its 57 powers, 1,958 nodes let through, 7,262 acts refused; a bad leaf only in the two named classes (soak1k-268 "Monster Hunters / Adventurers", the articleless short form, 70; the plural possessive, V dp-city-32 and V dp-city-87 "Council of Syndics", 40); every other flagged node is the line moving a ledger home of the COPY that the tip leaves as born (the trace's reasons and targets, the income sources, the criminal institutions, a house row: 124e-7 (a), the copy keeps the record's ledgers; 124e-20); stranded or other-row tokens 0). The put-back after 124e-20, all 6,678 born powers, record and a narrated copy: refused 116, every one a house holding the born name (the 116); no other class (`results/124e-24/born-putback-refused.jsonl`). The reader's other 147 (the trace's targets 96, the criminal institutions 42, the income sources 9) are ledgers, not read. |
+| F11 seven surviving mutants | R-G1, R-C1, R-C3: killed (21e472a01). R-G2: killed by powerRenameGuardKeys (2). R-G3: killed by powerRenameGuardText (the queue). R-T3: its line is gone (124e-19 (3)); an upper-case token keeps its id and words (pinned). R-G4: EQUIVALENT, named: no await stands between the store writer's check and its producer. At 21e472a01: this round's 36 and the reader's six (adapted), 40 of 42 killed; R-G1 killed by 0ce4dcd56; R-G4 equivalent (`results/124e-24/mutants.jsonl`). |
+| Undo strands 6 tokens | NAMED with 124e-15: the undo returns the record; the copy keeps the rename, and its tokens moved to the new name's id resolve to no power until the town is narrated again (the reader's town: 6 tokens). |
+| "the P" keeps "the" (192 of 220 daily lives) | NAMED: 124e-18's article rule on the copy's own prose: a name written bare ("Word of Elder Council goes round"), renamed to a lower-case "the Elder Council" and back, reads "Word of the Elder Council goes round". |
+
+#### A POWER RENAMED ON PRODUCTION, OPENED AT THE TIP (124e-23; `results/124e-24/production-renames-opened-at-tip.jsonl`)
+Master db832c892's own births (the proof towns and every 18th birth of C and V: 106 towns, 398 powers), each power renamed "Zyx Quorum"
+by master's own store road (`renameFaction`, a saved active town and its copy pass) and by its Library road ("Edit names":
+`withFactionRenamed` and the copy's `applyRenameToAiData`), unnarrated and narrated; then, as master left them, at the tip:
+
+| road, narration | the old name typed back: refused | why | a third fresh name: another entity's leaf moved |
+|---|---|---|---|
+| store, unnarrated | 9 of 398 | a house holds the born name (the 116's class) | 0 |
+| store, narrated | 9 of 398 | the same | 0 |
+| Library, unnarrated | 9 of 398 | the same | 0 |
+| Library, narrated | 9 of 398 | the same | 0 |
+
+(c) not needed: master's own power cascade moves a power's sentences, so nothing but the born house class stands in the way.
+IN PLAIN WORDS FOR THE OWNER: "a power renamed on production before this release may be refused its old name back: 2.3% (9 of 398),
+only where a house of the town bears that name; any other new name works."
+
+#### THE BORN PUT-BACK AFTER 124e-20 (124e-24 F10; `results/124e-24/born-putback-refused.jsonl`)
+Every power of the 1,800 births, a narrated copy, renamed "Zyx Quorum" and the born name asked back at the door: refused 116 of
+6,678, every one the house class; no other reason.
+
+#### THE SHORT-FORM POWERS IN THE CENSUS (124e-22; `results/124e-21/census-short-forms-forward.jsonl`)
+389 of the census plan's 900 towns hold one of the six short-form powers ("Military/Guard" 389, "Crown Creditors (Noble Coalition)" 1).
+The FORWARD rename (what a DM mostly does) is exact in all 390: every moved leaf (13,510, record and narrated copy) reads as at birth
+with the power's forms read as the new name's.
+
+#### THE GATES AT THE TIP
+- Births: 1,800 of 1,800 byte-equal to the line (at 28159759d; no generator touched since).
+- U1 at scale (`results/124e-21/u1-*.txt`): 111,321 renames, every forward and back record equal to the earlier tip's, rename for
+  rename; against the line the same summary as before (the record's figures unchanged by 124e-16 to 124e-21).
+- The slice: the point's 30 test files at e2a4dbb5c, 192 passed, 9 skipped. Typechecks: ratchet 167 of 167, domain strict 1,113 of
+  1,113, 0 regressions.
+- tests/lint whole: the line's own reds (proseComposed A0b, proseCorpusBytes, siteCoherenceRatchet C1) and the lighting census (by
+  its door, the last commit); four walkers this round's code had reddened (domainAnyCastBaseline, observedShapeReaders,
+  ruinFilterRoster, presumptionClasses) cured at their cause, no register moved (2e6bb85c8); the wiring census by its door
+  (e2a4dbb5c: producerIndexFiles 1,493 -> 1,494).
+- FIRST PAINT, fresh builds (`results/124e-24/sizes-*.json`): 1,212,442 B raw against the line's 1,211,785: +657 (gzip +272, Brotli
+  +268), inside the signed +700; +5 since 3e0d0a95d. At 28159759d it stood +1,922 (sent to the chair first): the new matcher module
+  had ridden EAGER engine-core; it now rides with its importer (vite.config.js's FIRSTPAINT2_LAZY_DOMAIN, the 124b convention), and the
+  store's door reads the copy in the lazy leaf (785fc5465). Generation worker +2,934, PDF worker +224, engine 0, advance worker 0.
+- Mutants: 42 of 43 killed, R-G4 equivalent and named.
+
+#### THE LIMITS, IN PLAIN WORDS FOR THE OWNER (adding to the list above)
+- A power's new name must be new to the town: a name another power, a person, a house, a part of the town or the town already
+  bears, a word inside any of those names, or any word the town's text (and its narrative) already holds is refused, with a sentence
+  that says where it stands. An ordinary faction name meets the door about one try in thirty, nearly always because the town has
+  that power already.
+- In the 116 towns whose power is born under its house's name, a DM who renames that power cannot type the old name back: the door
+  refuses it. Undo returns the town's record; a narrated town's narrative keeps the new name until it is narrated again, as an undone
+  rename already does on the line.
+- After a power is renamed to a name that begins with 'The' and back, a sentence of the narrative that named it may gain or lose the
+  word 'The' before its name, and a power with a short form ('the Guard' for 'Military/Guard') may come back under the other of its
+  two names.
+- A short form written bare in the narrative ("Monster Hunters answer", for "Monster Hunters / Adventurers") comes back as the full
+  name after a rename and back (2 powers; 1 town of C, 1 of V, 1 of the census plan).
+- A name written in lower case is open only where the town's text does not already hold it in lower case; renamed to such a word and
+  back, its ordinary uses in the narrative may be taken.
+- Text that arrives after a rename (an event, a new narration, the DM's own prose) can hold the name; the door cannot see it.
+- A ledger the rename never rewrites keeps the old name (the town's founding trace: "As the governing power, Town Mayor inherits …"),
+  in the record and the narrative alike.
+- Two powers that a rename before this release merged under one name stay one power; a power named after a person before this
+  release, renamed away, also changes that person's mentions.
+- A power renamed on production before this release may be refused its old name back: 2.3%, only where a house of the town bears
+  that name; any other new name works.

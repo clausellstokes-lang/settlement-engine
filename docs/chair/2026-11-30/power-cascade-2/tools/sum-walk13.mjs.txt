@@ -1,0 +1,20 @@
+// summary of the 124e-13 walk: node sum-walk13.mjs <walk13.jsonl>
+import { readFileSync } from 'node:fs';
+const L = readFileSync(process.argv[2], 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+const acts = L.filter((r) => r.t === 'act'); const ref = L.filter((r) => r.t === 'refusal'); const fr = L.filter((r) => r.t === 'freeRefused');
+const sum = (f) => acts.reduce((a, r) => a + f(r), 0);
+const lAct = (r) => r.chain.split('>').some((k) => k === 'L' || k === 'Oc' || k === 'Hc');
+const tnAct = (r) => r.chain.split('>').includes('TN');
+const backs = acts.filter((r) => r.back);
+const byAct = {}; for (const r of ref) { const k = r.chain.split('>').at(-1); byAct[k] ||= { n: 0, refused: 0, unmoved: 0 }; byAct[k].n += 1; if (r.held) byAct[k].refused += 1; if (r.unmoved) byAct[k].unmoved += 1; }
+const out = {
+  towns: [...new Set(acts.map((r) => r.town))].length, powers: new Set(acts.map((r) => `${r.town} ${r.P}`)).size,
+  actsLetThrough: acts.length, freeActsRefused: fr.length,
+  conservation: { recordMoved: sum((r) => r.rec.moved), copyMoved: sum((r) => r.copy.moved), apart: sum((r) => r.rec.apart + r.copy.apart) },
+  linksMovedLeaves: sum((r) => r.links || 0), linksMovedActs: acts.filter((r) => r.links).length,
+  doubledNotViaCase: sum((r) => (lAct(r) ? 0 : r.doubled)), doubled: sum((r) => r.doubled), stranded: sum((r) => r.stranded), strandedPrintingNoPower: sum((r) => r.strandedStale),
+  backs: { all: backs.length, notThroughL: backs.filter((r) => !lAct(r) && !tnAct(r)).length, notThroughLBad: backs.filter((r) => !lAct(r) && !tnAct(r) && !(r.back.rec && r.back.copy)).length,
+    throughTheName: backs.filter((r) => tnAct(r) && !lAct(r)).length, throughTheNameUnlikeLeaves: backs.filter((r) => tnAct(r) && !lAct(r)).reduce((a, r) => a + (r.back.theName?.unlike || 0), 0), throughTheNameOutsideLimit: backs.filter((r) => tnAct(r) && !lAct(r)).reduce((a, r) => a + (r.back.theName?.outside || 0), 0), throughL: backs.filter(lAct).length, throughLBad: backs.filter((r) => lAct(r) && !(r.back.rec && r.back.copy)).length },
+  refusedCandidates: { all: ref.length, notRefused: ref.filter((r) => !r.held).length, saveMoved: ref.filter((r) => !r.unmoved).length, byAct },
+};
+console.log(JSON.stringify(out, null, 1));

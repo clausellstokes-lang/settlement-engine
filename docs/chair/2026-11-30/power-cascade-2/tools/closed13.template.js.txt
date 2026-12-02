@@ -1,0 +1,25 @@
+// POWER-CASCADE 2, ruling 124e-13: the names the door closes, per proof town, by the door itself (powerNameHeldBy) for each power:
+// every name and every run of words of every entity name (power, person, house, quarter, town), refused by kind. Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { powerNameHeldBy, namedEntitiesOf } from 'TREE/src/domain/powerNameHeld.js';
+it('closed', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync(process.env.PLAN_C, 'utf8')), V: JSON.parse(readFileSync(process.env.PLAN_V, 'utf8')) };
+  const TOWNS = [['C', 'dp-town-14'], ['V', 'dp-city-32'], ['C', 'dp-city-39'], ['C', 'dp-hamlet-66'], ['C', 'dp-thorp-24'], ['C', 'dp-hamlet-2'], ['C', 'dp-town-15']];
+  for (const [K, seed] of TOWNS) {
+    const row = plans[K].find((r) => r.seed === seed);
+    const s = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const all = namedEntitiesOf(s, '');
+    const cands = new Set();
+    for (const [, n] of all) { const w = n.split(/\s+/).filter(Boolean); for (let a = 0; a < w.length; a++) for (let b = a + 1; b <= w.length; b++) cands.add(w.slice(a, b).join(' ')); }
+    for (const f of s.powerStructure.factions) {
+      const P = String(f.faction ?? f.name);
+      const by = { power: 0, person: 0, carried: 0 }; const of = {};
+      for (const c of cands) { if (c === P) continue; const h = powerNameHeldBy(s, P, c); if (!h) continue; by[h.kind] += 1; if (h.kind === 'carried') of[h.of] = (of[h.of] || 0) + 1; }
+      appendFileSync(process.env.OUT, `${JSON.stringify({ town: `${K}:${seed}`, P, candidates: cands.size, entities: all.length, closed: by.power + by.person + by.carried, by, of })}\n`);
+    }
+  }
+}, 14_400_000);

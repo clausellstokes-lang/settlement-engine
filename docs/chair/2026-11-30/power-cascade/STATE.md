@@ -79,3 +79,23 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
 - Gates: births 1,800/1,800; lint: the line's three + the census; wiring census by its door; typechecks 0; first paint +652 B
   raw (past +500: to the chair).
 - NEXT: the lighting census by its door (last); push; `TIP? 124e <sha>`.
+
+## RULINGS 124e-12 TO 124e-21 (READER 124e-2's stoppers; the chair's rulings 05:00-06:30 UTC 2026-12-02); BUILT
+- 124e-12/13/14: the one matcher (`domain/powerNameMatch.js`), the carried guard, a house's exact name refused, no born-name
+  exception (124e-14 strikes (c): the record holds no born name; the structural reading was wrong on 1,180 towns). Undo measured
+  (124e-15 names it): the record back 24/24, the AI copy 0/24, the line the same. Red eabfcfdbd/9ba04bcd1/cc365d748, cure 382d89856.
+- 124e-16/18: the said form: the capital article arm wherever written; grid 336/336 article cells; the bare class (56) named and
+  pinned. Red 0c21a3e4e, cure 3ee374a7b, pin adb23aa2d.
+- 124e-17: the census (`../power-cascade-2/results/124e-17/census.md`); the identity rules at the door; cure 6639ebc31.
+- 124e-19/20: the born token (red, cure b06374ad5; 216/216 prints as the line); the door reads the text the next rename would run
+  over (the cascade's own homes, the copy, masked; ledgers not read: the chair's 124e-20); red a57666a61, cure 913a21d0b; the doors'
+  copy 1c839a6c0; one list d13c2ce37; the owner's measure 3.0% of 18,400; cost 36 ms first on the largest city.
+- 124e-21: "The"-opening names: order A built (0 leaves on the proof towns vs 72), the misses pinned as the named limit.
+- HOLD: no TIP? until the chair forwards the reader's FINAL on 3e0d0a95d (124e-19). Then the gates, registers by their doors (the
+  lighting census last), the TIP section, push, ONE `TIP? 124e <sha>`.
+- 124e-20/22/23/24 (after the reader's FINAL 2 on 3e0d0a95d, "does not stand"): the one table in TIP-124e.md answers F1-F11 and the
+  extra rows. F7 cured (red b2d86c9d8, cure 122fd1705); F11: 42 of 43 mutants killed, R-G4 equivalent; F10: the reader's own walk
+  at the tip leaves only named classes; the born put-back refused 116 of 6,678, all the house class; 124e-23: 9 of 398 production
+  renames refused their old name back, all the house class; 124e-22: 389 census towns, forward exact in all 390 short-form powers.
+  Lint: four walkers cured at their cause (2e6bb85c8); first paint +657 (785fc5465); the wiring census by its door (e2a4dbb5c).
+- NEXT: the lighting census by its door (last); push; ONE `TIP? 124e <sha>`.

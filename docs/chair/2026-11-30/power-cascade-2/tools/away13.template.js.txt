@@ -1,0 +1,36 @@
+// POWER-CASCADE 2, ruling 124e-13 (6): a town STORED with a carried name (a rename before the door, by the cascade itself), then
+// renamed away: the leaves holding another entity's name that move (record). For each proof-town power P and each carried word
+// w of each kind (one per kind): born -> w (stored before the door) -> "Zyx Quorum" (renamed away at the tip). Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { applyFactionRenameToSettlement } from 'TREE/src/domain/factionRename.js';
+import { namedEntitiesOf, powerNameHeldBy } from 'TREE/src/domain/powerNameHeld.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const words = (n) => n.split(/[\s/,()'’-]+/).filter((w) => w.length >= 4);
+it('away', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync(process.env.PLAN_C, 'utf8')), V: JSON.parse(readFileSync(process.env.PLAN_V, 'utf8')) };
+  const TOWNS = [['C', 'dp-town-14'], ['V', 'dp-city-32'], ['C', 'dp-city-39'], ['C', 'dp-hamlet-66'], ['C', 'dp-thorp-24'], ['C', 'dp-hamlet-2'], ['C', 'dp-town-15']];
+  for (const [K, seed] of TOWNS) {
+    const row = plans[K].find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    for (const f of born.powerStructure.factions) {
+      const P = String(f.faction ?? f.name);
+      const ents = namedEntitiesOf(born, P);
+      const names = new Set(ents.map(([, n]) => n));
+      for (const kind of ['power', 'person', 'house', 'quarter', 'town']) {
+        const w = kind === 'town' ? born.name : ents.filter(([k]) => k === kind).flatMap(([, n]) => words(n)).find((x) => !words(P).includes(x) && !names.has(x));
+        if (!w || !powerNameHeldBy(born, P, w)) continue;
+        const stored = clone(born); applyFactionRenameToSettlement(stored, P, w, { storeKind: true });
+        const away = clone(stored); const r = applyFactionRenameToSettlement(away, w, 'Zyx Quorum', { storeKind: true });
+        const carriers = ents.filter(([, n]) => n !== P && n.includes(w)).map(([, n]) => n);
+        const b = new Map(leaves(stored)); let moved = 0;
+        for (const [p, t] of leaves(away)) { const o = b.get(p); if (o !== t && carriers.some((c) => o?.includes(c) && !t.includes(c))) moved += 1; }
+        appendFileSync(process.env.OUT, `${JSON.stringify({ town: `${K}:${seed}`, P, kind, w, renamed: r.changed, carriers: carriers.length, carrierLeavesMoved: moved })}\n`);
+      }
+    }
+  }
+}, 14_400_000);

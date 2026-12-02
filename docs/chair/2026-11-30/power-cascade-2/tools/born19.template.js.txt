@@ -1,0 +1,39 @@
+// POWER-CASCADE 2, ruling 124e-19 (3): THE BORN TOKEN CASE measured. Over 1,800 births (C, V): every house whose name carries a
+// power's name CASE-FOLDED but not as written ("Merchant guilds (3-8)" beside "Merchant Guilds"); per house shape, up to 60 towns:
+// a sentence naming the house planted in the copy, wrapped by the server's own wrapper, the power renamed "Zyx Quorum" through the
+// copy's pass (tip) or the line's (`applyRenameToAiData`); the PRINT read through the dossier's index (a token resolving to a live
+// power prints that power's label, else its shown words). Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import { buildDossierEntityIndex } from 'TREE/src/domain/dossier/entityLinks.js';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const print = (t, rec) => { const ix = buildDossierEntityIndex(rec); return t.replace(/⟦(?:entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu, (m, id, shown) => { const e = ix.resolve(id); return e && e.identity?.state !== 'degraded_collision' ? `[${e.label ?? e.name}]` : shown; }); };
+const shapeOf = (h) => (/^Merchant guilds/.test(h) ? 'Merchant guilds' : /^Craft guilds/.test(h) ? 'Craft guilds' : /^Town council/.test(h) ? 'Town council' : /^Thieves' guild/.test(h) ? "Thieves' guild" : 'other');
+it('born', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const per = {}; let towns = 0;
+  for (const row of plan) {
+    const s = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const powers = s.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+    let counted = false;
+    for (const h of (s.institutions || []).map((i) => String(i?.name ?? ''))) {
+      const P = powers.find((p) => h.toLowerCase().includes(p.toLowerCase()) && !h.includes(p));
+      if (!P) continue;
+      if (!counted) { towns += 1; counted = true; }
+      const shape = shapeOf(h); per[shape] = (per[shape] || 0) + 1;
+      if (per[shape] > 60) continue;
+      const copy = clone(s); copy.thesis = `Stalls at the ${h} close at dusk.`; wrapEntityRefsInProse(copy);
+      const rec = clone(s); FR.applyFactionRenameToSettlement(rec, P, 'Zyx Quorum', { storeKind: true });
+      const ai = process.env.WMODE === 'line' ? NM.applyRenameToAiData({ aiSettlement: copy, aiDailyLife: null }, P, 'Zyx Quorum')
+        : NM.applyPowerRenameToAiData({ aiSettlement: copy, aiDailyLife: null }, FR.powerRenameOfAiCopy(rec, P, 'Zyx Quorum', { storeKind: true }));
+      appendFileSync(process.env.OUT, `${JSON.stringify({ t: 'case', key: row.key, P, house: h, shape, before: copy.thesis, after: ai.aiSettlement.thesis, printBefore: print(copy.thesis, s), printAfter: print(ai.aiSettlement.thesis, rec) })}\n`);
+    }
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify({ t: 'sum', towns, per })}\n`);
+}, 14_400_000);

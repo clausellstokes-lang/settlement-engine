@@ -1,0 +1,17 @@
+z2: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"collFwdBoth":29}
+old: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678}
+ii: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":32,"backSameLeaves":32,"collBackBoth":32}
+of: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":32,"backSameLeaves":32,"collBackBoth":32}
+the: {"tip":5724,"paired":5724,"fwdRecordEqual":5724,"backRecordEqual":5724,"fwdCopyEqual":5724,"backBoth":20,"backSameLeaves":20,"collBackBoth":20}
+twice: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":32,"backSameLeaves":32,"collBackBoth":32}
+lower: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":2082,"backSameLeaves":2082,"collFwdBoth":29}
+thelow: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":21,"backSameLeaves":21,"collBackBoth":20}
+bracket: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":32,"backSameLeaves":32,"collBackBoth":32}
+slash: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":32,"backSameLeaves":32,"collBackBoth":32}
+guard: {"tip":5950,"paired":5950,"fwdRecordEqual":5950,"backRecordEqual":5950,"fwdCopyEqual":5950,"backBoth":3713,"backSameLeaves":3713,"collBackBoth":3713,"collFwdBoth":29}
+one: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"collFwdBoth":29}
+article: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":6667,"backSameLeaves":6667,"collBackBoth":86,"collFwdBoth":29}
+person: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"backBoth":5134,"backSameLeaves":5134,"collBackBoth":5128,"collFwdBoth":29}
+house: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"collFwdBoth":29}
+z1: {"tip":6678,"paired":6678,"fwdRecordEqual":6678,"backRecordEqual":6678,"fwdCopyEqual":6678,"collFwdBoth":29}
+other: {"tip":6155,"paired":6155,"fwdRecordEqual":6155,"backRecordEqual":6155,"fwdCopyEqual":6155,"backBoth":6155,"backSameLeaves":6155,"collBackBoth":6155,"collFwdBoth":29}

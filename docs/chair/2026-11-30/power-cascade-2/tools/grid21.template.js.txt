@@ -1,0 +1,73 @@
+// POWER-CASCADE 2, ruling 124e-21 (1): THE "THE"-OPENING NAMES. Old names with and without a leading "The" x new names "The Iron
+// Hand", "The Hand", "Zyx Quorum" x every form of the old name (bare, "The <body>", "the <body>", the said form) x the 14 position
+// classes x the possessive, planted in the record's prose home and the copy's own prose; renamed and back, and a second round trip.
+// Classified: byte for byte; ONLY an article "The" gained or lost at a sentence's head; other. "The The" counted. And the proof
+// towns' own records and server-built copies, every power renamed to each "The" name and back: leaves not back. Reads only.
+import { it } from 'vitest';
+import { writeFileSync, readFileSync } from 'node:fs';
+import { PROSE_FORMS, powerNameAfterArticle, powerSentenceName } from 'TREE/src/data/people/powerSentenceName.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const POS = {
+  leafStart: (f) => `${f} hold the market.`, afterStop: (f) => `Ask anyone. ${f} hold the market.`, afterBang: (f) => `Ask anyone! ${f} hold the market.`,
+  afterQuery: (f) => `Who rules? ${f} hold the market.`, afterColon: (f) => `Ask anyone in the square: ${f} set the price.`, afterSemi: (f) => `Ask anyone; ${f} set the price.`,
+  afterComma: (f) => `Ask anyone, ${f} set the price.`, afterQuote: (f) => `They say “${f} set the price.”`, afterAsciiQuote: (f) => `They say "${f} set the price."`,
+  afterBracket: (f) => `The reeve (${f} set the price) waits.`, afterEmDash: (f) => `The reeve waits — ${f} set the price.`, afterEmDashTight: (f) => `The reeve waits—${f} set the price.`,
+  afterHyphenDash: (f) => `The reeve waits - ${f} set the price.`, midClause: (f) => `Ask anyone about ${f} and wait.`,
+};
+const refine = (v) => (typeof v === 'string' ? v : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, refine(x)])) : v);
+function server(record) { const c = clone(record); for (const [, spec] of Object.entries(REFINEMENT_PASSES)) { let p; try { p = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; } if (p == null) continue; try { spec.apply(c, refine(p)); } catch { /* shape */ } } wrapEntityRefsInProse(c); return c; }
+const roundTrip = (text, O, N) => {
+  const rec = { name: 'Ripacolonia', powerStructure: { factions: [{ faction: O }] }, coherenceNotes: [{ note: text }] };
+  const copy = { name: 'Ripacolonia', powerStructure: { factions: [{ faction: O }] }, thesis: text };
+  let r = rec; let a = { aiSettlement: copy, aiDailyLife: null };
+  const step = (from, to) => { const n = clone(r); FR.applyFactionRenameToSettlement(n, from, to, { storeKind: true }); a = NM.applyPowerRenameToAiData(a, FR.powerRenameOfAiCopy(n, from, to, { storeKind: true })); r = n; };
+  step(O, N); step(N, O); const once = [r.coherenceNotes[0].note, a.aiSettlement.thesis];
+  step(O, N); step(N, O); const twice = [r.coherenceNotes[0].note, a.aiSettlement.thesis];
+  return { once, twice };
+};
+const cls = (got, want) => (got === want ? 'byte' : got.replace(/(^|[.?!…:;"“(—-]\s*|\s)The (?=\S)/g, '$1') === want.replace(/(^|[.?!…:;"“(—-]\s*|\s)The (?=\S)/g, '$1') ? 'articleOnly' : 'other');
+it('grid21', async () => {
+  const OLD = [...Object.keys(PROSE_FORMS), 'Merchant Guilds', 'Town Mayor', 'The Independent Bloc', 'The Highborn Circle'];
+  const NEW = ['The Iron Hand', 'The Hand', 'Zyx Quorum'];
+  const out = { cells: 0, byNew: {}, theThe: 0, unstable: 0, ex: [] };
+  for (const O of OLD) {
+    const body = powerNameAfterArticle(O); const said = powerSentenceName(O);
+    const forms = [...new Set([O, `The ${body}`, `the ${body}`, said])];
+    for (const N of NEW) for (const f of forms) for (const make of Object.values(POS)) for (const poss of ['', "'s"]) {
+      const text = make(`${f}${poss}`);
+      const { once, twice } = roundTrip(text, O, N);
+      for (const got of once) {
+        out.cells += 1; const c = cls(got, text); const b = (out.byNew[N] ||= { byte: 0, articleOnly: 0, other: 0 }); b[c] += 1;
+        if (/\bThe The\b|\bthe The\b|\bthe the\b/.test(got) && !/\bThe The\b|\bthe The\b|\bthe the\b/.test(text)) out.theThe += 1;
+        if (c === 'other') { const k = `${O} | form=${f === O ? 'label' : f === `The ${body}` ? 'The body' : f === `the ${body}` ? 'the body' : 'said'} | ${N}`; (out.otherBy ||= {})[k] = ((out.otherBy[k]) || 0) + 1; if (out.ex.length < 12) out.ex.push([O, N, text, got]); }
+      }
+      if (once[0] !== twice[0] || once[1] !== twice[1]) out.unstable += 1;
+    }
+  }
+  if (process.env.GRIDONLY) { writeFileSync(process.env.OUT, JSON.stringify(out, null, 1)); return; }
+  // the proof towns' own records and server-built copies
+  await loadGenerationLawPayloads();
+  const towns = { notBackRec: {}, notBackCopy: {}, articleOnlyLeaves: {}, otherLeaves: {} };
+  const leaves = (v, p = '', o = []) => { if (typeof v === 'string') o.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, o); return o; };
+  const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+  for (const [t, seed] of [['town', 'dp-town-14'], ['city', 'dp-city-39'], ['hamlet', 'dp-hamlet-66'], ['thorp', 'dp-thorp-24'], ['town', 'dp-town-15']]) {
+    const b = generateSettlementPipeline(birthConfig({ settType: t }), null, { seed, customContent: {} });
+    const c0 = server(b);
+    for (const f of b.powerStructure.factions) for (const N of ['The Iron Hand', 'The Hand']) {
+      const P = f.faction; let r = b; let a = { aiSettlement: c0, aiDailyLife: null };
+      for (const [x, y] of [[P, N], [N, P]]) { const n = clone(r); FR.applyFactionRenameToSettlement(n, x, y, { storeKind: true }); a = NM.applyPowerRenameToAiData(a, FR.powerRenameOfAiCopy(n, x, y, { storeKind: true })); r = n; }
+      for (const [side, now, was] of [['rec', noKind(r), noKind(b)], ['copy', noKind(a.aiSettlement), noKind(c0)]]) {
+        const bm = new Map(leaves(was)); let nb = 0;
+        for (const [p, s] of leaves(now)) { const o = bm.get(p); if (o === s) continue; nb += 1; const k = cls(s, o ?? ''); (k === 'articleOnly' ? towns.articleOnlyLeaves : towns.otherLeaves)[N] = ((k === 'articleOnly' ? towns.articleOnlyLeaves : towns.otherLeaves)[N] || 0) + 1; if (k === 'other' && out.ex.length < 20) out.ex.push([seed, P, N, side, p, (o ?? '').slice(0, 100), s.slice(0, 100)]); }
+        const key = side === 'rec' ? 'notBackRec' : 'notBackCopy'; towns[key][N] = (towns[key][N] || 0) + nb;
+      }
+    }
+  }
+  writeFileSync(process.env.OUT, JSON.stringify({ ...out, towns }, null, 1));
+}, 14_400_000);

@@ -1,0 +1,83 @@
+{
+ "towns": 6,
+ "powers": 20,
+ "actsLetThrough": 5920,
+ "freeActsRefused": 160,
+ "conservation": {
+  "recordMoved": 0,
+  "copyMoved": 0,
+  "apart": 0
+ },
+ "doubled": 38,
+ "stranded": 0,
+ "strandedPrintingNoPower": 0,
+ "backs": {
+  "all": 1208,
+  "notThroughL": 600,
+  "notThroughLBad": 0,
+  "throughL": 608,
+  "throughLBad": 494
+ },
+ "refusedCandidates": {
+  "all": 15115,
+  "notRefused": 0,
+  "saveMoved": 0,
+  "byAct": {
+   "Cpow": {
+    "n": 1435,
+    "refused": 1435,
+    "unmoved": 1435
+   },
+   "Cper": {
+    "n": 1520,
+    "refused": 1520,
+    "unmoved": 1520
+   },
+   "Chouse": {
+    "n": 1520,
+    "refused": 1520,
+    "unmoved": 1520
+   },
+   "Cq": {
+    "n": 1520,
+    "refused": 1520,
+    "unmoved": 1520
+   },
+   "Ct": {
+    "n": 1520,
+    "refused": 1520,
+    "unmoved": 1520
+   },
+   "Hx": {
+    "n": 1520,
+    "refused": 1520,
+    "unmoved": 1520
+   },
+   "Opow": {
+    "n": 1435,
+    "refused": 1435,
+    "unmoved": 1435
+   },
+   "Oper": {
+    "n": 1520,
+    "refused": 1520,
+    "unmoved": 1520
+   },
+   "TwThe": {
+    "n": 1435,
+    "refused": 1435,
+    "unmoved": 1435
+   },
+   "TwSlash": {
+    "n": 255,
+    "refused": 255,
+    "unmoved": 255
+   },
+   "TwPoss": {
+    "n": 1435,
+    "refused": 1435,
+    "unmoved": 1435
+   }
+  }
+ }
+}

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "f1",
+  "what": "FORK: the door matches by plain substring, not the cascade's matcher",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "writtenFormsOf(carrier, of).some((form) => powerNameHits(form, name))",
+  "new": "writtenFormsOf(carrier, of).some((form) => form.includes(name))",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f2",
+  "what": "FORK: the hit is its own case-blind word match, not the substitution",
+  "file": "src/domain/powerNameMatch.js",
+  "old": "  return typeof text === 'string' && !!oldName && substitutePowerName(text, oldName, PROBE) !== text;",
+  "new": "  return typeof text === 'string' && !!oldName && new RegExp(`${WORD_STARTS}${escapeForRegex(oldName)}${WORD_ENDS}`, 'iu').test(text);",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f3",
+  "what": "FORK: the cascade keeps a matcher of its own without the said form",
+  "file": "src/domain/factionRename.js",
+  "old": "  if (!text.includes('\\u27E6')) return substitutePowerName(text, oldName, newName);",
+  "new": "  if (!text.includes('\\u27E6')) return text.replace(new RegExp(`${WORD_STARTS}${escapeForRegex(oldName)}${WORD_ENDS}`, 'gu'), () => newName);",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f4",
+  "what": "the door reads only whole names (no prose, article or possessive forms)",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  const forms = [name, `${name}'s`, `${name}\u2019s`];\n  if (of === 'power') {",
+  "new": "  const forms = [name];\n  if (of === 'none') {",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f5",
+  "what": "quarters not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  for (const q of list(s?.spatialLayout?.quarters)) { const n = nameField(q); if (n) out.push(['quarter', n]); }\n",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f6",
+  "what": "the town not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  if (town) out.push(['town', town]);",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f7",
+  "what": "houses not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  for (const h of list(s?.institutions)) { const n = nameField(h); if (n) out.push(['house', n]); }\n",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f8",
+  "what": "people's names not read for the carried case",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  for (const p of list(s?.npcs)) { const n = nameField(p); if (n) out.push(['person', n]); }\n",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f9",
+  "what": "the carried sentence not printed (the person's instead)",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  if (held.kind === 'carried') return",
+  "new": "  if (held.kind === 'none') return",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f10",
+  "what": "the composer filters only people again",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "options: g.options.filter((o) => !powerNameHeldBy(settlement, '', o.name)) }))",
+  "new": "options: g.options.filter((o) => powerNameHeldBy(settlement, '', o.name)?.kind !== 'person') }))",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f11",
+  "what": "the power's own rows counted as a carrier",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "const n = powerLabel(row); if (n && n !== own) out.push(['power', n]);",
+  "new": "const n = powerLabel(row); if (n) out.push(['power', n]);",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f12",
+  "what": "the carried case reported as a person",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "return { kind: 'carried', name, carrier, of };",
+  "new": "return { kind: 'person', name };",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ }
+]

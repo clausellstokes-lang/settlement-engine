@@ -1,0 +1,61 @@
+// POWER-CASCADE 2, ruling 124e-14 (1): THE QUEUE's SNAPSHOT UNDO ON A COMMITTED RENAME. A saved, active, narrated town (the copy
+// built by the server's own code); a power renamed through the Workbench's door (queueEdit 'rename-faction', commitPendingEdits);
+// then the commit's undo token reverted (revertToSnapshot, as the Workbench's "Undo last batch" and the Versions tab do). Byte for
+// byte against the state before the rename: the live record, the save's record, the save's copy, the live copy. Reads only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { createSettlementSlice } from 'TREE/src/store/settlementSlice.js';
+import { createAiSlice } from 'TREE/src/store/aiSlice.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { powerNameHeldBy } from 'TREE/src/domain/powerNameHeld.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const refine = (v) => (typeof v === 'string' ? `R⟨${v}⟩` : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : refine(x)])) : v);
+function server(record) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.powerStructure?.factions || []).map((f) => f.faction).join('; ')}⟩`;
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) { let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; } if (payload == null) continue; try { spec.apply(c, refine(payload)); } catch { /* shape */ } }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'town' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+const settle = () => new Promise((r) => setTimeout(r, 400));
+it('undo', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const plans = { C: plan.filter((r) => r.key.startsWith('C:')), V: plan.filter((r) => r.key.startsWith('V:')) };
+  const carries = new Map(readFileSync(process.env.CARRY, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).map((r) => [r.seed, r.P]));
+  const pickCarry = [...carries.keys()].filter((k, i) => i % 9 === 0).slice(0, 12);
+  const pickOther = [...plans.C.filter((r, i) => i % 75 === 3), ...plans.V.filter((r, i) => i % 75 === 3)].map((r) => r.key).filter((k) => !carries.has(k)).slice(0, 12);
+  for (const key of [...pickCarry, ...pickOther]) {
+    const [K] = key.split(':'); const row = plans[K].find((r) => r.key === key);
+    const rec = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const fi = carries.has(key) ? rec.powerStructure.factions.findIndex((f) => f.faction === carries.get(key)) : 0;
+    const P = rec.powerStructure.factions[fi].faction;
+    const aiData = { aiSettlement: server(rec), aiDailyLife: { morning: `${rec.name} wakes; the ${P} opens the gate.` }, narrativeMode: 'narrated' };
+    const st = create(immer((...a) => ({ ...stub(), ...createAiSlice(...a), ...createSettlementSlice(...a) })));
+    st.setState((s) => {
+      s.settlement = clone(rec);
+      s.savedSettlements = [{ id: 'save-1', name: rec.name, tier: rec.tier, settlement: clone(rec), aiData: clone(aiData), versionHistory: [], campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' }];
+      s.activeSaveId = 'save-1'; s.phase = 'draft'; s.eventLog = []; s.systemState = {};
+      s.aiSettlement = clone(aiData.aiSettlement); s.aiDailyLife = clone(aiData.aiDailyLife);
+    });
+    const before = { live: JSON.stringify(st.getState().settlement), save: JSON.stringify(st.getState().savedSettlements[0].settlement), copy: JSON.stringify(st.getState().savedSettlements[0].aiData), liveCopy: JSON.stringify(st.getState().aiSettlement) };
+    await st.getState().queueEdit('rename-faction', { factionIndex: fi, newName: 'Zyx Quorum' });
+    const r = await st.getState().commitPendingEdits(); await settle();
+    const renamed = st.getState().settlement.powerStructure.factions[fi].faction === 'Zyx Quorum';
+    const copyRenamed = JSON.stringify(st.getState().savedSettlements[0].aiData) !== before.copy;
+    const token = (st.getState().pendingEditReceipts || []).map((x) => x?.undoToken).find((t) => t?.kind === 'snapshot') || r?.receipts?.map((x) => x?.undoToken).find(Boolean);
+    const typedBack = powerNameHeldBy(st.getState().settlement, 'Zyx Quorum', P);
+    const rev = token ? st.getState().revertToSnapshot({ saveId: token.saveId, snapshotId: token.snapshotId }) : null; await settle();
+    const s = st.getState();
+    appendFileSync(process.env.OUT, `${JSON.stringify({ key, P, carry: carries.has(key), renamed, copyRenamed, token: !!token, reverted: !!rev, typedBack: typedBack ? typedBack.kind : null,
+      equal: { live: JSON.stringify(s.settlement) === before.live, save: JSON.stringify(s.savedSettlements[0].settlement) === before.save, copy: JSON.stringify(s.savedSettlements[0].aiData) === before.copy, liveCopy: JSON.stringify(s.aiSettlement) === before.liveCopy },
+      history: (s.savedSettlements[0].versionHistory || []).length })}\n`);
+  }
+}, 14_400_000);

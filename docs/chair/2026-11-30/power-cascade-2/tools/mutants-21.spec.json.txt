@@ -1,0 +1,370 @@
+[
+ {
+  "id": "f1",
+  "what": "FORK: the door matches by plain substring, not the cascade's matcher",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "writtenFormsOf(carrier, of).some((form) => powerNameHits(form, name))",
+  "new": "writtenFormsOf(carrier, of).some((form) => form.includes(name))",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "f2",
+  "what": "FORK: the hit is its own case-blind word match, not the substitution",
+  "file": "src/domain/powerNameMatch.js",
+  "old": "  return typeof text === 'string' && !!oldName && substitutePowerName(text, oldName, PROBE) !== text;",
+  "new": "  return typeof text === 'string' && !!oldName && new RegExp(`${WORD_STARTS}${escapeForRegex(oldName)}${WORD_ENDS}`, 'iu').test(text);",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f3",
+  "what": "FORK: the cascade keeps a matcher of its own without the said form",
+  "file": "src/domain/factionRename.js",
+  "old": "  if (!text.includes('\\u27E6')) return substitutePowerName(text, oldName, newName);",
+  "new": "  if (!text.includes('\\u27E6')) return text.replace(new RegExp(`${WORD_STARTS}${escapeForRegex(oldName)}${WORD_ENDS}`, 'gu'), () => newName);",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "f4",
+  "what": "the door reads only whole names (no prose, article or possessive forms)",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  const forms = [name, `${name}'s`, `${name}\u2019s`];\n  if (of === 'power') {",
+  "new": "  const forms = [name];\n  if (of === 'none') {",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "f5",
+  "what": "quarters not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  for (const q of list(s?.spatialLayout?.quarters)) { const n = nameField(q); if (n) out.push(['quarter', n]); }\n",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f6",
+  "what": "the town not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  if (town) out.push(['town', town]);",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "f7",
+  "what": "houses not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  for (const h of list(s?.institutions)) { const n = nameField(h); if (n) out.push(['house', n]); }\n",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js"
+  ]
+ },
+ {
+  "id": "f8",
+  "what": "people's names not read for the carried case",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  for (const p of list(s?.npcs)) { const n = nameField(p); if (n) out.push(['person', n]); }\n",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "f9",
+  "what": "the carried sentence not printed (the person's instead)",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  if (held.kind === 'carried') {",
+  "new": "  if (held.kind === 'none') {",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "f10",
+  "what": "the composer filters only people again",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "options: g.options.filter((o) => !powerNameHeldBy(settlement, '', o.name, copy)) }))",
+  "new": "options: g.options.filter((o) => powerNameHeldBy(settlement, '', o.name, copy)?.kind !== 'person') }))",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "f11",
+  "what": "the power's own rows counted as a carrier",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "const n = powerLabel(row); if (n && n !== own) out.push(['power', n]);",
+  "new": "const n = powerLabel(row); if (n) out.push(['power', n]);",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "f12",
+  "what": "the carried case reported as a person",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "return { kind: 'carried', name, carrier, of };",
+  "new": "return { kind: 'person', name };",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx"
+  ]
+ },
+ {
+  "id": "s1",
+  "what": "124e-16: the capital article arm back to sentence heads only",
+  "file": "src/domain/powerNameMatch.js",
+  "old": "  const headAt = oldName === `The ${bodyOld}` ? `(?<=${SENTENCE_HEAD})` : WORD_STARTS;",
+  "new": "  const headAt = `(?<=${SENTENCE_HEAD})`;",
+  "tests": [
+   "tests/domain/powerRenameSaidForms.test.js",
+   "tests/store/powerRenameAiCopyOnce.test.js"
+  ]
+ },
+ {
+  "id": "s2",
+  "what": "124e-16: the capital article arm writes the bare name",
+  "file": "src/domain/powerNameMatch.js",
+  "old": "    if (g.head !== undefined) return `The ${bodyNew}`;",
+  "new": "    if (g.head !== undefined) return newName;",
+  "tests": [
+   "tests/domain/powerRenameSaidForms.test.js"
+  ]
+ },
+ {
+  "id": "s3",
+  "what": "124e-16: the lower article arm writes the capital",
+  "file": "src/domain/powerNameMatch.js",
+  "old": "    if (g.inside !== undefined) return `the ${bodyNew}`;",
+  "new": "    if (g.inside !== undefined) return `The ${bodyNew}`;",
+  "tests": [
+   "tests/domain/powerRenameSaidForms.test.js"
+  ]
+ },
+ {
+  "id": "s4",
+  "what": "124e-16: the said arm writes the label",
+  "file": "src/domain/powerNameMatch.js",
+  "old": "    return saidNew;\n",
+  "new": "    return newName;\n",
+  "tests": [
+   "tests/domain/powerRenameSaidForms.test.js",
+   "tests/domain/powerRenameFormsHeld.test.js"
+  ]
+ },
+ {
+  "id": "k1",
+  "what": "124e-17: the identity rules not asked",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "if (label && label !== own && IDENTITY_KEYS.some((key) => key(label) === key(name))) return",
+  "new": "if (label && label !== own && false) return",
+  "tests": [
+   "tests/store/powerRenameGuardKeys.test.jsx"
+  ]
+ },
+ {
+  "id": "k2",
+  "what": "124e-17: a person's name in another case not refused",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "if (n && n.toLowerCase() === name.toLowerCase()) return",
+  "new": "if (n && n === name.toLowerCase() + '\\u0000') return",
+  "tests": [
+   "tests/store/powerRenameGuardKeys.test.jsx"
+  ]
+ },
+ {
+  "id": "k3",
+  "what": "124e-17: only factionIdFromName asked (a fork of the list)",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "const IDENTITY_KEYS = [factionIdFromName, stablePart, (name) => ladderFactionKey({ faction: name })];",
+  "new": "const IDENTITY_KEYS = [factionIdFromName];",
+  "tests": [
+   "tests/store/powerRenameGuardKeys.test.jsx"
+  ]
+ },
+ {
+  "id": "t1",
+  "what": "124e-19: the town's text not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  if (textHolds(s, copy, own, name)) return { kind: 'carried', name, carrier: null, of: 'text' };",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx"
+  ]
+ },
+ {
+  "id": "t2",
+  "what": "124e-19: the copy's own prose not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "take(generic, t, !HOMES.has(generic) && !LEDGERS.has(generic) && twin.get(path) !== t);",
+  "new": "take(generic, t, false);",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx"
+  ]
+ },
+ {
+  "id": "t3",
+  "what": "124e-19: ledgers read (every leaf of the record)",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "for (const [path, generic, t] of leavesOf(settlement)) { twin.set(path, t); take(generic, t, false); }",
+  "new": "for (const [path, generic, t] of leavesOf(settlement)) { twin.set(path, t); take(generic, t, true); }",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx"
+  ]
+ },
+ {
+  "id": "t4",
+  "what": "124e-19: tokens the cascade never touches read as text",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "prose.join(SEP).replace(UNTOUCHED_TOKEN, MASK)",
+  "new": "prose.join(SEP)",
+  "tests": [
+   "tests/store/powerRenameAiCopySecondTarget.test.js"
+  ]
+ },
+ {
+  "id": "t5",
+  "what": "124e-19: the tension read beside its titles",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "h.kind === 'prose' && h.path !== 'relationships[].tension'",
+  "new": "h.kind === 'prose'",
+  "tests": [
+   "tests/domain/powerRenameCascadeHomes.test.js"
+  ]
+ },
+ {
+  "id": "t6",
+  "what": "124e-19: the power's own name not masked",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "powerNameHits(own ? substitutePowerName(joined, own, MASK) : joined, name)",
+  "new": "powerNameHits(joined, name)",
+  "tests": [
+   "tests/store/powerRenameGuardCarried.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx"
+  ]
+ },
+ {
+  "id": "t7",
+  "what": "124e-19: a key home that IS the name not read",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "return keys.has(name) || powerNameHits(",
+  "new": "return powerNameHits(",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx"
+  ]
+ },
+ {
+  "id": "b1",
+  "what": "124e-19 (3): a token in another case or a house's words moves",
+  "file": "src/domain/factionRename.js",
+  "old": "    if (token[1] === 'entity' && !powerNameHits(token[3], oldName)) return part;\n",
+  "new": "",
+  "tests": [
+   "tests/domain/powerRenameBornTokens.test.js"
+  ]
+ },
+ {
+  "id": "d1",
+  "what": "door: the store's writer does not read the copy",
+  "file": "src/store/settlementRenameHelpers.js",
+  "old": "const held = powerNameHeldBy(get().settlement, oldName, trimmed, copyOf(get()));",
+  "new": "const held = powerNameHeldBy(get().settlement, oldName, trimmed);",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx"
+  ]
+ },
+ {
+  "id": "d2",
+  "what": "door: the library's writer does not read the copy",
+  "file": "src/components/settlements/helpers.js",
+  "old": "powerNameHeldBy(save?.settlement, oldName, newName, save?.aiData)) return save;",
+  "new": "powerNameHeldBy(save?.settlement, oldName, newName)) return save;",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx"
+  ]
+ },
+ {
+  "id": "d3",
+  "what": "door: Edit Names does not read the copy",
+  "file": "src/components/settlementDetail/SettlementDetailEditNames.jsx",
+  "old": "powerNameHeldBy(settlement, name, editDraft, aiData);",
+  "new": "powerNameHeldBy(settlement, name, editDraft);",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx"
+  ]
+ },
+ {
+  "id": "d4",
+  "what": "door: the Workbench field does not read the copy",
+  "file": "src/components/dossier/WorkbenchFactionRename.jsx",
+  "old": "powerNameHeldBy(settlement, currentName, draft, { aiSettlement, aiDailyLife });",
+  "new": "powerNameHeldBy(settlement, currentName, draft);",
+  "tests": [
+   "tests/components/workbenchFactionRename.test.jsx"
+  ]
+ },
+ {
+  "id": "d5",
+  "what": "door: the queue does not read the copy",
+  "file": "src/store/settlementPendingEdits.js",
+  "old": "powerNameHeldBy(settlement, target.currentName, payload.newName, copy);",
+  "new": "powerNameHeldBy(settlement, target.currentName, payload.newName);",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx"
+  ]
+ },
+ {
+  "id": "d6",
+  "what": "door: the composer does not read the copy",
+  "file": "src/components/settlement/EventComposer.jsx",
+  "old": "settlement, { aiSettlement: aiCopy, aiDailyLife: aiDaily }), [settlement",
+  "new": "settlement), [settlement",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx",
+   "tests/store/powerRenameGuard.test.jsx"
+  ]
+ },
+ {
+  "id": "h1",
+  "what": "124e-20: the cascade gains a home it does not declare (the trace)",
+  "file": "src/domain/factionRename.js",
+  "old": "    mark('powerStructure.recentConflict', rewriteProse(power, 'recentConflict', oldName, newName, tokens));",
+  "new": "    mark('powerStructure.recentConflict', rewriteProse(power, 'recentConflict', oldName, newName, tokens));\n    for (const tr of listOf(settlement.simulationTrace) || []) for (const cz of listOf(tr?.causes) || []) if (isRecord(cz)) rewriteProse(cz, 'reason', oldName, newName, tokens);",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx"
+  ]
+ },
+ {
+  "id": "h2",
+  "what": "124e-20: the scan keeps a list of its own",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "const PROSE_HOMES = new Set(FACTION_RENAME_SURFACES.filter((h) => h.kind === 'prose' && h.path !== 'relationships[].tension').map((h) => h.path));",
+  "new": "const PROSE_HOMES = new Set(['npcs[].goal.short', 'npcs[].goal.long', 'coherenceNotes[].note']);",
+  "tests": [
+   "tests/store/powerRenameGuardText.test.jsx"
+  ]
+ },
+ {
+  "id": "r1",
+  "what": "124e-21: the other order (the exact name first where the old name is \"The <body>\")",
+  "file": "src/domain/powerNameMatch.js",
+  "old": "  const wholeFirst = oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`);",
+  "new": "  const wholeFirst = (oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`)) || oldName === `The ${bodyOld}`;",
+  "tests": [
+   "tests/domain/powerRenameTheNames.test.js"
+  ]
+ }
+]

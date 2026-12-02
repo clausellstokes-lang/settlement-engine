@@ -1,0 +1,43 @@
+// POWER-CASCADE 2, ruling 124e-24 (F10): AFTER 124e-20, the born powers whose born name cannot be typed back. Every power of the
+// 1,800 births (C, V), a narrated save (the copy built by the server's own code): renamed "Zyx Quorum" (record and copy, the
+// cascade and the copy's pass), then the door asked for the born name back with that copy. Refusals by kind and, for the town's
+// text, the leaf paths the born name's arms still hit. Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import { powerNameHeldBy } from 'TREE/src/domain/powerNameHeld.js';
+import { powerNameHits, substitutePowerName } from 'TREE/src/domain/powerNameMatch.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const refine = (v) => (typeof v === 'string' ? `R⟨${v}⟩` : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : refine(x)])) : v);
+function server(record) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.powerStructure?.factions || []).map((f) => f.faction).join('; ')}⟩`;
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) { let p; try { p = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; } if (p == null) continue; try { spec.apply(c, refine(p)); } catch { /* shape */ } }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+const leaves = (v, p = '', g = '', o = []) => { if (typeof v === 'string') o.push([p, g, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, `${g}[]`, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, p ? `${p}.${k}` : k, g ? `${g}.${k}` : k, o); return o; };
+it('putback', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const copy0 = { aiSettlement: server(born), aiDailyLife: null };
+    for (const f of born.powerStructure.factions) {
+      const P = String(f.faction ?? f.name);
+      const rec = clone(born); FR.applyFactionRenameToSettlement(rec, P, 'Zyx Quorum', { storeKind: true });
+      const ai = NM.applyPowerRenameToAiData(copy0, FR.powerRenameOfAiCopy(rec, P, 'Zyx Quorum', { storeKind: true }));
+      const held = powerNameHeldBy(rec, 'Zyx Quorum', P, ai);
+      if (!held) continue;
+      // where the born name's arms still hit (record and copy), outside the new name's own text
+      const hits = [];
+      for (const [side, v] of [['rec', rec], ['copy', ai.aiSettlement]]) for (const [p, g, t] of leaves(v)) { if (powerNameHits(substitutePowerName(t, 'Zyx Quorum', '\u0002'), P)) hits.push(`${side}:${g}`); }
+      appendFileSync(process.env.OUT, `${JSON.stringify({ key: row.key, P, held, hits: [...new Set(hits)].slice(0, 12) })}\n`);
+    }
+  }
+}, 14_400_000);
