@@ -214,5 +214,21 @@ back to `factionIdFromName(n)`) red 2 of 3.
   `/settlements floored 866 -> 867`: 124e's +1 (JB-3), CARRIED RED BY NAME, re-measured once on the final tree.
 - CARRIED RED BY NAME until the final tree: `editCorpusRatchet` A8 (JB-2) and its pair (JB-1 (4)); the phone census (JB-3).
 
-## NEXT: 124d's final sha (the chair's message); then the final registers by their doors (A8 and the pair by measurement;
-the phone census; the writer-reach door, JB-5; the wiring census; the lighting census LAST); then gates (a) to (h).
+### 124d — CONFIRMED: merged fourth (81fdbffcb, 0bd05c0ea), then its final tip on top (671640401, 4228c81b6)
+
+- 81fdbffcb merged with the conflicted paths taken from the prepared merge (358ef83d7, diffs above); K12-S37 merged clean. The
+  chair's stopper hold found it merged locally and unpushed; RULED K12-S39 (124d stays): pushed 0bd05c0ea. Its final tip
+  671640401 (K12-S38, K12-S40: the guard filter removed in `personRename.js`; tests; `personRenameDuringAdvance` carries `selfId`)
+  merged on top (4228c81b6): one conflict, the lighting census (the join's side; its door last). Pushed.
+- Births: equal to the previous join 1,800 of 1,800; against the base 1,317 (the union of 128 and 127).
+- 124d's and 124e's 50 test files at 0bd05c0ea: 494 passed, 6 red: `editCorpusRatchet` A3, A4, A7 (the line's) and A8 (the held
+  pin); `personRenameDuringAdvance` (a) (red at 124d's own tip too: `selfId`; cured in 671640401); `personRenameAiCopyServerBar`
+  (1) "anti-vacuity … expected 63 to be 62". That last is GREEN at 124d's tip; PLACED (JB-6) by scratch merges: 127+124d 63,
+  128-new+124d 62, base+124d 62. Every counted leaf dumped on both trees: 61 the same, 6 the same leaf paths in 127's title forms,
+  ONE new: V dp-town-11 `.connectionsMap[7].from` "Christophoros Comnenus (the master baker)" (127 re-deals that town). With the pin
+  at 63 (scratch, not committed) all 8 of the bar's tests green. RULED JB-6: a count following from 127's births; moved by
+  measurement in its own commit. The cause inside 127's re-deal is INFERRED, not traced.
+- 124d's own tip also reads the phone census `/settlements` 867 (unreported; JB-3).
+
+## NEXT: the end-of-join registers once, in order (JB-6's pin; A8's count; the pair; the phone-floor rows; the writer-reach door,
+JB-5; the wiring census if stale; the lighting census LAST); then gates (a) to (h); then `JOIN B <sha>`.
