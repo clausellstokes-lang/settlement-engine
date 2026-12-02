@@ -771,3 +771,21 @@ finding outside the leak; pull request #74.
   buckets and his upsert works; another user and a visitor read 0. A SECOND run of those bytes errors on the first
   unguarded `drop policy` and changes nothing more (told to the owner as one-time). (a) and (b) re-run on the exact
   bytes: 0 failures, the same end; 212 unchanged. The builder's claims; READER 130 judges them.
+- 00:02 UTC on 2026-12-02: **READER 127-4's CENSUS (65 printers, 7 hard cases, 40 deciding reads; `reader-127-4/CENSUS-127-33.md` at 7d90d3658; the chair's ask
+  of 22:51 reached it at 23:41, after its FINAL); IT CORRECTS ONE PREMISE OF 127-33; RULING 127-35.** 127-33 said every
+  rule reads what it read at the line "by construction" once `role` is the base word; that holds only if `role` is the
+  line's word for EVERY person: 127's TITLE forms also sit in `role` (M-1b), and a reroll of an edited woman dean,
+  bishop or priest duplicates her house's face in 278 of 1,200 rerolls at 61c58ed56 against 8 of 1,200 at the line
+  (dean 217 against 8, bishop 61 against 0; 36 towns worse, none better; CONFIRMED by the reader). And "by construction"
+  fails wherever a printer's output is STORED and later read by a rule (the kill stamp). **RULED 127-35 (sent to join
+  the builder's turn, an ACK asked):** (1) `role` holds the line's word for every face; the title stays minted; the
+  door prints both the office form and the title-role form from the stored title; M-1b and the representatives test
+  move with it (127-34 (e)'s count is over every person); (2) the bars red first: the office 392 of 7,700 and 408 of
+  8,100 to 0; the title-roles 278 of 1,200 to the line's 8, no town worse; (3) the door is never called where a string
+  is written into the record: the kill stamp stays base, `pending.outgoingRole` as stored, the door at `cardOfficeOf`'s
+  printing callers; (4) `titleWordKey`'s table maps every printable form back to its office, tested, a mutant red; (5)
+  both searches index the printed form; (6) the six composers take the door; (7) THE SEVEN HARD CASES (a string only):
+  no new stored field in this point; a lookup already there is used; otherwise the site prints the line's word and is a
+  NAMED LIMIT counted per site, never a form guessed from `gender`; (8) the narrator's prompt source reads `role` six
+  times and is not changed or rebuilt in this point: the AI writes the line's word for her, measured and named.
+- 00:02 UTC on 2026-12-02: the 00:07 check-in is due; its table follows.
