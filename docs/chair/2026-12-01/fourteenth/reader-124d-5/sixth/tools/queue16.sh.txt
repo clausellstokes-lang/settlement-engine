@@ -1,0 +1,6 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING: after queue 15, the undo (2d) over the 263 on the tip, then the line.
+until grep -q "^done" /home/user/r5/out/queue15.progress 2>/dev/null; do sleep 10; done
+bash /home/user/r5/run-probe.sh /home/user/wt/t6 zz_r6_undo undo-tip bracket; echo "undo-tip exit=$?" >> /home/user/r5/out/queue16.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r6_undo undo-line bracket; echo "undo-line exit=$?" >> /home/user/r5/out/queue16.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue16.progress

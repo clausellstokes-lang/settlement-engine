@@ -1,0 +1,54 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), THE SIXTH READING (2a): A CASE OR SPACING VARIANT OF ANOTHER PERSON's NAME, taken through the real
+// store (the guard compares trimmed, case kept): do two cards then share a key the product derives from a name? The keys read:
+// `entityLinks.js :: localNpcId` (lower-cased, the first card wins: the dossier's NPC-agency links, its rivals, a neighbour's
+// contact), `entityIdFor` / `entityAnchor` (id first, a slug of the name without one), and the render's own mention linker on
+// every record leaf (`linkMentions`: exact names). Every bracketed person of SEEDS with a same-base namesake Q. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { buildDossierEntityIndex, localNpcId, entityAnchor, slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
+import { linkMentions } from '../../src/domain/dossier/linkMentions.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const S = () => useStore.getState(); let SAVE = 's'; let seq = 0;
+function open(rec) { seq += 1; SAVE = `save-ck-${seq}`; const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: null }; useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e); }
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+it('case and spacing variants', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = born.npcs.map((n) => n.name);
+    for (let i = 0; i < people.length; i += 1) {
+      const P = people[i]; const m = BR.exec(P); if (!m) continue;
+      const qi = people.findIndex((x, j) => j !== i && (BR.exec(x)?.[1] ?? x) === m[1]); if (qi < 0) continue;
+      const Q = people[qi]; const idP = born.npcs[i].id; const idQ = born.npcs[qi].id;
+      const out = { seed: row.seed, P, Q, variants: {} };
+      for (const [tag, name] of [['caseQ', Q.toLowerCase()], ['upperQ', Q.toUpperCase()], ['spaceQ', Q.replace(' ', '  ')], ['caseOwn', P.toLowerCase()], ['nbspQ', Q.replace(' ', ' ')]]) {
+        open(born);
+        const ret = await S().renameNPC(i, name); await new Promise((r) => setTimeout(r, 5));
+        const rec = clone(S().settlement); const card = rec.npcs[i].name;
+        const index = buildDossierEntityIndex(rec);
+        const lq = localNpcId(index, Q); const lp = localNpcId(index, card);
+        // the render's linker on every record leaf: leaves whose links name the other one
+        const bornIndex = buildDossierEntityIndex(born);
+        let wrong = 0; let lost = 0; const ex = [];
+        const bl = new Map(leaves(born)); const nl = new Map(leaves(rec));
+        for (const [q, t] of nl) {
+          const a = linkMentions(bl.get(q) ?? '', bornIndex).filter((s) => s.type === 'link').map((s) => s.id).sort().join(',');
+          const z = linkMentions(t, index).filter((s) => s.type === 'link').map((s) => s.id).sort().join(',');
+          if (a !== z) { if (z.split(',').some((x) => x && !a.split(',').includes(x))) wrong += 1; else lost += 1; if (ex.length < 3) ex.push(`${q}: born [${a}] now [${z}]: ${t.slice(0, 120)}`); }
+        }
+        out.variants[tag] = { name, refused: !!(ret && ret.refused), card,
+          localNpcIdOfQ: lq === idQ ? 'Q' : lq === idP ? 'P (WRONG)' : String(lq), localNpcIdOfP: lp === idP ? 'P' : lp === idQ ? 'Q (WRONG)' : String(lp),
+          anchorsEqual: entityAnchor('npc', rec.npcs[i]) === entityAnchor('npc', rec.npcs[qi]), slugsEqual: slugifyEntity(card) === slugifyEntity(Q), linkLeavesGained: wrong, linkLeavesLost: lost, ex };
+      }
+      appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+    }
+  }
+}, 3600000);

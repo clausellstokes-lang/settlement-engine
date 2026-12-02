@@ -1,0 +1,136 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), THE SIXTH READING (2b): THE WRITTEN-FORM GRID. (Header of zz_r5_every kept below for its helpers.) THE EVERY-LEAF COLUMN (the chair's K12-S17, split by K12-S18's predicate). The copy built by
+// the narrative server's own passes in the BUILDER'S answer shape (B: from/who name the people, to/via powers and houses, half the
+// who two-party), as PROBE REFS builds it, nothing planted. Every bracketed person of SEEDS, four acts from a fresh open through the
+// REAL store: D a free name; A the bracket dropped (the bare base a namesake shares); B then the born name put back; C dropped, then a
+// free name. After each act, on EVERY string leaf of the record and of the copy (tokens read as shown):
+//   the leaves not as born (path, born text, text now); the leaves holding a form the person no longer bears (the born name or its
+//   stripped possessive; the free name's forms where the person bears another); a doubled or stacked bracket, a bracket followed by
+//   its role's possessive, a doubled word, more than at birth; a living person named that the leaf did not name at birth (the
+//   person's own forms read as the person; an exact name names its bearer alone; a bare base that is no one's exact name names
+//   every sharer); for the copy: whether a held form sits in a token keyed to the person's id, and whether the leaf is the record's
+//   own words (its path and born text the record's); and, where REASONS is set (the tip), the record's own no-id rule at each act:
+//   null or not, and why (K12-S4 the new name held; K12-S2 (2) the old name another's printed form; K12-S7 the new name another's
+//   printed form; the do-nothing rule), with each held leaf's text before the act read by that rule (moved or not). FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const TOKEN = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu;
+const norm = (t) => String(t).replace(TOKEN, (_m, _mode, _id, shown) => shown).split('R⟨').join('').split('⟩').join('');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const ai = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement ?? null);
+function open(rec, copy) {
+  seq += 1; SAVE = `save-r5every-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answerB(key, payload) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  if (key === 'connectionsMap') return { items: n.map((x, j) => ({ from: x.name, to: f[j % Math.max(1, f.length)]?.name || i[0]?.name || n[(j + 1) % n.length]?.name, via: i[j % Math.max(1, i.length)]?.name || '', nature: 'owes money to' })).filter((x) => x.from && x.to) };
+  if (key === 'frictionPoints') return { items: n.slice(0, 4).map((x, j) => (j % 2 === 0 ? { who: x.name, what: `R⟨${x.name} resents ${f[0]?.name || 'the council'} for an old slight.⟩` } : { who: `${x.name} and ${n[0].name}`, what: `R⟨${x.name} owes ${n[0].name} a debt.⟩` })) };
+  if (key === 'tabNotes') { const nm = n.map((x) => x.name); return { npcs: `R⟨${nm.join(', ')} hold the threads here.⟩`, power: `R⟨${f.map((x) => x.name).join(' and ')} weigh on ${nm[0] || 'the town'}.⟩` }; }
+  if (key === 'identityMarkers') return { items: ['R⟨a bell that rings at noon⟩'] };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.npcs || []).map((n) => n?.name).filter(Boolean).join(', ')}: these people hold the town.⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue;
+    try { spec.apply(c, answerB(key, payload)); } catch { /* the shape does not fit */ }
+  }
+  wrapEntityRefsInProse(c);
+  return scrubClerkRegister(c);
+}
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const words = (alts) => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${[...new Set(alts)].filter(Boolean).sort((a, b) => b.length - a.length).map(esc).join('|')})(?![\\p{L}\\p{N}_])`, 'gu');
+const poss = (n) => { const m = BR.exec(n || ''); return m ? `${m[1]} ${m[2]}'s` : null; };
+const baseOf = (n) => BR.exec(n || '')?.[1] ?? n;
+const KINDS = { dbr: /\(([^()]+)\)\s*\(\1\)/gu, stk: /\)\s*\(/gu, rposs: /\(([^()]+)\)\s+\1'?s(?![\p{L}])/gu, dword: /(?<![\p{L}\p{N}_])(\p{L}{2,})\s+\1(?![\p{L}\p{N}_])/giu };
+const count = (re, t) => { re.lastIndex = 0; let n = 0; while (re.exec(t)) n += 1; re.lastIndex = 0; return n; };
+const kindsOf = (now, born) => Object.entries(KINDS).filter(([, re]) => count(re, now) > count(re, born ?? '')).map(([k]) => k);
+function namer(cards, stale = [], staleId = '') {
+  const by = new Map();
+  const add = (f, id) => { if (f && !(by.get(f) || []).includes(id)) by.set(f, [...(by.get(f) || []), id]); };
+  for (const c of cards) for (const f of [c.name, poss(c.name)]) add(f, c.id);
+  const exact = new Set(by.keys());
+  for (const c of cards) { const b = BR.test(c.name) ? BR.exec(c.name)[1] : null; if (b && !exact.has(b)) add(b, c.id); }
+  for (const f of stale) if (!by.has(f)) add(f, staleId);
+  const re = words([...by.keys()]);
+  return (t) => { const ids = new Set(); re.lastIndex = 0; let m; while ((m = re.exec(t))) for (const id of by.get(m[0]) || []) ids.add(id); re.lastIndex = 0; return ids; };
+}
+
+
+// THE GRID (the chair's (2b)): every form the narration can write a person in, at every position class, PLANTED in the copy
+// (`zzGrid[]`, copy-only prose the copy walk reads like any other), the copy built by the server's own passes (shape B). Every
+// person of SEEDS (bracketed or not); the rename to a fresh name F ("Odalric Venn", and for a bracketed person also with the
+// role's bracket), then back to the born name, through the real store. Per planted string: what the forward rename wrote
+// (moved / kept / broken / other), and whether the put-back returned it byte for byte. FACTS only.
+const POS = {
+  start: (x) => `${x} keeps the ledger.`, period: (x) => `The bell rang. ${x} keeps the ledger.`, bang: (x) => `The bell rang! ${x} keeps the ledger.`,
+  question: (x) => `Who rang? ${x} keeps the ledger.`, colon: (x) => `Note: ${x} keeps the ledger.`, semicolon: (x) => `The bell rang; ${x} keeps the ledger.`,
+  comma: (x) => `The bell rang, ${x} keeps the ledger.`, quote: (x) => `"${x} keeps the ledger," they say.`, curly: (x) => `“${x} keeps the ledger,” they say.`,
+  bracket: (x) => `(${x} keeps the ledger.)`, emdash: (x) => `The bell rang — ${x} keeps the ledger.`, hyphen: (x) => `The bell rang - ${x} keeps the ledger.`,
+  mid: (x) => `They say that ${x} keeps the ledger.`, end: (x) => `The ledger is kept by ${x}.`,
+};
+const BROKEN = [/\(([^()]+)\)\s*\(\1\)/u, /\)\s*\(/u, /\(([^()]+)\)\s+\1'?s(?![\p{L}])/u, /(?<![\p{L}\p{N}_])(\p{L}{2,})\s+\1(?![\p{L}\p{N}_])/iu];
+it('the written-form grid', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    const copy0 = narrate(born);
+    const out = { seed: row.seed, persons: [] };
+    for (let i = 0; i < people.length; i += 1) {
+      const P = people[i]; const m = BR.exec(P); const base = m ? m[1] : P; const role = m ? m[2] : null;
+      const ws = base.split(/\s+/);
+      const FORMS = { full: P, possFull: `${P}'s`, titleFull: `Lord ${P}` };
+      if (m) Object.assign(FORMS, { bare: base, possStripped: poss(P), possBare: `${base}'s`, titleBare: `Lord ${base}` });
+      if (ws.length > 1) Object.assign(FORMS, { first: ws[0], last: ws[ws.length - 1], titleLast: `Master ${ws[ws.length - 1]}` });
+      const grid = []; const keys = [];
+      for (const [fk, fv] of Object.entries(FORMS)) for (const [pk, pf] of Object.entries(POS)) { grid.push(pf(fv)); keys.push(`${fk}@${pk}`); }
+      const copyG = clone(copy0); copyG.zzGrid = grid;
+      const per = { P, namesake: people.some((x, j) => j !== i && (BR.exec(x)?.[1] ?? x) === base), acts: {} };
+      for (const [tag, F] of [['f', NEW], ...(role ? [['fr', `${NEW} (${role})`]] : [])]) {
+        open(born, copyG);
+        const ret1 = await S().renameNPC(i, F); await settle();
+        const refused = !!(ret1 && typeof ret1 === 'object' && ret1.refused);
+        const fwd = (ai()?.zzGrid || []).map((t) => norm(t));
+        const ret2 = refused ? null : await S().renameNPC(i, P); if (!refused) await settle();
+        const back = (ai()?.zzGrid || []).map((t) => norm(t));
+        const NF = { full: F, possFull: `${F}'s`, titleFull: `Lord ${F}`, possStripped: poss(F) || `${F}'s` };
+        const rows = keys.map((k, j) => {
+          const [fk, pk] = k.split('@'); const before = grid[j]; const after = fwd[j];
+          const ideal = NF[fk] ? POS[pk](NF[fk]) : null;
+          const cls = after === before ? 'kept' : BROKEN.some((re) => re.test(after) && !re.test(before)) ? 'broken' : ideal && after === ideal ? 'moved' : 'other';
+          return [k, cls, back[j] === before ? 1 : 0, cls === 'other' || cls === 'broken' || back[j] !== before ? [after?.slice(0, 120), back[j]?.slice(0, 120)] : undefined];
+        });
+        per.acts[tag] = { refused, rows };
+      }
+      out.persons.push(per);
+    }
+    say(out);
+  }
+}, 7200000);

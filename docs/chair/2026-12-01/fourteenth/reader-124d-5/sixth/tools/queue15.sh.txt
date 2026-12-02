@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING (tip 412d798ac at /home/user/wt/t6): the walk with the guard, one heavy run at a time.
+#   R1 the tip, every letter (the chair's, K12-S21's, the unguarded stored names, the case / space / title variants), length 3
+#   R2 the line, the letters that survive the guard at the tip, length 3
+#   R3 the tip, the chair's alphabet and h, length 4;  R4 the line, its survivors, length 4
+bash /home/user/r5/run-probe.sh /home/user/wt/t6 zz_r6_walk r1-tip orders MAXLEN=3 RENDER=1 LETTERS=f,fr,b,P,x,h,w,s,i,pw,q,t,u1,u2,u3,cq,sq,cp,lq; echo "r1 exit=$?" >> /home/user/r5/out/queue15.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r6_walk r2-line orders MAXLEN=3 RENDER=1 LETTERS=f,fr,P,h,u1,u2,u3,cq,sq,cp,lq; echo "r2 exit=$?" >> /home/user/r5/out/queue15.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/t6 zz_r6_walk r3-tip orders MAXLEN=4 RENDER=1 LETTERS=f,fr,b,P,x,h; echo "r3 exit=$?" >> /home/user/r5/out/queue15.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r6_walk r4-line orders MAXLEN=4 RENDER=1 LETTERS=f,fr,P,h; echo "r4 exit=$?" >> /home/user/r5/out/queue15.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue15.progress

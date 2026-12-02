@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), THE SIXTH READING: the sums of zz_r6_walk per tree, by the class of a chain (the letters other than
+# f, fr, P it holds), and the tip beside the line on the chains that survive the guard.
+# usage: analyze-r6.py tip=<dir> [line=<dir>]
+import json, sys, collections, os, re
+trees = dict(a.split('=', 1) for a in sys.argv[1:])
+gen = lambda p: re.sub(r'\[\d+\]', '[]', p)
+REFS = {'.connectionsMap[].from', '.connectionsMap[].to', '.connectionsMap[].via', '.frictionPoints[].who'}
+def load(d):
+    out = {}
+    for K in 'CV':
+        f = f'{d}/zz_r6_walk-{K}.jsonl'
+        if not os.path.exists(f): continue
+        for line in open(f):
+            o = json.loads(line)
+            if o.get('skipped'): continue
+            out[(K, o['seed'], o['P'])] = o
+    return out
+data = {t: load(d) for t, d in trees.items()}
+def cls(s):
+    k = [x for x in s.split('>') if x not in ('f', 'fr', 'P')]
+    return '+'.join(sorted(set(k))) or 'plain'
+for t, D in data.items():
+    print('=' * 110); print('TREE', t, 'people', len(D))
+    ref = collections.Counter(); tot = collections.Counter(); by = collections.defaultdict(collections.Counter); ex = collections.defaultdict(list)
+    for key, o in D.items():
+        for r in o['rows']:
+            if r.get('refused'):
+                ref['refused acts'] += 1; ref[f"refused {r['s'].split('>')[-1]} ({r['kind']}, {'held' if r['held'] else 'form'})"] += 1
+                if not r['byteEqual']: ref['REFUSED BUT NOT BYTE-EQUAL'] += 1; ex['not byte-equal'].append(f"{key} {r['s']}")
+                continue
+            c = cls(r['s']); tot['surviving nodes'] += 1; by[c]['nodes'] += 1
+            for k in ('I1r', 'I1c', 'I2r', 'I2c', 'consLost', 'consGained', 'linkLost', 'linkGained', 'tokDiff'):
+                if r.get(k): by[c][k] += r[k]; by[c][k + ' nodes'] += 1
+            if r['s'].endswith('P'):
+                by[c]['put-backs'] += 1
+                if r['dRN']: by[c]['put-back record off'] += 1
+                if r['dCN']: by[c]['put-back copy off'] += 1
+            for k in ('I1r', 'I1c', 'I2r', 'I2c'):
+                if r.get(k) and len(ex[f'{k} {c}']) < 2: ex[f'{k} {c}'].append(f"{key[1]} {key[2]} [{r['s']}] " + ' | '.join(e[:170] for e in r['ex'] if e.startswith(k[:2]))[:400])
+            if r.get('consLost') and len(ex[f'consLost {c}']) < 3: ex[f'consLost {c}'].append(f"{key[1]} {key[2]} [{r['s']}] " + ' | '.join(e[:170] for e in r['consEx'] if 'LOST' in e)[:400])
+            if r.get('linkGained') and len(ex[f'linkGained {c}']) < 2: ex[f'linkGained {c}'].append(f"{key[1]} {key[2]} [{r['s']}] " + ' | '.join(e[:170] for e in r['linkEx'])[:400])
+            if r['s'].endswith('P') and r['dCN'] and len(ex[f'put-back copy off {c}']) < 2: ex[f'put-back copy off {c}'].append(f"{key[1]} {key[2]} [{r['s']}] copy off {r['dCN']}; " + ' | '.join(e[:150] for e in r['consEx'])[:400])
+    for k in sorted(ref): print('  ', k, ref[k])
+    print('   surviving nodes', tot['surviving nodes'])
+    for c in sorted(by, key=lambda x: (x != 'plain', x)):
+        v = by[c]; print(f'   [{c}] ' + ', '.join(f'{k} {v[k]}' for k in sorted(v)))
+    for k, v in ex.items():
+        for e in v: print('     ex', k, '|', e)
+if 'line' in data and 'tip' in data:
+    T, L = data['tip'], data['line']
+    W = collections.Counter(); B = collections.Counter(); wex = collections.defaultdict(list); paths = collections.Counter()
+    for key, o in T.items():
+        lo = L.get(key)
+        if not lo: continue
+        lrows = {r['s']: r for r in lo['rows'] if not r.get('refused')}
+        for r in o['rows']:
+            if r.get('refused'): continue
+            lr = lrows.get(r['s'])
+            if not lr: W['node missing on the line'] += 1; continue
+            c = cls(r['s'])
+            for side, pk in (('r', 'pathsR'), ('c', 'pathsC')):
+                tp, lp = o[pk], lo[pk]
+                ts = {tp[j] for j in r[f's{side}']}; ls = {lp[j] for j in lr[f's{side}']}
+                tb = {tp[j] for j in r[f'b{side}']}; lb = {lp[j] for j in lr[f'b{side}']}
+                for q in (ts - ls) | (tb - lb):
+                    g = gen(q); home = 'reference' if side == 'c' and g in REFS else 'other'
+                    W[f"[{c}] {'record' if side == 'r' else 'copy'} {home} {'broken' if q in tb - lb else 'stale'}"] += 1; paths[(c, side, g)] += 1
+                    if len(wex[c]) < 3: wex[c].append(f"{key[1]} {key[2]} [{r['s']}] {'record' if side == 'r' else 'copy'} {q}")
+                for q in (ls - ts) | (lb - tb): B[f"[{c}] {'record' if side == 'r' else 'copy'}"] += 1
+            # the put-back and the conservation, the tip against the line
+            if r['s'].endswith('P'):
+                if r['dCN'] and not lr['dCN']: W[f'[{c}] put-back: the copy not back, the line back'] += 1; wex[c + ' put-back'].append(f"{key[1]} {key[2]} [{r['s']}] tip copy off {r['dCN']} | line 0")
+                if r['dRN'] and not lr['dRN']: W[f'[{c}] put-back: the record not back, the line back'] += 1
+            if r.get('consLost', 0) > lr.get('consLost', 0): W[f'[{c}] conservation: more leaves LOST than the line'] += 1
+            if r.get('consGained', 0) > lr.get('consGained', 0): W[f'[{c}] conservation: more leaves GAINED than the line'] += 1
+            if r.get('I2r', 0) + r.get('I2c', 0) > lr.get('I2r', 0) + lr.get('I2c', 0): W[f'[{c}] I2 above the line'] += 1
+            if r.get('I1r', 0) + r.get('I1c', 0) > lr.get('I1r', 0) + lr.get('I1c', 0): W[f'[{c}] I1 above the line'] += 1
+            if r.get('linkGained', 0) > lr.get('linkGained', 0): W[f'[{c}] render links gained above the line'] += 1
+    print('=' * 110); print('THE TIP AGAINST THE LINE, the chains that survive the guard (leaf-nodes, or nodes where said)')
+    print('  WORSE:'); [print('   ', k, v) for k, v in sorted(W.items())]
+    print('  BETTER:'); [print('   ', k, v) for k, v in sorted(B.items())]
+    print('  WORSE BY PATH (top 25):'); [print('   ', k, v) for k, v in paths.most_common(25)]
+    for k, v in wex.items():
+        for e in v[:3]: print('     ex', k, '|', e)

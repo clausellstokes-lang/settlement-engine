@@ -1,0 +1,7 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING: after queue 16, the written-form grid (2b), every person of the nine act-order
+# towns, the tip then the line.
+until grep -q "^done" /home/user/r5/out/queue16.progress 2>/dev/null; do sleep 10; done
+bash /home/user/r5/run-probe.sh /home/user/wt/t6 zz_r6_grid grid-tip orders; echo "grid-tip exit=$?" >> /home/user/r5/out/queue17.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r6_grid grid-line orders; echo "grid-line exit=$?" >> /home/user/r5/out/queue17.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue17.progress

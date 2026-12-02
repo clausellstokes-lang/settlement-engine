@@ -42,5 +42,19 @@
 | the chair, 02:25 UTC: the owner chose road (B); RULING CUT-3, 124d back with the guard (x, b) at the rename's door; PERSON-RENAME 4 seated at 20017cd49; the sixth reading asked of this seat when its tip comes | read its brief (`lane/chair-2026-11-08` at a03439694c: `prompts/START-PERSON-RENAME-4.txt`) for doors the guard will miss |
 | **THE DOORS, one message sent just before 02:28:42 UTC (delivered)** | (1) the rule nulls on ANY other entity's printed form or full name, not only x and b. CONFIRMED (`tools/zz_r5_door.test.js.txt`, `results/door/w-tip-C.jsonl.gz`): C dp-hamlet-139 fr > "Peiyun" (another person's first name) > f > P doubles the bracket, 7 record / 10 copy leaves; f > "Peiyun" > P leaves the record 7 short. (2) a born state no guard reaches: V dp-city-143's plain "Rong Xu" (the lady's bare base) renamed by a free name keeps 3 copy `frictionPoints[].what` under the old name by K12-S2 (2) (`results/door/plain-tip-V.jsonl.gz`) |
 
+## NEXT (the fifth seat's ends above)
+- THE SIXTH READING (asked 05:33 UTC on 2026-12-02): `lane/stack-124d-person-rename-2026-11-30` at 412d798ac2480925cf4af6729eba5a97436dfeeb (worktree `/home/user/wt/t6`, node_modules hard-linked from the tip's: the lockfile is unchanged). Items (1) to (8) of the chair's message; ONE report, first line `READER 124d FINAL 6: <verdict> on 412d798ac`; the record under `sixth/`.
+
+## THE SIXTH READING (412d798ac)
+
+| step | result |
+|---|---|
+| STOPPER 1, sent just before 05:41:12 UTC (delivered) | the guard lets a person take a SERVICE's exact name; `personHoldsNameAlone` counts services as holders; C dp-hamlet-139 "Fang Sun (the dairy farmer)" > "Hospitality" > the put-back: the copy's 7 name references stay "Hospitality ..." (the line puts them back) |
+| one line, about 05:42 UTC (delivered) | STOPPER 1's class is the tip's own L8; it still fails G3's bar as written (only the twins exempt) |
+| STOPPER 2, about 05:44 UTC (delivered) | a HISTORY EVENT's name (not held, not L8): C dp-hamlet-118 "Itzel Hau (the alewife)" > "The Religious Conflict" > the put-back: the copy's `history.historicalCharacter` names the person where it named the event; the record keeps the event |
+| STOPPER 3, about 05:46 UTC (delivered) | (2a) a CASE variant of another person's name passes the guard (case kept); `entityLinks.js :: localNpcId` (lower-cased, first card wins) then resolves the namesake's name to the renamed person (C dp-hamlet-139, both roster orders); double space and no-break space pass too, their slugs equal the namesake's |
+| the undo (smoke, C dp-hamlet-139) | Versions and "Undo last batch" (both `revertToSnapshot`): the record back, the copy not (24 / 10 leaves): L9 as named; a refused rename through the batch: receipt `failed`, reason `rename_not_applied`, record and copy untouched |
+| the written-form grid (smoke) | a bracketed person's `"<full name>'s"` round trip through a free name returns the STRIPPED possessive ("Fang Sun the dairy farmer's"), 14 of 14 positions; the other forms back byte for byte |
+
 ## NEXT
-- Idle (no polling, no interim message) until the chair sends PERSON-RENAME 4's tip for the SIXTH READING (the walk in both alphabets plus the door letters, on its 15 people and more; the 263's single acts). Keep the tools and worktrees.
+- queue 15 (the walk R1 to R4), 16 (the undo over the 263), 17 (the grid); then the doors, L1 to L16, the tests and mutants, the gates; `sixth/FINAL-6-READER-124D.md`; ONE report.

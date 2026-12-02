@@ -1,0 +1,229 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), THE SIXTH READING: THE WALK WITH THE GUARD, from zz_r5_walk. Every act order up to MAXLEN over the
+// letters of LETTERS (each a name given to the person P through the real store's `renameNPC`):
+//   f "Odalric Venn"; fr "Odalric Venn (<role>)"; b the bare base; P the born name; x the namesake's full name; h "Old <P>";
+//   w another person's given name alone; s that person's surname alone; i a house's name; pw a power's label; q a quarter's name;
+//   t the town's name; u1 / u2 / u3 a stored name the guard does not hold (a service's, a tradition's, a history event's, a
+//   neighbour's: the first of each kind found); cq the namesake's name in lower case; sq the namesake's name with a doubled
+//   space; cp the person's own born name in lower case; lq "Lord <the namesake's name>".
+// A REFUSED act (the store returns `refused`) ends its chain: the record, the copy and the campaign state compared byte for byte
+// with the parent's. After every act that goes on, on EVERY string leaf of record and copy against birth:
+//   I1 the broken forms (as zz_r5_walk); I2 a person named whom the leaf did not name at birth (as zz_r5_walk);
+//   CONS (the chair's (2c)) for every OTHER named entity of the town (every stored name but the person's own forms), the leaves
+//   holding its name, whole word, longest name first: leaves LOST (its own mentions moved away) and GAINED (it is now named where
+//   it was not);
+//   LINKS (the chair's (2a), by the render's own linker: `buildDossierEntityIndex` + `linkMentions` on every record leaf; the
+//   copy's id tokens besides): leaves whose linked ids differ from birth: an id lost, an id gained; `...Other` where the id is
+//   NOT the renamed person's own (from R2 on);
+//   and the leaves holding a form the person no longer bears (for the line column). FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { scrubClerkRegister } from '../../src/lib/ai.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
+import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
+import { linkMentions } from '../../src/domain/dossier/linkMentions.js';
+
+const NEW = 'Odalric Venn';
+const MAXLEN = Number(process.env.MAXLEN || 3);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const TOKEN = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu;
+const norm = (t) => String(t).replace(TOKEN, (_m, _mode, _id, shown) => shown).split('R⟨').join('').split('⟩').join('');
+const tokenIds = (t) => [...String(t).matchAll(/⟦entity:([^|⟧]+)\|/gu)].map((m) => m[1]);
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const sha = (v) => createHash('sha1').update(JSON.stringify(v)).digest('hex').slice(0, 16);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+function openState(st) {
+  seq += 1; SAVE = `save-r6walk-${seq}`;
+  const e = { id: SAVE, name: st.settlement.name, tier: st.settlement.tier, settlement: clone(st.settlement), campaignState: clone(st.campaignState), timestamp: '2020-01-01T00:00:00.000Z', aiData: clone(st.aiData) };
+  useStore.setState((s) => { s.savedSettlements = [e]; });
+  S().hydrateFromSave(e);
+}
+const entryOf = () => S().savedSettlements.find((x) => x.id === SAVE);
+const snap = () => { const e = entryOf(); return { settlement: clone(S().settlement), campaignState: clone(e?.campaignState ?? null), aiData: clone(e?.aiData ?? null) }; };
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `R⟨${v}⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answerB(key, payload) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  if (key === 'connectionsMap') return { items: n.map((x, j) => ({ from: x.name, to: f[j % Math.max(1, f.length)]?.name || i[0]?.name || n[(j + 1) % n.length]?.name, via: i[j % Math.max(1, i.length)]?.name || '', nature: 'owes money to' })).filter((x) => x.from && x.to) };
+  if (key === 'frictionPoints') return { items: n.slice(0, 4).map((x, j) => (j % 2 === 0 ? { who: x.name, what: `R⟨${x.name} resents ${f[0]?.name || 'the council'} for an old slight.⟩` } : { who: `${x.name} and ${n[0].name}`, what: `R⟨${x.name} owes ${n[0].name} a debt.⟩` })) };
+  if (key === 'tabNotes') { const nm = n.map((x) => x.name); return { npcs: `R⟨${nm.join(', ')} hold the threads here.⟩`, power: `R⟨${f.map((x) => x.name).join(' and ')} weigh on ${nm[0] || 'the town'}.⟩` }; }
+  if (key === 'identityMarkers') return { items: ['R⟨a bell that rings at noon⟩'] };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record, P, Q) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.npcs || []).map((n) => n?.name).filter(Boolean).join(', ')}: these people hold the town.⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue;
+    try { spec.apply(c, answerB(key, payload)); } catch { /* the shape does not fit */ }
+  }
+  const PW = record.powerStructure?.factions?.[0]?.faction || record.powerStructure?.factions?.[0]?.name || 'the council';
+  const H = record.institutions?.[0]?.name || 'the hall';
+  REFINEMENT_PASSES.connectionsMap.apply(c, { items: [{ from: P, to: PW, via: H, nature: 'reports to' }, { from: PW, to: P, via: '', nature: 'funds' }, { from: H, to: PW, via: P, nature: 'hides behind' }, { from: P, to: Q, via: '', nature: 'owes money to' }] });
+  REFINEMENT_PASSES.frictionPoints.apply(c, { items: [{ who: P, what: `${P} resents the council.` }, { who: `${P} and ${Q}`, what: `${P} owes ${Q} a debt.` }, { who: `${P}, ${PW}`, what: `${P} answers to ${PW}.` }] });
+  wrapEntityRefsInProse(c);
+  return scrubClerkRegister(c);
+}
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const words = (alts) => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${[...new Set(alts)].filter(Boolean).sort((a, b) => b.length - a.length).map(esc).join('|')})(?![\\p{L}\\p{N}_])`, 'gu');
+const poss = (n) => { const m = BR.exec(n || ''); return m ? `${m[1]} ${m[2]}'s` : null; };
+const KINDS = { dbr: /\(([^()]+)\)\s*\(\1\)/gu, stk: /\)\s*\(/gu, rposs: /\(([^()]+)\)\s+\1'?s(?![\p{L}])/gu, dword: /(?<![\p{L}\p{N}_])(\p{L}{2,})\s+\1(?![\p{L}\p{N}_])/giu };
+const count = (re, t) => { re.lastIndex = 0; let n = 0; while (re.exec(t)) n += 1; re.lastIndex = 0; return n; };
+const kindsOf = (now, born) => Object.entries(KINDS).filter(([, re]) => count(re, now) > count(re, born ?? '')).map(([k]) => k);
+function namer(cards, stale = [], staleId = '') {
+  const by = new Map();
+  const add = (f, id) => { if (f && !(by.get(f) || []).includes(id)) by.set(f, [...(by.get(f) || []), id]); };
+  for (const c of cards) for (const f of [c.name, poss(c.name)]) add(f, c.id);
+  const exact = new Set(by.keys());
+  for (const c of cards) { const b = BR.test(c.name) ? BR.exec(c.name)[1] : null; if (b && !exact.has(b)) add(b, c.id); }
+  for (const f of stale) if (!by.has(f)) add(f, staleId);
+  const re = words([...by.keys()]);
+  return (t) => { const ids = new Set(); re.lastIndex = 0; let m; while ((m = re.exec(t))) for (const id of by.get(m[0]) || []) ids.add(id); re.lastIndex = 0; return ids; };
+}
+const NAME_BEARING_KEY = /^(?:name|faction|label)$|[a-z]Name$/;
+/** every stored name with the key path it sits under (the record's own walker's keys) */
+function storedNamesWithPaths(rec) {
+  const out = []; const seen = new Set();
+  for (const [q, t] of leaves(rec)) {
+    const key = q.replace(/\[\d+\]$/, '').split('.').pop();
+    if (!NAME_BEARING_KEY.test(key)) continue;
+    const v = t.trim(); if (v && !seen.has(v)) { seen.add(v); out.push([v, q]); }
+  }
+  return out;
+}
+
+it('the sixth walk, every act order up to MAXLEN', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(';;')) : null;
+  const LET = (process.env.LETTERS || 'f,fr,b,P,x').split(',');
+  const RENDER = process.env.RENDER === '1';
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    for (let i = 0; i < people.length; i += 1) {
+      const P = people[i]; const m = BR.exec(P); if (!m) continue;
+      if (ONLY && !ONLY.has(`${row.seed}|${P}`)) continue;
+      const base = m[1]; const role = m[2]; const id = born.npcs[i].id;
+      const qi = people.findIndex((x, j) => j !== i && (x === base || BR.exec(x)?.[1] === base));
+      if (qi < 0) { say({ seed: row.seed, P, skipped: 'no namesake of the same base' }); continue; }
+      const Q = people[qi];
+      const W = people.find((x, j) => j !== i && j !== qi && (BR.exec(x)?.[1] ?? x).split(/\s+/).length > 1);
+      const Wb = W ? (BR.exec(W)?.[1] ?? W).split(/\s+/) : null;
+      // the stored names the guard does not hold, by kind (services, traditions, history events, neighbours, anything else)
+      const heldish = new Set([...people, ...people.flatMap((n) => [BR.exec(n)?.[1], poss(n), ...(BR.exec(n)?.[1] ?? n).split(/\s+/)]), ...(born.institutions || []).map((x) => x?.name), ...(born.powerStructure?.factions || []).flatMap((x) => [x?.name, x?.faction]), ...(born.spatialLayout?.quarters || []).map((x) => x?.name), born.name].filter(Boolean).map((x) => String(x).trim()));
+      const unguarded = storedNamesWithPaths(born).filter(([v]) => !heldish.has(v) && v.length > 2 && !/^the$/i.test(v));
+      const pick = (re) => unguarded.find(([, q]) => re.test(q))?.[0];
+      const u1 = pick(/availableServices/); const u2 = pick(/traditions|festival/i); const u3 = pick(/eventName|legacy|history/i) || pick(/neighbour/i);
+      const N = { f: NEW, fr: `${NEW} (${role})`, b: base, P, x: Q, h: `Old ${P}`,
+        w: Wb ? Wb[0] : undefined, s: Wb ? Wb[Wb.length - 1] : undefined,
+        i: born.institutions?.[0]?.name, pw: born.powerStructure?.factions?.[0]?.faction, q: born.spatialLayout?.quarters?.[0]?.name, t: born.name,
+        u1, u2, u3, cq: Q.toLowerCase(), sq: Q.replace(' ', '  '), cp: P.toLowerCase(), lq: `Lord ${Q}` };
+      const letters = LET.filter((k) => typeof N[k] === 'string' && N[k].trim() && N[k] !== P || k === 'P');
+      const copy0 = narrate(born, P, Q);
+      openState({ settlement: born, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, aiData: { narrativeMode: 'narrated', aiSettlement: copy0, aiDailyLife: null } });
+      const st0 = snap();
+      const bornRec = new Map(leaves(st0.settlement)); const bornCopy = new Map(leaves(st0.aiData?.aiSettlement).map(([q, t]) => [q, norm(t)]));
+      const rawCopy0 = new Map(leaves(st0.aiData?.aiSettlement));
+      const cardsBorn = (st0.settlement.npcs || []).map((n) => ({ id: n.id, name: String(n.name || '') }));
+      const STALE = [P, poss(P), N.fr, poss(N.fr), N.f, N.h].filter(Boolean);
+      const namedBorn = namer(cardsBorn, [P, poss(P)].filter(Boolean), id);
+      const bornNamedRec = new Map([...bornRec].map(([q, t]) => [q, namedBorn(t)]));
+      const bornNamedCopy = new Map([...bornCopy].map(([q, t]) => [q, namedBorn(t)]));
+      const personForms = [...new Set(Object.values(N).filter((v) => typeof v === 'string').flatMap((n) => [n, poss(n)]).filter(Boolean))];
+      // THE CONSERVATION SET: every other stored name (and the town), longest first; the person's own forms masked first
+      const others = storedNamesWithPaths(st0.settlement).map(([v]) => v).filter((v) => v.length > 2 && v !== P && v !== base && v !== poss(P));
+      const ownMask = words([P, poss(P)].filter(Boolean));
+      const consRe = words(others);
+      const consOf = (map) => { const o = new Map(); for (const [q, t] of map) { const u = String(t).replace(ownMask, ''); consRe.lastIndex = 0; let mm; while ((mm = consRe.exec(u))) { const k = mm[0]; if (!o.has(k)) o.set(k, new Set()); o.get(k).add(q); } consRe.lastIndex = 0; } return o; };
+      const consBornRec = consOf(bornRec); const consBornCopy = consOf(bornCopy);
+      // THE RENDER'S LINKS at birth (record leaves through the linker; the copy's id tokens)
+      const linksOf = (rec, map) => { const index = buildDossierEntityIndex(rec); const o = new Map(); for (const [q, t] of map) { const ids = linkMentions(t, index).filter((sg) => sg.type === 'link').map((sg) => sg.id); if (ids.length) o.set(q, ids.sort().join(',')); } return o; };
+      const linksBornRec = RENDER ? linksOf(st0.settlement, bornRec) : null;
+      const tokBornCopy = new Map([...rawCopy0].map(([q, t]) => [q, tokenIds(t).sort().join(',')]).filter(([, v]) => v));
+      const pathsR = [...bornRec.keys()]; const pathsC = [...bornCopy.keys()];
+      const idxR = new Map(pathsR.map((q, j) => [q, j])); const idxC = new Map(pathsC.map((q, j) => [q, j]));
+      const rows = [];
+      const check = (st, s, parentHash) => {
+        const rec = st.settlement; const cp = st.aiData?.aiSettlement;
+        const card = rec.npcs.find((n) => n.id === id)?.name;
+        const cards = (rec.npcs || []).map((n) => ({ id: n.id, name: String(n.name || '') }));
+        const named = namer(cards, STALE, id);
+        const twin = cards.some((c) => c.id !== id && c.name === card);
+        const staleNow = new Set(STALE.filter((f) => f !== card && f !== poss(card) && f !== (BR.exec(card || '')?.[1] ?? card)));
+        const matcher = words([...personForms, ...cards.flatMap((c) => [c.name, poss(c.name)])].filter(Boolean));
+        const staleIn = (t) => { matcher.lastIndex = 0; let n = 0; let mm; while ((mm = matcher.exec(t))) if (staleNow.has(mm[0])) n += 1; matcher.lastIndex = 0; return n; };
+        const o = { s: s.join('>'), n: s.length, card, twin, I1r: 0, I1c: 0, I2r: 0, I2c: 0, kinds: {}, ex: [], sr: [], sc: [], br: [], bc: [], dRN: 0, dCN: 0, consLost: 0, consGained: 0, consEx: [], linkLost: 0, linkGained: 0, linkEx: [], tokDiff: 0 };
+        const recMap = new Map(leaves(rec)); const copyMap = new Map(leaves(cp).map(([q, t]) => [q, norm(t)]));
+        const side = (now, bornMap, bornNamed, idx, tag) => {
+          for (const [q, t] of now) {
+            const b0 = bornMap.get(q); if (b0 === undefined) continue;
+            const j = idx.get(q); const changed = b0 !== t;
+            if (changed) o[tag === 'r' ? 'dRN' : 'dCN'] += 1;
+            if (staleIn(t)) o[`s${tag}`].push(j);
+            if (changed) { const k = kindsOf(t, b0); if (k.length) { o[`I1${tag}`] += 1; o[`b${tag}`].push(j); for (const x of k) o.kinds[`${tag}:${x}`] = (o.kinds[`${tag}:${x}`] || 0) + 1; if (o.ex.length < 4) o.ex.push(`I1${tag} ${q}: ${t.slice(0, 200)}`); } }
+            const ids = named(t); const was = bornNamed.get(q) || new Set();
+            const added = [...ids].filter((x) => !was.has(x));
+            if (added.length && changed) { o[`I2${tag}`] += 1; if (o.ex.length < 6) o.ex.push(`I2${tag} ${q} [${added.join(',')}]: ${t.slice(0, 200)}`); }
+          }
+        };
+        side(recMap, bornRec, bornNamedRec, idxR, 'r');
+        side(copyMap, bornCopy, bornNamedCopy, idxC, 'c');
+        for (const [tag, now, b] of [['r', consOf(recMap), consBornRec], ['c', consOf(copyMap), consBornCopy]]) {
+          for (const k of new Set([...now.keys(), ...b.keys()])) {
+            const a = b.get(k) || new Set(); const z = now.get(k) || new Set();
+            for (const q of a) if (!z.has(q)) { o.consLost += 1; if (o.consEx.length < 4) o.consEx.push(`${tag} LOST "${k}" at ${q}: ${String((tag === 'r' ? recMap : copyMap).get(q)).slice(0, 160)}`); }
+            for (const q of z) if (!a.has(q)) { o.consGained += 1; if (o.consEx.length < 4) o.consEx.push(`${tag} GAINED "${k}" at ${q}: ${String((tag === 'r' ? recMap : copyMap).get(q)).slice(0, 160)}`); }
+          }
+        }
+        if (RENDER) {
+          const now = linksOf(rec, recMap);
+          for (const q of new Set([...now.keys(), ...linksBornRec.keys()])) {
+            const a = (linksBornRec.get(q) || '').split(',').filter(Boolean); const z = (now.get(q) || '').split(',').filter(Boolean);
+            const lost = a.filter((x) => !z.includes(x)); const gained = z.filter((x) => !a.includes(x));
+            if (lost.length) o.linkLost += 1; if (gained.length) o.linkGained += 1;
+            if (lost.some((x) => x !== id)) o.linkLostOther = (o.linkLostOther || 0) + 1;
+            if (gained.some((x) => x !== id)) o.linkGainedOther = (o.linkGainedOther || 0) + 1;
+            if ((lost.some((x) => x !== id) || gained.some((x) => x !== id)) && o.linkEx.length < 4) o.linkEx.push(`${q} lost [${lost}] gained [${gained}]: ${String(recMap.get(q)).slice(0, 140)}`);
+          }
+        }
+        for (const [q, t] of leaves(cp)) { const v = tokenIds(t).sort().join(','); if ((tokBornCopy.get(q) || '') !== v) o.tokDiff += 1; }
+        o.hash = sha([rec, cp, st.campaignState]); o.parentHash = parentHash;
+        return o;
+      };
+      const dfs = async (st, s, h) => {
+        for (const k of letters) {
+          if (s.length === 0 && k === 'P') continue;
+          if (s.length && s[s.length - 1] === k) continue;
+          openState(st);
+          const at = S().settlement.npcs.findIndex((n) => n.id === id);
+          const ret = await S().renameNPC(at, N[k]); await settle();
+          const next = snap();
+          if (ret && typeof ret === 'object' && ret.refused) {
+            const hh = sha([next.settlement, next.aiData?.aiSettlement, next.campaignState]);
+            rows.push({ s: [...s, k].join('>'), n: s.length + 1, refused: true, kind: ret.refused.kind, held: ret.refused.held, byteEqual: hh === sha([st.settlement, st.aiData?.aiSettlement, st.campaignState]) });
+            continue;
+          }
+          const o = check(next, [...s, k], h);
+          rows.push(o);
+          if (s.length + 1 < MAXLEN) await dfs(next, [...s, k], o.hash);
+        }
+      };
+      await dfs(st0, [], sha([st0.settlement, st0.aiData?.aiSettlement, st0.campaignState]));
+      say({ seed: row.seed, P, Q, base, id, N, letters, pathsR, pathsC, rows });
+    }
+  }
+}, 7200000);
