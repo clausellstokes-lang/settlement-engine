@@ -1872,3 +1872,22 @@ finding outside the leak; pull request #74.
   case checked for a person; one sentence more for a hit in plain text; text arriving later a NAMED LIMIT. The builder HOLDS its tip until
   FINAL 6 is forwarded. **THE CUT RULE, as for 124e: the tip is read ONCE more (an addendum); a failing chain with no refused act outside the
   named limits then takes 124d OUT OF THIS RELEASE to the ids point; no further round.**
+- 05:46 UTC on 2026-12-02: READER 124d: its STOPPER 1's class is the tip's own L8 (a service's name named by the builder as outside the guard); it still fails the
+  brief's bar (the copy worse than the line; the put-back not to birth). K12-S26 already closes it at the door: L8 does NOT stand as a limit.
+- 05:46 UTC on 2026-12-02: **READER 129's ADDENDUM 2: STANDS WITH NAMED LIMITS ON 9885adc1a (its record 141d21ef3); POINT 129 IS READ; it waits for the variant's
+  mechanical check, the owner's word on the four held commits, and the join.** CONFIRMED by run: the value pass is bounded (its two cases
+  through export and import: 27 towns, 43,042 strings equal to the line's originals, "redacted" nowhere; the earlier tip's export reds the same
+  checker); machine seeds 0 in both files; "Instant Realm northwards" holds; THE COUNTED LIMIT TRUE: the line's `freshSeed`, 1,000,000 draws,
+  3.89 per cent digitless: such a user sees "Instant Realm qwertyuiop (imported)" on the Realm page, the Library, the card line and the export,
+  and no statement of the owner's reaches it; today's mint always holds a digit (read). 129-S7, S9, S10 confirmed (the walk: 4 survivors; the
+  revert none); S11 (3)(5) as built (read), no (4) found. The three sentences TRUE; the Covenant's by births 1,800 of 1,800, 100 rerolls, and a
+  town against its imported copy (31 of 32 tabs identical, Versions by save time only). A visitor census of 1,225 surfaces on a local chain:
+  the builder's one exception to "not shown" (the Campaigns tile, its preview and aria-label, until the owner's first rename statement) is NOT
+  the only one: the counted-limit copies if shared (read); and ONE MORE, SENT TO THE CHAIR BY MESSAGE ONLY (rule 13; a way for a specialist,
+  outside V-BAR; under SEED-5 it does not fail the point; NOT built: no hardening the owner did not ask; told to him as optional).
+  `public/map` identical to 08bbea4e7. `identity.seed` behind the id confirmed. The three older faults named truly (the node-limit refusal
+  says "isn't valid JSON"). `tests/lint` the line's four by name; first paint -330 / -40 / -64. NOT checked: production, a phone, a re-run on
+  master. The variant: the reader awaits its sha (the branch not yet on origin at this hour).
+- 05:46 UTC on 2026-12-02: PAGE-TRUTH 3 `ACK 128-S12` (05:42): its own 1,800 run is finished and AGREES with the reader's (U2's grade row 696 towns; the advisory 61
+  on the page and the same 61 in the PDF; the 6 doubled on the page and in the PDF; session and quick guide 0); at its cure cde2d9345:
+  unexplained 0, defects 0, the PDF of the six clean (pushed 6e3627528); it measures the two unforced repeats now.
