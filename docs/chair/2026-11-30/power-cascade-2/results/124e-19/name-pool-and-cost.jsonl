@@ -1,0 +1,4 @@
+{"t":"pool","poolSize":93,"towns":200,"tries":18400,"refused":553,"share":0.030054347826086958,"byKind":{"power":543,"carried:power":6,"carried:text":3,"carried:house":1},"top":[["Religious Authorities",84],["Merchant Guilds",83],["Military/Guard",76],["Arcane Orders",45],["Craft Guilds",41],["Noble Houses",21],["Thieves' Guild",19],["Elder Council",16],["Noble Families",14],["The Merchant Bloc",11]]}
+{"t":"cost","seed":"dp-city-39","chars":649927,"firstMs":36.1,"cachedMs":18.85}
+{"t":"cost","seed":"dp-metropolis-75","chars":768570,"firstMs":31.7,"cachedMs":16.41}
+{"t":"cost","seed":"dp-town-14","chars":276855,"firstMs":12,"cachedMs":5.32}

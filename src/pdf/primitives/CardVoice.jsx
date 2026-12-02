@@ -16,7 +16,7 @@
  * in print (ruling 11: "where the mark cannot be shown safely on a surface, the liar's line is not shown there"). The map
  * never holds it.
  *
- *   <CardVoice quotes={voices} kind="power" id={powerCardId(name)} />   inside a card
+ *   <CardVoice quotes={voices} kind="power" id={powerCardId(name, settlement)} />   inside a card
  * @enforced-by tests/pdf/cardVoicePdf.test.jsx, tests/build/pdfWorkerNoVoices.test.js
  */
 import { Text, View } from '@react-pdf/renderer';

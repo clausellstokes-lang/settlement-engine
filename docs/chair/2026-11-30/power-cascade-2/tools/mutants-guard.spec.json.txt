@@ -1,0 +1,132 @@
+[
+ {
+  "id": "g1",
+  "what": "another power's name not held",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "    if (label && label === name) return { kind: 'power', name };",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g2",
+  "what": "a person's name not held",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "    if (person && typeof person === 'object' && text(/** @type {{ name?: unknown }} */ (person).name) === name) return { kind: 'person', name };",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g3",
+  "what": "the store's writer does not refuse",
+  "file": "src/store/settlementRenameHelpers.js",
+  "old": "  if (held) return { ...idle, refused: held };",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g4",
+  "what": "the library's writer does not ask",
+  "file": "src/components/settlements/helpers.js",
+  "old": "  if (isHost && powerNameHeldBy(save?.settlement, oldName, newName)) return save;",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g5",
+  "what": "the Edit Names row does not ask",
+  "file": "src/components/settlementDetail/SettlementDetailEditNames.jsx",
+  "old": "    if (held) { setRefusal({ row: name, text: powerNameHeldSentence(held) }); return; }",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g6",
+  "what": "the Workbench field does not ask",
+  "file": "src/components/dossier/WorkbenchFactionRename.jsx",
+  "old": "    if (held) { setNote({ tone: 'warn', text: powerNameHeldSentence(held) }); return; }",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g7",
+  "what": "the composer list keeps a person's name",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "  return groups.map((g) => ({ ...g, options: g.options.filter((o) => powerNameHeldBy(settlement, '', o.name)?.kind !== 'person') }))",
+  "new": "  return groups.map((g) => ({ ...g, options: g.options }))",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g7b",
+  "what": "the composer does not filter",
+  "file": "src/components/settlement/EventComposer.jsx",
+  "old": "withoutNamesHeld(factionCompendium(settlement, customContent?.factions || []), settlement)",
+  "new": "factionCompendium(settlement, customContent?.factions || [])",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g8",
+  "what": "the panel moves the saves before asking",
+  "file": "src/components/SettlementsPanel.jsx",
+  "old": "    if (type === 'faction' && powerNameHeldBy(detail?.settlement, oldName, trimmed)) return;",
+  "new": "",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ },
+ {
+  "id": "g10",
+  "what": "the sentence names no collision",
+  "file": "src/domain/powerNameHeld.js",
+  "old": "    ? `Another power here is already called \u201c${held.name}\u201d. Choose a different name: powers that share one name would be merged into one.`",
+  "new": "    ? 'That name is taken.'",
+  "tests": [
+   "tests/store/powerRenameGuard.test.jsx",
+   "tests/components/workbenchFactionRename.test.jsx",
+   "tests/domain/powerRenameWalkBar.test.js",
+   "tests/components/libraryPowerRenameCopy.test.js"
+  ]
+ }
+]

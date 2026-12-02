@@ -1,0 +1,8 @@
+# U3 PROOF (tools/zz_124e_u3r.test.js.txt), every 3rd birth (300 C + 300 V), EVERY power renamed through the store's own action;
+# a town moves when any card's quote differs (speaker, line, or words with the new names put back): owner's page plan and the
+# printed plan (printedQuotesOf). CONFIRMED (branch run ended 16:11, line 16:15 UTC).
+| | branch: towns moved (page / printed) | quotes moved of dealt | line: towns moved (page / printed) | quotes moved |
+| C | 0 / 0 of 300 | 0 of 1,580 | 230 / 230 of 300 | 592 of 1,577 |
+| V | 0 / 0 of 300 | 0 of 1,522 | 219 / 219 of 300 | 541 of 1,521 |
+(The brief's C 240 / V 228 is K8-16's R4 page count at fce944924; this probe, on the line 08bbea4e7, counts 230 / 219.)
+The card id is not stored: births 1,800 of 1,800 equal (results/births-and-r4rec.txt).

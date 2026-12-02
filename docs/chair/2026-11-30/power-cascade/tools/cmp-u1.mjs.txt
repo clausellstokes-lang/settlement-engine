@@ -1,0 +1,16 @@
+// compares the U1 probe's rows on the line and on the cure, rename for rename
+import { readFileSync } from 'node:fs';
+const load = (f) => readFileSync(f, 'utf8').trim().split('\n').map(JSON.parse);
+const L = new Map(load(process.argv[2]).map((r) => [`${r.K}|${r.seed}|${r.fi}|${r.shape}`, r]));
+const out = {};
+for (const c of load(process.argv[3])) {
+  const l = L.get(`${c.K}|${c.seed}|${c.fi}|${c.shape}`); if (!l) continue;
+  const g = (out[`${c.K} ${c.shape === 'neutral' ? 'neutral' : 'containing'}`] ??= { renames: 0, twice: 0, twiceEx: [], wrong: 0, oracleRun: 0, back: 0, backEx: [], h1Same: 0, h1Diff: 0, h1DiffWhereLineClean: 0, cleanEx: [], h2Same: 0, lineTwice: 0 });
+  g.renames++; if (c.twice) { g.twice++; if (g.twiceEx.length < 3) g.twiceEx.push(`${c.seed} ${c.power} -> ${c.B}: ${c.twiceEx[0]} (oracle wrong ${c.wrong})`); }
+  if (c.wrong !== null && c.wrong !== undefined) { g.oracleRun++; if (c.wrong) g.wrong++; }
+  if (c.backLeavesDiffering) { g.back++; if (g.backEx.length < 3) g.backEx.push(`${c.seed} ${c.power} -> ${c.B}: ${c.backEx[0]}`); }
+  if (l.twice || l.backLeavesDiffering || l.wrong) g.lineTwice++;
+  if (c.h1 === l.h1) g.h1Same++; else { g.h1Diff++; if (!l.twice && !l.wrong && !l.backLeavesDiffering) { g.h1DiffWhereLineClean++; if (g.cleanEx.length < 4) g.cleanEx.push(`${c.seed} ${c.power} -> ${c.B}`); } }
+  if (c.h2 === l.h2) g.h2Same++;
+}
+console.log(JSON.stringify(out, null, 1));

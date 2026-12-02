@@ -1,0 +1,52 @@
+// POWER-CASCADE 2, ruling 124e-22: the census plan (k5, 900 births): the towns holding one of the six short-form powers
+// (PROSE_FORMS); for each such power, the FORWARD rename to a fresh name ("Zyx Quorum"), record and a narrated copy (the server's
+// own code): every leaf that moved reads as at birth with the power's forms read as the new name's (exact), and no other entity's
+// name moved. Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { PROSE_FORMS, powerNameAfterArticle, powerSentenceName } from 'TREE/src/data/people/powerSentenceName.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const refine = (v) => (typeof v === 'string' ? `R⟨${v}⟩` : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : refine(x)])) : v);
+function server(record) { const c = clone(record); for (const [, spec] of Object.entries(REFINEMENT_PASSES)) { let p; try { p = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; } if (p == null) continue; try { spec.apply(c, refine(p)); } catch { /* shape */ } } wrapEntityRefsInProse(c); return c; }
+const leaves = (v, p = '', o = []) => { if (typeof v === 'string') o.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, o); return o; };
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const TOK = /⟦(?:entity|pronoun):[^|⟧]+\|([^⟧]+)⟧/gu;
+it('census22', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const SHORT = new Set(Object.entries(PROSE_FORMS).filter(([l, s]) => s !== l).map(([l]) => l));
+  let towns = 0;
+  for (const row of plan) {
+    const born = generateSettlementPipeline(row.raw ? row.config : birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const names = born.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+    const held = names.filter((n) => SHORT.has(n));
+    if (!held.length) continue;
+    towns += 1;
+    const copy0 = server(born);
+    for (const P of held) {
+      const N = 'Zyx Quorum';
+      const forms = [...new Set([P, `The ${powerNameAfterArticle(P)}`, `the ${powerNameAfterArticle(P)}`, powerSentenceName(P)])].sort((a, b) => b.length - a.length);
+      const place = (t, fs) => t.replace(TOK, '$1').replace(new RegExp(fs.map(esc).join('|'), 'g'), '§');
+      const formsN = [N, `The ${N}`, `the ${N}`];
+      const rec = clone(born); FR.applyFactionRenameToSettlement(rec, P, N, { storeKind: true });
+      const ai = NM.applyPowerRenameToAiData({ aiSettlement: copy0, aiDailyLife: null }, FR.powerRenameOfAiCopy(rec, P, N, { storeKind: true }));
+      let moved = 0; let inexact = 0; const ex = [];
+      for (const [was, now] of [[born, rec], [copy0, ai.aiSettlement]]) {
+        const bm = new Map(leaves(was));
+        for (const [p, t] of leaves(now)) {
+          if (/\.powerStructure\.factions\[\d+\]\.kind/.test(p)) continue;
+          const o = bm.get(p); if (o === t) continue; moved += 1;
+          if (place(o ?? '', forms) !== place(t, formsN)) { inexact += 1; if (ex.length < 3) ex.push(`${p}: ${String(o).slice(0, 120)} => ${t.slice(0, 120)}`); }
+        }
+      }
+      appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, P, moved, inexact, ex })}\n`);
+    }
+  }
+  appendFileSync(process.env.OUT, `${JSON.stringify({ t: 'sum', towns, plan: plan.length })}\n`);
+}, 14_400_000);

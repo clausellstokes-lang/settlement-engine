@@ -1,0 +1,49 @@
+// POWER-CASCADE 2, ruling 124e-16 (1): THE GENERATED GRID. Every power of PROSE_FORMS whose said form differs from its label x
+// every position class a said form can stand in x the article's capital and lower case x the possessive: planted in an AI copy
+// (copy-only prose, the thesis), the power renamed to a fresh name and back through the copy's pass (powerRenameOfAiCopy), and
+// the record's own prose home (coherenceNotes) the same. Reads only.
+import { it } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { PROSE_FORMS, powerNameAfterArticle } from 'TREE/src/data/people/powerSentenceName.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+const POS = {
+  leafStart: (f) => `${f} answers to no one here.`,
+  afterStop: (f) => `Ask anyone. ${f} answers to no one here.`,
+  afterBang: (f) => `Ask anyone! ${f} answers to no one here.`,
+  afterQuery: (f) => `Who rules? ${f} answers to no one here.`,
+  afterColon: (f) => `Ripacolonia: ${f}, the reeve and the guilds.`,
+  afterSemi: (f) => `Ask anyone; ${f} answers to no one here.`,
+  afterComma: (f) => `Ask anyone, ${f} answers to no one here.`,
+  afterQuote: (f) => `They say “${f} answers to no one.”`,
+  afterAsciiQuote: (f) => `They say "${f} answers to no one."`,
+  afterBracket: (f) => `The reeve (${f} answers to no one) waits.`,
+  afterEmDash: (f) => `The reeve waits — ${f} answers to no one.`,
+  afterEmDashTight: (f) => `The reeve waits—${f} answers to no one.`,
+  afterHyphenDash: (f) => `The reeve waits - ${f} answers to no one.`,
+  midClause: (f) => `Ask anyone about ${f} and wait.`,
+};
+const FRESH = 'Zyx Quorum';
+it('grid', () => {
+  const rows = [];
+  for (const [label, said] of Object.entries(PROSE_FORMS)) {
+    if (said === label) continue;
+    const body = powerNameAfterArticle(label);
+    for (const [pos, make] of Object.entries(POS)) for (const art of ['The', 'the', '']) for (const poss of ['', "'s"]) {
+      const form = `${art ? `${art} ` : ''}${body}${poss}`;
+      const text = make(form);
+      const record = { name: 'Ripacolonia', powerStructure: { factions: [{ faction: label }] }, coherenceNotes: [{ note: text }] };
+      const copy = { name: 'Ripacolonia', powerStructure: { factions: [{ faction: label }] }, thesis: text };
+      // forward
+      const r1 = JSON.parse(JSON.stringify(record)); FR.applyFactionRenameToSettlement(r1, label, FRESH, { storeKind: true });
+      const a1 = NM.applyPowerRenameToAiData({ aiSettlement: copy, aiDailyLife: null }, FR.powerRenameOfAiCopy(r1, label, FRESH, { storeKind: true }));
+      const r2 = JSON.parse(JSON.stringify(r1)); FR.applyFactionRenameToSettlement(r2, FRESH, label, { storeKind: true });
+      const a2 = NM.applyPowerRenameToAiData(a1, FR.powerRenameOfAiCopy(r2, FRESH, label, { storeKind: true }));
+      const fwd = a1.aiSettlement.thesis; const back = a2.aiSettlement.thesis;
+      const recFwd = r1.coherenceNotes[0].note; const recBack = r2.coherenceNotes[0].note;
+      const cls = (b) => (b === text ? 'byte' : b.toLowerCase() === text.toLowerCase() ? 'articleCase' : b.includes(label) && !text.includes(label) ? 'LABEL' : 'other');
+      rows.push({ label, said, pos, art, poss, text, fwd, back, copyBack: cls(back), recFwd, recBack, recordBack: cls(recBack), freshStands: fwd.includes(FRESH), staleSaid: fwd.includes(body) });
+    }
+  }
+  writeFileSync(process.env.OUT, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+});

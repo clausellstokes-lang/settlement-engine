@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+const rd = (f) => readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const L = rd('out/stored-open2-line.jsonl'); const T = rd('out/stored-open2-tip.jsonl');
+for (const [name, rows] of [['line', L], ['tip', T]]) for (const w of ['born', 'old', 'neutral']) {
+  const r = rows.filter((o) => o.which === w); let nv = 0, na = 0; const views = {};
+  for (const o of r) for (const [v, d] of Object.entries(o.diffs)) { nv += d.nv; na += d.na; views[v] = (views[v] || 0) + d.nv + d.na; }
+  console.log(name, w, 'records', r.length, 'lines vanished', nv, 'appeared', na, JSON.stringify(views), 'broken new', r.reduce((s, o) => s + o.brokenNew, 0), 'doubled after', r.reduce((s, o) => s + o.doubledAfter, 0));
+}
+const ex = (rows, w) => { for (const o of rows.filter((x) => x.which === w)) for (const [v, d] of Object.entries(o.diffs)) { console.log('  ', o.key, v, 'VANISHED', JSON.stringify(d.vanished.slice(0, 2)).slice(0, 260), 'APPEARED', JSON.stringify(d.appeared.slice(0, 2)).slice(0, 260)); return; } };
+console.log('tip born example:'); ex(T, 'born'); console.log('tip old example:'); ex(T, 'old'); console.log('line born example:'); ex(L, 'born');

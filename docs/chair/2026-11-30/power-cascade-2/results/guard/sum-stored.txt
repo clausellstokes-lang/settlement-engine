@@ -1,0 +1,12 @@
+line born records 20 lines vanished 213 appeared 165 {"Systems/Power":252,"World/NPCs":36,"Systems/Institutions":78,"World/History":4,"Summary/Crisis":4,"World/Traditions":4} broken new 0 doubled after 9
+line old records 20 lines vanished 197 appeared 163 {"Systems/Power":238,"World/NPCs":30,"World/History":6,"Systems/Institutions":78,"Summary/Crisis":4,"World/Traditions":4} broken new 0 doubled after 9
+line neutral records 20 lines vanished 59 appeared 63 {"Systems/Power":96,"World/NPCs":12,"World/History":10,"World/Traditions":4} broken new 0 doubled after 9
+tip born records 20 lines vanished 160 appeared 110 {"Systems/Power":158,"Systems/Institutions":78,"World/NPCs":30,"Summary/Crisis":4} broken new 0 doubled after 9
+tip old records 20 lines vanished 155 appeared 105 {"Systems/Power":154,"Systems/Institutions":78,"World/NPCs":24,"Summary/Crisis":4} broken new 0 doubled after 9
+tip neutral records 20 lines vanished 0 appeared 0 {} broken new 0 doubled after 9
+tip born example:
+   C:dp-thorp-45 Systems/Power VANISHED ["RulerFeudal StewardshipGovernmentDominant▲","The shape of authority"] APPEARED ["RulerFeudal StewardshipGovernmentDominantUncontested▲"]
+tip old example:
+   C:dp-thorp-45 Systems/Power VANISHED ["RulerOld Feudal StewardshipGovernmentDominant▲","The shape of authority"] APPEARED ["RulerOld Feudal StewardshipGovernmentDominantUncontested▲"]
+line born example:
+   C:dp-thorp-45 Systems/Power VANISHED ["RulerFeudal StewardshipGovernmentDominant▲","The shape of authority"] APPEARED ["RulerFeudal StewardshipGovernmentDominantUncontested▲","“The young ones get let off easy the first time.”"]

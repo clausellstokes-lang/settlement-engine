@@ -1,0 +1,29 @@
+import { readFileSync } from 'node:fs';
+const rd = (f) => readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const T = rd('out/walk-tip.jsonl'); const L = rd('out/walk-line.jsonl');
+const key = (o) => `${o.town}|${o.P}|${o.chain}`; const Lm = new Map(L.map((o) => [key(o), o]));
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const cls = (o) => (/Opow/.test(o.chain) ? 'pow' : /Oper/.test(o.chain) ? 'per' : /Ohouse/.test(o.chain) ? 'house' : 'clean');
+// A. every copy leaf the tip gets wrong outside the power-collision class: does the line get it right?
+for (const side of ['rec', 'copy']) {
+  let tipWrong = 0, lineRightThere = 0; const ex = [];
+  for (const o of T) { if (cls(o) === 'pow') continue; const l = Lm.get(key(o)); const lp = new Set(l[side].paths.map((x) => x[0]));
+    for (const [p, c, b, a] of o[side].paths) { tipWrong += 1; if (!lp.has(p)) { lineRightThere += 1; if (ex.length < 3) ex.push(`${o.town} ${o.P} ${o.chain} ${p}: ${b} => ${a}`); } } }
+  console.log(`A ${side}: outside the power collision, tip leaves unlike birth ${tipWrong}; of them the line has right ${lineRightThere}`); ex.forEach((e) => console.log('   ', e));
+}
+// B. chains worse than the line in the copy, by home
+const homes = {}; let worseChains = 0;
+for (const o of T) { const l = Lm.get(key(o)); if (o.copy.differ <= l.copy.differ) continue; worseChains += 1;
+  const lp = new Set(l.copy.paths.map((x) => x[0]));
+  for (const [p, c, b, a] of o.copy.paths) { if (lp.has(p)) continue; const g = gen(p); homes[g] ||= { leaves: 0, chains: new Set(), ex: `${o.town} ${o.P} ${o.chain}: ${b} => ${a}` }; homes[g].leaves += 1; homes[g].chains.add(key(o)); } }
+console.log(`B copy chains worse than the line: ${worseChains}; leaves the tip has wrong and the line right, by home:`);
+for (const [g, h] of Object.entries(homes)) console.log(`   ${g}: ${h.leaves} leaves, ${h.chains.size} chains | ${h.ex.slice(0, 300)}`);
+// C. tokens at the chain's end: resolving to none / to another row than at birth
+for (const [name, rows] of [['line', L], ['tip', T]]) for (const c of ['clean', 'house', 'per', 'pow']) {
+  const r = rows.filter((o) => cls(o) === c); const s = { chains: r.length, none: 0, otherRow: 0, chainsWithNone: 0 }; let ex = null;
+  for (const o of r) { s.none += o.tk.none; s.otherRow += o.tk.otherRow; if (o.tk.none) { s.chainsWithNone += 1; ex ||= `${o.town} ${o.P} ${o.chain}: ${o.tk.ex}`; } }
+  console.log(`C tokens ${name} ${c}`, JSON.stringify(s), ex ? `ex ${ex}` : '');
+}
+// D. the record's 248
+const d = {}; for (const o of T) { const l = Lm.get(key(o)); if (o.rec.differ <= l.rec.differ) continue; const lp = new Map(l.rec.paths.map((x) => [x[0], x])); for (const [p, c, b, a] of o.rec.paths) { if (lp.has(p) && lp.get(p)[3] === a) continue; const g = gen(p); d[g] ||= { n: 0, ex: `${o.town} ${o.P} ${o.chain}: birth ${b} | line ${lp.get(p)?.[3] ?? b} | tip ${a}` }; d[g].n += 1; } }
+console.log('D record leaves the tip has otherwise than the line:', JSON.stringify(Object.fromEntries(Object.entries(d).map(([g, x]) => [g, x.n])))); for (const [g, x] of Object.entries(d)) console.log('   ', g, x.ex.slice(0, 420));

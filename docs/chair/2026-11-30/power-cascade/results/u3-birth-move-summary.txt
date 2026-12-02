@@ -1,0 +1,30 @@
+C {
+  births: 300,
+  townsPage: 238,
+  quotes: 1782,
+  movedPage: 596,
+  movedPower: 513,
+  movedOther: 83,
+  townsPrinted: 238,
+  quotesPrinted: 1676,
+  movedPrinted: 596
+}
+   ["dp-thorp-6","power@0:Elder Council","npc_shepherd_collective|SAID.power.seat-secure.12|We still do our own work, same as anyone","npc_shepherd_collective|SAID.power.seat-secure.14|A knock at night means someone needs hel"]
+   ["dp-thorp-18","power@0:Elder Council","npc_shepherd_collective|SAID.power.seat-secure.5|Someone has to do it.",""]
+   ["dp-thorp-18","tradition:founding.procession","","npc_shepherd_collective|SAID.trad.procession.8|Slow carts at the back."]
+   ["dp-thorp-21","power@0:Feudal Stewardship","npc_lord_s_reeve|SAID.power.seat-secure.5|Keeping things running costs more than people th","npc_shepherd_collective|SAID.power.seat-secure.5|Keeping things running costs more than pe"]
+V {
+  births: 300,
+  townsPage: 223,
+  quotes: 1703,
+  movedPage: 561,
+  movedPower: 476,
+  movedOther: 85,
+  townsPrinted: 223,
+  quotesPrinted: 1621,
+  movedPrinted: 561
+}
+   ["dp-thorp-6","power@0:Elder Council","npc_fishing_community|SAID.power.seat-secure.12|No time off for it.","npc_fishing_community|SAID.power.seat-secure.14|Never a whole night's sleep."]
+   ["dp-thorp-18","power@0:Elder Council","npc_seat|SAID.power.seat-secure.5|We know a lot of the families here by name.",""]
+   ["dp-thorp-18","tradition:founding.procession","","npc_seat|SAID.trad.procession.8|Those too old to walk are pulled along in carts."]
+   ["dp-thorp-24","power@0:Elder Council","npc_shepherd_collective|SAID.power.seat-secure.12|Falling behind on our own work would soo","npc_shepherd_collective|SAID.power.seat-secure.5|People only notice us when something goes"]

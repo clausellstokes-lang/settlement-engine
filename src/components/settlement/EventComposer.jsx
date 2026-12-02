@@ -16,7 +16,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { Zap } from 'lucide-react';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { withoutNamesHeld } from '../../domain/powerNameHeld.js'; // 124e-10 (3)
 import { customContentForActiveContext } from '../../store/activeCustomContentContext.js';
 import { AFFORDANCE_MANIFEST, authorableVerbs, criminalOrgOptions, vetoProse } from '../../domain/events/affordanceManifest.js';
 import { eventStalenessKey } from '../../domain/events/stalenessKey.js';
@@ -176,7 +176,7 @@ export default function EventComposer({ onLink = null }) {
   );
   // Factions: descriptor database + the user's Compendium factions ('Custom'
   // group) — the merge FactionEventBanner's arrives-through-an-event copy sells.
-  const factionGroups = useMemo(() => factionCompendium(settlement, customContent?.factions || []), [settlement, customContent?.factions]);
+  const aiCopy = useStore(s => s.aiSettlement); const aiDaily = useStore(s => s.aiDailyLife); const factionGroups = useMemo(() => withoutNamesHeld(factionCompendium(settlement, customContent?.factions || []), settlement, { aiSettlement: aiCopy, aiDailyLife: aiDaily }), [settlement, customContent?.factions, aiCopy, aiDaily]); // 124e-10 (3), 124e-19 (1): no name the door refuses (the copy is the town's text)
   // APPLY_STRESSOR — the FULL stressor vocabulary: generation types +
   // campaign-only types (rebellion, market shock, criminal corridor, magical
   // instability, coup d'état) + the user's custom stressors, deduped.

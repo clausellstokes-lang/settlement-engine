@@ -1,0 +1,17 @@
+// sums the U2 census: per stale path, leaves, renames, towns, and the hazard flags; examples of the three homes
+import { readFileSync } from 'node:fs';
+const rows = readFileSync(process.argv[2], 'utf8').trim().split('\n').map(JSON.parse);
+const by = {};
+for (const r of rows) for (const s of r.stale) {
+  const b = (by[s.path] ??= { leaves: 0, renames: new Set(), towns: { C: new Set(), V: new Set() }, inName: 0, isName: 0, edited: 0, lower: 0, house: 0, criminalPower: 0, texts: new Map() });
+  b.leaves++; b.renames.add(`${r.K}${r.seed}#${r.fi}`); b.towns[r.K].add(r.seed);
+  for (const f of ['inName', 'isName', 'edited', 'lower']) if (s[f]) b[f]++;
+  if (s.house) b.house++; if (r.category === 'criminal') b.criminalPower++;
+  const k = `${s.text} <= ${r.power}${s.house ? ` [house: ${s.house}]` : ''}`; b.texts.set(k, (b.texts.get(k) || 0) + 1);
+}
+const births = { C: new Set(rows.filter((r) => r.K === 'C').map((r) => r.seed)).size, V: new Set(rows.filter((r) => r.K === 'V').map((r) => r.seed)).size };
+console.log('births', births, 'renames', rows.length, 'changed', rows.filter((r) => r.changed).length);
+for (const [p, b] of Object.entries(by).sort((a, b) => b[1].leaves - a[1].leaves)) {
+  console.log(`${p}\tleaves ${b.leaves}\trenames ${b.renames.size}\ttowns C ${b.towns.C.size} V ${b.towns.V.size}\tinName ${b.inName} isName ${b.isName} edited ${b.edited} lower ${b.lower} house ${b.house} criminalPower ${b.criminalPower}`);
+  if (process.argv.includes(p) || /criminalInstitutions|incomeSources|tension/.test(p)) for (const [t, n] of [...b.texts].sort((x, y) => y[1] - x[1]).slice(0, 12)) console.log(`   ${n}x ${t}`);
+}

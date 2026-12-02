@@ -1,0 +1,48 @@
+{
+ "firstPaint": {
+  "files": 8,
+  "raw": 1212437,
+  "gz": 387090,
+  "br": 324955
+ },
+ "firstPaintFiles": [
+  "assets/index",
+  "assets/vendor-react",
+  "assets/vendor-state",
+  "assets/kernel",
+  "assets/data",
+  "assets/content-identity",
+  "assets/engine-core",
+  "assets/vendor-icons"
+ ],
+ "generationWorker": {
+  "files": 1,
+  "raw": 2755582,
+  "gz": 851379,
+  "br": 652392
+ },
+ "engine": {
+  "files": 3,
+  "raw": 1293613,
+  "gz": 421519,
+  "br": 346272
+ },
+ "pdfRenderWorker": {
+  "files": 1,
+  "raw": 3158715,
+  "gz": 1022875,
+  "br": 832635
+ },
+ "advanceWorker": {
+  "files": 1,
+  "raw": 3011730,
+  "gz": 973827,
+  "br": 758787
+ },
+ "allJs": {
+  "files": 615,
+  "raw": 26465292,
+  "gz": 8485625,
+  "br": 6946558
+ }
+}

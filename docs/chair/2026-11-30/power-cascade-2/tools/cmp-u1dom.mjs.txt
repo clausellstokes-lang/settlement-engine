@@ -1,0 +1,38 @@
+// READER 124e: U1 tip vs base, rename for rename (seed, power index, shape). Usage: node cmp-u1.mjs <outdir>
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+const dir = process.argv[2];
+const rd = (re) => readdirSync(dir).filter((f) => re.test(f)).flatMap((f) => readFileSync(`${dir}/${f}`, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean));
+const tip = rd(/^u1dom-tip-\d\.jsonl$/); const base = rd(/^u1dom-base-\d\.jsonl$/);
+const key = (o) => `${o.seed}|${o.fi}|${o.shape}`;
+const B = new Map(base.map((o) => [key(o), o]));
+const by = {}; const ex = {};
+const add = (sh, k, e) => { const s = (by[sh] ||= {}); s[k] = (s[k] || 0) + 1; if (e) { const x = (ex[`${sh}:${k}`] ||= []); if (x.length < 4) x.push(e); } };
+for (const t of tip) {
+  const b = B.get(key(t)); const sh = t.shape;
+  add(sh, 'tip');
+  if (!b) continue;
+  add(sh, 'paired');
+  if (t.h1 === b.h1) add(sh, 'fwdRecordEqual'); else add(sh, 'fwdRecordDiffer');
+  if (t.h2 === b.h2) add(sh, 'backRecordEqual'); else add(sh, 'backRecordDiffer');
+  if (t.a1 === b.a1) add(sh, 'fwdCopyEqual'); else add(sh, 'fwdCopyDiffer');
+  if (t.back && !b.back) add(sh, 'BACK-REGRESSED', `${t.seed} ${t.P} -> ${t.B}: tip ${t.back} base 0: ${t.backEx[0]}`);
+  if (!t.back && b.back) add(sh, 'backCured', `${t.seed} ${t.P} -> ${t.B}: base ${b.back}: ${b.backEx[0]}`);
+  if (t.back && b.back) { add(sh, 'backBoth'); if (t.back > b.back) add(sh, 'BACK-MORE-LEAVES', `${t.seed} ${t.P} -> ${t.B}: tip ${t.back} base ${b.back}: ${t.backEx[0]}`); else if (t.back < b.back) add(sh, 'backFewerLeaves'); else add(sh, 'backSameLeaves'); }
+  if (t.coll1 && !b.coll1) add(sh, 'COLL-FWD-NEW', `${t.seed} ${t.P} -> ${t.B}: ${t.coll1Ex[0]}`);
+  if (!t.coll1 && b.coll1) add(sh, 'collFwdCured', `${t.seed} ${t.P} -> ${t.B}: ${b.coll1Ex[0]}`);
+  if (t.coll1 && b.coll1) add(sh, 'collFwdBoth');
+  if (t.coll2 && !b.coll2) add(sh, 'COLL-BACK-NEW', `${t.seed} ${t.P} -> ${t.B}: ${t.coll2Ex[0]}`);
+  if (!t.coll2 && b.coll2) add(sh, 'collBackCured', `${t.seed} ${t.P} -> ${t.B}: ${b.coll2Ex[0]}`);
+  if (t.coll2 && b.coll2) add(sh, 'collBackBoth');
+  if (t.aiColl1 && !b.aiColl1) add(sh, 'AI-COLL-NEW', `${t.seed} ${t.P} -> ${t.B}: ${t.aiColl1Ex[0]}`);
+  if (!t.aiColl1 && b.aiColl1) add(sh, 'aiCollCured');
+  if (t.aiBack && !b.aiBack) add(sh, 'AI-BACK-REGRESSED', `${t.seed} ${t.P} -> ${t.B}: tip ${t.aiBack}`);
+  if (!t.aiBack && b.aiBack) add(sh, 'aiBackCured');
+  if (t.recMovedCopyNot && !b.recMovedCopyNot) add(sh, 'AI-NOT-FOLLOWING-NEW', `${t.seed} ${t.P} -> ${t.B}: ${t.rmcnEx[0]}`);
+  if (!t.recMovedCopyNot && b.recMovedCopyNot) add(sh, 'aiNotFollowingCured', `${t.seed} ${t.P} -> ${t.B}: ${b.rmcnEx[0]}`);
+  if (t.recMovedCopyNot && b.recMovedCopyNot) add(sh, 'aiNotFollowingBoth');
+  if (!t.dlBack && b.dlBack) add(sh, 'DAILY-BACK-REGRESSED'); if (t.dlBack && !b.dlBack) add(sh, 'dailyBackCured');
+}
+let out = '';
+for (const [sh, s] of Object.entries(by)) { out += `${sh}: ${JSON.stringify(s)}\n`; for (const [k, v] of Object.entries(ex)) if (k.startsWith(`${sh}:`)) for (const e of v) out += `   ${k} ${e.slice(0, 330)}\n`; }
+writeFileSync(`${dir}/cmp-u1dom.txt`, out); console.log(out);

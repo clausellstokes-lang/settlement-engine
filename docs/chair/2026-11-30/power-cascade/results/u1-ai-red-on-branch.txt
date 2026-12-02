@@ -1,0 +1,38 @@
+[gate-tail] start:  15:41:09 up  1:21,  0 user,  load average: 1.76, 1.98, 2.12 · cores: 4
+
+ RUN  v4.1.8 /home/user/settlement-engine
+
+ ❯ tests/store/powerRenameAiCopyOnce.test.js (2 tests | 1 failed) 3121ms
+     × every power of C dp-hamlet-0: each form written once, in the saved and the session copy; the rename back byte for byte 2489ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/powerRenameAiCopyOnce.test.js > (a) the four containing shapes reach the AI copy once > every power of C dp-hamlet-0: each form written once, in the saved and the session copy; the rename back byte for byte
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Elder Council -> The Elder Council: saved \"Trade in Beloin runs through the The Elder Council. The The Elder Council meets at dusk.\" | \"Word comes down from the The Elder Council before dawn.\"",
++   "Elder Council -> The Elder Council: the session copy differs",
++ ]
+
+ ❯ tests/store/powerRenameAiCopyOnce.test.js:80:22
+     78|       }
+     79|     }
+     80|     expect(failures).toEqual([]);
+       |                      ^
+     81|     expect(powers.length).toBeGreaterThanOrEqual(2);
+     82|   }, HEAVY);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  15:41:10
+   Duration  7.54s (transform 3.09s, setup 63ms, import 4.22s, tests 3.12s, environment 0ms)
+
+[gate-tail] end:  15:41:17 up  1:21,  0 user,  load average: 1.72, 1.97, 2.11

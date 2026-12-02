@@ -1,0 +1,5 @@
+#!/bin/sh
+G=/home/user/scratch/gates
+cd /home/user/line && rm -rf dist && npm run build > $G/build-line.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $G/build-line.log; node /home/user/scratch/sizes.mjs dist > $G/sizes-line.json
+cd /home/user/settlement-engine && rm -rf dist && npm run build > $G/build-branch.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $G/build-branch.log; node /home/user/scratch/sizes.mjs dist > $G/sizes-branch.json
+cd /home/user/settlement-engine && sh scripts/gate-tail.sh npx vitest run tests/lint > $G/lint-branch-final.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $G/lint-branch-final.log

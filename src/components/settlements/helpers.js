@@ -1,3 +1,4 @@
+import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import {
   applyFactionRenameToPartner,
   applyNpcRenameToPartner,
@@ -57,12 +58,27 @@ export function withSettlementChanges(save, changes) {
  * @param {string} newName
  */
 export function withFactionRenamed(save, isHost, hostName, oldName, newName) {
+  // POINT 124e (ruling 124e-10 (3)): the host refuses a name another power or a person goes by; the save comes back unmoved
+  if (isHost && powerNameHeldBy(save?.settlement, oldName, newName, aiDataOf(save))) return save; // 124e-19 (1): its copy too
   if (!isHost) {
     const partner = applyFactionRenameToPartner(save?.settlement, hostName, oldName, newName);
     return partner.changed ? { ...save, settlement: partner.settlement } : save;
   }
   const { changed, changes } = factionRenameChanges(save?.settlement, oldName, newName);
   return changed ? withSettlementChanges(save, changes) : save;
+}
+
+/**
+ * THE LIBRARY LANE's CALL INTO ONE SAVE's AI COPY (`aiSlice.js :: applyCosmeticRename`), for each save a rename moved. A
+ * person's names the person kind (K2-10); a power's names the POWER kind, so the copy is a second target of the record's own
+ * power cascade (point 124e, rulings 124e-2 and 124e-7), and on a NEIGHBOUR save the host's name (`power.host`), so the
+ * neighbour's copy takes only its keyed links, as its record does (124e-7 (b)).
+ * @param {'faction' | 'npc'} type @param {unknown} saveId the save moved @param {unknown} hostSaveId the save whose entity was renamed
+ * @param {string} hostName the host settlement's own name @param {string} oldName @param {string} newName
+ */
+export function cosmeticRenameOf(type, saveId, hostSaveId, hostName, oldName, newName) {
+  if (type !== 'faction') return { saveId, oldName, newName, kind: 'person' };
+  return { saveId, oldName, newName, kind: 'power', power: String(saveId) === String(hostSaveId) ? {} : { host: hostName } };
 }
 
 /**
@@ -123,8 +139,12 @@ export function lastEditedMs(save) {
   if (save?.timestamp) { const t = Date.parse(save.timestamp); if (Number.isFinite(t)) return t; }
   return 0;
 }
+/** the save's AI copy, read in ONE place (hasAiData; the rename's door, 124e-19 (1)) @param {any} save */
+function aiDataOf(save) {
+  return save?.aiData;
+}
 export function hasAiData(save) {
-  const ai = save?.aiData;
+  const ai = aiDataOf(save);
   return !!ai && typeof ai === 'object' && Object.keys(ai).length > 0;
 }
 

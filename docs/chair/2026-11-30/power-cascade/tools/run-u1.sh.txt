@@ -1,0 +1,5 @@
+#!/bin/sh
+# U1 measure: line (this tree) then master, every birth of C and V
+P=/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools
+cd /home/user/settlement-engine && rm -f /home/user/scratch/u1-line.jsonl && OUT=/home/user/scratch/u1-line.jsonl PLANC=$P/plan-C.json PLANV=$P/plan-V.json npx vitest run tests/zz124e/zz_124e_u1.test.js > /home/user/scratch/u1-line.log 2>&1; echo "exit $?" >> /home/user/scratch/u1-line.log
+cd /home/user/master && rm -f /home/user/scratch/u1-master.jsonl && OUT=/home/user/scratch/u1-master.jsonl PLANC=$P/plan-C.json PLANV=$P/plan-V.json npx vitest run tests/zz124e/zz_124e_u1.test.js > /home/user/scratch/u1-master.log 2>&1; echo "exit $?" >> /home/user/scratch/u1-master.log

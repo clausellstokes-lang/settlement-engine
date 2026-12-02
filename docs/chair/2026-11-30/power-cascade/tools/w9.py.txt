@@ -1,0 +1,11 @@
+import subprocess
+R='/home/user/u3'; P=f'{R}/src/domain/voices/voicePlan.js'
+orig=open(P).read()
+A="    pool.sort((a, b) => (a.tier - b.tier) || (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));"
+M={'control':A,'variety-off':"    pool.sort((a, b) => (a.tier - b.tier) || (a.rank - b.rank));",
+ 'tier-order-off':"    pool.sort((a, b) => (Number(tempers.has(temperOf(a.npc))) - Number(tempers.has(temperOf(b.npc)))) || (a.rank - b.rank));"}
+for name,b in M.items():
+    open(P,'w').write(orig.replace(A,b))
+    r=subprocess.run(['npx','vitest','run','tests/zz124e/zz_witness9.test.js'],cwd=R,capture_output=True,text=True,env={**__import__('os').environ,'LOG':f'/home/user/scratch/w9-{name}.log'})
+    print(name,r.returncode)
+open(P,'w').write(orig)

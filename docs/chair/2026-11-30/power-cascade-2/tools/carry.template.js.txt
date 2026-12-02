@@ -1,0 +1,67 @@
+// POWER-CASCADE 2, ruling 124e-12 (1): BORN CARRIES. For every power of every birth (C and V, 1,800): is it HIT, by the cascade's
+// own text matcher (the prose rule `applyFactionRenameToSettlement` runs, read through a prose home), inside the name of another
+// named entity of its town: another power, a person, a house or institution, a quarter, the town? For each power that is: one
+// fresh rename ("Zyx Quorum") and the rename back on the real record, leaves unlike birth. MODE=closed: for the proof towns, the
+// candidate names (every entity's name and every run of its words) the widened guard would close. Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { applyFactionRenameToSettlement } from 'TREE/src/domain/factionRename.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const SENT = 'Qqzz Vvxx';
+const label = (f) => String(f?.faction ?? f?.name ?? '').trim();
+/** the entities of a town other than power row `fi`, by kind */
+function entities(rec, fi) {
+  const out = [];
+  (rec.powerStructure?.factions || []).forEach((f, j) => { if (j !== fi && label(f)) out.push(['power', label(f)]); });
+  for (const n of rec.npcs || []) if (n?.name) out.push(['person', String(n.name)]);
+  for (const i of rec.institutions || []) if (i?.name) out.push(['house', String(i.name)]);
+  for (const q of rec.spatialLayout?.quarters || []) if (q?.name) out.push(['quarter', String(q.name)]);
+  if (rec.name) out.push(['town', String(rec.name)]);
+  return out;
+}
+/** which of `names` the cascade's own matcher for `old` hits (through a prose home: the coherence notes) */
+function hits(old, names) {
+  const probe = { name: '', powerStructure: { factions: [{ faction: old }] }, coherenceNotes: names.map((note) => ({ note })) };
+  applyFactionRenameToSettlement(probe, old, SENT);
+  return names.map((n, k) => probe.coherenceNotes[k].note !== n);
+}
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+it('carry', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
+  for (const row of plan) {
+    if (ONLY && !ONLY.has(row.key)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    if (process.env.CMODE === 'closed') {
+      const all = entities(born, -1);
+      const cands = new Set();
+      for (const [, n] of all) { const w = n.split(/\s+/).filter(Boolean); for (let a = 0; a < w.length; a++) for (let b = a + 1; b <= w.length; b++) cands.add(w.slice(a, b).join(' ')); }
+      const names = all.map(([, n]) => n);
+      let closed = 0; const ex = [];
+      for (const c of cands) { if (hits(c, names).some(Boolean)) { closed += 1; if (ex.length < 6) ex.push(c); } }
+      appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.key, candidates: cands.size, closed, ex, entities: all.length })}\n`);
+      continue;
+    }
+    const bornLeaves = leaves(noKind(born));
+    for (const [fi, f] of (born.powerStructure?.factions || []).entries()) {
+      const P = label(f); if (!P) continue;
+      const ents = entities(born, fi);
+      const h = hits(P, ents.map(([, n]) => n));
+      const carried = ents.filter((_, k) => h[k]);
+      if (!carried.length) continue;
+      const r1 = clone(born); applyFactionRenameToSettlement(r1, P, 'Zyx Quorum', { storeKind: true });
+      const r2 = clone(r1); applyFactionRenameToSettlement(r2, 'Zyx Quorum', P, { storeKind: true });
+      const l1 = new Map(leaves(noKind(r1))); const l2 = leaves(noKind(r2));
+      const back = l2.length !== bornLeaves.length ? -1 : bornLeaves.filter(([p, t], k) => l2[k][1] !== t).length;
+      // a leaf naming another entity that the forward rename changed (the carried name rewritten)
+      const carriedNames = carried.map(([, n]) => n);
+      const fwdHitsOther = bornLeaves.filter(([p, t]) => carriedNames.some((n) => t.includes(n)) && l1.get(p) !== t && !carriedNames.some((n) => String(l1.get(p)).includes(n))).length;
+      appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.key, P, carried, back, fwdHitsOther })}\n`);
+    }
+  }
+}, 14_400_000);

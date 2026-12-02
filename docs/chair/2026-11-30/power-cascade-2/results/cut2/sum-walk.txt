@@ -1,0 +1,20 @@
+rec line powers 20 {"chains":2538,"chainsNotBack":1824,"leaves":58842,"doubled":0,"wrongEntity":58842,"broken":0,"shapeChange":0}
+rec tip powers 20 {"chains":2538,"chainsNotBack":1824,"leaves":59090,"doubled":0,"wrongEntity":59090,"broken":0,"shapeChange":0}
+rec tip vs line chain for chain: { worse: 248, better: 0, same: 2290 }
+copy line powers 20 {"chains":2538,"chainsNotBack":2338,"leaves":83124,"doubled":3410,"wrongEntity":79714,"broken":0,"shapeChange":0}
+copy tip powers 20 {"chains":2538,"chainsNotBack":1596,"leaves":60798,"doubled":62,"wrongEntity":59252,"broken":1484,"shapeChange":0}
+copy tip vs line chain for chain: { worse: 87, better: 2098, same: 353 }
+A rec: outside the power collision, tip leaves unlike birth 1140; of them the line has right 0
+A copy: outside the power collision, tip leaves unlike birth 570; of them the line has right 0
+B copy chains worse than the line: 87; leaves the tip has wrong and the line right, by home:
+   .npcs[].goal.short: 561 leaves, 87 chains | C:dp-town-14 Town Mayor N>X>Opow>P: Make sure every decision of the ⟦entity:faction.town_mayor|Town Mayor⟧ this season goes out under their own name. => Make sure every decision of the ⟦entity:faction.ashen_hand|Town Mayor⟧ this season goes out under their own name.
+C tokens line clean {"chains":200,"none":0,"otherRow":0,"chainsWithNone":0} 
+C tokens line house {"chains":400,"none":0,"otherRow":0,"chainsWithNone":0} 
+C tokens line per {"chains":760,"none":0,"otherRow":0,"chainsWithNone":0} 
+C tokens line pow {"chains":1178,"none":9300,"otherRow":3720,"chainsWithNone":1178} ex C:dp-town-14 Town Mayor N>X>Opow>P: faction.merchant_guilds|Merchant Guilds => faction.merchant_guilds|Town Mayor
+C tokens tip clean {"chains":200,"none":0,"otherRow":0,"chainsWithNone":0} 
+C tokens tip house {"chains":400,"none":0,"otherRow":0,"chainsWithNone":0} 
+C tokens tip per {"chains":760,"none":0,"otherRow":0,"chainsWithNone":0} 
+C tokens tip pow {"chains":1178,"none":2548,"otherRow":3528,"chainsWithNone":532} ex C:dp-town-14 Town Mayor N>X>Opow>P: faction.town_mayor|Town Mayor => faction.ashen_hand|Town Mayor
+D record leaves the tip has otherwise than the line: {".relationships[].tension":248}
+    .relationships[].tension V:dp-city-32 Thieves' Guild N>X>Opow>P: birth Chang Hu has begun to count the debt Enlai Ma owes among the head of Council of Syndics's assets, and has had it written down before witnesses. | line Chang Hu has begun to count the debt Enlai Ma owes among the head of Council of Syndics's assets, and has had it written down before witnesses. | tip Chang Hu has begun to count the debt Enlai Ma owes among the head of Thie

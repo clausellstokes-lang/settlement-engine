@@ -1,0 +1,111 @@
+{
+ "cells": 5040,
+ "byNew": {
+  "The Iron Hand": {
+   "byte": 1120,
+   "articleOnly": 112,
+   "other": 448
+  },
+  "The Hand": {
+   "byte": 1120,
+   "articleOnly": 112,
+   "other": 448
+  },
+  "Zyx Quorum": {
+   "byte": 1568,
+   "articleOnly": 0,
+   "other": 112
+  }
+ },
+ "theThe": 0,
+ "unstable": 0,
+ "ex": [
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "The Guard hold the market.",
+   "Military/Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "The Guard hold the market.",
+   "Military/Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "The Guard's hold the market.",
+   "Military/Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "The Guard's hold the market.",
+   "Military/Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone. The Guard hold the market.",
+   "Ask anyone. Military/Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone. The Guard hold the market.",
+   "Ask anyone. Military/Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone. The Guard's hold the market.",
+   "Ask anyone. Military/Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone. The Guard's hold the market.",
+   "Ask anyone. Military/Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone! The Guard hold the market.",
+   "Ask anyone! Military/Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone! The Guard hold the market.",
+   "Ask anyone! Military/Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone! The Guard's hold the market.",
+   "Ask anyone! Military/Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone! The Guard's hold the market.",
+   "Ask anyone! Military/Guard's hold the market."
+  ]
+ ],
+ "towns": {
+  "notBackRec": {
+   "The Iron Hand": 18,
+   "The Hand": 18
+  },
+  "notBackCopy": {
+   "The Iron Hand": 18,
+   "The Hand": 18
+  },
+  "articleOnlyLeaves": {
+   "The Iron Hand": 36,
+   "The Hand": 36
+  },
+  "otherLeaves": {}
+ }
+}

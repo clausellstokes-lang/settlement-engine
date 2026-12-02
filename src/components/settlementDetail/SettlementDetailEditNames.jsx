@@ -1,4 +1,6 @@
-import { BORDER_STRONG, INK, MUTED, BODY, CARD, sans, serif_, FS } from '../theme';
+import { useState } from 'react';
+import { BORDER_STRONG, INK, MUTED, BODY, CARD, sans, serif_, FS, swatch } from '../theme';
+import { powerNameHeldBy, powerNameHeldSentence } from '../../domain/powerNameHeld.js';
 import Button from '../primitives/Button.jsx';
 import { nameOf } from '../../domain/rulingPower.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -10,6 +12,7 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 // the parent SettlementDetail and threaded in via props.
 export default function SettlementDetailEditNames({
   settlement,
+  aiData = null,
   editNamesOpen, setEditNamesOpen,
   editingName, setEditingName,
   editDraft, setEditDraft,
@@ -22,6 +25,15 @@ export default function SettlementDetailEditNames({
   // CANONICAL powerStructure roster, reading its label through nameOf so the
   // `.faction` / `.name` precedence can never be hand-rolled here.
   const mobile = useIsMobile();
+  // POINT 124e (ruling 124e-10 (3)): a power's new name another power or a person already goes by is refused HERE, said under
+  // the row, and nothing is applied
+  const [refusal, setRefusal] = useState(/** @type {{ row: string, text: string } | null} */ (null));
+  const applyPower = (/** @type {string} */ name) => {
+    const held = powerNameHeldBy(settlement, name, editDraft, aiData); // 124e-19 (1): the save's copy is the town's text too
+    if (held) { setRefusal({ row: name, text: powerNameHeldSentence(held) }); return; }
+    setRefusal(null);
+    handleApplyRename('faction', name, name, editDraft);
+  };
   const powerFactions = settlement?.powerStructure?.factions || [];
   // PEOPLE-5A (M-2): the powers are the only roster — the NPC-grouping arm is deleted.
   const factionRows = powerFactions.map((fac, fi) => ({
@@ -116,13 +128,13 @@ export default function SettlementDetailEditNames({
                         value={editDraft}
                         onChange={e=>setEditDraft(e.target.value)}
                         onKeyDown={e=>{
-                          if(e.key==='Enter') handleApplyRename('faction',row.name,row.name,editDraft);
+                          if(e.key==='Enter') applyPower(row.name);
                           if(e.key==='Escape'){setEditingName(null);setEditDraft('');}
                         }}
                         style={{flex:1,fontSize:FS.sm,minHeight:40,padding:'8px 10px',border:`1px solid ${BORDER_STRONG}`,
                           fontFamily:sans,color:INK}}
                       />
-                      <Button variant="primary" size="md" onClick={()=>handleApplyRename('faction',row.name,row.name,editDraft)}>
+                      <Button variant="primary" size="md" onClick={()=>applyPower(row.name)}>
                         Save
                       </Button>
                       <Button variant="secondary" size="md" onClick={()=>{setEditingName(null);setEditDraft('');}}>
@@ -135,6 +147,8 @@ export default function SettlementDetailEditNames({
                 </div>;
               })}
             </div>
+            {refusal&&editingName?.type==='faction'&&editingName?.id===refusal.row&&
+              <p role="alert" style={{margin:'6px 0 0',color:swatch.danger,fontSize:proseFontSize(FS.xxs, mobile),lineHeight:1.45}}>{refusal.text}</p>}
           </>}
 
           {/* Empty state: when there are no named NPCs or factions to rename,

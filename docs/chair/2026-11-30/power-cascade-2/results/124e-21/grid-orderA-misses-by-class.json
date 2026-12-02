@@ -1,0 +1,128 @@
+{
+ "cells": 5040,
+ "byNew": {
+  "The Iron Hand": {
+   "byte": 1120,
+   "articleOnly": 144,
+   "other": 416
+  },
+  "The Hand": {
+   "byte": 1120,
+   "articleOnly": 144,
+   "other": 416
+  },
+  "Zyx Quorum": {
+   "byte": 1568,
+   "articleOnly": 0,
+   "other": 112
+  }
+ },
+ "theThe": 0,
+ "unstable": 0,
+ "ex": [
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Military/Guard hold the market.",
+   "The Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Military/Guard hold the market.",
+   "The Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Military/Guard's hold the market.",
+   "The Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Military/Guard's hold the market.",
+   "The Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone. Military/Guard hold the market.",
+   "Ask anyone. The Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone. Military/Guard hold the market.",
+   "Ask anyone. The Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone. Military/Guard's hold the market.",
+   "Ask anyone. The Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone. Military/Guard's hold the market.",
+   "Ask anyone. The Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone! Military/Guard hold the market.",
+   "Ask anyone! The Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone! Military/Guard hold the market.",
+   "Ask anyone! The Guard hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone! Military/Guard's hold the market.",
+   "Ask anyone! The Guard's hold the market."
+  ],
+  [
+   "Military/Guard",
+   "The Iron Hand",
+   "Ask anyone! Military/Guard's hold the market.",
+   "Ask anyone! The Guard's hold the market."
+  ]
+ ],
+ "otherBy": {
+  "Military/Guard | form=label | The Iron Hand": 16,
+  "Military/Guard | form=The body | The Iron Hand": 40,
+  "Military/Guard | form=label | The Hand": 16,
+  "Military/Guard | form=The body | The Hand": 40,
+  "Monster Hunters / Adventurers | form=label | The Iron Hand": 16,
+  "Monster Hunters / Adventurers | form=The body | The Iron Hand": 40,
+  "Monster Hunters / Adventurers | form=said | The Iron Hand": 40,
+  "Monster Hunters / Adventurers | form=label | The Hand": 16,
+  "Monster Hunters / Adventurers | form=The body | The Hand": 40,
+  "Monster Hunters / Adventurers | form=said | The Hand": 40,
+  "Monster Hunters / Adventurers | form=said | Zyx Quorum": 56,
+  "Noble Claimant (Senior Line) | form=label | The Iron Hand": 16,
+  "Noble Claimant (Senior Line) | form=The body | The Iron Hand": 40,
+  "Noble Claimant (Senior Line) | form=label | The Hand": 16,
+  "Noble Claimant (Senior Line) | form=The body | The Hand": 40,
+  "Noble Claimant (Reform Line) | form=label | The Iron Hand": 16,
+  "Noble Claimant (Reform Line) | form=The body | The Iron Hand": 40,
+  "Noble Claimant (Reform Line) | form=label | The Hand": 16,
+  "Noble Claimant (Reform Line) | form=The body | The Hand": 40,
+  "Third Bloc (Neutrals) | form=label | The Iron Hand": 16,
+  "Third Bloc (Neutrals) | form=The body | The Iron Hand": 40,
+  "Third Bloc (Neutrals) | form=label | The Hand": 16,
+  "Third Bloc (Neutrals) | form=The body | The Hand": 40,
+  "Crown Creditors (Noble Coalition) | form=label | The Iron Hand": 16,
+  "Crown Creditors (Noble Coalition) | form=The body | The Iron Hand": 40,
+  "Crown Creditors (Noble Coalition) | form=said | The Iron Hand": 40,
+  "Crown Creditors (Noble Coalition) | form=label | The Hand": 16,
+  "Crown Creditors (Noble Coalition) | form=The body | The Hand": 40,
+  "Crown Creditors (Noble Coalition) | form=said | The Hand": 40,
+  "Crown Creditors (Noble Coalition) | form=said | Zyx Quorum": 56
+ }
+}

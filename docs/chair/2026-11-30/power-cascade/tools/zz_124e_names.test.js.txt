@@ -1,0 +1,58 @@
+/** @vitest-environment jsdom */
+// POINT 124e U1, RULING 124e-6's PROOF (POWER-CASCADE): every power of every STEP-th birth of C and V, a NARRATED save (the AI
+// copy is the record's clone, as the refinement begins), renamed through the real store's `renameFaction` to five typed names
+// (a neutral "Zyx Quorum", "Ashen Hand", a slash name "Zyx/Quorum", "Old P", "P II") and back. Counted:
+//   recordNotTyped: leaves of the record that WERE the old name, at a path the cascade declares (FACTION_RENAME_SURFACES),
+//                   that are not now exactly the typed name;
+//   copyNotTyped:   leaves of the AI copy that were the old name and are not now exactly the typed name (every path: the copy
+//                   rewrites every string);
+//   backRecord / backCopy: the rename back not byte for byte (the record with 124b's stored kind set aside).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { FACTION_RENAME_SURFACES } from '../../src/domain/factionRename.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]').replace(/^\./, '');
+const DECLARED = new Set(FACTION_RENAME_SURFACES.map((s) => s.path));
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+const S = () => useStore.getState(); let seq = 0; let SAVE = '';
+// the AI copy's renames run on one queue a save; a no-op call on it resolves after every one before it
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy' }); };
+const copyOf = () => clone(S().savedSettlements.find((x) => x.id === SAVE)?.aiData?.aiSettlement);
+function open(rec) {
+  seq += 1; SAVE = `save-n-${seq}`;
+  const aiData = { aiSettlement: clone(rec), aiDailyLife: { morning: 'The town wakes.' }, narrativeMode: 'narrated', narrativeGeneratedAt: '2020-01-01T00:00:00.000Z' };
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), aiData, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; }); S().hydrateFromSave(entry);
+}
+it('names', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 1);
+  for (const K of (process.env.KS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = 0; i < plan.length; i += STEP) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      const bornLeaves = leaves(born);
+      for (const [fi, f] of (born.powerStructure?.factions || []).entries()) {
+        const n = String(f?.faction ?? ''); if (!n) continue;
+        const oldAt = bornLeaves.filter(([, t]) => t === n).map(([p]) => p);
+        for (const to of ['Zyx Quorum', 'Ashen Hand', 'Zyx/Quorum', `Old ${n}`, `${n} II`]) {
+          open(born);
+          await S().renameFaction(fi, to); await settle();
+          const rec = new Map(leaves(S().settlement)); const copy = new Map(leaves(copyOf()));
+          const recordNotTyped = oldAt.filter((p) => DECLARED.has(gen(p)) && rec.get(p) !== to).map((p) => `${gen(p)}: ${rec.get(p)}`);
+          const copyNotTyped = oldAt.filter((p) => copy.get(p) !== to).map((p) => `${gen(p)}: ${copy.get(p)}`);
+          await S().renameFaction(fi, n); await settle();
+          const backRecord = JSON.stringify(noKind(S().settlement)) !== JSON.stringify(noKind(born));
+          const backCopy = JSON.stringify(copyOf()) !== JSON.stringify(born);
+          appendFileSync(process.env.OUT, `${JSON.stringify({ K, seed: plan[i].seed, fi, power: n, to, labels: oldAt.length, recordNotTyped: recordNotTyped.length, copyNotTyped: copyNotTyped.length, ex: [...recordNotTyped, ...copyNotTyped].slice(0, 3), backRecord, backCopy })}\n`);
+        }
+      }
+    }
+  }
+}, 7_200_000);

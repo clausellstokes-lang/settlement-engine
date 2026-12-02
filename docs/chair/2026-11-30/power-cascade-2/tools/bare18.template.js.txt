@@ -1,0 +1,31 @@
+// POWER-CASCADE 2, ruling 124e-18 (1), (2): COUNTS. Over C, V (1,800) and the census plan (k5, 900): the towns holding each power
+// whose said form is ARTICLELESS ("Monster Hunters / Adventurers", "Crown Creditors (Noble Coalition)"); and the powers whose
+// record writes their name with a capital "The" where no sentence starts (the places 124e-16's kept article prints "The <new>").
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import { powerNameAfterArticle } from 'TREE/src/domain/display/powerSentenceName.js';
+const leaves = (v, out = []) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach((x) => leaves(x, out)); else if (v && typeof v === 'object') Object.values(v).forEach((x) => leaves(x, out)); return out; };
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+it('bare', async () => {
+  await loadGenerationLawPayloads();
+  for (const [corpus, file] of [['CV', process.env.PLAN], ['census', process.env.PLAN_CENSUS]]) {
+    const plan = JSON.parse(readFileSync(file, 'utf8'));
+    const bare = { 'Monster Hunters / Adventurers': 0, 'Crown Creditors (Noble Coalition)': 0 }; const byPlan = { C: { ...bare }, V: { ...bare }, census: { ...bare } };
+    let articled = 0; let powers = 0;
+    for (const row of plan) {
+      const s = generateSettlementPipeline(row.raw ? row.config : birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const K = corpus === 'census' ? 'census' : String(row.key).split(':')[0];
+      const names = s.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+      for (const b of Object.keys(bare)) if (names.includes(b)) byPlan[K][b] += 1;
+      const text = leaves(s).join('\n\u0003\n');
+      for (const n of names) {
+        powers += 1;
+        const re = new RegExp(`(?<![.?!…]["”')]?\\s|^|\\n)The ${esc(powerNameAfterArticle(n))}(?![\\p{L}\\p{N}_])`, 'u');
+        if (re.test(text)) articled += 1;
+      }
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify({ corpus, byPlan: corpus === 'census' ? { census: byPlan.census } : { C: byPlan.C, V: byPlan.V }, powers, articledMidSentence: articled })}\n`);
+  }
+}, 14_400_000);

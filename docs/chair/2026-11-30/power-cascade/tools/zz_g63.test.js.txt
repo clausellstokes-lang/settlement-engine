@@ -1,0 +1,12 @@
+// the edit corpus's 63 base births (editCorpusRatchet's sample63), one sha each
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
+it('g63', () => {
+  const all = goldenCorpus(); const seen = new Set(); const one = [];
+  for (const row of all.slice(0, 504)) { const pair = `${row.settType}|${row.terrainOverride}`; if (!seen.has(pair)) { seen.add(pair); one.push(row); } }
+  for (const row of [...one, ...all.slice(504)]) { const { _seed: grain, ...cfg } = row; const b = generateSettlementPipeline(cfg, null, { seed: grain, customContent: {} });
+    appendFileSync(process.env.OUT, `${JSON.stringify({ key: keyOf(row), sha: createHash('sha1').update(JSON.stringify(b)).digest('hex') })}\n`); }
+}, 600_000);

@@ -1,3 +1,4 @@
+import { powerNameHeldBy } from '../domain/powerNameHeld.js';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { FolderPlus, Plus } from 'lucide-react';
 
@@ -30,7 +31,7 @@ import { forkIdentity } from '../lib/anonForkSalt.js';
 import {
   migrateConfig, applySavedConfigOf, findSaveById, saveCountBand, dayGapBand,
   canonPhaseOf, lastEditedMs, hasAiData,
-  withSettlementChanges, withFactionRenamed, withNpcRenamed,
+  withSettlementChanges, withFactionRenamed, withNpcRenamed, cosmeticRenameOf,
 } from './settlements/helpers.js';
 import { CampaignFolder } from './settlements/CampaignFolder.jsx';
 import {
@@ -473,7 +474,10 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // the draft phase are unaffected.
     if ((type === 'npc' || type === 'faction') && canonPhaseOf(detail?.saveData) === 'canon') return;
     const trimmed = newName.trim();
+    // POINT 124e (ruling 124e-10 (3)): no save moves when the host refuses the name (the Edit Names row said why)
     const saveId = detail?.saveData?.id;
+    // 124e-19 (1): the save's AI copy is the town's text too
+    if (type === 'faction' && powerNameHeldBy(detail?.settlement, oldName, trimmed, findSaveById(saves, saveId)?.aiData)) return;
     // Owner queue #14: BOTH arms route ENTIRELY through the ONE converged writer
     // (domain/factionRename.js), which the store lane calls too, so a rename
     // means the same thing on every lane and can only regress in one place. The
@@ -501,7 +505,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     // save's ai_data blob too. applyCosmeticRename no-ops when a save has
     // no narrative, so this is cheap for unnarrated saves.
     for (const mid of modifiedIds) {
-      applyCosmeticRename({ saveId: mid, oldName, newName: trimmed, ...(type === 'faction' ? {} : { kind: 'person' }) }); // K2-10: a person's rename takes the store's rule
+      // K2-10: a person's rename takes the store's rule; 124e-7: a power's copy is a second target of the record's cascade,
+      // a NEIGHBOUR's (`host`) only its keyed links
+      applyCosmeticRename(cosmeticRenameOf(type, mid, saveId, detail.settlement.name, oldName, trimmed));
     }
   };
 

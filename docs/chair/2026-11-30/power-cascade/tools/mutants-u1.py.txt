@@ -1,0 +1,19 @@
+import subprocess, shutil, sys
+P='/home/user/cure/src/domain/factionRename.js'
+orig=open(P).read()
+M={
+ 'M1 passes in sequence (the whole name re-read after the regex)': ("  return text.replace(new RegExp(forms.join('|'), 'gu'), (/** @type {unknown[]} */ ...m) => {", "  return ((t) => t.split(oldName).join(newName))(text.replace(new RegExp(forms.join('|'), 'gu'), (/** @type {unknown[]} */ ...m) => {"),
+ 'M2 the article forms skipped where the bodies are equal': ("  const articles = !!(bodyOld && bodyNew);", "  const articles = !!(bodyOld && bodyNew) && bodyOld !== bodyNew;"),
+ 'M3 the label rule dropped': ("  if (bodyOld === bodyNew && text.trim() === oldName) return text.replace(oldName, () => newName);\n", ""),
+ 'M4 the head article always before the whole name': ("  const wholeFirst = oldName.length", "  const wholeFirst = false && oldName.length"),
+}
+for name,(a,b) in M.items():
+    assert a in orig, name
+    s=orig.replace(a,b)
+    if name.startswith('M1'): s=s.replace("    return saidNew;\n  });\n}","    return saidNew;\n  }));\n}")
+    open(P,'w').write(s)
+    r=subprocess.run(['sh','scripts/gate-tail.sh','npx','vitest','run','tests/domain/powerRenameWritesOnce.test.js'],cwd='/home/user/cure',capture_output=True,text=True)
+    out=r.stdout+r.stderr
+    tests=[l for l in out.splitlines() if 'Tests ' in l]
+    print(name,'->','RED' if r.returncode else 'SURVIVED',tests[-1].strip() if tests else '')
+open(P,'w').write(orig)

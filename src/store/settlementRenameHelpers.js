@@ -401,12 +401,19 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     applyFactionRenameToSettlement,
     resolveFactionForRename,
   } = await import('../domain/factionRename.js');
+  // 124e-10 (3): the rename door's guard, a lazy leaf (the cascade module is in the generators' closure, so it may not carry it)
+  const { powerNameHeldInState } = await import('../domain/powerNameHeld.js');
   // Re-read after the await: `before` is a pre-fetch snapshot, and resolving
   // against the CURRENT settlement is what keeps the oldName this call commits
   // to honest.
   const resolved = resolveFactionForRename(get().settlement, factionIndex);
   if (!resolved || resolved.currentName === trimmed) return idle;
   const oldName = resolved.currentName;
+  // POINT 124e (the fourteenth chair's ruling 124e-10 (3)): a name another power or a person already goes by is REFUSED, the
+  // record untouched; the caller says why (`powerNameHeld.js :: powerNameHeldSentence`)
+  // 124e-19 (1): the store's state: the record, and the active save's AI copy, the town's text too
+  const held = powerNameHeldInState(get(), oldName, trimmed);
+  if (held) return { ...idle, refused: held };
 
   // K4 (point 124b): a share's stored hides are keyed on the power's name; the record before the rename is kept, only where
   // the active save holds share overrides, so they can be carried to the new key below
@@ -418,16 +425,18 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   // stringified numeric id would silently skip the narrative cascade.
   /** @type {any[]} */
   const modifiedSaves = [];
+  let hostName = '';
   set(state => {
     // Re-resolve inside the producer: the index is only a stable target for as
     // long as the roster has not moved under a concurrent write.
     const target = resolveFactionForRename(state.settlement, factionIndex);
     if (!target || target.currentName !== oldName) return;
+    if (powerNameHeldInState(state, oldName, trimmed)) return; // 124e-10 (3), 124e-19 (1), re-read inside the producer
     // POINT 124b K3 (A2): the DM's rename, and only it, writes down the power's kind beside the new name (`storeKind`)
     const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true });
     if (!result.changed) return;
     touched = result.touched;
-    const hostName = String(state.settlement?.name || '');
+    hostName = String(state.settlement?.name || '');
     const activeId = String(state.activeSaveId || '');
     const saves = Array.isArray(state.savedSettlements) ? state.savedSettlements : [];
     for (let i = 0; i < saves.length; i += 1) {
@@ -460,7 +469,9 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     ? [activeSaveId, ...modifiedSaves]
     : modifiedSaves;
   for (const saveId of cosmeticTargets) {
-    get().applyCosmeticRename?.({ saveId, oldName, newName: trimmed });
+    // 124e-7: the copy is a second target of the record's cascade; a NEIGHBOUR's copy (`host`) takes only its keyed links
+    const power = saveId === activeSaveId ? { storeKind: true } : { host: hostName };
+    get().applyCosmeticRename?.({ saveId, oldName, newName: trimmed, kind: 'power', power });
   }
   return {
     changed: true,

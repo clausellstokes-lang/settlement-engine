@@ -1,0 +1,16 @@
+// POINT 124e: every birth of plan-C and plan-V, one sha of the born record (two trees compared birth for birth).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+it('births', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (const row of plan) {
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      appendFileSync(process.env.OUT, `${JSON.stringify({ K, seed: row.seed, sha: createHash('sha1').update(JSON.stringify(born)).digest('hex') })}\n`);
+    }
+  }
+}, 7_200_000);

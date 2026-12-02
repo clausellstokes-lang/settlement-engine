@@ -127,6 +127,38 @@ describe('the rename control stages through the ONE queue spine', () => {
   });
 });
 
+describe('the door refuses a name another entity goes by (POINT 124e, ruling 124e-10 (3))', () => {
+  test('another power\'s name and a person\'s full name: the sentence is printed, nothing is queued', async () => {
+    const settlement = { ...fixtureSettlement(), npcs: [{ id: 'n1', name: 'Ana Ford' }] };
+    for (const [to, said] of [
+      ['Militia', 'Another power here is already called “Militia”. Choose a different name: powers that share one name would be merged into one.'],
+      ['Ana Ford', '“Ana Ford” is the name of a person here. Choose a different name, so this power is never mistaken for them.'],
+    ]) {
+      setState(settlement);
+      render(<WorkbenchFactionRename entry={factionEntry(settlement)} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Rename this power' }));
+      fireEvent.change(screen.getByLabelText('New name for the power'), { target: { value: to } });
+      fireEvent.click(screen.getByRole('button', { name: 'Queue this name' }));
+      expect((await screen.findByRole('alert')).textContent).toBe(said);
+      expect(mocks.state.queueEdit).not.toHaveBeenCalled();
+      cleanup();
+    }
+  });
+});
+
+describe('the door reads the save\'s AI copy as the town\'s text (POINT 124e, ruling 124e-19 (1))', () => {
+  test('a word only the copy holds: the sentence is printed, nothing is queued', async () => {
+    const settlement = fixtureSettlement();
+    setState(settlement, { aiSettlement: { thesis: 'The Quillfeather ledgers lie open.' }, aiDailyLife: null });
+    render(<WorkbenchFactionRename entry={factionEntry(settlement)} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Rename this power' }));
+    fireEvent.change(screen.getByLabelText('New name for the power'), { target: { value: 'Quillfeather' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Queue this name' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('“Quillfeather” is already written in this town\'s text. Choose a different name, so renaming this power never rewrites it.');
+    expect(mocks.state.queueEdit).not.toHaveBeenCalled();
+  });
+});
+
 describe('identity resolution refuses to guess', () => {
   test('reference identity wins, and a unique name match is the only fallback', () => {
     const settlement = fixtureSettlement();

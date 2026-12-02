@@ -1,0 +1,20 @@
+// the store sample (the reader's u1.template, real store + AI copy), per file: the F-rows of the AI copy
+import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const rd = (f) => (f.endsWith('.gz') ? execSync(`zcat ${f}`, { maxBuffer: 1 << 30 }).toString() : readFileSync(f, 'utf8')).split('\n').filter(Boolean).map((l) => JSON.parse(l));
+for (const f of process.argv.slice(2)) {
+  const rows = f.includes('*') ? [] : rd(f);
+  const s = { renames: rows.length, recordWrongBuilderShapes: 0, recordBack: 0, copyNotFollowing: 0, copyMovedRecordNot: 0, copyBackNotByte: 0, dailyBackNot: 0, aiColl: 0 };
+  const pw = new Set(); const ex = [];
+  for (const r of rows) {
+    if (['old', 'ii', 'of', 'the'].includes(r.shape) && r.wrong > 0) s.recordWrongBuilderShapes += 1;
+    if (r.back) s.recordBack += 1;
+    if (r.recMovedCopyNot) { s.copyNotFollowing += 1; pw.add(`${r.seed}|${r.P}`); if (ex.length < 2) ex.push(`F1 ${r.seed} ${r.P} -> ${r.B}: ${r.rmcnEx?.[0]}`); }
+    if (r.copyMovedRecNot) s.copyMovedRecordNot += 1;
+    if (r.aiBack) { s.copyBackNotByte += 1; if (ex.length < 4) ex.push(`F2 ${r.seed} ${r.P} -> ${r.B}: ${r.aiBack}`); }
+    if (!r.dlBack) s.dailyBackNot += 1;
+    if (r.aiColl1) s.aiColl += 1;
+  }
+  console.log(f.split('/').pop(), JSON.stringify({ ...s, powersNotFollowing: pw.size }));
+  for (const e of ex) console.log('   ', e.slice(0, 260));
+}

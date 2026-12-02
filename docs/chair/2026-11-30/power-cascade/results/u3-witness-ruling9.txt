@@ -1,0 +1,8 @@
+# Ruling 124e-5, ruling 9's witness (tools: zz_witness9.test.js.txt, mut-witness.py.txt, w9.py.txt), on 2172241b7's tree
+C cities whose plan holds a Noble Families' power card (92): control / variety-off / tier-order-off
+  13 MEMBER/MEMBER/MEMBER   3 MEMBER/MEMBER/other (dp-city-39, -51, -56)   16 other/other/other   60 silent
+dp-city-26 (proposed): MEMBER under all three: NOT a witness. dp-city-32 (the old one): silent under all three.
+No town can red variety-off by this witness: variety-off keeps the tier first, so a tier-0 member still signs.
+With dp-city-39, the ruling-9 block (tests/domain/voices/voicesRulesHeld.test.js -t "ruling 9"):
+  control green (2 passed); variety-off RED (the sibling "the tier, then the variety key, every town": 5 of 24);
+  tier-order-off RED (2 failed: the sibling 3 of 24, AND the dp-city-39 witness).

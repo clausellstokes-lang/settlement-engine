@@ -375,7 +375,7 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
       )}
 
       {/* THE CARD'S ONE QUOTE (S-G1; ruling 4: the roster row, never the seat card): under the members line */}
-      <CardVoice kind="power" id={powerCardId(r.name)} inset={24} />
+      <CardVoice kind="power" id={powerCardId(r.name, settlement)} inset={24} />
 
       {isExp && expandable && (
         <div id={`roster-faction-${i}-detail`} style={{ padding: '4px 12px 8px 26px', background: swatch['#FAF8F4'] }}>

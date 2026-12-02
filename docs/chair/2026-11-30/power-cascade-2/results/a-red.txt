@@ -1,0 +1,77 @@
+124e-7 (a) red first: tests/store/powerRenameAiCopySecondTarget.test.js on b5131205b (the host copy's pass is still 124e-2's, as on e2227ae3a), Tue Dec  1 16:48:25 UTC 2026
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/powerRenameAiCopySecondTarget.test.js > (a) the copy comes back byte for byte > C dp-town-14: "Military/Guard" renamed "Military/Guard II" and back; "Military supply" never moves
+AssertionError: expected { name: 'Ripacolonia', …(39) } to deeply equal { name: 'Ripacolonia', …(39) }
+
+- Expected
++ Received
+
+@@ -68,11 +68,11 @@
+          "name": "Jewellery purchase",
+        },
+        {
+          "desc": "Contract supply of bows and arrows to the local guard. Volume pricing.",
+          "institution": "Bowyers & fletchers (guild)",
+-         "name": "Military supply",
++         "name": "The Guard supply",
+        },
+        {
+          "desc": "Plates, jugs, storage crocks. Functional and cheap.",
+          "institution": "Potter",
+          "name": "Pottery and ceramics",
+
+ ❯ tests/store/powerRenameAiCopySecondTarget.test.js:84:45
+     82|     expect(JSON.stringify(copyOf(st).aiSettlement)).toContain('Militar…
+     83|     await renameTo(st, i, 'Military/Guard');
+     84|     expect(noKind(copyOf(st).aiSettlement)).toEqual(noKind(aiData.aiSe…
+       |                                             ^
+     85|     expect(copyOf(st).aiDailyLife).toEqual(aiData.aiDailyLife);
+     86|   }, HEAVY);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/store/powerRenameAiCopySecondTarget.test.js > (b) every leaf of the copy the record holds equals the record's > every power of C dp-town-14 and C dp-hamlet-66, renamed "Zyx Quorum" and "Ashen Hand", and back
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "dp-town-14 Town Mayor -> Zyx Quorum: .simulationTrace[38].causes[1].reason: As the governing power, Zyx Quorum inherits the settlement's public-legitimacy score (58). | record As the governing power, Town Mayor inherits the settlement's public-legitimacy score (58).",
++   "dp-town-14 Town Mayor -> Ashen Hand: .simulationTrace[38].causes[1].reason: As the governing power, Ashen Hand inherits the settlement's public-legitimacy score (58). | record As the governing power, Town Mayor inherits the settlement's public-legitimacy score (58).",
++   "dp-hamlet-66 Headman's Authority -> Zyx Quorum: .simulationTrace[22].causes[1].reason: As the governing power, Zyx Quorum inherits the settlement's public-legitimacy score (38). | record As the governing power, Headman's Authority inherits the settlement's public-legitimacy score (38).",
++   "dp-hamlet-66 Headman's Authority -> Ashen Hand: .simulationTrace[22].causes[1].reason: As the governing power, Ashen Hand inherits the settlement's public-legitimacy score (38). | record As the governing power, Headman's Authority inherits the settlement's public-legitimacy score (38).",
++ ]
+
+ ❯ tests/store/powerRenameAiCopySecondTarget.test.js:106:22
+    104|       }
+    105|     }
+    106|     expect(failures).toEqual([]);
+       |                      ^
+    107|     expect(renames).toBeGreaterThanOrEqual(10);
+    108|   }, HEAVY);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+124e-7 (a) case (d) the id tokens, red first on 546eff3c1 (the host copy's pass is 124e-2's there, as on e2227ae3a), Tue Dec  1 16:50:41 UTC 2026
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/powerRenameAiCopySecondTarget.test.js > (d) the id tokens > C dp-hamlet-66 "The Independent Bloc" renamed "Ashen Hand": its own token moves by its key; a person's token stays
+AssertionError: expected '⟦entity:faction.the_independent_bloc|…' to be '⟦entity:faction.ashen_hand|Ashen Hand…' // Object.is equality
+
+Expected: "⟦entity:faction.ashen_hand|Ashen Hand⟧ keeps the toll; ⟦entity:npc_x|the Independent Bloc's clerk⟧ counts it for the Ashen Hand."
+Received: "⟦entity:faction.the_independent_bloc|Ashen Hand⟧ keeps the toll; ⟦entity:npc_x|the Ashen Hand's clerk⟧ counts it for the Ashen Hand."
+
+ ❯ tests/store/powerRenameAiCopySecondTarget.test.js:143:44
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)

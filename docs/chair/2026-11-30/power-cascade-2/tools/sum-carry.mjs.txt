@@ -1,0 +1,11 @@
+import { readFileSync } from 'node:fs';
+const rd = (g) => ['a', 'b'].flatMap((h) => readFileSync(`out/carry-${g}-${h}.jsonl`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)));
+const T = rd('tip'); const L = rd('line'); const Lm = new Map(L.map((o) => [`${o.seed}|${o.P}`, o]));
+const byKind = {}; const ex = {}; const towns = new Set();
+for (const o of T) { towns.add(o.seed); for (const [k, n] of o.carried) { byKind[k] = (byKind[k] || 0) + 1; (ex[k] ||= []).length < 3 && ex[k].push(`${o.seed} "${o.P}" in ${k} "${n}"`); } }
+console.log('powers carried:', T.length, 'towns', towns.size, 'carried names by kind', JSON.stringify(byKind));
+for (const [k, e] of Object.entries(ex)) console.log('  ', k, e.join(' | '));
+const s = { tipBackNot: 0, lineBackNot: 0, tipLeaves: 0, lineLeaves: 0, tipFwdHitsOther: 0, lineFwdHitsOther: 0 };
+for (const o of T) { const l = Lm.get(`${o.seed}|${o.P}`); if (o.back) s.tipBackNot++; s.tipLeaves += Math.max(o.back, 0); s.tipFwdHitsOther += o.fwdHitsOther; if (l) { if (l.back) s.lineBackNot++; s.lineLeaves += Math.max(l.back, 0); s.lineFwdHitsOther += l.fwdHitsOther; } }
+console.log('fresh rename and back, powers not back / leaves / forward leaves rewriting a carried name: tip', s.tipBackNot, s.tipLeaves, s.tipFwdHitsOther, '| line', s.lineBackNot, s.lineLeaves, s.lineFwdHitsOther);
+const bad = T.filter((o) => o.back || o.fwdHitsOther); for (const o of bad.slice(0, 8)) console.log('   BREAK', o.seed, JSON.stringify(o.P), JSON.stringify(o.carried).slice(0, 160), 'back', o.back, 'fwdHitsOther', o.fwdHitsOther);

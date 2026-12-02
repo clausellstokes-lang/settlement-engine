@@ -1244,8 +1244,9 @@ describe('the chair\'s ruling V-6 (19:59 UTC): a card draws its speaker only fro
 });
 
 describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-6\'s rule exactly', () => {
-  /** V-6's five fractured-seat towns, beside the seven. */
-  const FRACTURED = /** @type {const} */ ([['dp-city-117', 'city'], ['dp-city-44', 'city'], ['dp-town-124', 'town'], ['dp-town-42', 'town'], ['dp-town-56', 'town']]);
+  /** V-6's five fractured-seat towns, beside the seven; and C dp-city-34 (point 124e U3, ruling 124e-5): the born-position card key
+   *  re-dealt dp-city-44's chain to mouths alone, and dp-city-34's chain holds the temper link the case asks for. */
+  const FRACTURED = /** @type {const} */ ([['dp-city-117', 'city'], ['dp-city-44', 'city'], ['dp-town-124', 'town'], ['dp-town-42', 'town'], ['dp-town-56', 'town'], ['dp-city-34', 'city']]);
   const sample = () => [...[...born].map(([seed, s]) => ({ seed, s })), ...FRACTURED.map(([seed, t]) => ({ seed, s: generateBorn(seed, t) }))];
   const won = (/** @type {string} */ o) => (o === 'not-drawn' || o === 'capped' || o.startsWith('silent:') || o === 'no-speaker' ? o : 'won');
   /** @param {(real: Record<string, any[]>) => Record<string, any[]>} edit */
@@ -1364,8 +1365,8 @@ describe('V-6-b (the chair\'s ruling V-8, 22:14 UTC): the stability case says V-
     expectNoSeedFailures(failures, 'every town: a seat card\'s speaker moves only earlier, the others only along a chain from it');
     expect(seatCards, 'seat cards with a speaker in the sample (the case has teeth)').toBeGreaterThan(3);
     expect(seatMoved + othersMoved, 'the added line moves some speaker (it is not inert)').toBeGreaterThan(0);
-    expect(longest, 'a chain of at least two links stands in the sample (dp-city-44: the seat card, the Merchant Guilds by a mouth, the Merchant Oligarchy by a temper, the founding contest by a mouth)').toBeGreaterThanOrEqual(2);
-    // every link is of a named kind, and the sample holds a mouth and a temper (dp-city-44's chain)
+    expect(longest, 'a chain of at least two links stands in the sample (dp-city-34 since point 124e U3: the seat card, then links by a mouth and a temper)').toBeGreaterThanOrEqual(2);
+    // every link is of a named kind, and the sample holds a mouth and a temper (dp-city-34's chain since point 124e U3; dp-city-44's before it)
     for (const kind of linkKinds.keys()) expect(['mouth', 'cap', 'temper', 'line', 'floor'], kind).toContain(kind);
     expect(linkKinds.get('mouth') || 0, 'a mouth link stands').toBeGreaterThan(0);
     expect(linkKinds.get('temper') || 0, 'a temper link stands').toBeGreaterThan(0);

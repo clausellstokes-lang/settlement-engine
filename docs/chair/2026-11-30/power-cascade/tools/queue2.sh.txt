@@ -1,0 +1,6 @@
+#!/bin/sh
+S=/home/user/scratch; P=/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools
+run() { tree=$1; test=$2; out=$3; shift 3; cd /home/user/$tree && rm -f $S/$out.jsonl && env OUT=$S/$out.jsonl PLANC=$P/plan-C.json PLANV=$P/plan-V.json "$@" npx vitest run tests/zz124e/$test > $S/$out.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $S/$out.log; }
+while pgrep -f queue1.sh > /dev/null; do sleep 15; done
+run line zz_124e_births.test.js births-line
+run settlement-engine zz_124e_births.test.js births-cure

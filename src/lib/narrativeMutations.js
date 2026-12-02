@@ -151,6 +151,21 @@ export function applyPersonRenameToAiData(aiData, oldName, newName, rewrite) {
 }
 
 /**
+ * A POWER's rename of the AI copy (point 124e; the thirteenth chair's rulings 124e-2 and 124e-7): the copy is a second target
+ * of the record's own power cascade, so this module keeps no rule of its own. `pass` is the cascade's
+ * (`domain/factionRename.js :: powerRenameOfAiCopy`), its one call site; without one nothing moves. Returns the same blob where
+ * nothing moved.
+ * @param {any} aiData
+ * @param {((aiSettlement: unknown, aiDailyLife: unknown) => { aiSettlement: unknown, aiDailyLife: unknown, changed: boolean }) | null} pass
+ */
+export function applyPowerRenameToAiData(aiData, pass) {
+  if (!aiData || !pass || !(aiData.aiSettlement || aiData.aiDailyLife)) return aiData;
+  const next = pass(aiData.aiSettlement ?? null, aiData.aiDailyLife ?? null);
+  if (!next.changed) return aiData;
+  return { ...aiData, aiSettlement: aiData.aiSettlement ? next.aiSettlement : aiData.aiSettlement, aiDailyLife: aiData.aiDailyLife ? next.aiDailyLife : aiData.aiDailyLife };
+}
+
+/**
  * Apply multiple cosmetic renames in one pass. Useful when a single edit
  * triggers several substitutions (e.g. renaming a faction also renames
  * cross-settlement references to it).

@@ -1,0 +1,79 @@
+/** @vitest-environment jsdom */
+// POINT 124e U2 MEASURE (POWER-CASCADE): every stored string home that still holds a power's BORN name after the DM's
+// rename through the REAL store's `renameFaction` (only lib/saves.js stubbed), over plan-C and plan-V (every STEP-th birth,
+// every power of it). Each power P is renamed to the neutral "Zyx Quorum" from a fresh hydrate of the born record.
+// A leaf is STALE when it holds, as a whole word, P or one of its printed forms (its said form where that differs, "the
+// <body>", "The <body>"). For each stale leaf: its path, and the hazard flags:
+//   inName:  every occurrence of the form lies inside ANOTHER stored name of the born record (townRename.js :: storedNamesOf,
+//            less P itself): a rename must not rewrite it (the shield);
+//   isName:  the leaf IS another stored name (a house, a person, another power of that very name);
+//   edited:  the leaf sits under a `_userEdits` ledger, or its path is a DM-editable field (domain/userEdits.js);
+//   lower:   the form also stands in the leaf in lower case only (a common word: "guard", "council");
+//   house:   a live house (institutions[]) whose name, case folded and its trailing bracket dropped, the leaf holds as a
+//            whole word (the leaf may name the HOUSE, which the power's rename does not rename: criminalOpMark joins so).
+// Also at birth: which homes hold P at all (so a stale home can be told from a home the cascade never meets).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { storedNamesOf } from '../../src/domain/townRename.js';
+import { powerNameAfterArticle, powerSentenceName } from '../../src/data/people/powerSentenceName.js';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'gu');
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+function open(rec) {
+  seq += 1; SAVE = `save-u2-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const Z = 'Zyx Quorum';
+const EDITABLE = /^\.(arrivalScene|pressureSentence|settlementReason|prominentRelationship\.phrasing|history\.historicalCharacter|history\.founding\.|economicViability\.summary|economicState\.safetyProfile\.(safetyDesc|guardEffectivenessDesc|economicDragDesc)|npcs\[\]\.(goal\.short|secret\.what|personality|role)$|powerStructure\.factions\[\]\.desc$|institutions\[\]\.(desc|backs)$|history\.currentTensions\[\]\.description$)/;
+
+/** the spans of every whole-word match of `form` in `t` @returns {Array<[number, number]>} */
+const spans = (t, form) => [...t.matchAll(ww(form))].map((m) => [m.index, m.index + form.length]);
+/** whether span [a, b] lies inside an occurrence of some other name in t */
+const inside = (t, [a, b], others) => others.some((o) => { let i = t.indexOf(o); while (i >= 0) { if (i <= a && b <= i + o.length && o.length > b - a) return true; i = t.indexOf(o, i + 1); } return false; });
+
+it('u2', async () => {
+  await loadGenerationLawPayloads();
+  const STEP = Number(process.env.STEP || 1); const FROM = Number(process.env.FROM || 0); const TO = Number(process.env.TO || 1e9);
+  for (const K of (process.env.KS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(K === 'C' ? process.env.PLANC : process.env.PLANV, 'utf8'));
+    for (let i = FROM; i < plan.length && i < TO; i += STEP) {
+      const born = generateSettlementPipeline(birthConfig(plan[i].config), null, { seed: plan[i].seed, customContent: {} });
+      const names = storedNamesOf(born);
+      const houses = (born.institutions || []).map((h) => String(h?.name ?? '').trim()).filter(Boolean);
+      const houseIn = (t) => houses.find((h) => { const b = h.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase(); return b && new RegExp(`(?<!${W})${esc(b)}(?!${W})`, 'u').test(t.toLowerCase()); }) || null;
+      const facs = (born.powerStructure?.factions || []).map((f, fi) => [fi, String(f.faction ?? f.name ?? ''), f.category]).filter(([, n]) => n);
+      for (const [fi, P, category] of facs) {
+        const body = powerNameAfterArticle(P); const said = powerSentenceName(P);
+        const forms = [...new Set([P, said, `the ${body}`, `The ${body}`].filter(Boolean))];
+        const others = names.filter((n) => n !== P && forms.every((f) => n !== f));
+        const holds = (t) => forms.some((f) => ww(f).test(t));
+        const bornHomes = {}; for (const [q, t] of leaves(born)) if (holds(t)) bornHomes[gen(q)] = (bornHomes[gen(q)] || 0) + 1;
+        open(born);
+        const r = await S().renameFaction(fi, Z);
+        const after = live();
+        const stale = [];
+        for (const [q, t] of leaves(after)) {
+          if (!holds(t)) continue;
+          const g = gen(q);
+          const occ = forms.flatMap((f) => spans(t, f));
+          stale.push({ path: g, text: t.slice(0, 140), inName: occ.length > 0 && occ.every((s) => inside(t, s, others)), isName: others.includes(t.trim()), edited: q.includes('_userEdits') || EDITABLE.test(g), lower: forms.some((f) => new RegExp(`(?<!${W})${esc(f.toLowerCase())}(?!${W})`, 'u').test(t) && !ww(f).test(t)), house: houseIn(t) });
+        }
+        say({ K, seed: plan[i].seed, fi, power: P, category, changed: !!r?.changed, forms, bornHomes, stale });
+      }
+    }
+  }
+}, 7_200_000);

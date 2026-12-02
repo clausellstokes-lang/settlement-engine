@@ -1,0 +1,11 @@
+124e-7 (b) red first: tests/store/powerRenameNeighbourCopy.test.js on 83aa23b24 (e2227ae3a + (c); (b)'s paths untouched), Tue Dec  1 16:33:38 UTC 2026
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/store/powerRenameNeighbourCopy.test.js > a neighbour's AI copy takes only its keyed link > (a) C dp-town-14 renames "Military/Guard" "Iron Watch": C dp-town-15's copy keeps its own words; its link follows
+AssertionError: the neighbour's own words about its own power: expected 'The Iron Watch keeps the north gate o…' to be 'The Guard keeps the north gate of Pen…' // Object.is equality
+Expected: "The Guard keeps the north gate of Pengarth; folk say the Guard answers to no one here. Trade with Ripacolonia runs through its Military/Guard."
+Received: "The Iron Watch keeps the north gate of Pengarth; folk say the Iron Watch answers to no one here. Trade with Ripacolonia runs through its Iron Watch."
+ FAIL  tests/store/powerRenameNeighbourCopy.test.js > a neighbour's AI copy takes only its keyed link > (b) C dp-town-14 renames "Merchant Guilds" "Salt Guilds": C dp-town-15's copy keeps its own words; its link follows
+AssertionError: the neighbour's own words about its own power: expected 'Salt Guilds keeps the north gate of P…' to be 'Merchant Guilds keeps the north gate …' // Object.is equality
+Expected: "Merchant Guilds keeps the north gate of Pengarth; folk say the Merchant Guilds answers to no one here. Trade with Ripacolonia runs through its Merchant Guilds."
+Received: "Salt Guilds keeps the north gate of Pengarth; folk say the Salt Guilds answers to no one here. Trade with Ripacolonia runs through its Salt Guilds."
+      Tests  2 failed (2)

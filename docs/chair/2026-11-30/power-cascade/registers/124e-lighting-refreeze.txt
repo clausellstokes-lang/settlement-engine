@@ -1,0 +1,1 @@
+census REFROZEN at d57e0dc5c711dddf656e9d360a33ea8938c4e142 by POWER-CASCADE (point 124e): files 3897 -> 3901, parked 519 -> 519, credited 3378 -> 3382, titles 32513 -> 32527, suiteTitles 9105 -> 9116. This run fails BY DESIGN so a refreeze can never be mistaken for a passing gate — re-run this walker without LIGHTING_CENSUS_REFREEZE, and THAT green is the proof

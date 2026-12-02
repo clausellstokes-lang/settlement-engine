@@ -23,6 +23,7 @@
 import { useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { nameOf } from '../../domain/rulingPower.js';
+import { powerNameHeldBy, powerNameHeldSentence } from '../../domain/powerNameHeld.js';
 import Button from '../primitives/Button.jsx';
 import { BORDER, FS, SP, swatch, serif_ } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -56,6 +57,8 @@ export function resolveFactionIndex(settlement, entry) {
 export default function WorkbenchFactionRename({ entry }) {
   const mobile = useIsMobile();
   const settlement = useStore(state => state.settlement);
+  const aiSettlement = useStore(state => state.aiSettlement); // 124e-19 (1): the copy is the town's text too
+  const aiDailyLife = useStore(state => state.aiDailyLife);
   const queueEdit = useStore(state => state.queueEdit);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState('');
@@ -75,6 +78,9 @@ export default function WorkbenchFactionRename({ entry }) {
 
   const queueRename = async () => {
     if (typeof queueEdit !== 'function' || factionIndex == null) return;
+    // POINT 124e (ruling 124e-10 (3)): a name another power or a person goes by is refused here, in the rename's own place
+    const held = powerNameHeldBy(settlement, currentName, draft, { aiSettlement, aiDailyLife });
+    if (held) { setNote({ tone: 'warn', text: powerNameHeldSentence(held) }); return; }
     const intent = await queueEdit('rename-faction', { factionIndex, newName: draft });
     if (intent) {
       setOpen(false);

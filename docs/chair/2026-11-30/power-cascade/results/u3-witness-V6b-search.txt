@@ -1,0 +1,27 @@
+dp-thorp-3 mouth+1
+dp-hamlet-85 
+dp-hamlet-12 
+dp-thorp-52 
+dp-village-5 
+dp-town-40 
+dp-city-59 
+dp-town-10 
+dp-town-25 
+dp-town-38 mouth+1
+dp-town-42 mouth+3 cap+1
+dp-town-56 mouth+2
+dp-town-70 
+dp-town-74 
+dp-town-81 
+dp-town-114 mouth+1
+dp-town-118 
+dp-town-124 mouth+2
+dp-town-133 
+dp-city-8 mouth+1
+dp-city-34 mouth+2 temper+1
+dp-city-39 
+dp-city-44 mouth+1
+dp-city-51 
+dp-city-54 
+dp-city-117 
+dp-city-124 mouth+1

@@ -1,0 +1,10 @@
+births { C: 300, V: 300 } renames 2246 changed 2246
+.simulationTrace[].causes[].reason	leaves 727	renames 695	towns C 300 V 300	inName 0 isName 0 edited 0 lower 0 house 147 criminalPower 47
+.simulationTrace[].downstreamEffects[].target	leaves 327	renames 73	towns C 13 V 49	inName 0 isName 0 edited 0 lower 0 house 48 criminalPower 327
+.availableServices.legal[].institution	leaves 37	renames 30	towns C 14 V 16	inName 0 isName 0 edited 0 lower 0 house 37 criminalPower 0
+.institutions[].name	leaves 31	renames 31	towns C 15 V 16	inName 0 isName 0 edited 0 lower 0 house 31 criminalPower 0
+.economicState.safetyProfile.criminalInstitutions[]	leaves 17	renames 17	towns C 6 V 11	inName 0 isName 0 edited 0 lower 0 house 17 criminalPower 17
+   12x Thieves' Guild (Powerful) <= Thieves' Guild [house: Thieves' guild (powerful)]
+   5x Thieves' Guild Chapter <= Thieves' Guild [house: Thieves' guild chapter]
+.economicState.incomeSources[].source	leaves 2	renames 2	towns C 1 V 1	inName 0 isName 0 edited 0 lower 0 house 2 criminalPower 2
+   2x Thieves' Guild Revenue <= Thieves' Guild [house: Thieves' guild (powerful)]

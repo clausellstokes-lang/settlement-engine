@@ -1,0 +1,14 @@
+#!/bin/sh
+# One heavy run at a time, each with its exit code in its own log. U2/U3 measures first (the chair's), then U1's proof.
+S=/home/user/scratch; P=/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools
+run() { tree=$1; test=$2; out=$3; shift 3; cd /home/user/$tree && rm -f $S/$out.jsonl && env OUT=$S/$out.jsonl PLANC=$P/plan-C.json PLANV=$P/plan-V.json "$@" npx vitest run tests/zz124e/$test > $S/$out.log 2>&1; echo "exit $? $(date -u +%H:%M)" >> $S/$out.log; }
+while kill -0 939 2>/dev/null; do sleep 15; done
+echo "line u1 ended $(date -u)" >> $S/u1-line.log
+run line zz_124e_u2.test.js u2-census STEP=3
+run line zz_124e_u3.test.js u3-line STEP=3
+run u3 zz_124e_u3.test.js u3-proto STEP=3
+run settlement-engine zz_124e_u1.test.js u1-cure
+run line zz_124e_r4rec.test.js r4rec-line STEP=3
+run settlement-engine zz_124e_r4rec.test.js r4rec-cure STEP=3
+run line zz_124e_births.test.js births-line
+run settlement-engine zz_124e_births.test.js births-cure

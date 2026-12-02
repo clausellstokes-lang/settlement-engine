@@ -1,0 +1,200 @@
+// POWER-CASCADE 2, ruling 124e-13 (4) and (d): THE WALK AGAIN, with the door. Twenty powers of the proof towns, the record AND
+// the AI copy (the server's narration by its own code). For each power P, every chain of 1 to 4 acts, each unlike the last, the
+// first not P, over the FREE acts {N "Zyx Quorum", X "Ashen Hand", Y "Brass Lantern" (a third fresh name), L (a carried word in
+// another capitalisation: open, the named limit), P (back)} and, at every state, each REFUSED-candidate act: a bare word carried
+// by another power's, a person's, a house's, a quarter's and the town's name; a house's exact name; another power's exact name;
+// a person's full name; near-twins (another power's prose form with "The", a "/" half, a possessive). Each act asks the door
+// (powerNameHeldBy) first: a refused act stops its chain there (the record must come back unmoved from the library's writer).
+// After EVERY act let through: CONSERVATION, for every OTHER named entity E (power, person, house, quarter, town), the leaves
+// holding E's name as written (whole; a power's prose and article forms too), outside the renamed power's own name, are the same
+// leaves as at birth, record and copy; E equal to P's born name counted apart (124e-13 (a)); doubled forms; the copy's tokens
+// (stranded: resolving to no power; printing a name no power bears). At a chain's end on P: record and copy back. Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import * as GUARD from 'TREE/src/domain/powerNameHeld.js';
+import { withFactionRenamed } from 'TREE/src/components/settlements/helpers.js';
+import { buildDossierEntityIndex } from 'TREE/src/domain/dossier/entityLinks.js';
+import { powerNameAfterArticle, powerSentenceName } from 'TREE/src/domain/display/powerSentenceName.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const refine = (v) => (typeof v === 'string' ? `R⟨${v}⟩` : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : refine(x)])) : v);
+function server(record) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.powerStructure?.factions || []).map((f) => f.faction).join('; ')}⟩`;
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, refine(payload)); } catch { /* shape */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+const TOKG = /\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7/gu;
+import { factionIdFromName } from 'TREE/src/lib/entities.js';
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const count = (t, n) => (n ? (t.match(new RegExp(`(?<![\\p{L}\\p{N}_])${esc(n)}(?![\\p{L}\\p{N}_])`, 'gu')) || []).length : 0);
+const DOUBLE = /(?<![\p{L}])(\p{Lu}[\p{L}'’-]+)\s+\1(?![\p{L}])|(?<![\p{L}])[Tt]he\s+[Tt]he(?![\p{L}])/u;
+function classify(bornV, nowV, others) {
+  const b = new Map(leaves(bornV)); const n = leaves(nowV);
+  const out = { differ: 0, doubled: 0, wrongEntity: 0, broken: 0, ex: [], paths: [] };
+  if (n.length !== b.size) { out.differ = -1; return out; }
+  for (const [p, t] of n) {
+    const o = b.get(p); if (o === t) continue;
+    out.differ += 1;
+    let cls = 'broken';
+    if (DOUBLE.test(t) && !DOUBLE.test(o ?? '')) cls = 'doubled';
+    else if (others.some((x) => count(t, x) !== count(o ?? '', x))) cls = 'wrongEntity';
+    out[cls] += 1;
+    out.paths.push([p, cls, String(o).slice(0, 240), t.slice(0, 240)]);
+    if (out.ex.length < 2) out.ex.push(`${cls} ${gen(p)}: ${String(o).slice(0, 110)} => ${t.slice(0, 130)}`);
+  }
+  return out;
+}
+function act(state, fi, to) {
+  const cur = String(state.rec.powerStructure.factions[fi].faction ?? state.rec.powerStructure.factions[fi].name);
+  if (cur === to) return state;
+  const rec = clone(state.rec);
+  FR.applyFactionRenameToSettlement(rec, cur, to, { storeKind: true });
+  const ai = process.env.WALKMODE === 'line' ? NM.applyRenameToAiData(state.ai, cur, to)
+    : NM.applyPowerRenameToAiData(state.ai, FR.powerRenameOfAiCopy(rec, cur, to, { storeKind: true }));
+  return { rec, ai };
+}
+
+const formsOf = (e, power) => [...new Set([e, ...(power ? [powerSentenceName(e), `the ${powerNameAfterArticle(e)}`, `The ${powerNameAfterArticle(e)}`] : [])].filter((f) => f && f.length > 2))];
+const strip = (t, own) => (own ? t.split(own).join('\u0000') : t);
+function conserve(bornV, nowV, ents, ownBorn, ownNow) {
+  const b = new Map(leaves(bornV)); const n = new Map(leaves(nowV));
+  const out = { moved: 0, apart: 0, ex: [] };
+  const paths = new Set([...b.keys(), ...n.keys()]);
+  for (const p of paths) {
+    const o = b.get(p) ?? ''; const t = n.get(p) ?? '';
+    if (o === t) continue;
+    const os = strip(o, ownBorn); const ts = strip(t, ownNow);
+    for (const e of ents) {
+      if (e.forms.some((f) => os.includes(f) !== ts.includes(f))) {
+        if (e.name === ownBorn) { out.apart += 1; continue; }
+        out.moved += 1; if (out.ex.length < 3) out.ex.push(`${e.kind} ${e.name} ${gen(p)}: ${o.slice(0, 120)} => ${t.slice(0, 140)}`);
+      }
+    }
+  }
+  return out;
+}
+// 124e-17 (4): per leaf of the copy, the power tokens resolving (by the index the page renders with) to a live, non-colliding power
+function linksOf(copy, rec) {
+  const index = buildDossierEntityIndex(rec);
+  const rows = rec.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+  const out = new Map();
+  for (const [p, t] of leaves(copy)) {
+    const ids = [...t.matchAll(/\u27E6entity:(faction\.[^|\u27E7]+)\|[^\u27E7]+\u27E7/gu)].map((m) => { const e = index.resolve(m[1]); return e && e.identity?.state !== 'degraded_collision' ? rows.indexOf(e.label ?? '') : -1; });
+    if (ids.length) out.set(p, ids.join(','));
+  }
+  return out;
+}
+const linksMoved = (a, b) => [...new Set([...a.keys(), ...b.keys()])].filter((p) => a.get(p) !== b.get(p)).length;
+function commonWordOf(rec) {
+  const names = [...rec.powerStructure.factions.map((f) => f.faction), ...rec.npcs.map((n) => n.name), ...rec.institutions.map((i) => i.name), ...(rec.spatialLayout?.quarters || []).map((q) => q.name), rec.name];
+  for (const n of rec.npcs) { const w = String(n?.goal?.short ?? '').match(/^[A-Z][a-z]{3,}/)?.[0]; if (w && !names.some((x) => x.includes(w))) return w; }
+  return 'Watch';
+}
+const words = (n) => n.split(/[\s/,()'’-]+/).filter((w) => w.length >= 4);
+it('walk13', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync(process.env.PLAN_C, 'utf8')), V: JSON.parse(readFileSync(process.env.PLAN_V, 'utf8')) };
+  const TOWNS = [['C', 'dp-town-14'], ['V', 'dp-city-32'], ['C', 'dp-city-39'], ['C', 'dp-hamlet-66'], ['C', 'dp-thorp-24'], ['C', 'dp-hamlet-2'], ['C', 'dp-town-15']];
+  let powers = 0;
+  for (const [K, seed] of TOWNS) {
+    if (powers >= 20) break;
+    const row = plans[K].find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const copy0 = { aiSettlement: server(born), aiDailyLife: null };
+    const names = born.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+    const people = (born.npcs || []).map((n) => n?.name).filter(Boolean);
+    const houses = (born.institutions || []).map((n) => n?.name).filter(Boolean);
+    const quarters = (born.spatialLayout?.quarters || []).map((q) => q?.name).filter(Boolean);
+    for (const [fi, P] of names.entries()) {
+      if (powers >= 20) break;
+      powers += 1;
+      const otherPowers = names.filter((n, j) => j !== fi && n !== P);
+      const byKind = { power: otherPowers, person: people, house: houses, quarter: quarters, town: [born.name] };
+      const ents = Object.entries(byKind).flatMap(([kind, ns]) => ns.map((name) => ({ kind, name, forms: formsOf(name, kind === 'power') })));
+      const pick = (kind) => { const pw = new Set(words(P)); for (const n of byKind[kind]) for (const w of words(n)) if (!pw.has(w) && !names.includes(w)) return w; return null; };
+      const slash = otherPowers.find((n) => n.includes('/'));
+      const R = {
+        Cpow: pick('power'), Cper: pick('person'), Chouse: pick('house'), Cq: pick('quarter'), Ct: born.name,
+        Hx: houses.find((h) => !names.includes(h)) || null, Opow: otherPowers[0] || null, Oper: people[0] || null,
+        TwThe: otherPowers.length ? `The ${powerNameAfterArticle(otherPowers[0])}` : null, TwSlash: slash ? slash.split('/').at(-1) : null,
+        TwPoss: otherPowers.length ? `${otherPowers[0]}'s` : null,
+        // 124e-17: another power's name in another case, spaced; a person's full name in lower case
+        Vc: otherPowers[0]?.toLowerCase() ?? null, Vs: otherPowers[0]?.includes(' ') ? otherPowers[0].replace(/ /g, '  ') : null, Pc: people[0]?.toLowerCase() ?? null,
+        // 124e-19 (6): the reader's letters: "The" + another power's name (T), its possessive (S), its lower-case prose form (B),
+        // a person's first and last name, a house's word, the town's name, a common capitalised word of the prose, "The"
+        T: otherPowers.length && !/^The /.test(otherPowers[0]) ? `The ${otherPowers[0]}` : (otherPowers.find((n) => !/^The /.test(n)) ? `The ${otherPowers.find((n) => !/^The /.test(n))}` : null), B: otherPowers.length ? `the ${powerNameAfterArticle(otherPowers[0])}` : null,
+        PerFirst: people[0]?.split(' ')[0] ?? null, PerLast: people[0]?.split(' ').at(-1) ?? null, HouseWord: houses[0]?.split(' ')[0] ?? null,
+        Common: commonWordOf(born), The: 'The',
+      };
+      const lower = (R.Cpow || R.Chouse || '').toLowerCase();
+      const F = { N: 'Zyx Quorum', X: 'Ashen Hand', Y: 'Brass Lantern', ...(lower && lower !== (R.Cpow || R.Chouse) ? { L: lower } : {}), P,
+        // 124e-17: the power's OWN variants (taken where it bears its own name) and a house's name in lower case (the matcher's)
+        Oc: P.toLowerCase() !== P ? P.toLowerCase() : null, TN: 'The Iron Hand', Os: P.includes(' ') ? P.replace(/ /g, '  ') : null, Hc: houses.find((h) => h.toLowerCase() !== h)?.toLowerCase() ?? null };
+      for (const k of Object.keys(F)) if (!F[k]) delete F[k];
+      const links0 = linksOf(copy0.aiSettlement, born);
+      const visit = (s, chain) => {
+        if (chain.length === 4) return;
+        const cur = String(s.rec.powerStructure.factions[fi].faction ?? s.rec.powerStructure.factions[fi].name);
+        // the refused-candidate acts at this state: each must be refused, the record unmoved
+        for (const [k, to] of Object.entries(R)) {
+          if (!to || to === cur) continue;
+          const held = GUARD.powerNameHeldBy(s.rec, cur, to, { aiSettlement: s.ai.aiSettlement });
+          const save = { id: 's', settlement: s.rec, aiData: { aiSettlement: s.ai.aiSettlement } };
+          const unmoved = withFactionRenamed(save, true, s.rec.name, cur, to) === save;
+          appendFileSync(process.env.OUT, `${JSON.stringify({ t: 'refusal', town: `${K}:${seed}`, P, chain: [...chain, k].join('>'), to, held: held ? held.kind : null, of: held?.of ?? null, unmoved })}\n`);
+        }
+        for (const [k, to] of Object.entries(F)) {
+          if (k === chain.at(-1) || (!chain.length && k === 'P')) continue;
+          if ((k === 'Oc' || k === 'Os') && (cur !== P || chain.some((x) => x === 'Oc' || x === 'Os'))) continue;
+          if (GUARD.powerNameHeldBy(s.rec, cur, to, { aiSettlement: s.ai.aiSettlement })) { appendFileSync(process.env.OUT, `${JSON.stringify({ t: 'freeRefused', town: `${K}:${seed}`, P, chain: [...chain, k].join('>'), to })}\n`); continue; }
+          const next = act(s, fi, to);
+          const c2 = [...chain, k];
+          const now = String(next.rec.powerStructure.factions[fi].faction ?? next.rec.powerStructure.factions[fi].name);
+          const rc = conserve(noKind(born), noKind(next.rec), ents, P, now);
+          const cc = conserve(noKind(copy0.aiSettlement), noKind(next.ai.aiSettlement), ents, P, now);
+          const rd = classify(noKind(born), noKind(next.rec), []).doubled; const cd = classify(noKind(copy0.aiSettlement), noKind(next.ai.aiSettlement), []).doubled;
+          const rowOf = (st, id) => { const rs = st?.powerStructure?.factions || []; return rs.findIndex((f) => factionIdFromName(String(f.faction ?? f.name)) === id); };
+          const labels = new Set((next.ai.aiSettlement?.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name).toLowerCase()));
+          let stranded = 0; let strandedStale = 0;
+          for (const m of JSON.stringify(next.ai.aiSettlement).matchAll(TOKG)) {
+            if (m[1] !== 'entity' || !m[2].startsWith('faction.')) continue;
+            if (rowOf(next.ai.aiSettlement, m[2]) < 0) { stranded += 1; if (!labels.has(m[3].toLowerCase().replace(/^the /, '')) && !labels.has(m[3].toLowerCase())) strandedStale += 1; }
+          }
+          let back = null;
+          if (k === 'P') back = { rec: JSON.stringify(noKind(next.rec)) === JSON.stringify(noKind(born)), copy: JSON.stringify(noKind(next.ai.aiSettlement)) === JSON.stringify(noKind(copy0.aiSettlement)) };
+          // 124e-21 (3): a back through a "The"-opening name: the leaves unlike birth, and those that are NOT the same power at the
+          // same place under another of its written forms (the limit's class)
+          if (k === 'P' && c2.includes('TN')) {
+            const body = powerNameAfterArticle(P); const forms = [...new Set([P, `The ${body}`, `the ${body}`, powerSentenceName(P)])].sort((x, y) => y.length - x.length);
+            const place = (t) => t.replace(new RegExp(forms.map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g'), '§');
+            let unlike = 0; let outside = 0;
+            for (const [now, was] of [[noKind(next.rec), noKind(born)], [noKind(next.ai.aiSettlement), noKind(copy0.aiSettlement)]]) {
+              const bm = new Map(leaves(was));
+              for (const [pp, t] of leaves(now)) { const o = bm.get(pp) ?? ''; if (o === t) continue; unlike += 1; if (place(o) !== place(t) || /\b[Tt]he [Tt]he\b/.test(t)) outside += 1; }
+            }
+            back.theName = { unlike, outside };
+          }
+          const links = linksMoved(links0, linksOf(next.ai.aiSettlement, next.rec));
+          appendFileSync(process.env.OUT, `${JSON.stringify({ t: 'act', town: `${K}:${seed}`, P, chain: c2.join('>'), rec: rc, copy: cc, doubled: rd + cd, stranded, strandedStale, links, back })}\n`);
+          visit(next, c2);
+        }
+      };
+      visit({ rec: born, ai: copy0 }, []);
+    }
+  }
+}, 14_400_000);
