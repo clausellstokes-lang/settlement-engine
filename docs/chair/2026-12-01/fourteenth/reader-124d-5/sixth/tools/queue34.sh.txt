@@ -1,0 +1,12 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE DELTA on 671640401: (ii) the new tests at the tip and with the filter put back (mut9); the selfId pin;
+# then one heavy run at a time: (iv) births; (iii) the builder's touching set by name; `tests/lint` whole.
+P=/home/user/r5/out/queue34.progress
+run() { T=$1; TAG=$2; shift 2; (cd /home/user/wt/$T && npx vitest run --maxWorkers=1 "$@" > /home/user/r5/out9/$TAG-$T.log 2>&1; echo "exit=$?" >> /home/user/r5/out9/$TAG-$T.log); echo "$TAG $T $(tail -1 /home/user/r5/out9/$TAG-$T.log) $(date -u +%H:%M:%S)" >> $P; }
+run t9 guardwide tests/store/personRenameGuardWide.test.js
+run mut9 guardwide tests/store/personRenameGuardWide.test.js
+run t9 advance tests/store/personRenameDuringAdvance.test.js
+bash /home/user/r5/run-probe.sh /home/user/wt/t9 zz_r124d_births births-t9 all BIRTHS_ONLY=1; echo "births exit=$? $(date -u +%H:%M:%S)" >> $P
+(cd /home/user/wt/t9 && npx vitest run $(grep -E '\.test\.' docs/chair/2026-11-28/twelfth/person-rename/results/cut3/s40-touching-files.txt | tr '\n' ' ') > /home/user/r5/out9/touching-t9.log 2>&1; echo "exit=$?" >> /home/user/r5/out9/touching-t9.log); echo "touching $(tail -1 /home/user/r5/out9/touching-t9.log) $(date -u +%H:%M:%S)" >> $P
+(cd /home/user/wt/t9 && npx vitest run tests/lint > /home/user/r5/out9/lint-t9.log 2>&1; echo "exit=$?" >> /home/user/r5/out9/lint-t9.log); echo "lint $(tail -1 /home/user/r5/out9/lint-t9.log) $(date -u +%H:%M:%S)" >> $P
+echo "done $(date -u)" >> $P

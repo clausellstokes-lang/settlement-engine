@@ -1,0 +1,11 @@
+diff -r t9/src/domain/personRename.js cure8/src/domain/personRename.js
+456,457c456,457
+<   // name no record holds), its shields and all, over every string of the record and the AI copy; HIS OWN words are set aside by
+<   // OCCURRENCE (the mask below), never by word (K12-S38: "Every" of "Every Fang Sun" is no exemption where another's text says it)
+---
+>   // name no record holds), its shields and all, over every string of the record and the AI copy; a form his own present name
+>   // already has is no hit
+459c459
+<   const steps = personStepsOf(after, to, NEXT_STAND_IN) || [];
+---
+>   const steps = personStepsOf(after, to, NEXT_STAND_IN) || []; // READER 124d's EMULATION of the chair's cure (scratch, never pushed): K12-S28 (1)'s by-word exemption removed from the text arm
