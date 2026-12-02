@@ -102,7 +102,7 @@ export const PDF_VARIANTS = {
   timeline_packet: {
     audience: 'owner',
     label: 'Timeline Packet',
-    description: 'Lean recap: cover, current state, timeline only. For reviewing what changed.',
+    description: 'Lean recap: cover, current state, the timeline, and your own traditions where the town has none of its own. For reviewing what changed.',
     chapters: {
       cover: true,
       toc: true,

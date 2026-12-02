@@ -183,3 +183,26 @@ describe('POINT 128 U3 (b) (128-S7 F8): a rite reaches the PDF with its five aut
     expectAbsentWithAnchor(JSON.stringify(doc.props.customTraditions), 'PLANTED', 'The Salt Vigil', 'no unauthored field reaches the document');
   }, 120_000);
 });
+
+/**
+ * THE TIMELINE PACKET SAYS WHAT IT PRINTS (READER 128 DELTA's finding 3; the chair's ruling 128-S14 (2)). F6 (kept) prints
+ * an unlit town's DM rites in every owner variant, the Timeline Packet included, so its description "…timeline only." was
+ * false. The description now names the traditions and when they print; this arm holds it against the packet itself: an
+ * unlit town with the DM's rites prints them, a LIT town prints no Traditions chapter (its row is `false`), in either phase.
+ * Red at fea8cff6b (the old description). The owner's veto (OWNER-VETO-128b.md).
+ */
+describe('POINT 128 (128-S14 (2)): the Timeline Packet\'s description is true of what it prints', () => {
+  it('unlit with the DM\'s rites: their chapter; lit: no Traditions chapter; the description says exactly that', async () => {
+    const { town, exported, chaptersOf, deriveFoundingTraditions } = await setup();
+    const { PDF_VARIANTS } = await import('../../src/pdf/variants.js');
+    expect(PDF_VARIANTS.timeline_packet.description)
+      .toBe('Lean recap: cover, current state, the timeline, and your own traditions where the town has none of its own. For reviewing what changed.');
+    const lit = { ...town, traditions: deriveFoundingTraditions(town) };
+    for (const phase of ['draft', 'canon']) {
+      const unlitText = collectText(chaptersOf(await exported(town, { customTraditions: CUSTOM, variant: 'timeline_packet', phase }))).join(' | ');
+      for (const c of CUSTOM) expect(unlitText).toContain(c.name);
+      expect(chaptersOf(await exported(lit, { customTraditions: CUSTOM, variant: 'timeline_packet', phase }))).toEqual([]);
+    }
+  }, 240_000);
+});
+

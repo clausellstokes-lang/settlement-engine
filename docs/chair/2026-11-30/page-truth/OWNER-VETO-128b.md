@@ -61,7 +61,8 @@ made true (`src/components/settlements/SettlementCard.jsx`, the export button's 
 | | The sentence |
 |---|---|
 | Before | Export this settlement as a PDF, yours to keep even while frozen |
-| Now | Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are today. |
+| Now (128-S14 (1)) | Export this settlement as a PDF, yours to keep even while frozen. |
+| 128-S9's form, withdrawn | Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are today. |
 
 The chair's 128-S9 accepted this form, replacing the first draft ("…as they are in your library today."), which the
 presumed-things walker rightly read as naming a library house; the walker was not taught an exception.
@@ -87,4 +88,24 @@ in the PDF. As printed (V dp-city-120, Palaiochori):
 |---|---|
 | Before (the line 08bbea4e7) | Some officials of the Council of Syndics at Palaiochori have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. |
 | After (the tip) | Some officials of the Council of Syndics at Palaiochori have an understanding with the Thieves' Guild, and each owes it something different. |
+
+128-S14 (1) (READER 128 DELTA's finding 2): 128-S9's clause was false for a LIT save, whose export prints none of the DM's
+traditions (its chapter is the mirror's). The sentence now claims only what is true of every town: it is the card's
+sentence of the line again, word for word. The export still reads the DM's library at the click (U5 (a)), as said nowhere.
+
+## THE TIMELINE PACKET'S DESCRIPTION (for the owner's veto; the chair's ruling 128-S14 (2))
+
+F6 (kept) prints an unlit town's DM rites in every owner variant, the Timeline Packet included (8 of 8 variant x phase,
+READER 128 DELTA). The packet's description in the export picker said "timeline only", which was false for those towns.
+F6's behaviour is unchanged; the sentence now says what the packet prints. A lit town's packet prints no Traditions
+chapter (its chapter row stays `false`); an unlit town with the DM's rites prints them.
+
+| | `src/pdf/variants.js :: PDF_VARIANTS.timeline_packet.description` |
+|---|---|
+| Before (fea8cff6b) | Lean recap: cover, current state, timeline only. For reviewing what changed. |
+| Now (128-S14 (2)) | Lean recap: cover, current state, the timeline, and your own traditions where the town has none of its own. For reviewing what changed. |
+
+Held by `tests/pdf/customRitesPdfChapter.test.jsx` ("POINT 128 (128-S14 (2))"): the description by equality, the unlit
+town's packet printing each of the DM's rites, the lit town's packet printing no Traditions chapter, in draft and canon.
+Red at fea8cff6b on the description.
 

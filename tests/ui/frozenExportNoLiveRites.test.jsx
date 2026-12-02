@@ -108,9 +108,9 @@ function livePaths(value, path = 'options', out = [], seen = new Set()) {
   return out;
 }
 
-async function mountFrozenCardAndExport() {
+async function mountFrozenCardAndExport(settlement = stored) {
   const { SettlementCard } = await import('../../src/components/settlements/SettlementCard.jsx');
-  const save = { id: 'frozen-1', name: String(stored.name), accessState: 'inactive_plan', settlement: stored,
+  const save = { id: 'frozen-1', name: String(settlement.name), accessState: 'inactive_plan', settlement,
     campaignState: { phase: 'canon', eventLog: [], locks: {} }, savedAt: Date.parse('2026-02-01T00:00:00.000Z') };
   render(
     <table>
@@ -170,14 +170,26 @@ describe('U5: the frozen export carries the DM\'s authored rites, and nothing li
     }
   }, 120_000);
 
-  // READER 128's finding 7; the chair's ruling 128-S7 F7: the export reads the DM's library LIVE at the click (U5 option
-  // (a)), so a rite renamed after freezing prints renamed and a deleted one drops. Not re-built (a snapshot is a stored
-  // shape, the owner's); the card's sentence must be TRUE about it. The owner's veto (OWNER-VETO-128b.md, F7).
-  test('the frozen card\'s export says it prints the DM\'s own traditions as they are today', async () => {
-    Object.assign(storeState, baseState(CUSTOM));
-    await mountFrozenCardAndExport();
-    expect(screen.getByRole('button', { name: /Export PDF/i }).getAttribute('title'))
-      .toBe('Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are today.');
+  // READER 128's finding 7 and READER 128 DELTA's finding 2; the chair's rulings 128-S7 F7 and 128-S14 (1). The export
+  // reads the DM's library LIVE at the click (U5 option (a)), and a LIT save prints none of the DM's traditions (its
+  // chapter is the mirror's), so a sentence about "your own traditions" is false for a lit town. The sentence claims only
+  // what is true of every town. MOVED BY ITS MEANING from 128-S9's sentence; red first on it by the LIT fixture below.
+  // The owner's veto (OWNER-VETO-128b.md, F7).
+  test('the frozen card\'s export sentence is true of an unlit and a LIT save alike (it claims nothing of the traditions)', async () => {
+    const { deriveFoundingTraditions } = await import('../../src/domain/traditions/genesis.js');
+    const { dmRitesChapterVisible } = await import('../../src/pdf/variants.js');
+    const lit = { ...stored, traditions: deriveFoundingTraditions(stored) };
+    expect(lit.traditions.length).toBeGreaterThan(0);
+    for (const save of [stored, lit]) {
+      cleanup(); generateSettlementPDF.mockClear();
+      Object.assign(storeState, baseState(CUSTOM));
+      const [settlementArg] = await mountFrozenCardAndExport(save);
+      expect(settlementArg).toBe(save);
+      expect(screen.getByRole('button', { name: /Export PDF/i }).getAttribute('title'))
+        .toBe('Export this settlement as a PDF, yours to keep even while frozen.');
+    }
+    // the fact that made the old clause false: a lit save's export prints none of the DM's rites
+    expect(dmRitesChapterVisible({ variant: 'canon_dossier', lit: true, dmRites: CUSTOM.length })).toBe(false);
   }, 120_000);
 });
 
