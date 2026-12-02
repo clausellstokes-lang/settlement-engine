@@ -1805,3 +1805,21 @@ finding outside the leak; pull request #74.
   124e-18:** the article cure stands; the bare class is a NAMED LIMIT (the right power, a longer name; 2 powers; counts by corpus in the TIP);
   no memory, no stored key; 124e-16 (2)(a) amended for that class only; a test pins 336 and names the 56 as a limit; what an article prints
   before an odd fresh name is named. FOR THE OWNER (vetoable): after a rename, narrative that said "The Guard" says "The <new name>".
+- 05:33 UTC on 2026-12-02: **`TIP? 124d` 412d798ac2480925cf4af6729eba5a97436dfeeb (PERSON-RENAME 4; CUT-3 with K12-S21 / 22 / 23; the remote tip checked by the chair);
+  RULING K12-S24; PASSED to READER 124d's fifth seat (session_019yED1RxwjRaW6sMxMYCJDV) for THE SIXTH READING (by message; no shards).** Its claims:
+  the guard is the rule's own null set (`personShieldsOf`) at every door a DM drives (renames through `applyPersonRename` /
+  `npcRenameChanges`; namings at authoring: the add-person decree, the composer and its cart, the Surveyor); the mutator untouched, replay
+  tested; the STOP never fired. The walk over 45 people (the reader's 15 and 30 more), K12-S21's letters, length 4: 5,400 refused acts each
+  byte for byte; surviving nodes I1 / I2 / worse than the line, record / copy: 0/0, 0/0, 0/0 (better 3,620 / 520); put-backs as born 450 of
+  450 and 450 of 450; the 263 single acts held (refs 62 of 62; F1 0 worse; put-back 262 of 263; V dp-city-5; the lost card 0 / 0; the clone
+  bar; touching set 40 files, 448 of 448); 27 of 27 mutants red, X3 / X11 / X12 / X13 / X19 each an assertion; births 1,800 of 1,800; first
+  paint +989 raw / +607 gzip / +563 Brotli (inside the +1,000 signed); `tests/lint` the line's 4; VERIFY_DIST `tests/build` the line's 13 by
+  title; typecheck 167 / strict 1,113; 30 test set-ups converted, every assertion kept (two drop bars had passed vacuously under the guard).
+  **FOR THE OWNER'S VETO, as printed:** "Fang Sun (the stable keeper) is already the name of another person here, so Name is unchanged." /
+  "Fang Sun is already how this town names Fang Sun (the stable keeper), so Name is unchanged." / for a new person the same two, ending "so
+  the new person needs another name." **RULED K12-S24:** L7 (the Surveyor prints the raw code "Add an NPC (npc_name_taken)", as for every veto)
+  a NAMED LIMIT, its cure for all codes queued after the deploy; L3 (born collisions: 5 people, 15 copy leaf-acts worse than the line) NAMED by
+  predicate; L6 (a queued newcomer on a clock-bound town not re-checked at the tick) NAMED; the tip held. THE SIXTH READING's asks beyond the
+  brief's bar: the four classes 124e failed on in the last hour, tried on a person (a name-derived key shared by a case or spacing variant;
+  the copy's other written forms by a generated grid; conservation after every act on chains not ending back; the undo's gap), the guard by
+  plants at every door, the stored-record class, the converted set-ups diffed.
