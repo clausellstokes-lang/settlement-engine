@@ -171,12 +171,18 @@ describe('the reference graph stays resolvable', () => {
   // COHERENCE-POWERS-8 (R2, re-keyed by identity): a row's role word is its card's role in the one home of the styled
   // title (faceHonorifics.js :: styledTitleOf: a woman lord is "the lady", a man's role is his role unchanged), so the
   // copy is compared with that, exactly, never loosened.
+  // RE-POINTED BY MEANING (CULTURE-TRUE 127, the fourteenth chair's 127-35 of 2026-12-01): a 127 face's `role` keeps the line's
+  // face word and its row copies it AS IS ("the dean", the line's word); 127's forms go into her title alone and are printed by
+  // the one door. The copy is still compared exactly; the faces are written here, not read from src. Red at 996e59281: a woman
+  // dean's row "the dean" against styledTitleOf's "the senior priestess" (127's A7 form, which the stored row never takes).
+  const FACES_127_IN_TEST = new Set(['the dean', 'the bishop', 'the hospitaller', 'the reeve', 'the granary reeve', 'the peat-reeve', 'the priest', 'the elder priest']);
+  const rowWordOf = (/** @type {any} */ c) => (FACES_127_IN_TEST.has(c.role) ? c.role : styledTitleOf(c.role, c.gender));
   test('relationship name AND role copies match the NPC they point at', () => {
     for (const rel of parts.relationships || []) {
       expect(rel.npc1Name).toBe(byId.get(rel.from).name);
       expect(rel.npc2Name).toBe(byId.get(rel.to).name);
-      expect(rel.npc1Role).toBe(styledTitleOf(byId.get(rel.from).role, byId.get(rel.from).gender));
-      expect(rel.npc2Role).toBe(styledTitleOf(byId.get(rel.to).role, byId.get(rel.to).gender));
+      expect(rel.npc1Role).toBe(rowWordOf(byId.get(rel.from)));
+      expect(rel.npc2Role).toBe(rowWordOf(byId.get(rel.to)));
     }
   });
 
