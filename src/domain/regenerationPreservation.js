@@ -197,6 +197,65 @@ function keepersOf(previousNpcs, mode, lockedIds, lockedIdsOnly = false) {
 }
 
 /**
+ * The characters a reroll in this mode keeps, read by the SAME predicate the merge uses (keepersOf), so a caller can
+ * hold what they carry BEFORE the fresh roll deals around them. POINT 128 U4 (PAGE-TRUTH, the chair's ruling 128-S7 F2):
+ * `regenNPCsPipeline` holds the kept cards' "How they deal" lines first. Read-only: the previous roster's own objects.
+ *
+ * @param {RosterMember[]|null|undefined} previousNpcs
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
+ * @returns {RosterMember[]}
+ */
+export function keptNpcsOf(previousNpcs, options = {}) {
+  return keepersOf(previousNpcs, options.mode, lockedNpcIdSet(options.locks), options.lockedIdsOnly === true);
+}
+
+/**
+ * The "How they deal" lines the kept people hold, trimmed (POINT 128 U4, 128-S7 F2 and 128-S12): the reroll holds them
+ * before any fresh card deals, the titled faces' rows included.
+ * @param {RosterMember[]|null|undefined} previousNpcs
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
+ * @returns {Set<string>}
+ */
+export function keptDealingOf(previousNpcs, options = {}) {
+  return new Set(keptNpcsOf(previousNpcs, options).map((n) => /** @type {{ presentation?: { behaviour?: unknown } }} */ (n)?.presentation?.behaviour)
+    .flatMap((b) => (typeof b === 'string' && b.trim() ? [b.trim()] : [])));
+}
+
+/**
+ * The fresh roster's slots the kept people will take, by the merge's OWN rule (keepersOf, then chooseSlot in roster
+ * order), so the fresh card a keeper displaces holds no line while the others deal (128-S12: it is gone after the merge).
+ * Read-only; the merge itself still chooses its slots.
+ * @param {RosterMember[]|null|undefined} previousNpcs @param {RosterMember[]|null|undefined} freshNpcs
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
+ * @returns {Set<number>}
+ */
+export function displacedSlotsOf(previousNpcs, freshNpcs, options = {}) {
+  return displacedPlanOf(previousNpcs, freshNpcs, options).slots;
+}
+
+/**
+ * The displaced slots AND, for the merge, each keeper's chosen fresh card BY ID (128-S14 (3), READER 128 DELTA's finding 1):
+ * the enrichment re-orders the roster and may lengthen it, so the merge re-choosing on the enriched roster could name
+ * another card than the one whose line the guard did not hold. The merge takes these ids (`slotIds`), so it removes exactly
+ * the cards the guard read.
+ * @param {RosterMember[]|null|undefined} previousNpcs @param {RosterMember[]|null|undefined} freshNpcs
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
+ * @returns {{ slots: Set<number>, ids: Map<unknown, unknown> }}
+ */
+export function displacedPlanOf(previousNpcs, freshNpcs, options = {}) {
+  const fresh = Array.isArray(freshNpcs) ? freshNpcs : [];
+  /** @type {Set<number>} */
+  const claimed = new Set();
+  /** @type {Map<unknown, unknown>} keeper's id -> the fresh card's id it takes */
+  const ids = new Map();
+  for (const keeper of keptNpcsOf(previousNpcs, options)) {
+    const slot = chooseSlot(fresh, keeper, claimed);
+    if (slot !== -1) { claimed.add(slot); ids.set(keeper.id, fresh[slot]?.id); }
+  }
+  return { slots: claimed, ids };
+}
+
+/**
  * How many characters a reroll in this mode must find room for.
  *
  * Exported so a caller can size the fresh roll BEFORE generating it. Roster
@@ -228,7 +287,7 @@ export function countPreservedNpcs(previousNpcs, options = {}) {
  *
  * @param {RosterMember[]|null|undefined} previousNpcs  Roster being replaced.
  * @param {RosterMember[]|null|undefined} freshNpcs     Roster the generators just produced.
- * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean, slotIds?: Map<unknown, unknown> }} [options]
  *   Regeneration mode (defaults to 'rebalance') and the settlement's lock map.
  *   `lockedIdsOnly` drops the mode policy so the map is the only ground for
  *   survival — see keepersOf; it is the full-generate carry's policy.
@@ -255,7 +314,10 @@ export function mergePreservedNpcs(previousNpcs, freshNpcs, options = {}) {
 
   for (const keeper of keepers) {
     const clone = /** @type {RosterMember} */ (deepClone(keeper));
-    const slot = chooseSlot(fresh, keeper, claimed);
+    // 128-S14 (3): the slot the caller already chose for this keeper (by the fresh card's id), when that card is here and free
+    const planned = options.slotIds?.get(keeper.id);
+    const at = planned == null ? -1 : fresh.findIndex((n, i) => !claimed.has(i) && n?.id === planned);
+    const slot = at !== -1 ? at : chooseSlot(fresh, keeper, claimed);
     // fromId is the id the keeper ARRIVED with, recorded before the substitution
     // overwrites it. Additive: existing consumers read .id / .length and are
     // untouched; the lock map is the consumer that needs the pair.

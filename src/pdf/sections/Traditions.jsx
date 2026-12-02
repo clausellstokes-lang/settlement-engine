@@ -22,6 +22,13 @@
  * it; a row the leaf composes nothing for (a DM's custom tradition) prints no line. The rites are described over the
  * owner's set (shownTraditions.js :: descriptionSetOf, TRAD-4 unit 10), as the tab describes them, so no sentence of the
  * town is printed in two of its rites and the export reads as the owner's page does.
+ *
+ * THE DM'S RITES IN AN UNLIT TOWN (POINT 128 U3 (b), the chair's ruling of 2026-11-30 06:42 UTC): a town with no mirror but
+ * with rites the DM authored prints this chapter with ONLY those rites (`customTraditions`, plain rows from the caller),
+ * adapted as the tab adapts them (customFounding.js). The generated founding preview stays out, so §12 holds for generated
+ * rows. A DM's rite has no window (the form has no date), so it prints no "Kept in" line; and the chapter's headline,
+ * which speaks of a founding rite, is not printed over rites the DM wrote. With no rites: no chapter, as before. A lit town
+ * is unchanged (its mirror alone).
  */
 import CardVoice from '../primitives/CardVoice.jsx';
 import { traditionCardId } from '../../domain/voices/cardIds.js';
@@ -32,6 +39,7 @@ import { type, palette, space, pt } from '../theme.js';
 import { describeTraditionWindow } from '../../domain/traditions/genesis.js';
 import { describeTradition } from '../../domain/traditions/traditionDescription.js';
 import { descriptionSetOf } from '../../domain/traditions/shownTraditions.js';
+import { adaptCustomTradition } from '../../domain/traditions/customFounding.js';
 
 const OUTCOME_LABEL = {
   triumph: 'a triumph', good: 'well kept', modest: 'modestly kept',
@@ -52,12 +60,15 @@ function provenanceLine(rec) {
 }
 
 /**
- * @param {{ settlement?: { traditions?: unknown, name?: string }, narrativeMode?: boolean, vm?: unknown }} props
+ * @param {{ settlement?: { traditions?: unknown, name?: string }, narrativeMode?: boolean, vm?: unknown, customTraditions?: unknown }} props
  */
-export function Traditions({ settlement, narrativeMode, voices = null }) {
+export function Traditions({ settlement, narrativeMode, voices = null, customTraditions = null }) {
   const mirror = settlement && Array.isArray(settlement.traditions) ? settlement.traditions : null;
-  if (!mirror || !mirror.length) return null; // dormant / draft ⇒ byte-identical off-state.
-  const descriptionSet = descriptionSetOf(settlement, 'owner', []);
+  const lit = !!(mirror && mirror.length);
+  const dmRites = !lit && Array.isArray(customTraditions) && customTraditions.length > 0 ? customTraditions : null;
+  if (!lit && !dmRites) return null; // dormant / draft, and no rite of the DM's ⇒ byte-identical off-state.
+  const recs = lit ? mirror : dmRites.map(adaptCustomTradition);
+  const descriptionSet = descriptionSetOf(settlement, 'owner', lit ? [] : dmRites);
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
@@ -67,11 +78,13 @@ export function Traditions({ settlement, narrativeMode, voices = null }) {
         accent={narrativeMode ? palette.ai : palette.gold}
         sub="festivals & rites"
       />
-      <ChapterHeadline tone="gold">
-        The observances this settlement keeps: its founding rite and the customs it has accrued.
-      </ChapterHeadline>
+      {lit && (
+        <ChapterHeadline tone="gold">
+          The observances this settlement keeps: its founding rite and the customs it has accrued.
+        </ChapterHeadline>
+      )}
 
-      {mirror.map((rec, i) => {
+      {recs.map((rec, i) => {
         const suppressed = !!(rec && rec.suppressedBy);
         const motif = (rec && rec.coreMotif) || {};
         // Owner and last outcome print only when the mirror carries them: a placeholder dash
@@ -86,6 +99,9 @@ export function Traditions({ settlement, narrativeMode, voices = null }) {
         const motifChip = [humanizeMotif(motif.element), actInName ? '' : act].filter(Boolean).join(' · ');
         const prov = provenanceLine(rec || {});
         const described = describeTradition(rec, settlement, { audience: 'owner', set: descriptionSet });
+        // a DM's rite has no window (no "Kept in"), no owner and no outcome: then the line is not printed at all
+        const keptIn = rec && rec.window ? `Kept in ${describeTraditionWindow(rec.window)}.` : '';
+        const calendar = `${keptIn}${owner ? `${keptIn ? ' · ' : ''}Owner: ${owner}` : ''}${outcome ? `${keptIn || owner ? ' · ' : ''}Last held: ${outcome}` : ''}`;
         return (
           <View key={(rec && rec.id) || i} style={{ marginBottom: space.sm }} wrap={false}>
             <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 1 }}>
@@ -103,10 +119,14 @@ export function Traditions({ settlement, narrativeMode, voices = null }) {
               </Text>
             )}
             {/* THE CARD'S ONE QUOTE (S-G1): a lit town's rite, as the screen's row carries it */}
-            <CardVoice quotes={voices} kind="tradition" id={traditionCardId(rec, true)} />
-            <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
-              Kept in {describeTraditionWindow(rec && rec.window)}.{owner ? ` · Owner: ${owner}` : ''}{outcome ? ` · Last held: ${outcome}` : ''}
-            </Text>
+            <CardVoice quotes={voices} kind="tradition" id={traditionCardId(rec, lit)} />
+            {lit ? (
+              <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
+                Kept in {describeTraditionWindow(rec && rec.window)}.{owner ? ` · Owner: ${owner}` : ''}{outcome ? ` · Last held: ${outcome}` : ''}
+              </Text>
+            ) : (calendar && (
+              <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>{calendar}</Text>
+            ))}
             {prov && (
               <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontStyle: 'italic', lineHeight: 1.4 }}>
                 {prov}

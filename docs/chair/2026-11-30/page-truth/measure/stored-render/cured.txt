@@ -1,0 +1,9 @@
+{
+ "towns": 1800,
+ "explained": {
+  "U2 (player)": 696,
+  "U1-POW": 122
+ },
+ "unexplained": 0,
+ "defects": 0
+}

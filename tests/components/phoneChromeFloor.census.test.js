@@ -443,7 +443,10 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 863 -> 862, re-measured by this census at the merged tree.
   // 2026-12-01, point 129 U1 (7d69789ef): the owner's Provenance "Seed" row left with its code chip (one `chromeFontSize`
   // site) — `floored` 866 -> 865; `bare` unmoved; re-measured by this census at the committed tip.
-  '/settlements':           { roots: 1, files: 206, floored: 865, ruled: 4, bare: 0 },
+  // 2026-12-01, POINT 128 U3 (c) (cc230cb6e; the chair's ruling 128-S6): the session view's list of the DM's rites, its
+  // motif chip in SessionMode.jsx (one `chromeFontSize(FS.nano, mobile)` site, FLOORED, compliant) — `floored` 866 -> 867;
+  // `bare` holds at 0; re-measured by this census at the tip (censusOfSource on SessionMode.jsx: chrome 9 -> 10, bare 0).
+  '/settlements':           { roots: 1, files: 206, floored: 867, ruled: 4, bare: 0 },
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal

@@ -3898,7 +3898,7 @@ export const DOSSIER_STATE_PROSE_POWER = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "colour"
           ],
-          "text": "Some officials of the {seat} at {settlement} have an understanding with {faction}, and each owes it something different; every one of them is a thread the party can pull.",
+          "text": "Some officials of the {seat} at {settlement} have an understanding with {faction}, and each owes it something different.",
           "slots": [
             "seat",
             "settlement",

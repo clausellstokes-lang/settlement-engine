@@ -730,8 +730,12 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     );
 
     // AND NO NEW STREAM: the entropy census's two site counts are unmoved by this member.
-    expect(createPrngSites('src/domain')).toBe(36);
-    expect(createPrngSites('src')).toBe(47);
+    // 2026-12-01, POINT 128 (rulings 128-S3 and 128-S5, signed in advance on the condition shown by execution): 36 -> 35
+    // and 47 -> 46, ONE cause: page truth U3 (a) (72efaa5fb) removed the one `createPRNG(` site in
+    // src/domain/traditions/customFounding.js (a DM's rite no longer seeds a week off its id). Counted per file on the line
+    // 08bbea4e7 against the branch: that file 1 -> 0, every other file equal. A fall, not a new stream.
+    expect(createPrngSites('src/domain')).toBe(35);
+    expect(createPrngSites('src')).toBe(46);
   }, 180_000);
 
   test("A6 — the receipt stays the record's and the trace refresher is a measured no-op", () => {

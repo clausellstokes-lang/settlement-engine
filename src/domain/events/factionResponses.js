@@ -118,7 +118,7 @@ function respondAsMerchantGuild(faction, event, _settlement) {
           factionId: id, factionName: name,
           stance: 'threat',
           response: `${name} loses immediate revenue and presses civic authorities to restore the lost market or compensate affected member houses.`,
-          hookSeed: `A junior factor approaches the party with a fast-money proposition involving 'reorganized' goods.`,
+          hookSeed: `A junior factor is offering a fast-money proposition involving 'reorganized' goods.`,
         };
       }
       if (targetKind === 'law_enforcement') {
@@ -148,7 +148,7 @@ function respondAsMerchantGuild(faction, event, _settlement) {
         factionId: id, factionName: name,
         stance: 'opportunity_and_threat',
         response: `${name} pivots: members holding stockpiles benefit from scarcity prices; those without scramble for substitutes or imports.`,
-        hookSeed: `Two guild houses are now openly bidding for any party willing to source a substitute supply.`,
+        hookSeed: `Two guild houses are now openly bidding for anyone willing to source a substitute supply.`,
       };
 
     // Editor roster wave — trade goods are squarely the guild's charter.
@@ -227,7 +227,7 @@ function respondAsTemple(faction, event /* , settlement */) {
           factionId: id, factionName: name,
           stance: 'opportunity',
           response: `${name} opens public kitchens and frames the food crisis as a moral test for the community. Sermons turn pointed toward those hoarding grain.`,
-          hookSeed: 'A young acolyte begs the party to escort relief carts past hostile checkpoints.',
+          hookSeed: 'A young acolyte is begging for someone to escort relief carts past hostile checkpoints.',
         };
       }
       if (kind === 'religious') {
@@ -268,7 +268,7 @@ function respondAsTemple(faction, event /* , settlement */) {
         factionId: id, factionName: name,
         stance: 'opportunity',
         response: `${name} seizes the moral high ground. Sermons frame the exposed corruption as proof of the need for clerical oversight in civic affairs.`,
-        hookSeed: 'A cleric quietly approaches the party with evidence of similar corruption inside the temple itself.',
+        hookSeed: 'A cleric is quietly offering evidence of similar corruption inside the temple itself.',
       };
 
     case 'REFUGEE_WAVE':
@@ -348,7 +348,7 @@ function respondAsWatch(faction, event /* , settlement */) {
           factionId: id, factionName: name,
           stance: 'threat',
           response: `${name} doubles patrols around remaining warehouses. Curfew is declared after dusk. Suspect lists grow without much evidence.`,
-          hookSeed: 'A captain offers the party gold to identify whoever set the fire: accuracy not strictly required.',
+          hookSeed: 'A captain is offering gold to whoever identifies the one who set the fire: accuracy not strictly required.',
         };
       }
       if (kind === 'law_enforcement') {
@@ -371,7 +371,7 @@ function respondAsWatch(faction, event /* , settlement */) {
         factionId: id, factionName: name,
         stance: 'opportunity_and_threat',
         response: `${name} purges visible offenders publicly while quietly shielding the well-connected. Internal morale fractures along seniority lines.`,
-        hookSeed: 'A rookie watch member begs the party for help. They have evidence pointing higher up than anyone wants to look.',
+        hookSeed: 'A rookie watch member is begging for help. They have evidence pointing higher up than anyone wants to look.',
       };
 
     case 'KILL_LEADER':
@@ -382,7 +382,7 @@ function respondAsWatch(faction, event /* , settlement */) {
           factionId: id, factionName: name,
           stance: 'threat',
           response: `${name} declares martial conditions. Curfew, gate searches, and house-to-house questioning. Several arrests will not stand up in court.`,
-          hookSeed: 'A wrongly-accused merchant offers the party a fortune to clear their name before the watch makes the charge stick.',
+          hookSeed: 'A wrongly-accused merchant is offering a fortune to whoever clears their name before the watch makes the charge stick.',
         };
       }
       return {
@@ -397,7 +397,7 @@ function respondAsWatch(faction, event /* , settlement */) {
         factionId: id, factionName: name,
         stance: 'threat',
         response: `${name} fortifies the gates and demands papers. Petty crime spikes. The captain requests reinforcements that may not come.`,
-        hookSeed: 'A refugee family offers the party shelter in exchange for help getting past the watch checkpoint.',
+        hookSeed: 'A refugee family is offering shelter in exchange for help getting past the watch checkpoint.',
       };
 
     case 'PLAGUE':
@@ -412,7 +412,7 @@ function respondAsWatch(faction, event /* , settlement */) {
         factionId: id, factionName: name,
         stance: 'threat',
         response: `${name} mobilizes for a counter-strike. Reservists are called up. Civilians are warned to stay indoors.`,
-        hookSeed: 'The captain offers the party a contract: track the raiders to their hideout.',
+        hookSeed: 'The captain is offering a contract: track the raiders to their hideout.',
       };
 
     case 'CUT_TRADE_ROUTE':
@@ -431,7 +431,7 @@ function respondAsWatch(faction, event /* , settlement */) {
             factionId: id, factionName: name,
             stance: 'threat',
             response: `${name} grumbles internally. The new ${event.payload.role} is widely seen as bought, and several officers consider resigning.`,
-            hookSeed: 'A senior officer asks the party to look into the new captain\'s background.',
+            hookSeed: 'A senior officer wants the new captain\'s background looked into.',
           };
         }
         if (q === 'popular') {
@@ -482,7 +482,7 @@ function respondAsThievesGuild(faction, event /* , settlement */) {
           factionId: id, factionName: name,
           stance: 'opportunity',
           response: `${name} expands fast. Black-market goods move openly for the first time in years. Protection rackets fan out to streets that had been off-limits.`,
-          hookSeed: 'A shop owner who used to be untouchable approaches the party: they\'ll pay anything for protection.',
+          hookSeed: 'A shop owner who used to be untouchable will pay anything for protection.',
         };
       }
       if (kind === 'food_storage') {
@@ -490,7 +490,7 @@ function respondAsThievesGuild(faction, event /* , settlement */) {
           factionId: id, factionName: name,
           stance: 'opportunity',
           response: `${name} stockpiles whatever grain still exists and resells it through hidden channels. Member recruitment surges among the desperate.`,
-          hookSeed: 'A cell leader offers the party a cut to silence a witness who saw too much during the granary fire.',
+          hookSeed: 'A cell leader is offering a cut to whoever silences a witness who saw too much during the granary fire.',
         };
       }
       return {
@@ -505,7 +505,7 @@ function respondAsThievesGuild(faction, event /* , settlement */) {
         factionId: id, factionName: name,
         stance: 'opportunity',
         response: `${name} thrives. Smugglers become essential. Rates triple. Old debts are called in for favors at the new chokepoints.`,
-        hookSeed: 'A guild fixer offers the party impossible coin to escort a caravan along the secret route.',
+        hookSeed: 'A guild fixer is offering impossible coin for someone to escort a caravan along the secret route.',
       };
 
     case 'EXPOSE_CORRUPTION':
@@ -521,7 +521,7 @@ function respondAsThievesGuild(faction, event /* , settlement */) {
         factionId: id, factionName: name,
         stance: 'opportunity_and_threat',
         response: `${name} watches who steps into the vacancy. If a rival power maneuvers, the guild recruits its own candidate and quietly funds them. Internal succession also stirs.`,
-        hookSeed: 'A guild contact wants the party to make sure a specific candidate becomes the next watch captain.',
+        hookSeed: 'A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain.',
       };
 
     case 'REFUGEE_WAVE':
@@ -529,7 +529,7 @@ function respondAsThievesGuild(faction, event /* , settlement */) {
         factionId: id, factionName: name,
         stance: 'opportunity',
         response: `${name} recruits from the desperate. Pickpocket rings expand overnight. Some refugees are coerced into paying off impossible "transit fees."`,
-        hookSeed: 'A refugee elder asks the party to help free a young relative from the guild\'s grip.',
+        hookSeed: 'A refugee elder is looking for help to free a young relative from the guild\'s grip.',
       };
 
     case 'PLAGUE':

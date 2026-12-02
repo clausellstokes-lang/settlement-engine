@@ -1,0 +1,573 @@
+tests/build/landingFixtureForgeRoad.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/components/CardVoice.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/aboutCurrent.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx
+tests/components/appShellResilience.test.jsx	d3:src/utils/generateSettlementPDF.js
+tests/components/arrowHeader.test.jsx	d3:src/utils/generateSettlementPDF.js
+tests/components/buyThisDossierRungAdvance.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/campaignFolderAdvanceInterval.test.jsx	d2:src/components/settlements/SettlementCard.jsx d3:src/utils/generateSettlementPDF.js
+tests/components/campaignFolderTheadA11y.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/components/settlements/SettlementCard.jsx d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/cardVoiceSession.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/cardVoiceSessionPlan.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/cardVoiceSites.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/createHeadersOnPlates.test.jsx	d3:src/utils/generateSettlementPDF.js
+tests/components/createWorkflowRail.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/crisisTab.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx
+tests/components/customRiteNoInventedSeason.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d1:src/domain/traditions/customFounding.js d1:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/components/dailyLifePageEight.test.jsx	d1:src/domain/causalState.js
+tests/components/defenseForceCardDesc.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/defenseNoWatchNoGuards.test.jsx	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/components/defenseRingNoteProjection.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/dossierLabelCase.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/dossierPhoneFloorAllViews.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/dossierRegenerateRefusal.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/economicsFoodTail.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/economicsPlotHookSeam.test.jsx	d3:src/data/traditionProse.js
+tests/components/economyFreshnessNote.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/editModeShell.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/components/settlements/SettlementCard.jsx d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/exportDraftButton.test.jsx	d2:src/pdf/SettlementPDF.jsx d3:src/pdf/sections/Traditions.jsx d1:src/utils/generateSettlementPDF.js d1:src/utils/generateSettlementPDF.js
+tests/components/exportLaunchTeaser.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/components/settlements/SettlementCard.jsx d2:src/pdf/SettlementPDF.jsx d3:src/pdf/sections/Traditions.jsx d1:src/utils/generateSettlementPDF.js d1:src/utils/generateSettlementPDF.js
+tests/components/galleryListErrorSurface.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/generateWizardFocus.test.jsx	d3:src/utils/generateSettlementPDF.js
+tests/components/historyOpenThreadGated.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/historyTab.test.jsx	d2:src/components/new/tabs/TraditionsTab.jsx d1:src/data/historyData.js d3:src/domain/traditions/shownTraditions.js
+tests/components/houseLabelEverySurface.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/components/launchLock.libraryHeaderLanding.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/components/settlements/SettlementCard.jsx d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/libraryLedgerPhone.test.jsx	d2:src/components/settlements/SettlementCard.jsx d3:src/utils/generateSettlementPDF.js
+tests/components/libraryNoAdvanceCopy.test.jsx	d2:src/components/session/SessionMode.jsx d3:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/librarySaveCountBand.test.jsx	d2:src/components/session/SessionMode.jsx d3:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/librarySettlementDestroy.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/libraryShelfCounts.test.jsx	d2:src/components/session/SessionMode.jsx d3:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/libraryShelfFaces.test.jsx	d2:src/components/session/SessionMode.jsx d3:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/navFlowArrows.test.jsx	d3:src/utils/generateSettlementPDF.js
+tests/components/npcAuthoringScope.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx
+tests/components/npcCardStanding.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/npcCardStandingServed.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/npcRowLockToggle.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/pageCensus.walker.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/peopleRowsApart.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/publicChronicleTab.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx
+tests/components/publicCrisisHookLabel.test.jsx	d1:src/domain/crisis/crisisHooks.js
+tests/components/publicProseEquality.test.jsx	d2:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/publicProseVeilInvariance.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/publicProseVeilOnce.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/regenerationDeltaCard.test.jsx	d1:src/domain/causalState.js
+tests/components/renameConsolidation.test.jsx	d2:src/components/session/SessionMode.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/repeatOnceTonightTraditions.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/saveToLibraryImportFailure.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/saveToLibraryMintV2.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/sealWriters.test.jsx	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/components/searchCardAudience.test.jsx	d2:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/sectionRerollBoundary.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx
+tests/components/sessionMode.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/sessionModeCustomRites.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d1:src/domain/traditions/customFounding.js d1:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/components/settlementCardSignals.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/components/settlements/SettlementCard.jsx d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/settlementDossierHeroLiveState.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx
+tests/components/settlementsPanelDelete.test.jsx	d3:src/components/session/SessionMode.jsx d3:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/utils/generateSettlementPDF.js
+tests/components/settlementsPanelLibraryLoad.test.jsx	d2:src/components/session/SessionMode.jsx d3:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/shareToGalleryReloadSeed.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/silentRefusalSurfaces.test.jsx	d3:src/components/session/SessionMode.jsx d3:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/utils/generateSettlementPDF.js
+tests/components/singleDossierSuccessVerifyGate.test.jsx	d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/components/surveyorConstructionPanel.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/components/tensionSeverityOneWord.test.jsx	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/components/tierViewerRender.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/tonightSheetOnce.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d3:src/data/traditionProse.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/traditionsSameWindowChain.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/components/traditionsTab.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/traditionsTabCustomMerge.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/traditionsTabFairAct.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/traditionsTabForgeRow.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/traditionsTabMarketRow.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/traditionsTabWaterRows.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/versionDiffView.test.jsx	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/components/voicesFollowRiteEdit.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/voicesOnlyInTheSlot.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/voicesShareSilent.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/components/whatChangedPanel.test.jsx	d1:src/domain/causalState.js
+tests/data/cultureOfficeTitles.test.js	d3:src/generators/npc/dealingGuard.js
+tests/data/demographicPressureDirection.test.js	d1:src/data/historyData.js
+tests/data/dossierStateProseProjection.contract.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/data/powerNumberAgreement.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/data/stressTypeRegistration.test.js	d1:src/data/historyData.js d1:src/data/stressTypes.js d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/data/stressTypesMeta.test.js	d1:src/data/stressTypes.js
+tests/data/tensionSideMeanings.test.js	d1:src/data/historyData.js
+tests/data/tensionSpareWordings.test.js	d1:src/data/historyData.js
+tests/data/w2FixData6Rows.test.js	d1:src/domain/crisis/crisisHooks.js
+tests/data/w2FixDataHistory.test.js	d1:src/data/historyData.js
+tests/docs/compendiumDataFreshness.test.js	d1:src/domain/causalState.js
+tests/domain/bandPolarity.test.js	d1:src/domain/causalState.js d2:src/domain/events/factionResponses.js
+tests/domain/bar4CorpusDefKinds.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/bar4CorpusEcoKinds.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/bar4SafetyKinds.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/domain/bar5LawBandFloor.test.js	d1:src/domain/causalState.js
+tests/domain/bar5PowersStanding.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/bar5SafetyLawBand.test.js	d1:src/domain/causalState.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/domain/bar6CultureLines.test.js	d1:src/data/historyData.js
+tests/domain/bar6PowersCards.test.js	d1:src/data/dossierStateProse/power.generated.js d3:src/data/traditionProse.js
+tests/domain/bar6SeamDesks.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/bar7DesksLines.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/bar8DesksDef.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/calmBesideWave.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/causalState.test.js	d1:src/domain/causalState.js
+tests/domain/causalStateConditionScan.test.js	d1:src/domain/causalState.js
+tests/domain/causalStateWallsAndLiftPolarity.test.js	d1:src/domain/causalState.js
+tests/domain/causalThreatCorrectnessFixes.test.js	d1:src/domain/causalState.js
+tests/domain/census5dDefPowColour.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/conditionDynamicsFlow.test.js	d1:src/domain/causalState.js
+tests/domain/conditionPromotion.test.js	d1:src/domain/causalState.js
+tests/domain/contentSamplePreview.test.js	d3:src/domain/traditions/customFounding.js
+tests/domain/corpusCureGuards.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/corpusEcoTailGuards.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/corpusSlotAgreement.test.js	d1:src/data/historyData.js
+tests/domain/corruptionTraitGate.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/domain/counterIntelIn3.test.js	d1:src/domain/worldPulse/habitForkRegistry.js d1:src/domain/worldPulse/habitForkRegistry.js
+tests/domain/counterfactual.test.js	d3:src/domain/events/factionResponses.js
+tests/domain/coupEvents.test.js	d1:src/data/stressTypes.js
+tests/domain/crimeLineDisqualifiers.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/crisis/crisisSummaryVantage.test.js	d1:src/data/stressTypes.js
+tests/domain/crisisBlindDossierProse.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/crisisCast.test.js	d1:src/data/stressTypes.js
+tests/domain/crisisCastFindings.test.js	d1:src/data/stressTypes.js
+tests/domain/crisisCastSeatAndAccess.test.js	d1:src/domain/crisis/crisisHooks.js
+tests/domain/crisisHooks.test.js	d1:src/data/stressTypes.js d1:src/domain/crisis/crisisHooks.js
+tests/domain/crisisStandInWords.test.js	d1:src/domain/crisis/crisisHooks.js
+tests/domain/customContentMechanicalClaims.test.js	d1:src/domain/causalState.js
+tests/domain/customContentPresentationClaims.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/domain/customFoundingTraditions.test.js	d1:src/domain/traditions/customFounding.js d1:src/domain/traditions/customFounding.js
+tests/domain/dailyLifeFoodResentments.test.js	d1:src/domain/causalState.js
+tests/domain/dailyLifeNoPeople.test.js	d1:src/domain/causalState.js
+tests/domain/dailyLifeOutsiderUnspokenRecent.test.js	d1:src/data/historyData.js
+tests/domain/dailyLifeOwnerSlot.test.js	d1:src/domain/causalState.js
+tests/domain/defenseStateProseDesk.test.js	d1:src/data/stressTypes.js
+tests/domain/defenseStressStatusCoverage.test.js	d1:src/data/stressTypes.js
+tests/domain/display/institutionDescShown.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/display/printRecord.test.js	d3:src/data/traditionProse.js
+tests/domain/display/prosperityInCrisis.test.js	d1:src/domain/crisis/crisisHooks.js
+tests/domain/display/publicSafe.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/display/stateProse/tierNounSelfReference.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/display/troubleHooksShared.test.js	d3:src/data/traditionProse.js
+tests/domain/dmEditKeysFollowRename.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/domain/domainCoreReviewFixes.test.js	d1:src/domain/causalState.js
+tests/domain/dossier/conflictHookDraw.test.js	d3:src/data/traditionProse.js
+tests/domain/dossier/entityIndex.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/dossier/plotHookParties.test.js	d3:src/data/traditionProse.js
+tests/domain/dossier/plotHookTruthGate.test.js	d3:src/data/traditionProse.js
+tests/domain/dossier/storedHookShown.test.js	d3:src/data/traditionProse.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/dossierSearchTraditions.test.js	d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/domain/editPools.test.js	d1:src/data/stressTypes.js
+tests/domain/editWorldFactResources.test.js	d1:src/data/stressTypes.js
+tests/domain/espionageDoctrineStage.test.js	d1:src/domain/causalState.js
+tests/domain/espionageMath.test.js	d1:src/domain/causalState.js
+tests/domain/eventPipeline.test.js	d1:src/domain/causalState.js d2:src/domain/events/factionResponses.js
+tests/domain/events.test.js	d3:src/domain/events/factionResponses.js
+tests/domain/events/dialClamps.test.js	d2:src/domain/events/factionResponses.js
+tests/domain/events/generosityVerbs.test.js	d2:src/domain/events/factionResponses.js
+tests/domain/events/vetoChannel.test.js	d2:src/domain/events/factionResponses.js
+tests/domain/eventsSubsystemFixes.test.js	d1:src/domain/events/factionResponses.js d1:src/domain/events/factionResponses.js
+tests/domain/f5ArchetypesAndMints.test.js	d1:src/domain/causalState.js
+tests/domain/factionProfile.test.js	d3:src/domain/events/factionResponses.js
+tests/domain/factionResponses.test.js	d1:src/domain/events/factionResponses.js d1:src/domain/events/factionResponses.js
+tests/domain/facts/census2dTables.test.js	d1:src/data/stressTypes.js
+tests/domain/facts/declarationRegisters.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/facts/declaredMoves.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/domain/facts/defence.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/domain/facts/displayDrawSites.test.js	d2:src/data/traditionProse.js d1:src/domain/crisis/crisisHooks.js
+tests/domain/facts/drawDeclared.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/facts/factVocabulary.test.js	d1:src/data/stressTypes.js
+tests/domain/facts/finalRecordCensus.test.js	d1:src/data/historyData.js d3:src/data/traditionProse.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/facts/kernelFamilyMarks.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/facts/seatOutranked.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/faithChannelWiring.test.js	d1:src/domain/causalState.js
+tests/domain/faithObservationFloorWf0.test.js	d3:src/domain/events/factionResponses.js
+tests/domain/foodLedger.test.js	d1:src/domain/causalState.js
+tests/domain/foodSharedOrPutBy.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/formVerdicts.test.js	d1:src/domain/causalState.js
+tests/domain/foundingTraditionsKeepTheId.test.js	d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/domain/generalStateProseDesk.test.js	d1:src/data/historyData.js d3:src/data/traditionProse.js d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/domain/generationLawsSavedPlace.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/domain/goodsSubsumption.test.js	d3:src/generators/safetyProfile.js
+tests/domain/governanceLedger.test.js	d1:src/domain/causalState.js
+tests/domain/habitForkRegistry.test.js	d1:src/domain/worldPulse/habitForkRegistry.js d1:src/domain/worldPulse/habitForkRegistry.js
+tests/domain/healingLedger.test.js	d1:src/domain/causalState.js
+tests/domain/hookRetention.test.js	d3:src/data/traditionProse.js
+tests/domain/infoLureIn2.test.js	d1:src/domain/worldPulse/habitForkRegistry.js d1:src/domain/worldPulse/habitForkRegistry.js
+tests/domain/lastDeclare.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/domain/lastVariety.test.js	d3:src/generators/npc/dealingGuard.js
+tests/domain/livingContentLawWiring.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/domain/magicBufferIntegration.test.js	d1:src/domain/causalState.js
+tests/domain/magicForms.test.js	d1:src/domain/causalState.js
+tests/domain/magicLedger.test.js	d1:src/domain/causalState.js
+tests/domain/memoryWeaveGhostEvents.test.js	d3:src/data/traditionProse.js
+tests/domain/nameHoldsItsRole.test.js	d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/domain/outlookSaysThePages.test.js	d1:src/domain/causalState.js
+tests/domain/pietyCausalLifts.test.js	d1:src/domain/causalState.js
+tests/domain/playerInterventionEvents.test.js	d2:src/domain/events/factionResponses.js
+tests/domain/playersTrustGrade.test.js	d1:src/domain/causalState.js
+tests/domain/plotHooks.test.js	d3:src/data/traditionProse.js
+tests/domain/plotHooksEventLabelsHistory.test.js	d3:src/data/traditionProse.js
+tests/domain/powerKindKeepsOnRename.test.js	d1:src/domain/causalState.js d3:src/domain/events/factionResponses.js d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js d3:src/generators/npc/dealingGuard.js
+tests/domain/powerStateProseDesk.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/powerSuccessionUnrest.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/prepareCanonEvent.test.js	d3:src/domain/events/factionResponses.js
+tests/domain/pressureModel.test.js	d1:src/domain/causalState.js
+tests/domain/primaryDeityEmbed.test.js	d1:src/domain/causalState.js
+tests/domain/provenance/rosterProvenance.test.js	d3:src/domain/events/factionResponses.js
+tests/domain/publicProse.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/pulseSitesChronicleVeil.test.js	d3:src/domain/events/factionResponses.js
+tests/domain/religionPipelineActivation.test.js	d2:src/domain/events/factionResponses.js
+tests/domain/renameKeepsThePage.test.js	d3:src/data/traditionProse.js
+tests/domain/reputationRaceIn4.test.js	d1:src/domain/worldPulse/habitForkRegistry.js d1:src/domain/worldPulse/habitForkRegistry.js
+tests/domain/resourceDynamicsApply.test.js	d1:src/domain/causalState.js
+tests/domain/roadsParticipation.test.js	d3:src/domain/events/factionResponses.js
+tests/domain/ruinFilter.probe.test.js	d1:src/domain/causalState.js
+tests/domain/safetyCrimeWaveExcludes.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/seat/holderOfSeat.test.js	d3:src/generators/npc/dealingGuard.js
+tests/domain/seat/seatLawSavedTown.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/domain/seatSafetyUnrest.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/stateProseKernel.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/statefulArmies.test.js	d1:src/domain/causalState.js
+tests/domain/stressorsStateProseDesk.test.js	d1:src/data/stressTypes.js
+tests/domain/tailCrisisBatch3.test.js	d1:src/domain/crisis/crisisHooks.js
+tests/domain/tailCrisisBatch6.test.js	d1:src/domain/crisis/crisisHooks.js
+tests/domain/tonightSheetCast.test.js	d1:src/data/stressTypes.js
+tests/domain/tradeRouteSemantics.test.js	d1:src/domain/causalState.js
+tests/domain/traditionDescription.test.js	d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/domain/traditionFieldRiteMotif.test.js	d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/domain/traditionNeedsHeld.test.js	d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/domain/traditionProse.test.js	d1:src/data/traditionProse.js d1:src/data/traditionProse.js
+tests/domain/traditionsKernel.test.js	d2:src/data/traditionProse.js
+tests/domain/traditionsPilgrimage.test.js	d3:src/data/traditionProse.js
+tests/domain/traditionsPolitics.test.js	d3:src/data/traditionProse.js
+tests/domain/traditionsRelations.test.js	d3:src/data/traditionProse.js
+tests/domain/treatySuccessionApproval.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/domain/treatySuccessionOpeningVoice.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/domain/treatySuccessionReaffirmedVoice.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/domain/trouble/troubleLawSavedTown.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/domain/undercityConnectivity.test.js	d1:src/domain/causalState.js
+tests/domain/undercityMonotoneComponents.test.js	d1:src/domain/causalState.js
+tests/domain/verySafeWaveLine.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/viabilityTruePage.test.js	d1:src/data/dossierStateProse/power.generated.js d3:src/data/traditionProse.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/voices/cardWordsMore.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/domain/voices/voicePlan.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/voices/voicesIneligible.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/domain/voices/voicesLiarKind.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/domain/voices/voicesNoLineLimit.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/domain/voices/voicesRuinFilter.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/voices/voicesRulesHeld.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/domain/wallsWordDossierProse.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/warDeployment.test.js	d1:src/domain/causalState.js
+tests/domain/wave1CohesionFixes.test.js	d1:src/domain/causalState.js
+tests/domain/worldFactRederive.test.js	d1:src/data/stressTypes.js
+tests/domain/worldPulseSoak.test.js	d1:src/domain/causalState.js
+tests/generators/arrivalScene.test.js	d1:src/data/historyData.js d1:src/data/stressTypes.js
+tests/generators/assemblyCoherenceRngIsolation.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/bar4HistoryOneTelling.test.js	d1:src/data/historyData.js
+tests/generators/bar6RecordGuards.test.js	d2:src/generators/safetyProfile.js
+tests/generators/bar7Lines.test.js	d1:src/data/historyData.js d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/census5bOffCensusDeclarations.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/coherenceAgreeCures.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/crimeLevelFrameWork.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/crisisFoodWord.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/defenceClaimWriters.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/defenceParts.test.js	d1:src/domain/causalState.js
+tests/generators/defenceTwinLines.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/densityLaw.test.js	d1:src/data/stressTypes.js
+tests/generators/dossierContent.test.js	d1:src/data/historyData.js d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/economicStructure.test.js	re:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/generators/economicUpgradeChainAndStage5.test.js	d2:src/generators/safetyProfile.js
+tests/generators/economicViabilitySuggestions.test.js	re:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/generators/foodImportChannels.test.js	re:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/generators/foodModelSingleWriter.test.js	re:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/generators/fortuneLawMerits.test.js	d1:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/generators/fortuneLawSafety.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/foundingRowsRead.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/goodsToggle.test.js	re:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/generators/governanceNarrative.test.js	d1:src/data/stressTypes.js
+tests/generators/historyEventTitles.test.js	d1:src/data/historyData.js
+tests/generators/hookTablesDeclared.test.js	d1:src/data/historyData.js
+tests/generators/hookThemeDraws.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/informantNoThievesGuild.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/migrationDirection.test.js	d1:src/data/historyData.js d1:src/data/stressTypes.js d3:src/domain/events/factionResponses.js
+tests/generators/misfitSecretSettle.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/narrativeArrival.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/narrativeDeadCategory.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/narrativePressureCompound.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/narrativeQualityCorpus.test.js	d1:src/data/historyData.js re:src/data/historyData.js d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/notableAbsences.test.js	d2:src/generators/safetyProfile.js
+tests/generators/npcLoyaltyGuardRows.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/originSiegeHolds.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/people/castPowers.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/people/dealingLineOnceInTown.test.js	d1:src/generators/npc/dealingGuard.js d1:src/generators/npc/dealingGuard.js
+tests/generators/people/dualHatPoliticalMass.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/people/goalSecretRefusals.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/people/goalSentencesOnceInTown.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/people/goals.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/people/goalsNoRepeatedWording.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/people/npcConstraintPools.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/people/powerTextFinalRoster.test.js	d1:src/data/stressTypes.js
+tests/generators/people/powersOnThePage.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/people/representatives.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/projectionAgreement.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/resolveCrisisCast.test.js	d1:src/data/stressTypes.js d3:src/data/traditionProse.js d1:src/domain/crisis/crisisHooks.js
+tests/generators/resourceConditionCoherence.test.js	re:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/generators/roleCategory.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/rosterFinalUnderHeldRoster.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/rosterUnderworldNoName.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/safetyDebtLineSignal.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/safetyDescSpread.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/safetyEnforcementReadsRoster.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/safetyLineSiblings.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/safetyModerateSmallPlace.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/safetyNetworkTheft.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/safetySurvivalLineListed.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/safetySurvivalLineSignal.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/seat/seatHolderLines.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/seatBandFold.test.js	d2:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/servicesGeneratorTierSentinel.test.js	d2:src/generators/safetyProfile.js
+tests/generators/settlementOriginProse.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/settlementReason.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/spareHookLineFactsWork.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/stepMetadataSync.test.js	d3:src/generators/safetyProfile.js
+tests/generators/stressGoalOverridesDeclared.test.js	d3:src/generators/npc/dealingGuard.js
+tests/generators/stressNoteDirection.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/stressSummaryName.test.js	d1:src/data/stressTypes.js
+tests/generators/stressTypeContentWave.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/structuralValidatorDeterminism.test.js	d1:src/data/historyData.js
+tests/generators/tailDefeconSafetyLines.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/tensionTemplateDeclaration.test.js	d1:src/data/historyData.js
+tests/generators/terrainFoundingHooks.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/generators/timelineHookDeclared.test.js	d1:src/data/historyData.js
+tests/generators/timelineVariety.test.js	d1:src/data/historyData.js
+tests/generators/tollNamePrintedEverywhere.test.js	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d3:src/generators/npc/dealingGuard.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/generators/troubleHooksPools.test.js	d1:src/data/historyData.js
+tests/generators/tuningBatchE2.test.js	d1:src/data/stressTypes.js
+tests/generators/upkeepGuardLines.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/upkeepHired.test.js	d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/generators/upkeepVocation.test.jsx	d2:src/generators/safetyProfile.js
+tests/generators/urbanBandInstitutions.test.js	d1:src/data/historyData.js
+tests/generators/w2FixData2History.test.js	d1:src/data/historyData.js
+tests/generators/w2FixData3TimelineHookNote.test.js	d1:src/data/historyData.js
+tests/generators/w2FixDataHistoryItems.test.js	d1:src/data/historyData.js
+tests/hooks/partyLinkRedirect.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/hooks/useGalleryPageState.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/joins/arrival.test.js	d1:src/generators/narrativeGenerator.js d3:src/generators/npc/dealingGuard.js
+tests/joins/campaignClockQueue.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/joins/chains.test.js	d1:src/domain/causalState.js
+tests/joins/crisisTripleSync.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/joins/customTradeGoods.test.js	d3:src/domain/events/factionResponses.js d3:src/generators/safetyProfile.js
+tests/joins/eventAnnotations.test.js	d3:src/domain/events/factionResponses.js
+tests/joins/eventConditions.test.js	d3:src/domain/events/factionResponses.js
+tests/joins/goods.test.js	re:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/joins/ports.test.js	re:src/data/historyData.js d3:src/generators/safetyProfile.js
+tests/joins/powerConfig.test.js	d1:src/domain/causalState.js d3:src/domain/events/factionResponses.js
+tests/joins/proxyIsNotProvider.test.js	d2:src/generators/safetyProfile.js
+tests/joins/realmForecast.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/joins/resourceDynamicsLifecycle.test.js	d3:src/domain/events/factionResponses.js d2:src/generators/safetyProfile.js
+tests/joins/resourceEdits.test.js	d3:src/domain/events/factionResponses.js
+tests/joins/services.test.js	d2:src/generators/safetyProfile.js
+tests/joins/stressorEdits.test.js	d3:src/domain/events/factionResponses.js
+tests/joins/undoLastEvent.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/joins/userRouteProvenance.test.js	d3:src/domain/events/factionResponses.js
+tests/joins/worldConditionsRegen.test.js	d3:src/domain/events/factionResponses.js
+tests/lib/engineRemoteRegenSection.test.js	d3:src/domain/events/factionResponses.js
+tests/lib/instantWorld/mundaneRealmProjection.test.js	d3:src/domain/events/factionResponses.js
+tests/lib/legacySaves.fixture.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/persistenceAdmission.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/saveMuseum.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/saves.galleryOptIns.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/saves.metaProjection.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/saves.neighbourLink.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/saves.schema.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/saves.smoke.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/savesDeleteOwnerRace.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/savesLocalBatchCreateId.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/savesLocalIdEquality.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/savesLocalIdMint.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/savesLocalLoadGuard.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/savesNewSaveIdFallback.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/savesSaveOwnerRace.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lib/savesUpdateOwnerRace.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/lint/chooserTotality.walker.test.js	d1:src/domain/worldPulse/habitForkRegistry.js d1:src/domain/worldPulse/habitForkRegistry.js
+tests/lint/claimExclusions.walker.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/lint/dossierMountRegistry.walker.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/lint/proseComposed.walker.test.js	d1:src/data/historyData.js
+tests/lint/proseEntryContradiction.walker.test.js	d1:src/data/historyData.js
+tests/lint/proseFamilyContract.walker.test.js	d3:src/domain/events/factionResponses.js
+tests/lint/proseMeasures.walker.test.js	d3:src/data/traditionProse.js
+tests/lint/samenessHideablePublicWave.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/lint/serviceCategoryRegistration.walker.test.js	d2:src/generators/safetyProfile.js
+tests/lint/vocabularyTotality.walker.test.js	d1:src/data/stressTypes.js d1:src/generators/safetyProfile.js d1:src/generators/safetyProfile.js
+tests/lint/wiringCensusDeclared.walker.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/pdf/cardVoicePdf.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/pdf/cardVoicePdfSample.test.jsx	d3:src/domain/traditions/shownTraditions.js d2:src/pdf/SettlementPDF.jsx d3:src/pdf/sections/Traditions.jsx d1:src/utils/generateSettlementPDF.js d1:src/utils/generateSettlementPDF.js
+tests/pdf/customContentGlyphReach.test.js	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/customRitesPdfChapter.test.jsx	d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d1:src/pdf/sections/Traditions.jsx d1:src/pdf/sections/Traditions.jsx d1:src/utils/generateSettlementPDF.js d1:src/utils/generateSettlementPDF.js
+tests/pdf/dailyLifeChapterLines.test.jsx	d1:src/domain/causalState.js
+tests/pdf/fullDocByteRender.test.js	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/fullPdf.render.test.jsx	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/fullPdf.smoke.test.js	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx d1:src/utils/generateSettlementPDF.js d1:src/utils/generateSettlementPDF.js
+tests/pdf/pdfChainHouseLabels.test.jsx	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/pdfFieldManifest.walker.test.js	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/pdfParityFixes.test.js	d1:src/data/stressTypes.js
+tests/pdf/quartersNotPrinted.test.jsx	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/renderedFontEmbedding.test.js	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/restoredSubsections.test.js	d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/statePrintParity.test.jsx	d3:src/data/traditionProse.js d3:src/domain/traditions/customFounding.js d3:src/domain/traditions/shownTraditions.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/SettlementPDF.jsx d2:src/pdf/sections/Traditions.jsx
+tests/pdf/traditionsSection.test.jsx	d2:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js d1:src/pdf/sections/Traditions.jsx d1:src/pdf/sections/Traditions.jsx
+tests/property/editCorpusRatchet.test.js	d1:src/data/stressTypes.js
+tests/property/factionResponses.property.test.js	d1:src/domain/events/factionResponses.js d1:src/domain/events/factionResponses.js
+tests/property/faithFieldDormancyFence.test.js	d1:src/domain/causalState.js
+tests/security/crisisHookPrintGate.test.jsx	d1:src/data/stressTypes.js d1:src/domain/crisis/crisisHooks.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/dmEditDefenseCopies.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/dmEditDefenseCopyByName.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/finalGatesHeld.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/components/session/SessionMode.jsx d3:src/data/traditionProse.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/institutionDescSharedPage.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/ownWordsStamp.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/publicPayloadVeilTotality.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/renameKeepsTheVeil.test.jsx	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/security/traditionDescriptionSharedPage.test.js	d2:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/domain/traditions/shownTraditions.js
+tests/security/traditionsPublicProse.pglite.test.js	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/verySafeLineFloor.test.jsx	d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/security/voicesVeil.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/simulation/decreeChronicleVoice.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/simulation/decreeStaleVocabulary.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/simulation/decreeTick.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/simulation/directorFork.test.js	d3:src/data/traditionProse.js d1:src/domain/worldPulse/habitForkRegistry.js d1:src/domain/worldPulse/habitForkRegistry.js
+tests/simulation/forkSitesConsult.test.js	d3:src/data/traditionProse.js
+tests/simulation/sendOnMission.test.js	d1:src/domain/worldPulse/habitForkRegistry.js d1:src/domain/worldPulse/habitForkRegistry.js
+tests/store/accountImportSlice.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/actionEnvelope.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/addDecreeIntent.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/advanceCampaignWorldRefactor.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/advanceEpochForkSemantics.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/advanceFullAutoResolve.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/advanceInFlightMutatorGuard.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/advanceMultiTickFlag.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/advancePauseResume.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/advancePauseSnapshotBounded.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/aiActiveSaveGuard.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/aiCopyRenamesInOrder.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/aiDataOutboxConvergence.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/aiSlice.chronicleGate.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/aiSlice.midSwitchBleed.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/aiSlice.orchestration.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/aiSlice.protoPollutionAndDeadCode.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/aiSlice.revertNonActive.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/backdropUrlGuard.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignDeleteAuthCommit.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignMembershipIdNormalization.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignPulsePersist.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignSlice.galleryImport.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignSlice.importSettlement.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignSlice.regional.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignSlice.worldPulse.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignWorldPulseControlLayer.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignWorldPulseLazyOwnerFence.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignWorldPulseOwnerFence.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/campaignWorldPulseSpatialCanon.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/canonEventCommandTransaction.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/catchUpCampaignWorld.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/customContentTunablesRuntime.test.js	d3:src/domain/events/factionResponses.js
+tests/store/decreeRegistryPersistence.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/deityRefCollision.test.js	d3:src/domain/events/factionResponses.js
+tests/store/deleteMemberPrunesCampaign.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/deleteScrub.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/destroyConfirmGate.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/destroyWriterConvergence.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/dispositionChannelsUndo.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/draftTimelineTransfer.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/editActionPersist.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/editProseQueueSpine.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/editSlice.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/eventNarrativeSnapshot.test.js	d3:src/domain/events/factionResponses.js
+tests/store/factionRenameConvergence.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/galleryMapImportNormalize.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/galleryMapImportOwnerFence.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/generateStrayConfigSeed.test.js	d3:src/domain/events/factionResponses.js
+tests/store/guardOffers.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/heldDocketDurability.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/hydrateFromSaveAiInFlightReset.test.js	d3:src/domain/events/factionResponses.js
+tests/store/hydrateFromSaveAiReset.test.js	d3:src/domain/events/factionResponses.js
+tests/store/idlessRecordKeepsItsId.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/importReconciliationCommandTransaction.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/importTableEvents.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/importUndoStackHygiene.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/instantWorldBinding.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/lifecycleRoundTrip.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/lineageMemberBirthUndo.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/localFlushConcurrency.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/locksEngine.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/newcomerOnce.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/npcOpsCovenant.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/npcStateRegenRebind.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/npcVerbs.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/outboxColumnGate.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/participationWriteBase.contract.test.js	d3:src/domain/events/factionResponses.js
+tests/store/pendingEditTransaction.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/pendingEditsQueueReset.test.js	d3:src/domain/events/factionResponses.js
+tests/store/persistSaveUpdate.unify.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/phantomCloudId.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/phantomIndexWalk.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/phantomMint.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/phantomPromotion.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/phantomQuota.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/phantomSaves.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/pinnedNpcRegenRemap.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/proposalUndoRing.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/publicProseAdoption.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/store/pulseMutatorsInFlightGuard.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/pulseRewindChronicle.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/pulseUndoAdvertising.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/quotaGates.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/rederiveGuard.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/regenPreservation.test.js	d3:src/domain/events/factionResponses.js
+tests/store/renameSurvivesRegeneration.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/rosterOpsAtTick.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/rosterOpsPerSave.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/sampleForkPriorities.test.js	d3:src/domain/events/factionResponses.js
+tests/store/savedSettlementsHydration.test.js	d3:src/domain/events/factionResponses.js
+tests/store/setActiveSaveId.test.js	d3:src/domain/events/factionResponses.js
+tests/store/settlementDeletionAdvanceRace.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/store/settlementSlice.canonRelationshipRipple.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/settlementSlice.deityMount.test.js	d3:src/domain/events/factionResponses.js
+tests/store/settlementSlice.faithActivation.test.js	d3:src/domain/events/factionResponses.js
+tests/store/settlementSlice.sentinelTierRegate.test.js	d3:src/domain/events/factionResponses.js
+tests/store/settlementSlice.stressorBridge.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/settlementSlice.test.js	d3:src/domain/events/factionResponses.js
+tests/store/tableEventCommit.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/tickPersistence.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/townRenameCascade.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/townRenameKeepsEditsAndShields.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/townRenameReachesCampaign.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/uncanonizeTombstone.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/undoFlatRowGuard.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/updateSavedSettlementAllowlist.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/userEdits.actions.test.js	d3:src/domain/events/factionResponses.js
+tests/store/userRouteCommandTransaction.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/versionHistory.test.js	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/store/warCoalitionProposalLifecycleWr6.test.js	d3:src/domain/traditions/shownTraditions.js
+tests/ui/CommandPalette.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/ui/accountDataPrivacySection.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/ui/accountPage.deleteAllCampaigns.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/ui/accountPage.deleteAllScrub.test.jsx	d3:src/domain/events/factionResponses.js d3:src/domain/traditions/shownTraditions.js
+tests/ui/accountPage.deleteAllSettlements.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/ui/compendiumStressRows.test.jsx	d1:src/data/stressTypes.js
+tests/ui/defenseTabFlow.test.js	d3:src/data/traditionProse.js
+tests/ui/dossier.smoke.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/ui/dossierNarrativeNavGate.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx
+tests/ui/frozenExportNoLiveRites.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d2:src/pdf/SettlementPDF.jsx d3:src/pdf/sections/Traditions.jsx d1:src/utils/generateSettlementPDF.js d1:src/utils/generateSettlementPDF.js
+tests/ui/frozenExportRightsFloor.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/components/settlements/SettlementCard.jsx d2:src/pdf/SettlementPDF.jsx d3:src/pdf/sections/Traditions.jsx d1:src/utils/generateSettlementPDF.js d1:src/utils/generateSettlementPDF.js
+tests/ui/generalDeskTabFlow.test.js	d3:src/data/traditionProse.js d3:src/domain/traditions/customFounding.js d2:src/domain/traditions/shownTraditions.js
+tests/ui/generateWizard.smoke.test.jsx	d3:src/domain/traditions/shownTraditions.js d3:src/utils/generateSettlementPDF.js
+tests/ui/heraldWarClause.test.js	d1:src/data/stressTypes.js
+tests/ui/libraryLivingSurface.test.jsx	d2:src/components/settlements/SettlementCard.jsx d3:src/utils/generateSettlementPDF.js
+tests/ui/realmHeraldGate.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/ui/safetyOwnerGuard.test.jsx	d1:src/domain/causalState.js
+tests/ui/settlementDetailPdfThreading.test.jsx	d2:src/components/session/SessionMode.jsx d3:src/domain/traditions/shownTraditions.js d2:src/pdf/SettlementPDF.jsx d3:src/pdf/sections/Traditions.jsx d1:src/utils/generateSettlementPDF.js d1:src/utils/generateSettlementPDF.js
+tests/ui/settlementdetail.smoke.test.jsx	d2:src/components/session/SessionMode.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/ui/settlementsPanel.smoke.test.jsx	d3:src/components/session/SessionMode.jsx d3:src/components/settlements/SettlementCard.jsx d3:src/domain/traditions/shownTraditions.js d3:src/utils/generateSettlementPDF.js
+tests/ui/versionsMount.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx
+tests/ui/wizard.smoke.test.jsx	d3:src/domain/traditions/shownTraditions.js d3:src/utils/generateSettlementPDF.js
+tests/ui/wizardBackOrigin.test.jsx	d3:src/components/new/tabs/TraditionsTab.jsx d3:src/domain/traditions/shownTraditions.js d3:src/pdf/SettlementPDF.jsx d2:src/utils/generateSettlementPDF.js
+tests/ui/worldMap.smoke.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/ui/worldMapKeymapAndToast.test.jsx	d3:src/domain/traditions/shownTraditions.js
+tests/ui/worldMapMobileGate.test.jsx	d3:src/domain/traditions/shownTraditions.js

@@ -1,0 +1,664 @@
+{
+ "towns": 1800,
+ "missing": 0,
+ "bySurface": {
+  "player": {
+   "towns": 696,
+   "linesLineOnly": 696,
+   "linesTipOnly": 696
+  },
+  "owner": {
+   "towns": 61,
+   "linesLineOnly": 61,
+   "linesTipOnly": 61
+  },
+  "pdf": {
+   "towns": 61,
+   "linesLineOnly": 61,
+   "linesTipOnly": 61
+  }
+ },
+ "patterns": {
+  "player || LINE: Summary/Foundations\tSocial trustStrained || TIP: Summary/Foundations\tSocial trustAdequate": {
+   "n": 583,
+   "towns": [
+    "C-dp-city-0",
+    "C-dp-city-100",
+    "C-dp-city-101",
+    "C-dp-city-102",
+    "C-dp-city-104",
+    "C-dp-city-106"
+   ]
+  },
+  "player || LINE: Summary/Foundations\tSocial trustCritical || TIP: Summary/Foundations\tSocial trustStrained": {
+   "n": 112,
+   "towns": [
+    "C-dp-city-52",
+    "C-dp-city-53",
+    "C-dp-city-81",
+    "C-dp-city-95",
+    "C-dp-city-98",
+    "C-dp-hamlet-117"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 4,
+   "towns": [
+    "C-dp-metropolis-76",
+    "C-dp-metropolis-91",
+    "C-dp-metropolis-94",
+    "V-dp-metropolis-129"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 4,
+   "towns": [
+    "C-dp-metropolis-76",
+    "C-dp-metropolis-91",
+    "C-dp-metropolis-94",
+    "V-dp-metropolis-129"
+   ]
+  },
+  "pdf || LINE: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 4,
+   "towns": [
+    "V-dp-city-109",
+    "V-dp-city-120",
+    "V-dp-city-149",
+    "V-dp-city-92"
+   ]
+  },
+  "owner || LINE: Systems/Power\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Grand Guild Consortium at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Grand Guild Consortium at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 3,
+   "towns": [
+    "C-dp-metropolis-75",
+    "V-dp-metropolis-10",
+    "V-dp-metropolis-24"
+   ]
+  },
+  "pdf || LINE: pdf\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Grand Guild Consortium at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Grand Guild Consortium at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 3,
+   "towns": [
+    "C-dp-metropolis-75",
+    "V-dp-metropolis-10",
+    "V-dp-metropolis-24"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "C-dp-city-10",
+    "V-dp-city-148"
+   ]
+  },
+  "pdf || LINE: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "C-dp-city-10",
+    "V-dp-city-148"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "C-dp-metropolis-18",
+    "V-dp-metropolis-76"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "C-dp-metropolis-18",
+    "V-dp-metropolis-76"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "C-dp-metropolis-39",
+    "V-dp-metropolis-39"
+   ]
+  },
+  "pdf || LINE: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "C-dp-metropolis-39",
+    "V-dp-metropolis-39"
+   ]
+  },
+  "pdf || LINE: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "C-dp-metropolis-83",
+    "V-dp-metropolis-37"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone has bought a member of the Council of Syndics at {town}: news of the Council of Syndics's business now goes where it should not. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them || TIP: Systems/Power\tSomeone has bought a member of the Council of Syndics at {town}: news of the Council of Syndics's business now goes where it should not. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "V-dp-city-120",
+    "V-dp-city-149"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone in the Council of Syndics at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thr || TIP: Systems/Power\tSomeone in the Council of Syndics at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "V-dp-city-127",
+    "V-dp-city-97"
+   ]
+  },
+  "pdf || LINE: pdf\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "V-dp-city-127",
+    "V-dp-city-97"
+   ]
+  },
+  "pdf || LINE: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 2,
+   "towns": [
+    "V-dp-town-101",
+    "V-dp-town-47"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Royal Authority at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Royal Authority at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-city-113"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Royal Authority at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Royal Authority at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-city-113"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone has bought a member of the City Council at {town}: news of the City Council's business now goes where it should not. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the City Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSomeone has bought a member of the City Council at {town}: news of the City Council's business now goes where it should not. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the City Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-city-42"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the City Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the City Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-city-42"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-city-64"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-city-64"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the City-State Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the City-State Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-city-93"
+   ]
+  },
+  "pdf || LINE: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the City-State Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the City-State Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-city-93"
+   ]
+  },
+  "player || LINE: Summary/Foundations\tSocial trustCollapsed || TIP: Summary/Foundations\tSocial trustCritical": {
+   "n": 1,
+   "towns": [
+    "C-dp-hamlet-60"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone in the Grand Council at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSomeone in the Grand Council at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-metropolis-111"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-metropolis-111"
+   ]
+  },
+  "owner || LINE: Systems/Power\tThe criminal interest at {town} sells safety from itself and calls it something else, steadily, to the same people, every season. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tThe criminal interest at {town} sells safety from itself and calls it something else, steadily, to the same people, every season. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-metropolis-29"
+   ]
+  },
+  "pdf || LINE: pdf\tThe criminal interest at {town} sells safety from itself and calls it something else, steadily, to the same people, every season. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tThe criminal interest at {town} sells safety from itself and calls it something else, steadily, to the same people, every season. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-metropolis-29"
+   ]
+  },
+  "owner || LINE: Systems/Power\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Grand Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Grand Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-metropolis-32"
+   ]
+  },
+  "pdf || LINE: pdf\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Grand Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Grand Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-metropolis-32"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone has bought a member of the Ducal Governorship at {town}: news of the Ducal Governorship's business now goes where it should not. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them || TIP: Systems/Power\tSomeone has bought a member of the Ducal Governorship at {town}: news of the Ducal Governorship's business now goes where it should not. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-metropolis-83"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSeveral houses at {town} keep perfect books, because perfect books are what they are paid to keep. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSeveral houses at {town} keep perfect books, because perfect books are what they are paid to keep. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-town-142"
+   ]
+  },
+  "pdf || LINE: pdf\tSeveral houses at {town} keep perfect books, because perfect books are what they are paid to keep. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSeveral houses at {town} keep perfect books, because perfect books are what they are paid to keep. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "C-dp-town-142"
+   ]
+  },
+  "owner || LINE: Systems/Power\tNothing at {town} is moving the city's view of its rulers: not the harvest, not the watch, not the walls. The Noble Governorship stands on the bare fact of being the Noble Governorship. Whoever pays the Noble Governorship's leader at {town} now shapes what the whole of the Noble Governorship decides. Some of the goods that reach {town} pay none of the dues owed on them. Some official || TIP: Systems/Power\tNothing at {town} is moving the city's view of its rulers: not the harvest, not the watch, not the walls. The Noble Governorship stands on the bare fact of being the Noble Governorship. Whoever pays the Noble Governorship's leader at {town} now shapes what the whole of the Noble Governorship decides. Some of the goods that reach {town} pay none of the dues owed on them. Some official": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-106"
+   ]
+  },
+  "pdf || LINE: pdf\tNothing at {town} is moving the city's view of its rulers: not the harvest, not the watch, not the walls. The Noble Governorship stands on the bare fact of being the Noble Governorship. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; eve || TIP: pdf\tNothing at {town} is moving the city's view of its rulers: not the harvest, not the watch, not the walls. The Noble Governorship stands on the bare fact of being the Noble Governorship. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-106"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone in the Council of Syndics at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread  || TIP: Systems/Power\tSomeone in the Council of Syndics at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-109"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Merchant City Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Merchant City Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-11"
+   ]
+  },
+  "pdf || LINE: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Merchant City Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Merchant City Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-11"
+   ]
+  },
+  "owner || LINE: Systems/Power\t{town} has no settled view of the Royal Authority yet; the first crisis will make one for it. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Royal Authority at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\t{town} has no settled view of the Royal Authority yet; the first crisis will make one for it. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Royal Authority at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-113"
+   ]
+  },
+  "pdf || LINE: pdf\t{town} has no settled view of the Royal Authority yet; the first crisis will make one for it. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Royal Authority at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\t{town} has no settled view of the Royal Authority yet; the first crisis will make one for it. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Royal Authority at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-113"
+   ]
+  },
+  "owner || LINE: Systems/Power\tOfficials at {town} are paid little and watched less, and a purse offered in the right doorway would not be turned away. Somebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread || TIP: Systems/Power\tOfficials at {town} are paid little and watched less, and a purse offered in the right doorway would not be turned away. Somebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-115"
+   ]
+  },
+  "pdf || LINE: pdf\tOfficials at {town} are paid little and watched less, and a purse offered in the right doorway would not be turned away. Somebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party || TIP: pdf\tOfficials at {town} are paid little and watched less, and a purse offered in the right doorway would not be turned away. Somebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-115"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomebody at {town} is a little too well informed about the Merchant Guild Council's business and a little too easy about money, and nobody has connected the two. There is a second market at {town} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom. Some officials of the Merchant Guild Council at {town} have an unde || TIP: Systems/Power\tSomebody at {town} is a little too well informed about the Merchant Guild Council's business and a little too easy about money, and nobody has connected the two. There is a second market at {town} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom. Some officials of the Merchant Guild Council at {town} have an unde": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-118"
+   ]
+  },
+  "pdf || LINE: pdf\tThere is a second market at {town} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tThere is a second market at {town} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-118"
+   ]
+  },
+  "owner || LINE: Systems/Power\tThings said to be unobtainable at {town} can be had, for a price, in a back room nobody points you to. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tThings said to be unobtainable at {town} can be had, for a price, in a back room nobody points you to. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-145"
+   ]
+  },
+  "pdf || LINE: pdf\tThings said to be unobtainable at {town} can be had, for a price, in a back room nobody points you to. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tThings said to be unobtainable at {town} can be had, for a price, in a back room nobody points you to. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-145"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-19"
+   ]
+  },
+  "pdf || LINE: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Noble Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-19"
+   ]
+  },
+  "owner || LINE: Systems/Power\t{town} has no settled view of the Merchant Guild Council yet; the first crisis will make one for it. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can p || TIP: Systems/Power\t{town} has no settled view of the Merchant Guild Council yet; the first crisis will make one for it. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-25"
+   ]
+  },
+  "pdf || LINE: pdf\t{town} has no settled view of the Merchant Guild Council yet; the first crisis will make one for it. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\t{town} has no settled view of the Merchant Guild Council yet; the first crisis will make one for it. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Merchant Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-25"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Merchant oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Merchant oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-38"
+   ]
+  },
+  "pdf || LINE: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Merchant oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Merchant oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-38"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. The city buys in two places and only mentions one of them. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. The city buys in two places and only mentions one of them. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-44"
+   ]
+  },
+  "pdf || LINE: pdf\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. The city buys in two places and only mentions one of them. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. The city buys in two places and only mentions one of them. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-44"
+   ]
+  },
+  "owner || LINE: Systems/Power\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-5"
+   ]
+  },
+  "pdf || LINE: pdf\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tGoods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-5"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. There is a second market at {town} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom. Some officials of the City Council at {town} have an understanding with the Thieves' Guild, and each owes it so || TIP: Systems/Power\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. There is a second market at {town} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom. Some officials of the City Council at {town} have an understanding with the Thieves' Guild, and each owes it so": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-76"
+   ]
+  },
+  "pdf || LINE: pdf\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. There is a second market at {town} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom. Some officials of the City Council at {town} have an understanding with the Thieves' Guild, and each owes it something di || TIP: pdf\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. There is a second market at {town} running alongside the lawful one, selling what the lawful one may not and competing with it directly for the same custom. Some officials of the City Council at {town} have an understanding with the Thieves' Guild, and each owes it something di": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-76"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomebody at {town} is a little too well informed about the Council of Syndics's business and a little too easy about money, and nobody has connected the two. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is  || TIP: Systems/Power\tSomebody at {town} is a little too well informed about the Council of Syndics's business and a little too easy about money, and nobody has connected the two. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-87"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-87"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomebody at {town} is a little too well informed about the Council of Syndics's business and a little too easy about money, and nobody has connected the two. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something differe || TIP: Systems/Power\tSomebody at {town} is a little too well informed about the Council of Syndics's business and a little too easy about money, and nobody has connected the two. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Council of Syndics at {town} have an understanding with the Thieves' Guild, and each owes it something differe": {
+   "n": 1,
+   "towns": [
+    "V-dp-city-92"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Grand Merchant Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Grand Merchant Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-106"
+   ]
+  },
+  "pdf || LINE: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Grand Merchant Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Grand Merchant Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-106"
+   ]
+  },
+  "owner || LINE: Systems/Power\t{town} has no settled view of the Grand Merchant Oligarchy yet; the first crisis will make one for it. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\t{town} has no settled view of the Grand Merchant Oligarchy yet; the first crisis will make one for it. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-108"
+   ]
+  },
+  "pdf || LINE: pdf\t{town} has no settled view of the Grand Merchant Oligarchy yet; the first crisis will make one for it. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\t{town} has no settled view of the Grand Merchant Oligarchy yet; the first crisis will make one for it. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Merchant Oligarchy at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-108"
+   ]
+  },
+  "owner || LINE: Systems/Power\tOfficials at {town} are paid little and watched less, and a purse offered in the right doorway would not be turned away. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tOfficials at {town} are paid little and watched less, and a purse offered in the right doorway would not be turned away. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-111"
+   ]
+  },
+  "pdf || LINE: pdf\tOfficials at {town} are paid little and watched less, and a purse offered in the right doorway would not be turned away. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tOfficials at {town} are paid little and watched less, and a purse offered in the right doorway would not be turned away. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-111"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread th || TIP: Systems/Power\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-114"
+   ]
+  },
+  "pdf || LINE: pdf\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party ca || TIP: pdf\tA watch walks {town}'s streets, but the danger is in the hall, where officials paid next to nothing are worth buying. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-114"
+   ]
+  },
+  "owner || LINE: Systems/Power\t{town} has a watch, but nobody keeps an eye on the officials, and they are paid too little to refuse a purse. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\t{town} has a watch, but nobody keeps an eye on the officials, and they are paid too little to refuse a purse. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-18"
+   ]
+  },
+  "pdf || LINE: pdf\t{town} has a watch, but nobody keeps an eye on the officials, and they are paid too little to refuse a purse. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\t{town} has a watch, but nobody keeps an eye on the officials, and they are paid too little to refuse a purse. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Democratic assembly at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-18"
+   ]
+  },
+  "owner || LINE: Systems/Power\tWith everyone's mind on the present danger, nobody at {town} is watching its officials, and they are paid little enough to be bought. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is || TIP: Systems/Power\tWith everyone's mind on the present danger, nobody at {town} is watching its officials, and they are paid little enough to be bought. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-21"
+   ]
+  },
+  "pdf || LINE: pdf\tWith everyone's mind on the present danger, nobody at {town} is watching its officials, and they are paid little enough to be bought. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread  || TIP: pdf\tWith everyone's mind on the present danger, nobody at {town} is watching its officials, and they are paid little enough to be bought. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-21"
+   ]
+  },
+  "owner || LINE: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tA share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Ducal Governorship at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-37"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Guild Consortium at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Guild Consortium at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-63"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Guild Consortium at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Grand Guild Consortium at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-63"
+   ]
+  },
+  "owner || LINE: Systems/Power\t{town} has no strong opinion of the Senate either way. Someone has bought a member of the Senate at {town}: news of the Senate's business now goes where it should not. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something diffe || TIP: Systems/Power\t{town} has no strong opinion of the Senate either way. Someone has bought a member of the Senate at {town}: news of the Senate's business now goes where it should not. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something diffe": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-73"
+   ]
+  },
+  "pdf || LINE: pdf\t{town} has no strong opinion of the Senate either way. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\t{town} has no strong opinion of the Senate either way. Goods reach {town} unrecorded: the cargo lists are false, and the dues owed on them are never paid. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-73"
+   ]
+  },
+  "owner || LINE: Systems/Power\t{town} has no settled view of the Senate yet; the first crisis will make one for it. Someone has bought a member of the Senate at {town}: news of the Senate's business now goes where it should not. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and ea || TIP: Systems/Power\t{town} has no settled view of the Senate yet; the first crisis will make one for it. Someone has bought a member of the Senate at {town}: news of the Senate's business now goes where it should not. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and ea": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-9"
+   ]
+  },
+  "pdf || LINE: pdf\t{town} has no settled view of the Senate yet; the first crisis will make one for it. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\t{town} has no settled view of the Senate yet; the first crisis will make one for it. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-9"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone in the Senate at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSomeone in the Senate at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-94"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Senate at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-metropolis-94"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone in the Council of Aldermen at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Somebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a th || TIP: Systems/Power\tSomeone in the Council of Aldermen at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Somebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-101"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomebody at {town} is a little too well informed about the Council of Aldermen's business and a little too easy about money, and nobody has connected the two. Debts run up in one house here are collected in another, and the two are the same concern. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different; || TIP: Systems/Power\tSomebody at {town} is a little too well informed about the Council of Aldermen's business and a little too easy about money, and nobody has connected the two. Debts run up in one house here are collected in another, and the two are the same concern. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-106"
+   ]
+  },
+  "pdf || LINE: pdf\tDebts run up in one house here are collected in another, and the two are the same concern. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tDebts run up in one house here are collected in another, and the two are the same concern. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-106"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-116"
+   ]
+  },
+  "pdf || LINE: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-116"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone in the Arcane Council at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Arcane Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSomeone in the Arcane Council at {town} is being paid to pass on what they hear. Whoever it is, they hear a great deal. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Arcane Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-118"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Arcane Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Arcane Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-118"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Town Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: Systems/Power\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Town Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-129"
+   ]
+  },
+  "pdf || LINE: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Town Council at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSomebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Town Council at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-129"
+   ]
+  },
+  "owner || LINE: Systems/Power\tNothing at {town} is moving the town's view of its rulers: not the harvest, not the watch, not the walls. The Guild Council stands on the bare fact of being the Guild Council. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it some || TIP: Systems/Power\tNothing at {town} is moving the town's view of its rulers: not the harvest, not the watch, not the walls. The Guild Council stands on the bare fact of being the Guild Council. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it some": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-15"
+   ]
+  },
+  "pdf || LINE: pdf\tNothing at {town} is moving the town's view of its rulers: not the harvest, not the watch, not the walls. The Guild Council stands on the bare fact of being the Guild Council. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something diff || TIP: pdf\tNothing at {town} is moving the town's view of its rulers: not the harvest, not the watch, not the walls. The Guild Council stands on the bare fact of being the Guild Council. A share of what arrives at {town} never appears at the gate, and the dues on it are never paid. Some officials of the Guild Council at {town} have an understanding with the Thieves' Guild, and each owes it something diff": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-15"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone has bought a member of the Council of Aldermen at {town}: news of the Council of Aldermen's business now goes where it should not. Somebody at {town} runs an illegal business big enough to matter, and nobody will say exactly what it is. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different; ever || TIP: Systems/Power\tSomeone has bought a member of the Council of Aldermen at {town}: news of the Council of Aldermen's business now goes where it should not. Somebody at {town} runs an illegal business big enough to matter, and nobody will say exactly what it is. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-19"
+   ]
+  },
+  "pdf || LINE: pdf\tSomebody at {town} runs an illegal business big enough to matter, and nobody will say exactly what it is. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSomebody at {town} runs an illegal business big enough to matter, and nobody will say exactly what it is. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-19"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone has bought a member of the Council of Aldermen at {town}: news of the Council of Aldermen's business now goes where it should not. Somebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one o || TIP: Systems/Power\tSomeone has bought a member of the Council of Aldermen at {town}: news of the Council of Aldermen's business now goes where it should not. Somebody at {town} does very well out of business nobody asks about; the money is all anyone sees. Some officials of the Council of Aldermen at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-47"
+   ]
+  },
+  "owner || LINE: Systems/Power\tSomeone has bought a member of the Feudal Appointee at {town}: news of the Feudal Appointee's business now goes where it should not. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Feudal Appointee at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull || TIP: Systems/Power\tSomeone has bought a member of the Feudal Appointee at {town}: news of the Feudal Appointee's business now goes where it should not. Some of the goods that reach {town} pay none of the dues owed on them. Some officials of the Feudal Appointee at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-90"
+   ]
+  },
+  "pdf || LINE: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Feudal Appointee at {town} have an understanding with the Thieves' Guild, and each owes it something different; every one of them is a thread the party can pull. || TIP: pdf\tSome of the goods that reach {town} pay none of the dues owed on them. Some officials of the Feudal Appointee at {town} have an understanding with the Thieves' Guild, and each owes it something different.": {
+   "n": 1,
+   "towns": [
+    "V-dp-town-90"
+   ]
+  }
+ },
+ "defects": []
+}

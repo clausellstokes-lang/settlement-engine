@@ -791,8 +791,8 @@
   ],
   "src/data/traditionProse.js": [
    ["ease","none","With the occupation ended, ${x.town} keeps ${x.name} openly again for the first time in years. Old scores are being sett","43b391b45f97d7ef"],
-   ["sovereign","none","${x.name} was traded away under the overlord and now survives only in secret; the party may be asked to help keep it or ","0932fe49757bed01"],
-   ["sovereign","none","${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and w","a9631c93a651739a"],
+   ["sovereign","none","${x.name} was traded away under the overlord and now survives only in secret.","d1e658c2b762ae21"],
+   ["sovereign","none","${x.name} has returned to ${x.town} now the overlord is gone, but the first free keeping stirs up who collaborated and w","c776fd1048664426"],
    ["sovereign","none","Since ${x.name} was forced under, a quiet resistance has gathered around its memory in ${x.town}. The overlord wants nam","ea44e9978132d8e8"]
   ],
   "src/domain/activeConditions.js": [
@@ -1617,13 +1617,13 @@
   "src/domain/events/factionResponses.js": [
    ["ease","none","${name} celebrates quietly. The new appointment is theirs, or theirs to manipulate.","fa28c67540675eee"],
    ["office","none","${name} continues its patrols.","0745ed24249d399e"],
-   ["office","none","A wrongly-accused merchant offers the party a fortune to clear their name before the watch makes the charge stick.","614e5a93978d2384"],
-   ["office","none","A refugee family offers the party shelter in exchange for help getting past the watch checkpoint.","679b4d0c5c46d24f"],
+   ["office","none","A wrongly-accused merchant is offering a fortune to whoever clears their name before the watch makes the charge stick.","688acf72f1a4b878"],
+   ["office","none","A refugee family is offering shelter in exchange for help getting past the watch checkpoint.","29db9fed8c536a68"],
    ["office","none","${name} doubles patrols around remaining warehouses. Curfew is declared after dusk. Suspect lists grow without much evid","bd61f5ff116c04ed"],
    ["office","none","${name} files a report and increases patrols.","d30faf9880c789bb"],
    ["office","none","A retired captain reaches out, claiming someone inside the watch enabled the attack.","e82c38b85089f162"],
    ["outside","none","${name} maneuvers for first position on the new ${labelOf(event.targetId).toLowerCase()} trade, courting the producers b","236b81e58393c2c3"],
-   ["outside","none","A guild fixer offers the party impossible coin to escort a caravan along the secret route.","4b567804aacd917f"],
+   ["outside","none","A guild fixer is offering impossible coin for someone to escort a caravan along the secret route.","bdd240c4d11bc7c8"],
    ["outside","none","${name} expands its mandate to escort caravans, but the captain privately worries about overreach.","fb77fe7dc31acf7d"],
    ["size","none","${name} expands fast. Black-market goods move openly for the first time in years. Protection rackets fan out to streets ","a892ebb97dec569e"]
   ],

@@ -46,7 +46,7 @@ import { FaithWar } from './sections/FaithWar.jsx';
 import { Traditions } from './sections/Traditions.jsx';
 import { Timeline as TimelineChapter } from './sections/Timeline.jsx';
 import { buildViewModel } from './lib/viewModel.js';
-import { PDF_VARIANTS, shouldInclude, faithChapterVisible } from './variants.js';
+import { PDF_VARIANTS, shouldInclude, faithChapterVisible, dmRitesChapterVisible } from './variants.js';
 
 export function SettlementPDF({
   settlement,
@@ -117,6 +117,9 @@ export function SettlementPDF({
   // built by the CALLER (`utils/generateSettlementPDF.js` → `domain/voices/voicePlan.js :: printedQuotesOf`) on its own
   // thread and posted as plain data, never a liar's line. Null (every other caller): no card prints a quote.
   voiceQuotes = null,
+  // THE DM'S RITES (POINT 128 U3 (b)): plain authored rows from the caller. An UNLIT town (no mirror) that has some prints
+  // the Traditions chapter with ONLY these; a lit town is unchanged (its mirror alone, as before). Null: no rites.
+  customTraditions = null,
 }) {
   const safe = settlement || {};
   const vm = buildViewModel({
@@ -143,10 +146,12 @@ export function SettlementPDF({
   // layered causal-detail form (16-var grid + pressures). Every other variant
   // keeps the default 4-dim snapshot byte-identical.
   const stateCausalDetail = variant === 'campaign_state';
-  // THE TRADITIONS register (07B, T-5) — variant/canon gated AND self-gating on the
-  // settlement.traditions MIRROR (the FaithWar off-state precedent). A draft, or any export
-  // while the traditions layer is DARK (no mirror), ⇒ no chapter ⇒ byte-identical.
-  const showTraditions = inc('traditions') && Array.isArray(safe.traditions) && safe.traditions.length > 0;
+  // THE TRADITIONS register (07B, T-5). A LIT town: variant/canon gated AND self-gating on the settlement.traditions
+  // MIRROR (the FaithWar off-state precedent). An UNLIT town (no mirror): the DM's own rites, ONLY them, in every variant
+  // the owner reads and in any phase (POINT 128 U3 (b), 128-S7 F6: variants.js :: dmRitesChapterVisible); with none, no chapter.
+  const litTraditions = Array.isArray(safe.traditions) && safe.traditions.length > 0;
+  const dmRitesOnly = dmRitesChapterVisible({ variant, lit: litTraditions, dmRites: Array.isArray(customTraditions) ? customTraditions.length : 0 });
+  const showTraditions = (litTraditions && inc('traditions')) || dmRitesOnly;
 
   // ToC entries — must match the chapters actually rendered below, which
   // are now variant-gated. Build by filtering against the same `inc()`
@@ -210,7 +215,7 @@ export function SettlementPDF({
       {inc('notableNpcs')         && <NotableNPCs          settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}
       {inc('relationships')       && <Relationships        settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
       {inc('identityDailyLife')   && <IdentityDailyLife    settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} />}
-      {showTraditions             && <Traditions           settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} />}
+      {showTraditions             && <Traditions           settlement={safe} narrativeMode={useAi} vm={vm} voices={voiceQuotes} customTraditions={dmRitesOnly ? customTraditions : null} />}
       {inc('historyFounding')     && <HistoryFounding      settlement={safe} narrativeMode={useAi} vm={vm} stateProse={stateProse} voices={voiceQuotes} />}
       {/* ⛔ THE FAITH PROSE HAS ONE HOME PER VARIANT, and this is where that is decided,
           because `inc` lives here and no chapter can see the variant. Chapter 15 (Identity &

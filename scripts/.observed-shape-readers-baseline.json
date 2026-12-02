@@ -245,14 +245,14 @@
  "digests": {
   "corpusMeta": "2fc0bed64cd75bee9bf307933c70806bddd7e3bca56bd43f6b10701001c26cf9",
   "inventory": "044d5e003471431aeecc5215193fa57e6ebd35fb696429fff5552e003209e807",
-  "manifests": "a18385d6f34e148f0697dddb8924f72be04e016dcf65b344c78fc4e8eb7341f8",
+  "manifests": "d2c7752971f4a3c1f784ecd9a34bcb63abb062efa47dfdc9b8c1fd604c06f2be",
   "migrationReview": "f25c1d92b18fa1932db4f3ac7d3182c37c2b66b9ed686a1e0ed9efa7245339b9",
   "rowTags": "1e0c5abafb2d499b71972e9d2db11b5324907367852c1cf143bde02eccf72307",
-  "scanStats": "ea8663190409762e73b9439121750845a3806b5238805d5060d85494720d650f",
-  "sentinel": "a0d4aac090abba0242977cb7130160b21d37c5f5a31484859efb69ed539324c8"
+  "scanStats": "b5489a2ee234bf7edcd4f70e35f464d7b4315cdcd39457e2b805696dacd45176",
+  "sentinel": "20d81df23d5528fe3906d6882979d2299cd7fcc6eeddea5988e0808c41301296"
  },
  "frozen": "2026-11-30",
- "frozenAtSha": "8253c6264af0bac4f44d3a952eac386cc7a653af",
+ "frozenAtSha": "cd0b084ae0071d6e4ad6bf79d4cd84d6194dd7c5",
  "identities": 1553,
  "inventory": {
   "src/components/BuyThisDossier.jsx": {
@@ -2787,7 +2787,7 @@
   },
   "executionTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "2167607d40929c6d2bd605e019caf4df8fb5dfb1ef68186f0af11cd8e65ea0cd",
+   "digest": "238815ac72438a2d7396284553d360ad9d5b156956e4d9ce53dab8415c63dd97",
    "entries": [
     {
      "mode": "100644",
@@ -7531,8 +7531,8 @@
     {
      "mode": "100644",
      "path": "src/data/dossierStateProse/power.generated.js",
-     "sha256": "81ed918e39605b6e414bd4c438beed7841d072d560ecd7a537622d964f78ca2f",
-     "size": 139998,
+     "sha256": "d417ea1fcdfe234637cfb8fb6617e33e060d122a5dddfa2ee18fbe7f17cbd5ec",
+     "size": 139948,
      "type": "file"
     },
     {
@@ -7664,8 +7664,8 @@
     {
      "mode": "100644",
      "path": "src/data/historyData.js",
-     "sha256": "b6aa3e4e1815218cdad41b68aa9b0f70a666a50f31f297f0447135231a3a833f",
-     "size": 114251,
+     "sha256": "7e46e497e825c98e709538b9d4df16edd97204b360ff48327a5398bbaf2ea898",
+     "size": 114212,
      "type": "file"
     },
     {
@@ -8035,8 +8035,8 @@
     {
      "mode": "100644",
      "path": "src/data/stressTypes.js",
-     "sha256": "02a9af82a32c6f1ad4b0313c2a91bdc60eb4f14f27b0dffe3fe1ed52f7c8ea48",
-     "size": 16357,
+     "sha256": "5612dc45f2fb8fcc4b50c22476bc6e9fddc942ec02316520968180debbcc50c5",
+     "size": 15985,
      "type": "file"
     },
     {
@@ -8532,8 +8532,8 @@
     {
      "mode": "100644",
      "path": "src/domain/causalState.js",
-     "sha256": "73054de1ff0ca6da7e0e901104b78c8935f1329cc0af5382168885a9b3afa905",
-     "size": 79645,
+     "sha256": "8fdf5387417ddf229862d255138b678969d896cd940075e231e3a0439fa94c9e",
+     "size": 80668,
      "type": "file"
     },
     {
@@ -9372,8 +9372,8 @@
     {
      "mode": "100644",
      "path": "src/domain/crisis/crisisHooks.js",
-     "sha256": "33b0771992c561c5c18a44a59cd0ba924e2d8fbb3c16f8ae09bc398c41d7c2a4",
-     "size": 25349,
+     "sha256": "a49c248eef079eca887b71a2fb4f027f4999fffc2fbe87573f5acd865ecf06d1",
+     "size": 25335,
      "type": "file"
     },
     {
@@ -18108,8 +18108,8 @@
     {
      "mode": "100644",
      "path": "src/generators/narrativeGenerator.js",
-     "sha256": "e1890cb264d8c99f06dfbe50c242b17e4aadaded2c61d95ae08e6972c14b4359",
-     "size": 64896,
+     "sha256": "fb4b186c3368bae81a466113804324d95de1eeaaa0a173108af03af3ad2dcc67",
+     "size": 65188,
      "type": "file"
     },
     {
@@ -18131,6 +18131,13 @@
      "path": "src/generators/neighbourGenerator.js",
      "sha256": "9ff35f1c8df52f03532d91111eef5edc8ee645074b084d7337cf3c048bdaa540",
      "size": 21127,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
+     "path": "src/generators/npc/dealingGuard.js",
+     "sha256": "577bbcad4ce8e23537cf265a03331eff830be38f569e2ec42eb8325053758d75",
+     "size": 2270,
      "type": "file"
     },
     {
@@ -18192,8 +18199,8 @@
     {
      "mode": "100644",
      "path": "src/generators/npcGenerator.js",
-     "sha256": "301071ab206388825733f2ab5bddcb34132decc95868c90d17e60f6c14849530",
-     "size": 75830,
+     "sha256": "9c017c115e4eb458c31db2a49dbef769c0c2b1c58ab53ef2be0acad8443cf545",
+     "size": 76142,
      "type": "file"
     },
     {
@@ -18458,8 +18465,8 @@
     {
      "mode": "100644",
      "path": "src/generators/safetyProfile.js",
-     "sha256": "0c0d3bf16cdfc4b383e99aae6304155a8bb714fbb5f68f739ebb014098055644",
-     "size": 90450,
+     "sha256": "cce39fe8537621397a6cbe49d6abbbb9cc1a95ea2a22b1a44bff9f2951ca0e46",
+     "size": 90430,
      "type": "file"
     },
     {
@@ -21595,7 +21602,7 @@
   },
   "scanTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "f3418e0eab2e146a76e9bf5a41ac4cba328521cf8e63a2068470347d175a89f8",
+   "digest": "3fb099a750da5c8e838902f602af73bfdf7299185877ee0f57f6f06c897cee8b",
    "entries": [
     {
      "mode": "100644",
@@ -26339,8 +26346,8 @@
     {
      "mode": "100644",
      "path": "src/data/historyData.js",
-     "sha256": "b6aa3e4e1815218cdad41b68aa9b0f70a666a50f31f297f0447135231a3a833f",
-     "size": 114251,
+     "sha256": "7e46e497e825c98e709538b9d4df16edd97204b360ff48327a5398bbaf2ea898",
+     "size": 114212,
      "type": "file"
     },
     {
@@ -26689,8 +26696,8 @@
     {
      "mode": "100644",
      "path": "src/data/stressTypes.js",
-     "sha256": "02a9af82a32c6f1ad4b0313c2a91bdc60eb4f14f27b0dffe3fe1ed52f7c8ea48",
-     "size": 16357,
+     "sha256": "5612dc45f2fb8fcc4b50c22476bc6e9fddc942ec02316520968180debbcc50c5",
+     "size": 15985,
      "type": "file"
     },
     {
@@ -27186,8 +27193,8 @@
     {
      "mode": "100644",
      "path": "src/domain/causalState.js",
-     "sha256": "73054de1ff0ca6da7e0e901104b78c8935f1329cc0af5382168885a9b3afa905",
-     "size": 79645,
+     "sha256": "8fdf5387417ddf229862d255138b678969d896cd940075e231e3a0439fa94c9e",
+     "size": 80668,
      "type": "file"
     },
     {
@@ -27998,8 +28005,8 @@
     {
      "mode": "100644",
      "path": "src/domain/crisis/crisisHooks.js",
-     "sha256": "33b0771992c561c5c18a44a59cd0ba924e2d8fbb3c16f8ae09bc398c41d7c2a4",
-     "size": 25349,
+     "sha256": "a49c248eef079eca887b71a2fb4f027f4999fffc2fbe87573f5acd865ecf06d1",
+     "size": 25335,
      "type": "file"
     },
     {
@@ -36727,8 +36734,8 @@
     {
      "mode": "100644",
      "path": "src/generators/narrativeGenerator.js",
-     "sha256": "e1890cb264d8c99f06dfbe50c242b17e4aadaded2c61d95ae08e6972c14b4359",
-     "size": 64896,
+     "sha256": "fb4b186c3368bae81a466113804324d95de1eeaaa0a173108af03af3ad2dcc67",
+     "size": 65188,
      "type": "file"
     },
     {
@@ -36750,6 +36757,13 @@
      "path": "src/generators/neighbourGenerator.js",
      "sha256": "9ff35f1c8df52f03532d91111eef5edc8ee645074b084d7337cf3c048bdaa540",
      "size": 21127,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
+     "path": "src/generators/npc/dealingGuard.js",
+     "sha256": "577bbcad4ce8e23537cf265a03331eff830be38f569e2ec42eb8325053758d75",
+     "size": 2270,
      "type": "file"
     },
     {
@@ -36811,8 +36825,8 @@
     {
      "mode": "100644",
      "path": "src/generators/npcGenerator.js",
-     "sha256": "301071ab206388825733f2ab5bddcb34132decc95868c90d17e60f6c14849530",
-     "size": 75830,
+     "sha256": "9c017c115e4eb458c31db2a49dbef769c0c2b1c58ab53ef2be0acad8443cf545",
+     "size": 76142,
      "type": "file"
     },
     {
@@ -37077,8 +37091,8 @@
     {
      "mode": "100644",
      "path": "src/generators/safetyProfile.js",
-     "sha256": "0c0d3bf16cdfc4b383e99aae6304155a8bb714fbb5f68f739ebb014098055644",
-     "size": 90450,
+     "sha256": "cce39fe8537621397a6cbe49d6abbbb9cc1a95ea2a22b1a44bff9f2951ca0e46",
+     "size": 90430,
      "type": "file"
     },
     {
@@ -40207,7 +40221,7 @@
   },
   "sourceTree": {
    "algorithm": "sha256-canonical-path-type-mode-size-content-v2",
-   "digest": "149d13a507ab3ab3daf8322bc1e50cdfa4416fc7ca87de625548d4ff574f4eb8",
+   "digest": "cf9bd565b23cf822c259854008f2ff604162940060c29edb143383c9bca7c37b",
    "entries": [
     {
      "mode": "100644",
@@ -44881,8 +44895,8 @@
     {
      "mode": "100644",
      "path": "src/data/dossierStateProse/power.generated.js",
-     "sha256": "81ed918e39605b6e414bd4c438beed7841d072d560ecd7a537622d964f78ca2f",
-     "size": 139998,
+     "sha256": "d417ea1fcdfe234637cfb8fb6617e33e060d122a5dddfa2ee18fbe7f17cbd5ec",
+     "size": 139948,
      "type": "file"
     },
     {
@@ -45014,8 +45028,8 @@
     {
      "mode": "100644",
      "path": "src/data/historyData.js",
-     "sha256": "b6aa3e4e1815218cdad41b68aa9b0f70a666a50f31f297f0447135231a3a833f",
-     "size": 114251,
+     "sha256": "7e46e497e825c98e709538b9d4df16edd97204b360ff48327a5398bbaf2ea898",
+     "size": 114212,
      "type": "file"
     },
     {
@@ -45385,8 +45399,8 @@
     {
      "mode": "100644",
      "path": "src/data/stressTypes.js",
-     "sha256": "02a9af82a32c6f1ad4b0313c2a91bdc60eb4f14f27b0dffe3fe1ed52f7c8ea48",
-     "size": 16357,
+     "sha256": "5612dc45f2fb8fcc4b50c22476bc6e9fddc942ec02316520968180debbcc50c5",
+     "size": 15985,
      "type": "file"
     },
     {
@@ -45882,8 +45896,8 @@
     {
      "mode": "100644",
      "path": "src/domain/causalState.js",
-     "sha256": "73054de1ff0ca6da7e0e901104b78c8935f1329cc0af5382168885a9b3afa905",
-     "size": 79645,
+     "sha256": "8fdf5387417ddf229862d255138b678969d896cd940075e231e3a0439fa94c9e",
+     "size": 80668,
      "type": "file"
     },
     {
@@ -46722,8 +46736,8 @@
     {
      "mode": "100644",
      "path": "src/domain/crisis/crisisHooks.js",
-     "sha256": "33b0771992c561c5c18a44a59cd0ba924e2d8fbb3c16f8ae09bc398c41d7c2a4",
-     "size": 25349,
+     "sha256": "a49c248eef079eca887b71a2fb4f027f4999fffc2fbe87573f5acd865ecf06d1",
+     "size": 25335,
      "type": "file"
     },
     {
@@ -55458,8 +55472,8 @@
     {
      "mode": "100644",
      "path": "src/generators/narrativeGenerator.js",
-     "sha256": "e1890cb264d8c99f06dfbe50c242b17e4aadaded2c61d95ae08e6972c14b4359",
-     "size": 64896,
+     "sha256": "fb4b186c3368bae81a466113804324d95de1eeaaa0a173108af03af3ad2dcc67",
+     "size": 65188,
      "type": "file"
     },
     {
@@ -55481,6 +55495,13 @@
      "path": "src/generators/neighbourGenerator.js",
      "sha256": "9ff35f1c8df52f03532d91111eef5edc8ee645074b084d7337cf3c048bdaa540",
      "size": 21127,
+     "type": "file"
+    },
+    {
+     "mode": "100644",
+     "path": "src/generators/npc/dealingGuard.js",
+     "sha256": "577bbcad4ce8e23537cf265a03331eff830be38f569e2ec42eb8325053758d75",
+     "size": 2270,
      "type": "file"
     },
     {
@@ -55542,8 +55563,8 @@
     {
      "mode": "100644",
      "path": "src/generators/npcGenerator.js",
-     "sha256": "301071ab206388825733f2ab5bddcb34132decc95868c90d17e60f6c14849530",
-     "size": 75830,
+     "sha256": "9c017c115e4eb458c31db2a49dbef769c0c2b1c58ab53ef2be0acad8443cf545",
+     "size": 76142,
      "type": "file"
     },
     {
@@ -55808,8 +55829,8 @@
     {
      "mode": "100644",
      "path": "src/generators/safetyProfile.js",
-     "sha256": "0c0d3bf16cdfc4b383e99aae6304155a8bb714fbb5f68f739ebb014098055644",
-     "size": 90450,
+     "sha256": "cce39fe8537621397a6cbe49d6abbbb9cc1a95ea2a22b1a44bff9f2951ca0e46",
+     "size": 90430,
      "type": "file"
     },
     {
@@ -59294,21 +59315,21 @@
   }
  },
  "scanStats": {
-  "files": 2658,
-  "reads": 152972,
-  "resolved": 13378,
-  "unresolved": 139594
+  "files": 2659,
+  "reads": 152980,
+  "resolved": 13382,
+  "unresolved": 139598
  },
  "scannerProvenance": {
   "detectorDigest": "e10ac480e45b17460cd6de546df889dd033e2120fdcaf757847a873f9ca2df87",
-  "executionTreeDigest": "2167607d40929c6d2bd605e019caf4df8fb5dfb1ef68186f0af11cd8e65ea0cd",
-  "scanTreeDigest": "f3418e0eab2e146a76e9bf5a41ac4cba328521cf8e63a2068470347d175a89f8",
-  "sourceTreeDigest": "149d13a507ab3ab3daf8322bc1e50cdfa4416fc7ca87de625548d4ff574f4eb8",
-  "unscannedInputDigest": "64eafd6730ac972e5e2221b2629a399728cbd799dc51cfef22b0a6026449e9b2"
+  "executionTreeDigest": "238815ac72438a2d7396284553d360ad9d5b156956e4d9ce53dab8415c63dd97",
+  "scanTreeDigest": "3fb099a750da5c8e838902f602af73bfdf7299185877ee0f57f6f06c897cee8b",
+  "sourceTreeDigest": "cf9bd565b23cf822c259854008f2ff604162940060c29edb143383c9bca7c37b",
+  "unscannedInputDigest": "f5c90f3b78bf60ade45ef6f34e6edea91701f79d91a17cf9d577bbaaf515e430"
  },
  "schema": 47,
  "sentinel": {
-  "resolvedReads": 13378,
+  "resolvedReads": 13382,
   "totalKeys": 12726,
   "usableShapes": 545
  },

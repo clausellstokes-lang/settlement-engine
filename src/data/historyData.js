@@ -1365,7 +1365,7 @@ export const HISTORICAL_EVENTS_DATA = [
     plotHooks: [
       'One of the loudest voices warning about infiltration is themselves an agent',
       'An innocent person has been identified as a spy and is about to be executed',
-      "The agents' handler is someone the town trusts, and the players have already met them",
+      "The agents' handler is someone the town trusts",
     ],
     // TAIL-HISTORY Y13 (the chair's ruling, 2026-11-15: Y5 widened to every type; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
     byMemory: { unanchored: { description: 'Rumours (some true) of enemy agents within the settlement are stirring suspicion and denunciations' } },

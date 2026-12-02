@@ -26,7 +26,7 @@ import { powerBandOfRole } from './npc/powerBand.js'; // UK-CURE (SEAT-7, item 7
 import { deriveThorpSecondRole } from './npc/thorpSecondRole.js'; // CENSUS-4 R9's guildTitleName and R3's tieArchetype left this line at MERGE-CAR (R9 superseded by the census titles and the honorific pools, R-P9; R3 read at people/ties.js); one line, so no cited line moves
 
 import { NAMING_DATA } from '../data/namingData.js';
-import { TRAIT_PRESENCE_DISTRIBUTION } from '../data/npcData.js';
+import { presentationOnce } from './npc/dealingGuard.js'; // POINT 128 U4 (PAGE-TRUTH): a presentation row's "How they deal" line once per town (the trait line's is E13b's town pass)
 
 import { pickRandom2 } from './helpers.js';
 import { STRESS_INSTITUTION_EFFECTS, crisisHolderAdmits } from '../data/stressInstitutionEffects.js'; // BAR8 K-PEOPLE (14f): the rows' holder test, beside them
@@ -35,7 +35,7 @@ import {
   MANNERISMS,
   SPEECH_PATTERNS,
   NPC_PERSONALITY_TRAITS, temperamentAdmitting,
-  NPC_AGE_DATA,
+  NPC_AGE_DATA, TRAIT_PRESENCE_DISTRIBUTION,
   NPC_PLOT_HOOKS,
   NPC_BUILDS,
   NPC_FEATURES,
@@ -151,7 +151,7 @@ export const generateSingleNPC = ( // exported for people/representatives.js (th
     plotHooks,
     influence: powerLevel.level,
     power: powerLevel.power,
-    presentation: titled && titled.presentations.length ? { ...pickFromArray(titled.presentations) } : pickTitle(category, birthFactsOf({ institutions, config, tier }, worldLaw), religion), // ITEM 15: the title's own first impression; STYLE-2 SW-7 (B10(b)): else the card's own traits key "How they deal"
+    presentation: titled && titled.presentations.length ? { ...presentationOnce(titled.presentations, options.heldDealing ?? null) } : pickTitle(category, birthFactsOf({ institutions, config, tier }, worldLaw), religion), // ITEM 15: the title's own first impression; STYLE-2 SW-7 (B10(b)): else the card's own traits key "How they deal"
   }; noteSecretSource(card, secretSource); return card;
 };
 
@@ -618,7 +618,7 @@ export const generateCrimeLevel = (npc, npcIndex, summary, allNpcs, held = null)
 };
 
 // getStressHistory
-export const getStressHistory = secret => {
+export const getStressHistory = (secret, held = null) => { // POINT 128 U4: `held`, the "How they deal" lines the rest of the town holds (no set, no guard; npc/dealingGuard.js)
   if (!secret?.what) return null;
   const what = secret.what.toLowerCase();
 
@@ -670,9 +670,9 @@ export const getStressHistory = secret => {
     what.includes('original') ||
     what.includes('clause');
 
-  if (isDangerous) return pickRandom2(NPC_PRESENTATION_MODES.dangerous_presents_safe);
-  if (isCompromised) return pickRandom2(NPC_PRESENTATION_MODES.compromised_presents_professional);
-  if (isSignificant && random01(0.5)) return pickRandom2(NPC_PRESENTATION_MODES.significant_presents_ordinary);
+  if (isDangerous) return presentationOnce(NPC_PRESENTATION_MODES.dangerous_presents_safe, held);
+  if (isCompromised) return presentationOnce(NPC_PRESENTATION_MODES.compromised_presents_professional, held);
+  if (isSignificant && random01(0.5)) return presentationOnce(NPC_PRESENTATION_MODES.significant_presents_ordinary, held);
   return null;
 };
 

@@ -6,6 +6,9 @@
  * slot, filled by name only where the sentence names a role the cast holds.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import {
   CRISIS_HOOK_SLOTS, CRISIS_NOUN, crisisHookFor, crisisHooksOf, lineRoleHolderOf, slotCrisisHook,
 } from '../../src/domain/crisis/crisisHooks.js';
@@ -13,8 +16,9 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CAST_REASONS, CRISIS_NATURE, STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
-import { STRESS_TYPE_MAP, STRESS_TYPE_SIBLINGS } from '../../src/data/stressTypes.js';
+import { OCCUPIED_COLLABORATOR_SENTENCE, STRESS_TYPE_MAP, STRESS_TYPE_SIBLINGS } from '../../src/data/stressTypes.js';
 import { hookTruthViolations, settlementHookFacts } from '../../src/domain/coherence/hookTruth.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const npcRow = (role, id, name, reason) => ({ role, kind: 'npc', id, name, reason, temporary: false });
 const cast = (roles, levers = [], stakes = []) => ({
@@ -152,11 +156,11 @@ describe('slotCrisisHook: the catalog sentence gains a {holder} slot only where 
     const base = STRESS_TYPE_MAP.under_siege.crisisHook;
     const two = cast([npcRow('defender', 'd', 'Karl Hoffmann', 'r'), npcRow('treater', 't', 'Andreas Hoffmann', 'r')]);
     expect(slotCrisisHook('under_siege', base, two)).toBe(
-      'The settlement is surrounded. Andreas Hoffmann is considering terms. Karl Hoffmann is considering a desperate sortie. The players arrive as this decision is being forced.',
+      'The settlement is surrounded. Andreas Hoffmann is considering terms. Karl Hoffmann is considering a desperate sortie.',
     );
     const one = cast([npcRow('defender', 'd', 'Karl Hoffmann', 'r'), npcRow('treater', 'd', 'Karl Hoffmann', 'r')]);
     expect(slotCrisisHook('under_siege', base, one)).toBe(
-      'The settlement is surrounded. Karl Hoffmann is considering terms. Someone else is considering a desperate sortie. The players arrive as this decision is being forced.',
+      'The settlement is surrounded. Karl Hoffmann is considering terms. Someone else is considering a desperate sortie.',
     );
   });
 
@@ -298,3 +302,124 @@ describe('R1: the next-in-line note of a stored cast reason is never printed in 
     expect(hook.text).toBe('In the crisis, Mara Vell of Millers’ Guild, who runs the office that decides how the crisis goes, holds the key to it.');
   });
 });
+
+/**
+ * POINT 128 U1, THE RULE "NO NEW FACT" (READER 128's finding 5; the chair's ruling 128-S7 F5, 2026-12-01). U1 turned the
+ * occupation's "someone the players will recognise" into "someone everyone here knows": a fact the town never gave (C
+ * dp-city-23 printed "…include Pilgrim Noll, someone everyone here knows." of a luxury merchant of minor importance). Now the
+ * line names the person and stops; with no collaborator cast, no filler: the hook ends at "known faces." (128-S8, 128-S9). And U1 turned the succession's "have each
+ * approached the players for support" into "are each gathering support", the clause the town's own tension already prints
+ * (tensionCauses, historyData), so a page said it three times (C dp-city-34): the party clause is now deleted whole.
+ * Red at edcb04ae2 on all three; THE MUTANT: either old wording put back reds its arm.
+ */
+describe('POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says', () => {
+  const bornCity = (seed) => generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed, customContent: {} });
+  it('the occupation\'s collaborator slot names the person and stops; with no collaborator the sentence is omitted', () => {
+    const base = STRESS_TYPE_MAP.occupied.crisisHook;
+    const named = slotCrisisHook('occupied', base, cast([npcRow('collaborator', 'c1', 'Pilgrim Noll', 'r')]));
+    expect(named).toBe(`${base} The occupation's local collaborators include Pilgrim Noll.`);
+    // 128-S8: the line's no-cast sentence ("…include someone the players will recognise.") was the party clause whole, so
+    // with no collaborator it is OMITTED: the hook ends on the sentence before it, and no new words stand in for the name
+    expect(slotCrisisHook('occupied', base, cast([]))).toBe(base);
+    expect(base.endsWith('people who aren\'t known faces.')).toBe(true);
+  });
+  // 128-S9: a no-cast hook carries no "include" clause, no dangling space and no double full stop, whatever the cast holds
+  // that is not a collaborator person (no cast; an empty cast; a collaborator house; a collaborator with no name).
+  // THE MUTANT: the slot printing with an empty holder ("…include ." / "…include  .") reds it.
+  it('an occupation with no collaborator person prints no "include" clause, no dangling space, no double full stop', () => {
+    const base = STRESS_TYPE_MAP.occupied.crisisHook;
+    const casts = [null, cast([]), cast([{ role: 'collaborator', kind: 'institution', id: 'h', name: 'Toll house', reason: 'r', temporary: false }]), cast([npcRow('collaborator', 'c0', '', 'r')])];
+    for (const c of casts) {
+      const hook = slotCrisisHook('occupied', base, c);
+      expectAbsentWithAnchor(hook, 'include', 'known faces', 'no collaborator sentence without a name');
+      expect(hook).toBe(base);
+      expect([/\s{2}/, /\.\./, /\s\./, /\s$/].filter((re) => re.test(hook)), 'no dangling space or double full stop').toEqual([]);
+    }
+  });
+  it('C thorp dp-thorp-81 (no collaborator cast, on the line and at the tip): the hook ends on the sentence before', () => {
+    const t = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-81', customContent: {} });
+    const entry = [t.stress].flat().find((e) => e?.type === 'occupied');
+    expect(entry).toBeTruthy();
+    expect((entry.cast?.roles || []).filter((r) => r.role === 'collaborator')).toEqual([]);
+    const hook = crisisHookFor(t, entry);
+    expect(hook).toBe(STRESS_TYPE_MAP.occupied.crisisHook);
+    expect(hook.endsWith('people who aren\'t known faces.')).toBe(true);
+  });
+  it('C city dp-city-23: the occupation hook names its collaborator and says nothing more of them', () => {
+    const t = bornCity('dp-city-23');
+    const entry = [t.stress].flat().find((e) => e?.type === 'occupied');
+    expect(entry).toBeTruthy();
+    const hook = crisisHookFor(t, entry);
+    // exactly the stored hook and the collaborator sentence with the cast's own name: nothing said of the person beyond it
+    const name = (entry.cast?.roles || []).find((r) => r.role === 'collaborator' && r.kind === 'npc')?.name;
+    expect(name).toBeTruthy();
+    expect(hook).toBe(`${STRESS_TYPE_MAP.occupied.crisisHook} ${OCCUPIED_COLLABORATOR_SENTENCE.split('{holder}').join(name)}`);
+  });
+  it('C city dp-city-34: the succession hook does not repeat the clause the town\'s tension already prints', () => {
+    const t = bornCity('dp-city-34');
+    const entry = [t.stress].flat().find((e) => e?.type === 'succession_void');
+    expect(entry).toBeTruthy();
+    expect(JSON.stringify(t.history?.currentTensions || [])).toMatch(/would-be successors are each gathering support/);
+    expectAbsentWithAnchor(crisisHookFor(t, entry), 'gathering support', 'would-be successors', 'the hook repeats no clause the tension prints');
+  });
+});
+
+/**
+ * A TOWN SAVED BEFORE THE TIP (the chair's ruling 128-S10; READER 128's delta stopper, CONFIRMED by render at ab01c1481).
+ * Every town saved under the line stores the line's occupation hook, its collaborator sentence included ("…include someone
+ * the players will recognise."). At ab01c1481 the tip's slot keyed on "known faces." and printed its own collaborator
+ * sentence BESIDE the stored one: "…include Pilgrim Noll. The occupation's local collaborators include someone the
+ * players will recognise." RULED: a stored hook that already carries its collaborator sentence prints as the line printed
+ * it, one sentence; the slot adds nothing; nothing stored is rewritten; a newborn town keeps 128-S9's forms.
+ * The two records are BORN BY THE LINE 08bbea4e7 and stored as JSON (tests/fixtures/legacy-saves/
+ * page-truth-128-occupied-line-born.json.gz). THE MUTANT: the stored-sentence guard in slotCrisisHook removed reds both.
+ */
+describe('POINT 128 (128-S10): a town saved under the line prints its occupation hook as the line printed it', () => {
+  const stored = JSON.parse(gunzipSync(readFileSync(join(__dirname, '../fixtures/legacy-saves/page-truth-128-occupied-line-born.json.gz'))).toString('utf8'));
+  const occupiedOf = (rec) => [rec.stress].flat().find((e) => e?.type === 'occupied');
+  const LEAD = OCCUPIED_COLLABORATOR_SENTENCE.split('{holder}')[0];
+  it('C city dp-city-23 (line-born, a collaborator cast): one collaborator sentence, the name before the stored words', () => {
+    const rec = stored['C-dp-city-23'];
+    const entry = occupiedOf(rec);
+    const name = (entry.cast?.roles || []).find((r) => r.role === 'collaborator' && r.kind === 'npc')?.name;
+    expect(name).toBeTruthy();
+    const at = entry.crisisHook.indexOf(LEAD) + LEAD.length;
+    expect(at).toBeGreaterThan(LEAD.length);
+    const hook = crisisHookFor(rec, entry);
+    // exactly as the line's slot printed it: the stored text, the holder's name and a comma before the stored words
+    expect(hook).toBe(`${entry.crisisHook.slice(0, at)}${name}, ${entry.crisisHook.slice(at)}`);
+    expect(hook.split(LEAD).length - 1).toBe(1);
+  });
+  it('C thorp dp-thorp-81 (line-born, no collaborator cast): the stored hook exactly, one collaborator sentence', () => {
+    const rec = stored['C-dp-thorp-81'];
+    const entry = occupiedOf(rec);
+    expect((entry.cast?.roles || []).filter((r) => r.role === 'collaborator')).toEqual([]);
+    const hook = crisisHookFor(rec, entry);
+    expect(hook).toBe(entry.crisisHook);
+    expect(hook.split(LEAD).length - 1).toBe(1);
+  });
+});
+
+/**
+ * THE GENERAL ARM (128-S10 (3), 128-S11): of every function point 128 changed, the ONE that runs at print time AND
+ * composes from STORED text is the crisis hook's slot (crisisHooks.js :: slotCrisisHook through crisisHookFor; the
+ * enumeration by the import graph in page-truth/UNIT-PROOFS.md). Its stored input is an occupation's stored hook and cast,
+ * so the slice that bites is EVERY occupied town of C and V (21: 6 with a collaborator cast, 15 without), born by the line
+ * 08bbea4e7 and stored (tests/fixtures/legacy-saves/page-truth-128-occupied-21-line-born.json.gz: the stored entry, the
+ * roster's id, name and role, and the hook as the LINE's own render printed it on the owner's page). At the tip each prints
+ * exactly as the line printed it. Red at ab01c1481: the 6 with a cast. THE MUTANT: the stored-sentence guard removed reds the 6.
+ */
+describe('POINT 128 (128-S10 (3)): every occupied town saved under the line prints its hook as the line printed it', () => {
+  const fixture = JSON.parse(gunzipSync(readFileSync(join(__dirname, '../fixtures/legacy-saves/page-truth-128-occupied-21-line-born.json.gz'))).toString('utf8'));
+  it('the 21 occupied towns of C and V (line-born, stored): the line\'s own printed hook, word for word, one collaborator sentence', () => {
+    const towns = Object.entries(fixture.towns);
+    expect(towns).toHaveLength(21);
+    const LEAD = OCCUPIED_COLLABORATOR_SENTENCE.split('{holder}')[0];
+    const got = towns.map(([key, t]) => [key, crisisHookFor({ npcs: t.npcs, stress: [t.entry] }, t.entry)]);
+    expect(got).toEqual(towns.map(([key, t]) => [key, t.linePrinted[0]]));
+    expect(got.filter(([, h]) => h.split(LEAD).length - 1 !== 1)).toEqual([]);
+    // the slice bites both ways: 6 with a collaborator cast, 15 without
+    expect(towns.filter(([, t]) => (t.entry.cast?.roles || []).some((r) => r.role === 'collaborator' && r.kind === 'npc')).length).toBe(6);
+  });
+});
+

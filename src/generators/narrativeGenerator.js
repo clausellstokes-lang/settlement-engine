@@ -728,14 +728,14 @@ const _getSettReason = (safetyLabel, monsterThreat, hasStress) => {
  * Enrich an NPC object with faction affiliation, secret motivation overlay,
  * and stress-specific goal modifications.
  */
-const buildPoliticalNarrative = (npc, index, summary, allNpcs, held = null) => { // held: the secrets the rest of the roster carries (REVIEW-INTAKE-4)
+const buildPoliticalNarrative = (npc, index, summary, allNpcs, held = null, heldDealing = null) => { // held: the secrets the rest of the roster carries (REVIEW-INTAKE-4); heldDealing: its "How they deal" lines (POINT 128 U4)
   const crimeLevel = generateCrimeLevel(npc, index, summary, allNpcs, held);
   const secret = crimeLevel || npc.secret;
   let presentation = npc.presentation;
 
   // 40% chance to override presentation with a stress-coloured variant
   if (secret && random01(0.4)) {
-    const stressVariant = getStressHistory(secret);
+    const stressVariant = getStressHistory(secret, heldDealing);
     if (stressVariant) presentation = stressVariant;
   }
 
@@ -946,10 +946,10 @@ export const withHallCapture = (settlement, npcs, opts = {}) => {
  *   powerStructure/institutions/tier/config and the live state enrichment reads.
  * @returns {Array} the enriched npc list
  */
-export const enrichNpcCoherence = (settlement) => {
+export const enrichNpcCoherence = (settlement, opts = {}) => { // opts.heldDealing (POINT 128 U4, 128-S7 F2): the "How they deal" lines the people a reroll KEEPS hold, held first; opts.displaced (128-S12): the fresh slots the keepers take, which hold nothing
   const npcs = settlement.npcs || [];
   const summary = { ...genSettSummary(settlement), facts: () => factsOf(settlement) }; // CENSUS-4: the declared NPC pools answer the record's facts
-  const secretsNow = npcs.map((n) => n?.secret?.what); const enrichedNpcs = npcs.map((npc, idx) => { const e = buildPoliticalNarrative(npc, idx, summary, npcs, heldByOthers(secretsNow, idx)); secretsNow[idx] = e?.secret?.what; return e; }); // REVIEW-INTAKE-4: the overlay refuses a secret another figure holds (MERGE-R2: inside the census's declared draw)
+  const secretsNow = npcs.map((n) => n?.secret?.what); const dealingNow = npcs.map((n, i) => (opts.displaced?.has(i) ? null : n?.presentation?.behaviour)); const enrichedNpcs = npcs.map((npc, idx) => { const e = buildPoliticalNarrative(npc, idx, summary, npcs, heldByOthers(secretsNow, idx), [...(opts.heldDealing || [])].reduce((held, line) => held.add(line), heldByOthers(dealingNow, idx))); secretsNow[idx] = e?.secret?.what; dealingNow[idx] = opts.displaced?.has(idx) ? null : e?.presentation?.behaviour; return e; }); // REVIEW-INTAKE-4: the overlay refuses a secret another figure holds (MERGE-R2: inside the census's declared draw); POINT 128 U4: and a "How they deal" line another figure holds
   const rawMergedNpcs = mergeNPCLists(
     enrichedNpcs,
     settlement.powerStructure?.factions || [],

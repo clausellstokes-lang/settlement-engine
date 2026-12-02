@@ -27,7 +27,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.025,
     requiresTier: null,
     crisisHook:
-      "The settlement is surrounded. Someone in the leadership is considering terms. Someone else is considering a desperate sortie. The players arrive as this decision is being forced.",
+      "The settlement is surrounded. Someone in the leadership is considering terms. Someone else is considering a desperate sortie.",
     // BAR3-PLACES-3 (the chair, 2026-11-15): "Field work and trade have stopped" in every siege town, where the food record still grows
     // 14 to 43 in a hundred of the food (SIEGE_PRODUCTION_KEPT) in all 31 of the 720: trade by road, gate and water stops; a part is still produced (VETOABLE wording)
     viabilityNote:
@@ -43,7 +43,7 @@ export const STRESS_TYPE_MAP = {
     // 21 mill towns, the miller, an elder, a reeve), and where the fishery is the source that failed, "has food" was read
     // as the failed good itself: the hook names no good, only a store laid in before the shortage (true of every holder).
     crisisHook:
-      "A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money. The players can intervene in how this plays out.",
+      "A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money.",
     viabilityNote: "No one can earn a normal living while the famine lasts, and every coin goes on food.",
     historyColour: "economic",
   },
@@ -53,7 +53,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.021,
     requiresTier: null,
     crisisHook:
-      "A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include someone the players will recognise.",
+      "A resistance cell needs outside help: people who aren't known faces.",
     viabilityNote: "The occupiers take the revenue, and local offices work only under their eye.",
     historyColour: "political",
   },
@@ -63,7 +63,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.034,
     requiresTier: null,
     crisisHook:
-      "Something important (a resource, a prisoner, a decision) falls into the contested space between the powers. The players can't avoid taking a side.",
+      "Something important (a resource, a prisoner, a decision) falls into the contested space between the powers.",
     viabilityNote:
       "Nothing gets decided, repairs are put off, and every problem is left for later.",
     historyColour: "political",
@@ -85,7 +85,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.027,
     requiresTier: null,
     crisisHook:
-      "The betrayal had consequences that are still unfolding. The betrayer may still be here. The players know something that could help identify them, or they are the only people who don't have a motive.",
+      "The betrayal had consequences that are still unfolding. The betrayer may still be here.",
     viabilityNote: "People no longer trust those in charge, and some of the work that depends on that trust has stopped.",
     historyColour: "political",
   },
@@ -95,7 +95,7 @@ export const STRESS_TYPE_MAP = {
     probability: 0.023,
     requiresTier: null,
     crisisHook:
-      "Something is slightly wrong: a decision that doesn't make sense, a face seen in too many places, a piece of information that reached the wrong hands. The players can notice if they pay attention.",
+      "Something is slightly wrong: a decision that doesn't make sense, a face seen in too many places, a piece of information that reached the wrong hands.",
     viabilityNote: "Nothing is being taken yet; whoever has got inside wants influence, not money, for now.",
     historyColour: "political",
   },
@@ -118,7 +118,7 @@ export const STRESS_TYPE_MAP = {
       // TAIL-HISTORY batch 1 (the chair's Y2; READ-ALL 00169 HIGH, 04385): "three different powers" and "each office"
       // printed in a thorp of one power and no office; the words now claim no plurality of powers and no office (no
       // atom counts the powers or the offices: a reword, no draw). VETOABLE wording (the owner's).
-      "The would-be successors have each approached the players for support, each believing theirs is the legitimate or best claim. Each of them is partly right.",
+      "The would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right.",
     viabilityNote: "Big decisions wait for a new leader, and in the meantime the place gets by on old habit.",
     historyColour: "political",
   },
@@ -230,7 +230,7 @@ export const STRESS_TYPE_SIBLINGS = Object.freeze({
   // with a mill. VETOABLE wording (the owner's).
   [STRESS_TYPE_MAP.famine.crisisHook]: Object.freeze([
     Object.freeze({ text: STRESS_TYPE_MAP.famine.crisisHook, needs: ['institution: mill'] }),
-    Object.freeze({ text: 'Someone here still has food put by, enough to matter. They will sell it, but their price is not money. The players can intervene in how this plays out.', twinOf: STRESS_TYPE_MAP.famine.crisisHook, excludes: ['institution: mill'] }),
+    Object.freeze({ text: 'Someone here still has food put by, enough to matter. They will sell it, but their price is not money.', twinOf: STRESS_TYPE_MAP.famine.crisisHook, excludes: ['institution: mill'] }),
   ]),
   [STRESS_TYPE_MAP.plague_onset.crisisHook]: Object.freeze([
     Object.freeze({ text: STRESS_TYPE_MAP.plague_onset.crisisHook, needs: ['healer'] }),
@@ -264,3 +264,9 @@ export const STRESS_TYPE_PRINT_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'With the faith in dispute, nobody here is sure any more whose word settles a burial, an oath or a marriage. Someone is about to exploit that.', twinOf: STRESS_TYPE_MAP.religious_conversion.crisisHook, excludes: ['institution: temple'] }),
   ]),
 });
+
+/** POINT 128 (the chair's rulings 128-S7 F5 and 128-S8): the occupation's collaborator sentence, the line's own words less the
+ *  party clause. It prints ONLY with the name of a collaborator the crisis cast holds (`crisisHooks.js` CRISIS_HOOK_SLOTS.occupied
+ *  carries it after the hook's last sentence); with none it is omitted (the line's no-cast sentence was the party clause
+ *  whole), so the hook ends on "…people who aren't known faces." */
+export const OCCUPIED_COLLABORATOR_SENTENCE = "The occupation's local collaborators include {holder}.";

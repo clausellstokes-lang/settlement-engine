@@ -1,0 +1,1023 @@
+tests/build/brandDerivatives.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/build/engineBundleReplay.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/build/engineServiceStoreParity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/components/CardVoice.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/bar2MagicWords.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/bar2ServicesRows.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/bar3LabelWords.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/bar3LabelWords2.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/bar3LabelWords3.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/bar3ServicesRows.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/bar7CardsMarkOnce.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/bar7EconTab.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/campaignFolderTheadA11y.test.jsx	d1:src/components/settlements/SettlementCard.jsx
+tests/components/cardVoiceSession.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/generators/generateSettlementPipeline.js
+tests/components/cardVoiceSessionPlan.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/generators/generateSettlementPipeline.js
+tests/components/cardVoiceSites.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/generators/generateSettlementPipeline.js
+tests/components/chainPrintName.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/contenderBoundWord.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/crisisStoppedRows.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/crisisTab.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/customPopulationNoCap.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/customRiteNoInventedSeason.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js
+tests/components/dailyLifeAutomatic.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/dailyLifeFoodTileBand.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/dailyLifePageEight.test.jsx	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/components/defenseCrimeRowsWholeSentences.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/defenseForceCardDesc.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/defenseForceCardHouseLabel.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/defenseForceCardNoProvenance.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/defenseNoWatchNoGuards.test.jsx	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/components/defenseRevoltLineOnce.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/defenseUnderworldLine.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/displayEconCrisisMarks.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/displayEconFlowsMagicFood.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/displayEconRelianceFoodWords.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/displayEconShadowFloor.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/displayEconShortWords.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/displayEconStoresFacetTimber.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/dossierLabelCase.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/generators/generateSettlementPipeline.js
+tests/components/dossierPhoneFloorAllViews.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/dossierRawKeys.census.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsChainOutputsBorneOut.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsChainStateUnderCrisis.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsChainYieldLabel.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsClergyProvision.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsFoodBalanceRowOneHome.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsFoodFamineWords.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsFoodSentenceTrue.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsFoodStores.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsFoodTail.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsFoodTradeUnderSiege.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsGoodsPillsBorneOut.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsImpactOnce.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsImportsAreArrivals.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsImportsUnderSiege.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsNeedSentence.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsProducedLocally.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsShowsNoMachinery.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economicsSiegeAccessOnlyCard.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/economyFreshnessNote.test.jsx	d1:src/components/session/SessionMode.jsx
+tests/components/editModeShell.test.jsx	d1:src/components/settlements/SettlementCard.jsx
+tests/components/exportDraftButton.test.jsx	d1:src/utils/generateSettlementPDF.js
+tests/components/exportLaunchTeaser.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/utils/generateSettlementPDF.js
+tests/components/faithTabChurch.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/governingModifierSurfaces.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/handbookClaimsParity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/components/historyEventCategoryLabel.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/historyOpenThreadGated.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/historyTab.test.jsx	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/components/houseLabelEverySurface.test.jsx	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/components/institutionBadgeWhoAdded.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/institutionLinkBlockContainer.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/institutionProvenanceBadges.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/institutionsFabricGroup.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/launchLock.libraryHeaderLanding.test.jsx	d1:src/components/settlements/SettlementCard.jsx
+tests/components/leftChainCards.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/legitimacyPlainWords.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/librarySettlementDestroy.test.jsx	d1:src/components/settlements/SettlementCard.jsx
+tests/components/magicAudience.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/magicMeasuresApart.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/magicOneAnswer.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/magicRoleFoodProvision.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/magicRoleRowsReadTheirHomes.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/npcCardAllegianceHandler.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/npcCardStanding.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/overviewIdentityRow.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/pageCensus.walker.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/powerSeatRender.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/powerStrata.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/powerTabSupport.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/publicCrisisHookLabel.test.jsx	d1:src/domain/crisis/crisisHooks.js
+tests/components/regenerationDeltaCard.test.jsx	d1:src/domain/causalState.js
+tests/components/repeatOnceTonightTraditions.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx
+tests/components/resourceCardNeedsHousesHere.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/resourceGradeReadsChainLeaf.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/resourcesCatalogueLabel.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/resourcesNoPlentyUnderSiege.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/safetyMount.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/searchCardAudience.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/seatHolderOnThePage.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/seatWordsOnce.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/sectionRerollBoundary.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/servicesImpactOnce.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/servicesInstitutionCardNesting.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/servicesRowMachinery.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/sessionMode.test.jsx	d1:src/components/session/SessionMode.jsx
+tests/components/sessionModeCustomRites.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/domain/traditions/customFounding.js d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/components/settlementCardSignals.test.jsx	d1:src/components/settlements/SettlementCard.jsx
+tests/components/smallPlaceTierNoun.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/statBandsOverDigits.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/substrateFoodOneHome.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/substrateTradeUnderSiege.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/surveyorConstructionPanel.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/tabSentencesOnce.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/tailCrisisK26.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/tailDisplayCivicBatch1.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/tailDisplayCivicBatch2.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/tailDisplayCivicBatch4.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/tensionSeverityOneWord.test.jsx	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/components/tierViewerRender.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx
+tests/components/tonightSheetOnce.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/generators/generateSettlementPipeline.js
+tests/components/traditionsSameWindowChain.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/domain/traditions/shownTraditions.js
+tests/components/traditionsTab.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx
+tests/components/traditionsTabCustomMerge.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx
+tests/components/traditionsTabFairAct.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/generators/generateSettlementPipeline.js
+tests/components/traditionsTabForgeRow.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx
+tests/components/traditionsTabMarketRow.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx
+tests/components/traditionsTabWaterRows.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx
+tests/components/voicesFollowRiteEdit.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/generators/generateSettlementPipeline.js
+tests/components/voicesOnlyInTheSlot.test.jsx	d1:src/components/new/tabs/TraditionsTab.jsx d1:src/generators/generateSettlementPipeline.js
+tests/components/voicesShareSilent.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/components/whatChangedPanel.test.jsx	d1:src/domain/causalState.js
+tests/config/entitlementLadder.enforcement.test.js	d1:src/pdf/variants.js
+tests/copy/composedProseSeams.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/arrivalPoolsDeepened.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/demographicPressureDirection.test.js	d1:src/data/historyData.js
+tests/data/dossierStateProseProjection.contract.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/data/faceHonorificsHolder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/foundingSeeds.probe.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/foundingWorldBones.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/goalChainWords.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/powerNumberAgreement.test.js	d1:src/generators/npcGenerator.js
+tests/data/stressNotesAnySize.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/stressTypeRegistration.test.js	d1:src/data/historyData.js d1:src/data/stressTypes.js d1:src/generators/narrativeGenerator.js
+tests/data/stressTypesMeta.test.js	d1:src/data/stressTypes.js
+tests/data/tailDefeconDEmptyRosterBand.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHistoryBatch1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHistoryBatch2.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHistoryBatch3.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHistoryBatch4.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHistoryBatch5.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHistoryBatch6.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses10OwnTrade.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses11RowsLeft.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses1Gaps.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses2Pronouns.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses3DefenceDeposit.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses4CoastCrown.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses5ExportsTerrain.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses6FishersLanding.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses7GovernanceWords.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tailHouses9GovernanceAbsence.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/tensionSideMeanings.test.js	d1:src/data/historyData.js
+tests/data/tensionSpareWordings.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData11Rows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData12Rows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData13Rows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData14Rows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData2Culture.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData3Grove.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData3Inland.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData3Mine.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData3Round.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData4Round.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData5Rows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixData6Rows.test.js	d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/data/w2FixDataHistory.test.js	d1:src/data/historyData.js
+tests/docs/compendiumDataFreshness.test.js	d1:src/domain/causalState.js
+tests/domain/aiFallbackTotality.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/aiGrounding.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bandPolarity.test.js	d1:src/domain/causalState.js
+tests/domain/bar2CorpusGuards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar3CorpusGuards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar3Defecon2Lines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar3DefeconLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar4CorpusDefKinds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar4CorpusEcoKinds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar4MarkPromise.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar4PeopleKinds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar4SafetyKinds.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/domain/bar5ChainsLaw3.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar5FoodFacts.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar5LawBandFloor.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar5MagicReliance.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar5MarksLaw2.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar5PowersStanding.test.js	d1:src/data/dossierStateProse/power.generated.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar5SafetyLawBand.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/domain/bar5ThingsLaw4.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6CrimeOneReading.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6CultureLines.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6DefDeskGuards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6EconStateShown.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6HousesSovereign.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6MarksLaw8.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6PeopleLaw10.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6PowersCards.test.js	d1:src/data/dossierStateProse/power.generated.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6ScenesGoods.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar6SeamDesks.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/bar6SeamEcon.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar7DesksLines.test.js	d1:src/data/dossierStateProse/power.generated.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar7OrderUnderTheLaw.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar8DesksDef.test.js	d1:src/data/dossierStateProse/power.generated.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar8DesksEco.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/bar8Marks2.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/beliefAxisSubjects.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/birthKindsLaw.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/calmBesideWave.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/domain/capacityModel.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/causalChains.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/causalState.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/causalStateConditionScan.test.js	d1:src/domain/causalState.js
+tests/domain/causalStateWallsAndLiftPolarity.test.js	d1:src/domain/causalState.js
+tests/domain/causalThreatCorrectnessFixes.test.js	d1:src/domain/causalState.js
+tests/domain/causalViews.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/census5dDefPowColour.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/chainSourceSubstitute.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/chainWorking.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/close7FoodFact.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/close7Mirror.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/close7SickCare.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/coherenceBattery.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/conditionDynamicsFlow.test.js	d1:src/domain/causalState.js
+tests/domain/conditionPromotion.test.js	d1:src/domain/causalState.js
+tests/domain/contentSamplePreview.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/contradictions.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/corpusCureGuards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/corpusEcoTailGuards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/corpusSlotAgreement.test.js	d1:src/data/historyData.js
+tests/domain/corruptionTraitGate.test.js	d1:src/generators/npcGenerator.js
+tests/domain/counterIntelIn3.test.js	d1:src/domain/worldPulse/habitForkRegistry.js
+tests/domain/counterfactual.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/coupEvents.test.js	d1:src/data/stressTypes.js
+tests/domain/crimeLineDisqualifiers.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/crisis/crisisSummaryVantage.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisBlindDossierProse.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/crisisCast.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisCastFindings.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisCastReaderRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisCastSeatAndAccess.test.js	d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisHooks.test.js	d1:src/data/stressTypes.js d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisLeverNotBrunt.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisNamesWhatItHolds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisPage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/crisisStandInWords.test.js	d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/cultureProfiles.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/customContentMechanicalClaims.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/customContentPresentationClaims.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/domain/customContentReferencePackLifecycle.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/customContentTierGates.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/customFoundingTraditions.test.js	d1:src/domain/traditions/customFounding.js
+tests/domain/customTownScenePresentation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLife.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeChild.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeDawn.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeFoodResentments.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeGathering.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeGrammar.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeNewLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeNoPeople.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeNoRepeat.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeOffice.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeOutsiderUnspokenRecent.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/dailyLifeOwnerSlot.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseEveryBandHasItsLine.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseInvasionWithinACriticalBand.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseMagicDependencyRecord.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseMagicReliance.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseNavalLineReadsRoute.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseNoForceReadsEveryBody.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defensePostureAgainstItsFacts.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defensePostureReadsBadge.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseRosterLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseStateProseDesk.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseStressStatusCoverage.test.js	d1:src/data/stressTypes.js
+tests/domain/defenseSupplyUnderACrisis.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseWatchIsNotTheLevy.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseWithinTheBar.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/defenseWordsFindings.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/arcaneNoneLeftOutBesideAMage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/arcaneRowReadsTheDefence.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/clericalCareNeedsClergy.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/criminalSwayReadsHall.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/economyDeskReadsTheCards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/exportedRawGoodIsWorked.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/gapLineHousesByKind.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/gapLineReadsChainLeaf.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/gapReadsPrintedImports.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/institutionDescShown.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/institutionProfile.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/legalRowReadsTheRoster.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/navalRowStandsOnTheSea.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/needMadeHere.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/needMetUnderAnotherName.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/noOneRingWhereRingsRival.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/noRingNoteUnderStreetFighting.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/outputInWords.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/printRecord.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/prosperityInCrisis.test.js	d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/stateProse/tierNounSelfReference.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/display/tensionCause.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/tradeListDisplay.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/display/troubleHooksShared.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/distribution.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/districtProfile.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/domainCoreReviewFixes.test.js	d1:src/domain/causalState.js
+tests/domain/dossier/criminalHouseNoDefault.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dossier/powerSupport.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dossier/seatHolder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dossier/storedHookShown.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/dossierSearchTraditions.test.js	d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/economyStateProseDesk.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/editDeclarations.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/editPools.test.js	d1:src/data/stressTypes.js
+tests/domain/editWorldFactResources.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/espionageDoctrine.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/espionageDoctrineStage.test.js	d1:src/domain/causalState.js
+tests/domain/espionageMath.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/eventPipeline.test.js	d1:src/domain/causalState.js
+tests/domain/events/undoRoundTrip.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/eventsSubsystemFixes.test.js	d1:src/domain/events/factionResponses.js
+tests/domain/explanation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/f5ArchetypesAndMints.test.js	d1:src/domain/causalState.js
+tests/domain/factionPowerSum.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/factionRelationshipUpdate.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/factionRename.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/factionResponses.test.js	d1:src/domain/events/factionResponses.js
+tests/domain/facts/apothecaryWorksTheHerbs.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/facts/census2dTables.test.js	d1:src/data/stressTypes.js
+tests/domain/facts/chainWorksThroughItsTrade.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/facts/charcoalBurnerWorksTheTimber.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/facts/claimExclusions.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/facts/declarationRegisters.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/facts/declaredMoves.test.js	d1:src/generators/safetyProfile.js
+tests/domain/facts/defence.test.js	d1:src/generators/safetyProfile.js
+tests/domain/facts/defenceTraditionReaders.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/facts/displayDrawSites.test.js	d1:src/domain/crisis/crisisHooks.js
+tests/domain/facts/drawDeclared.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/facts/factVocabulary.test.js	d1:src/data/stressTypes.js
+tests/domain/facts/finalRecordCensus.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/facts/kernelFamilyMarks.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/facts/magicSource.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/facts/seatOutranked.test.js	d1:src/data/dossierStateProse/power.generated.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/faithChannelWiring.test.js	d1:src/domain/causalState.js
+tests/domain/faithContenderWeight.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/faithObservationFloorWf0.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/faultsBirth.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/faultsDesks.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/foodEnduranceLine.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/foodLedger.test.js	d1:src/domain/causalState.js
+tests/domain/foodSharedOrPutBy.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/foodWordsFindings.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/foodWordsGoodsList.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/formVerdicts.test.js	d1:src/domain/causalState.js
+tests/domain/fortuneLastingSentence.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/fortuneLastingVeil.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/fortuneLawEconomyHeader.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/fortuneLawPlayTime.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/fortuneMeritSentence.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/foundingTraditionsKeepTheId.test.js	d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/generalStateProseDesk.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js d1:src/generators/narrativeGenerator.js
+tests/domain/generationContentProfile.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/generationLawsSavedPlace.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/governanceAccount.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/governanceLedger.test.js	d1:src/domain/causalState.js
+tests/domain/habitForkRegistry.test.js	d1:src/domain/worldPulse/habitForkRegistry.js
+tests/domain/healingLedger.test.js	d1:src/domain/causalState.js
+tests/domain/infoLureIn2.test.js	d1:src/domain/worldPulse/habitForkRegistry.js
+tests/domain/institutionFactionFallback.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/institutionRemoval.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/institutionRename.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/ladderTopRungLeader.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/lastDeclare.test.js	d1:src/generators/safetyProfile.js
+tests/domain/lastVariety.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/latentPantheon.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/leftLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/leftMarks.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/livingContentLawWiring.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/livingContentMaterialization.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/livingContentPromiseBytes.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/magicAbsentReliance.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/magicBufferIntegration.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/magicForms.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/magicLedger.test.js	d1:src/domain/causalState.js
+tests/domain/magicProfile.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/mapProfile.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/mergeLadderHeldKeys.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/mergeLadderHistory.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/nameHoldsItsRole.test.js	d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/negotiationExportLeg.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/newsCardFace.pin.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/npc/characterEdit.test.js	d1:src/domain/regenerationPreservation.js
+tests/domain/npcLedgerState.test.js	d1:src/domain/regenerationPreservation.js
+tests/domain/npcRename.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/oppositeSentencePairs.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/outlookSaysThePages.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/people/dualHatReaders.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/people/hallDecidesUnderOccupation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/people/hallLineReadsCrime.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/people/patronageStyledTitle.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/people/seatKeeper.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/people/seatKeeperStyledName.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/people5bEditOps.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/personaSlicerFactionRoster.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/pietyCausalLifts.test.js	d1:src/domain/causalState.js
+tests/domain/playersTrustGrade.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/plotHooksEventLabelsHistory.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/powerKindKeepsOnRename.test.js	d1:src/domain/causalState.js d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/powerProseNameInSentences.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/powerSentenceSettledRoster.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/powerStateProseDesk.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/powerSuccessionUnrest.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/pressureModel.test.js	d1:src/domain/causalState.js
+tests/domain/pressureNotTheTieLine.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/presumeCorpusSeeds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/primaryDeityEmbed.test.js	d1:src/domain/causalState.js
+tests/domain/prominentTieNotCovert.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/prosperityLeadNamesNoIncomeUnread.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/r3c10FoodLinesTrue.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/r3c8ReaderLinesTrue.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/r3c9ReaderLinesTrue.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/receipt.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/recordInvariants.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/recordMerge.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/regenerationDelta.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/regenerationPreservation.test.js	d1:src/domain/regenerationPreservation.js
+tests/domain/regionalGraph.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/religionLegitimacyFactionKey.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/renameKeepsThePage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/reputationRaceIn4.test.js	d1:src/domain/worldPulse/habitForkRegistry.js
+tests/domain/resolveTerrain.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/resourceDynamicsApply.test.js	d1:src/domain/causalState.js
+tests/domain/resourceSites.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/roadsParticipation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/rosterOps.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/ruinFilter.probe.test.js	d1:src/domain/causalState.js
+tests/domain/safetyCrimeWaveExcludes.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/domain/scopeLineAtSize.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/seat/seatChainHolder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/seat/seatLawSavedTown.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/seat/seatTable.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/seatSafetyUnrest.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/settlementQuickGuide.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/shiftTier.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/stateProseKernel.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/statefulArmies.test.js	d1:src/domain/causalState.js
+tests/domain/storesSpanFigure.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/storesSpanWords.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/stressorsStateProseDesk.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/summary/tonightFamineLineReadsGrain.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/supplyStoryLaw.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCorpusDefGuards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCrisisBatch1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCrisisBatch2.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCrisisBatch3.test.js	d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCrisisBatch4.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCrisisBatch5.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCrisisBatch6.test.js	d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCrisisBatch7.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailCrisisBatch8.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailDefeconDisplayLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailDisplayCivic2Batch1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailDisplayCivic2Batch2.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailDisplayCivic3V1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailDisplayCivic4BatchA.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailDisplayCivic4BatchB.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tailDisplayCivicBatch3.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/threatProfile.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/threatRowsTrueUnderBand.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/timeProgression.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tonightOwnGoal.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tonightSheetCast.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/townNameAnyCapital.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/trace.coverage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tracePartition.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/tradeRouteSemantics.test.js	d1:src/domain/causalState.js
+tests/domain/traditionDescription.test.js	d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/traditionFieldRiteMotif.test.js	d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/traditionNeedsHeld.test.js	d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/traditionProse.test.js	d1:src/data/traditionProse.js
+tests/domain/trouble/troubleLawSavedTown.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/trouble/troubleLawWeights.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/undercityColonization.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/undercityConnectivity.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/undercityMonotoneComponents.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/undercitySewerDerivation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/undercityStaticComponents.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/verySafeWaveLine.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/domain/viabilityRenderedPage.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/domain/viabilitySelfSufficientDraw.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/viabilityTruePage.test.js	d1:src/data/dossierStateProse/power.generated.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/voices/cardWordsMore.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/voices/voicePlan.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/voices/voicesIneligible.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/voices/voicesLiarKind.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/voices/voicesNoLineLimit.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/voices/voicesRuinFilter.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/voices/voicesRulesHeld.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/wallsWordDossierProse.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/domain/warDeployment.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/wave1CohesionFixes.test.js	d1:src/domain/causalState.js
+tests/domain/worldFactRederive.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/domain/worldPulse/tradeFactMarket.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/worldPulseFactionSeating.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/domain/worldPulseSoak.test.js	d1:src/domain/causalState.js
+tests/foundry/journalChainStateIsTheCards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/foundry/journalForcesNoProvenance.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/foundry/journalMarksCrisisRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/foundry/journalPrintsTheTabsLeaf.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/adversarialNeighbourGovernance.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arcaneAdvisoryReadsTheSeat.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalConversionBurialCount.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalCrisisRoster.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalHarbourDocks.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalIndebtedDistrictTwin.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalScene.test.js	d1:src/data/historyData.js d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalSceneRoster.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalSiegeGatesShut.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalSiegeNoMarketHeard.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/arrivalVignetteSize.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/assemblyCoherenceRngIsolation.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/narrativeGenerator.js
+tests/generators/bar2PayAndGrain.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar2People2Trade.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar2PeopleTies.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar2Places2Rows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar2PlacesRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar2RecordLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar3People2Rows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar3PeoplePowers.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar3PeopleTies.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar3PlacesRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar3PowersLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar4HistoryOneTelling.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar4HousesPresumptions.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar4RecordHouseInput.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar4ScenePresumption.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar5WorldLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar6RecordGuards.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar7Lines.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js d1:src/generators/npcGenerator.js
+tests/generators/bar7Scenes.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar8FishRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar8Income.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar8People.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar8Powers.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar8Rows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar8Scenes.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/bar8Watch.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/blocLineSharedPower.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/captureBirthScale.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/categoryToggleRandomCustom.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/census5bOffCensusDeclarations.test.js	d1:src/generators/safetyProfile.js
+tests/generators/churchLineNoOffice.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/churchNoteReadsFlag.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/clerkHookSmallPlace.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/coherenceAgreeCures.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/generators/coherenceRepairPass.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/conflictRelationsTwin.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/conflictRulingIssue.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/corruptionPass.integration.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/crimeLevelFrameWork.test.js	d1:src/generators/npcGenerator.js
+tests/generators/crisisFoodWord.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/npcGenerator.js
+tests/generators/customContentDeterminism.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/customContentReferencePack.matrix.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/customFoodImpact.integration.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/customServiceProvenance.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/customServiceProviderGate.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/customSupplyChainActivation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/dataFlowContract.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/deadMagicLeaks.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/defenceClaimWriters.test.js	d1:src/generators/narrativeGenerator.js
+tests/generators/defenceHouseScale.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/defenceMonotone.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/defenceParts.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/defenceTwinLines.test.js	d1:src/generators/npcGenerator.js
+tests/generators/densityLaw.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/densityPowerConservation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/departedNameProseBoundary.test.js	d1:src/domain/regenerationPreservation.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/desertWithholdsHouses.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/dossierContent.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js d1:src/generators/narrativeGenerator.js
+tests/generators/economicHistoryRecent.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/economicRatingCappedByProsperity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/economicStructure.test.js	re:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/economicViabilitySuggestions.test.js	re:src/data/historyData.js
+tests/generators/effectReachability.coverage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/factionStructuralOfficeCoverage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/famineFrameStore.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/famineHookMarket.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/famineReservesHolder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/faultsNeed.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/faultsPeople.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/faultsRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/faultsWatch.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/fenceWordOfMouthTavern.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/flagshipCoherence.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foodBaseNumbers.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foodCrisisHeadingReadsRecord.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foodDiversity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foodImportChannels.test.js	re:src/data/historyData.js
+tests/generators/foodMagicShareOfPublishedPounds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foodModelSingleWriter.test.js	re:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/foodRecord.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foodwaysCultureLineHolds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foodwaysOneLine.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/generators/fortuneLawFortune.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/fortuneLawMerits.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/fortuneLawSafety.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/generators/fortuneLawStanding.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/fortuneLawTradeLine.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/founderHamletNoMill.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foundingOneFounder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/foundingRowsRead.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/narrativeGenerator.js
+tests/generators/foundingWalkLandsTested.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/gangLineNeedsAGang.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/generationAuthoredIntent.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/generationCertificationCorpus.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/generationContracts.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/generationDialMetamorphic.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/generationForkCensus.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/generationReceiptJudgments.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/generationWorkerIdentity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/generationWorldLaw.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/ghostFamine.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/goodsToggle.test.js	re:src/data/historyData.js
+tests/generators/governanceNarrative.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/harvestHookFamineHere.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/headOfItsPowerRow.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/historyEventTitles.test.js	d1:src/data/historyData.js
+tests/generators/historyNoUndefinedProse.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/hookTablesDeclared.test.js	d1:src/data/historyData.js
+tests/generators/hookThemeDraws.test.js	d1:src/generators/npcGenerator.js
+tests/generators/hookTruthAtBirth.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/houseDescLateReRead.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/houseInputReaches.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/houseOfWorkEarns.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/importerHookNoTrade.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/incomeLinesSayTheRecord.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/incomeRowsBorneOut.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/informantNoThievesGuild.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/npcGenerator.js
+tests/generators/informationBrokerageGeneration.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/institutionBudgetDensity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/institutionBudgetPromise.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/institutionBudgetRarity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/institutionBudgetRouteRequired.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/isolatedTrade.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/isolationSupport.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/layoutNamesWhatStands.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/legitimacyBgConsistency.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/legitimacyDefenseReconcile.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/locksSurviveFullGenerate.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/locksSurviveReroll.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/loyaltyHooksRead.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/magicCountOnce.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/manualResourceSeam.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/metropolisTailedRoll.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/migrationDirection.test.js	d1:src/data/historyData.js d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/misfitSecretSettle.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/npcGenerator.js
+tests/generators/moneyChangersTownFloor.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/nameHeldThroughAssembly.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/narrativeArrival.test.js	d1:src/generators/narrativeGenerator.js
+tests/generators/narrativeDeadCategory.test.js	d1:src/generators/narrativeGenerator.js
+tests/generators/narrativePressureCompound.test.js	d1:src/generators/narrativeGenerator.js
+tests/generators/narrativeQualityCorpus.test.js	d1:src/data/historyData.js re:src/data/historyData.js d1:src/generators/npcGenerator.js d1:src/generators/safetyProfile.js
+tests/generators/neighbourFactionRenorm.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/neighbourRelDynamics.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/nobleLineNamesTheSeat.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/npcLoyaltyGuardRows.test.js	d1:src/generators/npcGenerator.js
+tests/generators/npcStructureBody.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/npcStructureHouseKind.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/originChannelsRead.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/originGroundNoDenial.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/originRowsRefused.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/originSiegeHolds.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/narrativeGenerator.js
+tests/generators/outlookHookDropRefused.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/outlookIssuesSayTheWorld.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/payOneHome.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/boundCardLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/castDerived.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/castPowers.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/coachingInnUnderCrisis.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/crisisSeat.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/dealingLineOnceInTown.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/npc/dealingGuard.js d1:src/generators/npcGenerator.js
+tests/generators/people/dealingLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/dualHatPoliticalMass.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/goalCharterRefused.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/goalSentencesOnceInTown.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/goals.test.js	d1:src/generators/npcGenerator.js
+tests/generators/people/goalsNoRepeatedWording.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/holderTitleForms.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/lordNotGovernment.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/mintedFaceUnderworld.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/mintedLordKeepsLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/nobleFaces.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/npcConstraintPools.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/npcConstraintSpread.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/npcPositionPools.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/npcPositionSpread.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/personsHeldLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/powerTextFinalRoster.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/powersDualHat.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/powersOnThePage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/reflexiveSlot.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/representatives.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/seatHolderCard.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/seatKeeperContender.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/stressPowersFaced.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/styledTitleOnRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/successionClaimants.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/ties.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/titleLineDisqualifiers.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/titleLinesClaimTheTrade.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/people/titleLinesNeedWhatTheyOffer.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/pipelineContract.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/pipelinePinnedChoosers.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/pipelinePinnedMode.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/pipelineSeedSlotContract.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/plagueFishInland.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/plagueFoodNoteSource.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/populationBandRoll.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/arcanePractitioners.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/bar2People3Funding.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/bar2PeoplePowers.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/claimRungReadsRoster.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/claimRungsCommanding.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/conflictLadderReadsRoster.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/hallBirthNames.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/occupiedSeatReads.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/seatNamedAsItSits.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/sovereignNoCrown.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/stabilityReadsReadiness.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/standingAgainstFigure.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/standingReadsTheNamedPower.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/tailPowers3Conflict.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/tailPowers3Labels.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/tailPowers4Batch1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/tailPowers4Batch2.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/power/tailPowers4Batch3.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/powerDescClaimLabel.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/powerEconomyFreshness.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/powerVerbAgreement.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/powersReadTheRosterP31.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/powersStrongestFirstReaders.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/pressureCommodityNoun.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/pressureHonoursNeeds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/pressureRosterReads.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/pressureRowsRead.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/projectionAgreement.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/generators/prosperityStanding.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/r3cRekeyedLinesTrue.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/randomConfigReroll.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/rareSecretsLaw.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/receiptReadsPersistedTrace.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/regenDerivedState.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/regenHistoryEnrichment.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/regenNpcEnrichment.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/regenPreservesUserCanon.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/regenRngRestore.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/relationLinesSayTheRecord.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/religiousHookLayHolder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/resolveConfigReceipts.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/resolveCrisisCast.test.js	d1:src/data/stressTypes.js d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/resolveNeighbourTrace.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/resourceAnalysisCoupling.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/resourceConditionCoherence.test.js	re:src/data/historyData.js
+tests/generators/riverPortPowerNarrative.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/roleCategory.test.js	d1:src/generators/npcGenerator.js
+tests/generators/rosterFinalUnderHeldRoster.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/narrativeGenerator.js
+tests/generators/rosterUnderworldNoName.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/npcGenerator.js
+tests/generators/safetyDebtLineSignal.test.js	d1:src/generators/safetyProfile.js
+tests/generators/safetyDescSpread.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/generators/safetyEnforcementReadsRoster.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/generators/safetyForceLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/safetyLineSiblings.test.js	d1:src/generators/safetyProfile.js
+tests/generators/safetyLinesSayTheRecord.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/safetyModerateSmallPlace.test.js	d1:src/generators/safetyProfile.js
+tests/generators/safetyNetworkTheft.test.js	d1:src/generators/safetyProfile.js
+tests/generators/safetySurvivalLineListed.test.js	d1:src/generators/safetyProfile.js
+tests/generators/safetySurvivalLineSignal.test.js	d1:src/generators/safetyProfile.js
+tests/generators/seat/seatHolderLines.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/npcGenerator.js
+tests/generators/seatBandFold.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/npcGenerator.js
+tests/generators/servicesSeverityPlaceholder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/settlementOriginProse.test.js	d1:src/generators/narrativeGenerator.js
+tests/generators/settlementReason.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/narrativeGenerator.js
+tests/generators/smallPlaceMarket.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/soldierHookCivilianHolder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/stableHistoryMajorCount.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/standingReadsTheRivalItRead.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/stewardNoteReadsWhole.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/stressFactionsClaimWhatTheRecordHolds.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/stressLateReRead.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/stressNoteDirection.test.js	d1:src/generators/narrativeGenerator.js
+tests/generators/stressSecretNoCommodity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/stressSummaryDeclared.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/stressSummaryName.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/stressTypeContentWave.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/narrativeGenerator.js
+tests/generators/structuralValidatorDeterminism.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/supplyHooksReadTheRecord.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailCrisisIronHooks.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefecon5RecordCures.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconBatch3Lines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconBatch4Lines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconCatalogueCommodities.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconExportSide.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconIncomeRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconMadeList.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconMadeListTableRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconMadeListWhole.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDefeconSafetyLines.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/generators/tailDefeconServiceLines.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailDisplayCivic3V3.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailNarrativeRows.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailTies2Batch1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailTies3Batch1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailTies4Batch1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailTies4Batch2.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailTies4Batch3.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailTiesBatch1.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tailTiesBatch2.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tensionTemplateDeclaration.test.js	d1:src/data/historyData.js
+tests/generators/terrainFoundingHooks.test.js	d1:src/generators/narrativeGenerator.js
+tests/generators/terrainOverrideResolution.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/terrainPoolsDragonLicence.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/terrainPoolsSeat.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/terrainRouteTrace.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tierNounPoolDraws.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/timberHookForestHeld.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/timberManagedFelling.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/timelineHookDeclared.test.js	d1:src/data/historyData.js
+tests/generators/timelineVariety.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/tollNamePrintedEverywhere.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/generators/troubleHooksPools.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/truceRowAndOneDominant.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/tuningBatchE2.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/upkeepCapacityGaps.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/upkeepGuardLines.test.js	d1:src/generators/safetyProfile.js
+tests/generators/upkeepHired.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/generators/safetyProfile.js
+tests/generators/upkeepVocation.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/generators/urbanBandInstitutions.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/userContentTunablesRuntime.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/villageWatchRow.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/w0WriterAgreement.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/w2FixData2History.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/w2FixData2Tensions.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/w2FixData3CrisisDescs.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/w2FixData3TensionDedup.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/w2FixData3TimelineHookNote.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/w2FixData5OccupationTension.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/w2FixDataHistoryItems.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/generators/warContractsSecretProsperity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/wartimeForgesSmith.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/generators/x46NpcBand.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/arrival.test.js	d1:src/generators/narrativeGenerator.js
+tests/joins/cascade.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/chains.test.js	d1:src/domain/causalState.js
+tests/joins/conflictsSeam.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/customTradeGoods.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/eventAnnotations.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/eventConditions.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/fishingChainDedup.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/goods.test.js	re:src/data/historyData.js
+tests/joins/mutationOrder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/ordering.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/ports.test.js	re:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/joins/powerConfig.test.js	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/joins/resourceDynamicsLifecycle.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/resourceEdits.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/stressorEdits.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/subsumption.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/undoLastEvent.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/userRouteProvenance.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/joins/worldConditionsRegen.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lib/editTravel.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lib/engineRemoteRederive.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lib/engineRemoteRegenSection.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lib/engineRemoteSurveyorPreview.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lib/importReconciliation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lib/instantWorld/mundaneRealmProjection.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lib/localEngineCallers.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/chooserRecordPathRegistry.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/chooserTotality.walker.test.js	d1:src/domain/worldPulse/habitForkRegistry.js
+tests/lint/claimExclusions.walker.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/lint/dossierMountRegistry.walker.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/lint/exportTokenCoverage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/generationForkRegistry.contract.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/institutionTable.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/namesInSentences.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/presumedThings.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/proseComposed.walker.test.js	d1:src/data/historyData.js d1:src/generators/generateSettlementPipeline.js
+tests/lint/proseEntryContradiction.walker.test.js	d1:src/data/historyData.js
+tests/lint/proseMeasures.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/proseWiringCensus.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/recordRegisterTotality.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/resourceLabelSeam.census.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/samenessHideablePublicWave.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/siteCoherenceRatchet.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/traditionDescriptionFrames.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/transientChooserRegistry.walker.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/lint/vocabularyTotality.walker.test.js	d1:src/data/stressTypes.js d1:src/generators/safetyProfile.js
+tests/lint/wiringCensusDeclared.walker.test.js	d1:src/data/dossierStateProse/power.generated.js
+tests/pdf/abundantUnderSiegeEverySurface.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/cardVoicePdf.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/cardVoicePdfSample.test.jsx	d1:src/generators/generateSettlementPipeline.js d1:src/utils/generateSettlementPDF.js
+tests/pdf/chainStateThreeSurfaces.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/cultureBlockTwoSurfaces.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/customContentGlyphReach.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/pdf/customRitesPdfChapter.test.jsx	d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/sections/Traditions.jsx d1:src/pdf/variants.js d1:src/utils/generateSettlementPDF.js
+tests/pdf/dailyLifeChapterLines.test.jsx	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/pdf/defenseCriminalNoteOnce.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/defenseForceNamesLabelled.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/defenseReadinessWord.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/faithWarGate.test.js	d1:src/pdf/variants.js
+tests/pdf/foodFiguresEverySurface.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/foodMagicChannelPrint.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/foodWordEverySurface.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/fullDocByteRender.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/pdf/fullPdf.render.test.jsx	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/pdf/fullPdf.smoke.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx d1:src/utils/generateSettlementPDF.js
+tests/pdf/goldenViewModel.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/journalForceNoProvenance.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/journalMemberOfPower.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/labelLadderParity.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/leftPdfReadsTheTabs.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/legitimacyChips.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/notableNpcsByteRender.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/npcNoLookVoiceTell.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/parityContractExemptions.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/pdf2ReadsTheTabs.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/pdfChainHouseLabels.test.jsx	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/pdf/pdfFieldManifest.walker.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/pdf/pdfParityFixes.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/pdf/quartersNotPrinted.test.jsx	d1:src/pdf/SettlementPDF.jsx
+tests/pdf/renderedFontEmbedding.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/pdf/resourceChainsLikeTheTab.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/restoredSubsections.test.js	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx
+tests/pdf/seamPdfReadsTheTabs.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/sections.smoke.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/statePrintParity.test.jsx	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/SettlementPDF.jsx d1:src/pdf/variants.js
+tests/pdf/tailDisplayCivic3V2.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/tailDisplayCivic4V11.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/tailExportsPdf2Batch2.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/tailExportsPdf3Batch3.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/tailExportsPdfBatch1.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/threatAssessmentTwoSurfaces.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/tradeListsThreeSurfaces.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/tradePillWordEverySurface.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/pdf/traditionsSection.test.jsx	d1:src/generators/generateSettlementPipeline.js d1:src/pdf/sections/Traditions.jsx
+tests/pdf/viewModelParity.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/property/dmLayerGoldenIsolation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/property/editCorpusRatchet.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/property/espionageDormancyFence.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/property/factionResponses.property.test.js	d1:src/domain/events/factionResponses.js
+tests/property/faithFieldDormancyFence.test.js	d1:src/domain/causalState.js
+tests/property/generatorGoldenMaster.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/property/generatorGoldenMasterLit.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/property/pipeline.property.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/security/allegianceVeil.pglite.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/security/crisisHookPrintGate.test.jsx	d1:src/data/stressTypes.js d1:src/domain/crisis/crisisHooks.js d1:src/generators/generateSettlementPipeline.js
+tests/security/dmEditDefenseCopies.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/security/dmEditDefenseCopyByName.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/security/finalGatesHeld.test.jsx	d1:src/components/session/SessionMode.jsx d1:src/generators/generateSettlementPipeline.js
+tests/security/functionEyeCopy.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/security/gallerySanitizeAllowlist.contract.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/security/gallerySanitizer.pglite.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/security/institutionDescSharedPage.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/security/livingContentRosterPublicDrop.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/security/ownWordsStamp.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/security/renameKeepsTheVeil.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/security/traditionDescriptionSharedPage.test.js	d1:src/domain/traditions/shownTraditions.js d1:src/generators/generateSettlementPipeline.js
+tests/security/traditionsPublicProse.pglite.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/security/verySafeLineFloor.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/security/voicesVeil.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/simulation/directorFork.test.js	d1:src/domain/worldPulse/habitForkRegistry.js
+tests/simulation/sendOnMission.test.js	d1:src/domain/worldPulse/habitForkRegistry.js
+tests/simulation/tierInertiaEnvelope.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/aiCopyRenamesInOrder.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/anonRandomForgeIsNeverDiscarded.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/campaignContentLifecycle.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/idlessRecordKeepsItsId.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/localFlushConcurrency.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/locksEngine.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/newcomerOnce.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/npcStateRegenRebind.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/participationWriteBase.contract.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/pinnedNpcRegenRemap.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/rederiveGuard.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/regenPreservation.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/renameSurvivesRegeneration.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/rosterOpsAtTick.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/rosterOpsPerSave.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/tickPersistence.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/townRenameCascade.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/townRenameKeepsEditsAndShields.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/store/townRenameReachesCampaign.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/ui/chronicleSnapshotShape.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/ui/compendiumStressRows.test.jsx	d1:src/data/stressTypes.js
+tests/ui/defenceRatingsNotMachinery.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/ui/defenseTabFlow.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/ui/economicsTabFlow.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/ui/frozenExportNoLiveRites.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/generators/generateSettlementPipeline.js d1:src/utils/generateSettlementPDF.js
+tests/ui/frozenExportRightsFloor.test.jsx	d1:src/components/settlements/SettlementCard.jsx d1:src/pdf/variants.js d1:src/utils/generateSettlementPDF.js
+tests/ui/generalDeskTabFlow.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/ui/heraldWarClause.test.js	d1:src/data/stressTypes.js d1:src/generators/generateSettlementPipeline.js
+tests/ui/institutionLinkTabs.integration.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/ui/mobile.smoke.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/ui/mountFirstPaint.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/ui/prosperityInCrisisSurfaces.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/ui/regenerationDeltaBrokenNames.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/ui/relationshipsEmptyTensions.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/ui/safetyOwnerGuard.test.jsx	d1:src/domain/causalState.js d1:src/generators/generateSettlementPipeline.js
+tests/ui/safetyReaderBytes.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/ui/settlementDetailPdfThreading.test.jsx	d1:src/pdf/variants.js d1:src/utils/generateSettlementPDF.js
+tests/ui/summaryTabDefense.test.js	d1:src/generators/generateSettlementPipeline.js
+tests/ui/summaryTabPhase2.test.jsx	d1:src/generators/generateSettlementPipeline.js
+tests/ui/tabs.smoke.test.js	d1:src/generators/generateSettlementPipeline.js

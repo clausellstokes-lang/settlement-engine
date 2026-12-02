@@ -50,7 +50,8 @@ import { liveInstitutions } from './institutions/institutionRoster.js';
 import { deriveAllFactionProfiles } from './factionProfile.js';
 import { deityLawDirection, DEITY_LAW_TUNING } from './corruption.js';
 import { deriveAllActiveConditions } from './activeConditions.js';
-import { deriveAllNpcProfiles } from './npcProfile.js';
+import { deriveAllNpcProfiles, normalizeNpcRank } from './npcProfile.js';
+import { structuralStandingOf } from './people/membership.js';
 import { tradeRouteSemantics } from './tradeRouteSemantics.js';
 import { canonStressors } from './canonicalAccessors.js';
 import { foodLedger } from './foodLedger.js';
@@ -1323,7 +1324,16 @@ function deriveSocialTrust(s) {
   // Dominant-NPC removal stress
   // @ts-ignore -- deriveAllNpcProfiles (npcProfile.js, owned elsewhere) is still untyped; once it returns NpcProfile[] this ignore is inert.
   const dominantNpcs = deriveAllNpcProfiles(s).filter(p => p.rank === 'dominant');
-  if (dominantNpcs.length === 0) {
+  // POINT 128 U2 (PAGE-TRUTH): A CARD THAT CARRIES NO RANK IS READ FROM THE STANDING IT SHOWS. The players' record keeps
+  // no `structuralRank` (publicSafe.js :: NPC_PUBLIC_KEYS), so every players' grade took the -4 below while the same page
+  // printed "Standing first of …". There the rank is read from the card's own memberships, the standing the generator
+  // writes the rank from (people/membership.js :: structuralStandingOf: rank 1 = head = 'dominant'). The veil is not
+  // widened: a card whose house is veiled shows no membership and leads nothing. A card that carries its rank (every
+  // owner's card) is read by it alone, so no owner's grade moves.
+  const roster = /** @type {{ npcs?: unknown }} */ (s).npcs;
+  const showsAHead = Array.isArray(roster) && roster.some((n) => !!n && typeof n === 'object' && !('structuralRank' in n)
+    && normalizeNpcRank(structuralStandingOf(n).standing) === 'dominant');
+  if (dominantNpcs.length === 0 && !showsAHead) {
     score -= 4;
     push(contributors, 'npcs', 'no_dominant', -4, 'No one here stands out as a leader people look to.');
   }

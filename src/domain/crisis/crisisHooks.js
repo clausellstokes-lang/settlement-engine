@@ -315,7 +315,9 @@ const STAND_IN_ROLE_RE = new RegExp(`^(?:${[...Object.values(STAND_IN_ROLE), STA
  * rename cascade (`src/domain/factionRename.js`), which is the chair's to rule with the cast's
  * own open rows, so they are a proposal in the lane's report. A test
  * holds every phrase to occur exactly once in its catalog sentence, so this is a slot in the
- * sentence, never a second one.
+ * sentence, never a second one. ONE EXCEPTION, ruled (128-S8): the occupation's collaborator sentence cannot stand without a
+ * name ("…include someone the players will recognise" was the party clause whole), so its slot carries that sentence after
+ * the phrase: a holder prints it with the name; no holder, it is omitted and the hook ends on the sentence before.
  *
  * ⛔ A FILL THAT NAMES A ROLE READS THE ROSTER (R2-CODE-B-9; CENSUS-2 at the lane's tip, r2r-town-37:
  * "Maisa ibn Battuta, the healer who identified the outbreak first, has gone quiet." of the dean of
@@ -323,7 +325,7 @@ const STAND_IN_ROLE_RE = new RegExp(`^(?:${[...Object.values(STAND_IN_ROLE), STA
  * only a holder whose card's `role` it matches, and a holder of another role leaves the sentence's own
  * words. Of the five slots only the plague's fill keeps a role word ("the healer"); the others replace
  * their phrase with the name and print no role, so they carry no `holds`.
- * @type {Readonly<Record<string, ReadonlyArray<{ role: CrisisRole, phrase: string, fill: string, kinds: ReadonlyArray<'npc' | 'faction' | 'institution'>, holds?: RegExp }>>>}
+ * @type {Readonly<Record<string, ReadonlyArray<{ role: CrisisRole, phrase: string, fill: string, kinds: ReadonlyArray<'npc' | 'faction' | 'institution'>, holds?: RegExp, carries?: string }>>>}
  */
 export const CRISIS_HOOK_SLOTS = Object.freeze({
   under_siege: Object.freeze([
@@ -334,7 +336,7 @@ export const CRISIS_HOOK_SLOTS = Object.freeze({
     Object.freeze({ role: /** @type {CrisisRole} */ ('lever'), phrase: 'A grain merchant', fill: '{holder}', kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
   ]),
   occupied: Object.freeze([
-    Object.freeze({ role: /** @type {CrisisRole} */ ('collaborator'), phrase: 'someone the players will recognise', fill: '{holder}, someone the players will recognise', kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
+    Object.freeze({ role: /** @type {CrisisRole} */ ('collaborator'), phrase: 'known faces.', fill: `known faces. ${OCCUPIED_COLLABORATOR_SENTENCE}`, carries: OCCUPIED_COLLABORATOR_SENTENCE, kinds: Object.freeze(/** @type {const} */ (['npc'])) }),
   ]),
   plague_onset: Object.freeze([
     // `holds`: the healers' roles the roster carries (the 720: the apothecary, the midwife, Healer, the hospitaller,
@@ -374,6 +376,19 @@ export function slotCrisisHook(kind, text, cast, roster = []) {
   for (const slot of slots) {
     const row = roles.find((r) => r.role === slot.role && slot.kinds.includes(r.kind) && !!str(r.name)
       && (!slot.holds || slot.holds.test(rosterRoleOf(r))));
+    // A STORED HOOK THAT ALREADY CARRIES THE SLOT'S SENTENCE (128-S10): a town saved before 128-S8 stores the line's text,
+    // its collaborator sentence included ("…include someone the players will recognise."). It prints as the line printed
+    // it: the holder's name before the stored words, as the line's slot put it; with no holder, as stored. The slot adds
+    // no sentence of its own beside it, and nothing stored is rewritten. The words are the record's, never this file's.
+    const lead = slot.carries ? slot.carries.split('{holder}')[0] : '';
+    if (lead && line.includes(lead)) {
+      if (row && !named.has(`${row.kind}:${row.id}`)) {
+        named.add(`${row.kind}:${row.id}`);
+        const at = line.indexOf(lead) + lead.length;
+        line = `${line.slice(0, at)}${row.name}, ${line.slice(at)}`;
+      }
+      continue;
+    }
     if (!row || named.has(`${row.kind}:${row.id}`) || !line.includes(slot.phrase)) continue;
     named.add(`${row.kind}:${row.id}`);
     const filled = slot.fill.split('{holder}').join(row.name);
@@ -402,4 +417,4 @@ export function crisisHookFor(settlement, entry) {
     : entry.crisisHook;
   return slotCrisisHook(str(entry.type), hook, cast, s.npcs);
 }
-import { STRESS_TYPE_PRINT_SIBLINGS } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves
+import { STRESS_TYPE_PRINT_SIBLINGS, OCCUPIED_COLLABORATOR_SENTENCE } from '../../data/stressTypes.js'; // SURVEY S-E-3-a: the print-only set; at the END, so no cited line moves

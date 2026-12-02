@@ -237,6 +237,21 @@ async function renderPdfBlobOnMainThread(props) {
   return pdf(React.createElement(SettlementPDF, props)).toBlob();
 }
 
+/**
+ * The DM's authored rites as the PDF document reads them (POINT 128 U3 (b)): only the authored fields, as plain strings, so
+ * the worker's structured clone carries them; null when the library is absent or empty.
+ * @param {unknown} customTraditions @returns {Array<{ id?: string, name?: string, motifElement?: string, motifAct?: string, epithet?: string }>|null}
+ */
+function customRitesForPrint(customTraditions) {
+  if (!Array.isArray(customTraditions)) return null;
+  // id and name stay absent when absent: adaptCustomTradition keys the row `custom:${id ?? name}`, as the quotes' plan does
+  const str = (v) => (v == null ? undefined : String(v));
+  const rows = customTraditions.filter((c) => c && typeof c === 'object').map((c) => ({
+    id: str(c.id), name: str(c.name), motifElement: str(c.motifElement), motifAct: str(c.motifAct), epithet: str(c.epithet),
+  }));
+  return rows.length ? rows : null;
+}
+
 export async function generateSettlementPDF(settlement, options = {}) {
   const {
     aiSettlement = null,
@@ -283,8 +298,9 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // Both default to null ⇒ wall clock, exactly as before.
     now = null,
     creationDate = null,
-    // ONE PLAN ON EVERY LIVE SURFACE (S-G1 V-4 (F), R3-6): the store's `customContent.traditions` the screen plans with;
-    // the FROZEN card never passes it (AUDIT-2.2: the stored record alone). Null ⇒ the born traditions alone.
+    // ONE PLAN ON EVERY SURFACE (S-G1 V-4 (F), R3-6): the store's `customContent.traditions` the screen plans with. The
+    // FROZEN card passes it too, and nothing else live (POINT 128 U5, the owner's decision (5): the DM's authored rites
+    // are what they made). Null ⇒ the born traditions alone.
     customTraditions = null,
   } = options;
 
@@ -335,6 +351,9 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // The governance paragraph's primary stress, ranked here (src/pdf may not reach the generators' ranking).
     primaryStress: resolvePrimaryStress(governanceStressTypesOf(normalizedSettlement)),
     voiceQuotes,
+    // THE DM'S RITES FOR THE TRADITIONS CHAPTER (POINT 128 U3 (b)): in an unlit town the chapter prints ONLY these, the
+    // same library the quotes plan with above. Plain rows (structured-cloneable for the worker); null when none.
+    customTraditions: customRitesForPrint(customTraditions),
     stateProse: buildPrintProse(normalizedSettlement, {
       worldState: campaign?.worldState || null,
       // The premium faith seam, so the builder withholds the two deity-naming positions on a

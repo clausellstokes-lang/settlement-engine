@@ -49,7 +49,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.under_siege.crisisHook",
-          "text": "The settlement is surrounded. Someone in the leadership is considering terms. Someone else is considering a desperate sortie. The players arrive as this decision is being forced.",
+          "text": "The settlement is surrounded. Someone in the leadership is considering terms. Someone else is considering a desperate sortie.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -134,7 +134,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.famine.crisisHook",
-          "text": "A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money. The players can intervene in how this plays out.",
+          "text": "A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money.",
           "needs": [
             "institution: mill"
           ],
@@ -222,7 +222,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.occupied.crisisHook",
-          "text": "A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include someone the players will recognise.",
+          "text": "A resistance cell needs outside help: people who aren't known faces.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -306,7 +306,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.politically_fractured.crisisHook",
-          "text": "Something important (a resource, a prisoner, a decision) falls into the contested space between the powers. The players can't avoid taking a side.",
+          "text": "Something important (a resource, a prisoner, a decision) falls into the contested space between the powers.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -474,7 +474,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.recently_betrayed.crisisHook",
-          "text": "The betrayal had consequences that are still unfolding. The betrayer may still be here. The players know something that could help identify them, or they are the only people who don't have a motive.",
+          "text": "The betrayal had consequences that are still unfolding. The betrayer may still be here.",
           "needs": [],
           "excludes": [],
           "crisis": [
@@ -558,7 +558,7 @@
       "lines": [
         {
           "lineId": "STRESS_TYPE_MAP.infiltrated.crisisHook",
-          "text": "Something is slightly wrong: a decision that doesn't make sense, a face seen in too many places, a piece of information that reached the wrong hands. The players can notice if they pay attention.",
+          "text": "Something is slightly wrong: a decision that doesn't make sense, a face seen in too many places, a piece of information that reached the wrong hands.",
           "needs": [],
           "excludes": [],
           "crisis": [

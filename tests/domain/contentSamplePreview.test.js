@@ -445,8 +445,10 @@ describe('custom-content sample preview', () => {
       },
       receipt: { activation: 'presentation-only' },
     });
-    expect(tradition.result.observance.window.startWeekOfYear).toBeGreaterThanOrEqual(1);
-    expect(tradition.result.observance.window.startWeekOfYear).toBeLessThanOrEqual(52);
+    // MOVED BY ITS MEANING (POINT 128 U3 (a), the chair's rulings of 2026-11-30 06:42 UTC and 128-S4): this arm pinned
+    // the week seeded off the rite's id, the invented season. The authoring form has no date, so a DM's rite has no seeded
+    // week: the sample's observance carries `window: null`, and the receipt prints no "week N of the year" for it.
+    expect(tradition.result.observance).toHaveProperty('window', null);
   });
 
   it('compares structured facts rather than inventing causal prose', () => {
