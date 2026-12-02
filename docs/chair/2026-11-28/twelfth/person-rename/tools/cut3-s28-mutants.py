@@ -71,6 +71,8 @@ M = [
  ('T3', 'the copy pass hands no card on (FINAL 6 (8))', 'src/store/aiSlice.js', "oldName, newName, selfId))", "oldName, newName))", T_WIDE),
  ('K1', 'the text arm reads the copy but not its daily life (K12-S34 (4))', PR, "export const PERSON_COPY_TEXT_HOMES = Object.freeze(['aiSettlement', 'aiDailyLife']);", "export const PERSON_COPY_TEXT_HOMES = Object.freeze(['aiSettlement']);", T_WIDE),
  ('K2', 'the wrapper\'s any-case link not asked (K12-S34 (5))', PR, "  if (otherCase) return { name: to, held: false, holder: otherCase[0], kind: 'text' };", "", T_WIDE),
+ ('M37', 'his own present name not masked (K12-S37: the put-back after "Old <P>" refused again)', PR, ".filter((x) => !MASK.test(x)).map(masked).join(", ".filter((x) => !MASK.test(x)).join(", T_WIDE),
+ ('M37b', 'the mask takes every form of his name, not only what his rename rewrites (K12-S37: one list with the cascade)', PR, "  const mine = personRewriteFormsOf(from).sort((a, b) => b.length - a.length);", "  const mine = personFormsOf(from).sort((a, b) => b.length - a.length);", T_WIDE),
  ('W20', 'the set-up loop reads K12-S21 only (the helper)', 'tests/helpers/refusedRenameLegacyRoad.js', "personNameRefusal(rec, store.getState(), String(rec?.npcs?.[npcIndex]?.name || ''), newName)", "null", ['tests/store/personRenameHeldForms.test.js']),
 ]
 os.chdir(W)

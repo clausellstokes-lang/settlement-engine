@@ -10,6 +10,7 @@
 import { bareNameOf, qualifiedPossessiveOf } from '../data/people/personMention.js'; // K12-S2: the printed forms, by the leaf that prints them
 import { otherNamesOf, printedFormsOf, ruleOf, stepOver, storedNamesOf, storedShieldsOf, text } from './townRename.js';
 import { slugify } from '../kernel/slugify.js';
+import { substituteWholeWord } from '../lib/wholeWord.js'; // K12-S37: his own present name masked, by the cascade's whole-word test
 import { findNpc, labelFromTarget } from './events/mutateHelpers.js'; // FINAL 6 (7): the name an authored event gives a new person, as the mutator writes it // K12-S25: the kernel's slug, the coarsest fold any person lookup by name makes
 
 /** @typedef {import('./townRename.js').RenameStep} RenameStep */
@@ -461,7 +462,11 @@ export function personNameRefusal(record, copies, oldName, newName) {
   // the homes that say BY ID they mean him (his card, his edges, the goals keyed to him: K12-S32) are his own words, never a hit
   const selfIds = new Set((Array.isArray(rec.npcs) ? rec.npcs : []).filter((n) => text(n?.name) === from && typeof n?.id === 'string').map((n) => String(n.id)));
   const cp = /** @type {Record<string, unknown> | null | undefined} */ (copies);
-  const hay = [record, ...PERSON_COPY_TEXT_HOMES.map((k) => cp?.[k])].flatMap((v) => stringsOf(ownHomesOut(v, selfIds))).filter((x) => !MASK.test(x)).join('\u0000');
+  // K12-S37: what HIS OWN rename would rewrite (his present name and its stripped possessive, `personRewriteFormsOf`: the cascade's
+  // own steps) is masked first: "Peiyun Yang" inside "Old Peiyun Yang", his present name, is no other's text
+  const mine = personRewriteFormsOf(from).sort((a, b) => b.length - a.length);
+  /** @param {string} x */ const masked = (x) => mine.reduce((t, f) => substituteWholeWord(t, f, '\uF8F7'), x);
+  const hay = [record, ...PERSON_COPY_TEXT_HOMES.map((k) => cp?.[k])].flatMap((v) => stringsOf(ownHomesOut(v, selfIds))).filter((x) => !MASK.test(x)).map(masked).join('\u0000');
   // K12-S34 (5): the narration's wrapper links a person's FULL name whole word in ANY case (`entityRefWrapper.ts :: wrapProse`), so
   // the name standing in the town's text in another case ("hope" for "Hope") would be linked to this person at the next narration
   const anyCase = new RegExp(`(?<![\\p{L}\\p{N}_])${to.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'giu');

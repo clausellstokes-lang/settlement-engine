@@ -63,3 +63,7 @@ N2	RED	Tests  1 failed | 10 passed (11)	ASSIGN to an unknown name names no one n
 W9	RED	Tests  7 failed | 27 passed (34)	K12-S26 as literally written: a given name and a surname alone close a name
 W10	RED	Tests  2 failed | 25 passed (27)	the store hands the guard no copy
 B2	RED	Tests  1 failed | 21 passed (22)	the workbench words the code, not the sentence (FINAL 6 (6))
+# K12-S37 (2026-12-02T14:07:26Z): the text arm masks what his own rename rewrites
+M37	RED	Tests  2 failed | 29 passed (31)	his own present name not masked (the put-back after "Old <P>" refused again)
+M37b	RED	Tests  1 failed | 30 passed (31)	the mask takes every form of his name, not only what his rename rewrites (SURVIVED its first pass; killed by the "Yang Clan" assertion)
+# totals: 58 planted, 57 RED, 1 EQUIVALENT (W4)

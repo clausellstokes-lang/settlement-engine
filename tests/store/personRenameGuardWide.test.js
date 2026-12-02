@@ -26,7 +26,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { applyNpcRenameToSettlement, npcRenameChanges } from '../../src/domain/factionRename.js';
 import { localNpcId, buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { findNpc } from '../../src/domain/events/mutateHelpers.js';
-import { goalKeyedTo, personCardsCollide, personLookupKey, personNameRefusal, personNamingCollision, PERSON_COPY_TEXT_HOMES } from '../../src/domain/personRename.js';
+import { goalKeyedTo, personCardsCollide, personFormsOf, personLookupKey, personNameRefusal, personNameRewrite, personNamingCollision, personRewriteFormsOf, PERSON_COPY_TEXT_HOMES } from '../../src/domain/personRename.js';
 import { computePendingSuccession } from '../../src/store/settlementSliceHelpers.js';
 import { rekeyBacksLine } from '../../src/domain/userEditLines.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
@@ -337,5 +337,37 @@ describe('K12-S34 (5): A NAME THE NARRATION\'S WRAPPER WOULD LINK TO EXISTING PR
     const out = await S().renameNPC(idx(S().settlement, DAIRY), 'Hope');
     expect(out?.refused?.kind).toBe('text');
     expect(personNamingCollision(born.hamlet139, 'Hope', { aiSettlement: ai })?.kind).toBe('text');
+  });
+});
+
+describe('K12-S37: A NAME THAT HOLDS HIS OWN NAME, AND THE PUT-BACK ("Old <P>", "Sir <P>", "<P> the Elder", "Young <P>")', () => {
+  const SHAPES = [(/** @type {string} */ p) => `Old ${p}`, (/** @type {string} */ p) => `Sir ${p}`, (/** @type {string} */ p) => `${p} the Elder`, (/** @type {string} */ p) => `Young ${p}`];
+  for (const P of ['Peiyun Yang', DAIRY]) {
+    it(`C dp-hamlet-139, "${P}": each shape taken, then the born name put back (his own present name is no other's text)`, async () => {
+      for (const shape of SHAPES) {
+        open(born.hamlet139);
+        const id = S().settlement.npcs.find((/** @type {any} */ n) => n.name === P).id;
+        const at = () => S().settlement.npcs.findIndex((/** @type {any} */ n) => n.id === id);
+        expect(await S().renameNPC(at(), shape(P)), `to "${shape(P)}"`).toBe(true);
+        await vi.waitFor(() => expect(S().aiSettlement.npcs.find((/** @type {any} */ n) => n.id === id).name).toBe(shape(P)));
+        expect(await S().renameNPC(at(), P), `"${shape(P)}" back to "${P}"`).toBe(true);
+      }
+    });
+  }
+  it('the mask takes ONLY what his rename rewrites: his surname alone in another\'s text still refuses ("Yang Clan" for Peiyun Yang where "The Yang Clan holds the ford")', () => {
+    const rec = clone(born.hamlet139); rec.history = { ...(rec.history || {}), note: 'The Yang Clan holds the ford.' };
+    expect(personNameRefusal(rec, null, 'Peiyun Yang', 'Yang Clan')).toMatchObject({ kind: 'text' });
+  });
+  it('ONE LIST with the cascade: a form of his present name is masked exactly where his own rename\'s rule rewrites it (`personRewriteFormsOf`)', () => {
+    for (const P of ['Peiyun Yang', DAIRY, 'Old Peiyun Yang']) {
+      const rec = clone(born.hamlet139); const self = rec.npcs.find((/** @type {any} */ n) => n.name === P) || rec.npcs[0];
+      self.name = P;
+      const rule = personNameRewrite(rec, P, 'Zed Quillon');
+      expect(rule, `${P}: the rule runs`).toBeTruthy();
+      for (const f of personFormsOf(P)) {
+        const line = `The clerk saw ${f} at dawn.`;
+        expect(/** @type {any} */ (rule)(line) !== line, `${P}: "${f}" rewritten iff it is one of the rewritten forms`).toBe(personRewriteFormsOf(P).includes(f));
+      }
+    }
   });
 });
