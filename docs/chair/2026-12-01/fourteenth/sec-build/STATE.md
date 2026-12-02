@@ -88,6 +88,11 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   inserts take a number. 212 test 47/47, register 48/48; mutants red; security 2,185 passed. The owner's ONE step
   (everything since his 21:52 bytes, the bucket lines separate and last) went by message.
 
+- **RULING 130-S11 (2026-12-02):** three tests kill the reader's surviving mutants (the bucket catch, the visitor in
+  the trigger's checked branch, the loop's keep test) and one its twin in the check; TIP-130 names two properties
+  in plain words. 212 test 50/50, register 49/49. The owner's ONE step went by message as bytes: three pastes, a
+  pre-check, a CHECK read by values.
+
 ## Done
 All of U1 to U7. TIP-130.md is the hand-in.
 
