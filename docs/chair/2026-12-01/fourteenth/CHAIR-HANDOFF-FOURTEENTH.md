@@ -2031,3 +2031,15 @@ finding outside the leak; pull request #74.
   Its pre-push hook refused two type regressions and two lint reds, each cured in code. The reader's asks on the delta: the occupied cure on
   all 21 with and without a cast (do stored and newborn towns print two different truths of one state); the reroll plant; the named limit by
   a plant and U1's reworded keys against every stored hook of the 1,800; the four refused reds; ten mutants; first paint.
+- 07:05 UTC on 2026-12-02: **K12-S31 (PERSON-RENAME 4's L17, 06:57): ACCEPTED as a NAMED LIMIT.** In a town an earlier line left after a bracket drop onto a
+  namesake's base, the DM cannot type the born name back (the leftover no-id leaves read as "text that already uses N"; the record keeps no
+  name history); the DM sees "Masao Deng (the warehouse factor) already appears in this town's text, so the name is unchanged."; 60 of the
+  copy bar's 263 bracketed people could be in that state; no act a DM can take now reaches it (the drop refused since K12-S21). No stored
+  birth name in this point. ASKED for the TIP, by a run: whether a town saved by production's tree can be in that state. Its two cures, red
+  first: the lookup key dropped accents' marks; the naming doors' text arm was closed by the stand-in's mask character. The K12-S13 bar had
+  been passing on 39 refused put-backs: it now asserts them.
+- 07:05 UTC on 2026-12-02: **READER 129's ADDENDUM 3: STANDS WITH NAMED LIMITS ON 3be789566 (its record 635c011b8; all executed). POINT 129 IS READ AT ITS FINAL
+  SHA.** 9885adc1a less the four, rebuilt by the reader, is byte-identical to 3be789566 in every source and test file; what remains differing:
+  the lighting census, the manifest (exactly U6's two entries), two docs; the seed work an empty diff on every path; eight seed test files 43
+  of 43 at both shas; `tests/lint` the line's four; the three map files equal the line's byte for byte. Its item (4) by message only (the
+  four are reverted; what the product does there is the line's and master's own again; for PLAT, said to the owner in chat).
