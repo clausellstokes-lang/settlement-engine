@@ -1073,3 +1073,21 @@ finding outside the leak; pull request #74.
   the whole `tests/lint` at 805e068ea; the next tip. **RULED 130-S8, into the same last tip:** every filter on a rule's
   command (the owner's check, the standing check, the by-property loop) reads the command as a set that includes the
   all-commands form, with a plant and a mutant; the surviving mutant killed by a test at exactly one delivered line.
+- 01:17 UTC on 2026-12-02: **POWER-CASCADE 2's ANSWER TO CUT-2: 124e CAN STAND ON THE LINE WITHOUT 124d, SMALL; RULING 124e-9: IT STAYS IN THIS RELEASE.** Its
+  measurements (claims until read; notes at 6320a839b): its merge-base with the line is the line's tip 08bbea4e7 and it
+  holds none of 124d's commits; the files both lanes touch (`factionRename.js`, `narrativeMutations.js`, `aiSlice.js`,
+  a census, a ratchet) change only in the power's parts, the person's and the town's paths byte for byte the line's;
+  its 12 test files at 85e7b2cfa (the line plus 124e): 64 of 64, the three token conditions among them; no 124d
+  machinery called. THE BOUNDED WALK OF ACT ORDERS (20 powers, 7 proof towns, 2,538 chains of length 2 to 4 ending
+  back; record and server-built copy; the line / the tip): fresh names only (200): 0 / 0 and 0 / 0; through a house's
+  name (400): record 0 / 0, copy 2,240 / 0; through a person's name (760): record 1,140 / 1,140, copy 12,618 / 570;
+  through ANOTHER POWER's name (1,178), where rows merge: record 57,702 / 57,950, copy 68,266 with 3,410 doubled /
+  60,228 with 62 doubled and 742 stranded tokens. Every residue needs a rename to a name another entity holds: the
+  line's own collision, for the ids point. Worse than the line: the record by 248 leaves (V dp-city-32 only, a merged
+  powers' tension title, one a chain); the copy in 87 chains. **RULED 124e-9:** (1) the bar as a measurement and a
+  biting slice in a test: chains through no other entity's name: 0 worse, 0 doubled, 0 stranded; through a house's or a
+  person's name: no leaf worse than the line; (2) the collision class with another POWER a NAMED LIMIT by predicate,
+  but inside it the 248 leaves cured if one small rule (else shown and ruled), and the stranded tokens RENDERED: a raw
+  token or a blank on a page must print its name; the 87 chains by home with an example each; (3) one line, nothing
+  built: whether the rename's door refuses a name another power holds, and how small that would be; (4) the re-take;
+  then `TIP? 124e`; a reader on that sha; the whole suite once on the joined tip.
