@@ -24,6 +24,8 @@
  * so the doors carry it without the cascade.
  */
 import { nameOf } from './rulingPower.js';
+// a house's name: the standing houses (a ruined house's name is refused only where the town's text still holds it, below)
+import { liveInstitutions } from './institutions/institutionRoster.js';
 import { powerNameHits, substitutePowerName } from './powerNameMatch.js';
 // 124e-19 (1): the homes the cascade declares (read, not restated: the text it would run over at the next rename)
 import { FACTION_RENAME_SURFACES, NON_CASCADED_SURFACES } from './factionRename.js';
@@ -35,6 +37,8 @@ import { ladderFactionKey } from './worldPulse/npcLadderFactionMembership.js';
 
 /**
  * @typedef {'power' | 'person' | 'house' | 'quarter' | 'town'} EntityKind
+ * @typedef {{ name?: unknown, powerStructure?: { factions?: unknown } | null, npcs?: unknown, institutions?: unknown, spatialLayout?: { quarters?: unknown } | null }} TownLike
+ * @typedef {{ aiSettlement?: unknown, aiDailyLife?: unknown }} CopyLike
  * @typedef {{ kind: 'power' | 'person', name: string } | { kind: 'carried', name: string, carrier: string, of: EntityKind } | { kind: 'carried', name: string, carrier: null, of: 'text' }} HeldName
  */
 
@@ -58,13 +62,13 @@ const powerLabel = (row) => (row && typeof row === 'object' ? text(nameOf(/** @t
 /**
  * Every OTHER named entity of the town, in the order the door names a carrier: the powers (the renamed power's own rows
  * aside), the people, the houses, the quarters, the town.
- * @param {any} s @param {string} own @returns {Array<[EntityKind, string]>}
+ * @param {TownLike | null | undefined} s @param {string} own @returns {Array<[EntityKind, string]>}
  */
 export function namedEntitiesOf(s, own) {
   /** @type {Array<[EntityKind, string]>} */ const out = [];
   for (const row of list(s?.powerStructure?.factions)) { const n = powerLabel(row); if (n && n !== own) out.push(['power', n]); }
   for (const p of list(s?.npcs)) { const n = nameField(p); if (n) out.push(['person', n]); }
-  for (const h of list(s?.institutions)) { const n = nameField(h); if (n) out.push(['house', n]); }
+  for (const h of liveInstitutions(s)) { const n = nameField(h); if (n) out.push(['house', n]); }
   for (const q of list(s?.spatialLayout?.quarters)) { const n = nameField(q); if (n) out.push(['quarter', n]); }
   const town = text(s?.name);
   if (town) out.push(['town', town]);
@@ -119,10 +123,10 @@ function cascadeTextOf(settlement, copy) {
     else if (KEY_HOMES.has(generic)) keys.add(t.trim());
   };
   for (const [path, generic, t] of leavesOf(settlement)) { twin.set(path, t); take(generic, t, false); }
-  const c = /** @type {any} */ (copy);
-  const ai = c && typeof c === 'object' ? c.aiSettlement : null;
+  const c = copy && typeof copy === 'object' ? /** @type {CopyLike} */ (copy) : null;
+  const ai = c ? c.aiSettlement : null;
   for (const [path, generic, t] of leavesOf(ai)) take(generic, t, !HOMES.has(generic) && !LEDGERS.has(generic) && twin.get(path) !== t);
-  for (const [, , t] of leavesOf(c && typeof c === 'object' ? c.aiDailyLife : null)) prose.push(t);
+  for (const [, , t] of leavesOf(c ? c.aiDailyLife : null)) prose.push(t);
   return { prose, keys };
 }
 /** a token the cascade never rewrites (another entity's, any pronoun): its words are not the town's text for the door */
@@ -163,7 +167,7 @@ export function powerNameHeldBy(settlement, oldName, newName, copy) {
   const name = text(newName);
   const own = text(oldName);
   if (!name || name === own || !settlement || typeof settlement !== 'object') return null;
-  const s = /** @type {any} */ (settlement);
+  const s = /** @type {TownLike} */ (settlement);
   for (const row of list(s.powerStructure?.factions)) {
     if (powerLabel(row) === name) return { kind: 'power', name }; // the power's own rows never hold it: name !== own above
   }
@@ -196,7 +200,7 @@ export function powerNameHeldSentence(held) {
   if (held.kind === 'carried' && held.carrier === null) return `“${held.name}” is already written in this town's text. Choose a different name, so renaming this power never rewrites it.`;
   if (held.kind === 'carried') {
     // a house's, a quarter's or the town's WHOLE name says so plainly (124e-13 (e): the first sentence's shape, the carried ending)
-    const whole = held.name === held.carrier ? { house: 'the name of a house here', quarter: 'the name of a quarter here', town: 'this town\'s name' }[/** @type {string} */ (held.of)] : null;
+    const whole = held.name === held.carrier ? { house: 'the name of a house here', quarter: 'the name of a part of this town', town: 'this town\'s name' }[/** @type {string} */ (held.of)] : null;
     return whole
       ? `“${held.name}” is already ${whole}. Choose a different name, so renaming this power never rewrites that name.`
       : `“${held.name}” is written in the name “${held.carrier}” here. Choose a different name, so renaming this power never rewrites that name.`;

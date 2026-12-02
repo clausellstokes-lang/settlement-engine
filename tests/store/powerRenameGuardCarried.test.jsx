@@ -191,7 +191,7 @@ describe('(3) the carried sentence, in the rename\'s own place', () => {
   it('as printed, and under the library\'s Edit Names field, nothing applied', () => {
     expect(powerNameHeldSentence({ kind: 'carried', name: 'Guard', carrier: 'Military/Guard', of: 'power' })).toBe(SAID_CARRIED('Guard', 'Military/Guard'));
     // a house's, a quarter's or the town's WHOLE name, as printed
-    expect(powerNameHeldSentence({ kind: 'carried', name: 'Market Quarter', carrier: 'Market Quarter', of: 'quarter' })).toBe('“Market Quarter” is already the name of a quarter here. Choose a different name, so renaming this power never rewrites that name.');
+    expect(powerNameHeldSentence({ kind: 'carried', name: 'Market Quarter', carrier: 'Market Quarter', of: 'quarter' })).toBe('“Market Quarter” is already the name of a part of this town. Choose a different name, so renaming this power never rewrites that name.');
     expect(powerNameHeldSentence({ kind: 'carried', name: 'Ripacolonia', carrier: 'Ripacolonia', of: 'town' })).toBe('“Ripacolonia” is already this town\'s name. Choose a different name, so renaming this power never rewrites that name.');
     const apply = vi.fn();
     render(<SettlementDetailEditNames settlement={town} editNamesOpen setEditNamesOpen={() => {}}

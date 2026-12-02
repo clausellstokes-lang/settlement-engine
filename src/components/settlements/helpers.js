@@ -59,7 +59,7 @@ export function withSettlementChanges(save, changes) {
  */
 export function withFactionRenamed(save, isHost, hostName, oldName, newName) {
   // POINT 124e (ruling 124e-10 (3)): the host refuses a name another power or a person goes by; the save comes back unmoved
-  if (isHost && powerNameHeldBy(save?.settlement, oldName, newName, save?.aiData)) return save; // 124e-19 (1): its copy too
+  if (isHost && powerNameHeldBy(save?.settlement, oldName, newName, aiDataOf(save))) return save; // 124e-19 (1): its copy too
   if (!isHost) {
     const partner = applyFactionRenameToPartner(save?.settlement, hostName, oldName, newName);
     return partner.changed ? { ...save, settlement: partner.settlement } : save;
@@ -139,8 +139,12 @@ export function lastEditedMs(save) {
   if (save?.timestamp) { const t = Date.parse(save.timestamp); if (Number.isFinite(t)) return t; }
   return 0;
 }
+/** the save's AI copy, read in ONE place (hasAiData; the rename's door, 124e-19 (1)) @param {any} save */
+function aiDataOf(save) {
+  return save?.aiData;
+}
 export function hasAiData(save) {
-  const ai = save?.aiData;
+  const ai = aiDataOf(save);
   return !!ai && typeof ai === 'object' && Object.keys(ai).length > 0;
 }
 
