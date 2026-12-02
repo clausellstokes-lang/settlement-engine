@@ -2190,3 +2190,17 @@ finding outside the leak; pull request #74.
   wiring census and the lighting census by their doors, last. The reader's asks: its walk at the tip with every failing node classed against
   the accepted limits; THE CUT RULE's question in its first line; the plural possessive (not yet ruled by the chair); the door refusing
   nothing a DM plainly should be able to type; F5, F7, F8, F9 and the seven mutants; nothing else moved.
+- 09:15 UTC on 2026-12-02: **THE 09:14 CHECK-IN (the table).**
+  | point | builder | tip | reader | next |
+  |---|---|---|---|---|
+  | 130 | SEC-BUILD, done | 6b7fd57b1 STANDS, read | done | in JOIN A's merge |
+  | 129 | SEED-CUT, holding | 3be789566 STANDS WITH NAMED LIMITS (the four map-adjacent commits out, 129-S19) | READER 129 done (ADDENDUM 3) | in JOIN A's merge |
+  | JOIN A | (…SPf2aDU3iK5sqkE5U) | merged, b68e0d281 on origin; gates running ("gates pass bar 4 base-red; slice parts 1-3 running") | none (four shards on its tip, then the fast-forward) | `JOIN A <sha>`; shards LANDJA; the line fast-forwarded; #75 carries both |
+  | 128 | PAGE-TRUTH 3, holding | fea8cff6b | READER 128 DELTA (…Pv9FyyAR4YB7khYwV): its FINAL on fea8cff6b ("classifying 1,800 stored records") | the FINAL |
+  | 127 | CULTURE-TITLES 3, holding | c89b504dc | READER 127-5 (…Qj1ZJ9qXdbcNKz58i) since 04:33 | FINAL 5 |
+  | 124e | POWER-CASCADE 2, holding | a3fce7863 (124e-12 to 124e-24) | READER 124e-2: its ONE addendum, the last reading | the addendum; THE CUT RULE |
+  | 124d | PERSON-RENAME 4, building K12-S25 to K12-S34 ("2 twin-rename reds in settlement tests; reading each") | 412d798ac does not stand | READER 124d-5: FINAL 6 and ADDENDUM 6 given | ONE tip; ONE addendum; THE CUT RULE; the owner may cut on L18 |
+  | #77 (the seed patch) | the chair; DEPS-WS (…NMEaBY2TnuuQmXHSj): both acts committed, its pre-push whole suite running | 2fc6d1f40 ready for review; b51f4fe23 (the 60 s budget) local | CI: all green but the audit job | DEPS-WS's tip; merged into #77's branch; ONE push; CI; the merge at the owner's word of 08:34 when the three required checks are green |
+  | master | the owner | b709a3136 (#76 merged at his word) | CI: the audit job red; the test ratchet running | HIS: the deploy confirmed, the four counts, migration 204, the later steps of his note |
+  EVERY GATING RULING ACKNOWLEDGED OR ANSWERED BY A TIP except K12-S34 (sent `now` at 08:47, no ACK asked). OWED BY THE CHAIR: OD-6 (#74's
+  work brought up to date and its pull request), now that #76 is in master: after #77. Re-armed: a one-shot at about 12:15 UTC.
