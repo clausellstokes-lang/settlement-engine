@@ -1,0 +1,172 @@
+
+ RUN  v4.1.8 /home/user/settlement-engine
+
+ ❯ tests/store/personRenameGuard.test.js (7 tests | 5 failed) 1624ms
+     × C dp-hamlet-139: x, b, a first name alone, a surname alone, a house's, a power's and the town's own name are each refused, the record byte for byte as before, nothing persisted or sent to the AI copy 55ms
+     × a quarter's name is refused (C dp-town-2, the first quarter) 49ms
+     × x and b: the save comes back as the same reference (nothing persisted), npcRenameChanges says why; a free name moves 35ms
+     × over every person of three towns and every name the town goes by (stored names and printed forms): where the guard refuses, the sentence rule is null; a free name is refused nowhere 1ms
+     × `name_taken` is a member of the closed set, and carries what the name collides with; the record and the layer untouched 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/personRenameGuard.test.js > CUT-3: the store refuses a name another entity of the town goes by; the record untouched > C dp-hamlet-139: x, b, a first name alone, a surname alone, a house's, a power's and the town's own name are each refused, the record byte for byte as before, nothing persisted or sent to the AI copy
+AssertionError: "Fang Sun (the stable keeper)" refused: expected true to deeply equal { refused: { …(4) } }
+
+- Expected:
+{
+  "refused": {
+    "held": true,
+    "holder": "Fang Sun (the stable keeper)",
+    "kind": "person",
+    "name": "Fang Sun (the stable keeper)",
+  },
+}
+
++ Received:
+true
+
+ ❯ tests/store/personRenameGuard.test.js:70:38
+     68|       useStore.setState((s) => { s.persistActiveSaveEdit = persist; s.…
+     69|       const out = await S().renameNPC(idx(S().settlement, DAIRY), to);
+     70|       expect(out, `"${to}" refused`).toEqual({ refused: { name: to.tri…
+       |                                      ^
+     71|       expect(JSON.stringify(S().settlement), `"${to}": the record unto…
+     72|       expect(persist).toHaveBeenCalledTimes(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/store/personRenameGuard.test.js > CUT-3: the store refuses a name another entity of the town goes by; the record untouched > a quarter's name is refused (C dp-town-2, the first quarter)
+AssertionError: expected undefined to be 'Market Quarter' // Object.is equality
+
+- Expected:
+"Market Quarter"
+
++ Received:
+undefined
+
+ ❯ tests/store/personRenameGuard.test.js:84:32
+     82|     const before = JSON.stringify(S().settlement);
+     83|     const out = await S().renameNPC(0, quarter);
+     84|     expect(out?.refused?.name).toBe(quarter);
+       |                                ^
+     85|     expect(JSON.stringify(S().settlement)).toBe(before);
+     86|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/store/personRenameGuard.test.js > CUT-3: the library's "Edit names" lane refuses by the same guard > x and b: the save comes back as the same reference (nothing persisted), npcRenameChanges says why; a free name moves
+AssertionError: "Fang Sun (the stable keeper)": expected { id: 'lib-1', settlement: { …(40) } } to be { id: 'lib-1', settlement: { …(40) } } // Object.is equality
+
+- Expected
++ Received
+
+@@ -1346,11 +1346,11 @@
+              "rank": 2,
+              "share": 1,
+              "veiled": false,
+            },
+          ],
+-         "name": "Fang Sun (the dairy farmer)",
++         "name": "Fang Sun (the stable keeper)",
+          "personality": {
+            "dominant": "diligent",
+            "flaw": null,
+            "modifier": "secretive",
+            "speech": "Answers questions with inventories: 'Three reasons. First.'",
+@@ -1519,11 +1519,11 @@
+      },
+      "pressureSentence": "Fang Sun (the dairy farmer) has one favour left to call in, and is saving it. Wen Wang knows, and is watching for it.",
+      "prominentRelationship": {
+        "full": "Peiyun Yang and Fang Sun (the dairy farmer) deal with each other slowly and politely, each knowing one slip could ruin them both.",
+        "npc1": "Peiyun Yang",
+-       "npc2": "Fang Sun (the dairy farmer)",
++       "npc2": "Fang Sun (the stable keeper)",
+        "phrasing": "Fang Sun (the dairy farmer) has recently secured something that makes Peiyun Yang's hold obsolete. The politeness continues, for now.",
+        "tension": "Fang Sun (the dairy farmer) has recently secured something that makes Peiyun Yang's hold obsolete. The politeness continues, for now.",
+        "type": "Mutual Leverage",
+      },
+      "relationships": [
+@@ -1533,11 +1533,11 @@
+          "flagDriven": false,
+          "from": "npc_lord_s_steward",
+          "id": "tie_npc_lord_s_steward",
+          "npc1Name": "Peiyun Yang",
+          "npc1Role": "the steward",
+-         "npc2Name": "Fang Sun (the dairy farmer)",
++         "npc2Name": "Fang Sun (the stable keeper)",
+          "npc2Role": "the dairy farmer",
+          "proseVariant": 2,
+          "strength": "stable",
+          "tension": "Fang Sun (the dairy farmer) has recently secured something that makes Peiyun Yang's hold obsolete. The politeness continues, for now.",
+          "to": "npc_dairy_farmer",
+@@ -1565,11 +1565,11 @@
+          "archetypeKey": "mentor_legacy",
+          "description": "Wen Wang owes their place to Fang Sun (the dairy farmer) and has kept others from climbing the same way. The two of them remember it differently.",
+          "flagDriven": false,
+          "from": "npc_dairy_farmer",
+          "id": "tie_npc_dairy_farmer",
+-         "npc1Name": "Fang Sun (the dairy farmer)",
++         "npc1Name": "Fang Sun (the stable keeper)",
+          "npc1Role": "the dairy farmer",
+          "npc2Name": "Wen Wang",
+          "npc2Role": "the charter master",
+          "proseVariant": 1,
+          "strength": "formal",
+@@ -1584,11 +1584,11 @@
+          "flagDriven": false,
+          "from": "npc_stable_yard",
+          "id": "tie_npc_stable_yard",
+          "npc1Name": "Fang Sun (the stable keeper)",
+          "npc1Role": "the stable keeper",
+-         "npc2Name": "Fang Sun (the dairy farmer)",
++         "npc2Name": "Fang Sun (the stable keeper)",
+          "npc2Role": "the dairy farmer",
+          "proseVariant": 2,
+          "strength": "lifelong",
+          "tension": "A third party has asked Fang Sun (the stable keeper), quietly, whether Fang Sun (the dairy farmer) can be trusted. The answer took too long.",
+          "to": "npc_dairy_farmer",
+
+ ❯ tests/store/personRenameGuard.test.js:112:85
+    110|     const save = { id: 'lib-1', settlement: clone(born.hamlet139) };
+    111|     for (const [to, held] of [[STABLE, true], ['Fang Sun', false], ['P…
+    112|       expect(withNpcRenamed(save, true, born.hamlet139.name, DAIRY, to…
+       |                                                                                     ^
+    113|       expect(npcRenameChanges(save.settlement, DAIRY, to).refused).toM…
+    114|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/store/personRenameGuard.test.js > CUT-3 (K12-S21): the guard IS the rule's null set for a colliding new name, by construction > over every person of three towns and every name the town goes by (stored names and printed forms): where the guard refuses, the sentence rule is null; a free name is refused nowhere
+TypeError: personRenameCollision is not a function
+ ❯ tests/store/personRenameGuard.test.js:127:16
+    125|       let refused = 0;
+    126|       for (const from of people) {
+    127|         expect(personRenameCollision(rec, from, 'Odalric Venn'), `${re…
+       |                ^
+    128|         for (const to of candidates) {
+    129|           if (to === from) continue;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/store/personRenameGuard.test.js > CUT-3: the card editor's free-cascade field says the refusal by its own word > `name_taken` is a member of the closed set, and carries what the name collides with; the record and the layer untouched
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/store/personRenameGuard.test.js:161:56
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  02:44:57
+   Duration  7.92s (transform 4.09s, setup 82ms, import 5.46s, tests 1.62s, environment 618ms)
+
+exit=1
