@@ -1,4 +1,4 @@
-# READER 129 STATE (updated 2026-12-02 05:40 UTC by `date -u`)
+# READER 129 STATE (updated 2026-12-02 05:55 UTC by `date -u`)
 
 Seat: READER 129 (the seed cut), fourteenth chair. Branch `lane/reader-129-2026-12-02`.
 
@@ -11,7 +11,8 @@ the export's value pass mangled DM words (finding 1), so ruling 129-S16 bounded 
 **Addendum 2** (`ADDENDUM-2-READER-129.md`): **STANDS WITH NAMED LIMITS on the final sha `9885adc1a`.** Finding 1 is
 bounded (my two cases survive an export and an import; the negative control is red); the three sentences are true with
 the builder's exception, which is not the only one (the counted limit's copies; one more in markup, by message); gates as
-the line. The variant (the four held map-adjacent reverts) is checked by message when its sha arrives.
+the line. The chair recorded it at 05:54 UTC as the word on 9885adc1a. The variant (the four held map-adjacent reverts)
+fell away: the builder's push of a second branch was refused and that refusal stands.
 
 **Map work is tabled by the owner**: nothing of the map editor is judged in the pushed files.
 
@@ -21,4 +22,5 @@ at 02:58 UTC and its correction; addendum 1's report; addendum 2's report and it
 **Disclosed:** throwaway local commits in a scratch worktree were made with `--no-verify` (COMMON rule 1), then rebuilt
 without commits; nothing of them was pushed.
 
-**Next step:** the variant's mechanical check when its sha arrives (by message).
+**Next step:** none. The seat is done (the chair, 05:54 UTC). If the owner asks for the four held commits to be reverted
+on the builder's own branch, the chair asks this seat for one mechanical check of that tip, in one message.
