@@ -1,3 +1,13 @@
+# PERSON-RENAME 4 — LIVE STATE, updated 03:20 UTC on 2026-12-02: G1 (renames) AND G2 (their words) BUILT; the naming doors next
+
+- **Rulings since G0:** K12-S21 (the guard IS the rule's own null set: `personShieldsOf`'s held and forms), K12-S22 (the dead count; set-ups by the line's road; the naming doors guarded; the words), K12-S23 (the naming doors refuse AT AUTHORING; a replay test; a caller census). All ACKed.
+- **BUILT, CONFIRMED (executed):** red first b046533b2 (5 of 7 red on 229538fcc); cure 340411b4c: `personRename.js :: personRenameCollision`, called by `renameNpcImpl` (the store: the card editor, a staged rename) and `npcRenameChanges` (the Library); the editor's `name_taken` (7 to 8, A3's pin) carrying the collision; the Library's row says the refusal (`role="alert"`); one wording `components/edit/nameTakenLine.js`; G2 renders `tests/components/personRenameRefusalLine.test.jsx`. Set-ups cdc20fefe: 30 sites (20 fixed, 10 per act), the two bars had passed VACUOUSLY under the guard; the 5 rename files 64 of 64 after.
+- **The K12-S21 census (CONFIRMED, `results/cut3/k12s21-census-summary.txt`):** names closed per town median 71 / 73.5 / 73.5 (C / V / soak); born collisions 0 / 1 / 4; exact twins at birth 0.
+- **UNVERIFIED:** mutants for G1; the naming doors; G3 walk; G4; G5 gates.
+- **Next:** the naming doors (composer at authoring, the add-person decree at staging), each red first, with a mutant; the replay test; the caller census.
+
+---
+
 # PERSON-RENAME 4 — LIVE STATE, updated 02:40 UTC on 2026-12-02: CUT-3 (the guard at the rename's door); G0 SENT; G1 next
 
 - **The seat:** PERSON-RENAME 4, seated by the fourteenth chair (session_019yED1NvWK6am5kNmc2radA) on the owner's word of about 02:15 UTC (CUT-3: 124d back in the release with a guard). Start: 20017cd49 (96e6b30f7's code plus the hand-over).
