@@ -50,6 +50,7 @@ import {
   RETIRED_FINAL_PASS_BASELINE_SCHEMA,
   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
   RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
+  RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA,
   validateSchema3Baseline,
   RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
@@ -99,6 +100,7 @@ import {
   validateSchema45Baseline,
   validateSchema46Baseline,
   validateSchema47Baseline,
+  validateSchema48Baseline,
 } from '../../scripts/lib/observed-shape-baseline.mjs';
 import {
   digestOf,
@@ -418,7 +420,9 @@ describe('observed-shape schema-3 baseline envelope', () => {
     // ⭐ SCHEMA 45: the last close (the chair's ruling CL26) — eleven new reads admitted by cause; nothing declared, nothing gone.
     // ⭐ SCHEMA 46: the fortune merits writer's admission (the chair's ruling of 2026-11-20 22:18 UTC, FORTUNE U5a-CURE item 2, route B) — ONE conditional-generator-branch declaration, `merits on breakdown`; its one row tagged, nothing else moves.
     // ⭐ SCHEMA 47: the rename tail's two save-time writers (point 124c, the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29) — TWO save-time-writer declarations, `nameSetByOwner on settlement` and `type on eventLog`; the two new rows and the identity's three ordinary rows tagged, nothing else moves.
-    expect(BASELINE_SCHEMA).toBe(47);
+    // ⭐ SCHEMA 48: THE CLOSE (the fourteenth chair, 2026-12-02) — the ws advisory lockfile and master's ledger-leak cure merged into the line; nothing declared.
+    expect(BASELINE_SCHEMA).toBe(48);
+    expect(RETIRED_RENAME_TAIL_BASELINE_SCHEMA).toBe(47);
     expect(RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA).toBe(46);
     expect(RETIRED_LAST_CLOSE_BASELINE_SCHEMA).toBe(45);
     expect(RETIRED_FINAL_PASS_BASELINE_SCHEMA).toBe(44);
@@ -857,6 +861,13 @@ function validSchema44Baseline_fixture() {
   return baseline;
 }
 
+/** The RETIRED schema-47 envelope, pinned to its own LITERAL number (THE CLOSE's rung). */
+function validSchema47Baseline_fixture() {
+  const baseline = validSchema7Baseline();
+  baseline.schema = RETIRED_RENAME_TAIL_BASELINE_SCHEMA;
+  return baseline;
+}
+
 /** The RETIRED schema-46 envelope, pinned to its own LITERAL number (the rename-tail rung). */
 function validSchema46Baseline_fixture() {
   const baseline = validSchema7Baseline();
@@ -1251,9 +1262,14 @@ describe('observed-shape schema-7 bank-by-rule envelope', () => {
     // ⭐ 46 IS RETIRED at the schema-47 rung (the rename tail's two save-time writers, the twelfth chair's rulings of 2026-11-29 21:28 and 21:33 UTC) and validates its OWN literal.
     const fortuneMerits = validSchema46Baseline_fixture();
     expect(validateSchema46Baseline(fortuneMerits)).toBe(fortuneMerits);
-    expect(validateSchema47Baseline(live)).toBe(live);
+    // ⭐ 47 IS RETIRED at the schema-48 rung (THE CLOSE, 2026-12-02) and validates its OWN literal.
+    const renameTail = validSchema47Baseline_fixture();
+    expect(validateSchema47Baseline(renameTail)).toBe(renameTail);
+    expect(validateSchema48Baseline(live)).toBe(live);
     expect(() => validateSchema46Baseline(live)).toThrow(/is not schema 46/);
+    expect(() => validateSchema47Baseline(live)).toThrow(/is not schema 47/);
     expect(() => validateSchema47Baseline(fortuneMerits)).toThrow(/is not schema 47/);
+    expect(() => validateSchema48Baseline(renameTail)).toThrow(/is not schema 48/);
     expect(() => validateSchema30Baseline(live)).toThrow(/is not schema 30/);
     expect(() => validateSchema31Baseline(peopleCast)).toThrow(/is not schema 31/);
     expect(() => validateSchema29Baseline(live)).toThrow(/is not schema 29/);

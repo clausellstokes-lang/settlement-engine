@@ -197,7 +197,12 @@
  *     roster 10 -> 13, the bank 69/45 -> 76/50), and ADMITS the window's other rows with
  *     attribution. Its full rationale lives beside `WINDOW_RUNG1_TARGET_SCHEMA` (RETIRED).
  *
- *   schema 46 -> 47 (LIVE)   THE RENAME TAIL's TWO SAVE-TIME WRITERS (point 124c; the twelfth chair's rulings of 21:28 and
+ *   schema 47 -> 48 (LIVE)   THE CLOSE (the fourteenth chair's START-CLOSE, 2026-12-02: master 8faa616da merged into the
+ *     working line): the `ws` advisory lockfile bump master carried (ws 8.21.0 -> 8.23.1, GHSA-37g9-w4hg-h9qr; the schema-25
+ *     advisory rung's shape) and the two rows master's ledger-leak cure moved in galleryVeil.js, admitted by cause. Nothing
+ *     declared; the roster and the bank (85/58) stand. Its full rationale lives beside `CLOSE_MERGE_TARGET_SCHEMA`.
+ *
+ *   schema 46 -> 47 (RETIRED) THE RENAME TAIL's TWO SAVE-TIME WRITERS (point 124c; the twelfth chair's rulings of 21:28 and
  *     21:33 UTC on 2026-11-29): one rung, TWO declarations of the save-time-writer class, `nameSetByOwner on settlement`
  *     (writer townRename.js, the owner's rename mark) and `type on eventLog` (writer store/settlementRenameHelpers.js, the
  *     canon chronicle's flavor rows); the roster 17 -> 19, the bank 79/53 -> 85/58: the two new rows and the identity's
@@ -419,6 +424,7 @@ import {
   validateSchema44Baseline,
   validateSchema45Baseline,
   validateSchema46Baseline,
+  validateSchema47Baseline,
 } from './lib/observed-shape-baseline.mjs';
 
 export const MIGRATION_REPORT_SCHEMA = 2;
@@ -1944,6 +1950,33 @@ export const FORTUNE_MERITS_TARGET_SCHEMA = 46;
  *  lands next. */
 export const RENAME_TAIL_TARGET_SCHEMA = 47;
 
+/* ⭐⭐ THE SCHEMA 47 → 48 RUNG — THE CLOSE (the fourteenth chair's START-CLOSE, unit C1, 2026-12-02: "the observed-shape
+ *  register and every other register move ONLY by their own doors"; the owner's delegation of the signings to the chair,
+ *  2026-11-30; vetoable). Master 8faa616da (the ledger-leak cure #76, the seed patch and the `ws` bump #77, the git-fixture
+ *  door #78) was merged into the working line, and two things this instrument governs moved with it:
+ *
+ *  (1) THE `ws` ADVISORY LOCKFILE BUMP — master's own schema-29 rung on master's register (066002723 / 1e08a6777), the
+ *      schema-25 precedent (`ADVISORY_LOCKFILE_TARGET_SCHEMA`) followed again. CI's `npm audit --audit-level=high
+ *      --omit=dev` reds on `ws` 8.0.0–8.22.2 (high: GHSA-37g9-w4hg-h9qr, memory exhaustion DoS via unbounded automatic
+ *      pong responses; reached through `@supabase/supabase-js` > `@supabase/realtime-js`); the line held 8.21.0 and the
+ *      merge brings master's lock record (8.23.1: version, resolved, integrity; nothing else) with `package.json`
+ *      BYTE-IDENTICAL to the line's in that record. `package-lock.json` is a DELIBERATE detector source, so the ordinary
+ *      gate refuses it ("DETECTOR SOURCE changed since the schema-47 instrument was governed (package-lock.json)") and only
+ *      a migration binds its bytes. No file under src/ or scripts/ imports `ws`. MEASURED on the merged tree before this
+ *      rung: the walker's live-estate drift arm named `package-lock.json` as the ONLY moved detector input.
+ *  (2) TWO ROWS OF THE SCANNED SUBJECT MOVED BY THE CURE, both in src/domain/display/galleryVeil.js, MEASURED (the merged
+ *      tree with the line's lockfile put back: the walker 46 of 47, its one red the inventory arm, "stale 1, violations 1"):
+ *      · `fields on institution` 1 -> 2, ADMITTED BY CAUSE: master's unit 6 (LL-7, b154d91d2) reads the institution card
+ *        kind's own descriptor, `instKind.fields.description`, as the row already frozen reads `Object.keys(instKind.fields)`:
+ *        the same identity, the same cause, a descriptor and not a record (no page reads a dead arm by it);
+ *      · `idOf on institution` 10 -> 9, a LAWFUL SHRINK: master's 6g (80597a0d0) replaced the removal's re-check
+ *        `goneIds.has(instKind.idOf(i)) && isHideableHouse(i)` by the records decided once (`goneRecs`); the read is gone
+ *        from the file.
+ *  NOTHING IS DECLARED: the roster and the bank (85 reads on 58 addresses, the walker's literal) stand. The delta is the
+ *  lockfile plus the THREE bookkeeping paths (`CLOSE_MERGE_SCANNER_DELTA_PATHS`). The commit pair holds as at every rung:
+ *  this rung lands walker-red, and its re-freeze lands next. */
+export const CLOSE_MERGE_TARGET_SCHEMA = 48;
+
 export const DECLARED_BANK_BY_TARGET = Object.freeze({
   [EXEMPTION_RETIREMENT_TARGET_SCHEMA]: Object.freeze({ bankedReads: 60, taggedRows: 39 }),
   [BANK_FENCE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 60, taggedRows: 39 }),
@@ -2034,6 +2067,8 @@ export const DECLARED_BANK_BY_TARGET = Object.freeze({
   [LAST_CLOSE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 78, taggedRows: 52 }),
   [FORTUNE_MERITS_TARGET_SCHEMA]: Object.freeze({ bankedReads: 79, taggedRows: 53 }),
   [RENAME_TAIL_TARGET_SCHEMA]: Object.freeze({ bankedReads: 85, taggedRows: 58 }),
+  // THE CLOSE declares nothing and moves no tagged row: the pair stands (MEASURED off the live scan at the re-freeze).
+  [CLOSE_MERGE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 85, taggedRows: 58 }),
 });
 
 /** The declared post-bank of a target, or `null` for a rung that predates the law. */
@@ -2729,6 +2764,15 @@ export const RENAME_TAIL_SCANNER_DELTA_PATHS = Object.freeze([
   'scripts/migrate-observed-shape-readers.mjs',
 ]);
 
+/** The schema-47 → 48 delta (THE CLOSE): the lockfile (the `ws` bump, the subject; `package.json` is not here and may not
+ *  be) plus the THREE bookkeeping paths. galleryVeil.js is a scanned subject, not a detector source. */
+export const CLOSE_MERGE_SCANNER_DELTA_PATHS = Object.freeze([
+  'package-lock.json',
+  'scripts/check-observed-shape-readers.mjs',
+  'scripts/lib/observed-shape-baseline.mjs',
+  'scripts/migrate-observed-shape-readers.mjs',
+]);
+
 export const BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS = Object.freeze([
   'package-lock.json',
   'package.json',
@@ -2819,6 +2863,8 @@ const FORTUNE_MERITS_SCANNER_TRANSITION_POLICY =
   'schema-45-to-46-fortune-merits-writer-v1';
 const RENAME_TAIL_SCANNER_TRANSITION_POLICY =
   'schema-46-to-47-rename-tail-writers-v1';
+const CLOSE_MERGE_SCANNER_TRANSITION_POLICY =
+  'schema-47-to-48-close-merge-v1';
 const CORPUS_COVERAGE_SCANNER_TRANSITION_POLICY =
   'schema-7-to-8-exact-scanner-transition-v1';
 const EPOCH_DARK_CORPUS_SCANNER_TRANSITION_POLICY =
@@ -2884,6 +2930,7 @@ export const LEAF_MIGRATION_PREDECESSOR = Object.freeze({
   [LAST_CLOSE_TARGET_SCHEMA]: FINAL_PASS_TARGET_SCHEMA,
   [FORTUNE_MERITS_TARGET_SCHEMA]: LAST_CLOSE_TARGET_SCHEMA,
   [RENAME_TAIL_TARGET_SCHEMA]: FORTUNE_MERITS_TARGET_SCHEMA,
+  [CLOSE_MERGE_TARGET_SCHEMA]: RENAME_TAIL_TARGET_SCHEMA,
 });
 
 /**
@@ -3008,6 +3055,8 @@ const LEAF_PREDECESSOR_VALIDATOR = Object.freeze({
   [LAST_CLOSE_TARGET_SCHEMA]: validateSchema45Baseline,
   // The schema-47 rung's own predecessor (the fortune merits writer's admission), validated as schema 46.
   [FORTUNE_MERITS_TARGET_SCHEMA]: validateSchema46Baseline,
+  // The schema-48 rung's own predecessor (the rename tail), validated as schema 47.
+  [RENAME_TAIL_TARGET_SCHEMA]: validateSchema47Baseline,
 });
 
 const RETIRED_EXACT_MIGRATION_KIND = `observed-shape-schema-2-to-${RETIRED_EXACT_TARGET_SCHEMA}-migration`;
@@ -3531,6 +3580,12 @@ const SCANNER_TRANSITION_BY_TARGET = new Map([
     // governed execution inputs (the dossier-state prose, the institution service keys, the prose
     // norms, …) by their documented commands after the predecessor was frozen, and the report
     // records that movement for the review's decision.
+    reviewableUnscannedMovement: true,
+  })],
+  [CLOSE_MERGE_TARGET_SCHEMA, Object.freeze({
+    deltaPaths: CLOSE_MERGE_SCANNER_DELTA_PATHS,
+    inputPaths: BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS,
+    policy: CLOSE_MERGE_SCANNER_TRANSITION_POLICY,
     reviewableUnscannedMovement: true,
   })],
   [RENAME_TAIL_TARGET_SCHEMA, Object.freeze({
@@ -4770,7 +4825,7 @@ export function run(argv = process.argv.slice(2)) {
   // any mismatch into a refusal rather than a silent mode switch.
   const targetSchema = command.targetSchema
     ? Number(command.targetSchema)
-    : (currentPath ? RETIRED_EXACT_TARGET_SCHEMA : RENAME_TAIL_TARGET_SCHEMA);
+    : (currentPath ? RETIRED_EXACT_TARGET_SCHEMA : CLOSE_MERGE_TARGET_SCHEMA);
   if (![RETIRED_EXACT_TARGET_SCHEMA, HEURISTIC_TARGET_SCHEMA, FILTERED_TARGET_SCHEMA,
     SURFACE_FILTERED_TARGET_SCHEMA, BANKED_EXPLAINED_WRITER_TARGET_SCHEMA,
     CORPUS_COVERAGE_TARGET_SCHEMA, EPOCH_DARK_CORPUS_TARGET_SCHEMA,
@@ -4788,8 +4843,10 @@ export function run(argv = process.argv.slice(2)) {
     TRAIN_CAR1_TARGET_SCHEMA, TRAIN_CAR2_TARGET_SCHEMA, TRAIN_CAR3_TARGET_SCHEMA,
     TRAIN_CAR4_TARGET_SCHEMA, PUBLIC_PROSE_TARGET_SCHEMA, PLAYED_WORLDS_TARGET_SCHEMA,
     AGREE_TIER_SEED_TARGET_SCHEMA, CLOSE_ROUND_TARGET_SCHEMA, FINAL_PASS_TARGET_SCHEMA,
-    LAST_CLOSE_TARGET_SCHEMA, FORTUNE_MERITS_TARGET_SCHEMA, RENAME_TAIL_TARGET_SCHEMA].includes(targetSchema)) {
-    throw new Error(`observed-shape --target-schema must be ${RENAME_TAIL_TARGET_SCHEMA} (live rename-tail leaf),`
+    LAST_CLOSE_TARGET_SCHEMA, FORTUNE_MERITS_TARGET_SCHEMA, RENAME_TAIL_TARGET_SCHEMA,
+    CLOSE_MERGE_TARGET_SCHEMA].includes(targetSchema)) {
+    throw new Error(`observed-shape --target-schema must be ${CLOSE_MERGE_TARGET_SCHEMA} (live close-merge leaf),`
+      + ` ${RENAME_TAIL_TARGET_SCHEMA} (retired rename-tail leaf),`
       + ` ${FORTUNE_MERITS_TARGET_SCHEMA} (retired fortune-merits leaf),`
       + ` ${LAST_CLOSE_TARGET_SCHEMA} (retired last-close leaf),`
       + ` ${FINAL_PASS_TARGET_SCHEMA} (retired final-pass leaf),`

@@ -41,6 +41,7 @@ import {
   LAST_CLOSE_TARGET_SCHEMA,
   FORTUNE_MERITS_TARGET_SCHEMA,
   RENAME_TAIL_TARGET_SCHEMA,
+  CLOSE_MERGE_TARGET_SCHEMA,
   declaredBankOf,
   DEAD_DEPENDENCY_TARGET_SCHEMA,
   PRESET_LIGHT_TARGET_SCHEMA,
@@ -1221,7 +1222,8 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
       // ⭐ AND AGAIN AT THE FINAL-PASS RUNG (OR2's law): 44 takes a schema-43 predecessor.
       // ⭐ AND AGAIN AT THE LAST-CLOSE RUNG (CL26): 45 takes a schema-44 predecessor.
       // ⭐ AND AGAIN AT THE FORTUNE-MERITS RUNG (22:18): 46 takes a schema-45 predecessor.
-      ])).toThrow(/predecessor baseline must be a schema-46 object/); // ⭐ 47 takes a schema-46 predecessor (the rename tail's two save-time writers, the twelfth chair's rulings of 2026-11-29 21:28 and 21:33 UTC)
+      // ⭐ AND AGAIN AT THE RENAME-TAIL RUNG (124c): 47 takes a schema-46 predecessor.
+      ])).toThrow(/predecessor baseline must be a schema-47 object/); // ⭐ 48 takes a schema-47 predecessor (THE CLOSE, 2026-12-02: the ws lockfile and master's cure merged); was: 47 takes a schema-46 predecessor (the rename tail's two save-time writers, the twelfth chair's rulings of 2026-11-29 21:28 and 21:33 UTC)
       // …and the RETIRED live target of the previous mint is still reachable by
       // name, still refusing the same schema-2 predecessor for its own reason.
       expect(() => runMigration([
@@ -1273,8 +1275,8 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
       // ⭐ AND UP AGAIN AT THE CAR-MERGE RUNG: 32 became a defined rung on 2026-11-08 (MERGE-CAR),
       // so the probe moves to 33 and the message names 32 as the live leaf.
       expect(() => runMigration([
-        `--predecessor=${predecessorPath}`, `--legacy=${legacyPath}`, '--target-schema=48',
-      ])).toThrow(/--target-schema must be 47/);
+        `--predecessor=${predecessorPath}`, `--legacy=${legacyPath}`, '--target-schema=49',
+      ])).toThrow(/--target-schema must be 48/);
       expect(() => runMigration([`--predecessor=${predecessorPath}`, '--target-schema=3']))
         .toThrow(/usage:/);
     } finally {
@@ -1361,6 +1363,7 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
     expect(LAST_CLOSE_TARGET_SCHEMA).toBe(45);
     expect(FORTUNE_MERITS_TARGET_SCHEMA).toBe(46);
     expect(RENAME_TAIL_TARGET_SCHEMA).toBe(47);
+    expect(CLOSE_MERGE_TARGET_SCHEMA).toBe(48);
     // ⭐ FROM 19 ONWARD A RUNG DECLARES ITS POST-BANK AS DATA, and the checker's write
     // refuses a migration whose measured bank disagrees (`assertBankTwins`). 19's figure
     // is read off the register `fe021a487` froze; 20 moves no row and declares the same.
@@ -1446,6 +1449,8 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
     // `nameSetByOwner on settlement` one read on one address; `type on eventLog` its new read and the identity's four
     // ordinary reads on three addresses, so the pair goes 79/53 -> 85/58.
     expect(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA)).toEqual({ bankedReads: 85, taggedRows: 58 });
+    // ⭐ AND 48 HOLDS IT (THE CLOSE, 2026-12-02): nothing declared, no tagged row moved.
+    expect(declaredBankOf(CLOSE_MERGE_TARGET_SCHEMA)).toEqual({ bankedReads: 85, taggedRows: 58 });
     expect(declaredBankOf(LINEAGE_REANCHOR_TARGET_SCHEMA)).toBeNull();
     expect(Object.isFrozen(declaredBankOf(BANK_FENCE_TARGET_SCHEMA))).toBe(true);
     expect(Object.isFrozen(declaredBankOf(RELATIONSHIPS_MOUNT_TARGET_SCHEMA))).toBe(true);
@@ -1475,6 +1480,7 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
     expect(Object.isFrozen(declaredBankOf(LAST_CLOSE_TARGET_SCHEMA))).toBe(true);
     expect(Object.isFrozen(declaredBankOf(FORTUNE_MERITS_TARGET_SCHEMA))).toBe(true);
     expect(Object.isFrozen(declaredBankOf(RENAME_TAIL_TARGET_SCHEMA))).toBe(true);
+    expect(Object.isFrozen(declaredBankOf(CLOSE_MERGE_TARGET_SCHEMA))).toBe(true);
     // ⚠⚠ THE CHAIN IS SINGLE-STEP, PINNED AS AN EXACT TABLE. A skipped rung —
     // 2 → 6, which would re-bank a two-mints-old inventory as if four filters
     // had run — is not expressible, because no such pairing exists.
@@ -1560,6 +1566,8 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
       46: 45,
       // ⭐ 47 -> 46, the rename tail's two save-time writers (point 124c). The chain stays SINGLE-STEP.
       47: 46,
+      // ⭐ 48 -> 47, THE CLOSE (the ws lockfile and master's cure merged). The chain stays SINGLE-STEP.
+      48: 47,
     });
     // The kind is DERIVED from the table, so a target can never name a migration
     // it did not perform.
@@ -1593,13 +1601,13 @@ describe('observed-shape schema-2 -> schema-4 heuristic migration', () => {
     // schema 10 became live. A probe left pointing at a number the table has
     // since adopted stops proving the predicate is total and starts proving
     // nothing at all, while still passing for the wrong reason.
-    expect(() => heuristicMigrationReport(fixture.predecessor, fixture.legacy, text, 48))
-      .toThrow(/leaf migration target must be 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47;/);
+    expect(() => heuristicMigrationReport(fixture.predecessor, fixture.legacy, text, 49))
+      .toThrow(/leaf migration target must be 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47 or 48;/);
     // ⚠ AND OMITTING IT IS THE SAME REFUSAL, WHICH IS WHY THERE IS NO DEFAULT:
     // a defaulted target is the one input in this chain a caller could get wrong
     // silently, and it would decide which migration ran.
     expect(() => heuristicMigrationReport(fixture.predecessor, fixture.legacy, text))
-      .toThrow(/leaf migration target must be 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47;/);
+      .toThrow(/leaf migration target must be 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47 or 48;/);
 
     // A6 positive arm: one valid schema-6 envelope can advance exactly one rung
     // to 7, retaining the numeric inventory alphabet and reconciliation ledger.

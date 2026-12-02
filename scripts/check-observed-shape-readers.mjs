@@ -120,11 +120,12 @@ import {
   RETIRED_FINAL_PASS_BASELINE_SCHEMA,
   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
   RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
+  RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA,
   RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
-  validateSchema47Baseline,
+  validateSchema48Baseline,
 } from './lib/observed-shape-baseline.mjs';
 import {
   parseExactFlags,
@@ -370,6 +371,7 @@ export {
   RETIRED_FINAL_PASS_BASELINE_SCHEMA,
   RETIRED_LAST_CLOSE_BASELINE_SCHEMA,
   RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA,
+  RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
   RETIRED_EXACT_BASELINE_SCHEMA, RETIRED_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_SURFACE_FILTERED_LEAF_BASELINE_SCHEMA,
   RETIRED_UNFILTERED_LEAF_BASELINE_SCHEMA,
@@ -1778,7 +1780,7 @@ export function assertExplainedWriterRowTags(
   baseline,
   entries = EXPLAINED_WRITER_EXEMPTIONS,
 ) {
-  validateSchema47Baseline(baseline);
+  validateSchema48Baseline(baseline);
   assertExplainedWriterExemptions(entries);
   const declarations = new Map(entries.map((entry) => [entry.identity, entry]));
   const genesis = baseline.frozenAtSha === baseline.migrationReview.subjectSha;
@@ -3358,7 +3360,12 @@ export function baselineOf({
       'owner\'s rename mark `nameSetByOwner` and settlementRenameHelpers.js writes the canon chronicle\'s flavor rows\' `type`,',
       'both on a DM\'s act on a saved town, which the corpus never runs. The save-time-writer class explains them: TWO',
       'declarations, the roster 17 -> 19; the two new rows and the identity\'s three ordinary rows are admitted TAGGED and',
-      'nothing else moves.',
+      'nothing else moves (RETIRED).',
+      'SCHEMA 48 = schema 47\'s topology, tag law, roster and bank, re-governed to THE CLOSE (the fourteenth chair, 2026-12-02:',
+      'master 8faa616da merged into the working line): the `ws` advisory lockfile bump (ws 8.21.0 -> 8.23.1, GHSA-37g9-w4hg-h9qr;',
+      'package-lock.json, a deliberate detector source; package.json byte-identical) and the two rows master\'s ledger-leak',
+      'cure moved in galleryVeil.js, admitted by cause: `fields on institution` 1 -> 2 (LL-7, a second read of the card kind\'s',
+      'own descriptor) and `idOf on institution` 10 -> 9 (6g, a lawful shrink). Nothing declared; nothing else moves.',
       'Of the nineteen declared bank entries EIGHTEEN bank reads today; `isCriminal on incomeSources`',
       'has banked nothing since schema 17 made its writer observable, and banked is always a',
       `subset of declared. This envelope banks ${bankPhrase(bankOf(inventory, rowTags))}.`,
@@ -3369,7 +3376,7 @@ export function baselineOf({
       'An untagged row means: a guarded read, of a real record rather than browser or language surface,',
       'of a key no writer the corpus runs produces and no declared out-of-corpus writer explains.',
       'A tagged row stays visible as governed explained-writer debt under its numeric ceiling and reason.',
-      'Schemas 4–46 are the RETIRED numeric predecessors.',
+      'Schemas 4–47 are the RETIRED numeric predecessors.',
     ],
     schema: BASELINE_SCHEMA,
     frozen: new Date().toISOString().slice(0, 10),
@@ -3543,7 +3550,7 @@ export async function run(argv = [], overrides = {}) {
     createScanArtifact,
     validateScanArtifact,
     assertFindingSourceEvidence,
-    validateBaseline: validateSchema47Baseline,
+    validateBaseline: validateSchema48Baseline,
     // ⭐ THE BANK FENCE'S TWO HAND-OWNED SIDES, overridable so the sentinel can drive
     // every refusal: the literal module and the migration script's declared post-bank.
     readBankLiteral: readBankLiteralModule,

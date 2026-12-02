@@ -7,7 +7,18 @@
  *
  * ── ⭐⭐ EIGHT IDENTITY DEFINITIONS LIVE HERE, AND ONLY ONE IS THE AUTHORITY ──
  *
- * `BASELINE_SCHEMA` is **47**: schema 46's tagged numeric heuristic-leaf envelope and tag law UNCHANGED, re-governed to
+ * `BASELINE_SCHEMA` is **48**: schema 47's tagged numeric heuristic-leaf envelope, tag law, roster and bank (85/58) UNCHANGED,
+ * re-governed to THE CLOSE (the fourteenth chair's START-CLOSE, 2026-12-02: master 8faa616da merged into the working line).
+ * Two causes, one rung: (1) THE `ws` ADVISORY LOCKFILE BUMP master carried (#77, its own schema-29 rung on master's register):
+ * `package-lock.json` moves ws 8.21.0 -> 8.23.1 (GHSA-37g9-w4hg-h9qr), `package.json` byte-identical; the lockfile is a
+ * DELIBERATE detector source, so only a migration binds its bytes; (2) master's ledger-leak cure moved TWO rows of the
+ * scanned galleryVeil.js, both admitted by cause and no other row: `fields on institution` 1 -> 2 (unit 6, LL-7: a second
+ * read of the institution card kind's own descriptor, `instKind.fields`, the cause of the row already frozen) and
+ * `idOf on institution` 10 -> 9 (6g: the re-check `instKind.idOf(i)` at the removal replaced by the records decided once,
+ * a lawful shrink). Nothing declared. Its full rationale lives beside `CLOSE_MERGE_TARGET_SCHEMA` in
+ * `migrate-observed-shape-readers.mjs`.
+ *
+ * `RETIRED_RENAME_TAIL_BASELINE_SCHEMA` is **47**: schema 46's tagged numeric heuristic-leaf envelope and tag law UNCHANGED, re-governed to
  * THE RENAME TAIL's TWO SAVE-TIME WRITERS (point 124c; the twelfth chair's rulings of 21:28 and 21:33 UTC on 2026-11-29): TWO
  * declarations of the save-time-writer class, `nameSetByOwner on settlement` (writer townRename.js :: renameTownInRecord, the
  * owner's rename mark) and `type on eventLog` (writer store/settlementRenameHelpers.js, the canon chronicle's flavor rows,
@@ -695,7 +706,10 @@ export const RETIRED_LAST_CLOSE_BASELINE_SCHEMA = 45;
 /** The RETIRED fortune-merits definition — schema 47's predecessor. Never redefined, never deleted, so a schema-46
  *  PREDECESSOR is still validated as schema 46. */
 export const RETIRED_FORTUNE_MERITS_BASELINE_SCHEMA = 46;
-export const BASELINE_SCHEMA = 47;
+/** The RETIRED rename-tail definition — schema 48's predecessor. Never redefined, never deleted, so a schema-47
+ *  PREDECESSOR is still validated as schema 47. */
+export const RETIRED_RENAME_TAIL_BASELINE_SCHEMA = 47;
+export const BASELINE_SCHEMA = 48;
 /** The RETIRED exact per-site definition. Never redefined, never deleted. */
 export const RETIRED_EXACT_BASELINE_SCHEMA = 3;
 /** The RETIRED UNFILTERED heuristic-leaf definition — schema 5's predecessor.
@@ -1550,8 +1564,18 @@ export function validateSchema46Baseline(baseline) {
   );
 }
 
-/** The LIVE envelope validator, bound to `BASELINE_SCHEMA` (schema 47, the rename tail's two save-time writers). */
+/** The RETIRED authority — schema 47's tagged envelope (the rename tail's two save-time writers), re-governed by schema 48
+ *  to THE CLOSE (the `ws` advisory lockfile and master's ledger-leak cure merged into the line). Re-bound to its own LITERAL. */
 export function validateSchema47Baseline(baseline) {
+  return validateLeafBaseline(
+    baseline,
+    RETIRED_RENAME_TAIL_BASELINE_SCHEMA,
+    { tagged: true },
+  );
+}
+
+/** The LIVE envelope validator, bound to `BASELINE_SCHEMA` (schema 48, THE CLOSE). */
+export function validateSchema48Baseline(baseline) {
   return validateLeafBaseline(baseline, BASELINE_SCHEMA, { tagged: true });
 }
 
