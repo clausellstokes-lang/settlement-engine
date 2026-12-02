@@ -2139,3 +2139,15 @@ finding outside the leak; pull request #74.
   run, one CI run, one Vercel attempt). The failed jobs of the first run were re-run once at the run's end. A second comment posted on #77.
   FOR THE OWNER: #76 holds the weak test; master's CI can time out on it after #76 merges until this line lands (it rides #77, or goes onto
   #76 at his word).
+- 08:34 UTC on 2026-12-02: **THE OWNER'S WORD (about 08:31 UTC): "Merge 76 then". DONE BY THE CHAIR AT HIS WORD: PULL REQUEST #76 IS MERGED INTO `master` (a merge
+  commit, b709a3136eb17213454f8a81a001b4c36e8f4250, at 08:32 UTC; guarded by the head 67e9ec480; the button's road, no local push).** This
+  one merge was his explicit instruction; every other merge to master stays his hand. ON THE MERGE COMMIT at 08:34: Cloudflare Pages
+  "success"; Vercel (settlementforge) "Canceled by Ignored Build Step"; master's CI running; `Gate / validation` already RED (the `ws`
+  advisory, as foretold). **THE CHAIR'S OMISSION, OWNED: it merged without first reminding him that a merge to master can deploy the site by
+  itself, and that his own note (OWNER-REQUEST.md) puts the four read-only counts BEFORE the deploy and migration 204 BACK TO BACK after it.**
+  Not a new exposure (the new site on the old database functions is never worse than before, by the note's own measure), but the cure is
+  incomplete until 204 is applied. SAID TO HIM AT ONCE: check which host serves production and whether the new build is live; take the four
+  counts now if not yet taken; apply 204 now (his hand); then the note's later steps. STILL HIS: migration 204, the backfill, the deploy's
+  confirmation, the security SQL step (v2), the repository's visibility. FOR THE CHAIR NEXT: #77 re-based by GitHub onto the new master (its
+  own commits only); the `appliedHead` / CURRENT_STATE follow-up when he says 204 is applied; OD-6 (#74's work brought up to date, its
+  pull request) is now due.
