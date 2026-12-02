@@ -898,3 +898,18 @@ finding outside the leak; pull request #74.
   nothing, restore and regenerate work, and its town map now matches the town's own instead of being redrawn from a
   different key; and U3's three-line resolution for master). The reader and the shards stay on f362a9561 (the code is
   the same); THE LANDING TIP IS e66c63d70; the reader was told. SHARD LAND130 2/4: 4 failing (the line's count).
+- 00:46 UTC on 2026-12-02: SHARD LAND130 1/4: 12 failing (the line's count); three of four in, the fourth not yet.
+- 00:46 UTC on 2026-12-02: CULTURE-TITLES 3 `ACK 127-36` at a0dc01bdb (the 127-35 build pushed, its measures running). 127-36 (2)'s plant CAUGHT A FAULT BEFORE THE
+  TIP: as built the title-role branch keyed on the role but took ANY stored title, so a DM's free title would have
+  printed where a role stood. Its cure: the door prints in a role's place only a (face, form) pair 127 itself mints (the
+  pairs as keys in the zero-import leaf, held equal to the forms table by a test); a free title, a form on a card of
+  another face, and an emptied title all print the role. Both measurements of 127-36 (1) will be in the TIP. First paint
+  re-measured after the pairs; the figure to the chair first if past +1,500 raw.
+- 00:46 UTC on 2026-12-02: **`TIP? 130` 805e068ea5d4aa28e77853a12ff8629eb905c65b (SEC-BUILD): 130-S2 ONLY (no migration needed).** Its claims: the reader's four
+  cases and four more red on 60536f570 (6 red), 73 of 73 at the tip over the function's seven test files on the Node
+  shim of Deno; four mutants red (3 / 2 / 1 / 1); `tests/security` 2,136; `tests/lint` the line's own four; the
+  typechecks at their ceilings; 130-S1's three baseline rows CLEARED by the door (the file is its old length again; the
+  set empty). UNVERIFIED and named: the edge runtime's own behaviour on a client's disconnect. Files the delta can move:
+  the function's own Deno tests (CI's job) and the citation walker. ACCEPTED as the S2 delta and passed to READER 130
+  (asked to break the cure from both sides). STILL OWED in one more tip: 130-S3 and 130-S4's first part (their ACKs not
+  yet received; re-asked without the particulars).
