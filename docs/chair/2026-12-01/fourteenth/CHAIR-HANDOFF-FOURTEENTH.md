@@ -1148,3 +1148,20 @@ finding outside the leak; pull request #74.
   figures at that tree (claims for the fifth reader): the render arm over 74 towns, 543,905 lines: the office 86 of 86,
   the title-roles 424 of 424, 0 lines of the man's word; the reroll bars: the office 0 beyond the line's own, the
   title-roles 8 of 1,200, the line's, town for town; the two stored measurements of 127-36; the three plants.
+- 01:42 UTC on 2026-12-02: **THE SHARDS LAND129 ON f362a9561 ARE ALL IN: 12, 4, 26, 18 = 60; by name exactly the line's 60, 0 new, 0 gone (`cmp.sh LAND129`).** The
+  whole-suite reading of the seed cut's seven units (its tip e66c63d70 differs by seven lines of one docs file).
+- 01:42 UTC on 2026-12-02: **A FINDING ABOUT THE LINE ITSELF, from CULTURE-TITLES 3's attribution; RULING 127-38.** (1) 127-37's condition is MET: the +231 is
+  attributed by a skeleton comparison of each chunk (engine-core +126: code 94, binding names 32; index +105: code 85,
+  names 20; the data leaf +554: code 391, names 163; chunk-name churn 0); nothing that grew can leave first paint; POINT
+  127's SIGNED SHARE IS +2,201 raw / +855 gzip / +801 Brotli against the line. (2) **THE FIRST-PAINT REGISTER IS ALREADY
+  PAST ITS FIGURE AT THE LINE:** `tests/build/vendorPdfLazy.test.js :: CLOSURE_BUDGET_BYTES` and its twins read
+  1,175,492 / 373,999 / 313,994 (last moved 2026-11-19, LASTCLOSE-SIGN; the chair read the constants on the line
+  itself); the line's built closure measures 1,211,785 raw (the builder's run, with the dist): +36,293 that NO LANDING
+  SINCE 2026-11-19 RECORDED; the tip 1,213,986. The test bites only with a built dist, so it is not among the line's 60
+  reds of a plain run. RULED: the builder does NOT move the register; it is the line's debt, paid at THE CLOSE by its own
+  door, ATTRIBUTED LANDING BY LANDING, for the owner's signing; 127's TIP records its own share and names the line's.
+  **FOR THE CLOSE AND FOR THE OWNER (said in chat):** production's register on master reads 1,042,033 (1,042,140 once
+  #76 merges); the line's closure measures 1,211,785 before this release's points: the release as it stands would raise
+  the first page load by about 170,000 bytes raw (about 16 per cent) over production, of which 133,000 was signed at
+  the closes up to 2026-11-19 and 36,293 has not been attributed to anything yet. Inferred from the registers and one
+  seat's build; NOT re-measured by the chair.
