@@ -1,0 +1,8 @@
+====================================================================================================
+SLICE base: files 36, tests 422, by status {'passed': 422}
+====================================================================================================
+SLICE t6: files 40, tests 448, by status {'passed': 448}
+  green at base, not green at the tip: [('tests/store/addDecreeIntent.test.js', 'EM-E8 A — the store binder stages a new roster row as an add-decree A5 carries EXACTLY the exported refusal set, in both directions'), ('tests/store/editSlice.test.js', 'EM-C4a — the store plain-edit half A3 — the closed refusal set is SEVEN in both directions, the layer leaf reasons are a subset, and every hostile row returns a typed reason without throwing')]
+  at base, gone at the tip: [('tests/store/addDecreeIntent.test.js', 'EM-E8 A — the store binder stages a new roster row as an add-decree A5 carries EXACTLY the exported refusal set, in both directions'), ('tests/store/editSlice.test.js', 'EM-C4a — the store plain-edit half A3 — the closed refusal set is SEVEN in both directions, the layer leaf reasons are a subset, and every hostile row returns a typed reason without throwing')]
+  new at the tip: 28 of which not passed: []
+  not passed at the tip: []

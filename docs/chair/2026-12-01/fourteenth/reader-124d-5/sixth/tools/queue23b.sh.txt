@@ -1,0 +1,7 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING (3)/(5): after queue 22, the census's rest (its first run stopped at 06:52 UTC after
+# 766 C towns, all heavy): the C towns from 766, V and the soak; twins and born collisions on every town, the heavy counts
+# (closed, the rule match, the open names, the case and spacing variants) on every 50th (re-queued at 07:47 UTC).
+until grep -q "^done" /home/user/r5/out/queue22.progress 2>/dev/null; do sleep 10; done
+(cd /home/user/wt/t6 && cp /home/user/r5/probes/zz_r6_census.test.js tests/domain/ && env PLANDIR=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans SOAK=1 SKIPC=766 STEP=50 OUT=/home/user/r5/out6/census-part2.jsonl npx vitest run --maxWorkers=1 tests/domain/zz_r6_census.test.js > /home/user/r5/out6/census-part2.log 2>&1; echo "exit=$?" >> /home/user/r5/out6/census-part2.log; rm -f tests/domain/zz_r6_census.test.js); echo "census-part2 $(tail -1 /home/user/r5/out6/census-part2.log)" >> /home/user/r5/out/queue23.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue23.progress
