@@ -12,10 +12,13 @@
  *   (b) the library's writer (`withFactionRenamed`): the save comes back unmoved;
  *   (c) the library's Edit Names row: the sentence is printed under the field and nothing is applied;
  *   (d) the Workbench's rename field: the sentence is printed and nothing is queued;
- *   (e) the event composer's "add a power" list (`factionCompendium`): a name a person goes by is not offered (another power's
- *       already is not); the ADD_FACTION mutator, which REPLAYS stored logs, is untouched.
+ *   (e) the event composer's "add a power" list (`EventComposer.jsx`: `factionCompendium` through `withoutNamesHeld`): a name a
+ *       person goes by is not offered (another power's already is not); the ADD_FACTION mutator, which REPLAYS stored logs, is
+ *       untouched.
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
@@ -29,6 +32,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import SettlementDetailEditNames from '../../src/components/settlementDetail/SettlementDetailEditNames.jsx';
 import { factionCompendium } from '../../src/domain/factions/factionCatalog.js';
+import { withoutNamesHeld } from '../../src/domain/powerNameHeld.js';
 
 const HEAVY = 300_000;
 /** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -116,8 +120,13 @@ describe('(e) the event composer offers no name a person goes by', () => {
   it('a catalogue power named as a person here is not offered; the rest are', () => {
     const all = factionCompendium({ powerStructure: { factions: [] }, npcs: [] }).flatMap((g) => g.options.map((o) => o.name));
     expect(all.length).toBeGreaterThan(2);
-    const held = factionCompendium({ powerStructure: { factions: [] }, npcs: [{ name: all[0] }] }).flatMap((g) => g.options.map((o) => o.name));
+    // the composer's list (EventComposer.jsx builds its groups through withoutNamesHeld)
+    const town2 = { powerStructure: { factions: [] }, npcs: [{ name: all[0] }] };
+    const held = withoutNamesHeld(factionCompendium(town2), town2).flatMap((g) => g.options.map((o) => o.name));
     expect(held).toEqual(all.slice(1));
+    // and the composer builds its list through it (its one door for a new power's name)
+    const src = readFileSync(resolve(__dirname, '../../src/components/settlement/EventComposer.jsx'), 'utf8');
+    expect(src).toContain('withoutNamesHeld(factionCompendium(settlement, customContent?.factions || []), settlement)');
   });
 });
 

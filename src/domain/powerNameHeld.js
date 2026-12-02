@@ -6,7 +6,8 @@
  * (`store/settlementRenameHelpers.js :: renameFactionImpl`, and the staged queue's availability before it), the library's
  * (`components/settlements/helpers.js :: withFactionRenamed` and `SettlementsPanel.applyRename`), the Workbench's rename field
  * and the library's Edit Names row (which print `powerNameHeldSentence` in place), and the event composer's "add a power" list
- * (`domain/factions/factionCatalog.js`). A REPLAY of a stored log never asks it: the event mutator is not touched.
+ * (`withoutNamesHeld`, in `components/settlement/EventComposer.jsx`). A REPLAY of a stored log never asks it: the event mutator
+ * is not touched.
  *   • ANOTHER POWER's exact name: the rename would merge the two rows (the cascade renames every row of a name together);
  *   • a PERSON's exact full name: a rename to it and back could rewrite that person wherever the name is written.
  * Not held: a house's name, a fresh name, the power's own name put back. Exact, trimmed, case kept (the cascade's own compare).
@@ -53,4 +54,15 @@ export function powerNameHeldSentence(held) {
   return held.kind === 'power'
     ? `Another power here is already called “${held.name}”. Choose a different name: two powers with one name would be merged into one.`
     : `“${held.name}” is the name of a person here. Choose a different name, so this power is never mistaken for them.`;
+}
+
+/**
+ * The event composer's "add a power" groups (`domain/factions/factionCatalog.js :: factionCompendium`, which already leaves out
+ * every power present) without a name a person here goes by. A group left empty is dropped.
+ * @template {{ options: Array<{ name: string }> }} G
+ * @param {G[]} groups @param {unknown} settlement @returns {G[]}
+ */
+export function withoutNamesHeld(groups, settlement) {
+  return groups.map((g) => ({ ...g, options: g.options.filter((o) => powerNameHeldBy(settlement, '', o.name)?.kind !== 'person') }))
+    .filter((g) => g.options.length > 0);
 }

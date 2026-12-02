@@ -18,7 +18,6 @@
  */
 
 import { FACTION_DESCRIPTORS } from '../../data/powerData.js';
-import { powerNameHeldBy } from '../powerNameHeld.js';
 import { byNameCodepoint } from '../deterministicSort.js';
 
 /** Display labels for the descriptor category keys.
@@ -88,8 +87,7 @@ export function factionCompendium(settlement, customFactions = []) {
     const seen = new Set();
     for (const name of (names || [])) {
       const key = norm(name);
-      // POINT 124e (ruling 124e-10 (3)): an authoring door offers no name a person here goes by (another power's is above)
-      if (!key || present.has(key) || seen.has(key) || powerNameHeldBy(settlement, '', name)) continue;
+      if (!key || present.has(key) || seen.has(key)) continue;
       seen.add(key);
       offered.add(key);
       options.push({ name, category });
@@ -110,7 +108,7 @@ export function factionCompendium(settlement, customFactions = []) {
     // A custom name shadowing a built-in still on offer (or a present faction)
     // is dropped — two <option>s with the same value would make the pick
     // ambiguous, and the built-in is already addable under that name.
-    if (!key || present.has(key) || offered.has(key) || seenCustom.has(key) || powerNameHeldBy(settlement, '', name)) continue;
+    if (!key || present.has(key) || offered.has(key) || seenCustom.has(key)) continue;
     seenCustom.add(key);
     custom.push({ name, category: 'custom', description: String(cf?.description || ''), isCustom: true });
   }

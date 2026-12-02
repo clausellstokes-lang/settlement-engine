@@ -96,8 +96,6 @@
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
 import { factionIdFromName } from '../lib/entities.js';
-// POINT 124e (ruling 124e-10 (3)): the rename door's guard, re-exported for the store's lazy writer (`renameFactionImpl`)
-export { powerNameHeldBy } from './powerNameHeld.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
 import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';

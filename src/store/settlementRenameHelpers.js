@@ -400,8 +400,9 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     applyFactionRenameToPartner,
     applyFactionRenameToSettlement,
     resolveFactionForRename,
-    powerNameHeldBy, // 124e-10 (3), through the lazy cascade module so the guard stays off first paint
   } = await import('../domain/factionRename.js');
+  // 124e-10 (3): the rename door's guard, a lazy leaf (the cascade module is in the generators' closure, so it may not carry it)
+  const { powerNameHeldBy } = await import('../domain/powerNameHeld.js');
   // Re-read after the await: `before` is a pre-fetch snapshot, and resolving
   // against the CURRENT settlement is what keeps the oldName this call commits
   // to honest.
