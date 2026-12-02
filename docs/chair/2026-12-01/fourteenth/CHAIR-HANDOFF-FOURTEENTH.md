@@ -2017,3 +2017,17 @@ finding outside the leak; pull request #74.
   byte for byte (3,108 of 3,108); no act refused; the meaning kept; the generator never writes that form. The builder's grid of 182 lacked it.
   RULED: the form and its siblings join the grid; cured without memory if the two births do not collide on the forward text; otherwise a
   NAMED LIMIT pinned in the grid's test; the grid extended by every other form the cascade's arms can emit or consume.
+- 06:55 UTC on 2026-12-02: **`TIP? 128` fea8cff6b5b0b6c422be7b20c680cabe5b1960ac (PAGE-TRUTH 3; 128-S9 to 128-S12 in one tip; the remote tip checked by the chair);
+  128-S13; PASSED to READER 128 DELTA as its ONE final sha (its FINAL is on fea8cff6b; what it executed on ab01c1481 stands where the diff
+  does not touch it).** Its claims: the stored-record render over 1,800 line-born records on 5 surfaces (owner, session, players, PDF, quick
+  guide): at ab01c1481 the only defect the 6 occupied towns (the collaborator sentence twice, page and PDF); cured: 0 unexplained, 0 defects;
+  still differing by named cause: U2's players' grade row 696 towns; the advisory's clause 61 towns; session and guide 0. THE OCCUPIED CURE: a
+  stored hook prints as the line printed it; a newborn keeps 128-S9's form; nothing stored rewritten (fixtures born by the line: 2 arms and
+  all 21 occupied). The only print-time composer reading stored text is the crisis-hook slot (enumerated). The reroll: five keepers unforced
+  1 to 0; title-row keepers 6 to 0; the reader's 300: 7 left, all forced; "pigeonholes" corrected; a birth's titled rows unguarded (a named
+  residue). The advisory's dropped clause on OWNER-VETO-128b.md. Births 0 moved against ab01c1481; `tests/lint` the line's three;
+  typechecks 167 / 1,113; first paint +93 raw / +95 gzip / +114 Brotli (inside the +300 signed); the census titles 32,555 to 32,560, last.
+  NAMED LIMIT: a saved town whose mill is lost after saving: its old famine hook no longer finds its print-time twin (U1 reworded the key).
+  Its pre-push hook refused two type regressions and two lint reds, each cured in code. The reader's asks on the delta: the occupied cure on
+  all 21 with and without a cast (do stored and newborn towns print two different truths of one state); the reroll plant; the named limit by
+  a plant and U1's reworded keys against every stored hook of the 1,800; the four refused reds; ten mutants; first paint.
