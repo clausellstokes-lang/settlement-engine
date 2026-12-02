@@ -755,9 +755,9 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // person's generated sentences and the prominent tie (twelve paths) cascade by `townRename.js :: personNameRewrite` (the
     // town's shields and do-nothing rule; the DM's own words never) and move to NPC_SENTENCE_SURFACES; the contact sentence
     // and the coherence receipt stay non-cascaded.
-    // JOIN B (the fourteenth chair's rulings JB-1 (4) and JB-2): 124e's [21, 14] -> [22, 14] and 124d's [21, 14] -> [21, 2] are
-    // joined here; the pair is MEASURED on the final merged tree and set in its own commit. Until then, 124e's side:
-    expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([22, 14]);
+    // JOIN B (the fourteenth chair's rulings JB-1 (4) and JB-2, 2026-12-02): 124e's [21, 14] -> [22, 14] and 124d's [21, 14] ->
+    // [21, 2] joined: MEASURED on the merged tree by import, [22, 2], each point's own signed move.
+    expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([22, 2]);
     expect(declaring(FACTION_NON_CASCADED).length + declaring(NPC_NON_CASCADED_SURFACES).length).toBe(0);
     const importers = srcModules()
       .map((rel) => ({ rel, clause: /import\s*\{([^}]*)\}\s*from\s*'[^']*factionRename\.js'/s.exec(readFileSync(resolve(ROOT, 'src', rel), 'utf8')) }))
