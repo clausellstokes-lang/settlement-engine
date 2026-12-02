@@ -449,7 +449,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/display/numberWords.js',
   '/src/domain/display/threatAssessment.js',
   '/src/domain/display/warStatus.js',
-  '/src/domain/factionRename.js', '/src/domain/seat/formVerdicts.js', // 124b: formVerdicts.js rides with its one importer (the note at this file's foot)
+  '/src/domain/factionRename.js', '/src/domain/seat/formVerdicts.js', '/src/domain/powerNameMatch.js', // 124b: formVerdicts.js rides with its one importer; 124e: powerNameMatch.js too (the notes at this file's foot)
   '/src/domain/facts/bareLine.js',
   '/src/domain/facts/crisisKind.js',
   '/src/domain/facts/defence.js',
@@ -1633,3 +1633,10 @@ export default defineConfig({
 // data-lazy) and one chunk's import set narrows (seatKeeperDisplay's drops `data`); 466 of 601 chunks re-hash.
 // @guarded-by tests/build/engineChunkLazy.test.js (no first-paint-reachable excision is left unpinned) and
 //   tests/build/vendorPdfLazy.test.js (the first-paint byte budget).
+
+// ── POINT 124e (POWER-CASCADE 2, the fourteenth chair's ruling 124e-12 (2)): domain/powerNameMatch.js in FIRSTPAINT2_LAZY_DOMAIN ──
+// Written here, below every cited line of this file; the row shares factionRename.js's line above. WHY: powerNameMatch.js (the
+// one matcher of a power's name in text, moved whole out of factionRename.js) has two static importers, domain/factionRename.js
+// (coherence-lazy, the row above) and domain/powerNameHeld.js (the rename door's lazy leaf). The ESD derivation reaches it
+// through generators/power/factionLabelClose.js -> factionRename.js and, without the row, it rode EAGER engine-core (+1,097 B of
+// first paint) while the same code had ridden coherence-lazy inside factionRename.js. MEASURED: results/124e-24/sizes-*.txt.

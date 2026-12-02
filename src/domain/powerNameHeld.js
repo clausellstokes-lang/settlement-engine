@@ -157,6 +157,26 @@ function textHolds(settlement, copy, own, name) {
 }
 
 /**
+ * The save's AI copy the store holds for its active save (the doors that read the store: the writer, the staged queue), read
+ * here, in the lazy leaf, so the eager store carries no line of it.
+ * @param {{ savedSettlements?: unknown, activeSaveId?: unknown, aiSettlement?: unknown, aiDailyLife?: unknown }} state
+ * @returns {unknown}
+ */
+export function aiCopyOfState(state) {
+  const active = list(state?.savedSettlements).find((s) => s && typeof s === 'object' && String(/** @type {{ id?: unknown }} */ (s).id) === String(state?.activeSaveId ?? ''));
+  const own = active && typeof active === 'object' ? /** @type {{ aiData?: unknown }} */ (active).aiData : undefined;
+  return own ?? { aiSettlement: state?.aiSettlement, aiDailyLife: state?.aiDailyLife };
+}
+/**
+ * The door asked of the store's state: its live record and its active save's copy (the store's writer).
+ * @param {{ settlement?: unknown, savedSettlements?: unknown, activeSaveId?: unknown, aiSettlement?: unknown, aiDailyLife?: unknown }} state
+ * @param {unknown} oldName @param {unknown} newName @returns {HeldName | null}
+ */
+export function powerNameHeldInState(state, oldName, newName) {
+  return powerNameHeldBy(state?.settlement, oldName, newName, aiCopyOfState(state));
+}
+
+/**
  * @param {unknown} settlement the town the power belongs to
  * @param {unknown} oldName the power's present name (its own rows are not "another power")
  * @param {unknown} newName the name asked for
