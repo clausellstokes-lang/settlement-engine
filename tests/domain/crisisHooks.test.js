@@ -13,7 +13,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CAST_REASONS, CRISIS_NATURE, STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
-import { STRESS_TYPE_MAP, STRESS_TYPE_SIBLINGS } from '../../src/data/stressTypes.js';
+import { OCCUPIED_COLLABORATOR_SENTENCE, STRESS_TYPE_MAP, STRESS_TYPE_SIBLINGS } from '../../src/data/stressTypes.js';
 import { hookTruthViolations, settlementHookFacts } from '../../src/domain/coherence/hookTruth.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -347,9 +347,10 @@ describe('POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no 
     const entry = [t.stress].flat().find((e) => e?.type === 'occupied');
     expect(entry).toBeTruthy();
     const hook = crisisHookFor(t, entry);
-    expect(hook).toMatch(/collaborators include [^,.]+\.$/);
-    expectAbsentWithAnchor(hook, 'everyone here knows', 'collaborators include', 'the slot names the person and adds no fact');
-    expectAbsentWithAnchor(hook, 'recognise', 'collaborators include', 'no party clause');
+    // exactly the stored hook and the collaborator sentence with the cast's own name: nothing said of the person beyond it
+    const name = (entry.cast?.roles || []).find((r) => r.role === 'collaborator' && r.kind === 'npc')?.name;
+    expect(name).toBeTruthy();
+    expect(hook).toBe(`${STRESS_TYPE_MAP.occupied.crisisHook} ${OCCUPIED_COLLABORATOR_SENTENCE.split('{holder}').join(name)}`);
   });
   it('C city dp-city-34: the succession hook does not repeat the clause the town\'s tension already prints', () => {
     const t = bornCity('dp-city-34');
