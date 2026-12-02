@@ -1208,3 +1208,31 @@ finding outside the leak; pull request #74.
   each safe twice, rehearsed alone, after his 21:52 bytes and after its first step, then the rest of the chain with 0
   failures: HELD by the chair until the reader has judged this delta and the last one, then given to him as bytes
   assembled from the migration's text.
+- 02:11 UTC on 2026-12-02: SEC-BUILD `ACK 130-S10`; building it as a last small delta; its note: at d852428a8 a refused direct ticket insert takes no number.
+- 02:11 UTC on 2026-12-02: **READER 124d's ADDENDUM 5 (its record 92a12f063b, ADDENDUM-5-READER-124D.md; all executed unless marked): IT GIVES CUT-2's COST, AND THE
+  CHAIR'S STATEMENT OF THAT COST TO THE OWNER WAS WRONG.** (1) THE BOUNDED WALK of K12-S19 on a9652ae56 (length 4, 15
+  people, 5,100 nodes a tree, 60 replays equal): outside two orders the tip is clean (I2 0; I1 only in fr > b > f > P
+  and fr > b > f > fr: 26 record / 68 copy each); THE LINE: its record clean, its copy I1 520 and I2 600. (2) The
+  chair's suggested invariant with a possessive arm, PLANTED by the reader in scratch: I1 0, I2 0; still open: the
+  put-back short in six orders that rename before the drop (54 of 430; the line 0); a name that holds the old one (two
+  orders write an old form, 26 / 68 each); twins (L2). (3) ITS WORD: NOT closable by one invariant on the text; every
+  failure of the tip sits in a chain holding "b" (a rename to a bare base another's name carries) or "x" (another's
+  exact name); elsewhere only F1; REFUSING b AND x AT THE DOOR closes the walk but for F1 (read from the rows, not run;
+  a product rule, the owner's); without that the drop chain needs ids. (4) The every-leaf column on the 263 against the
+  line: worse: a free name 29, the drop 143, the put-back 0, the drop then a free name 148; outside K12-S18's predicate
+  only F1's 29 a act and 2 leaves of L2; inside 112 / 117, none naming a living person; the record's words in the copy
+  byte-equal throughout. (5) The limit is true in K12-S7's sense and not in plain words (112 copy sentences keep the
+  bracketed old name). (6) **WHAT THE LINE KEEPS IF 124d IS CUT (the 263): after a PLAIN FREE NAME: 1,071 record
+  sentences under the old name and 1,007 copy leaves disagreeing; after drop chains: 122 / 124 copy leaves naming
+  someone never named there, 127 broken possessives, 151 bare-base moves; the tip: none outside L2.** ITS
+  RECOMMENDATION: no sixth tip of text invariants alone; with the owner's guard, a sixth tip for F1 plus the guard, the
+  walk as the bar; without it, name the drop chain one limit for ids, or cut, at the cost in (6). NOT CHECKED: real
+  model prose; daily life; the orders for the other 248 people; length 5 and more; the guard itself; the UI on "x".
+  **THE CHAIR, corrected out loud:** at CUT-2 the chair told the owner the cut's cost would "concern people who share a
+  name"; the reader's count puts the LINE's fault on the plain rename of ANYONE. CUT-2 was decided before this figure
+  existed; on it the cut is probably the wrong trade. The builder had already built F1's cure (96e6b30f7, kept on the
+  branch). **PUT TO THE OWNER (01:1x … 02:1x UTC), nothing seated until he answers; the default until then is the cut
+  (no spend):** (A) keep the cut; (B) the guard at the rename's door (his product rule and his words to a user) and a
+  sixth tip on 96e6b30f7 with the walk as the bar; (C) no guard: the planted invariant and the drop chain named as one
+  limit for ids. The chair recommends (B). If (B) or (C): a fresh builder from HAND-OVER-TO-IDS.md and the readers'
+  records; the sixth reading asked of this same reader seat, which holds the walk.
