@@ -2228,3 +2228,6 @@ finding outside the leak; pull request #74.
   raw); the budget cases red at base and tip alike; `CLOSURE_BUDGET_BYTES` not moved; (h) the `/settlements` phone floor 865 (from 866).
   Nothing for the chair to rule. THE LANDING'S LAST GATE: the four shards equal to the line's 60 by name (`cmp.sh LANDJA`); then the
   working line is fast-forwarded to 3b04efafc.
+- 09:34 UTC on 2026-12-02: SHARDS LANDJA on 3b04efafc, seated 09:33: 1/4 session_019yED1RSsjL9wehrx2ZjDQk, 2/4 session_019yED1P8eZGhqTg7LV3yDJL, 3/4
+  session_019yED1PPDAJpPD963qawLkY, 4/4 session_019yED1QKM2H151vXrfwhUW2 (branches `lane/shard-landja-{k}of4-2026-12-01`; `cmp.sh LANDJA`).
+  JOIN A told to hold.
