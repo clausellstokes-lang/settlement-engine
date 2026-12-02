@@ -9,11 +9,13 @@ def rows(f):
 def med(xs): return statistics.median(xs) if xs else None
 want = set(sys.argv[1:]) or {'census', 'queue', 'undo', 'grid', 'stored', 'slice', 'mutants', 'lint', 'build'}
 
-if 'census' in want and (R := rows(f'{O6}/census.jsonl')):
+if 'census' in want and (R := (rows(f'{O6}/census-part1.jsonl') or []) + (rows(f'{O6}/census-part2.jsonl') or [])):
     print('=' * 100); print('CENSUS (the guard\'s reach, by its own function)')
     by = collections.defaultdict(list)
     for r in R: by[r['plan']].append(r)
-    for plan, L in by.items():
+    for plan, LA in by.items():
+        L = [r for r in LA if r.get('heavy', True)]
+        print(f"  {plan}: towns {len(LA)} (the heavy counts on {len(L)}): exact twins at birth {sum(len(r['twins']) for r in LA)} {[ (r['seed'], r['twins']) for r in LA if r['twins']][:5]}; born under another entity's name or form (L3's predicate) {sum(len(r['bornClosed']) for r in LA)} {[(r['seed'], b) for r in LA for b in r['bornClosed']][:8]}")
         closed = [r['closed'] for r in L]; words = [r['words'] for r in L]; opn = [r['open'] for r in L]
         print(f"  {plan}: towns {len(L)}, people {sum(r['people'] for r in L)}; closed per town median {med(closed)} (p10 {sorted(closed)[len(closed)//10]}, p90 {sorted(closed)[9*len(closed)//10]}, max {max(closed)}); one-word closed median {med(words)}")
         print(f"     the rename guard for the first person against its own rule: refused {sum(r.get('closedP0') or 0 for r in L)}, rule null for {sum(r['ruleAlsoNull'] or 0 for r in L)}, rule MOVES yet refused {sum(r.get('ruleMovesYetRefusedCount') or 0 for r in L)} {[ (r['seed'], r['ruleMovesYetRefused']) for r in L if r.get('ruleMovesYetRefusedCount')][:4]}")
@@ -105,7 +107,14 @@ if 'stored' in want:
     for name in ('rendered-tip-from-master', 'rendered-tip-from-line', 'rendered-line-from-tip'):
         R = rows(f'{S}/{name}.jsonl')
         if not R: continue
-        print('  RENDER', name, 'rows', len(R), 'threw', sum(1 for r in R if r.get('threw') or r.get('error')), 'keys', sorted(R[0].keys())[:12])
+        c = collections.Counter()
+        for r in R:
+            c['rows'] += 1; c['thrown'] += bool(r.get('thrown')); c['views'] += r.get('views') or 0; c['lines'] += r.get('lines') or 0
+            c['no panel'] += r.get('noPanel') or 0; c['doubled lines'] += r.get('doubledLines') or 0; c['rows with twins'] += bool(r.get('twins'))
+            c[f"{r['state']} rows"] += 1; c[f"{r['state']} doubled lines"] += r.get('doubledLines') or 0; c[f"{r['state']} no panel"] += r.get('noPanel') or 0
+        print('  RENDER', name, dict(c))
+        ex = [r for r in R if r.get('thrown') or r.get('doubledLines') or r.get('noPanel')][:3]
+        for r in ex: print('     ex', {k: r[k] for k in r if k != 'record'})
 
 if 'slice' in want:
     for T in ('base', 't6'):
