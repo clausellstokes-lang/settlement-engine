@@ -26,7 +26,7 @@ import {
 import { applyEditOp } from './settlementPendingEditWriters.js';
 import { getEffectiveValue, isEditablePath } from '../domain/userEdits.js';
 import { resolveFactionForRename } from '../domain/factionRename.js';
-import { powerNameHeldBy, aiCopyOfState } from '../domain/powerNameHeld.js';
+import { powerNameHeldBy, aiCopyOfState, powerNameHeldSentence } from '../domain/powerNameHeld.js';
 import { _resolveEntity } from './settlementSliceHelpers.js'; import { renameTownInRecord } from '../domain/townRename.js'; // point 124 K2
 
 const RECEIPT_LIMIT = 100;
@@ -175,7 +175,8 @@ function availability(kind, payload, state) {
     }
     // POINT 124e (ruling 124e-10 (3)): a name another power or a person goes by, at admission and again before apply
     const held = powerNameHeldBy(settlement, target.currentName, payload.newName, aiCopyOfState(state)); // 124e-19 (1): the copy too
-    if (held) return { ok: false, reason: held.kind === 'power' ? 'name_held_by_power' : held.kind === 'person' ? 'name_held_by_person' : 'name_carried' };
+    // 124e-24 (F7): the refusal carries its own sentence, so every stage that keeps it can say why
+    if (held) return { ok: false, reason: held.kind === 'power' ? 'name_held_by_power' : held.kind === 'person' ? 'name_held_by_person' : 'name_carried', note: powerNameHeldSentence(held) };
     return { ok: true };
   }
 
@@ -336,6 +337,8 @@ async function applyRename(get, set, intent) {
     // while the write still landed.
     const result = /** @type {any} */ (await get().renameFaction?.(payload.factionIndex, payload.newName));
     if (result?.changed) return { ok: true, status: 'applied', reason: null };
+    // 124e-24 (F7): the writer's own refusal (a name the door holds, met only now) keeps its reason and its sentence
+    if (result?.refused) return { ok: false, status: 'failed', reason: result.refused.kind === 'power' ? 'name_held_by_power' : result.refused.kind === 'person' ? 'name_held_by_person' : 'name_carried', note: powerNameHeldSentence(result.refused) };
     const after = resolveFactionForRename(get().settlement, payload.factionIndex);
     return {
       ok: false,
@@ -606,7 +609,7 @@ export async function commitPendingEditScope(get, set, selection = null) {
         result = { status: 'failed', reason: normalized.reason };
       } else {
         const live = availability(intent.kind, normalized.payload, preState);
-        if (!live.ok) result = { status: 'failed', reason: live.reason };
+        if (!live.ok) result = { status: 'failed', reason: live.reason, note: live.note };
       }
     }
 
@@ -619,7 +622,7 @@ export async function commitPendingEditScope(get, set, selection = null) {
             status: result.status,
             failureReason: result.reason,
             attempts: attempt,
-            availability: { status: 'unavailable', reason: result.reason },
+            availability: { status: 'unavailable', reason: result.reason, ...(result.note ? { note: result.note } : {}) },
           },
         );
       });
@@ -701,7 +704,7 @@ export async function commitPendingEditScope(get, set, selection = null) {
           status: 'failed',
           failureReason: result.reason,
           attempts: attempt,
-          availability: { status: 'unavailable', reason: result.reason },
+          availability: { status: 'unavailable', reason: result.reason, ...(result.note ? { note: result.note } : {}) },
           ...(result.retryable === false || !postContext ? {} : {
             baseRevision: postContext.revision,
             sourceFingerprint: postFingerprint,
@@ -797,6 +800,7 @@ export function refreshPendingEditScope(get, set, selection = null) {
   for (const intent of selected) {
     let normalized = null;
     let reason = null;
+    let note = null;
     if (intent.ownerRef?.id && intent.ownerRef.id !== context.ownerKey) {
       reason = 'owner_changed';
     } else {
@@ -804,7 +808,7 @@ export function refreshPendingEditScope(get, set, selection = null) {
       if (normalized.ok === false) reason = normalized.reason;
       else {
         const live = availability(intent.kind, normalized.payload, state);
-        if (!live.ok) reason = live.reason;
+        if (!live.ok) { reason = live.reason; note = live.note ?? null; }
       }
     }
 
@@ -819,6 +823,7 @@ export function refreshPendingEditScope(get, set, selection = null) {
             availability: {
               status: 'unavailable',
               reason: reason || 'review_refused',
+              ...(note ? { note } : {}),
             },
           },
         );

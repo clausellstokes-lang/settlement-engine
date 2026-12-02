@@ -237,6 +237,10 @@ export default function PendingChangesBar() {
               >
                 <span style={{ flex: 1, minWidth: 0, color: swatch['#3A2F18'] }}>
                   {describePendingEdit(intent, settlement)}
+                  {/* POINT 124e (124e-24, F7): a change refused before apply says why, in the refusal's own words */}
+                  {intent.availability?.note && (
+                    <span style={{ display: 'block', color: swatch.danger }}>{intent.availability.note}</span>
+                  )}
                 </span>
                 <Button
                   variant="ghost"
@@ -250,6 +254,10 @@ export default function PendingChangesBar() {
             ))}
           </ul>
         )}
+        {/* POINT 124e (124e-24, F7): the phone has no item list, so a refused change's own words are printed here */}
+        {mobile && active.filter((intent) => intent.availability?.note).map((intent) => (
+          <span key={`note-${intent.id}`} style={{ flexBasis: '100%', color: swatch.danger, lineHeight: 1.5 }}>{intent.availability.note}</span>
+        ))}
         {resultNote && (
           <span role="alert" style={{ flexBasis: '100%', color: swatch.danger, lineHeight: 1.5 }}>
             {resultNote}
