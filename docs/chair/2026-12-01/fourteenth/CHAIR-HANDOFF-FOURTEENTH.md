@@ -1454,3 +1454,19 @@ finding outside the leak; pull request #74.
   the check; a replay never does); the walk again with the guard (0 unlike birth over every chain that remains); towns
   already merged stay loadable; and the STORED-RECORD check (a town saved at the line, opened and renamed at the tip).
   Then its TIP and a reader on that sha.
+- 03:09 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-10`; building the guard red first, then the walk, the stored-record check, sizes, registers, then its TIP.
+- 03:09 UTC on 2026-12-02: **SEC-BUILD's branch tip is 3da5eed3f290ff0cc04fa534112d0200fde3bd51 (130-S10 and 130-S11; the remote tip read by the chair; its TIP line
+  not yet in) AND IT SENT THE OWNER'S ONE STEP AS BYTES (by message).** The step: a read-only PRE-CHECK (15 rows); three
+  pastes, each safe twice: A (the migration's first part WHOLE: the three functions re-stated and their guarded grant
+  lines; the builder's word, vetoable: with the grant lines alone a signed-in caller with no profile row would still
+  pass the functions' own test), 1 (the second part's loop and the sixth part), 2 separate and last (the fourth part);
+  a read-only CHECK read by VALUES (each row's "now" against its "must_be"). Its rehearsal on production's chain, each
+  paste twice and in its own transaction: alone, after the owner's 21:52 bytes, after its first step: every CHECK row
+  as it must be after the pastes and again after the rest of the chain (0 failures); 14 roads work; 5 direct doors shut.
+  **THE CHAIR ASSEMBLED THE THREE PASTES ITSELF from the migration's text at 3da5eed3f (lines 60 to 214; 215 to 237 and
+  334 to 379; 238 to 269) and compared them with the builder's message: EQUAL line for line.** They are kept in the
+  chair's session scratch, not in this record. PASSED to READER 130 as its last delta, with the two queries byte for
+  byte: asked: the delta; the three pastes assembled by it and run three ways, twice; what re-stating the functions
+  changes for four kinds of caller on production's chain; the CHECK before, between and after, each row re-opened by a
+  plant, and whether any row could read right while a door is open on a server that prints a rule's text differently;
+  its WHOLE WORD on point 130. THE STEP GOES TO THE OWNER ONLY AFTER THAT ADDENDUM.
