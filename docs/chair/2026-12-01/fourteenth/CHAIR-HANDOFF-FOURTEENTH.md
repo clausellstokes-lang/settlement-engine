@@ -2151,3 +2151,12 @@ finding outside the leak; pull request #74.
   confirmation, the security SQL step (v2), the repository's visibility. FOR THE CHAIR NEXT: #77 re-based by GitHub onto the new master (its
   own commits only); the `appliedHead` / CURRENT_STATE follow-up when he says 204 is applied; OD-6 (#74's work brought up to date, its
   pull request) is now due.
+- 08:37 UTC on 2026-12-02: **THE OWNER'S WORD (about 08:34 UTC): "Then 77". NOT DONE: GITHUB REFUSED THE MERGE BY MASTER'S OWN RULESET ("Repository rule violations
+  found: 2 of 6 required status checks are expected"); THE REFUSAL STANDS.** #77 marked ready (no longer a draft) at his word. The ruleset
+  "Master" (active, no bypass actor) requires `Validate, test, build`, `Chromium end-to-end` and `Edge function execution tests (Deno)`.
+  On #77's head 2fc6d1f40: the browser job's re-run GREEN (the cancellation was the runner's); the Deno job green; `Validate, test, build`
+  is the summary of validation, lint, types, the test ratchet and the build: RED while the audit job is red on the `ws` advisory (the test
+  ratchet's re-run still running). SO NO PULL REQUEST CAN MERGE INTO MASTER UNTIL `ws` MOVES: DEPS-WS's governed rung is the gate for #77
+  and for everything after it. PLAN, unchanged in substance: DEPS-WS's branch merged into #77's with the 60 s budget commit (b51f4fe23,
+  local), the lighting census by its door if titles move, ONE push (the hook's whole suite), CI; when the three required checks are green
+  the chair merges #77 at this same word of the owner's, unless he says otherwise before then.
