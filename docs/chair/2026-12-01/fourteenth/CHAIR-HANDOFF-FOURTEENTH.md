@@ -2457,3 +2457,9 @@ finding outside the leak; pull request #74.
   124d vs 124e, `tests/property/editCorpusRatchet.test.js`: the pinned pair measured on the merged tree: the union [22, 2] set if
   measured, else a stop. (5) 124d vs 124e, `vite.config.js`: both lazy modules and both notes; both still lazy in the build. A NOTE FOR
   THE NEXT RELEASE: six points built side by side on one base met in eight files; the dry run before the merges found it in three minutes.
+- 13:14 UTC on 2026-12-02: **READER 127's CONFIRMATION: STANDS WITH NAMED LIMITS ON e123fd768 (its record 51ba1f911). POINT 127 IS READ AT ITS FINAL SHA, after six
+  readings and a change of design (127-33).** Rendered, 122 envoys: her own NPCs tab one word, owner 122 of 122, players 122 of 122 (0 of
+  122 at 9220b607e); the realm's register one word; births equal 9220b607e, 1,800 of 1,800; the ledger stores the line's word 122 of 122;
+  `tests/lint` 4 = 4 by name and message; first paint +2,201 raw / +861 gzip / +954 Brotli by its build, the budget test agreeing (the
+  tip's Brotli is +954; +898 was 9220b607e's). Its sha SENT to JOIN B (`now`), to merge third. STANDING NOW: 127 e123fd768; 128 f6e81a0fa;
+  129 and 130 LANDED; 124e a3fce7863 (124e-25, the owner's veto open); 124d: its last reading running.
