@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "06a133126bf0a3bab03702922038fab93c6e4562",
-  "measuredBy": "JOIN B",
+  "measuredAtSha": "8225d0c1fbf4d2e5cacd40c179323185f532cc9f",
+  "measuredBy": "THE CLOSE",
   "date": "2026-12-02",
-  "note": "JB-12: one seeded arm in tests/ui/chronicleSnapshotShape.test.jsx (point 127)",
-  "files": 3977,
-  "parked": 537,
-  "credited": 3440,
-  "titles": 32968,
-  "suiteTitles": 9287
+  "note": "THE CLOSE: master 8faa616da merged into the line (the cure and the git-fixture door test files), the head 214 test, the renamed migration213 test",
+  "files": 3988,
+  "parked": 539,
+  "credited": 3449,
+  "titles": 33066,
+  "suiteTitles": 9318
 }
