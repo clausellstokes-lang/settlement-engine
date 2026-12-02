@@ -1,4 +1,4 @@
--- Settlement Generator — Migration 209
+-- Settlement Generator — Migration 210
 -- THE SURVEYOR IS PREMIUM ONLY (lane TIER-PARITY-FIX, 2026-11-09).
 --
 -- The owner's tier law, 2026-11-09, verbatim: "the only thing that is premium abd up is up is
@@ -78,4 +78,4 @@ revoke all on function public.has_surveyor_entitlement() from public;
 grant execute on function public.has_surveyor_entitlement() to authenticated;
 
 comment on function public.has_surveyor_entitlement is
-  'True iff the CALLER may reach the Surveyor (the AI control surface): privileged staff, OR an active premium tier (Cartographer and above, Founders as lifetime premium; 024 current_user_has_premium_access), OR an active surveyor_entitlements row granted by staff (source ''grant''). The owner, 2026-11-09: the Surveyor is premium only (migration 209). The sim never calls it.';
+  'True iff the CALLER may reach the Surveyor (the AI control surface): privileged staff, OR an active premium tier (Cartographer and above, Founders as lifetime premium; 024 current_user_has_premium_access), OR an active surveyor_entitlements row granted by staff (source ''grant''). The owner, 2026-11-09: the Surveyor is premium only (migration 210). The sim never calls it.';

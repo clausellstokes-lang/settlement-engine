@@ -1,11 +1,11 @@
 /**
  * serverOwnedColumns.pglite.test.js — what an OWNER may change on their own settlement or
- * campaign row (GRANTS-1, ruling G1 §6(iii); migration 211 part D).
+ * campaign row (GRANTS-1, ruling G1 §6(iii); migration 212 part D).
  *
  * THE HOLE IT CLOSES: the owner's UPDATE policy on settlements and saved_maps scopes the ROW
  * and pins no column. Before 211, an owner whose settlement a staff member had banned and
  * soft-deleted could clear both (171 says "no user policy grants them"), publish it again,
- * and feature, curate and count it as they liked. 211 part D adds a SECURITY INVOKER guard
+ * and feature, curate and count it as they liked. 212 part D adds a SECURITY INVOKER guard
  * that refuses anon and authenticated a change to the columns the server owns. The server's
  * own SECURITY DEFINER writers run as their owner and still write: one call each below.
  *
@@ -173,7 +173,7 @@ const changed = (c) => (c.data_type === 'boolean' ? `not coalesce(${c.column_nam
   : /timestamp|date/.test(c.data_type) ? `coalesce(${c.column_name} + interval '1 day', now())`
   : c.data_type === 'uuid' ? `'${OWNER_ID}'::uuid` : `coalesce(${c.column_name}, '') || 'x'`);
 
-describe('an owner cannot change a SERVER column of their own row (211 part D)', () => {
+describe('an owner cannot change a SERVER column of their own row (212 part D)', () => {
   for (const [t, key] of [['settlements', 'settlement'], ['saved_maps', 'map']]) {
     it(`${t}: every SERVER column is refused to its owner`, async () => {
       const passed = [];

@@ -1,7 +1,7 @@
 /**
- * requestFingerprint.ts — the fingerprint generate-narrative stores with a request claim (migration 212).
+ * requestFingerprint.ts — the fingerprint generate-narrative stores with a request claim (migration 213).
  *
- * A claim (claim_ai_request, migration 119) is keyed by the caller's request key. 212 stores this
+ * A claim (claim_ai_request, migration 119) is keyed by the caller's request key. 213 stores this
  * fingerprint with the first claim, and a repeat of the key reports whether its own fingerprint matches
  * (same_request). The handler refuses every repeat: a different request under a used key, and the same
  * request again (it is already generating, or has finished). Nothing is charged and nothing is generated

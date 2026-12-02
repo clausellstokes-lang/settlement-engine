@@ -4,7 +4,7 @@
 --   to anon and authenticated standing; the two roles are now revoked by name
 --   (migration 113's idiom). Pinned: tests/security/engineGenerationReport.pglite.test.js.
 -- ────────────────────────────────────────────────────────────────────────────
--- 204_engine_generation_report.sql — the READ half of the engine service's cost
+-- 205_engine_generation_report.sql — the READ half of the engine service's cost
 -- log (ENGINE-5 unit 4; docs/DESIGN_ENGINE_SERVICE.md "Every call logged with its
 -- cost; a daily total on the admin analytics panel").
 --

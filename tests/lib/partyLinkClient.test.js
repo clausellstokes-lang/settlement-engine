@@ -160,7 +160,7 @@ describe('R4: the party link fails closed to the default veil', () => {
 });
 
 // R8 (VEIL-FIX re-review, 2026-11-10): the link's response carries the veil marker and its mode but
-// never the export's frozen snapshot (208 strips $veil.snapshot). The client's link branch then
+// never the export's frozen snapshot (209 strips $veil.snapshot). The client's link branch then
 // renders the LIVE sanitized dossier — pinned here (it held before R8; this is the read R8 relies on).
 describe('R8: a snapshot-mode share with its snapshot stripped renders the live dossier on the link', () => {
   it('mode snapshot, no snapshot: the live dossier renders and no frozen copy is claimed', async () => {

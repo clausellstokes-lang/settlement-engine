@@ -1265,7 +1265,7 @@ export async function handleGenerateNarrative(
       }
     }
 
-    // ── REQUEST IDEMPOTENCY CLAIM (migrations 119, 212) — the OUTERMOST money gate ──
+    // ── REQUEST IDEMPOTENCY CLAIM (migrations 119, 213) — the OUTERMOST money gate ──
     // Before the free-narrative claim AND spend_credits, claim the logical request
     // by its key, with the request's fingerprint (type, settlement, guidance: 212).
     // Placed AFTER the reservation + rate limit so those guards still apply, and

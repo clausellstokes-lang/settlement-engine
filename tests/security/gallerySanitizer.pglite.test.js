@@ -161,11 +161,11 @@ describe('gallery public-JSON sanitizer — net-current execution (pglite)', () 
     expect(out.judgment).toBeUndefined();
   });
 
-  // THE PEOPLE CAR'S THREE RETIRED KEYS, EXECUTED (migration 205, FIX-EXPORT-KEYS 2026-11-07; the
+  // THE PEOPLE CAR'S THREE RETIRED KEYS, EXECUTED (migration 206, FIX-EXPORT-KEYS 2026-11-07; the
   // owner's word: the export allowlist's dead keys go before the deploy). A record published before
   // the car still carries them in its stored row; the projection must not. Anchored: the record's
   // live neighbours (the powers, the card's name and role) survive the same call.
-  it('drops the retired grouping and the two retired NPC faction fields; the powers and the card stay (205)', async () => {
+  it('drops the retired grouping and the two retired NPC faction fields; the powers and the card stay (206)', async () => {
     const out = await sanitize({
       name: 'Brackwater',
       factions: [{ name: 'The Salt Circle', dominantCategory: 'government', members: [{ name: 'Aldric' }] }],
@@ -280,13 +280,13 @@ describe('gallery per-member overrides — net-current execution (pglite)', () =
   });
 });
 
-// ── 206: THE CARD'S VEIL BIT (FIX-PUBLIC-VEIL, the chair's ruling of 2026-11-07, shape (a)) ──
+// ── 207: THE CARD'S VEIL BIT (FIX-PUBLIC-VEIL, the chair's ruling of 2026-11-07, shape (a)) ──
 // Every writer of a card's `institution` stamps `institution.veiled` at birth from ONE predicate
 // (src/domain/people/cardVeil.js); the sanitizer and its client twin READ the bit. Where it is false
 // the house is public (institution, title, role, memberships); where it is true or ABSENT the face
-// is bare (fail-closed); a card with no institution record is 205's projection exactly. Each proof
+// is bare (fail-closed); a card with no institution record is 206's projection exactly. Each proof
 // is EXECUTED on the net-current SQL and compared field for field with toPublicSafe.
-describe('206 — the card\'s veil bit: a face\'s house is public only where veiled is false (pglite)', () => {
+describe('207 — the card\'s veil bit: a face\'s house is public only where veiled is false (pglite)', () => {
   let vdb;
   const sanitizeV = async (obj) =>
     (await vdb.query(`select public._gallery_sanitize_public_json($1::jsonb) as out`, [JSON.stringify(obj)])).rows[0].out;
@@ -324,7 +324,7 @@ describe('206 — the card\'s veil bit: a face\'s house is public only where vei
   // a DM's person after the v1 -> v2 migration (institution null, memberships moved from factionAffiliation)
   const DM_PERSON = { id: 'npc.dm_mara', name: 'Mara', title: 'Captain', role: 'Captain', ...BODY, institution: null,
     memberships: [{ power: 'The Watch', rank: null, share: null }] };
-  // a malformed institution value (no kind / key): no house record, so 205's projection on both sides
+  // a malformed institution value (no kind / key): no house record, so 206's projection on both sides
   const MALFORMED = { id: 'npc.odd', name: 'Odd Fellow', title: 'Warden', role: 'Warden', ...BODY,
     institution: { title: 'the warden', veiled: false }, memberships: [{ power: 'The Crown', rank: 1, share: 1, veiled: false }] };
   const ALL = [INFILTRATOR, GUILDMASTER, PRIEST, MAGISTRATE, UNSTAMPED, PRE_CAR, DM_PERSON, MALFORMED];
@@ -332,11 +332,12 @@ describe('206 — the card\'s veil bit: a face\'s house is public only where vei
   beforeAll(async () => {
     vdb = new PGlite();
     await vdb.exec('create schema if not exists public;');
+    await vdb.exec(netCurrentFunctionsSql()); // THE CLOSE (2026-12-02): 204's helpers, which the net-current sanitizer's root call (214) ends in
     await vdb.exec(SANITIZER.sql);
   }, PGLITE_BOOT_TIMEOUT_MS);
 
-  it('the net-current sanitizer is 206 or later, and its two house constants equal the client twin\'s', async () => {
-    expect(Number(String(SANITIZER.file).split('_')[0])).toBeGreaterThanOrEqual(206);
+  it('the net-current sanitizer is 207 or later, and its two house constants equal the client twin\'s', async () => {
+    expect(Number(String(SANITIZER.file).split('_')[0])).toBeGreaterThanOrEqual(207);
     const { NPC_HOUSE_KEYS, NPC_HOUSE_NAMED_KEYS } = await import('../../src/domain/display/publicSafe.js');
     expect(sqlArray('npc_house_keys')).toEqual([...NPC_HOUSE_KEYS].sort());
     expect(sqlArray('npc_house_named')).toEqual([...NPC_HOUSE_NAMED_KEYS].sort());
@@ -376,7 +377,7 @@ describe('206 — the card\'s veil bit: a face\'s house is public only where vei
     expect(npc.title).toBe('the priest');
     expect(npc.role).toBe('the priest');
     expect(npc.memberships).toEqual(PRIEST.memberships);
-    // and nothing of the DM's: the rest of the card is 205's allowlist
+    // and nothing of the DM's: the rest of the card is 206's allowlist
     for (const k of ['goal', 'secret', 'power']) expect(k in npc, k).toBe(false);
   });
 
@@ -400,13 +401,13 @@ describe('206 — the card\'s veil bit: a face\'s house is public only where vei
     for (const k of ['institution', 'title', 'role', 'memberships']) expect(k in npc, k).toBe(false);
   });
 
-  it('a pre-car NPC row is unchanged by the rule: 205\'s projection, title and role kept', async () => {
+  it('a pre-car NPC row is unchanged by the rule: 206\'s projection, title and role kept', async () => {
     const npc = (await sanitizeV({ npcs: [PRE_CAR] })).npcs[0];
     expect(npc).toEqual({ id: 'npc.old_tom', name: 'Old Tom', title: 'Laird', role: 'Blacksmith', category: 'economy',
       personality: 'wary', physical: 'tall', presentation: 'plain', influence: 'high' });
   });
 
-  it('a malformed institution value (no kind or key) is no house record: 205\'s projection, nothing of the house', async () => {
+  it('a malformed institution value (no kind or key) is no house record: 206\'s projection, nothing of the house', async () => {
     const npc = (await sanitizeV({ npcs: [MALFORMED] })).npcs[0];
     expect(npc.title).toBe('Warden');
     expect('institution' in npc).toBe(false);
@@ -443,11 +444,11 @@ describe('206 — the card\'s veil bit: a face\'s house is public only where vei
   });
 });
 
-// ── 206, SECOND SEAT: THE HIDDEN POWER AND A VEILED FACE'S TIES (the chair's ruling of 2026-11-08) ──
+// ── 207, SECOND SEAT: THE HIDDEN POWER AND A VEILED FACE'S TIES (the chair's ruling of 2026-11-08) ──
 // A hidden power's own row and its NAME leave the public JSON (the row, the crisis cast's stakes, the
 // conflicts naming it, another row's niche contest, any other string, masked); the stress TYPE stays.
 // A veiled face's title leaves its ties (npc1Role for the `from` end, npc2Role for the `to` end).
-describe('206 (second seat) — the hidden power is not public, and a veiled face\'s ties carry no title (pglite)', () => {
+describe('207 (second seat) — the hidden power is not public, and a veiled face\'s ties carry no title (pglite)', () => {
   let hdb;
   const sanitizeH = async (obj) =>
     (await hdb.query(`select public._gallery_sanitize_public_json($1::jsonb) as out`, [JSON.stringify(obj)])).rows[0].out;
@@ -481,6 +482,7 @@ describe('206 (second seat) — the hidden power is not public, and a veiled fac
   beforeAll(async () => {
     hdb = new PGlite();
     await hdb.exec('create schema if not exists public;');
+    await hdb.exec(netCurrentFunctionsSql()); // THE CLOSE (2026-12-02): 204's helpers, which the net-current sanitizer's root call (214) ends in
     await hdb.exec(SANITIZER.sql);
   }, PGLITE_BOOT_TIMEOUT_MS);
 
@@ -554,10 +556,10 @@ describe('206 (second seat) — the hidden power is not public, and a veiled fac
 });
 
 // ── R5 (VEIL-FIX, the pre-deploy review of 2026-11-10, finding 4): THE NAME MASK WALKS THE DOCUMENT ──
-// 206/207/210 masked a hidden power's name by `replace` over the JSON TEXT, so a name that matched
+// 207/207/210 masked a hidden power's name by `replace` over the JSON TEXT, so a name that matched
 // text outside a string raised (`true`, `null`, `1`, a single space, `{`) and a name equal to a key
 // rewrote the key (`name`, `id`, `text`); a substring hit the settlement's own name; and a row
-// stamped hidden with no `faction` stayed public, its description and all. 210 (the last restatement)
+// stamped hidden with no `faction` stayed public, its description and all. 211 (the last restatement)
 // now masks inside string VALUES only by walking the document — never a key, never the settlement's
 // own top-level `name` — skips an empty or whitespace-only name, and removes every row stamped
 // hidden whatever its `faction`. The client twin (publicSafe.js :: publicVeilPass) holds field for field.
@@ -579,6 +581,7 @@ describe('R5 — the hidden-power name mask walks string values (pglite + the cl
 
   beforeAll(async () => {
     mdb = new PGlite();
+    await mdb.exec(netCurrentFunctionsSql()); // THE CLOSE (2026-12-02): 204's helpers, which the net-current sanitizer's root call (214) ends in
     await mdb.exec('create schema if not exists public;');
     await mdb.exec(SANITIZER.sql);
   }, PGLITE_BOOT_TIMEOUT_MS);
@@ -647,12 +650,12 @@ describe('R5 — the hidden-power name mask walks string values (pglite + the cl
   });
 });
 
-// R10 (VEIL-FIX re-review, 2026-11-10): EVERY RESTATEMENT SOUND ALONE. 206, 207 and 210 each restate
+// R10 (VEIL-FIX re-review, 2026-11-10): EVERY RESTATEMENT SOUND ALONE. 207, 208 and 211 each restate
 // _gallery_sanitize_public_json; a push that stops between files leaves whichever body applied last, and
 // a rollback re-applies an earlier one. So each file's OWN body carries the corrected mask and hidden-row
 // removal: the R5 cases run on all three bodies, each in its own database.
-describe('R10 — the corrected mask in every restatement (206, 207 and 210, each body alone)', () => {
-  const BODIES = ['206_public_card_veil_bit.sql', '207_public_hall_capture_veil.sql', '210_public_prose_text_projection.sql'];
+describe('R10 — the corrected mask in every restatement (207, 208 and 211, each body alone)', () => {
+  const BODIES = ['207_public_card_veil_bit.sql', '208_public_hall_capture_veil.sql', '211_public_prose_text_projection.sql'];
   /** @type {Record<string, PGlite>} */
   const dbs = {};
   beforeAll(async () => {
@@ -705,7 +708,7 @@ describe('R10 — the corrected mask in every restatement (206, 207 and 210, eac
 // every leaf whose last path element is `id`, and `publicProse.v`; the blank test is one explicit class
 // on both sides. Run on each restatement's own body and against the client twin.
 describe('R11 — the mask skips ids and the prose format tag; one blank test on both sides', () => {
-  const BODIES = ['206_public_card_veil_bit.sql', '207_public_hall_capture_veil.sql', '210_public_prose_text_projection.sql'];
+  const BODIES = ['207_public_card_veil_bit.sql', '208_public_hall_capture_veil.sql', '211_public_prose_text_projection.sql'];
   /** @type {Record<string, PGlite>} */
   const dbs = {};
   beforeAll(async () => {
@@ -739,7 +742,7 @@ describe('R11 — the mask skips ids and the prose format tag; one blank test on
       expect(out.npcs[0].id, file).toBe('npc-1');
       expect(out.powerStructure.factions[0].id, file).toBe('power-1');
       expect(out.powerStructure.factions[0].desc, file).toBe('They watch an unseen interest closely.');
-      if (file.startsWith('210')) {
+      if (file.startsWith('211')) {
         expect(out.publicProse.v, file).toBe('pp-1');
         expect(out.publicProse.blocks['general:overview'].text, file).toBe('Talk of an unseen interest fills the square.');
         expect(await clientOf(town('1')), file).toEqual(out);
@@ -752,7 +755,7 @@ describe('R11 — the mask skips ids and the prose format tag; one blank test on
       const out = await run(file, town(' '));
       expect(out.powerStructure.factions[0].desc, file).toBe('They watch   closely.');
       expect(out.powerStructure.factions.map((f) => f.faction), file).toEqual(['Elder Council']);
-      if (file.startsWith('210')) expect(await clientOf(town(' ')), file).toEqual(out);
+      if (file.startsWith('211')) expect(await clientOf(town(' ')), file).toEqual(out);
     }
   });
 });

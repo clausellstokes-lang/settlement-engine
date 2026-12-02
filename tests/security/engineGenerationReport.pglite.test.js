@@ -1,5 +1,5 @@
 /**
- * engineGenerationReport.pglite.test.js — migration 204's report, executed (ENGINE-5 unit 4).
+ * engineGenerationReport.pglite.test.js — migration 205's report, executed (ENGINE-5 unit 4).
  *
  * `report_engine_generations()` reads the engine service's cost log (the `engine_generate`
  * rows engine-generate writes to public.analytics_events) and answers today's and this month's
@@ -10,7 +10,7 @@
  *
  * The privilege pin models a hosted Supabase project's DEFAULT PRIVILEGES (new functions in
  * `public` granted EXECUTE to anon and authenticated BY NAME): `revoke … from public` alone
- * leaves those grants standing (the pre-deploy review of 2026-11-10, finding 8), so 204 names
+ * leaves those grants standing (the pre-deploy review of 2026-11-10, finding 8), so 205 names
  * the two roles as migration 113 does.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -18,7 +18,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const MIG_204 = resolve(process.cwd(), 'supabase/migrations/204_engine_generation_report.sql');
+const MIG_205 = resolve(process.cwd(), 'supabase/migrations/205_engine_generation_report.sql');
 
 let db;
 const rows = async (sql, params = []) => (await db.query(sql, params)).rows;
@@ -38,7 +38,7 @@ beforeAll(async () => {
       created_at timestamptz not null default now()
     );
   `);
-  await db.exec(readFileSync(MIG_204, 'utf8'));
+  await db.exec(readFileSync(MIG_205, 'utf8'));
   const insert = (event, props, at) => db.query(
     'insert into public.analytics_events (event, props, created_at) values ($1, $2::jsonb, ' + at + ')',
     [event, JSON.stringify(props)],
@@ -55,7 +55,7 @@ beforeAll(async () => {
   await insert('generation_completed', { op: 'generate', outcome: 'ok' }, 'now()');
 }, 120_000);
 
-describe('report_engine_generations (migration 204)', () => {
+describe('report_engine_generations (migration 205)', () => {
   it('counts engine_generate rows today and this month by op and outcome', async () => {
     const [{ first }] = await rows("select date_trunc('day', now()) = date_trunc('month', now()) as first");
     const got = (await rows('select * from public.report_engine_generations()'))

@@ -4,7 +4,7 @@
 /**
  * adminEngineGenerationsLine.test.jsx — the admin analytics panel's one engine line
  * (ENGINE-5 unit 4): generations today and this month, by op and outcome, rendered from a
- * stubbed reader of report_engine_generations' rows (migration 204), and the default reader
+ * stubbed reader of report_engine_generations' rows (migration 205), and the default reader
  * asks admin-actions for the `engine_generations` dashboard.
  */
 import { cleanup, render, screen, waitFor } from '@testing-library/react';

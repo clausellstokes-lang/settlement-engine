@@ -1,5 +1,5 @@
 -- ────────────────────────────────────────────────────────────────────────────
--- 212_close_staff_comment_seat_bucket_paths.sql — five closures for point 130 (the fourteenth
+-- 213_close_staff_comment_seat_bucket_paths.sql — five closures for point 130 (the fourteenth
 -- chair's SEC-BUILD, 2026-12-01). Every statement is guarded by the existence of what it names,
 -- or idempotent by its own form, so the file is safe to run twice.
 --
@@ -23,7 +23,7 @@
 --           caller's own folder. The buckets stay public: their files are still served at their
 --           public URLs by the storage server, which does not read these rules. Each bucket's block
 --           catches a refusal of privilege on storage.objects and raises a WARNING that its rules
---           were NOT changed, so the rest of 212 still applies.
+--           were NOT changed, so the rest of 213 still applies.
 --   PART 5  public.ai_request_claims (119) gains request_fingerprint; claim_ai_request takes it as
 --           a fourth argument, stores it with the claim, and reports on a repeat whether the
 --           fingerprints match (same_request). The three-argument form is replaced (a second
@@ -38,7 +38,7 @@
 --           ("Users update own support ticket", 055) is removed (no page updates a ticket; staff keep
 --           their own rule).
 --
--- Pinned by: tests/security/migration212AccessClosures.pglite.test.js (parts 1 to 4, each shown
+-- Pinned by: tests/security/migration213AccessClosures.pglite.test.js (parts 1 to 4, each shown
 --   before and after on the hosted-default chain, with its legitimate road),
 --   tests/security/aiRequestIdempotency.pglite.test.js (part 5), and the register
 --   tests/security/functionGrantClasses.js with tests/security/hostedDefaultGrants.pglite.test.js.
@@ -231,7 +231,7 @@ begin
      order by 1, 2
   loop
     execute format('drop policy %I on public.%I', r.policyname, r.tablename);
-    raise notice '212: dropped the % rule "%" on public.% (written only through its functions)', r.cmd, r.policyname, r.tablename;
+    raise notice '213: dropped the % rule "%" on public.% (written only through its functions)', r.cmd, r.policyname, r.tablename;
   end loop;
 end $$;
 
@@ -243,7 +243,7 @@ do $$ begin if to_regclass('storage.objects') is not null then
     create policy "gallery images: owner reads own folder" on storage.objects for select
       using (bucket_id = 'gallery-images' and (storage.foldername(name))[1] = auth.uid()::text);
   exception when insufficient_privilege then
-    raise warning '212: the read rules of the gallery-images bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
+    raise warning '213: the read rules of the gallery-images bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
   end;
 end if; end $$;
 do $$ begin if to_regclass('storage.objects') is not null then
@@ -253,7 +253,7 @@ do $$ begin if to_regclass('storage.objects') is not null then
     create policy "map backdrops: owner reads own folder" on storage.objects for select
       using (bucket_id = 'map-backdrops' and (storage.foldername(name))[1] = auth.uid()::text);
   exception when insufficient_privilege then
-    raise warning '212: the read rules of the map-backdrops bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
+    raise warning '213: the read rules of the map-backdrops bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
   end;
 end if; end $$;
 do $$ begin if to_regclass('storage.objects') is not null then
@@ -263,7 +263,7 @@ do $$ begin if to_regclass('storage.objects') is not null then
     create policy "avatars: owner reads own folder" on storage.objects for select
       using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
   exception when insufficient_privilege then
-    raise warning '212: the read rules of the avatars bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
+    raise warning '213: the read rules of the avatars bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
   end;
 end if; end $$;
 
@@ -329,7 +329,7 @@ revoke all on function public.claim_ai_request(uuid, text, integer, text) from p
 grant execute on function public.claim_ai_request(uuid, text, integer, text) to service_role;
 
 comment on function public.claim_ai_request(uuid, text, integer, text) is
-  'Atomically claim a logical AI request (119, 212): prunes a stale (> p_ttl_seconds) row for (p_user,p_key), then INSERT ... ON CONFLICT DO NOTHING, storing p_fingerprint. Returns {duplicate:false} for the winner, or {duplicate:true, spend_id, same_request} for a repeat within the TTL (same_request: both fingerprints present and equal). Service-role only.';
+  'Atomically claim a logical AI request (119, 213): prunes a stale (> p_ttl_seconds) row for (p_user,p_key), then INSERT ... ON CONFLICT DO NOTHING, storing p_fingerprint. Returns {duplicate:false} for the winner, or {duplicate:true, spend_id, same_request} for a repeat within the TTL (same_request: both fingerprints present and equal). Service-role only.';
 
 -- ════ PART 6: support_messages, a new ticket's staff-owned columns ════
 -- The user UPDATE rule (055, "Users update own support ticket") already holds status, priority, assignee,

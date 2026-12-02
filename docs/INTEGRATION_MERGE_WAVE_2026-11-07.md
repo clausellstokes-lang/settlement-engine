@@ -305,21 +305,21 @@ points. Where it goes is the chair's ruling.
 
 ## 7. The deploy steps (the owner's hand)
 
-**Migration 205 (FIX-EXPORT-KEYS, its record §9).** One database function, the gallery's sanitizer. Afterwards the
+**Migration 206 (FIX-EXPORT-KEYS, its record §9).** One database function, the gallery's sanitizer. Afterwards the
 public gallery stops showing three old fields the new generator no longer writes. Apply it before, or in the same
 sitting as, the Vercel deploy. From a clean checkout of the deployed commit:
 1. Optional: `npm run ops:migrations:rehearse`.
-2. `npx supabase@2.122.0 db push`. The dry run must list exactly 204, 205 and 206. If it lists anything else, stop.
+2. `npx supabase@2.122.0 db push`. The dry run must list exactly 205, 206 and 207. If it lists anything else, stop.
 3. Bump `supabase/applied-head.json`, then run `SUPABASE_MIGRATION_HEAD=<head> node scripts/check-migration-head.mjs`.
 4. Deploy on Vercel, then run `docs/ops/POST_DEPLOY_VERIFICATION_RUNBOOK.md`.
 
-Never run `migration repair --status reverted`. Rollback: a new migration that recreates 189's version (205's
+Never run `migration repair --status reverted`. Rollback: a new migration that recreates 189's version (206's
 `@rollback`), or revert or promote on Vercel.
 
-**Migration 206 (FIX-PUBLIC-VEIL, its record §10)** goes in the SAME push as 205, after it, so the dry run lists 204,
-205 and 206 and the head goes to 206. The public face of a criminal house or a hidden power shows only its name. A
+**Migration 207 (FIX-PUBLIC-VEIL, its record §10)** goes in the SAME push as 206, after it, so the dry run lists 205,
+206 and 207 and the head goes to 207. The public face of a criminal house or a hidden power shows only its name. A
 hidden power leaves the public page, its name masked as "an unseen interest". An ordinary house's face shows its house,
-title and open powers. No data is touched. Rollback: recreate 205's version (206's `@rollback`).
+title and open powers. No data is touched. Rollback: recreate 206's version (207's `@rollback`).
 
 ## 8. CONFIRMED vs PLAUSIBLE
 

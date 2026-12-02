@@ -228,7 +228,7 @@ describe('SurveyorDoor — entitlement (the marker law)', () => {
   // RE-KEYED BY CAUSE (lane TIER-PARITY-FIX, 2026-11-09; the owner: the Surveyor is
   // "Premium only"): the Cartographer premium is now the Surveyor's holder and the free
   // account is refused; Founders (lifetime premium) and staff are admitted; the server's own
-  // answer (209: premium ∨ staff ∨ a staff grant) is honoured so client and server agree.
+  // answer (210: premium ∨ staff ∨ a staff grant) is honoured so client and server agree.
   it('isSurveyorTier chokepoint: premium (Founders folded in) OR staff OR the server\'s answer; free refused', () => {
     expect(isSurveyorTier({ tier: 'premium' })).toBe(true); // Cartographer — the door
     expect(isSurveyorTier({ isFounder: true })).toBe(true);

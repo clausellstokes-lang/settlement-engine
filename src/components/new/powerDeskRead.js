@@ -138,7 +138,7 @@ export function powerDeskReadings(settlement, opts = {}) {
  * The governance account paragraph (OWNER-WORDS-DOSSIER item 3), gated: on a shared page, the
  * paragraph the owner's player view read off the record, shipped as `power:governance` (`{text}`).
  * AUDIENCE-GATED (VEIL-FIX R2, the chair's ruling of 2026-11-10 on the pre-deploy review's
- * finding 2; 207's law): the PLAYER view reads the record AFTER the public strip
+ * finding 2; 208's law): the PLAYER view reads the record AFTER the public strip
  * (publicSafe.js :: publicVeiledRecordOf) — no capture or corrupted tie, no tie carrying a
  * capture state, no hidden power, no veiled face's title or role — so the paragraph says nothing
  * the sanitizer strips; the DM's own view reads the record itself.

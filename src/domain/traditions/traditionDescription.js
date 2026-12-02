@@ -54,7 +54,7 @@
  *                       apostrophes, case-folded, a held word less its end apostrophes and possessive 's, a qualifier's
  *                       words in, HELD_NAME_STOP_WORDS out, an event word that begins with a held word caught), with the
  *                       whole name, full and bare, as its floor: wider than any by-name withholding, a hidden house's
- *                       bare form (migration 212's sweep) among them.
+ *                       bare form (migration 213's sweep) among them.
  *   S3 economy          RANKS the fitting income (chief / lesser) and COUNTS the incomes ('only') over the view's
  *                       incomeSources: the criminal income row (`isCriminal: true`), the one row the veil withholds whole
  *                       (gallerySecondHomes.js :: withholdCriminalIncome, on the veil lane), is out of the view.
@@ -594,7 +594,7 @@ function compose(recIn, settlementIn, audience, taken) {
     const graded = (e) => [e.severity].flat().some((v) => DEAD_EVENT_SEVERITIES.includes(str(v)));
     // CTR11 (TRAD-3 unit 4, the chair's item 3): a reader chooses only among events whose name holds no house, person or
     // power name of the WHOLE record (a name veil-22's sweep would take the event whole by), and names it by its kind;
-    // "holds" by the chair's word rule (TRAD-4 unit 7, holdsAName: no word shared, wider than 212's bare-form sweep).
+    // "holds" by the chair's word rule (TRAD-4 unit 7, holdsAName: no word shared, wider than 213's bare-form sweep).
     const held = reader ? heldNamesOf(whole) : [];
     const event = listOf(history.historicalEvents).map(recordOf)
       .filter((e) => DEAD_EVENTS.has(str(e.templateType)) && graded(e) && str(e.name) && Number.isFinite(Number(e.yearsAgo)) && Number(e.yearsAgo) >= 1)

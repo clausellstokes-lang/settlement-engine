@@ -1,10 +1,10 @@
 /**
  * galleryUnlisted.pglite.test.js — the party link (V-20 unlisted sharing, migration
- * 168, as amended by migration 208) + V-13 FEATURED.
+ * 168, as amended by migration 209) + V-13 FEATURED.
  *
  * EXECUTION tests (galleryReactions.pglite idiom): auth.uid() + account_is_active()
  * are settable-GUC stubs; the REAL RPC bodies run inside in-process Postgres — 168's
- * functions first, then migration 208 applied whole over them (its backfill, its
+ * functions first, then migration 209 applied whole over them (its backfill, its
  * constraint and its five recreated settlement RPCs), plus the real publish (105) and
  * unpublish (059), the real per-member splice (092's key, 093's apply) and the real
  * gallery read get_gallery_dossier (147) over a stubbed tile view.
@@ -38,14 +38,14 @@ const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget —
 
 const dir = resolve(process.cwd(), 'supabase', 'migrations');
 const MIG = resolve(dir, '168_gallery_visibility_and_featured.sql');
-const MIG_208 = resolve(dir, '208_party_link_independent_idempotent_veiled.sql');
+const MIG_209 = resolve(dir, '209_party_link_independent_idempotent_veiled.sql');
 const MIG_PUBLISH = resolve(dir, '105_restore_publish_canon_gate.sql');
 const MIG_UNPUBLISH = resolve(dir, '059_enforce_account_status_rls.sql');
 const MIG_SLUG = resolve(dir, '008_public_gallery.sql');
 const MIG_NPC_KEY = resolve(dir, '092_gallery_member_overrides.sql');
 const MIG_SPLICE = resolve(dir, '093_gallery_member_overrides_fix.sql');
 const MIG_GALLERY_READ = resolve(dir, '147_gallery_tile_chain_aliveness_title_reactions.sql');
-const ALL = [MIG, MIG_208, MIG_PUBLISH, MIG_UNPUBLISH, MIG_SLUG, MIG_NPC_KEY, MIG_SPLICE, MIG_GALLERY_READ];
+const ALL = [MIG, MIG_209, MIG_PUBLISH, MIG_UNPUBLISH, MIG_SLUG, MIG_NPC_KEY, MIG_SPLICE, MIG_GALLERY_READ];
 const present = ALL.every(existsSync);
 
 // Latest-in-file extraction: a file may define a function more than once.
@@ -71,7 +71,7 @@ const scalar = async (q, params = []) => (await db.query(q, params)).rows[0];
 const share = async (id) => (await scalar(`select public.share_settlement_unlisted('${id}') as slug`)).slug;
 
 describe('party-link migration fixtures exist (guards against a silent vacuous skip)', () => {
-  it('168, 208 and the read/publish sources are present', () => {
+  it('168, 209 and the read/publish sources are present', () => {
     for (const f of ALL) expect(existsSync(f), `migration missing: ${f}`).toBe(true);
   });
 });
@@ -166,8 +166,8 @@ describe.runIf(present)('the party link — execution against the real SQL (pgli
     await db.exec(extractFn(readFileSync(MIG_NPC_KEY, 'utf-8'), '_gallery_npc_key'));
     await db.exec(extractFn(readFileSync(MIG_SPLICE, 'utf-8'), '_gallery_apply_member_overrides'));
     await db.exec(extractFn(readFileSync(MIG_GALLERY_READ, 'utf-8'), 'get_gallery_dossier'));
-    // migration 208, whole, over 168 (as the deploy applies it)
-    await db.exec(readFileSync(MIG_208, 'utf-8'));
+    // migration 209, whole, over 168 (as the deploy applies it)
+    await db.exec(readFileSync(MIG_209, 'utf-8'));
   }, PGLITE_BOOT_TIMEOUT_MS);
 
   beforeEach(async () => {
@@ -394,7 +394,7 @@ describe.runIf(present)('the party link — execution against the real SQL (pgli
     expect(link.gallery_member_overrides.n1).toEqual({ revealDm: true });
   });
 
-  // R12 (VEIL-FIX re-review, 2026-11-10): 208's read evaluated the sanitizer TWICE on the whole document
+  // R12 (VEIL-FIX re-review, 2026-11-10): 209's read evaluated the sanitizer TWICE on the whole document
   // (once as the base, once as the splice's source). Counted by execution: the stub is swapped for a
   // counting twin (whole-document calls only — the splice's own per-member calls carry no top-level
   // `name`), the link is read once, and the original stub is restored.
@@ -470,7 +470,7 @@ describe.runIf(present)('the party link — execution against the real SQL (pgli
     await expect(db.query(`update public.settlements set visibility = 'public' where id = '${S_UNLISTED}'`)).rejects.toThrow(/settlements_visibility_derived/);
   });
 
-  // ── maps (a shared campaign IS a map_with_campaign row; untouched by 208) ────
+  // ── maps (a shared campaign IS a map_with_campaign row; untouched by 209) ────
   it('MAPS: unlisted share/list/by-slug honor the same RLS pair', async () => {
     const { slug } = await scalar(`select public.share_map_unlisted('${M_UNLISTED}') as slug`);
     expect(typeof slug).toBe('string');

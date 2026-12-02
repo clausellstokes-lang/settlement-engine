@@ -284,7 +284,7 @@ describe('(g) a town NEVER renamed: its tick writes no name, and the Library\'s 
 describe('(h) a MAP-IMPORTED town: the rename survives "Apply Saved Configuration & Regenerate" (point 124c (D))', () => {
   it('the generated town and the DM-named one, imported as galleryImportMap.js builds the entry: the form and the town born from it bear the new name', async () => { for (const k of Object.keys(WORLDS)) { // point 124c: the rows loop inside one plain test (the lighting census)
     const { world } = WORLDS[k];
-    // the served record (the gallery sanitizer drops `_config` and `_seed`, READER 124c in pglite at migration 210), then the entry
+    // the served record (the gallery sanitizer drops `_config` and `_seed`, READER 124c in pglite at migration 211), then the entry
     const served = structuredClone(world); delete served._config; delete served._seed; if (served.config) delete served.config._seed;
     const settlement = scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ ...served, neighbourNetwork: [], neighborRelationship: null, interSettlementRelationships: [] }))));
     const imported = { config: scrubImportedConfig(served.config) || null, world: settlement };

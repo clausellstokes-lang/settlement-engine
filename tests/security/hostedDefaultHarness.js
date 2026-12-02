@@ -7,7 +7,7 @@
  * migrations, default privileges in schema `public` that grant EXECUTE on every new
  * function, and ALL on every new table and sequence, to `anon`, `authenticated` and
  * `service_role`. `revoke ... from public` does not remove those grants: they are given
- * to the two roles BY NAME (migration 113's header; 135; 204's amendment). Plain
+ * to the two roles BY NAME (migration 113's header; 135; 205's amendment). Plain
  * Postgres has no such grant, so a test that replays the chain without the defaults
  * cannot see what a visitor can call on the live site. This harness gives the defaults
  * first, as the replaying role, then replays every `NNN_*.sql`.
@@ -164,7 +164,7 @@ export const ENVIRONMENTAL_FAILURE = /extension "pg_cron" is not available/;
  * makes in schema public, written with this repository's two lines (`revoke ... from public; grant
  * ... to service_role`), still be handed to a visitor (anon) and to a signed-in user (authenticated)?
  * It counts BOTH of the role's default-privilege rows that apply to schema public: the row for the
- * schema and the GLOBAL row (no schema). Before 211 part B the answer on the hosted platform is
+ * schema and the GLOBAL row (no schema). Before 212 part B the answer on the hosted platform is
  * (true, true); after it, run as the role that runs the migrations, (false, false).
  */
 export const OWNER_DEFAULT_READ_SQL = `select current_user as running_as,
@@ -180,21 +180,21 @@ export const OWNER_DEFAULT_READ_SQL = `select current_user as running_as,
     as new_function_handed_to_signed_in_user;`;
 
 /**
- * Tables a page writes only through SECURITY DEFINER functions (212 PART 2): an INSERT, UPDATE, DELETE or ALL
+ * Tables a page writes only through SECURITY DEFINER functions (213 PART 2): an INSERT, UPDATE, DELETE or ALL
  * rule on one of them for public, anon or authenticated is a row of the standing check, unless each
  * expression of the rule IS a bare staff call (STAFF_TEST).
  */
 export const FUNCTION_ONLY_TABLES = Object.freeze(['gallery_comments', 'founder_seats', 'gallery_votes', 'gallery_reactions',
   'gallery_reports', 'gallery_map_reports', 'gallery_comment_reports']);
 
-/** Commands no page performs on a table that pages otherwise write (212 PART 6): an end-user rule for one is a row. */
+/** Commands no page performs on a table that pages otherwise write (213 PART 6): an end-user rule for one is a row. */
 export const UNUSED_END_USER_COMMANDS = Object.freeze({ support_messages: Object.freeze(['UPDATE', 'DELETE']) });
 
 /** A bare staff call, anchored (an expression that IS the call, nothing else): a rule all of whose expressions match is staff-only. */
 export const STAFF_TEST = '^(public\\.)?(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest)\\(\\)$';
 
 /**
- * INSERT rules that must hold a new row's staff-owned columns at their defaults (212): an INSERT (or ALL) rule on
+ * INSERT rules that must hold a new row's staff-owned columns at their defaults (213): an INSERT (or ALL) rule on
  * the table for public, anon or authenticated whose check lacks one of these terms (as Postgres prints it) is a
  * row of the standing check.
  */
@@ -203,7 +203,7 @@ export const PINNED_INSERT_RULES = Object.freeze({
 });
 
 /**
- * The ticket number trigger in its 212 form (212 PART 6): attached and enabled, its function SECURITY INVOKER, with
+ * The ticket number trigger in its 213 form (213 PART 6): attached and enabled, its function SECURITY INVOKER, with
  * the role test for a direct insert by anon or authenticated, and its refusal BEFORE the number is drawn. Any
  * other form is a row of the standing check.
  */
@@ -212,17 +212,17 @@ export const TICKET_TRIGGER = Object.freeze({
   roleTest: "if current_user in ('anon', 'authenticated') then",
 });
 
-/** The test every read rule on storage.objects for public, anon or authenticated must carry, by ANY name (212 PART 4). */
+/** The test every read rule on storage.objects for public, anon or authenticated must carry, by ANY name (213 PART 4). */
 export const OWN_FOLDER_TEST = '(storage.foldername(name))[1] = (auth.uid())::text';
 
 /**
  * THE STANDING CHECK (read only; EXPECT NO ROW): every function of schema public that a visitor or a
  * signed-in user can execute and that the register does not class as theirs (USER, ANYONE, or
  * KEPT_OPEN with its reason), AND every function of the register's SIGNED_IN_ONLY list that a visitor
- * can execute, AND every rule for public, anon or authenticated that 212 closes, by ANY name: a write rule on a
+ * can execute, AND every rule for public, anon or authenticated that 213 closes, by ANY name: a write rule on a
  * FUNCTION_ONLY_TABLES table, an UNUSED_END_USER_COMMANDS rule, a PINNED_INSERT_RULES rule missing a term or
  * holding one inside an OR, and a read rule on storage.objects without OWN_FOLDER_TEST or holding it inside an OR (staff-only rules aside, ALL
- * read as every command); and the ticket number trigger when it is not in its 212 form (TICKET_TRIGGER).
+ * read as every command); and the ticket number trigger when it is not in its 213 form (TICKET_TRIGGER).
  * Trigger functions and extension members are left out.
  * @param {Record<string, string>} classes the register (tests/security/functionGrantClasses.js)
  * @param {Record<string, string> | string[]} signedInOnly the register's SIGNED_IN_ONLY (keys or a list)
@@ -264,7 +264,7 @@ ${Object.entries(PINNED_INSERT_RULES).map(([t, terms]) => `     or (p.schemaname
          and (position('${OWN_FOLDER_TEST}' in coalesce(p.qual, '')) = 0
               or position(' OR ' in upper(coalesce(p.qual, ''))) > 0)))
 union all
-select 'trigger ${TICKET_TRIGGER.table}: ${TICKET_TRIGGER.trigger} is not in its 212 form', null::boolean, null::boolean
+select 'trigger ${TICKET_TRIGGER.table}: ${TICKET_TRIGGER.trigger} is not in its 213 form', null::boolean, null::boolean
  where to_regclass('${TICKET_TRIGGER.table}') is not null and not exists (
    select 1 from pg_trigger t join pg_proc f on f.oid = t.tgfoid
     where t.tgrelid = to_regclass('${TICKET_TRIGGER.table}') and t.tgname = '${TICKET_TRIGGER.trigger}'

@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- 206 — the public dossier projection reads the card's veil bit: a face's house is
+-- 207 — the public dossier projection reads the card's veil bit: a face's house is
 --       public where `institution.veiled` is false, stripped where it is true or absent
 -- ════════════════════════════════════════════════════════════════════════════
 -- AMENDED BEFORE FIRST APPLY by the pre-deploy review of 2026-11-10 (finding 4; the chair's
@@ -8,7 +8,7 @@
 --   space, `{`) and rewrote a key equal to a name. This body now masks inside string VALUES
 --   only, by walking the document — never a key, never the settlement's own top-level `name`;
 --   an empty or whitespace-only name is skipped; and the removal of a row stamped hidden sits
---   outside the name check. The SAME corrected mask is in every restatement (206, 207, 210),
+--   outside the name check. The SAME corrected mask is in every restatement (207, 208, 211),
 --   so each file's body is sound by itself and a push that stops between files leaves a sound
 --   sanitizer. Pinned by execution on all three bodies:
 --   tests/security/gallerySanitizer.pglite.test.js.
@@ -26,7 +26,7 @@
 -- 1,359 veiled (879 criminal houses, 480 hidden-power mints); the soak 1,000: 29,020
 -- faces, 1,616 veiled (docs/FIX_PUBLIC_VEIL_2026-11-07.md).
 --
--- THE CHANGE (net-current recreate of 205's body — a mechanical diff, nothing else):
+-- THE CHANGE (net-current recreate of 206's body — a mechanical diff, nothing else):
 --   (1) a new constant npc_house_keys = ['institution','memberships']: on an NPC object
 --       they are kept ONLY where `institution` is an object whose `veiled` is the JSON
 --       false — the face row and the card's door return on a public card for an open
@@ -43,19 +43,19 @@
 --       face's title (M-1b);
 --   (3) an NPC object with NO institution RECORD — no object of kind 'house' | 'power'
 --       naming a key (a card saved before the people car, a DM's person, `institution:
---       null`, a legacy string, a malformed object) — is untouched: npc_allowed, as at 205.
+--       null`, a legacy string, a malformed object) — is untouched: npc_allowed, as at 206.
 --       The record test is the client's (people/cardPowers.js :: cardInstitutionOf), so the
 --       twins agree on every input;
---   (4) npc_allowed itself is 205's 9 keys, byte-identical; public_toplevel, the deeper
+--   (4) npc_allowed itself is 206's 9 keys, byte-identical; public_toplevel, the deeper
 --       denylist, the covert drop, the is_npc_obj predicate, the recursion, `immutable`,
---       the pinned search_path and the grant posture are 205's, unchanged.
+--       the pinned search_path and the grant posture are 206's, unchanged.
 --
 -- WHAT A READER SEES. A post-fix dossier: an open house's face carries its institution
 -- (`{kind,key,family,title,veiled}`) and its memberships stamped open
 -- (`[{power,rank,share,veiled:false}]`, each naming a power already public under
 -- `powerStructure`); a veiled face carries neither, and no title or role. A dossier published by the people car BEFORE the fix
 -- (an institution record with no bit) loses its faces' title and role — hiding more,
--- the sanctioned direction. A pre-car dossier projects exactly as at 205.
+-- the sanctioned direction. A pre-car dossier projects exactly as at 206.
 -- The DM's per-card ties eye (`field:npc:<id>:ties`, gallery_member_overrides.$veil)
 -- stays a CLIENT-side projection (galleryVeil.js applyVeil), as it was for every other
 -- tie: an open house's `institution` the DM shut with that eye is in this function's
@@ -69,21 +69,21 @@
 -- constants' parity and the executed proofs) and factionMemberPublicParity.pglite
 -- (client == server, field for field).
 --
--- ⚠️ WRITTEN, NOT APPLIED: committed for the owner to deploy after 205 (`supabase db
+-- ⚠️ WRITTEN, NOT APPLIED: committed for the owner to deploy after 206 (`supabase db
 -- push` plus the applied-head bump in that SAME act). Until then the change is inert in
 -- production.
 --
--- Depends on: 205 (the net-current body), 093 (_gallery_apply_member_overrides, which
+-- Depends on: 206 (the net-current body), 093 (_gallery_apply_member_overrides, which
 -- calls this by name). Re-runnable (`create or replace`, no signature change, no
 -- re-grant).
--- @rollback: recreate 205's body verbatim — i.e. this same function without the two new
+-- @rollback: recreate 206's body verbatim — i.e. this same function without the two new
 --   constants and the per-row house rule. Nothing is destroyed on reversal: the function
 --   holds no state and mints no row; the only consequence is that every face's title and
---   role project publicly again and no face's institution or memberships do, as at 205.
+--   role project publicly again and no face's institution or memberships do, as at 206.
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ════════════════════════════════════════════════════════════════════════════
--- 206 (SECOND SEAT) — THE HIDDEN POWER AND A VEILED FACE'S TIES, at the ROOT
+-- 207 (SECOND SEAT) — THE HIDDEN POWER AND A VEILED FACE'S TIES, at the ROOT
 -- ════════════════════════════════════════════════════════════════════════════
 -- The chair's ruling (2026-11-08, the second seat): a hidden power's own row
 -- (`powerStructure.factions[]` stamped `hidden: true` — the stress infiltrator, "Its
@@ -116,10 +116,10 @@ declare
   out jsonb;
   is_toplevel boolean;
   is_npc_obj boolean;
-  -- 206: the card's veil bit, read once per NPC object
+  -- 207: the card's veil bit, read once per NPC object
   house_is_object boolean;
   house_is_public boolean;
-  -- 206 (second seat): the root pass's two sets, read from the ORIGINAL record
+  -- 207 (second seat): the root pass's two sets, read from the ORIGINAL record
   hidden_names text[];
   veiled_ids text[];
   txt text;
@@ -131,7 +131,7 @@ declare
   -- Character-identical (order-independent) to publicSafe.js PUBLIC_TOPLEVEL_KEYS.
   -- tests/security/gallerySanitizeAllowlist.contract.test.js parses the NET-CURRENT
   -- literal and pins it to the JS twin — the drift pin. (123/128/130/142/189's list;
-  -- 205 drops 'factions', the people car's retired NPC grouping; 206 leaves it as 205's.)
+  -- 206 drops 'factions', the people car's retired NPC grouping; 207 leaves it as 206's.)
   public_toplevel constant text[] := array[
     'activeConditions','arrivalScene','availableServices','coherenceNotes','config',
     'conflicts','crossSettlementConflicts','dailyLife','defenseProfile','economicState',
@@ -143,16 +143,16 @@ declare
     'structuralViolations','thesis','tier'
   ];
   -- Mirrors src/domain/display/publicSafe.js publicNpc() / NPC_PUBLIC_KEYS (033;
-  -- 205 drops 'factionAffiliation','secondaryAffiliation', the people car's retired
+  -- 206 drops 'factionAffiliation','secondaryAffiliation', the people car's retired
   -- per-NPC faction fields).
   npc_allowed constant text[] := array[
     'id','name','role','title','category','personality','physical',
     'presentation','influence'
   ];
-  -- 206: THE VEIL BIT. Character-identical to publicSafe.js NPC_HOUSE_KEYS: public on an
+  -- 207: THE VEIL BIT. Character-identical to publicSafe.js NPC_HOUSE_KEYS: public on an
   -- NPC object only where its `institution` is an object with `veiled` = JSON false.
   npc_house_keys constant text[] := array['institution','memberships'];
-  -- 206: character-identical to publicSafe.js NPC_HOUSE_NAMED_KEYS: stripped on an NPC
+  -- 207: character-identical to publicSafe.js NPC_HOUSE_NAMED_KEYS: stripped on an NPC
   -- object whose `institution` is an object with `veiled` true or absent (fail-closed).
   npc_house_named constant text[] := array['title','role'];
 begin
@@ -165,7 +165,7 @@ begin
     is_toplevel := array_length(path, 1) is null;
     -- True when this object must take the NPC field allowlist: a direct element
     -- of an `npcs` array (parent key 'npcs') OR — 189 — a roster member (parent
-    -- key 'members' with a 'factions' ancestor anywhere above). 205: the retired
+    -- key 'members' with a 'factions' ancestor anywhere above). 206: the retired
     -- grouping `factions[].members[]` is no longer reached (its top-level key left
     -- the allowlist above); the arm is KEPT for a roster under a deeper 'factions'
     -- ancestor (powerStructure.factions[].members — no generator writes one, a DM
@@ -185,10 +185,10 @@ begin
     if not is_toplevel and (value -> 'covert') = 'true'::jsonb then
       return null;
     end if;
-    -- 206: THE VEIL BIT, read (never re-derived) on an NPC object. A card with no
+    -- 207: THE VEIL BIT, read (never re-derived) on an NPC object. A card with no
     -- institution RECORD — an object of kind 'house' | 'power' naming its house by `key`
     -- (or `name`), as the client's people/cardPowers.js :: cardInstitutionOf reads it — is
-    -- a pre-car card, a DM's person or a malformed value, and takes npc_allowed as at 205.
+    -- a pre-car card, a DM's person or a malformed value, and takes npc_allowed as at 206.
     -- coalesce: an ABSENT `veiled` (or key) reads NULL, and NULL must never pass for public.
     house_is_object := coalesce(
       is_npc_obj
@@ -222,8 +222,8 @@ begin
         continue;
       end if;
       -- NPC objects (npcs[] elements AND — 189 — roster members under a 'factions'
-      -- ancestor): keep ONLY the public allowlist (033's list less 205's two keys).
-      -- 206: the per-row house rule. NPC_HOUSE_KEYS ride only on a public house; a
+      -- ancestor): keep ONLY the public allowlist (033's list less 206's two keys).
+      -- 207: the per-row house rule. NPC_HOUSE_KEYS ride only on a public house; a
       -- veiled (or unstamped) house's face loses its title and role too.
       if is_npc_obj and key = any(npc_house_keys) then
         if not house_is_public then
@@ -236,7 +236,7 @@ begin
       end if;
 
       sanitized := public._gallery_sanitize_public_json(child, path || key);
-      -- 206: THE SAME LAW PER ENTRY (the chair's ruling). On a public house, a membership rides only
+      -- 207: THE SAME LAW PER ENTRY (the chair's ruling). On a public house, a membership rides only
       -- where its OWN `veiled` is the JSON false; an entry stamped true or not stamped is dropped, and
       -- a `memberships` that is not an array is dropped whole (fail-closed). Order is kept.
       if is_npc_obj and key = 'memberships' then
@@ -251,7 +251,7 @@ begin
         out := out || jsonb_build_object(key, sanitized);
       end if;
     end loop;
-    -- 206 (second seat): THE ROOT PASS. The hidden powers' names (each row's own stamped
+    -- 207 (second seat): THE ROOT PASS. The hidden powers' names (each row's own stamped
     -- `hidden`) and the veiled faces' ids (each card's own bit, by the house-record test
     -- above, stamped true or absent), from the ORIGINAL record.
     if is_toplevel then
@@ -330,7 +330,7 @@ begin
         -- last: the name anywhere else a public string VALUE carries it, masked. R5 (2026-11-10): the
         -- document is WALKED — every string leaf, at any depth, by its path — and each leaf is masked
         -- as text and set back as a JSON string; a key is never touched, nor the settlement's own
-        -- top-level `name`. (206/207 replaced over the JSON text, which raised on a name matching
+        -- top-level `name`. (207/207 replaced over the JSON text, which raised on a name matching
         -- text outside a string and rewrote a key equal to a name.)
         for leaf_path, leaf_text in
           with recursive walk(p, v) as (
@@ -382,8 +382,8 @@ begin
 end;
 $$;
 
--- Preserve the original grant posture (020 revoked from public; unchanged at 206).
+-- Preserve the original grant posture (020 revoked from public; unchanged at 207).
 revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) from public;
 
 comment on function public._gallery_sanitize_public_json(jsonb, text[]) is
-  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 205 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 205: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 206: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 205 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136).';
+  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136).';

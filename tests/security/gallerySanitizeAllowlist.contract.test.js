@@ -23,7 +23,7 @@ import { resolve } from 'node:path';
 import { toPublicSafe, PUBLIC_TOPLEVEL_KEYS } from '../../src/domain/display/publicSafe.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
-// RE-KEYED (FIX-EXPORT-KEYS, 2026-11-07; cause: migration 205 recreates the sanitizer
+// RE-KEYED (FIX-EXPORT-KEYS, 2026-11-07; cause: migration 206 recreates the sanitizer
 // without the people car's three retired keys). The pin used to parse the FIXED file 123,
 // which every later recreate (128/130/142/189/205) overwrites at deploy time — so a key
 // dropped by a later migration could never reach it. It now parses the NET-CURRENT
@@ -52,10 +52,10 @@ const NET_CURRENT = netCurrentSanitizer();
 //     neighbourNetwork, populationHistory (top-level keys their post-088 public
 //     dossier serves AND renders in the anonymous playerView — reconciled per the
 //     Wave-0 audit's fusion spec B step 6).
-// Migration 205 (FIX-EXPORT-KEYS, 2026-11-07) REMOVES 'factions': the people car's retired
+// Migration 206 (FIX-EXPORT-KEYS, 2026-11-07) REMOVES 'factions': the people car's retired
 // NPC grouping (ODQ §934.105, PEOPLE-RULINGS M-1b/M-2) — no generator writes it; the powers
 // are `powerStructure.factions`, public under `powerStructure`.
-// Migration 210 (SW-B7b PROJECTION, STYLE-RULINGS-2 B10(a), 2026-11-09) ADDS 'publicProse': the
+// Migration 211 (SW-B7b PROJECTION, STYLE-RULINGS-2 B10(a), 2026-11-09) ADDS 'publicProse': the
 // owner's composed blocks drawn owner-side and carried as text; the seed never travels.
 const CANONICAL_ALLOWLIST = [
   'activeConditions', 'arrivalScene', 'availableServices', 'coherenceNotes', 'config',
@@ -91,15 +91,15 @@ describe.runIf(migExists)('public sanitizer allowlist — drift pin (SQL ⇄ JS)
   it('reads the NET-CURRENT definition (the last recreate), not a superseded one', () => {
     // Liveness anchor for every negative below: the pin is reading the definition that wins
     // at deploy time, and that definition carries both allowlists.
-    expect(Number(String(NET_CURRENT.file).split('_')[0])).toBeGreaterThanOrEqual(205);
+    expect(Number(String(NET_CURRENT.file).split('_')[0])).toBeGreaterThanOrEqual(206);
     expect(sql).toMatch(/public_toplevel\s+constant/);
     expect(sql).toMatch(/npc_allowed\s+constant/);
   });
 
-  // THE PEOPLE CAR'S THREE RETIRED KEYS (migration 205; the owner's word of 2026-11-07: the
+  // THE PEOPLE CAR'S THREE RETIRED KEYS (migration 206; the owner's word of 2026-11-07: the
   // export allowlist's dead keys go before the deploy). Anchored: the same lists still carry
   // their live neighbours (powerStructure at the top, name at the NPC).
-  it('neither allowlist names the retired grouping or the two retired NPC faction fields (205)', () => {
+  it('neither allowlist names the retired grouping or the two retired NPC faction fields (206)', () => {
     const top = new Set(parseSqlAllowlist(sql));
     const npc = new Set(parseSqlNpcAllowlist(sql));
     expect(top.has('powerStructure'), 'anchor: the powers stay public').toBe(true);
@@ -165,7 +165,7 @@ describe.runIf(migExists)('public sanitizer allowlist — drift pin (SQL ⇄ JS)
   // keys} lag) was DELETED at the same time — its whole purpose was to stay green
   // while the twin lagged; both arrays are now equal.
   // The title keeps its historical "123" byte for byte: landed packet EM-B3a pins it in requiredSymbols
-  // (tests/scripts/implementationPackets.test.js). The SQL it reads is the NET-CURRENT definition (205 today).
+  // (tests/scripts/implementationPackets.test.js). The SQL it reads is the NET-CURRENT definition (206 today).
   it('SQL 123 allowlist == JS PUBLIC_TOPLEVEL_KEYS', () => {
     expect(parseSqlAllowlist(sql).sort()).toEqual([...PUBLIC_TOPLEVEL_KEYS].sort());
   });
@@ -252,7 +252,7 @@ describe('public sanitizer allowlist — round trip against a REAL settlement', 
   });
 
   // THE ROADS §15 binding 1 (JS twin): an NPC's live whereabouts mirror is dropped by the
-  // fail-closed NPC allowlist (publicNpc copies only the 9 public fields; 11 before migration 205) — the roads
+  // fail-closed NPC allowlist (publicNpc copies only the 9 public fields; 11 before migration 206) — the roads
   // secret-by-construction guarantee on the public projection.
   it('drops npc.whereabouts from the public projection (roads §15 binding 1)', () => {
     const npcs = Array.isArray(settlement.npcs) ? settlement.npcs : [];

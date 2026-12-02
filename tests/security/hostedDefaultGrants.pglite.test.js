@@ -1,12 +1,12 @@
 /**
  * hostedDefaultGrants.pglite.test.js — what a visitor and a signed-in user may EXECUTE,
- * on the chain as the hosted platform runs it (GRANTS-1, ruling G1 §6(i); migration 211
+ * on the chain as the hosted platform runs it (GRANTS-1, ruling G1 §6(i); migration 212
  * part A).
  *
  * THE HOLE IT CLOSES: a hosted project grants every new function in `public` to `anon`
  * and `authenticated` BY NAME (default privileges), and `revoke ... from public` leaves
- * those grants standing. 113 and 135 closed it for one function each; 204's amendment
- * for one more. Before 211, 135 functions the migrations meant for the server alone (or
+ * those grants standing. 113 and 135 closed it for one function each; 205's amendment
+ * for one more. Before 212, 135 functions the migrations meant for the server alone (or
  * for no role) could be called by any visitor, 87 of them SECURITY DEFINER with no check
  * of the caller: a user's stored provider key, the key passphrase, another user's tier,
  * the admin RPCs that trust the actor id they are handed.
@@ -66,7 +66,7 @@ describe('the register classes every public function (a function with no row red
   });
 });
 
-describe('each class holds under the hosted default (migration 211 part A)', () => {
+describe('each class holds under the hosted default (migration 212 part A)', () => {
   const cls = (f) => FUNCTION_CLASSES[f.sig];
   it('no SERVER or NOBODY function is executable by anon', () => {
     expect(bad((f) => ['SERVER', 'NOBODY'].includes(cls(f)) && f.anon)).toEqual([]);
@@ -83,7 +83,7 @@ describe('each class holds under the hosted default (migration 211 part A)', () 
   it('every ANYONE function is executable by anon', () => {
     expect(bad((f) => cls(f) === 'ANYONE' && !f.anon)).toEqual([]);
   });
-  it('every SIGNED_IN_ONLY function is a USER row that a signed-in user can execute and a visitor cannot (212)', () => {
+  it('every SIGNED_IN_ONLY function is a USER row that a signed-in user can execute and a visitor cannot (213)', () => {
     const listed = Object.keys(SIGNED_IN_ONLY).sort();
     expect(listed).toEqual(['set_curated(uuid,boolean,integer)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)']);
     expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
@@ -99,7 +99,7 @@ describe('each class holds under the hosted default (migration 211 part A)', () 
   });
 });
 
-describe('the three executed holes stay closed (CONFIRMED before 211 as anon / authenticated)', () => {
+describe('the three executed holes stay closed (CONFIRMED before 212 as anon / authenticated)', () => {
   const callAs = async (role, sql) => {
     try {
       await chain.db.exec(`set request.jwt.claim.role = '${role}'; set role ${role};`);
@@ -153,9 +153,9 @@ describe('part B: the default for functions created AFTER the chain (ruling G1 �
   });
 });
 
-// 211's PART B statement itself (the last `alter default privileges` of the migration), never a copy.
+// 212's PART B statement itself (the last `alter default privileges` of the migration), never a copy.
 const PART_B_SQL = (() => {
-  const f = migrationFiles().find((x) => x.startsWith('211_'));
+  const f = migrationFiles().find((x) => x.startsWith('212_'));
   return splitSql(readFileSync(join(MIGRATIONS_DIR, f), 'utf8')).filter((x) => /^\s*(--[^\n]*\n\s*)*alter default privileges/i.test(x)).pop();
 })();
 
@@ -177,7 +177,7 @@ describe("the owner's read for part B: one row, counting the role's schema row a
     await db.close();
     return { truth, read: { visitor: read.new_function_handed_to_visitor, signed_in: read.new_function_handed_to_signed_in_user, as: read.running_as } };
   };
-  it('211 carries the part B statement this block runs', () => {
+  it('212 carries the part B statement this block runs', () => {
     expect(PART_B_SQL).toMatch(/alter default privileges in schema public revoke execute on functions from anon, authenticated/i);
   });
   it('before part B: the read says yes, yes, and a new function is open to both', async () => {
@@ -210,8 +210,8 @@ describe("the owner's read for part B: one row, counting the role's schema row a
 });
 
 describe('the standing check (the owner runs it after every deploy): EXPECT NO ROW', () => {
-  it('on the chain to 211 (before 212), the check returns the three signed-in-only functions and every rule 212 closes as rows', async () => {
-    const before212 = await bootHostedChain({ upTo: 211 });
+  it('on the chain to 212 (before 213), the check returns the three signed-in-only functions and every rule 213 closes as rows', async () => {
+    const before212 = await bootHostedChain({ upTo: 212 });
     try {
       const rows = (await before212.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function);
       expect(rows).toEqual([
@@ -231,14 +231,14 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         'rule storage.objects [SELECT]: gallery images are publicly readable',
         'rule storage.objects [SELECT]: map backdrops are publicly readable',
         ...Object.keys(SIGNED_IN_ONLY).sort(),
-        'trigger public.support_messages: trg_support_ticket_number is not in its 212 form',
+        'trigger public.support_messages: trg_support_ticket_number is not in its 213 form',
       ]);
     } finally {
       await before212.db.close();
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
 
-  // Each door 212 closes, re-opened on the whole chain (as the rule or grant stood before 212, or under another
+  // Each door 213 closes, re-opened on the whole chain (as the rule or grant stood before 212, or under another
   // name, or written FOR ALL): the check returns its row, and only its row.
   /** Re-open one door on the whole chain; the check must return its row and only its row; then close it again. */
   const reopened = async (open, close, row) => {
@@ -278,11 +278,11 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
   it('re-opened, S10 the ticket number trigger function made a definer: the check returns its row', () => reopened(
     'alter function public.support_ticket_assign_number() security definer',
     'alter function public.support_ticket_assign_number() security invoker',
-    'trigger public.support_messages: trg_support_ticket_number is not in its 212 form'));
+    'trigger public.support_messages: trg_support_ticket_number is not in its 213 form'));
   it('re-opened, S10 the ticket number trigger disabled: the check returns its row', () => reopened(
     'alter table public.support_messages disable trigger trg_support_ticket_number',
     'alter table public.support_messages enable trigger trg_support_ticket_number',
-    'trigger public.support_messages: trg_support_ticket_number is not in its 212 form'));
+    'trigger public.support_messages: trg_support_ticket_number is not in its 213 form'));
   it("re-opened, S10 the ticket number trigger function put back to 055's body: the check returns its row", async () => {
     const [{ def }] = (await chain.db.query("select pg_get_functiondef('public.support_ticket_assign_number()'::regprocedure) as def")).rows;
     await reopened(`create or replace function public.support_ticket_assign_number() returns trigger language plpgsql set search_path = public as $f$
@@ -290,7 +290,7 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         if new.ticket_number is null then new.ticket_number := public.format_ticket_number(nextval('public.support_ticket_seq')); end if;
         new.updated_at := now();
         return new;
-      end $f$`, def, 'trigger public.support_messages: trg_support_ticket_number is not in its 212 form');
+      end $f$`, def, 'trigger public.support_messages: trg_support_ticket_number is not in its 213 form');
   });
   it('re-opened, S11 a rule whose USING calls a staff test but whose CHECK does not: the check returns its row', () => reopened(
     'create policy zz_s11half on public.gallery_reports for update using (public.current_user_is_support_or_higher()) with check (true)',
@@ -316,7 +316,7 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
       await chain.db.exec('drop policy zz_staff on public.gallery_comments');
     }
   });
-  it('after 211: no function a visitor or a signed-in user can execute is outside the register\'s USER, ANYONE or KEPT_OPEN rows', async () => {
+  it('after 212: no function a visitor or a signed-in user can execute is outside the register\'s USER, ANYONE or KEPT_OPEN rows', async () => {
     expect((await chain.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows).toEqual([]);
   });
   it('a server-only function written with the two convention lines under the OLD default shows as a row', async () => {

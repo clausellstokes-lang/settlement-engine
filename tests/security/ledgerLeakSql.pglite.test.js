@@ -132,7 +132,7 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
     expect(j.institutions[0]._userEdits).toEqual({ desc: {} }); // an entry whose field is not served leaves
     expect(j.institutions[1]._authored).toBeUndefined();
     expect(j.stressors.castRoles).toBe('new');
-    expect(j.factions[0].members[0].role).toBe('Guard');
+    expect('factions' in j).toBe(false); // THE CLOSE (2026-12-02): the working line's sanitizer drops the retired grouping (206), so no roster copy is served
   });
 
   it('every anon answer is bare: the live share, a member revealed alone, the frozen copy; the DM share as stored', async () => {
@@ -197,7 +197,10 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
     const [count, update] = statements;
     const [before] = await q(count);
     expect(Number(before.snapshots_to_rewrite)).toBeGreaterThan(0);
-    expect(Number(before.public_dm_wide_snapshots)).toBe(towns.length);
+    // THE CLOSE (2026-12-02): + 1, the LL-10 arm's stored copy ('stale'): it carries the top-level `factions`
+    // grouping the working line retired (its 206 drops the key), so on the line that copy is wider than its
+    // public projection too, and the backfill rewrites it with the rest.
+    expect(Number(before.public_dm_wide_snapshots)).toBe(towns.length + 1);
     const first = await db.query(update);
     expect(first.affectedRows).toBe(Number(before.snapshots_to_rewrite));
     const [after] = await q(count);

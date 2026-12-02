@@ -11,7 +11,7 @@
  * Above them, ONE LINE for the engine service's cost log (ENGINE-5 unit 4,
  * EngineGenerationsLine): generations today and this month, by op and outcome, from
  * the same action's `engine_generations` dashboard (report_engine_generations,
- * migration 204).
+ * migration 205).
  */
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../../lib/supabase.js';
@@ -61,7 +61,7 @@ export function EngineGenerationsLine({ read = readEngineGenerations } = {}) {
     return () => { live = false; };
   }, [read]);
   const style = { margin: `0 0 ${SP.sm}px`, fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, fontFamily: sans };
-  if (state.error) return <p data-testid="engine-generations-line" style={style}>Engine generations: couldn’t load ({state.error}). (Needs migration 204 deployed.)</p>;
+  if (state.error) return <p data-testid="engine-generations-line" style={style}>Engine generations: couldn’t load ({state.error}). (Needs migration 205 deployed.)</p>;
   if (!state.rows) return <p data-testid="engine-generations-line" style={style}>Engine generations: loading…</p>;
   const n = (/** @type {number|string} */ v) => Number(v) || 0;
   const today = state.rows.reduce((sum, r) => sum + n(r.generations_today), 0);

@@ -92,7 +92,7 @@ const GROUPING_DOMINANT_FILES = Object.freeze(['src/components/settlementDetail/
  * A refused FIELD read kept by a contract outside the car, keyed by file:line (or file), each with its reason —
  * reviewed by the landing (PEOPLE-LAND, 2026-11-07), never silent. Nothing generated feeds these on a v2 record.
  */
-// FIX-EXPORT-KEYS (2026-11-07): the publicSafe.js rows (here and in OTHER_SHAPES) left with migration 205 — the
+// FIX-EXPORT-KEYS (2026-11-07): the publicSafe.js rows (here and in OTHER_SHAPES) left with migration 206 — the
 // public projection's allowlists and publicNpc no longer name the grouping or the two fields, so no exemption is owed.
 export const FIELD_CONTRACTS = Object.freeze({
   'src/domain/customContent.js:393': 'a DM-authored custom-content library entity\'s legacy `controlledBy` fallback (not a generated card; no settlement migration covers that store)',

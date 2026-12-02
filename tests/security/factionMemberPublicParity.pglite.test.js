@@ -22,7 +22,7 @@
  *      same fixture and strips identically, pinned field-for-field to the
  *      client twin (the gallerySanitize.pglite.test.js idiom).
  *
- * RE-KEYED (FIX-EXPORT-KEYS, 2026-11-07; cause: migration 205 and its client twin drop the
+ * RE-KEYED (FIX-EXPORT-KEYS, 2026-11-07; cause: migration 206 and its client twin drop the
  * people car's retired NPC grouping `settlement.factions` from the top-level allowlist, ODQ
  * §934.105, PEOPLE-RULINGS M-1b/M-2). The grouping's `factions[].members[]` is now dropped
  * WHOLE on both halves (hiding more), so the member reduction it pinned is pinned where the
@@ -98,7 +98,7 @@ const SETTLEMENT = {
   // powerStructure members today (breakdown rows only), but the ancestor rule
   // ('factions' = any(path)) must cover any roster a DM edit or a legacy record
   // carries, fail-closed — parity on both halves is pinned here so the two
-  // predicates cannot drift. 205: ALDRIC (every allowlisted field) rides this
+  // predicates cannot drift. 206: ALDRIC (every allowlisted field) rides this
   // roster too, so the no-drift pin lives where the rule still bites.
   powerStructure: {
     summary: 'a merchant council',
@@ -130,8 +130,8 @@ describe('_gallery_sanitize_public_json exists and carries the 189 member predic
   });
 });
 
-describe('CLIENT half — toPublicSafe reduces roster members (189 twin, re-keyed at 205)', () => {
-  it('drops the retired grouping factions[] WHOLE (205); the cards and the powers stay', () => {
+describe('CLIENT half — toPublicSafe reduces roster members (189 twin, re-keyed at 206)', () => {
+  it('drops the retired grouping factions[] WHOLE (206); the cards and the powers stay', () => {
     const out = toPublicSafe(SETTLEMENT);
     expect(out.npcs[0].name, 'anchor: the cards stay public').toBe('Aldric');
     expect(out.powerStructure.factions[0].faction, 'anchor: the powers stay public').toBe('The Salt Circle');
@@ -195,7 +195,7 @@ describe.runIf(!!SANITIZER_SQL)('SERVER half — net-current sanitizer strips me
     serverOut = row.j;
   }, PGLITE_BOOT_TIMEOUT_MS);
 
-  it('drops the retired grouping factions[] WHOLE server-side (205); the cards and the powers stay', () => {
+  it('drops the retired grouping factions[] WHOLE server-side (206); the cards and the powers stay', () => {
     expect(serverOut.npcs[0].name, 'anchor: the cards stay public').toBe('Aldric');
     expect(serverOut.powerStructure.factions[0].faction, 'anchor: the powers stay public').toBe('The Salt Circle');
     expect('factions' in serverOut, "the retired grouping 'factions' must not be public").toBe(false);

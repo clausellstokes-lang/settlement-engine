@@ -1,13 +1,13 @@
 /**
  * surveyorPremiumOnly.pglite.test.js — THE SERVER HALF OF "THE SURVEYOR IS PREMIUM ONLY"
- * (the owner, 2026-11-09: "Premium only"; lane TIER-PARITY-FIX, migration 209).
+ * (the owner, 2026-11-09: "Premium only"; lane TIER-PARITY-FIX, migration 210).
  *
  * public.has_surveyor_entitlement() is the AI layer's ONE gate: the nine AI-control edge
  * functions (ai-analyst, construct-realm, construct-settlement, custom-content,
  * interpret-session, interview, parley, surveyor-autonomy, surveyor-byok) and the BYOK RPCs
  * (159, 191) call it, so driving the function IS driving their gate. This applies the REAL
- * 139 + 201 + 209 SQL into pglite, with 018's and 024's resolvers verbatim, and measures every
- * population on both sides of 209:
+ * 139 + 201 + 210 SQL into pglite, with 018's and 024's resolvers verbatim, and measures every
+ * population on both sides of 210:
  *   premium admitted · a Founder admitted · staff admitted · a free member refused ·
  *   a staff GRANT ('grant') on a free account honoured · a purchased 'subscription' row on a
  *   free account no longer access · anon refused.
@@ -22,7 +22,7 @@ import { PGlite } from '@electric-sql/pglite';
 const dir = resolve(process.cwd(), 'supabase', 'migrations');
 const MIG_139 = resolve(dir, '139_surveyor_entitlement_and_byok.sql');
 const MIG_201 = resolve(dir, '201_staff_unlock_surveyor_entitlement.sql');
-const MIG_209 = resolve(dir, '209_surveyor_premium_only.sql');
+const MIG_210 = resolve(dir, '210_surveyor_premium_only.sql');
 
 const FREE       = '11111111-1111-1111-1111-111111111111';
 const PREMIUM    = '22222222-2222-2222-2222-222222222222';
@@ -111,8 +111,8 @@ describe('has_surveyor_entitlement at 201 — the measured defect (the base)', (
   });
 });
 
-describe('has_surveyor_entitlement after 209 — premium only', () => {
-  beforeEach(async () => { await db.exec(readFileSync(MIG_209, 'utf-8')); });
+describe('has_surveyor_entitlement after 210 — premium only', () => {
+  beforeEach(async () => { await db.exec(readFileSync(MIG_210, 'utf-8')); });
 
   const CASES = [
     ['a Cartographer premium', PREMIUM, true],

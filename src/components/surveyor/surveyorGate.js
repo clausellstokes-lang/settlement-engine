@@ -9,7 +9,7 @@
  * TIER-PARITY-FIX). True iff the user holds an ACTIVE PREMIUM TIER — Cartographer
  * and above, a Founder as lifetime premium (isFounder folds into the premium check)
  * — OR is an elevated role (dev/admin), OR the server's own answer says yes
- * (has_surveyor_entitlement(), migration 209: premium ∨ staff ∨ a staff grant). The
+ * (has_surveyor_entitlement(), migration 210: premium ∨ staff ∨ a staff grant). The
  * server reads the same three, so the door and the nine AI functions agree by
  * construction (the census's R1 drift resolved). The two consumer chunks each
  * supply tier, is_founder, role and the fetched bit; this predicate combines them

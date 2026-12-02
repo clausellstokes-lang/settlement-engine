@@ -2,7 +2,7 @@
 
 > **BANKED 2026-07-26 (THE BANKING FOLD).** Everything this document describes as
 > "uncommitted integration" is now committed on claude/composite-r4 as 12 lane
-> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 212 at
+> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 214 at
 > HEAD. Governance home: the ledger branch (review-fixes-2026-07-08) — owner
 > decisions live in ONE surface, `docs/OWNER_DECISION_QUEUE.md` there; the
 > 2026-07-26 ledger rows carry the pivot ratification, the golden-regen
@@ -76,33 +76,37 @@ evidence must be checked independently.
 
 ## Current release blockers
 
-1. **Migration train.** Working-tree migration head 212 is 9 migrations ahead
-   of the live-verified production head 203 (`supabase/applied-head.json`; the
-   owner applied 122–200 to production on 2026-09-16 and 201–203 on 2026-09-20:
-   201 — the staff unlock of ODQ §934.28 — 202 — design §12.4's gallery-scanner
-   denial of the settlement editor's two DM-private keys, `dmLayer` and
-   `decrees` — and 203 — the client-mirror totality of that same gallery
-   scanner, adding the three hard-denied conditional ledgers
-   (`factionPairStates`, `envoyErrands`, `concludedWars`) that landed on the
-   client after 136 froze the SQL array). Nine wait on the owner's `supabase db
-   push`, in order: 204 (ENGINE-5's `report_engine_generations`), 205 (the public
-   sanitizer drops the people car's three retired keys, FIX-EXPORT-KEYS) and 206
-   (the public sanitizer reads the card's veil bit, FIX-PUBLIC-VEIL;
-   docs/FIX_PUBLIC_VEIL_2026-11-07.md, THE DEPLOY STEP) and 207 (the public
-   sanitizer drops the hall-capture state, ALLEGIANCE-CAR2's J-20;
-   docs/allegiance/ALLEGIANCE_CAR2_2026-11-08.md) and 208 (the party link:
-   idempotent, veiled, owner-aware, independent of the listing, SW-B7a;
-   docs/chair/2026-11-09/STYLE-2-PARTY-LINK-2026-11-09.md) and 209 (the Surveyor
-   premium only: has_surveyor_entitlement admits premium, Founders and staff, and
-   staff grants; lane TIER-PARITY-FIX, docs/chair/2026-11-09/TIER-PARITY-FIX-2026-11-09.md) and 210 (the public dossier
+1. **Migration train.** Working-tree migration head 214 is 10 migrations ahead
+   of the live-verified production head 204 (`supabase/applied-head.json`; the
+   owner applied 122–200 to production on 2026-09-16, 201–203 on 2026-09-20, and
+   204 on 2026-12-02: 204 is master's ledger-leak cure,
+   `204_bare_user_edit_ledgers_public.sql`: a served record carries each DM edit
+   as the bare fact, and a stored gallery snapshot is never wider than its row's
+   switch). THE CLOSE (2026-12-02) moved the working line's own migrations from
+   204–212 to 205–213 (the thirteenth chair's ruling, OWNER-REQUEST step 4). Ten
+   wait on the owner's `supabase db push`, in order: 205 (ENGINE-5's
+   `report_engine_generations`), 206 (the public sanitizer drops the people car's
+   three retired keys, FIX-EXPORT-KEYS) and 207 (the public sanitizer reads the
+   card's veil bit, FIX-PUBLIC-VEIL; docs/FIX_PUBLIC_VEIL_2026-11-07.md, THE DEPLOY
+   STEP) and 208 (the public sanitizer drops the hall-capture state,
+   ALLEGIANCE-CAR2's J-20; docs/allegiance/ALLEGIANCE_CAR2_2026-11-08.md) and 209
+   (the party link: idempotent, veiled, owner-aware, independent of the listing,
+   SW-B7a; docs/chair/2026-11-09/STYLE-2-PARTY-LINK-2026-11-09.md) and 210 (the
+   Surveyor premium only: has_surveyor_entitlement admits premium, Founders and
+   staff, and staff grants; lane TIER-PARITY-FIX,
+   docs/chair/2026-11-09/TIER-PARITY-FIX-2026-11-09.md) and 211 (the public dossier
    carries the owner's composed blocks as text (publicProse); lane SW-B7b,
-   docs/chair/2026-11-09/STYLE-2-PROJECTION-2026-11-09.md) and 211 (execute revoked from
+   docs/chair/2026-11-09/STYLE-2-PROJECTION-2026-11-09.md) and 212 (execute revoked from
    visitors and signed-in users on every server-only function; GRANTS-1, the tenth
-   chair's ruling G1 of 2026-11-24) and 212 (the featuring and curating functions closed to
+   chair's ruling G1 of 2026-11-24) and 213 (the featuring and curating functions closed to
    visitors, two direct-update rules removed, three image buckets' read rules scoped to the
-   caller's own folder, the AI request claim's fingerprint; SEC-BUILD, point 130). Both
-   figures are derived by the freshness pin rather than kept by hand. The eleven
-   declared waves need clone rehearsal, wave receipts, rollback practice, and then
+   caller's own folder, the AI request claim's fingerprint; SEC-BUILD, point 130; the
+   statements of it that need no deploy were run by hand in production on 2026-12-02, and
+   213 is written to run over them) and 214 (204's cure re-laid over the line's public
+   sanitizer, which 206–208 and 211 re-create without it, and 204's tie-role carry reading
+   the line's directed ties; THE CLOSE). Both
+   figures are derived by the freshness pin rather than kept by hand. The ten pending
+   waves (205–214) need clone rehearsal, wave receipts, rollback practice, and then
    an authorized deployment.
    <!-- @enforced-by tests/docs/architectureFreshness.test.js (both migration figures derived from the filesystem) -->
 2. **Live-service proof.** Local code cannot prove production Stripe, Supabase,

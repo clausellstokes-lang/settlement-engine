@@ -400,13 +400,13 @@ async function supabaseUpdatePassword(newPassword) {
  * across page loads without waiting for the profiles row to be refetched.
  *
  * There is no fallback: an RPC error (a civility refusal included) is thrown
- * to the caller to show. Migration 211 part C grants a signed-in user no
+ * to the caller to show. Migration 212 part C grants a signed-in user no
  * direct UPDATE on display_name (GRANTS-1).
  */
 async function supabaseUpdateDisplayName(displayName) {
   // The only path: the RPC (migration 009; the 195 civility guard). An RPC
   // error, a civility refusal included, is thrown to the caller to show; it is
-  // never routed round with a direct table write (GRANTS-1 part C: 211 no
+  // never routed round with a direct table write (GRANTS-1 part C: 212 no
   // longer grants UPDATE on display_name to a signed-in user).
   const { error: rpcErr } = await supabase.rpc('update_display_name', {
     new_name: displayName,

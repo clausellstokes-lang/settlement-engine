@@ -533,7 +533,11 @@ describe('TRAD-2 UNIT 2, PROVEN BORN: with EVERY address the curate screen can h
     const t = towns.find((x) => hiddenNamesOf(x.raw, x.pub, applyVeil(x.pub, allHidden(x))).houses.length > 0);
     const hidden = hiddenNamesOf(t.raw, t.pub, applyVeil(t.pub, allHidden(t)));
     const plant = (name) => t.rows.map((r, i) => (i === 0 ? { ...r, text: `${r.text} It is kept by ${name}.` } : r));
-    expect(namedHidden(plant(hidden.houses[0]), hidden)).toEqual([`${t.rows[0].name}: ${hidden.houses[0]}`]);
+    // THE CLOSE (2026-12-02): with master's ledger-leak cure merged (LL-7 withholds a hidden house's name from the
+    // economy's lists too), the house's name is ALSO a withheld value, so the plant is named twice: once as the house,
+    // once as the value. The expectation stays exact.
+    const house = hidden.houses[0];
+    expect(namedHidden(plant(house), hidden)).toEqual([`${t.rows[0].name}: ${house}`, ...(hidden.values.includes(house) ? [`${t.rows[0].name}: ${house}`] : [])]);
     expect(namedHidden(plant(hidden.values[0]), hidden).length).toBeGreaterThan(0);
   }, 240000);
 
@@ -1063,11 +1067,11 @@ describe('RULING 122-T-5: the rite of the fields asks the FLOOR for its farmland
 // ── TRAD-4 UNIT 7 (REVIEW-VEIL-13's hole in "TRAD-SHARE 1f3cdc135"; the chair's rulings of 13:50 and 13:59 UTC) ──────
 /*
  * (1) THE DEAD'S EVENT BY A BARE NAME. The reader's dead-cause skipped an event whose name held a FULL held name; the
- * security lane's sweep (migration 212) also withholds an event by a hidden house's BARE form (its name less its
+ * security lane's sweep (migration 213) also withholds an event by a hidden house's BARE form (its name less its
  * bracketed qualifier). The chair's word rule: for a reader the dead's cause is chosen only among events whose name
  * shares NO WORD with any name the record holds (letter runs, case-folded, the qualifier's words in, a closed stop list
  * out, an event word that begins with a held word caught). The PLANT: the first hideable house renamed
- * "<bare> (word of mouth)" and a graded great fire, two years ago, named by the bare form; the event as 212 withholds it
+ * "<bare> (word of mouth)" and a graded great fire, two years ago, named by the bare form; the event as 213 withholds it
  * is the record less that entry, and the reader's text and the drawn rows must be byte-identical with it and without it.
  * (2) A POWER'S ARCHETYPE FROM A HIDEABLE FIELD. A power with no mapped category takes its archetype from its
  * `description` (factionArchetypes.js :: factionArchetype), a field the faction card's eye removes: the reader's view
@@ -1092,7 +1096,7 @@ describe('TRAD-4 UNIT 7 (1): the dead\'s event named by a hidden house\'s bare f
         { id: 'evt_trad4_u7', name: eventName, templateType: 'great_fire', severity: 'major', yearsAgo: 2, description: 'The fire took a street.' }] },
     };
   };
-  /** The record as migration 212 serves it: the planted event withheld whole. */
+  /** The record as migration 213 serves it: the planted event withheld whole. */
   const withheld = (p) => ({ ...p, history: { ...p.history, historicalEvents: p.history.historicalEvents.filter((e) => e.id !== 'evt_trad4_u7') } });
   const towns = SPECS.map(([tier, culture, seed]) => {
     const t = born(tier, culture, seed);

@@ -50,7 +50,7 @@ const PAGE_SIZE = 24;
 // logged in that owns the settlement they simply go the the normal library view of
 // it." A party link the signed-in viewer owns never renders the players' page.
 // Ownership is the server's word first (get_unlisted_dossier's is_owner, migration
-// 208), the viewer's saves matched by id as the fallback — never by slug (a party
+// 209), the viewer's saves matched by id as the fallback — never by slug (a party
 // link carries the unlisted slug, which no save's public_slug ever matches). The
 // public listing page is not redirected: it carries the owner's listing editor.
 function ownsPartyLink(dossier, userId, saves) {

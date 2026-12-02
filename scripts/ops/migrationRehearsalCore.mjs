@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 212;
+export const MIGRATION_TRAIN_REPO_HEAD = 214;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -617,9 +617,51 @@ export const MIGRATION_WAVES = Object.freeze([
     ]),
   }),
   Object.freeze({
-    id: 'engine-generation-report',
+    id: 'ledger-leak-bare-public-ledgers',
     from: 204,
     to: 204,
+    purpose: 'The ledger-leak cure (the chair\'s rulings LL-1 to LL-10): THREE re-stated functions '
+      + 'and seven new helpers, all read projections. public._gallery_sanitize_public_json is '
+      + '189\'s body verbatim but for its ROOT return, which now ends in the cure: every second '
+      + 'home of an entity carries its canonical entity\'s current words and every DM edit ledger '
+      + 'is served as the bare fact ({}), never the words replaced nor when. '
+      + 'public._gallery_apply_member_overrides is 093\'s body with a member revealed alone carrying '
+      + 'its ledger bare, and it gains a pinned search_path (public, pg_temp; it had none). '
+      + 'public.get_gallery_dossier (SECURITY DEFINER, callable by anon) is 147\'s '
+      + 'body with the gallery_member_overrides column returned through '
+      + '_gallery_public_member_overrides, so a stored $veil.snapshot is never wider than the '
+      + 'row\'s "Reveal DM-private content" switch allows now; its search_path is pinned '
+      + 'public, pg_temp. The seven helpers are immutable, not definers, and revoked from anon and '
+      + 'authenticated. EXPOSURE: every non-owner gallery read (the dossier, the import, the party '
+      + 'link, the map), which serves FEWER words than before; the owner\'s own DM share is '
+      + 'untouched. It creates no table, no column, no policy and no row, and changes no stored '
+      + 'data (an optional rewrite at rest is supabase/backfills/204_bare_user_edit_snapshots.'
+      + 'backfill.sql, the owner\'s separate act). DEPLOYMENT remains the owner\'s manual act '
+      + '(`supabase db push` plus the applied-head bump in that same act), and until it the repo '
+      + 'head sits one migration ahead of the applied head by design.',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Like 201 to 203, this wave\'s own @rollback annotation spells the whole reversal out: '
+        + 're-apply 189, 093 and 147\'s bodies verbatim and drop the seven helpers — which is why '
+        + '204 classifies as documented-manual-reversal rather than taking the wave policy. '
+        + 'Nothing is destroyed on reversal: no function holds state and no row was written; the '
+        + 'only consequence is that a non-owner read serves the ledgers and the stored snapshot '
+        + 'whole again, exactly as production does today.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: 'get_gallery_dossier' }),
+      Object.freeze({ kind: 'function', name: '_gallery_sanitize_public_json' }),
+      Object.freeze({ kind: 'function', name: '_gallery_bare_user_edits' }),
+      Object.freeze({ kind: 'function', name: '_gallery_public_member_overrides' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'engine-generation-report',
+    from: 205,
+    to: 205,
     purpose: 'The READ half of the engine service\'s cost log (ENGINE-5 unit 4): one SECURITY '
       + 'DEFINER report function, service_role only, that counts the engine_generate rows the '
       + 'engine-generate edge function writes to public.analytics_events — today and this month, '
@@ -632,7 +674,7 @@ export const MIGRATION_WAVES = Object.freeze([
       reason: [
         FORWARD_ONLY_REASON,
         'Like 199, this wave is one new read-only function and its own @rollback annotation '
-        + 'spells the whole reversal out as a single statement, which is why 204 classifies as '
+        + 'spells the whole reversal out as a single statement, which is why 205 classifies as '
         + 'documented-manual-reversal rather than taking the wave policy. Dropping the function '
         + 'destroys nothing: it holds no state, nothing else depends on it, and the only '
         + 'consequence is that the admin engine line reports its error while every other '
@@ -645,8 +687,8 @@ export const MIGRATION_WAVES = Object.freeze([
   }),
   Object.freeze({
     id: 'retired-faction-public-keys',
-    from: 205,
-    to: 205,
+    from: 206,
+    to: 206,
     purpose: 'The people car (ODQ §934.105, PEOPLE-RULINGS M-1b / M-2) retired the NPC grouping '
       + '`settlement.factions` and the per-NPC faction fields; the owner\'s word of 2026-11-07: '
       + 'the export allowlist\'s dead keys go before the deploy. ONE re-stated function: '
@@ -664,7 +706,7 @@ export const MIGRATION_WAVES = Object.freeze([
         FORWARD_ONLY_REASON,
         'Like 202 and 203, this wave is one re-stated function and its own @rollback annotation '
         + 'spells the whole reversal out: recreate 189\'s body verbatim, i.e. the same function '
-        + 'with the three keys restored to its two allowlists — which is why 205 classifies as '
+        + 'with the three keys restored to its two allowlists — which is why 206 classifies as '
         + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed '
         + 'on reversal: the function holds no state and no row was minted; the only consequence '
         + 'is that the three retired keys project publicly again, exactly as today.',
@@ -676,32 +718,32 @@ export const MIGRATION_WAVES = Object.freeze([
   }),
   Object.freeze({
     id: 'public-card-veil-bit',
-    from: 206,
-    to: 206,
+    from: 207,
+    to: 207,
     purpose: 'FIX-PUBLIC-VEIL (the chair\'s ruling of 2026-11-07, shape (a)): every writer of a card\'s '
       + '`institution` stamps `institution.veiled` at birth from one predicate (src/domain/people/cardVeil.js), '
       + 'and the public dossier sanitizer reads the bit. ONE re-stated function: '
-      + 'public._gallery_sanitize_public_json is 205\'s body VERBATIM outside two new constants '
+      + 'public._gallery_sanitize_public_json is 206\'s body VERBATIM outside two new constants '
       + '(npc_house_keys, npc_house_named), two locals and the per-row house rule — an NPC object\'s '
       + '`institution` and `memberships` are public only where `institution.veiled` is false, and a face '
       + 'whose `institution` is an object with the bit true or absent loses `title` and `role` '
-      + '(fail-closed). A card with no institution record projects exactly as at 205. THE SECOND SEAT (the '
+      + '(fail-closed). A card with no institution record projects exactly as at 206. THE SECOND SEAT (the '
       + 'chair\'s ruling of 2026-11-08) adds one ROOT pass inside the same function: a hidden power\'s own row, the '
       + 'conflicts and crisis stakes naming it, and its name in any other public string VALUE (masked by walking '
       + 'the document — never a key, never the settlement\'s own name; amended before first apply by the pre-deploy '
-      + 'review of 2026-11-10, as in 207 and 210) leave the public JSON, every row stamped hidden leaves, and a '
+      + 'review of 2026-11-10, as in 208 and 211) leave the public JSON, every row stamped hidden leaves, and a '
       + 'veiled face\'s ties lose its title (npc1Role / npc2Role). It creates no '
       + 'table, no column, no policy and no row, and re-points get_gallery_dossier, get_unlisted_dossier, '
       + 'import_gallery_dossier and _gallery_apply_member_overrides (093) by name with no signature '
-      + 'change and no re-grant. DEPLOYMENT remains the owner\'s manual act after 205 (`supabase db '
+      + 'change and no re-grant. DEPLOYMENT remains the owner\'s manual act after 206 (`supabase db '
       + 'push` plus the applied-head bump in that same act).',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'Like 202, 203 and 205, this wave is one re-stated function and its own @rollback annotation '
-        + 'spells the whole reversal out: recreate 205\'s body verbatim, i.e. the same function without '
-        + 'the two house constants and the per-row rule — which is why 206 classifies as '
+        'Like 202, 203 and 206, this wave is one re-stated function and its own @rollback annotation '
+        + 'spells the whole reversal out: recreate 206\'s body verbatim, i.e. the same function without '
+        + 'the two house constants and the per-row rule — which is why 207 classifies as '
         + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed on '
         + 'reversal: the function holds no state and no row was minted; the only consequence is that '
         + 'every face\'s title and role project publicly again and no face\'s institution or memberships do.',
@@ -713,22 +755,22 @@ export const MIGRATION_WAVES = Object.freeze([
   }),
   Object.freeze({
     id: 'public-hall-capture-veil',
-    from: 207,
-    to: 207,
+    from: 208,
+    to: 208,
     purpose: 'ALLEGIANCE-CAR2, J-20 (the chair\'s ruling of 2026-11-08): the hall-capture state is derived from the '
       + 'ruling three\'s HIDDEN allegiances (src/domain/people/hallCapture.js), so the public dossier carries none of '
-      + 'it. ONE re-stated function: public._gallery_sanitize_public_json is 206\'s body VERBATIM plus one root-pass '
+      + 'it. ONE re-stated function: public._gallery_sanitize_public_json is 207\'s body VERBATIM plus one root-pass '
       + 'block — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every '
       + 'factionRelationships[] row carrying a captureState or typed corrupted is dropped whole. It creates no '
       + 'table, no column, no policy and no row; _gallery_world_snapshot_is_safe is untouched. DEPLOYMENT remains '
-      + 'the owner\'s manual act after 206 (`supabase db push` plus the applied-head bump in that same act).',
+      + 'the owner\'s manual act after 207 (`supabase db push` plus the applied-head bump in that same act).',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'Like 202, 203, 205 and 206, this wave is one re-stated function and its own @rollback annotation '
-        + 'spells the whole reversal out: recreate 206\'s body verbatim, i.e. the same function without the '
-        + 'hall-capture block — which is why 207 classifies as documented-manual-reversal rather than taking the '
+        'Like 202, 203, 206 and 207, this wave is one re-stated function and its own @rollback annotation '
+        + 'spells the whole reversal out: recreate 207\'s body verbatim, i.e. the same function without the '
+        + 'hall-capture block — which is why 208 classifies as documented-manual-reversal rather than taking the '
         + 'wave policy. Nothing is destroyed on reversal: the function holds no state and no row was minted; the '
         + 'only consequence is that the capture state and the capture relation rows project publicly again.',
       ].join(' '),
@@ -739,11 +781,11 @@ export const MIGRATION_WAVES = Object.freeze([
   }),
   Object.freeze({
     id: 'party-link-independent-idempotent-veiled',
-    from: 208,
-    to: 208,
+    from: 209,
+    to: 209,
     // THE ENTRY THE LANE OMITTED (SW-B7a PARTY-LINK; written by STYLE-2-MERGE at its merge point on the chair's ruling of
     // 17:2x): the purpose QUOTES the migration's own header, trimmed by elision only.
-    purpose: 'SW-B7a PARTY-LINK, from the migration\'s own header: "208 — the party link: idempotent, veiled, owner-aware, '
+    purpose: 'SW-B7a PARTY-LINK, from the migration\'s own header: "209 — the party link: idempotent, veiled, owner-aware, '
       + 'independent of the listing … Recreates the five settlement party-link RPCs of migration 168 and derives 168\'s '
       + '`visibility` column from the slug. The map RPCs … are untouched." (c) "an existing slug is returned unchanged with '
       + 'no write at all; only rotate_settlement_unlisted_slug mints anew, only revoke_settlement_unlisted ends it." (d) '
@@ -756,16 +798,16 @@ export const MIGRATION_WAVES = Object.freeze([
       + 'column `visibility` is DERIVED: \'unlisted\' exactly when unlisted_slug is not null, held by a check constraint '
       + 'after a backfill". The backfill UPDATE and the check constraint settlements_visibility_derived have no kind of '
       + 'their own in this manifest; the constraint is carried on its table. DEPLOYMENT remains the owner\'s manual act '
-      + '(`supabase db push` plus the applied-head bump in that same act), after 207.',
+      + '(`supabase db push` plus the applied-head bump in that same act), after 208.',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'Like 202–207, this wave\'s own @rollback annotation spells the whole reversal out, quoted: "re-create '
+        'Like 202–208, this wave\'s own @rollback annotation spells the whole reversal out, quoted: "re-create '
         + 'share_settlement_unlisted, rotate_settlement_unlisted_slug, revoke_settlement_unlisted, get_unlisted_dossier '
         + 'and list_my_unlisted_dossiers at their migration-168 bodies, and `alter table public.settlements drop '
         + 'constraint if exists settlements_visibility_derived`. No data is lost either way: the backfill only re-states '
-        + 'visibility from unlisted_slug, and no slug is minted, moved or dropped by this migration." — which is why 208 '
+        + 'visibility from unlisted_slug, and no slug is minted, moved or dropped by this migration." — which is why 209 '
         + 'classifies as documented-manual-reversal rather than taking the wave policy.',
       ].join(' '),
     }),
@@ -780,8 +822,8 @@ export const MIGRATION_WAVES = Object.freeze([
   }),
   Object.freeze({
     id: 'surveyor-premium-only',
-    from: 209,
-    to: 209,
+    from: 210,
+    to: 210,
     purpose: 'TIER-PARITY-FIX (the owner, 2026-11-09: the Surveyor is "Premium only"; law (7) of the '
       + 'owner\'s tier law): ONE re-stated SECURITY DEFINER function. public.has_surveyor_entitlement() '
       + 'is 201\'s body with the row test narrowed and one disjunct added: staff first (201, unchanged), '
@@ -793,13 +835,13 @@ export const MIGRATION_WAVES = Object.freeze([
       + 'creates no table, no column, no policy and no row, mints and deletes no entitlement, and '
       + 'leaves the surveyor_stage_enabled() kill switch, the per-task metering and the dark '
       + 'SURVEYOR_PLAN untouched. DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus '
-      + 'the applied-head bump in that same act), after 207 and 208.',
+      + 'the applied-head bump in that same act), after 208 and 209.',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
         'Like 201, this wave is one re-stated function and its own @rollback annotation spells the '
-        + 'whole reversal out: re-run 201\'s body verbatim (staff OR any active row) — which is why 209 '
+        + 'whole reversal out: re-run 201\'s body verbatim (staff OR any active row) — which is why 210 '
         + 'classifies as documented-manual-reversal rather than taking the wave policy. Nothing is '
         + 'destroyed on reversal: the function holds no state and no row was minted or deleted; the '
         + 'only consequence is that a bare Cartographer and a Founder are refused on the AI layer again '
@@ -810,43 +852,43 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'function', name: 'has_surveyor_entitlement' }),
     ]),
   }),
-  // 208 and 209 land with their own lanes' entries (SW-B7a, TIER-PARITY-FIX); this lane writes 210's alone.
+  // 209 and 210 land with their own lanes' entries (SW-B7a, TIER-PARITY-FIX); this lane writes 211's alone.
   Object.freeze({
     id: 'public-prose-text-projection',
-    from: 210,
-    to: 210,
-    purpose: '210 — the public dossier carries the owner\'s composed blocks as text (publicProse). '
+    from: 211,
+    to: 211,
+    purpose: '211 — the public dossier carries the owner\'s composed blocks as text (publicProse). '
       + 'STYLE-RULINGS-2 B10(a), lane SW-B7b PROJECTION; the chair\'s ruling of 2026-11-09 12:5x: the paid-surface '
       + 'gate (§885.3, publicDossier ⇒ no state prose) is LIFTED for the gallery page and the players\' link, as a '
       + 'TEXT PROJECTION. The composed blocks are drawn owner-side (the player audience, the record\'s own seed) at '
       + 'every save and carried as strings in `settlements.data.publicProse` … The seed posture (099/121) stands: '
-      + 'the seed never travels; only the drawn sentences do. A mechanical re-statement of 207\'s '
+      + 'the seed never travels; only the drawn sentences do. A mechanical re-statement of 208\'s '
       + '`_gallery_sanitize_public_json` body (latest wins) with ONE token added to the top-level allowlist: '
       + '\'publicProse\'. Deeper levels keep the recursive denylist, so a key under publicProse that matches a '
-      + 'private token is stripped, fail-closed. … `_gallery_apply_member_overrides` (093, 208\'s twin) calls this '
-      + 'function by name and is unchanged. DEPLOYMENT remains the owner\'s manual act after 207, 208 and 209 '
+      + 'private token is stripped, fail-closed. … `_gallery_apply_member_overrides` (093, 209\'s twin) calls this '
+      + 'function by name and is unchanged. DEPLOYMENT remains the owner\'s manual act after 208, 209 and 210 '
       + '(`supabase db push` plus the applied-head bump in that same act).',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'Like 202, 203, 205, 206 and 207, this wave is one re-stated function and its own @rollback annotation '
-        + 'spells the whole reversal out: re-apply 207\'s body verbatim, i.e. the same function without '
-        + '\'publicProse\' in public_toplevel — which is why 210 classifies as documented-manual-reversal rather '
+        'Like 202, 203, 206, 207 and 208, this wave is one re-stated function and its own @rollback annotation '
+        + 'spells the whole reversal out: re-apply 208\'s body verbatim, i.e. the same function without '
+        + '\'publicProse\' in public_toplevel — which is why 211 classifies as documented-manual-reversal rather '
         + 'than taking the wave policy. Nothing is destroyed on reversal: the function holds no state; the public '
-        + 'page then falls silent where the composed blocks stood, as at 207.',
+        + 'page then falls silent where the composed blocks stood, as at 208.',
       ].join(' '),
     }),
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'function', name: '_gallery_sanitize_public_json' }),
     ]),
   }),
-  // GRANTS-1 (the tenth chair's ruling G1, 2026-11-24): 211 closes what a visitor or a signed-in user can reach.
+  // GRANTS-1 (the tenth chair's ruling G1, 2026-11-24): 212 closes what a visitor or a signed-in user can reach.
   Object.freeze({
     id: 'close-visitor-reach',
-    from: 211,
-    to: 211,
-    purpose: '211 — close what a visitor or a signed-in user can reach that the migrations meant for the server '
+    from: 212,
+    to: 212,
+    purpose: '212 — close what a visitor or a signed-in user can reach that the migrations meant for the server '
       + 'alone (GRANTS-1, ruling G1). PART A revokes execute, by exact signature, from public, anon and authenticated '
       + 'on every server-only or no-role function (and _audit_action), granting service_role again where a migration '
       + 'granted it. PART C revokes UPDATE on public.profiles from anon and authenticated and grants it to '
@@ -860,7 +902,7 @@ export const MIGRATION_WAVES = Object.freeze([
       reason: [
         FORWARD_ONLY_REASON,
         'This wave tightens grants; its own @rollback annotation spells the by-hand reversal per function '
-        + '(grant execute ... to anon, authenticated), which is why 211 classifies as documented-manual-reversal '
+        + '(grant execute ... to anon, authenticated), which is why 212 classifies as documented-manual-reversal '
         + 'rather than taking the wave policy. Nothing is destroyed on reversal: no row is written or deleted.',
       ].join(' '),
     }),
@@ -871,12 +913,12 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'function', name: '_guard_server_owned_columns' }),
     ]),
   }),
-  // SEC-BUILD (the fourteenth chair's point 130, 2026-12-01): 212 closes five paths.
+  // SEC-BUILD (the fourteenth chair's point 130, 2026-12-01): 213 closes five paths.
   Object.freeze({
     id: 'close-staff-comment-seat-bucket-paths',
-    from: 212,
-    to: 212,
-    purpose: '212 — five closures (point 130). PART 1 re-states set_featured, set_featured_map and set_curated '
+    from: 213,
+    to: 213,
+    purpose: '213 — five closures (point 130). PART 1 re-states set_featured, set_featured_map and set_curated '
       + 'with a NULL-safe staff test and revokes their execute from public and anon (authenticated keeps it). '
       + 'PART 2 drops, by property, every end-user write rule on the seven tables pages write only through '
       + 'functions (gallery_comments, founder_seats, gallery_votes, gallery_reactions and the three report tables), '
@@ -895,7 +937,7 @@ export const MIGRATION_WAVES = Object.freeze([
       reason: [
         FORWARD_ONLY_REASON,
         'This wave tightens grants and rules; its own @rollback annotation spells the by-hand reversal of each '
-        + 'part (re-grant, re-run the earlier policy, re-run 119\'s function), which is why 212 classifies as '
+        + 'part (re-grant, re-run the earlier policy, re-run 119\'s function), which is why 213 classifies as '
         + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed on reversal: no row '
         + 'is written or deleted; the added column may stay.',
       ].join(' '),
@@ -903,6 +945,36 @@ export const MIGRATION_WAVES = Object.freeze([
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'function', name: 'claim_ai_request' }),
       Object.freeze({ kind: 'function', name: 'set_featured_map' }),
+    ]),
+  }),
+  // THE CLOSE (the fourteenth chair, 2026-12-02): 214 re-lays 204's cure over the working line's sanitizer.
+  Object.freeze({
+    id: 'close-ledger-leak-cure-over-line-sanitizer',
+    from: 214,
+    to: 214,
+    purpose: '214 — the ledger-leak cure (204) re-laid over the working line\'s public sanitizer. Production '
+      + 'applied 204 before the line\'s migrations, which moved to 205..213; four of them (206, 207, 208, 211) '
+      + 're-create public._gallery_sanitize_public_json from 189\'s lineage without 204\'s root cure, and the last '
+      + 'wins. TWO re-stated functions: public._gallery_sanitize_public_json is 211\'s body VERBATIM but for its '
+      + 'ROOT return, which ends, after the root pass, in 204\'s cure (the second homes carry their canonical '
+      + 'entity\'s current words, then every edit ledger is the bare fact); public._gallery_carry_tie_role is '
+      + '204\'s body reading a directed tie\'s ends (`from`, `to`) before 204\'s npc1Id/npc2Id. Read projections '
+      + 'only: no table, no column, no policy, no row and no stored data; create or replace keeps every grant. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Like 207, 208 and 211, this wave re-states functions and its own @rollback annotation spells the whole '
+        + 'reversal out: re-apply 211\'s body of the sanitizer and 204\'s body of the tie-role carry verbatim — which '
+        + 'is why 214 classifies as documented-manual-reversal rather than taking the wave policy. Nothing is '
+        + 'destroyed on reversal: neither function holds state and no row was written; the only consequence is that '
+        + 'the public sanitizer serves the edit ledgers whole again, the leak 204 closed.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_gallery_sanitize_public_json' }),
+      Object.freeze({ kind: 'function', name: '_gallery_carry_tie_role' }),
     ]),
   }),
 ]);

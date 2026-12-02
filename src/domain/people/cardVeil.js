@@ -13,7 +13,7 @@
  * ENTRY (the chair's second ruling): every writer of a card's `memberships` — the cast's backing
  * memberships and the mints' (`castPowers.js :: join`), the v1 -> v2 migration, the reassignment —
  * stamps `memberships[].veiled` from the predicate applied to THAT power. The public sanitizer
- * (migration 206) and its client twin (`display/publicSafe.js`) READ the bits and never re-derive them:
+ * (migration 207) and its client twin (`display/publicSafe.js`) READ the bits and never re-derive them:
  * where `institution.veiled` is false the card's `institution`, `title`, `role` and the memberships
  * stamped false are public; where it is true or ABSENT (a card born before this fix) they are all
  * stripped, and so is every membership whose own bit is true or absent — fail-closed.

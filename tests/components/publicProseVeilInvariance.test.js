@@ -1,6 +1,6 @@
 /**
  * THE PROJECTION SAYS NOTHING THE SANITIZER STRIPS (VEIL-FIX R2, the chair's ruling of 2026-11-10 on
- * the pre-deploy review's finding 2; 207's law: the hall-capture state is DM truth).
+ * the pre-deploy review's finding 2; 208's law: the hall-capture state is DM truth).
  *
  * The composer (publicProseCompose.js) ships the owner's PLAYER view as text at every save, and 210
  * passes the text through untouched; so a sentence drawn from what publicSafe.js :: publicVeilPass

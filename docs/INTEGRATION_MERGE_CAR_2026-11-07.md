@@ -272,7 +272,7 @@ The run was `sh scripts/gate-tail.sh npx vitest run --shard=i/3` at 1f74ce3e1, t
 | `ledgerCitationIntegrity`, `provenanceMap` | 0 | (b) ENVIRONMENT | GREEN with the local ledger ref (10/10, 7/7) | — |
 | `dossierPhoneFloorAllViews` | 2 | (c) BASE | the chair's 05:4x ruling: red at 262e8b255 and both parents | GREEN-BASE |
 | `phoneChromeFloor.census` | 1 | (c) BASE | idem | GREEN-BASE |
-| `architectureFreshness` | 1 | (c) BASE | idem (CURRENT_STATE's migration head 203 vs 204) | GREEN-BASE |
+| `architectureFreshness` | 1 | (c) BASE | idem (CURRENT_STATE's migration head 203 vs 205) | GREEN-BASE |
 | `tierNounKeptRulings` | 1 | (c) BASE | idem | GREEN-BASE |
 | `intentAtlasSoakDistiller` | 1 | (c) BASE | idem | GREEN-BASE |
 | `legacyGeneratorQuarantine` | 1 | (c) BASE | idem | GREEN-BASE |

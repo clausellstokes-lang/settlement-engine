@@ -13,8 +13,8 @@
  * scan is live before the drop is proved; a scan that read 0 on the raw record would prove nothing.
  *
  * What drops what (§8): the card field `allegiance` and `goal` — the NPC public ALLOWLIST (publicSafe.js :: publicNpc;
- * SQL 033 → 205 → 206), a key not on it never leaves; the handler TIE — `covert: true` on the tie, the value-level
- * covert drop (publicSafe.js; SQL 142, re-stated in 206), the object dropped whole; car 3's DM view (a hidden power's
+ * SQL 033 → 206 → 207), a key not on it never leaves; the handler TIE — `covert: true` on the tie, the value-level
+ * covert drop (publicSafe.js; SQL 142, re-stated in 207), the object dropped whole; car 3's DM view (a hidden power's
  * boost, its sentence, who answers to whom) — derived on the DM record, stored nowhere (J-9), so neither projection
  * carries one (ALLEGIANCE-CAR3).
  */
@@ -22,6 +22,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget (gallerySanitizer.pglite.test.js)
 const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase', 'migrations');
@@ -109,6 +110,7 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
   beforeAll(async () => {
     db = new PGlite();
     await db.exec('create schema if not exists public;');
+    await db.exec(netCurrentFunctionsSql()); // THE CLOSE (2026-12-02): 204's helpers, which the net-current sanitizer's root call (214) ends in
     await db.exec(SANITIZER.sql);
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
     const configs = [
@@ -121,9 +123,9 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
 
-  it('the net-current sanitizer is 206 or later', () => {
+  it('the net-current sanitizer is 207 or later', () => {
     expect(SANITIZER.sql).toMatch(/npc_allowed/);
-    expect(Number(String(SANITIZER.file).split('_')[0])).toBeGreaterThanOrEqual(206);
+    expect(Number(String(SANITIZER.file).split('_')[0])).toBeGreaterThanOrEqual(207);
   });
 
   it('THE CONTROL: the scan counts every planted fact on the raw record (the scan is live)', () => {
@@ -157,7 +159,7 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
   });
 
   // J-20 (ALLEGIANCE-CAR2, the chair's ruling of 2026-11-08 ~23:47 UTC): THE HALL'S HOLD IS DM-ONLY. Red-first: with the client
-  // strip alone (no migration 207) the SQL arm and the parity arm red; 207's twin greens them.
+  // strip alone (no migration 208) the SQL arm and the parity arm red; 208's twin greens them.
   it('J-20: the capture state, the power rows\' seed and the capture relation rows are on no public page (client and SQL)', async () => {
     const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
     const captureLeaks = (json) => {

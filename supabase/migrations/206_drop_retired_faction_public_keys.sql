@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- 205 — the public dossier projection drops the people car's three retired keys
+-- 206 — the public dossier projection drops the people car's three retired keys
 -- ════════════════════════════════════════════════════════════════════════════
 -- THE CAUSE. The people car (ODQ §934.105; the chair's PEOPLE-RULINGS M-1b and M-2,
 -- docs/chair/2026-11-07/PEOPLE-RULINGS-2026-11-07.md) retired the NPC grouping
@@ -76,7 +76,7 @@ declare
   -- Character-identical (order-independent) to publicSafe.js PUBLIC_TOPLEVEL_KEYS.
   -- tests/security/gallerySanitizeAllowlist.contract.test.js parses the NET-CURRENT
   -- literal and pins it to the JS twin — the drift pin. (123/128/130/142/189's list;
-  -- 205 drops 'factions', the people car's retired NPC grouping.)
+  -- 206 drops 'factions', the people car's retired NPC grouping.)
   public_toplevel constant text[] := array[
     'activeConditions','arrivalScene','availableServices','coherenceNotes','config',
     'conflicts','crossSettlementConflicts','dailyLife','defenseProfile','economicState',
@@ -88,7 +88,7 @@ declare
     'structuralViolations','thesis','tier'
   ];
   -- Mirrors src/domain/display/publicSafe.js publicNpc() / NPC_PUBLIC_KEYS (033;
-  -- 205 drops 'factionAffiliation','secondaryAffiliation', the people car's retired
+  -- 206 drops 'factionAffiliation','secondaryAffiliation', the people car's retired
   -- per-NPC faction fields).
   npc_allowed constant text[] := array[
     'id','name','role','title','category','personality','physical',
@@ -104,7 +104,7 @@ begin
     is_toplevel := array_length(path, 1) is null;
     -- True when this object must take the NPC field allowlist: a direct element
     -- of an `npcs` array (parent key 'npcs') OR — 189 — a roster member (parent
-    -- key 'members' with a 'factions' ancestor anywhere above). 205: the retired
+    -- key 'members' with a 'factions' ancestor anywhere above). 206: the retired
     -- grouping `factions[].members[]` is no longer reached (its top-level key left
     -- the allowlist above); the arm is KEPT for a roster under a deeper 'factions'
     -- ancestor (powerStructure.factions[].members — no generator writes one, a DM
@@ -149,7 +149,7 @@ begin
         continue;
       end if;
       -- NPC objects (npcs[] elements AND — 189 — roster members under a 'factions'
-      -- ancestor): keep ONLY the public allowlist (033's list less 205's two keys).
+      -- ancestor): keep ONLY the public allowlist (033's list less 206's two keys).
       if is_npc_obj and not (key = any(npc_allowed)) then
         continue;
       end if;
@@ -177,8 +177,8 @@ begin
 end;
 $$;
 
--- Preserve the original grant posture (020 revoked from public; unchanged at 205).
+-- Preserve the original grant posture (020 revoked from public; unchanged at 206).
 revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) from public;
 
 comment on function public._gallery_sanitize_public_json(jsonb, text[]) is
-  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 205 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 205: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136).';
+  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136).';

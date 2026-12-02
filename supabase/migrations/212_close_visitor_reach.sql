@@ -1,5 +1,5 @@
 -- ────────────────────────────────────────────────────────────────────────────
--- 211_close_visitor_reach.sql — close what a visitor or a signed-in user can reach that
+-- 212_close_visitor_reach.sql — close what a visitor or a signed-in user can reach that
 -- the migrations meant for the server alone (GRANTS-1; the tenth chair's ruling G1 of
 -- 2026-11-24, on the owner's word "Fix those findings as well").
 --
@@ -7,7 +7,7 @@
 --   A hosted Supabase project grants every NEW function in schema public to the roles
 --   anon and authenticated BY NAME (the platform's default privileges for the migrating
 --   role). `revoke all ... from public`, this repository's convention, leaves those two
---   grants standing (113's header says so; 135 and 204's amendment fixed one function
+--   grants standing (113's header says so; 135 and 205's amendment fixed one function
 --   each). Replayed in PGlite under that default, 135 of the 247 functions the
 --   migrations grant to service_role alone, or to no role, were executable by any
 --   visitor. 87 of them are SECURITY DEFINER with no check of the caller: a user's stored
@@ -56,7 +56,7 @@
 --   _gallery_sanitize_public_json(jsonb,text[])  called by the invoker _gallery_apply_member_overrides
 --   _gallery_world_snapshot_is_safe(jsonb)       called by the invoker trigger _saved_maps_world_snapshot_guard
 -- LEFT OUT of this block, by name (not revoked here; its own grants already close it to anon and
--- authenticated, before and after 211, under the hosted default):
+-- authenticated, before and after 212, under the hosted default):
 --   operator_message_class_for_template(text)  named in check operator_messages.operator_messages_template_class_check
 
 -- ── GROUP 1: hands back a secret or another user's data ──
@@ -577,7 +577,7 @@ $$;
 revoke all on function public._guard_server_owned_columns() from public, anon, authenticated;
 
 comment on function public._guard_server_owned_columns() is
-  'GRANTS-1 (211 part D): refuses, for anon and authenticated, a change to the columns of settlements and saved_maps that the server owns (bans, soft-deletes, curation, counters, retention); a new row carries their defaults. SECURITY INVOKER, so a SECURITY DEFINER writer (running as its owner) passes.';
+  'GRANTS-1 (212 part D): refuses, for anon and authenticated, a change to the columns of settlements and saved_maps that the server owns (bans, soft-deletes, curation, counters, retention); a new row carries their defaults. SECURITY INVOKER, so a SECURITY DEFINER writer (running as its owner) passes.';
 
 drop trigger if exists trg_guard_server_owned_columns on public.settlements;
 create trigger trg_guard_server_owned_columns

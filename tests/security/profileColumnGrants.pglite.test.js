@@ -1,11 +1,11 @@
 /**
  * profileColumnGrants.pglite.test.js — what a signed-in user may change on their OWN profile
- * row (GRANTS-1, ruling G1 §6(ii); migration 211 part C).
+ * row (GRANTS-1, ruling G1 §6(ii); migration 212 part C).
  *
  * THE HOLE IT CLOSES: the 087 self-update policy is a list of the columns a user may NOT
  * change, and every column a later migration added was writable until someone remembered
  * to pin it (059, 061, 075 and 087 each patched one). 118's `free_narrative_claimed_at` was
- * never pinned: a user could set it back to null and claim the free narrative again. 211
+ * never pinned: a user could set it back to null and claim the free narrative again. 212
  * part C grants UPDATE on an ALLOWED list of columns instead, so a new column is closed
  * until it is classed.
  *
@@ -101,7 +101,7 @@ describe('every column of public.profiles is classed (a column with no class red
   });
 });
 
-describe('a signed-in user changes ONLY the allowed columns of their own row (211 part C)', () => {
+describe('a signed-in user changes ONLY the allowed columns of their own row (212 part C)', () => {
   it('every USER column can be changed by its owner', async () => {
     const refused = [];
     for (const c of cols.filter((x) => PROFILE_COLUMN_CLASSES[x.column_name] === 'USER')) {

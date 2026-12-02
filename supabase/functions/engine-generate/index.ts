@@ -74,7 +74,7 @@
  * stored, and `actor_id` is the pseudonymous actor spine, not an account, so it stays null. A
  * stepMeta call and a shape refusal are not logged (no account, no generation). A log failure is
  * logged to logError and never changes the reply. The admin dashboard line reads these rows
- * through `report_engine_generations` (migration 204).
+ * through `report_engine_generations` (migration 205).
  *
  * Staff (profiles.role 'developer' | 'admin' — `src/lib/staffEntitlements.js ::
  * STAFF_ROLES`, the roles `src/store/authSlice.js :: isElevated` reads, mirrored below)

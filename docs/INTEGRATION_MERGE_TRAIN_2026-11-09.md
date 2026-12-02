@@ -219,8 +219,8 @@ The cars' "76 inherited reds" (car 1's base) are not on this line. The wave's cu
 ## 8. Wording notes and owner points
 
 - **the typo:** "demonstiting" in the criminal `structuralPosition` prose — no lane cured it; it stands in `src/generators/npcStructure.js`'s criminal registry (`reg('criminal', …)`, its `constraint` line) ("demonstiting threat to it"), the brief's §0.8 wording note for STYLE-2-WAVE; labels stay;
-- **for the owner's veto:** the re-grounded landing paragraph; car 4's re-said CROWN synopsis (`c41147a11`, merged as is); the public-posture change of migration 207;
-- **207 is a FILE:** it is applied by the owner's hand after 204–206 (car 2's record and the wave's deploy steps).
+- **for the owner's veto:** the re-grounded landing paragraph; car 4's re-said CROWN synopsis (`c41147a11`, merged as is); the public-posture change of migration 208;
+- **208 is a FILE:** it is applied by the owner's hand after 205–207 (car 2's record and the wave's deploy steps).
 
 ## 9. CONFIRMED vs PLAUSIBLE
 

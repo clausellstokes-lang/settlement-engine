@@ -122,7 +122,7 @@ The walk judges all three as PROSE by shape, and the data-sf-chrome marker is re
 
 ### 4.1 (a) architectureFreshness — cured by PUBLIC-VEIL `c5d72d80a`, effective at PUBLIC-VEIL's merge point
 
-The test is red until then, as it should be. At the tip, the tree's migration head is 204 and CURRENT_STATE.md says 203. At EXPORT-KEYS' merge point the tree's head is 205 and the doc still says 203; EXPORT-KEYS edits nothing in CURRENT_STATE. PUBLIC-VEIL's c5d72d80a writes "contiguous to 206" and "head 206 is 3 migrations ahead of … 203", and names 204, 205 and 206 in the release blocker.
+The test is red until then, as it should be. At the tip, the tree's migration head is 205 and CURRENT_STATE.md says 203. At EXPORT-KEYS' merge point the tree's head is 206 and the doc still says 203; EXPORT-KEYS edits nothing in CURRENT_STATE. PUBLIC-VEIL's c5d72d80a writes "contiguous to 207" and "head 207 is 3 migrations ahead of … 203", and names 205, 206 and 207 in the release blocker.
 
 *Measured:* `git merge-tree --write-tree <int tip> origin/lane/fix-public-veil-2026-11-07` gives CURRENT_STATE.md lines 5 and 79 reading 206 / 3, with no conflict in that file. **Nothing to apply.** Confirm the test green at PUBLIC-VEIL's merge point.
 

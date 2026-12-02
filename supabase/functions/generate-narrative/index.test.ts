@@ -388,7 +388,7 @@ scopedEnv.test('a SECOND narrative (free claim already used) FALLS THROUGH to th
 // client now sends a STABLE idempotencyKey; the edge claims it as the outermost
 // money gate. These tests assert, via injected stubs, that (1) a FIRST request
 // with a key claims (duplicate:false), spends once, and attaches the spend_id;
-// (2) a REPEAT of a claimed key is refused before any charge (212: the same request
+// (2) a REPEAT of a claimed key is refused before any charge (213: the same request
 // and a different one alike), and the claim carries the request's fingerprint; (3) NO
 // key behaves exactly as pre-119 (spend once), proving fail-open. The model call still
 // fails (no API key) so each stream reaches its terminal branch.
@@ -421,7 +421,7 @@ scopedEnv.test('a FIRST request WITH an idempotency key claims it (duplicate:fal
   assertEquals((attaches[0].args as { p_spend_id: string }).p_spend_id, SPEND_ID);
 });
 
-// ── 212: a REPEAT of a claimed key is refused, and the claim carries the request's fingerprint ──
+// ── 213: a REPEAT of a claimed key is refused, and the claim carries the request's fingerprint ──
 //
 // A repeat within the TTL used to skip the charge and generate again from THIS request's body. Now
 // every repeat is refused before any charge: the same request (it is already generating or has

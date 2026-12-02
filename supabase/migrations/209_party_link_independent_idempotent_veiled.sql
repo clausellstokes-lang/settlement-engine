@@ -1,5 +1,5 @@
 -- ════════════════════════════════════════════════════════════════════════════
--- 208 — the party link: idempotent, veiled, owner-aware, independent of the listing
+-- 209 — the party link: idempotent, veiled, owner-aware, independent of the listing
 -- ════════════════════════════════════════════════════════════════════════════
 -- AMENDED BEFORE FIRST APPLY by the pre-deploy review of 2026-11-10:
 --   (finding 1; the chair's ruling R1, "the party link never widens") the link's
@@ -71,7 +71,7 @@
 --   their migration-168 bodies, and `alter table public.settlements drop constraint
 --   if exists settlements_visibility_derived`. No data is lost either way: the
 --   backfill only re-states visibility from unlisted_slug, and no slug is minted,
---   moved or dropped by this migration. A row that is listed AND linked under 208
+--   moved or dropped by this migration. A row that is listed AND linked under 209
 --   stays both under 168's read (168's get_unlisted_dossier keys on visibility, which
 --   the backfill keeps 'unlisted' for every linked row).
 -- ════════════════════════════════════════════════════════════════════════════
@@ -89,7 +89,7 @@ alter table public.settlements
   check ((visibility = 'unlisted') = (unlisted_slug is not null));
 
 comment on column public.settlements.visibility is
-  'DERIVED (208): ''unlisted'' exactly when unlisted_slug is not null (a party link exists), else ''public''. It says nothing about the gallery listing — is_public alone governs that, and a settlement may be listed and linked at once.';
+  'DERIVED (209): ''unlisted'' exactly when unlisted_slug is not null (a party link exists), else ''public''. It says nothing about the gallery listing — is_public alone governs that, and a settlement may be listed and linked at once.';
 
 -- ── 2. share — idempotent, independent of the listing (c, g) ─────────────────
 create or replace function public.share_settlement_unlisted(target_id uuid)

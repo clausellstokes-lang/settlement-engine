@@ -100,15 +100,15 @@ describe.runIf(have)('claim_ai_request idempotency (pglite, 119)', () => {
   });
 });
 
-// ── 212: the claim stores a fingerprint of the request and reports whether a repeat matches it ──
-const MIG_212 = resolve(process.cwd(), 'supabase', 'migrations', '212_close_staff_comment_seat_bucket_paths.sql');
-const SRC_212 = existsSync(MIG_212) ? readFileSync(MIG_212, 'utf-8') : '';
+// ── 213: the claim stores a fingerprint of the request and reports whether a repeat matches it ──
+const MIG_213 = resolve(process.cwd(), 'supabase', 'migrations', '213_close_staff_comment_seat_bucket_paths.sql');
+const SRC_212 = existsSync(MIG_213) ? readFileSync(MIG_213, 'utf-8') : '';
 
-it('migration 212 is present (its suite is not vacuous)', () => {
-  expect(existsSync(MIG_212)).toBe(true);
+it('migration 213 is present (its suite is not vacuous)', () => {
+  expect(existsSync(MIG_213)).toBe(true);
 });
 
-describe.runIf(have && SRC_212)('claim_ai_request with a request fingerprint (pglite, 212)', () => {
+describe.runIf(have && SRC_212)('claim_ai_request with a request fingerprint (pglite, 213)', () => {
   let db212;
   const claim4 = async (user, key, fingerprint, ttl = 180) =>
     (await db212.query('select public.claim_ai_request($1, $2, $3, $4) as r', [user, key, ttl, fingerprint])).rows[0].r;
@@ -126,7 +126,7 @@ describe.runIf(have && SRC_212)('claim_ai_request with a request fingerprint (pg
     `);
     await db212.exec(extractFn(SRC, 'claim_ai_request'));
     await db212.exec(extractFn(SRC, 'attach_ai_spend_to_claim'));
-    // 212's own statements: the column, the drop of the three-argument form, the four-argument form.
+    // 213's own statements: the column, the drop of the three-argument form, the four-argument form.
     const alter = SRC_212.match(/^alter table public\.ai_request_claims add column if not exists request_fingerprint text;/m);
     const drop = SRC_212.match(/^drop function if exists public\.claim_ai_request\(uuid, text, integer\);/m);
     expect(alter && drop).toBeTruthy();

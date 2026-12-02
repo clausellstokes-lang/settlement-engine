@@ -658,7 +658,7 @@ export async function handleAdminActions(
           edit_heatmap: "report_edit_heatmap",
           ai_usage: "report_ai_usage",
           retention: "report_retention",
-          // The engine service's cost line (migration 204, ENGINE-5): today and this month
+          // The engine service's cost line (migration 205, ENGINE-5): today and this month
           // by op and outcome; fixed windows, so it takes no range, like report_retention.
           engine_generations: "report_engine_generations",
         };

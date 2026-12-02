@@ -2,7 +2,7 @@
 
 > Archival record of the seat FIX-PUBLIC-VEIL (Opus 5.5), a child of the cloud chair (Fable 5.1, session `01FE9mEvGxnFx6WTBkEC6ie9`), under the owner's delegation of 2026-11-06. Brief: `docs/chair/2026-11-07/BRIEF-FIX-PUBLIC-VEIL-2026-11-07.md` on `lane/integration-2026-11-07`. Branch `lane/fix-public-veil-2026-11-07`, cut from `origin/lane/fix-export-keys-2026-11-07` at `0c4cbbc86`, pushed with `--no-verify` after every commit.
 >
-> The finding (FIX-EXPORT-KEYS §3): a face's `title` and `role` are already public, so a card minted for a hidden power prints its title on a public gallery page, and the SQL sanitizer cannot decide per row whether a house is hidden. The leak's own example: **"the bloc's speaker"**, the mint title of the hidden infiltrator, printed on the public card of each of the **480** hidden-power mints on the 525. The chair's ruling, shape (a): one predicate module; every writer of a card's `institution` stamps `institution.veiled` at birth; the sanitizer (migration 206) and the client twin read the bit. Where it is false, `institution`, `title` and `memberships` are public. Where it is true or absent, all three are stripped (fail-closed). Pre-car rows are untouched.
+> The finding (FIX-EXPORT-KEYS §3): a face's `title` and `role` are already public, so a card minted for a hidden power prints its title on a public gallery page, and the SQL sanitizer cannot decide per row whether a house is hidden. The leak's own example: **"the bloc's speaker"**, the mint title of the hidden infiltrator, printed on the public card of each of the **480** hidden-power mints on the 525. The chair's ruling, shape (a): one predicate module; every writer of a card's `institution` stamps `institution.veiled` at birth; the sanitizer (migration 207) and the client twin read the bit. Where it is false, `institution`, `title` and `memberships` are public. Where it is true or absent, all three are stripped (fail-closed). Pre-car rows are untouched.
 >
 > **The chair's three further rulings, given during this lane** (messages of 2026-11-07, 23:42 and 23:50 UTC, after step 0):
 > 1. On a veiled card, `role` is stripped with `title`, because the car sets `role = title`. The pre-car `category` stays public.
@@ -14,13 +14,13 @@
 > - `0095f7327` / `e161ee427` the register rung, acts 1 and 2
 > - `dded069c1` step 1, the cause, UNSIGNED
 > - `f98b50cc4` the registers through their doors
-> - `c5d72d80a` step 2, migration 206 and the twin
+> - `c5d72d80a` step 2, migration 207 and the twin
 > - `5c200ba2f` step 3, the edge prompt and the scripts sweep
 > - `bf729b4b8` this record, born with its proof pending
 > - `e78d0cc67` the cure the proof run convicted (§5)
 > - `24ac7fbcc` / `1d8e6e60d` the registers through their doors at the cured tip
 > - the SECOND SEAT (§11–§16):
->   - `bedb6ebde` 206's root pass (the hidden power and a veiled end's ties)
+>   - `bedb6ebde` 207's root pass (the hidden power and a veiled end's ties)
 >   - `48bcc1f3e` opaque ids and age epithets at birth, UNSIGNED
 >   - `b7e599bf4` the fork census re-keyed
 >   - `a69c472b7` / `6b85e6509` the rung 32 → 33
@@ -51,7 +51,7 @@ Not writers: the rename ledgers (`institutionRename.js` cascades `institution.ke
 - `src/domain/people/cardDoor.js` derives NO veil. Its door and honorific come from `cardInstitutionOf(card)`, so they go wherever `institution` goes. The public projection removes `institution` for every card today, so the public card has no door, no face row and no role row (PEOPLE-6 §6, PLAUSIBLE there).
 - PEOPLE-6's suite `tests/components/people6InstitutionFaceLinks.test.jsx` §4 pins the veil's ties eye and the public projection. Its fixtures carry no bit.
 
-**The public paths.** The SQL `_gallery_sanitize_public_json` is net-current at 205; its `is_npc_obj` arm reduces `npcs[]` and a deeper roster to `npc_allowed` (9 keys). The client twin `publicSafe.js` has `publicNpc()` (the same 9 keys, a plain literal parsed by `gallerySanitizer.pglite`), applied in `toPublicSafe`'s default projection and to a non-revealed member under overrides, plus the roster-member gate in `sanitizePublicValue`.
+**The public paths.** The SQL `_gallery_sanitize_public_json` is net-current at 206; its `is_npc_obj` arm reduces `npcs[]` and a deeper roster to `npc_allowed` (9 keys). The client twin `publicSafe.js` has `publicNpc()` (the same 9 keys, a plain literal parsed by `gallerySanitizer.pglite`), applied in `toPublicSafe`'s default projection and to a non-revealed member under overrides, plus the roster-member gate in `sanitizePublicValue`.
 
 **The pglite harness.** `tests/security/gallerySanitizer.pglite.test.js` (net-current extract, executed), `factionMemberPublicParity.pglite.test.js` (client == server field for field), `gallerySanitize.pglite.test.js`, the contract `gallerySanitizeAllowlist.contract.test.js`, and `migrationSequenceAll.pglite.test.js` (the whole train).
 
@@ -81,7 +81,7 @@ The veiled houses by family (the 525): Underground network 158 · Front business
 
 **FINDING: the register's gap (the chair's ruling: write it here).** The observed-shape register's corpus (`scripts/lib/observed-shape-corpus.mjs`) has never generated a world with the `infiltrated` stress. So every reader of what that branch writes was invisible to the instrument from the branch's birth. In particular, `hidden: true` on the stress infiltrator's power (`generators/power/stressFactions.js`) was "a key no writer produces" to the register, although the generator writes it on 480 of the 525's hidden-power rows. The veil predicate's read of it (`cardVeil.js :: isVeiledPower`) was refused as a NEW identity. The chair ruled option (1), the governed rung; it is cut in §2.
 
-**FINDING: a face's public `id` spells its house (for the chair; not acted on).** A card's `id` is its house's slug, for example `npc_thieves_guild_chapter`, `npc_underground_network` or `npc_power_the_independent_bloc` (the minted face of a power). The `id` is on the veil's identity floor and is the gallery's member-override key (`galleryMemberKey`), so it stays public, and 206 does not touch it. On a veiled face it therefore still names the house's family, or the hidden power's name, to anyone reading the raw anon payload; no rendered surface prints it. The pglite proofs exclude `id` from their no-name assertions, and say so. A cure would re-key the card ids, which moves every id-keyed ledger and the goldens. It is outside this manifest, so it is a question for the chair. PLAUSIBLE as a leak of consequence: the slug is a family or power name, not the card's title, and the hidden power's name and its `hidden: true` row are already public under `powerStructure` (§7).
+**FINDING: a face's public `id` spells its house (for the chair; not acted on).** A card's `id` is its house's slug, for example `npc_thieves_guild_chapter`, `npc_underground_network` or `npc_power_the_independent_bloc` (the minted face of a power). The `id` is on the veil's identity floor and is the gallery's member-override key (`galleryMemberKey`), so it stays public, and 207 does not touch it. On a veiled face it therefore still names the house's family, or the hidden power's name, to anyone reading the raw anon payload; no rendered surface prints it. The pglite proofs exclude `id` from their no-name assertions, and say so. A cure would re-key the card ids, which moves every id-keyed ledger and the goldens. It is outside this manifest, so it is a question for the chair. PLAUSIBLE as a leak of consequence: the slug is a family or power name, not the card's title, and the hidden power's name and its `hidden: true` row are already public under `powerStructure` (§7).
 
 ## 1. Step 1: the bit, one cause (`dded069c1`, UNSIGNED)
 
@@ -195,35 +195,35 @@ The other **eleven** have never been observed. Each one is a coverage hole of th
 | `wartime` | 13 | density/applyDensityLaw.js, economy/foodBalance.js, economy/prosperity.js, foodGenerator.js, isolationGenerator.js, power/conflicts.js, power/governanceNarrative.js, power/stressFactions.js, priorityHelpers.js, safetyProfile.js, stressGenerator.js, stressNarrative.js, stressPriority.js |
 | `mass_migration` | 10 | economy/foodBalance.js, economy/prosperity.js, foodGenerator.js, power/conflicts.js, power/governanceNarrative.js, power/stressFactions.js, priorityHelpers.js, safetyProfile.js, stressGenerator.js, stressPriority.js |
 
-## 3. Step 2: migration 206 and the client twin (`c5d72d80a`)
+## 3. Step 2: migration 207 and the client twin (`c5d72d80a`)
 
-**206** (`supabase/migrations/206_public_card_veil_bit.sql`) re-states `_gallery_sanitize_public_json` from 205's body by mechanical diff. Five things are added:
+**207** (`supabase/migrations/207_public_card_veil_bit.sql`) re-states `_gallery_sanitize_public_json` from 206's body by mechanical diff. Five things are added:
 1. the constant `npc_house_keys = ['institution','memberships']`;
 2. the constant `npc_house_named = ['title','role']`;
 3. two locals read once per NPC object: `house_is_object` (`jsonb_typeof(institution) = 'object'`) and `house_is_public` (`institution -> 'veiled' = 'false'::jsonb`), **each `coalesce`d to false**;
 4. the per-row rule. On an NPC object (`npcs[]` or a roster member):
    - the house keys ride only on a public house;
    - a face with an institution record that is not public loses `title` and `role`;
-   - every other key takes 205's `npc_allowed`;
+   - every other key takes 206's `npc_allowed`;
 5. the per-entry rule. A public house's `memberships` keeps only the entries whose own `veiled` is the JSON false, in order. A non-array `memberships` is dropped whole.
 
-Everything else is 205's byte for byte: `npc_allowed`, `public_toplevel`, the deeper denylist, the covert drop, `is_npc_obj`, the recursion, `immutable`, the pinned `search_path`, and the grant posture. The header carries the cause, the measurement, what a reader sees, and the ties-eye note (§7). `@rollback`: recreate 205's body verbatim. It is idempotent (`create or replace`, no signature change, no re-grant).
+Everything else is 206's byte for byte: `npc_allowed`, `public_toplevel`, the deeper denylist, the covert drop, `is_npc_obj`, the recursion, `immutable`, the pinned `search_path`, and the grant posture. The header carries the cause, the measurement, what a reader sees, and the ties-eye note (§7). `@rollback`: recreate 206's body verbatim. It is idempotent (`create or replace`, no signature change, no re-grant).
 
 **Caught in red-first, before commit: the SQL failed OPEN on an absent bit.** Without the `coalesce`, `(institution -> 'veiled') = false` is NULL when the key is absent, `not NULL` is NULL, and the `continue` never fired. The unstamped card's institution and title rode through. The proof "a row without the bit is stripped" convicted it; the `coalesce` cures it.
 
-**Its doors**, the same commit, done as 205's were:
-- the rehearsal train's tail wave `public-card-veil-bit` 206..206 (expectedObjects `_gallery_sanitize_public_json`), and `MIGRATION_TRAIN_REPO_HEAD` 206;
-- `tests/ops/migrationRehearsal.test.js`: the head pins 205 → 206, with the wave asserted documented-manual-reversal from its annotation;
-- `docs/DEPLOY.md` "Current migration head" set to 206;
-- `ARCHITECTURE.md` migrations (206);
-- `docs/CURRENT_STATE.md` brought current: contiguous to 206, and "head 206 is 3 migrations ahead of the live-verified production head 203", with 204, 205 and 206 named as waiting on the owner's push. This cures `architectureFreshness`, red at the base since 204.
+**Its doors**, the same commit, done as 206's were:
+- the rehearsal train's tail wave `public-card-veil-bit` 207..206 (expectedObjects `_gallery_sanitize_public_json`), and `MIGRATION_TRAIN_REPO_HEAD` 207;
+- `tests/ops/migrationRehearsal.test.js`: the head pins 206 → 207, with the wave asserted documented-manual-reversal from its annotation;
+- `docs/DEPLOY.md` "Current migration head" set to 207;
+- `ARCHITECTURE.md` migrations (207);
+- `docs/CURRENT_STATE.md` brought current: contiguous to 207, and "head 207 is 3 migrations ahead of the live-verified production head 203", with 205, 206 and 207 named as waiting on the owner's push. This cures `architectureFreshness`, red at the base since 205.
 
 `supabase/applied-head.json` is not touched.
 
 **The rehearsal receipt.** `npm run ops:migrations:rehearse -- --json`, a read-only plan, at the step-2 tree:
 - exit 0; applied 203 → repo 206; **3 pending** (204, 205, 206);
-- wave 206 sha256 `9c646965…` at step 2; **at the final tip, after the cure of §5: `1fe90bebe314029eb85a71cc6fac328b2b89ee363381fcf7d3da28b2b1cc509e`**, rollback documented-manual-reversal;
-- 205's sha is unchanged (`d6691303…`).
+- wave 207 sha256 `9c646965…` at step 2; **at the final tip, after the cure of §5: `1fe90bebe314029eb85a71cc6fac328b2b89ee363381fcf7d3da28b2b1cc509e`**, rollback documented-manual-reversal;
+- 206's sha is unchanged (`d6691303…`).
 
 The `--execute` receipt was not made, for FIX-EXPORT-KEYS's reason: it needs the attended production-shaped clone of the runbook. The SQL is executed in pglite.
 
@@ -243,7 +243,7 @@ The `--execute` receipt was not made, for FIX-EXPORT-KEYS's reason: it needs the
 - **a parish priest comes out with its institution, title, role and memberships**;
 - **an unveiled face with one public and one hidden membership comes out with exactly the public one** (an unstamped entry is dropped too; a non-array memberships is dropped whole);
 - **a row without the bit is stripped**;
-- **a pre-car NPC row is unchanged**: exactly 205's projection, with its title and role;
+- **a pre-car NPC row is unchanged**: exactly 206's projection, with its title and role;
 - a DM's person (`institution: null`) keeps its title and role and publishes no memberships;
 - a roster member under `powerStructure.factions[].members` obeys the same rule;
 - **client == server, field for field**, on all seven cards and both paths.
@@ -268,8 +268,8 @@ The sweep is a grep of `supabase/` and `scripts/` for `factionAffiliation`, `sec
 | `supabase/functions/generate-narrative/prompts.ts`: 3 reads (`frictionPoints`, `connectionsMap`, `tabNotes` extracts) | `faction: n?.factionAffiliation`, always undefined on a v2 record | re-pointed to `npcFactionOf(n)`, the card's BEST-ranked membership's power (`firstPowerOf`'s reading), undefined for a card in no power. Exported for its test |
 | `scripts/audit/crime-signal-writers.mjs` | read `factionAffiliation`, `secondaryAffiliation` and `factionGoal` off generated NPCs | re-pointed to `powersByRankOf(n)[0]` / `[1]` and the card's own goals |
 | `scripts/audit/religion-soak.mjs`, `religion-plane-soak.mjs`, `religion-coup-soak.mjs` (8 fixture NPCs) | planted `linkedFactionIds`, which the clergy plane no longer reads (`entityLinksFaction` reads memberships), so these NPCs linked to nothing | re-pointed to `memberships: [{ power, rank: 1, share: 1 }]` |
-| `supabase/migrations/033 … 205` | superseded sanitizer bodies and 205's comments | none (historical; 206's code names none) |
-| `scripts/lib/writer-dark-register.mjs`, `scripts/migrate-observed-shape-readers.mjs` (comments); `scripts/.observed-shape-readers-baseline.json` (frozen identity data); `scripts/ops/migrationRehearsalCore.mjs` (wave 205's purpose prose) | named, not read | none |
+| `supabase/migrations/033 … 206` | superseded sanitizer bodies and 206's comments | none (historical; 207's code names none) |
+| `scripts/lib/writer-dark-register.mjs`, `scripts/migrate-observed-shape-readers.mjs` (comments); `scripts/.observed-shape-readers-baseline.json` (frozen identity data); `scripts/ops/migrationRehearsalCore.mjs` (wave 206's purpose prose) | named, not read | none |
 
 **No prompt's instruction text moves.** The DATA the three prompts receive moves: each NPC row now carries a power's name where it carried none. The referee is not needed for the prose (no generator text moves), but the AI layer's three passes see a fuller payload. That is said here per the brief. The edge payload is the DM's own record, and those passes' outputs are DM-private (on the public denylist), so no veil applies.
 
@@ -285,7 +285,7 @@ With `contracts`, `aiGroundingContract` and `factionNamePrecedenceScan`: 318 / 3
 **The first proof run convicted the lane, and the cure is `e78d0cc67`.** The three-directory gate at `5c200ba2f` had five reds beyond the base's:
 
 1. **`observedShapeReaders.walker`** ×2: a NEW `institution on settlement`. The twin's inline bit reader (`npc.institution` in `publicSafe.js`) was grounded by the register's legacy-leaf detector to the settlement shape, although the key is written, and observed, on the NPC card. Moving the same read into an import-free leaf, then into `cardPowers.js` and into `cardVeil.js`, under four names and three spellings, reproduced it every time. The one read that grounds to the card is `cardPowers.js :: cardInstitutionOf`'s. So the bit is now read THROUGH it: its return gains `veiled`, and the reader `cardInstitutionVeilOf` lives beside it and is re-exported by `cardVeil.js`.
-   - **One consequence was made exact on both sides.** An "institution record" is what `cardInstitutionOf` reads: an object of kind `house` / `power` with a key or a name. A malformed object is no record, so it gets 205's projection, like a legacy string. 206's `house_is_object` says the same. No writer produces such an object, and a new pglite proof pins the parity.
+   - **One consequence was made exact on both sides.** An "institution record" is what `cardInstitutionOf` reads: an object of kind `house` / `power` with a key or a name. A malformed object is no record, so it gets 206's projection, like a legacy string. 207's `house_is_object` says the same. No writer produces such an object, and a new pglite proof pins the parity.
    - **For the register's owners (PLAUSIBLE):** the detector's grounding of a bare `.institution` read is a false positive in any file it does not ground as a card. This is recorded, not changed.
 2. **`ruinFilterRoster.walker`** ×2: `cardVeil.js :: veiledOfInstitution` reads `.institutions` by name to apply the predicate. It is EXEMPT as a name-lookup with its reason, and the reader count goes 101 → 102.
 3. **`tuningRegister.walker`**: the dependents moved (`cardVeil.js` now imports the two tuning tables the predicate reads). It was refrozen through the ritual (`24ac7fbcc`): no value moved.
@@ -344,7 +344,7 @@ No ceiling is raised and none is touched. The build gate exited 0, and none of i
 
 1. **The hidden power is already public by name.** `powerStructure.factions` is public whole, and its rows carry `hidden: true` and the infiltrator's description ("Its presence is not known to the settlement"). The SQL and the twin strip neither. This lane closes the FACE (the mint's title and its tie to the power) and the MEMBERSHIPS (who serves it), not the power's own row. Whether the hidden power's row should leave the public payload is a separate ruling. PLAUSIBLE that it should.
 2. **A face's public `id` spells its house** (§0's second finding).
-3. **The DM's ties eye stays client-side** (FIX-EXPORT-KEYS §3.4). For an open house, the anon `get_gallery_dossier` RPC now returns the face's `institution`. A DM who shut that card's ties eye removes it only in the client's `applyVeil`. This is the same posture every other tie (`relationships`) already has. It is recorded in 206's header, not changed.
+3. **The DM's ties eye stays client-side** (FIX-EXPORT-KEYS §3.4). For an open house, the anon `get_gallery_dossier` RPC now returns the face's `institution`. A DM who shut that card's ties eye removes it only in the client's `applyVeil`. This is the same posture every other tie (`relationships`) already has. It is recorded in 207's header, not changed.
 4. **`category` stays public** (the chair's ruling 1). On a criminal house's face it is the pool category `criminal`, so a public card still says "criminal" with no house named.
 5. **Two writers stamp no membership bit by design**: `factionRoles.js`'s synthesized leaders and `entities/npcs.js :: assignNpcToRole`. They write memberships on cards with no house record, so the public rule never publishes those memberships. If they ever give such a card a house, they must stamp.
 6. **The register's eleven unobserved stress types** (§2's table) are the owner's post-deploy queue.
@@ -355,16 +355,16 @@ No ceiling is raised and none is touched. The build gate exited 0, and none of i
 - every count in §0 and §1 (the 525 and the 1,000, both bits, 0 absent, 0 disagreeing);
 - the generator moves and the per-row delta (525 / 525 identical, 31,481 bits);
 - the rung's figures and its plain check exit 0;
-- 206's proofs (24 / 24 at the cure) and red-first (8, then 2);
+- 207's proofs (24 / 24 at the cure) and red-first (8, then 2);
 - the SQL's fail-open caught and cured (`coalesce`);
-- the rehearsal plan's figures and wave 206's final sha256 `1fe90beb…`;
+- the rehearsal plan's figures and wave 207's final sha256 `1fe90beb…`;
 - the tip's reds ⊆ the base's (0 tip-only);
 - the importers 724 / 724; the migration tests 100 / 100;
 - the build exit 0 and its byte table;
 - the edge prompt's re-point (3 / 3, 318 / 318 with the contracts).
 
 **PLAUSIBLE:**
-- That 206 applies cleanly in production. It is the same `create or replace` shape as 205 and runs in pglite and in `migrationSequenceAll`, but the attended clone `--execute` was not run.
+- That 207 applies cleanly in production. It is the same `create or replace` shape as 206 and runs in pglite and in `migrationSequenceAll`, but the attended clone `--execute` was not run.
 - That the observed-shape detector's grounding of a bare `.institution` read is a false positive of its name prior. This is concluded from the experiments in §5, not from a trace of the detector.
 - That §7.1 (the hidden power's own row) should leave the public payload. That is a ruling's to make.
 - That the face's public `id` (§0) matters as a leak, given §7.1.
@@ -386,22 +386,22 @@ No ceiling is raised and none is touched. The build gate exited 0, and none of i
 
 No table, no column and no row of anyone's data is touched.
 
-**Towns saved before this client.** They carry no veil bit, so 206 shows their faces with the bare name only (fail-closed); their hidden powers are hidden all the same, because that rule reads the power's own `hidden` flag. They keep their old card ids (which spell the house) until they are regenerated by the new client, which also restores an open house's title on the public page.
+**Towns saved before this client.** They carry no veil bit, so 207 shows their faces with the bare name only (fail-closed); their hidden powers are hidden all the same, because that rule reads the power's own `hidden` flag. They keep their old card ids (which spell the house) until they are regenerated by the new client, which also restores an open house's title on the public page.
 
-**When.** **206 goes in the SAME push as 205 and after it**, in the same migration train as FIX-EXPORT-KEYS's §9 step. The dry run lists **204, 205, 206**.
+**When.** **207 goes in the SAME push as 206 and after it**, in the same migration train as FIX-EXPORT-KEYS's §9 step. The dry run lists **205, 206, 207**.
 - **Database first, then client (recommended).** This is safe at every moment. An old client's public pages show a car-born face's bare name (the server strips the title it used to send), which only hides.
 - **Client first, then database.** Also safe, but until 206 lands the server still sends every face's title, which is today's leak, for that window.
 
 **How**, from a clean checkout of the exact commit you are deploying, never the old main checkout:
-1. Optional, for release evidence: `npm run ops:migrations:rehearse`. It should show applied 203 → repo 206, 3 pending. Then the clone rehearsal in `docs/ops/MIGRATION_REHEARSAL_RUNBOOK.md`.
-2. `npx supabase@2.122.0 db push`. Its dry run should list exactly **204, 205 and 206** as pending. If it lists anything else, stop.
-3. In the same sitting, bump `supabase/applied-head.json` to **206** with what the push printed. Then `SUPABASE_MIGRATION_HEAD=206 node scripts/check-migration-head.mjs` should print `live head 206 == repo head 206`.
+1. Optional, for release evidence: `npm run ops:migrations:rehearse`. It should show applied 203 → repo 207, 3 pending. Then the clone rehearsal in `docs/ops/MIGRATION_REHEARSAL_RUNBOOK.md`.
+2. `npx supabase@2.122.0 db push`. Its dry run should list exactly **205, 206 and 207** as pending. If it lists anything else, stop.
+3. In the same sitting, bump `supabase/applied-head.json` to **207** with what the push printed. Then `SUPABASE_MIGRATION_HEAD=207 node scripts/check-migration-head.mjs` should print `live head 207 == repo head 207`.
 4. Deploy the client on Vercel as usual. Then run `docs/ops/POST_DEPLOY_VERIFICATION_RUNBOOK.md`. A spot check: open a public gallery dossier of a freshly generated town with a thieves' guild. Its face shows a bare name; the parish priest shows "Pastor <name>" with a link to the church.
 
 Never run the CLI's suggested `migration repair --status reverted …`.
 
 **If it goes wrong (the rollback).** The database is forward-only.
-- **Database:** write a new migration that recreates 205's version of the function, which is exactly what 206's `@rollback` line says, and `db push` it. Nothing is lost: the function holds no data. The only effect of the rollback is that faces' titles are public again and no face's house is.
+- **Database:** write a new migration that recreates 206's version of the function, which is exactly what 207's `@rollback` line says, and `db push` it. Nothing is lost: the function holds no data. The only effect of the rollback is that faces' titles are public again and no face's house is.
 - **Client:** revert the commit on master, or promote the last good deployment in Vercel (`docs/ops/DEPLOY_ROLLBACK_RUNBOOK.md` §1).
 
 
@@ -539,7 +539,7 @@ The per-row delta is no longer "only the bit". Since `48bcc1f3e`, a veiled face'
 | the wide run (generators, domain, store, components, lib, pdf) at `48bcc1f3e` vs the base | 10 tip-only reds: the 8 golden arms above and the fork census's two, re-keyed at `b7e599bf4` |
 | `npm run build` | exit 0 |
 
-**206's rehearsal plan** at the tip: exit 0; applied 203 → repo 206; 3 pending; wave 206 sha256 **`065b4d81b9a3be74d347a5ce2eb73ca0442f43bf84b815f97f444805015d31fc`**, documented-manual-reversal. This supersedes §3's and §5's shas, because 206 gained the root pass. 206 is still not applied anywhere: the train is only rehearsed.
+**207's rehearsal plan** at the tip: exit 0; applied 203 → repo 207; 3 pending; wave 207 sha256 **`065b4d81b9a3be74d347a5ce2eb73ca0442f43bf84b815f97f444805015d31fc`**, documented-manual-reversal. This supersedes §3's and §5's shas, because 207 gained the root pass. 207 is still not applied anywhere: the train is only rehearsed.
 
 ## 15. The second seat: CONFIRMED vs PLAUSIBLE
 
@@ -550,7 +550,7 @@ The per-row delta is no longer "only the bit". Since `48bcc1f3e`, a veiled face'
 - the walker's year measured at both trees;
 - writer reach's rebank figures;
 - the census re-keys from their own printed measurements;
-- 206's sha;
+- 207's sha;
 - the EM-R2 and holder-census cures, each green from its own run;
 - the ten epithet cards, listed by a run.
 

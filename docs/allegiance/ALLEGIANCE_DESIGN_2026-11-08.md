@@ -2,7 +2,7 @@
 
 Seat: ALLEGIANCE-DESIGN, an Opus 5.5 child of the cloud chair (session `01FE9mEvGxnFx6WTBkEC6ie9`), under the owner's full delegation of 2026-11-06. This seat does design and measurement only. Branch `lane/allegiance-design-2026-11-08`, cut from `origin/lane/integration-2026-11-07` at `8308f13f8`. No product code changed. The only repository files touched are this document and the source-citation roster.
 
-**What I read.** The owner's words and the chair's readings are in `docs/chair/2026-11-07/ODQ-934.105-DRAFT.md` on `origin/chair/handoff-2026-11-07`, from "THE OWNER'S IDEA (2026-11-08, ~03:3x UTC" to the end of the file. I also read `docs/OPERATING_STANDARD.md`, `docs/chair/2026-11-07/PEOPLE-RULINGS-2026-11-07.md` and the car's records, which include the face census. On the veil branch I read `src/domain/people/cardVeil.js`, the veil lane's record and migration 206. The code is cited below as `path :: symbol`.
+**What I read.** The owner's words and the chair's readings are in `docs/chair/2026-11-07/ODQ-934.105-DRAFT.md` on `origin/chair/handoff-2026-11-07`, from "THE OWNER'S IDEA (2026-11-08, ~03:3x UTC" to the end of the file. I also read `docs/OPERATING_STANDARD.md`, `docs/chair/2026-11-07/PEOPLE-RULINGS-2026-11-07.md` and the car's records, which include the face census. On the veil branch I read `src/domain/people/cardVeil.js`, the veil lane's record and migration 207. The code is cited below as `path :: symbol`.
 
 **The roster.** This document joined `tests/lint/.source-citation-baseline.json`, in `archivalExclusionAtFreeze.byRule.dated` (148 → 149) and the walker header. I measured it once, with `sh scripts/gate-tail.sh npx vitest run tests/lint/sourceCitationIntegrity.walker.test.js`:
 - `dated` reads 149, which matches.
@@ -773,9 +773,9 @@ The 16 that read the NPC FIELD (`.corrupt`, `corruptTies`, `corruptionVector`):
 
 | thing | public drop by | new code |
 |---|---|---|
-| `allegiance` (the card field) | the NPC public ALLOWLIST (`publicSafe.js :: publicNpc`; SQL `_gallery_sanitize_public_json`'s NPC allowlist, 033 → 205 → 206): a key not on the list never leaves | none; `galleryVeil.js`'s corruption rule gains the key for the gallery's own projection |
+| `allegiance` (the card field) | the NPC public ALLOWLIST (`publicSafe.js :: publicNpc`; SQL `_gallery_sanitize_public_json`'s NPC allowlist, 033 → 206 → 207): a key not on the list never leaves | none; `galleryVeil.js`'s corruption rule gains the key for the gallery's own projection |
 | `allegiance` inside the DM-full share (`gallery_share_dm`) | it is the DM's share: kept by design | none |
-| the handler TIE | `covert: true` on the tie object: the VALUE-level covert drop, client (`publicSafe.js`, W-DOCTRINE-3 §6) and SQL (migration 142, re-stated in 206 line "COVERT DROP") — the object is dropped whole | the tie writer sets `covert: true`; **no database migration** |
+| the handler TIE | `covert: true` on the tie object: the VALUE-level covert drop, client (`publicSafe.js`, W-DOCTRINE-3 §6) and SQL (migration 142, re-stated in 207 line "COVERT DROP") — the object is dropped whole | the tie writer sets `covert: true`; **no database migration** |
 | a suspicion / warrant / allegiance GOAL and its `intent` | `npcs[].goal` is already dropped publicly | none |
 | a hidden power's patronage boost | stored nowhere (J-9); the public page reads base strength | the DM-only display calls `patronageOf` on the DM record only |
 | the derived capture state | `galleryVeil.js` deletes `criminalCaptureState` and `captureState` on the gallery projection (`UNDERSIDE_MOUNT`); **PLAUSIBLE gap**: `publicSafe.js` keeps `powerStructure` whole, and I found no strip of `criminalCaptureState` there | ⚖ J-20: measure the public page's `criminalCaptureState` in car 1's proof walk; if present, it is PRE-EXISTING, and the cure belongs with the owner's queued "server-side institutional veil" |

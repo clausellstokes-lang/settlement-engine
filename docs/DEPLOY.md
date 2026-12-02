@@ -137,7 +137,7 @@ The order, every time it is turned on:
 5. **Watch:** generations today and this month by op and outcome — the first line of
    Admin → Analytics ("Engine generations (today / this month)"), read from the
    `engine_generate` rows engine-generate writes to `analytics_events` through
-   `report_engine_generations` (migration 204, which must be applied for the line to load;
+   `report_engine_generations` (migration 205, which must be applied for the line to load;
    until then it says so). The function's own invocations and errors stay in the Supabase
    dashboard (Edge Functions → engine-generate → Logs). Rotating the service-role key
    re-buckets every caller (`caller_hash` is an HMAC under that key), so per-caller counts
@@ -274,7 +274,7 @@ remembered number.** Migration numbers grow every release, so this guide
 deliberately does NOT pin a "latest" number that would rot and cause an operator
 to under-apply.
 
-**Current migration head: `212_close_staff_comment_seat_bucket_paths.sql`** (this
+**Current migration head: `214_close_ledger_leak_cure_over_line_sanitizer.sql`** (this
 filename is kept current by a freshness pin — `tests/docs/deployRunbookFreshness.test.js`
 derives the head from `supabase/migrations/` and fails the gate if this line drifts).
 <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
@@ -283,20 +283,20 @@ This line records the head **on disk**, not a clearance to apply it: `195` carri
 own owner-gated, dark header (`AUTHORED, NOT DEPLOYED`), so whether it ships in a given
 cutover is the owner's call — read that file's preamble before pushing.
 
-`210_public_prose_text_projection.sql` (SW-B7b, STYLE-RULINGS-2 B10(a)) is additive: it restates
-207's `_gallery_sanitize_public_json` with ONE more top-level token, `publicProse`. It needs 208
-and 209 applied before it (both on their own lanes until STYLE-2-MERGE). A shared town shows its
+`211_public_prose_text_projection.sql` (SW-B7b, STYLE-RULINGS-2 B10(a)) is additive: it restates
+208's `_gallery_sanitize_public_json` with ONE more top-level token, `publicProse`. It needs 209
+and 210 applied before it (both on their own lanes until STYLE-2-MERGE). A shared town shows its
 composed blocks on the gallery and party pages only after its first save once the client that
 stamps `publicProse` has shipped, so one save per shared town is owed. Name it to the owner; it
 is never scripted.
 
-`211_close_visitor_reach.sql` (GRANTS-1, the tenth chair's ruling G1) changes grants only: it
+`212_close_visitor_reach.sql` (GRANTS-1, the tenth chair's ruling G1) changes grants only: it
 revokes execute from `public`, `anon` and `authenticated` on every function the migrations meant
 for the server alone, by exact signature (a hosted project grants every new function to the two
 roles by name). No table, column or row changes. Its page for the owner, with a read-only check
 before and after: `docs/chair/2026-11-24/tenth/grants/` on the lane branch.
 
-`212_close_staff_comment_seat_bucket_paths.sql` (SEC-BUILD, the fourteenth chair's point 130)
+`213_close_staff_comment_seat_bucket_paths.sql` (SEC-BUILD, the fourteenth chair's point 130)
 closes five paths: `set_featured`, `set_featured_map` and `set_curated` are revoked from `public`
 and `anon` and refuse a caller with no role; the direct UPDATE rules of `gallery_comments` and
 `founder_seats` are removed; the read rules of the `gallery-images`, `map-backdrops` and `avatars`
@@ -310,6 +310,25 @@ UPDATE rule is removed. If the role applying it may not change `storage.objects`
 prints a WARNING and the rest applies: set those three rules in the dashboard. No row changes. Deploy
 the `generate-narrative` edge function with it: the function passes the fingerprint and refuses a
 repeated request key. The owner's read-only checks come by message from the chair.
+On 2026-12-02 the owner ran the statements of 213 that need no deploy by hand in the SQL editor
+(its function replacements, its rule changes on the tables and its storage read rules, each
+written to be safe twice); 213 is written to run cleanly over a database that already holds
+them (rehearsed under PGlite on production's road at THE CLOSE). The parts that need the
+release's deploy (the `generate-narrative` function above) are not done by that step.
+
+`204_bare_user_edit_ledgers_public.sql` (master's ledger-leak cure) is APPLIED in production
+(the owner's push of 2026-12-02; `supabase/applied-head.json`). The working line's own
+migrations, written as 204–212, were renumbered 205–213 at THE CLOSE so production's 204 keeps
+its number.
+
+`214_close_ledger_leak_cure_over_line_sanitizer.sql` (THE CLOSE) re-lays 204's cure over the
+line's public sanitizer: 206, 207, 208 and 211 each re-create `_gallery_sanitize_public_json`
+from 189's lineage without 204's root cure, and the last wins, so without 214 the chain
+205..213 would serve every DM edit ledger whole again. It re-states that function (211's body,
+the root return ending in 204's cure after the line's root pass) and 204's
+`_gallery_carry_tie_role` (reading a directed tie's `from`/`to` before `npc1Id`/`npc2Id`).
+Read projections only; no table, column, rule, row or stored data. It must be pushed in the
+same act as 205..213, never left behind them.
 
 **Read these preambles before the push, whatever the head number says.** Most
 migrations are additive and need no separate reading; these are the pending ones whose

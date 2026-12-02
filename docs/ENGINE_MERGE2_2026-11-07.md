@@ -18,7 +18,7 @@ both sides: `vite.config.js` (the engine lane's `engineAbsentWhenRemote` plugin;
 `FIRSTPAINT2_LAZY_DOMAIN` and its `coherence-lazy` chunk), `tests/build/generationWorkerLazy.test.js`
 (the seam's worker construction; rung 1's worker ceiling re-records), `ARCHITECTURE.md` (the
 migration and function counts; the 23-step pipeline). The merge does not touch generation-remediation
-ownership or persistence. Migration numbers stay unique (204 is the only 204).
+ownership or persistence. Migration numbers stay unique (205 is the only 205).
 
 ## 2. Registers, before → after
 
@@ -49,7 +49,7 @@ Each is cured through its documented door, in its own commit; **no assertion was
 | `moduleScopeCwdRatchet` A4: tests/build 31 roots vs 30 banked (`engineBundleReplay`'s `process.cwd()`) | TOOL-31's one-line shape, the root from the file's own address | `b7807fd30` |
 | `seedLoopTotality`: seven bare seed loops in six engine tests | the two synchronous loops adopt `collectSeedFailures` (engineServiceCore's one in-loop await hoisted; side effect recorded in the commit); the four async loops catch per seed and assert the roster once, under the walker's `// seed-loop: collected` marker. Red-first: "3 of the seeds failed", "3 of 3 case(s) failed". No title changed. | `ef8f9026a` |
 | `sizeBaseline` (two titles) | entry deleted (§2) | `12429c757` |
-| `mutationCoverageManifest` TOTALITY | rationale entry; its mutation proof executed on migration 204 (event filter widened → exit 1; anon granted execute → exit 1; restored → exit 0; the migration's bytes unchanged) | `7fe1261a0` |
+| `mutationCoverageManifest` TOTALITY | rationale entry; its mutation proof executed on migration 205 (event filter widened → exit 1; anon granted execute → exit 1; restored → exit 0; the migration's bytes unchanged) | `7fe1261a0` |
 | `voiceMechanics` JSX ratchet: `AdminAnalyticsPanel.jsx` em 0 → 1 | the admin line's separator " — " → "; "; the lane's own exact-text pin re-recorded in the same commit | `c5cbc2c14` |
 | `metricsRegistry` coverage: `engine_generate` | Exempt events, **diagnostic** | `f0499825b` |
 

@@ -23,6 +23,7 @@ import { resolve } from 'node:path';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, writeShareVeil, CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase', 'migrations');
@@ -64,6 +65,7 @@ describe('a power\'s owner-only verdicts (dmKind) never leave the owner\'s recor
   beforeAll(async () => {
     db = new PGlite();
     await db.exec('create schema if not exists public;');
+    await db.exec(netCurrentFunctionsSql()); // THE CLOSE (2026-12-02): 204's helpers, which the net-current sanitizer's root call (214) ends in
     await db.exec(netCurrentFn('_gallery_sanitize_public_json'));
     await db.exec(netCurrentFn('_gallery_dm_full_json'));
   }, PGLITE_BOOT_TIMEOUT_MS);

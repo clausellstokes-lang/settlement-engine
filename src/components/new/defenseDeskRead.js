@@ -83,7 +83,7 @@ export function defenseDeskRead(settlement, options = {}) {
   const status = options.publicDossier ? publicLens(r, 'status') : defenseMilitaryStatusProse(r, deskOpts);
   const wall = options.publicDossier ? publicLens(r, 'wall') : wallAfterBeasts(defenseWallRationaleProse(r, deskOpts), threat?.beasts); // G6 #9: one no-wall line
   const supporting = options.publicDossier ? publicLens(r, 'supporting') : defenseSupportingProse(r, deskOpts);
-  // AUDIENCE-GATED (VEIL-FIX R2, 2026-11-10; 207's law, the hall-capture state is DM truth): the
+  // AUDIENCE-GATED (VEIL-FIX R2, 2026-11-10; 208's law, the hall-capture state is DM truth): the
   // player view draws the criminal lens from the record AFTER the public strip, so its capture
   // rung says nothing in ANY state (the 'none' sentence reveals the state too); the DM's view
   // reads the record itself.

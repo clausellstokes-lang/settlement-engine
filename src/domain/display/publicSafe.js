@@ -29,7 +29,7 @@ import { deepClone } from '../clone.js';
 // the authored word lists), so this domain→lib edge stays headless — no React,
 // no store, nothing that could taint the engine spine through the back door.
 import { veilDeep } from '../../lib/civility.js';
-// FIX-PUBLIC-VEIL (migration 206 twin): the veil bit's reader (people/cardPowers.js, a leaf whose
+// FIX-PUBLIC-VEIL (migration 207 twin): the veil bit's reader (people/cardPowers.js, a leaf whose
 // closure is membership.js and deterministicSort.js): read, never re-derived.
 import { cardInstitutionVeilOf, publicMembershipsOf } from '../people/cardPowers.js';
 import { getEditRecord } from '../userEdits.js';
@@ -38,7 +38,7 @@ import { getEditRecord } from '../userEdits.js';
 // Character-identical (order-independent) to the NET-CURRENT public_toplevel
 // array inside _gallery_sanitize_public_json (the fused 123 list, our 050
 // fail-closed allowlist reconciled against their post-088 public surface,
-// recreated through 189; migration 205 drops 'factions').
+// recreated through 189; migration 206 drops 'factions').
 // Derived from what the public dossier / gallery renders (gallery RPCs 020–033,
 // publicChronicle, OutputContainer playerView) plus the two narrated-public
 // fields (thesis, dailyLife) that the shareNarrated base (ai_data.aiSettlement)
@@ -51,7 +51,7 @@ import { getEditRecord } from '../userEdits.js';
 //     denylist below (so nested config._seed cannot leak). Visible to the
 //     settlement's owner as provenance, never on a public projection.
 //   • 'factions' — the people car's retired NPC grouping (ODQ §934.105, PEOPLE-RULINGS
-//     M-1b/M-2; migration 205): no generator writes it and no public reader reads it;
+//     M-1b/M-2; migration 206): no generator writes it and no public reader reads it;
 //     the POWERS are `powerStructure.factions`, public under `powerStructure`.
 //   • aiData, aiSettlement, aiDailyLife, aiOverlays, userCanon, dmNotes,
 //     dmCompass, dossierNotes, notes, narrativeNotes, tabNotes, plotHooks,
@@ -123,24 +123,24 @@ export const PRIVATE_KEY_RE = /(secret|private|\bdm|\bgm|guidance|dossierNotes|t
 
 // ── Public NPC field allowlist ──────────────────────────────────────────────
 // Character-identical (order-independent) to the SQL npc_allowed array in
-// _gallery_sanitize_public_json (033, recreated net-current through 206) and to
+// _gallery_sanitize_public_json (033, recreated net-current through 207) and to
 // the publicNpc() object literal below. KEEP publicNpc a plain object literal —
 // tests/security/gallerySanitizer.pglite.test.js parses that literal by regex
 // and pins it to the SQL npc_allowed; this constant is behaviourally pinned to
 // both by tests/security/factionMemberPublicParity.pglite.test.js (same input
 // record must project to the same key set as npcs[] members, client == server).
 // Used by sanitizePublicValue to reduce ROSTER member records — see the member
-// gate there (migration 189 twin). Migration 205 drops 'factionAffiliation' and
+// gate there (migration 189 twin). Migration 206 drops 'factionAffiliation' and
 // 'secondaryAffiliation', the people car's retired per-NPC faction fields (a card's
 // standing in the powers is its `memberships`). The card's `institution` and
 // `memberships` are NOT on this list: they are public PER ROW, by the veil bit
-// (NPC_HOUSE_KEYS below, migration 206).
+// (NPC_HOUSE_KEYS below, migration 207).
 export const NPC_PUBLIC_KEYS = Object.freeze([
   'id', 'name', 'role', 'title', 'category', 'personality', 'physical',
   'presentation', 'influence',
 ]);
 
-// ── THE VEIL BIT (FIX-PUBLIC-VEIL, migration 206 twin) ─────────────────────
+// ── THE VEIL BIT (FIX-PUBLIC-VEIL, migration 207 twin) ─────────────────────
 // The chair's ruling of 2026-11-07, shape (a): every writer of a card's
 // `institution` stamps `institution.veiled: true | false` at birth from ONE
 // predicate (src/domain/people/cardVeil.js — the gallery veil's hideable house,
@@ -158,7 +158,7 @@ export const NPC_PUBLIC_KEYS = Object.freeze([
 //     `institution: null`, a legacy string, a malformed object) — untouched: today's
 //     NPC_PUBLIC_KEYS, nothing of a house to name.
 // Character-identical to the SQL npc_house_keys / npc_house_named arrays in
-// _gallery_sanitize_public_json (206); pinned by gallerySanitizer.pglite.test.js.
+// _gallery_sanitize_public_json (207); pinned by gallerySanitizer.pglite.test.js.
 export const NPC_HOUSE_KEYS = Object.freeze(['institution', 'memberships']);
 export const NPC_HOUSE_NAMED_KEYS = Object.freeze(['title', 'role']);
 
@@ -208,7 +208,7 @@ export function sanitizePublicValue(value, path = []) {
   // gallery_share_dm full mode keeps its own DM content — see toPublicSafe.)
   if (/** @type {Record<string, unknown>} */ (value).covert === true) return undefined;
 
-  // ROSTER-MEMBER ALLOWLIST (migration 189 twin, kept at 205): a member's path never
+  // ROSTER-MEMBER ALLOWLIST (migration 189 twin, kept at 206): a member's path never
   // contains an 'npcs' segment, so the npcs-path strip below would miss an NPC record
   // embedded in a roster — `goal` (the NPC's DM motivation) and every non-allowlisted
   // NPC field (gender, power, …) would ride through to public / anon / preview
@@ -234,7 +234,7 @@ export function sanitizePublicValue(value, path = []) {
       continue;
     }
     let sanitized = sanitizePublicValue(child, childPath);
-    // 206 twin: a roster member's memberships, entry by entry, as the npcs[] projection's
+    // 207 twin: a roster member's memberships, entry by entry, as the npcs[] projection's
     if (isFactionMember && key === 'memberships') sanitized = publicMembershipsOf(sanitized);
     if (sanitized !== undefined) out[key] = sanitized;
   }
@@ -278,7 +278,7 @@ function publicNpc(npc) {
 }
 
 /**
- * THE PUBLIC CARD (206 twin): publicNpc's allowlist, then the veil bit's per-row rule —
+ * THE PUBLIC CARD (207 twin): publicNpc's allowlist, then the veil bit's per-row rule —
  * a public house adds `institution` and `memberships` (where the card carries them);
  * a veiled card loses `title` and `role`. A card with no `institution` record is
  * publicNpc's projection exactly.
@@ -296,14 +296,14 @@ function publicCard(npc) {
   return out;
 }
 
-// ── THE ROOT PASS (206 twin, the chair's second-seat ruling of 2026-11-08) ──────
+// ── THE ROOT PASS (207 twin, the chair's second-seat ruling of 2026-11-08) ──────
 // A hidden power's own row (`powerStructure.factions[]` stamped `hidden: true` — the stress
 // infiltrator) is not public, and nor is its NAME anywhere else in the public JSON; and a
 // veiled face's title does not ride its ties (`relationships[].npc1Role` for the `from`
 // end, `npc2Role` for the `to` end). One pass over the projected output, with two sets read
 // from the ORIGINAL record: each power row's own stamped `hidden`, each card's own bit.
 // The stress TYPE stays ("Military status: infiltrated", W2 §F7). Character for character
-// the SQL's root branch in _gallery_sanitize_public_json (206); the mask phrase is pinned.
+// the SQL's root branch in _gallery_sanitize_public_json (207); the mask phrase is pinned.
 export const HIDDEN_POWER_MASK = 'an unseen interest';
 
 /** @param {unknown} v @returns {unknown[]} */
@@ -350,7 +350,7 @@ const maskText = (text, names) => names.reduce((t, name) => t.split(name).join(H
  * Every string VALUE, at any depth, with each hidden name masked — never a key, and never the
  * settlement's own top-level `name` (R5, the pre-deploy review of 2026-11-10, finding 4: the SQL's
  * mask was a replace over the JSON text, which raised on a name matching text outside a string and
- * rewrote a key equal to a name; the SQL in 210 now walks the string leaves, and this is its twin).
+ * rewrote a key equal to a name; the SQL in 211 now walks the string leaves, and this is its twin).
  * @param {unknown} value @param {string[]} names @param {boolean} [isRoot] @returns {unknown}
  */
 function maskHiddenNames(value, names, isRoot = false) {
@@ -382,7 +382,7 @@ function maskProse(prose, names) {
 }
 
 /**
- * The root pass over a projected settlement (206 twin).
+ * The root pass over a projected settlement (207 twin).
  * @param {Record<string, unknown>} pub @param {string[]} hiddenNames @param {string[]} veiledIds
  * @returns {Record<string, unknown>}
  */
@@ -400,12 +400,12 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   /** @param {unknown} v @returns {v is Record<string, unknown>} */
   const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
   const ps = pub.powerStructure;
-  // 207 twin (ALLEGIANCE-CAR2, J-20, the chair's ruling of 2026-11-08 ~23:47 UTC): THE HALL'S HOLD IS DM-ONLY. The
+  // 208 twin (ALLEGIANCE-CAR2, J-20, the chair's ruling of 2026-11-08 ~23:47 UTC): THE HALL'S HOLD IS DM-ONLY. The
   // capture state is derived from the ruling three's HIDDEN allegiances (domain/people/hallCapture.js), so on a public
   // page it would name what the veil hides: the state leaves the power structure, the governing row's seed leaves every
   // power row, and every relation row that carries a capture rung (its type, narrative and DM note are the rung's: "X is
   // a front …") or is typed `corrupted` is DROPPED whole — never re-typed. The DM layer keeps them. Character for character
-  // the SQL's root branch in _gallery_sanitize_public_json (207).
+  // the SQL's root branch in _gallery_sanitize_public_json (208).
   if (isRow(ps)) {
     delete ps.criminalCaptureState;
     if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f) || !Object.hasOwn(f, 'captureState')) return f; const { captureState: _drop, ...rest } = f; return rest; });

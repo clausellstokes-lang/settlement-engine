@@ -479,7 +479,7 @@ export async function fetchPublicDossier(slug) {
         public_slug: unlisted.slug,
         data: unlisted.dossier,
         author_name: unlisted.author_name,
-        // The veil reaches the players (SW-B7 row (d), migration 208): the read returns
+        // The veil reaches the players (SW-B7 row (d), migration 209): the read returns
         // the per-member overrides (the veil's deltas ride their reserved key), so the
         // veil hides on the link what it hides on the gallery page. THE PARTY LINK
         // NEVER WIDENS (VEIL-FIX R1, 2026-11-10): this branch is ALWAYS the player view
@@ -491,7 +491,7 @@ export async function fetchPublicDossier(slug) {
       // The players' page names who shared the town (SW-B7 row (b)); the author's
       // public identity leaves through the one veil seam like every public field.
       // The owner's redirect (SW-B7 row (f)): the server says whether the viewer owns
-      // the settlement behind the link (migration 208's is_owner; false for anon).
+      // the settlement behind the link (migration 209's is_owner; false for anon).
       isOwner: unlisted.is_owner === true,
       authorName: veilPublicPayload({ authorName: typeof unlisted.author_name === 'string' ? unlisted.author_name : '' }).authorName || '',
     };
