@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "84efb64280ee0a3b7c7e866a7b8b60e9956b948f",
+  "measuredAtSha": "6e3627528a97d7a916e42a8ce87bf6006af58085",
   "measuredBy": "PAGE-TRUTH 3 (128)",
   "date": "2026-12-02",
-  "note": "128-S6..S9: new tests of F2, F4, F5, F6, F7, F8 and 128-S9 in existing files (no new file)",
+  "note": "128-S10: the stored-record arms in crisisHooks.test.js (3 tests, 2 suites); no new file",
   "files": 3904,
   "parked": 519,
   "credited": 3385,
-  "titles": 32555,
-  "suiteTitles": 9119
+  "titles": 32558,
+  "suiteTitles": 9121
 }
