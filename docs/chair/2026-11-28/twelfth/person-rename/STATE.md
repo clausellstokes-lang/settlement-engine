@@ -1,3 +1,13 @@
+# PERSON-RENAME 4 — LIVE STATE, updated 12:50 UTC on 2026-12-02: K12-S25 TO K12-S36 BUILT; FINAL 6 AND ADDENDUM 6 ANSWERED IN ONE TABLE; THE TIP IS THIS COMMIT
+
+- **The TIP's section** "K12-S25 TO K12-S34" (`TIP-124d.md`) holds the rule, the sentences for the owner's veto, the measures, the grid, the walk, production's towns (L16), the ONE TABLE answering every row of FINAL 6 and ADDENDUM 6, the mutants, the gates, and the limits renumbered L1 to L21.
+- **CONFIRMED (executed at the tip's code):** the walk (45 people, 23 letters, length 3: 11,490 nodes; 30,774 refusals byte for byte; 0 unexpected outcomes and 0 conservation breaks outside L3's one born collision; 1,585 of 1,585 put-backs); the shares (born 0.07%, typed 0, the family case 0 for being a relative; the door 27 ms median on the largest town); the copy chain of K12-S29 (1); production's probe (L16: 793 of 2,578 unnarrated); the lower-case row (25,208 refused, 753 open, 0 a card's key); 56 mutants, 55 red, W4 equivalent; births 1,800 of 1,800; first paint +1,259 raw (signed +1,300, K12-S35); typecheck 167 / strict 1,113; `tests/lint` the line's 4 plus `writerReach` "surfaceReach round-trips" (K12-S36: carried open, the chair runs its door at the join); the touching set 43 files, 510 of 510; the lighting census by its door last (3,912 files).
+- **UNVERIFIED:** act orders beyond length 3 over the full alphabet; a real model's narration; engine-named newcomers at a tick (L5); which file the census parked (read, not executed).
+- **Base:** the line 08bbea4e7 (the working line moved to 3b04efafc at 12:22 UTC; not merged here, the join seat merges).
+- **Next:** "TIP? 124d <sha>" to the chair with this push; then idle for the reading.
+
+---
+
 # PERSON-RENAME 4 — LIVE STATE, updated 09:35 UTC on 2026-12-02: WORK IN PROGRESS, PUSHED TO PROTECT IT; THE TIP IS NOT YET OFFERED
 
 - **Built since 412d798ac (rulings K12-S25 to K12-S34, FINAL 6 and ADDENDUM 6):** one guard, `personRename.js :: personNameRefusal`, at every door with the save's AI copy: K12-S21's null set; the lookup key (slug after the decomposition, marks dropped); one symmetric collision predicate; the holders (services, events, every stored name); the text arm (the next rename's own steps over the record and `PERSON_COPY_TEXT_HOMES`, outside the homes keyed to him by id, K12-S32; the narration wrapper's any-case link, K12-S34 (5)); the queue read at authoring (FINAL 6 (7)); the batch door's sentence (FINAL 6 (6)); twins renamed apart by id (FINAL 6 (8)); Y15 and Y19 killed (FINAL 6 (10)); the grid kept and extended (K12-S30, L19 pinned by name).
