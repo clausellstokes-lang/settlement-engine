@@ -197,6 +197,8 @@ const OWED_POOLS = [
   ["src/data/dossierStateProse/*.generated.js, the rows of angle 'visitor'", () => Object.values(STATE_LEAVES)
     .flatMap((blocks) => Object.values(blocks || {})).flatMap((block) => Object.values(block?.pools || {})).flat()
     .filter((row) => row?.angle === 'visitor' && SECOND_PERSON_RE.test(String(row.text || ''))).length, 72],
+  // the chair's 128-S14 (4): second person in 204 of 1,800 towns (READER 128 DELTA). OWED, not rebuilt: the voice is the owner's.
+  ["src/data/narrativeData.js :: STRESS_DESCS", () => secondPersonSpans(exportBlock('src/data/narrativeData.js', 'STRESS_DESCS')), 41],
 ];
 
 describe('POINT 128 (128-S7 F4): the second-person arrival family is SEEN, pool by pool, and owed', () => {
