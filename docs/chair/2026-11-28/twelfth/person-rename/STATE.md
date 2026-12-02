@@ -1,3 +1,10 @@
+# PERSON-RENAME 3 — LIVE STATE, updated 00:44 UTC on 2026-12-02: K12-S17 BUILT; the tip being finished (tests/lint whole re-running after a container restart)
+
+- **K12-S17** (the chair's ruling of 23:13 UTC on 2026-12-01, the fifth reader's stopper on a9652ae56): red db7dd48f4 (29 two-party references after a free name); cure 147163750; holders 18445f8a2, 1ab9854a6; gates 18d3ab194; lighting census 654c0a13b. The exhaustive bar beside the line: a free name 0 worse (29 before), the put-back 0, the drop and the drop then a free name only K12-S7's stale class (copy-only 93 / 94, the record's own words 48 / 52), sent to the chair (23:24-23:31 UTC) for its ruling; not yet answered.
+- **Next:** tests/lint whole; the TIP's K12-S17 section; "TIP? 124d <sha>".
+
+---
+
 # PERSON-RENAME 3 — LIVE STATE, updated 22:36 UTC on 2026-12-01: K12-S14 (with its addendum) AND K12-S15 BUILT; THE TIP IS THIS COMMIT
 
 - **K12-S15 and K12-S14's addendum** (the chair's messages of 19:13 and 20:16 UTC, on READER 124d's FINAL-4 on 5f510d6e7; they reached this seat at 20:47, after the K12-S14 tip 4b14c3c7b was sent): red a742eb8ed (the lost card over the 263: the reader's 904 / 13; a two-party `who` as prose; V dp-city-5 at 5f510d6e7's src); cure 940dad367 (the shields by id; a name reference no sentence); mutants 4722b6b1d (17 of 17); gates 28c56d6bd; strict d00c752f9; lighting census 964a72f0d; `INBOX-LINE-UNDO-AI-COPY.md` (F4, the line's).
