@@ -1,0 +1,20 @@
+// READER 124d (fourth seat): the sums of probe SH. usage: node analyze-shields.mjs <dir>
+import { readFileSync } from 'node:fs';
+const dir = process.argv[2];
+const rows = ['C', 'V'].flatMap((K) => { try { return readFileSync(`${dir}/zz_r124d4_shields-${K}.jsonl`, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).flatMap((r) => r.rows.map((x) => ({ ...x, seed: `${K} ${r.seed}` }))); } catch { return []; } });
+const acc = {};
+const put = (key, m, who) => { if (!m) return; const a = acc[key] || (acc[key] = { n: 0, cardsDisagree: 0, withAdded: 0, added: 0, byHome: {}, otherNamesRecord: 0, otherNamesCopy: 0, ex: [], otherEx: [] });
+  a.n += 1; if (m.card !== m.copyCard) a.cardsDisagree += 1; if (m.added) { a.withAdded += 1; a.added += m.added; for (const [k, v] of Object.entries(m.addedByHome)) a.byHome[k] = (a.byHome[k] || 0) + v; if (a.ex.length < 4) a.ex.push(`${who}: ${m.addedEx[0]}`); }
+  a.otherNamesRecord += m.otherNamesRecordN; a.otherNamesCopy += m.otherNamesCopyN; if ((m.otherNamesRecordN || m.otherNamesCopyN) && a.otherEx.length < 3) a.otherEx.push(`${who}: rec ${JSON.stringify(m.otherNamesRecord)} copy ${JSON.stringify(m.otherNamesCopy)}`);
+  if (m.copyBackByteForByte !== undefined) { a.copyBack = (a.copyBack || 0) + (m.copyBackByteForByte ? 1 : 0); a.recordBack = (a.recordBack || 0) + (m.recordBackByteForByte ? 1 : 0); } };
+for (const r of rows) { const w = `${r.seed} ${r.name}`; const s = r.s;
+  if (s.S1) { put('S1 two in a row: after the first', s.S1[0], w); put('S1 two in a row: after the second', s.S1[1], w); }
+  if (s.S2) { put('S2 rename', s.S2.rename, w); put('S2 undo (revertToSnapshot)', s.S2.undone, w); put('S2 redo (the pre-revert snapshot)', s.S2.redone, w); put('S2 undone, then renamed again', s.S2.undoneThenRenamed, w); }
+  if (s.S3) put('S3 DM edit of the own card after narration, then a rename', s.S3.after, w);
+  if (s.S4) { put('S4 the drop', s.S4.drop, w); put('S4 then the namesake renamed', s.S4.namesakeRenamed, w); }
+  if (s.S5drop) put('S5 the drop | reload | the put-back', s.S5drop, w);
+  if (s.S5free) put('S5 a free name | reload | the name back', s.S5free, w);
+  if (s.S6) { put('S6 a card lost before the person: the drop', s.S6.drop && Object.keys(s.S6.drop).length ? s.S6.drop : null, w); put('S6 a card lost before the person: a free name', s.S6.free, w); }
+  if (s.S7) { put('S7 a later card: it renamed', s.S7.laterRenamed, w); put('S7 a later card: then the person renamed', s.S7.thenThePerson, w); }
+}
+console.log(JSON.stringify({ people: rows.length, acts: acc }, null, 1));

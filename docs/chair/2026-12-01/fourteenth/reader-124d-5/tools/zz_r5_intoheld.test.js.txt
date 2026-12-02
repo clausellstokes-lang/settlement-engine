@@ -1,0 +1,35 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat): a person renamed INTO another entity's exact name (K12-S4: the card moves, no sentence), then OUT of it to
+// a free name: the copy's references (server-built copy, references planted by the server's own apply). C dp-thorp-109 "Gregor Weber";
+// the held names: an institution's, a power's label, a service's. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const S = () => useStore.getState(); let SAVE = 's'; let seq = 0;
+function open(rec, copy) { seq += 1; SAVE = `save-into-${seq}`; const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } }; useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e); }
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+it('into a held name, then out', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const row = plan.find((r) => r.seed === 'dp-thorp-109');
+  const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const i = born.npcs.findIndex((n) => n.name === 'Gregor Weber'); const id = born.npcs[i].id;
+  const held = { institution: born.institutions.find((x) => x?.name)?.name, powerLabel: born.powerStructure.factions[0].faction, service: Object.values(born.availableServices).flat().find((x) => x?.name)?.name };
+  const c0 = clone(born);
+  REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
+  REFINEMENT_PASSES.frictionPoints.apply(c0, { items: [{ who: 'Gregor Weber', what: 'Gregor Weber owes the ferrymen.' }] });
+  for (const [kind, name] of Object.entries(held)) {
+    open(born, c0); const steps = [];
+    for (const to of [name, NEW]) {
+      await S().renameNPC(S().settlement.npcs.findIndex((n) => n.id === id), to); await settle();
+      const c = S().savedSettlements.find((x) => x.id === SAVE).aiData.aiSettlement;
+      steps.push({ to, card: S().settlement.npcs.find((n) => n.id === id).name, from: c.connectionsMap[0].from, who: c.frictionPoints[0].who, what: c.frictionPoints[0].what });
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify({ kind, held: name, steps })}\n`);
+  }
+}, 600000);

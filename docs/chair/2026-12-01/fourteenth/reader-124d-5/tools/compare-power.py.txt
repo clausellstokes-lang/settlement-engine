@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat): probe PW of two trees, power by power. usage: compare-power.py <dirA> <dirB>
+import json, sys, collections
+def load(d):
+    out = {}
+    for l in open(f'{d}/zz_r124d4_power-C.jsonl'):
+        o = json.loads(l)
+        for r in o['rows']: out[(o['seed'], r[0])] = r
+    return out
+A = load(sys.argv[1]); B = load(sys.argv[2])
+c = collections.Counter()
+for k, a in A.items():
+    b = B.get(k)
+    if not b: c['missing'] += 1; continue
+    c['powers'] += 1
+    c['renamed (A)'] += a[1]; c['back taken (A)'] += a[8]
+    c['record and copy hashes equal, both acts'] += 1 if a[2:6] == b[2:6] else 0
+    c['copy back byte for byte (A)'] += a[7]; c['copy back byte for byte (B)'] += b[7]
+    c['record back byte for byte (A)'] += a[6]; c['record back byte for byte (B)'] += b[6]
+print(dict(c))

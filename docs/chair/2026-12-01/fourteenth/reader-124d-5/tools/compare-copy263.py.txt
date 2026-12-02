@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat): probe 21 (copy263) per tree: the clone bar (the copy's hash equal to the record's after each act) and
+# the record's hashes of two trees set side by side (item (8)). usage: compare-copy263.py <dirA> <dirB>
+import json, sys, collections
+def load(d):
+    out = {}
+    for K in 'CV':
+        for l in open(f'{d}/zz_r124d_copy263-{K}.jsonl'):
+            o = json.loads(l)
+            for p in o['people']: out[(K, o['seed'], p['name'])] = p
+    return out
+A = load(sys.argv[1]); B = load(sys.argv[2]) if len(sys.argv) > 2 else None
+for tag, X in (('A', A),) + ((('B', B),) if B else ()):
+    s = collections.Counter()
+    for key, p in X.items():
+        s['people'] += 1
+        for act in 'ABCD':
+            x = p[act]; s['acts'] += 1
+            if x['recHash'] == x['copyHash']: s['copy == record (whole JSON)'] += 1
+            if not x['cardsEqual']: s['cards differ'] += 1
+            s[f'copy != record leaves {act}'] += x['copyDiffersFromTheRecord']
+            s[f'other names moved (record) {act}'] += x['record']['otherNamesMoved']
+            s[f'other names moved (copy) {act}'] += x['copy']['otherNamesMoved']
+        s['keyed goals under the new name C (record)'] += p['C']['record']['keyedMineUnderNew']; s['keyed goals under the new name C (copy)'] += p['C']['copy']['keyedMineUnderNew']
+        s['keyed goals under the new name D (record)'] += p['D']['record']['keyedMineUnderNew']; s['keyed goals under the new name D (copy)'] += p['D']['copy']['keyedMineUnderNew']
+        s['keyed goals'] += p['keyedMine']
+        s['put-back record byte for byte'] += 1 if p['B']['recordBack']['byteForByte'] else 0
+        s['put-back copy byte for byte'] += 1 if p['B']['copyBack']['byteForByte'] else 0
+        s['stale under the old form after A (copy)'] += sum(p['A']['copy']['stillOld'].values()); s['stale under the old form after C (copy)'] += sum(p['C']['copy']['stillOld'].values())
+        s['stale under the old form after A (record)'] += sum(p['A']['record']['stillOld'].values()); s['stale under the old form after C (record)'] += sum(p['C']['record']['stillOld'].values())
+    print('=====', tag, sys.argv[1] if tag == 'A' else sys.argv[2])
+    for k in sorted(s): print('  ', k, s[k])
+if B:
+    same = collections.Counter(); ex = []
+    for key, p in A.items():
+        q = B.get(key)
+        if not q: same['missing in B'] += 1; continue
+        for act in 'ABCD':
+            if p[act]['recHash'] == q[act]['recHash']: same['record equal'] += 1
+            else:
+                same['record differs'] += 1
+                if len(ex) < 5: ex.append(f'{key} {act}')
+            if p[act]['copyHash'] == q[act]['copyHash']: same['copy equal'] += 1
+            else: same['copy differs'] += 1
+    print('===== the record, A against B, person x act:', dict(same), ex)

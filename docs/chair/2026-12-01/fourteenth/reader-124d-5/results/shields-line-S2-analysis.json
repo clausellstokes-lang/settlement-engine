@@ -1,0 +1,131 @@
+{
+ "people": 36,
+ "acts": {
+  "S2 rename": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 36,
+   "added": 196,
+   "byHome": {
+    ".relationships[].description": 69,
+    ".relationships[].tension": 62,
+    ".pressureSentence": 7,
+    ".npcs[].goal.long": 10,
+    ".prominentRelationship.npc1": 6,
+    ".prominentRelationship.phrasing": 8,
+    ".prominentRelationship.full": 8,
+    ".prominentRelationship.tension": 8,
+    ".npcs[].secret.what": 8,
+    ".prominentRelationship.npc2": 2,
+    ".npcs[].secret.stakes": 3,
+    ".npcs[].goal.short": 5
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: record \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\" | copy \"Odalric Venn and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].description: record \"Itzel Hau (the innkeeper) and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\" | copy \"Odalric Venn and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\"",
+    "C dp-hamlet-118 Jade Ahau: .npcs[].goal.long: record \"Collect everything Jade Ahau owes, in full.\" | copy \"Collect everything Odalric Venn owes, in full.\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].secret.what: record \"Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was there\" | copy \"Was present when Odalric Venn did something they've never accounted for publicly. Neither has acknowledged the other was there\""
+   ],
+   "otherEx": []
+  },
+  "S2 undo (revertToSnapshot)": {
+   "n": 36,
+   "cardsDisagree": 36,
+   "withAdded": 36,
+   "added": 304,
+   "byHome": {
+    ".npcs[].name": 36,
+    ".relationships[].description": 69,
+    ".relationships[].npc1Name": 36,
+    ".relationships[].tension": 62,
+    ".relationships[].npc2Name": 34,
+    ".pressureSentence": 7,
+    ".npcs[].goal.long": 10,
+    ".prominentRelationship.npc1": 6,
+    ".prominentRelationship.phrasing": 8,
+    ".prominentRelationship.full": 8,
+    ".prominentRelationship.tension": 8,
+    ".npcs[].secret.what": 8,
+    ".prominentRelationship.npc2": 2,
+    ".npcs[].secret.stakes": 3,
+    ".npcs[].goal.short": 5,
+    ".stress.cast.roles[].name": 1,
+    ".stressors.cast.roles[].name": 1
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .npcs[].name: record \"Itzel Hau (the alewife)\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .npcs[].name: record \"Itzel Hau (the innkeeper)\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-118 Jade Ahau: .npcs[].name: record \"Jade Ahau\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].name: record \"Fang Sun (the dairy farmer)\" | copy \"Odalric Venn\""
+   ],
+   "otherEx": []
+  },
+  "S2 redo (the pre-revert snapshot)": {
+   "n": 36,
+   "cardsDisagree": 0,
+   "withAdded": 36,
+   "added": 196,
+   "byHome": {
+    ".relationships[].description": 69,
+    ".relationships[].tension": 62,
+    ".pressureSentence": 7,
+    ".npcs[].goal.long": 10,
+    ".prominentRelationship.npc1": 6,
+    ".prominentRelationship.phrasing": 8,
+    ".prominentRelationship.full": 8,
+    ".prominentRelationship.tension": 8,
+    ".npcs[].secret.what": 8,
+    ".prominentRelationship.npc2": 2,
+    ".npcs[].secret.stakes": 3,
+    ".npcs[].goal.short": 5
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .relationships[].description: record \"Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\" | copy \"Odalric Venn and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .relationships[].description: record \"Itzel Hau (the innkeeper) and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\" | copy \"Odalric Venn and Jade Ahau disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.\"",
+    "C dp-hamlet-118 Jade Ahau: .npcs[].goal.long: record \"Collect everything Jade Ahau owes, in full.\" | copy \"Collect everything Odalric Venn owes, in full.\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].secret.what: record \"Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was there\" | copy \"Was present when Odalric Venn did something they've never accounted for publicly. Neither has acknowledged the other was there\""
+   ],
+   "otherEx": []
+  },
+  "S2 undone, then renamed again": {
+   "n": 36,
+   "cardsDisagree": 36,
+   "withAdded": 36,
+   "added": 304,
+   "byHome": {
+    ".npcs[].name": 36,
+    ".relationships[].description": 69,
+    ".relationships[].npc1Name": 36,
+    ".relationships[].tension": 62,
+    ".relationships[].npc2Name": 34,
+    ".pressureSentence": 7,
+    ".npcs[].goal.long": 10,
+    ".prominentRelationship.npc1": 6,
+    ".prominentRelationship.phrasing": 8,
+    ".prominentRelationship.full": 8,
+    ".prominentRelationship.tension": 8,
+    ".npcs[].secret.what": 8,
+    ".prominentRelationship.npc2": 2,
+    ".npcs[].secret.stakes": 3,
+    ".npcs[].goal.short": 5,
+    ".stress.cast.roles[].name": 1,
+    ".stressors.cast.roles[].name": 1
+   },
+   "otherNamesRecord": 0,
+   "otherNamesCopy": 0,
+   "ex": [
+    "C dp-hamlet-118 Itzel Hau (the alewife): .npcs[].name: record \"Bertram Kell\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-118 Itzel Hau (the innkeeper): .npcs[].name: record \"Bertram Kell\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-118 Jade Ahau: .npcs[].name: record \"Bertram Kell\" | copy \"Odalric Venn\"",
+    "C dp-hamlet-139 Fang Sun (the dairy farmer): .npcs[].name: record \"Bertram Kell\" | copy \"Odalric Venn\""
+   ],
+   "otherEx": []
+  }
+ }
+}

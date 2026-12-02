@@ -234,3 +234,45 @@ The record's cascade is unchanged since 83a2faaa2: not the delta's, the whole ti
 4b14c3c7b's walk of the copy's multi-party `who` doubles in the same order, in those `who`s ("Itzel Hau (the alewife) (the alewife)
 and Itzel Hau (the innkeeper)"; 14 people, `results/orders-4b14c3c7b.jsonl.gz`); the tip's frozen `who` does not. So stopper 1's
 cure is not 4b14c3c7b's walk: a `who` is a list of parties, each a whole name.
+- **Not the delta's (CONFIRMED):** the same order on 5f510d6e7's tree: the same 9 people, the same 26 doubled leaves
+  (`results/frbf-5f510d6e7.jsonl`); `townRename.js` is byte-equal to 83a2faaa2's, and `personRename.js` gained only copy-side functions
+  since (`personNamesBefore`, `idOf`, `personHoldsNameAlone`).
+
+## §8 THE PREDECESSOR'S DECISIVE PROBES AT THE TIP (item (5)) — its tools re-run verbatim (`lane/reader-124d-2026-11-30` 84208d871)
+
+- **The clone bar and probe 21** (`zz_r124d_copy263`, the 263, four acts each from a fresh open; CONFIRMED 23:45 UTC,
+  `results/copy263-tip-*.jsonl.gz`): the copy EQUALS the record as whole JSON after **1,052 of 1,052** acts; copy ≠ record leaves
+  0 / 0 / 0 / 0; keyed goals under the new name 158 / 158 (after C and D, copy and record alike); stale under the old bracketed form
+  after A and C 77 (the record's 77); other names moved 0 / 3 / 3 / 0 (L2's keys, the record's own, in both); the put-back byte for
+  byte 262 of 263 (copy and record). The fourth seat's figures, to the leaf.
+
+## §9 A REFERENCE THAT FOLLOWED THE PERSON INTO A HELD NAME (item (3), a DM's two acts) — `tools/zz_r5_intoheld.test.js.txt`
+
+C dp-thorp-109, "Gregor Weber" renamed INTO another entity's exact name (K12-S4: the card moves, no sentence moves), then OUT to a free
+name; his `from` and `who` planted by the server's apply. CONFIRMED (`results/intoheld-{tip,line}.jsonl`):
+- into the institution "Subsistence farming": the tip's references follow ("Subsistence farming": the old name was his alone); the
+  grievance stays "Gregor Weber owes the ferrymen." (rule 4). Out to "Odalric Venn": the references stay "Subsistence farming" (the
+  institution now holds the old name: left), so the DM Compass names a house where it meant the man. **The line ends the same** for a
+  house or a power (its shields keep a stored name); for a SERVICE ("Hospitality") the line moves them to "Odalric Venn" and the tip
+  keeps "Hospitality" (the rule counts services; the passes never offer one to the model). Not named in L11 or K12-S14's text.
+- **The record's own behaviour against 5f510d6e7's on the 263** (item (8); the same probe on 5f510d6e7's tree, CONFIRMED 23:53 UTC,
+  `results/copy263-5f510d6e7-*.jsonl.gz`): the record after each act, as a whole-JSON hash: **1,052 of 1,052 equal**; the copy's
+  hashes equal too, 1,052 of 1,052 (on a clone the delta changes nothing).
+- **Probe 22** (`zz_r124d_keypass`, CONFIRMED 23:54 UTC, `results/keypass-tip.jsonl`): C dp-thorp-109 and C dp-town-2, an institution
+  of the person's very name beside him, the person renamed to a free name: the institution keeps its name in record and copy, the
+  copy equals the record; the person renamed INTO an institution's exact name ("Subsistence farming", "Weekly market"), then to a
+  free name: the institution kept in both, the copy equals the record. Cured, as the fourth seat found.
+- **Two renames in a row, the undo, a DM edit, the namesake second, a save and reload, a later card** (`zz_r124d4_shields`, the
+  fourth seat's sample: 12 towns, 36 people, 24 bracketed; clones; CONFIRMED 23:55 UTC, `results/shields-tip-analysis.json`):
+  added disagreement 0 after S1 (both renames), S3, S4 (the namesake's own keys 69 / 69 in record and copy alike), S5 (back byte for
+  byte 24 of 24 after the drop | reload | put-back, 36 of 36 after a free name | reload | back, copy and record) and S7 (a later card
+  renamed, then the person). **S2, the undo (L17): 36 of 36 people, 325 leaves** where the copy keeps the new name and the record the
+  old; the redo 0; a new rename from the undone state 325 again. **The line: 36 of 36, 304** (`results/shields-line-S2-analysis.json`).
+  The homes where the DM sees the new name after the undo, with the narrative view on (`OutputContainer.jsx`: every tab renders the
+  copy when `showNarrative`; the DM Compass reads the copy in either view): the card (36), the person's edges' names and sentences
+  (36 + 34 + 70 + 69), the goals (14 + 14), the secrets (8 + 3), the prominent tie (6 + 2 + 8 + 8 + 8), the pressure line (7), the
+  crisis cast (2); and, at the tip, the copy's name references (they follow the rename and the undo does not reach them).
+- **A power's rename and back on C** (`zz_r124d4_power`, STEP 5: 180 towns, 699 powers; CONFIRMED 23:59 UTC,
+  `results/power-C-step5-*.jsonl.gz`): every rename and every back taken; the record's and the copy's hashes after both acts
+  identical at the tip and 5f510d6e7, 699 of 699; the copy back byte for byte 699 of 699 on both; the record 0 of 699 on both
+  (124b's `kind` stamp).
