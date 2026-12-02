@@ -2109,3 +2109,21 @@ finding outside the leak; pull request #74.
   minutes (16 for the whole job on #76's head); no end-to-end test drives the removed field or knob (grep by the chair); ONE re-run of the
   failed jobs is requested when the run finishes. (3) ONE comment posted on #77 saying both. Green so far on #77: lint, both type ratchets,
   build and dist, coverage floors, the Deno edge tests, the golden master, browser performance, the Cloudflare preview.
+- 08:11 UTC on 2026-12-02: DEPS-WS is session_019yED1NMEaBY2TnuuQmXHSj (`lane/deps-ws-osr-2026-12-02`, Opus high).
+- 08:11 UTC on 2026-12-02: **READER 124d's FINAL 6: DOES NOT STAND ON 412d798ac (its record `lane/reader-124d-5-2026-12-01` 5d42e53235,
+  reader-124d-5/sixth/FINAL-6-READER-124D.md); RULING K12-S33: THE BUILDER'S ONE TIP ANSWERS EVERY ROW.** The guard does what K12-S21 rules
+  (12,120 refused acts, each byte for byte in record, copy and campaign; it refuses nothing its rule would not null, 0 of 78,846); over the
+  chair's alphabet at length 4: 1,800 nodes, 0 failing, 450 of 450 put-backs; none worse than the line by leaves. THE BAR (every surviving
+  chain) FAILS IN FIVE CLASSES WITH NO REFUSED ACT: 1 a service's name (15 of 15 people); 2 a history event's name (6 of 15); 3 case or
+  spacing variants (`localNpcId` folds case: a link opens the wrong card); 4 the reverse door (9 of 9 towns); 5 a full-name possessive in
+  the copy comes back stripped (224 of 224 cells; the line byte for byte). 1, 2 and 4 are the line's own and fail more there; 5 is the tip's.
+  Also: the undo: record 263 of 263, copy 0 of 263, both trees (L9); the guard closes a median of 51 names a town; every closed name's lower
+  case passes (80,913 of 80,913); THE BATCH DOOR SAYS ONLY "Rename not applied"; L7 the Surveyor prints the line's form; replay: 45,648
+  colliding names, 0 throws; stored towns (master, line, tip) load, rename and render; TWINS CANNOT BE RENAMED APART (L1); L2 untrue; L8 too
+  narrow; L3 confirmed (5); L6 TRUE IN 1,800 OF 1,800 TOWNS: two queued namings become exact twins at the tick. No set-up weakened; mutants 18
+  of 20 red (Y15 and Y19 survive); births 1,800 equal; `tests/lint` the line's 4; the slice 448 of 448; first paint +989 raw; the eager
+  set 348 = 348. ITS WORD ON THE CHAIR: K12-S21 true as built, too narrow; K12-S22's words and K12-S23 at the queue too narrow; CUT-3 meets
+  its ruling, not its bar. **RULED K12-S33 (sent `now`):** one table, each row CURED or NAMED; beyond K12-S25 to K12-S32: the batch door
+  prints the sentence; AT AUTHORING THE GUARD READS THE QUEUE (a name queued for another person is held); a twin is renamable AWAY (cured
+  if the door blocks it; named with its reach if the cascade cannot tell unkeyed leaves apart); L2 rewritten true, L8 dropped; Y15 and Y19
+  killed; the lower-case count split into refused and rightly open. Then ONE addendum; THE CUT RULE; the owner may cut on L18.
