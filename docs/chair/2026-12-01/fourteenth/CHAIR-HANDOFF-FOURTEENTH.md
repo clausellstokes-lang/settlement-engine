@@ -1916,3 +1916,9 @@ finding outside the leak; pull request #74.
   form function, must not intersect; and every form derived from N is run against the text (K12-S26); a test with both directions, a mutant
   that drops one; the two acts added to the walk. FOUR STOPPERS in the sixth reading's first twenty minutes; all four inside the delta now
   being built (K12-S25 / 26 / 27); the cut rule applies to the tip that follows.
+- 05:57 UTC on 2026-12-02: **THE VARIANT OF 129 IS BUILT BUT NOT PUSHED: SEED-CUT's permission check refused the push of a second branch (its seat may push only its
+  own); THE REFUSAL STANDS; 129-S18; THE CHAIR'S 129-S17 (3) ASKED WHAT THE SEAT MAY NOT DO.** The variant, local only, b2e742499 on 9885adc1a:
+  the four held reverts, the mutation manifest less U6's two entries, the lighting census last (3,908 to 3,905 files); its slice 655 files,
+  5,824 passed, the same three red as at 9885adc1a (658 files, 5,836 passed), the line's own; `tests/lint` the line's four. **RULED 129-S18:**
+  nothing is pushed; if the owner says "revert the held four", the six commits go onto `lane/seed-cut-129-2026-12-01` itself and READER 129
+  checks that tip then; the reader's variant check falls away until then; its seat is done. POINT 129 IS READ AT 9885adc1a.
