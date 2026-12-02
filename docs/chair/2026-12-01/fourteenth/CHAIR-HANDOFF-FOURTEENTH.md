@@ -2445,3 +2445,15 @@ finding outside the leak; pull request #74.
   up to date on ee77c6715.** Four commits, ten files. Its push went THROUGH THE NEW HOOK ITSELF: typecheck 167 and strict 1,113 at their
   ceilings; the whole suite 0 failures of 36,379; strict dist 60 files, 568 tests. The chair is subscribed to #78. #74 is left open for the
   owner to close. Merging #78 is the owner's hand (no word given for it).
+- 12:53 UTC on 2026-12-02: **JOIN B's DRY RUN (12:52; `git merge-tree` from 3b04efafc): FIVE SOURCE OR TEST CONFLICTS OUTSIDE THE THREE SHARED FILES; RULING JB-1.**
+  128 and 124e conflict only in registers (merged first). (1) 127 vs 128, `src/domain/crisis/crisisHooks.js`: the slot filter (127 rewrites
+  the line through `titleWordKey`; 128 adds its stored-sentence block under it) and the foot imports: BOTH kept; proof: 128's stored arm
+  and 127's crisis-cast arm green, and a render of an occupied town whose collaborator is a woman holder, stored and newborn. (2) 127 vs
+  124e, `src/domain/voices/cardIds.js :: powerCardId`: two different keys (124e `(name, settlement)`: the roster index, else
+  `factionIdFromName`; 127 `(name)`: the government's alias first): COMBINED BY ROAD: 124e's signature and index road, 127's alias in the
+  fallback; the bar: 0 cards differing from 124e where a settlement is passed and 0 from 127 where it is not, measured on the 45 re-dealt
+  towns and 20 more; one test of the joiner's own pins it; a failed bar goes to the two builders. (3) 124d vs 124e,
+  `components/settlements/helpers.js`: both add `aiDataOf`: 124d's exported one kept; the observed-shape count there still one read. (4)
+  124d vs 124e, `tests/property/editCorpusRatchet.test.js`: the pinned pair measured on the merged tree: the union [22, 2] set if
+  measured, else a stop. (5) 124d vs 124e, `vite.config.js`: both lazy modules and both notes; both still lazy in the build. A NOTE FOR
+  THE NEXT RELEASE: six points built side by side on one base met in eight files; the dry run before the merges found it in three minutes.
