@@ -1,0 +1,62 @@
+====================================================================================================
+CENSUS (the guard's reach, by its own function)
+  C: towns 900 (the heavy counts on 768): exact twins at birth 0 []; born under another entity's name or form (L3's predicate) 0 []
+  C: towns 768, people 16348; closed per town median 51.0 (p10 17, p90 276, max 367); one-word closed median 22.0
+     the rename guard for the first person against its own rule: refused 74630, rule null for 74630, rule MOVES yet refused 0 []
+     exact twins at birth: 0 []
+     born under another entity's name or form (L3's predicate): 0 []
+     names the town goes by left OPEN by the guard (stored name-bearing fields): median 63.5, total 73371; every closed name's lower case passing: 76602 of 76602; doubled-space variants passing: 46030
+        open .generationCoherenceReceipt.checks[].label: 13056 names in 768 towns
+        open .availableServices.equipment[].name: 8575 names in 579 towns
+        open .economicState.activeChains[].label: 7265 names in 768 towns
+        open .generationCoherenceReceipt.judgments[].label: 6144 names in 768 towns
+        open .availableServices.legal[].name: 6045 names in 592 towns
+        open .relationships[].typeName: 3880 names in 617 towns
+        open .availableServices.healing[].name: 3824 names in 768 towns
+        open .availableServices.food[].name: 3478 names in 768 towns
+        open .resourceAnalysis.resourceConditions[].label: 3269 names in 768 towns
+        open .history.historicalEvents[].name: 3241 names in 760 towns
+        open .availableServices.employment[].name: 2031 names in 561 towns
+        open .availableServices.information[].name: 1946 names in 432 towns
+        open .availableServices.transport[].name: 1439 names in 590 towns
+        open .availableServices.lodging[].name: 1433 names in 768 towns
+  V: towns 900 (the heavy counts on 18): exact twins at birth 0 []; born under another entity's name or form (L3's predicate) 1 [('dp-city-143', {'name': 'Rong Xu', 'holder': 'Rong Xu (the lady)', 'kind': 'person', 'held': False})]
+  V: towns 18, people 538; closed per town median 76.0 (p10 17, p90 310, max 331); one-word closed median 30.0
+     the rename guard for the first person against its own rule: refused 2327, rule null for 2327, rule MOVES yet refused 0 []
+     exact twins at birth: 0 []
+     born under another entity's name or form (L3's predicate): 0 []
+     names the town goes by left OPEN by the guard (stored name-bearing fields): median 81.5, total 2093; every closed name's lower case passing: 2370 of 2370; doubled-space variants passing: 1420
+        open .generationCoherenceReceipt.checks[].label: 306 names in 18 towns
+        open .availableServices.equipment[].name: 261 names in 14 towns
+        open .economicState.activeChains[].label: 219 names in 18 towns
+        open .availableServices.legal[].name: 193 names in 15 towns
+        open .generationCoherenceReceipt.judgments[].label: 144 names in 18 towns
+        open .history.historicalEvents[].name: 111 names in 18 towns
+        open .availableServices.healing[].name: 101 names in 18 towns
+        open .relationships[].typeName: 98 names in 15 towns
+        open .availableServices.information[].name: 83 names in 12 towns
+        open .availableServices.food[].name: 81 names in 18 towns
+        open .resourceAnalysis.resourceConditions[].label: 80 names in 18 towns
+        open .availableServices.employment[].name: 68 names in 11 towns
+        open .availableServices.entertainment[].name: 65 names in 9 towns
+        open .economicState.institutionalServices[].label: 53 names in 8 towns
+  soak: towns 1000 (the heavy counts on 20): exact twins at birth 0 []; born under another entity's name or form (L3's predicate) 4 [('soak1k-749', {'name': 'Stylianos Chrysoberges', 'holder': 'Stylianos Chrysoberges (the lord)', 'kind': 'person', 'held': False}), ('soak1k-814', {'name': 'Underworld Queen May', 'holder': "Underworld Queen May (the bloc's speaker)", 'kind': 'person', 'held': False}), ('soak1k-863', {'name': 'Dharmaraj Bajaj', 'holder': 'Dharmaraj Bajaj (the lord)', 'kind': 'person', 'held': False}), ('soak1k-995', {'name': 'Tertulla Corvinus', 'holder': 'Tertulla Corvinus (the lady)', 'kind': 'person', 'held': False})]
+  soak: towns 20, people 420; closed per town median 48.5 (p10 18, p90 249, max 283); one-word closed median 24.0
+     the rename guard for the first person against its own rule: refused 1889, rule null for 1889, rule MOVES yet refused 0 []
+     exact twins at birth: 0 []
+     born under another entity's name or form (L3's predicate): 0 []
+     names the town goes by left OPEN by the guard (stored name-bearing fields): median 66.5, total 1900; every closed name's lower case passing: 1941 of 1941; doubled-space variants passing: 1144
+        open .generationCoherenceReceipt.checks[].label: 340 names in 20 towns
+        open .availableServices.equipment[].name: 226 names in 14 towns
+        open .economicState.activeChains[].label: 185 names in 19 towns
+        open .generationCoherenceReceipt.judgments[].label: 160 names in 20 towns
+        open .availableServices.legal[].name: 143 names in 16 towns
+        open .history.historicalEvents[].name: 102 names in 20 towns
+        open .availableServices.healing[].name: 98 names in 20 towns
+        open .relationships[].typeName: 97 names in 15 towns
+        open .resourceAnalysis.resourceConditions[].label: 84 names in 20 towns
+        open .availableServices.food[].name: 73 names in 20 towns
+        open .availableServices.transport[].name: 52 names in 13 towns
+        open .availableServices.employment[].name: 44 names in 10 towns
+        open .availableServices.information[].name: 37 names in 8 towns
+        open .economicState.institutionalServices[].label: 34 names in 6 towns
