@@ -180,13 +180,32 @@ export function campaignWithoutSeed(campaign) {
 // A key list cannot be the whole bar: a seed's VALUE also travels inside composite strings
 // a record keeps (a realm's provisional ids, the pulse's stream name). So after the key strip
 // every string a file carries is searched for every seed value the exported records hold, and
-// each occurrence is replaced by one opaque token per distinct value (`redacted-<n>`), the same
-// token wherever that value appeared, so equal strings stay equal inside the file. A value
-// shorter than MIN_SUBSTRING_SEED is left to the key strip alone: searching for it inside
-// ordinary strings would rewrite words that merely contain it (a named limit; every minted
-// seed is longer).
-const MIN_SUBSTRING_SEED = 8;
+// each occurrence IN A COMPOSITE FORM is replaced by one opaque token per distinct value
+// (`redacted-<n>`), the same token wherever that value appeared, so equal strings stay equal.
+//
+// ⛔ ONLY WHERE A SEED SITS AS A SEED (ruling 129-S16 (1)). A realm made before the cut could
+// carry a seed a DM TYPED as an ordinary word; rewriting that word inside every string mangled
+// his own prose and names ("Beds for redacted-24 on the road."). The forms below are the only
+// places a seed is carried inside a longer string; anything else is the DM's text and is left
+// as he wrote it:
+//   iw::<seed>::<n>              a realm's provisional ids (members, neighbour links)
+//   iw_<seed>_<n>                the same ids as the regional graph spells them
+//   world-pulse:iw::<seed>::<n>  the pulse stream (contains the first form)
+//   <seed>::iw<n>, <seed>::map   the member and map seed forms (also dropped by the key strip)
+const COMPOSITE_PREFIXES = ['iw::', 'iw_'];
 const REALM_MEMBER_SEED = /^(.+)::iw\d+(?:::retry\d+)?$/;
+
+/**
+ * The one pattern that finds `seed` where it sits as a seed: after a composite prefix and before
+ * `::`, `_` or the end, or at the start of a member or map seed form. Group 1 is the prefix kept.
+ * @param {string} seed
+ * @returns {RegExp}
+ */
+function compositeFormsOf(seed) {
+  const s = seed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const prefixes = COMPOSITE_PREFIXES.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  return new RegExp(`(${prefixes})${s}(?=::|_|$)|^()${s}(?=::iw\\d|::map$)`, 'g');
+}
 
 /** @param {unknown} value @param {Set<string>} into */
 function addSeed(value, into) {
@@ -243,13 +262,13 @@ function collectCampaignSeeds(campaign, into) {
  * Replace every seed value inside every string of `value` (copy-on-write; the same
  * reference back where nothing moved).
  * @param {unknown} value
- * @param {Array<[string, string]>} long seed -> token, longest first
+ * @param {Array<[string, string, RegExp]>} long seed -> token, with the seed's composite forms, longest first
  * @returns {unknown}
  */
 function redactValues(value, long) {
   if (typeof value === 'string') {
     let out = value;
-    for (const [seed, token] of long) if (out.includes(seed)) out = out.split(seed).join(token);
+    for (const [seed, token, composite] of long) if (out.includes(seed)) out = out.replace(composite, (whole, prefix) => `${prefix || ''}${token}`);
     return out;
   }
   if (Array.isArray(value)) {
@@ -287,11 +306,10 @@ export function filesWithoutSeeds({ saves = [], campaigns = [] } = {}) {
   const seeds = new Set();
   for (const entry of saves) collectEntrySeeds(entry, seeds);
   for (const campaign of campaigns) collectCampaignSeeds(campaign, seeds);
-  /** @type {Array<[string, string]>} */
+  /** @type {Array<[string, string, RegExp]>} */
   const long = [...seeds]
-    .filter((seed) => seed.length >= MIN_SUBSTRING_SEED)
     .sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0))
-    .map((seed, i) => [seed, `redacted-${i + 1}`]);
+    .map((seed, i) => [seed, `redacted-${i + 1}`, compositeFormsOf(seed)]);
   const strippedSaves = saves.map(saveEntryWithoutSeed);
   const strippedCampaigns = campaigns.map(campaignWithoutSeed);
   if (long.length === 0) return { saves: strippedSaves, campaigns: strippedCampaigns };
