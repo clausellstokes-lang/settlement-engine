@@ -2336,3 +2336,11 @@ finding outside the leak; pull request #74.
   of 6); N6 pinned by the reader's plant; M19 and M20 killed; N7, N1, N2 named (N1 and N2 in OWNER-VETO section 8, the release note); the
   two unprintable forms off the veto list; `safetyReaderBytes` left to the close; first paint +2,201 raw / +870 / +823 (inside +2,250);
   `tests/lint` the line's four; typechecks at their ceilings.
+- 11:39 UTC on 2026-12-02: **PERSON-RENAME 4 BROUGHT ITS FIRST-PAINT FIGURE FIRST (11:38): +1,259 raw / +763 gzip / +779 Brotli against the line (1,213,044), PAST
+  THE +1,000 SIGNED; SIGNED K12-S35: UP TO +1,300 raw (vetoable; on the owner's list of sizes).** CUT-3's tip stood at +989; the +270 is two
+  rows FINAL 6 requires (the batch door's sentence: the guard's refusal mapped into the staged rename's receipt; a twin renamed apart: the
+  card's id read by `renameNpcImpl` and passed to the rename and the copy pass), both in eager store files; the eager set unchanged (348
+  modules); the whole guard of K12-S25 to K12-S34 stays lazy; the chunk split moved (engine-core +2,358, index -2,088). Its other news,
+  ahead of the tip: mutants 56 planted, 55 red, 1 equivalent; its walk 0 unexpected outcomes outside L3's one born collision; FINAL 6's row
+  11 done. Still running: births, `tests/lint`, the touching set, the census. FOR THE CLOSE: the release's first-paint sum is now 127
+  +2,201, 124d +1,259, 124e +657, 128 +225, 129 -330 (re-measured at each join).
