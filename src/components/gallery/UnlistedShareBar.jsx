@@ -60,6 +60,7 @@ export default function UnlistedShareBar({ copied = false, busy = false, error =
         Only people with this exact link can open it. It stays the same for as long as this
         settlement exists and shows the town as it changes. Listing the town in the gallery
         neither ends nor changes it. Rotate it for a new link; Stop sharing ends it.
+        Players who open this link do not see the houses the town hides by default, such as criminal houses.
       </span>
     </div>
   );

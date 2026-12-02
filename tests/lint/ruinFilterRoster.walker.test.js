@@ -100,6 +100,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/tableLedger.js': 'name/existence-lookup — exposureTargets offers corruption-marked NPCs/institutions/factions as DM exposure-picker options (selection list, not live-provider aggregation)',
   'src/domain/display/galleryVeil.js': 'mutation — THE GALLERY VEIL (X-21e) REMOVES criminal and clandestine houses from a visitor\'s projected copy; it credits no institution with capacity and sums nothing. A ruined criminal house is hidden exactly as a standing one (existence is the fact veiled), so routing the read through liveInstitutions() would LEAK the ruined ones, not filter them. RULED EXEMPT BY THE CHAIR at the W2-VEIL-A landing (2026-10-31).',
   'src/domain/settlementMigrations.js': 'name-lookup — PEOPLE-5B (2026-11-07, M-7): the v1 -> v2 save migration reads the roster\'s NAMES once, to recognise a v1 card\'s string `institution` (or an unmapped `secondaryAffiliation`) as a house on the roster. A ruined house is still the house that card was the face of: filtering ruins would turn a DM\'s ruined-temple priest into a face of no house and mis-report the value. It sums nothing and credits no institution with capacity.',
+  'src/domain/display/publicSafe.js': 'name-lookup — THE LEDGER-LEAK CURE (LL-5): a served record\'s defence-profile copy of a house takes its words from the ONE house of that name in the served roster; it credits no house with capacity and sums nothing, and a ruined house\'s copy must carry the ruined house\'s own words, so routing through liveInstitutions() would orphan the copy, not filter it.',
   'src/domain/edit/pools.js': 'name-lookup/affordance — the `npc.role` pool offers a DM the roles the record\'s OWN institutions roster already carries, as a SELECTION LIST ("what may a human name for this field"), never a live-provider aggregation: it sums nothing and credits no institution with capacity. RULED EXEMPT BY THE CHAIR (judgment 138, EM-A2b version 7) on the same reason src/domain/events/targetRosters.js and src/domain/tableLedger.js already hold. Routing it through liveInstitutions() would DROP a ruined institution from a picker where it is a legitimate answer — the former warden of a burned keep is a role a DM may still name — and would add a THIRTEENTH import to a leaf whose own header forbids one.',
   'src/domain/mapProfile.js': 'existence-gate (deferred) — .some() walls → hasWalls; a ruined citadel still reads walled (owner glance)',
   'src/domain/contradictions.js': 'existence-gate — narrative QA detectors (.some presence)',
@@ -560,7 +561,10 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // (At the join with SURVEY-FINAL's printRecord row, also 114 -> 115, the count is 116 with both rows: the chair's note.)
     // SURVEY JOIN (2026-11-29, the twelfth chair's word): the survey's rows and point 124's row composed, the count re-measured by
     // this file's own scan on the join.
-    expect(readers.length).toBe(117);
+    // THE CLOSE (2026-12-02, master's ledger-leak cure merged into the line): master's one new reader
+    // (src/domain/display/publicSafe.js :: carryCanonicalWords, LL-5, EXEMPT above as a name-lookup; master
+    // counted it 99 -> 100) joins the line's 117, measured by this file's own scan on the merged tree.
+    expect(readers.length).toBe(118);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

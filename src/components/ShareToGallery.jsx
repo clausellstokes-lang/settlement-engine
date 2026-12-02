@@ -41,7 +41,7 @@ import CoverImageField from './gallery/CoverImageField.jsx';
 import GalleryMemberVisibility from './GalleryMemberVisibility.jsx';
 import ManageGallery, { GalleryModeToggle } from './gallery/ManageGallery.jsx';
 import Button from './primitives/Button.jsx';
-import { readShareVeil, writeShareVeil } from '../domain/display/galleryVeil.js';
+import { readShareVeil, writeShareVeil, clampHeldSnapshot } from '../domain/display/galleryVeil.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
 import { BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, GREEN, RED, INK, BODY, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
@@ -176,7 +176,7 @@ export default function ShareToGallery({
     mode, manageOpen, setManageOpen, curating, setCurating, veil, share, visitorCopy, veilModel,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone, handleRemove,
   } = useGalleryShareControls({
-    saveId, settlement, shareDm, memberOverrides, setMemberOverrides, importable, setImportable,
+    saveId, settlement, shareDm, savedShareDm: Boolean(galleryShareDm), memberOverrides, setMemberOverrides, importable, setImportable,
     isPublic, setIsPublic, updateSavedSettlement, onSaved, setBusy, setError, galleryMemberOverrides,
   });
   const canonReady = isCampaignCanonized(campaignState);
@@ -228,7 +228,9 @@ export default function ShareToGallery({
     shareNarrated,
     shareDm,
     importable,
-    memberOverrides,
+    // LL-6: with "Reveal DM-private content" off, the held frozen copy is saved clamped to its
+    // own public projection (galleryVeil.js :: clampHeldSnapshot; never re-taken from the town).
+    memberOverrides: clampHeldSnapshot(memberOverrides, shareDm),
     realmArcSummary,
     ...facets,
   }), [description, title, imageAlt, imageUrl, tagsInput, shareNarrated, shareDm, importable, memberOverrides, realmArcSummary, facets]);
@@ -291,7 +293,8 @@ export default function ShareToGallery({
     try {
       // THE FIRST EXPORT: the veil marker with the deltas already held (none after a removal),
       // so the one default set applies; the chosen mode; a live page is view only.
-      const exportOverrides = writeShareVeil(memberOverrides, readShareVeil(memberOverrides).deltas, modeRecord(mode));
+      // 6e: the export saves the switch in this same write, so it freezes by the switch it saves.
+      const exportOverrides = writeShareVeil(memberOverrides, readShareVeil(memberOverrides).deltas, modeRecord(mode, shareDm));
       const exportImportable = mode === 'live' ? false : importable;
       const newSlug = await publishSettlement(saveId, { ...metadata, memberOverrides: exportOverrides, importable: exportImportable });
       setMemberOverrides(exportOverrides);
@@ -338,7 +341,13 @@ export default function ShareToGallery({
       // (OutputContainer / SettlementDetail) without waiting for a cloud refetch.
       // (This patch is NOT what fixed the disappearing gallery card — that card
       // gates on public_slug, which the Object.assign merge always preserves; the
-      // reload below is what fixes it. This is plain cache hygiene.)
+      // reload below is what fixes it.)
+      // ⚠ NOT ONLY CACHE HYGIENE SINCE 6e (the ledger-leak cure): `gallery_share_dm` here comes
+      // back to this dialog as the prop `galleryShareDm`, the row's SAVED switch, by which the
+      // share hook freezes a refresh or a mode change and clamps curate Done
+      // (useGalleryShareControls.js :: savedShareDm). Without it, "untick, Save gallery details,
+      // Refresh snapshot now" would store a DM-wide copy under a switch just saved off. Pinned by
+      // tests/components/shareToGalleryHeldCopy.test.jsx (R14).
       updateSavedSettlement?.(saveId, {
         gallery_description: description,
         gallery_title: title,
@@ -348,7 +357,7 @@ export default function ShareToGallery({
         gallery_share_dm: shareDm,
         gallery_share_narrated: shareNarrated,
         gallery_importable: importable,
-        gallery_member_overrides: memberOverrides,
+        gallery_member_overrides: metadata.memberOverrides,
       });
       setSavedDetails(true);
       setTimeout(() => setSavedDetails(false), 1600);
@@ -494,7 +503,7 @@ export default function ShareToGallery({
           <strong style={{ color: INK }}>Allow others to import this settlement</strong>. Let other DMs clone the public version into their own library. Private DM content (secrets, notes) is never included in an import. Off by default; save details (or re-share) to apply.
           {mode === 'live'
             ? <> A live page is view only: import stays off.</>
-            : <> An import copies the public dossier as the server sends it, which still includes what you hide from visitors.</>}
+            : <> An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the town as it is today, not the frozen copy.</>}
         </span>
       </label>
       {/* Per-member (per-NPC) visibility (migration 092/093). Self-hides when the

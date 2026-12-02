@@ -99,6 +99,16 @@ describe('posting to the gallery, FREE account, before launch', () => {
   });
 });
 
+describe('the import box says what an import receives (6n, LL-17)', () => {
+  it('beside the old sentence, the import box says an import takes the town as it is today, not the frozen copy', () => {
+    storeRef.current = FREE();
+    render(<ShareToGallery saveId="s1" campaignState={CANON()} settlement={SETTLEMENT()} />);
+    const box = screen.getByRole('checkbox', { name: 'Allow others to import this settlement' });
+    const words = box.closest('label').textContent.replace(/\s+/g, ' ');
+    expect(words).toContain('An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the town as it is today, not the frozen copy.');
+  });
+});
+
 describe('the gallery visibility editor, FREE account, before launch', () => {
   it('the settlement-level visibility toggles and the per-member overrides work, ungated', () => {
     storeRef.current = FREE();

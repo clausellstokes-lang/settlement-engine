@@ -8,6 +8,7 @@ import { withoutOwnerMark } from '../domain/townRename.js'; // point 124c (C): t
 // point 129 (129-S9): the save layer's own phantom predicate (a zero-import module, already on
 // every import's path; its spelling is joined to the editor leaf's by tests/store/phantomQuota.test.js).
 import { isPhantomSave } from './saveAccess.js';
+import { fillBareEditRecords } from '../domain/servedEditRecords.js';
 
 /**
  * importScrub.js — the SINGLE writer for the imported-settlement dormancy strip.
@@ -225,6 +226,18 @@ export function scrubGalleryImportLivingContent(settlement) {
  */
 export function scrubImportedEditState(settlement) {
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return settlement;
+  // THE LEDGER-LEAK CURE: a served record carries each edit bare (`{}`); the importer's copy
+  // makes each whole from its field (domain/servedEditRecords.js :: fillBareEditRecords), so the
+  // author's edited cards stay user canon and Revert is a no-op. Identity when none is bare.
+  return dropEditorState(fillBareEditRecords(settlement));
+}
+
+/**
+ * The editor's two private keys dropped (EM-B3d, above). Identity when neither is present.
+ * @param {Record<string, any>} settlement
+ * @returns {Record<string, any>}
+ */
+function dropEditorState(settlement) {
   if (!Object.hasOwn(settlement, 'dmLayer') && !Object.hasOwn(settlement, 'decrees')) return settlement;
   const {
     // eslint-disable-next-line no-unused-vars -- intentional drop of the editor's two private keys

@@ -92,6 +92,12 @@ function KindPicker({ value, onChange, canShareCampaign }) {
           {helper}
         </span>
       ) : null))}
+      {value === 'map_with_campaign' && canShareCampaign && (
+        <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>
+          Anyone who opens the shared map can open the public page of every settlement on it, including ones you have not published.
+          Visitors who open a settlement on the shared map do not see the houses it hides by default, such as criminal houses.
+        </span>
+      )}
       {!canShareCampaign && (
         <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>
           Add a settlement to the campaign to share the living world alongside the map.

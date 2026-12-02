@@ -144,8 +144,12 @@ export function isEditablePath(type, path) {
 
 // ── Path helpers ───────────────────────────────────────────────────────
 
-/** @param {Record<string, any> | null | undefined} obj @param {string} path @returns {any} */
-function getAtPath(obj, path) {
+/**
+ * The value at a dotted `path` (exported for `servedEditRecords.js`, the lazy home of the
+ * served-record readers; 6k).
+ * @param {Record<string, any> | null | undefined} obj @param {string} path @returns {any}
+ */
+export function getAtPath(obj, path) {
   if (obj == null) return undefined;
   const keys = path.split('.');
   let ref = obj;
@@ -284,7 +288,12 @@ export function revertUserEdit(entity, path) {
   if (!entity._userEdits || !(path in entity._userEdits)) return entity;
 
   const record = entity._userEdits[path];
-  setAtPath(entity, path, record.originalValue);
+  // A BARE record (the ledger-leak cure serves an edit as `{}`: neither the DM's value nor
+  // the words it replaced) has no original to restore: Revert drops the record and keeps
+  // the field. A record with a value and no original (an edit of a field that had no
+  // generated value, saved as `{ value, editedAt }`) reverts as it always has.
+  const bare = !!record && typeof record === 'object' && !('value' in record) && !('originalValue' in record);
+  if (!bare) setAtPath(entity, path, record?.originalValue);
   delete entity._userEdits[path];
 
   if (Object.keys(entity._userEdits).length === 0) {

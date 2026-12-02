@@ -1,0 +1,4430 @@
+{
+ "births": 121,
+ "perTown": [
+  {
+   "seed": "rd-3",
+   "houses": 0,
+   "withheld": 6,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "565982e1973d838e",
+    "member": "565982e1973d838e",
+    "rest": "28783b190bab607b",
+    "legacy": "565982e1973d838e",
+    "born": "3096a3f7d6c8b08b"
+   }
+  },
+  {
+   "seed": "rd-40",
+   "houses": 3,
+   "withheld": 30,
+   "party": {
+    "housesNamed": 3,
+    "housesDescribed": 3,
+    "withheldPrinted": 30
+   },
+   "member": {
+    "housesNamed": 3,
+    "housesDescribed": 3,
+    "withheldPrinted": 30
+   },
+   "rest": {
+    "housesNamed": 3,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 3,
+    "housesDescribed": 3,
+    "withheldPrinted": 30
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "5163d8cf7124ad22",
+    "member": "5163d8cf7124ad22",
+    "rest": "d269ec752c038aab",
+    "legacy": "5163d8cf7124ad22",
+    "born": "581b21a802bef009"
+   }
+  },
+  {
+   "seed": "rd-77",
+   "houses": 7,
+   "withheld": 56,
+   "party": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 56
+   },
+   "member": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 56
+   },
+   "rest": {
+    "housesNamed": 7,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 56
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "f132ee121cc2a2e7",
+    "member": "f132ee121cc2a2e7",
+    "rest": "223ce05834ae7b78",
+    "legacy": "f132ee121cc2a2e7",
+    "born": "90bf84102e18e81f"
+   }
+  },
+  {
+   "seed": "rd-114",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "97c67076a1862b9a",
+    "member": "97c67076a1862b9a",
+    "rest": "2497cb5ddd43fd37",
+    "legacy": "97c67076a1862b9a",
+    "born": "76c4988ac7a4a262"
+   }
+  },
+  {
+   "seed": "rd-151",
+   "houses": 1,
+   "withheld": 10,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "89394c380bcf77d2",
+    "member": "89394c380bcf77d2",
+    "rest": "5b526b89c1ce4ac1",
+    "legacy": "89394c380bcf77d2",
+    "born": "947f35e5563ead9b"
+   }
+  },
+  {
+   "seed": "rd-188",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "6cce4d6657cd8bf7",
+    "member": "6cce4d6657cd8bf7",
+    "rest": "cb7a57bb85bdae13",
+    "legacy": "6cce4d6657cd8bf7",
+    "born": "94193ee14bbcb6ae"
+   }
+  },
+  {
+   "seed": "rd-225",
+   "houses": 2,
+   "withheld": 11,
+   "party": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 11
+   },
+   "member": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 11
+   },
+   "rest": {
+    "housesNamed": 2,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 11
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "2b7ec0040fa5a7c4",
+    "member": "2b7ec0040fa5a7c4",
+    "rest": "48232c6b948c1060",
+    "legacy": "2b7ec0040fa5a7c4",
+    "born": "ed3af467a31801e5"
+   }
+  },
+  {
+   "seed": "rd-262",
+   "houses": 4,
+   "withheld": 35,
+   "party": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 35
+   },
+   "member": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 35
+   },
+   "rest": {
+    "housesNamed": 4,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 35
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "0ad6087158b9635f",
+    "member": "0ad6087158b9635f",
+    "rest": "13cf74ce186f9f31",
+    "legacy": "0ad6087158b9635f",
+    "born": "69aa6126fa72c2c6"
+   }
+  },
+  {
+   "seed": "rd-299",
+   "houses": 7,
+   "withheld": 62,
+   "party": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 62
+   },
+   "member": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 62
+   },
+   "rest": {
+    "housesNamed": 7,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 62
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "04d2fd6e42158f6e",
+    "member": "04d2fd6e42158f6e",
+    "rest": "2ec1cd6879cbc5b3",
+    "legacy": "04d2fd6e42158f6e",
+    "born": "357ddf2379460a9b"
+   }
+  },
+  {
+   "seed": "rd-336",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "e28f8417e0e664af",
+    "member": "e28f8417e0e664af",
+    "rest": "73a1fa7bc2f2139e",
+    "legacy": "e28f8417e0e664af",
+    "born": "4562080f1a702326"
+   }
+  },
+  {
+   "seed": "rd-373",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "8cf96a7708e97443",
+    "member": "8cf96a7708e97443",
+    "rest": "fb440cf3b77c5d3b",
+    "legacy": "8cf96a7708e97443",
+    "born": "f965c27f709e0c8b"
+   }
+  },
+  {
+   "seed": "rd-410",
+   "houses": 0,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "a4fd72671c2d79e1",
+    "member": "a4fd72671c2d79e1",
+    "rest": "66fa7dfd82904693",
+    "legacy": "a4fd72671c2d79e1",
+    "born": "80d3f6d9c67f7f8f"
+   }
+  },
+  {
+   "seed": "rd-447",
+   "houses": 1,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "2299e476b4387640",
+    "member": "2299e476b4387640",
+    "rest": "e980a128ed002869",
+    "legacy": "2299e476b4387640",
+    "born": "a70a913a9098f713"
+   }
+  },
+  {
+   "seed": "rd-484",
+   "houses": 6,
+   "withheld": 42,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 42
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 42
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 42
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "dbf40749df4e7529",
+    "member": "dbf40749df4e7529",
+    "rest": "480df1a7eddd7db6",
+    "legacy": "dbf40749df4e7529",
+    "born": "6c5f15110cbc1085"
+   }
+  },
+  {
+   "seed": "rd-521",
+   "houses": 1,
+   "withheld": 10,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "6ba2e191bfffa81c",
+    "member": "6ba2e191bfffa81c",
+    "rest": "e834deffa44494dd",
+    "legacy": "6ba2e191bfffa81c",
+    "born": "b9e04e914461fab8"
+   }
+  },
+  {
+   "seed": "rd-558",
+   "houses": 0,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "6ef31adf67955806",
+    "member": "6ef31adf67955806",
+    "rest": "0baabfc214f17230",
+    "legacy": "6ef31adf67955806",
+    "born": "5a3210a36075da1f"
+   }
+  },
+  {
+   "seed": "rd-595",
+   "houses": 0,
+   "withheld": 15,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "f573a1190012d1eb",
+    "member": "f573a1190012d1eb",
+    "rest": "b5de1d43ec7d1fcc",
+    "legacy": "f573a1190012d1eb",
+    "born": "80ac70d676832362"
+   }
+  },
+  {
+   "seed": "rd-632",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "ef9318b8722f045a",
+    "member": "ef9318b8722f045a",
+    "rest": "12c9e3d577d52b51",
+    "legacy": "ef9318b8722f045a",
+    "born": "29e50a03b7968441"
+   }
+  },
+  {
+   "seed": "rd-669",
+   "houses": 0,
+   "withheld": 4,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "3e01242823b76050",
+    "member": "3e01242823b76050",
+    "rest": "2b73e5ae31d323d1",
+    "legacy": "3e01242823b76050",
+    "born": "9197dc4e88007a94"
+   }
+  },
+  {
+   "seed": "rd-706",
+   "houses": 6,
+   "withheld": 46,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 46
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 46
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 46
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "171aca919c6c91f3",
+    "member": "171aca919c6c91f3",
+    "rest": "f549e70bf5f3b75d",
+    "legacy": "171aca919c6c91f3",
+    "born": "38d22327cc5ef023"
+   }
+  },
+  {
+   "seed": "rd-743",
+   "houses": 6,
+   "withheld": 37,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 37
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 37
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 37
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "ecb6b80bd5c8a785",
+    "member": "ecb6b80bd5c8a785",
+    "rest": "25f08bfe58006603",
+    "legacy": "ecb6b80bd5c8a785",
+    "born": "8c802f243e15b632"
+   }
+  },
+  {
+   "seed": "rd-780",
+   "houses": 0,
+   "withheld": 13,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 13
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 13
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 13
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "c6f762d63b085150",
+    "member": "c6f762d63b085150",
+    "rest": "8b72b817efa4eeef",
+    "legacy": "c6f762d63b085150",
+    "born": "6791d90b73b2a29c"
+   }
+  },
+  {
+   "seed": "rd-817",
+   "houses": 0,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "747bdcc14f444bf6",
+    "member": "747bdcc14f444bf6",
+    "rest": "abdb93690e86dec4",
+    "legacy": "747bdcc14f444bf6",
+    "born": "f09707fccb2adcc2"
+   }
+  },
+  {
+   "seed": "rd-854",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "2284d93623eeb1a7",
+    "member": "2284d93623eeb1a7",
+    "rest": "5dc005bb631d26b8",
+    "legacy": "2284d93623eeb1a7",
+    "born": "ee0f30f86f9ccc79"
+   }
+  },
+  {
+   "seed": "rd-891",
+   "houses": 0,
+   "withheld": 4,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "5187429f16e603c6",
+    "member": "5187429f16e603c6",
+    "rest": "094518f6dd8ec452",
+    "legacy": "5187429f16e603c6",
+    "born": "4455c0d351b462de"
+   }
+  },
+  {
+   "seed": "rd-928",
+   "houses": 6,
+   "withheld": 45,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 45
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 45
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 45
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "0f40152588ff2dad",
+    "member": "0f40152588ff2dad",
+    "rest": "4b735947fd7ab54f",
+    "legacy": "0f40152588ff2dad",
+    "born": "6089a7d0944ac2dd"
+   }
+  },
+  {
+   "seed": "rd-965",
+   "houses": 7,
+   "withheld": 56,
+   "party": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 56
+   },
+   "member": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 56
+   },
+   "rest": {
+    "housesNamed": 7,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 56
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "8aadca2e5ee2c253",
+    "member": "8aadca2e5ee2c253",
+    "rest": "9f6ccf8ce4674600",
+    "legacy": "8aadca2e5ee2c253",
+    "born": "14d3bc6ac100c3c4"
+   }
+  },
+  {
+   "seed": "rd-1002",
+   "houses": 0,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "e3b93ed0eb657c92",
+    "member": "e3b93ed0eb657c92",
+    "rest": "28f32165d7965cd2",
+    "legacy": "e3b93ed0eb657c92",
+    "born": "f5da589e4489b710"
+   }
+  },
+  {
+   "seed": "rd-1039",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "3202c3af47c2e749",
+    "member": "3202c3af47c2e749",
+    "rest": "ed192346d1bfb9ed",
+    "legacy": "3202c3af47c2e749",
+    "born": "326bc5ef17d0f274"
+   }
+  },
+  {
+   "seed": "rd-1076",
+   "houses": 0,
+   "withheld": 14,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 14
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 14
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 14
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "8cebefe01a687e3b",
+    "member": "8cebefe01a687e3b",
+    "rest": "44becfe9dd84e8a4",
+    "legacy": "8cebefe01a687e3b",
+    "born": "34de2dc9e421e53a"
+   }
+  },
+  {
+   "seed": "rd-1113",
+   "houses": 1,
+   "withheld": 15,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 15
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 15
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 15
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "fc4abf983e640155",
+    "member": "fc4abf983e640155",
+    "rest": "3ec4fafe1b2dc90b",
+    "legacy": "fc4abf983e640155",
+    "born": "02c3c6319aec4774"
+   }
+  },
+  {
+   "seed": "rd-1150",
+   "houses": 0,
+   "withheld": 11,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 11
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 11
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 11
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "60d38ab239025ab5",
+    "member": "60d38ab239025ab5",
+    "rest": "764d9ca420156a7d",
+    "legacy": "60d38ab239025ab5",
+    "born": "f3f6c161fb507fb1"
+   }
+  },
+  {
+   "seed": "rd-1187",
+   "houses": 5,
+   "withheld": 48,
+   "party": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 48
+   },
+   "member": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 48
+   },
+   "rest": {
+    "housesNamed": 5,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 48
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "90a65f70a9fc4d54",
+    "member": "90a65f70a9fc4d54",
+    "rest": "5a9ca165a9de3ba8",
+    "legacy": "90a65f70a9fc4d54",
+    "born": "921c862bb78ea5e5"
+   }
+  },
+  {
+   "seed": "rd-1224",
+   "houses": 0,
+   "withheld": 2,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "1c61292cf8a0b1a5",
+    "member": "1c61292cf8a0b1a5",
+    "rest": "cda574d85650c970",
+    "legacy": "1c61292cf8a0b1a5",
+    "born": "63549ea5bece7237"
+   }
+  },
+  {
+   "seed": "rd-1261",
+   "houses": 0,
+   "withheld": 15,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "477809d13a691521",
+    "member": "477809d13a691521",
+    "rest": "fd7641f3818c0006",
+    "legacy": "477809d13a691521",
+    "born": "034575fdda833100"
+   }
+  },
+  {
+   "seed": "rd-1298",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "2f8c5c405c8f9d38",
+    "member": "2f8c5c405c8f9d38",
+    "rest": "d1e191fe0fa398ce",
+    "legacy": "2f8c5c405c8f9d38",
+    "born": "2067d6b04e3ff16f"
+   }
+  },
+  {
+   "seed": "rd-1335",
+   "houses": 0,
+   "withheld": 6,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "d1fc212b14bdba49",
+    "member": "d1fc212b14bdba49",
+    "rest": "9a1511a16cecab07",
+    "legacy": "d1fc212b14bdba49",
+    "born": "a57ea5562e0b1c5d"
+   }
+  },
+  {
+   "seed": "rd-1372",
+   "houses": 2,
+   "withheld": 22,
+   "party": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 22
+   },
+   "member": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 22
+   },
+   "rest": {
+    "housesNamed": 2,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 22
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "fae1ba0ff90a78bb",
+    "member": "fae1ba0ff90a78bb",
+    "rest": "d6875501ba01c98e",
+    "legacy": "fae1ba0ff90a78bb",
+    "born": "6360ec0c6d89ba93"
+   }
+  },
+  {
+   "seed": "rd-1409",
+   "houses": 7,
+   "withheld": 52,
+   "party": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 52
+   },
+   "member": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 52
+   },
+   "rest": {
+    "housesNamed": 7,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 52
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "662c6e2280140879",
+    "member": "662c6e2280140879",
+    "rest": "cde53526676be7c8",
+    "legacy": "662c6e2280140879",
+    "born": "c3d6748b0142fec9"
+   }
+  },
+  {
+   "seed": "rd-1446",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "463f0f1f802642c7",
+    "member": "463f0f1f802642c7",
+    "rest": "f82a665c0d5556f5",
+    "legacy": "463f0f1f802642c7",
+    "born": "24d91b7ac90da7ff"
+   }
+  },
+  {
+   "seed": "rd-1483",
+   "houses": 1,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "9ba0fba095ef7813",
+    "member": "9ba0fba095ef7813",
+    "rest": "6a53f22e17afc041",
+    "legacy": "9ba0fba095ef7813",
+    "born": "b333402ba8b73aaf"
+   }
+  },
+  {
+   "seed": "rd-1520",
+   "houses": 1,
+   "withheld": 10,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 10
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "a3bacb9a4c929eae",
+    "member": "a3bacb9a4c929eae",
+    "rest": "3bfab43a8f665d88",
+    "legacy": "a3bacb9a4c929eae",
+    "born": "29ae83c20f0f56b4"
+   }
+  },
+  {
+   "seed": "rd-1557",
+   "houses": 0,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "48f0af9933b1e1d3",
+    "member": "48f0af9933b1e1d3",
+    "rest": "c3c3d159bd9c8355",
+    "legacy": "48f0af9933b1e1d3",
+    "born": "0a1d5933ef34b948"
+   }
+  },
+  {
+   "seed": "rd-1594",
+   "houses": 0,
+   "withheld": 13,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 13
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 13
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 13
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "201ee38da3976fc4",
+    "member": "201ee38da3976fc4",
+    "rest": "52cc109cb77918d9",
+    "legacy": "201ee38da3976fc4",
+    "born": "efa2cedf059e8cf5"
+   }
+  },
+  {
+   "seed": "rd-1631",
+   "houses": 6,
+   "withheld": 46,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 46
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 46
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 46
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "734a3aab99d88b05",
+    "member": "734a3aab99d88b05",
+    "rest": "25b1851d5dbc5df7",
+    "legacy": "734a3aab99d88b05",
+    "born": "908431ecb71e94dc"
+   }
+  },
+  {
+   "seed": "rd-1668",
+   "houses": 0,
+   "withheld": 4,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "e74293f5e8300821",
+    "member": "e74293f5e8300821",
+    "rest": "476c14a6edde78b9",
+    "legacy": "e74293f5e8300821",
+    "born": "c88d0da0d57827e9"
+   }
+  },
+  {
+   "seed": "rd-1705",
+   "houses": 0,
+   "withheld": 5,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 5
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 5
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 5
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "d5fdf818de9ceee0",
+    "member": "d5fdf818de9ceee0",
+    "rest": "70ac7a046a637a69",
+    "legacy": "d5fdf818de9ceee0",
+    "born": "7fa62c13bbaf4426"
+   }
+  },
+  {
+   "seed": "rd-1742",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "5dfcec697963fc08",
+    "member": "5dfcec697963fc08",
+    "rest": "1ad11accea88c69c",
+    "legacy": "5dfcec697963fc08",
+    "born": "c5c9ae5182ce83a6"
+   }
+  },
+  {
+   "seed": "rd-1779",
+   "houses": 0,
+   "withheld": 6,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "4f32ebc174f80453",
+    "member": "4f32ebc174f80453",
+    "rest": "e6928cc17b822e10",
+    "legacy": "4f32ebc174f80453",
+    "born": "b94c0fa567ec3e93"
+   }
+  },
+  {
+   "seed": "rd-1816",
+   "houses": 4,
+   "withheld": 22,
+   "party": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 22
+   },
+   "member": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 22
+   },
+   "rest": {
+    "housesNamed": 4,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 22
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "c608b5a7960c6e3c",
+    "member": "c608b5a7960c6e3c",
+    "rest": "ed4cd3f056da1a35",
+    "legacy": "c608b5a7960c6e3c",
+    "born": "246139a152a2e084"
+   }
+  },
+  {
+   "seed": "rd-1853",
+   "houses": 8,
+   "withheld": 60,
+   "party": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 60
+   },
+   "member": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 60
+   },
+   "rest": {
+    "housesNamed": 8,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 60
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "e9ceea6e2711b99f",
+    "member": "e9ceea6e2711b99f",
+    "rest": "a7df8afcd320d070",
+    "legacy": "e9ceea6e2711b99f",
+    "born": "c00530daea39935d"
+   }
+  },
+  {
+   "seed": "rd-1890",
+   "houses": 0,
+   "withheld": 4,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "d8664265658e170e",
+    "member": "d8664265658e170e",
+    "rest": "eaa9c9df89e5d47e",
+    "legacy": "d8664265658e170e",
+    "born": "7e263e4f6943ca35"
+   }
+  },
+  {
+   "seed": "rd-1927",
+   "houses": 0,
+   "withheld": 2,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "5317ffb309d6b2c5",
+    "member": "5317ffb309d6b2c5",
+    "rest": "26572a62834151c7",
+    "legacy": "5317ffb309d6b2c5",
+    "born": "ac32a19bc848b990"
+   }
+  },
+  {
+   "seed": "rd-1964",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "7de0d3bf87204a18",
+    "member": "7de0d3bf87204a18",
+    "rest": "f2d4321e596fd119",
+    "legacy": "7de0d3bf87204a18",
+    "born": "c4e08fee9dc3b604"
+   }
+  },
+  {
+   "seed": "rd-2001",
+   "houses": 2,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 2,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "144a6420d3ba950d",
+    "member": "144a6420d3ba950d",
+    "rest": "5955cf577c67a08a",
+    "legacy": "144a6420d3ba950d",
+    "born": "a5945898a103ad88"
+   }
+  },
+  {
+   "seed": "rd-2038",
+   "houses": 4,
+   "withheld": 35,
+   "party": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 35
+   },
+   "member": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 35
+   },
+   "rest": {
+    "housesNamed": 4,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 35
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "0d76b9e30c14c611",
+    "member": "0d76b9e30c14c611",
+    "rest": "14e4a05cb33da161",
+    "legacy": "0d76b9e30c14c611",
+    "born": "4276150f73125aed"
+   }
+  },
+  {
+   "seed": "rd-2075",
+   "houses": 7,
+   "withheld": 50,
+   "party": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 50
+   },
+   "member": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 50
+   },
+   "rest": {
+    "housesNamed": 7,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 50
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "2b8cbecafca04f56",
+    "member": "2b8cbecafca04f56",
+    "rest": "2942c64bf9cd21aa",
+    "legacy": "2b8cbecafca04f56",
+    "born": "3bedc310ee669f49"
+   }
+  },
+  {
+   "seed": "rd-2112",
+   "houses": 1,
+   "withheld": 8,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 8
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 8
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 8
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "15d80332e974be08",
+    "member": "15d80332e974be08",
+    "rest": "f94f6fbe72983870",
+    "legacy": "15d80332e974be08",
+    "born": "7896d828ffb590e3"
+   }
+  },
+  {
+   "seed": "rd-2149",
+   "houses": 1,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "cc653f77e72e233a",
+    "member": "cc653f77e72e233a",
+    "rest": "f44988233008dbb7",
+    "legacy": "cc653f77e72e233a",
+    "born": "34d3cbe58789b2e9"
+   }
+  },
+  {
+   "seed": "rd-2186",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "24a27cb431347ff6",
+    "member": "24a27cb431347ff6",
+    "rest": "f7e2cd6f817fead8",
+    "legacy": "24a27cb431347ff6",
+    "born": "f53c5491d5975a02"
+   }
+  },
+  {
+   "seed": "r2-11",
+   "houses": 8,
+   "withheld": 90,
+   "party": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 90
+   },
+   "member": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 90
+   },
+   "rest": {
+    "housesNamed": 8,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 90
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "6f7993a972c5ed84",
+    "member": "6f7993a972c5ed84",
+    "rest": "a5eb6c684c76586b",
+    "legacy": "6f7993a972c5ed84",
+    "born": "a08c7052cfa913c9"
+   }
+  },
+  {
+   "seed": "r2-64",
+   "houses": 4,
+   "withheld": 25,
+   "party": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 25
+   },
+   "member": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 25
+   },
+   "rest": {
+    "housesNamed": 4,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 25
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "9533bd02f54d65e5",
+    "member": "9533bd02f54d65e5",
+    "rest": "4b6fce056aeb4fa0",
+    "legacy": "9533bd02f54d65e5",
+    "born": "9d2da9503be97339"
+   }
+  },
+  {
+   "seed": "r2-117",
+   "houses": 0,
+   "withheld": 19,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 19
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 19
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 19
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "6bcd2b3cf5a248f6",
+    "member": "6bcd2b3cf5a248f6",
+    "rest": "54d6eca7e369d14d",
+    "legacy": "6bcd2b3cf5a248f6",
+    "born": "dcc89d0c2adc2f5e"
+   }
+  },
+  {
+   "seed": "r2-170",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "e497dc39f2099c5f",
+    "member": "e497dc39f2099c5f",
+    "rest": "2ead6130c8e70024",
+    "legacy": "e497dc39f2099c5f",
+    "born": "acc82b60c72a5d1b"
+   }
+  },
+  {
+   "seed": "r2-223",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "fd0546f62d4d6b16",
+    "member": "fd0546f62d4d6b16",
+    "rest": "fde7f8078ca59751",
+    "legacy": "fd0546f62d4d6b16",
+    "born": "e7e9eb9488a3172f"
+   }
+  },
+  {
+   "seed": "r2-276",
+   "houses": 0,
+   "withheld": 2,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "f10616274a13060a",
+    "member": "f10616274a13060a",
+    "rest": "dfd658dac518d096",
+    "legacy": "f10616274a13060a",
+    "born": "412e5bcb9e3aa7a5"
+   }
+  },
+  {
+   "seed": "r2-329",
+   "houses": 5,
+   "withheld": 24,
+   "party": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 24
+   },
+   "member": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 24
+   },
+   "rest": {
+    "housesNamed": 5,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 24
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "ac751d0ee7838256",
+    "member": "ac751d0ee7838256",
+    "rest": "b83e615c9fef267f",
+    "legacy": "ac751d0ee7838256",
+    "born": "a7b515a953ac4548"
+   }
+  },
+  {
+   "seed": "r2-382",
+   "houses": 1,
+   "withheld": 22,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 22
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 22
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 22
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "82dfaea6a6371c3b",
+    "member": "82dfaea6a6371c3b",
+    "rest": "a1041447c5b3b3d2",
+    "legacy": "82dfaea6a6371c3b",
+    "born": "9ae24acacc468a2d"
+   }
+  },
+  {
+   "seed": "r2-435",
+   "houses": 2,
+   "withheld": 27,
+   "party": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 27
+   },
+   "member": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 27
+   },
+   "rest": {
+    "housesNamed": 2,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 27
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "34c7918666c62bd2",
+    "member": "34c7918666c62bd2",
+    "rest": "e4ecfbb265afddae",
+    "legacy": "34c7918666c62bd2",
+    "born": "bc846bf46a2a7f0c"
+   }
+  },
+  {
+   "seed": "r2-488",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "bb36e91406589986",
+    "member": "bb36e91406589986",
+    "rest": "588b5f9bb352fdb3",
+    "legacy": "bb36e91406589986",
+    "born": "a79a52b3df17df2b"
+   }
+  },
+  {
+   "seed": "r2-541",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "05d6f94b7e19b814",
+    "member": "05d6f94b7e19b814",
+    "rest": "b6cfd0eef50c0f77",
+    "legacy": "05d6f94b7e19b814",
+    "born": "cc3241a340c995a9"
+   }
+  },
+  {
+   "seed": "r2-594",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "2e26bceb8e1e7bbe",
+    "member": "2e26bceb8e1e7bbe",
+    "rest": "c7de99c28b34a562",
+    "legacy": "2e26bceb8e1e7bbe",
+    "born": "b1ca78372c84df8e"
+   }
+  },
+  {
+   "seed": "r2-647",
+   "houses": 6,
+   "withheld": 57,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 57
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 57
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 57
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "f9d8a7fefadfe945",
+    "member": "f9d8a7fefadfe945",
+    "rest": "5037b78fa4c6675f",
+    "legacy": "f9d8a7fefadfe945",
+    "born": "ad6e9fb913a0b812"
+   }
+  },
+  {
+   "seed": "r2-700",
+   "houses": 3,
+   "withheld": 37,
+   "party": {
+    "housesNamed": 3,
+    "housesDescribed": 3,
+    "withheldPrinted": 37
+   },
+   "member": {
+    "housesNamed": 3,
+    "housesDescribed": 3,
+    "withheldPrinted": 37
+   },
+   "rest": {
+    "housesNamed": 3,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 3,
+    "housesDescribed": 3,
+    "withheldPrinted": 37
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "85c51730bcc733e8",
+    "member": "85c51730bcc733e8",
+    "rest": "39d95b8dfced2bd7",
+    "legacy": "85c51730bcc733e8",
+    "born": "7f5f232764073066"
+   }
+  },
+  {
+   "seed": "r2-753",
+   "houses": 0,
+   "withheld": 2,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "6e6141ad7d5fd19d",
+    "member": "6e6141ad7d5fd19d",
+    "rest": "816fbdb5f90b0117",
+    "legacy": "6e6141ad7d5fd19d",
+    "born": "0666c1b4d7cb281c"
+   }
+  },
+  {
+   "seed": "r2-806",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "2d58ef3ea1d231a1",
+    "member": "2d58ef3ea1d231a1",
+    "rest": "66729a3b6947f72a",
+    "legacy": "2d58ef3ea1d231a1",
+    "born": "e8b88df8defdf5fa"
+   }
+  },
+  {
+   "seed": "r2-859",
+   "houses": 0,
+   "withheld": 15,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "ef26d9b2f84f7ecf",
+    "member": "ef26d9b2f84f7ecf",
+    "rest": "202b8e5974bb9378",
+    "legacy": "ef26d9b2f84f7ecf",
+    "born": "816f46cc7a168ae4"
+   }
+  },
+  {
+   "seed": "r2-912",
+   "houses": 0,
+   "withheld": 19,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 19
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 19
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 19
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "25e3b5172f12a01a",
+    "member": "25e3b5172f12a01a",
+    "rest": "13867974150df40c",
+    "legacy": "25e3b5172f12a01a",
+    "born": "1415a07162e6fda4"
+   }
+  },
+  {
+   "seed": "r2-965",
+   "houses": 6,
+   "withheld": 40,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 40
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 40
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 40
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "7256ebf3121e40fc",
+    "member": "7256ebf3121e40fc",
+    "rest": "977117e3b72cd1fb",
+    "legacy": "7256ebf3121e40fc",
+    "born": "2062d1653c2791bf"
+   }
+  },
+  {
+   "seed": "r2-1018",
+   "houses": 5,
+   "withheld": 28,
+   "party": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 28
+   },
+   "member": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 28
+   },
+   "rest": {
+    "housesNamed": 5,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 28
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "cd4e57fb5298a115",
+    "member": "cd4e57fb5298a115",
+    "rest": "726ed6d50479da5d",
+    "legacy": "cd4e57fb5298a115",
+    "born": "4e59545d393e4504"
+   }
+  },
+  {
+   "seed": "r2-1071",
+   "houses": 2,
+   "withheld": 11,
+   "party": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 11
+   },
+   "member": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 11
+   },
+   "rest": {
+    "housesNamed": 2,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 11
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "346e18b591f7fc91",
+    "member": "346e18b591f7fc91",
+    "rest": "342494b74c48b77f",
+    "legacy": "346e18b591f7fc91",
+    "born": "ff0cc104e88399aa"
+   }
+  },
+  {
+   "seed": "r2-1124",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "a25a2279e837cbf6",
+    "member": "a25a2279e837cbf6",
+    "rest": "62526dbc74662e05",
+    "legacy": "a25a2279e837cbf6",
+    "born": "9106cf421aeec8d0"
+   }
+  },
+  {
+   "seed": "r2-1177",
+   "houses": 0,
+   "withheld": 6,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 6
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "50003f4732e4fdbc",
+    "member": "50003f4732e4fdbc",
+    "rest": "eeff559db3a8d33f",
+    "legacy": "50003f4732e4fdbc",
+    "born": "0c96f6759793ca59"
+   }
+  },
+  {
+   "seed": "r2-1230",
+   "houses": 0,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "c5e1954e682ff879",
+    "member": "c5e1954e682ff879",
+    "rest": "e8a5428113eddfe2",
+    "legacy": "c5e1954e682ff879",
+    "born": "4b30bb9d61a95c72"
+   }
+  },
+  {
+   "seed": "r2-1283",
+   "houses": 7,
+   "withheld": 38,
+   "party": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 38
+   },
+   "member": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 38
+   },
+   "rest": {
+    "housesNamed": 7,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 7,
+    "housesDescribed": 7,
+    "withheldPrinted": 38
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "673c04d9eab68c8f",
+    "member": "673c04d9eab68c8f",
+    "rest": "47795f65908df796",
+    "legacy": "673c04d9eab68c8f",
+    "born": "fcef175a92624c71"
+   }
+  },
+  {
+   "seed": "r2-1336",
+   "houses": 1,
+   "withheld": 18,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 18
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 18
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 18
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "fa1ec5c4673c715c",
+    "member": "fa1ec5c4673c715c",
+    "rest": "f496092303b89bf3",
+    "legacy": "fa1ec5c4673c715c",
+    "born": "7d5c84d60a02070d"
+   }
+  },
+  {
+   "seed": "r2-1389",
+   "houses": 2,
+   "withheld": 14,
+   "party": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 14
+   },
+   "member": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 14
+   },
+   "rest": {
+    "housesNamed": 2,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 14
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "e3086734ea28b5fd",
+    "member": "e3086734ea28b5fd",
+    "rest": "e59c248fa71b124f",
+    "legacy": "e3086734ea28b5fd",
+    "born": "23549c00d256940a"
+   }
+  },
+  {
+   "seed": "r2-1442",
+   "houses": 0,
+   "withheld": 4,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "e9319cc0cbb9cacc",
+    "member": "e9319cc0cbb9cacc",
+    "rest": "ea506b020859aa35",
+    "legacy": "e9319cc0cbb9cacc",
+    "born": "a65a8a54fc30661b"
+   }
+  },
+  {
+   "seed": "r2-1495",
+   "houses": 1,
+   "withheld": 4,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 4
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 4
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 4
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "b3820ab65fae4848",
+    "member": "b3820ab65fae4848",
+    "rest": "7c00d4430564d3b7",
+    "legacy": "b3820ab65fae4848",
+    "born": "5ef0f13fb1a31625"
+   }
+  },
+  {
+   "seed": "r2-1548",
+   "houses": 0,
+   "withheld": 2,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "654abb912eddcdac",
+    "member": "654abb912eddcdac",
+    "rest": "950c6ca45d4888d0",
+    "legacy": "654abb912eddcdac",
+    "born": "39f4c7f0c0bde579"
+   }
+  },
+  {
+   "seed": "r2-1601",
+   "houses": 6,
+   "withheld": 48,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 48
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 48
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 48
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "12ad905b65c48be3",
+    "member": "12ad905b65c48be3",
+    "rest": "597304b9bca1b5fa",
+    "legacy": "12ad905b65c48be3",
+    "born": "1b8f2bc61092df93"
+   }
+  },
+  {
+   "seed": "r2-1654",
+   "houses": 6,
+   "withheld": 50,
+   "party": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 50
+   },
+   "member": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 50
+   },
+   "rest": {
+    "housesNamed": 6,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 6,
+    "housesDescribed": 6,
+    "withheldPrinted": 50
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "eeb71b482945b79b",
+    "member": "eeb71b482945b79b",
+    "rest": "59ae753f16364922",
+    "legacy": "eeb71b482945b79b",
+    "born": "24471de103319354"
+   }
+  },
+  {
+   "seed": "r2-1707",
+   "houses": 0,
+   "withheld": 1,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "513f7856bb02043e",
+    "member": "513f7856bb02043e",
+    "rest": "3d7b192570d64c49",
+    "legacy": "513f7856bb02043e",
+    "born": "979d1b1b1e3c33ed"
+   }
+  },
+  {
+   "seed": "r2-1760",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "bf64363004a8edad",
+    "member": "bf64363004a8edad",
+    "rest": "1162697920fbdc79",
+    "legacy": "bf64363004a8edad",
+    "born": "d618bf976f6eb819"
+   }
+  },
+  {
+   "seed": "r2-1813",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "cb1de962e83f2e2a",
+    "member": "cb1de962e83f2e2a",
+    "rest": "c50d922c2650276e",
+    "legacy": "cb1de962e83f2e2a",
+    "born": "90819052bb697bfb"
+   }
+  },
+  {
+   "seed": "r2-1866",
+   "houses": 0,
+   "withheld": 5,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 5
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 5
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 5
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "04b7e47fa703b8c5",
+    "member": "04b7e47fa703b8c5",
+    "rest": "eb7f861a14806c61",
+    "legacy": "04b7e47fa703b8c5",
+    "born": "165808365de502c9"
+   }
+  },
+  {
+   "seed": "r2-1919",
+   "houses": 8,
+   "withheld": 64,
+   "party": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 64
+   },
+   "member": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 64
+   },
+   "rest": {
+    "housesNamed": 8,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 64
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "886e9c5a2206278f",
+    "member": "886e9c5a2206278f",
+    "rest": "bb69534ce523d28d",
+    "legacy": "886e9c5a2206278f",
+    "born": "f8d8cc2d375e3cbc"
+   }
+  },
+  {
+   "seed": "r2-1972",
+   "houses": 5,
+   "withheld": 42,
+   "party": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 42
+   },
+   "member": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 42
+   },
+   "rest": {
+    "housesNamed": 5,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 5,
+    "housesDescribed": 5,
+    "withheldPrinted": 42
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "5d342a14860385ef",
+    "member": "5d342a14860385ef",
+    "rest": "5fc993e8cbf81bd7",
+    "legacy": "5d342a14860385ef",
+    "born": "4fbab86d2a74d995"
+   }
+  },
+  {
+   "seed": "r2-2025",
+   "houses": 0,
+   "withheld": 4,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "d209c1d070176119",
+    "member": "d209c1d070176119",
+    "rest": "2db145317fd3ec5f",
+    "legacy": "d209c1d070176119",
+    "born": "373487fd7f8ac292"
+   }
+  },
+  {
+   "seed": "r2-2078",
+   "houses": 1,
+   "withheld": 9,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 9
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 9
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 9
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "78ac8d4440cdcd39",
+    "member": "78ac8d4440cdcd39",
+    "rest": "4beec269c3819761",
+    "legacy": "78ac8d4440cdcd39",
+    "born": "1166a85816664b49"
+   }
+  },
+  {
+   "seed": "r2-2131",
+   "houses": 1,
+   "withheld": 14,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 14
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 14
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 14
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "d07cee4c4dbf926e",
+    "member": "d07cee4c4dbf926e",
+    "rest": "48b0b3572b7b9519",
+    "legacy": "d07cee4c4dbf926e",
+    "born": "1faaf57bf8ad1026"
+   }
+  },
+  {
+   "seed": "r2-2184",
+   "houses": 0,
+   "withheld": 9,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 9
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 9
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 9
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "7086aafcb839ba70",
+    "member": "7086aafcb839ba70",
+    "rest": "8749c40a872ed148",
+    "legacy": "7086aafcb839ba70",
+    "born": "322b904201e0504b"
+   }
+  },
+  {
+   "seed": "r2-2237",
+   "houses": 8,
+   "withheld": 71,
+   "party": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 71
+   },
+   "member": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 71
+   },
+   "rest": {
+    "housesNamed": 8,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 71
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "90bca8972b37195b",
+    "member": "90bca8972b37195b",
+    "rest": "83ff36dbba8afbb9",
+    "legacy": "90bca8972b37195b",
+    "born": "0dee4377b81f9bef"
+   }
+  },
+  {
+   "seed": "r2-2290",
+   "houses": 0,
+   "withheld": 1,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "0195daeee4b1d5fd",
+    "member": "0195daeee4b1d5fd",
+    "rest": "dcc9c50c9433ce69",
+    "legacy": "0195daeee4b1d5fd",
+    "born": "0068f829eb6c43bb"
+   }
+  },
+  {
+   "seed": "r2-2343",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "07eb3008819c3a82",
+    "member": "07eb3008819c3a82",
+    "rest": "43804ec8411f3238",
+    "legacy": "07eb3008819c3a82",
+    "born": "da271f639ac84e98"
+   }
+  },
+  {
+   "seed": "r2-2396",
+   "houses": 1,
+   "withheld": 12,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 12
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 12
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 12
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "ed7000d4eaabeb3f",
+    "member": "ed7000d4eaabeb3f",
+    "rest": "8e714f184cb10551",
+    "legacy": "ed7000d4eaabeb3f",
+    "born": "ee18af7c8c02e184"
+   }
+  },
+  {
+   "seed": "r2-2449",
+   "houses": 0,
+   "withheld": 12,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 12
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 12
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 12
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "12323639a3a676b7",
+    "member": "12323639a3a676b7",
+    "rest": "b20a49e596ae7f98",
+    "legacy": "12323639a3a676b7",
+    "born": "ecdf3e580cbef13c"
+   }
+  },
+  {
+   "seed": "r2-2502",
+   "houses": 0,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "5fb61bd0d761fc92",
+    "member": "5fb61bd0d761fc92",
+    "rest": "29b370dfad417cef",
+    "legacy": "5fb61bd0d761fc92",
+    "born": "9805792dfede9cd3"
+   }
+  },
+  {
+   "seed": "r2-2555",
+   "houses": 8,
+   "withheld": 70,
+   "party": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 70
+   },
+   "member": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 70
+   },
+   "rest": {
+    "housesNamed": 8,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 8,
+    "housesDescribed": 8,
+    "withheldPrinted": 70
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "4cdae4d31e9a9e16",
+    "member": "4cdae4d31e9a9e16",
+    "rest": "88d38865c4c9d8ee",
+    "legacy": "4cdae4d31e9a9e16",
+    "born": "04ae637465c502b1"
+   }
+  },
+  {
+   "seed": "r2-2608",
+   "houses": 1,
+   "withheld": 17,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 17
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 17
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 17
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "5029fea008ce6f1d",
+    "member": "5029fea008ce6f1d",
+    "rest": "e97f608bcf4f4a57",
+    "legacy": "5029fea008ce6f1d",
+    "born": "dde3b8d5ab6380d1"
+   }
+  },
+  {
+   "seed": "r2-2661",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "852fd6b0907e1678",
+    "member": "852fd6b0907e1678",
+    "rest": "0f5e7483d6d74924",
+    "legacy": "852fd6b0907e1678",
+    "born": "3d3d58b62e1e9cd7"
+   }
+  },
+  {
+   "seed": "r2-2714",
+   "houses": 1,
+   "withheld": 11,
+   "party": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 11
+   },
+   "member": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 11
+   },
+   "rest": {
+    "housesNamed": 1,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 1,
+    "housesDescribed": 1,
+    "withheldPrinted": 11
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "26649d95d47b975e",
+    "member": "26649d95d47b975e",
+    "rest": "e386e0b0e4768592",
+    "legacy": "26649d95d47b975e",
+    "born": "44e80a2454bd1217"
+   }
+  },
+  {
+   "seed": "r2-2767",
+   "houses": 0,
+   "withheld": 2,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 2
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "78842d296a9b3d67",
+    "member": "78842d296a9b3d67",
+    "rest": "ec4476a1584c9c14",
+    "legacy": "78842d296a9b3d67",
+    "born": "8c741083367e5683"
+   }
+  },
+  {
+   "seed": "r2-2820",
+   "houses": 0,
+   "withheld": 4,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 4
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "ad623210200b97a9",
+    "member": "ad623210200b97a9",
+    "rest": "27ee97e644d8c60f",
+    "legacy": "ad623210200b97a9",
+    "born": "75feab960abbb80e"
+   }
+  },
+  {
+   "seed": "r2-2873",
+   "houses": 4,
+   "withheld": 38,
+   "party": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 38
+   },
+   "member": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 38
+   },
+   "rest": {
+    "housesNamed": 4,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 4,
+    "housesDescribed": 4,
+    "withheldPrinted": 38
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "dc3d9e8f5e1ca5bc",
+    "member": "dc3d9e8f5e1ca5bc",
+    "rest": "909349ebed165a36",
+    "legacy": "dc3d9e8f5e1ca5bc",
+    "born": "527a8a0138704f5f"
+   }
+  },
+  {
+   "seed": "r2-2926",
+   "houses": 0,
+   "withheld": 15,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 15
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "3cd810554b74c57b",
+    "member": "3cd810554b74c57b",
+    "rest": "05a760d7123afb6a",
+    "legacy": "3cd810554b74c57b",
+    "born": "ea94ebd7c0cb2c9a"
+   }
+  },
+  {
+   "seed": "r2-2979",
+   "houses": 0,
+   "withheld": 1,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 1
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "57cdf33fc9120c0a",
+    "member": "57cdf33fc9120c0a",
+    "rest": "ccab3770a7b578f1",
+    "legacy": "57cdf33fc9120c0a",
+    "born": "0333a137981b46bf"
+   }
+  },
+  {
+   "seed": "r2-3032",
+   "houses": 0,
+   "withheld": 7,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 7
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "09b93bd86e655457",
+    "member": "09b93bd86e655457",
+    "rest": "76d9365851244486",
+    "legacy": "09b93bd86e655457",
+    "born": "12f621ac5ca6af12"
+   }
+  },
+  {
+   "seed": "r2-3085",
+   "houses": 0,
+   "withheld": 3,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 3
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "6d14d841563d6d62",
+    "member": "6d14d841563d6d62",
+    "rest": "8053bcd04ca2e9d7",
+    "legacy": "6d14d841563d6d62",
+    "born": "8b3487bbd2f756df"
+   }
+  },
+  {
+   "seed": "r2-3138",
+   "houses": 0,
+   "withheld": 0,
+   "party": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "member": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "rest": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 0,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "9ca9c130ea51419d",
+    "member": "9ca9c130ea51419d",
+    "rest": "95a3d0cab53ccacd",
+    "legacy": "9ca9c130ea51419d",
+    "born": "982cd4ae7967047a"
+   }
+  },
+  {
+   "seed": "r2-8279",
+   "houses": 2,
+   "withheld": 20,
+   "party": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 20
+   },
+   "member": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 20
+   },
+   "rest": {
+    "housesNamed": 2,
+    "housesDescribed": 0,
+    "withheldPrinted": 0
+   },
+   "legacy": {
+    "housesNamed": 2,
+    "housesDescribed": 2,
+    "withheldPrinted": 20
+   },
+   "partyEqualsRest": false,
+   "memberEqualsRest": false,
+   "partyEqualsLegacy": true,
+   "memberEqualsLegacy": true,
+   "sha": {
+    "party": "92798cf87da4dc85",
+    "member": "92798cf87da4dc85",
+    "rest": "f3ebfab66204099a",
+    "legacy": "92798cf87da4dc85",
+    "born": "f5041d3d62b48052"
+   },
+   "r2_8279": {
+    "party": {
+     "guildNamed": true,
+     "whisperMarket": true
+    },
+    "member": {
+     "guildNamed": true,
+     "whisperMarket": true
+    },
+    "rest": {
+     "guildNamed": true,
+     "whisperMarket": false
+    },
+    "legacy": {
+     "guildNamed": true,
+     "whisperMarket": true
+    }
+   }
+  }
+ ],
+ "totals": {
+  "party": {
+   "housesNamed": 212,
+   "housesDescribed": 212,
+   "withheldPrinted": 2066,
+   "townsPrintingAny": 106
+  },
+  "member": {
+   "housesNamed": 212,
+   "housesDescribed": 212,
+   "withheldPrinted": 2066,
+   "townsPrintingAny": 106
+  },
+  "rest": {
+   "housesNamed": 212,
+   "housesDescribed": 0,
+   "withheldPrinted": 0,
+   "townsPrintingAny": 54
+  },
+  "legacy": {
+   "housesNamed": 212,
+   "housesDescribed": 212,
+   "withheldPrinted": 2066,
+   "townsPrintingAny": 106
+  },
+  "housesHiddenAtRest": 212,
+  "townsHidingAHouse": 54,
+  "withheldStrings": 2066,
+  "partyEqualsRest": 0,
+  "memberEqualsRest": 0,
+  "partyEqualsLegacy": 121,
+  "memberEqualsLegacy": 121
+ },
+ "r2_8279": {
+  "party": {
+   "guildNamed": true,
+   "whisperMarket": true
+  },
+  "member": {
+   "guildNamed": true,
+   "whisperMarket": true
+  },
+  "rest": {
+   "guildNamed": true,
+   "whisperMarket": false
+  },
+  "legacy": {
+   "guildNamed": true,
+   "whisperMarket": true
+  }
+ }
+}

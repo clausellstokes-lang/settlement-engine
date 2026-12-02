@@ -25,7 +25,7 @@ import { minorRoutesReach } from '../../domain/facts/tradeReach.js'; // BAR6-REC
 /** BAR6-RECORD (c): the isolated need where a poor road still reaches (`minorRoutesReach`); read by `viability.js`'s Outlook line. */
 export const POOR_ROAD_SUPPLY_LINE = 'Poor road: supplies come in irregularly by minor routes.'; // under the Services row's 70-character clip
 import { hasLocalAgriculturalSupply } from './localSupplyEvidence.js';
-import { generateFoodSecurity } from '../foodGenerator.js'; import { defenseFactsOf } from '../../domain/defense/defenseFacts.js'; import { arcaneGuildHouseStands } from '../../domain/facts/magic.js'; import { namesSmugglingHouse } from '../../domain/crimeSignal.js'; // F1: one line, the file sits at its line cap
+import { generateFoodSecurity } from '../foodGenerator.js'; import { defenseFactsOf } from '../../domain/defense/defenseFacts.js'; import { arcaneGuildHouseStands } from '../../domain/facts/magic.js'; import { criminalIncomeDesc, criminalIncomeFlags, criminalIncomeLabel } from '../../domain/criminalIncome.js'; // F1: one line, the file sits at its line cap (THE CLOSE: the cure's label rule rides this line in namesSmugglingHouse's place)
 import { goodsHeldByFoodRecord } from './foodBalance.js';
 import { liveMaterialFor } from './localMaterials.js'; import { hasMarketInstitution } from '../../domain/facts/market.js';
 import { GRAIN_OWN_FIELDS_LINE, GRAIN_SURPLUS_LINE, LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE, FORGE_HOUSE_WORDS, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, GRAIN_BOUGHT_LINE, WOOL_LOCAL_LINE, WOOL_BOUGHT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, FISH_EXPORT_LINE, QUARRY_LINE, MASONS_LINE, TIMBER_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc, houseOfWorkLine, keepRowsThePageBearsOut, shareIncomeRows, OWN_HARVEST_LINE, PILGRIM_HOUSE_WORDS } from './incomeLineSiblings.js'; import { offersFoodSurplus } from '../../domain/foodSurplus.js';
@@ -339,34 +339,34 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   if (safetyProfile.blackMarketCapture > 10) {
     // Unified criminal economy income — uses raw bmc as weight so normalized % matches Shadow Economy section
     const bmc = safetyProfile.blackMarketCapture;
+    // ⛔ THE LABEL RULE LIVES IN THE DOMAIN (the ledger-leak cure, unit 6d; the chair's ruling
+    // LL-12, 2026-11-30). The row's `source` and its sentence are chosen from the roster's
+    // criminal houses: their labels in `safetyProfile.criminalInstitutions` raise three flags
+    // (a guild or thieves; a black market or underground; a smuggling house, never a front:
+    // TAIL-DEFECON-2, B05884, the crime home's namesSmugglingHouse), and
+    //   guild AND market       -> 'Criminal Syndicate Revenue'
+    //   guild                  -> "Thieves' Guild Revenue"
+    //   smuggling              -> 'Smuggling Network Revenue'
+    //   none, bmc >= 20 / < 20 -> 'Shadow Economy (untaxed)' / 'Black Market Revenue'
+    // and the sentence names the guild's trade, the smugglers' or the generic margins by the
+    // same flags (TAIL-DEFECON-2: no criminal house, no "criminals who run them"). The gallery
+    // veil judges this row at serve time by the SAME rule over the houses a reader is shown
+    // (domain/display/veilWithheld.js :: withholdHiddenHousesInEconomy): a row whose label only
+    // hidden houses give is withheld for that reader, unless a visible power carries the name.
+    // The domain may not import src/generators (tests/lint/domainGeneratorsBoundary), so the
+    // rule lives in domain/criminalIncome.js :: criminalIncomeFlags / criminalIncomeLabel /
+    // criminalIncomeDesc, and this block calls it: ONE spelling (the working line's rule,
+    // carried there at THE CLOSE, 2026-12-02); the line's births are byte-identical.
+    //
+    // This block keeps its LINE COUNT on purpose: this file's writes are cited by LINE
+    // (the prose holder census cites the return object's lines), so the lines the
+    // rule left are held by this note rather than closed up; the import rides line 28's one
+    // shared line for the same reason. The row's key order (source, percentage, desc,
+    // isCriminal) is the born order, and `criminalInstitutions` is read once, as before.
+    // The weight is the raw capture share, as before; Stage 3 below normalises it.
     const crimInsts = safetyProfile.criminalInstitutions || [];
-    const hasGuild = crimInsts.some(
-      (inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')
-    );
-    const hasMarket = crimInsts.some(
-      (inst) => inst.toLowerCase().includes('black market') || inst.toLowerCase().includes('underground')
-    );
-    const hasSmuggling = crimInsts.some(
-      namesSmugglingHouse, // TAIL-DEFECON-2 (B05884): a front business is not a smuggling house; TAIL-CLOSE-SRC-3: the crime home's reader
-    );
-    const label =
-      hasGuild && hasMarket
-        ? 'Criminal Syndicate Revenue'
-        : hasGuild
-          ? "Thieves' Guild Revenue"
-          : hasSmuggling
-            ? 'Smuggling Network Revenue'
-            : bmc >= 20
-              ? 'Shadow Economy (untaxed)'
-              : 'Black Market Revenue';
-    const desc = `${
-      hasGuild
-        ? 'Guild-run fencing, extortion and black-market trade'
-        : hasSmuggling
-          ? 'Smuggling, contraband and protection rackets'
-          : 'Untaxed trade, fencing and theft'
-    } bring money in here, ${crimInsts.length ? 'but it goes to the criminals who run them and the treasury sees none of it' : 'but none of it reaches the treasury'}.`; // TAIL-DEFECON-2: no criminal house, no "criminals who run them"
-    incomeBuild.push({ source: label, percentage: bmc, desc, isCriminal: true });
+    const criminalFlags = criminalIncomeFlags(crimInsts);
+    incomeBuild.push({ source: criminalIncomeLabel(criminalFlags, bmc), percentage: bmc, desc: criminalIncomeDesc(criminalFlags, bmc, crimInsts.length > 0), isCriminal: true });
   }
   if (incomeBuild.length === 0) {
     incomeBuild.push({

@@ -21,6 +21,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -77,6 +78,7 @@ describe('gallery public-JSON sanitizer — net-current execution (pglite)', () 
     db = new PGlite();
     // The function pins `set search_path = public`; create the schema + load it.
     await db.exec('create schema if not exists public;');
+    await db.exec(netCurrentFunctionsSql()); // 204's helpers, which the sanitizer's root call ends in
     await db.exec(SANITIZER.sql);
   }, PGLITE_BOOT_TIMEOUT_MS);
 
@@ -205,6 +207,7 @@ describe('gallery per-member overrides — net-current execution (pglite)', () =
     mdb = new PGlite();
     await mdb.exec('create schema if not exists public;');
     // The apply helper depends on the sanitizer (single-NPC re-strip) + the key fn.
+    await mdb.exec(netCurrentFunctionsSql()); // 204's helpers, which the sanitizer's root call ends in
     await mdb.exec(SANITIZER.sql);
     await mdb.exec(KEY.sql);
     await mdb.exec(APPLY.sql);

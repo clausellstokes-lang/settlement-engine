@@ -37,6 +37,7 @@ import { factsOf } from '../facts/factsOf.js';
 import { TIER_WORDS } from '../facts/factVocabulary.js';
 import { resolveSibling } from '../facts/drawDeclared.js';
 import { CAST_EDIT_PATH, CAST_EDIT_SEPARATOR } from '../userEditLines.js';
+import { editedValueOf } from '../servedEditRecords.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
 import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } from '../people/membership.js';
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
@@ -1292,7 +1293,8 @@ export function effectiveCastOf(settlement, entry) {
   const houses = Array.isArray(settlement?.institutions) ? settlement.institutions : [];
   /** @type {CastRow[]} */
   const roles = [];
-  for (const r of parseCastRoles(record.value)) {
+  // The DM's word: the record's value, else the served field (a served record is bare).
+  for (const r of parseCastRoles(editedValueOf(/** @type {import('../userEdits.js').EditableEntity} */ (entry), CAST_EDIT_PATH))) {
     /** @type {string} */
     let name;
     let temporary = false;

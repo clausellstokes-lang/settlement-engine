@@ -94,13 +94,14 @@ const FLOOR_MS = 60_000;
  * A hook whose callback text matches this is standing up (or first-exec-booting)
  * PGlite. The alternation carries the LIVE boot-helper roster (2026-07-27 amendment):
  * makeDb (the common cross-file harness name), makeCreditLedgerDb
- * (creditLedgerHarness.js), bootHostedChain (hostedDefaultHarness.js, GRANTS-1), and
- * the local baseDb/buildDb/supportDb helpers. Add every
+ * (creditLedgerHarness.js), bootHostedChain (hostedDefaultHarness.js, GRANTS-1), the local
+ * baseDb/buildDb/supportDb helpers, and chainDb (migrationChainPglite.js: the whole
+ * migration chain, the ledger-leak cure's proof). Add every
  * NEW harness name here when introducing one — the exec-aware rule in unguardedHooks
  * catches the common miss (a hook that also execs directly), but a pure
  * `await newHelper()` with no in-hook exec is invisible until listed.
  */
-const BOOT_MARKER_RE = /new\s+PGlite|\b(?:makeDb|makeCreditLedgerDb|baseDb|buildDb|supportDb|bootHostedChain|boot)\s*\(/;
+const BOOT_MARKER_RE = /new\s+PGlite|\b(?:makeDb|makeCreditLedgerDb|baseDb|buildDb|supportDb|bootHostedChain|chainDb|boot)\s*\(/;
 
 /** A hook whose callback touches the db at all — the lazy-boot payment surface. */
 const EXEC_RE = /\.exec\s*\(|\.query\s*\(/;
@@ -503,7 +504,7 @@ describe('pglite hook-timeout ratchet (F4 class habitat removal)', () => {
 
     test('the census keeps seeing the live constructor roster (vacuity pin)', () => {
       const names = [...censusDefs().keys()];
-      for (const known of ['makeDb', 'makeCreditLedgerDb', 'baseDb', 'buildDb', 'supportDb', 'profilesDb', 'makeLegacyDatabase', 'createPre188Database']) {
+      for (const known of ['makeDb', 'makeCreditLedgerDb', 'baseDb', 'buildDb', 'supportDb', 'chainDb', 'profilesDb', 'makeLegacyDatabase', 'createPre188Database']) {
         expect(names, `census lost sight of ${known}`).toContain(known);
       }
     });

@@ -15,7 +15,7 @@
 
 import { supabase, isConfigured } from './supabase.js';
 import { toPublicSafe, veilPublicPayload } from '../domain/display/publicSafe.js';
-import { projectShareVeil, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
+import { projectShareVeil, veilChronicle, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
 import { track, EVENTS } from './analytics.js';
@@ -819,6 +819,21 @@ function sanitizeChronicle(entries) {
 }
 
 /**
+ * 6h (LL-14 as amended): a road whose server answers NO veil mark (a shared campaign map's
+ * members from get_gallery_map). Unmarked there is not a share exported before the veil, so the
+ * page projects the DEFAULT veil at rest (the marked-empty veil, what a gallery share prints when
+ * its DM has touched no eye) through this same door. A gallery row with no mark never comes here
+ * and projects exactly as before. (THE CLOSE, 2026-12-02: on the working line the party link
+ * does NOT come here: its server read, migration 208, returns the share's veil, and
+ * sanitizeDossier's `partyLink` road (VEIL-FIX R1, R4) applies it, failing closed to this same
+ * default veil when the share is unmarked.)
+ * @param {Object} row  a sanitizeDossier row; its own overrides, if any, are not read
+ */
+export function atRestDossier(row) {
+  return sanitizeDossier({ ...row, gallery_member_overrides: writeShareVeil({}, []) });
+}
+
+/**
  * @param {any} row
  * @param {{ partyLink?: boolean }} [options] `partyLink`: the players' link (VEIL-FIX R1) —
  *   always the player view: everything that HIDES applies (the projection, the veil's
@@ -844,6 +859,19 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     : row.gallery_member_overrides;
   const share = readShareMode(overrides);
   const source = share.mode === 'snapshot' && share.snapshot ? share.snapshot : row.data;
+  const snapshotAt = share.mode === 'snapshot' && share.snapshot ? share.at : null;
+  // THE GALLERY VEIL (X-21; galleryVeil.js) runs AFTER the public projection and only
+  // removes: a share marked with a veil (its deltas ride the reserved key inside
+  // gallery_member_overrides) is projected through the one default set plus those
+  // deltas, so a hidden fact is ABSENT from what renders, the Table View included. A
+  // share exported before the veil is unmarked and projects exactly as before.
+  // ⚠ CLIENT MIRROR: the server twin (_gallery_apply_veil in get_gallery_dossier) is a
+  // migration and the owner's hand; until it lands the stored payload still carries the
+  // veiled facts, and this projection is what keeps them off the page.
+  const settlement = projectShareVeil(toPublicSafe(source, {
+    full: dmFull,
+    memberOverrides: partyLink ? null : overrides,
+  }), veilOverrides);
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,
@@ -853,25 +881,16 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // unstripped (the server RPC already returns it raw in that case; this keeps
     // the client defense-in-depth from re-stripping what the owner chose to show).
     // Per-member overrides (092/093) reveal/hide individual NPCs regardless of the
-    // settlement-level flag; the client projection mirrors the server splice.
-    // THE GALLERY VEIL (X-21; galleryVeil.js) runs AFTER the public projection and only
-    // removes: a share marked with a veil (its deltas ride the reserved key inside
-    // gallery_member_overrides) is projected through the one default set plus those
-    // deltas, so a hidden fact is ABSENT from what renders, the Table View included. A
-    // share exported before the veil is unmarked and projects exactly as before.
-    // ⚠ CLIENT MIRROR: the server twin (_gallery_apply_veil in get_gallery_dossier) is a
-    // migration and the owner's hand; until it lands the stored payload still carries the
-    // veiled facts, and this projection is what keeps them off the page.
-    settlement:   projectShareVeil(toPublicSafe(source, {
-      full: dmFull,
-      memberOverrides: partyLink ? null : overrides,
-    }), veilOverrides),
+    // settlement-level flag; the client projection mirrors the server splice. The veil: above.
+    settlement,
     // Which mode the page is in, and when its frozen copy was taken (null for live).
     galleryMode:  share.mode || 'live',
-    snapshotAt:   share.mode === 'snapshot' && share.snapshot ? share.at : null,
+    snapshotAt,
     // The event chronicle (separate allowlisted column, migration 032) —
-    // deliberately NOT routed through toPublicSafe; see sanitizeChronicle.
-    chronicle:    sanitizeChronicle(row.chronicle),
+    // deliberately NOT routed through toPublicSafe; see sanitizeChronicle. LL-15 (6n): a
+    // line naming a house the page hid whole leaves, and a frozen page prints no line
+    // applied after its copy (galleryVeil.js :: veilChronicle).
+    chronicle:    veilChronicle(settlement, sanitizeChronicle(row.chronicle), snapshotAt),
     // Owner opted to reveal DM-private content — the public viewer must render in
     // DM mode (not player view), or the DM tabs/secrets stay hidden despite the
     // data being present. See PublicDossierView.

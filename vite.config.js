@@ -395,6 +395,8 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/coherence/seatHolderFindings.js',
   '/src/domain/coherence/tierNounFindings.js',
   '/src/domain/crimeSignal.js',
+  // 6k (LL-SIZE-1 as amended, 2026-11-30): 6d's criminal income leaf; its importers (a generator, the veil, the economy prose) are all lazy.
+  '/src/domain/criminalIncome.js',
   '/src/domain/crisis/crisisCast.js',
   '/src/domain/crisis/crisisHooks.js',
   '/src/domain/defense/defenseFacts.js',
@@ -419,6 +421,8 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // seat/seatCircumstances.js joins engine-core like holderOfSeat.js (rulingPowerCoup.js reads it, and generators reach
   // that). Pinned beside it before the derivation can place it; its imports ride engine-core. Never left unpinned (FP-G11).
   '/src/domain/seat/seatCircumstances.js',
+  // 6k (LL-SIZE-1 as amended, 2026-11-30): the served-record readers, moved out of eager userEdits.js; every importer is lazy.
+  '/src/domain/servedEditRecords.js',
   '/src/domain/spatial/seaLanes.js',
   '/src/domain/spatial/spatialCost.js',
   '/src/domain/spatial/waterBodies.js',
