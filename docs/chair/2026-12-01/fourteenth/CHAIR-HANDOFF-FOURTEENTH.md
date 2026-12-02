@@ -829,3 +829,17 @@ finding outside the leak; pull request #74.
   `allowed_warning` (resets about 2026-12-08 15:00 UTC by its epoch).** The twelfth chair's
   RESUME-IF-THIS-ACCOUNT-RUNS-OUT.md applies if it runs out; the chair seats no shard set on a tip that is not a
   landing candidate from here on, and says so to him.
+- 00:11 UTC on 2026-12-02: READER 130 received the particulars at 00:08 (a seat reads a queued message only when it reads its notifications; it had ended its turn
+  to do so). The 00:07 check-in fired; its table is the entry above; the next is set for 03:10 UTC
+  (trig_01FmNwErKLqdbtS3seSxySmR).
+- 00:11 UTC on 2026-12-02: **READER 130 SENT A RULE-13 FINDING (by message only; CONFIRMED under its own Node harness on master, the base and the tip alike);
+  RULING 130-S2.** It is in the edge function that point 130's sixth unit already touches, it concerns what a signed-in
+  user is charged, it is OLDER than this point, and the tip's second rule does not hold against it. The record says no
+  more (rule 13). **RULED 130-S2:** cured IN this point as that unit's third rule: reproduced red by the builder in the
+  function's own test form; a cure that does not open the opposite door (four outcomes each held by a test, three
+  mutants red); what only real Deno or the edge runtime could show stays UNVERIFIED and named; no recipe in any pushed
+  word; then a new `TIP? 130`. SENT to SEC-BUILD (`ACK 130-S2` asked). The reader goes on with 60536f570 and judges the
+  delta in the same FINAL; it was also sent the builder's check and step for the owner byte for byte (they had not
+  reached it). THE SHARDS LAND130 on 60536f570 stand as the whole-suite reading of all but the delta (the account's
+  limit: no second full set; only the files the delta can move are re-run). **FOR THE OWNER: an eighth finding; it needs
+  code and an edge deploy, no SQL; told to him in chat.**
