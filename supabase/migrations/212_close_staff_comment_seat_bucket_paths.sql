@@ -8,17 +8,22 @@
 --           staff test made NULL-safe: a caller with no profile role is refused by the function
 --           itself. Execute is revoked from public and anon; authenticated keeps it (staff call
 --           them signed in, from the browser).
---   PART 2  public.gallery_comments: the author's direct UPDATE rule ("Users can soft delete their
---           own gallery comments", 019, re-made in 059) and the direct INSERT rule ("Users can comment
---           on public settlements", 019, re-made in 059) are removed. Comments are written through
---           add_gallery_comment and delete_gallery_comment (definer), as the pages already do.
---   PART 3  public.founder_seats: the holder's direct UPDATE rule ("Holder updates own founder
---           seat", 137) is removed. The holder writes through set_founder_display_optin (definer);
---           the server writes as the service role.
+--   PART 2  THE TABLES PAGES WRITE ONLY THROUGH FUNCTIONS: gallery_comments, founder_seats,
+--           gallery_votes, gallery_reactions, gallery_reports, gallery_map_reports and
+--           gallery_comment_reports. Every INSERT, UPDATE, DELETE or ALL rule on them for public, anon
+--           or authenticated is dropped BY PROPERTY (whatever its name), each drop named in a NOTICE; a
+--           rule whose every expression calls a staff test is kept. The pages write these tables
+--           through SECURITY DEFINER functions (add_gallery_comment, delete_gallery_comment,
+--           set_founder_display_optin, toggle_gallery_vote, toggle_gallery_reaction,
+--           report_gallery_dossier, report_gallery_map, report_gallery_comment), and the server as the
+--           service role; neither reads these rules.
+--   PART 3  (founder_seats is one of PART 2's tables.)
 --   PART 4  storage.objects: the SELECT rules of the three image buckets (gallery-images 028,
 --           map-backdrops 044, avatars 195) are replaced by rules scoped to the bucket AND the
 --           caller's own folder. The buckets stay public: their files are still served at their
---           public URLs by the storage server, which does not read these rules.
+--           public URLs by the storage server, which does not read these rules. Each bucket's block
+--           catches a refusal of privilege on storage.objects and raises a WARNING that its rules
+--           were NOT changed, so the rest of 212 still applies.
 --   PART 5  public.ai_request_claims (119) gains request_fingerprint; claim_ai_request takes it as
 --           a fourth argument, stores it with the claim, and reports on a repeat whether the
 --           fingerprints match (same_request). The three-argument form is replaced (a second
@@ -26,9 +31,12 @@
 --           every repeat of a claimed key; see its index.ts.
 --   PART 6  public.support_messages: the direct INSERT rule ("Users create support messages", 002)
 --           also requires a new ticket's defaults in the columns staff own (status 'new', priority
---           'normal', no assignee, no linked FAQ); and support_ticket_assign_number (055) mints the
---           ticket number for every direct insert by anon or authenticated (the service role and
---           definer writers keep a number they supply).
+--           'normal', no assignee, no linked FAQ); support_ticket_assign_number (055) refuses such a
+--           value, or a ticket filed for another user, on a direct insert by anon or authenticated
+--           BEFORE it takes a number, and mints the number for every such insert (the service role
+--           and definer writers keep a number they supply); and the ticket owner's direct UPDATE rule
+--           ("Users update own support ticket", 055) is removed (no page updates a ticket; staff keep
+--           their own rule).
 --
 -- Pinned by: tests/security/migration212AccessClosures.pglite.test.js (parts 1 to 4, each shown
 --   before and after on the hosted-default chain, with its legitimate road),
@@ -38,15 +46,15 @@
 --   reversed by hand, eyes open).
 --   PART 1: grant execute on function public.set_featured(uuid,boolean,integer) to anon;
 --           (the same for set_featured_map and set_curated); the NULL-safe test may stay.
---   PART 2: re-run 059's two create policy statements ("Users can soft delete their own gallery
---           comments", "Users can comment on public settlements").
---   PART 3: re-run 137's create policy "Holder updates own founder seat".
+--   PART 2: re-run the create policy statement of each rule its NOTICEs name (059's two on
+--           gallery_comments, 137's on founder_seats, 019's/059's on votes, reactions and reports).
 --   PART 4: drop the three "... read own folder" policies and re-run the three "... publicly
 --           readable" policies of 028, 044 and 195.
 --   PART 5: drop function public.claim_ai_request(uuid,text,integer,text); re-run 119's
 --           claim_ai_request; the column may stay (nothing else reads it).
---   PART 6: re-run 002's create policy "Users create support messages" (after dropping this one)
---           and 055's support_ticket_assign_number.
+--   PART 6: re-run 002's create policy "Users create support messages" (after dropping this one),
+--           055's support_ticket_assign_number and 062's create policy "Users update own support
+--           ticket".
 -- ────────────────────────────────────────────────────────────────────────────
 
 -- ════ PART 1: the featuring and curating functions ════
@@ -204,31 +212,59 @@ do $$ begin if to_regprocedure('public.set_featured(uuid,boolean,integer)') is n
 do $$ begin if to_regprocedure('public.set_featured_map(uuid,boolean,integer)') is not null then revoke execute on function public.set_featured_map(uuid,boolean,integer) from public, anon; grant execute on function public.set_featured_map(uuid,boolean,integer) to authenticated; end if; end $$;
 do $$ begin if to_regprocedure('public.set_curated(uuid,boolean,integer)') is not null then revoke execute on function public.set_curated(uuid,boolean,integer) from public, anon; grant execute on function public.set_curated(uuid,boolean,integer) to authenticated; end if; end $$;
 
--- ════ PART 2: gallery_comments, the author's direct update rule is removed ════
-do $$ begin if to_regclass('public.gallery_comments') is not null then drop policy if exists "Users can soft delete their own gallery comments" on public.gallery_comments; end if; end $$;
-do $$ begin if to_regclass('public.gallery_comments') is not null then drop policy if exists "Users can comment on public settlements" on public.gallery_comments; end if; end $$;
-
--- ════ PART 3: founder_seats, the holder's direct update rule is removed ════
-do $$ begin if to_regclass('public.founder_seats') is not null then drop policy if exists "Holder updates own founder seat" on public.founder_seats; end if; end $$;
+-- ════ PART 2 (and 3): the tables pages write only through functions, their end-user write rules dropped by property ════
+do $$
+declare
+  r record;
+begin
+  for r in
+    select p.tablename, p.policyname, p.cmd
+      from pg_policies p
+     where p.schemaname = 'public'
+       and p.tablename in ('gallery_comments', 'founder_seats', 'gallery_votes', 'gallery_reactions',
+                           'gallery_reports', 'gallery_map_reports', 'gallery_comment_reports')
+       and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
+       and p.roles && array['public', 'anon', 'authenticated']::name[]
+       -- kept: a rule whose every expression calls a staff test
+       and not (coalesce(p.qual, p.with_check) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\('
+                and coalesce(p.with_check, p.qual) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\(')
+     order by 1, 2
+  loop
+    execute format('drop policy %I on public.%I', r.policyname, r.tablename);
+    raise notice '212: dropped the % rule "%" on public.% (written only through its functions)', r.cmd, r.policyname, r.tablename;
+  end loop;
+end $$;
 
 -- ════ PART 4: storage.objects, each image bucket's read rule is scoped to the caller's own folder ════
 do $$ begin if to_regclass('storage.objects') is not null then
-  drop policy if exists "gallery images are publicly readable" on storage.objects;
-  drop policy if exists "gallery images: owner reads own folder" on storage.objects;
-  create policy "gallery images: owner reads own folder" on storage.objects for select
-    using (bucket_id = 'gallery-images' and (storage.foldername(name))[1] = auth.uid()::text);
+  begin
+    drop policy if exists "gallery images are publicly readable" on storage.objects;
+    drop policy if exists "gallery images: owner reads own folder" on storage.objects;
+    create policy "gallery images: owner reads own folder" on storage.objects for select
+      using (bucket_id = 'gallery-images' and (storage.foldername(name))[1] = auth.uid()::text);
+  exception when insufficient_privilege then
+    raise warning '212: the read rules of the gallery-images bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
+  end;
 end if; end $$;
 do $$ begin if to_regclass('storage.objects') is not null then
-  drop policy if exists "map backdrops are publicly readable" on storage.objects;
-  drop policy if exists "map backdrops: owner reads own folder" on storage.objects;
-  create policy "map backdrops: owner reads own folder" on storage.objects for select
-    using (bucket_id = 'map-backdrops' and (storage.foldername(name))[1] = auth.uid()::text);
+  begin
+    drop policy if exists "map backdrops are publicly readable" on storage.objects;
+    drop policy if exists "map backdrops: owner reads own folder" on storage.objects;
+    create policy "map backdrops: owner reads own folder" on storage.objects for select
+      using (bucket_id = 'map-backdrops' and (storage.foldername(name))[1] = auth.uid()::text);
+  exception when insufficient_privilege then
+    raise warning '212: the read rules of the map-backdrops bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
+  end;
 end if; end $$;
 do $$ begin if to_regclass('storage.objects') is not null then
-  drop policy if exists "Avatar images are publicly readable" on storage.objects;
-  drop policy if exists "avatars: owner reads own folder" on storage.objects;
-  create policy "avatars: owner reads own folder" on storage.objects for select
-    using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+  begin
+    drop policy if exists "Avatar images are publicly readable" on storage.objects;
+    drop policy if exists "avatars: owner reads own folder" on storage.objects;
+    create policy "avatars: owner reads own folder" on storage.objects for select
+      using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
+  exception when insufficient_privilege then
+    raise warning '212: the read rules of the avatars bucket were NOT changed: this role may not change storage.objects. Set them in the dashboard''s storage policies.';
+  end;
 end if; end $$;
 
 -- ════ PART 5: the AI request claim stores a fingerprint of the request ════
@@ -314,18 +350,30 @@ do $$ begin if to_regclass('public.support_messages') is not null then
     );
 end if; end $$;
 
--- 055's body, with the ticket number minted for every direct insert by anon or authenticated.
+-- 055's body (its search path unchanged), with a direct insert by anon or authenticated checked BEFORE a
+-- number is taken (a refused insert takes none) and given a minted number.
 create or replace function public.support_ticket_assign_number()
 returns trigger
 language plpgsql
-set search_path = public, pg_temp
+set search_path = public
 as $$
 begin
-  if new.ticket_number is null or current_user in ('anon', 'authenticated') then
+  if current_user in ('anon', 'authenticated') then
+    if new.user_id is null or new.user_id is distinct from auth.uid()
+       or new.status is distinct from 'new' or new.priority is distinct from 'normal'
+       or new.assignee is not null or new.linked_faq is not null then
+      raise exception 'A new ticket is filed by its own author, and its status, priority, assignee and linked FAQ are set by staff.'
+        using errcode = '42501';
+    end if;
+    new.ticket_number := public.format_ticket_number(nextval('public.support_ticket_seq'));
+  elsif new.ticket_number is null then
     new.ticket_number := public.format_ticket_number(nextval('public.support_ticket_seq'));
   end if;
   new.updated_at := now();
   return new;
 end;
 $$;
+
+-- The ticket owner's direct UPDATE rule is removed: no page updates a ticket; staff keep their own rule.
+do $$ begin if to_regclass('public.support_messages') is not null then drop policy if exists "Users update own support ticket" on public.support_messages; end if; end $$;
 

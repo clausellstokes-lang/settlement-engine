@@ -180,27 +180,39 @@ export const OWNER_DEFAULT_READ_SQL = `select current_user as running_as,
     as new_function_handed_to_signed_in_user;`;
 
 /**
- * Tables a page writes only through SECURITY DEFINER functions (212): a direct write rule on one of them
- * for public, anon or authenticated is a row of the standing check.
+ * Tables a page writes only through SECURITY DEFINER functions (212 PART 2): an INSERT, UPDATE, DELETE or ALL
+ * rule on one of them for public, anon or authenticated is a row of the standing check, unless every
+ * expression of the rule calls a staff test (STAFF_TEST).
  */
-export const FUNCTION_ONLY_TABLES = Object.freeze(['gallery_comments']);
+export const FUNCTION_ONLY_TABLES = Object.freeze(['gallery_comments', 'founder_seats', 'gallery_votes', 'gallery_reactions',
+  'gallery_reports', 'gallery_map_reports', 'gallery_comment_reports']);
+
+/** Commands no page performs on a table that pages otherwise write (212 PART 6): an end-user rule for one is a row. */
+export const UNUSED_END_USER_COMMANDS = Object.freeze({ support_messages: Object.freeze(['UPDATE', 'DELETE']) });
+
+/** A staff test, as a rule's expression calls it: a rule all of whose expressions match is staff-only. */
+export const STAFF_TEST = '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\\(';
 
 /**
- * INSERT rules that must hold a new row's staff-owned columns at their defaults (212): an INSERT rule on the
- * table for public, anon or authenticated whose check lacks one of these terms (as Postgres prints it) is a
+ * INSERT rules that must hold a new row's staff-owned columns at their defaults (212): an INSERT (or ALL) rule on
+ * the table for public, anon or authenticated whose check lacks one of these terms (as Postgres prints it) is a
  * row of the standing check.
  */
 export const PINNED_INSERT_RULES = Object.freeze({
   support_messages: Object.freeze(["(status = 'new'::text)", "(priority = 'normal'::text)", '(assignee IS NULL)', '(linked_faq IS NULL)']),
 });
 
+/** The test every read rule on storage.objects for public, anon or authenticated must carry, by ANY name (212 PART 4). */
+export const OWN_FOLDER_TEST = '(storage.foldername(name))[1] = (auth.uid())::text';
+
 /**
  * THE STANDING CHECK (read only; EXPECT NO ROW): every function of schema public that a visitor or a
  * signed-in user can execute and that the register does not class as theirs (USER, ANYONE, or
  * KEPT_OPEN with its reason), AND every function of the register's SIGNED_IN_ONLY list that a visitor
- * can execute, AND every direct write rule for public, anon or authenticated on a FUNCTION_ONLY_TABLES table
- * or a PINNED_INSERT_RULES INSERT rule missing one of its terms. Trigger functions and extension members are
- * left out.
+ * can execute, AND every rule for public, anon or authenticated that 212 closes, by ANY name: a write rule on a
+ * FUNCTION_ONLY_TABLES table, an UNUSED_END_USER_COMMANDS rule, a PINNED_INSERT_RULES rule missing a term, and a
+ * read rule on storage.objects without OWN_FOLDER_TEST (staff-only rules aside, ALL read as every command).
+ * Trigger functions and extension members are left out.
  * @param {Record<string, string>} classes the register (tests/security/functionGrantClasses.js)
  * @param {Record<string, string> | string[]} signedInOnly the register's SIGNED_IN_ONLY (keys or a list)
  */
@@ -211,6 +223,7 @@ export function standingCheckSql(classes, signedInOnly) {
     .map(([k]) => quote(k)).sort();
   const staff = (Array.isArray(signedInOnly) ? signedInOnly : Object.keys(signedInOnly)).map(quote).sort();
   if (staff.length === 0) throw new Error('standingCheckSql: the SIGNED_IN_ONLY list is empty');
+  const staffOnly = `(coalesce(p.qual, p.with_check) ~ '${STAFF_TEST}' and coalesce(p.with_check, p.qual) ~ '${STAFF_TEST}')`;
   return `select regexp_replace(p.oid::regprocedure::text, '^public\\.', '') as function,
        has_function_privilege('anon', p.oid, 'execute') as visitor_can_execute,
        has_function_privilege('authenticated', p.oid, 'execute') as signed_in_can_execute
@@ -226,11 +239,15 @@ export function standingCheckSql(classes, signedInOnly) {
     ${staff.join(',\n    ')}
   ) as signed_in_only(sig))))
 union all
-select 'rule ' || p.tablename || ': ' || p.policyname, null::boolean, null::boolean
+select 'rule ' || p.schemaname || '.' || p.tablename || ' [' || p.cmd || ']: ' || p.policyname, null::boolean, null::boolean
   from pg_policies p
- where p.schemaname = 'public' and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
-   and p.roles && array['public', 'anon', 'authenticated']::name[]
-   and (p.tablename in (${FUNCTION_ONLY_TABLES.map((t) => `'${t}'`).join(', ')})
-${Object.entries(PINNED_INSERT_RULES).map(([t, terms]) => `     or (p.tablename = '${t}' and p.cmd = 'INSERT' and not (${terms.map((x) => `position('${x.replace(/'/g, "''")}' in coalesce(p.with_check, '')) > 0`).join(' and ')}))`).join('\n')})
+ where p.roles && array['public', 'anon', 'authenticated']::name[]
+   and (
+     (p.schemaname = 'public' and p.tablename in (${FUNCTION_ONLY_TABLES.map((t) => `'${t}'`).join(', ')})
+      and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL') and not ${staffOnly})
+${Object.entries(UNUSED_END_USER_COMMANDS).map(([t, cmds]) => `     or (p.schemaname = 'public' and p.tablename = '${t}' and p.cmd in (${[...cmds, 'ALL'].map((c) => `'${c}'`).join(', ')}) and not ${staffOnly})`).join('\n')}
+${Object.entries(PINNED_INSERT_RULES).map(([t, terms]) => `     or (p.schemaname = 'public' and p.tablename = '${t}' and p.cmd in ('INSERT', 'ALL') and not (${terms.map((x) => `position('${x.replace(/'/g, "''")}' in coalesce(p.with_check, p.qual, '')) > 0`).join(' and ')}))`).join('\n')}
+     or (p.schemaname = 'storage' and p.tablename = 'objects' and p.cmd in ('SELECT', 'ALL')
+         and position('${OWN_FOLDER_TEST}' in coalesce(p.qual, '')) = 0))
  order by 1;`;
 }

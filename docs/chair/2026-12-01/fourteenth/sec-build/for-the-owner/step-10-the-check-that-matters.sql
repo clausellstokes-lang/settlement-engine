@@ -2,9 +2,11 @@
 -- A row is a function of schema public that a visitor or a signed-in user can execute although the register
 -- (tests/security/functionGrantClasses.js) does not class it as theirs: a new server-only function that part B
 -- did not close, or any later drift. A row is also any function the register lists as SIGNED_IN_ONLY (staff
--- call it signed in; migration 212 closes it to visitors) that a visitor can execute, and any direct write rule
--- for visitors or signed-in users on a table pages write only through functions (gallery_comments), or a
--- support_messages insert rule that does not hold a new ticket's staff-owned columns at their defaults.
+-- call it signed in; migration 212 closes it to visitors) that a visitor can execute; and, by ANY name, every rule
+-- for visitors or signed-in users that 212 closes: a write rule on a table pages write only through functions
+-- (comments, seats, votes, reactions, the three report tables), an end-user update rule on support tickets, a
+-- ticket insert rule that does not hold a new ticket's staff-owned columns at their defaults, and a read rule on
+-- storage.objects without the own-folder test (rules written FOR ALL included; staff-only rules aside).
 -- GENERATED from the register; regenerate it when the register changes.
 select regexp_replace(p.oid::regprocedure::text, '^public\.', '') as function,
        has_function_privilege('anon', p.oid, 'execute') as visitor_can_execute,
@@ -159,10 +161,14 @@ select regexp_replace(p.oid::regprocedure::text, '^public\.', '') as function,
     ('set_featured_map(uuid,boolean,integer)')
   ) as signed_in_only(sig))))
 union all
-select 'rule ' || p.tablename || ': ' || p.policyname, null::boolean, null::boolean
+select 'rule ' || p.schemaname || '.' || p.tablename || ' [' || p.cmd || ']: ' || p.policyname, null::boolean, null::boolean
   from pg_policies p
- where p.schemaname = 'public' and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
-   and p.roles && array['public', 'anon', 'authenticated']::name[]
-   and (p.tablename in ('gallery_comments')
-     or (p.tablename = 'support_messages' and p.cmd = 'INSERT' and not (position('(status = ''new''::text)' in coalesce(p.with_check, '')) > 0 and position('(priority = ''normal''::text)' in coalesce(p.with_check, '')) > 0 and position('(assignee IS NULL)' in coalesce(p.with_check, '')) > 0 and position('(linked_faq IS NULL)' in coalesce(p.with_check, '')) > 0)))
+ where p.roles && array['public', 'anon', 'authenticated']::name[]
+   and (
+     (p.schemaname = 'public' and p.tablename in ('gallery_comments', 'founder_seats', 'gallery_votes', 'gallery_reactions', 'gallery_reports', 'gallery_map_reports', 'gallery_comment_reports')
+      and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL') and not (coalesce(p.qual, p.with_check) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\(' and coalesce(p.with_check, p.qual) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\('))
+     or (p.schemaname = 'public' and p.tablename = 'support_messages' and p.cmd in ('UPDATE', 'DELETE', 'ALL') and not (coalesce(p.qual, p.with_check) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\(' and coalesce(p.with_check, p.qual) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\('))
+     or (p.schemaname = 'public' and p.tablename = 'support_messages' and p.cmd in ('INSERT', 'ALL') and not (position('(status = ''new''::text)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(priority = ''normal''::text)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(assignee IS NULL)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(linked_faq IS NULL)' in coalesce(p.with_check, p.qual, '')) > 0))
+     or (p.schemaname = 'storage' and p.tablename = 'objects' and p.cmd in ('SELECT', 'ALL')
+         and position('(storage.foldername(name))[1] = (auth.uid())::text' in coalesce(p.qual, '')) = 0))
  order by 1;

@@ -210,31 +210,86 @@ describe("the owner's read for part B: one row, counting the role's schema row a
 });
 
 describe('the standing check (the owner runs it after every deploy): EXPECT NO ROW', () => {
-  it('on the chain to 211 (before 212), the check returns the three signed-in-only functions and the three rules 212 closes as rows', async () => {
+  it('on the chain to 211 (before 212), the check returns the three signed-in-only functions and every rule 212 closes as rows', async () => {
     const before212 = await bootHostedChain({ upTo: 211 });
     try {
-      const rows = (await before212.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows;
+      const rows = (await before212.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function);
       expect(rows).toEqual([
-        { function: 'rule gallery_comments: Users can comment on public settlements', visitor_can_execute: null, signed_in_can_execute: null },
-        { function: 'rule gallery_comments: Users can soft delete their own gallery comments', visitor_can_execute: null, signed_in_can_execute: null },
-        { function: 'rule support_messages: Users create support messages', visitor_can_execute: null, signed_in_can_execute: null },
-        ...Object.keys(SIGNED_IN_ONLY).sort().map((f) => ({ function: f, visitor_can_execute: true, signed_in_can_execute: true })),
+        'rule public.founder_seats [UPDATE]: Holder updates own founder seat',
+        'rule public.gallery_comment_reports [INSERT]: Users can report gallery comments',
+        'rule public.gallery_comments [INSERT]: Users can comment on public settlements',
+        'rule public.gallery_comments [UPDATE]: Users can soft delete their own gallery comments',
+        'rule public.gallery_map_reports [INSERT]: Users can report public maps',
+        'rule public.gallery_reactions [DELETE]: Users can remove their own gallery reactions',
+        'rule public.gallery_reactions [INSERT]: Users can react to public settlements',
+        'rule public.gallery_reports [INSERT]: Users can report public gallery dossiers',
+        'rule public.gallery_votes [DELETE]: Users can remove their own gallery votes',
+        'rule public.gallery_votes [INSERT]: Users can upvote public settlements',
+        'rule public.support_messages [INSERT]: Users create support messages',
+        'rule public.support_messages [UPDATE]: Users update own support ticket',
+        'rule storage.objects [SELECT]: Avatar images are publicly readable',
+        'rule storage.objects [SELECT]: gallery images are publicly readable',
+        'rule storage.objects [SELECT]: map backdrops are publicly readable',
+        ...Object.keys(SIGNED_IN_ONLY).sort(),
       ]);
     } finally {
       await before212.db.close();
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
-  it('a direct write rule planted on a function-only table, and a ticket insert rule missing a pin, each show as a row', async () => {
-    const [{ check: found }] = (await chain.db.query(`select with_check as check from pg_policies
-      where schemaname = 'public' and tablename = 'support_messages' and policyname = 'Users create support messages'`)).rows;
-    await chain.db.exec(`create policy zz_planted_comment_rule on public.gallery_comments for delete to authenticated using (auth.uid() = user_id);
-      alter policy "Users create support messages" on public.support_messages with check (auth.uid() = user_id and status = 'new' and priority = 'normal' and assignee is null);`);
+
+  // Each door 212 closes, re-opened on the whole chain (as the rule or grant stood before 212, or under another
+  // name, or written FOR ALL): the check returns its row, and only its row.
+  const REOPENED = [
+    ['U1 a staff function granted to visitors again', 'grant execute on function public.set_featured(uuid,boolean,integer) to anon',
+      'revoke execute on function public.set_featured(uuid,boolean,integer) from anon', 'set_featured(uuid,boolean,integer)'],
+    ['U2 the comment update rule', 'create policy zz_u2 on public.gallery_comments for update using (auth.uid() = user_id)',
+      'drop policy zz_u2 on public.gallery_comments', 'rule public.gallery_comments [UPDATE]: zz_u2'],
+    ['U3 the seat update rule', 'create policy zz_u3 on public.founder_seats for update using (auth.uid() = holder_user_id)',
+      'drop policy zz_u3 on public.founder_seats', 'rule public.founder_seats [UPDATE]: zz_u3'],
+    ['U4 a bucket read rule by the bucket alone', "create policy zz_u4 on storage.objects for select using (bucket_id = 'avatars')",
+      'drop policy zz_u4 on storage.objects', 'rule storage.objects [SELECT]: zz_u4'],
+    ['U4 a bucket rule written FOR ALL', "create policy zz_u4all on storage.objects for all using (bucket_id = 'gallery-images')",
+      'drop policy zz_u4all on storage.objects', 'rule storage.objects [ALL]: zz_u4all'],
+    ['S3 the comment insert rule', 'create policy zz_s3 on public.gallery_comments for insert with check (auth.uid() = user_id)',
+      'drop policy zz_s3 on public.gallery_comments', 'rule public.gallery_comments [INSERT]: zz_s3'],
+    ['S4 a ticket insert rule without its pins', 'create policy zz_s4 on public.support_messages for insert with check (auth.uid() = user_id)',
+      'drop policy zz_s4 on public.support_messages', 'rule public.support_messages [INSERT]: zz_s4'],
+    ['S5 a vote rule', 'create policy zz_s5v on public.gallery_votes for insert with check (auth.uid() = user_id)',
+      'drop policy zz_s5v on public.gallery_votes', 'rule public.gallery_votes [INSERT]: zz_s5v'],
+    ['S5 a reaction rule', 'create policy zz_s5r on public.gallery_reactions for delete using (auth.uid() = user_id)',
+      'drop policy zz_s5r on public.gallery_reactions', 'rule public.gallery_reactions [DELETE]: zz_s5r'],
+    ['S5 a dossier report rule', 'create policy zz_s5d on public.gallery_reports for insert with check (auth.uid() = user_id)',
+      'drop policy zz_s5d on public.gallery_reports', 'rule public.gallery_reports [INSERT]: zz_s5d'],
+    ['S5 a map report rule', 'create policy zz_s5m on public.gallery_map_reports for insert with check (auth.uid() = user_id)',
+      'drop policy zz_s5m on public.gallery_map_reports', 'rule public.gallery_map_reports [INSERT]: zz_s5m'],
+    ['S5 a comment report rule', 'create policy zz_s5c on public.gallery_comment_reports for insert with check (auth.uid() = user_id)',
+      'drop policy zz_s5c on public.gallery_comment_reports', 'rule public.gallery_comment_reports [INSERT]: zz_s5c'],
+    ['S8 a vote rule written FOR ALL', 'create policy zz_s8 on public.gallery_votes for all using (auth.uid() = user_id)',
+      'drop policy zz_s8 on public.gallery_votes', 'rule public.gallery_votes [ALL]: zz_s8'],
+    ['S9 the ticket owner update rule', 'create policy zz_s9 on public.support_messages for update using (auth.uid() = user_id)',
+      'drop policy zz_s9 on public.support_messages', 'rule public.support_messages [UPDATE]: zz_s9'],
+    ['S9 a ticket rule written FOR ALL', 'create policy zz_s9all on public.support_messages for all using (auth.uid() = user_id)',
+      'drop policy zz_s9all on public.support_messages', 'rule public.support_messages [ALL]: zz_s9all'],
+    ['S9 a ticket rule written FOR ALL that carries the four insert pins (it still lets the owner update)',
+      "create policy zz_s9pinned on public.support_messages for all using (auth.uid() = user_id) with check (auth.uid() = user_id and status = 'new' and priority = 'normal' and assignee is null and linked_faq is null)",
+      'drop policy zz_s9pinned on public.support_messages', 'rule public.support_messages [ALL]: zz_s9pinned'],
+  ];
+  for (const [door, open, close, row] of REOPENED) {
+    it(`re-opened, ${door}: the check returns its row`, async () => {
+      await chain.db.exec(open);
+      try {
+        expect((await chain.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function)).toEqual([row]);
+      } finally {
+        await chain.db.exec(close);
+      }
+    });
+  }
+  it('a staff-only rule on one of those tables is not a row (every expression calls a staff test)', async () => {
+    await chain.db.exec('create policy zz_staff on public.gallery_comments for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())');
     try {
-      const rows = (await chain.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function);
-      expect(rows).toEqual(['rule gallery_comments: zz_planted_comment_rule', 'rule support_messages: Users create support messages']);
+      expect((await chain.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows).toEqual([]);
     } finally {
-      await chain.db.exec(`drop policy zz_planted_comment_rule on public.gallery_comments;
-        alter policy "Users create support messages" on public.support_messages with check ${found};`);
+      await chain.db.exec('drop policy zz_staff on public.gallery_comments');
     }
   });
   it('after 211: no function a visitor or a signed-in user can execute is outside the register\'s USER, ANYONE or KEPT_OPEN rows', async () => {

@@ -22,7 +22,10 @@
  * has them).
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { bootHostedChain, ENVIRONMENTAL_FAILURE, migrationFiles } from './hostedDefaultHarness.js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { bootHostedChain, ENVIRONMENTAL_FAILURE, MIGRATIONS_DIR, migrationFiles, standingCheckSql } from './hostedDefaultHarness.js';
+import { FUNCTION_CLASSES, SIGNED_IN_ONLY } from './functionGrantClasses.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
@@ -31,6 +34,8 @@ const ADMIN = '21200000-0000-4000-8000-000000000001';
 const AUTHOR = '21200000-0000-4000-8000-000000000002';
 const HOLDER = '21200000-0000-4000-8000-000000000003';
 const OTHER = '21200000-0000-4000-8000-000000000004';
+const SUPPORT = '21200000-0000-4000-8000-000000000005';
+const PRIVATE_TOWN = '21200000-0000-4000-8000-0000000000a2';
 const TOWN = '21200000-0000-4000-8000-0000000000a1';
 const MAP = '21200000-0000-4000-8000-0000000000b1';
 const COMMENT = '21200000-0000-4000-8000-0000000000c1';
@@ -46,8 +51,11 @@ async function seed(db) {
   await db.exec(`
     insert into auth.users (id, email) values
       ('${ADMIN}', 'admin@example.test'), ('${AUTHOR}', 'author@example.test'),
-      ('${HOLDER}', 'holder@example.test'), ('${OTHER}', 'other@example.test');
+      ('${HOLDER}', 'holder@example.test'), ('${OTHER}', 'other@example.test'), ('${SUPPORT}', 'support@example.test');
     update public.profiles set role = 'admin' where id = '${ADMIN}';
+    update public.profiles set role = 'support' where id = '${SUPPORT}';
+    insert into public.settlements (id, user_id, name, tier, data, is_public)
+      values ('${PRIVATE_TOWN}', '${AUTHOR}', 'Hidden', 'village', '{}'::jsonb, false);
     insert into public.settlements (id, user_id, name, tier, data, is_public, public_slug, published_at)
       values ('${TOWN}', '${AUTHOR}', 'Testford', 'village', '{}'::jsonb, true, 'testford-212', now());
     insert into public.saved_maps (id, user_id, name, is_public, public_slug, published_at)
@@ -83,6 +91,31 @@ const canExecute = async (db, role, sig) =>
 const policyNames = async (db, schema, table) =>
   (await db.query('select policyname from pg_policies where schemaname = $1 and tablename = $2 order by 1', [schema, table])).rows.map((r) => r.policyname);
 const one = async (db, sql) => (await db.query(sql)).rows[0];
+
+/** 212's own text, and its PART 2 loop (the by-property drop), never a copy. */
+const SRC_212 = readFileSync(join(MIGRATIONS_DIR, migrationFiles().find((f) => f.startsWith('212_'))), 'utf8');
+const LOOP_212 = SRC_212.slice(SRC_212.indexOf('do $$\ndeclare\n  r record;'), SRC_212.indexOf('end $$;', SRC_212.indexOf('do $$\ndeclare\n  r record;')) + 7);
+const ticketNo = (t) => Number(String(t).replace(/^SF-/, ''));
+const LOOP_DROPS = [
+  'founder_seats UPDATE Holder updates own founder seat',
+  'gallery_comment_reports INSERT Users can report gallery comments',
+  'gallery_comments INSERT Users can comment on public settlements',
+  'gallery_comments UPDATE Users can soft delete their own gallery comments',
+  'gallery_map_reports INSERT Users can report public maps',
+  'gallery_reactions DELETE Users can remove their own gallery reactions',
+  'gallery_reactions INSERT Users can react to public settlements',
+  'gallery_reports INSERT Users can report public gallery dossiers',
+  'gallery_votes DELETE Users can remove their own gallery votes',
+  'gallery_votes INSERT Users can upvote public settlements',
+];
+/** Run `sql` (one or many statements) and return the notices of the given severity, as 'table CMD name' for 212's drops. */
+async function noticesOf(db, sql, severity = 'NOTICE') {
+  const seen = [];
+  await db.exec(sql, { onNotice: (n) => { if (n.severity === severity) seen.push(n.message); } });
+  return seen;
+}
+const dropsIn = (notices) => notices.map((m) => /^212: dropped the (\w+) rule "(.+)" on public\.(\w+)/.exec(m)).filter(Boolean)
+  .map(([, cmd, name, table]) => `${table} ${cmd} ${name}`).sort();
 
 let before; // the chain to 211
 let after; // the whole chain
@@ -141,6 +174,13 @@ describe('1. the featuring and curating functions', () => {
       `select public.set_featured_map('${MAP}', true, 1)`,
       `select public.set_curated('${TOWN}', true, 1)`,
     ]) expect((await as(after.db, 'authenticated', OTHER, call)).error).toMatch(/Only admins/);
+  });
+  it('after 212: a signed-in support-role user is refused by all three', async () => {
+    for (const call of [
+      `select public.set_featured('${TOWN}', true, 1)`,
+      `select public.set_featured_map('${MAP}', true, 1)`,
+      `select public.set_curated('${TOWN}', true, 1)`,
+    ]) expect((await as(after.db, 'authenticated', SUPPORT, call)).error).toMatch(/Only admins/);
   });
   it('after 212: a signed-in admin features and curates a public town and features a public map, then undoes each', async () => {
     expect((await as(after.db, 'authenticated', ADMIN, `select public.set_featured('${TOWN}', true, 2)`)).error).toBeUndefined();
@@ -207,6 +247,87 @@ describe("2b. gallery_comments: the direct insert rule", () => {
     const reported = await as(after.db, 'authenticated', AUTHOR, 'select public.report_gallery_comment($1, $2, $3)', [row.id, 'spam', 'Reported through the function.']);
     expect(reported.error).toBeUndefined();
     expect((await one(after.db, `select count(*)::int as n from public.gallery_comment_reports where comment_id = '${row.id}' and user_id = '${AUTHOR}'`)).n).toBe(1);
+  });
+});
+
+describe('2c. votes, reactions and reports: written only through their functions', () => {
+  it("before 212: the town's author votes and unvotes, reacts and un-reacts, and files each report, directly", async () => {
+    const w = (sql, params) => as(before.db, 'authenticated', AUTHOR, sql, params);
+    expect(await w('insert into public.gallery_votes (settlement_id, user_id) values ($1, $2)', [TOWN, AUTHOR])).toMatchObject({ count: 1 });
+    expect(await w('delete from public.gallery_votes where settlement_id = $1 and user_id = $2', [TOWN, AUTHOR])).toMatchObject({ count: 1 });
+    expect(await w("insert into public.gallery_reactions (settlement_id, user_id, reaction_key) values ($1, $2, 'worth_walking')", [TOWN, AUTHOR])).toMatchObject({ count: 1 });
+    expect(await w('delete from public.gallery_reactions where settlement_id = $1 and user_id = $2', [TOWN, AUTHOR])).toMatchObject({ count: 1 });
+    expect(await w("insert into public.gallery_reports (settlement_id, user_id, reason, body, status) values ($1, $2, 'spam', 'b', 'open')", [TOWN, AUTHOR])).toMatchObject({ count: 1 });
+    expect(await w("insert into public.gallery_map_reports (map_id, user_id, reason, body, status) values ($1, $2, 'spam', 'b', 'open')", [MAP, AUTHOR])).toMatchObject({ count: 1 });
+    expect(await w("insert into public.gallery_comment_reports (comment_id, user_id, reason, body, status) values ($1, $2, 'spam', 'b', 'open')", [COMMENT, AUTHOR])).toMatchObject({ count: 1 });
+  });
+  it('after 212: each of those direct writes is refused (an insert by the rules; a delete removes nothing)', async () => {
+    const w = (sql, params) => as(after.db, 'authenticated', AUTHOR, sql, params);
+    expect((await w('insert into public.gallery_votes (settlement_id, user_id) values ($1, $2)', [TOWN, AUTHOR])).error).toMatch(/row-level security/);
+    expect((await w("insert into public.gallery_reactions (settlement_id, user_id, reaction_key) values ($1, $2, 'worth_walking')", [TOWN, AUTHOR])).error).toMatch(/row-level security/);
+    expect((await w("insert into public.gallery_reports (settlement_id, user_id, reason, body, status) values ($1, $2, 'spam', 'b', 'open')", [TOWN, AUTHOR])).error).toMatch(/row-level security/);
+    expect((await w("insert into public.gallery_map_reports (map_id, user_id, reason, body, status) values ($1, $2, 'spam', 'b', 'open')", [MAP, AUTHOR])).error).toMatch(/row-level security/);
+    expect((await w("insert into public.gallery_comment_reports (comment_id, user_id, reason, body, status) values ($1, $2, 'spam', 'b', 'open')", [COMMENT, AUTHOR])).error).toMatch(/row-level security/);
+    await after.db.query('insert into public.gallery_votes (settlement_id, user_id) values ($1, $2)', [TOWN, AUTHOR]);
+    await after.db.query("insert into public.gallery_reactions (settlement_id, user_id, reaction_key) values ($1, $2, 'worth_walking')", [TOWN, AUTHOR]);
+    expect(await w('delete from public.gallery_votes where settlement_id = $1 and user_id = $2', [TOWN, AUTHOR])).toMatchObject({ count: 0 });
+    expect(await w('delete from public.gallery_reactions where settlement_id = $1 and user_id = $2', [TOWN, AUTHOR])).toMatchObject({ count: 0 });
+    await after.db.query('delete from public.gallery_votes where user_id = $1', [AUTHOR]);
+    await after.db.query('delete from public.gallery_reactions where user_id = $1', [AUTHOR]);
+  });
+  it('after 212: a signed-in user votes and unvotes, reacts and un-reacts, and files each report through the functions', async () => {
+    const f = (sql, params) => as(after.db, 'authenticated', OTHER, sql, params);
+    const votes = async () => (await one(after.db, `select count(*)::int as n from public.gallery_votes where settlement_id = '${TOWN}' and user_id = '${OTHER}'`)).n;
+    const reacts = async () => (await one(after.db, `select count(*)::int as n from public.gallery_reactions where settlement_id = '${TOWN}' and user_id = '${OTHER}'`)).n;
+    expect((await f('select public.toggle_gallery_vote($1)', [TOWN])).error).toBeUndefined();
+    expect(await votes()).toBe(1);
+    expect((await f('select public.toggle_gallery_vote($1)', [TOWN])).error).toBeUndefined();
+    expect(await votes()).toBe(0);
+    expect((await f("select public.toggle_gallery_reaction($1, 'worth_walking')", [TOWN])).error).toBeUndefined();
+    expect(await reacts()).toBe(1);
+    expect((await f("select public.toggle_gallery_reaction($1, 'worth_walking')", [TOWN])).error).toBeUndefined();
+    expect(await reacts()).toBe(0);
+    expect((await f("select public.report_gallery_dossier($1, 'spam', 'Through the function.')", [TOWN])).error).toBeUndefined();
+    expect((await f("select public.report_gallery_map($1, 'spam', 'Through the function.')", [MAP])).error).toBeUndefined();
+    const comment = (await after.db.query(`insert into public.gallery_comments (settlement_id, user_id, body)
+      values ('${TOWN}', '${AUTHOR}', 'A word to report.') returning id`)).rows[0].id;
+    expect((await f("select public.report_gallery_comment($1, 'spam', 'Through the function.')", [comment])).error).toBeUndefined();
+    for (const [t, col, id] of [['gallery_reports', 'settlement_id', TOWN], ['gallery_map_reports', 'map_id', MAP], ['gallery_comment_reports', 'comment_id', comment]]) {
+      expect((await one(after.db, `select count(*)::int as n from public.${t} where ${col} = '${id}' and user_id = '${OTHER}'`)).n).toBe(1);
+    }
+  });
+  it("after 212: the functions' own guards still refuse (an unknown reaction; a town that is not public)", async () => {
+    const f = (sql, params) => as(after.db, 'authenticated', OTHER, sql, params);
+    expect((await f("select public.toggle_gallery_reaction($1, 'not_a_reaction')", [TOWN])).error).toMatch(/Unknown reaction/);
+    expect((await f('select public.toggle_gallery_vote($1)', [PRIVATE_TOWN])).error).toMatch(/not public/);
+    expect((await f("select public.toggle_gallery_reaction($1, 'worth_walking')", [PRIVATE_TOWN])).error).toMatch(/not public/);
+  });
+});
+
+describe("2d. 212's by-property drop (PART 2's loop)", () => {
+  it('on the chain to 203 and on the chain to 211 it drops exactly the end-user write rules of the seven tables, each named in a NOTICE', async () => {
+    for (const upTo of [203, 211]) {
+      const c = await bootHostedChain({ upTo });
+      try {
+        expect(dropsIn(await noticesOf(c.db, LOOP_212))).toEqual(LOOP_DROPS);
+        expect(dropsIn(await noticesOf(c.db, LOOP_212))).toEqual([]);
+      } finally {
+        await c.db.close();
+      }
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
+  it('it drops a rule under another name and one written FOR ALL, and keeps a staff-only rule and a service-role rule', async () => {
+    await after.db.exec(`create policy zz_stranger on public.gallery_comments for insert with check (auth.uid() = user_id);
+      create policy zz_all on public.gallery_votes for all using (auth.uid() = user_id);
+      create policy zz_staff on public.gallery_reports for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher());
+      create policy zz_service on public.gallery_reactions for all to service_role using (true);`);
+    try {
+      expect(dropsIn(await noticesOf(after.db, LOOP_212))).toEqual(['gallery_comments INSERT zz_stranger', 'gallery_votes ALL zz_all']);
+      const kept = (await after.db.query("select policyname from pg_policies where policyname like 'zz_%' order by 1")).rows.map((r) => r.policyname);
+      expect(kept).toEqual(['zz_service', 'zz_staff']);
+    } finally {
+      await after.db.exec('drop policy if exists zz_stranger on public.gallery_comments; drop policy if exists zz_all on public.gallery_votes; drop policy zz_staff on public.gallery_reports; drop policy zz_service on public.gallery_reactions;');
+    }
   });
 });
 
@@ -279,6 +400,17 @@ describe('4. storage.objects: the read rules of the three image buckets', () => 
       expect(r.error).toMatch(/row-level security/);
     }
   });
+  it("after 212: a file at a bucket's top level (no folder) is read by no visitor and no signed-in user", async () => {
+    for (const b of BUCKETS) await after.db.query('insert into storage.objects (bucket_id, name, owner) values ($1, $2, $3)', [b, 'loose.jpg', AUTHOR]);
+    try {
+      for (const [role, uid] of [['anon', null], ['authenticated', OTHER], ['authenticated', AUTHOR]]) {
+        const r = await as(after.db, role, uid, "select name from storage.objects where name = 'loose.jpg'");
+        expect(r.rows).toEqual([]);
+      }
+    } finally {
+      await after.db.exec("delete from storage.objects where name = 'loose.jpg'");
+    }
+  });
   it('after 212: the three buckets stay public (the public URL road is the storage server\'s, outside PGlite)', async () => {
     const rows = (await after.db.query(`select id, public from storage.buckets where id = any($1) order by id`, [BUCKETS])).rows;
     expect(rows).toEqual([...BUCKETS].sort().map((id) => ({ id, public: true })));
@@ -295,7 +427,7 @@ describe('5. support_messages: a new ticket\'s staff-owned columns', () => {
     expect(chosen.rows).toEqual([expect.objectContaining({ ticket_number: 'SF-212999' })]);
   });
   it('after 212: each staff-owned value is refused on a direct insert', async () => {
-    for (const v of STAFF_VALUES) expect((await as(after.db, 'authenticated', OTHER, ticket(v))).error).toMatch(/row-level security/);
+    for (const v of STAFF_VALUES) expect((await as(after.db, 'authenticated', OTHER, ticket(v))).error).toMatch(/set by staff/);
   });
   it('after 212: a chosen ticket number is replaced by a minted one', async () => {
     const r = await as(after.db, 'authenticated', OTHER, ticket(`ticket_number='SF-212999'`));
@@ -320,5 +452,98 @@ describe('5. support_messages: a new ticket\'s staff-owned columns', () => {
     const staffSet = await as(after.db, 'service_role', null, ticket(`status='resolved'`));
     expect(staffSet.rows).toEqual([expect.objectContaining({ status: 'resolved' })]);
   });
+  it('after 212: a ticket filed directly for another user is refused', async () => {
+    const r = await as(after.db, 'authenticated', OTHER, `insert into public.support_messages (user_id, email, subject, message)
+      values ('${AUTHOR}', 'other@example.test', 'In-app feedback', 'Hello.')`);
+    expect(r.error).toMatch(/filed by its own author/);
+  });
+  it("after 212: a refused direct insert takes no ticket number: the page's next insert gets the next number in order", async () => {
+    const page = async () => (await as(after.db, 'authenticated', OTHER, ticket())).rows[0].ticket_number;
+    const first = await page();
+    expect((await as(after.db, 'authenticated', OTHER, ticket(`status='resolved'`))).error).toMatch(/set by staff/);
+    expect((await as(after.db, 'authenticated', OTHER, ticket(`priority='urgent'`))).error).toMatch(/set by staff/);
+    expect(ticketNo(await page())).toBe(ticketNo(first) + 1);
+  });
+  it("after 212: a direct insert naming an existing ticket number is stored with a minted one, and the page's next insert follows in order", async () => {
+    const existing = (await as(after.db, 'authenticated', OTHER, ticket())).rows[0].ticket_number;
+    const named = await as(after.db, 'authenticated', OTHER, ticket(`ticket_number='${existing}'`));
+    expect(named.count).toBe(1);
+    expect(ticketNo(named.rows[0].ticket_number)).toBe(ticketNo(existing) + 1);
+    expect(ticketNo((await as(after.db, 'authenticated', OTHER, ticket())).rows[0].ticket_number)).toBe(ticketNo(existing) + 2);
+  });
+});
+
+describe("5b. support_messages: the ticket owner's direct update rule", () => {
+  const RULE = 'Users update own support ticket';
+  const fileTicket = async (db) => (await db.query(`insert into public.support_messages (user_id, email, subject, message)
+    values ('${OTHER}', 'other@example.test', 'In-app feedback', 'Hello.') returning id`)).rows[0].id;
+  const WRITES = [
+    "created_at = now() - interval '3 years'",
+    "message = 'Rewritten.', subject = 'Rewritten'",
+    "category = 'billing'",
+    `metadata = '{"x":1}'::jsonb`,
+  ];
+  it("before 212: the rule stands, and the ticket's owner rewrites it directly (each write moves its updated_at)", async () => {
+    expect(await policyNames(before.db, 'public', 'support_messages')).toContain(RULE);
+    const id = await fileTicket(before.db);
+    for (const w of WRITES) {
+      await before.db.query(`update public.support_messages set updated_at = now() - interval '1 day' where id = '${id}'`);
+      expect(await as(before.db, 'authenticated', OTHER, `update public.support_messages set ${w} where id = '${id}'`)).toMatchObject({ count: 1 });
+      expect((await one(before.db, `select updated_at > now() - interval '1 hour' as moved from public.support_messages where id = '${id}'`)).moved).toBe(true);
+    }
+  });
+  it("after 212: the rule is removed, and none of those direct writes changes the owner's ticket", async () => {
+    expectPresentThenAbsent(await policyNames(before.db, 'public', 'support_messages'), await policyNames(after.db, 'public', 'support_messages'), RULE);
+    const id = await fileTicket(after.db);
+    for (const w of WRITES) expect(await as(after.db, 'authenticated', OTHER, `update public.support_messages set ${w} where id = '${id}'`)).toMatchObject({ count: 0 });
+    expect(await one(after.db, `select message, category from public.support_messages where id = '${id}'`)).toEqual({ message: 'Hello.', category: 'general' });
+  });
+  it("after 212: the owner still reads his ticket; staff still set its status by their road (set_ticket_status, as the admin edge function calls it with the service role); the staff update rule stands", async () => {
+    const id = await fileTicket(after.db);
+    expect((await as(after.db, 'authenticated', OTHER, `select id from public.support_messages where id = '${id}'`)).rows).toEqual([{ id }]);
+    const r = await as(after.db, 'service_role', null, 'select public.set_ticket_status($1, $2, $3, $4)', [SUPPORT, id, 'resolved', 'closing the loop']);
+    expect(r.error).toBeUndefined();
+    expect((await one(after.db, `select status from public.support_messages where id = '${id}'`)).status).toBe('resolved');
+    expect(await policyNames(after.db, 'public', 'support_messages')).toContain('Elevated update support message status');
+  });
+});
+
+describe('6. a refusal of privilege on storage.objects (212 PART 4 in its own blocks)', () => {
+  it('leaves the bucket rules unchanged with one plain WARNING per bucket, the rest of 212 applies, and the standing check still shows the three rules', async () => {
+    const c = await bootHostedChain({ upTo: 211 });
+    try {
+      await c.db.exec(`
+        create schema zz_plant;
+        create function zz_plant.refuse_storage_policy() returns event_trigger language plpgsql as $f$
+        declare r record;
+        begin
+          for r in select object_identity from pg_event_trigger_ddl_commands() loop
+            if r.object_identity like '% on storage.objects' then raise exception 'must be owner of table objects' using errcode = '42501'; end if;
+          end loop;
+        end $f$;
+        create function zz_plant.refuse_storage_drop() returns event_trigger language plpgsql as $f$
+        declare r record;
+        begin
+          for r in select object_identity from pg_event_trigger_dropped_objects() loop
+            if r.object_identity like '% on storage.objects' then raise exception 'must be owner of table objects' using errcode = '42501'; end if;
+          end loop;
+        end $f$;
+        create event trigger zz_refuse_create on ddl_command_end when tag in ('CREATE POLICY') execute function zz_plant.refuse_storage_policy();
+        create event trigger zz_refuse_drop on sql_drop execute function zz_plant.refuse_storage_drop();`);
+      const warnings = await noticesOf(c.db, SRC_212, 'WARNING');
+      expect(warnings.length).toBe(3);
+      for (const b of BUCKETS) expect(warnings.some((w) => w.includes(`the ${b} bucket were NOT changed`))).toBe(true);
+      expect(await canExecute(c.db, 'anon', 'set_featured(uuid,boolean,integer)')).toBe(false);
+      expect(await policyNames(c.db, 'public', 'gallery_comments')).toEqual(['Comment authors can read their own gallery comments']);
+      const rows = (await c.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function);
+      expect(rows).toEqual([
+        'rule storage.objects [SELECT]: Avatar images are publicly readable',
+        'rule storage.objects [SELECT]: gallery images are publicly readable',
+        'rule storage.objects [SELECT]: map backdrops are publicly readable',
+      ]);
+    } finally {
+      await c.db.close();
+    }
+  }, PGLITE_BOOT_TIMEOUT_MS);
 });
 
