@@ -131,7 +131,7 @@ describe('the door refuses a name another entity goes by (POINT 124e, ruling 124
   test('another power\'s name and a person\'s full name: the sentence is printed, nothing is queued', async () => {
     const settlement = { ...fixtureSettlement(), npcs: [{ id: 'n1', name: 'Ana Ford' }] };
     for (const [to, said] of [
-      ['Militia', 'Another power here is already called “Militia”. Choose a different name: two powers with one name would be merged into one.'],
+      ['Militia', 'Another power here is already called “Militia”. Choose a different name: powers that share one name would be merged into one.'],
       ['Ana Ford', '“Ana Ford” is the name of a person here. Choose a different name, so this power is never mistaken for them.'],
     ]) {
       setState(settlement);

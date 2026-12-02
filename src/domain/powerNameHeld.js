@@ -11,8 +11,9 @@
  *   • ANOTHER POWER's exact name: the rename would merge the two rows (the cascade renames every row of a name together);
  *   • a PERSON's exact full name: a rename to it and back could rewrite that person wherever the name is written.
  * Not held: a house's name, a fresh name, the power's own name put back. Exact, trimmed, case kept (the cascade's own compare).
- * A leaf: no imports, so the eager doors carry it without the cascade.
+ * A leaf beside the cascade (the name read through `rulingPower.js :: nameOf`, the one accessor), so the doors carry it without it.
  */
+import { nameOf } from './rulingPower.js';
 
 /**
  * @typedef {{ kind: 'power' | 'person', name: string }} HeldName
@@ -34,8 +35,7 @@ export function powerNameHeldBy(settlement, oldName, newName) {
   const s = /** @type {{ powerStructure?: { factions?: unknown }, npcs?: unknown }} */ (settlement);
   const rows = Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [];
   for (const row of rows) {
-    const r = /** @type {{ faction?: unknown, name?: unknown } | null} */ (row && typeof row === 'object' ? row : null);
-    const label = text(r?.faction) || text(r?.name);
+    const label = row && typeof row === 'object' ? text(nameOf(/** @type {import('./rulingPower.js').RulingFaction} */ (row))) : '';
     if (label && label === name) return { kind: 'power', name }; // the power's own rows never hold it: name !== own above
   }
   const people = Array.isArray(s.npcs) ? s.npcs : [];
@@ -52,7 +52,7 @@ export function powerNameHeldBy(settlement, oldName, newName) {
  */
 export function powerNameHeldSentence(held) {
   return held.kind === 'power'
-    ? `Another power here is already called “${held.name}”. Choose a different name: two powers with one name would be merged into one.`
+    ? `Another power here is already called “${held.name}”. Choose a different name: powers that share one name would be merged into one.`
     : `“${held.name}” is the name of a person here. Choose a different name, so this power is never mistaken for them.`;
 }
 

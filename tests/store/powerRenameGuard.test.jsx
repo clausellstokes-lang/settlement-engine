@@ -42,7 +42,7 @@ const stub = () => ({
   campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {},
 });
 /** THE SENTENCES, as printed (the owner's veto list quotes them) */
-const SAID_POWER = (/** @type {string} */ n) => `Another power here is already called “${n}”. Choose a different name: two powers with one name would be merged into one.`;
+const SAID_POWER = (/** @type {string} */ n) => `Another power here is already called “${n}”. Choose a different name: powers that share one name would be merged into one.`;
 const SAID_PERSON = (/** @type {string} */ n) => `“${n}” is the name of a person here. Choose a different name, so this power is never mistaken for them.`;
 
 /** @type {any} */ let town;
