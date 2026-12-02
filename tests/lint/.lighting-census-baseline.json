@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "08cc1f25efeb92172368e68e5312ea5130559cb4",
+  "measuredAtSha": "e5b4e7ab4a7499a29f1e16f7e9dda37417b44170",
   "measuredBy": "PAGE-TRUTH 3 (128)",
   "date": "2026-12-02",
-  "note": "128-S12: the two reroll arms in dealingLineOnceInTown.test.js (2 tests, 1 suite); no new file",
+  "note": "128-S14: three arms, three suites (the displaced card by the reader's plant, the Timeline Packet's description, E08); the frozen card's arm replaced in place; no new file",
   "files": 3904,
   "parked": 519,
   "credited": 3385,
-  "titles": 32560,
-  "suiteTitles": 9122
+  "titles": 32563,
+  "suiteTitles": 9125
 }
