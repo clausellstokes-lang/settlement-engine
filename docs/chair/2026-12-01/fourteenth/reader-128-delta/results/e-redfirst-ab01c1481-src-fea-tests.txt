@@ -1,0 +1,9 @@
+RED FIRST (ab01c1481's src with fea8cff6b's tests/domain/crisisHooks.test.js and tests/generators/people/dealingLineOnceInTown.test.js and the two fixtures; /home/user/wt/rf2; 08:40 UTC):
+RED	domain/crisisHooks.test.js	POINT 128 (128-S10): a town saved under the line prints its occupation hook as the line printed it > C city dp-city-23 (line-born, a collaborator cast): one collaborator sentence, the name before the stored words
+RED	domain/crisisHooks.test.js	POINT 128 (128-S10 (3)): every occupied town saved under the line prints its hook as the line printed it > the 21 occupied towns of C and V (line-born, stored): the line's own printed hook, word for word, one collaborator sentence
+RED	generators/people/dealingLineOnceInTown.test.js	POINT 128 U4 (128-S12): a reroll gives no fresh card a kept line while a row of its pool is free > C city dp-city-1, five people kept, reroll pt3-keep5-8: the displaced card holds nothing, no fresh card takes a kept line
+RED	generators/people/dealingLineOnceInTown.test.js	POINT 128 U4 (128-S12): a reroll gives no fresh card a kept line while a row of its pool is free > C town dp-town-27, the faces wearing their title's row kept, reroll pt3-keepT-3: no fresh face takes a kept face's row
+tests 47, red 4
+THE SAME TWO FILES ON fea8cff6b:
+ Test Files  2 passed (2)
+      Tests  47 passed (47)

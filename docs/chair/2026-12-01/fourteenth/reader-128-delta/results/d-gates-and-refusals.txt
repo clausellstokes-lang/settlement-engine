@@ -1,0 +1,43 @@
+== tc-ratchet (exit 0)
+[typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+== tc-strict (exit 0)
+[domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+== eslint (exit 0)
+   5:10  warning  't' is defined but never used. Allowed unused vars must match /^_/u               no-unused-vars
+  28:3   warning  'imageExporting' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  28:19  warning  'onExportImage' is defined but never used. Allowed unused args must match /^_/u   no-unused-vars
+  121:62  warning  'settlements' is assigned a value but never used. Allowed unused args must match /^_/u  no-unused-vars
+  122:3   warning  'tick' is assigned a value but never used. Allowed unused args must match /^_/u         no-unused-vars
+  236:25  warning  'cap' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+  25:7  warning  'HIGHER_IS_BETTER' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+  141:35  warning  'settlement' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  141:47  warning  'worldState' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  870:9  warning  'record' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+    97:10  warning  'MONSTER_THREAT_TIERS' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+== tc-ratchet-1d5d866db6 (exit 1)
+  src/generators/generateSettlementPipeline.js: 1 error(s) (baseline 0) — +1
+  src/generators/people/representatives.js: 2 error(s) (baseline 0) — +2
+Ceiling is 167 error(s) across 36 file(s), measured at f73bdbf16d3f7a57c18d7fd57b0478b953043a73.
+== tc-ratchet-cc9f834745 (exit 0)
+[typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+== tc-ratchet-bc352b800a (exit 1)
+  src/domain/regenerationPreservation.js: 1 error(s) (baseline 0) — +1
+Ceiling is 167 error(s) across 36 file(s), measured at f73bdbf16d3f7a57c18d7fd57b0478b953043a73.
+== walkers-cc9f834745 (exit 1)
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished
+AssertionError: the live heuristic inventory must exactly match the frozen one. A lawful shrink is `node scripts/check-observed-shape-readers.mjs --write` on a clean tree — it re-derives inventory, total and identities together and refuses anything that is not a shrink. NEVER hand-edit a row: that throws "observed-shape baseline totals are inconsistent" out of validateLeafBaseline (scripts/lib/observed-shape-baseline.mjs).: expected { violations: 1, stale: +0 } to deeply equal { violations: +0, stale: +0 }
+ FAIL  tests/lint/observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live
+AssertionError: expected { reads: 2201, identities: 1554, …(3) } to deeply equal { reads: 2199, identities: 1553, …(3) }
+-   "identities": 1553,
+-   "reads": 2199,
++   "identities": 1554,
++   "reads": 2201,
+ Test Files  2 failed (2)
+      Tests  6 failed | 60 passed (66)
+== walkers-bc352b800a (exit 0)
+ Test Files  2 passed (2)
+      Tests  66 passed (66)
+== phone-floor (exit 0)
+ Test Files  1 passed (1)
+      Tests  9 passed (9)

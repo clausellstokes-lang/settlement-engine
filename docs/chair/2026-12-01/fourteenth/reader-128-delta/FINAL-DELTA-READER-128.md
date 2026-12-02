@@ -1,139 +1,166 @@
-# READER 128 DELTA FINAL: DOES NOT STAND on ab01c1481 (PAGE TRUTH)
+# READER 128 DELTA FINAL: STANDS WITH NAMED LIMITS on fea8cff6b (PAGE TRUTH)
 
-The line B = `lane/join-2026-11-14` at 08bbea4e7. The last read P = 0ec4cf5fe. The tip T = `lane/page-truth-128-2026-11-30` at
-EXACTLY ab01c1481f103bef70e6a456a490748374e829e0; the delta is `git diff 0ec4cf5fe ab01c1481` (29 commits, 11 `src` files).
-The evidence for every line is in NOTES.md (D1 to D16) and `results/`; the tools in `tools/` (probes as `.txt`, copied into a tree
-as untracked files and run by name). CONFIRMED = executed or rendered by this seat; READ = by reading; UNVERIFIED otherwise.
+The line B = `lane/join-2026-11-14` at 08bbea4e7. Read before: P = 0ec4cf5fe; T1 = ab01c1481 (judged in full here first:
+DOES NOT STAND, the stopper, accepted by the chair as 128-S10). THE FINAL SHA, named by the chair at 06:55 UTC: T =
+`lane/page-truth-128-2026-11-30` at EXACTLY fea8cff6b5b0b6c422be7b20c680cabe5b1960ac. What was executed on ab01c1481 stands
+wherever `git diff ab01c1481 fea8cff6b` does not touch it (by file: NOTES D17); everything the delta reaches was run again on
+fea8cff6b. The evidence for every line: NOTES.md (D1 to D23), `results/`, `tools/` (probes as `.txt`, copied into a tree as
+untracked files and run by name). CONFIRMED = executed or rendered by this seat; READ = by reading.
 
 ## Verdict
-DOES NOT STAND, decided by finding 1 alone (sent as a STOPPER at 02:2x UTC; the chair accepted it and ruled 128-S10): this
-delta makes the page of a town SAVED before it worse than the line's and master's (the collaborator sentence printed twice,
-the second with the party clause). Everything the delta claims for a NEWBORN town holds where measured: births move in exactly
-the 70 F5 towns against 0ec4cf5fe and in the same 636 against the line; the players' page equals 0ec4cf5fe's in all 1,800 towns
-(no new tell); the occupation and succession hooks print right on every newborn page (0 broken of 21 + 49); F3, F6, F8 hold.
-128-S10's class, run at the chair's word over every stored line-born record of C and V: clean beyond the six (D14).
-Findings 2 to 6 are for the next tip or the chair's ruling.
+STANDS WITH NAMED LIMITS. The stopper is cured: every saved occupied town of C and V prints, on the owner's page and in the PDF,
+exactly what the line printed (21 of 21, the sentence twice 0), and the whole stored class run again here is explained line for
+line (1,800 line-born records opened by fea8cff6b: 743 towns move, every line U2's grade row or DS-POW-6's advisory; 0
+unexplained, 0 doubled, 0 mixed). Births equal ab01c1481's in 1,800 of 1,800. Every gate is clean: the delta's slice 45 reds,
+all the shards' (0 new); typechecks 167 / 1,113; ESLint 0 errors; first paint +93 / +95 / +114 (the builder's exactly). The
+title-row leak is cured. NOT AS CLAIMED: 128-S12's displaced-card rule reads the roster before the enrichment and names the
+wrong card in 394 of 440 rerolls; it cured the two cases seen and makes a new unforced repeat that prints on the players' page
+(finding 1). I name it with count and predicate, as 128-S12 allows; if the chair holds the tip to its claim, it is the one fix
+(the merge must remove the cards the guard read), and nothing else blocks. Findings 2 and 3 are owner-facing words for the veto
+list with the facts that make them false; 4 to 7 are limits to know.
 
-## Findings
-1. **STOPPER (128-S10): a SAVED occupied town prints the collaborator sentence twice.** `src/domain/crisis/crisisHooks.js ::
-   CRISIS_HOOK_SLOTS.occupied` keys on "known faces." (f2935e0b4); the template stored on every town saved before the tip (the
-   line's and master's sentence) holds it too, and its old sentence stays. C dp-city-23, line-born record on the tip's own page,
-   Summary/Crisis and the PDF: "A resistance cell needs outside help: people who aren't known faces. The occupation's local
-   collaborators include Pilgrim Noll. The occupation's local collaborators include someone the players will recognise." The
-   line printed "…include Pilgrim Noll, someone the players will recognise." 6 of the 21 occupied towns of C and V (each with a
-   collaborator); the same `crisisHookFor` feeds the Overview, the Summary's copied text, the quick guide and the PDF. CONFIRMED.
-2. **F2's guard leaks on the reroll road, in two shapes.** (a) `src/generators/npcGenerator.js :: generateNPC` draws a titled
-   face's own row by a plain pick (`presentationOnce` guards only `getStressHistory`): V dp-city-15, reroll `rdd-V-dp-city-15-9`,
-   two innkeepers (the kept one seated at a namesake's slot) print "How they deal Friendly while the coin lasts; asks for payment
-   up front from anyone they have not seen before." twice (World/NPCs, both pages; 2 holders, 3 rows). (b) `src/generators/
-   generateSettlementPipeline.js :: regenNPCsPipeline` holds the kept lines AND the fresh card the keeper then displaces, a false
-   pigeonhole: V dp-city-22, `rdd-V-dp-city-22-4`, "Helpful in the small practical ways that don't invite scrutiny." twice (3
-   holders, 3 rows). My plant (44 towns, five kept cards each, 440 rerolls): P 48 unforced → T 2; the builder's plant: its 7, all
-   forced, 0 kept. Kept cards unchanged but their re-issued id in 880 of 880. The same on stored line-born towns. CONFIRMED.
-3. **F4: the walker names two of the arrival scene's three pools.** `src/generators/narrative/arrivalScene.js:52` draws
-   ARRIVAL_SCENES, `src/data/narrativeData.js :: STRESS_DESCS` and arrivalProse.js; STRESS_DESCS (the OWED line's own pool, 41
-   second-person spans) prints second-person lines on both pages in 204 of 1,800 towns (C/V `infiltrated`: "…where you are going
-   next, and who you know there."), unseen: a planted line there leaves the walker green. Also unseen and printing on both pages:
-   `crisisSummaryVantage.js` traveller rows (65 towns), `safetyProfile.js` (123), `SMALL_PLACE_TIER_LINES` (124). CONFIRMED.
-4. **F7's sentence is untrue for a lit town.** The frozen card itself, clicked (`SettlementCard.jsx :: handleExportFrozen`): an
-   unlit town prints a rite renamed after freezing renamed and drops a deleted one (true); a LIT save prints none of the DM's
-   traditions (canon: the mirror's 4; draft: no chapter). The default campaign preset lights traditions (`simulationRules.js`
-   ONE_REGEN), so every campaign town that has ticked is lit. CONFIRMED.
-5. **F6 made the Timeline Packet's own description false.** `src/pdf/variants.js :: PDF_VARIANTS.timeline_packet.description`,
-   shown on the export sheet: "Lean recap: cover, current state, timeline only." It now prints a Traditions chapter in an unlit
-   town with the DM's rites (8 of 8 variant x phase do). 915ed0c32's message calls it vetoable; it is not on the veto list. CONFIRMED.
-6. Small: the widened regex is literal ("any party prepared to" unseen); `tests/domain/crisisHooks.test.js`'s header still says
-   "someone here"; cccc7cae6's census of `presentation` writers omits the titled draw; every new test builds its hook from the
-   current catalog (none could see finding 1); `tests/lint/entropyRootCensus.walker.test.js:799`'s title still reads "36 in
-   src/domain, 47 whole-src" over its asserts of 35 and 46 (point 128's own, 0104043315, before this delta). READ / CONFIRMED.
+## Findings on fea8cff6b
+1. **128-S12's displaced-card rule names the wrong card, and makes a new unforced repeat (NEW; CONFIRMED).**
+   `src/domain/regenerationPreservation.js :: displacedSlotsOf` runs the merge's `chooseSlot` on the fresh roster BEFORE
+   `enrichNpcCoherence`; `mergePreservedNpcs` chooses on the ENRICHED roster, which the enrichment re-orders (430 of 440
+   rerolls) and lengthens with a minted face (130); `chooseSlot` scans same-role, same-category and its fallback from the
+   END, so the order picks the card. My plant (D1's, 440 rerolls, five kept cards by the product's roads) with an instrument
+   at both calls: the named set equals the merge's in 46 of 440; 640 cards named "displaced" survive, 640 the merge removes
+   were held. C dp-city-23, reroll `rdd-C-dp-city-23-1`: Hedwig Eisenberg (the chief magistrate) named displaced and KEPT,
+   so her line went unheld; Felix Uhl (the wizard) drew it: "Asks reasonable questions. Gives reasonable answers. Nothing out
+   of the ordinary." twice, two fresh cards, 2 holders on 3 rows, NOT forced, printed twice on the owner's page and twice on the players' page (World/NPCs); ab01c1481 held no repeat there. The two
+   leaks I found on ab01c1481 are gone (V dp-city-15 #9, V dp-city-22 #4: no repeat), the title-row cure holds; unforced 2 → 1,
+   the 1 new and of the cure's own making. The builder's "unforced 1 to 0 (the displaced card)" is true of its plant only.
+2. **F7's sentence is untrue for a lit town (STANDS from ab01c1481; the file untouched).**
+   `src/components/settlements/SettlementCard.jsx:511 :: handleExportFrozen`'s title: "Export this settlement as a PDF, yours
+   to keep even while frozen; it prints your own traditions as they are today." A LIT save prints none of the DM's traditions
+   (canon: the mirror's 4; draft: no chapter; `src/pdf/sections/Traditions.jsx:68`); the default campaign preset lights
+   traditions, so every campaign town that has ticked is lit. On the veto list as a newborn prints it, without the lit case.
+3. **F6 made the Timeline Packet's own description false (STANDS; the file untouched).** `src/pdf/variants.js:105 ::
+   PDF_VARIANTS.timeline_packet.description` "Lean recap: cover, current state, timeline only. For reviewing what changed." It
+   prints a Traditions chapter in an unlit town with the DM's rites (8 of 8 variant x phase). Not on the veto list.
+4. **F4's walker names two of the arrival scene's three pools (STANDS).** `src/data/narrativeData.js :: STRESS_DESCS` prints
+   second person on both pages in 204 of 1,800 towns (C/V infiltrated: "…where you are going next, and who you know there."),
+   unseen by `tests/lint/partyPlacingLines.walker.test.js`; the voice is the owner's (CUT-1), the instrument narrower than said.
+5. **The mill limit, measured (CONFIRMED).** U1 reworded ONE print-time twin key, the famine's (`src/data/stressTypes.js ::
+   STRESS_TYPE_PRINT_SIBLINGS`, read only by `crisisHookFor`); 18 of the 1,800 line-born records store it. Each mill removed
+   by the product's own REMOVE_INSTITUTION: the line prints its twin, "Someone here still has food put by, enough to matter.
+   They will sell it, but their price is not money. The players can intervene in how this plays out." (page and PDF, 18 of 18);
+   fea8cff6b prints the stored hook unchanged, C dp-village-117 "Sang Xu has stores laid in before the shortage, enough to
+   matter. They will sell, but their price is not money. The players can intervene in how this plays out." (PDF 18 of 18;
+   page 18 of 18). Every lever is still on the roster (the miller 13, the fishmonger 3, the granary keeper 2): no "grain
+   merchant" prints. A missing refinement, not a visible untruth (a living person named, no mill named), breaking the line's
+   declared rule (that hook needs a mill) in 1 % of saved towns, after the DM's act; a NEWBORN of the same seeds swaps to fea's own twin, 18 of 18: one state, two births, two hooks.
+6. **A stored occupied town keeps the line's party clause, by 128-S10 (2) (CONFIRMED).** 21 of 21 stored occupied towns print exactly the line's hook (finding (a));
+   the 15 with no collaborator cast keep "The occupation's local collaborators include someone the players will recognise.":
+   a collaborator the cast does not hold and the newborn of the same state does not claim (128-S9 cut it from newborns), on
+   the owner's page and the PDF only. By ruling (no stored text rewritten); for the owner to know.
+7. Small. The builder's (8): the two type regressions were the pre-push hook's (re-run at its commits: refused at 1d5d866db, +3, and bc352b800, +1; cured, 167); the two "lint reds" were
+   `tests/lint` walkers (`observedShapeReaders`, `domainAnyCastBaseline`), named by its own `tests/lint` run, not by the hook
+   (which runs ESLint). `tests/domain/crisisHooks.test.js:310` still says "with no collaborator cast, 'someone here'";
+   `tests/lint/entropyRootCensus.walker.test.js:799` still "36 … 47" over 35 and 46; the walker's regex literal. READ.
 
-(The ten answers follow.)
+## The chair's asks on the delta
+**(a) The occupied cure (CONFIRMED; D18).** My own fixtures: the 21 occupied towns of C and V born and STORED by the line,
+opened by fea8cff6b. The PDF (the real exporter): 21 of 21 equal to the line's PDF of the same record, the collaborator
+sentence twice 0. The owner's page (the whole page walked, every view): 21 of 21 equal to the line's render; the players' page and the session screen print no hook. The whole stored class (all 1,800 line-born records, owner's page, session, players'
+page, against the line's render): 743 towns move (749 on ab01c1481), every moved line U2's players' grade row (696 towns) or DS-POW-6's advisory less its party clause (61); the occupation hook 0, UNEXPLAINED 0, a sentence twice 0, a mixed line 0, the session screen 0. WHAT EACH PRINTS, one state, two births: a collaborator in the cast: STORED "A
+resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include Pilgrim Noll,
+someone the players will recognise." (the line's words; C dp-city-23), NEWBORN "… The occupation's local collaborators include
+Pilgrim Noll." (6 of 21 each); no collaborator: STORED "… include someone the players will recognise.", NEWBORN "A resistance
+cell needs outside help: people who aren't known faces." (15 of 21 each). Never both forms in one hook. The same fact where a
+collaborator exists; where none exists the stored town still says the occupation has a collaborator the players will
+recognise, which the newborn does not say and the cast cannot back: the vague sentence 128-S9 cut, kept on the 15 stored towns
+by 128-S10 (2) ("no stored text rewritten"), owner's page and PDF only (the players' page and session print no hook). Not a
+contradiction; a stale presumption, named (finding 6).
 
-## The ten questions
+**(b) The reroll guard (CONFIRMED; D19).** My plant again on fea8cff6b: 440 rerolls, 13 with a line twice, 1 NOT forced, NEW
+(finding 1); my two from ab01c1481 gone; kept cards unchanged in 440 of 440. Births: 1,800 of 1,800 equal to ab01c1481's on
+both hashes (C 900, V 900). The named residue (a birth's titled rows unguarded): 0 of 1,800 births hold a title row twice (31
+towns, 34 repeats: 25 trait-pool, 9 overlay, all forced). The same plant on the 44 LINE-BORN STORED records rerolled by fea8cff6b: the same 13, the same 1 unforced (C dp-city-23 #1).
 
-### (1) F2, the reroll (CONFIRMED; D1, D2, D10, D14)
-My own plant, not the builder's: 44 towns (C town/city/metropolis/village, V town/city; none of the 40 the builder re-ran), up to
-five kept cards each made by the product's own roads (the inline secret edit, the one DM edit that sets `_authored`, on an
-overlay-row card, a titled face and a trait-line card; an old save's padlock; an ADD_NPC person), ten rerolls each as the store
-calls them (no mode: rebalance): 440. P → T: rerolls with a line twice 59 → 14; a kept card's line 57 → 9; unforced 48 → 2
-(finding 2). Kept cards: every byte but the re-issued id equal in 880 of 880 readings; all kept (5/5 or 4/4); the added person
-is dealt no line. The builder's 7 "pigeonholes", re-run on its own plant and classed in the FINAL roster: all forced (4 holders on
-3 rows), all fresh + fresh, none the kept card's; each prints its line twice on the owner's and the players' page. Of MY 14
-forced repeats, 7 take the KEPT card's line (the trait pass wraps to the pool's first line; the overlay's all-held pick): the
-guard does not prefer to repeat a fresh card's line. The other roads, executed on 15 towns: ADD_NPC, a pillar's KILL_NPC then
-ASSIGN of a new successor, EXPOSE_CORRUPTION's successor, the tick's successor (`successorNpc`), the history reroll: none writes
-a dealing line or makes a repeat; undo and import copy stored lines (READ); the lock carry and the DM layer's re-derive are
-dormant or closed to every account (READ); a remote build rerolls through the stale edge bundle (named limit 1).
+**(c) The named limit, by a plant (CONFIRMED; D20).** U1 reworded ONE print-time twin key, the famine's hook (the line's key ends "The players can intervene in how this plays
+out."); the plague's and the religious conversion's keys are byte-equal on fea8cff6b, so their 8 and 16 stored keyed hooks of
+the 1,800 keep their twins: no other stored hook's twin breaks. 18 of the 1,800 line-born records store the reworded key, each
+in a town with a mill and a lever in the cast. The plant: every grain mill removed by the product's REMOVE_INSTITUTION. The line
+prints its twin, page and PDF, 18 of 18; fea8cff6b prints the stored hook unchanged, page and PDF, 18 of 18 (C dp-village-117:
+"Sang Xu has stores laid in before the shortage, enough to matter. They will sell, but their price is not money. The players can
+intervene in how this plays out."); a newborn of the same seed swaps to fea's own twin, 18 of 18. What a user sees: the hook as
+before the loss, naming a person still in the town and no mill: not false on its face; a MISSING REFINEMENT (the line's declared
+rule refuses that hook without a mill), 1 % of saved towns, only after the DM's act. "A grain merchant" prints only if a DM's
+cast edit also drops the lever (READ); the builder's "naming a merchant the place now lacks" prints in none of the 18.
 
-### (2) F5, the words (CONFIRMED; D6, D9, D3)
-Newborns: 21 occupied (6 with a collaborator, 15 without: C 8, V 7), 49 succession; every hook printed (owner's Summary/Crisis
-only; never the session screen or the players' page) has the right form, 0 broken: no "include" without a name, no double space,
-no double stop, no space before a stop, no stray lower case. The six named are alive cards of their town whom the same tab's cast
-row names as collaborators (e.g. "collaborates: Pilgrim Noll · corrupt, with ties to the underworld"). LINE → TIP on the 70: lost
-only ", someone the players will recognise" (6), 128-S9's vague sentence (15), "have each approached the players for support"
-(49). 0ec4cf5fe → TIP on the 70, every line: only those hook lines. The tension's clause prints at most twice a page (69 towns,
-Overview and History, the line's own). Saved towns: finding 1.
+**(d) The refused reds (CONFIRMED; D21).** Re-run at the builder's own commits: the type ratchet refuses 1d5d866db (+1 generateSettlementPipeline.js, +2
+representatives.js) and bc352b800 (+1 regenerationPreservation.js, `trim` on unknown), and passes cc9f83474 and fea8cff6b (167);
+the two walkers are red at cc9f83474 (observedShapeReaders: reads 2,199 → 2,201, identities 1,553 → 1,554; domainAnyCastBaseline:
+an any-hole against allowance 0) and green at bc352b800. Each cured in code; nothing weakened: no ceiling, baseline or allowance
+moved but the lighting census (+5 titles, +3 suites), no `any`, `ts-ignore` or `eslint-disable` added, the line's one `any`
+removed. One correction: the "two lint reds" were `tests/lint` walkers found by the builder's own run, not the pre-push hook
+(which runs ESLint, clean).
 
-### (3) F3, F4, F7 (CONFIRMED; D4)
-F3 prints as "Two guild houses are now openly bidding for anyone willing to source a substitute supply." in the composer's preview
-and the PDF Timeline: true, grammatical. F4: plants W1–W7: the walker sees its three pools and its regex forms, nothing else
-(finding 3). F7: true for an unlit frozen town, untrue for a lit one (finding 4).
+**(e) Mutants (CONFIRMED; D22).** Thirteen, each one replacement in fea8cff6b's `src`, the named files run (unmutated first: 25 files, 327 of 327).
+The builder's three KILLED (E01 the stored-sentence guard removed, E12 the displaced slots not handed on, E13 the kept lines not
+handed to the representatives). My ten: 8 KILLED (the name without its comma; a no-holder stored hook rewritten; the lead read
+whole; the slot carrying nothing; no displaced slot; no kept line; the displaced card's dealt line held; the title row unheld);
+2 SURVIVE: E08, the overlay's STARTING held set counting the displaced card again (92 of 92 green: no test reads the order of
+the deal), and E11, a birth's titled rows guarded town-wide so births move (181 of 181 green: no test pins a birth's title
+rows; "no birth moves" rests on the corpus run alone). Red first (ab01c1481's `src`, fea8cff6b's two changed test files): 4 red
+of 47, the four new arms each red for its own cause; the no-cast arm (C dp-thorp-81) is green on ab01c1481 too (it guards, it
+does not prove). No arm can see finding 1: every one passes while the rule names the wrong card.
 
-### (4) F6 (CONFIRMED; D5)
-Every variant x phase of an unlit town prints the DM's rites (8 of 8), the ToC lists the chapter; a lit town none (residue (e)).
-Producers: the export sheet, the draft export, the frozen card (all the owner's, all pass the library); the single-dossier page
-passes none (its buyer is an anonymous hero visitor). No player-reachable page offers a PDF; the World Book's player mode prints
-no traditions. Finding 5.
+**(f) First paint and the phone floor (CONFIRMED; D23).** My own build of fea8cff6b: exit 0; first paint raw 1,211,878 / gzip 386,925 / Brotli 324,733, against my build of the
+line (1,211,785 / 386,830 / 324,619) +93 / +95 / +114, against ab01c1481 (−180 / −11 / +178, also my build) +273 raw: the builder's
+figures exactly; its dist reds the line's 13, title for title. `/settlements` phone floor at fea8cff6b: the census 9 of 9,
+floored 867.
 
-### (5) Nothing else moved (CONFIRMED; D7, D9, D14)
-My tip run against my line run (both executed here): births 636, owner's page 667, session 259, players' page 1,473, players'
-grades 1,798, owner's grades 0; the 636 the same towns as 0ec4cf5fe's. Against 0ec4cf5fe (the builder's stored run, which my
-line run and my predecessor's runs reproduce on every hash): births 70 = the 21 occupied + 49 succession, the owner's page in those
-70 only, session 0, PLAYERS' PAGE 0 of 1,800, grades 0. No new tell: the players' page, its trust row and its length are byte-
-equal to 0ec4cf5fe's in every town; the 70 moved lines are owner-only hooks.
+## The start file's ten questions (as executed; on ab01c1481 where the delta does not touch them, on fea8cff6b where it does)
+(1) **F2** (D1, D2, D10, D14 on ab01c1481; D19 on fea8cff6b). On ab01c1481 my plant (440 rerolls, five kept cards by the
+product's roads) found 2 unforced repeats of 14; the builder's 7 all forced; the other roads (ADD_NPC, KILL_NPC then ASSIGN,
+EXPOSE_CORRUPTION's and the tick's successors, the history reroll) deal no line; undo and import copy stored lines; a stored
+town rerolls as a newborn does. On fea8cff6b: 13 of 440, 1 unforced, NEW (finding 1); kept cards unchanged 440 of 440. On the line-born stored records rerolled by fea8cff6b: the same.
+(2) **F5's words** (D6, D9; `stressTypes.js` untouched by the last delta, the slot re-run in (a)). Newborns, 21 occupied + 49
+succession: 0 broken; in fea8cff6b's PDF the 21 newborn hooks print 128-S9's two forms (6 named, 15 cut). Saved towns: (a).
+(3) **F3, F4, F7** (D4; files untouched): F3 true and grammatical; F4 finding 4; F7 finding 2.
+(4) **F6** (D5; file untouched): 8 of 8 variant x phase print an unlit town's rites, a lit town none; finding 3.
+(5) **Nothing else moved** (D7, D9, D14 on ab01c1481; D19, D18 on fea8cff6b): fea8cff6b's births equal ab01c1481's in 1,800 of
+1,800, so against the line the same 636 towns and against 0ec4cf5fe the same 70; ab01c1481's players' page equal to
+0ec4cf5fe's in 1,800 of 1,800 (no new tell); the last delta's only print-time change is the slot's stored-lead branch, which
+no newborn template holds (READ; the 21 newborn PDFs CONFIRMED). Stored records: (a).
+(6) **The tests** (D11, D15 on ab01c1481; D22 on fea8cff6b): ab01c1481's (the previous delta's eight test files): red first 13 of 87, F8's two mutants killed, my 17: 15 killed,
+D13 equivalent, D16b a reason's words. fea8cff6b's two changed files: (e) above.
+(7) **The slice and the gates** (D16 on ab01c1481; D23 on fea8cff6b). ab01c1481: the builder's slice (1,023 files) 24 red files
+/ 42 tests, exactly its count, every one a shards' red; with `tests/lint` (the line's three) and the outside six, 46 reds in
+25 files, each red at the line too, 0 new; typechecks 167 / 1,113; ESLint 0 errors; `npm run build` on the line 1,211,785 raw,
+ab01c1481 −180 raw / −11 gzip / +178 Brotli (the builder's figures exactly), its dist reds the line's 13. fea8cff6b: the delta's own slice (385 files: the 37 naming a changed function, `tests/lint`, `tests/architecture` and `tests/build`
+whole, ab01c1481's 25 red files): 5,078 tests, 45 red in 26 files, all the shards' known reds, 0 new, 44 red on ab01c1481 too and
+the 45th red on the line's own build; `tests/lint` the line's three; typechecks 167 / 1,113; ESLint 0 errors; build exit 0,
+first paint +93 / +95 / +114 against the line (+273 raw against ab01c1481), the builder's exactly; dist reds the line's 13.
+(8) **The `/settlements` phone floor** (D8; D23): ab01c1481 867 (joined with point 129 at 39ff911a4: 866). fea8cff6b: 9 of 9, floored 867 (no component touched); the join with 129's final sha not re-run.
+(9) **Named limits and the veto list** (D12, D13, D20): the earlier four stand (the two edge bundles stale; the 7 quotes, not
+re-counted; the arrival voice the owner's; the occupied slot's own sentence). The last delta's two: the mill twin, measured
+(finding 5); a birth's titled rows unguarded, true and reaching 0 of 1,800. NOT named by the tip, named here: findings 1, 2, 3,
+6, and a stored town's other party clauses (49 succession hooks; the line's event seeds). The veto list now holds DS-POW-6's
+cut clause as printed (V dp-city-120, the same 61 towns my run counts); not on it: the Timeline Packet's description, and F7's
+lit case.
+(10) **The rulings**: below.
 
-### (6) The tests (CONFIRMED; D11, D15)
-The delta's 8 changed test files (and 2 registers), read (D11) and run. Red-first (0ec4cf5fe's `src`, the tip's 8 changed test files, by name):
-13 red of 87: the 12 new arms, each red for the delta's own change (F2 3, F5 5, F6 1, F7 1, the walker 2), and A4, a known red
-of the line, red on both. The three tests moved by meaning (the `/settlements` census at 867, the sample's `window: null`, A5's
-35/46) are green on 0ec4cf5fe's `src` with the tip's words: test-only cures of three of the shards' 63 (the line's 60 + 3).
-F8's two mutants KILLED by an assertion (M13b 3 of 11, M18 1 of 9). My own 17 on the delta's lines: 15 KILLED; D13 EQUIVALENT
-(handing the lit chapter the DM's rites changes nothing: `src/pdf/sections/Traditions.jsx:68` drops them when lit); D16b
-SURVIVES (HBF-101's reason reverted to the seeded week; no test reads a register reason's words, and it prints nowhere). No
-test can see finding 1 (every hook arm builds its template from the current catalog), finding 2's two shapes, or F7 on a lit save.
-
-### (7) The slice and the gates (CONFIRMED; D16)
-(PENDING)
-
-### (8) The `/settlements` phone floor (CONFIRMED; D8)
-At T the census is 9 of 9 with `/settlements` floored 867. On the merged source of T and point 129's tip (now 39ff911a4; `src`
-merges clean, three registers conflict), with T's census file, the census measures 866: 128's motif chip +1, 129's Provenance chip
-−1. The join records 866 once, by the census's door, both causes named (129's own two reds there: the `/world` route gone, the
-route floor 36 → 35).
-
-### (9) The named limits and the veto list (D12, D13)
-1. The two edge bundles: TRUE (READ, counted: the line's occupation and succession sentences and "The players arrive as" still
-   in both, no guard). 2. "The fourth unit re-plans 7 quotes in 6 towns": my predecessor's count, not re-counted by me; this tip's
-   pages equal 0ec4cf5fe's but the 70 hook lines, so it stands. 3. The arrival scenes' voice: TRUE as the owner's; the walker's
-   instrument is narrower than the family (finding 3). 4. "The occupied slot carries its own sentence": TRUE (6 of 21 print it),
-   and it is the slot that doubles a saved town (finding 1). NOT NAMED and true: a stored town keeps its line's dealing repeats
-   (149 towns print one twice, newborns 31); a stored event log keeps the line's party-placing seeds. The veto list
-   (`OWNER-VETO-128b.md`) holds every sentence the delta changed, as a newborn prints it: F15, F7, the occupation hook's two forms,
-   the succession hook (READ against the `src` diff). Not on it: the Timeline Packet's description (finding 5).
-
-### (10) The chair's rulings 128-S4 to 128-S9
-128-S4: sound; built as ruled (the arm moved by meaning; the null-window sweep spot-checked on three readers). 128-S5: the
-condition on A5 held (one `createPRNG(` site); the slice it ordered (direct importers) is TOO NARROW as a stand-in for the shards:
-no slice test hands a hook an earlier engine's stored template (finding 1), and seven test files that pin a changed word sit
-outside it. 128-S6: sound at this tip; the join measures 866 (8). 128-S7: F2 "town-scoped on every road" BLIND to the titled-row
-writer and to the displaced card (finding 2); F4 "names the pool" TOO NARROW (finding 3); F5 BLIND to saved towns (finding 1);
-F6 "every owner-facing export variant" TOO WIDE for the Timeline Packet as described (finding 5); F3, F8 sound. 128-S8: sound
-(the filler refused). 128-S9: (1) sound for newborns, BLIND to stored templates; (2) the sentence BLIND to lit towns (finding 4).
-128-S10 (the chair's answer to my stopper): the right bar; its class run here is clean beyond the six.
+## The chair's rulings 128-S4 to 128-S12
+128-S4: sound. 128-S5: the condition on A5 held; its slice (direct importers) TOO NARROW as a stand-in for the shards (no slice
+test hands a hook a stored template). 128-S6: sound (867; the join 866). 128-S7: F2 "town-scoped on every road" blind to the
+titled row and the displaced card; F4 too narrow; F5 blind to saved towns; F6 too wide for the Timeline Packet as described;
+F3, F8 sound. 128-S8: sound. 128-S9: (1) sound for newborns, blind to stored templates (cured since); (2) its sentence blind to
+lit towns (finding 2). 128-S10: the right bar, and its (2) is built exactly (21 of 21, page and PDF, as the line printed);
+its consequence is finding 6. 128-S11: sound for code that composes at print; BLIND to an ACT on a stored town before its
+print: the mill twin (finding 5) is that class, and the bar's render, born not played, cannot reach it (the builder found it
+by enumerating keys); a reroll of a stored town is the same class (run here: a stored town rerolls into finding 1 as a newborn does). 128-S12: (1) sound, the agreement held;
+(2) the title-row cause cured as ruled; the displaced-card cause NOT cured as built (finding 1): the ruling's own fallback,
+"named with count and predicate", is met here by the reader, not by the tip; "pigeonholes" corrected; births unmoved; (3) the
+advisory on the veto list as printed: yes.
 
 ## What I did NOT check
-The whole suite (no shard set on this tip); a real browser (jsdom and react-pdf element trees only); the AI narration, the AI
-desk and the AI copy; a world-pulse advance (the tick's successor by its function only); master's own saves (line-born records
-stand for them: master stores the same occupation sentence, read); the import's normaliser beyond reading; the 7 quotes in 6
-towns against the line; Foundry's export rendered; tr_TR and phone widths; my savedpage probe had no warm-up (every finding it
-carries was re-checked warmed).
+The whole suite (the slices and `tests/lint` only); a real browser (jsdom and react-pdf element trees); the AI narration, desk
+and copy; a world-pulse advance; master's own saves (line-born records stand for them: master's occupied slot and sentence are
+the line's, read); a DM's cast edit dropping a famine lever (READ: it is what prints "A grain merchant" after a mill is lost);
+the import's normaliser beyond reading; the 7 quotes in 6 towns against the line; Foundry's export rendered; phone widths; the
+join with point 129's final sha 3be789566 (measured at 39ff911a4 only); my predecessor's one-keeper plant on fea8cff6b (the
+builder's figure, 7 forced, not re-run).

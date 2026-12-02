@@ -1,0 +1,30 @@
+{"files":385,"tests":5078,"passed":4898,"failed":45,"redFiles":26,"known":45,"NEW":0,"suiteErrors":0}
+RED FILES:
+  3	tests/build/engineBundleReplay.test.js
+  1	tests/build/engineServiceCore.test.js
+  4	tests/build/engineServiceStoreParity.test.js
+  2	tests/data/dossierStateProseProjection.contract.test.js
+  2	tests/domain/editWorldFactResources.test.js
+  2	tests/domain/faithObservationFloorWf0.test.js
+  4	tests/domain/mergeLadderHeldKeys.test.js
+  1	tests/domain/worldFactRederive.test.js
+  1	tests/generators/generationForkCensus.test.js
+  1	tests/generators/hookThemeDraws.test.js
+  1	tests/generators/institutionBudgetPromise.test.js
+  1	tests/generators/nameHeldThroughAssembly.test.js
+  2	tests/generators/pipelinePinnedChoosers.test.js
+  3	tests/generators/pipelinePinnedMode.test.js
+  1	tests/generators/powerEconomyFreshness.test.js
+  1	tests/generators/rosterFinalUnderHeldRoster.test.js
+  1	tests/generators/x46NpcBand.test.js
+  1	tests/lint/proseComposed.walker.test.js
+  2	tests/lint/proseCorpusBytes.test.js
+  1	tests/lint/siteCoherenceRatchet.test.js
+  1	tests/property/dmLayerGoldenIsolation.test.js
+  3	tests/property/editCorpusRatchet.test.js
+  1	tests/property/espionageDormancyFence.test.js
+  1	tests/property/generatorGoldenMaster.test.js
+  3	tests/property/generatorGoldenMasterLit.test.js
+  1	tests/ui/safetyReaderBytes.test.jsx
+NEW (not among the known reds):
+SUITE ERRORS:

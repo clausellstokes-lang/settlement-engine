@@ -368,20 +368,24 @@ They will sell, but their price is not money. The players can intervene in how t
 (the fact `institution: mill` false on both trees after the grain mill alone, 18 of 18): the LINE prints its twin, "Someone
 here still has food put by, enough to matter. They will sell it, but their price is not money. The players can intervene in
 how this plays out." (18 of 18); fea8cff6b prints the stored hook unchanged, "Sang Xu has stores laid in before the
-shortage, …" (18 of 18). In every one the lever is a cast member still on the roster (the miller 12, the fishmonger 4, the
+shortage, …" (18 of 18). In every one the lever is a cast member still on the roster (the miller 13, the fishmonger 3, the
 granary keeper 2), so the slot names a living person: NO "A grain merchant" prints in any of the 18. "A grain merchant"
 would print only with the lever gone from the cast; the engine's stored cast keeps a killed lever (`effectiveCastOf` filters
 only a DM's cast edit, READ), so only a DM's cast edit dropping the lever reaches it (not planted).
 **Verdict on the limit:** what a user sees is the hook as it was before the mill was lost, naming a person who is still in the
 town; the words do not mention the mill, so nothing printed is false on its face. It breaks the line's own DECLARED rule (the
 main hook `needs: ['institution: mill']`; on the line a refused hook gives way to its twin), and a NEWBORN famine town on
-fea8cff6b swaps (its stored key is fea's own; READ here, the run below). So: a missing refinement, not a visible untruth, in 18 of 1,800 saved
+fea8cff6b swaps (its stored key is fea's own; executed, 18 of 18, below). So: a missing refinement, not a visible untruth, in 18 of 1,800 saved
 line-born towns (1 %), reached only after the DM removes the mill; the builder's wording "naming a merchant the place now
 lacks" is not what prints in any of them.
 The PDF (the real exporter, `tools/probes/pdfocc`, canon dossier, every text leaf; 07:27 UTC): each of the 18 planted towns'
 PDF prints what its page reader prints: the LINE's "Someone here still has food put by, …" 18 of 18, fea8cff6b's "{lever} has
 stores laid in before the shortage, …" 18 of 18. The LINE's page (savedpage, owner's Summary/Crisis): the twin, 18 of 18.
-(fea's page render failed to LOAD at 07:27, its helper not yet in that tree; re-run at the gates chain's start.)
+fea8cff6b's page (re-run 08:34 UTC, its helper now in the tree): the stored hook, 18 of 18 (C dp-village-117 Summary/Crisis
+"Sang Xu has stores laid in before the shortage, …"). **A NEWBORN** (the same 18 seeds born by the tip, fea8cff6b's births;
+the plant again, 08:40 UTC; `results/c-mill-fea-newborn.jsonl`): 18 of 18 swap to fea's own twin, "Someone here still has food
+put by, enough to matter. They will sell it, but their price is not money." So one state, two births: the stored town keeps the
+lever's stored hook, the newborn swaps.
 
 ## D18. (a) THE OCCUPIED CURE ON MY OWN STORED FIXTURES (CONFIRMED where executed)
 The 21 occupied towns of C and V (6 with a collaborator cast: C dp-city-23, dp-metropolis-132, dp-town-32, dp-village-86;
@@ -430,3 +434,75 @@ the session screen 0. The 21 occupied towns' owner's-page hook lines equal the l
 Summary/Crisis: "…The occupation's local collaborators include Pilgrim Noll, someone the players will recognise."); none on
 the players' page or the session screen. So the builder's claim (1) holds on my own run, page side: the line's text or the
 tip's form whole, never both, 0 unexplained (its PDF side for the 61 advisory towns not re-run by me; the 21 occupied PDFs are).
+**The page** (savedpage, the owner's page walked whole with the session screen and the players' page, re-run 08:34 to 08:40 UTC
+once its helper was in the tree; `tools/fea-occ.mjs`, `results/a-occ-*.`): the stored record on fea8cff6b's page equals the
+LINE's page of it in **21 of 21**; a sentence twice 0; the newborn page prints 128-S9's forms (6 named "…include {name}.",
+15 cut "…people who aren't known faces."), the stored 6 "…include {name}, someone the players will recognise." and 15 "…include
+someone the players will recognise."; neither the session screen nor the players' page prints the hook. (a) CONFIRMED whole.
+**The new repeat on the page** (`tools/probes/rrpage` on fea8cff6b, the rerolled C dp-city-23 #1 rendered whole, warmed; 08:40
+UTC; `results/b-rrpage-fea-C-dp-city-23-1.jsonl`): "How they deal Asks reasonable questions. Gives reasonable answers. Nothing
+out of the ordinary." printed TWICE on the owner's page and TWICE on the players' page (World/NPCs), 62 dealing lines each.
+
+## D22. (e)/(6) THE TESTS OF THE LAST DELTA: RED FIRST, AND MUTANTS (CONFIRMED where executed)
+**Red first** (ab01c1481's `src` with fea8cff6b's two changed test files and two fixtures, `/home/user/wt/rf2`, by name, 08:40
+UTC; `results/e-redfirst-ab01c1481-src-fea-tests.txt`): **4 red of 47**: the C dp-city-23 stored arm, the general arm of 21
+(each red for the doubled sentence), the C dp-city-1 displaced arm and the C dp-town-27 title-row arm. The C dp-thorp-81 arm (no
+cast) is GREEN on ab01c1481 too: the no-cast path already printed as stored there, so that arm guards, it does not prove the
+cure. The same two files on fea8cff6b: 47 of 47. What none of them can see: finding 1 (the reroll arms assert only that no
+FRESH card holds a KEPT card's line; the new repeat is fresh + fresh); a stored town after an act (the mill).
+**My plant on the LINE-BORN STORED records** (`tools/probes/rrs` on fea8cff6b: each of the 44 towns the record my line run
+stored, edited and rerolled by fea8cff6b's code, 440 rerolls; 08:43 to 08:44 UTC; `results/b-rrs-fea*`): 13 with a line twice,
+**1 NOT forced, the same C dp-city-23 #1** (fresh + fresh, 2 holders on 3 rows); kept cards unchanged 440 of 440. A saved
+town rerolls into the new leak exactly as a newborn does.
+**Mutants on fea8cff6b** (`tools/rd-mutants.py` in `/home/user/wt/mut`, a plain copy of fea8cff6b's `src` and `tests`; the 25
+named test files first run unmutated: 25 files, 327 of 327 passed; each mutant one exact replacement, its files run by name
+through `scripts/gate-tail.sh`, the file restored byte-equal; 08:44 to 08:53 UTC; `results/e-mutants-fea.tsv`,
+`results/mutants-fea.json`). KILLED = a test FAILED BY AN ASSERTION.
+- **The builder's three:** E01 (128-S10's stored-sentence guard removed) KILLED, 2 of 67 (crisisHooks: the C dp-city-23 arm and
+  the general arm); E12 (the displaced slots not handed on) KILLED, 1 of 92; E13 (the kept lines not handed to the
+  representatives) KILLED, 1 of 92.
+- **My ten:** E02 (the name without the line's comma) KILLED 2 of 67; E03 (a no-holder stored hook REWRITTEN at print, its
+  collaborator sentence cut) KILLED 2 of 67; E04 (the lead read as the whole sentence) KILLED 2 of 67; E05 (the occupied slot
+  carries nothing) KILLED 2 of 67; E06 (displacedSlotsOf names no slot) KILLED 1 of 92; E07 (keptDealingOf holds no line)
+  KILLED 5 of 92; E09 (the displaced card's dealt line held after its deal) KILLED 1 of 92; E10 (the title row drawn with
+  nothing held on a reroll) KILLED 1 of 92. **E08 SURVIVED** (the overlay's STARTING held set counts the displaced card again:
+  92 of 92 green): no test reads the order of the deal, so half of the displaced rule is unpinned. **E11 SURVIVED** (a BIRTH's
+  titled rows guarded town-wide, so births move: 181 of 181 green across the 11 birth-side people files): no test pins a
+  birth's title rows; "no birth moves" rests on the corpus run (D19) alone.
+- Tally: 13 run, 11 killed, 2 survivors (E08 a real gap in the displaced arm; E11 a gap behind the births claim). None of the
+  13 can see finding 1: every arm passes on fea8cff6b while the rule names the wrong card in 394 of 440 rerolls.
+
+## D21. (d) THE FOUR REDS THE BUILDER'S TIP REFUSED, RE-RUN AT ITS OWN COMMITS (CONFIRMED; `/home/user/wt/hist`, 09:35 to 09:40 UTC)
+`npm run typecheck:ratchet` BY NAME through `scripts/gate-tail.sh` at each commit (`results/d-gates-and-refusals.txt`):
+- **1d5d866db** (the cure as first written): exit 1, `src/generators/generateSettlementPipeline.js: 1 error(s) (baseline 0) — +1`,
+  `src/generators/people/representatives.js: 2 error(s) (baseline 0) — +2` ('_heldDealing' not in the first argument's type).
+- **cc9f83474** (declared on the argument): exit 0, 167 of 167.
+- **bc352b800** (the lines as their own parameter, the cast typed): exit 1, `src/domain/regenerationPreservation.js: 1 error(s)
+  (baseline 0) — +1` ('trim' on unknown). **08cc1f25e** (the flatMap narrowing) is fea8cff6b's `src`: 167 of 167 (below).
+`tests/lint/observedShapeReaders.walker.test.js` and `tests/lint/domainAnyCastBaseline.test.js` BY NAME:
+- **cc9f83474**: exit 1, 6 red of 66: observedShapeReaders 2 ("expected { reads: 2201, identities: 1554, … } to deeply equal
+  { reads: 2199, identities: 1553, … }", files 446 → 447: `settlement?._heldDealing`, a field no writer writes), and
+  domainAnyCastBaseline 4 ("src/domain/regenerationPreservation.js: 1 any-holes (allowance 0)").
+- **bc352b800**: 66 of 66.
+So all four refusals are real and each is cured in code. One correction to the claim's words: the two type regressions were the
+PRE-PUSH HOOK's (its ratchet); the two "lint reds" were `tests/lint` walkers, named by the builder's own `tests/lint` run (the
+hook runs ESLint, which was clean). WEAKENED NOTHING (READ, the whole `git diff ab01c1481 fea8cff6b`): no ceiling, baseline or
+allowance moved but the lighting census (+5 titles, +3 suites, the five new arms); no `any`, `ts-ignore`, `ts-expect-error` or
+`eslint-disable` added, the line's one `any` cast removed; the first argument's type back to ab01c1481's.
+
+## D23. (f), (7) AND (8) ON fea8cff6b: THE DELTA'S SLICE, THE GATES, THE BUILD, THE FLOOR (CONFIRMED; `tools/rd-chain-fea2.sh`)
+- **The delta's slice** (385 files BY NAME, 4 parts, 08:53 to 09:32 UTC; `results/f-slice-fea-*`): the 37 test files that name a
+  function the delta changed, `tests/lint` whole (238), `tests/architecture` and `tests/build` whole, and the 25 files red on
+  ab01c1481 (the file list kept). 5,078 tests, 4,898 passed, **45 red in 26 files, all 45 among the shards' known reds, 0 new,
+  0 suite errors**; against ab01c1481's own runs (`<scratch>/ab01-all`: its slice, `tests/lint`, the outside six) 44 red there
+  too; the 45th (`tests/build/engineServiceCore.test.js`, "the bundle's runGenerationRequest equals the in-process core…") was
+  in none of ab01c1481's runs and is red on the line's own build (D16). `tests/lint`: the line's three files only
+  (proseComposed.walker 1, proseCorpusBytes 2, siteCoherenceRatchet 1); the lighting census and the two walkers above green.
+- **The typechecks and ESLint at fea8cff6b** (09:32 to 09:35 UTC): "OK — no type regressions (167 error(s), ceiling 167)";
+  "no strict-type regressions (1113 errors, ceiling 1113)"; ESLint 0 errors, 39 warnings (ab01c1481's 39).
+- **The `/settlements` phone floor** (09:40 UTC): `tests/components/phoneChromeFloor.census.test.js` 9 of 9 at fea8cff6b; the
+  census row floored 867 (the last delta touches no component). The join with point 129's final sha 3be789566: not re-run.
+- **`npm run build` at fea8cff6b** (`tools/rd-build.sh`, 09:40 to 09:44 UTC; `results/f-build-fea.txt`): exit 0; the first
+  paint (8 files) raw 1,211,878, gzip 386,925, Brotli 324,733: against the line **+93 raw, +95 gzip, +114 Brotli**, against
+  ab01c1481 +273 raw: the builder's figures exactly (its "+273 for the reroll code" too); VERIFY_DIST `tests/build`: the SAME
+  13 reds as the line's, title for title.
