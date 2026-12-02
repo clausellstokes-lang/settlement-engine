@@ -92,6 +92,18 @@ describe('(2) a name one of the identity rules folds into another power\'s is re
   });
 });
 
+describe('(2) every rule is asked, not one: the world pulse\'s and the ladder\'s slugs stop at 80 characters', () => {
+  it('two names alike in their first 80 slugged characters: one power, by stablePart and ladderFactionKey (not by factionIdFromName)', () => {
+    const long = 'Merchant Guilds of the Long Northern Shore and the Seven Bridges of the River Ascent Company';
+    const rec = clone(town);
+    rec.powerStructure.factions.find((/** @type {any} */ f) => f.faction === OTHER).faction = long;
+    const to = `${long} Two`;
+    expect(factionIdFromName(to)).not.toBe(factionIdFromName(long));
+    expect(stablePart(to)).toBe(stablePart(long));
+    expect(powerNameHeldBy(rec, OWN, to)).toEqual({ kind: 'power', name: long });
+  });
+});
+
 describe('(3) the power\'s own variants are allowed, where they are new to the town\'s text (124e-19 (1))', () => {
   it('"Merchant Guilds" to "Merchant  Guilds" and to "MERCHANT GUILDS", and back; "merchant guilds" is already written here', async () => {
     const i = town.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OTHER);

@@ -44,6 +44,14 @@ function roundTrips(text, O, N) {
 /** the power's place in a text, whatever form names it there @param {string} t @param {string[]} forms */
 const placeOf = (t, forms) => t.replace(new RegExp(forms.map(esc).join('|'), 'g'), '§');
 
+describe('124e-21: THE ORDER BUILT returns the record\'s own sentence-head article form', () => {
+  test('"The Merchant Guilds hold the market." (the leaf\'s start, as NAMES-1 writes it) to "The Iron Hand" and back: byte for byte', () => {
+    for (const text of ['The Merchant Guilds hold the market.', 'Ask anyone. The Merchant Guilds hold the market.']) {
+      expect(roundTrips(text, 'Merchant Guilds', 'The Iron Hand').once).toEqual([text, text]);
+    }
+  });
+});
+
 describe('124e-21: a "The"-opening name, renamed and put back (the limit named)', () => {
   for (const N of ['The Iron Hand', 'The Hand']) {
     test(`${N}: every cell is the same power at the same place; never "The The"; stable; 1,120 of 1,680 byte for byte`, () => {

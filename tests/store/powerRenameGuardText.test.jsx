@@ -125,6 +125,15 @@ describe('124e-20: the door\'s scan reads the cascade\'s own homes (one list)', 
   });
 });
 
+describe('124e-19 (1): a KEY home that IS the name (the cascade moves it by equality)', () => {
+  it('a person\'s membership naming a power no longer here: renaming a power to that name is refused', () => {
+    const rec = clone(town);
+    rec.npcs[0].memberships = [...(rec.npcs[0].memberships || []), { power: 'Old Lantern Order' }];
+    expect(powerNameHeldBy(town, OWN, 'Old Lantern Order')).toBe(null);
+    expect(powerNameHeldBy(rec, OWN, 'Old Lantern Order')).toEqual({ kind: 'carried', name: 'Old Lantern Order', carrier: null, of: 'text' });
+  });
+});
+
 describe('124e-19 (1): every door reads the save\'s copy', () => {
   it('the staged queue does not admit a word only the copy holds', async () => {
     const st = storeWith(town);
