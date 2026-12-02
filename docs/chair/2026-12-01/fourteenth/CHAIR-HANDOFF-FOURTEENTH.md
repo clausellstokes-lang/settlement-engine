@@ -2092,3 +2092,20 @@ finding outside the leak; pull request #74.
   record does; the reader's walk tool run on the tip, its 148 nodes to 0 or to named classes; the born put-backs still refused after 124e-20
   counted by class (the 116 known; any other class comes to the chair before the tip); the seven mutants; the undo's 6 tokens with 124e-15.
   Then ONE addendum by the reader; THE CUT RULE.
+- 08:07 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-24` and, after a re-send `now`, `ACK 124e-20, 124e-22, 124e-23` (three rulings sent `next` had not
+  joined its turn; the test of 124e-20 and the pin of 124e-22 were already built by its own reading). ITS FIRST PAINT at 28159759d: +1,922 raw
+  against the line (past the +700 signed; +1,270 since 3e0d0a95d; the growth in the eager chunks): it brings it under +700 or the figure and
+  its cause to the chair before the tip.
+- 08:07 UTC on 2026-12-02: **#77: THE LOCKFILE BUMP WAS REFUSED BY THE PRE-PUSH HOOK, RIGHTLY; A GOVERNED RUNG IS ORDERED (a chair act); THE BROWSER JOB'S
+  CANCELLATION IS THE RUNNER'S.** (1) `package-lock.json` is a DETECTOR SOURCE of the observed-shape register: the hook's whole-suite run
+  red on `tests/lint/observedShapeReaders.walker.test.js` ("a DETECTOR SOURCE drifted since the mint — that needs a governed migration, not
+  a re-freeze"); the unpushed commit dropped from the chair's local branch; #77 stays at 2fc6d1f40. The door is the register's own schema
+  rung, as a9d469ecb / b6c0bb2ed did for the October advisories (schema 25); the register on production's tree stands at 28. ORDERED: a
+  builder, DEPS-WS (`prompts/START-DEPS-WS.txt`, Opus high, `lane/deps-ws-osr-2026-12-02` from #76's head 67e9ec480): the lockfile's
+  `ws` entry alone 8.21.0 to 8.23.1, the next rung in two acts, an empty reconciliation, the gates, no pull request; its branch is then
+  merged into #77's by the chair. NO separate reader: the chair reads its diff against the precedent's, and the hook's whole suite and CI
+  stand behind it. THE WORKING LINE holds the same `ws` and will red the same job: its own rung is A DEBT OF THE CLOSE (after master is
+  merged in). (2) `Chromium end-to-end` on 2fc6d1f40 was CANCELLED at its 25-minute limit: the step "Install Playwright browsers" took 19
+  minutes (16 for the whole job on #76's head); no end-to-end test drives the removed field or knob (grep by the chair); ONE re-run of the
+  failed jobs is requested when the run finishes. (3) ONE comment posted on #77 saying both. Green so far on #77: lint, both type ratchets,
+  build and dist, coverage floors, the Deno edge tests, the golden master, browser performance, the Cloudflare preview.
