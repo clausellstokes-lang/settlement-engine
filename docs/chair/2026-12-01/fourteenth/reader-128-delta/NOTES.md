@@ -223,3 +223,33 @@ who aren't known faces." and that with "The occupation's local collaborators inc
 would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right."). The same catalog text
 also prints in the Compendium ("At the table: …") and the stressor picker. Not on it (not a wording): the saved town's doubled
 sentence (D3). HBF-101's reason and the variants' comments print nowhere.
+
+## D14. THE CHAIR'S 128-S10 CLASS (its message of 02:28 UTC, read 03:16 UTC): STORED LINE-BORN TOWNS OPENED BY THE TIP
+The bar (128-S10): a stored town prints either exactly what the line printed or the tip's new form whole, never both.
+**Campaign time** (`tools/probes/storedcamp`: made on the LINE (`RR_MODE=make`: a city holding the four responding powers, the 10
+events of READER 128's p128b probe answered by the LINE's `generateFactionResponses` and stored as log entries; the town lit
+with the LINE's founding mirror, each record given one of the six conditions), then opened on the TIP (`RR_MODE=render`);
+`results/s10-campaign-*.txt`), CONFIRMED:
+- the PDF Timeline of the stored log: the tip prints EXACTLY the line's 15 stored seeds, party clauses and all ("A junior factor
+  approaches the party with…", "Two guild houses are now openly bidding for any party willing to source a substitute supply.");
+  a FRESH event on the tip previews the tip's words ("…for anyone willing…"). The line's own; nothing doubled or mixed.
+- the Plot Hooks tab of the stored lit town: every tradition hook prints the TIP's wording whole (composed at view time from the
+  stored mirror record; `plotHooks.js:632` → `traditionHook`), e.g. "The Common Procession came apart this year. Someone profited
+  from the disgrace, or arranged it." where the line printed "…The party may be the ones to find out who." Nothing mixed.
+**The PDF of the six** (`tools/probes/pdfocc`, the real exporter, line-born records; `results/s10-pdf-line-born-on-tip.jsonl`):
+all six print the doubled sentence in the document too; C dp-thorp-81 (no collaborator) prints the line's stored sentence.
+**The whole corpus, stored** (`tools/rds.measure.jsx`, `rds-run.sh`: each town the STORED record of my line run, born and stamped
+by the line's code, opened and rendered by the tip's code; `tools/s10-diff.mjs`; `results/s10-stored-class-diff.txt`), CONFIRMED.
+My line run equals the builder's stored `measure/line` and `measure/line4` on every hash of 1,800 towns; my tip run against my
+line run: births 636, the owner's page 667, the session 259, the players' page 1,473, the players' record 124, the owner's grades
+0, the players' grades 1,798 (my predecessor's figures, both ends now executed here). Stored line-born records on the tip
+against the same records on the line: 749 towns move; EVERY moved line is one of three: (a) a players' Foundations grade row
+(U2, derived at view: the tip's form whole), 696 towns; (b) the Systems/Power advisory (DS-POW-6, drawn at view), 61 towns, each
+EXACTLY the line's text less "; every one of them is a thread the party can pull."; (c) the occupation hook, the 6 (D3). The
+session screen: 0. Doubled sentences (one sentence twice, or two opening with the same five words) among the moved lines: the 6
+only. Lines mixing a sentence only the line prints with one only the tip's newborns print: the 6 only.
+**The dealing lines, stored:** 149 stored towns print a "How they deal" line twice on the tip's page, the same 149 as on the line
+(the line's own, printed as stored); the tip's newborns 31. **The reroll of a stored town** (`tools/probes/rrs`, my plant on the
+line's stored records, the tip's `regenNPCsPipeline`; `results/s10-rr-line-born-on-tip.jsonl`): 440 rerolls, kept cards
+unchanged in 440, 14 with a repeat, the same 2 unforced (V dp-city-15 #9, V dp-city-22 #4) as on newborns (D1).
+SENT TO THE CHAIR (04:5x UTC): "the class is clean beyond the six", with (1) to (4) above.

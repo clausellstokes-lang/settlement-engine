@@ -1,0 +1,28 @@
+tip-stored	pdf-timeline	Hook: A junior factor approaches the party with a fast-money proposition involving 'reorganized' goods.Religious Authorities: Religious Authorities offers prayers but takes no decisive action.F2/F4/F11 temp
+tip-stored	pdf-timeline	Hook: A captain offers the party gold to identify whoever set the fire: accuracy not strictly required.Merchant Guilds: Merchant Guilds mobilizes import contracts to fill the gap, offering grain on credit. 
+tip-stored	pdf-timeline	Hook: A dockworker overhears guild leadership talking about timing. They knew the granary was vulnerable.Religious Authorities: Religious Authorities opens public kitchens and frames the food crisis as a mo
+tip-stored	pdf-timeline	Hook: A young acolyte begs the party to escort relief carts past hostile checkpoints.F3/F5 temple, watch · corruption exposedYear 2, ThawMilitary/Guard: Military/Guard purges visible offenders publicly whil
+tip-stored	pdf-timeline	Hook: A rookie watch member begs the party for help. They have evidence pointing higher up than anyone wants to look.Merchant Guilds: Merchant Guilds takes no public action yet.Religious Authorities: Religi
+tip-stored	pdf-timeline	Hook: A cleric quietly approaches the party with evidence of similar corruption inside the temple itself.F6/F13 watch, thieves · a leader killedYear 2, ThawMilitary/Guard: Military/Guard declares martial co
+tip-stored	pdf-timeline	Hook: A wrongly-accused merchant offers the party a fortune to clear their name before the watch makes the charge stick.Merchant Guilds: Merchant Guilds takes no public action yet.Religious Authorities: Rel
+tip-stored	pdf-timeline	Hook: A junior priest claims to have witnessed something the high clergy is suppressing.F7/F14 watch, thieves · a refugee waveYear 2, ThawMilitary/Guard: Military/Guard fortifies the gates and demands paper
+tip-stored	pdf-timeline	Hook: A refugee family offers the party shelter in exchange for help getting past the watch checkpoint.Merchant Guilds: Merchant Guilds takes no public action yet.Religious Authorities: Religious Authoritie
+tip-stored	pdf-timeline	Hook: A refugee child claims to have seen something on the road the temple wants kept quiet.F8 watch · a raidYear 2, ThawMilitary/Guard: Military/Guard mobilizes for a counter-strike. Reservists are called 
+tip-stored	pdf-timeline	Hook: The captain offers the party a contract: track the raiders to their hideout.Merchant Guilds: Merchant Guilds takes no public action yet.Religious Authorities: Religious Authorities interprets the atta
+tip-stored	pdf-timeline	Hook: A senior officer asks the party to look into the new captain's background.Merchant Guilds: Merchant Guilds takes no public action yet.Religious Authorities: Religious Authorities watches in silence an
+tip-stored	pdf-timeline	Hook: A retired captain reaches out, claiming someone inside the watch enabled the attack.Merchant Guilds: Merchant Guilds hires private guards for warehouses while quietly cultivating the criminals now mov
+tip-stored	pdf-timeline	Hook: The Guild seeks a small group willing to scout the route and report on what closed it. Quietly, before competitors do.Religious Authorities: Religious Authorities positions its relief networks as the 
+tip-stored	pdf-timeline	Hook: Two guild houses are now openly bidding for any party willing to source a substitute supply.Religious Authorities: Religious Authorities watches in silence and continues its rites.
+tip-stored	plot-hooks-tab	The Common Procession came apart this year. Someone profited from the disgrace, or arranged it.
+tip-stored	plot-hooks-tab	The failure of The Harvest Offering has soured the mood in Markazpur; muttered blame is hardening into sides.
+tip-stored	plot-hooks-tab	Since The Common Procession was forced under, a quiet resistance has gathered around its memory in Markazpur. The overlord wants names.
+tip-stored	plot-hooks-tab	Since The Harvest Offering was forced under, a quiet resistance has gathered around its memory in Markazpur. The overlord wants names.
+tip-stored	plot-hooks-tab	For the first time in memory, The Common Procession went unheld in Markazpur, and people are uneasy about what it means.
+tip-stored	plot-hooks-tab	Markazpur set aside The Harvest Offering this year, and the older folk call it an ill omen.
+tip-stored	plot-hooks-tab	With the occupation ended, Markazpur keeps The Common Procession openly again for the first time in years. Old scores are being settled under cover of the celebration.
+tip-stored	plot-hooks-tab	The Harvest Offering has returned to Markazpur now the overlord is gone, but the first free keeping stirs up who collaborated and who resisted.
+tip-stored	plot-hooks-tab	The triumph of The Common Procession has made Markazpur the envy of its neighbours; someone means to spoil it.
+tip-stored	plot-hooks-tab	On the strength of The Harvest Offering's triumph, a bold claim is being made in Markazpur. A rival is already moving to answer it.
+tip-stored	plot-hooks-tab	The Common Procession, brought by newcomers, has taken root in Markazpur, and it chafes against the older custom.
+tip-stored	plot-hooks-tab	The Harvest Offering arrived with the newcomers and now rivals the city's own observances; someone in Markazpur means to see it gone, and someone else to see it crowned.
+tip-fresh	preview	Hook seed: Two guild houses are now openly bidding for anyone willing to source a substitute supply.

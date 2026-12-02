@@ -1,0 +1,105 @@
+// READER 128 DELTA (2026-12-02), the chair's 128-S10 class: MY REROLL PLANT ON STORED LINE-BORN TOWNS (rr.probe with ONE change:
+// each town is the STORED record of RR_STORED/t/<corpus>-<seed>.json.gz, born and stamped by the LINE, then edited and rerolled
+// by THIS tree's code). The rest is rr.probe's header:
+// READER 128 DELTA (2026-12-02): MY OWN REROLL PLANT (not the builder's, not my predecessor's). A READER's probe: nothing in
+// the tree changes. Run identically on 0ec4cf5fe and on ab01c1481 (rr-probe.sh copies it in as an untracked file).
+//
+// THE PLANT. 44 born towns of C and V (sizes village..metropolis, seeds NOT in the predecessor's 25 C towns / 15 V cities).
+// In each, up to FOUR kept cards made by the product's own roads:
+//   K1 a card wearing a coherence-overlay row (NPC_PRESENTATION_MODES): the DM edits its secret (userEdits.applyUserEdit,
+//      the inline card's one edit path, npcComponents.jsx :: applyUserEditAction('npc', idx, 'secret.what', …));
+//   K2 a TITLED face wearing one of its title's own rows (poolMap.titleLinesFor(title).presentations): its secret edited;
+//   K3 a card wearing a trait-pool line (dealingLines.js DEALING_POOL_OF_FIRST_LINE): its secret edited;
+//   K4 a card an OLD SAVE padlocked (`locked: true`, the roster-row padlock retired 2026-09-17: rebalance keeps it);
+//   K5 a person the DM ADDED by an event (mutateSettlement ADD_NPC: event canon, kept; it is dealt no line).
+// (A KILL_NPC or ASSIGN card is NOT kept: killNpc stamps removedByEventId only, so it tags 'generated'/'draft'.)
+// Then ten people rerolls per town as the store calls them (settlementRegenAction.js: regenNPCsPipeline(settlement,
+// settlement.config, { locks }) with NO mode, i.e. rebalance; an explicit seed so the run repeats).
+// READ OFF EACH REROLL: every "How they deal" line held twice (classed overlay / trait / title / other; who holds it: a
+// keeper with a fresh card, two fresh, two keepers); whether it is FORCED (the class's holders in the final roster exceed
+// the class's rows); each keeper before and after, byte for byte but its id (the merge gives a keeper its slot's id).
+// Writes one JSON line per reroll to RR_OUT, and the rerolled town of every reroll that holds a repeat to RR_OUT.towns/.
+import { describe, it, expect } from 'vitest';
+import { appendFileSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const storedOf = (corpus, row) => JSON.parse(gunzipSync(readFileSync(`${process.env.RR_STORED}/t/${corpus}-${row.seed}.json.gz`)).toString('utf8')).town;
+const OUT = process.env.RR_OUT || '/tmp/rr.out';
+const say = (o) => appendFileSync(OUT, `${JSON.stringify(o)}\n`);
+const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
+const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+const { NPC_PRESENTATION_MODES } = await import('../../../../../../../src/data/npcData.js');
+const { DEALING_POOL_OF_FIRST_LINE } = await import('../../../../../../../src/data/people/dealingLines.js');
+const { titleLinesFor } = await import('../../../../../../../src/generators/people/poolMap.js');
+const { applyUserEdit } = await import('../../../../../../../src/domain/userEdits.js');
+const { mutateSettlement } = await import('../../../../../../../src/domain/events/mutate.js');
+await dens.loadGenerationLawPayloads();
+const t = (s) => (typeof s === 'string' ? s.trim() : null);
+const MODE_OF = new Map(); for (const [m, rows] of Object.entries(NPC_PRESENTATION_MODES)) for (const r of rows) MODE_OF.set(t(r.behaviour), m);
+const POOL_OF = new Map(); for (const lines of DEALING_POOL_OF_FIRST_LINE.values()) for (const l of lines) POOL_OF.set(t(l), lines.map(t));
+const titleRowsOf = (card) => { const tl = card?.title ? titleLinesFor(card.title) : null; return tl && Array.isArray(tl.presentations) ? tl.presentations.map((p) => t(p.behaviour)) : []; };
+const lineOf = (c) => t(c?.presentation?.behaviour);
+const classOf = (line, holders) => {
+  if (MODE_OF.has(line)) return { cls: 'overlay', set: NPC_PRESENTATION_MODES[MODE_OF.get(line)].map((r) => t(r.behaviour)), key: MODE_OF.get(line) };
+  if (POOL_OF.has(line)) return { cls: 'trait', set: POOL_OF.get(line), key: POOL_OF.get(line)[0].slice(0, 40) };
+  const tr = holders.map(titleRowsOf).find((rows) => rows.includes(line));
+  if (tr) return { cls: 'title', set: tr, key: holders.map((c) => c.title).join('|') };
+  return { cls: 'other', set: [line], key: '' };
+};
+const plans = { C: JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json', 'utf8')) };
+const pickRows = (c, size, from, n) => plans[c].filter((r) => r.size === size).slice(from, from + n).map((r) => [c, r]);
+const ROWS_ALL = [...pickRows('C', 'town', 25, 10), ...pickRows('C', 'city', 15, 10), ...pickRows('C', 'metropolis', 0, 4), ...pickRows('C', 'village', 10, 4),
+  ...pickRows('V', 'town', 30, 8), ...pickRows('V', 'city', 15, 8)];
+const ROWS = process.env.RR_ROWS ? ROWS_ALL.slice(0, Number(process.env.RR_ROWS)) : ROWS_ALL;
+const SEEDS = Number(process.env.RR_SEEDS || 10);
+const TOWNDIR = `${OUT}.towns`; mkdirSync(TOWNDIR, { recursive: true });
+const strip = (c) => { const { id: _id, ...rest } = c || {}; return JSON.stringify(rest); };
+
+describe('rr', () => {
+  it('kept cards through people rerolls', () => {
+    let rolls = 0;
+    for (const [corpus, row] of ROWS) {
+      const born = storedOf(corpus, row);
+      const town = JSON.parse(JSON.stringify(born));
+      const npcs = town.npcs || [];
+      const used = new Set();
+      const find = (pred) => { const i = npcs.findIndex((c, k) => !used.has(k) && pred(c)); if (i >= 0) used.add(i); return i; };
+      const k1 = find((c) => MODE_OF.has(lineOf(c)));
+      const k2 = find((c) => titleRowsOf(c).includes(lineOf(c)));
+      const k3 = find((c) => POOL_OF.has(lineOf(c)));
+      for (const [k, tag] of [[k1, 'K1'], [k2, 'K2'], [k3, 'K3']]) if (k >= 0) applyUserEdit(npcs[k], 'secret.what', `READER-PLANT ${tag}: the DM's own secret for ${npcs[k].name}.`, { editedAt: '2026-12-02T00:00:00.000Z' });
+      const k4 = find((c) => typeof lineOf(c) === 'string' && !c._authored);
+      if (k4 >= 0) npcs[k4].locked = true;
+      let edited = town;
+      const added = mutateSettlement({ settlement: edited, event: { id: `rr-add-${row.seed}`, type: 'ADD_NPC', targetId: 'Reader Plant', payload: { name: 'Reader Plant', role: 'a traveller the DM added' } } });
+      if (added && Array.isArray(added.npcs) && added.npcs.length === npcs.length + 1) edited = added;
+      const k5 = edited === added ? added.npcs.length - 1 : -1;
+      const before = new Map((edited.npcs || []).map((c) => [String(c.id), c]));
+      const keptBefore = (edited.npcs || []).filter((c) => c && (c._authored || c.locked === true || c.causeEventId || c.appliedAt || c.createdByEventId || c.canonStatus === 'canon'));
+      for (let s = 0; s < SEEDS; s++) {
+        const out = pipe.regenNPCsPipeline(edited, edited.config || born.config, { seed: `rdd-${corpus}-${row.seed}-${s}` });
+        rolls++;
+        const after = out.npcs || [];
+        const pres = out._preservation?.preserved || [];
+        const keeperIds = new Set(pres.map((p) => String(p.id)));
+        const keepers = pres.map((p) => ({ p, now: after.find((c) => String(c.id) === String(p.id)), was: before.get(String(p.fromId)) }));
+        const changed = keepers.filter((k) => !k.now || strip(k.now) !== strip(k.was)).map((k) => {
+          const a = k.was || {}; const b = k.now || {};
+          return { name: k.p.name, keys: [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((x) => x !== 'id' && JSON.stringify(a[x]) !== JSON.stringify(b[x])) };
+        });
+        const byLine = new Map();
+        after.forEach((c, i) => { const l = lineOf(c); if (!l) return; const g = byLine.get(l) || []; g.push(i); byLine.set(l, g); });
+        const repeats = [...byLine].filter(([, g]) => g.length > 1).map(([line, g]) => {
+          const holders = g.map((i) => after[i]);
+          const { cls, set, key } = classOf(line, holders);
+          const classHolders = after.filter((c) => set.includes(lineOf(c))).length;
+          const who = holders.map((c) => (keeperIds.has(String(c.id)) ? 'keeper' : 'fresh')).sort().join('+');
+          return { line, n: g.length, cls, key, rows: set.length, classHolders, forced: classHolders > set.length, who, titles: holders.map((c) => c.title || null) };
+        });
+        const rec = { corpus, seed: row.seed, size: row.size, s, cards: after.length, kept: pres.length, keptBefore: keptBefore.length, K: { k1, k2, k3, k4, k5 }, addedLine: k5 >= 0 ? lineOf(after.find((c) => c?.name === 'Reader Plant')) ?? null : 'n/a', changed, repeats };
+        say(rec);
+        if (repeats.length) writeFileSync(`${TOWNDIR}/${corpus}-${row.seed}-${s}.json`, JSON.stringify({ town: { ...edited, ...Object.fromEntries(Object.entries(out).filter(([k]) => k !== '_preservation')) }, rec }));
+      }
+    }
+    expect(rolls).toBe(ROWS.length * SEEDS);
+  }, 3_600_000);
+});

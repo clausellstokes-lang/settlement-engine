@@ -1,0 +1,84 @@
+/** @vitest-environment jsdom */
+/**
+ * READER 128 DELTA (2026-12-02), the chair's 128-S10 class, CAMPAIGN TIME: what a town SAVED on the line holds past birth,
+ * opened by the tip. Two halves, one file, run on two trees:
+ *   RR_MODE=make   (on the LINE): a born city holding the four responding powers; the 10 events of READER 128's p128b probe
+ *                  answered by THIS tree's `generateFactionResponses` and stored as the apply path stores a log entry; the
+ *                  town lit with THIS tree's founding mirror (`deriveFoundingTraditions`), each record given one of the six
+ *                  campaign conditions; also printed here: the PDF Timeline's hook lines and the Plot Hooks tab's tradition
+ *                  hook lines (what the LINE prints). Writes RR_OUT.json.
+ *   RR_MODE=render (on the TIP): the same stored JSON opened: the PDF Timeline of the stored log, the Plot Hooks tab of the
+ *                  stored lit town; and the composer's preview of a FRESH event (the tip's own words).
+ * Every printed line goes to RR_OUT as `<mode>\t<place>\t<text>`. A READER's probe; nothing in either tree changes.
+ */
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { render, cleanup } from '@testing-library/react';
+const MODE = String(process.env.RR_MODE);
+const OUT = String(process.env.RR_OUT);
+const say = (...a) => appendFileSync(OUT, `${a.join('\t')}\n`);
+const state = { customContent: { traditions: [] } };
+vi.mock('../../../../../../../src/store/index.js', () => {
+  const useStore = (sel) => sel(state);
+  useStore.getState = () => state; useStore.subscribe = () => () => {};
+  return { useStore, default: useStore };
+});
+vi.mock('../../../../../../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../../../../../../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} })));
+const R = '../../../../../../../src/';
+const pipe = await import(`${R}generators/generateSettlementPipeline.js`);
+const dens = await import(`${R}domain/density/densityCreateBoundary.js`);
+const { generateFactionResponses } = await import(`${R}domain/events/factionResponses.js`);
+const { PreviewPanel } = await import(`${R}components/settlement/eventComposer/PreviewPanel.jsx`);
+const { Timeline } = await import(`${R}pdf/sections/Timeline.jsx`);
+const { default: PlotHooksTab } = await import(`${R}components/new/tabs/PlotHooksTab.jsx`);
+const { deriveFoundingTraditions } = await import(`${R}domain/traditions/genesis.js`);
+await dens.loadGenerationLawPayloads();
+afterEach(cleanup);
+function collectText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) collectText(n, out); return out; }
+  if (typeof node === 'object') { if (typeof node.type === 'function') return collectText(node.type(node.props), out); return collectText(node.props?.children, out); }
+  return out;
+}
+const EVENTS = [
+  ['F1 merchant · a market damaged', { type: 'DAMAGE_INSTITUTION', targetId: 'institution.market_square' }],
+  ['F2/F4/F11 temple, watch, thieves · a granary damaged', { type: 'DAMAGE_INSTITUTION', targetId: 'institution.granary' }],
+  ['F3/F5 temple, watch · corruption exposed', { type: 'EXPOSE_CORRUPTION', targetId: 'faction.watch' }],
+  ['F6/F13 watch, thieves · a leader killed', { type: 'KILL_LEADER', targetId: 'npc.leader', payload: { importance: 'pillar' } }],
+  ['F7/F14 watch, thieves · a refugee wave', { type: 'REFUGEE_WAVE', targetId: 'settlement' }],
+  ['F8 watch · a raid', { type: 'RAID_OR_MONSTER_ATTACK', targetId: 'settlement' }],
+  ['F9 watch · a corrupt captain appointed', { type: 'ASSIGN_NPC_TO_ROLE', targetId: 'npc.someone', payload: { role: 'captain', quality: 'corrupt' } }],
+  ['F10 thieves · a watch house damaged', { type: 'DAMAGE_INSTITUTION', targetId: 'institution.watch_house' }],
+  ['F12 thieves · a trade route cut', { type: 'CUT_TRADE_ROUTE', targetId: 'route.north' }],
+  ['F15 merchant · a resource depleted', { type: 'DEPLETE_RESOURCE', targetId: 'resource.timber' }],
+];
+const CONDS = { failure: { lastOutcome: 'failure' }, cancelled: { lastOutcome: 'cancelled' }, triumph: { lastOutcome: 'triumph' },
+  suppressed: { suppressedBy: 'the overlord' }, restored: { mutationLog: [{ kind: 'restoration' }] }, adopted: { adoptedFrom: 'the newcomers' } };
+const timelineHooks = (town, entries) => { const text = collectText(Timeline({ settlement: town, narrativeMode: false, vm: { eventLog: entries } })).join(''); return [...text.matchAll(/Hook: (.*?)(?=Hook: |SettlementForge|$)/g)].map((m) => `Hook: ${m[1].slice(0, 200)}`); };
+const tabHooks = (lit, needles) => { const { container } = render(<PlotHooksTab settlement={lit} />); const leaves = [...container.querySelectorAll('*')].filter((e) => e.children.length === 0).map((e) => (e.textContent || '').trim()).filter(Boolean); cleanup(); return leaves.filter((l) => needles.some((n) => l.includes(n))); };
+
+describe('stored campaign-time', () => {
+  it(MODE, () => {
+    if (MODE === 'make') {
+      const town = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-0', customContent: {} });
+      const entries = EVENTS.map(([label, event]) => ({ appliedAt: '2026-12-01T00:00:00.000Z', event: { ...event, inWorldDate: 'Year 2, Thaw' }, narrativeSummary: label, deltas: [], factionResponses: generateFactionResponses(town, event) }));
+      const mirror = deriveFoundingTraditions(town);
+      const recs = Object.entries(CONDS).flatMap(([cond, fields]) => mirror.slice(0, 2).map((r, i) => ({ ...r, id: `${r.id}-${cond}-${i}`, ...fields })));
+      const lit = { ...town, traditions: recs };
+      writeFileSync(`${OUT}.json`, JSON.stringify({ town, entries, lit, names: recs.map((r) => String(r.name)) }));
+      for (const h of timelineHooks(town, entries)) say('line', 'pdf-timeline', h);
+      for (const h of tabHooks(lit, recs.map((r) => String(r.name)))) say('line', 'plot-hooks-tab', h);
+    } else {
+      const { town, entries, lit, names } = JSON.parse(readFileSync(String(process.env.RR_STORED), 'utf8'));
+      for (const h of timelineHooks(town, entries)) say('tip-stored', 'pdf-timeline', h);
+      for (const h of tabHooks(lit, names)) say('tip-stored', 'plot-hooks-tab', h);
+      const fresh = generateFactionResponses(town, EVENTS[9][1]);
+      const { container } = render(<PreviewPanel preview={{ factionResponses: fresh, deltas: [], narrativeSummary: '', warnings: [], event: EVENTS[9][1] }} />);
+      for (const el of container.querySelectorAll('div')) { const t = (el.textContent || '').trim(); if (/^Hook seed: /.test(t) && el.children.length === 0) say('tip-fresh', 'preview', t); }
+    }
+    expect(true).toBe(true);
+  }, 600_000);
+});

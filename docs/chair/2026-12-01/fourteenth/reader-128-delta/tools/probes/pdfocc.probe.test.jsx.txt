@@ -1,0 +1,41 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * READER 128 DELTA (2026-12-02), the chair's 128-S10 class: the PDF of a STORED town (RR_FILES: { town } records born by
+ * ANOTHER tree), exported by THIS tree's real exporter (react-pdf's `pdf` captured), every text leaf of the document read; the
+ * lines matching RR_GREP kept. A READER's probe; nothing in the tree changes.
+ */
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+const renderedElements = [];
+vi.mock('@react-pdf/renderer', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, pdf: (element) => { renderedElements.push(element); return { toBlob: async () => new Blob(['%PDF-'], { type: 'application/pdf' }) }; } };
+});
+vi.mock('../../../../../../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn(), paidAction: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+const origCreate = globalThis.URL.createObjectURL; const origRevoke = globalThis.URL.revokeObjectURL;
+beforeAll(() => { globalThis.URL.createObjectURL = () => 'blob:pdf'; globalThis.URL.revokeObjectURL = () => {}; });
+afterAll(() => { globalThis.URL.createObjectURL = origCreate; globalThis.URL.revokeObjectURL = origRevoke; });
+function collectText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) collectText(n, out); return out; }
+  if (typeof node === 'object') { if (typeof node.type === 'function') return collectText(node.type(node.props), out); return collectText(node.props?.children, out); }
+  return out;
+}
+const GREP = new RegExp(String(process.env.RR_GREP || 'collaborators include'), 'i');
+describe('stored pdf', () => {
+  it('each stored town', async () => {
+    const { generateSettlementPDF } = await import('../../../../../../../src/utils/generateSettlementPDF.js');
+    const { SettlementPDF } = await import('../../../../../../../src/pdf/SettlementPDF.jsx');
+    for (const f of JSON.parse(readFileSync(String(process.env.RR_FILES), 'utf8'))) {
+      const { town } = JSON.parse(readFileSync(f, 'utf8'));
+      renderedElements.length = 0;
+      await generateSettlementPDF(town, { phase: 'canon', variant: 'canon_dossier' });
+      const text = collectText(SettlementPDF(renderedElements[0].props)).join('\n');
+      const hits = text.split('\n').filter((l) => GREP.test(l));
+      appendFileSync(String(process.env.RR_OUT), `${JSON.stringify({ file: f.split('/').pop(), hits })}\n`);
+    }
+    expect(true).toBe(true);
+  }, 900_000);
+});
