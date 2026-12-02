@@ -1858,3 +1858,17 @@ finding outside the leak; pull request #74.
   (an addendum); a failing chain with no refused act outside the named limits then takes 124e OUT OF THIS RELEASE to the ids point; no
   further round.** THE CHAIR'S RECORD ON THIS GUARD: 124e-10 two exact names; 124e-12 / 13 another entity's name; 124e-17 a derived id;
   124e-19 the town's whole text: three widenings in ninety minutes, each from the reader's measurement, none from the chair's foresight.
+- 05:43 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-19` (05:40; 124e-18 read): building, the tip held until the reader's FINAL.
+- 05:43 UTC on 2026-12-02: **A STOPPER ON 124d (the sixth reading, on 412d798ac; CONFIRMED, its `zz_r6_walk`): A CHAIN WITH NO REFUSED ACT FAILS; RULING K12-S26 AND
+  THE SAME CUT RULE.** The guard (`personRenameCollision`: `personShieldsOf`'s held and forms) lets a person take a SERVICE's exact name;
+  `personRename.js :: personHoldsNameAlone` counts a service as a holder; the next rename leaves the copy's references under the service's
+  name: C dp-hamlet-139 "Fang Sun (the dairy farmer)" to "Hospitality" (its lodging service) and back: the record returns, 7 copy leaves stay
+  (`frictionPoints[0].who` "Hospitality", `[1].who` "Hospitality and Fang Sun (the stable keeper)", `[2].who` "Hospitality, Feudal
+  Stewardship"); the line puts them back. **RULED K12-S26 (sent `now`, same delta as K12-S25):** THE GUARD IS "A NEW NAME MUST BE NEW TO THIS
+  TOWN'S TEXT AND TO EVERY HOLDER TEST": refused when any arm the cascade would run for N as an old name hits anywhere in the record or the
+  save's copy at the door, or any holder test the cascade consults finds a holder of N (every kind it counts), or a name lookup cannot tell N
+  from another card (K12-S25); the cascade's own arms and tests; the census of holder kinds beside the census of lookups; FOR THE OWNER the
+  share of the engine's own person names, and of 200 plain first-name-plus-surname pairs, that the door refuses over 200 towns; the born token
+  case checked for a person; one sentence more for a hit in plain text; text arriving later a NAMED LIMIT. The builder HOLDS its tip until
+  FINAL 6 is forwarded. **THE CUT RULE, as for 124e: the tip is read ONCE more (an addendum); a failing chain with no refused act outside the
+  named limits then takes 124d OUT OF THIS RELEASE to the ids point; no further round.**
