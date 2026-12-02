@@ -1,3 +1,11 @@
+# PERSON-RENAME 4 — LIVE STATE, updated 16:35 UTC on 2026-12-02: K12-S38 LANDED (END (B), K12-S41); K12-S40's REDS CURED OR NAMED
+
+- **The cure:** the text arm's by-word exemption removed (one filter); his own name is set aside by occurrence (K12-S37's mask). Red first `results/cut3/s38-red-first.txt`; the three recipes, L19's pin ("Jade Ahau" to "Ahau" refused, here L22).
+- **CONFIRMED at 987a5568e4's code:** the 200-town shares byte-equal before and after (`s38-share.json`); the whole touching set 1,514 of 1,518 (the line's editCorpusRatchet 3 and the named phone census row); `tests/lint` 3,457 of 3,462 (the line's 4 and the census, by its door); typecheck 167 and strict 1,113.
+- **Next:** the census by its door; ONE push; "G K12-S38/S40: <sha>"; then idle.
+
+---
+
 # PERSON-RENAME 4 — LIVE STATE, updated 13:40 UTC on 2026-12-02: K12-S37 BUILT; THE TIP IS THIS COMMIT
 
 - **READER 124d ADDENDUM 7 on 3ee4b445c: STANDS WITH NAMED LIMITS** (the cut rule met; 124d stays in the release). One finding, ruled CURED (K12-S37): a name that holds his own name ("Old <P>", "Sir <P>", "<P> the Elder", "Young <P>"), then the put-back, was refused. The text arm now masks what his own rename rewrites (`personRewriteFormsOf`, the cascade's own steps) before it looks for the new name. Red first `results/cut3/s37-red-first.txt`; mutants M37, M37b red (58 planted, 57 red, W4 equivalent).

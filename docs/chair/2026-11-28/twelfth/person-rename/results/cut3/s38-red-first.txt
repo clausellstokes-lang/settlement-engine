@@ -1,0 +1,42 @@
+    384|     const before = snap();
+    385|     const out = await S().renameNPC(at(), word);
+    386|     expect(out?.refused, `"${via}" to "${word}": refused (the word sta…
+       |                                                                                                ^
+    387|     expect(snap(), 'nothing moved').toBe(before);
+    388|   }
+ ❯ tests/store/personRenameGuardWide.test.js:393:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > K12-S38: a word of his OWN present name standing in ANOTHER's text is no exemption (the mask works by occurrence, never by word) > C dp-hamlet-139, the stable keeper: "Every Fang Sun", then "Every" (another's impression "Every favour has a fee", a history effect, the trace)
+AssertionError: "Every Fang Sun" to "Every": refused (the word stands in another's text): expected undefined to match object { name: 'Every', kind: 'text' }
+
+- Expected:
+{
+  "kind": "text",
+  "name": "Every",
+}
+
++ Received:
+undefined
+
+ ❯ viaThenWord tests/store/personRenameGuardWide.test.js:386:96
+    384|     const before = snap();
+    385|     const out = await S().renameNPC(at(), word);
+    386|     expect(out?.refused, `"${via}" to "${word}": refused (the word sta…
+       |                                                                                                ^
+    387|     expect(snap(), 'nothing moved').toBe(before);
+    388|   }
+ ❯ tests/store/personRenameGuardWide.test.js:396:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 31 passed (34)
+   Start at  15:19:54
+   Duration  10.50s (transform 4.08s, setup 73ms, import 5.35s, tests 4.36s, environment 577ms)
+
+[gate-tail] end:  15:20:05 up 2 min,  0 user,  load average: 0.58, 0.28, 0.11
+[gate-tail] full log: /tmp/gate-tail.412.log
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)

@@ -590,3 +590,29 @@ Each row CURED (commit; red first; its mutant, killed) or NAMED (predicate, coun
 - **L19. A rename's AI copy follows by the save's ordered pass,** milliseconds after the record: a second rename inside that window reads the copy before it moved and refuses where the copy still holds the name (the safe direction).
 - **L20. A word inside a stored name is shielded and allowed** (K12-S29 (ii)): "Harvest" where every "Harvest" stands inside a festival's name.
 - **L21. A production-shaped legacy home, `factions[].members[].name`** (master's records), is not walked by the tip's cascade: after a production rename and a third name at the tip it keeps the middle name (1 leaf per person, dp-town-2's mayor).
+- **L22 (K12-S41; the chair's L19). A name that is only a word of his own present name is refused where his own later mention stands in a home that does not say by id it means him:** "Jade Ahau" to "Ahau" in dp-hamlet-118 (`prominentRelationship.full` says "Ahau"); pinned as a limit in `personRenameGuardWide.test.js`. The price of K12-S38: his own words are set aside by occurrence, never by word.
+- **L23 (the chair's L20). The words of his bracket standing only in his own keyed homes:** not touched by K12-S38.
+
+
+## K12-S38 TO K12-S41: HIS OWN WORDS ARE SET ASIDE BY OCCURRENCE, NEVER BY WORD; THE WHOLE TOUCHING SET AT THE TIP (PERSON-RENAME 4, 2026-12-02)
+
+### THE CURE (K12-S38, landed by K12-S41: end (B))
+- **The class (the reader's three recipes):** a person whose present name holds a word ("Every" of "Every Fang Sun", "Base" of "Old Base" and of "Base the Elder") was let take that word as his new name while ANOTHER's text says it ("Every favour has a fee"), because the text arm dropped every step of the next rename whose matched form was one of HIS OWN forms (`.filter((st) => !own.has(st.from))`). The next rename then moved another's words.
+- **The cure: that one filter removed** (`personRename.js`, the text arm: ONE code line, the filter gone; two comment lines reworded to say the mask works by occurrence; `own` stays, the crossed arm reads it). His own present name is still set aside, by OCCURRENCE: K12-S37's mask (`personRewriteFormsOf` of his present name, whole-word, longest first) blanks what his own rename would rewrite before the arm looks; a word of his name standing ELSEWHERE is read like any other text.
+- **Red first:** the three recipes on the code before (`results/cut3/s38-red-first.txt`: 3 failed, 31 passed); the filter put back is the mutant (M38), red by the same three.
+- **What still holds (K12-S41 (b) to (d)):** K12-S37's eight cases, "Li Yang" to "Li Chen", the put-back, the family case, base plus a new bracket: taken (the near suites 61 of 61; the wide suite 35 of 35); the cascade finds his own mentions (the grid and the copy suites green in the touching set); the 200-town shares before and after: byte for byte the same on every key (born 42 of 59,998; typed 0 of 40,000; the family case 13 of 16,999 and 21 of 17,000; the stored-name census unchanged): `results/cut3/s38-share.json` against `s28-share.json`. Only the door's timing moved (median 27 to 51 ms), measured while the touching set ran beside it on the same 4 cores; not offered as the code's cost.
+- **The limit it brings, pinned as a limit (the chair's L19; here L22):** "Jade Ahau" to "Ahau" (his surname alone) is REFUSED in dp-hamlet-118: his own later mention "Ahau" stands in `prominentRelationship.full`, a home that does not say by id that it means him, so the arm cannot tell it from another's word (`personRenameGuardWide.test.js`, one test stating it as a limit).
+- **Not touched (the chair's L20; here L23):** the words of his bracket standing only in his own keyed homes.
+
+### K12-S40: THE REDS AT THE TIP, EACH CURED OR NAMED
+| red at the tip | where | answer |
+|---|---|---|
+| `personRenameDuringAdvance` line 51 | touching set | CURED 6a6008e4b2: FINAL 6 (8) threads the card's id, so the call now carries `selfId: 'npc.1'`; what it pinned (the rename during an advance reaches the copy ONCE with save, old, new and kind) unchanged |
+| `personRenameAiCopyServerBar` `refsAtNarration` 62 | touching set | GREEN at 62 at this tip; the 63rd JOIN B saw is not this point's (the join places it) |
+| phone census `/settlements floored 866 -> 867` | touching set | NAMED, not moved (JB-3 measures it once at the join's end): CUT-3's `role="alert"` refusal line in `SettlementDetailEditNames.jsx` |
+| `editCorpusRatchet` A3, A4, A7 | touching set | the line's: the same values recorded at b340f50a0 (`results/tip/editCorpusRatchet-fail-b340f50a0.txt`: 328; E8 10; [697, 282, 2791]) |
+| proseComposed A0b, proseCorpusBytes RAW and GZIP, siteCoherenceRatchet C1 | `tests/lint` | the line's 4 |
+| the lighting census | `tests/lint` | by its door, last (the new titles of K12-S38 and K12-S41) |
+
+**The counts at 987a5568e4:** the whole touching set (`results/cut3/s40-touching-files.txt`: every test file that imports a changed source file, the earlier lists, the phone census; 137 named, 136 collected): **1,514 of 1,518**, the 4 above. `tests/lint` whole: **3,457 of 3,462**, the line's 4 and the census. typecheck:ratchet 167 of 167; typecheck:domain:strict 1,113 of 1,113.
+

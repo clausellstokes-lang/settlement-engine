@@ -453,10 +453,10 @@ export function personNameRefusal(record, copies, oldName, newName) {
     return named.includes(to) ? { name: to, held: true, ...holderOf(/** @type {Parameters<typeof holderOf>[0]} */ (record), from, to) } : { name: to, held: false, holder: to, kind: 'text' };
   }
   // 5. the text: the steps the NEXT rename of this person would run (`personStepsOf` on the record with the card renamed, to a
-  // name no record holds), its shields and all, over every string of the record and the AI copy; a form his own present name
-  // already has is no hit
+  // name no record holds), its shields and all, over every string of the record and the AI copy; HIS OWN words are set aside by
+  // OCCURRENCE (the mask below), never by word (K12-S38: "Every" of "Every Fang Sun" is no exemption where another's text says it)
   const after = { ...rec, npcs: (Array.isArray(rec.npcs) ? rec.npcs : []).map((n) => (text(n?.name) === from ? { ...n, name: to } : n)) };
-  const steps = (personStepsOf(after, to, NEXT_STAND_IN) || []).filter((st) => !own.has(st.from));
+  const steps = personStepsOf(after, to, NEXT_STAND_IN) || [];
   // a string holding the mask's range is one the rule fails closed on (`townRename.js`: K2-9 (b)), so it is no hit; joined whole,
   // one such string (a new person's stand-in) would close the arm for every other
   // the homes that say BY ID they mean him (his card, his edges, the goals keyed to him: K12-S32) are his own words, never a hit
