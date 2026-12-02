@@ -30,7 +30,7 @@ import { withCustomContent } from '../lib/dependencyEngine.js';
 // prose, and a raw substring swap there corrupts a SURVIVOR whose name merely
 // starts with the departed one — one rule, one place, Unicode-aware boundaries.
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
-import { mergePreservedNpcs, keptDealingOf, displacedSlotsOf } from '../domain/regenerationPreservation.js';
+import { mergePreservedNpcs, keptDealingOf, displacedSlotsOf, displacedPlanOf } from '../domain/regenerationPreservation.js';
 // The LOCKS leaf (importless but for clone.js), already in this chunk through
 // regenerationPreservation — the full-generate carry reads the same id set the
 // section reroll does, so the two paths can never disagree about what is locked.
@@ -584,7 +584,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     const { npcs: merged, preserved, displacements, overflow } = mergePreservedNpcs(
       /** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs,
       enrichedNpcs,
-      { mode: options.mode, locks: options.locks },
+      { mode: options.mode, locks: options.locks, slotIds: displacedPlanOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, npcs, { mode: options.mode, locks: options.locks }).ids }, // 128-S14 (3): the cards the guard did not hold
     );
 
     // Write the displaced characters out of the prose BEFORE relinking, so the

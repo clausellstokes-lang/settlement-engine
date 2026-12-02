@@ -19,6 +19,9 @@ import { presentationOnce } from '../../../src/generators/npc/dealingGuard.js';
 import { NPC_PRESENTATION_MODES } from '../../../src/data/npcData.js';
 import { getStressHistory } from '../../../src/generators/npcGenerator.js';
 import { titleLinesFor } from '../../../src/generators/people/poolMap.js';
+import { DEALING_POOL_OF_FIRST_LINE } from '../../../src/data/people/dealingLines.js';
+import { applyUserEdit } from '../../../src/domain/userEdits.js';
+import { mutateSettlement } from '../../../src/domain/events/mutate.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 import { setActiveRng, clearActiveRng, pick } from '../../../src/kernel/rngContext.js';
 
@@ -170,6 +173,53 @@ describe('POINT 128 U4 (128-S12): a reroll gives no fresh card a kept line while
   it('C town dp-town-27, the faces wearing their title\'s row kept, reroll pt3-keepT-3: no fresh face takes a kept face\'s row', () => {
     const npcs = rerollKeeping('dp-town-27', 'town', 'pt3-keepT-3', (all) => all.filter((n) => (titleLinesFor(n.title)?.presentations || []).some((p) => p.behaviour === n?.presentation?.behaviour)).slice(0, 5));
     expect(keptLinesTakenAgain(npcs)).toEqual([]);
+  });
+});
+
+/**
+ * THE MERGE REMOVES THE CARDS THE GUARD DID NOT HOLD (READER 128 DELTA's finding 1; the chair's ruling 128-S14 (3)).
+ * 128-S12 named the displaced cards on the roster BEFORE the enrichment; the merge chose again on the ENRICHED roster,
+ * which the enrichment re-orders and may lengthen, so in 394 of the reader's 440 rerolls it removed other cards: a kept
+ * card's slot-mate kept its line unheld and a fresh card drew it. The reader's plant, by the product's own roads: K1 an
+ * overlay card, K2 a titled face on its title's row, K3 a trait-line card (each the DM's secret edit), K4 an old padlock,
+ * K5 a person the DM added (ADD_NPC); the store's reroll (no mode). C dp-city-23, reroll rdd-C-dp-city-23-1, printed
+ * "Asks reasonable questions. Gives reasonable answers. Nothing out of the ordinary." twice with a row of its mode free.
+ * Cure: the merge takes the guard's choice by card id (regenerationPreservation.js :: displacedPlanOf, `slotIds`).
+ * Red at fea8cff6b; THE MUTANT: the merge handed no `slotIds` reds it.
+ */
+const POOLS_OF_LINE = (() => {
+  const m = new Map();
+  for (const rows of Object.values(NPC_PRESENTATION_MODES)) for (const r of rows) m.set(r.behaviour.trim(), rows.map((x) => x.behaviour.trim()));
+  for (const lines of DEALING_POOL_OF_FIRST_LINE.values()) for (const l of lines) m.set(l.trim(), lines.map((x) => x.trim()));
+  return m;
+})();
+/** Every line held twice whose own pool still had a row nobody holds (an UNFORCED repeat), title rows included. */
+const unforcedRepeats = (npcs) => {
+  const count = new Map(); for (const n of npcs) { const b = n?.presentation?.behaviour?.trim(); if (b) count.set(b, (count.get(b) || 0) + 1); }
+  return [...count].filter(([, c]) => c > 1).flatMap(([line]) => {
+    const titleRows = npcs.filter((n) => n?.presentation?.behaviour?.trim() === line).map((n) => (titleLinesFor(n.title)?.presentations || []).map((p) => p.behaviour.trim())).find((rows) => rows.includes(line));
+    const pool = POOLS_OF_LINE.get(line) || titleRows || [line];
+    return pool.some((row) => !count.has(row)) ? [line] : [];
+  });
+};
+
+describe('POINT 128 U4 (128-S14 (3)): the merge removes exactly the cards the guard did not hold', () => {
+  it('C city dp-city-23, the reader\'s plant (K1..K5 by the product\'s roads), reroll rdd-C-dp-city-23-1: no unforced repeat', () => {
+    const town = JSON.parse(JSON.stringify(born('city', 'dp-city-23')));
+    const npcs = town.npcs; const used = new Set();
+    const find = (pred) => { const i = npcs.findIndex((c, k) => !used.has(k) && pred(c)); if (i >= 0) used.add(i); return i; };
+    const line = (c) => c?.presentation?.behaviour?.trim();
+    const k1 = find((c) => OVERLAY_ROWS.has(JSON.stringify(c?.presentation)) || Object.values(NPC_PRESENTATION_MODES).flat().some((r) => r.behaviour.trim() === line(c)));
+    const k2 = find((c) => (titleLinesFor(c.title)?.presentations || []).some((p) => p.behaviour.trim() === line(c)));
+    const k3 = find((c) => [...DEALING_POOL_OF_FIRST_LINE.values()].flat().some((l) => l.trim() === line(c)));
+    for (const [k, tag] of [[k1, 'K1'], [k2, 'K2'], [k3, 'K3']]) if (k >= 0) applyUserEdit(npcs[k], 'secret.what', `READER-PLANT ${tag}: the DM's own secret for ${npcs[k].name}.`, { editedAt: '2026-12-02T00:00:00.000Z' });
+    const k4 = find((c) => typeof line(c) === 'string' && !c._authored);
+    if (k4 >= 0) npcs[k4].locked = true;
+    const added = mutateSettlement({ settlement: town, event: { id: 'rr-add-dp-city-23', type: 'ADD_NPC', targetId: 'Reader Plant', payload: { name: 'Reader Plant', role: 'a traveller the DM added' } } });
+    const edited = added && Array.isArray(added.npcs) && added.npcs.length === npcs.length + 1 ? added : town;
+    expect([k1, k2, k3, k4].every((k) => k >= 0)).toBe(true);
+    const out = regenNPCsPipeline(edited, edited.config, { seed: 'rdd-C-dp-city-23-1' });
+    expect(unforcedRepeats(out.npcs || [])).toEqual([]);
   });
 });
 
