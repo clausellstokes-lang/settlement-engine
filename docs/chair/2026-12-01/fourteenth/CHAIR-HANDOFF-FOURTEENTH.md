@@ -913,3 +913,8 @@ finding outside the leak; pull request #74.
   the function's own Deno tests (CI's job) and the citation walker. ACCEPTED as the S2 delta and passed to READER 130
   (asked to break the cure from both sides). STILL OWED in one more tip: 130-S3 and 130-S4's first part (their ACKs not
   yet received; re-asked without the particulars).
+- 00:50 UTC on 2026-12-02: **THE SHARDS LAND130 ON 60536f570 ARE ALL IN: 12, 4, 26, 18 = 60; by name exactly the line's 60, 0 new, 0 gone (`cmp.sh LAND130`).**
+  This is the whole-suite reading of point 130's first six units and its migration. The deltas after it (805e068ea, and
+  the tip still to come) are judged by the reader and by the files each delta can move; no second full set is seated
+  unless a delta touches `src/` or a shared test helper. SEC-BUILD `ACK 130-S3` and `ACK 130-S4` (both had reached it
+  after its S2-only tip went): the next tip carries them on top, the roads measured first.
