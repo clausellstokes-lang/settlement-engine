@@ -47,9 +47,48 @@ function without(record, keys) {
 export function settlementWithoutSeed(settlement) {
   if (!isPlainRecord(settlement)) return settlement;
   let next = without(settlement, ['_seed']);
-  const { config } = /** @type {Record<string, any>} */ (next);
+  const { config, generationCoherenceReceipt } = /** @type {Record<string, any>} */ (next);
   const scrubbed = without(config, ['_seed']);
   if (scrubbed !== config) next = { .../** @type {Record<string, unknown>} */ (next), config: scrubbed };
+  const receipt = receiptWithoutSeed(generationCoherenceReceipt);
+  if (receipt !== generationCoherenceReceipt) {
+    next = { .../** @type {Record<string, unknown>} */ (next), generationCoherenceReceipt: receipt };
+  }
+  return next;
+}
+
+/**
+ * The generation receipt as a file carries it (ruling 129-S4): no `seed`, and the
+ * provenance finding on the seed keeps its path and its sentence but not its value.
+ * Every other check, judgment and finding travels as it is.
+ * @param {unknown} receipt
+ * @returns {unknown}
+ */
+function receiptWithoutSeed(receipt) {
+  if (!isPlainRecord(receipt)) return receipt;
+  /** @type {Record<string, any>} */
+  let next = /** @type {Record<string, any>} */ (without(receipt, ['seed']));
+  const { judgments } = next;
+  if (Array.isArray(judgments)) {
+    let moved = false;
+    const mapped = judgments.map((judgment) => {
+      if (!isPlainRecord(judgment)) return judgment;
+      const { evidence } = /** @type {Record<string, any>} */ (judgment);
+      if (!Array.isArray(evidence)) return judgment;
+      let hit = false;
+      const kept = evidence.map((row) => {
+        if (!isPlainRecord(row)) return row;
+        const { path } = /** @type {Record<string, any>} */ (row);
+        if (path !== 'seed' || !Object.hasOwn(row, 'evidence')) return row;
+        hit = true;
+        return without(row, ['evidence']);
+      });
+      if (!hit) return judgment;
+      moved = true;
+      return { ...judgment, evidence: kept };
+    });
+    if (moved) next = { ...next, judgments: mapped };
+  }
   return next;
 }
 
@@ -135,4 +174,129 @@ export function campaignWithoutSeed(campaign) {
     }
   }
   return next;
+}
+
+// ── THE VALUE BAR (ruling 129-S4) ─────────────────────────────────────────────
+// A key list cannot be the whole bar: a seed's VALUE also travels inside composite strings
+// a record keeps (a realm's provisional ids, the pulse's stream name). So after the key strip
+// every string a file carries is searched for every seed value the exported records hold, and
+// each occurrence is replaced by one opaque token per distinct value (`redacted-<n>`), the same
+// token wherever that value appeared, so equal strings stay equal inside the file. A value
+// shorter than MIN_SUBSTRING_SEED is left to the key strip alone: searching for it inside
+// ordinary strings would rewrite words that merely contain it (a named limit; every minted
+// seed is longer).
+const MIN_SUBSTRING_SEED = 8;
+const REALM_MEMBER_SEED = /^(.+)::iw\d+(?:::retry\d+)?$/;
+
+/** @param {unknown} value @param {Set<string>} into */
+function addSeed(value, into) {
+  if (typeof value === 'number' && Number.isFinite(value)) value = String(value);
+  if (typeof value !== 'string' || value === '') return;
+  into.add(value);
+  const realm = REALM_MEMBER_SEED.exec(value);
+  if (realm) into.add(realm[1]);
+}
+
+/** @param {unknown} settlement @param {Set<string>} into */
+function collectSettlementSeeds(settlement, into) {
+  if (!isPlainRecord(settlement)) return;
+  const { _seed, config, generationCoherenceReceipt } = /** @type {Record<string, any>} */ (settlement);
+  addSeed(_seed, into);
+  if (isPlainRecord(config)) addSeed(/** @type {Record<string, any>} */ (config)._seed, into);
+  if (isPlainRecord(generationCoherenceReceipt)) addSeed(/** @type {Record<string, any>} */ (generationCoherenceReceipt).seed, into);
+}
+
+/** @param {unknown} entry @param {Set<string>} into */
+function collectEntrySeeds(entry, into) {
+  if (!isPlainRecord(entry)) return;
+  const { seed, config, settlement, versionHistory } = /** @type {Record<string, any>} */ (entry);
+  addSeed(seed, into);
+  if (isPlainRecord(config)) addSeed(/** @type {Record<string, any>} */ (config)._seed, into);
+  collectSettlementSeeds(settlement, into);
+  if (Array.isArray(versionHistory)) {
+    for (const snap of versionHistory) {
+      if (isPlainRecord(snap)) collectSettlementSeeds(/** @type {Record<string, any>} */ (snap).settlement, into);
+    }
+  }
+}
+
+/** @param {unknown} campaign @param {Set<string>} into */
+function collectCampaignSeeds(campaign, into) {
+  if (!isPlainRecord(campaign)) return;
+  const { mapState, instantWorld, worldState } = /** @type {Record<string, any>} */ (campaign);
+  if (isPlainRecord(mapState)) addSeed(/** @type {Record<string, any>} */ (mapState).seed, into);
+  if (isPlainRecord(instantWorld)) addSeed(/** @type {Record<string, any>} */ (instantWorld).seed, into);
+  if (isPlainRecord(worldState)) {
+    const { pausedAdvance } = /** @type {Record<string, any>} */ (worldState);
+    if (isPlainRecord(pausedAdvance)) {
+      const { preIntervalUndo } = /** @type {Record<string, any>} */ (pausedAdvance);
+      if (isPlainRecord(preIntervalUndo)) {
+        const { saves, active } = /** @type {Record<string, any>} */ (preIntervalUndo);
+        if (Array.isArray(saves)) for (const member of saves) collectEntrySeeds(member, into);
+        collectEntrySeeds(active, into);
+      }
+    }
+  }
+}
+
+/**
+ * Replace every seed value inside every string of `value` (copy-on-write; the same
+ * reference back where nothing moved).
+ * @param {unknown} value
+ * @param {Array<[string, string]>} long seed -> token, longest first
+ * @returns {unknown}
+ */
+function redactValues(value, long) {
+  if (typeof value === 'string') {
+    let out = value;
+    for (const [seed, token] of long) if (out.includes(seed)) out = out.split(seed).join(token);
+    return out;
+  }
+  if (Array.isArray(value)) {
+    let moved = false;
+    const mapped = value.map((item) => {
+      const next = redactValues(item, long);
+      if (next !== item) moved = true;
+      return next;
+    });
+    return moved ? mapped : value;
+  }
+  if (isPlainRecord(value)) {
+    /** @type {Record<string, unknown> | null} */
+    let next = null;
+    for (const [key, item] of Object.entries(/** @type {Record<string, unknown>} */ (value))) {
+      const redacted = redactValues(item, long);
+      if (redacted !== item) {
+        next = next || { .../** @type {Record<string, unknown>} */ (value) };
+        next[key] = redacted;
+      }
+    }
+    return next || value;
+  }
+  return value;
+}
+
+/**
+ * THE TWO FILES' ONE DOOR: the saved towns and the campaigns a file carries, with every seed
+ * key dropped and every seed value the exported records hold redacted wherever it travels.
+ * @param {{ saves?: unknown[], campaigns?: unknown[] }} parts
+ * @returns {{ saves: unknown[], campaigns: unknown[] }}
+ */
+export function filesWithoutSeeds({ saves = [], campaigns = [] } = {}) {
+  /** @type {Set<string>} */
+  const seeds = new Set();
+  for (const entry of saves) collectEntrySeeds(entry, seeds);
+  for (const campaign of campaigns) collectCampaignSeeds(campaign, seeds);
+  /** @type {Array<[string, string]>} */
+  const long = [...seeds]
+    .filter((seed) => seed.length >= MIN_SUBSTRING_SEED)
+    .sort((a, b) => b.length - a.length || (a < b ? -1 : a > b ? 1 : 0))
+    .map((seed, i) => [seed, `redacted-${i + 1}`]);
+  const strippedSaves = saves.map(saveEntryWithoutSeed);
+  const strippedCampaigns = campaigns.map(campaignWithoutSeed);
+  if (long.length === 0) return { saves: strippedSaves, campaigns: strippedCampaigns };
+  return {
+    saves: strippedSaves.map((entry) => redactValues(entry, long)),
+    campaigns: strippedCampaigns.map((campaign) => redactValues(campaign, long)),
+  };
 }

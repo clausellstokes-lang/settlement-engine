@@ -165,3 +165,90 @@ describe('the owner\'s own export still re-imports as it did', () => {
     }
   });
 });
+
+// ── THE VALUE BAR (ruling 129-S4) ─────────────────────────────────────────────────────────
+// A key list is not the bar: a born town's receipt and a realm's records carry seed VALUES under
+// other names. Born towns and a composed realm (its members included) go through both files, and
+// the written bytes are searched for every seed value they were born from, in every form.
+describe('both files carry no seed VALUE (ruling 129-S4)', async () => {
+  const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+  const { birthConfig, loadGenerationLawPayloads } = await import('../../src/domain/density/densityCreateBoundary.js');
+  const { composeInstantWorld } = await import('../../src/lib/instantWorld/composeInstantWorld.js');
+  await loadGenerationLawPayloads();
+  const TOWN_SEEDS = ['valuebar-town-k3x9q2', 'valuebar-city-77m1zq'];
+  const towns = TOWN_SEEDS.map((seed, i) => {
+    const s = generateSettlementPipeline(birthConfig({ settType: i ? 'city' : 'town' }), null, { seed, customContent: {} });
+    return { id: `t${i}`, name: s.name, tier: s.tier, seed, settlement: s, config: { ...(s.config || {}), _seed: seed } };
+  });
+  const REALM_SEED = 'valuebarrealm4q';
+  const realm = composeInstantWorld({ seed: REALM_SEED, basicConfig: { realmSize: 'small' } });
+  const members = realm.settlements.map((m) => ({ id: m.id, name: m.name, tier: m.tier, seed: m.seed, settlement: m.settlement, config: m.config }));
+  const seedsOf = [...TOWN_SEEDS, REALM_SEED, ...members.map((m) => String(m.seed))];
+
+  /** Every form a seed value takes: bare, and as the prefix of a member's own. */
+  function seedHits(json) {
+    return seedsOf.filter((seed) => json.includes(seed));
+  }
+
+  it('the fixture is live: the stored records carry each seed by value', () => {
+    for (const t of towns) expect(JSON.stringify(t.settlement.generationCoherenceReceipt)).toContain(t.seed);
+    expect(members.length).toBeGreaterThan(1);
+    expect(members.every((m) => String(m.seed).startsWith(`${REALM_SEED}::iw`))).toBe(true);
+  });
+
+  it('the Account\'s file carries no seed value, for the towns and the realm', () => {
+    const downloads = planAccountExportDownloads({
+      auth: { user: { id: 'u1', email: 'me@x.test' }, tier: 'premium' },
+      savedSettlements: [...towns, ...members],
+      campaigns: [realm.campaign],
+    });
+    for (const { json } of downloads) expect(seedHits(json)).toEqual([]);
+    expect(downloads[0].json, 'anchor: the towns travel').toContain(towns[0].name);
+  });
+
+  it('the Library\'s file carries no seed value', async () => {
+    const written = [];
+    const RealBlob = globalThis.Blob;
+    vi.stubGlobal('Blob', class extends RealBlob { constructor(parts, opts) { super(parts, opts); written.push(parts.join('')); } });
+    URL.createObjectURL = vi.fn(() => 'blob:x');
+    URL.revokeObjectURL = vi.fn();
+    const saves = [...towns, ...members];
+    const { result } = renderHook(() => useLibraryBulkSelect({
+      saves, addToCampaign: () => {}, canonizeSavedSettlement: () => {}, bulkDeleteConfirmed: async () => ({ ok: true }),
+      isActive: () => true, isDraft: () => true,
+    }));
+    act(() => { result.current.toggleMode(); });
+    for (const s of saves) act(() => { result.current.toggleSelect(s.id); });
+    act(() => { result.current.exportBulk(); });
+    expect(written).toHaveLength(1);
+    expect(seedHits(written[0])).toEqual([]);
+    expect(written[0], 'anchor: the towns travel').toContain(towns[0].name);
+  });
+
+  it('a born town re-imports to the line\'s record but for the receipt\'s seed and its evidence value', async () => {
+    await ensureNormalizeLoaded();
+    const [{ json }] = planAccountExportDownloads({ auth: { user: { email: 'me@x.test' } }, savedSettlements: [towns[0]], campaigns: [] });
+    const meta = { importedAt: null, restoreLifecycle: true };
+    const fromLine = prepareSettlementEntry(towns[0], meta);
+    const fromCut = prepareSettlementEntry(JSON.parse(json).settlements[0], meta);
+    expect(fromLine.ok && fromCut.ok).toBe(true);
+    const lessSeeds = (r) => {
+      const copy = JSON.parse(JSON.stringify(r, (k, v) => (k === 'seed' || k === '_seed' ? undefined : v)));
+      for (const j of copy.entry.settlement.generationCoherenceReceipt?.judgments || []) {
+        for (const row of j.evidence || []) if (row.path === 'seed') delete row.evidence;
+      }
+      return copy;
+    };
+    expect(lessSeeds(fromCut)).toEqual(lessSeeds(fromLine));
+    expect(JSON.stringify(fromCut).includes(towns[0].seed), 'the re-imported record carries the seed').toBe(false);
+  });
+
+  it('a reader of the file loses only the receipt\'s seed and its evidence value', () => {
+    const [{ json }] = planAccountExportDownloads({ auth: { user: { email: 'me@x.test' } }, savedSettlements: [towns[0]], campaigns: [] });
+    const filed = JSON.parse(json).settlements[0].settlement.generationCoherenceReceipt;
+    const stored = towns[0].settlement.generationCoherenceReceipt;
+    const lessSeed = JSON.parse(JSON.stringify(stored, (k, v) => (k === 'seed' ? undefined : v)));
+    for (const j of lessSeed.judgments) for (const row of j.evidence || []) if (row.path === 'seed') delete row.evidence;
+    expect(filed).toEqual(lessSeed);
+  });
+});
