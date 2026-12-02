@@ -1,0 +1,30 @@
+[
+ {
+  "id": "M19X the display-name qualifier reads the STORED word again (the composer off the door)",
+  "file": "src/generators/npcDisplayNames.js",
+  "from": "    const role = String(officeAsHeld(npc) || 'Local Figure').trim() || 'Local Figure';",
+  "to": "    const role = String(npc.role || 'Local Figure').trim() || 'Local Figure';",
+  "tests": [
+   "tests/generators/narrativeQualityCorpus.test.js",
+   "tests/domain/personMention.test.js",
+   "tests/generators/tieKeyFace127.test.js",
+   "tests/components/officeOneWord127.test.jsx",
+   "tests/components/cultureTrueGrid.owner.test.jsx",
+   "tests/components/cultureTrueGrid.players.test.jsx"
+  ]
+ },
+ {
+  "id": "M20X the template narrator handed the STORED word (aiLayer off the door)",
+  "file": "src/generators/aiLayer.js",
+  "from": "map(n => `${n.name} (${officeAsHeld(n)})`)",
+  "to": "map(n => `${n.name} (${n.role})`)",
+  "tests": [
+   "tests/generators/aiLayer.test.js",
+   "tests/generators/powersStrongestFirstReaders.test.js",
+   "tests/joins/conflictsSeam.test.js",
+   "tests/domain/deadReaderRepairs.test.js",
+   "tests/domain/aiFallbackTotality.test.js",
+   "tests/components/officeOneWord127.test.jsx"
+  ]
+ }
+]

@@ -181,3 +181,70 @@ Planted on C dp-city-10 (Lakin Tzuc, woman dean; Yax Koh, woman bishop), C dp-ci
 VERDICT (4): in a role's place the door printed only a pair 127 mints (or the stored role); it never printed a free, re-cased,
 re-spaced, foreign or emptied title there, and never wrote to the record. Two readers of the TITLE outside the door print the
 DM's word or the man's: the honorific (named) and the tradition presider (not named as a DM-title case).
+
+## (9) THE COST (stepA.sh, 07:19-07:21: `npm run build` on each tree, exit 0 and 0; `closure.mjs` the entry's static closure; then
+## VERIFY_DIST=1 vendorPdfLazy.test.js on each dist)
+- THE LINE 08bbea4e7: 1,211,785 raw / 386,830 gzip / 324,619 Brotli (8 files): the chair's held figure, to the byte (a second
+  measure). Its register (CLOSURE_BUDGET_BYTES and twins 1,175,492 / 373,999 / 313,994): past by +36,293 / +12,831 / +10,625.
+- THE TIP c89b504dc: 1,213,986 / 387,702 / 325,447: **+2,201 raw / +872 gzip / +828 Brotli** over the line; per chunk data +1,690,
+  engine-core +398, index +113 (the builder's attribution, exact in raw). The builder's +855 gzip / +801 Brotli were measured at
+  3af273ef5: since then three files changed by comments and types only and `dossierSearch.js` (its own lazy chunk) by code; the
+  raw is unchanged, the compressed figures move by +17 / +27 (the chunks' content-hash names). Within the signed +2,250 raw.
+- VERIFY_DIST=1 vendorPdfLazy: 4 red of 55 at the LINE and the SAME 4 at the tip: the three first-paint budgets (the line's +36,293)
+  AND "the engine chunk still exists (lazy) and remains large": its ceiling 909,928 (moved 2026-11-19, LASTCLOSE-SIGN) reads
+  938,024 at the line (+28,096) and 938,445 at the tip (+421, 127's code in the lazy engine). NAMED BY NEITHER the builder nor 127-38.
+  Nothing re-recorded (rule 5).
+
+## (7) THE MUTANTS (runmut5.mjs on /home/user/mut, each alone, the file restored byte for byte; set F = the twelve 127 unit
+## tests, set H = officeOneWord127 + seatWordsOnce; X = every test importing the module unmocked + the page and grid tests;
+## control 14 files / 91 tests green; 07:23-08:09)
+- M01 KILLED (Test Files 6 failed | 6 passed (12) / Tests 12 failed | 69 passed (81)) by tests/domain/titleKeyDoor127.test.js, tests/generators/people/styledTitleOnRows.test.js: the door disabled: officeAsHeld returns the stored word
+- M02 KILLED (Test Files 3 failed | 9 passed (12) / Tests 4 failed | 77 passed (81)) by tests/domain/seatHatsFace127.test.js, tests/domain/storedTitleHonorific127.test.js, tests/domain/titleKeyDoor127.test.js: the door reads the drawn sex for the office (never `gender`, 127-33)
+- M03 KILLED (Test Files 1 failed | 11 passed (12) / Tests 2) by tests/domain/titleKeyDoor127.test.js: the title-role branch prints ANY stored title in a role's place (the pairs check dropped: 127-36's caught fault)
+- M04 KILLED (Test Files 2 failed | 10 passed (12) / Tests 4 failed | 77 passed (81)) by tests/domain/seatHatsFace127.test.js, tests/domain/titleKeyDoor127.test.js: the title-role branch drops its FACE check: a role the DM typed on a 127 face's card prints as her title
+- M05 KILLED (Test Files 3 failed | 9 passed (12) / Tests 5 failed | 76 passed (81)) by tests/domain/titleKeyDoor127.test.js, tests/generators/people/styledTitleOnRows.test.js: the pairs table loses one pair (the dean | the senior priestess)
+- M06 KILLED (Test Files 1 failed | 11 passed (12) / Tests 2) by tests/domain/titleKeyDoor127.test.js: the pairs table gains a pair 127 does not mint (the priest | the senior priestess)
+- M07 KILLED (Test Files 4 failed | 8 passed (12) / Tests 6 failed | 75 passed (81)) by tests/domain/seatHatsFace127.test.js, tests/domain/titleKeyDoor127.test.js: the office form misspelled in src's table (the oracle's independence)
+- M08 KILLED (Test Files 4 failed | 8 passed (12) / Tests 9 failed | 72 passed (81)) by tests/domain/seatHatsFace127.test.js, tests/domain/titleKeyDoor127.test.js: src's office table emptied (the oracle's independence)
+- M09 KILLED (Test Files 1 failed (1) / Tests 1) by tests/components/officeOneWord127.test.jsx: the searches index the STORED word only
+- M10 KILLED (Test Files 1 failed (1) / Tests 1) by tests/components/officeOneWord127.test.jsx: the searches index the PRINTED word only
+- M11 KILLED (Test Files 1 failed (1) / Tests 1) by tests/components/officeOneWord127.test.jsx: the dossier search drops the printed word from its people index
+- M12 KILLED (Test Files 1 failed | 11 passed (12) / Tests 1) by tests/domain/titleKeyDoor127.test.js: titleWordKey loses the office row (Elder Priestess no longer maps back)
+- M13 KILLED (Test Files 1 failed | 11 passed (12) / Tests 1) by tests/domain/roleHandOver127.test.js: the kill stamp written through the door (F2's road)
+- M14 KILLED (Test Files 1 failed | 11 passed (12) / Tests 1) by tests/domain/roleHandOver127.test.js: pending.outgoingRole written through the door
+- M15 KILLED (Test Files 4 failed | 8 passed (12) / Tests 9 failed | 72 passed (81)) by tests/domain/seatHatsFace127.test.js, tests/generators/people/representatives.test.js: the office mint restored at birth (role written in her form)
+- M16 KILLED (Test Files 2 failed | 10 passed (12) / Tests 3 failed | 78 passed (81)) by tests/generators/people/representatives.test.js, tests/domain/dossier/seatHolder.test.js: the title-role mint restored at the representatives (a 127 face's role takes her form)
+- M17 KILLED (Test Files 2 failed | 10 passed (12) / Tests 2) by tests/generators/regenPreservesUserCanon.test.js, tests/generators/people/styledTitleOnRows.test.js: a tie's stored copy keyed on the TITLE (a FACES_127 lookup the title-door guard cannot see)
+- M18 KILLED (Test Files 2 failed | 10 passed (12) / Tests 2) by tests/generators/regenPreservesUserCanon.test.js, tests/generators/people/styledTitleOnRows.test.js: a tie's stored copy keyed on the PRINTED role through the door (FACES_127 beside officeAsHeld: the guard's blind shape)
+- M19 SURVIVED (Test Files 12 passed (12) / Tests 81 passed (81)): the display-name qualifier reads the STORED word again (the composer off the door)
+- M20 SURVIVED (Test Files 12 passed (12) / Tests 81 passed (81)): the template narrator handed the STORED word (aiLayer off the door)
+- M21 SURVIVED (Test Files 12 passed (12) / Tests 81 passed (81)): the hand-over writes her printed form at the kept seat (rulingPower.js: the FACES_127 lookup on the printed title)
+- M22 KILLED (Test Files 1 failed | 11 passed (12) / Tests 3) by tests/domain/titleKeyDoor127.test.js: titleWordKey loses one face row (the overseer no longer maps back; the mint untouched)
+- M01H KILLED (Test Files 1 failed | 1 passed (2) / Tests 2) by tests/components/officeOneWord127.test.jsx: the door disabled: officeAsHeld returns the stored word
+- M03H SURVIVED (Test Files 2 passed (2) / Tests 10 passed (10)): the title-role branch prints ANY stored title in a role's place (the pairs check dropped: 127-36's caught fault)
+- M05H KILLED (Test Files 1 failed | 1 passed (2) / Tests 1) by tests/components/officeOneWord127.test.jsx: the pairs table loses one pair (the dean | the senior priestess)
+- M07H KILLED (Test Files 1 failed | 1 passed (2) / Tests 2) by tests/components/officeOneWord127.test.jsx: the office form misspelled in src's table (the oracle's independence)
+- M08H KILLED (Test Files 1 failed | 1 passed (2) / Tests 2) by tests/components/officeOneWord127.test.jsx: src's office table emptied (the oracle's independence)
+- M12H SURVIVED (Test Files 2 passed (2) / Tests 10 passed (10)): titleWordKey loses the office row (Elder Priestess no longer maps back)
+- M22H SURVIVED (Test Files 2 passed (2) / Tests 10 passed (10)): titleWordKey loses one face row (the overseer no longer maps back; the mint untouched)
+- M19X SURVIVED (Test Files 6 passed (6) / Tests 90 passed (90)): the display-name qualifier reads the STORED word again (the composer off the door)
+- M20X SURVIVED (Test Files 6 passed (6) / Tests 69 passed (69)): the template narrator handed the STORED word (aiLayer off the door)
+- M21 OBSERVABLE BY EXECUTION (08:43, stepM21.sh): my hand-over plant on a scratch copy of the tip with M21 applied
+  (hand5.m21.mjs), all 158 holders, 0 errors: site 1 writes her FORM into `role` for 7 of the 77 women, 0 men (V dp-village-126
+  Eadgyth Klein -> role "the priestess"; S soak1k-524 Diya Acharya; H r4h-village-arabic-politically_fractured Khadija al-Aziz;
+  H r4h-village-east_asian-mass_migration Juan Xie; ...) where the tip writes "the priest" (the line's word).
+
+## (8) THE GATES (stepB.sh, 08:09-08:43)
+- `tests/lint` WHOLE at the tip (in /home/user/mut) and at the line: 852 files, 3,462 tests each; 4 red at each, THE SAME FOUR BY
+  NAME AND BY MESSAGE (proseComposed A0b "expected 20 to be <= 19", proseCorpusBytes RAW and GZIP, siteCoherenceRatchet C1), all
+  four among the line's 60 known reds (LAND129). The lighting census green at the tip (moved by its door, last).
+- Typechecks at the tip: ratchet 167 / 167, domain strict 1,113 / 1,113 (exit 0 and 0).
+
+## (10) EVERY FORM ON OWNER-VETO-127.md PRINTED? (my tip renders R1, R2, R3 pages and R3all surfaces: towns printing each)
+the senior priestess 750, the senior priest 120, the chief priestess 267, the chief priest 104, the keeper of the sick 27, the
+overseer 4, the granary keeper 267, the peat-master 29, the priestess 410, Senior Priestess 254, Chief Priestess 90, Elder Priestess
+214, Acting Elder Priestess 60, Overseer 22, Granary Keeper 89, Peat-Master 20, Great temple 61, Grand temple 310, Monastic house 41,
+Village overseer 23, Temple Tithes 489, house of worship 808, Temple Council 21, the boat-master's seat phrase 19; "Lord's overseer"
+(its 30 houses stand in thorps I had not rendered): two rendered (C dp-thorp-102, -110): 24 lines, "Lord's reeve" 0. NOT PRINTED:
+"the elder priestess" (the list itself: 0 in the corpora) and the honorific "Keeper of the Sick X" (§2 lists it beside "Infirmarian
+X"; at the pinned pick (§2a) the hospitaller prints "Infirmarian" only: 9 page towns).

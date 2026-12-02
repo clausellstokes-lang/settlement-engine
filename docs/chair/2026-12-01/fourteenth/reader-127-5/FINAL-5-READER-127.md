@@ -7,7 +7,16 @@ over: every figure below was re-run on my own births (C 900 + V 900, the soak 1,
 harvest H2 528 of my own seeds; on the line, the tip, the tip with 127's forms switched off, 61c58ed56 and production's master) by my
 own tools (`tools/`), results in `results/`, the run log `NOTES-5.md`. CONFIRMED = executed or rendered. Times from `date -u`.
 
-**What decides it:** [PENDING]
+**What decides it:** the print-time design does what the mint could not. By my own diff, rerolls, plants, twin and advance, every
+rule reads at the tip what it read at the line for every record born or saved at the line, at production's master or at this tip
+(0 of 162,775 stored role leaves outside the 45; 0 of 26,900 rerolls seed for seed; the title-roles 11 = 11 of 1,200; the wound heals
+158 of 158; 0 roles written in 900 ticks), and over every woman holder of my corpora, on every surface I could render (about 30
+million lines, judged by my own table from the veto list), her form prints, never the man's, never doubled. Its limits are of three
+kinds, none a rule misfiring on a record the product holds today: records that cross trees (N1 the roll-back, which the owner must
+be told; N2 the earlier tips' saves, lane-only); door output stored, or a stored-role write unpinned, where 127-35 (3) says neither
+may be (N3 the envoy ledger; N6 the kept seat's face branch, my mutant M21 surviving the suite); and print gaps named or owed a name
+(N4 the players' card, N5 readers of the title outside the door, N7 a fourth size register past its figure at the line). N3 and N6
+are each one line and one test; the rest are the owner's to sign.
 
 ## FINDINGS (most severe first; each CONFIRMED by execution or render unless marked)
 
@@ -72,7 +81,19 @@ the MAN's honorific for her: P1 "Mother Superior", P4 emptied, P6a "The Senior P
 Oberpriesterin": "Connection: Senior Priest Lakin Tzuc" (3 surfaces each) where the line printed "Dean"; P5 "Chief Priest" where the
 line printed "Bishop". (b) is NAMED by the builder (TIP-127: "A DM-edited woman dean prints 'Senior Priest'"); counted here.
 
-[MORE FINDINGS PENDING: the gates, the builds, the mutants]
+**N6. THE KEPT SEAT'S HAND-OVER (`domain/rulingPower.js:743`, the 127-35 face branch) IS A WRITE OF THE STORED ROLE THAT NO TEST
+AND NO GUARD PINS.** When a governing power falls, the hat-off holder's role returns to her face word (`FACES_127` on the house's
+title) where the line wrote `n.title`. My mutant M21 (the branch reverted to the line's `role: n.title`, which at the tip writes her
+FORM into `role`) survives the twelve 127 unit tests and the title-door guard (the guard reads lines, not `FACES_127` lookups); my
+hand-over plant reds it at once: with M21, site 1 writes her form into `role` for 7 of the 77 women holders, 0 men (V
+dp-village-126 "the priestess", S soak1k-524, two H towns, ...) where the tip writes "the priest". Today's code is
+right (my plant: 158 of 158 equal to the line; the pulse writes 0 roles in 900 ticks); what is missing is the pin. This is the class
+that sank the mint (a rule's stored input) and the place the guard is blind: one executed test, red with M21.
+
+**N7. A FOURTH SIZE REGISTER IS PAST ITS FIGURE AT THE LINE, NAMED BY NEITHER THE BUILDER NOR 127-38.**
+`tests/build/vendorPdfLazy.test.js` "the engine chunk still exists (lazy) and remains large": ceiling 909,928 (moved 2026-11-19,
+LASTCLOSE-SIGN); the line's lazy engine chunk 938,024 (+28,096), the tip's 938,445 (127 adds +421). Red at both with a built dist,
+beside the three first-paint budgets 127-38 named. Not first paint; for the close and the owner. Nothing re-recorded.
 
 ## (1) THE RULES READ WHAT THEY READ AT THE LINE (CONFIRMED)
 - **Stored role leaves, my own diff** (`roleleaves5.mjs`: every key ending "role", a card by id, a tie by from>to#n): C+V (162,775
@@ -176,8 +197,38 @@ four women's titles (P3, P13: face-free by design and test), the base for a free
   of 20; the client's `aiGrounding.js` door hands her form. The owner's rebuild gains `src/data/officeHolderForms.js` (and U6b's
   `governmentNameAliases.js`): the line's own closure is already 225 inputs (36 past the meta), the tip's 227.
 
-## (7) THE TESTS AND THE GUARDS
-[PENDING the mutant run]
+## (7) THE TESTS AND THE GUARDS (CONFIRMED by execution)
+- **Changed since the last reading** (12 files, `git diff 61c58ed56 c89b504dc -- tests`): officeOneWord127 (the page test: V
+  dp-village-126 on every surface; the search box by both words, and a woman dean), officeTwinRules127 (stored base word; F1's case:
+  5 reroll seeds), roleHandOver127 (the hand-over writes the stored base word; F2's heal on one town), seatHatsFace127 (the seat
+  phrase; S4's Connection-row parity incl. "a minted-role record of 127-25 to 127-32"), titleKeyDoor127 (127-33's door, 127-35's
+  FACES_127 / PAIRS_127, 127-36's plants, (4) every printable form maps back, with a table WRITTEN IN THE TEST), representatives and
+  seatHolder (M-1b re-pointed: a 127 face's role is its face word, the faces written in the test), styledTitleOnRows and
+  regenPreservesUserCanon (a tie row STORES the line's word and prints her form), tieKeyFace127, seatWordsOnce, the lighting census
+  (by its door, last). Against the line: 61 test files changed by the whole branch (all in my slice).
+- **The guards 127-34 removed:** titleKeyDoor127's "127-27 (1) the office minted in her form misses no rule" (it asserted archetype,
+  hook origin, crisis head, class, holdsOffice and sovereign answer for "Elder Priestess" as for "Elder Priest"), officeTwinRules127's
+  rules twin, roleHandOver127's key arms; reason "moot: no role holds a form". TRUE for every record this tip writes (my leaves 0;
+  my reroll 0 of 26,900); FALSE for N2's lane-only records, which the first block guarded.
+- **The render arm's oracle is independent:** the builder's arm is a TOOL (`tools/twin127/cmp35.mjs`, its forms written in it, no
+  `src` import); the suite's arm is officeOneWord127 with titleKeyDoor127's written table: `src`'s office form MISSPELLED (M07) reds
+  seatHatsFace127 and titleKeyDoor127, and the page test (M07H); `src`'s office table EMPTIED (M08, M08H) the same.
+- **My 22 mutants** (each alone; set F = the twelve 127 unit tests; control 14 files, 91 tests green): **19 KILLED**: the door
+  disabled (M01), reading `gender` (M02), the title-role branch without its pairs check (M03) or its face check (M04), the pairs table
+  losing a pair (M05) or gaining one (M06), the office form misspelled (M07) or emptied (M08), the searches indexing one word only
+  (M09 stored, M10 printed; killed by the page test's dean rows: its office row is met by the form's own letters) or the dossier
+  dropping the printed word (M11), `titleWordKey` losing the office row (M12) or a face row (M22) (start file (5): a mutant removing
+  one row reds), the kill stamp through the door (M13), `pending.outgoingRole` through the door (M14), the office mint restored (M15),
+  the title-role mint restored (M16), a tie copy keyed on the title (M17) or on the printed role (M18). **3 SURVIVE** every test
+  that reaches them: **M19** the display-name qualifier back on the stored word (`npcDisplayNames.js`; also 6 importing files, 90
+  tests), **M20** the template narrator handed the stored word (`aiLayer.js`; also 6 files, 69 tests), **M21** the kept seat's
+  hand-over writing her printed form into `role` (`rulingPower.js:743`, the 127-35 face branch reverted to the line's `role:
+  n.title`). M19 and M20 are printers that my render arm reaches (R3, R1's template narrator), so they are a suite gap the design
+  accepts (127-34: the proof is the arm, not a guard). **M21 is a WRITE of the stored role that no test and no guard pins**: run
+  through my hand-over plant on a scratch copy of the tip with M21, 7 of the 77 women holders are written her form into `role` at
+  site 1 (V dp-village-126 "the priestess") where the tip writes "the priest" (the line's word). A regression no CI run would see.
+- **The title-door guard's blindness to `FACES_127` lookups:** HARMLESS at `ties.js` (M17, M18 killed by executed tests, not by the
+  guard) and at `representatives.js` / `castPowers.js` (M15, M16 killed); A HOLE at `rulingPower.js:743` (M21: nothing reds).
 
 ## (8) NOTHING ELSE MOVED
 - **Births C and V against the line, my own diff** (`bdiff5.mjs`): 1,115 differ = 45 re-dealt (2 by the name and 127's phrases only:
@@ -189,8 +240,17 @@ four women's titles (P3, P13: face-free by design and test), the base for a free
   Tip against forms-off: 1,115 by 16 title-form pairs only. The builder's "1,115 move" is confirmed.
 - [PENDING: safetyReaderBytes, the slice at tip and base, tests/lint whole, the typechecks]
 
-## (9) THE COST
-[PENDING the builds]
+## (9) THE COST (CONFIRMED: `npm run build` on each tree, exit 0 and 0; `tools/closure.mjs`, the entry's static closure)
+- **The LINE 08bbea4e7: 1,211,785 raw / 386,830 gzip / 324,619 Brotli** (8 files): the chair's held figure to the byte, a second
+  seat's measure. Past its register (1,175,492 / 373,999 / 313,994) by **+36,293 / +12,831 / +10,625**.
+- **The TIP c89b504dc: 1,213,986 / 387,702 / 325,447 = +2,201 raw / +872 gzip / +828 Brotli** over the line; per chunk data +1,690,
+  engine-core +398, index +113: the builder's attribution, exact in raw. Its +855 / +801 were measured at 3af273ef5; since then three
+  files changed by comments and types only and `dossierSearch.js` (its own lazy chunk) by code: raw unchanged, compressed +17 / +27
+  (the chunks' hashed names). Within the signed +2,250 raw (127-37).
+- **`VERIFY_DIST=1 vendorPdfLazy`: the same 4 of 55 red at the line and at the tip:** the three first-paint budgets (the line's
+  +36,293, 127-38) AND **"the engine chunk still exists (lazy) and remains large": its ceiling 909,928 (moved 2026-11-19,
+  LASTCLOSE-SIGN) reads 938,024 at the line (+28,096) and 938,445 at the tip (127 adds +421 to the lazy engine).** Named by neither
+  the builder nor 127-38: a fourth register past its figure at the line. Nothing re-recorded (rule 5).
 
 ## (10) THE WORDS AND THE LIMITS
 - Printed words, line against tip, 93 non-re-dealt towns (PDF model, Foundry, World Book, Tonight, grounding, voices; `printwords5`

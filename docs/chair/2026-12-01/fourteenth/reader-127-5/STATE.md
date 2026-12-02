@@ -24,15 +24,16 @@ Context was resumed from a summary at 06:17 UTC; COMMON-FOURTEENTH, the start fi
 - (6) The narrator is handed the stored word (20 towns); the stale edge bundle prints the base word; the door adds one input.
 - FINDINGS so far: N1 roll-back, N2 earlier-127 saves, N3 envoy road into the ledger, N4 players' page two words on one card.
 
-## RUNNING (07:20)
-- 07:19: the queued chain (renders -> searches -> plants -> final.sh) was STOPPED by the session's two-hour limit on one background
-  command, 52 minutes into the slice (1,259 files in ONE run, no output yet); final.sh's builds, lint, typechecks and mutants never
-  started; the mutant worktree is clean (the slice ran unmutated). Re-planned as separate jobs, each under two hours, one heavy at a
-  time: A builds line/tip + closure + VERIFY_DIST (running 07:19); B `tests/lint` whole + both typechecks at the tip; C the mutant
-  control, my 22 mutants, the 7 page-test mutants; D the slice in four parts; E the tip's reds re-run at the line by name, and the
-  safety reader probe at line and tip.
-- DONE since 06:19 (CONFIRMED): R6 roll-back rendered (two words: 84 of 107 people, 77 of 80 towns); R7 master saves (veto rows
-  only); both searches (1,303 people, 0 misses); 17 plants (the door never put a DM's title in a role's place; N5 found).
+## RUNNING (09:34)
+- Done since 07:20 (CONFIRMED): A builds (line closure 1,211,785 / 386,830 / 324,619, past its register +36,293; tip +2,201 /
+  +872 / +828; VERIFY_DIST red 4 = 4 at both, the fourth the lazy engine chunk's ceiling 909,928: line 938,024, tip 938,445);
+  C mutants (22 own: 19 killed, M19 / M20 / M21 survive; page-test mutants: the oracle independent; M21 reds my hand-over plant on
+  7 of 77 women); B `tests/lint` whole 4 = 4 by name and message at line and tip, typechecks 167 / 167 and 1,113 / 1,113; the veto
+  forms all printed but "the elder priestess" (0 in corpora) and the honorific "Keeper of the Sick X" (pinned pick: Infirmarian).
+- D the slice in four parts: part 0 (315 files, 3,342 tests) 2 red, both the line's known; part 1 running since 09:08; then 2, 3.
+- E after D: the tip's reds re-run at the line by name; the safety reader probe at line and tip.
+- The push of the record is held while timed tests run (last push 07:22, ce44ce8fc); next push between D and E.
 
 ## NEXT
-Step A's figures (9); then B, C, D, E in that order; then FINAL-5 (7)-(9) and the verdict, notifications, push, ONE report.
+D parts 1-3; E; FINAL (8) and the verdict (drafted: STANDS WITH NAMED LIMITS, N1-N7); notifications (read 09:03: none); push; ONE
+report to the chair.
