@@ -1,0 +1,14 @@
+{
+  "label": "LANDJA",
+  "shard": "3/4",
+  "commit": "3b04efafcff7eb5254df6de73ab9ef8ec780fac4",
+  "files": 976,
+  "tests": 11093,
+  "passed": 11051,
+  "failed": 26,
+  "skipped": 16,
+  "suiteErrors": 0,
+  "exit": 1,
+  "startedUtc": "2026-12-02T09:36:17Z",
+  "endedUtc": "2026-12-02T10:11:55Z"
+}
