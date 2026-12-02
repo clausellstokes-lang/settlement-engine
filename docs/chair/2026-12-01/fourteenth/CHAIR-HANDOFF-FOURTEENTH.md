@@ -1236,3 +1236,19 @@ finding outside the leak; pull request #74.
   sixth tip on 96e6b30f7 with the walk as the bar; (C) no guard: the planted invariant and the drop chain named as one
   limit for ids. The chair recommends (B). If (B) or (C): a fresh builder from HAND-OVER-TO-IDS.md and the readers'
   records; the sixth reading asked of this same reader seat, which holds the walk.
+- 02:21 UTC on 2026-12-02: READER 124d, one line more on road (C): not clean even with the invariant planted (broken forms in two orders, 26 record / 68 copy leaves
+  each; six short put-backs, 54 of 430); the guard of (B) removes both. The chair's recommendation to the owner firmed: (B), or else (A); not (C).
+- 02:21 UTC on 2026-12-02: **THE OWNER'S WORD (his message, about 02:15 UTC on 2026-12-02, verbatim): "do what you recomend". RULING CUT-3: CUT-2 IS REVERSED; POINT
+  124d IS IN THIS RELEASE, WITH A GUARD AT THE RENAME'S DOOR (road B).** The guard: a person's rename is REFUSED, the
+  record untouched, when the new name is the exact name another person of the town holds, or a bare base another
+  person's name carries (a bracket dropped while a namesake remains); one sentence said to the DM in the rename's own
+  place (the builder drafts it; ON THE OWNER'S VETO LIST as words to his users). The bar is the fifth reader's bounded
+  walk of rename chains: with the guard a chain holding either act stops at the refusal; over every chain that remains:
+  no doubled or broken form, no leaf naming the wrong living person, nothing worse than the line outside L2's twins, the
+  put-back to birth byte for byte or its remainder named. K12-S20's debts ride with it. A STOP: a failing chain that
+  holds NEITHER act means the reading was incomplete: the builder says so at once and the chair rules before more is
+  built. SEATED: a fresh builder PERSON-RENAME 4 (`prompts/START-PERSON-RENAME-4.txt`, Opus high) on the kept branch
+  `lane/stack-124d-person-rename-2026-11-30` at 20017cd49 (96e6b30f7's code, F1 cured, plus the hand-over); its first
+  message is a MEASURED table of every door by which a person's name changes. THE SIXTH READING is asked of READER
+  124d's fifth seat, which holds the walk. 124e (which stands alone) and 124d touch the same three files: whichever
+  lands second merges the first; settled at the join. THE RELEASE IS AGAIN: 128, 127, 124d, 124e, 129, 130.
