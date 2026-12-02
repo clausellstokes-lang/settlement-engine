@@ -2216,3 +2216,15 @@ finding outside the leak; pull request #74.
   THE OWNER. Deno was not on its PATH (the hook skipped the edge leg; CI's job gates it). ON THE MERGED TREE, by the chair: `npm ci`;
   `npm audit` 0; the checker exit 0; `tests/lint` 198 files, 3,024 of 3,024. #77's branch now: the seed patch (four commits), the 60 s
   budget (b51f4fe23), the merge. The push began 09:26 (the hook's whole suite). DEPS-WS's seat is done.
+- 09:29 UTC on 2026-12-02: **`JOIN A` 3b04efafcff7eb5254df6de73ab9ef8ec780fac4 (the remote tip checked by the chair): POINTS 130 AND 129 ARE JOINED ON ONE TIP WITH NO
+  NEW RED; FOUR SHARDS LANDJA SEATED ON IT (`prompts/SHARD-LANDJA-{1..4}.txt`, Sonnet).** The base 08bbea4e7; 130 (6b7fd57b1) by
+  fast-forward; 129 (3be789566) by a merge commit 7a19e6ea7; ONE conflict, a register (the lighting census): 130's side taken, then re-run by
+  its door, last (b68e0d281: files 3,906, parked 521, credited 3,385, titles 32,606, suiteTitles 9,126, each the base plus both points'
+  deltas; the plain run 34 of 34); the mutation manifest the union of both (10 of 10); no source or test conflict. ITS GATES: (a) births C
+  and V 1,800 of 1,800 byte-equal; (b) the 26 changed test files outside lint and security: 260 pass, 0 red; (c) the slice of 61 sources
+  (1,272 files): 10,443 pass, 17 red in 10 files, all 17 on the base's shard lists by title; (d) `tests/lint` whole 3,466 pass, the line's
+  four; (e) typechecks 167 and 1,113 at their ceilings; (f) `tests/security` 2,194 pass, 0 red; the rehearsal 15 of 15; (g) first paint
+  1,211,455 / 386,806 / 324,596: -330 / -24 / -23 against the base (130 moves none; the six reverts moved gzip +15 and Brotli +36 at equal
+  raw); the budget cases red at base and tip alike; `CLOSURE_BUDGET_BYTES` not moved; (h) the `/settlements` phone floor 865 (from 866).
+  Nothing for the chair to rule. THE LANDING'S LAST GATE: the four shards equal to the line's 60 by name (`cmp.sh LANDJA`); then the
+  working line is fast-forwarded to 3b04efafc.
