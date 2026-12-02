@@ -1939,3 +1939,13 @@ finding outside the leak; pull request #74.
   or given name refused 0 of the time over 200 towns unless a failing chain shows why, in which case the builder STOPS and the owner chooses;
   (3) the sentence: "{name} already appears in this town's text, so {field} is unchanged."; (4) the shares, the top ten and the door's cost in
   the TIP for the owner.
+- 06:08 UTC on 2026-12-02: **THE OWNER'S WORD (about 06:05 UTC): "yo what are you working on? can you merge and do a pull request if we have something functional right
+  now?"** Answered first: two points are functional (129 the seed cut, 130 the security cures); neither can go to master alone (both sit on the
+  working line, 9,652 commits ahead of master; its draft pull request #75 is titled NOT READY); what is done NOW: (1) the two are JOINED onto
+  one tip by a seat (JOIN A, `prompts/START-JOIN-A.txt`, Opus high, `lane/join-a-2026-12-02`), one full four-shard set on that tip, then the
+  working line is fast-forwarded and #75 carries them; (2) THE SEED PATCH is cut against master as its own pull request (OD-5's contents:
+  the two typed-seed fields and the plain default realm name; opened now as a draft at his word, to merge after #76). Merging to master stays
+  his hand. **RULED 129-S19:** the four held map-adjacent commits COME OUT before the join, on his standing word that map work is tabled (he
+  gave no word to keep them); SEED-CUT pushes its prepared reverts onto its own branch as a fast-forward and sends the final sha; READER 129
+  checks it mechanically; one word from the owner puts any of them back. The economy rule amended: this partial landing takes one shard set
+  now; the remaining points take one more at their own join.
