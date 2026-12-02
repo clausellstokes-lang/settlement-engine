@@ -264,3 +264,26 @@ THE SHARDS' NEW REDS (JB-8; placed and sent, nothing committed until the chair's
 `factionRename.js` 2 (listed 0) is 124d's `withLaterMentions` handing `gender` to the pronoun rule. (2) `implementationPackets`
 "discharges a row…": `EM-R2` (128's `enrichNpcCoherence` signature) red at 128's tip; `EM-C4a` (124d's `renameNPC` call) red at
 124d's tip; green at the base and 124e. (3) `powerStructure` F31: `relationshipArchetypes.js` 1 packed line, 127's own (red at its tip).
+
+## THE SHARDS LANDJB2 ON fdc9cb316 (the chair's): 63 red = the line's 60 by name + the three of JB-8
+
+### JB-9's cures (CONFIRMED; each its own commit)
+
+| commit | cure | proof |
+|---|---|---|
+| eb1964230 | (1a) `personMention.js` `SENTENCE_BREAK`: the straight quotes written `\x22`, `\x27` (124d's line), a comment why | old against new literal over every string leaf of the 1,800 births: 6,878,942 strings, 281,687 matches, 0 differing (index, length), 0 differing splits; the six files that exercise it 89/89; `codeOf` counts 8 |
+| 8e44e2fb2 | (1b) ruling 127-42: the closed gender list gains `factionRename.js: 2` (124d's pronoun) | the test 6/6; MUTANT a third `gender` in factionRename.js reds ("3 (listed 2)") |
+| 878bb1a02 | (2) `PACKET_MANIFEST.json`: `EM-R2.requiredSymbols[2]` (128-S7 F2) and `EM-C4a.requiredSymbols[25]` (124d) set to the lines as they stand; both packets LANDED, none READY | implementationPackets 21/21; `validate`: 257 packets valid |
+| 15a9e7160 | (3) `relationshipArchetypes.js`: 127's two imports on two lines | powerStructure 5/5 |
+
+### JB-10 (named; nothing moved: the register is re-recorded at the close)
+
+- (a) `generationForkCensus` "… the control row regenerated under both mocks": the control row's hash, pinned `71ea4d5f…`: the
+  base `992a6d20…`; 128's tip edae4c23a alone `3eff13fc…`; 127's tip alone `b2d45c77…`; the join `83dafa70…`. BOTH 128 and 127
+  move it, each alone to its own hash; the join composes the two (as the 434 births both points re-deal).
+- (b) `safetyReaderBytes` "each town's every reader surface hashes as pinned": the base 3,172 moved surfaces, the join 3,173; the
+  one more: `hxd-town-14 pdf.defense`. Its text (the PDF's Defense section's leaves) differs in ONE line, the healing house:
+  base "Monastery or friary. Wounds and fevers treated one at a time; no beds to contain an outbreak." -> join "Monastic house.
+  Wounds and fevers treated one at a time; …". Placed: 127's tip prints the join's words; the base, 128's, 124e's and 124d's
+  tips print the base's. 127's U5 display name ("Monastery or friary" -> "Monastic house"), ruled in RULINGS-127 and on the
+  owner's veto list (OWNER-VETO-127.md:73): covered by 127's own reading.
