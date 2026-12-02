@@ -1,9 +1,10 @@
-# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its delta 805e068ea
+# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its deltas 805e068ea and 43789fc0d
 
 The independent reader of point 130 (the security read's cures in code), for the fourteenth chair
 (session_019yED1NvWK6am5kNmc2radA). Tip judged: `lane/sec-build-130-2026-12-01` at
 60536f570488db8e3695ff39f26590d1e34247ca, then its delta to 805e068ea5d4aa28e77853a12ff8629eb905c65b (RULING
-130-S2, the section "THE DELTA" below); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
+130-S2, the section "THE DELTA" below), then the delta to 43789fc0d7e67edda52c95ff1d0e1f38a3ae4a17 (RULINGS 130-S3
+and 130-S4 (b), the section "THE SECOND DELTA"); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
 db832c892. **This repository is public (COMMON rule 13):** this file says what each statement does and whether it
 holds, never how an open door could be used. Every new finding and every variation that shows a door's shape went
 to the chair BY MESSAGE ONLY; here they are named by place and verdict. CONFIRMED = executed by me; PLAUSIBLE = read,
@@ -22,7 +23,7 @@ a minimal `Deno` global, driven in the repository's mocked form (injected client
 |---|---|---|---|
 | F1 | `supabase/functions/generate-narrative/index.ts :: handleGenerateNarrative` | RULE 2 holds in every case the builder's tests exercise; ONE further reachable case where it does not hold was found. It is pre-existing (the same on master and the base): the point neither opens nor closes it. Sent to the chair by message (rule 13), with a suggested cure. | CONFIRMED on Node (master, base, tip alike); real Deno UNVERIFIED |
 | F2, F3, F4 | (by message only) | Three siblings of the classes in (4). Each sent to the chair by message at once (rule 13); RULED 130-S3, 130-S4. F2's reach is narrower than first sent: corrected by message. | CONFIRMED, both chains |
-| F13 | (by message only) | A further sibling: an end-user write rule that no page or edge function uses, on a table the pages write otherwise. Sent by message (rule 13). | CONFIRMED, the line's chain |
+| F13 | (by message only) | A further finding, sent to the chair by message (rule 13). | CONFIRMED, the line's chain |
 | F11 | my own "checked, not a sibling" list (the report tables) | My "report inserts refused directly" was right for another user's content (refused, both chains) and too broad as written: on the reporter's own public content one report per target lands. The builder's "all three accepted" differs from mine by fixture or by role; the exact statements went by message. | CONFIRMED (both chains) |
 | F12 | the builder's U7 read-only check (its exact bytes) | 8 rows before, 6 after, on production's chain and the line's, the step run once or twice, before or after the deploy. It lists UPDATE and SELECT rules by any name, but a rule written FOR ALL (which grants both) does not appear: planted after the step on the seat table, or as a bucket-wide rule on `storage.objects`, the check still shows its clean 6 rows. | CONFIRMED |
 | F5 | the corrected standing check (`for-the-owner/step-10-…sql`, `FOR-THE-OWNER-GRANTS/7-standing-check.sql`, `hostedDefaultHarness.js :: standingCheckSql`) | It returns a row when U1 is re-opened (to the visitor role: 1 row; through PUBLIC: 1 row) and when part 5's function is granted to signed-in users (1 row), and NONE when U2's, U3's or U4's rule is re-created on the whole chain. It is blind to three of the four doors. | CONFIRMED |
@@ -31,6 +32,9 @@ a minimal `Deno` global, driven in the repository's mocked form (injected client
 | F8 | RULING 130-S1's stated cause | The edge file went from 2,057 to 2,036 lines (not "a line shorter"); the cited line 2037 is past the end only at the tip. The three rows can never clear by themselves (the citing files are frozen). MOOT at 805e068ea: the file is 2,052 lines, the rows were cleared by the baseline's door (the set is empty; the walker 18 of 18). | CONFIRMED (`wc -l`; the walker at 805e068ea) |
 | F9 | `tests/lint/readerShapeResolver.test.js` ("versions a pulse-like mutable pipeline…") | Reds (260 > 256) whenever TMPDIR is a long path, on the base and the tip alike; green with the default TMPDIR. The line's, not the point's: an environment-sensitive bound. | CONFIRMED |
 | F10 | `tests/security/migration212AccessClosures.pglite.test.js` | My mutant MM3 (the staff list widened to the support role) survives every one of the builder's tests (no test refuses a support-role caller); my harness kills it. | CONFIRMED |
+| F14 | (by message only) | A further finding, pre-existing (the same at 805e068ea), sent to the chair by message (rule 13). | CONFIRMED, both tips |
+| F15 | `migration212AccessClosures.pglite.test.js` part 5 at 43789fc0d | Three holes, each shown by a mutant of mine that every builder test survives: (a) the ticket insert rule's own owner test removed (D8): every insert in that test and in my probe returns columns, and the read rule then refuses a row that is not the caller's own, so neither can see the insert rule's own test; issued without returned columns, a ticket for another account and a visitor's ticket are refused at the tip and accepted under D8; (b) a missing number no longer minted for the service role and definer writers (D11; the account page's own ticket road goes through such a writer); (c) a second draw per insert, every number skipping one (D13). (b) and (c) are killed by my probe; (a) by neither until the probe drops the returned columns. | CONFIRMED |
+| F16 | the standing check's two new arms (`hostedDefaultHarness.js :: standingCheckSql`; the owner's file 7 and step 10, byte-identical to it) | A row for a second ticket insert rule lacking a term, for any direct write rule on the comment table (FOR ALL included), and for a new user-executable function. NO row: for a ticket rule written FOR ALL with none of the four terms (the term arm reads INSERT rules only, as F12's check reads UPDATE and SELECT only); for the four terms present but inside an OR branch (the arm tests the text); for the insert rule without its owner test (the owner test is not one of the terms); and for the numbering trigger made SECURITY DEFINER or restored to its 055 body (trigger functions are left out), i.e. the number's cure has no row. | CONFIRMED (planted, one at a time, on the whole chain at 43789fc0d) |
 
 ## (1) EACH DOOR, by my own harness
 Fifteen chain variants: production before (P0 = master 001..203), the line before (L0 = tip 001..211), P0 + 212,
@@ -223,14 +227,15 @@ THE CHAIR'S RULINGS ON THIS POINT:
 - **130-S2 (my F1 cured in this point): RIGHT, and TOO NARROW by one case (D1):** "a refund needs nothing delivered"
   is built as "no refund once something was delivered"; a run that delivered nothing and then succeeds server-side
   still keeps the charge.
-- **130-S3, 130-S4 (b), 130-S5: accepted as rulings; not yet judged** (their tip has not reached me). By my census
+- **130-S3: RIGHT** (judged at 43789fc0d, "THE SECOND DELTA": the comment road is unchanged for every role; no
+  caller loses a road). **130-S4 (b): RIGHT, with named limits** (the same section: F14, by message; F15's
+  holes; F16's blind arms). **130-S5 to 130-S9: not yet judged** (their tip has not reached me). By my census
   of the 29 end-user write rules at 60536f570, the tables with a write rule open to an ORDINARY signed-in user, a
   fronting definer function, and no direct page or edge write on either tree are exactly the comment table, the
   three report tables, the vote table and the reaction table (CONFIRMED by grep over `src/` and
   `supabase/functions/`, a scan of every multi-line `.from(t)` chain that inserts, updates, upserts or deletes); the
   staff-only update rules and the tables pages write directly (towns, campaigns, the profile's four columns,
-  tickets and deletion requests on insert) are outside that class, but ONE more end-user rule that no page uses
-  exists on a page-written table (F13, by message). Their direct rules reach only the actor's own content (F11's
+  tickets and deletion requests on insert) are outside that class; one more finding went by message (F13). Their direct rules reach only the actor's own content (F11's
   measure), which bounds what each closes.
 - **130-S4 (a): RIGHT** (see the delta's last line).
 
@@ -285,6 +290,37 @@ chair by message, rule 13):
   count and the "most viewed" sort (every reader of it, by grep over the chain and `src/`): no money, gate, curated or
   featured slot.
 
+## THE SECOND DELTA: 805e068ea → 43789fc0d (RULINGS 130-S3 and 130-S4 (b))
+Read whole: 212 PART 2 gains one guarded drop (the comment table's direct INSERT rule); a new PART 6 re-creates the
+ticket table's INSERT rule holding a new ticket's four staff-owned columns at their defaults (status 'new', priority
+'normal', no assignee, no linked FAQ; the owner test kept) and re-states the numbering trigger's function so that a
+direct insert by the visitor or signed-in role always gets a minted number (still SECURITY INVOKER; search_path
+gains pg_temp); the standing check's two new arms; their tests; DEPLOY.md; the rehearsal's purpose text; the census
+(+9 titles, +2 suites: the 8 new cases and the planted one, consistent). My own probe (eight comment cases by role,
+both ticket pages' exact payloads as two accounts, a chosen number, each staff-owned column, a definer writer of my
+own, the service role), run on the line's chain (001..212) at both tips, and on production's chain plus 204..212 at
+43789fc0d: production's equals the line's on all 28 probe lines. Outcomes at 43789fc0d (rule 13: tip only):
+
+| the chair's question | at 43789fc0d |
+|---|---|
+| does commenting through the function still work for every role that could before? | YES. All eight cases equal production's chain today and 805e068ea: a visitor refused by the function as before; a user on another's town and on their own, admin, support, developer: added; an inactive account and a private town: refused by the function; the visitor's list shows the same comments. The direct insert is refused. No caller of a direct comment insert exists on either tree (`src/lib/gallery.js` calls `add_gallery_comment` on master and the line; nothing in `supabase/functions/` or `scripts/`). |
+| do the two pages' ticket inserts still get the next number, in order, no gap or reuse? | YES for order and reuse: as two accounts, SF-000001 then SF-000002, with a new ticket's defaults. A gap: the trigger draws the number before the rule's check, so any refused insert uses one up; that is the sequence's property since 055 and the same at 805e068ea; the pages' own payloads are not refused, so back-to-back page inserts are consecutive. No test of the builder's pins consecutiveness (F15 c). |
+| can a direct insert naming an existing number break the next page insert? | NO: a named number (the next one, or a far one) is replaced by a minted one and the next page insert is accepted. The owner's update rule holds the number (refused, measured), so no user road writes it. Writers that keep a number they write: the service role and definer functions (by design); none supplies one today. |
+| does the trigger's role test hold for a definer function inserting on a user's behalf? | The test reads `current_user`, which inside a SECURITY DEFINER function is the function's owner: such a writer keeps a number it supplies and gets a minted one when it supplies none (CONFIRMED with my own). It HOLDS for every writer that exists: by catalogue, exactly one function body inserts tickets (`create_ticket`: definer, not executable by the visitor or signed-in role, names no number), and nothing in `src/`, `supabase/functions/` or `scripts/` writes the number. A new user-executable function is a standing-check row (F16). |
+
+- Gates at 43789fc0d: the builder's two files 55 of 55 (`migration212AccessClosures`, `hostedDefaultGrants`). The
+  rest of `tests/security` and `tests/lint` were not re-run by me (the builder reports 2,145 and the line's four).
+- MY SEVENTEEN MUTANTS OF THE DELTA (each restored, the tree clean; my harness's own probe beside the builder's two
+  files): 14 killed by the builder's tests (the trigger's role test removed, read from `session_user`, the trigger
+  made SECURITY DEFINER, the role list without the signed-in role; each of three pins dropped or widened; the comment
+  drop removed or never run; PART 6's guard never true; each of four arms of the standing check broken), 2 killed by
+  my probe only (D11, D13: F15 b and c), 1 survives both (D8, F15 a), killed by a third probe without returned
+  columns. One of my first runs was void (my runner read `$$` in a replacement text as a pattern: the mutant broke
+  the whole file); fixed and re-run, it is among the 14.
+- F14 (by message only): pre-existing (the same at 805e068ea); the chair's to rule.
+- NOT JUDGED: the owner's lines for 130-S3 and 130-S4 (b) (their bytes did not reach me); anything hosted; the
+  draw under true concurrency.
+
 ## WHAT I DID NOT CHECK
 - Anything hosted: the live catalogue (rule names, owners, grants), the storage server and its public road, the SQL
   editor's rights on `storage.objects`, the API layer between a page and the tables, the edge runtime. No request
@@ -292,7 +328,8 @@ chair by message, rule 13):
 - Deno (`deno check`, `deno test`, `deno lint`) and the edge runtime's own stream and abort behaviour.
 - True concurrency of the claim (PGlite is one connection).
 - The owner's plain-words text. (The builder's U7 step and check bytes came later and were judged exactly.)
-- At 805e068ea: `tests/security` and the whole `tests/lint` (only the two walkers its files touch); the next tip
-  (130-S3, 130-S4 (b), 130-S5) has not reached me.
+- At 805e068ea: `tests/security` and the whole `tests/lint` (only the two walkers its files touch). At 43789fc0d:
+  the rest of `tests/security` and `tests/lint` (only the builder's two changed files), and the owner's lines for
+  130-S3 and 130-S4 (b) (their bytes did not reach me). The last tip (130-S5 to 130-S9) has not reached me.
 - The whole suite (the chair's four shards run it), the build, e2e, a browser.
 - Other edge functions' money paths (only `generate-narrative`'s handler was read whole); the payment webhook.
