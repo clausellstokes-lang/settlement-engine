@@ -1,3 +1,11 @@
+# PERSON-RENAME 3 — LIVE STATE, updated 01:10 UTC on 2026-12-02: CUT-2: stopped at the commit carrying this entry; nothing owed
+
+- **CUT-2** (the fourteenth chair, 01:1x UTC on 2026-12-02): point 124d is cut from this release and goes to the ids point, first after the deploy. The branch is KEPT; nothing reverted. `TIP? 124d 96e6b30f7` is withdrawn (rulings K12-S18, K12-S19 and K12-S20 reached this seat only at 01:09 UTC, after it was sent; none of them was built).
+- **The hand-over:** `HAND-OVER-TO-IDS.md` (what the branch does, what five readers confirmed, the open faults with counts and tools, the invariants, what to do first, what not to carry over).
+- **Tools pushed:** `tools/k12s17-probe.test.js.txt`, `tools/k12s17-analyze.mjs` and every earlier probe and mutant script under `tools/`; rows under `results/s13` to `results/s17`.
+
+---
+
 # PERSON-RENAME 3 — LIVE STATE, updated 01:06 UTC on 2026-12-02: K12-S17 BUILT; THE TIP IS THIS COMMIT
 
 - **K12-S17** (the chair's ruling of 23:13 UTC on 2026-12-01, the fifth reader's stopper on a9652ae56): red db7dd48f4 (29 two-party references after a free name); cure 147163750; holders 18445f8a2, 1ab9854a6; gates 18d3ab194; lighting census 654c0a13b. The exhaustive bar beside the line: a free name 0 worse (29 before), the put-back 0, the drop and the drop then a free name only K12-S7's stale class (copy-only 93 / 94, the record's own words 48 / 52), sent to the chair (23:24-23:31 UTC) for its ruling; not yet answered.
