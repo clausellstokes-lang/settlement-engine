@@ -37350,7 +37350,7 @@
         {
           "_note": "⭐ VERSION 2 · THE WHOLE IDIOM section 6.1a COPIES — resolve id to index, refuse, AWAIT, read back. Its own comment names the hazard the await removes: 'Reading the roster off the un-awaited call would score every real rename as rename_not_applied while the write still landed' — i.e. un-awaited, the command returns a FALSE REFUSAL over a REAL WRITE. Proven present: git grep -c -F -> 1.",
           "path": "src/store/settlementPendingEdits.js",
-          "symbol": "    await get().renameNPC?.(index, payload.newName);"
+          "symbol": "    const out = /** @type {any} */ (await get().renameNPC?.(index, payload.newName));"
         }
       ],
       "_requiredSymbolsV2Note": "SIX rows added at version 2, each proved at bdbf7c89c by `git grep -c -F` = 1 (EM-C4a.v2.evidence.md V1-V6). ⛔ ALL SIX SIT AT PATHS THIS PACKET DOES NOT WRITE, so retiredSymbols stays empty and the post-edit simulation is unchanged. They are required because the branch's whole claim is that the SHIPPED writer's behaviour is unchanged by gaining a second caller: if its signature, its canon lock, its active-save scope or the reason's spelling moves, the branch is wrong and the seal must say so rather than the packet adapting silently (section 11 STOP 12).",
@@ -39610,7 +39610,7 @@
         },
         {
           "path": "src/generators/narrativeGenerator.js",
-          "symbol": "export const enrichNpcCoherence = (settlement) => {",
+          "symbol": "export const enrichNpcCoherence = (settlement, opts = {}) => {",
           "_note": "src/generators/narrativeGenerator.js :: enrichNpcCoherence — the producer being gated; its body is untouched; count 1, verbatim at c69d16a5d."
         },
         {
