@@ -24,7 +24,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import SettlementDetailEditNames from '../../src/components/settlementDetail/SettlementDetailEditNames.jsx';
-import { powerNameHeldBy } from '../../src/domain/powerNameHeld.js';
+import { powerNameHeldBy, withoutNamesHeld } from '../../src/domain/powerNameHeld.js';
+import { factionCompendium } from '../../src/domain/factions/factionCatalog.js';
 
 const HEAVY = 300_000;
 /** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -88,6 +89,23 @@ describe('124e-19 (1): a new name must be new to this town\'s text', () => {
     const save = st.getState().savedSettlements[0];
     expect(withFactionRenamed(save, true, town.name, OWN, COPY_ONLY)).toBe(save);
   }, HEAVY);
+});
+
+describe('124e-19 (1): every door reads the save\'s copy', () => {
+  it('the staged queue does not admit a word only the copy holds', async () => {
+    const st = storeWith(town);
+    const i = town.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OWN);
+    expect(await st.getState().queueEdit('rename-faction', { factionIndex: i, newName: COPY_ONLY })).toBe(null);
+    expect(await st.getState().queueEdit('rename-faction', { factionIndex: i, newName: 'Zyx Quorum' })).toBeTruthy();
+  }, HEAVY);
+  it('the event composer offers no catalogue name the copy already holds', () => {
+    const all = factionCompendium({ powerStructure: { factions: [] }, npcs: [] }).flatMap((g) => g.options.map((o) => o.name));
+    const bare = { powerStructure: { factions: [] }, npcs: [] };
+    const copy = { aiSettlement: { thesis: `Ask ${all[0]} first.` } };
+    const offered = withoutNamesHeld(factionCompendium(bare), bare, copy).flatMap((g) => g.options.map((o) => o.name));
+    expect(offered.includes(all[0])).toBe(false);
+    expect(withoutNamesHeld(factionCompendium(bare), bare).flatMap((g) => g.options.map((o) => o.name)).includes(all[0])).toBe(true);
+  });
 });
 
 describe('124e-19 (2): the sentence, as printed, in the rename\'s own place', () => {
