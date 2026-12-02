@@ -1,0 +1,5 @@
+u1store-tip.jsonl {"renames":28354,"recordWrongBuilderShapes":0,"recordBack":5463,"copyNotFollowing":0,"copyMovedRecordNot":0,"copyBackNotByte":5463,"dailyBackNot":4199,"aiColl":45,"powersNotFollowing":0}
+    F2 C:dp-thorp-0 Elder Council -> The: 3
+    F2 C:dp-thorp-16 Elder Council -> The: 3
+    F2 C:dp-thorp-32 Elder Council -> The: 3
+    F2 C:dp-thorp-48 Elder Council -> The: 2

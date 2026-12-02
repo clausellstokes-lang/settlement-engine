@@ -1,0 +1,4 @@
+tip {"towns":600,"C":300,"V":300,"renameMovedTowns":{"C":0,"V":0},"renameMovedCards":0,"reloadMovedTowns":0,"quotes":3102} 
+  
+PLANTS {"towns":0,"removeFirstTowns":0,"removeFirstMovedPower":0,"removeFirstMovedOther":0,"removeMidTowns":0,"coupKeptPositions":0,"coupTowns":0,"coupMovedPowerTowns":0,"coupAppended":0,"coupRenamedInPlace":0,"occTowns":0,"occAppendedAfter":0,"libMoved":0,"occAddShifted":0,"occAddRedealt":0,"addAtEnd":0,"addMovedPower":0,"dupHoldsDupIds":0,"dupHoldsLost":0,"dupHeldMoved":0} 
+ 

@@ -148,3 +148,75 @@ renames; the collision is the line's own). `results/u1/cmp-u1dom-tip-vs-{line,47
 ### Not checked
 The whole suite (the chair's shards). A live AI narration (the copies here are built by the product's code over refinements
 that rewrite every string). The narrated page after a structural edit that reorders the copy's roster (the reader's PLAUSIBLE).
+
+### RULING 124e-9 (124e stands alone on the line: 124d is cut, CUT-2)
+The branch sits on the line's tip (merge-base 08bbea4e7 = the line; 0 of 124d's commits; the person's and the town's paths are
+the line's byte for byte).
+
+THE WALK (`results/cut2/`; the reader's three-copy tools): 20 powers of 7 proof towns (C dp-town-14, V dp-city-32, C dp-city-39,
+C dp-hamlet-66, C dp-thorp-24, C dp-hamlet-2, C dp-town-15), every chain of 2 to 4 renames ending back (2,538), the record and
+the AI copy the server builds (its passes and its tokens). Leaves unlike the birth after the chain, line / tip:
+
+| chains through | record | copy |
+|---|---|---|
+| fresh names only (200) | 0 / 0 | 0 / 0 |
+| a house's name (400) | 0 / 0 | 2,240 / 0 |
+| a person's name (760) | 1,140 / 1,140 (the same leaves) | 12,618 / 570, none of the 570 right on the line |
+| ANOTHER POWER's exact name (1,178): the rows merge, the line's own collision, NAMED (a predicate: the chain passes through it) | 57,702 / 57,950 | 68,266 (3,410 doubled) / 60,228 (62 doubled) |
+
+Inside the named class: (a) the record's +248 leaves are one leaf a chain, all V dp-city-32: once "Thieves' Guild" has merged
+into the governing power and the merged powers are renamed back, the edge's role reads "the head of Thieves' Guild" on both
+trees, and its tension prints, on the line, "… among the head of Council of Syndics's assets" (a power the town no longer has),
+on the tip "… among the head of Thieves' Guild's assets" (the same title as the role beside it). Not cured: the chair rules.
+(b) THE TOKENS: a page prints an unresolved token's shown name as plain text (`EntityLink`'s fallback; rendered,
+`tests/components/powerTokenStrandedPrint.test.jsx`), never the raw token or a blank. Since 124e-9 (2b) a power's token that
+keeps its id shows the name its power now bears. In the walk, tokens resolving to no power after the chain: line 9,300, tip
+2,548; tokens printing a name no power bears: line 0, tip 0. The 87 copy chains worse than the line are one home,
+`npcs[].goal.short` (561 leaves): e.g. C dp-town-14 "Town Mayor" > "Zyx Quorum" > "Ashen Hand" > "Merchant Guilds" > back: the
+goal's token is `⟦entity:faction.ashen_hand|Town Mayor⟧` on the tip (prints "Town Mayor", plain) and the born token on the line
+(prints "Town Mayor", a link). The id stays where the collision rule left it: never pointed at another power.
+
+THE BAR IN CI: `tests/domain/powerRenameWalkBar.test.js`, a slice: every power of C dp-town-14 and V dp-city-32, every chain
+over a fresh name, a third, a house's name, back (30 a power): every power token resolves to its birth power after every act;
+no doubled leaf; record and copy back byte for byte. It bites: a1, a3, t3, t4, t5 red (`results/mutants-walkbar.jsonl`); the
+line fails it through a house's name. People's names stay in the walk (the line's own collision).
+
+THE DOOR (asked, nothing built): neither the store's `renameFaction` (`renameFactionImpl`) nor the library's `applyRename` /
+Edit Names refuses or warns on a name another power holds. A refusal would be one guard in `renameFactionImpl` and one in
+`withFactionRenamed` (or `applyRename`), surfaced by the existing refusal surfaces (a toast/reason, as `silentRefusalSurfaces`
+requires): about 15 lines and a test; it would empty the collision class for powers.
+
+### THE RE-TAKE AT THE TIP (against the line 08bbea4e7)
+| measure | result |
+|---|---|
+| births C and V | 1,800 of 1,800 records byte-equal (sha256), born on both trees in one run |
+| U1 at scale (111,321 renames, the reader's probe) | identical to the pre-merge run above: the builder's shapes wrong 0; back byte for byte but the line's 84; person backs = the line's 5,134; z1 back 6,678 of 6,678 |
+| U3 | every power of every 3rd birth renamed through the store: 0 of 600 towns re-deal a quote; reload 0 |
+| store sample (28,354 renames, AI copy) | the copy never unlike the record; its back never fails where the record's comes back; F1 0, F2 0 |
+| neighbour (F3) | 0 of 2 neighbour texts moved; the link follows |
+| tokens (600 births) | 8,465 move, 0 unresolved (line 8,465 unresolved); back 2,246 of 2,246; collisions left, 2,068 renames / 8,240 tokens |
+| tests/lint whole | the line's three (blocks identical to the line's, 90 lines) + three of mine, cured (negativeAssertionAnchor; observedShapeReaders: a stored row id no writer makes, dropped) and the lighting census by its door, last |
+| the point's 17 test files (below) | 16 green; editCorpusRatchet A3, A4, A7 red with the line's own blocks, identical (53 lines) |
+| first paint (fresh builds) | 1,211,785 -> 1,212,142 B raw (+357; gzip +168, Brotli +160), inside the signed +500; generation worker +2,690, PDF worker +224, engine 0, advance worker 0 |
+
+### THE LIMITS, IN PLAIN WORDS FOR THE OWNER
+- Renaming a power to the exact name another power in the town already has merges the two (as before this point): from then on
+  they rename together, and renaming back does not split them. No warning is shown at the rename box (the door above).
+- Renaming a power to a person's name and back can rewrite that person's name in the AI narrative's own sentences (570 leaves in
+  the walk, all also wrong before this point) and in the person's goals and secrets (as before).
+- A narrative written before you later add or remove powers keeps its old list; a rename still reaches every place in it that
+  names the power.
+- A few sentences keep an old plural's apostrophe ("The Zyx Quorum' hold", 7 of 6,678 renames); "the P" typed as a name and
+  back can keep an added "the" (1 line in the corpus).
+- Under the occupation pulse (a gated feature) a power added by you after an occupier can re-deal its quote card once (124e-4).
+
+### THE TEST FILES THE POINT TOUCHES
+New: `tests/domain/powerRenameWritesOnce.test.js`, `tests/store/powerRenameAiCopyOnce.test.js`,
+`tests/domain/powerRenameCascadeHomes.test.js`, `tests/domain/voices/powerCardKeyStable.test.jsx`,
+`tests/store/powerRenameNameWhole.test.jsx`, `tests/domain/powerRenameTensionKeyed.test.js`,
+`tests/store/powerRenameNeighbourCopy.test.js`, `tests/domain/powerRenameFormsHeld.test.js`,
+`tests/components/libraryPowerRenameCopy.test.js`, `tests/store/powerRenameAiCopySecondTarget.test.js`,
+`tests/domain/powerRenameTokens.test.js`, `tests/components/powerTokenStrandedPrint.test.jsx`,
+`tests/domain/powerRenameWalkBar.test.js`. Changed: `tests/domain/factionRename.test.js` (the totality fixture's tension prints an
+end's title, 124e-7 (c)), `tests/domain/voicePlan.test.js` and `tests/domain/voices/voicesRulesHeld.test.js` (124e-5's witnesses),
+`tests/property/editCorpusRatchet.test.js` (A8's ledger count by import), `tests/lint/.lighting-census-baseline.json` (by its door).

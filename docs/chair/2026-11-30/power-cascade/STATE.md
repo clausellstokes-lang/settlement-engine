@@ -62,3 +62,12 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
 - (2) my 12 test files at 85e7b2cfa (the line + 124e only): 64 of 64 green; no 124d machinery is called.
 - (3) the walk (`results/cut2/`): 20 powers of 7 proof towns, 2,538 chains of length 2-4 ending back, record and copy.
 - Answer sent to the chair; nothing pushed but these notes.
+
+## RULING 124e-9 (01:15 UTC): one tip for a reader; built
+- (1) the bar in CI: `powerRenameWalkBar` (slice: every power of C dp-town-14 and V dp-city-32, chains over fresh names, a
+  third and a house's name); bites a1, a3, t3, t4, t5. (2a) the record's +248: shown, not cured (the chair rules). (2b) the
+  tokens' shown name follows where the id stays (red 7ad4dbd87's parent, cure 7ad4dbd87); a stranded token prints its name
+  plain (rendered); walk: stranded tokens line 9,300 / tip 2,548, printing a name no power bears 0 / 0. (3) answered in the TIP.
+- (4) the re-take at 65c73ddb3 (`results/retake/`): births 1,800 of 1,800; U1 the same; U3 0 of 600; store F1/F2 0; tokens as
+  before; tests/lint whole: the line's three + three of mine (two cured since, the census last); first paint +357 B raw.
+- NEXT: the lighting census by its door (last); push; `TIP? 124e <sha>`.
