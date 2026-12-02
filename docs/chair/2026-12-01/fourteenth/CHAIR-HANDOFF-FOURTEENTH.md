@@ -2478,3 +2478,12 @@ finding outside the leak; pull request #74.
   worktree (81784b812) and comes onto the branch next. POWER-CASCADE 2 asked for any other gate it ran before the guard and not after.
   A LESSON: a builder's gates are re-run AT THE TIP, after the last code commit; the readers' asks say "the builder's whole touching set at
   the tip", not only `tests/lint` and a slice.
+- 13:53 UTC on 2026-12-02: **POWER-CASCADE 2's ANSWER TO JB-2: ONE MORE RED OF ITS OWN, UNREPORTED; JB-3.** Re-run at a3fce7863: `tests/architecture` whole 24
+  files, 355 tests, green; 150 files naming a changed module: 147 green, 3 red: `editCorpusRatchet` (the line's A3, A4, A7; its own A8)
+  and `tests/components/phoneChromeFloor.census.test.js` ("/settlements floored 866 -> 867"; 124e-19's refusal sentence under the
+  library's Edit Names field). No other gate was run before its guard and not at its tip. SENT to JOIN B: that row is moved by three
+  points (129 to 865, landed; 128 +1; 124e +1; 124d perhaps): re-measured once by its door on the final merged tree, each share named.
+  **A THIRD CEILING THE LINE ITSELF IS PAST (from 124e's re-run): `generationWorkerLazy`: the old line measures 2,752,903 B against a
+  ceiling of 2,579,708 (+173,195 UNRECORDED); 124e adds +2,934.** THE CLOSE'S SIZE DEBTS NOW: first paint +36,293 past its register;
+  the lazy engine chunk +28,096 past its ceiling; the generation worker +173,195 past its ceiling: each attributed landing by landing for
+  the owner's signing; none moved by a point.
