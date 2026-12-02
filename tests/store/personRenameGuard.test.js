@@ -135,6 +135,9 @@ describe('CUT-3 (K12-S21): the guard IS the rule\'s null set for a colliding new
       }
       expect(refused, `${rec.name}: the walk is live`).toBeGreaterThan(people.length);
     }
+    // compared as the record compares: trimmed on both sides, case kept (the domain's own, whatever its caller trimmed)
+    expect(personRenameCollision(born.hamlet139, `  ${DAIRY} `, '  Fang Sun  ')).toMatchObject({ name: 'Fang Sun', held: false, holder: STABLE });
+    expect(personRenameCollision(born.hamlet139, DAIRY, 'fang sun')).toBe(null);
   }, 300_000);
 });
 
