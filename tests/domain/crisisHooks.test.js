@@ -400,3 +400,26 @@ describe('POINT 128 (128-S10): a town saved under the line prints its occupation
   });
 });
 
+/**
+ * THE GENERAL ARM (128-S10 (3), 128-S11): of every function point 128 changed, the ONE that runs at print time AND
+ * composes from STORED text is the crisis hook's slot (crisisHooks.js :: slotCrisisHook through crisisHookFor; the
+ * enumeration by the import graph in page-truth/UNIT-PROOFS.md). Its stored input is an occupation's stored hook and cast,
+ * so the slice that bites is EVERY occupied town of C and V (21: 6 with a collaborator cast, 15 without), born by the line
+ * 08bbea4e7 and stored (tests/fixtures/legacy-saves/page-truth-128-occupied-21-line-born.json.gz: the stored entry, the
+ * roster's id, name and role, and the hook as the LINE's own render printed it on the owner's page). At the tip each prints
+ * exactly as the line printed it. Red at ab01c1481: the 6 with a cast. THE MUTANT: the stored-sentence guard removed reds the 6.
+ */
+describe('POINT 128 (128-S10 (3)): every occupied town saved under the line prints its hook as the line printed it', () => {
+  const fixture = JSON.parse(gunzipSync(readFileSync(join(__dirname, '../fixtures/legacy-saves/page-truth-128-occupied-21-line-born.json.gz'))).toString('utf8'));
+  it('the 21 occupied towns of C and V (line-born, stored): the line\'s own printed hook, word for word, one collaborator sentence', () => {
+    const towns = Object.entries(fixture.towns);
+    expect(towns).toHaveLength(21);
+    const LEAD = OCCUPIED_COLLABORATOR_SENTENCE.split('{holder}')[0];
+    const got = towns.map(([key, t]) => [key, crisisHookFor({ npcs: t.npcs, stress: [t.entry] }, t.entry)]);
+    expect(got).toEqual(towns.map(([key, t]) => [key, t.linePrinted[0]]));
+    expect(got.filter(([, h]) => h.split(LEAD).length - 1 !== 1)).toEqual([]);
+    // the slice bites both ways: 6 with a collaborator cast, 15 without
+    expect(towns.filter(([, t]) => (t.entry.cast?.roles || []).some((r) => r.role === 'collaborator' && r.kind === 'npc')).length).toBe(6);
+  });
+});
+
