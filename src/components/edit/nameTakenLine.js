@@ -16,3 +16,14 @@ export function nameTakenLine(collision, field) {
     ? t('edit.dialog.refusalNameHeld', { name: collision.name, who: t(`edit.dialog.nameHolder.${collision.kind}`), field })
     : t('edit.dialog.refusalNameForm', { name: collision.name, holder: collision.holder, field });
 }
+
+/**
+ * The same refusal at a door that gives a NEW person a name (K12-S22 (3), K12-S23: the add-person decree; the event composer):
+ * the domain's `personNamingCollision`, worded.
+ * @param {{ name: string, held: boolean, holder: string, kind: string }} collision @returns {string}
+ */
+export function namingTakenLine(collision) {
+  return collision.held
+    ? t('edit.dialog.namingRefusedHeld', { name: collision.name, who: t(`edit.dialog.nameHolder.${collision.kind}`) })
+    : t('edit.dialog.namingRefusedForm', { name: collision.name, holder: collision.holder });
+}

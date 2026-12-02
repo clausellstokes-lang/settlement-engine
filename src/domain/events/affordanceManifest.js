@@ -678,6 +678,9 @@ const VETO_PROSE = {
   institution_not_found: d => `No institution "${d}" is here to act on.`,
   faction_not_found: d => `No power "${d}" is here to act on.`,
   faction_already_present: d => `${d || 'That power'} is already present; impair or restore it instead of adding it again.`,
+  // CUT-3 (point 124d, K12-S23): raised AT AUTHORING by the composer (`events/namingGuard.js`), never by a mutator; the detail is
+  // the line already worded (`components/edit/nameTakenLine.js :: namingTakenLine`)
+  npc_name_taken: d => d || 'That name is already one this town uses, so the new person needs another name.',
   npc_not_found: d => `No NPC "${d}" is here to act on.`,
   target_not_found: d => `No corrupt NPC, power, or institution "${d}" to expose.`,
   npc_already_corrupt: d => `${d || 'That NPC'} is already compromised.`,

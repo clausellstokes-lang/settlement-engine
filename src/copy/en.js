@@ -1879,6 +1879,9 @@ export const en = Object.freeze({
       // `nameHolder` below, `{holder}` that entity's own name. ON THE OWNER's VETO LIST (words to his users).
       refusalNameHeld:         '{name} is already the name of {who}, so {field} is unchanged.',
       refusalNameForm:         '{name} is already how this town names {holder}, so {field} is unchanged.',
+      // CUT-3 (K12-S22 (3)): the same refusal at a door that names a NEW person (the add-person decree; an event adding one).
+      namingRefusedHeld:       '{name} is already the name of {who}, so the new person needs another name.',
+      namingRefusedForm:       '{name} is already how this town names {holder}, so the new person needs another name.',
       nameHolder: {
         person:      'another person here',
         institution: 'an institution here',

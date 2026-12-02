@@ -5,6 +5,7 @@ import {
   npcRenameChanges,
   personRenameCollision,
 } from '../../domain/factionRename.js'; import { configWithOwnerName, renameTownInRecord } from '../../domain/townRename.js'; // point 124 K2; 124c (D)
+import { nameTakenLine } from '../edit/nameTakenLine.js'; // CUT-3: a refused person's name, worded once
 
 // ── Save migration ─────────────────────────────────────────────────────────
 // MG-3f (leak L8): the magicExists inference used to be spelled here, in
@@ -90,12 +91,14 @@ export function withNpcRenamed(save, isHost, hostName, oldName, newName) {
 }
 
 /**
- * CUT-3 (point 124d; K12-S21): the guard at a person's rename door, asked by the Library's "Edit names" row BEFORE the rename so the
- * row can say why (`npcRenameChanges` refuses the same rename by the same domain function). Null where the rename may go on.
- * @param {any} settlement @param {string} oldName @param {string} newName
+ * CUT-3 (point 124d; K12-S21, K12-S22 (3)): the guard at a person's rename door, asked by the Library's "Edit names" row BEFORE the
+ * rename so the row can say why (`npcRenameChanges` refuses the same rename by the same domain function): the refusal's line, or
+ * null where the rename may go on.
+ * @param {any} settlement @param {string} oldName @param {string} newName @returns {string | null}
  */
-export function npcRenameRefusal(settlement, oldName, newName) {
-  return personRenameCollision(settlement, oldName, newName);
+export function npcRenameRefusalLine(settlement, oldName, newName) {
+  const refused = personRenameCollision(settlement, oldName, newName);
+  return refused ? nameTakenLine(refused, 'the name') : null;
 }
 
 // ── Analytics banding (coarse, privacy-safe) ─────────────────────────────────

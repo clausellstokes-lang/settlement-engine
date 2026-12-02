@@ -92,7 +92,7 @@
 import { useState } from 'react';
 
 import { t } from '../../copy/index.js';
-import { nameTakenLine } from './nameTakenLine.js'; // CUT-3: a refused person's name, worded once
+import { nameTakenLine, namingTakenLine } from './nameTakenLine.js'; // CUT-3: a refused person's name, worded once
 import { declarationsFor, isEditableCard } from '../../domain/edit/fieldDeclarations.js';
 import { poolValues, rollFrom } from '../../domain/edit/pools.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -258,6 +258,7 @@ export const CREATE_REFUSAL_COPY_KEYS = Object.freeze({
  */
 export const ADD_REFUSAL_COPY_KEYS = Object.freeze({
   invalid_op: 'edit.dialog.refusalAddInvalidOp',
+  name_taken: 'edit.dialog.namingRefusedHeld',
   no_save: 'edit.dialog.refusalAddNoSave',
   not_staged: 'edit.dialog.refusalAddNotStaged',
   stale_vocabulary: 'edit.dialog.refusalAddStaleVocabulary',
@@ -418,7 +419,7 @@ export default function CardEditorDialog({
     if (!result || result.ok !== true) {
       setNotice({
         rubric: t('edit.dialog.refusalRubric'),
-        line: t(createRefusalKey(result?.reason), { field: t('edit.dialog.createSubject') }),
+        line: result?.reason === 'name_taken' && result?.collision ? namingTakenLine(result.collision) : t(createRefusalKey(result?.reason), { field: t('edit.dialog.createSubject') }),
       });
       setBusy(false);
       return;

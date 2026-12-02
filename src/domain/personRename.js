@@ -224,3 +224,21 @@ function holderOf(rec, from, to) {
   }
   return { holder: text(rec.name) || to, kind: 'town' };
 }
+
+/** the stand-in a new person's card takes while its name is checked (a name no record holds: the private use range) */
+const STAND_IN = '';
+
+/**
+ * THE SAME GUARD AT A DOOR THAT GIVES A NEW PERSON A NAME (K12-S22 (3), K12-S23: the editor's add-person decree; the event that
+ * adds a person, or assigns a role to a name no card holds). A new person named into a name another entity of the town goes by
+ * would be a born collision made by a DM's hand (K12-S21 (2)): refused at authoring. The check is `personRenameCollision` with
+ * the new person STANDING IN the town (a card of a name no record holds, renamed to the new name), so every other card, the dead
+ * included, and every house, power, quarter and the town are its holders, as for a rename. Pure.
+ * @param {unknown} settlement the town's record before the new person @param {string} newName
+ * @returns {ReturnType<typeof personRenameCollision>}
+ */
+export function personNamingCollision(settlement, newName) {
+  if (!settlement || typeof settlement !== 'object') return null;
+  const rec = /** @type {Record<string, unknown>} */ (settlement);
+  return personRenameCollision({ ...rec, npcs: [...(Array.isArray(rec.npcs) ? rec.npcs : []), { name: STAND_IN }] }, STAND_IN, newName);
+}

@@ -39,6 +39,7 @@ import {
   selectDecrees,
   stageAddDecreeIntent,
 } from '../../src/store/editSlice.js';
+import { personNamingCollision } from '../../src/domain/personRename.js';
 
 const SAVE_ID = 'save-1';
 const SEED = 'seed-ashford-1';
@@ -209,7 +210,7 @@ describe('EM-E8 A — the store binder stages a new roster row as an add-decree'
     expect(addOpPayloadFor('dragon'), 'a card with no add-op reads as the shared empty array').toEqual([]);
   });
 
-  it('A5 carries EXACTLY the exported refusal set, in both directions', () => {
+  it('A5 carries EXACTLY the exported refusal set, in both directions (CUT-3: `name_taken` joins)', () => {
     const store = makeStore();
     const world = store.getState().settlement;
     const seedless = makeStore();
@@ -229,6 +230,8 @@ describe('EM-E8 A — the store binder stages a new roster row as an add-decree'
       stageAdd(duplicate, npcIntent(world)),
       stageAdd(store, npcIntent(world, { values: {} })),
       stageAdd(store, npcIntent(world, { pools: {} })),
+      // CUT-3 (point 124d, K12-S23): a new person named into a name the town already goes by, by the domain's own check
+      stageAdd(store, npcIntent(world, { values: { ...npcIntent(world).values, name: 'Lord Varn' }, namingCollision: personNamingCollision })),
     ];
 
     expect(observed.map((row) => row.ok), 'every arm of this matrix is a refusal')

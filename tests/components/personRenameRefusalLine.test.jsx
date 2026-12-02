@@ -13,6 +13,7 @@ import CardEditorDialog from '../../src/components/edit/CardEditorDialog.jsx';
 import SettlementDetailEditNames from '../../src/components/settlementDetail/SettlementDetailEditNames.jsx';
 import { nameTakenLine } from '../../src/components/edit/nameTakenLine.js';
 import { personRenameCollision } from '../../src/domain/factionRename.js';
+import { npcRenameRefusalLine } from '../../src/components/settlements/helpers.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { t } from '../../src/copy/index.js';
@@ -64,6 +65,10 @@ describe('G2: the Library\'s "Edit names" row says the refusal under the open ro
       expect(alerts.map((a) => a.textContent)).toEqual([want]);
       cleanup();
     }
+    // the line SettlementDetail's handleApplyRename asks for (helpers.js :: npcRenameRefusalLine): the same words, null where free
+    expect(npcRenameRefusalLine(rec, DAIRY, STABLE)).toBe(PRINTED.rowX);
+    expect(npcRenameRefusalLine(rec, DAIRY, 'Fang Sun')).toBe(PRINTED.rowB);
+    expect(npcRenameRefusalLine(rec, DAIRY, 'Odalric Venn')).toBe(null);
     // nothing refused: no line
     const quiet = render(<SettlementDetailEditNames settlement={rec} editNamesOpen setEditNamesOpen={() => {}} editingName={{ type: 'npc', id: dairy.id, oldName: DAIRY }}
       setEditingName={() => {}} editDraft="Odalric Venn" setEditDraft={() => {}} isCanonLocked={false} handleApplyRename={() => {}} renameRefusal={null} />);

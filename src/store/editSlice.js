@@ -659,7 +659,7 @@ const DM_MINT_KIND = 'minted';
  * @type {readonly string[]}
  */
 export const ADD_DECREE_REFUSALS = Object.freeze([
-  'invalid_op', 'no_save', 'no_seed', 'not_staged', 'stale_vocabulary', 'unknown_target',
+  'invalid_op', 'name_taken', 'no_save', 'no_seed', 'not_staged', 'stale_vocabulary', 'unknown_target',
 ]);
 
 /** One shared frozen empty list, returned BY IDENTITY for every card with no add-op. */
@@ -806,12 +806,12 @@ function mintNewcomerId(seed, layer, decrees) {
  *
  * @param {Function} get @param {Function} set
  * @param {{cardType: string, values: object, pools: object, orderedAt?: string, when?: object,
- *   addedBy?: string}} request
+ *   addedBy?: string, namingCollision?: (record: unknown, name: string) => object | null}} request
  *   `pools` is the live pool catalogue, `<pool name> -> readonly values`; `orderedAt` is the
  *   caller's stamp (HZ-STAMP) and an absent one is read from the clock HERE, in the command
  *   that writes it; `addedBy` is a `DECREE_AUTHORS` member and an absent one reads `dm`.
  * @returns {{ok: true, saveId: string, decreeId: string, op: object, decrees: readonly object[]}
- *          |{ok: false, reason: string, errors: readonly string[]}} NEITHER branch throws; on
+ *          |{ok: false, reason: string, errors: readonly string[], collision?: object}} NEITHER branch throws; on
  *   `ok:false` the store is unchanged and no argument is mutated.
  */
 export function stageAddDecreeIntent(get, set, request) {
@@ -845,6 +845,14 @@ export function stageAddDecreeIntent(get, set, request) {
   if (op === null) return refuseAdd('invalid_op');
   const verdict = validateOp(op, null);
   if (verdict.ok === false) return refuseAdd('invalid_op', verdict.errors);
+
+  // 4b. CUT-3 (point 124d; K12-S22 (3), K12-S23): A NEW PERSON's NAME another entity of the town already goes by is refused
+  //     at staging, by the domain's check the door hands in (`personRename.js :: personNamingCollision`: this module imports
+  //     no rename module, and the door loads it lazily). The refusal carries what the name already names, for the door's line.
+  if (cardType === 'npc' && typeof request?.namingCollision === 'function') {
+    const collision = request.namingCollision(record, String(/** @type {{name?: unknown}} */ (request.values)?.name ?? ''));
+    if (collision) return { ...refuseAdd('name_taken'), collision };
+  }
 
   // 5. THE VOCABULARY, through EM-C1's own resolver against the caller's catalogue.
   const resolution = /** @type {{ok: boolean, missing?: string, was?: string}} */ (

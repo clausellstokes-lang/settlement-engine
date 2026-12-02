@@ -237,6 +237,21 @@ describe('EM-D1c — the plus opens the door, and a new roster row waits in the 
     expect(labelsOf(whole.container)).toEqual(declarationsFor('npc').map((row) => row.label));
   });
 
+  it('D2b (CUT-3, point 124d, K12-S23): a new person named into a name the town already goes by is refused AT STAGING by the domain\'s guard the shell hands in: nothing ordered, the naming line said, the door open', async () => {
+    const { container } = await openPlus('npc');
+    const roles = poolValues('npc.role', storeState.settlement);
+    const held = storeState.settlement.npcs[0].name;
+    expect(held, 'the premise: the fixture holds a person').toBeTruthy();
+    fireEvent.change(fieldAt(container, 0), { target: { value: held } });
+    fireEvent.change(fieldAt(container, 1), { target: { value: roles[0] } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: t('edit.dialog.confirm') }));
+    });
+    expect(selectDecrees(storeState), 'nothing was ordered').toEqual([]);
+    expect(container.textContent.includes(t('edit.dialog.namingRefusedHeld', { name: held, who: t('edit.dialog.nameHolder.person') })), 'the naming line').toBe(true);
+    expect(screen.queryAllByText(t('edit.dialog.title')).length > 0, 'and the door stays open').toBe(true);
+  });
+
   it('D2: Confirm stages ONE add-decree through the real store, and the page of decrees shows it waiting', async () => {
     const { container } = await openPlus('npc');
     expect(selectDecrees(storeState), 'nothing is ordered before the DM confirms').toEqual([]);
