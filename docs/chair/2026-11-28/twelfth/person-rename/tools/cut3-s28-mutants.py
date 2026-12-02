@@ -15,7 +15,7 @@ ES = 'src/store/editSlice.js'; NG = 'src/components/edit/personNameRefusal.js'; 
 EMS = 'src/components/edit/EditModeShell.jsx'; NTL = 'src/components/edit/personNameRefusal.js'; HL = 'src/components/settlements/helpers.js'
 CED = 'src/components/edit/CardEditorDialog.jsx'
 M = [
- ('G1', 'the store asks no guard (the cascade called raw)', FR, "  return refused ? { changed: false, touched: [], refused } : applyNpcRenameToSettlement(settlement, oldName, newName);", "  return applyNpcRenameToSettlement(settlement, oldName, newName);", T_RENAME),
+ ('G1', 'the store asks no guard (the cascade called raw)', FR, "  return refused ? { changed: false, touched: [], refused } : applyNpcRenameToSettlement(settlement, oldName, newName, settlement, selfId);", "  return applyNpcRenameToSettlement(settlement, oldName, newName, settlement, selfId);", T_RENAME),
  ('G2', 'the store drops the refusal it was handed (says nothing)', SRH, "  if (refused) return { refused };", "", T_RENAME + T_EDIT),
  ('G3', 'the library asks no guard', FR, "  if (refused) return { changed: false, touched: [], changes: {}, refused };", "", T_RENAME),
  ('G4', 'the guard reads `held` only (forms dropped)', PR, "  if (!full && !forms.includes(to)) return null;", "  if (!full) return null;", T_RENAME),
