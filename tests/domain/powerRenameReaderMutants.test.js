@@ -17,9 +17,11 @@ import { powerNameHeldBy } from '../../src/domain/powerNameHeld.js';
 /** @param {unknown} v @returns {any} */ const clone = (v) => JSON.parse(JSON.stringify(v));
 
 describe('124e-24 F11: the reader\'s mutants', () => {
-  test('R-G1: "  Merchant Guilds " is the power "Merchant Guilds"', () => {
-    const town = { name: 'T', powerStructure: { factions: [{ faction: 'Town Mayor' }, { faction: 'Merchant Guilds' }] }, npcs: [] };
+  test('R-G1: "  Merchant Guilds " is the power "Merchant Guilds"; " Decimia Silanus " is the person', () => {
+    const town = { name: 'T', powerStructure: { factions: [{ faction: 'Town Mayor' }, { faction: 'Merchant Guilds' }] }, npcs: [{ name: 'Decimia Silanus' }] };
     expect(powerNameHeldBy(town, 'Town Mayor', '  Merchant Guilds ')).toEqual({ kind: 'power', name: 'Merchant Guilds' });
+    // a power's padded name is caught by the identity fold too; a person's only by the trim
+    expect(powerNameHeldBy(town, 'Town Mayor', ' Decimia Silanus ')).toEqual({ kind: 'person', name: 'Decimia Silanus' });
   });
   test('R-C1: a copy whose people stand in another order keeps a person\'s name the record does not move', () => {
     const record = { name: 'T', powerStructure: { factions: [{ faction: 'Merchant Guilds' }] },
