@@ -200,3 +200,19 @@ back to `factionIdFromName(n)`) red 2 of 3.
   (whole in (d) and (f)): 128 files at the base, 20 red tests in 10 files (the edge bundles' reproducibility 5, the golden
   masters and the herald desk 5, the pin seam 6, the census and shift register 3, the cartography calibration 1). The list by
   title is the comparison for the tip.
+
+### 128's new tip (edae4c23a, 128-S15: the revert of 128-S14 (3) and a one-holder arm) — CONFIRMED
+
+- `git merge --no-ff edae4c23a` on top (89409d770): NO conflict. `regenerationPreservation.js` equals edae4c23a's;
+  `generateSettlementPipeline.js` differs from edae4c23a's only by 127's own lines. 128's first merge stays in history.
+- `officeTwinRules127` (the 127-33 kept-holder case) GREEN; 128's one-holder arm in `dealingLineOnceInTown` GREEN on the joined
+  tree (18 of 18 across the two files).
+- The 360-trial measure (JB-4 (3)) on the joined tree: second holders in 2 trials, the line's own two exactly (V dp-town-45 Ranveig
+  Finsson seed 4; V dp-hamlet-75 Komnenissa Bryennios seed 4); 0 more.
+- Births: equal to the 127 join 1,800 of 1,800 (the revert moves none); against the base 1,317, the union as before.
+- 128's 16 test files on the joined tree: 177 passed, 2 red: `powerEconomyFreshness` A4 (the base's) and the phone census
+  `/settlements floored 866 -> 867`: 124e's +1 (JB-3), CARRIED RED BY NAME, re-measured once on the final tree.
+- CARRIED RED BY NAME until the final tree: `editCorpusRatchet` A8 (JB-2) and its pair (JB-1 (4)); the phone census (JB-3).
+
+## NEXT: 124d's final sha (the chair's message); then the final registers by their doors (A8 and the pair by measurement;
+the phone census; the writer-reach door, JB-5; the wiring census; the lighting census LAST); then gates (a) to (h).
