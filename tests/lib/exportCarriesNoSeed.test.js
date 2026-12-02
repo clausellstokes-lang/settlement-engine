@@ -14,9 +14,9 @@
  *
  * THE ROUND TRIP. The account import never read a top-level seed back (it writes
  * `_seed: undefined`, `seed: null`, and scrubs the config's). So the entry it prepares
- * from the new file equals the one it prepared from the old file, field for field,
- * with ONE named exception: a version-history snapshot no longer brings the town's
- * seed back in with it (the import already dropped the live settlement's).
+ * from the new file equals the one it prepared from the old file, field for field.
+ * (Until ruling 129-S10 one exception was named: a version-history snapshot brought the
+ * town's seed back in from an old file. The import now drops a snapshot's seed itself.)
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
@@ -133,7 +133,7 @@ describe('the Library\'s "Export JSON" carries no seed', () => {
 });
 
 describe('the owner\'s own export still re-imports as it did', () => {
-  it('the file is admitted as before, and each settlement entry prepares to the same record but for a snapshot\'s seed', async () => {
+  it('the file is admitted as before, and each settlement entry prepares to the same record (since 129-S10 the import drops a snapshot\'s seed itself)', async () => {
     await ensureNormalizeLoaded();
     const [{ json }] = planAccountExportDownloads(accountState());
     const admitted = validateAccountImport(json);
@@ -148,9 +148,11 @@ describe('the owner\'s own export still re-imports as it did', () => {
       const fromLine = prepareSettlementEntry(lineEntry, meta);
       const fromCut = prepareSettlementEntry(cutEntry, meta);
       expect(fromLine.ok && fromCut.ok).toBe(true);
-      // The one named difference: a history snapshot brought the seed back in.
-      const stripHistorySeeds = (r) => JSON.parse(JSON.stringify(r, (k, v) => (k === '_seed' ? undefined : v)));
-      expect(stripHistorySeeds(fromCut)).toEqual(stripHistorySeeds(fromLine));
+      // Until 129-S10 one difference was named here: a history snapshot brought the seed back
+      // in from the line's file. The import now drops a snapshot's seed itself, so the line's
+      // file and the cut's prepare to the SAME record.
+      expect(fromCut).toEqual(fromLine);
+      expect(JSON.stringify(fromLine).includes(TOWN_SEED), 'the line\'s file re-imports with no seed either').toBe(false);
       expect(JSON.stringify(fromCut).includes(TOWN_SEED), 'the re-imported record carries the seed').toBe(false);
       // and the live settlement was seedless on BOTH roads (the import's own drop).
       expect(fromLine.entry.settlement._seed).toBeUndefined();
