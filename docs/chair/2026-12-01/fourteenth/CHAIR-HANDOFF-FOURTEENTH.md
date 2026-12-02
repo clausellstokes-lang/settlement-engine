@@ -1765,3 +1765,18 @@ finding outside the leak; pull request #74.
   refused.** The limit in plain words in the TIP; the measurement as a table; no test that blesses the stale copy; nothing built in the
   snapshot lane. FOR THE OWNER (vetoable). ADDED TO THE QUEUE AFTER DEPLOY: the undo and the narrative. TO CHECK AT 124d's READING: the same
   gap for a person's rename (expected, the line's).
+- 05:20 UTC on 2026-12-02: **A SECOND STOPPER ON 124e (READER 124e-2 on 3e0d0a95d; through `useStore.renameFaction`, the copy on the save): A FAILING CHAIN OF FRESH
+  NAMES ONLY, WORSE THAN THE LINE; RULING 124e-16.** Where the AI copy's prose writes a power's SAID FORM with a capital inside a sentence (not
+  after ". "), `src/domain/factionRename.js :: substituteCore` (the said-form arm, via `powerRenameOfAiCopy`) writes the new label there, and
+  on the rename back writes the OLD LABEL, not the said form: C dp-town-14 "Military/Guard" to "Zyx Quorum" and back: "…Ripacolonia: The Guard,
+  the reeve and the guilds. Ask anyone; The Guard answers to no one here." comes back "…: Military/Guard, the reeve … Ask anyone; Military/Guard
+  answers to no one here."; V dp-village-96 "Third Bloc (Neutrals)" and soak1k-268 "Monster Hunters / Adventurers" the same; 10 of 10 fresh-only
+  chains ending back fail in the copy on each; the record clean. The line returns the copy byte for byte (it never touches the said form; stale
+  while renamed). Reach: every power whose said form differs from its label (Military/Guard in 297 of 753 census towns), on a narration that
+  writes the form with a capital after something other than ". "; the reader's copies plant it (not measured on a real model's prose); the
+  builder's walk's copies held no such sentence. **RULED 124e-16 (sent `now`, the tip held; cured in the same tip):** a GENERATED GRID (every
+  such power x every position class x the article's capital and lower case x the possessive), planted, renamed fresh and back; the bar: a place
+  that held the said form never comes back as the bare label; byte for byte wherever the capital is decidable from what precedes (the builder
+  proposes the contexts; ": " and "; " among them); the undecidable (a capital article mid-clause) comes back as the said form in the rule's
+  case, counted and NAMED; while renamed the fresh name stands there; the grid's back in the CI slice, a mutant per arm; if the cure needs
+  memory of what stood there, the builder STOPS and the chair rules.
