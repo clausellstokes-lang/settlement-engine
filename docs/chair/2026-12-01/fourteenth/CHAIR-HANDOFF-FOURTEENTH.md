@@ -944,3 +944,29 @@ finding outside the leak; pull request #74.
 - 00:53 UTC on 2026-12-02: A CHANGE TO HOW THE CHAIR SPENDS THE ACCOUNT, said to the owner: a point's landing candidate gets its reader and, for a delta after a
   full shard set, the files the delta can move (the builder's import-graph slice at base and tip, re-run by the reader);
   ONE full four-shard set is then run on the JOINED tip of the points that stand, before the line is fast-forwarded.
+- 00:57 UTC on 2026-12-02: SEED-CUT `ACK 129-S4`: the second part looks small; the first's size depends on the value search (if the value sits in more than one
+  place, it says so before curing).
+- 00:57 UTC on 2026-12-02: **READER 124d's FIFTH FINAL: DOES NOT STAND ON a9652ae56 (its record `lane/reader-124d-5-2026-12-01` 6fd2d9e21d, FINAL-5-READER-124D.md);
+  RULING K12-S20 (the bar's figures and four debts; no new design).** F1 (stopper 1) over the 263: 29 composed `who`
+  leaves (35 in a second shape), 87 reference leaf-acts worse than the line, 0 better; shown by the Compass tab, the
+  PDF's appendix and the chronicle panel; a rename is classed cosmetic and a progression copies the prior friction
+  points, so the stale `who` lasts until a full regenerate (PLAUSIBLE). 4b14c3c7b's prose walk is no cure (it doubles in
+  F2's order and doubles an exact reference left for a holder). F2 (stopper 2) over the 263: 75 record leaves, 39
+  people, 32 towns doubled on fr > b > f > back; the line 0; 5f510d6e7 the same; after "x > b" orders the record is not
+  back in 72 of 112 sequences. F3: the closed list of name references is read by no test. F4: the TIP's limits untrue
+  or silent in four places (the `who` row; no L16; an entry with no id: 146 of 146 exact references stale, latent; the
+  "x > b" put-back unnamed). F5 (THE LINE'S OWN, planted, 0 on born towns): a service named exactly the new name gets a
+  doubled word in the copy: for the ids point. CONFIRMED good: exact references 62 of 62 every act; put-back 262 of
+  263; V dp-city-5 byte for byte; 0 doubled brackets in references over 1,888 act-order steps; the shields by id in
+  nine shapes; the clone bar 1,052 of 1,052; keyed 158 of 158; births 1,800; first paint +914 / +551 / +542;
+  `personRename.js` lazy. Its mutants: 20, 12 killed, 3 equivalent, 5 holes. ITS WORD ON THE CHAIR: K12-S14 right in
+  core and blind to several parties; the addendum TOO WIDE (move each party that IS the old name whole); K12-S15 right,
+  blind to an id-less entry; K12-S16 right; K12-S1 and K12-S7 blind to F2. The FINAL does not answer K12-S19's deciding
+  question (the chair's messages reached that seat after it was written); the seat is still running and may. NOT
+  CHECKED by it: a real narration; the whole suite; `tests/lint`; WebKit; the PDF's bytes; Foundry; the builder's 17
+  mutants; hosted rows. **K12-S20, sent to the builder:** the reader's figures are K12-S19's red-first targets; its
+  cure for `who` (each party that is exactly the old name moves whole; nothing walked as prose) is taken unless a better
+  one is measured; a guard test for the closed list; the limits made true; the five mutant holes killed or named.
+  **THE BUILDER HAS NOT ACKNOWLEDGED K12-S18 OR K12-S19 (sent 23:25 and 23:41) AND HAS NOT SAID small-or-not; its
+  context stands at 746k of 1M (the session's own figure); it was told to send those three lines first and to push its
+  STATE and tools.** The stop rule stands as written.
