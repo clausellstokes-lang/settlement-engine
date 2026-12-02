@@ -25,21 +25,19 @@ export const OFFICE_HOLDER_FORMS = Object.freeze({ 'Elder Priest': Object.freeze
 export const WOMAN_TITLES = Object.freeze({ 'the senior priestess': true, 'the chief priestess': true, 'the priestess': true, 'the elder priestess': true });
 
 /**
- * 127'S FACES (127-35): the faces whose holder's form 127 mints into the TITLE alone; their `role` keeps the face word, as on the
- * line. As KEYS (a lookup, never a printed line); held equal to `holderTitleForms.js :: CULTURE_TRUE_127_FACES` by
+ * 127'S (FACE, FORM) PAIRS (127-35, 127-36): the holder's forms 127 mints into the TITLE alone (the face's `role` keeps the face
+ * word, as on the line). The door prints a title in a role's place ONLY where the pair is one of these, on the card's own face: a
+ * title the DM typed free ("Mother Superior"), a form typed on another face's card, or an emptied title leaves the role printed.
+ * As KEYS "<face>|<form>" (a lookup, never a printed line); held equal to `holderTitleForms.js :: CULTURE_TRUE_127_FORMS` by
  * tests/domain/titleKeyDoor127.test.js (that table is not in first paint; this leaf is). @type {Readonly<Record<string, true>>}
  */
-export const FACES_127 = Object.freeze({ 'the dean': true, 'the bishop': true, 'the hospitaller': true, 'the reeve': true, 'the granary reeve': true, 'the peat-reeve': true, 'the priest': true, 'the elder priest': true });
-
-/**
- * THE WORDS A PERSON'S ROLE ANSWERS A SEARCH BY (127-35 (5)): as printed (the door) and as stored, so a DM who types "Elder
- * Priestess" or "Elder Priest", "the senior priestess" or "the dean", finds her. Both searches read it (the people list's box,
- * dossierSearch.js). @param {unknown} card @returns {string[]}
- */
-export function roleSearchWordsOf(card) {
-  const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
-  return [...new Set([officeAsHeld(c), c?.role].filter((w) => typeof w === 'string' && w !== ''))];
-}
+export const PAIRS_127 = Object.freeze({
+  'the dean|the senior priest': true, 'the dean|the senior priestess': true, 'the bishop|the chief priest': true, 'the bishop|the chief priestess': true,
+  'the hospitaller|the keeper of the sick': true, 'the reeve|the overseer': true, 'the granary reeve|the granary keeper': true, 'the peat-reeve|the peat-master': true,
+  'the priest|the priestess': true, 'the elder priest|the elder priestess': true,
+});
+/** 127's faces (their `role` keeps the face word), from the pairs. @type {Readonly<Record<string, boolean>>} */
+export const FACES_127 = Object.freeze(Object.fromEntries(Object.keys(PAIRS_127).map((k) => [k.split('|')[0], true])));
 
 /**
  * THE ONE PRINT DOOR of a person's office or role (127-33): `role` (the card's own, or a copy of it such as a tie row's
@@ -53,7 +51,7 @@ export function officeAsHeld(card, role) {
   if (typeof word !== 'string' || typeof c?.title !== 'string') return word;
   // the OFFICE: its woman's form where her stored title is a minted woman's title
   if (Object.hasOwn(OFFICE_HOLDER_FORMS, word)) return Object.hasOwn(WOMAN_TITLES, c.title) ? OFFICE_HOLDER_FORMS[word].female : word;
-  // the TITLE-ROLE (127-35): a role that is one of 127's faces and her house's face word (stored as on the line) prints as her
-  // stored title where the title differs (the holder's form 127 mints into the title alone: "the dean" -> "the senior priestess")
-  return Object.hasOwn(FACES_127, word) && word === c.institution?.title && c.title !== word ? c.title : word;
+  // the TITLE-ROLE (127-35, 127-36): a role that is her house's face word prints as her stored title ONLY where (face, title) is a
+  // pair 127 mints; a free title, another face's form, an emptied title: the role (the holder's form 127 mints into the title alone: "the dean" -> "the senior priestess")
+  return word === c.institution?.title && Object.hasOwn(PAIRS_127, `${word}|${c.title}`) ? c.title : word;
 }

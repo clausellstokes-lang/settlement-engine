@@ -23,8 +23,8 @@ import { deriveHookOrigin } from '../../src/domain/hookEscalation.js';
 import { crisisHolderAdmits } from '../../src/data/stressInstitutionEffects.js';
 import { SOVEREIGN_WORDS, sovereignOf } from '../../src/domain/facts/sovereign.js';
 import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
-import { FACES_127, OFFICE_HOLDER_FORMS, WOMAN_TITLES, officeAsHeld, roleSearchWordsOf } from '../../src/data/officeHolderForms.js';
-import { copiedRoleAsHeld } from '../../src/data/copiedRoleAsHeld.js';
+import { FACES_127, OFFICE_HOLDER_FORMS, PAIRS_127, WOMAN_TITLES, officeAsHeld } from '../../src/data/officeHolderForms.js';
+import { copiedRoleAsHeld, roleSearchWordsOf } from '../../src/data/copiedRoleAsHeld.js';
 
 /** every (face, form) pair of 127 */
 const PAIRS = CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => [face, form]));
@@ -178,6 +178,25 @@ describe('127-35: a 127 face\'s ROLE keeps the face word; the door prints her ti
   });
   test('FACES_127 is EXACTLY 127\'s faces of the forms table (the leaf is in first paint; the table is not)', () => {
     expect(Object.keys(FACES_127).sort()).toEqual([...CULTURE_TRUE_127_FACES].sort());
+  });
+  test('127-36: PAIRS_127 is EXACTLY the (face, form) pairs 127 mints', () => {
+    const want = CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => `${face}|${form}`));
+    expect(Object.keys(PAIRS_127).sort()).toEqual([...new Set(want)].sort());
+  });
+  test('127-36: the door prints in a role\'s place ONLY a form 127 mints on the card\'s own face (a DM\'s typed title never)', () => {
+    const card = (/** @type {string} */ face, /** @type {string} */ title, /** @type {string} */ gender) => ({ role: face, title, gender, institution: { kind: 'house', key: 'House', title: face } });
+    // (a) a title the DM typed free, a woman and a man: the role prints
+    expect(officeAsHeld(card('the priest', 'Mother Superior', 'female'))).toBe('the priest');
+    expect(officeAsHeld(card('the dean', 'Father Abbot', 'male'))).toBe('the dean');
+    // (b) one of 127's forms typed by hand: on the card's own face it prints as a born holder's; on another face's card the role prints
+    expect(officeAsHeld(card('the dean', 'the senior priestess', 'female'))).toBe('the senior priestess');
+    expect(officeAsHeld(card('the priest', 'the senior priestess', 'female'))).toBe('the priest');
+    expect(officeAsHeld(card('the reeve', 'the chief priest', 'male'))).toBe('the reeve');
+    // (c) a title the DM emptied: the role, never a blank
+    expect(officeAsHeld(card('the priest', '', 'female'))).toBe('the priest');
+    expect(officeAsHeld({ role: 'the priest', institution: { title: 'the priest' } })).toBe('the priest');
+    // the office: a free title holds no sex, so the base office
+    expect(officeAsHeld({ role: 'Elder Priest', title: 'Mother Superior', institution: { title: 'the priest' } })).toBe('Elder Priest');
   });
   test('the door: a 127 face\'s role prints as her stored title; an older form\'s role, and a title that is the face, as stored', () => {
     for (const face of CULTURE_TRUE_127_FACES) for (const form of Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face)) {

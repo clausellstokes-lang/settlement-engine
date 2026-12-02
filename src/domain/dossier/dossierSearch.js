@@ -591,4 +591,4 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
   const enumeration = enumerateDossierObjects(settlement, viewer, options);
   return { settlement: enumeration.settlement, ...rankDossierObjects(enumeration, query, options) };
 }
-import { officeAsHeld, roleSearchWordsOf } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { officeAsHeld } from '../../data/officeHolderForms.js'; import { roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
