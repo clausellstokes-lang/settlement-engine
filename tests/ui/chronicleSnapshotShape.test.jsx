@@ -192,7 +192,7 @@ describe('THE SNAPSHOT-SHAPE BUG: real generator records render their real field
       expect(row, `${n.name}'s row`).toBeTruthy();
       expect(row.startsWith(`${n.name} (${officeAsHeld(n)})`), `${n.name} prints her form: ${row}`).toBe(true);
       expect(row.startsWith(`${n.name} (${n.role})`), `${n.name} does not print the stored base word: ${row}`).toBe(false);
-      expect(row).not.toMatch(/:\s*$/);
+      expect(row).not.toMatch(/:\s*$/); // anchored: the row is asserted to exist and to start with her name and form two lines above
     }
   });
 
