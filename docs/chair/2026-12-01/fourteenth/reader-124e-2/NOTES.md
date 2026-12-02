@@ -142,3 +142,9 @@ After a tip rename and back the copy is byte for byte but the stored kind.
   replayed and classed: after a "The"-opening name 5,398, the bare form 68, the possessive 1,332, outside 0.
 - The machine was overloaded at 09:10 to 09:30 (the walk's four workers, the lint, births, the pool, replays): the kernel killed
   workers four times (a pool run, lint workers); the pool re-run, the lint re-run alone at 09:45.
+- 10:08 UTC the chair's RULING 124e-25 (read 10:08): 124e-22 (ii) covers a put-back from ANY name (one mechanism: a short-form
+  power's two names for one text position after an article); the owner's limit re-worded ("After a power that has a short form
+  ('the Guard' for 'Military/Guard') is renamed and then renamed back, narrative that named it may come back under the other of its
+  two names, and a sentence may gain or lose the word 'The' before it."). By this seat's own stated crux the word on a3fce7863 is
+  recorded STANDS WITH NAMED LIMITS. NO OBJECTION SENT: the class is my FINAL 2's own F2 (b) (644 of 728), named in the builder's
+  table; my walk found no "The" gained or lost after plain names for any power without a short form (0 such nodes). The seat is done.

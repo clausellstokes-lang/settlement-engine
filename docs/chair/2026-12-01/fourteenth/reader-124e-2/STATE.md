@@ -37,5 +37,8 @@ Judged: `lane/stack-124e-power-cascade-2026-11-30` at exactly 3e0d0a95d6f4702031
 - 09:03 to 10:0x UTC: THE ADDENDUM on a3fce7863 (`ADDENDUM-READER-124E-2.md`): DOES NOT STAND (the cut rule: a plain fresh
   name's put-back returns a short-form power's label as its short form, outside 124e-22 as worded; the crux named).
 
+- 10:08 UTC the chair's 124e-25: 124e-22 (ii) covers a put-back from any name; by the crux the addendum named, the word is
+  recorded STANDS WITH NAMED LIMITS on a3fce7863. No objection.
+
 ## NEXT
-- Nothing asked. The reading of 124e is done.
+- Nothing. The seat is done.
