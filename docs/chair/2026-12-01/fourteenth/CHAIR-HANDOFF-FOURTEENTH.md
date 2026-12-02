@@ -2371,3 +2371,14 @@ finding outside the leak; pull request #74.
   equivalence agreed; (d) `tests/lint` the line's three; first paint +225 / +182 / +264, the builder's exactly; (e) nothing else in the 13
   files. STANDING NOW: 128 (f6e81a0fa), 129 (3be789566), 130 (6b7fd57b1); 124e (a3fce7863) by the chair's ruling 124e-25, the owner's veto
   open; 127 and 124d each one short reading from a word.
+- 12:15 UTC on 2026-12-02: **READER 127's ADDENDUM: STANDS WITH NAMED LIMITS ON 9220b607e (its record 895d0e74d), WITH ONE THING THE N3 CURE MOVED AND NO ONE
+  NAMED; RULING 127-41: one last small delta.** The ledger stores the line's word (122 of 122), and `UnaffiliatesSection` on her own town's
+  NPCs tab prints it beneath her card: "Elder Priestess" above "Matrona Kamytzes (former Elder Priest)" (V dp-village-127); 122 of 122
+  envoys, owner and players; one word at c89b504dc. Its other answers, all confirmed: `landingFixtureFreshness` 3 of 3, the fixture
+  unchanged; none of the seven named sites is a user's print today (`foundry-module/scripts/build-journals.js:160` latent: the world
+  export is unwired); the Relationships tab one word per person per page 144 of 144, a DM-edited sentence as typed; "Yax Koh, the bishop,
+  presides": "a face's place" is right; M21 reds the new test; births equal c89b504dc 1,800 of 1,800; role leaves against the line 0 outside
+  the 45; the reroll 2,000 seeds identical; `tests/lint` 4 = 4; the delta's slice 55 files 0 red; first paint +2,201 / +870 / +898 (the
+  Brotli figure is +898, not the builder's +823). NOT checked: the herald map rendered; the whole suite. **RULED 127-41 (sent `now`):**
+  that row through `copiedRoleAsHeld` by the page's card, red first by a render, a mutant; any other printer of a ledger row beside a
+  card looked for; the Brotli figure corrected; the Foundry script named. Then ONE tip and a mechanical confirmation of that tab.
