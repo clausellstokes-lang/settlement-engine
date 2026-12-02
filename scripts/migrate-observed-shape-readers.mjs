@@ -197,12 +197,18 @@
  *     roster 10 -> 13, the bank 69/45 -> 76/50), and ADMITS the window's other rows with
  *     attribution. Its full rationale lives beside `WINDOW_RUNG1_TARGET_SCHEMA` (RETIRED).
  *
- *   schema 27 -> 28 (LIVE)   the same tagged numeric reconciliation, and THE SECOND CORPUS-COVERAGE
+ *   schema 28 -> 29 (LIVE)   the same tagged numeric reconciliation, and THE THIRD RUNG DRIVEN BY A
+ *     DEPENDENCY RATHER THAN THE DETECTOR OR THE INVENTORY — the schema-25 advisory-lockfile rung's
+ *     shape (itself 13's), cut for a lockfile-only security bump (ws 8.21.0 -> 8.23.1, the 2026-12
+ *     advisory GHSA-37g9-w4hg-h9qr). It moves NO row, declares nothing, and leaves the roster and the
+ *     bank where they stood. Its full rationale lives beside `WS_ADVISORY_LOCKFILE_TARGET_SCHEMA`.
+ *
+ *   schema 27 -> 28 (RETIRED) the same tagged numeric reconciliation, and THE SECOND CORPUS-COVERAGE
  *     RUNG CUT FOR A PULSE SHAPE: R-B1 (2168ffdba, the promotion window reads the stamp cut) left
  *     producer 2's pulse no tier candidate, so the corpus builder gains producer 2b (its own one-save
  *     pulse over `osr-tier-14`, a town generated over the city cut; a bounded view of its tier
  *     candidates, roots only). Verdict-only like 25: the reconciliation is EMPTY, nothing is declared,
- *     the bank holds at 76/50. Its full rationale lives beside `TIER_COVERAGE_TARGET_SCHEMA`.
+ *     the bank holds at 76/50. Its full rationale lives beside `TIER_COVERAGE_TARGET_SCHEMA` (RETIRED).
  *
  *   schema 25 -> 26 (RETIRED) the same tagged numeric reconciliation, and THE FIRST RUNG THAT IS BOTH
  *     OF ITS PRECEDENTS AT ONCE: the schema-17 corpus-coverage shape (a famine TOPOLOGY pass that
@@ -290,6 +296,7 @@ import {
   validateSchema25Baseline,
   validateSchema26Baseline,
   validateSchema27Baseline,
+  validateSchema28Baseline,
 } from './lib/observed-shape-baseline.mjs';
 
 export const MIGRATION_REPORT_SCHEMA = 2;
@@ -1208,6 +1215,51 @@ export const WINDOW_RUNG1_TARGET_SCHEMA = 27;
  *  ratchet-red, and its re-freeze lands next. */
 export const TIER_COVERAGE_TARGET_SCHEMA = 28;
 
+/* ⭐⭐ THE SCHEMA 28 → 29 RUNG — THE 2026-12 `ws` ADVISORY LOCKFILE BUMP
+ *  (the fourteenth chair's order of 2026-12-02, under the owner's delegation of the signings to
+ *  the chair (2026-11-30), vetoable: a schema migration of this register is a chair act, and the
+ *  chair ordered this one after the pre-push hook refused the plain lockfile bump. The precedent
+ *  followed step for step is `ADVISORY_LOCKFILE_TARGET_SCHEMA` above — the 2026-10 dompurify/fflate
+ *  bump, acts a9d469ecb and b6c0bb2ed — which followed `DEAD_DEPENDENCY_TARGET_SCHEMA`, TE-MINT-1.)
+ *
+ *  WHAT MOVED, AND IT IS NEITHER THE DETECTOR NOR THE INVENTORY — a LOCKFILE. CI's
+ *  `Gate / validation` job starts with `npm audit --audit-level=high --omit=dev`, and an advisory
+ *  published after the last green run (first seen red on 2026-12-02; green a day earlier) turned it
+ *  red on `master` and on every branch:
+ *    • `ws` 8.0.0–8.22.2 — HIGH: GHSA-37g9-w4hg-h9qr, memory exhaustion DoS via unbounded
+ *      automatic pong responses; a transitive production dependency, reached through
+ *      `@supabase/supabase-js` > `@supabase/realtime-js`, which the lock held at 8.21.0.
+ *  `npm update ws --package-lock-only` moves exactly ONE lock record — ws 8.21.0 -> 8.23.1
+ *  (published 2026-11-27), its `version`, `resolved` and `integrity` and NOTHING ELSE (3
+ *  insertions, 3 deletions; the integrity equals the registry's dist.integrity for 8.23.1) — and
+ *  `package.json` stays BYTE-IDENTICAL (sha256 b7e943dc… before and after; no override), so the
+ *  estate's any-byte mint trigger on the manifest does not fire; only the lockfile's does.
+ *
+ *  ⭐ WHY A RUNG AT ALL FOR A LOCKFILE BUMP — the schema-13 and schema-25 reason. `package-lock.json`
+ *  is a DELIBERATE governed detector source ("a dependency bump can move the parser"), so the drift
+ *  classifier refuses the ordinary gate ("DETECTOR SOURCE changed since the schema-28 instrument was
+ *  governed (package-lock.json)"), the shrink-only `--write` refuses it by design, and the walker's
+ *  live-estate arm reds on it. Only a migration can bind the new bytes. The bumped package is not
+ *  on the scan's own path, by grep rather than by assumption: no file under src/ or scripts/
+ *  imports `ws` (it arrives only under the Supabase client's realtime transport); the scan parses
+ *  with `typescript`, unbumped.
+ *
+ *  ⛔ AND THE RECONCILIATION MUST BE EMPTY, which is this rung's whole claim, exactly as it was 25's
+ *  and 13's. A lockfile bump changes no source the readers scan, so ANY moved row, ceiling or
+ *  identity would mean the bump was not inert and the mint must STOP rather than bank it. MEASURED
+ *  before this rung was cut, on the bumped tree: the walker read 46 of 47 green — every growth,
+ *  erasure, shrink-only and inventory arm — and its one red was the live-estate drift arm naming
+ *  `package-lock.json` as the ONLY moved detector input (on the unbumped base it read 47 of 47).
+ *
+ *  ⭐ THE BANK DOES NOT MOVE: 76 banked reads across 50 tagged addresses, measured off the
+ *  committed register (`bankOf`) and the walker's literal; no row moves, so the literal module
+ *  stands still.
+ *
+ *  Its delta is the lockfile (the subject) plus the THREE bookkeeping paths every rung moves. See
+ *  `WS_ADVISORY_LOCKFILE_SCANNER_DELTA_PATHS`. The commit pair holds as at every rung: this rung
+ *  lands ratchet-red with the lockfile, and its re-freeze lands next. */
+export const WS_ADVISORY_LOCKFILE_TARGET_SCHEMA = 29;
+
 export const DECLARED_BANK_BY_TARGET = Object.freeze({
   [EXEMPTION_RETIREMENT_TARGET_SCHEMA]: Object.freeze({ bankedReads: 60, taggedRows: 39 }),
   [BANK_FENCE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 60, taggedRows: 39 }),
@@ -1254,6 +1306,10 @@ export const DECLARED_BANK_BY_TARGET = Object.freeze({
   // walker's literal), and a verdict-only rung moves no row, so the pair cannot move. The write
   // refuses if the live measurement disagrees with this pair or with the walker's hand-owned literal.
   [TIER_COVERAGE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 76, taggedRows: 50 }),
+  // MEASURED off the committed schema-28 register (`bankOf` → 76 reads across 50 addresses, the
+  // walker's literal), and a verdict-only rung moves no row, so the pair cannot move. The write
+  // refuses if the live measurement disagrees with this pair or with the walker's hand-owned literal.
+  [WS_ADVISORY_LOCKFILE_TARGET_SCHEMA]: Object.freeze({ bankedReads: 76, taggedRows: 50 }),
 });
 
 /** The declared post-bank of a target, or `null` for a rung that predates the law. */
@@ -1775,6 +1831,29 @@ export const TIER_COVERAGE_SCANNER_DELTA_PATHS = Object.freeze([
   'scripts/migrate-observed-shape-readers.mjs',
 ]);
 
+/**
+ * The schema-28 → 29 detector delta — FOUR paths, the schema-25 advisory rung's set
+ * (`ADVISORY_LOCKFILE_SCANNER_DELTA_PATHS`), in the same two groups:
+ *   • `package-lock.json` — THE SUBJECT OF THIS RUNG. One lock record moves (ws 8.21.0 -> 8.23.1;
+ *     version, resolved, integrity; 3 insertions, 3 deletions). It sits on the DETECTOR side by
+ *     explicit estate law and by this instrument's own classifier, so the lawful response is to
+ *     name it in the governed delta and let the review accept it.
+ *     ⛔ `package.json` is NOT in this delta and may not be: it is byte-identical, and the
+ *     transition refuses a declared path whose content did not change.
+ *   • the three instrument files — the 28 → 29 bump and the retired-28 validator, this rung and its
+ *     declared post-bank, and the checker's live-validator binding, `_doc` and schema index.
+ *     Bookkeeping, carried for the reason every rung carries them; no detector semantics move.
+ * ⛔ NOTHING ELSE MOVED among the eleven governed detector inputs, measured rather than assumed: the
+ * walker's live-estate drift arm named `package-lock.json` as the ONLY moved detector source on the
+ * bumped tree before the three instrument files were touched.
+ */
+export const WS_ADVISORY_LOCKFILE_SCANNER_DELTA_PATHS = Object.freeze([
+  'package-lock.json',
+  'scripts/check-observed-shape-readers.mjs',
+  'scripts/lib/observed-shape-baseline.mjs',
+  'scripts/migrate-observed-shape-readers.mjs',
+]);
+
 export const BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS = Object.freeze([
   'package-lock.json',
   'package.json',
@@ -1827,6 +1906,8 @@ const WINDOW_RUNG1_SCANNER_TRANSITION_POLICY =
   'schema-26-to-27-exact-scanner-transition-v1';
 const TIER_COVERAGE_SCANNER_TRANSITION_POLICY =
   'schema-27-to-28-exact-scanner-transition-v1';
+const WS_ADVISORY_LOCKFILE_SCANNER_TRANSITION_POLICY =
+  'schema-28-to-29-exact-scanner-transition-v1';
 const CORPUS_COVERAGE_SCANNER_TRANSITION_POLICY =
   'schema-7-to-8-exact-scanner-transition-v1';
 const EPOCH_DARK_CORPUS_SCANNER_TRANSITION_POLICY =
@@ -1873,6 +1954,7 @@ export const LEAF_MIGRATION_PREDECESSOR = Object.freeze({
   [FED_WORLD_TARGET_SCHEMA]: ADVISORY_LOCKFILE_TARGET_SCHEMA,
   [WINDOW_RUNG1_TARGET_SCHEMA]: FED_WORLD_TARGET_SCHEMA,
   [TIER_COVERAGE_TARGET_SCHEMA]: WINDOW_RUNG1_TARGET_SCHEMA,
+  [WS_ADVISORY_LOCKFILE_TARGET_SCHEMA]: TIER_COVERAGE_TARGET_SCHEMA,
 });
 
 /**
@@ -1955,6 +2037,10 @@ const LEAF_PREDECESSOR_VALIDATOR = Object.freeze({
   // RETIRED literal from this rung onward, so this entry keeps validating schema 27
   // as schema 27 after the live number moves past it.
   [WINDOW_RUNG1_TARGET_SCHEMA]: validateSchema27Baseline,
+  // The schema-29 rung's own predecessor. `validateSchema28Baseline` is bound to the
+  // RETIRED literal from this rung onward, so this entry keeps validating schema 28
+  // as schema 28 after the live number moves past it.
+  [TIER_COVERAGE_TARGET_SCHEMA]: validateSchema28Baseline,
 });
 
 const RETIRED_EXACT_MIGRATION_KIND = `observed-shape-schema-2-to-${RETIRED_EXACT_TARGET_SCHEMA}-migration`;
@@ -2478,6 +2564,17 @@ const SCANNER_TRANSITION_BY_TARGET = new Map([
     // governed execution inputs (the dossier-state prose, the institution service keys, the prose
     // norms, …) by their documented commands after the predecessor was frozen, and the report
     // records that movement for the review's decision.
+    reviewableUnscannedMovement: true,
+  })],
+  [WS_ADVISORY_LOCKFILE_TARGET_SCHEMA, Object.freeze({
+    deltaPaths: WS_ADVISORY_LOCKFILE_SCANNER_DELTA_PATHS,
+    inputPaths: BANKED_EXPLAINED_WRITER_SCANNER_INPUT_PATHS,
+    policy: WS_ADVISORY_LOCKFILE_SCANNER_TRANSITION_POLICY,
+    // TRUE, matching every rung since 8→9 — the flag is PER-TARGET and never retroactive, and 25
+    // carried it the same way. This rung touches only the lockfile at the root and three files
+    // under `scripts/`, none of them subject paths, so the unscanned digest cannot move BY THIS
+    // RUNG and the report's `unscannedMovement` is expected null. The permission is carried
+    // because the class is lawful, not because it is exercised.
     reviewableUnscannedMovement: true,
   })],
   [TIER_COVERAGE_TARGET_SCHEMA, Object.freeze({
@@ -3590,7 +3687,7 @@ export function run(argv = process.argv.slice(2)) {
   // any mismatch into a refusal rather than a silent mode switch.
   const targetSchema = command.targetSchema
     ? Number(command.targetSchema)
-    : (currentPath ? RETIRED_EXACT_TARGET_SCHEMA : TIER_COVERAGE_TARGET_SCHEMA);
+    : (currentPath ? RETIRED_EXACT_TARGET_SCHEMA : WS_ADVISORY_LOCKFILE_TARGET_SCHEMA);
   if (![RETIRED_EXACT_TARGET_SCHEMA, HEURISTIC_TARGET_SCHEMA, FILTERED_TARGET_SCHEMA,
     SURFACE_FILTERED_TARGET_SCHEMA, BANKED_EXPLAINED_WRITER_TARGET_SCHEMA,
     CORPUS_COVERAGE_TARGET_SCHEMA, EPOCH_DARK_CORPUS_TARGET_SCHEMA,
@@ -3602,8 +3699,10 @@ export function run(argv = process.argv.slice(2)) {
     BANK_FENCE_TARGET_SCHEMA, RELATIONSHIPS_MOUNT_TARGET_SCHEMA,
     DOMAIN_READER_TARGET_SCHEMA, EDIT_MODE_READERS_TARGET_SCHEMA,
     CORPUS_REDEAL_TARGET_SCHEMA, ADVISORY_LOCKFILE_TARGET_SCHEMA,
-    FED_WORLD_TARGET_SCHEMA, WINDOW_RUNG1_TARGET_SCHEMA, TIER_COVERAGE_TARGET_SCHEMA].includes(targetSchema)) {
-    throw new Error(`observed-shape --target-schema must be ${TIER_COVERAGE_TARGET_SCHEMA} (live tier-coverage leaf),`
+    FED_WORLD_TARGET_SCHEMA, WINDOW_RUNG1_TARGET_SCHEMA, TIER_COVERAGE_TARGET_SCHEMA,
+    WS_ADVISORY_LOCKFILE_TARGET_SCHEMA].includes(targetSchema)) {
+    throw new Error(`observed-shape --target-schema must be ${WS_ADVISORY_LOCKFILE_TARGET_SCHEMA} (live ws-advisory-lockfile leaf),`
+      + ` ${TIER_COVERAGE_TARGET_SCHEMA} (retired tier-coverage leaf),`
       + ` ${WINDOW_RUNG1_TARGET_SCHEMA} (retired rung-1-window leaf),`
       + ` ${FED_WORLD_TARGET_SCHEMA} (retired fed-world leaf),`
       + ` ${ADVISORY_LOCKFILE_TARGET_SCHEMA} (retired advisory-lockfile leaf),`

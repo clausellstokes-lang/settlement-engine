@@ -7,8 +7,21 @@
  *
  * ── ⭐⭐ EIGHT IDENTITY DEFINITIONS LIVE HERE, AND ONLY ONE IS THE AUTHORITY ──
  *
- * `BASELINE_SCHEMA` is **28**: schema 27's tagged numeric heuristic-leaf envelope, tag law,
- * thirteen-identity roster and register ALL UNCHANGED, re-governed to THE TIER-CHANGE COVERAGE
+ * `BASELINE_SCHEMA` is **29**: schema 28's tagged numeric heuristic-leaf envelope, tag law,
+ * thirteen-identity roster and register ALL UNCHANGED, re-governed to THE 2026-12 `ws` ADVISORY
+ * LOCKFILE BUMP (the fourteenth chair's order of 2026-12-02, under the schema-25 precedent, itself
+ * under the schema-13 precedent TE-MINT-1). `npm audit --audit-level=high --omit=dev` turned CI's
+ * `Gate / validation` red on every branch on an advisory published after the last green run —
+ * `ws` 8.0.0–8.22.2 (high: GHSA-37g9-w4hg-h9qr, memory exhaustion DoS via unbounded automatic
+ * pong responses), reached through `@supabase/supabase-js` > `@supabase/realtime-js` — so
+ * `package-lock.json` moves ws 8.21.0 -> 8.23.1 (version, resolved, integrity; nothing else)
+ * while `package.json` stays BYTE-IDENTICAL. The lockfile is a DELIBERATE detector source, so
+ * only a migration can bind its new bytes. Like 25 and 13, nothing the scanner FINDS may move at
+ * such a rung. Its full rationale lives beside `WS_ADVISORY_LOCKFILE_TARGET_SCHEMA` in
+ * `migrate-observed-shape-readers.mjs`.
+ *
+ * `RETIRED_TIER_COVERAGE_BASELINE_SCHEMA` is **28**: schema 27's tagged numeric heuristic-leaf
+ * envelope, tag law, thirteen-identity roster and register ALL UNCHANGED, re-governed to THE TIER-CHANGE COVERAGE
  * PASS (the chair's corpus-coverage ruling of 2026-11-06 on LANDING-8's record, the militia
  * precedent). LANDING-7 lane B's R-B1 (2168ffdba) made the promotion window read the next tier's
  * stamp cut, so producer 2's pulse — whose populations never move within twelve intervals — no
@@ -452,7 +465,14 @@ export const RETIRED_FED_WORLD_BASELINE_SCHEMA = 26;
  *  a live baseline is validated against BASELINE_SCHEMA, and this constant exists so a schema-27
  *  PREDECESSOR is still validated as schema 27 after the live number moves past it. */
 export const RETIRED_WINDOW_RUNG1_BASELINE_SCHEMA = 27;
-export const BASELINE_SCHEMA = 28;
+/** The RETIRED tier-coverage definition — schema 29's predecessor. Same tagged topology
+ *  envelope, theta, roster, fence and the SAME register row for row; schema 29 re-governs it to
+ *  the 2026-12 `ws` advisory lockfile bump (ws 8.23.1) and moves no row at all, exactly as 25
+ *  re-governed 24 to the 2026-10 advisory bump. Never redefined, never deleted — a live baseline
+ *  is validated against BASELINE_SCHEMA, and this constant exists so a schema-28 PREDECESSOR is
+ *  still validated as schema 28 after the live number moves past it. */
+export const RETIRED_TIER_COVERAGE_BASELINE_SCHEMA = 28;
+export const BASELINE_SCHEMA = 29;
 /** The RETIRED exact per-site definition. Never redefined, never deleted. */
 export const RETIRED_EXACT_BASELINE_SCHEMA = 3;
 /** The RETIRED UNFILTERED heuristic-leaf definition — schema 5's predecessor.
@@ -1115,10 +1135,21 @@ export function validateSchema27Baseline(baseline) {
   );
 }
 
+/** The RETIRED authority — schema 28's tagged envelope, re-governed by schema 29 to the
+ *  2026-12 `ws` advisory lockfile bump. Re-bound to its own LITERAL now that the authority has
+ *  moved to 29, for the same reason as every retired validator above. */
+export function validateSchema28Baseline(baseline) {
+  return validateLeafBaseline(
+    baseline,
+    RETIRED_TIER_COVERAGE_BASELINE_SCHEMA,
+    { tagged: true },
+  );
+}
+
 /** The LIVE envelope validator. Bound to `BASELINE_SCHEMA` rather than a literal,
  *  so the retired rungs above keep validating their own numbers while this one
  *  always names the authority. */
-export function validateSchema28Baseline(baseline) {
+export function validateSchema29Baseline(baseline) {
   return validateLeafBaseline(baseline, BASELINE_SCHEMA, { tagged: true });
 }
 
