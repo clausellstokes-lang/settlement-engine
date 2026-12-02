@@ -221,7 +221,7 @@ export const OWN_FOLDER_TEST = '(storage.foldername(name))[1] = (auth.uid())::te
  * KEPT_OPEN with its reason), AND every function of the register's SIGNED_IN_ONLY list that a visitor
  * can execute, AND every rule for public, anon or authenticated that 212 closes, by ANY name: a write rule on a
  * FUNCTION_ONLY_TABLES table, an UNUSED_END_USER_COMMANDS rule, a PINNED_INSERT_RULES rule missing a term or
- * holding one inside an OR, and a read rule on storage.objects without OWN_FOLDER_TEST (staff-only rules aside, ALL
+ * holding one inside an OR, and a read rule on storage.objects without OWN_FOLDER_TEST or holding it inside an OR (staff-only rules aside, ALL
  * read as every command); and the ticket number trigger when it is not in its 212 form (TICKET_TRIGGER).
  * Trigger functions and extension members are left out.
  * @param {Record<string, string>} classes the register (tests/security/functionGrantClasses.js)
@@ -261,7 +261,8 @@ ${Object.entries(PINNED_INSERT_RULES).map(([t, terms]) => `     or (p.schemaname
          and (not (${terms.map((x) => `position('${x.replace(/'/g, "''")}' in coalesce(p.with_check, p.qual, '')) > 0`).join(' and ')})
               or position(' OR ' in upper(coalesce(p.with_check, p.qual, ''))) > 0))`).join('\n')}
      or (p.schemaname = 'storage' and p.tablename = 'objects' and p.cmd in ('SELECT', 'ALL')
-         and position('${OWN_FOLDER_TEST}' in coalesce(p.qual, '')) = 0))
+         and (position('${OWN_FOLDER_TEST}' in coalesce(p.qual, '')) = 0
+              or position(' OR ' in upper(coalesce(p.qual, ''))) > 0)))
 union all
 select 'trigger ${TICKET_TRIGGER.table}: ${TICKET_TRIGGER.trigger} is not in its 212 form', null::boolean, null::boolean
  where to_regclass('${TICKET_TRIGGER.table}') is not null and not exists (

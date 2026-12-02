@@ -301,6 +301,13 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
   it('re-opened, S12 a rule written with has_role: the check returns its row', () => reopened(
     "create policy zz_s12hr on public.gallery_votes for delete using (public.has_role(auth.uid(), array['admin']))",
     'drop policy zz_s12hr on public.gallery_votes', 'rule public.gallery_votes [DELETE]: zz_s12hr'));
+  it('re-opened, a bucket read rule holding the own-folder test inside an OR: the check returns its row', () => reopened(
+    "create policy zz_or_folder on storage.objects for select using ((bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text) or true)",
+    'drop policy zz_or_folder on storage.objects', 'rule storage.objects [SELECT]: zz_or_folder'));
+  it('re-opened, the staff status rule on tickets re-opened to every caller under its own name: the check returns its row', () => reopened(
+    'alter policy "Elevated update support message status" on public.support_messages using (true) with check (true)',
+    'alter policy "Elevated update support message status" on public.support_messages using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())',
+    'rule public.support_messages [UPDATE]: Elevated update support message status'));
   it('a staff-only rule on one of those tables is not a row (every expression calls a staff test)', async () => {
     await chain.db.exec('create policy zz_staff on public.gallery_comments for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())');
     try {

@@ -173,7 +173,8 @@ select 'rule ' || p.schemaname || '.' || p.tablename || ' [' || p.cmd || ']: ' |
          and (not (position('(auth.uid() = user_id)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(status = ''new''::text)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(priority = ''normal''::text)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(assignee IS NULL)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(linked_faq IS NULL)' in coalesce(p.with_check, p.qual, '')) > 0)
               or position(' OR ' in upper(coalesce(p.with_check, p.qual, ''))) > 0))
      or (p.schemaname = 'storage' and p.tablename = 'objects' and p.cmd in ('SELECT', 'ALL')
-         and position('(storage.foldername(name))[1] = (auth.uid())::text' in coalesce(p.qual, '')) = 0))
+         and (position('(storage.foldername(name))[1] = (auth.uid())::text' in coalesce(p.qual, '')) = 0
+              or position(' OR ' in upper(coalesce(p.qual, ''))) > 0)))
 union all
 select 'trigger public.support_messages: trg_support_ticket_number is not in its 212 form', null::boolean, null::boolean
  where to_regclass('public.support_messages') is not null and not exists (
