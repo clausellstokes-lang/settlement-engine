@@ -1794,3 +1794,14 @@ finding outside the leak; pull request #74.
   124e-9 / 124e-10's acceptance covering only a merge already stored; (5) stored towns already holding two powers of one id: renamable away,
   links resolving after. THREE STOPPERS IN THE FIRST FORTY MINUTES OF THIS READING, two of them worse than the line: NOTED FOR THE CUT QUESTION
   if a fourth class appears after the builder's tip.
+- 05:28 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-15`, `ACK 124e-16`, `ACK 124e-17` (05:25; 124e-15 and 124e-17, sent `next`, sat unread eight and three
+  minutes until re-sent `now`: THE LESSON AGAIN: a ruling to a seat mid-turn goes `now` when it gates what the seat is building).
+- 05:28 UTC on 2026-12-02: **124e-16's GRID (POWER-CASCADE 2, measured): 6 powers of PROSE_FORMS x 14 position classes x The / the x the possessive = 392 cells, a fresh
+  name and back; RULING 124e-18.** Byte for byte: the line 392 (it never moves the form: stale while renamed, 392); the tip 3e0d0a95d 216; with
+  the cure 336. THE ARTICLE CLASSES (336 cells, every position): cured in one line, no memory: the head arm no longer requires a sentence head;
+  the article written in the text is the memory; the forward keeps the article ("The Guard answers" becomes "The Zyx Quorum answers"); 0 cells
+  come back with the article's case changed. THE CLASS THAT NEEDS MEMORY (56 cells): an ARTICLELESS said form written bare ("Monster Hunters"
+  for "Monster Hunters / Adventurers"; "Crown Creditors" for "Crown Creditors (Noble Coalition)"): the back writes the full label. **RULED
+  124e-18:** the article cure stands; the bare class is a NAMED LIMIT (the right power, a longer name; 2 powers; counts by corpus in the TIP);
+  no memory, no stored key; 124e-16 (2)(a) amended for that class only; a test pins 336 and names the 56 as a limit; what an article prints
+  before an odd fresh name is named. FOR THE OWNER (vetoable): after a rename, narrative that said "The Guard" says "The <new name>".
