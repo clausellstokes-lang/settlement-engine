@@ -44,7 +44,8 @@ Findings 2 to 6 are for the next tip or the chair's ruling.
    town with the DM's rites (8 of 8 variant x phase do). 915ed0c32's message calls it vetoable; it is not on the veto list. CONFIRMED.
 6. Small: the widened regex is literal ("any party prepared to" unseen); `tests/domain/crisisHooks.test.js`'s header still says
    "someone here"; cccc7cae6's census of `presentation` writers omits the titled draw; every new test builds its hook from the
-   current catalog (none could see finding 1). READ / CONFIRMED.
+   current catalog (none could see finding 1); `tests/lint/entropyRootCensus.walker.test.js:799`'s title still reads "36 in
+   src/domain, 47 whole-src" over its asserts of 35 and 46 (point 128's own, 0104043315, before this delta). READ / CONFIRMED.
 
 (The ten answers follow.)
 
