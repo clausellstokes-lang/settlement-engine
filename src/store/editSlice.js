@@ -72,13 +72,15 @@ export const EDITOR_MODE_PREF_KEY = 'editorMode';
 
 /**
  * The closed refusal set, EXPORTED so a test asserts it in both directions rather than
- * re-typing it. SEVEN, frozen, in `compareCodepoint` order. `rename_not_applied` is
+ * re-typing it. EIGHT, frozen, in `compareCodepoint` order. `rename_not_applied` is
  * not a new word: it is the spelling the estate's own dispatcher already derived from
- * the same writer (settlementPendingEdits.js:321).
+ * the same writer (settlementPendingEdits.js:321). `name_taken` (CUT-3, point 124d) is the
+ * declared writer's refusal of a person's name another entity of the town goes by; it
+ * carries the writer's `collision` (what the name already names) for the door's line.
  * @type {readonly string[]}
  */
 export const PLAIN_EDIT_REFUSALS = Object.freeze([
-  'canon_locked', 'invalid_op', 'no_save', 'not_a_draft_field',
+  'canon_locked', 'invalid_op', 'name_taken', 'no_save', 'not_a_draft_field',
   'rename_not_applied', 'undeclared_field', 'unknown_target',
 ]);
 
@@ -287,7 +289,9 @@ async function applyCascadeEdit(get, set, coords, value, layerOp) {
   // seam to keep it off first paint, so the write lands a microtask later; reading the
   // roster off the un-awaited call would score every real rename as a refusal while
   // the write still landed - a FALSE REFUSAL over a REAL WRITE.
-  await CASCADE_DISPATCH[action](get, index, value);
+  const outcome = await CASCADE_DISPATCH[action](get, index, value);
+  // CUT-3 (K12-S21): the declared writer REFUSED a name another entity of the town goes by, and says which (`refused`)
+  if (outcome && typeof outcome === 'object' && outcome.refused) return { ok: false, reason: 'name_taken', collision: outcome.refused };
 
   // ⛔ READ BACK. The writer returns a bare `false` for five different causes and names
   // none of them, so the record is re-resolved and compared; this is the same

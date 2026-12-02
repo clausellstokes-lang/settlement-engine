@@ -1,0 +1,9 @@
+C: towns 900, people 27391; names closed per town: median 71.0, mean 134.0, p10 18, p90 335, max 367
+  by kind (summed over towns; a string may count under two kinds): {'person-full': 27391, 'institution': 34407, 'power-name': 3470, 'quarter': 3110, 'town': 900, 'power-form': 10800, 'person-word': 40406, 'person-possessive': 126, 'person-bare': 67}
+  born collisions (a person born under another entity's printed form): 0 []
+V: towns 900, people 26218; names closed per town: median 73.5, mean 128.6, p10 18, p90 317, max 380
+  by kind (summed over towns; a string may count under two kinds): {'person-full': 26218, 'institution': 33099, 'power-name': 3208, 'quarter': 3195, 'town': 900, 'power-form': 9972, 'person-word': 39013, 'person-possessive': 137, 'person-bare': 73}
+  born collisions (a person born under another entity's printed form): 1 [('dp-city-143', {'name': 'Rong Xu', 'kinds': ['person-bare']})]
+soak: towns 1000, people 28490; names closed per town: median 73.5, mean 126.5, p10 19, p90 311, max 394
+  by kind (summed over towns; a string may count under two kinds): {'person-full': 28490, 'institution': 35927, 'power-name': 3582, 'town': 1000, 'power-form': 11107, 'person-word': 42891, 'quarter': 3362, 'person-possessive': 128, 'person-bare': 71}
+  born collisions (a person born under another entity's printed form): 4 [('soak1k-749', {'name': 'Stylianos Chrysoberges', 'kinds': ['person-bare']}), ('soak1k-814', {'name': 'Underworld Queen May', 'kinds': ['person-bare']}), ('soak1k-863', {'name': 'Dharmaraj Bajaj', 'kinds': ['person-bare']}), ('soak1k-995', {'name': 'Tertulla Corvinus', 'kinds': ['person-bare']})]

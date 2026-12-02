@@ -3,6 +3,7 @@ import {
   applyNpcRenameToPartner,
   factionRenameChanges,
   npcRenameChanges,
+  personRenameCollision,
 } from '../../domain/factionRename.js'; import { configWithOwnerName, renameTownInRecord } from '../../domain/townRename.js'; // point 124 K2; 124c (D)
 
 // ── Save migration ─────────────────────────────────────────────────────────
@@ -86,6 +87,15 @@ export function withNpcRenamed(save, isHost, hostName, oldName, newName) {
   }
   const { changed, changes } = npcRenameChanges(save?.settlement, oldName, newName);
   return changed ? withSettlementChanges(save, changes) : save;
+}
+
+/**
+ * CUT-3 (point 124d; K12-S21): the guard at a person's rename door, asked by the Library's "Edit names" row BEFORE the rename so the
+ * row can say why (`npcRenameChanges` refuses the same rename by the same domain function). Null where the rename may go on.
+ * @param {any} settlement @param {string} oldName @param {string} newName
+ */
+export function npcRenameRefusal(settlement, oldName, newName) {
+  return personRenameCollision(settlement, oldName, newName);
 }
 
 // ── Analytics banding (coarse, privacy-safe) ─────────────────────────────────

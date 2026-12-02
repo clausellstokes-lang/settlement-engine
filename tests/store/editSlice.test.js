@@ -348,9 +348,9 @@ describe('EM-C4a — the store plain-edit half', () => {
     expect(draft.getState().settlement.npcs[0].role).toBe('Warden');
   });
 
-  it('A3 — the closed refusal set is SEVEN in both directions, the layer leaf reasons are a subset, and every hostile row returns a typed reason without throwing', async () => {
+  it('A3 — the closed refusal set is EIGHT in both directions (CUT-3: `name_taken` joins), the layer leaf reasons are a subset, and every hostile row returns a typed reason without throwing', async () => {
     expect([...PLAIN_EDIT_REFUSALS]).toEqual([...PLAIN_EDIT_REFUSALS].sort(compareCodepoint));
-    expect(PLAIN_EDIT_REFUSALS.length).toBe(7);
+    expect(PLAIN_EDIT_REFUSALS.length).toBe(8);
     expect(Object.isFrozen(PLAIN_EDIT_REFUSALS)).toBe(true);
     // Both directions against the leaf's own exported set, so the two can never drift.
     expect([...APPLY_EDIT_REASONS].filter((reason) => !PLAIN_EDIT_REFUSALS.includes(reason))).toEqual([]);

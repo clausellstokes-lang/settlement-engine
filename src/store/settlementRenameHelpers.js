@@ -500,7 +500,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
  * @param {Function} set  the slice's set() (Immer producer)
  * @param {number} npcIndex  position in `settlement.npcs`
  * @param {string} newName
- * @returns {Promise<boolean>} whether anything moved.
+ * @returns {Promise<boolean | { refused: object }>} whether anything moved; a rename the guard refuses returns why (CUT-3).
  */
 export async function renameNpcImpl(get, set, npcIndex, newName) {
   const trimmed = String(newName || '').trim();
@@ -510,7 +510,10 @@ export async function renameNpcImpl(get, set, npcIndex, newName) {
   if (!trimmed || before.phase === 'canon') return false;
   const oldName = String(before.settlement?.npcs?.[npcIndex]?.name || '');
   if (!oldName || oldName === trimmed) return false;
-  const { applyNpcRenameToSettlement } = await import('../domain/factionRename.js');
+  const { applyNpcRenameToSettlement, personRenameCollision } = await import('../domain/factionRename.js');
+  // CUT-3 (K12-S21): a name another entity of the town goes by is refused, the record untouched; the refusal is returned
+  const refused = personRenameCollision(get().settlement, oldName, trimmed);
+  if (refused) return { refused };
   let changed = false;
   set(state => {
     // Re-read inside the producer: the index is a stable target only for as long
@@ -518,6 +521,7 @@ export async function renameNpcImpl(get, set, npcIndex, newName) {
     // widens that window. A concurrent write can only make this rename REFUSE.
     if (state.phase === 'canon') return;
     if (state.settlement?.npcs?.[npcIndex]?.name !== oldName) return;
+    if (personRenameCollision(state.settlement, oldName, trimmed)) return;
     changed = applyNpcRenameToSettlement(state.settlement, oldName, trimmed).changed;
   });
   // Persist so the rename survives reload instead of ghosting until some later

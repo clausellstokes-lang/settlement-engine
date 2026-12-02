@@ -178,3 +178,49 @@ export function personBareNameRewrite(settlement, oldName, newName) {
   const bare = stepOver([...names, ...own], bareNameOf(from), bareNameOf(to), true, forms);
   return bare ? ruleOf([bare, ...steps]) : null;
 }
+
+/**
+ * THE GUARD AT THE RENAME's DOOR (CUT-3, the owner's word of about 02:15 UTC on 2026-12-02; K12-S21, the fourteenth chair's
+ * ruling of 02:31 UTC). A person's rename is REFUSED, the record untouched, exactly where the sentence rule above would go null for
+ * a COLLISION of the NEW name: the new name is another entity's full stored name (`held`: another person, with its bracket if it
+ * has one; a house; a power's name, label or article forms; a quarter; the town: K12-S4) or another entity's printed form (`forms`:
+ * another person's bare base, stripped possessive, first name or surname alone; a power's sentence forms: K12-S7). It reads the
+ * rule's own shields (`personShieldsOf`) of the record as it stands, never a list of its own, so the guard and the rule agree by
+ * construction. Compared as the rule compares: trimmed, case kept. The renamed person's own forms never refuse (a bracket dropped
+ * where no namesake remains; a born name put back that no one else holds), and neither does the OLD name's being another's form
+ * (K12-S2 (2), a born collision: a named limit, not a door). Pure.
+ * @param {unknown} settlement the town's record before the rename @param {string} oldName @param {string} newName
+ * @returns {{ name: string, held: boolean, holder: string, kind: 'person' | 'institution' | 'power' | 'quarter' | 'town' } | null}
+ *   null where the rename may go on; else the new name, whether it is a full stored name (`held`) or a printed form, and whom
+ *   it names (`holder`: that entity's stored name; `kind`)
+ */
+export function personRenameCollision(settlement, oldName, newName) {
+  if (!settlement || typeof settlement !== 'object') return null;
+  const from = text(oldName); const to = text(newName);
+  if (!from || !to || from === to) return null;
+  const { forms, held } = personShieldsOf(settlement, from, to);
+  const full = held.includes(to);
+  if (!full && !forms.includes(to)) return null;
+  return { name: to, held: full, ...holderOf(/** @type {Record<string, any>} */ (settlement), from, to) };
+}
+
+/**
+ * Whom a closed name names, for the DM's sentence only (the refusal itself is `personRenameCollision`'s): the first entity one of
+ * whose printed forms (the record's own printers, `printedFormsOf`) or stored names is the name; the town where none is.
+ * @param {Record<string, any>} rec @param {string} from @param {string} to
+ * @returns {{ holder: string, kind: 'person' | 'institution' | 'power' | 'quarter' | 'town' }}
+ */
+function holderOf(rec, from, to) {
+  for (const p of Array.isArray(rec.npcs) ? rec.npcs : []) {
+    const n = text(p?.name);
+    if (n && n !== from && (n === to || printedFormsOf({ npcs: [p] }).people.includes(to))) return { holder: n, kind: 'person' };
+  }
+  for (const f of Array.isArray(rec.powerStructure?.factions) ? rec.powerStructure.factions : []) {
+    const n = text(f?.faction) || text(f?.name);
+    if (n && (text(f?.name) === to || text(f?.faction) === to || printedFormsOf({ powerStructure: { factions: [f] } }).powers.includes(to))) return { holder: n, kind: 'power' };
+  }
+  for (const [list, kind] of /** @type {const} */ ([[rec.institutions, 'institution'], [rec.spatialLayout?.quarters, 'quarter']])) {
+    for (const x of Array.isArray(list) ? list : []) if (text(x?.name) === to) return { holder: to, kind };
+  }
+  return { holder: text(rec.name) || to, kind: 'town' };
+}

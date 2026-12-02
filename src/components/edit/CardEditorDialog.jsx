@@ -92,6 +92,7 @@
 import { useState } from 'react';
 
 import { t } from '../../copy/index.js';
+import { nameTakenLine } from './nameTakenLine.js'; // CUT-3: a refused person's name, worded once
 import { declarationsFor, isEditableCard } from '../../domain/edit/fieldDeclarations.js';
 import { poolValues, rollFrom } from '../../domain/edit/pools.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -222,6 +223,7 @@ export function faceCoverageReporter(declaration = null) {
 export const REFUSAL_COPY_KEYS = Object.freeze({
   canon_locked: 'edit.dialog.refusalCanonLocked',
   invalid_op: 'edit.dialog.refusalInvalidOp',
+  name_taken: 'edit.dialog.refusalNameHeld',
   no_save: 'edit.dialog.refusalNoSave',
   not_a_draft_field: 'edit.dialog.refusalNotADraftField',
   rename_not_applied: 'edit.dialog.refusalRenameNotApplied',
@@ -360,9 +362,9 @@ export default function CardEditorDialog({
   };
 
   const dispatchable = typeof apply === 'function';
-  const refusalOf = (row, reason) => ({
+  const refusalOf = (row, reason, collision) => ({
     rubric: t('edit.dialog.refusalRubric'),
-    line: t(REFUSAL_COPY_KEYS[reason] ?? REFUSAL_FALLBACK_KEY, { field: row.label }),
+    line: reason === 'name_taken' && collision ? nameTakenLine(collision, row.label) : t(REFUSAL_COPY_KEYS[reason] ?? REFUSAL_FALLBACK_KEY, { field: row.label }),
   });
 
   // ONE call per CHANGED field, in AUTHORED order, awaited, STOPPING at the first refusal.
@@ -385,7 +387,7 @@ export default function CardEditorDialog({
         result = null;
       }
       if (!result || result.ok !== true) {
-        setNotice(refusalOf(row, result?.reason));
+        setNotice(refusalOf(row, result?.reason, result?.collision));
         setBusy(false);
         return;
       }

@@ -33,7 +33,8 @@ const SessionMode = lazy(() => import('./session/SessionMode.jsx'));
 // under the component-size ratchet. It owns the lazy OutputContainer chunk
 // (still absent from the entry static closure — tests/build/vendorPdfLazy.test.js).
 import SettlementDossierHero from './settlementDetail/SettlementDossierHero.jsx';
-import { renameDetailSettlement } from './settlements/helpers.js';
+import { renameDetailSettlement, npcRenameRefusal } from './settlements/helpers.js';
+import { nameTakenLine } from './edit/nameTakenLine.js'; // CUT-3: a refused person's name, worded once
 import ChroniclePanel from './ChroniclePanel.jsx';
 import WhatChangedPanel from './settlement/WhatChangedPanel.jsx';
 // Wave R-2 (atlas A20): the event-keyed pre-event narrative archive, read side.
@@ -187,6 +188,7 @@ export default function SettlementDetail({
   const mobile = useIsMobile();
   const [editingName, setEditingName] = useState(null);  // {type,id,oldName}
   const [editDraft,   setEditDraft]   = useState('');
+  const [renameRefusal, setRenameRefusal] = useState(null); // CUT-3: {id, line} — a person's rename the guard refused
   const [_saved,       _setSaved]      = useState(false);
   const [exporting,   setExporting]   = useState(false); // PDF export spinner
   const [exportSheetOpen, setExportSheetOpen] = useState(false); // variant picker modal
@@ -360,6 +362,11 @@ export default function SettlementDetail({
   const handleApplyRename = (type, id, oldName, newName) => {
     // Names freeze at canonization — guard even though the affordance is hidden.
     if (isCanonLocked && (type === 'npc' || type === 'faction')) return;
+    // CUT-3 (point 124d): a person's name another entity of the town goes by is refused by the domain's guard (the library lane's
+    // `npcRenameChanges` refuses it too); the row stays open and says why, never a silent nothing
+    const refused = type === 'npc' ? npcRenameRefusal(currentSettlement, oldName, newName) : null;
+    if (refused) { setRenameRefusal({ id, line: nameTakenLine(refused, 'the name') }); return; }
+    setRenameRefusal(null);
     applyRename(type, id, oldName, newName);
     setEditingName(null);
     setEditDraft('');
@@ -731,6 +738,7 @@ export default function SettlementDetail({
         setEditDraft={setEditDraft}
         isCanonLocked={isCanonLocked}
         handleApplyRename={handleApplyRename}
+        renameRefusal={renameRefusal}
       />
 
       {/* ── What changed & why: the erratum-slip read of the last world move.

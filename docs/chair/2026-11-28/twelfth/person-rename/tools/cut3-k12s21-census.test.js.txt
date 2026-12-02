@@ -1,0 +1,48 @@
+// SCRATCH (PERSON-RENAME 4, K12-S21): the names the rule's null set closes per town; the people born under a closed name.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { otherNamesOf, printedFormsOf, storedShieldsOf, text } from '../src/domain/townRename.js';
+import { bareNameOf, laterMentionWords, qualifiedPossessiveOf } from '../src/data/people/personMention.js';
+import { birth as soakBirth, ensureLaws } from '../scripts/audit/soak-review/corpus.mjs';
+const OUT = process.env.OUT;
+// a mirror of personRename.js :: personShieldsOf (private there), its lines as they stand at 20017cd49
+function shields(rec, from, to) {
+  const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
+  const self = people.includes(from) ? people.indexOf(from) : people.indexOf(to);
+  const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
+  const town = text(rec.name);
+  const { people: personForms, powers: powerForms } = printedFormsOf(rec, self);
+  const printed = [...new Set([...personForms, ...powerForms])].filter((n) => n && !others.includes(n) && n !== town);
+  return { forms: printed, held: [...others, ...(town ? [town] : []), ...powerForms] };
+}
+function kindOf(rec, s, self) {
+  const k = [];
+  (rec.npcs || []).forEach((p, i) => { if (i === self) return; const n = text(p?.name); if (!n) return;
+    if (n === s) k.push('person-full'); if (bareNameOf(n) !== n && bareNameOf(n) === s) k.push('person-bare');
+    if (laterMentionWords(n).includes(s)) k.push('person-word'); if (qualifiedPossessiveOf(n) === s) k.push('person-possessive'); });
+  for (const x of rec.institutions || []) if (text(x?.name) === s) k.push('institution');
+  for (const f of rec.powerStructure?.factions || []) { if (text(f?.name) === s || text(f?.faction) === s) k.push('power-name'); }
+  for (const q of rec.spatialLayout?.quarters || []) if (text(q?.name) === s) k.push('quarter');
+  if (text(rec.name) === s) k.push('town');
+  return k.length ? [...new Set(k)] : ['power-form'];
+}
+function census(plan, seed, rec) {
+  const all = shields(rec, '\u0000none', '\u0000none');
+  const closed = [...new Set([...all.held, ...all.forms])];
+  const byKind = {}; for (const s of closed) for (const k of kindOf(rec, s, -1)) byKind[k] = (byKind[k] || 0) + 1;
+  const born = [];
+  (rec.npcs || []).forEach((p, i) => { const n = text(p?.name); const sh = shields(rec, n, n);
+    if (sh.held.includes(n) || sh.forms.includes(n)) born.push({ name: n, kinds: kindOf(rec, n, i) }); });
+  appendFileSync(OUT, JSON.stringify({ plan, seed, people: (rec.npcs || []).length, closed: closed.length, byKind, born }) + '\n');
+}
+it('census', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-' + K + '.json', 'utf8'));
+    for (const row of plan) census(K, row.seed, generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }));
+  }
+  await ensureLaws?.();
+  for (let i = 0; i < 1000; i += 1) census('soak', 'soak1k-' + i, soakBirth(i).settlement);
+}, 7200000);

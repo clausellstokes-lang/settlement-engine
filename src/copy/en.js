@@ -1875,6 +1875,17 @@ export const en = Object.freeze({
       refusalNoSave:           'This settlement is not the open save, so {field} is unchanged.',
       refusalNotADraftField:   '{field} is not a field this door edits yet.',
       refusalRenameNotApplied: 'The new name was not taken, so {field} is unchanged.',
+      // CUT-3 (point 124d, K12-S21): a person's new name another entity of the town already goes by; `{who}` is one of
+      // `nameHolder` below, `{holder}` that entity's own name. ON THE OWNER's VETO LIST (words to his users).
+      refusalNameHeld:         '{name} is already the name of {who}, so {field} is unchanged.',
+      refusalNameForm:         '{name} is already how this town names {holder}, so {field} is unchanged.',
+      nameHolder: {
+        person:      'another person here',
+        institution: 'an institution here',
+        power:       'a power here',
+        quarter:     'a quarter here',
+        town:        'this town',
+      },
       refusalUndeclaredField:  '{field} is not declared for this card.',
       refusalUnknownTarget:    'The record this card names could not be found, so {field} is unchanged.',
       refusalUnknown:          'The edit did not apply, so {field} is unchanged.',

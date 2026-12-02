@@ -94,7 +94,7 @@
 
 import { substituteWholeWord } from '../lib/narrativeMutations.js';
 import { printedFormsOf, storedNamesOf } from './townRename.js';
-import { personBareNameRewrite, personHoldsNameAlone, personNameRewrite, personNamesBefore } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
+import { personBareNameRewrite, personHoldsNameAlone, personNameRewrite, personNamesBefore, personRenameCollision } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
 import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
@@ -1491,17 +1491,28 @@ export const PERSON_COPY_NAME_REFERENCES = Object.freeze(new Set(['connectionsMa
 const PERSON_COPY_HOMES = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((s) => s.path));
 
 /**
+ * THE GUARD AT A PERSON's RENAME DOOR (CUT-3; K12-S21): `personRename.js :: personRenameCollision`, the rule's own null set for a
+ * colliding new name. Both lanes a DM drives call it before the cascade: the store's `renameNpcImpl` (the card editor, a staged
+ * 'rename-npc') and the library's `npcRenameChanges` below. The cascade itself (`applyNpcRenameToSettlement`) stays unguarded:
+ * the AI copy takes it after the record has moved, and a record an earlier line left with a twin or a dropped bracket stays
+ * loadable and editable.
+ */
+export { personRenameCollision };
+
+/**
  * The IMMUTABLE form of the NPC cascade, for the library lane's saved rows.
  * Returns only the top-level buckets the cascade touched, ready to spread over
- * the existing settlement.
+ * the existing settlement. A rename the guard refuses (`personRenameCollision`) moves nothing and says why (`refused`).
  *
  * @param {unknown} settlement
  * @param {string} oldName
  * @param {string} newName
- * @returns {{ changed: boolean, touched: string[], changes: StoredRecord }}
+ * @returns {{ changed: boolean, touched: string[], changes: StoredRecord, refused?: NonNullable<ReturnType<typeof personRenameCollision>> }}
  */
 export function npcRenameChanges(settlement, oldName, newName) {
   if (!isRecord(settlement)) return { changed: false, touched: [], changes: {} };
+  const refused = personRenameCollision(settlement, oldName, newName);
+  if (refused) return { changed: false, touched: [], changes: {}, refused };
   /** @type {StoredRecord} */
   const draft = {};
   for (const bucket of NPC_CASCADE_BUCKETS) {
