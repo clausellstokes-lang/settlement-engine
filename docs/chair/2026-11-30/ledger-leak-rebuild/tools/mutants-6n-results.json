@@ -1,0 +1,114 @@
+[
+ {
+  "id": "N1",
+  "what": "no line withheld by name",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 7
+ },
+ {
+  "id": "N2",
+  "what": "no freeze cut",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 2
+ },
+ {
+  "id": "N3",
+  "what": "a line AT the freeze dropped",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 1
+ },
+ {
+  "id": "N4",
+  "what": "an undated line kept under a freeze (LL-18)",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 2
+ },
+ {
+  "id": "N5",
+  "what": "every house withholds its lines (not the hidden set)",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 7
+ },
+ {
+  "id": "N6",
+  "what": "the gallery page serves the chronicle unveiled",
+  "file": "src/lib/gallery.js",
+  "killed": true,
+  "failedTests": 8
+ },
+ {
+  "id": "N7",
+  "what": "the freeze time not handed over",
+  "file": "src/lib/gallery.js",
+  "killed": true,
+  "failedTests": 2
+ },
+ {
+  "id": "N8",
+  "what": "the member page handed the raw chronicle",
+  "file": "src/components/gallery/CampaignWorldView.jsx",
+  "killed": true,
+  "failedTests": 1
+ },
+ {
+  "id": "N9",
+  "what": "the roster name only, not the house as the registry prints it (D)",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 2
+ },
+ {
+  "id": "N10",
+  "what": "a replayed line not timed by its timestamp (E)",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 1
+ },
+ {
+  "id": "N11",
+  "what": "a live page drops an undated line (E)",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 7
+ },
+ {
+  "id": "N12",
+  "what": "a hidden house's id not carried (D)",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 1
+ },
+ {
+  "id": "N13",
+  "what": "the printed form keeps the roster name whole (no cut at the last full stop) (D)",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 2
+ },
+ {
+  "id": "J2",
+  "what": "the criminal row removed only when a safetyProfile is there",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 1
+ },
+ {
+  "id": "J4",
+  "what": "the criminal row removed only when a powerStructure is there",
+  "file": "src/domain/display/galleryVeil.js",
+  "killed": true,
+  "failedTests": 1
+ },
+ {
+  "id": "S1",
+  "what": "the import box without the frozen-copy sentence (A)",
+  "file": "src/components/ShareToGallery.jsx",
+  "killed": true,
+  "failedTests": 1
+ }
+]

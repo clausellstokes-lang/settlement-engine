@@ -27,6 +27,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 import { toPublicSafe, NPC_PUBLIC_KEYS } from '../../src/domain/display/publicSafe.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -131,7 +132,10 @@ describe('CLIENT half — toPublicSafe reduces faction-roster members (189 twin)
       expect(members[0][k], `member "${k}" must not leak`).toBeUndefined();
     }
     // The sparse member survives as a key-filtered record.
-    expect(members[1]).toEqual({ name: 'Mara', role: 'clerk' });
+    // LL-10 (the ledger-leak cure, migration 204): a roster copy takes `role` and
+    // `personality` from its own person in npcs[] by id; a copy whose person is absent from
+    // the served npcs[] has them withheld (fail closed). Mara has no person there.
+    expect(members[1]).toEqual({ name: 'Mara' });
   });
 
   it('covers a deeper roster under a factions ancestor (powerStructure.factions[].members)', () => {
@@ -175,6 +179,7 @@ describe.runIf(!!SANITIZER_SQL)('SERVER half — net-current sanitizer strips me
 
   beforeAll(async () => {
     db = new PGlite();
+    await db.exec(netCurrentFunctionsSql()); // 204's helpers, which the sanitizer's root call ends in
     await db.exec(SANITIZER_SQL);
     const row = (await db.query(
       `select public._gallery_sanitize_public_json($1::jsonb) as j`,
@@ -192,7 +197,10 @@ describe.runIf(!!SANITIZER_SQL)('SERVER half — net-current sanitizer strips me
     for (const k of ['goal', 'secret', 'plotHooks', 'relationships', 'gender', 'power']) {
       expect(members[0][k], `member "${k}" must not leak server-side`).toBeUndefined();
     }
-    expect(members[1]).toEqual({ name: 'Mara', role: 'clerk' });
+    // LL-10 (the ledger-leak cure, migration 204): a roster copy takes `role` and
+    // `personality` from its own person in npcs[] by id; a copy whose person is absent from
+    // the served npcs[] has them withheld (fail closed). Mara has no person there.
+    expect(members[1]).toEqual({ name: 'Mara' });
   });
 
   it('covers the deeper roster under a factions ancestor server-side', () => {

@@ -1,0 +1,105 @@
+/**
+ * tests/security/migrationChainPglite.js — the WHOLE migration chain under PGlite, statement
+ * by statement (the ledger-leak cure's SQL proof: the real tables, triggers and net-current
+ * functions stand, then `get_gallery_dossier` is called as anon).
+ *
+ * A statement that fails for the environment PGlite does not model (pgcrypto, pg_cron,
+ * storage, vault, …) is counted and skipped; the caller pins that the gallery chain itself
+ * applied (its functions exist) rather than trusting the count. Statements are split at
+ * top-level semicolons, respecting quotes, dollar quotes and comments.
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { PGlite } from '@electric-sql/pglite';
+
+export const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase', 'migrations');
+
+/** @param {string} sql @returns {string[]} */
+export function splitStatements(sql) {
+  /** @type {string[]} */
+  const out = [];
+  let cur = '';
+  let i = 0;
+  /** @type {string|null} */
+  let dollar = null;
+  while (i < sql.length) {
+    const ch = sql[i];
+    if (dollar) {
+      if (sql.startsWith(dollar, i)) { cur += dollar; i += dollar.length; dollar = null; continue; }
+      cur += ch; i += 1; continue;
+    }
+    if (ch === '-' && sql[i + 1] === '-') { const nl = sql.indexOf('\n', i); const end = nl < 0 ? sql.length : nl; cur += sql.slice(i, end); i = end; continue; }
+    if (ch === '/' && sql[i + 1] === '*') { const end = sql.indexOf('*/', i + 2); const stop = end < 0 ? sql.length : end + 2; cur += sql.slice(i, stop); i = stop; continue; }
+    if (ch === "'") { let j = i + 1; while (j < sql.length) { if (sql[j] === "'" && sql[j + 1] === "'") { j += 2; continue; } if (sql[j] === "'") break; j += 1; } cur += sql.slice(i, j + 1); i = j + 1; continue; }
+    if (ch === '$') { const m = /^\$[A-Za-z_0-9]*\$/.exec(sql.slice(i)); if (m) { dollar = m[0]; cur += dollar; i += dollar.length; continue; } }
+    if (ch === ';') { if (cur.trim()) out.push(cur); cur = ''; i += 1; continue; }
+    cur += ch; i += 1;
+  }
+  if (cur.trim()) out.push(cur);
+  return out.filter(s => s.replace(/--[^\n]*/g, '').trim());
+}
+
+/** The Supabase-managed objects the chain references (as migrationSequenceAll scaffolds). */
+const SCAFFOLD = `
+  create schema if not exists auth;
+  create or replace function auth.uid() returns uuid language sql stable as $fn$
+    select nullif(current_setting('test.uid', true), '')::uuid
+  $fn$;
+  create or replace function auth.role() returns text language sql stable as $fn$
+    select coalesce(nullif(current_setting('test.role', true), ''), 'anon')
+  $fn$;
+  create or replace function auth.jwt() returns jsonb language sql stable as $fn$ select '{}'::jsonb $fn$;
+  create table if not exists auth.users (id uuid primary key, email text, raw_user_meta_data jsonb, created_at timestamptz default now());
+  do $do$ begin
+    if not exists (select from pg_roles where rolname = 'authenticated') then create role authenticated; end if;
+    if not exists (select from pg_roles where rolname = 'anon') then create role anon; end if;
+    if not exists (select from pg_roles where rolname = 'service_role') then create role service_role; end if;
+  end $do$;
+`;
+
+/**
+ * Apply migrations 001..`through` (inclusive; every file when omitted) plus any `extraFiles`
+ * (absolute paths, in order) to a fresh PGlite.
+ * @param {{ through?: number, extraFiles?: string[] }} [opts]
+ * @returns {Promise<{ db: PGlite, applied: number, failed: number }>}
+ */
+export async function chainDb({ through = Infinity, extraFiles = [] } = {}) {
+  const db = new PGlite();
+  await db.exec(SCAFFOLD);
+  const files = readdirSync(MIGRATIONS_DIR).filter(f => /^\d+.*\.sql$/.test(f)).sort()
+    .filter(f => Number.parseInt(f, 10) <= through).map(f => join(MIGRATIONS_DIR, f));
+  let applied = 0;
+  let failed = 0;
+  for (const file of [...files, ...extraFiles]) {
+    for (const stmt of splitStatements(readFileSync(file, 'utf8'))) {
+      try { await db.exec(stmt); applied += 1; } catch { failed += 1; }
+    }
+  }
+  return { db, applied, failed };
+}
+
+/** The ledger-leak cure's helpers (migration 204), in the order their bodies need them. */
+export const LEDGER_CURE_HELPERS = Object.freeze([
+  '_gallery_bare_user_edits', '_gallery_only_match', '_gallery_carry_key', '_gallery_carry_roster',
+  '_gallery_carry_tie_role', '_gallery_carry_canonical_words',
+]);
+
+/**
+ * The net-current (latest-wins) `create or replace function public.<name>` statement of each
+ * name, joined in the given order: what a test that executes the net-current sanitizer alone
+ * must load first, since 204's sanitizer ends its root call in these helpers.
+ * @param {ReadonlyArray<string>} [names]
+ * @returns {string}
+ */
+export function netCurrentFunctionsSql(names = LEDGER_CURE_HELPERS) {
+  const files = readdirSync(MIGRATIONS_DIR).filter(f => /^\d+.*\.sql$/.test(f)).sort();
+  return names.map((name) => {
+    const re = new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\b[\\s\\S]*?\\$\\$;`, 'igm');
+    let last = '';
+    for (const f of files) {
+      const found = readFileSync(join(MIGRATIONS_DIR, f), 'utf8').match(re);
+      if (found && found.length) last = found[found.length - 1];
+    }
+    return last;
+  }).filter(Boolean).join('\n');
+}

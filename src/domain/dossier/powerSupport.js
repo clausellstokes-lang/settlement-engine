@@ -51,6 +51,7 @@ import { institutionBackingFactionName } from '../display/institutionProfile.js'
 import { factionArchetype, FACTION_ARCHETYPES as A } from '../factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { walkUserEdits } from '../userEdits.js';
+import { editedValueOf } from '../servedEditRecords.js';
 import { BACKS_SEPARATOR, formatBacksValue, parseBacksValue } from '../userEditLines.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 
@@ -214,7 +215,7 @@ export function houseBacksOf(settlement) {
   /** @type {Map<number, unknown>} */
   const authoredBacks = new Map();
   for (const edit of walkUserEdits(/** @type {import('../userEdits.js').EditableEntity} */ (settlement))) {
-    if (edit.kind === 'institution' && edit.path === 'backs' && edit.record) authoredBacks.set(edit.entityIndex, edit.record.value);
+    if (edit.kind === 'institution' && edit.path === 'backs' && edit.record) authoredBacks.set(edit.entityIndex, editedValueOf(edit.entity, edit.path));
   }
 
   for (let index = 0; index < institutions.length; index += 1) {

@@ -1,0 +1,174 @@
+{
+ "tree": "/home/user/leak5-scratch/mut6m",
+ "summary": {
+  "m1": {
+   "of": 4,
+   "killed": 4,
+   "survived": [],
+   "other": []
+  },
+  "m2": {
+   "of": 6,
+   "killed": 6,
+   "survived": [],
+   "other": []
+  },
+  "equivalent": {
+   "of": 5,
+   "killed": 0,
+   "survived": [
+    "R05 the carry runs AFTER the bare walk (order swapped)",
+    "R07 an empty id matches (the `!want` guard gone)",
+    "R12 the stressors copy matched by type is carried even when several crises share the type",
+    "R15 the clamp acts only on a copy under mode snapshot",
+    "D07 6d: the early return removed"
+   ],
+   "other": []
+  }
+ },
+ "results": [
+  {
+   "id": "M1 m1 undone: curate Done clamps by the dialog's unsaved tick",
+   "unit": "m1",
+   "verdict": "KILLED",
+   "failed": 2,
+   "firstFailed": [
+    "components/shareToGalleryHeldCopy.test.jsx > R13: the row off, a DM-wide copy held, the box ticked and NOT saved, Done: the copy is sent clamped (the frozen moment kept)",
+    "components/shareToGalleryHeldCopy.test.jsx > R2: a DM share, the box unticked and NOT saved, Done: the DM share's copy is kept whole (the row is still a DM share)"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R13 THE HOOK: curate Done does not clamp (re-targeted to the m1 line)",
+   "unit": "m1",
+   "verdict": "KILLED",
+   "failed": 2,
+   "firstFailed": [
+    "components/shareToGalleryHeldCopy.test.jsx > R13: the row off, a DM-wide copy held, the box ticked and NOT saved, Done: the copy is sent clamped (the frozen moment kept)",
+    "components/shareToGalleryHeldCopy.test.jsx > R1: the row off and the box untouched, Done: clamped as before"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R14 THE HOOK: curate Done clamps whatever the switch (re-targeted to the m1 line)",
+   "unit": "m1",
+   "verdict": "KILLED",
+   "failed": 2,
+   "firstFailed": [
+    "components/shareToGalleryHeldCopy.test.jsx > R2: a DM share, the box unticked and NOT saved, Done: the DM share's copy is kept whole (the row is still a DM share)",
+    "components/shareToGalleryHeldCopy.test.jsx > R12: a DM share, the box untouched, Done: the copy is kept whole"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "N04 6e: THE LOAD-BEARING CACHE PATCH: a details save no longer tells the saved entry its switch",
+   "unit": "m1",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "components/shareToGalleryHeldCopy.test.jsx > R14: a DM share; the box unticked and \"Save gallery details\"; the parent re-renders from the saved entry; Refresh: the public freeze"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R29 LL-11: only the full name (the name less its tier not tried)",
+   "unit": "m2",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeak.test.js > R29: LL-11 withholds a role and a lever that name the hidden house LESS ITS TIER (\"Thieves' Guild Master\"), and nothing else names it"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R28 LL-11: the `stressors` twin of the levers is not walked",
+   "unit": "m2",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeak.test.js > R28: LL-11 on the `stressors` twin of the levers: withheld at rest, served when opened"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R33 houseBacksOf reads the record's value only",
+   "unit": "m2",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeak.test.js > R33 and R34: the two readers answer a BARE record (as served) by its field, exactly as the whole record"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R34 effectiveCastOf reads the record's value only",
+   "unit": "m2",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeak.test.js > R33 and R34: the two readers answer a BARE record (as served) by its field, exactly as the whole record"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R21 LL-8: the prominent tie's `full` not among them",
+   "unit": "m2",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeak.test.js > R21: LL-8 withholds `prominentRelationship.full` when it alone holds a closed tie's tension"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R31 LL-7: a kept chain's other keys are not swept",
+   "unit": "m2",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeak.test.js > R31: a chain a shown house keeps loses every OTHER key that names the hidden house, and keeps the rest"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "R05 the carry runs AFTER the bare walk (order swapped)",
+   "unit": "equivalent",
+   "verdict": "SURVIVED",
+   "failed": 0,
+   "firstFailed": [],
+   "crashed": []
+  },
+  {
+   "id": "R07 an empty id matches (the `!want` guard gone)",
+   "unit": "equivalent",
+   "verdict": "SURVIVED",
+   "failed": 0,
+   "firstFailed": [],
+   "crashed": []
+  },
+  {
+   "id": "R12 the stressors copy matched by type is carried even when several crises share the type",
+   "unit": "equivalent",
+   "verdict": "SURVIVED",
+   "failed": 0,
+   "firstFailed": [],
+   "crashed": []
+  },
+  {
+   "id": "R15 the clamp acts only on a copy under mode snapshot",
+   "unit": "equivalent",
+   "verdict": "SURVIVED",
+   "failed": 0,
+   "firstFailed": [],
+   "crashed": []
+  },
+  {
+   "id": "D07 6d: the early return removed",
+   "unit": "equivalent",
+   "verdict": "SURVIVED",
+   "failed": 0,
+   "firstFailed": [],
+   "crashed": []
+  }
+ ]
+}

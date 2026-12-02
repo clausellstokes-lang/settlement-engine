@@ -562,7 +562,7 @@ const requireDistRead = process.env.VERIFY_DIST === '1';
 // terms with their costs): **"do what you recommend"** — and the recommendation on the table
 // was this raise. Ledger §880.8; the seam is RECORDED AS PRICED AND NOT TAKEN, its prototype
 // kept out of the tree. Monotone-down and owner-signed discipline unchanged.
-const CLOSURE_BUDGET_BYTES = 1_042_033; // 2026-11-06: re-recorded AT the measured landing-tip closure, LANDING-8, a vetoable rise of 4,548 B (note at file end)
+const CLOSURE_BUDGET_BYTES = 1_042_140; // 2026-11-30: re-recorded AT the measured closure, the thirteenth chair's ruling LL-SIZE-1, a vetoable rise of 107 B (note at file end)
 // Transfer budgets measure each fetched chunk independently, matching CDN
 // compression rather than compressing an artificial concatenation. Recorded
 // 2026-07-24 from the seven-file closure: raw 1,034,954; gzip 321,341;
@@ -1766,7 +1766,7 @@ describe.runIf(distExists)('ARCH car 2 — the corpus rides data-lazy, and that 
 // ratification histories above each constant are the record of what that costs.
 describe('ARCH car 2 — the three first-paint budgets stay where the owner signed them', () => {
   it('the raw, gzip and Brotli closure budgets are unmoved', () => {
-    expect(CLOSURE_BUDGET_BYTES, 'the raw first-paint budget moved').toBe(1_042_033); // LANDING-8, 2026-11-06 (note at file end)
+    expect(CLOSURE_BUDGET_BYTES, 'the raw first-paint budget moved').toBe(1_042_140); // LL-SIZE-1, 2026-11-30 (note at file end)
     expect(CLOSURE_GZIP_BUDGET_BYTES, 'the gzip transfer budget moved').toBe(336_286);
     expect(CLOSURE_BROTLI_BUDGET_BYTES, 'the Brotli transfer budget moved').toBe(282_346);
 
@@ -1894,3 +1894,11 @@ describe('ARCH car 2 — the three first-paint budgets stay where the owner sign
 //   LANDING-7: lane E 471780f4a +37 · lane H 18fd6b442 -5 · lanes B, C, D, F, G, G3, F2-4, A 0. 1,042,033 at the tip, the
 //   same eight chunks. The sum closes exactly: 1,037,485 + 4,516 + 32 = 1,042,033. The gzip and Brotli budgets are NOT moved
 //   (both green at the tip). The budget is recorded AT the measured figure. Monotone-down from here; raises stay owner-signed.
+// ── (2026-11-30, the thirteenth chair's ruling LL-SIZE-1, 2026-11-30: the ledger-leak cure's bytes; unit 6s of
+//    lane/ledger-leak-rebuild-2026-11-30, LEDGER-LEAK REBUILD 7) THE RAW BUDGET RE-RECORDED AT THE MEASURED CLOSURE,
+//    1,042,033 -> 1,042,140: A RISE OF 107 B, VETOABLE BY THE OWNER (by not merging; with its ARCH car 2 pin) ──
+// MEASURED with this file's own closure walk over a fresh `vite build` of a git archive at each step: master db832c89
+// 1,042,033 (the recorded budget reproduced) · to e384ead7d (units 6, 6c, 7a) +867 · to d03d9e46f (6d) +984 · to
+// 53076bb24 (6e, 6g, 6h, 6i) +399 · 6m 0 · 6k cfb4c94f0 -2,143 (the buy-back: servedEditRecords.js and criminalIncome.js
+// moved off first paint) · 6n, 6f 0 (the lane's tip 1,042,140). The sum closes exactly: 1,042,033 + 867 + 984 + 399 - 2,143
+// = 1,042,140. The gzip and Brotli budgets are NOT moved (both green at the tip). Monotone-down from here.

@@ -59,6 +59,7 @@ export default function UnlistedShareBar({ copied = false, busy = false, error =
       <span style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic' }}>
         Only people with this exact link can open it. It never appears in the public gallery.
         Rotate the link to revoke every copy you&apos;ve shared.
+        Players who open this link do not see the houses the town hides by default, such as criminal houses.
       </span>
     </div>
   );

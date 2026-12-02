@@ -1,0 +1,286 @@
+{
+ "tree": "/home/user/leak5-scratch/mut",
+ "summary": {
+  "6i": {
+   "of": 7,
+   "killed": 7,
+   "other": []
+  },
+  "6d": {
+   "of": 18,
+   "killed": 16,
+   "other": [
+    "SURVIVED: D07 the early return removed (equivalent by reading: nothing hidden gives the born label)",
+    "NOT APPLIED (text not found): D08 the mixed case withheld (every flag must be shown)"
+   ]
+  }
+ },
+ "results": [
+  {
+   "id": "I01 (a) undone: the row stays while a shown house raises ANY flag that gives it (6d as built)",
+   "by": "6i",
+   "verdict": "KILLED",
+   "failed": 3,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > Criminal Syndicate Revenue: both labelling houses hidden, it goes; 6i (a) THE MIXED CASE goes too; both shown, it stays",
+    "security/ledgerLeakCriminalIncome.test.js > \"Underground city\" opened alone (the capture reading open): the row that tells of the hidden guild is withheld",
+    "security/ledgerLeakCriminalIncome.test.js > the rule, as born: labels, the sentence, and the flags each label needs"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "I02 (a) the shown label compared with the label over ALL the houses, not the row's",
+   "by": "6i",
+   "verdict": "KILLED",
+   "failed": 7,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > a guild hidden whole, no power of the name: the guild row goes and only it",
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row",
+    "security/ledgerLeakCriminalIncome.test.js > Criminal Syndicate Revenue: both labelling houses hidden, it goes; 6i (a) THE MIXED CASE goes too; both shown, it stays"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "I03 (b) the block takes no income row (the generic row quotes the hidden share again)",
+   "by": "6i",
+   "verdict": "KILLED",
+   "failed": 10,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > opened again by the DM (the houses AND the capture reading), the row returns exactly as born (both directions)",
+    "security/ledgerLeakCriminalIncome.test.js > at rest the row goes, whatever its label: Black Market Revenue (generic, no house)",
+    "security/ledgerLeakCriminalIncome.test.js > at rest the row goes, whatever its label: Shadow Economy (untaxed) (generic, its only house hidden)"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "I04 (b) the block takes only the generic rows (a row beside a visible power, or with its houses shown, stays)",
+   "by": "6i",
+   "verdict": "KILLED",
+   "failed": 5,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > opened again by the DM (the houses AND the capture reading), the row returns exactly as born (both directions)",
+    "security/ledgerLeakCriminalIncome.test.js > at rest the row goes, whatever its label: Thieves' Guild Revenue beside a VISIBLE power of the name (LL-11 (2))",
+    "security/ledgerLeakCriminalIncome.test.js > at rest the row goes, whatever its label: Smuggling Network Revenue, its smuggler SHOWN"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "I05 (b) the block takes EVERY income row",
+   "by": "6i",
+   "verdict": "KILLED",
+   "failed": 13,
+   "firstFailed": [
+    "security/ledgerLeak.test.js > at rest: the hidden names leave the economy (exact name, any case, whole words), a hidden-only chain and a chain labelled by one go whole",
+    "security/ledgerLeak.test.js > opened by the DM, every house is served as before (both directions)",
+    "security/ledgerLeak.test.js > Q2: the economy matches the name exactly, tier parenthesis kept (a row naming only the bare name stays)"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "I06 (b) the rows taken whatever the block (the house rule withholds every criminal row)",
+   "by": "6i",
+   "verdict": "KILLED",
+   "failed": 7,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row",
+    "security/ledgerLeakCriminalIncome.test.js > Smuggling Network Revenue: a hidden front labels it and goes; a shown smuggler still labels it",
+    "security/ledgerLeakCriminalIncome.test.js > a row no house labels stays (the generic shadow-economy row, its only criminal house hidden; the capture reading open)"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "I07 the block keeps the capture share while taking the rows (one test broken)",
+   "by": "6i",
+   "verdict": "KILLED",
+   "failed": 8,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > at rest the row goes, whatever its label: Black Market Revenue (generic, no house)",
+    "security/ledgerLeakCriminalIncome.test.js > at rest the row goes, whatever its label: Shadow Economy (untaxed) (generic, its only house hidden)",
+    "security/ledgerLeakCriminalIncome.test.js > at rest the row goes, whatever its label: Thieves' Guild Revenue beside a VISIBLE power of the name (LL-11 (2))"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D01 the hook removed (no row is judged)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 5,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > a guild hidden whole, no power of the name: the guild row goes and only it",
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row",
+    "security/ledgerLeakCriminalIncome.test.js > Criminal Syndicate Revenue: both labelling houses hidden, it goes; 6i (a) THE MIXED CASE goes too; both shown, it stays"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D02 the visible-power test removed (LL-11 (2) broken)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 2,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row",
+    "security/ledgerLeakCriminalIncome.test.js > the capture reading opened, the row returns as 6d and (a) rule it: Thieves' Guild Revenue beside a VISIBLE power of the name (LL-11 (2))"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D03 the power must carry the whole label, \" Revenue\" kept",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 2,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row",
+    "security/ledgerLeakCriminalIncome.test.js > the capture reading opened, the row returns as 6d and (a) rule it: Thieves' Guild Revenue beside a VISIBLE power of the name (LL-11 (2))"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D04 the powerStructure factions not read",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 2,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row",
+    "security/ledgerLeakCriminalIncome.test.js > the capture reading opened, the row returns as 6d and (a) rule it: Thieves' Guild Revenue beside a VISIBLE power of the name (LL-11 (2))"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D04b the served roster factions not read",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D04c a power read by `name` only (the born key `faction` missed)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 2,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row",
+    "security/ledgerLeakCriminalIncome.test.js > the capture reading opened, the row returns as 6d and (a) rule it: Thieves' Guild Revenue beside a VISIBLE power of the name (LL-11 (2))"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D05 a hidden entry by name alone (a same-named shown house ignored)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > a shown house of the same name still labels it (one hidden, one shown)"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D06 the shown list is the whole list",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 5,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > a guild hidden whole, no power of the name: the guild row goes and only it",
+    "security/ledgerLeakCriminalIncome.test.js > LL-11 (2) stands: a visible power carrying the name keeps the row",
+    "security/ledgerLeakCriminalIncome.test.js > Criminal Syndicate Revenue: both labelling houses hidden, it goes; 6i (a) THE MIXED CASE goes too; both shown, it stays"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D07 the early return removed (equivalent by reading: nothing hidden gives the born label)",
+   "by": "6d",
+   "verdict": "SURVIVED",
+   "failed": 0,
+   "firstFailed": [],
+   "crashed": []
+  },
+  {
+   "id": "D08 the mixed case withheld (every flag must be shown)",
+   "by": "6d",
+   "verdict": "NOT APPLIED (text not found)"
+  },
+  {
+   "id": "D09 provenance dropped (the rule over all the houses not asked)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > by provenance only: a row the houses did not label, or not the criminal row, stays"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D10 the criminal-row test dropped",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > by provenance only: a row the houses did not label, or not the criminal row, stays"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D11 a generic row given a labelling flag",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > the rule, as born: labels, the sentence, and the flags each label needs"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D12 the syndicate needs only the guild",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > the rule, as born: labels, the sentence, and the flags each label needs"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D13 the smuggling flag loses the fronts (the birth moves)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 2,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > Smuggling Network Revenue: a hidden front labels it and goes; a shown smuggler still labels it",
+    "security/ledgerLeakCriminalIncome.test.js > the rule, as born: labels, the sentence, and the flags each label needs"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D14 the guild flag loses \"thieves\" (the birth moves)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > the rule, as born: labels, the sentence, and the flags each label needs"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D15 the sentence re-worded (the birth moves)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > the rule, as born: labels, the sentence, and the flags each label needs"
+   ],
+   "crashed": []
+  },
+  {
+   "id": "D16 the shadow threshold moved (the birth moves)",
+   "by": "6d",
+   "verdict": "KILLED",
+   "failed": 1,
+   "firstFailed": [
+    "security/ledgerLeakCriminalIncome.test.js > the rule, as born: labels, the sentence, and the flags each label needs"
+   ],
+   "crashed": []
+  }
+ ]
+}

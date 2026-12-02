@@ -39,6 +39,7 @@ import IconButton from '../primitives/IconButton.jsx';
 // viewer actually selects a settlement, and the gallery chunk stays light.
 const PublicDossierView = lazy(() => import('../PublicDossierView.jsx'));
 import { navigate } from '../../hooks/useRoute.js';
+import { atRestDossier } from '../../lib/gallery.js';
 import {
   BORDER, BORDER2, CARD, CARD_ALT, FS, MUTED, PARCH, SECOND, SP, sans,
 } from '../theme.js';
@@ -188,6 +189,12 @@ export default function CampaignWorldView({ detail }) {
     () => members.find((m) => String(m.old_id) === String(selectedId)) || null,
     [members, selectedId],
   );
+  // 6h: get_gallery_map answers no veil mark, so the member page is the gallery page at rest.
+  // 6n (LL-15): its chronicle goes through the same door, so a line naming a house the page
+  // hides whole is withheld there too.
+  const selectedDossier = useMemo(() => (selected && selected.settlement
+    ? atRestDossier({ name: selected.name, tier: selected.tier, data: selected.settlement, chronicle: selected.chronicle }) : null), [selected]);
+  const selectedPage = selectedDossier ? selectedDossier.settlement : null;
 
   const selectMember = useCallback((memberId) => {
     const member = members.find((m) => String(m.old_id) === String(memberId));
@@ -280,10 +287,10 @@ export default function CampaignWorldView({ detail }) {
               key={String(selected.old_id)}
               showHeader={false}
               dossier={{
-                settlement: selected.settlement,
+                settlement: selectedPage,
                 name: selected.name,
                 tier: selected.tier,
-                chronicle: selected.chronicle,
+                chronicle: selectedDossier ? selectedDossier.chronicle : [],
                 // A campaign share carries no per-member DM opt-in, so the member
                 // dossier renders in the player projection — never DM content
                 // through a campaign link (fail closed).

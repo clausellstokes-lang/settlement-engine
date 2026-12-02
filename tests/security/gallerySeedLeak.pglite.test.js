@@ -28,6 +28,7 @@ import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 
 vi.mock('../../src/lib/supabase.js', () => ({
   supabase: {
@@ -83,6 +84,7 @@ describe('SQL sanitizers strip the generation seed (net-current, pglite)', () =>
   beforeAll(async () => {
     db = new PGlite();
     await db.exec('create schema if not exists public;');
+    await db.exec(netCurrentFunctionsSql()); // 204's helpers, which the sanitizer's root call ends in
     await db.exec(netCurrentFn('_gallery_sanitize_public_json'));
     await db.exec(netCurrentFn('_gallery_dm_full_json'));
   }, PGLITE_BOOT_TIMEOUT_MS);

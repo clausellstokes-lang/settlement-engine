@@ -1,0 +1,84 @@
+{
+ "tree": "git archive of 785034b3b plus the 6d fix (the anchors, the manifest rationale)",
+ "killed": 17,
+ "of": 18,
+ "equivalent": [
+  "D07"
+ ],
+ "results": [
+  {
+   "id": "D01 the hook removed (no row is judged)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D02 the visible-power test removed (LL-11 (2) broken)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D03 the power must carry the whole label, \" Revenue\" kept",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D04 the powerStructure factions not read",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D04b the served roster factions not read",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D04c a power read by `name` only (the born key `faction` missed)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D05 a hidden entry by name alone (a same-named shown house ignored)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D06 the shown list is the whole list",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D07 the early return removed (equivalent by reading: nothing hidden gives the born label)",
+   "verdict": "SURVIVED",
+   "note": "EQUIVALENT by reading: with no hidden entry the shown flags are all the flags, so a row the rule labelled is never withheld; the early return only skips the work."
+  },
+  {
+   "id": "D08 the mixed case withheld (every flag must be shown)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D09 provenance dropped (the rule over all the houses not asked)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D10 the criminal-row test dropped",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D11 a generic row given a labelling flag",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D12 the syndicate needs only the guild",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D13 the smuggling flag loses the fronts (the birth moves)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D14 the guild flag loses \"thieves\" (the birth moves)",
+   "verdict": "KILLED",
+   "note": "SURVIVED the first run (no catalogue criminal label holds \"thieves\" without \"guild\"); an arm was added to the rule test (\"Thieves' Den\") and the mutant re-run alone: KILLED."
+  },
+  {
+   "id": "D15 the sentence re-worded (the birth moves)",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "D16 the shadow threshold moved (the birth moves)",
+   "verdict": "KILLED"
+  }
+ ]
+}

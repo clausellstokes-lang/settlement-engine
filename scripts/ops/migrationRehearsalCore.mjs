@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 203;
+export const MIGRATION_TRAIN_REPO_HEAD = 204;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -614,6 +614,48 @@ export const MIGRATION_WAVES = Object.freeze([
     }),
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'function', name: '_gallery_world_snapshot_is_safe' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'ledger-leak-bare-public-ledgers',
+    from: 204,
+    to: 204,
+    purpose: 'The ledger-leak cure (the chair\'s rulings LL-1 to LL-10): THREE re-stated functions '
+      + 'and seven new helpers, all read projections. public._gallery_sanitize_public_json is '
+      + '189\'s body verbatim but for its ROOT return, which now ends in the cure: every second '
+      + 'home of an entity carries its canonical entity\'s current words and every DM edit ledger '
+      + 'is served as the bare fact ({}), never the words replaced nor when. '
+      + 'public._gallery_apply_member_overrides is 093\'s body with a member revealed alone carrying '
+      + 'its ledger bare, and it gains a pinned search_path (public, pg_temp; it had none). '
+      + 'public.get_gallery_dossier (SECURITY DEFINER, callable by anon) is 147\'s '
+      + 'body with the gallery_member_overrides column returned through '
+      + '_gallery_public_member_overrides, so a stored $veil.snapshot is never wider than the '
+      + 'row\'s "Reveal DM-private content" switch allows now; its search_path is pinned '
+      + 'public, pg_temp. The seven helpers are immutable, not definers, and revoked from anon and '
+      + 'authenticated. EXPOSURE: every non-owner gallery read (the dossier, the import, the party '
+      + 'link, the map), which serves FEWER words than before; the owner\'s own DM share is '
+      + 'untouched. It creates no table, no column, no policy and no row, and changes no stored '
+      + 'data (an optional rewrite at rest is supabase/backfills/204_bare_user_edit_snapshots.'
+      + 'backfill.sql, the owner\'s separate act). DEPLOYMENT remains the owner\'s manual act '
+      + '(`supabase db push` plus the applied-head bump in that same act), and until it the repo '
+      + 'head sits one migration ahead of the applied head by design.',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Like 201 to 203, this wave\'s own @rollback annotation spells the whole reversal out: '
+        + 're-apply 189, 093 and 147\'s bodies verbatim and drop the seven helpers — which is why '
+        + '204 classifies as documented-manual-reversal rather than taking the wave policy. '
+        + 'Nothing is destroyed on reversal: no function holds state and no row was written; the '
+        + 'only consequence is that a non-owner read serves the ledgers and the stored snapshot '
+        + 'whole again, exactly as production does today.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: 'get_gallery_dossier' }),
+      Object.freeze({ kind: 'function', name: '_gallery_sanitize_public_json' }),
+      Object.freeze({ kind: 'function', name: '_gallery_bare_user_edits' }),
+      Object.freeze({ kind: 'function', name: '_gallery_public_member_overrides' }),
     ]),
   }),
 ]);

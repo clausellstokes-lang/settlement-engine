@@ -1,0 +1,2730 @@
+{
+ "at": "2026-11-30T11:32:38.013Z",
+ "trees": {
+  "CURE": "/home/user/leak3-scratch/f0",
+  "BASE": "/home/user/leak3-scratch/f0",
+  "MASTER": "/home/user/leak3-scratch/master"
+ },
+ "births": {
+  "rd": 272,
+  "r2": 300
+ },
+ "towns": 572,
+ "withCriminalRow": 160,
+ "byLabel": {
+  "Criminal Syndicate Revenue": {
+   "born": 42,
+   "servedMaster": 42,
+   "servedBase": 36,
+   "servedCure": 36,
+   "allLabellingHidden": 42,
+   "withPowerOfName": 0,
+   "withheldByModel": 36,
+   "mixed": 0
+  },
+  "Black Market Revenue": {
+   "born": 47,
+   "servedMaster": 47,
+   "servedBase": 47,
+   "servedCure": 47,
+   "allLabellingHidden": 0,
+   "withPowerOfName": 0,
+   "withheldByModel": 0,
+   "mixed": 0
+  },
+  "Smuggling Network Revenue": {
+   "born": 55,
+   "servedMaster": 55,
+   "servedBase": 20,
+   "servedCure": 20,
+   "allLabellingHidden": 55,
+   "withPowerOfName": 0,
+   "withheldByModel": 20,
+   "mixed": 0
+  },
+  "Thieves' Guild Revenue": {
+   "born": 4,
+   "servedMaster": 4,
+   "servedBase": 4,
+   "servedCure": 4,
+   "allLabellingHidden": 4,
+   "withPowerOfName": 3,
+   "withheldByModel": 1,
+   "mixed": 0
+  },
+  "Shadow Economy (untaxed)": {
+   "born": 12,
+   "servedMaster": 12,
+   "servedBase": 12,
+   "servedCure": 12,
+   "allLabellingHidden": 0,
+   "withPowerOfName": 0,
+   "withheldByModel": 0,
+   "mixed": 0
+  }
+ },
+ "withheld": [
+  {
+   "seed": "rd-77",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 13,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Religious Authorities",
+    "Military/Guard",
+    "Grand Merchant Senate",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Noble Houses",
+    "Arcane Orders",
+    "Quarantine Council",
+    "Religious Authorities",
+    "Military/Guard",
+    "Grand Merchant Senate",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Noble Houses",
+    "Arcane Orders",
+    "Quarantine Council"
+   ]
+  },
+  {
+   "seed": "rd-299",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 10,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild",
+    "Underground network"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Royal Authority",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Noble Houses",
+    "Arcane Orders",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Royal Authority",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Noble Houses",
+    "Arcane Orders",
+    "Military/Guard",
+    "Merchant Guilds"
+   ]
+  },
+  {
+   "seed": "rd-965",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 11,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "City-State Council",
+    "Religious Authorities",
+    "Military/Guard",
+    "Arcane Orders",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Quarantine Council",
+    "Noble Houses",
+    "City-State Council",
+    "Religious Authorities",
+    "Military/Guard",
+    "Arcane Orders",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Quarantine Council",
+    "Noble Houses"
+   ]
+  },
+  {
+   "seed": "rd-1113",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 18,
+   "hidden": [
+    "Smuggling operation"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation"
+   ],
+   "powers": [
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Town Council",
+    "Quarantine Council",
+    "Craft Guilds",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Town Council",
+    "Quarantine Council"
+   ]
+  },
+  {
+   "seed": "rd-1631",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 9,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Grand Merchant Senate",
+    "Occupation Authority",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Resistance Network",
+    "Noble Houses",
+    "Military/Guard",
+    "Grand Merchant Senate",
+    "Occupation Authority",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Arcane Orders",
+    "Resistance Network",
+    "Noble Houses",
+    "Military/Guard"
+   ]
+  },
+  {
+   "seed": "rd-2075",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 8,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Ducal Governorship",
+    "Noble Houses",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Religious Authorities",
+    "Ducal Governorship",
+    "Noble Houses",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "rd-2741",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 11,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Grand Guild Consortium",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Reform Congregation",
+    "Grand Guild Consortium",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Reform Congregation"
+   ]
+  },
+  {
+   "seed": "rd-3629",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 20,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Grand Guild Consortium",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Military/Guard",
+    "Noble Houses",
+    "Grand Guild Consortium",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Military/Guard",
+    "Noble Houses"
+   ]
+  },
+  {
+   "seed": "rd-3777",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 16,
+   "hidden": [
+    "Smuggling operation",
+    "Front businesses",
+    "Street gang"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation",
+    "Front Businesses",
+    "Street Gang"
+   ],
+   "powers": [
+    "Religious Authorities",
+    "Military/Guard",
+    "Guild Council",
+    "Landed Gentry",
+    "Merchant Guilds",
+    "Revolt Leadership",
+    "Thieves' Guild",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Abolitionist Network",
+    "Religious Authorities",
+    "Military/Guard",
+    "Guild Council",
+    "Landed Gentry",
+    "Thieves' Guild",
+    "Arcane Orders",
+    "Craft Guilds"
+   ]
+  },
+  {
+   "seed": "rd-3851",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 6,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Ducal Governorship",
+    "Noble Houses",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Arcane Orders",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Ducal Governorship",
+    "Noble Houses",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Arcane Orders",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "rd-4517",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 11,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Ducal Governorship",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Arcane Orders",
+    "Noble Houses",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Ducal Governorship",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Arcane Orders",
+    "Noble Houses",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Craft Guilds"
+   ]
+  },
+  {
+   "seed": "rd-5183",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 7,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Noble Houses",
+    "Religious Authorities",
+    "Royal Authority",
+    "Military/Guard",
+    "Noble Claimant (Senior Line)",
+    "Arcane Orders",
+    "Noble Claimant (Reform Faction)",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Noble Houses",
+    "Religious Authorities",
+    "Royal Authority",
+    "Military/Guard",
+    "Noble Claimant (Senior Line)",
+    "Arcane Orders",
+    "Merchant Guilds",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "rd-5405",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 6,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Grand Merchant Senate",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Noble Houses",
+    "Thieves' Guild",
+    "Grand Merchant Senate",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Noble Houses",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "rd-6071",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 7,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Arcane Senate",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Religious Authorities",
+    "Noble Houses",
+    "Reform Congregation",
+    "Thieves' Guild",
+    "Arcane Senate",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Religious Authorities",
+    "Noble Houses",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "rd-6515",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 6,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Shadow Senate",
+    "Military/Guard",
+    "Noble Houses",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Shadow Senate",
+    "Military/Guard",
+    "Noble Houses",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "rd-6663",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 19,
+   "hidden": [
+    "Smuggling operation"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation"
+   ],
+   "powers": [
+    "Corrupt Council",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Military/Guard",
+    "Corrupt Council",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Military/Guard"
+   ]
+  },
+  {
+   "seed": "rd-6700",
+   "tier": "city",
+   "label": "Smuggling Network Revenue",
+   "pct": 9,
+   "hidden": [
+    "Black market",
+    "Front businesses"
+   ],
+   "criminalInstitutions": [
+    "Black Market",
+    "Red Light District",
+    "Front Businesses"
+   ],
+   "powers": [
+    "Merchant oligarchy",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Reformist Faction",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Noble Families",
+    "Arcane Orders",
+    "Merchant oligarchy",
+    "Military/Guard",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Noble Families",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "rd-6885",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 14,
+   "hidden": [
+    "Smuggling operation",
+    "Street gang"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation",
+    "Street Gang"
+   ],
+   "powers": [
+    "Corrupt Council",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds",
+    "Corrupt Council",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds"
+   ]
+  },
+  {
+   "seed": "rd-7181",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 7,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Grand Guild Consortium",
+    "Military/Guard",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Noble Houses",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Reform Congregation",
+    "Thieves' Guild",
+    "Grand Guild Consortium",
+    "Military/Guard",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Noble Houses",
+    "Arcane Orders",
+    "Reform Congregation",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "rd-7366",
+   "tier": "city",
+   "label": "Smuggling Network Revenue",
+   "pct": 9,
+   "hidden": [
+    "Front businesses",
+    "Black market"
+   ],
+   "criminalInstitutions": [
+    "Front Businesses",
+    "Black Market",
+    "Gambling Halls"
+   ],
+   "powers": [
+    "Religious Authorities",
+    "Democratic assembly",
+    "Grain Holders",
+    "Military/Guard",
+    "Noble Families",
+    "Religious Authorities",
+    "Democratic assembly",
+    "Grain Holders",
+    "Military/Guard",
+    "Noble Families"
+   ]
+  },
+  {
+   "seed": "rd-7551",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 14,
+   "hidden": [
+    "Smuggling operation"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation"
+   ],
+   "powers": [
+    "Merchant Council",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Religious Authorities",
+    "Military/Guard",
+    "The Independent Bloc",
+    "Merchant Council",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Religious Authorities",
+    "Military/Guard"
+   ]
+  },
+  {
+   "seed": "rd-7995",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 27,
+   "hidden": [
+    "Smuggling operation"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation"
+   ],
+   "powers": [
+    "Corrupt Council",
+    "Military/Guard",
+    "War Council",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Corrupt Council",
+    "Military/Guard",
+    "Thieves' Guild",
+    "Religious Authorities"
+   ]
+  },
+  {
+   "seed": "rd-8957",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 15,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Grand Merchant Oligarchy",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Military/Guard",
+    "Religious Authorities",
+    "Noble Houses",
+    "Grand Merchant Oligarchy",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Military/Guard",
+    "Religious Authorities",
+    "Noble Houses"
+   ]
+  },
+  {
+   "seed": "rd-9142",
+   "tier": "city",
+   "label": "Smuggling Network Revenue",
+   "pct": 8,
+   "hidden": [
+    "Multiple criminal factions",
+    "Front businesses",
+    "Black market"
+   ],
+   "criminalInstitutions": [
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Black Market",
+    "Gambling Halls"
+   ],
+   "powers": [
+    "Merchant Guild Council",
+    "Merchant Guilds",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Military/Guard",
+    "Noble Families",
+    "Merchant Guild Council",
+    "Merchant Guilds",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Military/Guard",
+    "Noble Families"
+   ]
+  },
+  {
+   "seed": "rd-9327",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 8,
+   "hidden": [
+    "Front businesses",
+    "Underground network",
+    "Street gang"
+   ],
+   "criminalInstitutions": [
+    "Front Businesses",
+    "Street Gang"
+   ],
+   "powers": [
+    "Guild Council",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Landed Gentry",
+    "Guild Council",
+    "Religious Authorities",
+    "Military/Guard",
+    "Thieves' Guild",
+    "Landed Gentry"
+   ]
+  },
+  {
+   "seed": "rd-9549",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 19,
+   "hidden": [
+    "Smuggling operation",
+    "Street gang",
+    "Rookery"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation",
+    "Street Gang",
+    "Gambling Den"
+   ],
+   "powers": [
+    "Thieves' Guild",
+    "The Independent Bloc",
+    "Merchant Guilds",
+    "Corrupt Council",
+    "Military/Guard",
+    "Third Bloc (Neutrals)",
+    "Craft Guilds",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Corrupt Council",
+    "Military/Guard",
+    "Religious Authorities"
+   ]
+  },
+  {
+   "seed": "r2-11",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 7,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Arcane Senate",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Religious Authorities",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Noble Houses",
+    "Thieves' Guild",
+    "Arcane Senate",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Religious Authorities",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Noble Houses",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "r2-435",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 10,
+   "hidden": [
+    "Front businesses",
+    "Street gang"
+   ],
+   "criminalInstitutions": [
+    "Front Businesses",
+    "Street Gang"
+   ],
+   "powers": [
+    "Guild Council",
+    "Military/Guard",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Landed Gentry",
+    "Guild Council",
+    "Military/Guard",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Landed Gentry"
+   ]
+  },
+  {
+   "seed": "r2-647",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 11,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Grand Merchant Oligarchy",
+    "Arcane Orders",
+    "Merchant Guilds",
+    "Occupation Authority",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Noble Houses",
+    "Military/Guard",
+    "Resistance Network",
+    "Grand Merchant Oligarchy",
+    "Arcane Orders",
+    "Merchant Guilds",
+    "Occupation Authority",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Noble Houses",
+    "Military/Guard",
+    "Resistance Network"
+   ]
+  },
+  {
+   "seed": "r2-1919",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 12,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Grand Merchant Oligarchy",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Military/Guard",
+    "Craft Guilds",
+    "Noble Houses",
+    "Arcane Orders",
+    "Grand Merchant Oligarchy",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Military/Guard",
+    "Craft Guilds",
+    "Noble Houses",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "r2-2237",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 12,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "City-State Council",
+    "Military/Guard",
+    "War Council",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Noble Houses",
+    "Peace Faction",
+    "City-State Council",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Arcane Orders",
+    "Noble Houses"
+   ]
+  },
+  {
+   "seed": "r2-2555",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 10,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Democratic assembly",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Military/Guard",
+    "Democratic assembly",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Military/Guard"
+   ]
+  },
+  {
+   "seed": "r2-3615",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 11,
+   "hidden": [
+    "Smuggling operation"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation"
+   ],
+   "powers": [
+    "Guild Council",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Monster Hunters / Adventurers",
+    "Guild Council",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Monster Hunters / Adventurers"
+   ]
+  },
+  {
+   "seed": "r2-4781",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 11,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild",
+    "Underground city"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District",
+    "Underground City"
+   ],
+   "powers": [
+    "Grand Guild Consortium",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Reform Congregation",
+    "Military/Guard",
+    "Religious Authorities",
+    "Grand Guild Consortium",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Military/Guard"
+   ]
+  },
+  {
+   "seed": "r2-4834",
+   "tier": "city",
+   "label": "Smuggling Network Revenue",
+   "pct": 7,
+   "hidden": [
+    "Front businesses",
+    "Underground network",
+    "Black market"
+   ],
+   "criminalInstitutions": [
+    "Front Businesses",
+    "Black Market",
+    "Gambling Halls",
+    "Red Light District"
+   ],
+   "powers": [
+    "Merchant oligarchy",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Arcane Orders",
+    "Creditor's Representative",
+    "Craft Guilds",
+    "Military/Guard",
+    "Merchant oligarchy",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Military/Guard"
+   ]
+  },
+  {
+   "seed": "r2-5099",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 7,
+   "hidden": [
+    "Thieves' guild (powerful)",
+    "Underground network",
+    "Underground city",
+    "Whisper market"
+   ],
+   "criminalInstitutions": [
+    "Thieves' Guild (Powerful)",
+    "Underground City",
+    "Gambling District"
+   ],
+   "powers": [
+    "Democratic assembly",
+    "Religious Authorities",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Noble Houses",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Newcomers' Settlement",
+    "Democratic assembly",
+    "Religious Authorities",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Noble Houses",
+    "Craft Guilds",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "r2-5205",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 7,
+   "hidden": [
+    "Fence (word of mouth)",
+    "Smuggling operation",
+    "Street gang",
+    "Underground network",
+    "Front businesses"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation",
+    "Street Gang",
+    "Front Businesses"
+   ],
+   "powers": [
+    "Religious Authorities",
+    "Arcane Council",
+    "The Highborn Circle",
+    "Thieves' Guild",
+    "The Peerage",
+    "Arcane Orders",
+    "Religious Authorities",
+    "Arcane Council",
+    "Thieves' Guild",
+    "The Peerage"
+   ]
+  },
+  {
+   "seed": "r2-5417",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 10,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Merchant Guilds",
+    "Grand Merchant Oligarchy",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "The Highborn Circle",
+    "The Peerage",
+    "Merchant Guilds",
+    "Grand Merchant Oligarchy",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "The Highborn Circle",
+    "The Peerage"
+   ]
+  },
+  {
+   "seed": "r2-5523",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 10,
+   "hidden": [
+    "Front businesses"
+   ],
+   "criminalInstitutions": [
+    "Front Businesses",
+    "Gambling Den"
+   ],
+   "powers": [
+    "Guild Council",
+    "Religious Authorities",
+    "Military/Guard",
+    "Merchant Guilds",
+    "Landed Gentry",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Guild Council",
+    "Religious Authorities",
+    "Military/Guard",
+    "Landed Gentry",
+    "Thieves' Guild",
+    "Craft Guilds"
+   ]
+  },
+  {
+   "seed": "r2-6053",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 15,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Whisper market",
+    "Assassins' guild",
+    "Black market bazaar",
+    "Underground city"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Assassins' Guild",
+    "Gambling District",
+    "Black Market Bazaar",
+    "Underground City"
+   ],
+   "powers": [
+    "Grand Merchant Oligarchy",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "Noble Houses",
+    "Grand Merchant Oligarchy",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Noble Houses"
+   ]
+  },
+  {
+   "seed": "r2-6689",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 6,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "City-State Council",
+    "Military/Guard",
+    "Religious Authorities",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Noble Houses",
+    "Merchant Guilds",
+    "City-State Council",
+    "Military/Guard",
+    "Religious Authorities",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Noble Houses",
+    "Merchant Guilds"
+   ]
+  },
+  {
+   "seed": "r2-7007",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 16,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground city",
+    "Rookery",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Military/Guard",
+    "Shadow Senate",
+    "Religious Authorities",
+    "War Council",
+    "Noble Houses",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Military/Guard",
+    "Shadow Senate",
+    "Religious Authorities",
+    "War Council",
+    "Noble Houses",
+    "Arcane Orders",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "r2-7643",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 12,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Grand Guild Consortium",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Reform Congregation",
+    "Noble Houses",
+    "Grand Guild Consortium",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Noble Houses"
+   ]
+  },
+  {
+   "seed": "r2-7749",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 20,
+   "hidden": [
+    "Smuggling operation"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation"
+   ],
+   "powers": [
+    "Arcane Council",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Arcane Orders",
+    "Craft Guilds",
+    "Arcane Council",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "r2-7961",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 17,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Grand Merchant Senate",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Religious Authorities",
+    "New Faith Community",
+    "Arcane Orders",
+    "Military/Guard",
+    "Grand Merchant Senate",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Religious Authorities",
+    "New Faith Community",
+    "Arcane Orders",
+    "Military/Guard"
+   ]
+  },
+  {
+   "seed": "r2-8279",
+   "tier": "metropolis",
+   "label": "Thieves' Guild Revenue",
+   "pct": 10,
+   "hidden": [
+    "Thieves' guild (powerful)",
+    "Whisper market"
+   ],
+   "criminalInstitutions": [
+    "Thieves' Guild (Powerful)",
+    "Gambling District"
+   ],
+   "powers": [
+    "Military/Guard",
+    "Grand Military Council",
+    "Arcane Orders",
+    "War Council",
+    "Noble Houses",
+    "Merchant Guilds",
+    "Craft Guilds",
+    "Military/Guard",
+    "Grand Military Council",
+    "Arcane Orders",
+    "Noble Houses",
+    "Merchant Guilds",
+    "Craft Guilds"
+   ]
+  },
+  {
+   "seed": "r2-8915",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 7,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Royal Authority",
+    "Noble Houses",
+    "Military/Guard",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Royal Authority",
+    "Noble Houses",
+    "Military/Guard",
+    "Religious Authorities",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "r2-9233",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 5,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Merchant Guilds",
+    "Military/Guard",
+    "City-State Council",
+    "Religious Authorities",
+    "Noble Houses",
+    "Craft Guilds",
+    "The Highborn Circle",
+    "Thieves' Guild",
+    "The Peerage",
+    "Merchant Guilds",
+    "Military/Guard",
+    "City-State Council",
+    "Religious Authorities",
+    "Noble Houses",
+    "Craft Guilds",
+    "The Highborn Circle",
+    "Thieves' Guild",
+    "The Peerage"
+   ]
+  },
+  {
+   "seed": "r2-9551",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 7,
+   "hidden": [
+    "Thieves' guild (powerful)",
+    "Underground city"
+   ],
+   "criminalInstitutions": [
+    "Thieves' Guild (Powerful)",
+    "Underground City",
+    "Gambling District"
+   ],
+   "powers": [
+    "Grand Military Council",
+    "Military/Guard",
+    "Arcane Orders",
+    "Reform Congregation",
+    "Noble Houses",
+    "Merchant Guilds",
+    "Grand Military Council",
+    "Military/Guard",
+    "Arcane Orders",
+    "Reform Congregation",
+    "Noble Houses",
+    "Merchant Guilds"
+   ]
+  },
+  {
+   "seed": "r2-9657",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 12,
+   "hidden": [
+    "Smuggling operation"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Operation",
+    "Gambling Den"
+   ],
+   "powers": [
+    "Church Council",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Military/Guard",
+    "Church Council",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Military/Guard"
+   ]
+  },
+  {
+   "seed": "r2-10505",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 8,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Shadow Senate",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Arcane Orders",
+    "Thieves' Guild",
+    "Noble Houses",
+    "Craft Guilds",
+    "Religious Authorities",
+    "Shadow Senate",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Arcane Orders",
+    "Noble Houses",
+    "Craft Guilds",
+    "Religious Authorities"
+   ]
+  },
+  {
+   "seed": "r2-12466",
+   "tier": "city",
+   "label": "Smuggling Network Revenue",
+   "pct": 21,
+   "hidden": [
+    "Whisper market",
+    "Black market",
+    "Front businesses"
+   ],
+   "criminalInstitutions": [
+    "Black Market",
+    "Front Businesses"
+   ],
+   "powers": [
+    "Religious Authorities",
+    "Merchant Guild Council",
+    "Thieves' Guild",
+    "Merchant Guilds",
+    "Grain Holders",
+    "Military/Guard",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Noble Families",
+    "Religious Authorities",
+    "Merchant Guild Council",
+    "Thieves' Guild",
+    "Military/Guard",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Noble Families"
+   ]
+  },
+  {
+   "seed": "r2-12731",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 11,
+   "hidden": [
+    "Smuggling network",
+    "Thieves' guild (powerful)",
+    "Front businesses",
+    "Underground network",
+    "Underground city",
+    "Whisper market",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Thieves' Guild (Powerful)",
+    "Front Businesses",
+    "Underground City",
+    "Assassins' Guild",
+    "Gambling District",
+    "Red Light District"
+   ],
+   "powers": [
+    "Shadow Senate",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "The Highborn Circle",
+    "The Peerage",
+    "Noble Houses",
+    "Arcane Orders",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds",
+    "Shadow Senate",
+    "Thieves' Guild",
+    "Religious Authorities",
+    "The Highborn Circle",
+    "The Peerage",
+    "Noble Houses",
+    "Arcane Orders",
+    "Merchant Guilds",
+    "Military/Guard",
+    "Craft Guilds"
+   ]
+  },
+  {
+   "seed": "r2-13367",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 11,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Ducal Governorship",
+    "Merchant Guilds",
+    "Noble Houses",
+    "Military/Guard",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Ducal Governorship",
+    "Merchant Guilds",
+    "Noble Houses",
+    "Military/Guard",
+    "Religious Authorities",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "r2-13685",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 7,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "Merchant Guilds",
+    "Noble Houses",
+    "Ducal Governorship",
+    "Military/Guard",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Arcane Orders",
+    "Investigation Faction",
+    "Merchant Guilds",
+    "Noble Houses",
+    "Ducal Governorship",
+    "Military/Guard",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Arcane Orders"
+   ]
+  },
+  {
+   "seed": "r2-14109",
+   "tier": "town",
+   "label": "Smuggling Network Revenue",
+   "pct": 28,
+   "hidden": [
+    "Front businesses",
+    "Rookery",
+    "Street gang"
+   ],
+   "criminalInstitutions": [
+    "Front Businesses",
+    "Street Gang"
+   ],
+   "powers": [
+    "Thieves' Guild",
+    "Landed Gentry",
+    "Military/Guard",
+    "Feudal Appointee",
+    "People's Council",
+    "Merchant Guilds",
+    "Religious Authorities",
+    "Craft Guilds",
+    "Thieves' Guild",
+    "Military/Guard",
+    "Feudal Appointee",
+    "Merchant Guilds",
+    "Religious Authorities"
+   ]
+  },
+  {
+   "seed": "r2-15275",
+   "tier": "metropolis",
+   "label": "Criminal Syndicate Revenue",
+   "pct": 14,
+   "hidden": [
+    "Smuggling network",
+    "Multiple criminal factions",
+    "Front businesses",
+    "Underground city",
+    "Whisper market",
+    "Black market bazaar",
+    "Assassins' guild",
+    "Underground network"
+   ],
+   "criminalInstitutions": [
+    "Smuggling Network",
+    "Multiple Criminal Factions",
+    "Front Businesses",
+    "Underground City",
+    "Black Market Bazaar",
+    "Assassins' Guild",
+    "Gambling District"
+   ],
+   "powers": [
+    "City-State Council",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Investigation Faction",
+    "Military/Guard",
+    "Religious Authorities",
+    "City-State Council",
+    "Merchant Guilds",
+    "Thieves' Guild",
+    "Craft Guilds",
+    "Arcane Orders",
+    "Military/Guard"
+   ]
+  }
+ ],
+ "mixed": [],
+ "withPower": [
+  {
+   "seed": "rd-1187",
+   "label": "Thieves' Guild Revenue",
+   "powers": [
+    "Thieves' Guild",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "rd-2297",
+   "label": "Thieves' Guild Revenue",
+   "powers": [
+    "Thieves' Guild",
+    "Thieves' Guild"
+   ]
+  },
+  {
+   "seed": "r2-3827",
+   "label": "Thieves' Guild Revenue",
+   "powers": [
+    "Thieves' Guild",
+    "Thieves' Guild"
+   ]
+  }
+ ],
+ "flagAlsoShown": [],
+ "pageEffect": {
+  "sectionEmptied": 0,
+  "labelElsewhereOnPage": 0,
+  "pctSumBefore": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "pctSumAfter": [
+   87,
+   90,
+   89,
+   82,
+   91,
+   92,
+   89,
+   80,
+   84,
+   94,
+   89,
+   93,
+   94,
+   93,
+   94,
+   81,
+   91,
+   86,
+   93,
+   91,
+   86,
+   73,
+   85,
+   92,
+   92,
+   81,
+   93,
+   90,
+   89,
+   88,
+   88,
+   90,
+   89,
+   89,
+   93,
+   93,
+   93,
+   90,
+   90,
+   85,
+   94,
+   84,
+   88,
+   80,
+   83,
+   90,
+   93,
+   95,
+   93,
+   88,
+   92,
+   79,
+   89,
+   89,
+   93,
+   72,
+   86
+  ],
+  "pctSumBeforeMeanOver": 100,
+  "pctSumAfterMeanOver": 88.42105263157895
+ },
+ "cureAgreesWithModel": {
+  "live": 62,
+  "snapshot": 62,
+  "of": 119,
+  "disagreements": [
+   {
+    "seed": "rd-77",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-299",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-965",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-1113",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-1631",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-2075",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-2741",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-3629",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-3777",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-3851",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-4517",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-5183",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-5405",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-6071",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-6515",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-6663",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-6700",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-6885",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-7181",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-7366",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-7551",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-7995",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-8957",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-9142",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-9327",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "rd-9549",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-11",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-435",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-647",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-1919",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-2237",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-2555",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-3615",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-4781",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-4834",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-5099",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-5205",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-5417",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-5523",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-6053",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-6689",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-7007",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-7643",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-7749",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-7961",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-8279",
+    "label": "Thieves' Guild Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-8915",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-9233",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-9551",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-9657",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-10505",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-12466",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-12731",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-13367",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-13685",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-14109",
+    "label": "Smuggling Network Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   },
+   {
+    "seed": "r2-15275",
+    "label": "Criminal Syndicate Revenue",
+    "want": false,
+    "gotLive": true,
+    "gotSnap": true
+   }
+  ]
+ },
+ "cureEqualsBaseLessRow": {
+  "live": 0,
+  "snapshot": 0,
+  "of": 57
+ },
+ "equal": {
+  "birthsCureVsMaster": 572,
+  "everyHouseOpenedCureVsMaster": 572,
+  "everyHouseOpenedCureVsBase": 572,
+  "fullCureVsMaster": 572,
+  "dmShareCureVsMaster": 572,
+  "ownerRecordCureVsMaster": 572,
+  "ownerRevertCureVsMaster": 572,
+  "nothingHiddenTowns": 319,
+  "nothingHiddenCureVsBase": 319,
+  "nothingHiddenCureVsMaster": 319,
+  "untouchedTownsCureVsBase": 515,
+  "untouchedTowns": 515
+ }
+}

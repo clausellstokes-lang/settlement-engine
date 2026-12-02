@@ -19,6 +19,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { netCurrentFunctionsSql } from './migrationChainPglite.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -114,6 +115,7 @@ describe.runIf(!!SANITIZER_SQL)('_gallery_sanitize_public_json — execution + c
 
   beforeAll(async () => {
     db = new PGlite();
+    await db.exec(netCurrentFunctionsSql()); // 204's helpers, which the sanitizer's root call ends in
     await db.exec(SANITIZER_SQL);
     const row = (await db.query(
       `select public._gallery_sanitize_public_json($1::jsonb) as j`,

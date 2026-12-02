@@ -35,6 +35,7 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { defenceTwinLine } from '../../data/defenceTwinLines.js';
 import { CAST_EDIT_PATH, CAST_EDIT_SEPARATOR } from '../userEditLines.js';
+import { editedValueOf } from '../servedEditRecords.js';
 import { nativeSemanticName } from '../content/customContentSemanticAuthority.js';
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
@@ -1004,7 +1005,8 @@ export function effectiveCastOf(settlement, entry) {
   const houses = Array.isArray(settlement?.institutions) ? settlement.institutions : [];
   /** @type {CastRow[]} */
   const roles = [];
-  for (const r of parseCastRoles(record.value)) {
+  // The DM's word: the record's value, else the served field (a served record is bare).
+  for (const r of parseCastRoles(editedValueOf(/** @type {import('../userEdits.js').EditableEntity} */ (entry), CAST_EDIT_PATH))) {
     /** @type {string} */
     let name;
     let temporary = false;

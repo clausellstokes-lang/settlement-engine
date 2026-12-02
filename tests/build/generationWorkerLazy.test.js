@@ -351,7 +351,16 @@ const SENTINEL = 'settlementforge:generation:worker-v1';
 //   18fd6b442 +42 (each a merge of several commits; the bytes are attributed to the step, not inside it) · lanes B, C, G3, F2-4, A, E 0.
 //   The sum closes exactly: 1,573,556 + 492 + 790 = 1,574,838, the tip's generation.worker-MaAIxfqL.js.
 // The ceiling is recorded AT the measured figure. MONOTONE-DOWN from here.
-export const WORKER_BUNDLE_CEILING_BYTES = 1574838;
+// 1,574,838 -> 1,575,029 (2026-11-30, the thirteenth chair's ruling LL-SIZE-1, 2026-11-30: the ledger-leak cure's bytes;
+// unit 6s of lane/ledger-leak-rebuild-2026-11-30, LEDGER-LEAK REBUILD 7): A RISE OF 191 B, VETOABLE BY THE OWNER (by not
+// merging). MEASURED by a fresh `vite build` of a git archive at each step, the worker bytes being the file's size:
+//   master db832c89 1,574,838 (generation.worker-MaAIxfqL.js, the recorded ceiling reproduced) · units 6, 6c and 7a
+//   (to e384ead7d) +1 (7a's minted-seed length in src/kernel/prng.js) · 6d with 6w/6p and the bundle rebuild (to
+//   d03d9e46f) +190 (src/domain/criminalIncome.js, the criminal income row's one labelling function, which the economy
+//   generator now calls) · 6e, 6g, 6h, 6i (to 53076bb24) 0 · 6m (to 95ec470b3) 0 · 6k (cfb4c94f0) 0 · 6n, 6f 0 (the
+//   lane's tip measured 1,575,029, generation.worker-BudaG-wy.js). The sum closes exactly: 1,574,838 + 1 + 190 = 1,575,029.
+// The ceiling is recorded AT the measured figure. MONOTONE-DOWN from here.
+export const WORKER_BUNDLE_CEILING_BYTES = 1575029;
 
 const source = (path) => readFileSync(join(ROOT, path), 'utf8');
 

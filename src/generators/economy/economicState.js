@@ -331,34 +331,34 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
   if (safetyProfile.blackMarketCapture > 10) {
     // Unified criminal economy income — uses raw bmc as weight so normalized % matches Shadow Economy section
     const bmc = safetyProfile.blackMarketCapture;
-    const crimInsts = safetyProfile.criminalInstitutions || [];
-    const hasGuild = crimInsts.some(
-      (inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')
-    );
-    const hasMarket = crimInsts.some(
-      (inst) => inst.toLowerCase().includes('black market') || inst.toLowerCase().includes('underground')
-    );
-    const hasSmuggling = crimInsts.some(
-      (inst) => inst.toLowerCase().includes('smuggl') || inst.toLowerCase().includes('front')
-    );
-    const label =
-      hasGuild && hasMarket
-        ? 'Criminal Syndicate Revenue'
-        : hasGuild
-          ? "Thieves' Guild Revenue"
-          : hasSmuggling
-            ? 'Smuggling Network Revenue'
-            : bmc >= 20
-              ? 'Shadow Economy (untaxed)'
-              : 'Black Market Revenue';
-    const desc = `An estimated ${bmc}% of economic activity flows through unofficial channels: ${
-      hasGuild
-        ? 'guild-organised fencing, extortion, and black market trade'
-        : hasSmuggling
-          ? 'smuggling margins, contraband networks, and protection rackets'
-          : 'untaxed trade, fencing, and criminal margins'
-    }. This income stays in the settlement but flows to criminal actors, not the public treasury.`;
-    incomeBuild.push({ source: label, percentage: bmc, desc, isCriminal: true });
+    // ⛔ THE LABEL RULE LIVES IN THE DOMAIN (the ledger-leak cure, unit 6d; the chair's ruling
+    // LL-12, 2026-11-30). The row's `source` and its sentence are chosen from the roster's
+    // criminal houses: their labels in `safetyProfile.criminalInstitutions` raise three flags
+    // (a guild or thieves; a black market or underground; smuggling or fronts), and
+    //   guild AND market       -> 'Criminal Syndicate Revenue'
+    //   guild                  -> "Thieves' Guild Revenue"
+    //   smuggling              -> 'Smuggling Network Revenue'
+    //   none, bmc >= 20 / < 20 -> 'Shadow Economy (untaxed)' / 'Black Market Revenue'
+    // and the sentence names the guild's trade, the smugglers' or the generic margins by the
+    // same flags. The gallery veil judges this row at serve time by the SAME rule over the
+    // houses a reader is shown (domain/display/veilWithheld.js ::
+    // withholdHiddenHousesInEconomy): a row whose label only hidden houses give is withheld
+    // for that reader, unless a visible power carries the name. The domain may not import
+    // src/generators (tests/lint/domainGeneratorsBoundary), so the rule moved VERBATIM to
+    // domain/criminalIncome.js :: criminalIncomeFlags / criminalIncomeLabel /
+    // criminalIncomeDesc, and this block calls it: ONE spelling. The birth is byte-identical
+    // (tests/property/generatorGoldenMaster; the 6d measure's births, 0 moved).
+    //
+    // This block keeps its LINE COUNT on purpose: this file's writes are cited by LINE
+    // (the prose holder census cites the return object's lines), so the lines the
+    // rule left are held by this note rather than closed up; the import sits at the END of
+    // the file for the same reason. The row's key order (source, percentage, desc,
+    // isCriminal) is the born order, and `criminalInstitutions` is read once, as before.
+    // The weight is the raw capture share, as before; Stage 3 below normalises it with the
+    // rest of the rows, so the served percentage is unchanged.
+    // (Unit 6d moved no figure and no word of the row; it moved where the rule is spelled.)
+    const criminalFlags = criminalIncomeFlags(safetyProfile.criminalInstitutions || []);
+    incomeBuild.push({ source: criminalIncomeLabel(criminalFlags, bmc), percentage: bmc, desc: criminalIncomeDesc(criminalFlags, bmc), isCriminal: true });
   }
   if (incomeBuild.length === 0) {
     incomeBuild.push({
@@ -852,3 +852,4 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
 };
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js'; import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js'; // at the END on purpose: this file's writes are cited by LINE; the Gate Tolls line speaks the tier noun (lane TIER-NOUN-POOLS, tests/generators/tierNounPoolDraws.test.js)
 import { buildPrimaryTradeLists } from './primaryTradeLists.js'; // at the END for the same reason: the pre-chain trade lists, extracted for the cohesion ceiling (LANDING-3)
+import { criminalIncomeDesc, criminalIncomeFlags, criminalIncomeLabel } from '../../domain/criminalIncome.js'; // at the END for the same reason: the criminal income row's label rule, one spelling with the gallery veil (ledger-leak 6d, LL-12)

@@ -2,7 +2,7 @@
 
 > **BANKED 2026-07-26 (THE BANKING FOLD).** Everything this document describes as
 > "uncommitted integration" is now committed on claude/composite-r4 as 12 lane
-> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 203 at
+> commits (b503fe05..7a6603de) plus follow-ups; migrations are contiguous to 204 at
 > HEAD. Governance home: the ledger branch (review-fixes-2026-07-08) — owner
 > decisions live in ONE surface, `docs/OWNER_DECISION_QUEUE.md` there; the
 > 2026-07-26 ledger rows carry the pivot ratification, the golden-regen
@@ -76,7 +76,7 @@ evidence must be checked independently.
 
 ## Current release blockers
 
-1. **Migration train.** Working-tree migration head 203 is 0 migrations ahead
+1. **Migration train.** Working-tree migration head 204 is 1 migration ahead
    of the live-verified production head 203 (`supabase/applied-head.json`; the
    owner applied 122–200 to production on 2026-09-16 and 201–203 on 2026-09-20:
    201 — the staff unlock of ODQ §934.28 — 202 — design §12.4's gallery-scanner
@@ -84,8 +84,10 @@ evidence must be checked independently.
    `decrees` — and 203 — the client-mirror totality of that same gallery
    scanner, adding the three hard-denied conditional ledgers
    (`factionPairStates`, `envoyErrands`, `concludedWars`) that landed on the
-   client after 136 froze the SQL array; nothing waits on a `supabase db push`
-   at this commit). Both
+   client after 136 froze the SQL array; 204, the ledger-leak cure
+   (`204_bare_user_edit_ledgers_public.sql`: a served record carries each DM edit
+   as the bare fact, and a stored gallery snapshot is never wider than its row's
+   switch), waits on the owner's `supabase db push`). Both
    figures are derived by the freshness pin rather than kept by hand. The eleven
    declared waves need clone rehearsal, wave receipts, rollback practice, and then
    an authorized deployment.

@@ -177,3 +177,16 @@ describe('the fallback branch, for hosts that expose no WebCrypto', () => {
     }
   });
 });
+
+describe('7a (the ledger-leak cure): a minted seed is a WALL, not a guess', () => {
+  // The chair's SEED-ORACLE ruling: the served town id is a hash of the seed and a born town
+  // regenerates from the served id and config, so a guessable seed gives back every original a
+  // DM typed over. Thirteen base36 characters of host entropy are about 67 bits.
+  test('the entropy is thirteen characters wide, and a mint carries all of them', () => {
+    expect(SEED_ENTROPY_LEN).toBe(13);
+    const bits = SEED_ENTROPY_LEN * Math.log2(36);
+    expect(bits).toBeGreaterThan(67);
+    const seed = generateSeed();
+    expect(seed.slice(-SEED_ENTROPY_LEN)).toMatch(/^[0-9a-z]{13}$/);
+  });
+});

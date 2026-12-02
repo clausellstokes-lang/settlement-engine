@@ -1,0 +1,243 @@
+{
+ "note": "6g (LL-13) on the working tree against BASE = the 6e tip (git archive 90f0b7bee) and master db832c89: measure-6d.mjs on 572 births and measure.mjs on 272 births (RPC_TOWNS 4).",
+ "measure6d": {
+  "towns": 572,
+  "byLabel": {
+   "Criminal Syndicate Revenue": {
+    "born": 42,
+    "servedMaster": 42,
+    "servedBase": 0,
+    "servedCure": 0,
+    "allLabellingHidden": 42,
+    "withPowerOfName": 0,
+    "withheldByModel": 0,
+    "mixed": 0
+   },
+   "Black Market Revenue": {
+    "born": 47,
+    "servedMaster": 47,
+    "servedBase": 47,
+    "servedCure": 47,
+    "allLabellingHidden": 0,
+    "withPowerOfName": 0,
+    "withheldByModel": 0,
+    "mixed": 0
+   },
+   "Smuggling Network Revenue": {
+    "born": 55,
+    "servedMaster": 55,
+    "servedBase": 0,
+    "servedCure": 0,
+    "allLabellingHidden": 55,
+    "withPowerOfName": 0,
+    "withheldByModel": 0,
+    "mixed": 0
+   },
+   "Thieves' Guild Revenue": {
+    "born": 4,
+    "servedMaster": 4,
+    "servedBase": 3,
+    "servedCure": 3,
+    "allLabellingHidden": 4,
+    "withPowerOfName": 3,
+    "withheldByModel": 0,
+    "mixed": 0
+   },
+   "Shadow Economy (untaxed)": {
+    "born": 12,
+    "servedMaster": 12,
+    "servedBase": 12,
+    "servedCure": 12,
+    "allLabellingHidden": 0,
+    "withPowerOfName": 0,
+    "withheldByModel": 0,
+    "mixed": 0
+   }
+  },
+  "cureAgreesWithModel": {
+   "live": 62,
+   "snapshot": 62,
+   "of": 62,
+   "disagreements": []
+  },
+  "equal": {
+   "birthsCureVsMaster": 572,
+   "everyHouseOpenedCureVsMaster": 572,
+   "everyHouseOpenedCureVsBase": 572,
+   "fullCureVsMaster": 572,
+   "dmShareCureVsMaster": 572,
+   "ownerRecordCureVsMaster": 572,
+   "ownerRevertCureVsMaster": 572,
+   "nothingHiddenTowns": 319,
+   "nothingHiddenCureVsBase": 319,
+   "nothingHiddenCureVsMaster": 319,
+   "untouchedTownsCureVsBase": 572,
+   "untouchedTowns": 572
+  }
+ },
+ "measure": {
+  "towns": 272,
+  "edits": 38384,
+  "channels": {
+   "master": {
+    "toPublicSafe": {
+     "entries": 25048,
+     "originalValue": 13382,
+     "editedAt": 25048,
+     "value": 25048,
+     "originals": 26475
+    },
+    "snapshot": {
+     "entries": 25048,
+     "originalValue": 13382,
+     "editedAt": 25048,
+     "value": 25048,
+     "originals": 26475
+    },
+    "freshShare": {
+     "entries": 24136,
+     "originalValue": 12926,
+     "editedAt": 24136,
+     "value": 24136,
+     "originals": 25226
+    },
+    "perMemberReveal": {
+     "entries": 34576,
+     "originalValue": 22604,
+     "editedAt": 34576,
+     "value": 34576,
+     "originals": 43222
+    }
+   },
+   "cure": {
+    "toPublicSafe": {
+     "entries": 25048,
+     "originalValue": 0,
+     "editedAt": 0,
+     "value": 0,
+     "originals": 0
+    },
+    "snapshot": {
+     "entries": 25048,
+     "originalValue": 0,
+     "editedAt": 0,
+     "value": 0,
+     "originals": 0
+    },
+    "freshShare": {
+     "entries": 24054,
+     "originalValue": 0,
+     "editedAt": 0,
+     "value": 0,
+     "originals": 0
+    },
+    "perMemberReveal": {
+     "entries": 34576,
+     "originalValue": 0,
+     "editedAt": 0,
+     "value": 0,
+     "originals": 0
+    }
+   }
+  },
+  "ownerRecordEqual": 272,
+  "ownerRevertEqual": 272,
+  "fullEqual": 272,
+  "shareDmEqual": 272,
+  "unedited": {
+   "toPublicSafe": 272,
+   "snapshot": 272,
+   "perMemberReveal": 272,
+   "full": 272,
+   "freshShareNothingHidden": 153,
+   "townsNothingHidden": 153
+  },
+  "everyHouseOpenedEqual": 272,
+  "townsHiding": 119,
+  "housesHiddenWhole": 456,
+  "hiddenNames": {
+   "master": {
+    "economy": 456,
+    "roles": 4,
+    "levers": 3
+   },
+   "cure": {
+    "economy": 0,
+    "roles": 0,
+    "levers": 0
+   }
+  },
+  "q1Limit": {
+   "rolesWithheldByBareNameOnly": 2,
+   "towns": [
+    "rd-299: Thieves' Guild Master",
+    "rd-2297: Thieves' Guild Master"
+   ]
+  },
+  "ll7Rest": {
+   "chainsWithheld": 160,
+   "incomeRowsWithheld": 46,
+   "compoundNamesWithheld": 456
+  },
+  "sqlEqualsClient": {
+   "records": 544,
+   "equal": 544
+  },
+  "fixedSeedBirthsEqual": 24
+ },
+ "rpc": {
+  "towns": 4,
+  "master203": {
+   "liveData": {
+    "entries": 454,
+    "originalValue": 242,
+    "editedAt": 454,
+    "value": 454,
+    "originals": 464
+   },
+   "revealData": {
+    "entries": 470,
+    "originalValue": 258,
+    "editedAt": 470,
+    "value": 470,
+    "originals": 491
+   },
+   "heldSnapshotSwitchOff": {
+    "entries": 670,
+    "originalValue": 456,
+    "editedAt": 670,
+    "value": 670,
+    "originals": 877
+   },
+   "secretKeysInHeldSnapshot": 80,
+   "clampEqual": 0,
+   "dmShareAsStored": 4
+  },
+  "cure204": {
+   "liveData": {
+    "entries": 454,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "revealData": {
+    "entries": 470,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "heldSnapshotSwitchOff": {
+    "entries": 454,
+    "originalValue": 0,
+    "editedAt": 0,
+    "value": 0,
+    "originals": 0
+   },
+   "secretKeysInHeldSnapshot": 0,
+   "clampEqual": 4,
+   "dmShareAsStored": 4
+  }
+ }
+}

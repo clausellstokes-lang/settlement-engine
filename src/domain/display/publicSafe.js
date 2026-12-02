@@ -29,6 +29,7 @@ import { deepClone } from '../clone.js';
 // the authored word lists), so this domain→lib edge stays headless — no React,
 // no store, nothing that could taint the engine spine through the back door.
 import { veilDeep } from '../../lib/civility.js';
+import { getEditRecord } from '../userEdits.js';
 
 // ── Public top-level allowlist ──────────────────────────────────────────────
 // Character-identical (order-independent) to the FUSED migration 123's
@@ -422,6 +423,18 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
       .filter(npc => npc.name || npc.role);
   }
 
+  // ── THE LEDGER LEAK CURE (LL-1 to LL-10; supabase/migrations/204 is the SQL twin) ──
+  // Every served record that is not the owner's own reveal-everything share carries each
+  // DM edit as THE BARE FACT (the path, an empty record): never the words the DM replaced,
+  // never when. A second home of an entity (a house filed again under the defence profile,
+  // a person again on a faction roster or a tie, the crisis again under `stressors`)
+  // carries its canonical entity's CURRENT words, so an edit that reached one home cannot
+  // leave the generated words readable in the other. `full: true` is untouched by rule.
+  if (!full) {
+    carryCanonicalWords(/** @type {PlainRecord} */ (result), settlement);
+    pruneUserEdits(result, { bare: true });
+  }
+
   // ── THE CIVILITY VEIL (DESIGN_PROFILE_IMAGE.md §9, the VEIL mode) ───────────
   // The LAST thing that happens to a public projection, and the right place for
   // it for three reasons that together make this the only correct seam:
@@ -513,4 +526,165 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
  */
 export function veilPublicPayload(payload) {
   return veilDeep(payload);
+}
+
+// ── THE LEDGER LEAK CURE: the bare ledger and the canonical words ──────────────────────
+
+/** @typedef {Record<string, unknown>} PlainRecord */
+
+/** @param {unknown} v @returns {v is PlainRecord} */
+function isPlainRecord(v) {
+  return !!v && typeof v === 'object' && !Array.isArray(v);
+}
+
+/** @param {unknown} v @returns {PlainRecord[]} */
+function recordsOf(v) {
+  if (Array.isArray(v)) return v.filter(isPlainRecord);
+  return isPlainRecord(v) ? [v] : [];
+}
+
+/** @param {unknown} v @param {string} key @returns {unknown} */
+function field(v, key) {
+  return isPlainRecord(v) ? v[key] : undefined;
+}
+
+/** @param {PlainRecord} obj @param {string} path @returns {unknown} */
+function valueAtPath(obj, path) {
+  /** @type {unknown} */
+  let ref = obj;
+  for (const seg of path.split('.')) {
+    if (ref == null || typeof ref !== 'object') return undefined;
+    ref = /** @type {Record<string, unknown>} */ (ref)[seg];
+  }
+  return ref;
+}
+
+/** @param {PlainRecord} obj @param {string} key @returns {boolean} */
+function owns(obj, key) {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+/**
+ * THE LEDGER WALK (LL-1, LL-2), over every object of a projection the caller owns (mutated
+ * in place). An edit entry whose field the record no longer carries leaves WITH the field
+ * (the projection or a veil removed it); with `bare` every entry left is reduced to the bare
+ * fact of the edit, `{}`. A ledger that is not an object is removed. Where no entry remains
+ * the ledger and the card's `_authored` mark go. Twin: `_gallery_bare_user_edits` (204).
+ * @param {unknown} value
+ * @param {{ bare?: boolean }} [options]
+ * @returns {void}
+ */
+export function pruneUserEdits(value, { bare = false } = {}) {
+  if (Array.isArray(value)) {
+    for (const item of value) pruneUserEdits(item, { bare });
+    return;
+  }
+  if (!isPlainRecord(value)) return;
+  for (const [key, child] of Object.entries(value)) {
+    if (key !== '_userEdits') pruneUserEdits(child, { bare });
+  }
+  if (!owns(value, '_userEdits')) return;
+  const ledger = value._userEdits;
+  /** @type {Record<string, unknown>} */
+  const kept = {};
+  if (isPlainRecord(ledger)) {
+    for (const [path, record] of Object.entries(ledger)) {
+      if (path && valueAtPath(value, path) !== undefined) kept[path] = bare ? {} : record;
+    }
+  }
+  if (Object.keys(kept).length) {
+    value._userEdits = kept;
+  } else {
+    delete value._userEdits;
+    delete value._authored;
+  }
+}
+
+/**
+ * The one record in `list` whose `key` equals `want`, or null when none or several do.
+ * @param {unknown} list @param {string} key @param {unknown} want @returns {PlainRecord|null}
+ */
+function onlyMatch(list, key, want) {
+  if (typeof want !== 'string' || !want) return null;
+  const hits = recordsOf(Array.isArray(list) ? list : []).filter(r => r[key] === want);
+  return hits.length === 1 ? hits[0] : null;
+}
+
+/**
+ * Give `copy[key]` the canonical value (deleted where the canonical has none, or where no
+ * single canonical was found: a copy that cannot be told from its entity fails closed).
+ * @param {PlainRecord} copy @param {PlainRecord|null} canonical @param {string} key
+ */
+function carryKey(copy, canonical, key) {
+  if (canonical && owns(canonical, key)) copy[key] = canonical[key];
+  else delete copy[key];
+}
+
+/**
+ * The second homes of a served record and the canonical entity each copy answers to.
+ * LL-5: a house filed again under `defenseProfile.institutions.<bucket>[]` (by its name:
+ * the bucket holds the house record itself at birth) carries the house's `desc`. LL-10: a
+ * person on a faction roster (`factions[].members[]`) carries its person's
+ * `role` and `personality` from `npcs[]` BY ID, always, and a tie's party roles come from
+ * the party by id (a party or a person absent from the served `npcs[]`: withheld). The
+ * crisis under `stressors` carries its `stress` entry's `castRoles` (by type). LL-9 (b):
+ * `prominentRelationship.tension`, a copy birth wrote BY VALUE of the phrasing (or of the
+ * pressure sentence), takes the current words where it still holds the generated ones the
+ * DM replaced. Mutates `served` in place. Twin: `_gallery_carry_canonical_words` (204).
+ * @param {PlainRecord} served  the projection (owned by the caller)
+ * @param {unknown} source  the record it was projected from (for the root ledger, LL-9 (b))
+ * @returns {void}
+ */
+export function carryCanonicalWords(served, source) {
+  if (!isPlainRecord(served)) return;
+  const houses = served.institutions;
+  const buckets = field(served.defenseProfile, 'institutions');
+  if (isPlainRecord(buckets)) {
+    for (const bucket of Object.values(buckets)) {
+      for (const copy of Array.isArray(bucket) ? recordsOf(bucket) : []) {
+        carryKey(copy, onlyMatch(houses, 'name', field(copy, 'name')), 'desc');
+      }
+    }
+  }
+  const people = served.npcs;
+  /** @param {unknown} factions */
+  const carryRoster = (factions) => {
+    for (const faction of Array.isArray(factions) ? recordsOf(factions) : []) {
+      for (const member of Array.isArray(faction.members) ? recordsOf(faction.members) : []) {
+        const person = onlyMatch(people, 'id', member.id);
+        carryKey(member, person, 'role');
+        carryKey(member, person, 'personality');
+      }
+    }
+  };
+  // factions[].members[] is the one roster home a generator writes (factionGrouping): a
+  // powerStructure faction carries no member list on any generated world.
+  carryRoster(served.factions);
+  for (const tie of Array.isArray(served.relationships) ? recordsOf(served.relationships) : []) {
+    for (const side of ['1', '2']) {
+      const key = `npc${side}Role`;
+      if (!owns(tie, key)) continue;
+      const party = onlyMatch(people, 'id', tie[`npc${side}Id`]);
+      if (party && owns(party, 'role')) tie[key] = party.role;
+      else delete tie[key];
+    }
+  }
+  if (owns(served, 'stressors')) {
+    const crises = recordsOf(served.stress);
+    for (const copy of recordsOf(served.stressors)) {
+      if (crises.includes(copy)) continue;
+      carryKey(copy, onlyMatch(crises, 'type', copy.type), 'castRoles');
+    }
+  }
+  const pr = served.prominentRelationship;
+  if (isPlainRecord(source) && isPlainRecord(pr) && typeof pr.tension === 'string') {
+    for (const path of ['prominentRelationship.phrasing', 'pressureSentence']) {
+      // The settlement's own root ledger, read through the edit module's one reader.
+      const record = getEditRecord(/** @type {import('../userEdits.js').EditableEntity} */ (source), path);
+      if (!isPlainRecord(record) || record.originalValue !== pr.tension) continue;
+      const now = valueAtPath(served, path);
+      if (typeof now === 'string') pr.tension = now; else delete pr.tension;
+      break;
+    }
+  }
 }

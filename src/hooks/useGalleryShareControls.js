@@ -9,11 +9,11 @@
 import { useMemo, useState } from 'react';
 import { unpublishSettlement, updateGalleryMetadata } from '../lib/gallery.js';
 import {
-  readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, curateModelFor, VEIL_MODES,
+  readShareVeil, writeShareVeil, readShareMode, galleryPayloadFor, curateModelFor, clampHeldSnapshot, VEIL_MODES,
 } from '../domain/display/galleryVeil.js';
 
 export default function useGalleryShareControls({
-  saveId, settlement, shareDm, memberOverrides, setMemberOverrides, importable, setImportable,
+  saveId, settlement, shareDm, savedShareDm = false, memberOverrides, setMemberOverrides, importable, setImportable,
   isPublic, setIsPublic, updateSavedSettlement, onSaved, setBusy, setError, galleryMemberOverrides,
 }) {
   // X-24: snapshot (the default) or live. Read from the share's mode record.
@@ -54,12 +54,19 @@ export default function useGalleryShareControls({
     }
   }
 
-  /** The mode record a write carries: the mode, now, and (snapshot) the frozen copy. */
-  function modeRecord(nextMode) {
+  /**
+   * The mode record a write carries: the mode, now, and (snapshot) the frozen copy.
+   * 6e (the ledger-leak cure): the copy is frozen by the switch the ROW HOLDS, `savedShareDm`,
+   * never by an unsaved tick of the form, because a mode change and "Refresh snapshot now" write
+   * only the share's overrides, never the switch. A first export saves the switch in the same
+   * write and passes it as `dm`.
+   * @param {string} nextMode @param {boolean} [dm]
+   */
+  function modeRecord(nextMode, dm = savedShareDm) {
     return {
       mode: nextMode,
       at: new Date().toISOString(),
-      snapshot: nextMode === VEIL_MODES[0] && settlement ? galleryPayloadFor(settlement, { shareDm, memberOverrides }) : null,
+      snapshot: nextMode === VEIL_MODES[0] && settlement ? galleryPayloadFor(settlement, { shareDm: dm, memberOverrides }) : null,
     };
   }
 
@@ -94,7 +101,11 @@ export default function useGalleryShareControls({
 
   function handleCurateDone(nextDeltas) {
     setCurating(false);
-    persistShare(writeShareVeil(memberOverrides, nextDeltas), importable);
+    // LL-6: the held copy rides forward clamped to the switch (never re-taken from the town).
+    // 6m (6e's sibling): Done writes only the share's overrides, never the switch, so it clamps by
+    // the switch the ROW HOLDS (`savedShareDm`), never by an unsaved tick of the form: a tick not
+    // saved neither keeps a DM-wide copy under a row that is off nor clamps a DM share's copy.
+    persistShare(/** @type {any} */ (clampHeldSnapshot(writeShareVeil(memberOverrides, nextDeltas), savedShareDm)), importable);
   }
 
   return {
