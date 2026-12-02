@@ -589,7 +589,7 @@ export function deriveNpcProfile(npc, settlement) {
     publicReputation: firstNonEmpty(
       npc.structuralPosition,
       npc.presentation,
-      npc.role ? `Known locally as ${npc.role}.` : null,
+      npc.role ? `Known locally as ${officeAsHeld(npc)}.` : null, // 127-34: the one print door
     ),
     privateAgenda: firstNonEmpty(
       npc.goal?.long,
@@ -685,3 +685,4 @@ export function dominantNpcRemovalImpact(/** @type {import('./settlement.schema.
   }
   return out;
 }
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves

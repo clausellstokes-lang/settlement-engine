@@ -153,7 +153,7 @@ export const plainConflictNature = (nature) => CONFLICT_NATURE_PLAIN[nature] || 
 function buildConflictDesc(npcA, npcB, settA, settB, relType, nature, rng) {
   const templates = {
     trade_partner: [
-      `${npcA.name} (${npcA.role}) and ${npcB.name} (${npcB.role}) of ${settB.name} are locked in a ${nature}. Both claim the right to set the terms of trade between them.`,
+      `${npcA.name} (${officeAsHeld(npcA)}) and ${npcB.name} (${officeAsHeld(npcB)}) of ${settB.name} are locked in a ${nature}. Both claim the right to set the terms of trade between them.`,
       `A ${nature} between ${npcA.name} and ${npcB.name} of ${settB.name} has stalled the trade agreement renewal for two seasons.`,
     ],
     allied: [
@@ -390,3 +390,4 @@ export function generateCrossSettlementConflictsDeterministic(settlementA, settl
   const rng = createPRNG(`xconflict:${stableIdOf(settlementA)}:${stableIdOf(settlementB)}:${relType}`);
   return generateCrossSettlementConflicts(settlementA, settlementB, relType, linkId, rng);
 }
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): a conflict's sentence prints the office as held (the npcRole / partnerRole copies stay the stored word); at the end of the file

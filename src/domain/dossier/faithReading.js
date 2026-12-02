@@ -270,7 +270,7 @@ function seniorClericOf(s) {
     // A roster row that carries the role where a name belongs ("The High Priestess") has
     // no personal name to print.
     const personal = name && !/^the\s/i.test(name) && name.toLowerCase() !== role.toLowerCase() ? name : null;
-    best = { rank, cleric: { name: personal, role: spoken } };
+    best = { rank, cleric: { name: personal, role: officeAsHeld(npc, spoken) } }; // 127-34: `role` is the role as the prose speaks it (printed only: the facts read the cleric's presence, goals its name)
   }
   return best ? best.cleric : null;
 }
@@ -504,3 +504,4 @@ export function faithLinesOf(reading, { tierNoun = null } = {}) {
 export function faithHintOf(reading) {
   return faithHasChurchEvidence(reading) ? FAITH_YOURS_LINE : null;
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves

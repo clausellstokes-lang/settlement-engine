@@ -179,7 +179,7 @@ export function extractFullContext(s) {
 
     // NPCs
     npcsCount:    npcs.length,
-    keyNPCs:      npcs.filter(n => n.influence === 'high').slice(0, 5).map(n => `${n.name} (${n.role})`),
+    keyNPCs:      npcs.filter(n => n.influence === 'high').slice(0, 5).map(n => `${n.name} (${officeAsHeld(n)})`), // 127-34: the narrator is handed the office as printed
     relationships: (s.relationships || []).filter(r => ['rival','enemy','ally'].includes(r.type)).length,
 
     // History
@@ -430,3 +430,4 @@ export async function runTemplateNarrative(settlement, onProgress) {
 }
 import { chainPrintName } from '../domain/display/chainPrintName.js'; // COHERENCE-AGREE-6 (F1): what a chain prints under
 import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'; // D4 (BIRTH-2): the five powers the template narrative names, strongest first
+import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves

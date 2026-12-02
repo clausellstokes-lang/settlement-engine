@@ -62,8 +62,8 @@ export function buildInterSettlementNPCs(settlementA, settlementB, relType, link
     const b = npcsB.find(n => !usedB.has(n.id) && n.category === a.category) || npcsB.find(n => !usedB.has(n.id));
     if (!b) break; usedB.add(b.id); pairs.push({ a, b });
   }
-  const forA = pairs.map(({ a, b }) => ({ linkId, npcId: a.id, npcName: a.name, npcRole: a.role, partnerName: b.name, partnerRole: b.role, partnerSettlement: settlementB.name, relType, description: descFn(a.name, a.role, b.name, b.role, settlementB.name) }));
-  const forB = pairs.map(({ a, b }) => ({ linkId, npcId: b.id, npcName: b.name, npcRole: b.role, partnerName: a.name, partnerRole: a.role, partnerSettlement: settlementA.name, relType, description: descFn(b.name, b.role, a.name, a.role, settlementA.name) }));
+  const forA = pairs.map(({ a, b }) => ({ linkId, npcId: a.id, npcName: a.name, npcRole: a.role, partnerName: b.name, partnerRole: b.role, partnerSettlement: settlementB.name, relType, description: descFn(a.name, officeAsHeld(a), b.name, officeAsHeld(b), settlementB.name) }));
+  const forB = pairs.map(({ a, b }) => ({ linkId, npcId: b.id, npcName: b.name, npcRole: b.role, partnerName: a.name, partnerRole: a.role, partnerSettlement: settlementA.name, relType, description: descFn(b.name, officeAsHeld(b), a.name, officeAsHeld(a), settlementA.name) }));
   return { forA, forB };
 }
 
@@ -214,3 +214,4 @@ export function liveNeighbourEngagements(settlement) {
     return NO_LIVE_ENGAGEMENTS;
   }
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the contact's sentence prints the office as held (the npcRole / partnerRole copies stay the stored word); at the end of the file

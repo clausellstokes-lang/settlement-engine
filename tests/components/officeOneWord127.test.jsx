@@ -60,6 +60,7 @@ import { searchDossier } from '../../src/domain/dossier/dossierSearch.js';
 import { buildAiGroundingPayload } from '../../src/domain/aiGrounding.js';
 import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
 import { createElement } from 'react';
+import { officeAsHeld } from '../../src/data/officeHolderForms.js';
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 import { collectWorldBook } from '../../src/utils/generateWorldBook.js';
 
@@ -70,6 +71,9 @@ afterEach(cleanup);
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json'; // the census's V corpus
 const HOLDER = 'Eadgyth Klein';
 const MAN_WORD = /\bElder Priest\b(?!ess)/;
+/** 127-34 (b), READER 127's FINAL 4 F4: THE ORACLE IS WRITTEN HERE, never src's table: the office's printed form by the holder's
+ *  STORED title, as OWNER-VETO-127.md §5b3 and the signed words table (127-15) give them. Emptying or misspelling src's table reds. */
+const VETO_WORDS = Object.freeze({ 'Elder Priest': Object.freeze({ 'the priestess': 'Elder Priestess', 'the elder priestess': 'Elder Priestess', 'the senior priestess': 'Elder Priestess', 'the chief priestess': 'Elder Priestess' }) });
 const HER_WORD = /\bElder Priestess\b/;
 const SLUG = 'o'.repeat(42);
 /** every string leaf of a value @param {unknown} v @returns {string[]} */
@@ -96,6 +100,9 @@ describe('127-25 / 127-33: on a newborn town, ONE office word for her on every s
     const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
     const card = (born.npcs || []).find((/** @type {any} */ n) => n.name === HOLDER);
     expect(card?.title, 'anti-vacuity: the holder, her stored title').toBe('the priestess');
+    const expected = VETO_WORDS[card.role]?.[card.title];
+    expect(expected, 'the oracle written here: her office as printed').toBe('Elder Priestess');
+    expect(officeAsHeld(card), 'the door gives the oracle\'s word').toBe(expected);
     expect((born.npcs || []).filter((/** @type {any} */ n) => /^Elder Priest/.test(String(n.role))).map((/** @type {any} */ n) => n.name), 'she is the town\'s one holder of the office').toEqual([HOLDER]);
     // 127-33: STORED, the base word, as the line writes it: her role and every tie row's copy of it
     expect(card?.role, 'her stored role is the base office').toBe('Elder Priest');
