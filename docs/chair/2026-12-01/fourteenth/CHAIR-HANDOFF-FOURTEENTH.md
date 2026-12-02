@@ -1345,3 +1345,13 @@ finding outside the leak; pull request #74.
 - 02:39 UTC on 2026-12-02: SEED-CUT sent one finding under 129-S5 (4) (rule 13: by message only; nothing of it here). RULING 129-S9, sent by message: it is cured in
   this point's last delta, with 129-S6 and 129-S7; the builder's executed list becomes the point's answer to the owner's
   question; READER 129 was told by message and asked to check the list independently. The owner was told in chat.
+- 02:41 UTC on 2026-12-02: **`TIP? 130` 4a0ec7988808b7ae7c2e378e23ed4ca7ec04150d (SEC-BUILD): 130-S10 on top of d852428a8; the migration's text unchanged since
+  d852428a8.** Its claims: the pushed paragraph on the unbuilt residual reworded (no other pushed mention); the three
+  test holes killed by tests that write as the pages write (the migration's test 47 of 47; mutants red); the standing
+  check's four blind spots given rows (the register test 48 of 48; mutants red); the two properties in plain words; the
+  account-status question in no pushed file; `tests/security` 2,185; `tests/lint` the line's own four; the lighting
+  census last. `ACK 130-S11` (it crossed this tip): the three mutant kills and the owner's step as bytes follow in ONE
+  more small tip. Its "one owner step" message (references to the migration's parts, rehearsed alone, after the owner's
+  21:52 bytes and after its first step: 14 roads work, 5 direct doors shut, the rest of the chain 0 failures, the same
+  end in all three) is HELD: the owner gets BYTES once the reader has judged the last tip. The reader is sent ONE sha
+  for S10 and S11 together.
