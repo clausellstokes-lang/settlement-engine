@@ -2547,3 +2547,12 @@ finding outside the leak; pull request #74.
   shrink-only; `writerReach.walker` then 52 of 52; the before and after figures and the two rows in the commit; a refusal by its
   permission check stands and the chair runs it. (The chair's earlier "do not run that door" concerned K12-S36, which is void.) Also from
   the prepared merge: the three shared files kept both; the observed-shape checker exit 0; A8's scan stays 5 with 124d.
+- 14:50 UTC on 2026-12-02: **`TIP? 128` edae4c23a8cdd98d6ea0679328aa616ab6c1a2bc (PAGE-TRUTH 3; 128-S15; the remote tip checked by the chair; 5 files, +63 / -77
+  against f6e81a0fa); PASSED to READER 128 DELTA for a mechanical confirmation AND SENT to JOIN B to merge on top without waiting.** The
+  revert by hand (e03116cb0): `regenerationPreservation.js` and `generateSettlementPipeline.js` byte for byte fea8cff6b's; 128-S14 (1),
+  (2), (4), (6) kept; the reader's 440 rerolls byte-identical to fea8cff6b's; A NEW ARM in `dealingLineOnceInTown.test.js`: 21 V
+  villages, the office holder kept, five rerolls, exactly one holder (105 rerolls): green at the line, at fea8cff6b and at the tip; red
+  at f6e81a0fa (90 of 105); births 0 of 1,800 moved; `tests/lint` the line's three; the census unmoved; first paint +93 raw / +76 gzip
+  / +192 Brotli. NAMED: "After a people reroll with kept cards, one dealing line can still print twice where the kept card displaces a
+  fresh one (1 unforced in 440 rerolls)." The reader is asked the one-holder rule by a wider plant of its own (an office, a title-row
+  face, a trade; 30 towns; four trees) and one line on what its reading did not check. JOIN B's branch is at 34ae450dd.
