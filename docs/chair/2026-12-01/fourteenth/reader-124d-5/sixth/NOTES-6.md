@@ -23,7 +23,10 @@
 | 3 | about 05:46 | a CASE variant of another person's name taken (the guard keeps case; `entityLinks.js :: localNpcId` lower-cases, first card wins) | C dp-hamlet-139 > "fang sun (the stable keeper)": `localNpcId(index, "Fang Sun (the stable keeper)")` returns the dairy farmer's id (both roster orders, one or the other wrong); double space and no-break space pass too, with slugs equal |
 | 4 | about 05:49 | THE REVERSE DOOR: another person renamed so that P's current name becomes a form of the new name (L3's born collision made by hand) | C dp-hamlet-139 "Wen Wang" > "Peiyun Yang (the smith)", then "Peiyun Yang" > "Odalric Venn": 6 of his 13 record leaves stay "Peiyun Yang" (now the smith's bare base); his born name then REFUSED. 4 of 4 C towns |
 
-## §3 THE WALK (to be filled from `sixth/results/r*`)
+## §3 THE WALK (rows `results/walk/`; sums in `FINAL-6-READER-124D.md` (1))
+- R1, the tip, length 3, every letter: 15 people; 10,920 refused acts, each byte-equal; 12,285 surviving nodes; no u-letter 5,985 nodes, 0 failing; u1 225 failing (every put-back), u3 720 (6 people), both 216.
+- R2, the line, the same surviving chains: no u-letter 0 failing; u1 1,800, u3 1,800, both 750; nowhere the tip worse by leaf set; the u1 put-back 7 leaves at the tip against 1.
+- R3, the tip, length 4 over {f, fr, b, P, x, h}: 1,200 refused, each byte-equal; 1,800 surviving, 0 failing; 450 put-backs back. R4, the line, the same chains: 0 failing; the tip better on 6,300 record and 1,170 copy leaf-nodes.
 
 ## §4 THE FOUR CLASSES (2a to 2d)
 
