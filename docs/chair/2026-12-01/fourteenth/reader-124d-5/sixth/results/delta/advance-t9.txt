@@ -1,0 +1,6 @@
+ RUN  v4.1.8 /home/user/wt/t9
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:38:55
+   Duration  1.31s (transform 857ms, setup 83ms, import 613ms, tests 491ms, environment 0ms)
+exit=0

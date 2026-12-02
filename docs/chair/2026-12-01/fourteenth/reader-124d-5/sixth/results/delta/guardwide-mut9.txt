@@ -1,0 +1,40 @@
+ ❯ tests/store/personRenameGuardWide.test.js:393:5
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+ FAIL  tests/store/personRenameGuardWide.test.js > K12-S38: a word of his OWN present name standing in ANOTHER's text is no exemption (the mask works by occurrence, never by word) > C dp-hamlet-139, the stable keeper: "Every Fang Sun", then "Every" (another's impression "Every favour has a fee", a history effect, the trace)
+AssertionError: "Every Fang Sun" to "Every": refused (the word stands in another's text): expected undefined to match object { name: 'Every', kind: 'text' }
+- Expected:
+{
+  "kind": "text",
+  "name": "Every",
+}
++ Received:
+undefined
+ ❯ viaThenWord tests/store/personRenameGuardWide.test.js:386:96
+    384|     const before = snap();
+    385|     const out = await S().renameNPC(at(), word);
+    386|     expect(out?.refused, `"${via}" to "${word}": refused (the word sta…
+       |                                                                                                ^
+    387|     expect(snap(), 'nothing moved').toBe(before);
+    388|   }
+ ❯ tests/store/personRenameGuardWide.test.js:396:5
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  tests/store/personRenameGuardWide.test.js > K12-S41: THE NAMED LIMIT the deletion brings (a printed refusal rather than text silently moved) > C dp-hamlet-118: "Jade Ahau" to "Ahau" (his surname alone) is REFUSED: his own later mention "Ahau" stands in `prominentRelationship.full`, a home that does not say by id it means him
+AssertionError: "Jade Ahau" to "Ahau": refused: expected false to be truthy
+- Expected
++ Received
+- true
++ false
+ ❯ refused tests/store/personRenameGuardWide.test.js:63:90
+     61|   const before = snap();
+     62|   const out = await S().renameNPC(idx(S().settlement, from), to);
+     63|   expect(out && typeof out === 'object' && out.refused, `"${from}" to …
+       |                                                                                          ^
+     64|   expect(snap(), `"${to}": nothing moved`).toBe(before);
+     65|   return out.refused;
+ ❯ tests/store/personRenameGuardWide.test.js:404:13
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 31 passed (35)
+   Start at  16:38:41
+   Duration  11.96s (transform 4.45s, setup 75ms, import 5.81s, tests 5.35s, environment 599ms)
+exit=1

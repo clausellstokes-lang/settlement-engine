@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE DELTA on 671640401 (queue 34's script stopped after its births, to put the line's column first):
+# the builder's 4 touching reds at the line and at 81fdbffcb; then the touching set at the tip by name; then `tests/lint` whole. One heavy run at a time.
+P=/home/user/r5/out/queue35.progress
+until [ -f /home/user/r5/out/zz_r124d_births-births-t9/DONE ]; do sleep 5; done
+echo "births $(tail -1 /home/user/r5/out/zz_r124d_births-births-t9/progress) $(date -u +%H:%M:%S)" >> $P
+for T in line t8; do (cd /home/user/wt/$T && npx vitest run --maxWorkers=1 tests/components/phoneChromeFloor.census.test.js tests/property/editCorpusRatchet.test.js > /home/user/r5/out9/touchreds-$T.log 2>&1; echo "exit=$?" >> /home/user/r5/out9/touchreds-$T.log); echo "touchreds $T $(tail -1 /home/user/r5/out9/touchreds-$T.log) $(date -u +%H:%M:%S)" >> $P; done
+(cd /home/user/wt/t9 && npx vitest run $(grep -E '\.test\.' docs/chair/2026-11-28/twelfth/person-rename/results/cut3/s40-touching-files.txt | tr '\n' ' ') > /home/user/r5/out9/touching-t9.log 2>&1; echo "exit=$?" >> /home/user/r5/out9/touching-t9.log); echo "touching $(tail -1 /home/user/r5/out9/touching-t9.log) $(date -u +%H:%M:%S)" >> $P
+(cd /home/user/wt/t9 && npx vitest run tests/lint > /home/user/r5/out9/lint-t9.log 2>&1; echo "exit=$?" >> /home/user/r5/out9/lint-t9.log); echo "lint $(tail -1 /home/user/r5/out9/lint-t9.log) $(date -u +%H:%M:%S)" >> $P
+echo "done $(date -u)" >> $P

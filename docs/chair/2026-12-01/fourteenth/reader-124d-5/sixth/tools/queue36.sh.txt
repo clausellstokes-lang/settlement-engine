@@ -1,0 +1,9 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE DELTA on 671640401 (queue 35 stopped after the line's column, its 81fdbffcb column dropped for time):
+# when the line's run of the 4 touching reds ends: the touching set at the tip by name; then `tests/lint` whole. One heavy run at a time.
+P=/home/user/r5/out/queue36.progress
+while kill -0 15287 2>/dev/null; do sleep 5; done  # the line run's own shell was stopped with queue 35, so wait on its npm process
+echo "touchreds line $(grep -E "Tests " /home/user/r5/out9/touchreds-line.log | tail -1) $(date -u +%H:%M:%S)" >> $P
+(cd /home/user/wt/t9 && npx vitest run $(grep -E '\.test\.' docs/chair/2026-11-28/twelfth/person-rename/results/cut3/s40-touching-files.txt | tr '\n' ' ') > /home/user/r5/out9/touching-t9.log 2>&1; echo "exit=$?" >> /home/user/r5/out9/touching-t9.log); echo "touching $(tail -1 /home/user/r5/out9/touching-t9.log) $(date -u +%H:%M:%S)" >> $P
+(cd /home/user/wt/t9 && npx vitest run tests/lint > /home/user/r5/out9/lint-t9.log 2>&1; echo "exit=$?" >> /home/user/r5/out9/lint-t9.log); echo "lint $(tail -1 /home/user/r5/out9/lint-t9.log) $(date -u +%H:%M:%S)" >> $P
+echo "done $(date -u)" >> $P
