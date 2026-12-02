@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "8462365274fdef8bbf3c035f554f0d0f655b6d74",
+  "measuredAtSha": "ff453123168d046390e490b27d1e70ee7e639a3f",
   "measuredBy": "POWER-CASCADE 2 (point 124e)",
   "date": "2026-12-02",
-  "note": "124e-10: the guard's test file and cases, refrozen at 8462365274fdef8bbf3c035f554f0d0f655b6d74",
-  "files": 3911,
-  "parked": 522,
-  "credited": 3389,
-  "titles": 32557,
-  "suiteTitles": 9139
+  "note": "124e-12 to 124e-24: the guard re-stated (the one matcher, the town text, the identity rules), the said-form and The-name grids, the born token case, the queue sentence; new and changed test files",
+  "files": 3920,
+  "parked": 524,
+  "credited": 3396,
+  "titles": 32590,
+  "suiteTitles": 9160
 }
