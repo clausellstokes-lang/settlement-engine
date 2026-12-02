@@ -42,6 +42,8 @@ const stub = () => ({
 });
 /** THE CARRIED SENTENCE, as printed (the owner's veto list quotes it) */
 const SAID_CARRIED = (/** @type {string} */ n, /** @type {string} */ c) => `“${n}” is written in the name “${c}” here. Choose a different name, so renaming this power never rewrites that name.`;
+/** a house's whole name (124e-13 (e): the first sentence's shape, the carried ending) */
+const SAID_HOUSE = (/** @type {string} */ n) => `“${n}” is already the name of a house here. Choose a different name, so renaming this power never rewrites that name.`;
 const KINDS = /** @type {const} */ (['power', 'person', 'house', 'quarter', 'town']);
 
 /** @type {any} */ let town;
@@ -117,6 +119,8 @@ describe('(4) near-twins of a carried name', () => {
     }
     // THE NAMED LIMIT: case is the matcher's own; "guard" moves only "guard", never "Guard"
     expect(powerNameHeldBy(town, OWN, 'guard')).toBe(null);
+    // the power's OWN name is no other entity's: "Military/Guard" may take its own half
+    expect(powerNameHeldBy(town, 'Military/Guard', 'Guard')).toBe(null);
   });
 });
 
@@ -176,6 +180,29 @@ describe('(3) the carried sentence, in the rename\'s own place', () => {
     expect(screen.getByRole('alert').textContent).toBe(SAID_CARRIED('Guard', 'Military/Guard'));
     cleanup();
   });
+});
+
+describe('124e-14 (2), (3): a power born under its house\'s name cannot type that name back once renamed (the named limit)', () => {
+  it('C dp-town-10 "Merchant oligarchy" (one of the 116): renamed "Zyx Quorum", the born name typed back is refused, as printed', async () => {
+    const born = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-10', customContent: {} });
+    const i = born.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Merchant oligarchy');
+    expect(born.institutions.map((/** @type {any} */ h) => h.name)).toContain('Merchant oligarchy');
+    const st = storeWith(born);
+    expect((await st.getState().renameFaction(i, 'Zyx Quorum')).changed).toBe(true);
+    const renamed = st.getState().settlement;
+    const before = JSON.stringify(renamed);
+    const r = await st.getState().renameFaction(i, 'Merchant oligarchy');
+    expect(r.refused).toEqual({ kind: 'carried', name: 'Merchant oligarchy', carrier: 'Merchant oligarchy', of: 'house' });
+    expect(JSON.stringify(st.getState().settlement)).toBe(before);
+    const apply = vi.fn();
+    render(<SettlementDetailEditNames settlement={renamed} editNamesOpen setEditNamesOpen={() => {}}
+      editingName={{ type: 'faction', id: 'Zyx Quorum', oldName: 'Zyx Quorum' }} setEditingName={() => {}}
+      editDraft="Merchant oligarchy" setEditDraft={() => {}} isCanonLocked={false} handleApplyRename={apply} />);
+    fireEvent.click(screen.getByText('Save'));
+    expect(apply).not.toHaveBeenCalled();
+    expect(screen.getByRole('alert').textContent).toBe(SAID_HOUSE('Merchant oligarchy'));
+    cleanup();
+  }, HEAVY);
 });
 
 describe('(6) a town already holding a carried name stays loadable, editable and renamable away', () => {
