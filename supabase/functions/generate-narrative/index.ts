@@ -1574,6 +1574,12 @@ export async function handleGenerateNarrative(
         // gates so the message never claims a refund that didn't happen (119).
         const refundedFlag = chargedThisAttempt && !isElevated;
 
+        // A run that succeeded but delivered nothing (the client went before any content reached it) is
+        // refunded, through the same once-only refund.
+        const refundIfNothingDelivered = async () => {
+          if (contentDelivered === 0) await refund();
+        };
+
         try {
           // ── DAILY LIFE: 5 parallel Opus paragraphs ────────────────────────
           if (type === 'dailyLife') {
@@ -1621,6 +1627,7 @@ export async function handleGenerateNarrative(
                 type,
                 aiUsage,
               });
+              await refundIfNothingDelivered();
             }
             close();
             return;
@@ -1762,6 +1769,7 @@ export async function handleGenerateNarrative(
               skippedFields,
               aiUsage,
             });
+            await refundIfNothingDelivered();
             // Advisory AI-invention signal (logging-only) — same contract as the narrative
             // path: AFTER send({done}), wrapped so it can never throw into the refund catch-all.
             try {
@@ -1942,6 +1950,7 @@ export async function handleGenerateNarrative(
             skippedFields,
             aiUsage,
           });
+          await refundIfNothingDelivered();
           // Advisory AI-invention signal (logging-only; disable with AI_INVENTION_SIGNAL=off).
           // AFTER send({done}) and wrapped so it can NEVER throw into the stream's catch-all
           // refund() below — a throw here would spuriously refund a successful paid run.

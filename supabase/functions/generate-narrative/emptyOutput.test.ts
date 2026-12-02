@@ -532,3 +532,108 @@ scopedEnv.test('a DAILY-LIFE run that fails with nothing delivered, then fails a
     console.warn = realWarn;
   }
 });
+
+// ── A paid run that SUCCEEDS but delivered nothing (the client went before any content) is refunded ──
+// Two worlds: the request's abort signal stays silent on the disconnect (the run completes server-side,
+// every line fails to reach the client), or it aborts (the model calls fail). Either way the user, who
+// received nothing, is refunded exactly once; every generation type.
+
+const reqWithSignal = (body: unknown, signal: AbortSignal) =>
+  new Request('https://edge/generate-narrative', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
+    body: JSON.stringify(body),
+    signal,
+  });
+
+/** Every provider call waits for the gate, or rejects at once when its own signal aborts. */
+function gatedProvider(g: { opened: Promise<void> }, reply: (url: string) => Response) {
+  return (url: string, init: RequestInit) => {
+    if (!url.includes('api.anthropic.com') && !url.includes('api.openai.com')) return new Response('{}', { status: 200 });
+    return new Promise<Response>((resolve, reject) => {
+      const sig = init.signal as AbortSignal | undefined;
+      if (sig?.aborted) return reject(new DOMException('aborted', 'AbortError'));
+      sig?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
+      g.opened.then(() => resolve(reply(url)));
+    }) as unknown as Response;
+  };
+}
+
+const KINDS: Array<[string, string, Record<string, unknown>]> = [
+  ['NARRATIVE', 'openai_gpt_5_2', { type: 'narrative', settlement: SETTLEMENT }],
+  ['DAILY-LIFE', 'anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT }],
+  ['PROGRESSION', 'openai_gpt_5_2', { type: 'progression', settlement: SETTLEMENT, changeType: 'population', changeLabel: 'grew', priorNarrative: { thesis: 'Before.' } }],
+];
+const providerReply = (url: string) => (url.includes('api.openai.com') ? openAiJson() : providerText('At dawn the bakers light the first ovens.'));
+
+for (const [kind, provider, body] of KINDS) {
+  scopedEnv.test(`a paid ${kind} run whose client goes before any content, the request's signal silent, completes and is refunded once`, async () => {
+    const g = gate();
+    await withFetch(gatedProvider(g, providerReply), () => withConsole(null, async () => {
+      const run = await paidRun(provider, body);
+      await run.res.body!.getReader().cancel();
+      g.open();
+      await run.finished;
+      assertEquals(refunds(run.admin), 1);
+      assertEquals(run.user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+    }));
+  });
+
+  scopedEnv.test(`a paid ${kind} run whose client goes before any content, the request's signal aborting, is refunded once`, async () => {
+    const g = gate();
+    const ctl = new AbortController();
+    await withFetch(gatedProvider(g, providerReply), () => withConsole(null, async () => {
+      let finish!: () => void;
+      const finished = new Promise<void>((r) => { finish = r; });
+      const user = makeUserClient({ ok: true, spend_id: SPEND_ID, balance: 9, elevated: false });
+      const admin = makeAdminClient(provider, (fn) => { if (fn === 'release_ai_spend_reservation') finish(); });
+      const res = await handleGenerateNarrative(reqWithSignal(body, ctl.signal), { userClient: user.userClient, adminClient: admin.adminClient });
+      await res.body!.getReader().cancel();
+      ctl.abort();
+      await finished;
+      g.open();
+      assertEquals(refunds(admin), 1);
+    }));
+  });
+}
+
+scopedEnv.test('a paid DAILY-LIFE run that fails after exactly ONE delivered paragraph is not refunded', async () => {
+  const g = gate();
+  let calls = 0;
+  let thrown = false;
+  await withFetch((url) => {
+    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
+    calls += 1;
+    if (calls === 1) return providerText('At dawn the bakers light the first ovens.');
+    return g.opened.then(() => providerText('At night the watch walks the wall.')) as unknown as Response;
+  }, () => withConsole((msg) => {
+    if (String(msg).includes('ai_usage') && !thrown) { thrown = true; throw new Error('unexpected failure after one paragraph'); }
+  }, async () => {
+    const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+    const reader = run.res.body!.getReader();
+    await readUntil(reader, isParagraph, 1);
+    await reader.cancel();
+    g.open();
+    await run.finished;
+    assertEquals(thrown, true);
+    assertEquals(refunds(run.admin), 0);
+  }));
+});
+
+scopedEnv.test('a paid DAILY-LIFE run that fails having delivered NO paragraph is refunded once', async () => {
+  const g = gate();
+  let thrown = false;
+  await withFetch((url) => {
+    if (!url.includes('api.anthropic.com')) return new Response('{}', { status: 200 });
+    return g.opened.then(() => providerText('At dawn the bakers light the first ovens.')) as unknown as Response;
+  }, () => withConsole((msg) => {
+    if (String(msg).includes('ai_usage') && !thrown) { thrown = true; throw new Error('unexpected failure with nothing delivered'); }
+  }, async () => {
+    const run = await paidRun('anthropic_claude_opus_4_8', { type: 'dailyLife', settlement: SETTLEMENT });
+    await run.res.body!.getReader().cancel();
+    g.open();
+    await run.finished;
+    assertEquals(thrown, true);
+    assertEquals(refunds(run.admin), 1);
+  }));
+});

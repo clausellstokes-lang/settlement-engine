@@ -85,7 +85,7 @@ function makeUserClient(
 function makeAdminClient(
   activeResult: boolean | null,
   free?: { claim?: boolean; balance?: number },
-  idem?: { duplicate?: boolean; spend_id?: string | null; balance?: number; same_request?: boolean },
+  idem?: { duplicate?: boolean; spend_id?: string | null; balance?: number; same_request?: boolean; error?: boolean },
   // `opts` drives the re-pointed narrate-limiter lanes (fused migration 123 dropped
   // consume_narrate_rate_limit; consume_ai_generate_rate_limit — migration 087, run
   // on the service-role client — is now the limiter) and the refund-failure lane.
@@ -113,6 +113,7 @@ function makeAdminClient(
       // byte-unchanged. When idem.duplicate is true, get_credit_balance below also
       // serves idem.balance for the duplicate-run creditsRemaining read.
       if (fn === 'claim_ai_request') {
+        if (idem?.error) return Promise.resolve({ data: null, error: { message: 'claim unavailable' } });
         return Promise.resolve({
           data: idem?.duplicate === true
             ? { duplicate: true, spend_id: idem?.spend_id ?? null, same_request: idem?.same_request === true }
@@ -678,3 +679,22 @@ scopedEnv.test('a refund RPC FAILURE surfaces a {refund:"failed", spend_id, supp
   assertEquals(failLine.spend_id, SPEND_ID);
   assertEquals(typeof failLine.supportNote === 'string' && failLine.supportNote.length > 0, true);
 });
+
+scopedEnv.test('a CLAIM ERROR fails open, as designed: the run proceeds and is charged once per request, never free', async () => {
+  // Two requests with the same key while the claim is failing: each is a normal, charged run (an outage's cost
+  // falls on the user, never a free run). Pinned as it is; the handler is not changed here.
+  for (let i = 0; i < 2; i += 1) {
+    const user = makeUserClient({ id: 'payerClaimErr', email: 'c@x.com' }, { ok: true, spend_id: `ledger_row_claim_err_${i}`, balance: 6, elevated: false });
+    const admin = makeAdminClient(true, undefined, { error: true });
+    const res = await handleGenerateNarrative(
+      req({ type: 'narrative', settlement: SETTLEMENT, idempotencyKey: 'key-during-outage' }, { Authorization: 'Bearer jwt' }),
+      { userClient: user.userClient, adminClient: admin.adminClient },
+    );
+    assertEquals(res.status, 200);
+    await drain(res);
+    assertEquals(admin.rpc.filter((c) => c.fn === 'claim_ai_request').length, 1);
+    // Charged: the spend ran once (the stub refuses the free claim, as for an account whose free run is used).
+    assertEquals(user.rpc.filter((c) => c.fn === 'spend_credits').length, 1);
+  }
+});
+
