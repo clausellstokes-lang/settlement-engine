@@ -47,6 +47,7 @@ import { afterEach, describe, test, expect } from 'vitest';
 import { cleanup, render, fireEvent, within } from '@testing-library/react';
 import ChroniclePanel from '../../src/components/ChroniclePanel.jsx';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { officeAsHeld } from '../../src/data/officeHolderForms.js'; // 127-33, 127-34: the one print door of a person's office
 
 afterEach(cleanup);
 
@@ -157,7 +158,12 @@ describe('THE SNAPSHOT-SHAPE BUG: real generator records render their real field
     expect(npcs.length).toBe(s.npcs.length);
     expect(npcs.length).toBeGreaterThan(0);
     s.npcs.forEach((n, i) => {
-      const label = n.role ? `${n.name} (${n.role})` : n.name;
+      // 2026-12-02, JOIN B (the fourteenth chair's ruling JB-12, on JB-11), in point 127's name: since 127-33 the stored role
+      // holds the office's base word and the panel prints it through the one print door (127-34, ChroniclePanel.jsx), so a
+      // woman holder of one of 127's offices prints her form ("the priestess"). This expectation read the stored role and went
+      // red only when the unseeded city drew such a woman: alone, 3 of 5 at the joined tip, 4 of 5 at fdc9cb316, 2 of 5 at
+      // 127's tip e123fd768, 0 of 5 at the line 3b04efafc. The birth stays unseeded (the header's reason); the arm below holds the case.
+      const label = n.role ? `${n.name} (${officeAsHeld(n)})` : n.name;
       const blurb = n.goal?.short || n.secret?.what || '';
       expect(npcs[i]).toBe(blurb ? `${label}: ${blurb}` : label);
     });
@@ -170,7 +176,23 @@ describe('THE SNAPSHOT-SHAPE BUG: real generator records render their real field
     // And the structural kind, when present, renders as a bare name — not "Name (Role): ".
     const structural = s.npcs.filter((n) => !n.goal?.short && !n.secret?.what);
     for (const n of structural) {
-      expect(npcs).toContain(n.role ? `${n.name} (${n.role})` : n.name);
+      expect(npcs).toContain(n.role ? `${n.name} (${officeAsHeld(n)})` : n.name); // JB-12: the same print door
+    }
+  });
+
+  test('a WOMAN holder of one of 127\'s offices prints her form in the NPC row, and no dangling colon (JB-12, seeded)', () => {
+    // 2026-12-02, JOIN B (ruling JB-12), in point 127's name: the case the unseeded test above meets only by a draw, held by a
+    // seed. The city's roster holds Chrysoberge Attaleiates, stored role "the priest", a woman: the row prints her form.
+    const s = generateSettlementPipeline({ tier: 'city' }, null, { seed: 'chronicle-woman-office-1', customContent: {} });
+    const women = s.npcs.filter((n) => n?.role && officeAsHeld(n) !== n.role);
+    expect(women.length, 'anti-vacuity: the seeded city holds a woman in one of 127\'s offices').toBeGreaterThan(0);
+    const npcs = rowsUnder(openModal(s), 'NPCs');
+    for (const n of women) {
+      const row = npcs.find((r) => r.startsWith(`${n.name} (`));
+      expect(row, `${n.name}'s row`).toBeTruthy();
+      expect(row.startsWith(`${n.name} (${officeAsHeld(n)})`), `${n.name} prints her form: ${row}`).toBe(true);
+      expect(row.startsWith(`${n.name} (${n.role})`), `${n.name} does not print the stored base word: ${row}`).toBe(false);
+      expect(row).not.toMatch(/:\s*$/);
     }
   });
 
