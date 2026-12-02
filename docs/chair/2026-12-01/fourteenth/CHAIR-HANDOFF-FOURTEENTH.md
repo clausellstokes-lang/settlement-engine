@@ -2405,3 +2405,13 @@ finding outside the leak; pull request #74.
   close, with its own register rung); JOIN B for the points that stand next (128 f6e81a0fa; 124e a3fce7863 unless the owner vetoes 124e-25;
   127 after its one row; 124d after its last reading or its cut): ONE join and ONE shard set for all of them, so it waits for 127's
   confirmation and 124d's word. THE BASE FOR EVERY SEAT IS NOW 3b04efafc; the line's 60 known reds are unchanged by name.
+- 12:31 UTC on 2026-12-02: **K12-S36 (PERSON-RENAME 4's register question, 12:20): THE WRITER-REACH ROW IS NAMED AND CARRIED OPEN INTO ITS TIP; THE CHAIR RUNS ITS
+  DOOR AT THE JOIN.** `tests/lint` at c425735f1 after this round: five gates reddened on the way, four cured in code with no register moved
+  (the any-cast ratchet; the negative-assertion anchor; observed-shape readers, 3 tests: the edge ends read through one list, each goal
+  vantage by its own key, the save's AI copy through one accessor). What remains: the line's 4 by name, the lighting census (its door,
+  last), and `writerReach.walker` "the surfaceReach grammar round-trips": `long on intent` frozen `web-transitive=N`, now `R` (the
+  guard's text arm reads `goal.intent.long` in `personRename.js`); the `--report` holds (12,726 judged; DARK 1,405; no new dark
+  writer; no pending-surface debt). Its door `node scripts/check-writer-reach.mjs --write` was REFUSED by the builder's permission check:
+  the refusal stands; the guard is not reshaped to hide the read. FOR JOIN B: the chair (who holds the signings) runs that door on the
+  joined tip, a clean tree, shrink-only. Births 1,800 of 1,800; first paint +1,259 (K12-S35). The builder told the line moved to 3b04efafc
+  and NOT to merge it (its tip is judged against 08bbea4e7; the join seat merges).
