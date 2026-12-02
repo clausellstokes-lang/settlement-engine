@@ -1,0 +1,16 @@
+# K12-S25..S35 gates, 2026-12-02T11:55:05Z
+## births: tools/k12d-measure.test.js.txt BIRTHS_ONLY over plan-C and plan-V (900 + 900), at the tip's code
+C: the tip 05a0a5f1d245899c345f67fa785f5f75540dca132b6b836d8ac67efe04894c96 (900 towns); the line (results/merge08) 05a0a5f1d245899c345f67fa785f5f75540dca132b6b836d8ac67efe04894c96
+V: the tip 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636 (900 towns); the line (results/merge08) 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636
+1,800 of 1,800 equal (the files byte-equal).
+## first paint: a fresh build of the tip's code (tools/firstpaint.mjs); the line 08bbea4e7 raw 1211785 gzip 386830 brotli 324619 (CUT-3's record)
+     5362     2610     2244  content-identity-BiMB_uYV.js
+   164157    49269    40453  data-B0CuJ3qt.js
+   337724   108671    91414  engine-core-Dolo0vAY.js
+   486353   155175   128910  index-BxylDbdr.js
+     5647     2836     2562  kernel-3OVgcuBd.js
+     3579     1472     1319  vendor-icons-aOW4IQH8.js
+   193176    60454    52076  vendor-react-DsScxBXT.js
+    17046     7106     6420  vendor-state-DXnjcO3h.js
+TOTAL files 8 raw 1213044 gzip 387593 brotli 325398
+against the line: raw +1,259, gzip +763, Brotli +779. CUT-3's tip: +989 / +607 / +563. This round: +270 raw (the batch door's refusal mapping in settlementPendingEdits.js; the twin's card id in renameNpcImpl, applyCosmeticRename and aiSlice); the chunk split moved too: engine-core +2,358, index -2,088. SIGNED by the chair, K12-S35: up to +1,300 raw; the first-paint register is not moved by a point.

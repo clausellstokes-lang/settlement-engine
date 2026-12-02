@@ -1,0 +1,37 @@
+// PERSON-RENAME 4, FINAL 6 (11), K12-S33: "every closed name's lower case passes (80,913 of 80,913)" at 412d798ac. After K12-S25..S32:
+// for every name K12-S21's rule closed for a new person (`personRenameCollision` with the stand-in: the reader's census's own
+// predicate), over every name the town goes by (every stored name; every person's and power's printed forms), its LOWER CASE put
+// to the guard as it is now (`personNamingCollision`): REFUSED (and by which arm), or OPEN; and for every open one, whether it is
+// any card's lookup key (it must not be). 200 towns (every 9th of C and V, as the share measure). FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from './src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from './src/domain/density/densityCreateBoundary.js';
+import { printedFormsOf, storedNamesOf, text } from './src/domain/townRename.js';
+import { personLookupKey, personNamingCollision, personRenameCollision } from './src/domain/personRename.js';
+const STAND = '';
+it('lower', async () => {
+  await loadGenerationLawPayloads();
+  const T = { towns: 0, closed: 0, lowerSame: 0, refused: 0, open: 0, openIsACardKey: 0, byKind: {}, exRefused: [], exOpen: [] };
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-${K}.json`, 'utf8'));
+    for (const [i, r] of plan.entries()) {
+      if (i % 9 !== 0 || T.towns >= 200) continue;
+      const rec = generateSettlementPipeline(birthConfig(r.config), null, { seed: r.seed, customContent: {} }); T.towns += 1;
+      const withStand = { ...rec, npcs: [...rec.npcs, { name: STAND }] };
+      const { people, powers } = printedFormsOf(rec);
+      const names = [...new Set([...storedNamesOf(rec), ...people, ...powers].map((n) => text(n)).filter(Boolean))];
+      const cardKeys = new Set(rec.npcs.map((n) => personLookupKey(n.name)));
+      for (const n of names) {
+        if (!personRenameCollision(withStand, STAND, n)) continue;
+        T.closed += 1;
+        const lo = n.toLowerCase();
+        if (lo === n) { T.lowerSame += 1; continue; }
+        const c = personNamingCollision(rec, lo);
+        if (c) { T.refused += 1; const k = `${c.kind}${c.held ? ':held' : ''}${c.readsAs ? ':readsAs' : ''}`; T.byKind[k] = (T.byKind[k] || 0) + 1; if (T.exRefused.length < 6) T.exRefused.push(`${lo} <- ${k} ${c.holder}`); }
+        else { T.open += 1; if (cardKeys.has(personLookupKey(lo))) T.openIsACardKey += 1; if (T.exOpen.length < 8) T.exOpen.push(lo); }
+      }
+    }
+  }
+  appendFileSync('/tmp/claude-0/-home-user-settlement-engine/5200a708-a7e0-57e7-89f9-0163ab06c0aa/scratchpad/s33-lower.json', JSON.stringify(T, null, 1) + '\n');
+}, 7200000);

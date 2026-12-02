@@ -1,0 +1,30 @@
+{
+ "towns": 200,
+ "closed": 25961,
+ "lowerSame": 0,
+ "refused": 25208,
+ "open": 753,
+ "openIsACardKey": 0,
+ "byKind": {
+  "text": 19339,
+  "person:held": 5869
+ },
+ "exRefused": [
+  "linyuan <- text Linyuan",
+  "subsistence farming <- text Subsistence farming",
+  "shepherd collective <- text Shepherd collective",
+  "access to external mill <- text Access to external mill",
+  "access to parish church <- text Access to parish church",
+  "burial ground <- text Burial ground"
+ ],
+ "exOpen": [
+  "the elder council",
+  "the elder council",
+  "elder council's",
+  "the elder council",
+  "the elder council",
+  "elder council's",
+  "the elder council",
+  "the elder council"
+ ]
+}

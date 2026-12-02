@@ -279,6 +279,20 @@ describe('Change Dock', () => {
     expect(screen.queryByText(/Name taken/)).toBeNull();
   });
 
+  test('CUT-3: the sentence is printed as the door words it, never re-worded as a code (a hyphenated name keeps its hyphen)', () => {
+    renderWorkbench(null, {
+      ...savedSettlement,
+      pendingEditReceipts: [{
+        intentId: 'rename-refused-hyphen',
+        ownerRef: { id: 'save:save-a', saveId: 'save-a' },
+        status: 'failed',
+        reason: 'name_taken',
+        domainReceipt: { reason: 'name_taken', collision: { name: "Aoife O'Brien-Kelly", held: true, holder: "Aoife O'Brien-Kelly", kind: 'person' } },
+      }],
+    });
+    expect(screen.getByText("Aoife O'Brien-Kelly is already the name of another person here, so the name is unchanged.")).toBeTruthy();
+  });
+
   test('does not turn a receipt with no outcome status into a fabricated failure', () => {
     renderWorkbench(null, {
       pendingEditReceipts: [{

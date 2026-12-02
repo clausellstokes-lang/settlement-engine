@@ -74,7 +74,9 @@ M = [
  ('W20', 'the set-up loop reads K12-S21 only (the helper)', 'tests/helpers/refusedRenameLegacyRoad.js', "personNameRefusal(rec, store.getState(), String(rec?.npcs?.[npcIndex]?.name || ''), newName)", "null", ['tests/store/personRenameHeldForms.test.js']),
 ]
 os.chdir(W)
+ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))
 for (mid, what, f, old, new, tests) in M:
+    if ONLY and mid not in ONLY: continue
     src = open(f).read()
     if src.count(old) != 1:
         print(f'{mid}\tNOT PLANTED (anchor count {src.count(old)})\t{what}', flush=True); continue

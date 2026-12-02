@@ -1,0 +1,65 @@
+# PERSON-RENAME 4: the mutants of CUT-3 and K12-S25..S34 (tools/cut3-s28-mutants.py), each planted alone in a scratch tree of the tip's code and restored; 2026-12-02T11:30:43Z
+# 56 planted: 55 RED, 1 EQUIVALENT (W4: every stored name stands in the record as text, so the text arm refuses it with the identical result).
+# First pass:
+G1	NOT PLANTED (anchor count 0)	the store asks no guard (the cascade called raw)
+G2	RED	Tests  3 failed | 26 passed (29)	the store drops the refusal it was handed (says nothing)
+G3	RED	Tests  1 failed | 6 passed (7)	the library asks no guard
+G4	RED	Tests  3 failed | 4 passed (7)	the guard reads `held` only (forms dropped)
+G5	RED	Tests  1 failed | 6 passed (7)	the guard reads `forms` only (held dropped)
+G6	RED	Tests  1 failed | 6 passed (7)	the guard trims nothing
+G7	RED	Tests  1 failed | 28 passed (29)	the editor maps the writer's refusal to rename_not_applied
+G8	RED	Tests  2 failed | 9 passed (11)	the holder's kind is always a person
+G9	RED	Tests  3 failed | 1 passed (4)	the line swaps held and form
+G10	RED	Tests  2 failed | 2 passed (4)	the Library row's line asks no guard
+N1	RED	Tests  12 failed | 11 passed (23)	a new person is checked with no stand-in (the holder excluded as self)
+N2	NOT PLANTED (anchor count 0)	ASSIGN to an unknown name names no one new
+N3	RED	Tests  2 failed | 9 passed (11)	a batch reads no earlier newcomer
+N4	RED	Tests  3 failed | 8 passed (11)	the composer's Apply unguarded
+N5	RED	Tests  3 failed | 8 passed (11)	the batch cart unguarded
+N6	RED	Tests  2 failed | 10 passed (12)	the shell hands no check to the add-person decree
+N7	RED	Tests  3 failed | 9 passed (12)	the binder ignores the check it is handed
+N9	RED	Tests  2 failed | 19 passed (21)	the Surveyor applies unguarded
+N8	RED	Tests  3 failed | 20 passed (23)	the create errand's line falls to the map (no holder named)
+W1	RED	Tests  2 failed | 25 passed (27)	the lookup arm dropped
+W2	RED	Tests  1 failed | 26 passed (27)	both directions: x reads as y dropped
+W3	RED	Tests  4 failed | 23 passed (27)	both directions: y reads as x dropped (the reader's reverse door)
+W4	SURVIVES	Tests  27 passed (27)	the holder arm dropped (services, history events, stored names)
+W5	RED	Tests  2 failed | 25 passed (27)	the text arm dropped
+W6	RED	Tests  5 failed | 47 passed (52)	the text arm reads the record only (the AI copy dropped)
+W7	RED	Tests  1 failed | 33 passed (34)	his own present forms counted as hits
+W8	RED	Tests  3 failed | 24 passed (27)	the lookup key folds case only
+W8b	RED	Tests  1 failed | 26 passed (27)	the lookup key keeps the accents' marks (the search folds them away)
+W9	NOT PLANTED (anchor count 0)	K12-S26 as literally written: a given name and a surname alone close a name
+W10	NOT PLANTED (anchor count 0)	the store hands the guard no copy
+W11	RED	Tests  1 failed | 11 passed (12)	the shell's naming check reads no copy
+W12	RED	Tests  2 failed | 9 passed (11)	the composer's Apply reads no copy
+W13	RED	Tests  1 failed | 10 passed (11)	the batch cart reads no copy
+W14	RED	Tests  1 failed | 9 passed (10)	the Surveyor reads no copy
+W15	RED	Tests  1 failed | 3 passed (4)	the Library's rename reads no copy
+W16	RED	Tests  1 failed | 3 passed (4)	the detail page's row reads no copy
+W17	RED	Tests  1 failed | 26 passed (27)	the reverse door says the form sentence (readsAs never set)
+W18	RED	Tests  1 failed | 26 passed (27)	a history event worded as an institution
+W19	RED	Tests  2 failed | 29 passed (31)	the text sentence's words dropped for the held one
+W21	RED	Tests  3 failed | 30 passed (33)	the haystack joined whole (a stand-in in the mask's range closes the text arm at every naming door)
+W22	RED	Tests  2 failed | 25 passed (27)	the one list keeps the line's keys only (production's npc1Id / npc2Id dropped)
+W23	RED	Tests  1 failed | 26 passed (27)	the text arm skips no keyed home
+W24	RED	Tests  1 failed | 26 passed (27)	the cascade reads its own two keys again (not the one list)
+W25	RED	Tests  1 failed | 26 passed (27)	a goal keyed to him counted as another's text
+Y15	RED	Tests  1 failed | 10 passed (11)	the batch cart checked against an EMPTY town (FINAL 6 (10))
+Y19	RED	Tests  1 failed | 7 passed (8)	a pass asks a new name field in other words (FINAL 6 (10))
+B1	RED	Tests  1 failed | 26 passed (27)	the batch door drops the refusal (FINAL 6 (6))
+B2	SURVIVES	Tests  21 passed (21)	the workbench words the code, not the sentence (FINAL 6 (6))
+Q1	RED	Tests  2 failed | 9 passed (11)	the guard reads no queue at authoring (FINAL 6 (7))
+Q2	RED	Tests  1 failed | 10 passed (11)	the guard reads every save's queue (FINAL 6 (7))
+T1	RED	Tests  1 failed | 26 passed (27)	the store names no card (twins renamed together, FINAL 6 (8))
+T2	RED	Tests  1 failed | 26 passed (27)	the cascade scopes no home by id (FINAL 6 (8))
+T3	RED	Tests  1 failed | 26 passed (27)	the copy pass hands no card on (FINAL 6 (8))
+K1	RED	Tests  1 failed | 26 passed (27)	the text arm reads the copy but not its daily life (K12-S34 (4))
+K2	RED	Tests  1 failed | 26 passed (27)	the wrapper's any-case link not asked (K12-S34 (5))
+W20	RED	Tests  5 failed | 14 passed (19)	the set-up loop reads K12-S21 only (the helper)
+# Rerun (anchors brought to the code: G1, N2, W9, W10; B2 after the hyphenated-name assertion):
+G1	RED	Tests  3 failed | 4 passed (7)	the store asks no guard (the cascade called raw)
+N2	RED	Tests  1 failed | 10 passed (11)	ASSIGN to an unknown name names no one new
+W9	RED	Tests  7 failed | 27 passed (34)	K12-S26 as literally written: a given name and a surname alone close a name
+W10	RED	Tests  2 failed | 25 passed (27)	the store hands the guard no copy
+B2	RED	Tests  1 failed | 21 passed (22)	the workbench words the code, not the sentence (FINAL 6 (6))
