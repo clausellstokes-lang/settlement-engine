@@ -1891,3 +1891,9 @@ finding outside the leak; pull request #74.
 - 05:46 UTC on 2026-12-02: PAGE-TRUTH 3 `ACK 128-S12` (05:42): its own 1,800 run is finished and AGREES with the reader's (U2's grade row 696 towns; the advisory 61
   on the page and the same 61 in the PDF; the 6 doubled on the page and in the PDF; session and quick guide 0); at its cure cde2d9345:
   unexplained 0, defects 0, the PDF of the six clean (pushed 6e3627528); it measures the two unforced repeats now.
+- 05:48 UTC on 2026-12-02: PERSON-RENAME 4 `ACK K12-S26` (05:45): the tip held until FINAL 6 is forwarded; one G message before it builds, the census of lookups
+  beside the census of holder kinds. **A SECOND STOPPER ON 124d (05:44; CONFIRMED, `zz_r6_walk`), ALREADY INSIDE K12-S26's STATEMENT:** a person
+  takes a HISTORY EVENT's name; the next rename's copy walk rewrites the event's own mention (the record's shields drop a stored name equal to
+  the old one): C dp-hamlet-118 "Itzel Hau (the alewife)" to "The Religious Conflict" and back: the copy's `history.historicalCharacter`
+  reads "…the accumulated weight of Itzel Hau (the alewife), The Great Harvest Compact and The Occupation…" (born "…of The Religious
+  Conflict, …"). No new ruling: passed to the builder as a red-first case; its census to list every kind of stored name the record holds.
