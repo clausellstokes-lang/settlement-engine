@@ -1110,3 +1110,11 @@ finding outside the leak; pull request #74.
   with the last tip). STILL OWED in ONE more tip: 130-S5, S6, S7, S8, S9, the role question and the pinned test: the
   builder was told to read its queue and say in one line which it holds. NOTHING NEW IS PASSED TO THE OWNER until ONE
   step exists that replaces every earlier version (the bucket lines separate and last).
+- 01:29 UTC on 2026-12-02: SEC-BUILD: `ACK 130-S5`, `ACK 130-S6`, `ACK 130-S7`, `ACK 130-S8`, `ACK 130-S9` in one message (all had reached it after 43789fc0d
+  went); the next tip carries them on top. **THE DISCREPANCY IS SETTLED, both sides agreeing:** the role was never the
+  issue: every "accepted" run of the builder's ran as a non-owner role subject to row security; the difference was the
+  TARGET (the actor's own row in its fixture, another user's in the reader's): the reader's account of the reach is the
+  true one and the builder says so. THE ROLES OF THE MIGRATION'S TESTS, stated: every door test runs as the visitor or
+  the signed-in role through one helper (role, claim and user id set), so row security applies; the service role only
+  for the service-role roads; ONE test runs as the database owner on purpose (a function's own refusal of a caller with
+  no role), not a door test. The chair's worry that the tests might prove nothing is WITHDRAWN.
