@@ -2363,3 +2363,11 @@ finding outside the leak; pull request #74.
   credited 2,580 to 2,581, titles 27,962 to 27,971, suiteTitles 7,445 to 7,446). EXECUTED: its five changed test files 125 of 125;
   `tests/lint` 198 files, 3,024 of 3,024. The push began 11:48 (the hook's whole suite, through the NEW pre-push hook this branch
   carries); the pull request follows; #74 itself is left as it is for the owner to close.
+- 12:01 UTC on 2026-12-02: SHARD LANDJA 2/4: 4 failing of 11,003 (71f512c2a), the line's own count for that shard; three of four in (12, 4, 26); 4/4 running.
+- 12:01 UTC on 2026-12-02: **READER 128's ADDENDUM: STANDS WITH NAMED LIMITS ON f6e81a0fa (its record f8f075385; all executed, 31 minutes). POINT 128 IS READ AT ITS
+  FINAL SHA; it waits for the join.** (a) the frozen card's sentence true on six saves lit and unlit; the Timeline Packet's description is
+  exactly what the packet does (unlit prints the DM's rites; lit no Traditions chapter; draft and canon); (b) its 440 rerolls: unforced 0
+  (14 forced), kept cards unchanged 440 of 440; byte-identical to the untrimmed cure; births against fea8cff6b 0 of 1,800 moved; (c) E11's
+  equivalence agreed; (d) `tests/lint` the line's three; first paint +225 / +182 / +264, the builder's exactly; (e) nothing else in the 13
+  files. STANDING NOW: 128 (f6e81a0fa), 129 (3be789566), 130 (6b7fd57b1); 124e (a3fce7863) by the chair's ruling 124e-25, the owner's veto
+  open; 127 and 124d each one short reading from a word.
