@@ -1100,3 +1100,13 @@ finding outside the leak; pull request #74.
   legitimate roads shown after it; the owner's one step gains its line. THE READER'S CENSUS, its own word: by its method
   over the whole chain and both trees the class is now CLOSED (the six tables of 130-S3 and 130-S5 and this one rule).
   The reader stays for the last tip's delta.
+- 01:26 UTC on 2026-12-02: SHARDS LAND129 on f362a9561: 1/4 12, 2/4 4, 4/4 18 (the line's counts); 3/4 not yet in.
+- 01:26 UTC on 2026-12-02: **`TIP? 130` 43789fc0d7e67edda52c95ff1d0e1f38a3ae4a17 (SEC-BUILD): 130-S3 AND THE FIRST PART OF 130-S4 ONLY (the chair's rulings from
+  00:52 on had not reached it: it built the trigger form on its own proposal, which 130-S5 accepts).** Its claims: the
+  migration's test +8 cases, 29 of 29, 3 red without the new statements; the register test 26 of 26 with planted-rule
+  controls; 8 kinds of mutant red; `tests/security` 2,145; `tests/lint` the line's own four; the typechecks at their
+  ceilings; the lighting census last; its lines for the owner rehearsed three ways on production's chain, each twice,
+  then the rest of the chain with 0 failures. ACCEPTED as that delta and passed to READER 130 (which may judge it now or
+  with the last tip). STILL OWED in ONE more tip: 130-S5, S6, S7, S8, S9, the role question and the pinned test: the
+  builder was told to read its queue and say in one line which it holds. NOTHING NEW IS PASSED TO THE OWNER until ONE
+  step exists that replaces every earlier version (the bucket lines separate and last).
