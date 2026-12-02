@@ -10,4 +10,11 @@ Branch `lane/seed-cut-129-2026-12-01`, started at the line `lane/join-2026-11-14
 
 **Ruling 129-S4, done (TIP-129.md's last section):** U4c cc0c36bb8; U2b ed382e24c with its seed-loop fix 965351de7; writer-reach d512bafcc and the lighting census LAST 531c3fda9 by their doors. CONFIRMED: the value search over 1,800 towns and 50 realms 0 at the tip (every town twice at f362a9561); red at f362a9561, green, mutants red; a re-imported town behaves as at f362a9561; the import-graph slice of the changed files the same nine reds at f362a9561 and the tip (the line's own, one date-driven); births 1,800 of 1,800; `tests/lint` with the phone census the line's own four; typechecks at their ceilings; first paint a fall against the line; cherry-picks clean in sequence on master. By message only: the owner's second count and UPDATE; one served-data note.
 
-**Next step:** none owed; the chair's reading of the TIP.
+**Rulings 129-S5 to 129-S12, IN PROGRESS (not yet a TIP):**
+- built and pushed: 13dea33fc, b5f236ea2, e545e14d2, bbdd2412b, 29398dbe1, 781f406f5, 873f3fb51, 0c49dd33e, 0a7ba7362;
+- the TIP's master section is rewritten (129-S11 (3)).
+
+**Next step:**
+1. the slices of the changed files, the whole lint, the lighting census LAST, first paint;
+2. TIP-129.md's section for these rulings and OWNER-VETO-129.md's additions;
+3. one `TIP? 129`.
