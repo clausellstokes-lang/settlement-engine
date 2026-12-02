@@ -12,7 +12,8 @@
  */
 import { afterEach, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { storeFor } from '../../../../../tests/components/pageCensusWalk.shared.mjs';
 import { walkCensus, linesWithHeading } from './walk.shared.mjs';
@@ -42,6 +43,12 @@ vi.mock('../../../../../src/lib/supabase.js', () => {
     isConfigured: true,
   };
 });
+// PAGE-TRUTH 3 (128-S10): the PDF's text, read from the document the real exporter renders (the renderer's `pdf` captured).
+const pdfCapture = vi.hoisted(() => ({ els: [] }));
+vi.mock('@react-pdf/renderer', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, pdf: (element) => { pdfCapture.els.push(element); return { toBlob: async () => new Blob(['%PDF-'], { type: 'application/pdf' }) }; } };
+});
 vi.mock('../../../../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
 vi.mock('../../../../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 
@@ -52,6 +59,34 @@ import { fetchPublicDossier } from '../../../../../src/lib/gallery.js';
 import { deriveCausalState } from '../../../../../src/domain/causalState.js';
 import { deriveSystemState } from '../../../../../src/domain/state/deriveSystemState.js';
 import { bornAsSameness } from './birth.shared.mjs';
+import { generateSettlementPDF } from '../../../../../src/utils/generateSettlementPDF.js';
+import { SettlementPDF } from '../../../../../src/pdf/SettlementPDF.jsx';
+import { composeSettlementQuickGuide } from '../../../../../src/domain/summary/settlementQuickGuide.js';
+
+// PAGE-TRUTH 3 (128-S10, THE STORED-RECORD RENDER): PT_SAVE=<dir> writes each town's born and stamped record as born by
+// THIS tree's code; PT_STORED=<dir> opens those stored records (JSON) instead of birthing; PT_LINES=<dir> writes every
+// printed line of every surface (owner's page, session, players' page, the PDF's text, the quick guide) per town.
+const SAVE = process.env.PT_SAVE || null; const STORED = process.env.PT_STORED || null; const LINES = process.env.PT_LINES || null;
+for (const d of [SAVE, LINES]) if (d) mkdirSync(d, { recursive: true });
+const recFile = (dir, row, ext) => `${dir}/${row.corpus}-${row.seed}.${ext}.json.gz`;
+async function recordOf(row) {
+  if (STORED) return JSON.parse(gunzipSync(readFileSync(recFile(STORED, row, 'rec'))).toString('utf8'));
+  const { born, town } = await bornAsSameness(row);
+  if (SAVE) writeFileSync(recFile(SAVE, row, 'rec'), gzipSync(JSON.stringify({ born, town })));
+  return SAVE ? JSON.parse(JSON.stringify({ born, town })) : { born, town };
+}
+/** The text leaves of a react-pdf element tree, its hook-free function components executed. */
+function pdfText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) pdfText(n, out); return out; }
+  if (typeof node === 'object') {
+    if (typeof node.type === 'function') return pdfText(node.type(node.props), out);
+    return pdfText(node.props?.children, out);
+  }
+  return out;
+}
+globalThis.URL.createObjectURL = () => 'blob:pdf'; globalThis.URL.revokeObjectURL = () => {};
 
 const OUT = String(process.env.PT_OUT); const SHARD = String(process.env.PT_SHARD);
 const PARTS = new Set(String(process.env.PT_PARTS || 'birth,owner,session,player').split(','));
@@ -96,7 +131,7 @@ function pageOf(views) {
       if (PROBE && PROBE.test(l)) probe++;
     }
   }
-  return { h: sha(all.join('\n')), n: all.length, party, found, ...(PROBE ? { probe } : {}) };
+  return { h: sha(all.join('\n')), n: all.length, party, found, ...(PROBE ? { probe } : {}), ...(LINES ? { all } : {}) };
 }
 function dealingOf(born) {
   return (Array.isArray(born.npcs) ? born.npcs : []).map((n) => (typeof n?.presentation?.behaviour === "string" ? n.presentation.behaviour : null));
@@ -119,7 +154,7 @@ for (const row of PLAN) {
     if (!warmed) throw new Error('warm-up failed');
     if (done.has(`${row.corpus}:${row.seed}`)) return;
     const t0 = Date.now();
-    const { born, town } = await bornAsSameness(row);
+    const { born, town } = await recordOf(row);
     const line = { corpus: row.corpus, seed: row.seed, size: row.size, born: sha(born), town: sha(town), dealing: dealingOf(born), stress: [born.stress].flat().filter(Boolean).map((e) => e?.type ?? null) };
     if (PARTS.has('owner')) {
       mocks.store = { ...storeFor(town, vi.fn), systemState: deriveSystemState(born) };
@@ -141,6 +176,21 @@ for (const row of PLAN) {
       const { container } = render(<PartyLinkView dossier={d} auth={{ tier: 'anon' }} onReport={vi.fn()} reportBusy={false} />);
       line.player = pageOf(await walkCensus(container));
       cleanup();
+    }
+    if (PARTS.has('pdf')) {
+      pdfCapture.els.length = 0;
+      await generateSettlementPDF(town, { phase: 'canon' });
+      const el = pdfCapture.els[0];
+      line.pdf = pageOf({ pdf: el ? pdfText(SettlementPDF(el.props)).map((t) => t.replace(/\s+/g, ' ').trim()).filter(Boolean) : ['(no document)'] });
+    }
+    if (PARTS.has('guide')) {
+      const g = composeSettlementQuickGuide(town);
+      const leaves = []; const walkG = (v) => { if (typeof v === 'string') leaves.push(v); else if (Array.isArray(v)) v.forEach(walkG); else if (v && typeof v === 'object') Object.values(v).forEach(walkG); }; walkG(g);
+      line.guide = pageOf({ guide: leaves });
+    }
+    if (LINES) {
+      const all = {}; for (const k of ['owner', 'session', 'player', 'pdf', 'guide']) if (line[k]) { all[k] = line[k].all; delete line[k].all; }
+      writeFileSync(recFile(LINES, row, 'lines'), gzipSync(JSON.stringify(all)));
     }
     line.ms = Date.now() - t0;
     appendFileSync(FILE, `${JSON.stringify(line)}\n`);
