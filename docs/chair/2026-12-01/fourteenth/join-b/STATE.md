@@ -303,3 +303,18 @@ THE SHARDS' NEW REDS (JB-8; placed and sent, nothing committed until the chair's
 | the registers a source line could move, by check | wiring census `--check` 0; writer-reach HOLD 12,726 / DARK 1,405, exit 0; the lighting census walker green (in `tests/lint`); the phone census green | none moved |
 
 ## NEXT: push; `JOIN B <sha>` to the chair; the chair re-seats four shards; HOLD.
+
+## JB-11 and JB-12 (after the shards LANDJB3 on 8407660277: the line's 60 plus ONE, 127's own)
+
+- JB-11 (placed): `tests/ui/chronicleSnapshotShape.test.jsx` "INSTITUTIONS and NPCS render their real blurb…" FLIPS on every tree
+  that holds 127. Alone, five runs each: the tip 3 of 5 red, fdc9cb316 4 of 5, 127's tip e123fd768 2 of 5, the line 0 of 5. The
+  test births an UNSEEDED city; it reds when the draw holds a woman in one of 127's offices: the panel prints her form through the
+  one print door (127-34), the expectation read the stored base word (127-33). Not timing, not a lazy module; not JB-9.
+- JB-12 (the cure, a test change in 127's name; CONFIRMED): 06a133126 (the expected labels at lines 160 and 173 read
+  `officeAsHeld(n)`; ONE seeded arm, `chronicle-woman-office-1`, Chrysoberge Attaleiates, stored "the priest", prints "the
+  priestess"; RED FIRST and MUTANT: the panel put back to `n.role` reds the arm); c863541d6 (the lighting census by its door:
+  titles 32967 -> 32968); ba3a43711 (the arm's dangling-colon check marked `// anchored:`, negativeAssertionAnchor's frozen 7; the
+  census unchanged by a comment, its plain run green after). The unseeded test alone 20 times: 20 of 20 green. `tests/lint`
+  whole: the line's four. Nothing under `src/` moved.
+
+## HOLD after the push; the hand-over is written at the chair's word.
