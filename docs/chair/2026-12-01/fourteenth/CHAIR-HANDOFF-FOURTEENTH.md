@@ -2060,3 +2060,15 @@ finding outside the leak; pull request #74.
   cancels by its Ignored Build Step). NOT a code failure. FOR THE OWNER: a production deployment from master in the next 24 hours may be
   refused for the same reason; whether that project should build lane branches at all is a Vercel setting, his hand. The other jobs of #77
   were still running at this hour.
+- 07:22 UTC on 2026-12-02: **K12-S31's FACT, BY A RUN (PERSON-RENAME 4, 07:21): IT IS WIDER THAN L17; RULING K12-S32; FOR THE OWNER.** One process: master
+  db832c892's own births of the bar's 128 towns (2,588 people), master's two rename lanes (the store and card editor: the AI copy never
+  touched; the Library's "Edit names": then a plain-text copy rename), then the tip's guard asked for the OLD name back. Master's cascade
+  renames the keys and leaves the person's own SENTENCES under the old name (dp-town-2's mayor: 5 relationship sentences); so at the tip the
+  put-back of a rename made on production is refused: a free name, unnarrated, 2,577 of 2,578; narrated by the Library lane 2,577; narrated
+  by the card editor 2,578 of 2,578; the bracket drop (L17's state; master allows it) 10 of 10. WITH A PROTOTYPE (the text arm skips the homes
+  that say BY ID they mean him: his own card; an edge holding him; a goal keyed to him): 793 of 2,578 unnarrated and by the Library lane;
+  2,578 of 2,578 by the card editor when narrated (the copy stale); the drop 3 of 10. The 793 sit in no-id homes. **RULED K12-S32:** the
+  prototype is taken (the cascade's own keyed homes, one list); NAMED LIMIT L18 in plain words: a person renamed on production before this
+  release may be refused the old name back (about 1 in 3 unnarrated; every narrated one renamed in the card editor); any other new name
+  works. If the owner holds that put-back non-negotiable, the point is cut (no memory-free cure). Two more rows asked: a third fresh name on
+  such a person; the 793's commonest homes. **124e-23:** POWER-CASCADE 2 asked the same measure for a power, in its tip.
