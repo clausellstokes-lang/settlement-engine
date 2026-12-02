@@ -283,3 +283,15 @@ it (the corpus is born, not played).
 NAMED (128-S14 (5)): the 15 stored no-cast occupied towns keep "…include someone the players will recognise." (128-S10 (2):
 nothing stored is rewritten). The mill: in 18 stored towns the stored famine hook prints unchanged where the line printed its
 twin; a missing refinement, not an untruth.
+
+### 128-S15 (Join B's red between 128 and 127; the chair's ruling, 2026-12-02), PAGE-TRUTH 3: 128-S14 (3) WITHDRAWN
+
+| Item | What was done | Proof (CONFIRMED = executed) |
+|---|---|---|
+| (1) measured first | A people reroll with a DM-kept office holder, on f6e81a0fa ALONE (no 127): 21 V villages (dp-village-126, 100..119), each town's first two cards of a role it holds once kept in turn (42 keepers), five rerolls (reroll127-0..4). | A second holder of the kept card's role: 105 of 210 at f6e81a0fa (V dp-village-126: Eadgyth Klein and Klara Zimmermann at seed 0), 0 of 210 at fea8cff6b, 0 of 210 at the line. 128-S14 (3) regressed the line by itself; births could not see it. |
+| (2) the revert | By hand (the trim and E08's arm make a plain revert unclean): regenerationPreservation.js and generateSettlementPipeline.js byte for byte fea8cff6b's; (3)'s arm and its three imports out of dealingLineOnceInTown.test.js; (1), (2), (4), (6) kept. e03116cb0. | The reader's 440 rerolls byte-identical to fea8cff6b's (13 of 440 repeat). |
+| (3) the guard | dealingLineOnceInTown.test.js, "128-S15": V dp-village-126 and 100..119, each town's first card of a role it holds once kept, five rerolls: that role has one holder, the kept card, every time (105 rerolls). Needs nothing of 127. | Green at the line, at fea8cff6b and here; red at f6e81a0fa (18 of 21 towns, every seed: 90 of 105). |
+| Gates | Births (births-only, C and V) against fea8cff6b; the slice (the same 107 files); tests/lint whole; first paint; the typechecks (the hook); the lighting census. | Births 0 moved of 1,800; the slice the 5 reds of fea8cff6b only; tests/lint the line's three only, the census green with no move (one arm out, one in: 32563 titles, 9125 suites); first paint raw 1,211,785 → 1,211,878 (+93 B, fea8cff6b's figure exactly; gzip +76, Brotli +192). |
+
+NAMED (128-S15 (4), 128-S12's fallback): After a people reroll with kept cards, one dealing line can still print twice where
+the kept card displaces a fresh one (1 unforced in 440 rerolls).

@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 11:19 UTC on 2026-12-02, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 14:46 UTC on 2026-12-02, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -57,7 +57,12 @@ DS-POW-6 on the owner's veto list. Every gate again: DONE, CONFIRMED (UNIT-PROOF
 ## 128-S14 (the chair's ruling on READER 128 DELTA's FINAL; ACK sent): DONE, CONFIRMED (11:19 UTC, `date -u`)
 (1) the frozen card's sentence, (2) the Timeline Packet's description, both red first and on the owner's veto list; (3) the
 displaced card cured by the reader's plant, births 0 moved; (4) STRESS_DESCS owed (41 spans); (5) named; (6) E08 killed,
-E11 named (equivalent on births). Gates: UNIT-PROOFS' last table. NEXT: ONE `TIP? 128`, then the reader's addendum.
+E11 named (equivalent on births). TIP f6e81a0fa sent and passed to the reader.
+
+## 128-S15 (Join B's red with 127; ACK sent): DONE, CONFIRMED (14:46 UTC, `date -u`)
+128-S14 (3) WITHDRAWN whole: on f6e81a0fa alone a reroll with a kept office holder doubled the office (105 of 210; 0 at
+fea8cff6b and the line). The revert e03116cb0 and its guard (21 V villages, red at f6e81a0fa); the displaced-card repeat
+named as 128-S12's fallback. Gates: UNIT-PROOFS' last table. NEXT: ONE `TIP? 128`.
 
 ---
 
