@@ -1404,3 +1404,25 @@ finding outside the leak; pull request #74.
   line comes with the walk. G1 for the three RENAMES is built and green in its tree (the store, the Library, which now
   says its refusal, and the editor's `name_taken`: ONE new word, not two, carrying what the name collides with; the
   frozen set 7 to 8). The naming doors wait on K12-S23 (sent 02:51). The counts were told to the owner.
+- 03:00 UTC on 2026-12-02: **READER 129's FINAL: DOES NOT STAND ON f362a9561 (its record 457e6c321), judged on the OLD tip and before SEED-5 reached it; RULING
+  129-S11.** Its findings 1 to 3 are what the builder has since cured at 39ff911a4 (129-S8) or is curing (129-S7).
+  CONFIRMED by it on f362a9561: 42 towns, 1,271 surfaces and 30 files with no seed shown but for the one card line; a
+  query, a hash and a config ignored; 100 saved towns' rerolls byte-equal, the stored seed driving 20 of 20; the
+  import gate holding (master ungated: 4 of 6 red there); old links to the retired route falling to /create, the
+  floors biting; the round trips working; births 1,800 of 1,800; `tests/lint` the line's four; first paint -343 raw;
+  six units clean on master, two conflicting; 13 of its 17 mutants killed. WHAT IT ADDS (particulars by message where a
+  door is open): one more typed door READ and not run (in a standalone editor), which the chair now holds to be THE
+  MOST IMPORTANT OPEN THING under the owner's bar; one more file with the import shape U4c cured; its guard findings
+  (the display walker misses 12 shapes, a census 3, a test one rewrite); the cherry-pick notes for master corrected by
+  a run; the owner's first pair of statements exact and idempotent, all-or-nothing, with what they miss; AND WORDS, the
+  owner's: six "same seed" lines the veto list lacks; the Covenant page's "No lock-in" sentence now rests on something
+  a user can no longer do; and one sentence in the Terms and Privacy pages which the chair read on production's tree
+  and puts to the owner itself (not in this record). ITS WORD ON THE CHAIR: SEED-1 blind to the legal sentences; SEED-2,
+  SEED-4 and 129-S2 too narrow; the conflict between SEED-3 and "No lock-in" not told to the owner; 129-S1 right.
+  **RULED 129-S11, into the same last delta:** the typed door RUN by the builder and, if a typed value generates,
+  removed or neutralised as the third unit did for towns (its own commit; told first if not small); the import shape
+  checked in the one more file; the master section of the TIP rewritten from the reader's run; the owner's list of
+  untouched words completed; each guard hole either closed with a mutant or said plainly to be a net and not a proof
+  (the bar is the input side). The reader was told all that has happened since its FINAL and asked for ONE ADDENDUM on
+  the last tip, by the owner's bar: every typed or edited-file road RUN as a typical and as a premium user; the
+  planted-value walk; the redaction's round trip; towns and realms SAVED at the line opened at the tip; its word.
