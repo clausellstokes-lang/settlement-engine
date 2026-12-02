@@ -100,6 +100,7 @@
 | row 11 on my sample; my twenty mutants at the tip (13:47 to 13:57 UTC) | 9,646 of 9,803 lower-cased closed names refused, 157 open, 0 a card's lookup key. Mutants: 18 planted, 18 RED (Y15, Y19 killed); Y4, Y16 no longer plant |
 | `sixth/ADDENDUM-7-READER-124D.md` written (about 13:57 UTC) | STANDS WITH NAMED LIMITS on 3ee4b445c; the put-back after a name holding the born name refused, unnamed (a refusal, not the cut rule) |
 | **THE ADDENDUM 7 REPORT SENT at about 14:01 UTC (delivered)** | 299 words, first line `READER 124d ADDENDUM 7: STANDS WITH NAMED LIMITS on 3ee4b445c`, naming this branch at c972657298 |
+| **the chair, about 14:57 UTC: THE CONFIRMATION on 81fdbffcb** (K12-S37: the put-back after a name holding his own ruled cured; (a) my 23 cases taken and back to birth; (b) the mask opens nothing; (c) births, `tests/lint`, first paint; within 45 minutes of machine time; at most 120 words) | the delta 3ee4b445c..81fdbffcb: 8 files, +107 / -11, the only source change 7 lines of `src/domain/personRename.js` (the text arm masks `personRewriteFormsOf` of his present name before it looks). Worktree `/home/user/wt/t8` at 81fdbffcb (node_modules hard-linked; the lockfile unchanged). Queue 30 started 15:02 UTC: the walk with the epithet letters (5 people), then lint, births, build |
 
 ## NEXT
-- The last reading of 124d is done: wait for the chair.
+- (a) and (b) by light probes beside queue 30; then the word (at most 120 words, first line `READER 124d CONFIRMATION: <STANDS WITH NAMED LIMITS | DOES NOT STAND> on 81fdbffcb`).

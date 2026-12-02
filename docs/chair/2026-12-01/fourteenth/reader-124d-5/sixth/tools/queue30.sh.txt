@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE CONFIRMATION on 81fdbffcb: one heavy run at a time. (b) my walk with the epithet letters, 5 people
+# (five towns, C and V), length 3; then (c) `tests/lint` whole, births, my own build and its first paint.
+ONLY='dp-hamlet-139|Fang Sun (the dairy farmer);;dp-hamlet-118|Itzel Hau (the innkeeper);;dp-village-63|Yafang Song (the miller);;dp-hamlet-7|Ix Chup Dzul (the alewife);;dp-village-99|Pradeep Kapur (the militia captain)'
+echo "walk start $(date -u +%H:%M:%S)" >> /home/user/r5/out/queue30.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/t8 zz_r8_walk8 r8-tip orders MAXLEN=3 RENDER=1 "ONLY=$ONLY" LETTERS=f,fr,b,P,x,h,y,sr,el,w,s,i,pw,q,t,u1,u2,u3,cq,sq,cp,lq,nb,ssn,sgn; echo "walk exit=$? $(date -u +%H:%M:%S)" >> /home/user/r5/out/queue30.progress
+(cd /home/user/wt/t8 && npx vitest run tests/lint > /home/user/r5/out8/lint-t8.log 2>&1; echo "exit=$?" >> /home/user/r5/out8/lint-t8.log); echo "lint $(tail -1 /home/user/r5/out8/lint-t8.log) $(date -u +%H:%M:%S)" >> /home/user/r5/out/queue30.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/t8 zz_r124d_births births-t8 all BIRTHS_ONLY=1; echo "births exit=$? $(date -u +%H:%M:%S)" >> /home/user/r5/out/queue30.progress
+(cd /home/user/wt/t8 && npm run build > /home/user/r5/out8/build-t8.log 2>&1; echo "exit=$?" >> /home/user/r5/out8/build-t8.log); echo "build $(tail -1 /home/user/r5/out8/build-t8.log) $(date -u +%H:%M:%S)" >> /home/user/r5/out/queue30.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue30.progress
