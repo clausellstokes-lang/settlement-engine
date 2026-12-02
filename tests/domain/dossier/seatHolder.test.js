@@ -21,6 +21,9 @@ import { readFileSync } from 'node:fs';
 import { leaderHouseOf, officeLiteralOf } from '../../helpers/dualHatOracle.js'; // COHERENCE-POWERS-3 (F9): the expectation's own oracle, literals
 import { backingArchetypeOf } from '../../../src/domain/dossier/powerSupport.js';
 
+/** 127's eight faces, WRITTEN HERE (127-35; 127-34 (b): an oracle independent of src's table) */
+const FACES_127_IN_TEST = Object.freeze(['the dean', 'the bishop', 'the hospitaller', 'the reeve', 'the granary reeve', 'the peat-reeve', 'the priest', 'the elder priest']);
+
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** @type {Array<{ seed: string, tier: string, s: any }>} */
 const corpus = [];
@@ -103,7 +106,9 @@ describe('the seat over 120 generated settlements (twenty per tier, fixed seeds)
       // (representatives.js :: dualHatHouseOf names it), the leader keeps its house's title and its role is the OFFICE
       // (officeTitleFor, the chair's ruled table: 'Elder', 'Reeve', 'Headman'); everywhere else the role is still the title.
       const hat = leaderHouseOf(s.institutions || [], nameOf(governingFactionOf(s)), backingArchetypeOf(governingFactionOf(s)));
-      const role = hat && card.institution?.key === hat ? officeLiteralOf(gov, tier) : card.title;
+      // CULTURE-TRUE 127 (the fourteenth chair's 127-35): a 127 face's role keeps the face word, as on the line (its title takes the
+      // form): the faces written here (an oracle independent of src's table)
+      const role = hat && card.institution?.key === hat ? officeLiteralOf(gov, tier) : FACES_127_IN_TEST.includes(card.institution?.title) ? card.institution.title : card.title;
       if (card.role !== role) misses.push(`${seed}: role ${card.role} is not ${role}`);
       if (!(card.memberships || []).some((m) => m.power === gov && m.rank === 1)) misses.push(`${seed}: ${card.name} is not ${gov}'s first`);
     }
