@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 import { PLAIN_REALM_NAME, realmNameOf } from '../../src/domain/display/realmName.js';
 import { collectWorldBook } from '../../src/utils/generateWorldBook.js';
+import { filesWithoutSeeds } from '../../src/lib/exportSeedStrip.js';
 
 const STORED = 'k3x9q2m1ab';
 const storedDefault = (extra = {}) => ({ id: 'c1', name: `Instant Realm ${STORED}`, instantWorld: { seed: STORED, realmSize: 'small' }, settlementIds: [], ...extra });
@@ -73,6 +74,19 @@ describe('a stored default with no record to compare prints plain by its one sha
     ]) {
       expect(realmNameOf(noRecord(name)), name).toBe(name);
     }
+  });
+
+  // ⛔ A NAME A DM TYPED IN THE SHAPE'S LETTERS IS HIS (ruling 129-S16 (2)): a generated token
+  // holds at least one digit, so an all-letter word of ten or seventeen letters is a name, not a
+  // default, and is left alone on every surface and in the export.
+  it('an all-letter word of the token\'s length is a typed name: printed and exported as typed', () => {
+    for (const name of ['Instant Realm northwards', 'Instant Realm lighthouse', 'Instant Realm abcdefghijklmnopq', 'Instant Realm northwards (imported)']) {
+      expect(realmNameOf(noRecord(name)), name).toBe(name);
+      const [exported] = filesWithoutSeeds({ campaigns: [noRecord(name)] }).campaigns;
+      expect(exported.name, `${name} in the export`).toBe(name);
+    }
+    const [anchor] = filesWithoutSeeds({ campaigns: [noRecord('Instant Realm k3x9q2m1ab')] }).campaigns;
+    expect(anchor.name, 'anchor: the export still writes a generated default plain').toBe('Instant Realm');
   });
 });
 

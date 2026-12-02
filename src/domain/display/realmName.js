@@ -18,8 +18,12 @@
 
 export const PLAIN_REALM_NAME = 'Instant Realm';
 
-/** The one shape a stored default takes: the words, a generated token, then " (imported)" × n. */
-const STORED_DEFAULT_SHAPE = /^Instant Realm (?:[0-9a-z]{10}|[0-9a-z]{17})((?: \(imported\))*)$/;
+/**
+ * The one shape a stored default takes: the words, a generated token, then " (imported)" × n.
+ * The token holds AT LEAST ONE DIGIT (ruling 129-S16 (2)): an all-letter word of ten or
+ * seventeen letters ("Instant Realm northwards") is a name a DM typed and prints as typed.
+ */
+const STORED_DEFAULT_SHAPE = /^Instant Realm (?=[a-z]*[0-9])(?:[0-9a-z]{10}|[0-9a-z]{17})((?: \(imported\))*)$/;
 
 /**
  * The realm's name as it prints.
