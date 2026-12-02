@@ -1,0 +1,22 @@
+const { chromium, ctxFor } = require('./common.cjs');
+const OUT = process.argv[2]; const BASE = process.argv[3] || 'http://localhost:5173';
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await ctxFor(b, 'owner-ex', 'premium', 'user');
+  const p = await ctx.newPage();
+  await p.goto(BASE + '/create');
+  const hero = p.locator('section[aria-label*="generator"]').first(); await hero.waitFor({ timeout: 30000 });
+  await hero.getByRole('button', { name: /Generate a|Forge a/i }).first().click();
+  await p.waitForFunction(() => window.__store?.getState()?.settlement?._seed, null, { timeout: 120000 });
+  await p.getByRole('button', { name: /^Save to Library$/ }).first().waitFor({ timeout: 90000 });
+  console.log('OUTPUT tabs:', (await p.getByRole('tab').allInnerTexts()).join(' | '));
+  console.log('OUTPUT buttons:', (await p.getByRole('button').allInnerTexts()).filter(Boolean).map(s => s.replace(/\s+/g, ' ')).slice(0, 80).join(' | '));
+  await p.getByRole('button', { name: /^Save to Library$/ }).first().click(); await p.waitForTimeout(2500);
+  const id = await p.evaluate(() => JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id);
+  await p.goto(BASE + '/settlements/' + id); await p.waitForTimeout(6000);
+  console.log('DETAIL tabs:', (await p.getByRole('tab').allInnerTexts()).join(' | '));
+  console.log('DETAIL buttons:', (await p.getByRole('button').allInnerTexts()).filter(Boolean).map(s => s.replace(/\s+/g, ' ')).slice(0, 100).join(' | '));
+  console.log('DETAIL links:', (await p.getByRole('link').evaluateAll(els => els.map(e => e.textContent.trim() + '->' + e.getAttribute('href')))).slice(0, 60).join(' | '));
+  await p.screenshot({ path: OUT + '/explore-detail.png', fullPage: false });
+  await b.close();
+})().catch(e => { console.error(e); process.exit(1); });
