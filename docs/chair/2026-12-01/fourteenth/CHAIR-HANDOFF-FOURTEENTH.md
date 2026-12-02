@@ -1375,3 +1375,9 @@ finding outside the leak; pull request #74.
 - 02:45 UTC on 2026-12-02: SEED-CUT `ACK 129-S8`, `ACK 129-S9` (it holds S5 to S9). Committed locally: 129-S7 (13dea33fc); 129-S6's first item (b5f236ea2): the
   town page offers no Import on the owner's own closed town but "Forge your own"; the map page now does the same, by
   render, two mutants; it was not silent before (a refusal notice). It builds 129-S9's cure, then one TIP.
+- 02:47 UTC on 2026-12-02: SEED-CUT sent a SECOND finding of the same shape from the sweep 129-S9 asked for (rule 13: by message only; nothing of it here; this one
+  not limited to staff). RULING 129-S10, by message: no veto; cured in this tip as its own commit, on the same principle
+  as 129-S9; what an older honest file loses on import, measured; AND THE SHAPE CLOSED BY A MEASUREMENT, not a third
+  find: a planted, recognisable value in every place of an import file where such a value can sit; import; the whole
+  stored state of the account walked for it; every survivor listed with its reader and what that reader can generate;
+  a survivor something generates from is cured in this tip; the table is the point's proof of the owner's bar.
