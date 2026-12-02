@@ -1091,3 +1091,12 @@ finding outside the leak; pull request #74.
   token or a blank on a page must print its name; the 87 chains by home with an example each; (3) one line, nothing
   built: whether the rename's door refuses a name another power holds, and how small that would be; (4) the re-take;
   then `TIP? 124e`; a reader on that sha; the whole suite once on the joined tip.
+- 01:20 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-9`; building; its next message is its TIP.
+- 01:20 UTC on 2026-12-02: READER 130, two more messages (by message; rule 13). (i) It MEASURED the third test hole of 130-S6: the behaviour is as designed and no
+  free run results (a test hole, not a door): the builder was told to PIN it with a test and name it in one plain
+  sentence for the owner, and to change nothing there. (ii) ONE MORE SIBLING, CONFIRMED on PGlite on the line's whole
+  chain, on a table the point already treats; no page or edge function uses the road on either tree. **RULED 130-S9,
+  into the same last tip:** closed in the same guarded form beside 130-S4's first part; the staff's and the owner's
+  legitimate roads shown after it; the owner's one step gains its line. THE READER'S CENSUS, its own word: by its method
+  over the whole chain and both trees the class is now CLOSED (the six tables of 130-S3 and 130-S5 and this one rule).
+  The reader stays for the last tip's delta.
