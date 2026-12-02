@@ -66,6 +66,11 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   and to 211 (doors open before, closed after, safe twice, 204..212 then apply with no failure). Sent to the
   chair by message only.
 
+- RULING 130-S2 (2026-12-02): the stream's close is guarded; a refund needs nothing delivered; at most one refund
+  per run. Eight tests in `emptyOutput.test.ts`: 6 red on 60536f570, 73/73 after (Node shim of Deno); four
+  mutants red. 130-S1's three citation rows cleared (file 2,052 lines) and were deleted by the door. Gates again:
+  security 2,136 passed; lint the line's own four; census unmoved. UNVERIFIED: the edge runtime's own cancel.
+
 ## Done
 All of U1 to U7. TIP-130.md is the hand-in.
 
