@@ -1256,3 +1256,21 @@ finding outside the leak; pull request #74.
   fifth seat (session_019yED1RxwjRaW6sMxMYCJDV) was told CUT-3, pointed at the builder's brief, asked for the sixth
   reading when the tip comes, and asked to say at once if it sees a door the guard will miss or a failing chain that
   holds neither of the two acts.
+- 02:27 UTC on 2026-12-02: SEED-CUT, by message (a code read, not run): one more place where the value can be SERVED when an owner turns a share switch on; outside
+  the owner's bar; not built; held as a named limit.
+- 02:27 UTC on 2026-12-02: **`TIP? 129` 39ff911a43fb16c0624f5c4ebdeebaac450f3518 (SEED-CUT; the remote tip checked by the chair): IT BUILT 129-S4 BEFORE THE
+  WITHDRAWAL (129-S5) REACHED IT; RULING 129-S8: THE WORK STAYS.** Its claims: U4c (the import writes a stored default
+  name plain; a shape arm prints and re-exports plain; red at f362a9561; 2 mutants; 9 near misses left alone); U2b (one
+  door for both export files; the value search over 1,800 C and V towns and 50 realms: every town twice at f362a9561, 0
+  at the tip; 3 mutants red); the stored receipt not printed (the history page and the PDF: 0 hits); a re-imported
+  town's restore, reroll, history page and PDF byte-equal on 3 births; births 1,800 of 1,800; `tests/lint` and the
+  phone census the line's own four; typechecks at their ceilings; first paint -339 raw against the line; the
+  import-graph slice of the five changed files: the same nine reds at f362a9561 and at the tip (one of them,
+  heraldKnowledgeDeskGolden, it reads as date-driven and the line's own: it is among the line's 60); U4c and U2b
+  cherry-pick clean onto master in sequence. **RULED 129-S8:** U4c and U2b STAY (built, proven, harmless; they make two
+  of the point's claims true; a revert would cost more); 129-S5's stop and its downward correction of the second unit's
+  claim are OVERTAKEN; THE BAR IS STILL THE OWNER'S (the input side decides). STILL OWED in one last small delta: the
+  builder's own executed list of every way to hand the website a seed (an edited-and-imported file above all), 129-S6's
+  two items, 129-S7's one line. PASSED to READER 129 as a delta (asked: its own value search on the files; its import
+  case and the near misses; whether redacting the value inside every string can mangle a legitimate string, by an
+  export-import round trip on 50 towns and 10 realms).
