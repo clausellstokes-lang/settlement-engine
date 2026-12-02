@@ -1,0 +1,8 @@
+#!/bin/bash
+# READER 124d (fifth seat): after the census's check (queue 33): the two reds JOIN B reported at 81fdbffcb, at the tip (t8) and at 3ee4b445c (t7). One heavy run at a time.
+until grep -q "^done" /home/user/r5/out/queue33.progress 2>/dev/null; do sleep 5; done
+for T in t8 t7; do for f in tests/store/personRenameDuringAdvance.test.js tests/store/personRenameAiCopyServerBar.test.js; do
+  (cd /home/user/wt/$T && npx vitest run --maxWorkers=1 $f > /home/user/r5/out8/red-$T-$(basename $f).log 2>&1; echo "exit=$?" >> /home/user/r5/out8/red-$T-$(basename $f).log)
+  echo "$T $(basename $f) $(tail -1 /home/user/r5/out8/red-$T-$(basename $f).log) $(date -u +%H:%M:%S)" >> /home/user/r5/out/queue32.progress
+done; done
+echo "done $(date -u)" >> /home/user/r5/out/queue32.progress

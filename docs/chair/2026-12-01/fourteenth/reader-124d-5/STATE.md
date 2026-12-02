@@ -112,6 +112,11 @@
 | `tests/lint` whole at the tip (15:20 to 15:43 UTC) | 3,458 of 3,462: exactly 3ee4b445c's (the line's) four failures by name |
 | births at the tip (15:43 to 15:49 UTC) | 1,800 of 1,800 equal to the line's and to 3ee4b445c's |
 | **the chair's (2) sent at about 15:50 UTC (delivered)** | the deletion: the recipes refused; the put-backs pass; one plain act newly refused ("Ahau"); the by-home class still through, the line's in equal or greater measure |
+| **the chair's RULING K12-S41 (about 15:53 UTC)** | the deletion accepted; "Ahau" named L19, the by-home residue named L20; the builder to land EXACTLY the cure8 removal plus tests, and JOIN B's two reds, in one sha by 16:30 UTC; then only its delta |
+| my build of the tip (15:49 UTC), first paint | raw 1,213,044, byte for byte 3ee4b445c's (+1,259 against the line); gzip 387,564, Brotli 325,319; the eager set 348, identical |
+| the class counted over C and V (15:49 to 16:23 UTC: `zz_r8_census` at the tip, each candidate confirmed by the deletion's guard, `zz_r8_census2`) | 7 persons in 6 towns of 1,800 (C 3, V 4: "Maize" 3, "Quetzal" 2, "May", "Pilgrim"), each one word of his own standing in the town's economy or institution prose; 140 candidates, the rest shielded (nothing moves) |
+| JOIN B's (a) at the tip (16:23 UTC) | `personRenameDuringAdvance` (a) RED: the call carries `selfId: "npc.1"`, the assertion lacks it (stale; the same call at 3ee4b445c). (1) and 3ee4b445c's column: queue 32, running |
+| `sixth/CONFIRMATION-READER-124D.md` written (about 16:24 UTC) | STANDS WITH NAMED LIMITS on 81fdbffcb as it stands: the class (K12-S39), L20 (K12-S41), L3; the predicates of the class, L19 and L20 |
 
 ## NEXT
-- (3): my build and first paint (queue 30), the class counted over C and V (queue 31); then the word on 81fdbffcb (at most 120 words).
+- Send the word (at most 120 words, first line `READER 124d CONFIRMATION: STANDS WITH NAMED LIMITS on 81fdbffcb`), naming this branch's pushed head; then mark it sent; then the new sha's delta when it comes.

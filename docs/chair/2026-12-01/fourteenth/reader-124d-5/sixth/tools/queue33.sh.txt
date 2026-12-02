@@ -1,0 +1,6 @@
+#!/bin/bash
+# READER 124d (fifth seat): after the census (queue 31): each census candidate put to the deletion's guard (cure8). Light (only the towns with candidates).
+# (as it ran, 16:21 to 16:23 UTC: an edit of this file made while it waited did not reach the running shell)
+until grep -q "^done" /home/user/r5/out/queue31.progress 2>/dev/null; do sleep 5; done
+(cd /home/user/wt/cure8 && cp /home/user/r5/probes/zz_r8_census2.test.js tests/domain/ && env PLANDIR=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans CANDIDATES=/home/user/r5/out8/census-t8.jsonl OUT=/home/user/r5/out8/census2-cure8.jsonl npx vitest run --maxWorkers=1 tests/domain/zz_r8_census2.test.js > /home/user/r5/out8/census2-cure8.log 2>&1; echo "exit=$?" >> /home/user/r5/out8/census2-cure8.log; rm -f tests/domain/zz_r8_census2.test.js); echo "census2 $(tail -1 /home/user/r5/out8/census2-cure8.log) $(date -u +%H:%M:%S)" >> /home/user/r5/out/queue33.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue33.progress
