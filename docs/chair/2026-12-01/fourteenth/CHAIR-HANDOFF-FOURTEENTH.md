@@ -2466,3 +2466,15 @@ finding outside the leak; pull request #74.
 - 13:31 UTC on 2026-12-02: **#78 (the git-fixture door on the new master): CI ALL GREEN ON 122e8208a AT THE FIRST ATTEMPT (every job, the three required checks
   among them; the browser job did not time out this time); marked READY FOR REVIEW; merging is the owner's hand (no word given).** MASTER's
   CI on ee77c6715 (the merge of #77): every job green. Vercel's daily limit refused #78's preview (not a required check).
+- 13:36 UTC on 2026-12-02: **JOIN B STOPPED ITSELF ON ONE RED AND PLACED IT (13:35, 13:36): IT IS 124e's OWN, UNREPORTED; RULING JB-2.** 124e merged at 6383ee84d
+  (the only conflict the lighting census; the wiring census by its door 1,494 to 1,496; births 1,800 of 1,800); its 28 test files on the
+  merged tree: 316 passed, 4 red: three the line's (A3, A4, A7 of `tests/property/editCorpusRatchet.test.js`), and ONE not on the base's
+  list: "A8 the family declared instruments hold at this seam" ("factionRename.js HAS src/ importers: expected 5 to be 4"): RED AT 124e's
+  OWN TIP a3fce7863 run alone: 124e-10's guard (`src/domain/powerNameHeld.js`, 7e3756381) is a fifth importer; 124e's TIP called A8
+  green because that gate ran before the guard; the reader's slice and `tests/lint` did not hold it. It moves no birth. **RULED JB-2:**
+  carried red BY NAME through the remaining merges; AFTER THE LAST MERGE the joiner lists the `src` importers of `factionRename.js` on
+  the merged tree and sets the pinned count to the measured figure in its own commit, each importer and its point named (the chair's
+  signing; 124d may add one too); an importer no TIP explains stops it. No new sha from 124e. 127's merge is resolved by JB-1 on a side
+  worktree (81784b812) and comes onto the branch next. POWER-CASCADE 2 asked for any other gate it ran before the guard and not after.
+  A LESSON: a builder's gates are re-run AT THE TIP, after the last code commit; the readers' asks say "the builder's whole touching set at
+  the tip", not only `tests/lint` and a slice.
