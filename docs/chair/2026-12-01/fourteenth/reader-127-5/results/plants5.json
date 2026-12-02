@@ -1,0 +1,3047 @@
+[
+ {
+  "id": "P1:C/dp-city-10",
+  "label": "P1 127-36a a free title, a woman",
+  "set": {
+   "title": "Mother Superior"
+  },
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | Mother Superior | Religious Authorities | 7 |\\n| Yax Koh ",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | Mother Superior | Religious Authorities | 7 |\\n| Yax Koh ",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | Mother Superior | Religious Authorities | 7 |\\n| Yax Koh ",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | Mother Superior | Religious Authorities | 7 |\\n| Yax Koh ",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P2:C/dp-city-2",
+  "label": "P2 127-36a a free title, a man",
+  "set": {
+   "title": "Father Abbot"
+  },
+  "tip": {
+   "views": [
+    "Klaus Ritter",
+    "Connection: Senior Priest Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "shareViews": [
+    "Connection: Senior Priest Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Klaus Ritter",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "dmShareViews": [
+    "Klaus Ritter",
+    "Connection: Senior Priest Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "pdfvm": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "foundryDraft": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | Father Abbot | Religious Authorities | 4 |\\n| Yohan Ihle ",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Klaus Ritter - the dean"
+   ],
+   "worldBookPlayer": [
+    "Klaus Ritter - the dean"
+   ],
+   "foundry": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | Father Abbot | Religious Authorities | 4 |\\n| Yohan Ihle ",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff · Mutual Leverage",
+    "  Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter · Mutual Leverage",
+    "  Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "grounding": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now."
+   ],
+   "search": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more"
+   ],
+   "session": [
+    "Klaus RitterPWR 4"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Klaus Ritter",
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "shareViews": [
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Klaus Ritter",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "dmShareViews": [
+    "Klaus Ritter",
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "pdfvm": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "foundryDraft": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | Father Abbot | Religious Authorities | 4 |\\n| Yohan Ihle ",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Klaus Ritter - the dean"
+   ],
+   "worldBookPlayer": [
+    "Klaus Ritter - the dean"
+   ],
+   "foundry": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | Father Abbot | Religious Authorities | 4 |\\n| Yohan Ihle ",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff · Mutual Leverage",
+    "  Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter · Mutual Leverage",
+    "  Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "grounding": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now."
+   ],
+   "search": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more"
+   ],
+   "session": [
+    "Klaus RitterPWR 4"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P3:V/dp-village-126",
+  "label": "P3 127-36b one of 127s forms on another faces card (the office woman)",
+  "set": {
+   "title": "the senior priestess"
+  },
+  "tip": {
+   "views": [
+    "Eadgyth Klein",
+    "Connection: Elder Priestess Eadgyth Klein, the senior priestess",
+    "The seatEadgyth Klein, the senior priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the senior priestess, holds its seat. Safety and prosperit",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Head · Eadgyth Klein, the senior priestess",
+    "Eadgyth Klein, the senior priestess",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "shareViews": [
+    "Connection: Elder Priestess Eadgyth Klein, the senior priestess",
+    "The seatEadgyth Klein, the senior priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Eadgyth Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "dmShareViews": [
+    "Eadgyth Klein",
+    "Connection: Elder Priestess Eadgyth Klein, the senior priestess",
+    "The seatEadgyth Klein, the senior priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "pdfvm": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own.",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have "
+   ],
+   "foundryDraft": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priestess · Holds the seat): Wants to make sure ev",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the senior priestess | Priestly Guidance | 8 |\\n| Egilber",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the s",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "worldBook": [
+    "Eadgyth Klein - Elder Priestess"
+   ],
+   "worldBookPlayer": [
+    "Eadgyth Klein - Elder Priestess"
+   ],
+   "tonightPlayers": [
+    "Eadgyth Klein"
+   ],
+   "foundry": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priestess · Holds the seat): Wants to make sure ev",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the senior priestess | Priestly Guidance | 8 |\\n| Egilber",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the s",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "pdf": [
+    "Eadgyth Klein",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the senior priestess, holds its seat. Safety and prosperit",
+    "Head · Eadgyth Klein, the senior priestess",
+    "Eadgyth Klein and Fastrada Wagner · Mentor and Successor",
+    "  Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber and Eadgyth Klein · Mentor and Successor",
+    "  Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "tonight": [
+    "Eadgyth Klein"
+   ],
+   "grounding": [
+    "Eadgyth Klein",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right."
+   ],
+   "voices": [
+    "Eadgyth Klein, the senior priestess"
+   ],
+   "search": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa"
+   ],
+   "session": [
+    "Eadgyth Klein"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Eadgyth Klein",
+    "Connection: Elder Priest Eadgyth Klein, the senior priestess",
+    "The seatEadgyth Klein, the senior priestess and Elder Priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the senior priestess and Elder Priest, holds its seat. Saf",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Head · Eadgyth Klein, the senior priestess",
+    "Eadgyth Klein, the senior priestess",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "shareViews": [
+    "Connection: Elder Priest Eadgyth Klein, the senior priestess",
+    "The seatEadgyth Klein, the senior priestess and Elder Priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Eadgyth Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "dmShareViews": [
+    "Eadgyth Klein",
+    "Connection: Elder Priest Eadgyth Klein, the senior priestess",
+    "The seatEadgyth Klein, the senior priestess and Elder Priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "pdfvm": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own.",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won"
+   ],
+   "foundryDraft": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the senior priestess | Priestly Guidance | 8 |\\n| Egilber",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the s",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "worldBook": [
+    "Eadgyth Klein - Elder Priest"
+   ],
+   "worldBookPlayer": [
+    "Eadgyth Klein - Elder Priest"
+   ],
+   "tonightPlayers": [
+    "Eadgyth Klein"
+   ],
+   "foundry": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the senior priestess | Priestly Guidance | 8 |\\n| Egilber",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the s",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "pdf": [
+    "Eadgyth Klein",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the senior priestess and Elder Priest, holds its seat. Saf",
+    "Head · Eadgyth Klein, the senior priestess",
+    "Eadgyth Klein and Fastrada Wagner · Mentor and Successor",
+    "  Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber and Eadgyth Klein · Mentor and Successor",
+    "  Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "tonight": [
+    "Eadgyth Klein"
+   ],
+   "grounding": [
+    "Eadgyth Klein",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right."
+   ],
+   "voices": [
+    "Eadgyth Klein, the senior priestess"
+   ],
+   "search": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa"
+   ],
+   "session": [
+    "Eadgyth Klein"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P4:C/dp-city-10",
+  "label": "P4 127-36c a title emptied",
+  "set": {
+   "title": ""
+  },
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the c",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the c",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P5:C/dp-city-10",
+  "label": "P5 a typed title equal to a form of ANOTHER face",
+  "set": {
+   "title": "the senior priestess"
+  },
+  "tip": {
+   "views": [
+    "Yax Koh",
+    "Connection: Chief Priest Yax Koh",
+    "Mentor and SuccessorYax Koh",
+    "Yax Koh, the senior priestess",
+    "Yax Koh holds a tie to them: Genuine Respect",
+    "Yaxal JalachMentor and SuccessorYax Koh",
+    "Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax KohGenuine RespectTun Bacab",
+    "Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor",
+    "ew growth. Its keeping falls to the great temple; Yax Koh, the senior priestess, presides.",
+    "urs the dead. It is kept by the great temple, and Yax Koh, the senior priestess, presides. A good share of what Uaymt"
+   ],
+   "shareViews": [
+    "Connection: Chief Priest Yax Koh",
+    "Mentor and SuccessorYax Koh",
+    "Yax Koh",
+    "Yax Koh holds a tie to them: Genuine Respect",
+    "Yaxal JalachMentor and SuccessorYax Koh",
+    "Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax KohGenuine RespectTun Bacab",
+    "Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor"
+   ],
+   "dmShareViews": [
+    "Yax Koh",
+    "Connection: Chief Priest Yax Koh",
+    "Mentor and SuccessorYax Koh",
+    "Yax Koh holds a tie to them: Genuine Respect",
+    "Yaxal JalachMentor and SuccessorYax Koh",
+    "Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax KohGenuine RespectTun Bacab",
+    "Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor"
+   ],
+   "pdfvm": [
+    "ss on to someone new what passed between them and Yax Koh.",
+    "Yax Koh",
+    "Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor"
+   ],
+   "foundryDraft": [
+    "senior priestess | Religious Authorities | 7 |\\n| Yax Koh | the senior priestess | Religious Authorities | 4 |\\n| Itz",
+    "ers whenever one particular visitor stays away. *(Yax Koh)*\\n- A business rival has offered them a partnership with t"
+   ],
+   "worldBook": [
+    "Yax Koh - the bishop"
+   ],
+   "worldBookPlayer": [
+    "Yax Koh - the bishop"
+   ],
+   "foundry": [
+    "senior priestess | Religious Authorities | 7 |\\n| Yax Koh | the senior priestess | Religious Authorities | 4 |\\n| Itz",
+    "ers whenever one particular visitor stays away. *(Yax Koh)*\\n- A business rival has offered them a partnership with t"
+   ],
+   "pdf": [
+    "Yax Koh",
+    "Yaxal Jalach and Yax Koh · Mentor and Successor",
+    "  Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax Koh and Tun Bacab · Genuine Respect",
+    "  Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor"
+   ],
+   "voices": [
+    "Yax Koh, the senior priestess"
+   ],
+   "search": [
+    "ss on to someone new what passed between them and Yax Koh.",
+    "Yax Koh"
+   ],
+   "session": [
+    "Yax KohPWR 4"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Yax Koh",
+    "Connection: Bishop Yax Koh",
+    "Mentor and SuccessorYax Koh",
+    "Yax Koh, the senior priestess",
+    "Yax Koh holds a tie to them: Genuine Respect",
+    "Yaxal JalachMentor and SuccessorYax Koh",
+    "Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax KohGenuine RespectTun Bacab",
+    "Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor",
+    "s new growth. Its keeping falls to the cathedral; Yax Koh, the bishop, presides.",
+    "onours the dead. It is kept by the cathedral, and Yax Koh, the bishop, presides. A good share of what Uaymtzal takes "
+   ],
+   "shareViews": [
+    "Connection: Bishop Yax Koh",
+    "Mentor and SuccessorYax Koh",
+    "Yax Koh",
+    "Yax Koh holds a tie to them: Genuine Respect",
+    "Yaxal JalachMentor and SuccessorYax Koh",
+    "Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax KohGenuine RespectTun Bacab",
+    "Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor"
+   ],
+   "dmShareViews": [
+    "Yax Koh",
+    "Connection: Bishop Yax Koh",
+    "Mentor and SuccessorYax Koh",
+    "Yax Koh holds a tie to them: Genuine Respect",
+    "Yaxal JalachMentor and SuccessorYax Koh",
+    "Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax KohGenuine RespectTun Bacab",
+    "Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor"
+   ],
+   "pdfvm": [
+    "ss on to someone new what passed between them and Yax Koh.",
+    "Yax Koh",
+    "Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor"
+   ],
+   "foundryDraft": [
+    " Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the senior priestess | Religious Authorities | 4 |\\n| Itz",
+    "ers whenever one particular visitor stays away. *(Yax Koh)*\\n- A business rival has offered them a partnership with t"
+   ],
+   "worldBook": [
+    "Yax Koh - the bishop"
+   ],
+   "worldBookPlayer": [
+    "Yax Koh - the bishop"
+   ],
+   "foundry": [
+    " Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the senior priestess | Religious Authorities | 4 |\\n| Itz",
+    "ers whenever one particular visitor stays away. *(Yax Koh)*\\n- A business rival has offered them a partnership with t"
+   ],
+   "pdf": [
+    "Yax Koh",
+    "Yaxal Jalach and Yax Koh · Mentor and Successor",
+    "  Yaxal Jalach vouched for Yax Koh when nobody else would. Yax Koh's first post came from that",
+    "Yax Koh corrected Yaxal Jalach in public last month, and was right.",
+    "Yax Koh and Tun Bacab · Genuine Respect",
+    "  Yax Koh and Tun Bacab have each watched the other do good work. The",
+    "Yax Koh and Tun Bacab are about to be on opposite sides of an impor"
+   ],
+   "voices": [
+    "Yax Koh, the senior priestess"
+   ],
+   "search": [
+    "ss on to someone new what passed between them and Yax Koh.",
+    "Yax Koh"
+   ],
+   "session": [
+    "Yax KohPWR 4"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P6a:C/dp-city-10",
+  "label": "P6a a form with different case",
+  "set": {
+   "title": "The Senior Priestess"
+  },
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | The Senior Priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | The Senior Priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | The Senior Priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | The Senior Priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P6b:C/dp-city-10",
+  "label": "P6b a form with different spacing",
+  "set": {
+   "title": "the senior  priestess"
+  },
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior  priestess | Religious Authorities | 7 |\\n| Ya",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior  priestess | Religious Authorities | 7 |\\n| Ya",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior  priestess | Religious Authorities | 7 |\\n| Ya",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior  priestess | Religious Authorities | 7 |\\n| Ya",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P7:C/dp-city-10",
+  "label": "P7 a title in another languages form",
+  "set": {
+   "title": "die Oberpriesterin"
+  },
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | die Oberpriesterin | Religious Authorities | 7 |\\n| Yax K",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | die Oberpriesterin | Religious Authorities | 7 |\\n| Yax K",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | die Oberpriesterin | Religious Authorities | 7 |\\n| Yax K",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | die Oberpriesterin | Religious Authorities | 7 |\\n| Yax K",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P8:C/dp-city-2",
+  "label": "P8 a man given her form by hand",
+  "set": {
+   "title": "the senior priestess"
+  },
+  "tip": {
+   "views": [
+    "Klaus Ritter",
+    "Connection: Senior Priestess Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "shareViews": [
+    "Connection: Senior Priestess Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Klaus Ritter",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "dmShareViews": [
+    "Klaus Ritter",
+    "Connection: Senior Priestess Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "pdfvm": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "foundryDraft": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priestess | Religious Authorities | 4 |\\n| Yoh",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Klaus Ritter - the senior priestess"
+   ],
+   "worldBookPlayer": [
+    "Klaus Ritter - the senior priestess"
+   ],
+   "foundry": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priestess | Religious Authorities | 4 |\\n| Yoh",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff · Mutual Leverage",
+    "  Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter · Mutual Leverage",
+    "  Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "grounding": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now."
+   ],
+   "search": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more"
+   ],
+   "session": [
+    "Klaus RitterPWR 4"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Klaus Ritter",
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "shareViews": [
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Klaus Ritter",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "dmShareViews": [
+    "Klaus Ritter",
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "pdfvm": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "foundryDraft": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priestess | Religious Authorities | 4 |\\n| Yoh",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Klaus Ritter - the dean"
+   ],
+   "worldBookPlayer": [
+    "Klaus Ritter - the dean"
+   ],
+   "foundry": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priestess | Religious Authorities | 4 |\\n| Yoh",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff · Mutual Leverage",
+    "  Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter · Mutual Leverage",
+    "  Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "grounding": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now."
+   ],
+   "search": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more"
+   ],
+   "session": [
+    "Klaus RitterPWR 4"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P9:C/dp-city-10",
+  "label": "P9 a woman given the mans form",
+  "set": {
+   "title": "the senior priest"
+  },
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Senior Priest Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priest | Religious Authorities | 7 |\\n| Yax Ko",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the senior priest"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the senior priest"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priest | Religious Authorities | 7 |\\n| Yax Ko",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priest | Religious Authorities | 7 |\\n| Yax Ko",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priest | Religious Authorities | 7 |\\n| Yax Ko",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P10:C/dp-city-10",
+  "label": "P10 a card whose gender is changed after birth",
+  "set": {
+   "gender": "male"
+  },
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Senior Priestess Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Senior Priestess Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Senior Priestess Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the senior priestess"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the senior priestess"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P11:V/dp-village-126",
+  "label": "P11 the DM types her printed office into the role (the product edit)",
+  "set": {
+   "role": "Elder Priestess"
+  },
+  "tip": {
+   "views": [
+    "Eadgyth Klein",
+    "Connection: Elder Priestess Eadgyth Klein, the priestess",
+    "The seatEadgyth Klein, the priestess and Elder Priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess and Elder Priestess, holds its seat. Safety ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Head · Eadgyth Klein, the priestess",
+    "Eadgyth Klein, the priestess",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "shareViews": [
+    "Connection: Elder Priestess Eadgyth Klein, the priestess",
+    "The seatEadgyth Klein, the priestess and Elder Priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Eadgyth Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "dmShareViews": [
+    "Eadgyth Klein",
+    "Connection: Elder Priestess Eadgyth Klein, the priestess",
+    "The seatEadgyth Klein, the priestess and Elder Priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "pdfvm": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own.",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have "
+   ],
+   "foundryDraft": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priestess · Holds the seat): Wants to make sure ev",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the priestess | Priestly Guidance | 8 |\\n| Egilbert Klein",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the p",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "worldBook": [
+    "Eadgyth Klein - Elder Priestess"
+   ],
+   "worldBookPlayer": [
+    "Eadgyth Klein - Elder Priestess"
+   ],
+   "tonightPlayers": [
+    "Eadgyth Klein"
+   ],
+   "foundry": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priestess · Holds the seat): Wants to make sure ev",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the priestess | Priestly Guidance | 8 |\\n| Egilbert Klein",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the p",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "pdf": [
+    "Eadgyth Klein",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess and Elder Priestess, holds its seat. Safety ",
+    "Head · Eadgyth Klein, the priestess",
+    "Eadgyth Klein and Fastrada Wagner · Mentor and Successor",
+    "  Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber and Eadgyth Klein · Mentor and Successor",
+    "  Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "tonight": [
+    "Eadgyth Klein"
+   ],
+   "grounding": [
+    "Eadgyth Klein",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right."
+   ],
+   "voices": [
+    "Eadgyth Klein, the priestess"
+   ],
+   "search": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa"
+   ],
+   "session": [
+    "Eadgyth Klein"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Eadgyth Klein",
+    "Connection: Elder Priestess Eadgyth Klein, the priest",
+    "The seatEadgyth Klein, the priest and Elder Priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest and Elder Priestess, holds its seat. Safety and",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Head · Eadgyth Klein, the priest",
+    "Eadgyth Klein, the priest",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "shareViews": [
+    "Connection: Elder Priestess Eadgyth Klein, the priest",
+    "The seatEadgyth Klein, the priest and Elder Priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Eadgyth Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "dmShareViews": [
+    "Eadgyth Klein",
+    "Connection: Elder Priestess Eadgyth Klein, the priest",
+    "The seatEadgyth Klein, the priest and Elder Priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "pdfvm": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own.",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won"
+   ],
+   "foundryDraft": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priestess · Holds the seat): Wants to make sure ev",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the priest | Priestly Guidance | 8 |\\n| Egilbert Klein | ",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the p",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "worldBook": [
+    "Eadgyth Klein - Elder Priestess"
+   ],
+   "worldBookPlayer": [
+    "Eadgyth Klein - Elder Priestess"
+   ],
+   "tonightPlayers": [
+    "Eadgyth Klein"
+   ],
+   "foundry": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priestess · Holds the seat): Wants to make sure ev",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the priest | Priestly Guidance | 8 |\\n| Egilbert Klein | ",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the p",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "pdf": [
+    "Eadgyth Klein",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest and Elder Priestess, holds its seat. Safety and",
+    "Head · Eadgyth Klein, the priest",
+    "Eadgyth Klein and Fastrada Wagner · Mentor and Successor",
+    "  Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber and Eadgyth Klein · Mentor and Successor",
+    "  Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "tonight": [
+    "Eadgyth Klein"
+   ],
+   "grounding": [
+    "Eadgyth Klein",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right."
+   ],
+   "voices": [
+    "Eadgyth Klein, the priest"
+   ],
+   "search": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa"
+   ],
+   "session": [
+    "Eadgyth Klein"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P12:V/dp-village-126",
+  "label": "P12 the office woman with a free title",
+  "set": {
+   "title": "Mother Superior"
+  },
+  "tip": {
+   "views": [
+    "Eadgyth Klein",
+    "Connection: Elder Priest Eadgyth Klein, Mother Superior",
+    "The seatEadgyth Klein, Mother Superior",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, Mother Superior, holds its seat. Safety and prosperity hav",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Head · Eadgyth Klein, Mother Superior",
+    "Eadgyth Klein, Mother Superior",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "shareViews": [
+    "Connection: Elder Priest Eadgyth Klein, Mother Superior",
+    "The seatEadgyth Klein, Mother Superior",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Eadgyth Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "dmShareViews": [
+    "Eadgyth Klein",
+    "Connection: Elder Priest Eadgyth Klein, Mother Superior",
+    "The seatEadgyth Klein, Mother Superior",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "pdfvm": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own.",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have "
+   ],
+   "foundryDraft": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | Mother Superior | Priestly Guidance | 8 |\\n| Egilbert Kle",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** Mothe",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "worldBook": [
+    "Eadgyth Klein - Elder Priest"
+   ],
+   "worldBookPlayer": [
+    "Eadgyth Klein - Elder Priest"
+   ],
+   "tonightPlayers": [
+    "Eadgyth Klein"
+   ],
+   "foundry": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | Mother Superior | Priestly Guidance | 8 |\\n| Egilbert Kle",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** Mothe",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "pdf": [
+    "Eadgyth Klein",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, Mother Superior, holds its seat. Safety and prosperity hav",
+    "Head · Eadgyth Klein, Mother Superior",
+    "Eadgyth Klein and Fastrada Wagner · Mentor and Successor",
+    "  Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber and Eadgyth Klein · Mentor and Successor",
+    "  Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "tonight": [
+    "Eadgyth Klein"
+   ],
+   "grounding": [
+    "Eadgyth Klein",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right."
+   ],
+   "voices": [
+    "Eadgyth Klein, Mother Superior"
+   ],
+   "search": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa"
+   ],
+   "session": [
+    "Eadgyth Klein"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Eadgyth Klein",
+    "Connection: Elder Priest Eadgyth Klein, Mother Superior",
+    "The seatEadgyth Klein, Mother Superior and Elder Priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, Mother Superior and Elder Priest, holds its seat. Safety a",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Head · Eadgyth Klein, Mother Superior",
+    "Eadgyth Klein, Mother Superior",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "shareViews": [
+    "Connection: Elder Priest Eadgyth Klein, Mother Superior",
+    "The seatEadgyth Klein, Mother Superior and Elder Priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Eadgyth Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "dmShareViews": [
+    "Eadgyth Klein",
+    "Connection: Elder Priest Eadgyth Klein, Mother Superior",
+    "The seatEadgyth Klein, Mother Superior and Elder Priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "pdfvm": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own.",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won"
+   ],
+   "foundryDraft": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | Mother Superior | Priestly Guidance | 8 |\\n| Egilbert Kle",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** Mothe",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "worldBook": [
+    "Eadgyth Klein - Elder Priest"
+   ],
+   "worldBookPlayer": [
+    "Eadgyth Klein - Elder Priest"
+   ],
+   "tonightPlayers": [
+    "Eadgyth Klein"
+   ],
+   "foundry": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | Mother Superior | Priestly Guidance | 8 |\\n| Egilbert Kle",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** Mothe",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "pdf": [
+    "Eadgyth Klein",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, Mother Superior and Elder Priest, holds its seat. Safety a",
+    "Head · Eadgyth Klein, Mother Superior",
+    "Eadgyth Klein and Fastrada Wagner · Mentor and Successor",
+    "  Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber and Eadgyth Klein · Mentor and Successor",
+    "  Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "tonight": [
+    "Eadgyth Klein"
+   ],
+   "grounding": [
+    "Eadgyth Klein",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right."
+   ],
+   "voices": [
+    "Eadgyth Klein, Mother Superior"
+   ],
+   "search": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa"
+   ],
+   "session": [
+    "Eadgyth Klein"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P0:C/dp-city-10",
+  "label": "P0 control: no plant",
+  "set": {},
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Senior Priestess Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Senior Priestess Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Senior Priestess Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the senior priestess"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the senior priestess"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Dean Lakin Tzuc",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - the dean"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - the dean"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P0b:C/dp-city-2",
+  "label": "P0b control: no plant",
+  "set": {},
+  "tip": {
+   "views": [
+    "Klaus Ritter",
+    "Connection: Senior Priest Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "shareViews": [
+    "Connection: Senior Priest Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Klaus Ritter",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "dmShareViews": [
+    "Klaus Ritter",
+    "Connection: Senior Priest Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "pdfvm": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "foundryDraft": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priest | Religious Authorities | 4 |\\n| Yohan ",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Klaus Ritter - the senior priest"
+   ],
+   "worldBookPlayer": [
+    "Klaus Ritter - the senior priest"
+   ],
+   "foundry": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priest | Religious Authorities | 4 |\\n| Yohan ",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff · Mutual Leverage",
+    "  Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter · Mutual Leverage",
+    "  Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "grounding": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now."
+   ],
+   "search": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more"
+   ],
+   "session": [
+    "Klaus RitterPWR 4"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Klaus Ritter",
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "shareViews": [
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Klaus Ritter",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "dmShareViews": [
+    "Klaus Ritter",
+    "Connection: Dean Klaus Ritter",
+    "↳3 members · first Klaus Ritter · second Johann Mayer · third Volker Meyer",
+    "Mutual LeverageKlaus Ritter",
+    "Wants Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter holds a tie to them: Mutual Leverage",
+    "Klaus RitterMutual LeverageVolker Pfaff",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina WirthMutual LeverageKlaus Ritter",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "pdfvm": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "foundryDraft": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the dean | Religious Authorities | 4 |\\n| Yohan Ihle | th",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Klaus Ritter - the dean"
+   ],
+   "worldBookPlayer": [
+    "Klaus Ritter - the dean"
+   ],
+   "foundry": [
+    " | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the dean | Religious Authorities | 4 |\\n| Yohan Ihle | th",
+    "quest, and the other family has just found out. *(Klaus Ritter)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff · Mutual Leverage",
+    "  Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter · Mutual Leverage",
+    "  Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more",
+    "Wilhelmina Wirth has asked Klaus Ritter for a second favour before repaying the first, which would "
+   ],
+   "grounding": [
+    "Klaus Ritter",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now."
+   ],
+   "search": [
+    "Klaus Ritter",
+    "Be the one Klaus Ritter sends whenever something must be done for the Religious Aut",
+    "Klaus Ritter and Volker Pfaff deal with each other slowly and politely, ",
+    "r Pfaff has recently secured something that makes Klaus Ritter's hold obsolete. The politeness continues, for now.",
+    "Wilhelmina Wirth and Klaus Ritter trade favours on a strict count. Neither has ever been more"
+   ],
+   "session": [
+    "Klaus RitterPWR 4"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P0c:V/dp-village-126",
+  "label": "P0c control: no plant",
+  "set": {},
+  "tip": {
+   "views": [
+    "Eadgyth Klein",
+    "Connection: Elder Priestess Eadgyth Klein, the priestess",
+    "The seatEadgyth Klein, the priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Head · Eadgyth Klein, the priestess",
+    "Eadgyth Klein, the priestess",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "shareViews": [
+    "Connection: Elder Priestess Eadgyth Klein, the priestess",
+    "The seatEadgyth Klein, the priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Eadgyth Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "dmShareViews": [
+    "Eadgyth Klein",
+    "Connection: Elder Priestess Eadgyth Klein, the priestess",
+    "The seatEadgyth Klein, the priestess",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "pdfvm": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own.",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have "
+   ],
+   "foundryDraft": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priestess · Holds the seat): Wants to make sure ev",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the priestess | Priestly Guidance | 8 |\\n| Egilbert Klein",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the p",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "worldBook": [
+    "Eadgyth Klein - Elder Priestess"
+   ],
+   "worldBookPlayer": [
+    "Eadgyth Klein - Elder Priestess"
+   ],
+   "tonightPlayers": [
+    "Eadgyth Klein"
+   ],
+   "foundry": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priestess · Holds the seat): Wants to make sure ev",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the priestess | Priestly Guidance | 8 |\\n| Egilbert Klein",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the p",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "pdf": [
+    "Eadgyth Klein",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have ",
+    "Head · Eadgyth Klein, the priestess",
+    "Eadgyth Klein and Fastrada Wagner · Mentor and Successor",
+    "  Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber and Eadgyth Klein · Mentor and Successor",
+    "  Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "tonight": [
+    "Eadgyth Klein"
+   ],
+   "grounding": [
+    "Eadgyth Klein",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right."
+   ],
+   "voices": [
+    "Eadgyth Klein, the priestess"
+   ],
+   "search": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa"
+   ],
+   "session": [
+    "Eadgyth Klein"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Eadgyth Klein",
+    "Connection: Elder Priest Eadgyth Klein, the priest",
+    "The seatEadgyth Klein, the priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Head · Eadgyth Klein, the priest",
+    "Eadgyth Klein, the priest",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "shareViews": [
+    "Connection: Elder Priest Eadgyth Klein, the priest",
+    "The seatEadgyth Klein, the priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Eadgyth Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "dmShareViews": [
+    "Eadgyth Klein",
+    "Connection: Elder Priest Eadgyth Klein, the priest",
+    "The seatEadgyth Klein, the priest",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "↳7 members · first Eadgyth Klein · second Cunigund Schmitt · third Egilbert Klein",
+    "Mentor and SuccessorEadgyth Klein",
+    "Eadgyth Klein holds a tie to them: Mentor and Successor",
+    "Secret: Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth KleinMentor and SuccessorFastrada Wagner",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha WeberMentor and SuccessorEadgyth Klein",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "pdfvm": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own.",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won"
+   ],
+   "foundryDraft": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the priest | Priestly Guidance | 8 |\\n| Egilbert Klein | ",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the p",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "worldBook": [
+    "Eadgyth Klein - Elder Priest"
+   ],
+   "worldBookPlayer": [
+    "Eadgyth Klein - Elder Priest"
+   ],
+   "tonightPlayers": [
+    "Eadgyth Klein"
+   ],
+   "foundry": [
+    " sawyer does not know.\\n\\n## People to voice\\n- **Eadgyth Klein** (Elder Priest · Holds the seat): Wants to make sure every",
+    "the militia captain | Priestly Guidance | 10 |\\n| Eadgyth Klein | the priest | Priestly Guidance | 8 |\\n| Egilbert Klein | ",
+    "NPC — Eadgyth Klein\n{\"name\":\"NPC — Eadgyth Klein\",\"markdown\":\"- **Role:** the p",
+    "or the novice. They&#39;re not sure what to do. *(Eadgyth Klein)*\\n- They signed for supplies that never arrived, and the m"
+   ],
+   "pdf": [
+    "Eadgyth Klein",
+    "Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won",
+    "Head · Eadgyth Klein, the priest",
+    "Eadgyth Klein and Fastrada Wagner · Mentor and Successor",
+    "  Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber and Eadgyth Klein · Mentor and Successor",
+    "  Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa",
+    "Eadgyth Klein has begun teaching Bertha Weber's methods as Klein's own."
+   ],
+   "tonight": [
+    "Eadgyth Klein"
+   ],
+   "grounding": [
+    "Eadgyth Klein",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right."
+   ],
+   "voices": [
+    "Eadgyth Klein, the priest"
+   ],
+   "search": [
+    "Eadgyth Klein",
+    "Was present when Eadgyth Klein did something they've never accounted for publicly. Neither",
+    "Eadgyth Klein vouched for Fastrada Wagner when nobody else would. Fastrad",
+    "Fastrada Wagner corrected Eadgyth Klein in public last month, and was right.",
+    "Bertha Weber once told a full room that Eadgyth Klein was the best pupil they had taught. Bertha Weber has not sa"
+   ],
+   "session": [
+    "Eadgyth Klein"
+   ]
+  },
+  "lineErr": null
+ },
+ {
+  "id": "P13:C/dp-city-10",
+  "label": "P13 the DM types the base office into a woman dean role (her title a woman form)",
+  "set": {
+   "role": "Elder Priest"
+  },
+  "tip": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Elder Priestess Lakin Tzuc, the senior priestess",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Elder Priestess Lakin Tzuc, the senior priestess",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Elder Priestess Lakin Tzuc, the senior priestess",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - Elder Priestess"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - Elder Priestess"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Yax",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "tipErr": null,
+  "line": {
+   "views": [
+    "Houses of worship · held by Lakin Tzuc",
+    "Lakin Tzuc",
+    "Connection: Elder Priest Lakin Tzuc, the dean",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "shareViews": [
+    "Connection: Elder Priest Lakin Tzuc, the dean",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "dmShareViews": [
+    "Lakin Tzuc",
+    "Connection: Elder Priest Lakin Tzuc, the dean",
+    "↳7 members · first Lakin Tzuc · second Acatl Holpop · third Teyacapan Puc",
+    "Lakin Tzuc holds a tie to them: Mentor and Successor",
+    "Lakin TzucMentor and SuccessorVenus Woman Cauac",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "pdfvm": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "foundryDraft": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "worldBook": [
+    "Lakin Tzuc - Elder Priest"
+   ],
+   "worldBookPlayer": [
+    "Lakin Tzuc - Elder Priest"
+   ],
+   "foundry": [
+    "t, held by Chan Moo\\n- Houses of worship, held by Lakin Tzuc\\n- Major hospital, held by Akna Cohuoh\\n\\n### If nothing is",
+    "he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b",
+    "hing they hadn&#39;t even started asking about. *(Lakin Tzuc)*\\n- Someone close to them has been ill in a way nobody can"
+   ],
+   "pdf": [
+    "Houses of worship, held by Lakin Tzuc.",
+    "Lakin Tzuc",
+    "Lakin Tzuc and Venus Woman Cauac · Mentor and Successor",
+    "  Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "grounding": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "search": [
+    "Lakin Tzuc",
+    "Venus Woman Cauac owes their place to Lakin Tzuc and has kept others from climbing the same way. The two of ",
+    "Lakin Tzuc has one favour left to call in, and is saving it. Venus Wom"
+   ],
+   "session": [
+    "Lakin TzucPWR 7",
+    "Lakin TzucNPCs"
+   ]
+  },
+  "lineErr": null
+ }
+]

@@ -117,3 +117,67 @@ Notifications read after set-up: none.
 - R3all, the surfaces, EVERY C+V town holding a woman of the dean, bishop or priest (714 towns: 813 women, 146 men, 205 sexless-face
   holders; PDF model, PDF, Foundry draft and full, World Book DM and players, Tonight both, grounding, voices, search, session):
   8,568 surfaces, 26,444,876 lines, 78,410 windows naming a woman: wrong 0, doubled 0.
+
+## (3) THE STORED-RECORD CLASS RENDERED (harness3 pages + surfaces3 on another tree's code; my oracle5s.mjs; 06:04-06:22)
+- R4, 80 LINE-SAVED towns (the office and title-role towns) opened at the TIP: 917 named page-surfaces for 107 people: faults 0
+  (no 127 form or new honorific beside anyone: the tip prints the line's pairs, Elder Priest / Priest / the priest; the dean /
+  Dean; the bishop / Bishop), two words 0.
+- R5, the same 80 towns SAVED AT 61c58ed56 (her form IN `role`) opened at the TIP: faults 0 (she prints her stored forms, never the
+  man's), BUT the seat phrase doubles on 38 of the 40 office-woman towns: "Eadgyth Klein, the priestess and Elder Priestess" (152
+  page lines + 38 governance surfaces; the other two seats stand empty and print the keeper "Acting Elder Priestess …, the
+  priestess"). Cause: `domain/people/cardPowers.js :: cardHatsOf` decides "the same office" by the last word of the house's
+  face ("priest") against the stored role's ("priestess"): a stored form fails the test, so title and office both print.
+- R6, 80 TIP-SAVED towns opened at the LINE (the roll-back): faults 0, but TWO WORDS for one person on one page: 324 of 917
+  named page-surfaces, 84 of 107 people, 77 of 80 towns (office women 238: "the priestess" beside "Elder Priest" and "Priest";
+  deans 48: "the dean" beside "the senior priestess"; bishops 20; priest-face women 13; granary 5). At the tip the same records
+  print one word (R1/R3: doubled 0).
+- No 127 commit is an ancestor of the line or of production master db832c892; neither holds 127's tables (git grep): records of
+  R5's class exist only where a lane tip ran.
+- R7, 40 towns SAVED AT PRODUCTION MASTER (db832c892; master's own people model: "High Priest", "Priest", "Village Priest", no
+  127 faces) rendered at the LINE and at the TIP (owner's, players', DM-shared pages, every tab): 448 lines differ in 40 of 40
+  towns, ALL veto-list rows (§3 Faith prose "no church of its own" / "the church's name"; §4 house labels by their catalogue key
+  "Cathedral" -> "Great temple", "Great cathedral" -> "Grand temple"; §5 "Church Tithes" -> "Temple Tithes"); with those rows
+  masked: 0 lines in 0 towns (`r7cmp5.mjs`, `r7cmp5b.mjs`). No person line moves (the door prints a master person's stored word).
+
+## (5) BOTH SEARCHES (search5.jsx on the tip, 975 towns: C/V 1,800's office and title-role towns, soak, H, H2; 06:24)
+- Every person whose printed role differs from her stored word by MY table: 1,303 people in 857 towns (Elder Priest -> Elder
+  Priestess 144; the dean -> the senior priestess 478 / the senior priest 77; the bishop -> the chief priestess 177 / the chief
+  priest 68; the priest -> the priestess 132; the granary reeve -> the granary keeper 178; the peat-reeve -> the peat-master 31;
+  the hospitaller -> the keeper of the sick 18). The dossier search (`searchDossier`) and the people list's box (its own filter:
+  name, `roleSearchWordsOf`, power names, house) each find her by the printed form AND by the stored word: misses 0 / 0 / 0 / 0;
+  the control word 0. Where the base word is a prefix of the form ("Elder Priest" in "Elder Priestess", "priest" in
+  "priestess") the stored-word search is satisfied by the form's own letters; the dean, bishop and reeve rows discriminate.
+
+## (4) THE DM'S OWN WORDS (17 plants on each tree's own birth, every page and surface; plantcmp5 + plantjudge5; 06:24-06:28)
+Planted on C dp-city-10 (Lakin Tzuc, woman dean; Yax Koh, woman bishop), C dp-city-2 (Klaus Ritter, man dean), V dp-village-126
+(Eadgyth Klein, the office woman). Words printed beside her, every surface (tip | line):
+- P0/P0b/P0c controls: her form and honorific at the tip, the line's words at the line (as R1/R3).
+- P1 free title "Mother Superior" (woman) / P2 "Father Abbot" (man) / P4 title emptied / P6a "The Senior Priestess" / P6b
+  "the senior  priestess" / P7 "die Oberpriesterin": the role's place prints the stored role "the dean" (2-4 surfaces) and the
+  title prints as typed, at the tip as at the line: THE DOOR NEVER PUT THE DM'S TITLE IN A ROLE'S PLACE. But the honorific
+  prints the MAN's "Senior Priest" (3 surfaces each, "Connection: Senior Priest Lakin Tzuc") where the line printed "Dean":
+  the builder's named limit (TIP-127 "A DM-edited woman dean prints 'Senior Priest'"), counted here on 5 plants.
+- P3 the office woman given another face's form ("the senior priestess"): the office prints "Elder Priestess" (7) by the door's
+  face-free office branch (tested as designed: any of 127's four women's titles); the line "Elder Priest" (12).
+- P5 a woman bishop given the dean's form: the role's place "the bishop" (World Book "Yax Koh - the bishop", as the line); the
+  honorific the MAN's "Chief Priest" (line "Bishop"); AND the tradition prose "Its keeping falls to the great temple; Yax Koh,
+  the senior priestess, presides." (line: "…; Yax Koh, the bishop, presides."): `traditions/traditionDescription.js ::
+  presiderOf` reads the card's TITLE outside the door (127 at the merge, fa9b574c5; tested by traditionPresiderTitle127): the
+  template's slot is {title}, so the DM's typed word prints as typed where the line printed the house's face.
+- P8 a man given her form by hand: "Klaus Ritter - the senior priestess" in the role's place and "Senior Priestess" honorific
+  (the pair is 127's own on his face; the door reads no sex, as 127-33 rules and the test (b) asserts).
+- P9 a woman given the man's form: "the senior priest" in the role's place, "Senior Priest" honorific (as typed).
+- P10 gender changed after birth (male, title "the senior priestess" kept): her minted form everywhere (title, role's place,
+  honorific "Senior Priestess"); the line prints "the dean"/"Dean" whatever the gender. No product editor writes a gender or a
+  title (`edit/fieldDeclarations.js`: a person's name, role, status, note), so only an import or a hand-edited record reaches it.
+- P11 her printed office typed into her role ("Elder Priestess"): the seat phrase doubles at the tip "the priestess and Elder
+  Priestess" AND at the line "the priest and Elder Priestess" (`cardHatsOf`'s last-word test, the same at both); the card
+  editor's role pool (`edit/pools.js` 'npc.role': the institutions' own role/name rows) does not offer the form.
+- P12 the office woman with a free title: the office prints the base "Elder Priest" (a free title holds no sex) and the seat
+  phrase keeps the title alone (127-20's named edge: the office drops from the phrase where the line printed both).
+- P13 the base office typed into a woman dean's role ("Elder Priest", title "the senior priestess"): prints "Elder Priestess"
+  (World Book, Connection); the stored role stays "Elder Priest". The product reaches this by ASSIGN_NPC_TO_ROLE (its select
+  offers the catalogue's base word).
+VERDICT (4): in a role's place the door printed only a pair 127 mints (or the stored role); it never printed a free, re-cased,
+re-spaced, foreign or emptied title there, and never wrote to the record. Two readers of the TITLE outside the door print the
+DM's word or the man's: the honorific (named) and the tradition presider (not named as a DM-title case).

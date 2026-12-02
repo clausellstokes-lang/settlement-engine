@@ -1,0 +1,24 @@
+{
+ "towns": 975,
+ "townsWithPeople": 857,
+ "people": 1303,
+ "fail": {
+  "dPrinted": 0,
+  "dStored": 0,
+  "bPrinted": 0,
+  "bStored": 0
+ },
+ "controlHits": 0,
+ "by": {
+  "Elder Priest -> Elder Priestess": 144,
+  "the peat-reeve -> the peat-master": 31,
+  "the dean -> the senior priestess": 478,
+  "the bishop -> the chief priestess": 177,
+  "the dean -> the senior priest": 77,
+  "the bishop -> the chief priest": 68,
+  "the granary reeve -> the granary keeper": 178,
+  "the hospitaller -> the keeper of the sick": 18,
+  "the priest -> the priestess": 132
+ },
+ "ex": []
+}

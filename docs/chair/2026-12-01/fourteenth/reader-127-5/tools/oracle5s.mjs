@@ -24,7 +24,7 @@ const has = (txt, w, cs) => new RegExp(`(?<![\\w-])${esc(w)}(?!ess)(?![\\w-])`, 
 const flat = (v, out = []) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach((x) => flat(x, out)); else if (v && typeof v === 'object') Object.values(v).forEach((x) => flat(x, out)); return out; };
 const rd = (f) => (f === '-' || !existsSync(f) ? new Map() : new Map(readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((j) => [j.id, j])));
 const rows = JSON.parse(readFileSync(ROWS, 'utf8')); const P = rd(PAGES), S = rd(SURF);
-const res = { mode: MODE, towns: 0, people: 0, pagesNamed: 0, faults: 0, faultEx: [], twoWordPages: 0, twoWordEx: [], tokens: {}, errors: [] };
+const res = { mode: MODE, towns: 0, people: 0, pagesNamed: 0, faults: 0, faultEx: [], twoWordPages: 0, twoWordEx: [], tokens: {}, errors: [] }; const twoP = new Set(), twoT = new Set(), twoBy = {};
 for (const row of rows) {
   const t = JSON.parse(gunzipSync(readFileSync(row.file)).toString('utf8')); res.towns++;
   const p = P.get(row.id) || {}; const s = S.get(row.id) || {};
@@ -39,7 +39,7 @@ for (const row of rows) {
     const woman = c.gender === 'female';
     for (const [pg, lines] of pages) {
       const toks = new Set();
-      for (const l of lines) { let at = String(l).indexOf(base); while (at >= 0) { const win = `${l.slice(Math.max(0, at - 40), at)}\u0001${l.slice(at + base.length, at + base.length + 70)}`;
+      for (const l of lines) { let at = String(l).indexOf(base); while (at >= 0) { let b0 = Math.max(0, at - 40); while (b0 > 0 && /[\w-]/.test(l[b0 - 1])) b0--; let a1 = Math.min(l.length, at + base.length + 70); while (a1 < l.length && /[\w-]/.test(l[a1])) a1++; const win = `${l.slice(b0, at)}\u0001${l.slice(at + base.length, a1)}`;
         for (const w of [...F.face, ...F.m, ...F.w]) if (has(win, w)) toks.add(w);
         for (const w of [...F.oldH, ...F.hm, ...F.hw]) if (has(win, w, true)) toks.add(`H:${w}`);
         if (/Elder Priestess/.test(win)) toks.add('Elder Priestess'); else if (/Elder Priest(?!ess)/.test(win)) toks.add('Elder Priest');
@@ -49,11 +49,12 @@ for (const row of rows) {
       let bad = [];
       if (MODE === 'saved-line') { for (const w of [...F.m, ...F.w].filter((x) => !F.face.includes(x))) if (toks.has(w)) bad.push(w); for (const w of [...F.hm, ...F.hw].filter((x) => !F.oldH.includes(x))) if (toks.has(`H:${w}`)) bad.push(`H:${w}`); if (toks.has('Elder Priestess')) bad.push('Elder Priestess'); }
       if (MODE === 'saved-last' && woman) { for (const w of [...F.face, ...F.m].filter((x) => !F.w.includes(x))) if (toks.has(w)) bad.push(w); for (const w of F.hm.filter((x) => !F.hw.includes(x))) if (toks.has(`H:${w}`)) bad.push(`H:${w}`); if (office && toks.has('Elder Priest')) bad.push('Elder Priest'); }
-      if (MODE === 'rollback') { const faceW = F.face.some((w) => toks.has(w)) || toks.has('Elder Priest'); const formW = [...F.w, ...F.m].filter((x) => !F.face.includes(x)).some((w) => toks.has(w)); if (faceW && formW) { res.twoWordPages++; if (res.twoWordEx.length < 12) res.twoWordEx.push(`${row.id} [${pg}] ${c.name} (${c.gender}; title "${c.title}"; role "${c.role}"): ${[...toks].join(', ')}`); } }
+      if (MODE === 'rollback') { const faceW = F.face.some((w) => toks.has(w)) || toks.has('Elder Priest'); const formW = [...F.w, ...F.m].filter((x) => !F.face.includes(x)).some((w) => toks.has(w)); if (faceW && formW) { res.twoWordPages++; twoP.add(`${row.id}|${c.name}`); twoT.add(row.id); const kk = `${woman ? 'w' : 'm'}|${office ? 'office' : face}`; twoBy[kk] = (twoBy[kk] || 0) + 1; if (res.twoWordEx.length < 12) res.twoWordEx.push(`${row.id} [${pg}] ${c.name} (${c.gender}; title "${c.title}"; role "${c.role}"): ${[...toks].join(', ')}`); } }
       if (bad.length) { res.faults++; if (res.faultEx.length < 20) res.faultEx.push(`${row.id} [${pg}] ${c.name} (${c.gender}; title "${c.title}"; role "${c.role}"): ${bad.join(', ')} :: {${[...toks].join(', ')}}`); }
     }
   }
 }
+res.twoWordPeople = twoP.size; res.twoWordTowns = twoT.size; res.twoWordBy = twoBy;
 res.tokens = Object.fromEntries(Object.entries(res.tokens).sort((a, b) => b[1] - a[1]).slice(0, 40));
 writeFileSync(OUT, JSON.stringify(res, null, 1));
-console.log(JSON.stringify({ mode: res.mode, towns: res.towns, people: res.people, pagesNamed: res.pagesNamed, faults: res.faults, twoWordPages: res.twoWordPages, errors: res.errors.length }));
+console.log(JSON.stringify({ mode: res.mode, towns: res.towns, people: res.people, pagesNamed: res.pagesNamed, faults: res.faults, twoWordPages: res.twoWordPages, twoWordPeople: res.twoWordPeople, twoWordTowns: res.twoWordTowns, twoWordBy: res.twoWordBy, errors: res.errors.length }));

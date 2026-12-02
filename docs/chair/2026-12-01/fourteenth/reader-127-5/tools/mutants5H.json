@@ -1,0 +1,65 @@
+[
+ {
+  "id": "M01H the door disabled: officeAsHeld returns the stored word",
+  "file": "src/data/officeHolderForms.js",
+  "from": "  if (typeof word !== 'string' || typeof c?.title !== 'string') return word;",
+  "to": "  if (typeof word === 'string' || typeof word !== 'string') return word;",
+  "tests": [
+   "H"
+  ]
+ },
+ {
+  "id": "M03H the title-role branch prints ANY stored title in a role's place (the pairs check dropped: 127-36's caught fault)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "return word === c.institution?.title && Object.hasOwn(PAIRS_127, `${word}|${c.title}`) ? c.title : word;",
+  "to": "return word === c.institution?.title && c.title ? c.title : word;",
+  "tests": [
+   "H"
+  ]
+ },
+ {
+  "id": "M05H the pairs table loses one pair (the dean | the senior priestess)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "'the dean|the senior priest': true, 'the dean|the senior priestess': true,",
+  "to": "'the dean|the senior priest': true,",
+  "tests": [
+   "H"
+  ]
+ },
+ {
+  "id": "M07H the office form misspelled in src's table (the oracle's independence)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });",
+  "to": "Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Pristess' }) });",
+  "tests": [
+   "H"
+  ]
+ },
+ {
+  "id": "M08H src's office table emptied (the oracle's independence)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });",
+  "to": "Object.freeze({});",
+  "tests": [
+   "H"
+  ]
+ },
+ {
+  "id": "M12H titleWordKey loses the office row (Elder Priestess no longer maps back)",
+  "file": "src/data/holderTitleForms.js",
+  "from": "  ...Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => /** @type {[string, string]} */ ([form.toLowerCase(), office])))]);",
+  "to": "]);",
+  "tests": [
+   "H"
+  ]
+ },
+ {
+  "id": "M22H titleWordKey loses one face row (the overseer no longer maps back; the mint untouched)",
+  "file": "src/data/holderTitleForms.js",
+  "from": "Object.values(f).filter((x) => x !== face).map((form) => /** @type {[string, string]} */ ([form, face]))),",
+  "to": "Object.values(f).filter((x) => x !== face && x !== 'the overseer').map((form) => /** @type {[string, string]} */ ([form, face]))),",
+  "tests": [
+   "H"
+  ]
+ }
+]

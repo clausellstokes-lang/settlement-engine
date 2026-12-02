@@ -1,0 +1,425 @@
+[
+ {
+  "id": "P1:C/dp-city-10",
+  "label": "P1 127-36a a free title, a woman",
+  "set": {
+   "title": "Mother Superior"
+  },
+  "tip": {
+   "Senior Priest": 3,
+   "Mother Superior": 2,
+   "the dean": 2
+  },
+  "tipEx": {
+   "Senior Priest": "views: Connection: Senior Priest Lakin Tzuc",
+   "Mother Superior": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | Mother Superior | Religious Authorities | 7 |\\n| Yax Koh",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  },
+  "line": {
+   "Dean": 3,
+   "Mother Superior": 2,
+   "the dean": 2
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Lakin Tzuc",
+   "Mother Superior": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | Mother Superior | Religious Authorities | 7 |\\n| Yax Koh",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  }
+ },
+ {
+  "id": "P2:C/dp-city-2",
+  "label": "P2 127-36a a free title, a man",
+  "set": {
+   "title": "Father Abbot"
+  },
+  "tip": {
+   "Senior Priest": 3,
+   "Father Abbot": 2,
+   "the dean": 2
+  },
+  "tipEx": {
+   "Senior Priest": "views: Connection: Senior Priest Klaus Ritter",
+   "Father Abbot": "foundryDraft: | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | Father Abbot | Religious Authorities | 4 |\\n| Yohan Ihle",
+   "the dean": "worldBook: Klaus Ritter - the dean"
+  },
+  "line": {
+   "Dean": 3,
+   "Father Abbot": 2,
+   "the dean": 2
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Klaus Ritter",
+   "Father Abbot": "foundryDraft: | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | Father Abbot | Religious Authorities | 4 |\\n| Yohan Ihle",
+   "the dean": "worldBook: Klaus Ritter - the dean"
+  }
+ },
+ {
+  "id": "P3:V/dp-village-126",
+  "label": "P3 127-36b one of 127s forms on another faces card (the office woman)",
+  "set": {
+   "title": "the senior priestess"
+  },
+  "tip": {
+   "the senior priestess": 14,
+   "Elder Priestess": 7,
+   "the priestess": 3
+  },
+  "tipEx": {
+   "the senior priestess": "views: Connection: Elder Priestess Eadgyth Klein, the senior priestess",
+   "Elder Priestess": "views: Connection: Elder Priestess Eadgyth Klein, the senior priestess",
+   "the priestess": "shareViews: Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have"
+  },
+  "line": {
+   "the senior priestess": 14,
+   "Elder Priest": 12,
+   "the priest": 3
+  },
+  "lineEx": {
+   "the senior priestess": "views: Connection: Elder Priest Eadgyth Klein, the senior priestess",
+   "Elder Priest": "views: Connection: Elder Priest Eadgyth Klein, the senior priestess",
+   "the priest": "shareViews: Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won"
+  }
+ },
+ {
+  "id": "P4:C/dp-city-10",
+  "label": "P4 127-36c a title emptied",
+  "set": {
+   "title": ""
+  },
+  "tip": {
+   "Senior Priest": 3,
+   "the dean": 4
+  },
+  "tipEx": {
+   "Senior Priest": "views: Connection: Senior Priest Lakin Tzuc",
+   "the dean": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the c"
+  },
+  "line": {
+   "Dean": 3,
+   "the dean": 4
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Lakin Tzuc",
+   "the dean": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b"
+  }
+ },
+ {
+  "id": "P5:C/dp-city-10",
+  "label": "P5 a typed title equal to a form of ANOTHER face",
+  "set": {
+   "title": "the senior priestess"
+  },
+  "tip": {
+   "Chief Priest": 3,
+   "the senior priestess": 6,
+   "the bishop": 2
+  },
+  "tipEx": {
+   "Chief Priest": "views: Connection: Chief Priest Yax Koh",
+   "the senior priestess": "views: Yax Koh, the senior priestess",
+   "the bishop": "worldBook: Yax Koh - the bishop"
+  },
+  "line": {
+   "Bishop": 3,
+   "the senior priestess": 4,
+   "the bishop": 4,
+   "the dean": 2
+  },
+  "lineEx": {
+   "Bishop": "views: Connection: Bishop Yax Koh",
+   "the senior priestess": "views: Yax Koh, the senior priestess",
+   "the bishop": "views: s new growth. Its keeping falls to the cathedral; Yax Koh, the bishop, presides.",
+   "the dean": "foundryDraft: Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the senior priestess | Religious Authorities | 4 |\\n| Itz"
+  }
+ },
+ {
+  "id": "P6a:C/dp-city-10",
+  "label": "P6a a form with different case",
+  "set": {
+   "title": "The Senior Priestess"
+  },
+  "tip": {
+   "Senior Priest": 3,
+   "The Senior Priestess": 2,
+   "the dean": 2
+  },
+  "tipEx": {
+   "Senior Priest": "views: Connection: Senior Priest Lakin Tzuc",
+   "The Senior Priestess": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | The Senior Priestess | Religious Authorities | 7 |\\n| Yax",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  },
+  "line": {
+   "Dean": 3,
+   "The Senior Priestess": 2,
+   "the dean": 2
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Lakin Tzuc",
+   "The Senior Priestess": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | The Senior Priestess | Religious Authorities | 7 |\\n| Yax",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  }
+ },
+ {
+  "id": "P6b:C/dp-city-10",
+  "label": "P6b a form with different spacing",
+  "set": {
+   "title": "the senior  priestess"
+  },
+  "tip": {
+   "Senior Priest": 3,
+   "the senior  priestess": 2,
+   "the dean": 2
+  },
+  "tipEx": {
+   "Senior Priest": "views: Connection: Senior Priest Lakin Tzuc",
+   "the senior  priestess": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Ya",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  },
+  "line": {
+   "Dean": 3,
+   "the senior  priestess": 2,
+   "the dean": 2
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Lakin Tzuc",
+   "the senior  priestess": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Ya",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  }
+ },
+ {
+  "id": "P7:C/dp-city-10",
+  "label": "P7 a title in another languages form",
+  "set": {
+   "title": "die Oberpriesterin"
+  },
+  "tip": {
+   "Senior Priest": 3,
+   "die Oberpriesterin": 2,
+   "the dean": 2
+  },
+  "tipEx": {
+   "Senior Priest": "views: Connection: Senior Priest Lakin Tzuc",
+   "die Oberpriesterin": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | die Oberpriesterin | Religious Authorities | 7 |\\n| Yax K",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  },
+  "line": {
+   "Dean": 3,
+   "die Oberpriesterin": 2,
+   "the dean": 2
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Lakin Tzuc",
+   "die Oberpriesterin": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | die Oberpriesterin | Religious Authorities | 7 |\\n| Yax K",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  }
+ },
+ {
+  "id": "P8:C/dp-city-2",
+  "label": "P8 a man given her form by hand",
+  "set": {
+   "title": "the senior priestess"
+  },
+  "tip": {
+   "Senior Priestess": 3,
+   "the senior priestess": 4
+  },
+  "tipEx": {
+   "Senior Priestess": "views: Connection: Senior Priestess Klaus Ritter",
+   "the senior priestess": "foundryDraft: | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priestess | Religious Authorities | 4 |\\n| Yoh"
+  },
+  "line": {
+   "Dean": 3,
+   "the senior priestess": 2,
+   "the dean": 2
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Klaus Ritter",
+   "the senior priestess": "foundryDraft: | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priestess | Religious Authorities | 4 |\\n| Yoh",
+   "the dean": "worldBook: Klaus Ritter - the dean"
+  }
+ },
+ {
+  "id": "P9:C/dp-city-10",
+  "label": "P9 a woman given the mans form",
+  "set": {
+   "title": "the senior priest"
+  },
+  "tip": {
+   "Senior Priest": 3,
+   "the senior priest": 4
+  },
+  "tipEx": {
+   "Senior Priest": "views: Connection: Senior Priest Lakin Tzuc",
+   "the senior priest": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priest | Religious Authorities | 7 |\\n| Yax Ko"
+  },
+  "line": {
+   "Dean": 3,
+   "the senior priest": 2,
+   "the dean": 2
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Lakin Tzuc",
+   "the senior priest": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priest | Religious Authorities | 7 |\\n| Yax Ko",
+   "the dean": "worldBook: Lakin Tzuc - the dean"
+  }
+ },
+ {
+  "id": "P10:C/dp-city-10",
+  "label": "P10 a card whose gender is changed after birth",
+  "set": {
+   "gender": "male"
+  },
+  "tip": {
+   "Senior Priestess": 3,
+   "the senior priestess": 4
+  },
+  "tipEx": {
+   "Senior Priestess": "views: Connection: Senior Priestess Lakin Tzuc",
+   "the senior priestess": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Yax"
+  },
+  "line": {
+   "Dean": 3,
+   "the dean": 4
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Lakin Tzuc",
+   "the dean": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b"
+  }
+ },
+ {
+  "id": "P11:V/dp-village-126",
+  "label": "P11 the DM types her printed office into the role (the product edit)",
+  "set": {
+   "role": "Elder Priestess"
+  },
+  "tip": {
+   "Elder Priestess": 12,
+   "the priestess": 17
+  },
+  "tipEx": {
+   "Elder Priestess": "views: Connection: Elder Priestess Eadgyth Klein, the priestess",
+   "the priestess": "views: Connection: Elder Priestess Eadgyth Klein, the priestess"
+  },
+  "line": {
+   "Elder Priestess": 12,
+   "the priest": 17
+  },
+  "lineEx": {
+   "Elder Priestess": "views: Connection: Elder Priestess Eadgyth Klein, the priest",
+   "the priest": "views: Connection: Elder Priestess Eadgyth Klein, the priest"
+  }
+ },
+ {
+  "id": "P12:V/dp-village-126",
+  "label": "P12 the office woman with a free title",
+  "set": {
+   "title": "Mother Superior"
+  },
+  "tip": {
+   "Mother Superior": 14,
+   "Elder Priest": 7,
+   "the priestess": 3
+  },
+  "tipEx": {
+   "Mother Superior": "views: Connection: Elder Priest Eadgyth Klein, Mother Superior",
+   "Elder Priest": "views: Connection: Elder Priest Eadgyth Klein, Mother Superior",
+   "the priestess": "shareViews: Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priestess, holds its seat. Safety and prosperity have"
+  },
+  "line": {
+   "Mother Superior": 14,
+   "Elder Priest": 12,
+   "the priest": 3
+  },
+  "lineEx": {
+   "Mother Superior": "views: Connection: Elder Priest Eadgyth Klein, Mother Superior",
+   "Elder Priest": "views: Connection: Elder Priest Eadgyth Klein, Mother Superior",
+   "the priest": "shareViews: Goldthal is governed by the Priestly Guidance. Eadgyth Klein, the priest, holds its seat. Safety and prosperity have won"
+  }
+ },
+ {
+  "id": "P0:C/dp-city-10",
+  "label": "P0 control: no plant",
+  "set": {},
+  "tip": {
+   "Senior Priestess": 3,
+   "the senior priestess": 4
+  },
+  "tipEx": {
+   "Senior Priestess": "views: Connection: Senior Priestess Lakin Tzuc",
+   "the senior priestess": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the senior priestess | Religious Authorities | 7 |\\n| Yax"
+  },
+  "line": {
+   "Dean": 3,
+   "the dean": 4
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Lakin Tzuc",
+   "the dean": "foundryDraft: he mine captain | Merchant Guild Council | 8 |\\n| Lakin Tzuc | the dean | Religious Authorities | 7 |\\n| Yax Koh | the b"
+  }
+ },
+ {
+  "id": "P0b:C/dp-city-2",
+  "label": "P0b control: no plant",
+  "set": {},
+  "tip": {
+   "Senior Priest": 3,
+   "the senior priest": 4
+  },
+  "tipEx": {
+   "Senior Priest": "views: Connection: Senior Priest Klaus Ritter",
+   "the senior priest": "foundryDraft: | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the senior priest | Religious Authorities | 4 |\\n| Yohan"
+  },
+  "line": {
+   "Dean": 3,
+   "the dean": 4
+  },
+  "lineEx": {
+   "Dean": "views: Connection: Dean Klaus Ritter",
+   "the dean": "foundryDraft: | the luxury merchant | Merchant Guilds | 5 |\\n| Klaus Ritter | the dean | Religious Authorities | 4 |\\n| Yohan Ihle | th"
+  }
+ },
+ {
+  "id": "P0c:V/dp-village-126",
+  "label": "P0c control: no plant",
+  "set": {},
+  "tip": {
+   "Elder Priestess": 7,
+   "the priestess": 17
+  },
+  "tipEx": {
+   "Elder Priestess": "views: Connection: Elder Priestess Eadgyth Klein, the priestess",
+   "the priestess": "views: Connection: Elder Priestess Eadgyth Klein, the priestess"
+  },
+  "line": {
+   "Elder Priest": 7,
+   "the priest": 17
+  },
+  "lineEx": {
+   "Elder Priest": "views: Connection: Elder Priest Eadgyth Klein, the priest",
+   "the priest": "views: Connection: Elder Priest Eadgyth Klein, the priest"
+  }
+ },
+ {
+  "id": "P13:C/dp-city-10",
+  "label": "P13 the DM types the base office into a woman dean role (her title a woman form)",
+  "set": {
+   "role": "Elder Priest"
+  },
+  "tip": {
+   "the senior priestess": 5,
+   "Elder Priestess": 5
+  },
+  "tipEx": {
+   "the senior priestess": "views: Connection: Elder Priestess Lakin Tzuc, the senior priestess",
+   "Elder Priestess": "views: Connection: Elder Priestess Lakin Tzuc, the senior priestess"
+  },
+  "line": {
+   "Elder Priest": 5,
+   "the dean": 5
+  },
+  "lineEx": {
+   "Elder Priest": "views: Connection: Elder Priest Lakin Tzuc, the dean",
+   "the dean": "views: Connection: Elder Priest Lakin Tzuc, the dean"
+  }
+ }
+]
