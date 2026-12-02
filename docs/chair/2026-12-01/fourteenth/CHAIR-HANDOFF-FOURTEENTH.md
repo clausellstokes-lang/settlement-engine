@@ -1615,3 +1615,16 @@ finding outside the leak; pull request #74.
   opens that as the pull request to merge; the merge is his hand. Until then nobody pushes master from a local checkout
   through its hook.
   Words changed on his deferral go on his veto list all the same.
+- 04:19 UTC on 2026-12-02: **SEED-CUT `ACK 129-S13`, `ACK 129-S14`; ITS LIST OF EVERY MAP-TOUCHING COMMIT OF POINT 129, ALL ALREADY PUSHED (the branch at
+  bd399a886); RULING 129-S15.** 9732464f1 (the sixth unit: the gallery's map import asks the server's gate); b5f236ea2
+  (129-S6: a closed map's tile offers Forge instead of Import); 0c49dd33e (mixed: the gallery maps page's title from
+  copy, and, not the map, the Forge's single seed call of 129-S9's cure); 873f3fb51 (129-S11 (2): the gallery map
+  import names a default plainly); **0a7ba7362 (129-S12: the map editor runs only when framed: BUILT AND PUSHED before
+  the owner's word reached the seat)**; and, touching a realm's NAME or FILES only: fe05798c3 (U4b), 2e1713536 and
+  ed382e24c (U2, U2b), c9f8ea4d9 (U5, the retired realm page). **RULED 129-S15:** (1) 0a7ba7362 is the very thing the
+  owner stopped: it is taken out by a REVERT COMMIT now (no history rewrite), every file it touched shown byte-identical
+  to the line's, its registers moved back by their doors; (2) the first four are HELD AS THEY STAND until the owner
+  answers whether built map work stays or comes out (asked in chat at 04:1x); a revert of each is PREPARED on a local
+  side branch, not pushed, the non-map half of the mixed commit kept; (3) U4b, U2, U2b and U5 are seed work on a
+  realm's name, files and page, not map editing, in the chair's reading, and STAY (named to the owner as such). The
+  builder's TIP states all three classes in a table.
