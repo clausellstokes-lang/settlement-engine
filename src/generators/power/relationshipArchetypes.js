@@ -374,4 +374,5 @@ function tieKeyName(card) {
   }
   return name;
 }
-import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
+import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js';
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
