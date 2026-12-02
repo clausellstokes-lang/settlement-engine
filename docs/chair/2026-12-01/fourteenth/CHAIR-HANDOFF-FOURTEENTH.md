@@ -1728,3 +1728,19 @@ finding outside the leak; pull request #74.
   with chains ending on a third name; (e) the carried case's sentence names the carrier, one sentence, on the veto list; case is the matcher's
   own, named; +700 stands. The reader is asked to check the 116 by a matcher-independent count, any failing act that is NOT a carried name, and
   chains not ending back on 3e0d0a95d.
+- 05:02 UTC on 2026-12-02: **`TIP? 129` 9885adc1a8fddd6d72706732ceb0f2179a7698ad (SEED-CUT; the FINAL tip: 129-S5 to 129-S16 in one; the remote tip checked by the
+  chair); PASSED to READER 129 for its last short addendum; RULING 129-S17.** IN: 129-S7 13dea33fc; S9 e545e14d2; S10 bbdd2412b; the walk
+  29398dbe1 and c8aabb86e; a round-trip arm 781f406f5; S14 216d3ba94 (the three sentences exactly as given); S16 23fc4638a and 24a979e8d; the
+  Forge half of 0c49dd33e; registers 0a4fe0b19, 8428d58b4 (the lighting census last). REVERTED: the map editor's gate 0a7ba7362 by 64d7338ea
+  (`public/map` byte-identical to 08bbea4e7). HELD FOR THE OWNER'S WORD, in the tip: U6 9732464f1, b5f236ea2, 873f3fb51, the GalleryMaps half
+  of 0c49dd33e (reverts prepared, clean). Its claims: S16 (1) the value pass touches only composite seed forms, the reader's two cases red first,
+  machine seeds 0 in the files over 1,800 towns and 50 realms, a typed word seed stays only where the DM wrote it; (2) the shape arm requires a
+  digit; COUNTED LIMIT: about 3.9 per cent of older 10-character default names keep their old name; today's minted seeds always hold a digit (0
+  of 200,000); (3) `identity.seed` sits behind the id; (4) three older faults listed as found, not cured. Terms and Privacy true with one
+  exception (a pre-cut default realm name on a map-gallery tile until the owner's first rename statement runs: A RELEASE STEP). Births 1,800 of
+  1,800; `tests/lint` the line's four; the typechecks at their ceilings; the slices the same three files red at base and tip; first paint
+  -330 / -39 / -59 against the line. On master: U3's hand resolution in the TIP (45 of 45); the patch carries U3 and U4 only. **RULED 129-S17:**
+  (1) the presumed-things register's re-key of the Privacy paragraph (`after-base: owner-129-s14`) ACCEPTED, vetoable (OD-2 makes the reason
+  true); (2) the 3.9 per cent a NAMED LIMIT under SEED-5; (3) the held reverts pushed as a SECOND branch
+  `lane/seed-cut-129-held-reverts-2026-12-02` (the four reverts and the registers they move), checked mechanically by the reader, so the
+  owner's answer either way lands a tip already read; (4) the tip held at 9885adc1a.
