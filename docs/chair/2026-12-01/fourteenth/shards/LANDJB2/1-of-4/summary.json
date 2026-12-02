@@ -1,0 +1,14 @@
+{
+ "label": "LANDJB2",
+ "shard": "1/4",
+ "commit": "fdc9cb316157d46804fe380a31553460a7764830",
+ "files": 995,
+ "tests": 10564,
+ "passed": 10514,
+ "failed": 13,
+ "skipped": 37,
+ "suiteErrors": 0,
+ "exit": 1,
+ "startedUtc": "2026-12-02T18:00:36Z",
+ "endedUtc": "2026-12-02T18:34:50Z"
+}
