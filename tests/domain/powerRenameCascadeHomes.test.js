@@ -111,9 +111,11 @@ describe('(c) THE CROSS TEST: the criminal power renamed and its card hidden on 
     const served = projectShareVeil(toPublicSafe(after, { full: false, memberOverrides: overrides }), overrides);
     const born = wholeWord("Thieves' Guild");
     const holding = leaves(served).filter(([, t]) => born.test(t)).map(([p, t]) => `${p.replace(/\[\d+\]/g, '[]')}: ${t}`);
-    // counted: ONE leaf, the income row the shown houses' labels give; the house's operation label is withheld by the share's
-    // default veil (the criminal structure block), and nothing else of the record holds the born name
-    expect(holding).toEqual([".economicState.incomeSources[].source: Thieves' Guild Revenue"]);
+    // counted: NO leaf. On the working line before THE CLOSE one leaf held it (the income row the shown houses' labels give);
+    // master's ledger-leak cure, merged at THE CLOSE (2026-12-02), withholds EVERY criminal income row at rest (6i, LL-12:
+    // the row quotes the black-market share the page already hides), so the share's resting veil now serves the born name
+    // nowhere; the house's operation label is withheld by the default veil (the criminal structure block), as before.
+    expect(holding).toEqual([]);
     // anchored: the owner's record holds the born name in both house-label homes (the share is what withholds the one)
     expect(leaves(after).filter(([, t]) => born.test(t)).map(([p]) => p.replace(/\[\d+\]/g, '[]'))).toEqual(expect.arrayContaining(['.economicState.incomeSources[].source', '.economicState.safetyProfile.criminalInstitutions[]']));
   }, HEAVY);
