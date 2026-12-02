@@ -16,8 +16,12 @@
  * row for any of them a visitor can execute; the other USER rows stay permitted to a visitor there.
  * A NEW function with no row turns tests/security/hostedDefaultGrants.pglite.test.js red:
  * class it here (regenerate, or add the row by hand with the class its grants say).
- * Counts: SERVER 187, NOBODY 58, ANYONE 52, TRIGGER 23, KEPT_OPEN 3, USER 82 (212: the three staff
+ * Counts: SERVER 187, NOBODY 65, ANYONE 52, TRIGGER 23, KEPT_OPEN 3, USER 82 (213: the three staff
  * functions of SIGNED_IN_ONLY moved from ANYONE to USER; claim_ai_request takes a fourth argument).
+ * THE CLOSE (2026-12-02): + 7 NOBODY, by hand: master's migration 204 (the ledger-leak cure), merged into the
+ * line, creates seven helpers and revokes each from public, anon and authenticated by name; they run only
+ * inside the SECURITY DEFINER gallery reads (get_gallery_dossier, get_gallery_map, get_unlisted_dossier,
+ * import_gallery_dossier), measured on the chain.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
@@ -26,9 +30,9 @@ export const KEPT_OPEN_REASONS = Object.freeze({
 });
 
 export const SIGNED_IN_ONLY = Object.freeze({
-  "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 212 revokes it from anon and public",
-  "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 212 revokes it from anon and public",
-  "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 212 revokes it from anon and public"
+  "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
+  "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
+  "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public"
 });
 
 export const FUNCTION_CLASSES = Object.freeze({
@@ -72,11 +76,18 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
   "_founder_transfer_dial(text,integer)": 'SERVER',
   "_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)": 'ANYONE',
+  "_gallery_bare_user_edits(jsonb,boolean)": 'NOBODY',
+  "_gallery_carry_canonical_words(jsonb,jsonb)": 'NOBODY',
+  "_gallery_carry_key(jsonb,jsonb,text)": 'NOBODY',
+  "_gallery_carry_roster(jsonb,jsonb)": 'NOBODY',
+  "_gallery_carry_tie_role(jsonb,jsonb,text)": 'NOBODY',
   "_gallery_chronicle_entry(jsonb)": 'NOBODY',
   "_gallery_chronicle_json(jsonb)": 'NOBODY',
   "_gallery_dm_full_json(jsonb)": 'ANYONE',
   "_gallery_map_backdrop(jsonb)": 'ANYONE',
   "_gallery_npc_key(jsonb)": 'ANYONE',
+  "_gallery_only_match(jsonb,text,jsonb)": 'NOBODY',
+  "_gallery_public_member_overrides(jsonb,boolean)": 'NOBODY',
   "_gallery_public_tile_rows()": 'NOBODY',
   "_gallery_sanitize_public_json(jsonb,text[])": 'KEPT_OPEN',
   "_gallery_world_snapshot_is_safe(jsonb)": 'KEPT_OPEN',
