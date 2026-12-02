@@ -36,6 +36,7 @@
 | the every-leaf column on the 263, the tip against the line (queue 13) | worse 29 / 143 / 0 / 148 (a free name / the drop / the put-back / the drop then a free name), the builder's own figures less its 27 daily-life leaves; outside the predicate only F1's 29 `who` per act and L2's pair at V dp-city-143; inside 112 / 117, none naming a living person. The line's own: 1,071 record sentences and 1,007 copy leaves stale or disagreeing after a plain free name; 122 / 124 copy leaves naming a person the leaf did not name, 127 broken possessives, 151 bare-base moves |
 | the h walk ("Old <name>"; queues 13 and 14, the `half` kind corrected twice) | the tip's I1 only in h > b > P > f and h > b > P > h (26 record / 68 copy each: "Old Odalric Venn", "Old Old ..."); the what-if equal to the tip node for node (the invariant does not touch it); I2 0 never twinned; every failing tip sequence of both alphabets holds b (or x) |
 | **THE ADDENDUM** | `ADDENDUM-5-READER-124D.md`: not closable by one invariant on the text; one guard on the act (b and x refused or kept qualified, the owner's product rule) closes the walk but for F1; otherwise ids |
+| **THE ADDENDUM MESSAGE SENT 02:09 UTC (delivered)** | 399 words, first line `READER 124d ADDENDUM 5 on a9652ae56`, naming this branch at 92a12f063b |
 
 ## NEXT
-- ONE message to the chair (first line `READER 124d ADDENDUM 5 on a9652ae56`), with this branch's head. Then idle (no polling, no interim message) until the chair passes a new tip or asks.
+- Idle (no polling, no interim message) until the chair passes a new tip or asks. The FINAL and the ADDENDUM are sent; nothing of this seat is owed.
