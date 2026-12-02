@@ -1,0 +1,1 @@
+{"a":1800,"b":1800,"both":1800,"bornMoved":0,"townMoved":0,"onlyA":0,"onlyB":0,"byCorpus":{"C":900,"V":900}}

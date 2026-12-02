@@ -1,0 +1,9 @@
+{"files":8,"raw":1212010,"gz":387012,"br":324883}
+/assets/index-CKtHX2Wm.js 493311
+/assets/vendor-react-DsScxBXT.js 193176
+/assets/vendor-state-DXnjcO3h.js 17046
+/assets/kernel-Djecq0v0.js 5647
+/assets/data-BLSkEYy3.js 163547
+/assets/content-identity-BiMB_uYV.js 5362
+/assets/engine-core-BWflB_f1.js 330342
+/assets/vendor-icons-aOW4IQH8.js 3579

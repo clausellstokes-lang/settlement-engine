@@ -1,0 +1,5 @@
+towns 44 rolls 440 with a repeat 14 (keeper involved 9) not forced 0 rerolls with a keeper changed 0
+{"trait/fresh+keeper/forced":8,"overlay/fresh+fresh/forced":4,"trait/fresh+fresh/forced":3,"overlay/fresh+keeper/forced":1}
+K1 280 K2 440 K3 430 K4 440 K5 440
+kept/keptBefore {"5/5":270,"4/4":170} added person line [null]
+{"rerolls":440,"withKeepers":440,"equal":440,"mismatch":0,"heldButSurvived":0,"goneButHeld":0,"orderKept":10,"enrichedLonger":130,"calls":{"1/1":440}}

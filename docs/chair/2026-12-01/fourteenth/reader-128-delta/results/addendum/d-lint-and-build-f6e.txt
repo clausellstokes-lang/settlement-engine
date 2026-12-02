@@ -1,0 +1,12 @@
+tests/lint whole at f6e81a0fa (11:35 to 11:52 UTC):
+{"files":238,"tests":3468,"passed":3464,"failed":4,"redFiles":3,"known":4,"NEW":0,"suiteErrors":0}
+RED FILES:
+  1	tests/lint/proseComposed.walker.test.js
+  2	tests/lint/proseCorpusBytes.test.js
+  1	tests/lint/siteCoherenceRatchet.test.js
+NEW (not among the known reds):
+SUITE ERRORS:
+build at f6e81a0fa: exit 0; VERIFY_DIST tests/build:
+ Test Files  5 failed | 67 passed (72)
+      Tests  13 failed | 618 passed | 6 skipped (637)
+the same 13 dist reds as the line, title for title

@@ -1,6 +1,8 @@
 // READER 128 DELTA (2026-12-02, on fea8cff6b): rrd = MY OWN REROLL PLANT (rr.probe, below, unchanged) WITH ONE INSTRUMENT:
 // the slots 128-S12's `displacedSlotsOf` names (read on the FRESH roster BEFORE the enrichment) against the cards the merge
 // (`mergePreservedNpcs`, on the ENRICHED roster) actually displaces, per reroll, by name and id. Exists at fea8cff6b only.
+// ADDENDUM (128-S14, on f6e81a0fa): also `displacedPlanOf` instrumented where it exists, and each reroll's whole result hashed
+// (`outHash`, sha256 of JSON.stringify of regenNPCsPipeline's return), so two commits' rerolls can be compared byte for byte.
 // (rr.probe's header:) READER 128 DELTA (2026-12-02): MY OWN REROLL PLANT (not the builder's, not my predecessor's). A READER's probe: nothing in
 // the tree changes. Run identically on 0ec4cf5fe and on ab01c1481 (rr-probe.sh copies it in as an untracked file).
 //
@@ -23,8 +25,10 @@ import { describe, it, expect, vi } from 'vitest';
 const CAP = { d: [], m: [] };
 vi.mock('../../../../../../../src/domain/regenerationPreservation.js', async (importOriginal) => { const orig = await importOriginal(); return { ...orig,
   displacedSlotsOf: (prev, fresh, opts) => { const r = orig.displacedSlotsOf(prev, fresh, opts); CAP.d.push({ n: (fresh || []).length, names: (fresh || []).map((c) => c?.name), slots: [...r].sort((a, b) => a - b).map((i) => ({ i, id: fresh[i]?.id ?? null, name: fresh[i]?.name ?? null, role: fresh[i]?.role ?? null, line: (fresh[i]?.presentation?.behaviour || '').trim() })) }); return r; },
+  displacedPlanOf: typeof orig.displacedPlanOf === 'function' ? (prev, fresh, opts) => { const r = orig.displacedPlanOf(prev, fresh, opts); CAP.d.push({ n: (fresh || []).length, names: (fresh || []).map((c) => c?.name), slots: [...r.slots].sort((a, b) => a - b).map((i) => ({ i, id: fresh[i]?.id ?? null, name: fresh[i]?.name ?? null, role: fresh[i]?.role ?? null, line: (fresh[i]?.presentation?.behaviour || '').trim() })) }); return r; } : orig.displacedPlanOf,
   mergePreservedNpcs: (prev, fresh, opts) => { const r = orig.mergePreservedNpcs(prev, fresh, opts); const over = new Set((r.overflow || []).map((o) => String(o.id))); CAP.m.push({ n: (fresh || []).length, names: (fresh || []).map((c) => c?.name), gone: (r.preserved || []).filter((p) => !over.has(String(p.id))).map((p) => { const i = (fresh || []).findIndex((c) => String(c?.id) === String(p.id)); return { i, id: p.id, name: i >= 0 ? fresh[i]?.name : null, keeper: p.name }; }) }); return r; } }; });
 import { appendFileSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 const OUT = process.env.RR_OUT || '/tmp/rr.out';
 const say = (o) => appendFileSync(OUT, `${JSON.stringify(o)}\n`);
 const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
@@ -81,6 +85,7 @@ describe('rr', () => {
         CAP.d.length = 0; CAP.m.length = 0;
         const out = pipe.regenNPCsPipeline(edited, edited.config || born.config, { seed: `rdd-${corpus}-${row.seed}-${s}` });
         rolls++;
+        const outHash = createHash('sha256').update(JSON.stringify(out)).digest('hex').slice(0, 16);
         const after = out.npcs || [];
         const pres = out._preservation?.preserved || [];
         const keeperIds = new Set(pres.map((p) => String(p.id)));
@@ -99,6 +104,7 @@ describe('rr', () => {
           return { line, n: g.length, cls, key, rows: set.length, classHolders, forced: classHolders > set.length, who, titles: holders.map((c) => c.title || null) };
         });
         const rec = { corpus, seed: row.seed, size: row.size, s, cards: after.length, kept: pres.length, keptBefore: keptBefore.length, K: { k1, k2, k3, k4, k5 }, addedLine: k5 >= 0 ? lineOf(after.find((c) => c?.name === 'Reader Plant')) ?? null : 'n/a', changed, repeats };
+        rec.outHash = outHash;
         { const d = CAP.d[0] || { slots: [], n: 0, names: [] }; const m = CAP.m[0] || { gone: [], n: 0, names: [] };
           const dn = d.slots.map((x) => x.name).sort(); const mn = m.gone.map((x) => x.name).sort();
           const pre = d.names.filter(Boolean); const enr = m.names.filter((x) => pre.includes(x));

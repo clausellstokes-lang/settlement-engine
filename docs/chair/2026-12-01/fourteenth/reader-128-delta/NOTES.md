@@ -506,3 +506,25 @@ allowance moved but the lighting census (+5 titles, +3 suites, the five new arms
   paint (8 files) raw 1,211,878, gzip 386,925, Brotli 324,733: against the line **+93 raw, +95 gzip, +114 Brotli**, against
   ab01c1481 +273 raw: the builder's figures exactly (its "+273 for the reroll code" too); VERIFY_DIST `tests/build`: the SAME
   13 reds as the line's, title for title.
+
+## D24. THE SHORT MECHANICAL ADDENDUM ON f6e81a0fa (128-S14; the chair's message of 11:2x UTC), THE DELTA ONLY (CONFIRMED)
+`tools/rd-chain-addendum.sh`, serial, by name, 11:26:38 to 11:57:28 UTC (31 minutes of machine time); `results/addendum/`.
+`git diff fea8cff6b f6e81a0fa`: 13 files, each one of 128-S14's items or its proof (SettlementCard.jsx (1); variants.js (2);
+regenerationPreservation.js and generateSettlementPipeline.js (3); the walker's OWED row (4); the docs' named items (5); the E08
+arm (6); the Timeline Packet and frozen-card arms; the census +3 titles; `crisisHooks.test.js:310`'s stale comment fixed). Nothing else.
+- (a) `tools/probes/pdf` (the real exporter, react-pdf's tree): the frozen card itself, clicked, six saves (unlit canon, a rite
+  renamed, a rite deleted, a LIT canon save, an unlit draft, a LIT draft): its title "Export this settlement as a PDF, yours to
+  keep even while frozen." on all six, each exporting (unlit: the DM's rites; lit canon: the mirror's 4; lit draft: no chapter):
+  TRUE of every one (the line's own sentence, plus a stop). The Timeline Packet's description "Lean recap: cover, current state,
+  the timeline, and your own traditions where the town has none of its own. For reviewing what changed.": unlit, draft and
+  canon, the DM's two rites printed (ToC "Traditions"); LIT, draft and canon, no Traditions chapter (neither the DM's nor the
+  mirror's). TRUE, and the plain reading (yours only where the town keeps none of its own) is what the packet does. Its
+  timeline prints in canon only (`timeline: 'if-canon'`), as the line's description already claimed.
+- (b) My plant (440 rerolls, each whole result hashed): 14 with a line twice, **0 unforced**, kept cards unchanged 440 of 440
+  (5/5 270, 4/4 170); the guard's planned cards equal the merge's removals in **440 of 440** (fea8cff6b: 46); the same plant at
+  547ac17fb (the cure before its trim): **byte-identical in 440 of 440**. Births at f6e81a0fa against fea8cff6b: **0 of 1,800**.
+- (c) E11 applied to f6e81a0fa's `src` (births only): **0 of 1,800 moved**; the title table holds 147 titles, 441 rows, no row
+  shared by two titles (`tools/titlerows.mjs`), so the guard can bite only on two faces of ONE table title in a town. AGREED.
+- (d) `tests/lint` whole: 238 files, 3,468 tests, 4 red in the line's three files, 0 new. `npm run build`: exit 0; first paint
+  raw 1,212,010 / gzip 387,012 / Brotli 324,883: **+225 / +182 / +264 against the line**, the builder's exactly (+132 / +87 /
+  +150 against fea8cff6b); VERIFY_DIST `tests/build`: the line's 13 reds.
