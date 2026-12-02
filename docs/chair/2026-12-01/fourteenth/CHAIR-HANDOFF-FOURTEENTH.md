@@ -1319,3 +1319,26 @@ finding outside the leak; pull request #74.
   stored-then-opened on the surfaces it feeds against the line's render (count = 0); and a NET of 200 line-born towns
   by a fixed rule on all four surfaces, every differing line classified, unexplained = 0. The delta reader runs the
   class too with its own harness.
+- 02:36 UTC on 2026-12-02: **READER 130's ADDENDUM ON d852428a8: THE DELTA STANDS WITH NAMED LIMITS (130-S5, S7, S8, S9 right; S6 right with limits; its record
+  82f93f00e); RULING 130-S11 (by message).** CONFIRMED by its own probes, as the real roles: the loop decides rightly
+  on BOTH chains: of 16 rules on the seven tables it drops exactly the 10 end-user write rules (8 after either earlier
+  step; 0 on a second run) and keeps the 6 own-row read rules; THE CLASS IS WHOLE by its census (18 end-user write
+  rules remain after the migration, identical on both chains, each on a page-written table or the bucket table); 38
+  road lines and 11 door lines on TEN states and between the owner's pastes: every legitimate road identical before and
+  after in every state, every direct write refused after; the bucket catch catches exactly the privilege refusal (a real
+  refusal planted: 3 warnings, the rules unchanged, the rest applied, the check showing the 3 old rules), restores the
+  old rule if the create fails, and a misspelt function or column still fails loudly; the numbering trigger's own
+  refusals take no number; the stream cure in both worlds for every generation type: one refund before any content,
+  none after, never two; the owner's two pastes assembled by the reader from the migration's text and run as one
+  transaction each, alone, after his 21:52 bytes and after the builder's first step, each twice: never an error; then
+  the rest of the chain with 0 failures, the end equal to the line's chain on all 1,536 catalogue entries on every
+  path. Tests: the builder's four changed files 135 of 135; 16 mutants of the reader's: 13 killed by the builder's
+  tests, 2 only by its own, 1 by neither. ITS LIMITS AND NOTES: two hosted limits (one by message; one a read-only
+  ownership query for the owner to run first); the statements' own nature on a misspelt name; refusals the trigger does
+  not check still use a number; a client that stops reading but stays connected; and ONE THING OUTSIDE THE POINT, for
+  the owner: the staff's queue listing reads as refused on its own road (a read and PGlite; hosted UNVERIFIED). NOT
+  JUDGED: the owner's check as bytes (they did not reach it); hosted ownership; whether the editor shows notices; the
+  rest of the two suites at this sha. **RULED 130-S11, into the same last small delta as 130-S10:** the three surviving
+  mutants killed; THE OWNER'S ONE STEP MADE COMPLETE FROM ZERO (with the two pastes alone the three functions stay open
+  to a visitor until the migration is deployed): three pastes as BYTES, each safe twice, the bucket one separate and
+  last; the check as bytes, read by VALUES and not by a count of rows; two read-only pre-checks; the properties named.
