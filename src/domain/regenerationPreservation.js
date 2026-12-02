@@ -240,17 +240,17 @@ export function displacedSlotsOf(previousNpcs, freshNpcs, options = {}) {
  * the cards the guard read.
  * @param {RosterMember[]|null|undefined} previousNpcs @param {RosterMember[]|null|undefined} freshNpcs
  * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
- * @returns {{ slots: Set<number>, ids: Map<string, string> }}
+ * @returns {{ slots: Set<number>, ids: Map<unknown, unknown> }}
  */
 export function displacedPlanOf(previousNpcs, freshNpcs, options = {}) {
   const fresh = Array.isArray(freshNpcs) ? freshNpcs : [];
   /** @type {Set<number>} */
   const claimed = new Set();
-  /** @type {Map<string, string>} keeper's id -> the fresh card's id it takes */
+  /** @type {Map<unknown, unknown>} keeper's id -> the fresh card's id it takes */
   const ids = new Map();
   for (const keeper of keptNpcsOf(previousNpcs, options)) {
     const slot = chooseSlot(fresh, keeper, claimed);
-    if (slot !== -1) { claimed.add(slot); if (fresh[slot]?.id != null) ids.set(String(keeper.id ?? ''), String(fresh[slot].id)); }
+    if (slot !== -1) { claimed.add(slot); ids.set(keeper.id, fresh[slot]?.id); }
   }
   return { slots: claimed, ids };
 }
@@ -287,7 +287,7 @@ export function countPreservedNpcs(previousNpcs, options = {}) {
  *
  * @param {RosterMember[]|null|undefined} previousNpcs  Roster being replaced.
  * @param {RosterMember[]|null|undefined} freshNpcs     Roster the generators just produced.
- * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean, slotIds?: Map<string, string> }} [options]
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean, slotIds?: Map<unknown, unknown> }} [options]
  *   Regeneration mode (defaults to 'rebalance') and the settlement's lock map.
  *   `lockedIdsOnly` drops the mode policy so the map is the only ground for
  *   survival — see keepersOf; it is the full-generate carry's policy.
@@ -315,8 +315,8 @@ export function mergePreservedNpcs(previousNpcs, freshNpcs, options = {}) {
   for (const keeper of keepers) {
     const clone = /** @type {RosterMember} */ (deepClone(keeper));
     // 128-S14 (3): the slot the caller already chose for this keeper (by the fresh card's id), when that card is here and free
-    const planned = options.slotIds?.get(String(keeper.id ?? ''));
-    const at = planned == null ? -1 : fresh.findIndex((n, i) => !claimed.has(i) && String(n?.id ?? '') === planned);
+    const planned = options.slotIds?.get(keeper.id);
+    const at = planned == null ? -1 : fresh.findIndex((n, i) => !claimed.has(i) && n?.id === planned);
     const slot = at !== -1 ? at : chooseSlot(fresh, keeper, claimed);
     // fromId is the id the keeper ARRIVED with, recorded before the substitution
     // overwrites it. Additive: existing consumers read .id / .length and are
