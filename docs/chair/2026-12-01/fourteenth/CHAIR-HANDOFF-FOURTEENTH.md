@@ -1134,3 +1134,17 @@ finding outside the leak; pull request #74.
   edge bundles stale until the close; the fourth unit re-plans 7 quotes in 6 towns; the arrival scenes' voice (the
   owner's); the occupied slot carries its own sentence.
 - 01:36 UTC on 2026-12-02: READER 128's delta seat is session_019yED1Pv9FyyAR4YB7khYwV (`lane/reader-128-delta-2026-12-02`, Opus max, seated 01:36).
+- 01:39 UTC on 2026-12-02: **CULTURE-TITLES 3 BROUGHT ITS FIRST-PAINT FIGURE FIRST (01:35; tree 3af273ef5, head 793b0d9e2); SIGNED 127-37 (vetoable; on the owner's
+  list of sizes).** Measured with READER 127's closure tool against the line's build (1,211,785 raw / 386,830 gzip /
+  324,619 Brotli): the 127-33 door alone +1,416 / +592 / +698; with 127-35 and 127-36 +2,201 / +855 / +801 (the data
+  leaf +1,690, engine-core +398, index +113). What grew by 785: +554 in the zero-import leaf (127-36's table of ten
+  face-and-form pairs and the title-role branch, which must be in first paint because an eager module prints a role
+  through the door); +231 in engine-core and index NOT yet broken down. Its options: (A) sign up to +2,250; (B) shrink
+  the keys and derive a second table (about -180, still past +1,500); (C) keep the table out of first paint (a flash of
+  the line's word on first render). **SIGNED (A): up to +2,250 raw**, the register moved by its own door to the measured
+  figure; NOT (B) (180 bytes do not buy a derived table a reading must then prove); NOT (C) (a visible fault the line
+  does not have). ONE CONDITION: the unexplained +231 is attributed by a measurement in the TIP, and anything that need
+  not be in first paint leaves, the signed figure falling with it. This supersedes 127-32's +1,500. The builder's other
+  figures at that tree (claims for the fifth reader): the render arm over 74 towns, 543,905 lines: the office 86 of 86,
+  the title-roles 424 of 424, 0 lines of the man's word; the reroll bars: the office 0 beyond the line's own, the
+  title-roles 8 of 1,200, the line's, town for town; the two stored measurements of 127-36; the three plants.
