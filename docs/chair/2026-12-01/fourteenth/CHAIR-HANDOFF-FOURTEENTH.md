@@ -1165,3 +1165,19 @@ finding outside the leak; pull request #74.
   the first page load by about 170,000 bytes raw (about 16 per cent) over production, of which 133,000 was signed at
   the closes up to 2026-11-19 and 36,293 has not been attributed to anything yet. Inferred from the registers and one
   seat's build; NOT re-measured by the chair.
+- 01:48 UTC on 2026-12-02: CULTURE-TITLES 3 `ACK 127-38`: the register not moved; the TIP carries 127's share, the line's own figure and the method; then its TIP.
+- 01:48 UTC on 2026-12-02: **READER 130's ADDENDUM ON 43789fc0d: THE DELTA STANDS WITH NAMED LIMITS (130-S3 right; the first part of 130-S4 right; its record
+  7ab52ce00); RULING 130-S10 (by message).** CONFIRMED by its own probe on both chains (production's chain with the
+  rest applied equal to the line's on all 28 probe lines): the legitimate road of the first cure works for every role,
+  eight cases identical before and after and on production today; the two page roads of the second cure give
+  consecutive numbers and the defaults; the fault the earlier tip had on one planted case is gone; the role test holds
+  for every writer that exists. ITS MUTANTS: 17; 14 killed by the builder's tests, 2 only by its own, 1 by neither (the
+  one that matters: the builder's tests used a form the pages do not use, so the rule's own owner test was unguarded by
+  any test). THE STANDING CHECK: 6 rows before, 0 after; four blind spots listed. ONE MORE FINDING by message (a product
+  question, put to the owner; default no change; not built). **RULED 130-S10, into the same last tip:** the three test
+  holes killed, the first by tests that write as the pages write; the check's four blind spots given rows and mutants;
+  two properties named in plain words; **AND A RULE-13 SLIP OF THE CHAIR'S OWN, CURED GOING FORWARD:** the chair had
+  asked the builder to describe the one residual it does NOT cure "in two plain sentences" in its pushed TIP; an
+  uncured door belongs in no pushed file; the paragraph is reworded in a new commit to say only that a residual is named
+  for the owner by message (no history rewrite). THE RULE, restated for every seat: a door a point CLOSES may be named
+  by what its statement does; a door it leaves OPEN is named nowhere but by message.
