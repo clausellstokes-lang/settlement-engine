@@ -159,3 +159,44 @@ back to `factionIdFromName(n)`) red 2 of 3.
     chooses each keeper's fresh slot on the roster BEFORE enrichment (`displacedPlanOf`), and 127-33's one-slot rule needs the
     office's fresh holder to be the card the keeper displaces; the planned id names another card. A behaviour interaction of
     two points: NOT the seat's to cure. SENT TO THE CHAIR; the merge stays, nothing further merged.
+- RULED JB-4 (the chair): push 127's merge with the red named (done, 63f2bdbab); RULED 128-S15: 128's builder reverts its
+  128-S14 (3) `slotIds` plan; a NEW 128 sha follows, merged ON TOP of this join; `officeTwinRules127` must then be green.
+- JB-4 (3), the chair's measure (CONFIRMED; read-only side worktrees): every card whose role ONE card holds, kept alone, over the
+  five 127-33 reroll seeds, in six towns (V dp-village-126, -127, -15, dp-town-45, dp-hamlet-75; C dp-village-86): 72 cards, 360
+  trials. A second holder of the kept card's role: 128's tip f6e81a0fa ALONE 34; fea8cff6b 2; the line 08bbea4e7 2 (the same
+  two on all three trees: V dp-town-45 Ranveig Finsson, the bowyer, seed 4; V dp-hamlet-75 Komnenissa Bryennios, the stable
+  keeper, seed 4). 128's tip adds 32, on 7 cards in five towns, men among them: 128-S14 (3) regressed the line by itself.
+
+### 124d — PREPARED on a side worktree against 3ee4b445c (its final sha not yet named; K12-S37 to come)
+
+- Merge 358ef83d7 (side worktree, not on the branch). Conflicts: registers three (wiring census, lighting census, writer-reach
+  baseline: the join's side, each by its door after); the shared three, KEPT BOTH:
+  - `src/domain/factionRename.js`, the import block. Base: `substituteWholeWord` and `powerNameAfterArticle, powerSentenceName`.
+    124e removed both (its power code and their uses moved to `powerNameMatch.js`); 124d kept both and added the `townRename`,
+    `personRename`, `personMention` imports. Kept: 124d's four lines without the power-print import (0 uses left in the merged
+    file; 124e's removal kept); `substituteWholeWord` stays (1 use, 124d's person pass).
+  - `src/store/aiSlice.js :: applyCosmeticRename`: the signature takes both `power` (124e) and `selfId` (124d); the town road
+    `townRename.js` (both); the person's copy by 124d's `personAiCopyPass` (lazy `factionRename.js`, K12-S13); the power's by
+    124e's `powerRenameOfAiCopy`; 124e's comment on the power's copy kept.
+  - `src/lib/narrativeMutations.js`: merged clean.
+  - By JB-1: `helpers.js` 124d's exported `aiDataOf` only (the observed-shape checker exit 0); `vite.config.js` both lazy rows on
+    factionRename.js's one line and both foot notes; `editCorpusRatchet.test.js` both comments, the pair measured at the end.
+- A8's scan on the prepared tree: 5 importers (124d adds none; its AI copy imports `factionRename.js` dynamically).
+- THE WRITER-REACH REGISTER at 124d's merge (K12-S36 void, the chair, 14:05): it CONFLICTS (129's freeze in the base, 965351de7;
+  124d's re-freeze 68c843ee0, 007f2c857). Neither side whole on the joined tree: the base's side reds `writerReach.walker`
+  "surfaceReach grammar round-trips" on `long on intent` (frozen web-transitive=N, live R: 124d's reader); 124d's side reds it on
+  `judgments on generationCoherenceReceipt` (129's row, live web-transitive=N). 124e+124d green 52/52; base+124d red. The check
+  HOLDs (12,726 judged, DARK 1,405, no debt). Its door (`--write`) asked of the chair; NOT run.
+- RULED JB-5: the writer-reach door runs ONCE on the FINAL merged tree (after 124d's final sha and 128's new sha), clean tree,
+  its own commit, before the lighting census; shrink-only; before/after figures and the two reconciled rows in the message.
+
+## J3 — the base's side of the gates, measured ahead (CONFIRMED, on a worktree at 3b04efafc)
+
+- (g) `npm run build` at the base; `VERIFY_DIST=1` `vendorPdfLazy`, `generationWorkerLazy`, `engineChunkLazy`: first paint raw /
+  gzip / Brotli 1,211,455 / 386,806 / 324,596 (JOIN A's figures exactly); the generation worker 2,752,903 B (ceiling 2,579,708,
+  red at the base: the line's own); the lazy engine chunk 938,024 B (ceiling 909,928, red at the base). 5 red of 99, all budgets.
+- (c) the spawning tests (every test file that uses `child_process`, or imports a `tests/` helper that does: gitFixture,
+  goldenRecordDoor, gitObjectStore, troubleHooksPoolsSnapshot, stablePickIds.shared), outside `tests/lint` and `tests/security`
+  (whole in (d) and (f)): 128 files at the base, 20 red tests in 10 files (the edge bundles' reproducibility 5, the golden
+  masters and the herald desk 5, the pin seam 6, the census and shift register 3, the cartography calibration 1). The list by
+  title is the comparison for the tip.
