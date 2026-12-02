@@ -276,7 +276,7 @@ function soleIndexOf(rows, entityId) {
  * @param {Readonly<{key: string, cardType: string, entityId: string, field: string}>} coords
  * @param {unknown} value @param {object} layerOp
  * @returns {Promise<{ok: true, saveId: string, keys: string[], layer: object}
- *                  | {ok: false, reason: string}>}
+ *                  | {ok: false, reason: string, collision?: object}>} `collision` with `name_taken` only (CUT-3)
  */
 async function applyCascadeEdit(get, set, coords, value, layerOp) {
   const action = CASCADE_WRITERS[`${coords.cardType}:${coords.field}`];
