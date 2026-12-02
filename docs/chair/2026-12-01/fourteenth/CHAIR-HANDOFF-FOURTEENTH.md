@@ -2204,3 +2204,15 @@ finding outside the leak; pull request #74.
   | master | the owner | b709a3136 (#76 merged at his word) | CI: the audit job red; the test ratchet running | HIS: the deploy confirmed, the four counts, migration 204, the later steps of his note |
   EVERY GATING RULING ACKNOWLEDGED OR ANSWERED BY A TIP except K12-S34 (sent `now` at 08:47, no ACK asked). OWED BY THE CHAIR: OD-6 (#74's
   work brought up to date and its pull request), now that #76 is in master: after #77. Re-armed: a one-shot at about 12:15 UTC.
+- 09:26 UTC on 2026-12-02: **`TIP? DEPS` 9a988332216c312d0122393e34e773d33399ea32 (DEPS-WS; pushed through the whole pre-push hook, no bypass); READ BY THE CHAIR
+  AGAINST THE PRECEDENT; MERGED INTO #77's BRANCH (d4d133613, a merge commit, the two acts' shas intact: 066002723 act 1, 1e08a6777 act 2);
+  THE PUSH IS RUNNING.** Its figures: the lockfile's `ws` record alone 8.21.0 to 8.23.1 (the same bytes as the chair's trial);
+  `package.json` byte-identical; the rung schema 29 (`WS_ADVISORY_LOCKFILE_TARGET_SCHEMA`; 28 retired with its own validator; bank 76 / 50
+  unmoved); the reconciliation 0 rows moved (1,450 same; the transition exactly the 4 declared paths); `npm audit` 0; the checker 2,045
+  findings, exact, exit 0; `tests/lint` 198 files, 3,024 of 3,024 (the lighting census unmoved); typechecks 167 / 1,113 at their
+  ceilings; the hook's whole suite 0 failures of 36,366; strict dist 568. ITS THREE NOTES: unlike October's precedent the re-mint also
+  restamped the scanned-tree manifests and scanStats (the 56 commits since the last freeze at 5190b96c57; no finding from them); no test
+  exercises realtime; THE THIRD-PARTY NOTICES STILL LIST ws 8.21.0 (as they still list dompurify 3.4.12): left alone (product surface): FOR
+  THE OWNER. Deno was not on its PATH (the hook skipped the edge leg; CI's job gates it). ON THE MERGED TREE, by the chair: `npm ci`;
+  `npm audit` 0; the checker exit 0; `tests/lint` 198 files, 3,024 of 3,024. #77's branch now: the seed patch (four commits), the 60 s
+  budget (b51f4fe23), the merge. The push began 09:26 (the hook's whole suite). DEPS-WS's seat is done.
