@@ -92,9 +92,10 @@ describe('(a) TEXT: a name the town\'s text already uses (the reader\'s stoppers
   });
   it('his own present form is no hit (K12-S28 (1)): "Li Yang" to "Li Chen", and the put-back', async () => {
     open(born.town2);
+    const liId = S().settlement.npcs.find((/** @type {any} */ n) => n.name === 'Li Yang').id;
     expect(await S().renameNPC(idx(S().settlement, 'Li Yang'), 'Li Chen')).toBe(true);
     // the AI copy follows by the save's ordered cosmetic pass (`aiSlice.js :: applyCosmeticRename`); the put-back reads it after
-    await vi.waitFor(() => expect(JSON.stringify(S().aiSettlement)).not.toMatch(/Li Yang(?![\p{L}])/u));
+    await vi.waitFor(() => expect(S().aiSettlement.npcs.find((/** @type {any} */ n) => n.id === liId).name).toBe('Li Chen'));
     expect(await S().renameNPC(idx(S().settlement, 'Li Chen'), 'Li Yang')).toBe(true);
     await vi.waitFor(() => expect(JSON.stringify(S().aiSettlement)).toBe(JSON.stringify(born.town2)));
     expect(JSON.stringify(S().settlement)).toBe(JSON.stringify(born.town2));

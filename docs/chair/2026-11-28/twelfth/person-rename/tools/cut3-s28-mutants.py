@@ -50,7 +50,7 @@ M = [
  ('W12', 'the composer\'s Apply reads no copy', EC, ", onApply, useStore.getState())}", ", onApply)}", T_NAMING),
  ('W13', 'the batch cart reads no copy', EC, "          }, useStore.getState())}", "          })}", T_NAMING),
  ('W14', 'the Surveyor reads no copy', 'src/components/surveyor/InterpretApplyPanel.jsx', "() => storeApplyEvent(event, options), useStore.getState()), [storeApplyEvent]);", "() => storeApplyEvent(event, options)), [storeApplyEvent]);", T_SURV),
- ('W15', 'the Library\'s rename reads no copy', HL, "npcRenameChanges(save?.settlement, oldName, newName, save?.aiData)", "npcRenameChanges(save?.settlement, oldName, newName)", T_LINE),
+ ('W15', 'the Library\'s rename reads no copy', HL, "npcRenameChanges(save?.settlement, oldName, newName, aiDataOf(save))", "npcRenameChanges(save?.settlement, oldName, newName)", T_LINE),
  ('W16', 'the detail page\'s row reads no copy', SD, "npcRenameRefusalLine(currentSettlement, oldName, newName, detail?.saveData?.aiData)", "npcRenameRefusalLine(currentSettlement, oldName, newName)", T_LINE),
  ('W17', 'the reverse door says the form sentence (readsAs never set)', PR, "...(personNameReadsAs(to, crossed, own) ? {} : { readsAs: true })", "", T_WIDE),
  ('W18', 'a history event worded as an institution', PR, "    return named.includes(to) ? { name: to, held: true,", "    return true ? { name: to, held: true,", T_WIDE),

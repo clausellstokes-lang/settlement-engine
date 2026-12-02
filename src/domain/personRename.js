@@ -271,12 +271,14 @@ export function personNamingCollision(settlement, newName, copies = null) {
 /**
  * The name an event would give a NEW person, exactly as the mutator writes it (`events/mutateEntities.js :: addNpc`,
  * `assignNpcMutation`), or '' where the event names no new person.
- * @param {any} settlement @param {any} event @returns {string}
+ * @param {unknown} settlement @param {unknown} event @returns {string}
  */
 export function newPersonNameOf(settlement, event) {
   if (!event || typeof event !== 'object') return '';
-  if (event.type === 'ADD_NPC') return String(labelFromTarget(event.targetId) || event.payload?.name || '');
-  if (event.type === 'ASSIGN_NPC_TO_ROLE' && settlement && !findNpc(settlement, event.targetId)) return String(labelFromTarget(event.targetId) || '');
+  const ev = /** @type {{ type?: unknown, targetId?: unknown, payload?: { name?: unknown } | null }} */ (event);
+  const target = /** @type {Parameters<typeof labelFromTarget>[0]} */ (ev.targetId);
+  if (ev.type === 'ADD_NPC') return String(labelFromTarget(target) || ev.payload?.name || '');
+  if (ev.type === 'ASSIGN_NPC_TO_ROLE' && settlement && !findNpc(/** @type {Parameters<typeof findNpc>[0]} */ (settlement), /** @type {Parameters<typeof findNpc>[1]} */ (ev.targetId))) return String(labelFromTarget(target) || '');
   return '';
 }
 
@@ -284,14 +286,17 @@ export function newPersonNameOf(settlement, event) {
  * THE QUEUED NEWCOMERS OF THE SAVE ON SCREEN (FINAL 6 (7), K12-S33): the events a clock-bound town has queued on its campaign
  * (`worldState.pendingEvents`, entries `{ saveId, event }`), in queue order, read from the store's state at authoring; never at
  * the drain, which replays what was authored (K12-S23).
- * @param {unknown} state the store's state (`activeSaveId`, `campaigns`) @returns {any[]}
+ * @param {unknown} state the store's state (`activeSaveId`, `campaigns`) @returns {unknown[]}
  */
 export function queuedEventsOf(state) {
+  /** @typedef {{ saveId?: unknown, event?: unknown }} QueuedEntry */
   const st = /** @type {{ activeSaveId?: unknown, campaigns?: unknown } | null} */ (state && typeof state === 'object' ? state : null);
   if (!st || st.activeSaveId == null) return [];
   const save = String(st.activeSaveId);
-  return (Array.isArray(st.campaigns) ? st.campaigns : []).flatMap((c) => (Array.isArray(c?.worldState?.pendingEvents) ? c.worldState.pendingEvents : []))
-    .filter((q) => q && String(q.saveId) === save).map((q) => q.event);
+  const campaigns = /** @type {Array<{ worldState?: { pendingEvents?: unknown } | null } | null>} */ (Array.isArray(st.campaigns) ? st.campaigns : []);
+  /** @type {QueuedEntry[]} */
+  const queue = campaigns.flatMap((c) => (Array.isArray(c?.worldState?.pendingEvents) ? /** @type {QueuedEntry[]} */ (c.worldState.pendingEvents) : []));
+  return queue.filter((q) => q && String(q.saveId) === save).map((q) => q.event);
 }
 
 /**
@@ -299,7 +304,7 @@ export function queuedEventsOf(state) {
  * @param {unknown} settlement @param {unknown} state @returns {unknown}
  */
 export function withQueuedNewcomers(settlement, state) {
-  let rec = /** @type {Record<string, any>} */ (settlement);
+  let rec = /** @type {Record<string, unknown>} */ (settlement && typeof settlement === 'object' ? settlement : {});
   for (const event of queuedEventsOf(state)) {
     const name = newPersonNameOf(rec, event);
     if (name) rec = { ...rec, npcs: [...(Array.isArray(rec.npcs) ? rec.npcs : []), { name }] };
@@ -375,8 +380,10 @@ export const edgeEndsOf = (edge) => (edge && typeof edge === 'object'
   ? EDGE_END_KEYS.map((k) => /** @type {Record<string, unknown>} */ (edge)[k]).filter((x) => typeof x === 'string').map(String) : []);
 /** is a goal keyed, at `which` vantage, to one of `ids`? @param {unknown} goal @param {string} which @param {ReadonlySet<string>} ids */
 export const goalKeyedTo = (goal, which, ids) => {
-  const intent = goal && typeof goal === 'object' ? /** @type {{ intent?: Record<string, { target?: { kind?: unknown, id?: unknown } } | undefined> }} */ (goal).intent : undefined;
-  const target = intent && typeof intent === 'object' ? intent[which]?.target : undefined;
+  // each vantage read by its own key, never by a computed index (generators/people/goals.js :: the intent's convention)
+  const intents = goal && typeof goal === 'object' ? /** @type {{ intent?: { short?: unknown, long?: unknown } | null }} */ (goal).intent : null;
+  const intent = intents && typeof intents === 'object' ? (which === 'short' ? intents.short : which === 'long' ? intents.long : null) : null;
+  const target = intent && typeof intent === 'object' ? /** @type {{ target?: { kind?: unknown, id?: unknown } | null }} */ (intent).target : null;
   return !!target && target.kind === 'npc' && typeof target.id === 'string' && ids.has(target.id);
 };
 /**

@@ -86,7 +86,7 @@ export function withNpcRenamed(save, isHost, hostName, oldName, newName) {
     const partner = applyNpcRenameToPartner(save?.settlement, hostName, oldName, newName);
     return partner.changed ? { ...save, settlement: partner.settlement } : save;
   }
-  const { changed, changes } = npcRenameChanges(save?.settlement, oldName, newName, save?.aiData);
+  const { changed, changes } = npcRenameChanges(save?.settlement, oldName, newName, aiDataOf(save));
   return changed ? withSettlementChanges(save, changes) : save;
 }
 
@@ -137,8 +137,10 @@ export function lastEditedMs(save) {
   if (save?.timestamp) { const t = Date.parse(save.timestamp); if (Number.isFinite(t)) return t; }
   return 0;
 }
+/** the save's AI copy (`aiData`), read in ONE place for this module's readers @param {any} save */
+export const aiDataOf = (save) => save?.aiData;
 export function hasAiData(save) {
-  const ai = save?.aiData;
+  const ai = aiDataOf(save);
   return !!ai && typeof ai === 'object' && Object.keys(ai).length > 0;
 }
 

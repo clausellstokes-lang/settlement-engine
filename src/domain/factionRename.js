@@ -1423,8 +1423,9 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFr
   // one and the edge points at a character who no longer exists.
   for (const relationship of listOf(settlement.relationships) || []) {
     if (!isRecord(relationship)) continue;
-    if (ownsId(relationship.npc1Id ?? relationship.from)) mark('relationships[].npc1Name', rewriteKey(relationship, 'npc1Name', oldName, newName));
-    if (ownsId(relationship.npc2Id ?? relationship.to)) mark('relationships[].npc2Name', rewriteKey(relationship, 'npc2Name', oldName, newName));
+    const ends = edgeEndsOf(relationship); // the one list (K12-S32): its first end is npc1's, its second npc2's, in either shape
+    if (ownsId(ends[0])) mark('relationships[].npc1Name', rewriteKey(relationship, 'npc1Name', oldName, newName));
+    if (ownsId(ends[1])) mark('relationships[].npc2Name', rewriteKey(relationship, 'npc2Name', oldName, newName));
     rewriteSentences(relationship, PERSON_SENTENCE_HOMES.relationships, 'relationships[]', relationship, '', () => edgeRuleOf(relationship)); // K12 (the edge's own ledger, where one is held); K12-S6: the edge's own ids
   }
 
