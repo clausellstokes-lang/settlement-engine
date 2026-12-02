@@ -35,7 +35,7 @@ export function powerNameHeldBy(settlement, oldName, newName) {
   for (const row of rows) {
     const r = /** @type {{ faction?: unknown, name?: unknown } | null} */ (row && typeof row === 'object' ? row : null);
     const label = text(r?.faction) || text(r?.name);
-    if (label && label !== own && label === name) return { kind: 'power', name };
+    if (label && label === name) return { kind: 'power', name }; // the power's own rows never hold it: name !== own above
   }
   const people = Array.isArray(s.npcs) ? s.npcs : [];
   for (const person of people) {
