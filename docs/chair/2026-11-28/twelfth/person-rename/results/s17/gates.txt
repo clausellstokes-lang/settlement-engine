@@ -1,0 +1,38 @@
+# the gates at the K12-S17 tip's code (1ab9854a6), 2026-12-02
+## first paint, a fresh build against the line's of 17:14 UTC on 2026-12-01
+     5362     2610     2244  content-identity-BiMB_uYV.js
+   164157    49269    40453  data-B0CuJ3qt.js
+   335366   108081    90895  engine-core-lI7xNbEY.js
+   488366   155555   129130  index-CTA5vS9b.js
+     5647     2836     2562  kernel-3OVgcuBd.js
+     3579     1472     1319  vendor-icons-aOW4IQH8.js
+   193176    60454    52076  vendor-react-DsScxBXT.js
+    17046     7106     6420  vendor-state-DXnjcO3h.js
+TOTAL files 8 raw 1212699 gzip 387383 brotli 325099
+against the line: raw +914, gzip +553, Brotli +480
+## VERIFY_DIST=1
+     × the engine chunk still exists (lazy) and remains large 21ms
+     × entry static closure raw bytes stay under the first-paint budget (1175492) 5ms
+     × entry static closure gzip bytes stay under 373999 1943ms
+     × entry static closure Brotli bytes stay under 313994 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 4 passed (5)
+      Tests  4 failed | 99 passed (103)
+exit=1
+(vendorPdfLazy's 4: the line's)
+## births
+C: the line 05a0a5f1d245899c345f67fa785f5f75540dca132b6b836d8ac67efe04894c96; the tip 05a0a5f1d245899c345f67fa785f5f75540dca132b6b836d8ac67efe04894c96
+V: the line 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636; the tip 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636
+1,800 of 1,800 equal.
+## typechecks
+[domain-strict] ✓ no strict-type regressions (1113 errors, ceiling 1113).
+[typecheck-ratchet] OK — no type regressions (167 error(s), ceiling 167).
+## the touching set (119 files)
+ Test Files  2 failed | 117 passed (119)
+      Tests  4 failed | 2275 passed | 9 skipped (2288)
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)
+     × A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group 19ms
+     × A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named 3ms
+     × A7 the honesty figures are re-measured and the ride-along has its first population in the chain 4ms
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY 76ms
+(the line's 4)
