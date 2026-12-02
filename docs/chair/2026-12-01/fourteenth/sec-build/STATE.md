@@ -76,6 +76,12 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   mutants red; the owner's lines rehearsed three ways on 001..203; security 2,145 passed; lint the line's own four;
   census LAST (titles 32545). Siblings sent to the chair by message only; 130-S4 (a) named for the owner, not built.
 
+- RULINGS 130-S5 to 130-S9 (2026-12-02): 212 PART 2 drops end-user write rules on the seven function-fronted
+  tables by property; the bucket part warns instead of failing; the ticket trigger checks before it takes a number;
+  the ticket owner's update rule is removed; the standing check sees every door by any name (FOR ALL included);
+  generate-narrative refunds a successful run that delivered nothing. 212 test 44/44, register 42/42, edge 82/82
+  (Node shim); mutants red; security 2,176 passed; lint the line's own four; census LAST (titles 32576).
+
 ## Done
 All of U1 to U7. TIP-130.md is the hand-in.
 
