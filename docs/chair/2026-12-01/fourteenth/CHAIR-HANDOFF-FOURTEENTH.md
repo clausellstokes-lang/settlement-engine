@@ -1836,3 +1836,25 @@ finding outside the leak; pull request #74.
   x position classes measured and kept as a test, a failing class brought to the chair BEFORE its cure; conservation asserted with chains
   ending on a third fresh name; L9 untouched; +1,000 or the figure first. The reader told: FINAL 6 on 412d798ac as asked, an addendum on the
   new sha.
+- 05:40 UTC on 2026-12-02: PERSON-RENAME 4 `ACK K12-S25` (05:34): measuring first; `G K12-S25` before anything is built.
+- 05:40 UTC on 2026-12-02: **READER 124e-2's INTERIM ON 3e0d0a95d (executed; its walk 13 of 61 powers; carries over all 1,800); RULING 124e-19 AND THE CUT RULE.**
+  (i) The builder's 116 born carries right and complete by the reader's own count. (ii) A BORN CASE NO GUARD CLOSES, WORSE THAN THE LINE, on
+  one plain fresh rename: 1,096 more towns hold a house whose name carries a power's name case-folded ("Merchant guilds (…)" 676, "Craft
+  guilds (…)" 324, "Town council" 45, "Thieves' guild (powerful)" 36); the record 0 moved; the server's wrapper is case-insensitive, so a copy
+  naming such a house makes its words the power's token and the rename moves it: C dp-town-2 "Stalls at the Merchant guilds (3-8) close…"
+  prints "Zyx Quorum (3-8)" after "Merchant Guilds" to "Zyx Quorum"; the line prints "Merchant guilds (3-8)". (iii) Acts that fail without a
+  refused act beyond a name carried inside another entity's name: "The" added to another power's name, its possessive, its lower-case prose
+  form; a person's first or last name; a house's exact name or one word of it; the town's name; AND a common capitalised word of the town's
+  prose that is no entity's name ("Watch": C dp-city-39 `npcs[60].goal.short` "Watch who goes in and out…" becomes "Zyx Quorum who goes…").
+  Third-name chains, nodes with another entity's leaf moved, record / copy: T 470 / 518, S 485 / 702, B 510 / 557, Aps 200 / 388, L 162 / 298,
+  H 0 / 550. Fresh names only: none but F6's named possessive. **RULED 124e-19 (sent `now`):** (1) THE GUARD IS "A NEW NAME MUST BE NEW TO
+  THIS TOWN'S TEXT": refused when any arm the cascade would run for N as an old name hits anywhere in the record or the save's copy as they
+  stand at the door (it supersedes 124e-13's "inside another entity's name"); plus 124e-17's derived-id collision; the cascade's own arms; at
+  authoring in the lazy leaf, its cost in milliseconds stated; (2) one sentence, for the veto; (3) the born token case: no arm moves a token
+  whose shown words are not the power's own form, case kept (C dp-town-2 red first; the four house shapes on at least 40 of the 1,096: the
+  line's print); (4) FOR THE OWNER: the engine's own pool of power names tried as new names over 200 towns: the share refused, the ten most
+  refused; (5) text arriving after the rename a NAMED LIMIT; (6) the walk with the reader's letters. The builder HOLDS its tip until the
+  reader's FINAL on 3e0d0a95d is forwarded: one tip answers the whole reading. **THE CUT RULE (said to both seats): the tip is read ONCE more
+  (an addendum); a failing chain with no refused act outside the named limits then takes 124e OUT OF THIS RELEASE to the ids point; no
+  further round.** THE CHAIR'S RECORD ON THIS GUARD: 124e-10 two exact names; 124e-12 / 13 another entity's name; 124e-17 a derived id;
+  124e-19 the town's whole text: three widenings in ninety minutes, each from the reader's measurement, none from the chair's foresight.
