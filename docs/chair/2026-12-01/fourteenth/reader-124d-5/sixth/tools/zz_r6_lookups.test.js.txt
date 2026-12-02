@@ -1,0 +1,25 @@
+// READER 124d (fifth seat), ADDENDUM 6 (d): THE EVENT LAYER's NAME LOOKUPS with a case twin standing (the tip lets
+// "fang sun (the stable keeper)" stand beside "Fang Sun (the stable keeper)"). FACTS only.
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+import '../../src/domain/events/registryFull.js';
+import { applyEvent as domainApplyEvent } from '../../src/domain/events/applyEvent.js';
+import { computePendingSuccession } from '../../src/store/settlementSliceHelpers.js';
+import { rekeyBacksLine } from '../../src/domain/userEditLines.js';
+import { personRenameCollision } from '../../src/domain/personRename.js';
+const town = (order) => ({ name: 'Greenhollow', config: {}, institutions: [], powerStructure: { factions: [] },
+  npcs: order.map(([id, name]) => ({ id, name, role: 'Smith', status: 'active', importance: 'pillar' })) });
+it('lookups beside a case twin', () => {
+  const out = {};
+  const A = ['n_keeper', 'Fang Sun (the stable keeper)']; const B = ['n_case', 'fang sun (the stable keeper)'];
+  out.guardLetsTheCaseTwinStand = personRenameCollision(town([A, ['n_case', 'Peiyun Yang']]), 'Peiyun Yang', B[1]) === null;
+  for (const [label, order] of [['the twin second', [A, B]], ['the twin first', [B, A]]]) {
+    const rec = town(order);
+    const r = domainApplyEvent({ settlement: rec, systemState: null, event: { id: 'ev1', type: 'KILL_NPC', targetId: 'Fang Sun (the stable keeper)', payload: {} } });
+    const dead = (r.nextSettlement?.npcs || []).filter((n) => n.status === 'dead' || n.dead || n.deceased).map((n) => n.id);
+    const succ = computePendingSuccession(rec, { type: 'KILL_NPC', targetId: 'Fang Sun (the stable keeper)', payload: { importance: 'pillar' } });
+    out[label] = { veto: r.veto?.code ?? null, killedIds: dead, successionOutgoing: succ?.outgoingNpcId ?? null };
+  }
+  out.backsLine = rekeyBacksLine('Fang Sun (the stable keeper), fang sun (the stable keeper), Peiyun Yang', 'Fang Sun (the stable keeper)', 'Odalric Venn');
+  appendFileSync(process.env.OUT, JSON.stringify(out) + '\n');
+});

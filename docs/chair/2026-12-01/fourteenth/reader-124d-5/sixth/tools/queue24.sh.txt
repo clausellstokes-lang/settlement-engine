@@ -1,0 +1,6 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM 6: the walk over the letters the chair's new predicate leaves OPEN (f, fr, P, nb, ssn, sgn),
+# length 3, the 15 people, the tip then the line; foreign moves and the render's links measured at every node.
+bash /home/user/r5/run-probe.sh /home/user/wt/t6 zz_r6_walk7 r5-tip orders MAXLEN=3 RENDER=1 LETTERS=f,fr,P,nb,ssn,sgn; echo "r5 exit=$?" >> /home/user/r5/out/queue24.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r6_walk7 r6-line orders MAXLEN=3 RENDER=1 LETTERS=f,fr,P,nb,ssn,sgn; echo "r6 exit=$?" >> /home/user/r5/out/queue24.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue24.progress

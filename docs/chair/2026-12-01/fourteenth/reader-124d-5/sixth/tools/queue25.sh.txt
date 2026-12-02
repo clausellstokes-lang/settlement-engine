@@ -1,0 +1,5 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM 6 (b): after queue 24, the born case on a person: a census over C, V and the soak.
+until grep -q "^done" /home/user/r5/out/queue24.progress 2>/dev/null; do sleep 10; done
+(cd /home/user/wt/line && cp /home/user/r5/probes/zz_r6_born.test.js tests/domain/ && env PLANDIR=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans SOAK=1 OUT=/home/user/r5/out7/born.jsonl npx vitest run --maxWorkers=1 tests/domain/zz_r6_born.test.js > /home/user/r5/out7/born.log 2>&1; echo "exit=$?" >> /home/user/r5/out7/born.log; rm -f tests/domain/zz_r6_born.test.js); echo "born $(tail -1 /home/user/r5/out7/born.log)" >> /home/user/r5/out/queue25.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue25.progress

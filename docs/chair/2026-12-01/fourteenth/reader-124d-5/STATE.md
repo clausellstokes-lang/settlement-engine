@@ -82,6 +82,14 @@
 | the every-leaf column at the tip (queue 20b) | stopped for time before it ran; named NOT CHECKED |
 | `sixth/FINAL-6-READER-124D.md` written (about 08:08 UTC) | DOES NOT STAND on 412d798ac: five stoppers, each a surviving chain with no refused act; 1, 2 and 4 the line's own classes left open by the guard, 5 the tip's own |
 | **THE REPORT SENT at about 08:11 UTC (delivered)** | 399 words, first line `READER 124d FINAL 6: DOES NOT STAND on 412d798ac`, naming this branch at 5d42e53235 |
+| **the chair's messages of 05:34 and 05:41 UTC reached this seat at 08:14**, after the report | K12-S25 and K12-S26 (the guard re-stated); a note sent at about 08:15 (delivered): an ADDENDUM 6 follows |
+| the chair, about 08:15: the predicate being built (K12-S29, K12-S32, K12-S33); ADDENDUM 6 on 412d798ac asked, in order: (a) acts still failing under it, and whether "base plus a new bracket" and "a shared surname" move nothing of another entity in the copy; (b) the born case; (c) L18's reach; (d) the event layer's lookups | the builder holds its tip for it |
+| (d) the lookups (about 08:20 UTC) | CONFIRMED with a case twin standing: `findNpc` (KILL_NPC by name kills the twin when it stands first), `computePendingSuccession` (the same), `rekeyBacksLine` (both entries re-keyed, the twin gone from the line); `localNpcId` (FINAL 6) |
+| the wrapper folds case (about 08:24 UTC) | a person renamed "Hope" where the prose holds only "hope": no capitalised hit; a later narration wraps "hope" as the person's token; the next rename leaves the word (the copy pass keeps case), the link stays on the person |
+| (a) the open letters walked, the tip and the line (08:19 to 08:26 UTC) | f, fr, P, another's base plus a new bracket, a shared surname, a shared given name; 15 people, length 3: the tip 2,325 nodes, every measure 0 (foreign leaves, other names, I1, I2, other links), 375 of 375 put-backs back; a positive control fires (u3: the copy's historicalCharacter) |
+| (b) the born case (08:27 to 08:38 UTC) | 2,800 towns, 82,099 people: 0 stored names and 0 goals holding a person's full name in any case |
+| (c) L18 at master (08:38 to 08:41 UTC) | 2,588 people of the 128 bracket towns renamed by master's store: the old name held at the tip's door for 2,587 before the id-homes skip, 796 after; a narrated town 2,588 of 2,588 before the skip |
+| `sixth/ADDENDUM-6-READER-124D.md` written (about 08:42 UTC) | under the predicate: stoppers 1 to 4 closed (iii holding the lookups of (d)); STOPPER 5 still fails with no refusal (the rule's arm); L18 as the builder counted |
 
 ## NEXT
-- The sixth reading is done: wait for the chair. The scratch worktrees (`/home/user/wt/*`) and probes (`/home/user/r5/`) are lost with the container; the tools and rows that matter are under `sixth/`.
+- Send the ADDENDUM 6 report to the chair, naming this branch's pushed head; then mark it sent here.

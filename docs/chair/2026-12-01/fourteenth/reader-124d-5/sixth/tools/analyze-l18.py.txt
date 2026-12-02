@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), ADDENDUM 6 (c): L18's reach from the master run (zz_r6_l18): per person renamed by master's own store,
+# whether the old name's forms still sit in the record (set A: the full name and its possessive; set B: A with the given name and the
+# surname, less those another living person bears), anywhere (no id-homes skip) or outside the person's id-homes (the skip); and the
+# narrated variant's copy.
+import json, sys, collections
+c = collections.Counter(); ex = []
+for K in 'CV':
+    try: rows = [json.loads(l) for l in open(f'{sys.argv[1]}/zz_r6_l18-{K}.jsonl')]
+    except FileNotFoundError: continue
+    for o in rows:
+        if o.get('err'): c['error'] += 1; ex.append(o['err']); continue
+        r = o['record']; c['people'] += 1; c['card moved'] += o.get('card') == 'Odalric Venn'
+        c['A: held anywhere (no skip)'] += r['aAll'] > 0; c['A: held outside the id-homes (the skip)'] += r['aOut'] > 0
+        c['B: held anywhere'] += r['bAll'] > 0; c['B: held outside the id-homes'] += r['bOut'] > 0
+        n = o.get('narratedRecord') or {}
+        cp = o.get('copy')
+        if cp is not None:
+            c['narrated: people'] += 1
+            c['narrated: the copy holds A anywhere'] += cp['aAll'] > 0; c['narrated: the copy holds A outside the id-homes'] += cp['aOut'] > 0
+            c['narrated: record or copy holds A anywhere'] += (n.get('aAll', 0) + cp['aAll']) > 0
+            c['narrated: record or copy holds A outside'] += (n.get('aOut', 0) + cp['aOut']) > 0
+for k in sorted(c): print(k, c[k])
+for e in ex[:3]: print('  err', e)

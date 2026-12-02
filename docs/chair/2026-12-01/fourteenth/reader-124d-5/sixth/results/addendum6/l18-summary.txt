@@ -1,0 +1,11 @@
+A: held anywhere (no skip) 2587
+A: held outside the id-homes (the skip) 796
+B: held anywhere 2587
+B: held outside the id-homes 813
+card moved 2588
+narrated: people 2588
+narrated: record or copy holds A anywhere 2588
+narrated: record or copy holds A outside 840
+narrated: the copy holds A anywhere 2588
+narrated: the copy holds A outside the id-homes 840
+people 2588

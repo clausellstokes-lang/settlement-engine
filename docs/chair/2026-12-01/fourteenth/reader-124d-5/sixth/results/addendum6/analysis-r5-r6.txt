@@ -1,0 +1,83 @@
+==============================================================================================================
+TREE tip people 15
+   surviving nodes 2325
+   [plain] linkGained 70, linkGained nodes 40, nodes 210, put-backs 60
+   [nb] linkGained 70, linkGained nodes 40, nodes 375, put-backs 75
+   [nb+sgn] linkGained 126, linkGained nodes 72, nodes 300, put-backs 30
+   [nb+sgn+ssn] linkGained 56, linkGained nodes 32, nodes 90
+   [nb+ssn] linkGained 126, linkGained nodes 72, nodes 300, put-backs 30
+   [sgn] linkGained 210, linkGained nodes 120, nodes 375, put-backs 75
+   [sgn+ssn] linkGained 224, linkGained nodes 128, nodes 300, put-backs 30
+   [ssn] linkGained 210, linkGained nodes 120, nodes 375, put-backs 75
+     ex linkGained plain | dp-hamlet-118 Itzel Hau (the alewife) [f] 
+     ex linkGained plain | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f] 
+     ex linkGained ssn | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>ssn] 
+     ex linkGained ssn | dp-hamlet-118 Itzel Hau (the alewife) [f>P>ssn] 
+     ex linkGained sgn | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>sgn] 
+     ex linkGained sgn | dp-hamlet-118 Itzel Hau (the alewife) [f>P>sgn] 
+     ex linkGained nb | dp-hamlet-118 Itzel Hau (the alewife) [f>nb>f] 
+     ex linkGained nb | dp-hamlet-118 Itzel Hau (the alewife) [fr>nb>f] 
+     ex linkGained nb+ssn | dp-hamlet-118 Itzel Hau (the alewife) [f>nb>ssn] 
+     ex linkGained nb+ssn | dp-hamlet-118 Itzel Hau (the alewife) [fr>nb>ssn] 
+     ex linkGained nb+sgn | dp-hamlet-118 Itzel Hau (the alewife) [f>nb>sgn] 
+     ex linkGained nb+sgn | dp-hamlet-118 Itzel Hau (the alewife) [fr>nb>sgn] 
+     ex linkGained sgn+ssn | dp-hamlet-118 Itzel Hau (the alewife) [f>ssn>sgn] 
+     ex linkGained sgn+ssn | dp-hamlet-118 Itzel Hau (the alewife) [f>sgn>ssn] 
+     ex linkGained nb+sgn+ssn | dp-hamlet-118 Itzel Hau (the alewife) [nb>ssn>sgn] 
+     ex linkGained nb+sgn+ssn | dp-hamlet-118 Itzel Hau (the alewife) [nb>sgn>ssn] 
+==============================================================================================================
+TREE line people 15
+   surviving nodes 2325
+   [plain] linkGained 20, linkGained nodes 10, linkLost 640, linkLost nodes 150, nodes 210, put-backs 60
+   [nb] linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 375, put-backs 75
+   [nb+sgn] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [nb+sgn+ssn] linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [nb+ssn] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [sgn] linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 375, put-backs 75
+   [sgn+ssn] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [ssn] linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 375, put-backs 75
+     ex linkGained plain | dp-city-143 Rong Xu (the lady) [f] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained plain | dp-city-143 Rong Xu (the lady) [f>fr] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained nb | dp-city-143 Rong Xu (the lady) [f>fr>nb] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained nb | dp-city-143 Rong Xu (the lady) [f>P>nb] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained ssn | dp-city-143 Rong Xu (the lady) [f>fr>ssn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained ssn | dp-city-143 Rong Xu (the lady) [f>P>ssn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained sgn | dp-city-143 Rong Xu (the lady) [f>fr>sgn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained sgn | dp-city-143 Rong Xu (the lady) [f>P>sgn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained nb+ssn | dp-city-143 Rong Xu (the lady) [f>nb>ssn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained nb+ssn | dp-city-143 Rong Xu (the lady) [f>ssn>nb] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained nb+sgn | dp-city-143 Rong Xu (the lady) [f>nb>sgn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained nb+sgn | dp-city-143 Rong Xu (the lady) [f>sgn>nb] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained sgn+ssn | dp-city-143 Rong Xu (the lady) [f>ssn>sgn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained sgn+ssn | dp-city-143 Rong Xu (the lady) [f>sgn>ssn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained nb+sgn+ssn | dp-city-143 Rong Xu (the lady) [nb>ssn>sgn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained nb+sgn+ssn | dp-city-143 Rong Xu (the lady) [nb>sgn>ssn] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+==============================================================================================================
+THE TIP AGAINST THE LINE, the chains that survive the guard (leaf-nodes, or nodes where said)
+  WORSE:
+    [nb+sgn+ssn] render links gained above the line 32
+    [nb+sgn] render links gained above the line 72
+    [nb+ssn] render links gained above the line 72
+    [nb] render links gained above the line 40
+    [plain] render links gained above the line 40
+    [sgn+ssn] render links gained above the line 128
+    [sgn] render links gained above the line 120
+    [ssn] render links gained above the line 120
+  BETTER:
+    [nb+sgn+ssn] copy 78
+    [nb+sgn+ssn] record 420
+    [nb+sgn] copy 234
+    [nb+sgn] record 1260
+    [nb+ssn] copy 234
+    [nb+ssn] record 1260
+    [nb] copy 260
+    [nb] record 1400
+    [plain] copy 130
+    [plain] record 700
+    [sgn+ssn] copy 234
+    [sgn+ssn] record 1260
+    [sgn] copy 260
+    [sgn] record 1400
+    [ssn] copy 260
+    [ssn] record 1400
+  WORSE BY PATH (top 25):

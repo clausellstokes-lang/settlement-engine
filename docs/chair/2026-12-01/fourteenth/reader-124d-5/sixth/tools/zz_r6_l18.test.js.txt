@@ -1,0 +1,63 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), ADDENDUM 6 (c): L18's REACH. A town born and renamed by PRODUCTION's own roads (this runs at master): every
+// person of SEEDS' towns renamed in master's store to a fresh name ("Odalric Venn"), one person per fresh open. Then the old name is
+// the name a DM would type back at the tip. What the guard being built (the chair's K12-S29 / S32 / S33, its TEXT ARM) would read
+// at that door: every leaf of the renamed record that still holds the old name, whole word (the full name and its possessive: set A;
+// set A plus the given name and the surname alone, less those another LIVING person also bears: set B), split by whether the leaf
+// sits in a home that says BY ID it means this person (his own card; any object whose from / to / npc1Id / npc2Id / npcId /
+// targetId / target.id holds his id). A NARRATED variant: the same town opened with an AI copy that mirrors the born record, the
+// copy read after master's rename. FACTS only (an emulation of a guard not yet built: the forms and homes as stated above).
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const S = () => useStore.getState(); let seq = 0;
+function open(rec, copy) { seq += 1; const id = `save-l18-${seq}`; const e = { id, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: copy ? { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } : null }; useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e); }
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ww = (alts) => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${[...new Set(alts)].filter(Boolean).sort((a, b) => b.length - a.length).map(esc).join('|')})(?![\\p{L}\\p{N}_])`, 'u');
+const ID_KEYS = ['from', 'to', 'npc1Id', 'npc2Id', 'npcId', 'targetId'];
+/** every string leaf with whether it sits in a home that says by id it means `pid` */
+function leavesWithHomes(v, pid, path = '', inHome = false, out = []) {
+  if (typeof v === 'string') { out.push([path, v, inHome]); return out; }
+  if (Array.isArray(v)) { v.forEach((x, i) => leavesWithHomes(x, pid, `${path}[${i}]`, inHome, out)); return out; }
+  if (v && typeof v === 'object') {
+    const home = inHome || v.id === pid || ID_KEYS.some((k) => v[k] === pid) || (v.target && typeof v.target === 'object' && v.target.id === pid);
+    for (const [k, x] of Object.entries(v)) leavesWithHomes(x, pid, `${path}.${k}`, home, out);
+  }
+  return out;
+}
+it('L18: renamed by master, the old name read at the door', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || '').trim());
+    for (let i = 0; i < people.length; i += 1) {
+      const N = people[i]; const pid = born.npcs[i]?.id; if (!N || !pid || people.indexOf(N) !== i) continue;
+      const words = N.replace(/\s*\([^()]*\)\s*$/, '').split(/\s+/).filter((w) => w.length > 1);
+      const othersAlive = born.npcs.filter((n, j) => j !== i && n?.status !== 'dead');
+      const otherWords = new Set(othersAlive.flatMap((n) => String(n?.name || '').replace(/\s*\([^()]*\)\s*$/, '').split(/\s+/)));
+      const setA = [N, `${N}'s`];
+      const setB = [...setA, ...(words.length > 1 ? [words[0], words[words.length - 1]] : []).filter((w) => !otherWords.has(w))];
+      const reA = ww(setA); const reB = ww(setB);
+      const measure = (obj) => {
+        const ls = leavesWithHomes(obj, pid);
+        const a = ls.filter(([, t]) => reA.test(t)); const b = ls.filter(([, t]) => reB.test(t));
+        return { aAll: a.length, aOut: a.filter(([, , h]) => !h).length, bAll: b.length, bOut: b.filter(([, , h]) => !h).length, exOut: a.filter(([, , h]) => !h).slice(0, 2).map(([q, t]) => `${q}: ${t.slice(0, 120)}`) };
+      };
+      const res = { seed: row.seed, person: N, id: pid };
+      try {
+        open(born, null); await S().renameNPC(i, 'Odalric Venn'); await new Promise((r) => setTimeout(r, 5));
+        const rec = clone(S().settlement); res.card = rec.npcs[i]?.name; res.record = measure(rec);
+        open(born, born); await S().renameNPC(i, 'Odalric Venn'); await new Promise((r) => setTimeout(r, 5));
+        const st = S(); const copy = clone(st.aiData?.aiSettlement ?? st.aiSettlement ?? null);
+        res.narratedRecord = measure(clone(st.settlement)); res.copy = copy ? measure(copy) : null; res.copyHeld = !!copy;
+      } catch (e) { res.err = String(e?.message || e).slice(0, 200); }
+      appendFileSync(process.env.OUT, `${JSON.stringify(res)}\n`);
+    }
+  }
+}, 3600000);

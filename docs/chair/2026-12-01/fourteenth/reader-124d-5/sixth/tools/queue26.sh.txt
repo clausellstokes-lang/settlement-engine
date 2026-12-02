@@ -1,0 +1,6 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM 6 (c): after queue 25, L18's reach at master: every person of the 128 bracket towns (the 263's
+# towns) renamed by master's own store, the old name read as the text arm would read it at the tip's door.
+until grep -q "^done" /home/user/r5/out/queue25.progress 2>/dev/null; do sleep 10; done
+bash /home/user/r5/run-probe.sh /home/user/wt/master zz_r6_l18 l18-master bracket; echo "l18 exit=$?" >> /home/user/r5/out/queue26.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue26.progress

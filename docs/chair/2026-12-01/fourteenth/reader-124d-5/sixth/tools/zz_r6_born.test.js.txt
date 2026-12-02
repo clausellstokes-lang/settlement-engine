@@ -1,0 +1,42 @@
+// READER 124d (fifth seat), ADDENDUM 6 (b): THE BORN CASE ON A PERSON. The server's wrapper (`entityRefWrapper.ts ::
+// wrapProse`) wraps a person's FULL name case-INSENSITIVELY, whole word, in the copy's thesis, narrative notes and goals. A born
+// town where another entity's stored name holds a person's full name in any case (a house "The Fang Sun Dairy"), or a goal holds
+// it in another case only, is where the wrapper would turn part of another entity's words into the person's token, and a plain
+// fresh rename of the person would then rewrite them. Census over C, V and the soak, the record as born. FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+// the tip's own `townRename.js :: storedNamesOf` and `text`, copied so the probe runs on any tree (births are equal on the line and the tip)
+const text = (v) => (typeof v === 'string' ? v.trim() : '');
+const NAME_BEARING_KEY = /^(?:name|faction|label)$|[a-z]Name$/;
+function storedNamesOf(record) { const out = new Set(); const seen = new WeakSet(); const walk = (v, key) => { if (typeof v === 'string') { if (key && NAME_BEARING_KEY.test(key)) { const t = v.trim(); if (t) out.add(t); } return; } if (!v || typeof v !== 'object' || seen.has(v)) return; seen.add(v); if (Array.isArray(v)) { for (const x of v) walk(x, key); return; } for (const [k, x] of Object.entries(v)) walk(x, k); }; walk(record, ''); return [...out]; }
+import { birth as soakBirth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+function census(plan, seed, rec) {
+  const people = (rec.npcs || []).map((n) => text(n?.name)).filter((n) => n.length >= 2);
+  const personSet = new Set(people);
+  const others = storedNamesOf(rec).filter((s) => !personSet.has(s));
+  const hits = []; const caseOnly = [];
+  const all = leaves(rec);
+  for (const N of people) {
+    const ci = new RegExp(`(?<![\\p{L}\\p{N}_])${esc(N)}(?![\\p{L}\\p{N}_])`, 'iu');
+    const cs = new RegExp(`(?<![\\p{L}\\p{N}_])${esc(N)}(?![\\p{L}\\p{N}_])`, 'u');
+    for (const S of others) if (S !== N && ci.test(S)) hits.push({ person: N, stored: S, exactCase: cs.test(S) });
+    for (const [q, t] of all) if (/goal\.short$|thesis|narrativeNotes/.test(q) && ci.test(t) && !cs.test(t)) caseOnly.push({ person: N, path: q, text: t.slice(0, 160) });
+  }
+  if (hits.length || caseOnly.length) appendFileSync(process.env.OUT, JSON.stringify({ plan, seed, people: people.length, hits, caseOnly }) + '\n');
+  return { hits: hits.length, caseOnly: caseOnly.length };
+}
+it('the born case on a person', async () => {
+  await loadGenerationLawPayloads();
+  const tot = { towns: 0, people: 0, hits: 0, caseOnly: 0 };
+  const add = (plan, seed, rec) => { const r = census(plan, seed, rec); tot.towns += 1; tot.people += (rec.npcs || []).length; tot.hits += r.hits; tot.caseOnly += r.caseOnly; };
+  for (const K of (process.env.PLANS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(`${process.env.PLANDIR}/plan-${K}.json`, 'utf8'));
+    for (const row of plan) add(K, row.seed, generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }));
+  }
+  if (process.env.SOAK) { await ensureLaws?.(); for (let i = 0; i < 1000; i += 1) add('soak', `soak1k-${i}`, soakBirth(i).settlement); }
+  appendFileSync(process.env.OUT, JSON.stringify({ TOTAL: tot }) + '\n');
+}, 7200000);
