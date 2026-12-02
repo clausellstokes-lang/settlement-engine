@@ -43,3 +43,12 @@ Push this; read notifications; send the ONE report (<= 400 words) to the chair. 
   slice 0 red; first paint +2,201 / +870 / +898 (the builder's Brotli +823 is not what this tree builds).
 - `results/ledger6-*.jsonl` keep the 122 envoy rows of the 975 towns run. Next: push; ONE reply (<= 200 words) to the chair.
 
+## WAITING (12:15) — the chair's 127-41 (message read 12:15 UTC)
+- The chair recorded the ADDENDUM and RULED 127-41: the builder cures the NPCs tab's ledger row (through `copiedRoleAsHeld` by the
+  page's card, red first by a render, a mutant) and looks for other ledger-row printers beside a card; Brotli corrected to +898;
+  the Foundry script named as latent. Nothing is asked until the builder's next sha.
+- WHEN IT COMES, ONE mechanical confirmation (a few lines): (1) her home town's NPCs tab rendered for my 122 envoys, owner and
+  players: one word (`tools/npctab6.jsx` + `tools/ledger6.jsx`, rows from `rows-ledger-tip.json` filtered as in the ADDENDUM; bundle
+  against the new tree with `tools/bundle.mjs`, run with `tools/boot127.mjs`); (2) births C + V (`tools/births5.sh`, then
+  `tools/bdiff5.mjs` against tip2's births); (3) `tests/lint` whole (gate-tail, JSON, compare by name and message to the line's four).
+
