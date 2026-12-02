@@ -1628,3 +1628,24 @@ finding outside the leak; pull request #74.
   side branch, not pushed, the non-map half of the mixed commit kept; (3) U4b, U2, U2b and U5 are seed work on a
   realm's name, files and page, not map editing, in the chair's reading, and STAY (named to the owner as such). The
   builder's TIP states all three classes in a table.
+- 04:23 UTC on 2026-12-02: SEED-CUT `ACK 129-S15`: reverting the map editor commit by a revert commit; the four held reverts prepared on a local side branch.
+- 04:23 UTC on 2026-12-02: **READER 129's ADDENDUM (its record 884321414; run in a browser as free, premium and staff): ON THE OWNER'S BAR, STANDS WITH NAMED LIMITS AT
+  bd399a886; BUT TWO THINGS THE CHAIR KEPT FROM THE WITHDRAWN 129-S4 DAMAGE A PERSON'S OWN DATA; RULING 129-S16.**
+  CONFIRMED by its runs: fields, queries, a config query, saved configurations and realm seeds REFUSED; the two
+  edited-file roads the builder found: open at 39ff911a4 to free and premium accounts, REFUSED at 873f3fb51 and
+  bd399a886; its planted walk of 22 places: 4 survive, none generated from (one the builder's list lacks); four
+  line-born realms print their plain name identically; the card line cured; nothing newly blank. ITS TWO FINDINGS:
+  (1) `src/lib/exportSeedStrip.js :: redactValues` replaces a seed's characters inside EVERY string: where a DM had
+  TYPED a word as a seed before the cut, that word is replaced wherever it occurs in his export, and an imported town
+  then prints the placeholder in its prose (machine seeds clean: 53 towns, 12 realms, 290,457 strings); (2)
+  `src/domain/display/realmName.js :: realmNameOf`'s shape arm flattens a name a DM typed that happens to fit the
+  shape. ITS WORD: stands on the owner's bar; does NOT stand by today's rule for a person's stored data until (1) is
+  bounded. **THE CHAIR, owned:** both came from 129-S4, which the chair ordered beyond the owner's ask, then withdrew,
+  then KEPT because it was built (129-S8). **RULED 129-S16 (repair of harm this point introduced, not new scope):**
+  (1) the value pass touches only the exact homes of a seed (the keys, the receipt's two values, the composite forms)
+  and nothing inside free text or names; red first by the reader's two cases through an export and an import; (2) the
+  shape arm requires a digit; the reader's plants left alone; the share of machine tokens without a digit counted and
+  named; (3) the one place missing from the builder's list added; (4) three older import faults named as found and not
+  cured (QUEUED: an export of about ten towns exceeds the import's node limit; a free account cannot import its own
+  export; realm links drop on import). The reader's notes on the map are held by the chair (tabled). One last short
+  addendum is asked of it on the final sha.
