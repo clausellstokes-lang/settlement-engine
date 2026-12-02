@@ -2487,3 +2487,19 @@ finding outside the leak; pull request #74.
   ceiling of 2,579,708 (+173,195 UNRECORDED); 124e adds +2,934.** THE CLOSE'S SIZE DEBTS NOW: first paint +36,293 past its register;
   the lazy engine chunk +28,096 past its ceiling; the generation worker +173,195 past its ceiling: each attributed landing by landing for
   the owner's signing; none moved by a point.
+- 14:01 UTC on 2026-12-02: **READER 124d's ADDENDUM 7, THE LAST READING: STANDS WITH NAMED LIMITS ON 3ee4b445c (its record c972657298). THE CUT RULE'S QUESTION: NO
+  SUCH CHAIN (CONFIRMED). POINT 124d STAYS IN THIS RELEASE; RULING K12-S37: one last small delta, cured not named.** Its walk (15 people, all
+  its letters, length 3): 12,971 refusals each byte for byte; 8,089 nodes, 0 failing; 778 of 778 put-backs; the grid: L17 210 cells, L3
+  112, nothing else. Names a DM should be able to type: taken 45 of 45 (fresh names, a relative's surname, a shared given name, a third's
+  surname, another's base plus a new bracket, own case and space variants); the put-back 44 of 45 (Rong Xu, L3). Its own sample: born
+  names refused only as a card's exact name; typed pairs 10 of 19,998; the family case 0 of 4,187; the door's median 5.8 ms. No case twin
+  through any door, the queue included (six variants); a stored twin renamed apart: links, kills and succession right in both orders
+  (`rekeyBacksLine` is the power's path: its correction). The batch door prints its sentence; rows 9 to 11 true; mutants 18 of 18, Y15
+  and Y19 killed. Births 1,800 equal; the power's and the town's renames byte for byte the line's; first paint +1,259 raw; `tests/lint`
+  the line's four. **NOT MET, UNNAMED (a refusal, not the cut rule): after a rename to a name HOLDING his own ("Old <P>", "Sir <P>", "<P>
+  the Elder"), the put-back is REFUSED: bracketed 15 of 15, plain 7 of 8 ("Jade Ahau already appears in this town's text": the text is his
+  own present name).** RULED K12-S37 (sent `now`): CURED: the text arm masks what this person's own rename would rewrite before it looks
+  for N (as 124e-20 does for a power), one list with the cascade, red first on the reader's cases, a mutant, the stoppers still refused;
+  then a mechanical confirmation. **A QUESTION PUT TO THE BUILDER:** the reader finds `writerReach` GREEN at the tip, its register
+  reading R at 68c843ee07, though K12-S36 ruled that row carried open after the builder's permission check refused its door: how did it
+  move? A hand-edited register is not kept. NOT checked by the reader: beyond length 3; a real narration; the daily life; L5.
