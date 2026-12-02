@@ -1,0 +1,93 @@
+{
+ "towns": 1800,
+ "equal": 685,
+ "differ": 1115,
+ "govTowns": 45,
+ "govDiffer": 45,
+ "nonGovDiffer": 1070,
+ "nonString": 0,
+ "nonStringEx": [],
+ "nonStringTowns": [],
+ "pairs": {
+  "dean => senior priestess": {
+   "n": 647,
+   "towns": 476
+  },
+  "dean => senior priest": {
+   "n": 493,
+   "towns": 379
+  },
+  "reeve => keeper": {
+   "n": 336,
+   "towns": 263
+  },
+  "bishop => chief priestess": {
+   "n": 240,
+   "towns": 176
+  },
+  "priest => priestess": {
+   "n": 185,
+   "towns": 140
+  },
+  "bishop => chief priest": {
+   "n": 189,
+   "towns": 129
+  },
+  "peat-reeve => peat-master": {
+   "n": 71,
+   "towns": 54
+  },
+  "dean's => senior priest's": {
+   "n": 34,
+   "towns": 32
+  },
+  "reeve => overseer": {
+   "n": 39,
+   "towns": 30
+  },
+  "dean's => senior priestess's": {
+   "n": 28,
+   "towns": 26
+  },
+  "hospitaller => keeper of the sick": {
+   "n": 24,
+   "towns": 22
+  },
+  "bishop's => chief priestess's": {
+   "n": 21,
+   "towns": 21
+  },
+  "reeve's => keeper's": {
+   "n": 21,
+   "towns": 18
+  },
+  "bishop's => chief priest's": {
+   "n": 15,
+   "towns": 14
+  },
+  "priest's => priestess's": {
+   "n": 9,
+   "towns": 9
+  },
+  "reeve's => overseer's": {
+   "n": 3,
+   "towns": 2
+  }
+ },
+ "paths": {
+  ".npcs[].title": 1760,
+  ".pressureSentence": 7,
+  ".relationships[].description": 326,
+  ".relationships[].tension": 280,
+  ".npcs[].structuralPosition": 45,
+  ".npcs[].name": 10,
+  ".relationships[].npc1Name": 10,
+  ".relationships[].npc2Name": 20,
+  ".npcs[].secret.what": 1,
+  ".stress.cast.roles[].name": 2,
+  ".stressors.cast.roles[].name": 2,
+  ".prominentRelationship.full": 9,
+  ".prominentRelationship.phrasing": 4,
+  ".prominentRelationship.tension": 4
+ }
+}

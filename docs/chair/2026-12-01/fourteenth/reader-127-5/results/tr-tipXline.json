@@ -1,0 +1,31 @@
+{
+ "people": 60,
+ "seeds": 1200,
+ "dupLine": 11,
+ "dupTip": 11,
+ "worseTowns": [],
+ "betterTowns": [],
+ "structDiffer": 0,
+ "maskedDiffer": 1,
+ "errors": 0,
+ "byFace": {
+  "the dean": {
+   "people": 45,
+   "dupLine": 5,
+   "dupTip": 5
+  },
+  "the bishop": {
+   "people": 7,
+   "dupLine": 5,
+   "dupTip": 5
+  },
+  "the priest": {
+   "people": 8,
+   "dupLine": 1,
+   "dupTip": 1
+  }
+ },
+ "ex": [
+  "V/dp-metropolis-79|npc_great_cathedral s1: masked differs"
+ ]
+}

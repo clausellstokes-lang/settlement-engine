@@ -1,0 +1,29 @@
+{
+ "towns": 1800,
+ "cards": 53609,
+ "archDiff": 1199,
+ "archTowns": 900,
+ "byFace": {
+  "the dean (the senior priest): civic -> religious": 396,
+  "the dean (the senior priestess): civic -> religious": 486,
+  "the bishop (the chief priestess): religious -> ruler": 177,
+  "the bishop (the chief priest): religious -> ruler": 131,
+  "the peat-reeve (the peat-master): ruler -> civic": 5,
+  "the dean (the senior priestess): criminal -> religious": 3,
+  "the dean (the senior priest): labor_resource -> religious": 1
+ },
+ "hatsDiff": 18,
+ "hatsTowns": 18,
+ "hatsEx": [
+  "C/dp-metropolis-101.json.gz Alfhild Leidolfsson (the senior priestess): line \"\" | tip-saved at the line \"the dean\"",
+  "C/dp-metropolis-138.json.gz Chimalli Itza (the senior priestess): line \"\" | tip-saved at the line \"the dean\"",
+  "C/dp-metropolis-73.json.gz Pavlos Attaleiates (the chief priest): line \"\" | tip-saved at the line \"the bishop\"",
+  "C/dp-metropolis-81.json.gz Wolfhard Lehmann (the senior priest): line \"\" | tip-saved at the line \"the dean\"",
+  "V/dp-city-128.json.gz Bayasgalan Ba'arin (the chief priest): line \"\" | tip-saved at the line \"the bishop\"",
+  "V/dp-city-132.json.gz Safiya al-Tusi (the senior priestess): line \"\" | tip-saved at the line \"the dean\"",
+  "V/dp-metropolis-101.json.gz Ursula Brauer (the senior priestess): line \"\" | tip-saved at the line \"the dean\"",
+  "V/dp-metropolis-113.json.gz Pixan Zapote (the chief priestess): line \"\" | tip-saved at the line \"the bishop\""
+ ],
+ "rankDiff": 0,
+ "gov": 0
+}

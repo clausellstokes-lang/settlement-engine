@@ -1,0 +1,271 @@
+{
+ "towns": 120,
+ "govTowns": 1,
+ "errors": [],
+ "arms": {
+  "plain": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "hist": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "rare": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "cast": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "chook": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "hooks": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "io": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "npcRules": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "npcPrint": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "envoy": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "tonightTable": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "grounding": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "system": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "causal": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "sovereign": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "fingerprint": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "rulingChain": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "searchNames": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "search:Elder Priest": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "search:Elder Priestess": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:priest": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "search:priestess": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:dean": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "search:senior priest": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:senior priestess": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:bishop": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "search:chief priestess": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:reeve": {
+   "towns": 120,
+   "differ": 5,
+   "differGov": 0,
+   "ex": [
+    "V/dp-thorp-15",
+    "V/dp-thorp-86",
+    "C/dp-village-40",
+    "V/dp-village-114",
+    "C/dp-village-46"
+   ],
+   "kind": "held exact"
+  },
+  "search:overseer": {
+   "towns": 120,
+   "differ": 5,
+   "differGov": 0,
+   "ex": [
+    "V/dp-thorp-15",
+    "V/dp-thorp-86",
+    "C/dp-village-40",
+    "V/dp-village-114",
+    "C/dp-village-46"
+   ],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:granary keeper": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:keeper of the sick": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:peat-master": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "pdfvm": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "foundry": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "worldBook": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "tonight": {
+   "towns": 120,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  }
+ }
+}

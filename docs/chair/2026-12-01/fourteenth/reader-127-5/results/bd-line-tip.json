@@ -1,0 +1,178 @@
+{
+ "towns": 1800,
+ "equal": 685,
+ "differ": 1115,
+ "govTowns": 45,
+ "govDiffer": 45,
+ "nonGovDiffer": 1070,
+ "nonString": 39,
+ "nonStringEx": [],
+ "nonStringTowns": [],
+ "pairs": {
+  "dean => senior priestess": {
+   "n": 647,
+   "towns": 476
+  },
+  "dean => senior priest": {
+   "n": 493,
+   "towns": 379
+  },
+  "reeve => keeper": {
+   "n": 336,
+   "towns": 263
+  },
+  "bishop => chief priestess": {
+   "n": 240,
+   "towns": 176
+  },
+  "priest => priestess": {
+   "n": 185,
+   "towns": 140
+  },
+  "great cathedral => grand temple": {
+   "n": 157,
+   "towns": 134
+  },
+  "bishop => chief priest": {
+   "n": 189,
+   "towns": 129
+  },
+  "peat-reeve => peat-master": {
+   "n": 71,
+   "towns": 54
+  },
+  "dean's => senior priest's": {
+   "n": 34,
+   "towns": 32
+  },
+  "cathedral => great temple": {
+   "n": 36,
+   "towns": 31
+  },
+  "reeve => overseer": {
+   "n": 39,
+   "towns": 30
+  },
+  "monastery or friary => monastic house": {
+   "n": 27,
+   "towns": 27
+  },
+  "dean's => senior priestess's": {
+   "n": 28,
+   "towns": 26
+  },
+  "hospitaller => keeper of the sick": {
+   "n": 24,
+   "towns": 22
+  },
+  "bishop's => chief priestess's": {
+   "n": 21,
+   "towns": 21
+  },
+  "reeve's => keeper's": {
+   "n": 21,
+   "towns": 18
+  },
+  "bishop's => chief priest's": {
+   "n": 15,
+   "towns": 14
+  },
+  "priest's => priestess's": {
+   "n": 9,
+   "towns": 9
+  },
+  "reeve's => overseer's": {
+   "n": 3,
+   "towns": 2
+  }
+ },
+ "paths": {
+  ".npcs[].title": 1760,
+  ".npcs[].goal.short": 426,
+  ".pressureSentence": 26,
+  ".relationships[].description": 1271,
+  ".relationships[].tension": 1229,
+  ".npcs[].goal.long": 492,
+  ".npcs[].structuralPosition": 61,
+  ".npcs[].name": 10,
+  ".relationships[].npc1Name": 605,
+  ".relationships[].npc2Name": 615,
+  ".npcs[].secret.what": 1,
+  ".stress.cast.roles[].name": 2,
+  ".stressors.cast.roles[].name": 2,
+  ".prominentRelationship.full": 23,
+  ".prominentRelationship.phrasing": 18,
+  ".prominentRelationship.tension": 18,
+  ".powerStructure.factions[].faction": 45,
+  ".powerStructure.factions[].desc": 39,
+  ".powerStructure.governingName": 45,
+  ".powerStructure.government": 45,
+  ".powerStructure.factionRelationships[].pair[]": 84,
+  ".powerStructure.factionRelationships[].narrative": 79,
+  ".powerStructure.criminalCaptureState": 1,
+  ".powerStructure.conflicts[].parties[]": 64,
+  ".powerStructure.conflicts[].desc": 45,
+  ".powerStructure.conflicts[].issue": 18,
+  ".powerStructure.conflicts[].stakes": 18,
+  ".powerStructure.conflicts[].plotHooks[]": 29,
+  ".npcs[].memberships[].power": 602,
+  ".npcs[].memberships[].rank": 78,
+  ".npcs[].importance": 67,
+  ".npcs[].structuralRank": 67,
+  ".npcs[].goal.intent.short.kind": 73,
+  ".npcs[].goal.intent.short.key": 50,
+  ".npcs[].goal.intent.short.target.id": 208,
+  ".npcs[].goal.intent.long.kind": 100,
+  ".npcs[].goal.intent.long.target.kind": 55,
+  ".npcs[].goal.intent.long.target.id": 227,
+  ".npcs[].goal.intent.long.key": 73,
+  ".npcs[].allegiance.handler": 3,
+  ".relationships[].id": 596,
+  ".relationships[].from": 596,
+  ".relationships[].to": 596,
+  ".relationships[].type": 597,
+  ".relationships[].typeName": 597,
+  ".relationships[].strength": 598,
+  ".relationships[].npc1Role": 596,
+  ".relationships[].npc2Role": 596,
+  ".relationships[].archetypeKey": 597,
+  ".relationships[].proseVariant": 952,
+  ".relationships[].flagDriven": 596,
+  ".relationships[].covert": 6,
+  ".relationships[].handler": 6,
+  ".conflicts[].parties[]": 64,
+  ".conflicts[].desc": 45,
+  ".conflicts[].issue": 18,
+  ".conflicts[].stakes": 18,
+  ".conflicts[].plotHooks[]": 29,
+  ".simulationTrace[].causes[].reason": 45,
+  ".simulationTrace[].targetId": 45,
+  ".simulationTrace[].downstreamEffects[].target": 3,
+  ".powerStructure.factions[].captureState": 1,
+  ".powerStructure.recentConflict": 21,
+  ".npcs[].goal.intent.short.family": 16,
+  ".npcs[].goal.intent.short.target.kind": 29,
+  ".npcs[].goal.intent.long.family": 44,
+  ".npcs[].secret.stakes": 3,
+  ".history.currentTensions[].factions[]": 8,
+  ".stress.cast.stakes[].factionId": 12,
+  ".stressors.cast.stakes[].factionId": 12,
+  ".prominentRelationship.npc1": 9,
+  ".prominentRelationship.npc2": 11,
+  ".powerStructure.conflicts[].intensity": 15,
+  ".conflicts[].intensity": 15,
+  ".npcs[].goal.intent.long.target": 16,
+  ".generationCoherenceReceipt.judgments[].evidence[].path": 8,
+  ".generationCoherenceReceipt.judgments[].evidence[].detail": 8,
+  ".generationCoherenceReceipt.judgments[].evidence[].evidence": 8,
+  ".powerStructure.conflicts": 7,
+  ".conflicts": 7,
+  ".npcs[].activeConstraint": 16,
+  ".npcs[].settlementCondition": 16,
+  ".stress[].cast.stakes[].factionId": 2,
+  ".stressors[].cast.stakes[].factionId": 2,
+  ".prominentRelationship.type": 5,
+  ".npcs[].goal.intent.short.target": 1,
+  ".powerStructure.factionRelationships[].direction": 1
+ }
+}

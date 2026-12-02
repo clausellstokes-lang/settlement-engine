@@ -1,0 +1,207 @@
+[
+ {
+  "id": "M01 the door disabled: officeAsHeld returns the stored word",
+  "file": "src/data/officeHolderForms.js",
+  "from": "  if (typeof word !== 'string' || typeof c?.title !== 'string') return word;",
+  "to": "  if (typeof word === 'string' || typeof word !== 'string') return word;",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M02 the door reads the drawn sex for the office (never `gender`, 127-33)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "Object.hasOwn(WOMAN_TITLES, c.title) ? OFFICE_HOLDER_FORMS[word].female : word;",
+  "to": "c.gender === 'female' ? OFFICE_HOLDER_FORMS[word].female : word;",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M03 the title-role branch prints ANY stored title in a role's place (the pairs check dropped: 127-36's caught fault)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "return word === c.institution?.title && Object.hasOwn(PAIRS_127, `${word}|${c.title}`) ? c.title : word;",
+  "to": "return word === c.institution?.title && c.title ? c.title : word;",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M04 the title-role branch drops its FACE check: a role the DM typed on a 127 face's card prints as her title",
+  "file": "src/data/officeHolderForms.js",
+  "from": "return word === c.institution?.title && Object.hasOwn(PAIRS_127, `${word}|${c.title}`) ? c.title : word;",
+  "to": "return Object.hasOwn(PAIRS_127, `${c.institution?.title}|${c.title}`) ? c.title : word;",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M05 the pairs table loses one pair (the dean | the senior priestess)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "'the dean|the senior priest': true, 'the dean|the senior priestess': true,",
+  "to": "'the dean|the senior priest': true,",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M06 the pairs table gains a pair 127 does not mint (the priest | the senior priestess)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "'the priest|the priestess': true,",
+  "to": "'the priest|the priestess': true, 'the priest|the senior priestess': true,",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M07 the office form misspelled in src's table (the oracle's independence)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });",
+  "to": "Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Pristess' }) });",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M08 src's office table emptied (the oracle's independence)",
+  "file": "src/data/officeHolderForms.js",
+  "from": "Object.freeze({ 'Elder Priest': Object.freeze({ female: 'Elder Priestess' }) });",
+  "to": "Object.freeze({});",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M09 the searches index the STORED word only",
+  "file": "src/data/copiedRoleAsHeld.js",
+  "from": "return [...new Set([officeAsHeld(c), c?.role].filter(",
+  "to": "return [...new Set([c?.role].filter(",
+  "tests": [
+   "tests/components/officeOneWord127.test.jsx"
+  ]
+ },
+ {
+  "id": "M10 the searches index the PRINTED word only",
+  "file": "src/data/copiedRoleAsHeld.js",
+  "from": "return [...new Set([officeAsHeld(c), c?.role].filter(",
+  "to": "return [...new Set([officeAsHeld(c)].filter(",
+  "tests": [
+   "tests/components/officeOneWord127.test.jsx"
+  ]
+ },
+ {
+  "id": "M11 the dossier search drops the printed word from its people index",
+  "file": "src/domain/dossier/dossierSearch.js",
+  "from": "        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc),",
+  "to": "        npc.title, npc.role, ...cardPowerNames(npc),",
+  "tests": [
+   "tests/components/officeOneWord127.test.jsx"
+  ]
+ },
+ {
+  "id": "M12 titleWordKey loses the office row (Elder Priestess no longer maps back)",
+  "file": "src/data/holderTitleForms.js",
+  "from": "  ...Object.entries(OFFICE_HOLDER_FORMS).flatMap(([office, f]) => Object.values(f).map((form) => /** @type {[string, string]} */ ([form.toLowerCase(), office])))]);",
+  "to": "]);",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M13 the kill stamp written through the door (F2's road)",
+  "file": "src/domain/entities/npcs.js",
+  "from": "description: `Lost key staff member: ${npc.name}${npc.role ? ` (${npc.role})` : ''}`,",
+  "to": "description: `Lost key staff member: ${npc.name}${npc.role ? ` (${officeAsHeld(npc)})` : ''}`,",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M14 pending.outgoingRole written through the door",
+  "file": "src/store/settlementSliceHelpers.js",
+  "from": "    outgoingRole:    outgoing.role || '',",
+  "to": "    outgoingRole:    officeAsHeld(outgoing) || '',",
+  "prepend": "import { officeAsHeld } from '../data/officeHolderForms.js';\n",
+  "prependBefore": "",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M15 the office mint restored at birth (role written in her form)",
+  "file": "src/generators/people/castPowers.js",
+  "from": "        leader.card.role = officeTitleFor(power, tier);",
+  "to": "        leader.card.role = officeAsHeld(leader.card, officeTitleFor(power, tier));",
+  "also": [
+   {
+    "file": "src/generators/people/castPowers.js",
+    "from": "import { FACES_127 } from '../../data/officeHolderForms.js';",
+    "to": "import { FACES_127, officeAsHeld } from '../../data/officeHolderForms.js';"
+   }
+  ],
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M16 the title-role mint restored at the representatives (a 127 face's role takes her form)",
+  "file": "src/generators/people/representatives.js",
+  "from": "if (card.role === face && !Object.hasOwn(FACES_127, String(face))) card.role = t;",
+  "to": "if (card.role === face) card.role = t;",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M17 a tie's stored copy keyed on the TITLE (a FACES_127 lookup the title-door guard cannot see)",
+  "file": "src/generators/people/ties.js",
+  "from": "export const tieRoleOf = (card) => (Object.hasOwn(FACES_127, String(card.role)) ? card.role",
+  "to": "export const tieRoleOf = (card) => (Object.hasOwn(FACES_127, String(card.title)) ? card.role",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M18 a tie's stored copy keyed on the PRINTED role through the door (FACES_127 beside officeAsHeld: the guard's blind shape)",
+  "file": "src/generators/people/ties.js",
+  "from": "export const tieRoleOf = (card) => (Object.hasOwn(FACES_127, String(card.role)) ? card.role",
+  "to": "export const tieRoleOf = (card) => (Object.hasOwn(FACES_127, String(officeAsHeld(card))) ? card.role",
+  "also": [
+   {
+    "file": "src/generators/people/ties.js",
+    "from": "import { FACES_127 } from '../../data/officeHolderForms.js';",
+    "to": "import { FACES_127, officeAsHeld } from '../../data/officeHolderForms.js';"
+   }
+  ],
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M19 the display-name qualifier reads the STORED word again (the composer off the door)",
+  "file": "src/generators/npcDisplayNames.js",
+  "from": "    const role = String(officeAsHeld(npc) || 'Local Figure').trim() || 'Local Figure';",
+  "to": "    const role = String(npc.role || 'Local Figure').trim() || 'Local Figure';",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M20 the template narrator handed the STORED word (aiLayer off the door)",
+  "file": "src/generators/aiLayer.js",
+  "from": "map(n => `${n.name} (${officeAsHeld(n)})`)",
+  "to": "map(n => `${n.name} (${n.role})`)",
+  "tests": [
+   "F"
+  ]
+ },
+ {
+  "id": "M21 the hand-over writes her printed form at the kept seat (rulingPower.js: the FACES_127 lookup on the printed title)",
+  "file": "src/domain/rulingPower.js",
+  "from": "role: Object.hasOwn(FACES_127, String(n.institution?.title)) ? String(n.institution?.title) : n.title",
+  "to": "role: n.title",
+  "tests": [
+   "F"
+  ]
+ }
+]

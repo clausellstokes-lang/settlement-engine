@@ -1,0 +1,405 @@
+{
+ "towns": 20,
+ "people": 25,
+ "handedBase": 20,
+ "handedForm": 0,
+ "notHanded": 5,
+ "townsTwoWords": 19,
+ "perTown": [
+  {
+   "id": "V/dp-village-126",
+   "people": [
+    {
+     "name": "Eadgyth Klein",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V/dp-village-127",
+   "people": [
+    {
+     "name": "Matrona Kamytzes",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V/dp-village-148",
+   "people": [
+    {
+     "name": "Nawal ibn Rashid",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V/dp-village-16",
+   "people": [
+    {
+     "name": "Yanjmaa Kiyad",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V/dp-village-31",
+   "people": [
+    {
+     "name": "Jun He",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V/dp-village-49",
+   "people": [
+    {
+     "name": "Purevdulam Jalayir",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V/dp-village-51",
+   "people": [
+    {
+     "name": "Rania al-Din",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "V/dp-village-70",
+   "people": [
+    {
+     "name": "Zenobia Julianus",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S/soak1k-122",
+   "people": [
+    {
+     "name": "Lujain al-Kindi",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S/soak1k-266",
+   "people": [
+    {
+     "name": "Bixia Song",
+     "stored": "Elder Priest",
+     "pagePrints": "Elder Priestess",
+     "handed": [
+      "summary:Elder Priest",
+      "npcs:Elder Priest",
+      "frictionPoints:Elder Priest",
+      "connectionsMap:Elder Priest",
+      "dmCompass:Elder Priest",
+      "tabNotes:Elder Priest"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C/dp-city-10",
+   "people": [
+    {
+     "name": "Lakin Tzuc",
+     "stored": "the dean",
+     "pagePrints": "the senior priestess",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean",
+      "dmCompass:the dean",
+      "tabNotes:the dean"
+     ]
+    },
+    {
+     "name": "Yax Koh",
+     "stored": "the bishop",
+     "pagePrints": "the chief priestess",
+     "handed": []
+    }
+   ]
+  },
+  {
+   "id": "C/dp-city-121",
+   "people": [
+    {
+     "name": "Nott Ketilsson",
+     "stored": "the dean",
+     "pagePrints": "the senior priestess",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean",
+      "dmCompass:the dean",
+      "tabNotes:the dean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C/dp-city-142",
+   "people": [
+    {
+     "name": "Lakin Dzunum",
+     "stored": "the dean",
+     "pagePrints": "the senior priestess",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean",
+      "tabNotes:the dean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C/dp-city-2",
+   "people": [
+    {
+     "name": "Walburga Berger",
+     "stored": "the bishop",
+     "pagePrints": "the chief priestess",
+     "handed": [
+      "summary:the bishop",
+      "npcs:the bishop",
+      "frictionPoints:the bishop",
+      "connectionsMap:the bishop",
+      "tabNotes:the bishop"
+     ]
+    },
+    {
+     "name": "Klaus Ritter",
+     "stored": "the dean",
+     "pagePrints": "the senior priest",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C/dp-city-41",
+   "people": [
+    {
+     "name": "Enkhjargal Barlas",
+     "stored": "the dean",
+     "pagePrints": "the senior priestess",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean",
+      "dmCompass:the dean",
+      "tabNotes:the dean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C/dp-city-59",
+   "people": [
+    {
+     "name": "Olena Morozov",
+     "stored": "the dean",
+     "pagePrints": "the senior priestess",
+     "handed": []
+    }
+   ]
+  },
+  {
+   "id": "C/dp-city-74",
+   "people": [
+    {
+     "name": "Setsuko Lin",
+     "stored": "the dean",
+     "pagePrints": "the senior priestess",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean",
+      "tabNotes:the dean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C/dp-city-94",
+   "people": [
+    {
+     "name": "Angela Novikov",
+     "stored": "the dean",
+     "pagePrints": "the senior priestess",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean"
+     ]
+    },
+    {
+     "name": "Artem Petrov",
+     "stored": "the bishop",
+     "pagePrints": "the chief priest",
+     "handed": []
+    }
+   ]
+  },
+  {
+   "id": "C/dp-metropolis-104",
+   "people": [
+    {
+     "name": "Mansur al-Baghdadi",
+     "stored": "the dean",
+     "pagePrints": "the senior priest",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean",
+      "tabNotes:the dean"
+     ]
+    },
+    {
+     "name": "Abir al-Maghribi",
+     "stored": "the bishop",
+     "pagePrints": "the chief priestess",
+     "handed": []
+    }
+   ]
+  },
+  {
+   "id": "C/dp-metropolis-118",
+   "people": [
+    {
+     "name": "Minucia Ursus",
+     "stored": "the dean",
+     "pagePrints": "the senior priestess",
+     "handed": [
+      "summary:the dean",
+      "npcs:the dean",
+      "frictionPoints:the dean",
+      "connectionsMap:the dean",
+      "dmCompass:the dean",
+      "tabNotes:the dean"
+     ]
+    },
+    {
+     "name": "Rabiria Publicola",
+     "stored": "the bishop",
+     "pagePrints": "the chief priestess",
+     "handed": []
+    }
+   ]
+  }
+ ],
+ "edgeGrounding": {
+  "people": 20,
+  "printsForm": 0,
+  "printsBase": 20,
+  "ex": [
+   "V/dp-village-126 Eadgyth Klein: \"Elder Priest\" (page: \"Elder Priestess\")",
+   "V/dp-village-127 Matrona Kamytzes: \"Elder Priest\" (page: \"Elder Priestess\")",
+   "V/dp-village-148 Nawal ibn Rashid: \"Elder Priest\" (page: \"Elder Priestess\")",
+   "V/dp-village-16 Yanjmaa Kiyad: \"Elder Priest\" (page: \"Elder Priestess\")",
+   "V/dp-village-31 Jun He: \"Elder Priest\" (page: \"Elder Priestess\")",
+   "V/dp-village-49 Purevdulam Jalayir: \"Elder Priest\" (page: \"Elder Priestess\")"
+  ]
+ }
+}

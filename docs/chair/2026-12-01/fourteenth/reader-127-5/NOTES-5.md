@@ -34,3 +34,59 @@ Notifications read after set-up: none.
   power:governance 100, overview:identity 45, power:desk 45, general:overview 8), by 22 pairs: the 19 plus parish church(es) =>
   house(s) of worship (U4) and "and Headman =>" (the seven boat-master seat phrases, 127-20).
 - tip vs off: 1,115 differ, by 16 title-form pairs only.
+
+## (1) F1 SEED FOR SEED AGAINST THE LINE (reroll5.jsx; my seeds r5-edit-0..99; each tree its own births and code; 05:01-05:07)
+- C/V/soak/H 158 holders: women 77 x 100 = 7,700, men 81 x 100 = 8,100; H2 111 holders: women 67 x 100 = 6,700, men 44 x 100 =
+  4,400. Every seed: her landing index, id, stored role, the office's holders, her house's cards, and the whole rerolled record
+  hashed with 127's words masked: IDENTICAL to the line (0 of 26,900). Two holders of the office: women 13 + 10, men 8 + 5, at
+  the line and at the tip on the same seeds (the line's own reroll).
+- The title-role reroll (titleroll6.jsx; the fourth seat's 60 towns, the same person by id; my seeds r5-title-0..19): duplicates
+  11 of 1,200 at the line and 11 at the tip, 0 towns worse, 0 better; structure identical on all 1,200; the masked record differs
+  on 20 seeds, all in V dp-town-132 (one of the 45).
+
+## (1) THE TWIN (twin5.jsx, 36 arms, each output hashed with mask5.mjs on both sides; 489 towns: 158 + 111 office towns, the 60,
+## 100 more title-role towns, 60 others; twincmp5.mjs)
+- T2 tip x tip against T1 line x line: 0 differ outside the re-dealt towns on: the people reroll, the history regen (the only two
+  section regenerations the product has), the rare deal (100 seeds), crisis casting and its hooks under each of 15 types, the
+  hooks/structured/clocks/origins, export -> import -> re-export, per person (archetype, role class, office test, cardOfficeOf, seat
+  rank, stand-in, envoy identity, role facet), the envoy draw, Tonight-at-the-table, the AI grounding, system and causal state,
+  sovereign, the ruling chain, the name searches, the "Elder Priest" search, the PDF model, Foundry, the World Book, Tonight.
+  Differ: the fingerprint 71 towns (only `npc.fallback_title_count`: FINAL 4's F5); the word searches (by design).
+- T3 tip x LINE-SAVED against T1: 0 on every arm incl. prints (masked), the re-dealt towns included; the "reeve"/"overseer"
+  searches 4 towns (U5's house label).
+- T4 LINE x TIP-SAVED (the roll-back) against T1: rules equal but npcRules 146 towns (the archetype), npcPrint 145, rulingChain
+  138, fingerprint 71. Measured on all C+V (rollback5.jsx): 1,199 cards in 900 towns change campaign archetype at the line (dean
+  civic->religious 882, bishop religious->ruler 308, peat-reeve ruler->civic 5, 4 others); 18 seat phrases ("the priestess and
+  Elder Priest" for the 8 office women; "the dean" beside a name holding "(the senior priestess)"); the Connection line "Elder
+  Priest Eadgyth Klein, the priestess".
+- T5 tip x 61c58ed56-SAVED against T2: the rare deal 20 towns (V dp-village-127: 2 of 100 seeds deal her another secret), the
+  seat phrase doubled "the priestess and Elder Priestess" (npcPrint 77, rulingChain 73).
+- MASTER (120 master-born towns, line x master against tip x master): 0 on every arm; the reeve/overseer searches 5 (U5).
+
+## THE ENVOY ROAD INTO THE LEDGER (ledger5.jsx, 975 towns, line and tip)
+- `envoyCasting.js :: rosterIdentity` prints through the door; `envoyDiplomacy.js:466` graduates the envoy with that identity, so
+  the npc ledger STORES her printed form: in 122 of 975 towns the envoy draw picks a person whose print differs; 122 of 122
+  stored ledger roles differ from the line's ("Elder Priestess" against "Elder Priest"); the circulation road
+  (`npcCirculation.js:672`) stores the base word (0 differ). No rule reads the ledger's role (names only; the projection prints it).
+
+## (6) THE NARRATOR (narr5-run.mjs: prompts.ts bundled, 20 tip-born towns; no model called)
+- Handed the stored word in every pass (summary, npcs, frictionPoints, connectionsMap, dmCompass, tabNotes ...): 20 of the 25
+  people whose page prints a 127 form (5 not in any payload), in 19 of 20 towns; the form 0. The prebuilt edge grounding bundle
+  (2026-11-19) prints the base word for 20 of 20. The owner's rebuild gains `src/data/officeHolderForms.js` (and U6b's
+  `governmentNameAliases.js`); the committed meta's 189 inputs are 36 behind the line's own closure (225; the tip's 227).
+
+## (1) F2 AND THE HAND-OVER (hand5.jsx = the fourth seat's hand4.jsx with the prompt's payload as stored, both trees; 05:27-05:28)
+- Every holder (77 women, 81 men): linked to her house by the DM's assign, killed as a pillar, filled through the prompt: the wound
+  HEALS 77 of 77 and 81 of 81 at the line AND at the tip; the stamp is the line's bytes ("Lost key staff member: Eadgyth Klein
+  (Elder Priest)"). Site 1 (transferRulingPower, every second power, winner and cause), site 2 (the pulse's successor), site 3 (the
+  prompt to a man and to a woman) and the chain: 158 of 158 equal to the line, masked; written roles "Elder Priest" / "the priest".
+
+## (1) THE ADVANCE (pulse5.jsx; 18 campaigns of 8 towns, 50 weekly ticks, every seat's holder ousted at tick 20)
+- 900 ticks, 6,850 town updates, the pulse writes 0 roles: 850 ticks equal to the line (world state, updates, selections,
+  auto-applied, news, saves; masked); 50 differ, ALL in the campaign holding V dp-town-132 (one of the 45), from tick 0.
+
+## (3) THE STORED-RECORD CLASS BY REROLL (reroll5 / titleroll6 on another tree's code)
+- LINE-SAVED at the tip: office 15,800 seeds identical to the line's own reroll; title-roles 1,200 identical (dup 11 = 11).
+- TIP-SAVED at the line (roll-back): office 15,800 identical; title-roles 11 = 11.
+- 61c58ed56-SAVED at the tip: office women: her landing differs on 7,700 of 7,700 seeds, TWO HOLDERS on 811 (tip-born 13); men 0.
+  Title-roles: duplicate faces 702 of 1,200 (tip-born 11), 36 towns worse. (F1's class on a role stored in her form.)

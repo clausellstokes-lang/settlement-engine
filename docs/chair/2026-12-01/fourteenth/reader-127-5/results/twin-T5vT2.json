@@ -1,0 +1,337 @@
+{
+ "towns": 378,
+ "govTowns": 5,
+ "errors": [],
+ "arms": {
+  "plain": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "hist": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "rare": {
+   "towns": 378,
+   "differ": 20,
+   "differGov": 0,
+   "ex": [
+    "V/dp-village-127",
+    "V/dp-village-70",
+    "S/soak1k-440",
+    "H/r4h-village-celtic-religious_conversion",
+    "H/r4h-village-east_asian-religious_conversion",
+    "H/r4h-village-east_asian-slave_revolt",
+    "H/r4h-village-germanic-infiltrated",
+    "H/r4h-village-germanic-mass_migration",
+    "H/r4h-village-germanic-monster_pressure",
+    "H/r4h-village-germanic-none",
+    "H/r4h-village-greek-mass_migration",
+    "H/r4h-village-greek-monster_pressure"
+   ],
+   "kind": "held exact"
+  },
+  "cast": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "chook": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "hooks": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "io": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "npcRules": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "npcPrint": {
+   "towns": 378,
+   "differ": 77,
+   "differGov": 0,
+   "ex": [
+    "V/dp-village-126",
+    "V/dp-village-127",
+    "V/dp-village-148",
+    "V/dp-village-16",
+    "V/dp-village-31",
+    "V/dp-village-49",
+    "V/dp-village-51",
+    "V/dp-village-70",
+    "S/soak1k-122",
+    "S/soak1k-266",
+    "S/soak1k-440",
+    "S/soak1k-524"
+   ],
+   "kind": "held exact"
+  },
+  "envoy": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "tonightTable": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "grounding": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "system": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "causal": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "sovereign": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "fingerprint": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "rulingChain": {
+   "towns": 378,
+   "differ": 73,
+   "differGov": 0,
+   "ex": [
+    "V/dp-village-126",
+    "V/dp-village-127",
+    "V/dp-village-148",
+    "V/dp-village-16",
+    "V/dp-village-31",
+    "V/dp-village-49",
+    "V/dp-village-51",
+    "V/dp-village-70",
+    "S/soak1k-266",
+    "S/soak1k-440",
+    "S/soak1k-524",
+    "S/soak1k-992"
+   ],
+   "kind": "held exact"
+  },
+  "searchNames": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "search:Elder Priest": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "search:Elder Priestess": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:priest": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "search:priestess": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:dean": {
+   "towns": 378,
+   "differ": 146,
+   "differGov": 1,
+   "ex": [
+    "C/dp-city-10",
+    "C/dp-city-121",
+    "C/dp-city-142",
+    "C/dp-city-2",
+    "C/dp-city-41",
+    "C/dp-city-59",
+    "C/dp-city-74",
+    "C/dp-city-94",
+    "C/dp-metropolis-104",
+    "C/dp-metropolis-118",
+    "C/dp-metropolis-131",
+    "C/dp-metropolis-141"
+   ],
+   "kind": "held exact"
+  },
+  "search:senior priest": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:senior priestess": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:bishop": {
+   "towns": 378,
+   "differ": 59,
+   "differGov": 0,
+   "ex": [
+    "C/dp-city-10",
+    "C/dp-city-2",
+    "C/dp-city-94",
+    "C/dp-metropolis-104",
+    "C/dp-metropolis-118",
+    "C/dp-metropolis-131",
+    "C/dp-metropolis-141",
+    "C/dp-metropolis-19",
+    "C/dp-metropolis-30",
+    "C/dp-metropolis-45",
+    "C/dp-metropolis-56",
+    "C/dp-metropolis-67"
+   ],
+   "kind": "held exact"
+  },
+  "search:chief priestess": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:reeve": {
+   "towns": 378,
+   "differ": 60,
+   "differGov": 5,
+   "ex": [
+    "V/dp-village-45",
+    "S/soak1k-176",
+    "S/soak1k-350",
+    "S/soak1k-956",
+    "H/r4h-village-celtic-mass_migration",
+    "H/r4h-village-germanic-famine",
+    "H/r4h-village-greek-religious_conversion",
+    "H/r4h-village-mesoamerican-insurgency",
+    "H/r4h-village-south_asian-indebted",
+    "H/r4h-village-south_asian-insurgency",
+    "H/r4h-village-steppe-monster_pressure",
+    "C/dp-town-109"
+   ],
+   "kind": "held exact"
+  },
+  "search:overseer": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:granary keeper": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:keeper of the sick": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "search:peat-master": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "form-query (the intended 127-35 (5) change)"
+  },
+  "pdfvm": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "foundry": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "worldBook": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  },
+  "tonight": {
+   "towns": 378,
+   "differ": 0,
+   "differGov": 0,
+   "ex": [],
+   "kind": "held exact"
+  }
+ }
+}

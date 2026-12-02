@@ -1,0 +1,40 @@
+{
+ "people": 60,
+ "seeds": 1200,
+ "dupLine": 11,
+ "dupTip": 11,
+ "worseTowns": [],
+ "betterTowns": [],
+ "structDiffer": 0,
+ "maskedDiffer": 20,
+ "errors": 0,
+ "byFace": {
+  "the dean": {
+   "people": 45,
+   "dupLine": 5,
+   "dupTip": 5
+  },
+  "the bishop": {
+   "people": 7,
+   "dupLine": 5,
+   "dupTip": 5
+  },
+  "the priest": {
+   "people": 8,
+   "dupLine": 1,
+   "dupTip": 1
+  }
+ },
+ "ex": [
+  "V/dp-town-132|npc_parish_churches_2_5 s0: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s1: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s2: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s3: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s4: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s5: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s6: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s7: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s8: masked differs",
+  "V/dp-town-132|npc_parish_churches_2_5 s9: masked differs"
+ ]
+}

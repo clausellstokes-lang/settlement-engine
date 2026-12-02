@@ -1,0 +1,50 @@
+{
+ "holders": 158,
+ "errors": [],
+ "heal": {
+  "w": {
+   "linked": 77,
+   "woundAfterKill": 77,
+   "healedLine": 77,
+   "healedTip": 77,
+   "stayLine": 0,
+   "stayTip": 0
+  },
+  "m": {
+   "linked": 81,
+   "woundAfterKill": 81,
+   "healedLine": 81,
+   "healedTip": 81,
+   "stayLine": 0,
+   "stayTip": 0
+  }
+ },
+ "sites": {
+  "equal": 158,
+  "differ": 0,
+  "ex": []
+ },
+ "stampLine": [
+  "V/dp-village-122: [\"Lost key staff member: Gudmund Halfdarson (Elder Priest)\"]",
+  "V/dp-village-126: [\"Lost key staff member: Eadgyth Klein (Elder Priest)\"]",
+  "V/dp-village-127: [\"Lost key staff member: Matrona Kamytzes (Elder Priest)\"]",
+  "V/dp-village-142: [\"Lost key staff member: Uijah Chan (Elder Priest)\"]",
+  "V/dp-village-147: [\"Lost key staff member: Ulf Svensson (Elder Priest)\"]",
+  "V/dp-village-148: [\"Lost key staff member: Nawal ibn Rashid (Elder Priest)\"]"
+ ],
+ "stampTip": [
+  "V/dp-village-122: [\"Lost key staff member: Gudmund Halfdarson (Elder Priest)\"]",
+  "V/dp-village-126: [\"Lost key staff member: Eadgyth Klein (Elder Priest)\"]",
+  "V/dp-village-127: [\"Lost key staff member: Matrona Kamytzes (Elder Priest)\"]",
+  "V/dp-village-142: [\"Lost key staff member: Uijah Chan (Elder Priest)\"]",
+  "V/dp-village-147: [\"Lost key staff member: Ulf Svensson (Elder Priest)\"]",
+  "V/dp-village-148: [\"Lost key staff member: Nawal ibn Rashid (Elder Priest)\"]"
+ ],
+ "tipRoles": {
+  "site2 Elder Priest": 158,
+  "site3 toMan \"Elder Priest\")": 146,
+  "site3 toWoman \"Elder Priest\")": 152,
+  "site1 \"the priest\"": 80,
+  "site1 \"Elder Priest\"": 80
+ }
+}

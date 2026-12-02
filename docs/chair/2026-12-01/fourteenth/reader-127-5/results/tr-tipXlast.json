@@ -1,0 +1,77 @@
+{
+ "people": 60,
+ "seeds": 1200,
+ "dupLine": 11,
+ "dupTip": 702,
+ "worseTowns": [
+  "C/dp-city-10|npc_parish_churches_10_30 0->20",
+  "C/dp-city-121|npc_parish_churches_10_30 0->20",
+  "C/dp-city-2|npc_cathedral_10_000_only 0->20",
+  "C/dp-city-41|npc_parish_churches_10_30 0->20",
+  "C/dp-city-74|npc_parish_churches_10_30 0->20",
+  "C/dp-city-94|npc_parish_churches_10_30 0->20",
+  "C/dp-metropolis-104|npc_great_cathedral 1->15",
+  "C/dp-metropolis-118|npc_parish_churches_50_100 0->20",
+  "C/dp-metropolis-131|npc_great_cathedral 1->16",
+  "C/dp-metropolis-141|npc_parish_churches_50_100 0->20",
+  "C/dp-metropolis-19|npc_parish_churches_50_100 0->20",
+  "C/dp-metropolis-30|npc_parish_churches_50_100 0->20",
+  "C/dp-metropolis-45|npc_parish_churches_50_100 0->20",
+  "C/dp-metropolis-56|npc_parish_churches_50_100 1->20",
+  "C/dp-metropolis-67|npc_parish_churches_50_100 0->20",
+  "C/dp-metropolis-79|npc_great_cathedral 1->18",
+  "C/dp-metropolis-95|npc_parish_churches_50_100 0->20",
+  "C/dp-town-109|npc_parish_churches_2_5 0->20",
+  "C/dp-town-149|npc_parish_churches_2_5 0->20",
+  "C/dp-town-34|npc_parish_churches_2_5 0->20",
+  "C/dp-town-93|npc_parish_churches_2_5 0->20",
+  "V/dp-city-104|npc_parish_churches_10_30 0->20",
+  "V/dp-city-127|npc_parish_churches_10_30 0->20",
+  "V/dp-city-147|npc_parish_churches_10_30 1->20",
+  "V/dp-city-26|npc_parish_churches_10_30 0->20",
+  "V/dp-city-5|npc_parish_churches_10_30 0->20",
+  "V/dp-metropolis-11|npc_great_cathedral 1->17",
+  "V/dp-metropolis-126|npc_parish_churches_50_100 0->20",
+  "V/dp-metropolis-137|npc_parish_churches_50_100 1->20",
+  "V/dp-metropolis-15|npc_parish_churches_50_100 0->20",
+  "V/dp-metropolis-26|npc_parish_churches_50_100 0->20",
+  "V/dp-metropolis-41|npc_parish_churches_50_100 0->20",
+  "V/dp-metropolis-65|npc_great_cathedral 0->15",
+  "V/dp-metropolis-79|npc_great_cathedral 1->18",
+  "V/dp-metropolis-95|npc_parish_churches_50_100 0->20",
+  "V/dp-town-56|npc_parish_churches_2_5 0->20"
+ ],
+ "betterTowns": [],
+ "structDiffer": 691,
+ "maskedDiffer": 691,
+ "errors": 0,
+ "byFace": {
+  "the dean": {
+   "people": 45,
+   "dupLine": 5,
+   "dupTip": 582
+  },
+  "the bishop": {
+   "people": 7,
+   "dupLine": 5,
+   "dupTip": 119
+  },
+  "the priest": {
+   "people": 8,
+   "dupLine": 1,
+   "dupTip": 1
+  }
+ },
+ "ex": [
+  "C/dp-city-10|npc_parish_churches_10_30 s0: line [[\"npc_parish_churches_10_30\"],0,\"npc_parish_churches_10_30\"] | tip [[\"npc_parish_churches_10_30\",\"npc_foundling_home\"],22,\"npc_foundling_home\"]",
+  "C/dp-city-10|npc_parish_churches_10_30 s0: masked differs",
+  "C/dp-city-10|npc_parish_churches_10_30 s1: line [[\"npc_parish_churches_10_30\"],0,\"npc_parish_churches_10_30\"] | tip [[\"npc_parish_churches_10_30\",\"npc_foundling_home\"],21,\"npc_foundling_home\"]",
+  "C/dp-city-10|npc_parish_churches_10_30 s1: masked differs",
+  "C/dp-city-10|npc_parish_churches_10_30 s2: line [[\"npc_parish_churches_10_30\"],0,\"npc_parish_churches_10_30\"] | tip [[\"npc_parish_churches_10_30\",\"npc_foundling_home\"],22,\"npc_foundling_home\"]",
+  "C/dp-city-10|npc_parish_churches_10_30 s2: masked differs",
+  "C/dp-city-10|npc_parish_churches_10_30 s3: line [[\"npc_parish_churches_10_30\"],0,\"npc_parish_churches_10_30\"] | tip [[\"npc_parish_churches_10_30\",\"npc_foundling_home\"],22,\"npc_foundling_home\"]",
+  "C/dp-city-10|npc_parish_churches_10_30 s3: masked differs",
+  "C/dp-city-10|npc_parish_churches_10_30 s4: line [[\"npc_parish_churches_10_30\"],0,\"npc_parish_churches_10_30\"] | tip [[\"npc_parish_churches_10_30\",\"npc_foundling_home\"],22,\"npc_foundling_home\"]",
+  "C/dp-city-10|npc_parish_churches_10_30 s4: masked differs"
+ ]
+}
