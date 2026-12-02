@@ -1043,3 +1043,16 @@ finding outside the leak; pull request #74.
   line's, master's) keeps and what the user is charged, by where a run stops; no client change in this point; (3) two
   plain sentences for the owner on the trade the cure makes, and one line on whether the function may be deployed before
   the release's client. THE TRADE IS THE OWNER'S TO VETO and was put to him in chat with the chair's recommendation.
+- 01:11 UTC on 2026-12-02: SHARD LAND129 1/4: 12 failing (the line's count); two of four in. SEED-CUT sent, by message, a second pair of statements for the owner
+  (129-S4's last part, built and rehearsed before SEED-5 reached it): HELD by the chair as optional tidying; not passed on
+  unless the owner asks.
+- 01:11 UTC on 2026-12-02: **READER 129's SECOND MESSAGE (rule 13: by message; CONFIRMED on PGlite over the whole chain as the real roles); RULING 129-S6.** It names
+  two places where the value is SERVED and not printed (pre-existing; the line and master alike): under the owner's word
+  of 00:58 these are outside the bar once the website accepts no seed, and they are WHY the input side is the whole bar;
+  nothing is built for them. On the sixth unit: the gate HOLDS for a second account and a visitor; the OWNER can no
+  longer import his own closed map through the gallery (the town's gate has always behaved so): ACCEPTED as consistent;
+  owed: what the page shows him there (no silent nothing; mirror the town's page; if the town's page fails silently
+  too, name both and fix neither here). On the owner's first pair of statements, run with no JWT: exact, idempotent, no
+  typed name touched; NAMED for him: the update is all-or-nothing (one row the table's guard trigger rejects aborts it
+  whole, 0 rows changed), and three kinds of row it does not reach. FOR THE OWNER, said in chat: on PRODUCTION TODAY the
+  served value plus the two seed fields is the very road his rule was about; the cut closes it by removing the fields.
