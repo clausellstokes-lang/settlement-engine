@@ -1,18 +1,18 @@
-# CULTURE-TITLES 3: STATE at 23:51 UTC on 2026-12-01 (`date -u`). 127-33: THE STOP RULE FIRED; THE MINT INTO `role` DROPPED
+# CULTURE-TITLES 3: STATE at 01:10 UTC on 2026-12-02 (`date -u`). 127-34, 127-35, 127-36 BUILT; THE BARS RUNNING
 
-Ruling 127-33 (the chair, 22:50 UTC; READER 127's fourth seat: a KEPT person's reroll slot read her printed role "Elder Priestess",
-two holders of one office on 2 of 5 reroll seeds). THE DESIGN NOW: STORED, the base word (castPowers.js, the hand-over sites and
-representatives.test.js byte-equal to 1ef21e695); PRINTED, one door `officeHolderForms.js :: officeAsHeld(card, role?)` from her
-STORED title (the four woman's titles of 127's faces as KEYS), never the drawn sex; a copy of a role by its person.
-DONE AND PUSHED: ba5e2c8b9 (the build), ef38b5b10 (the World Book arm), d8932f93e (the observed-shape walker's cure; N6's oracle
-re-pointed by meaning), the TIP section (8ade2f7fb). MEASURED (TIP-127.md, the 127-33 section): role leaves = 1ef21e695's on C+V
-(160,061) and the soak (1,000 towns); the reroll case = 1ef21e695's, 5 of 5; births 0 of 1,800 vs 1ef21e695, 1,115 vs the line
-(not 1,107: the 8 villages still move by the phrases); 14 holder towns' pages and surfaces = 61c58ed56's printed output, 0 man's word.
-NEXT: the slice (267 files, running); the surfaces re-run at the final tree; first paint at the final tree; tests/lint; typechecks;
-the census LAST; ONE `TIP? 127 <sha>`.
+Rulings since 127-33: 127-34 (READER 127's FINAL 4: F2, the census, the render oracle in the test, the narrator), 127-35 (`role`
+holds the line's word for EVERY person: 127's faces keep the face word, the title takes the form; the door prints both), 127-36
+(the two stored measurements; the title-role branch reads only 127's own pairs). TIP-127.md's last section holds the answers.
+PUSHED: f8fff1dc6 (F2 re-opened by my 127-33 build, cured), c248f77fa (the census's printers), a0dc01bdb (127-35), 156f81e18
+(127-36 (2): PAIRS_127), 3af273ef5 (the tie key reads a printed bracket).
+MEASURED: stored role leaves = the line's outside the re-dealt towns, = the forms-off tip everywhere; births vs 1ef21e695 by role
+leaves alone; the office reroll red at 61c58ed56 (two holders, women 393 of 800, men 408 of 800 on the reader's 16 towns).
+NEXT: the office bar on all 158 (running); the title-role bar (60 towns); the 127-36 plants rendered; the render arm; first paint;
+the slice; tests/lint; the census LAST; ONE `TIP? 127 <sha>`.
 
-LESSON (127-33): a print-only change can still red a STATIC walker: the observed-shape resolver unifies a shared helper's parameter
-across its callers. Run `node scripts/check-observed-shape-readers.mjs` at every unit that adds a cross-file helper call.
+LESSONS (127-34 to 127-36): (1) a printer whose output is STORED and later read by a rule (the staffing stamp) must keep the stored
+word: check the census's WRITE and TEST rows before routing a printer; (2) a print door at a BIRTH composer can feed a birth rule
+(the tie key hashed the printed bracket): births against the previous tip, beyond the intended leaves, find it.
 
 ---
 
