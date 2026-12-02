@@ -1426,3 +1426,31 @@ finding outside the leak; pull request #74.
   (the bar is the input side). The reader was told all that has happened since its FINAL and asked for ONE ADDENDUM on
   the last tip, by the owner's bar: every typed or edited-file road RUN as a typical and as a premium user; the
   planted-value walk; the redaction's round trip; towns and realms SAVED at the line opened at the tip; its word.
+- 03:05 UTC on 2026-12-02: READER 129 corrects itself: its FINAL of 02:58 was written before it had read the chair's five messages (they reached it after a restart
+  of its session); it asks that the FINAL be treated as SUPERSEDED; it now judges by the owner's bar, runs first, and a
+  corrected FINAL follows. SEED-CUT `ACK 129-S11`: committed locally: 129-S10's cure (bbdd2412b), the planted-value
+  walk (29398dbe1), a tightened round-trip arm (781f406f5); it is measuring the standalone editor's typed field.
+- 03:05 UTC on 2026-12-02: PAGE-TRUTH 3 `ACK 128-S11`: the occupied cure and its line-born fixture test built (red on ab01c1481, green, a mutant red); its harness
+  stores all 1,800 line-born records and renders five surfaces with the line's code (1,321 of 1,800 at 03:03), so the
+  net is the whole 1,800, not 200; then the same records by ab01c1481 and by the cured tip; other finds to the chair
+  before they are cured.
+- 03:05 UTC on 2026-12-02: **`TIP? 124e` 63cd227d1ddf21c0d69ae855e90bd8e8f4821861 (POWER-CASCADE 2; on the line's tip; no 124d); RULING 124e-10: ONE DELTA MORE
+  BEFORE ITS READER.** Its figures (claims): THE WALK (20 powers, 7 proof towns, 2,538 chains of 2 to 4 ending back;
+  record and server-built copy; leaves unlike birth, the line / the tip): fresh names 0 / 0 and 0 / 0; through a house's
+  name: record 0 / 0, copy 2,240 / 0; through a person's name: record 1,140 / 1,140, copy 12,618 / 570 (none of the 570
+  right on the line); through another POWER's exact name (a merge): record 57,702 / 57,950, copy 68,266 with 3,410
+  doubled / 60,228 with 62. In CI a walk slice (every power of two towns; fresh, third, house; back): tokens resolve
+  after every act, 0 doubled, back byte for byte; 5 mutants red. The +248: after a merge the tension names the same
+  guild as the role beside it (the line names a power that is gone): ACCEPTED as the better outcome, named. An
+  unresolved token prints its shown name plain (stranded 9,300 on the line, 2,548 at the tip; a name no power bears 0);
+  87 chains print a goal's short form plain where the line printed a link: ACCEPTED, named. No refusal or warning at
+  either rename door today; a guard is about 15 lines and a test. The re-take: births 1,800 of 1,800; tokens 8,465 move,
+  0 unresolved; `tests/lint` the line's three; first paint +357 raw / +168 gzip / +160 Brotli; the census last.
+  **RULED 124e-10:** THE GUARD IS BUILT IN THIS POINT, on the owner's word of 02:15 for the same question on a person
+  ("do what you recomend"), applied to a power by the chair, vetoable and flagged to him: a power's rename is refused,
+  the record untouched, when the new name is another power's exact name (today a silent merge) or a person's exact full
+  name; a house's or an institution's name and any fresh name stay open; the refusal said in the rename's own place,
+  naming the collision (on the owner's veto list); every other door that names a power listed (authoring doors take
+  the check; a replay never does); the walk again with the guard (0 unlike birth over every chain that remains); towns
+  already merged stay loadable; and the STORED-RECORD check (a town saved at the line, opened and renamed at the tip).
+  Then its TIP and a reader on that sha.
