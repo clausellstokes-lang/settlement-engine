@@ -36,3 +36,13 @@ V: the line 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636; th
      × A7 the honesty figures are re-measured and the ride-along has its first population in the chain 4ms
      × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY 76ms
 (the line's 4)
+## tests/lint whole at 8ff24a55a (re-run after a container restart killed the first run), 00:47:53-01:05:49 UTC
+ Test Files  3 failed | 234 passed (237)
+      Tests  4 failed | 3458 passed (3462)
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)
+     × C1 — the live row set equals the frozen baseline in both directions 15ms
+     × GZIP sits inside the 1 % band around its committed figure 1ms
+     × RAW is EXACT: above fails, below demands the row be lowered 11ms
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY 98ms
+(the line's 4)
+## the lighting census by its door: 654c0a13b (titles 32,600 -> 32,602)

@@ -1,7 +1,8 @@
-# PERSON-RENAME 3 — LIVE STATE, updated 00:44 UTC on 2026-12-02: K12-S17 BUILT; the tip being finished (tests/lint whole re-running after a container restart)
+# PERSON-RENAME 3 — LIVE STATE, updated 01:06 UTC on 2026-12-02: K12-S17 BUILT; THE TIP IS THIS COMMIT
 
 - **K12-S17** (the chair's ruling of 23:13 UTC on 2026-12-01, the fifth reader's stopper on a9652ae56): red db7dd48f4 (29 two-party references after a free name); cure 147163750; holders 18445f8a2, 1ab9854a6; gates 18d3ab194; lighting census 654c0a13b. The exhaustive bar beside the line: a free name 0 worse (29 before), the put-back 0, the drop and the drop then a free name only K12-S7's stale class (copy-only 93 / 94, the record's own words 48 / 52), sent to the chair (23:24-23:31 UTC) for its ruling; not yet answered.
-- **Next:** tests/lint whole; the TIP's K12-S17 section; "TIP? 124d <sha>".
+- **CONFIRMED at the tip:** the exhaustive bar (table in the TIP); the server bar, the clone bar and the lost card green; births 1,800; first paint +914; touching set and tests/lint the line's 4 each; ratchet 167, strict 1,113.
+- **Next:** "TIP? 124d <sha>"; the chair's ruling on L18 (K12-S7's stale class in the copy).
 
 ---
 

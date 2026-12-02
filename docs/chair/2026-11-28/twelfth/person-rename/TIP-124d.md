@@ -349,3 +349,35 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 - **Births** 1,800 of 1,800 equal to the line's. **First paint**, a fresh build: raw **+914**, gzip +551, Brotli +542 against the line (the eager files' raw bytes equal K12-S13's tip; the rules ride the lazy `factionRename.js` / `personRename.js`). VERIFY_DIST: the line's 4.
 - **The touching set** (119 files) 2,273 passed, the line's 4; **`tests/lint` whole** 3,458 of 3,462, the line's 4; typecheck:ratchet 167; typecheck:domain:strict 1,113 (after d00c752f9: at 4722b6b1d it refused personRename.js's 4, a JSDoc separated from its function). One register by its door, last: the lighting census (964a72f0d).
 - **What the clone bar and the server bar now hold together:** the clone bar (copy = record leaf for leaf, 1,052 acts); the lost card (0 added); the server-built copies (62 of 62; the leaves the narration kept say the record's words; other names 0; the put-back 262 of 263; V dp-city-5 byte for byte).
+
+## K12-S17: A NAME REFERENCE NAMING HIM BESIDE ANOTHER PARTY FOLLOWS; THE EXHAUSTIVE BAR BESIDE THE LINE (PERSON-RENAME 3, 2026-12-02)
+
+> The fourteenth chair's ruling of 23:13 UTC on 2026-12-01, on the fifth READER 124d's stopper against a9652ae56: a `frictionPoints[].who` naming the person beside another party ("Itzel Hau (the alewife) and Jade Ahau", the server's own answer shape) stayed under the old name after a free name, the drop, and the drop then a free name; the line moves it. Commits: red db7dd48f4; cure 147163750; the holder cases 18445f8a2, 1ab9854a6; the gates 18d3ab194; the lighting census 654c0a13b. **K12-S15's census row for `frictionPoints[].who` ("a leaf naming more than one is left as it stood") is REPLACED by this section.** `personRenameAiCopyHomes.test.js`'s two-party pin was this branch's own (K12-S15): re-pinned to the right outcome, with M17-a red on it.
+
+**THE RULE NOW (in a name-reference home).** Where the old name was the person's alone (K12-S14's guard: no power, institution, service, quarter nor the town held the exact old name in the record before the rename), a leaf that IS the old name takes the new name, and a leaf naming him beside another party takes the record's KEYED rule (the rule of a text that says whom it means: the full name and the stripped possessive, every other stored name shielding), so "Itzel Hau (the alewife) and Jade Ahau" follows the drop ("Itzel Hau and Jade Ahau"), the put-back and a free name, and the namesake's "Itzel Hau (the innkeeper) and …" never moves. Never where a new name that holds the old one already stands in the leaf (no bracket written twice). Where another entity held the exact old name, the reference stays as it stood, the two-party one too.
+
+**THE EXHAUSTIVE BAR** (`tools/k12s17-probe.test.js.txt`, `tools/k12s17-analyze.mjs`; `results/s17/probe/`). The 263 people in 128 towns; copies built by the server's own passes in their answer shapes, with a daily life naming people; four acts from a fresh open through the real store; EVERY string leaf of the copy and its daily life, the line's beside the tree's. A leaf is WORSE where the tree's still carries the person's original full name or its stripped possessive and the line's same leaf does not (after the put-back: where it differs from the narration and the line's does not), or carries a doubled bracket the line's does not. Each count is split: copy-only / the record's own words (the record holds that very text at that path).
+
+| act | a9652ae56: worse | **the tip: worse** | the tip: better than the line |
+|---|---|---|---|
+| a free name | 29 / 0 (the two-party `who`) | **0 / 0** | 63 / 64 |
+| the drop | 122 / 48 | **93 / 48** | 58 / 64 |
+| the drop, then a free name | 123 / 52 | **94 / 52** | 0 / 0 |
+| the drop, then the put-back (against the narration) | 0 / 0 | **0 / 0** | 558 / 0 |
+| a doubled bracket, any act | 0 | **0** | |
+
+**WHAT REMAINS after the drop is ONE class, K12-S7's** (sent to the chair between 23:24 and 23:31 UTC on 2026-12-01, after the measure, for its ruling; L18 below until it rules): the drop's new name is the namesake's bare base, so a leaf with no id is left as born, stale under the old bracketed name no one then holds; the line writes the bare base there, which then names the namesake. Copy-only, after the drop (the drop then a free name): `frictionPoints[].what` 42 (42), daily life 27 (27), and the AI-refined copies of the record's no-id homes, `pressureSentence` 9 (9), `npcs[].secret.what` 8 (8), `prominentRelationship.phrasing` 7 (8). The record's own words: the record's stale class itself (L2b's 77 at these towns: `secret` 18, edges 17 (18), the prominent tie 13 (16)).
+
+- **L18 (NAMED, pending the chair's ruling on this seat's message after the measure (23:24-23:31 UTC on 2026-12-01)).** K12-S7's stale class in the AI copy: after a drop to a namesake's bare base, a copy leaf with no id (the copy's own prose, the daily life, and the AI-refined copies of the record's no-id homes) is left as born under the old bracketed name, as the record's own no-id leaves are (L2b); the line writes the bare base there, naming the namesake. Counts per act and home in the table above. Moving them would make the copy say what the record refuses to say.
+
+| item | red first (at a9652ae56's src) | cure / proof at the tip | mutants (`results/s17/mutants.txt`) |
+|---|---|---|---|
+| the two-party reference follows (the stopper) | the server bar's (5): 29 leaves after a free name; C dp-thorp-109; C dp-hamlet-139's drop / put-back / drop / free name | 0; both named cases green, back byte for byte | M17-a (never follows), M17-c (the no-id rule there) red |
+| a holder of the exact old name keeps the two-party reference too | | each holder (an institution, a service, a power's label, a quarter, the town) | M17-d red (the service case: the one holder the keyed rule itself does not refuse) |
+| no bracket written twice | | (5): 0 doubled in any act | M17-b EQUIVALENT by reading: a reference the drop left is one whose exact old name a non-person entity held, and that stored name shields the full name in the put-back's keyed rule |
+| K12-S14 and K12-S15 kept | | the server bar: 62 of 62, the put-back 262 of 263, V dp-city-5 byte for byte, other names 0; the lost card 0 / 0; the clone bar | |
+
+### The tip's figures (K12-S17)
+- **Mutants** (`tools/k12s17-mutants.py`, `results/s17/mutants.txt`): M17-a, M17-c red; M17-d red by the holder cases' two-party who; M17-b equivalent by reading (above).
+- **Births** 1,800 of 1,800 equal to the line's. **First paint**, a fresh build: raw **+914**, gzip +553, Brotli +480 against the line. VERIFY_DIST: the line's 4.
+- **The touching set** (119 files) 2,275 passed, the line's 4; **`tests/lint` whole** 3,458 of 3,462, the line's 4; typecheck:ratchet 167; typecheck:domain:strict 1,113. One register by its door, last: the lighting census (654c0a13b). A container restart at 00:43 UTC killed one `tests/lint` run; nothing was lost (every commit was on disk); it was run again whole.
