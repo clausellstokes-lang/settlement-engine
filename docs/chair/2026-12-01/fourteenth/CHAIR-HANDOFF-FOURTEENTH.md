@@ -970,3 +970,37 @@ finding outside the leak; pull request #74.
   **THE BUILDER HAS NOT ACKNOWLEDGED K12-S18 OR K12-S19 (sent 23:25 and 23:41) AND HAS NOT SAID small-or-not; its
   context stands at 746k of 1M (the session's own figure); it was told to send those three lines first and to push its
   STATE and tools.** The stop rule stands as written.
+- 00:59 UTC on 2026-12-02: **THE OWNER'S WORD ON THE SEED (his message, about 00:58 UTC on 2026-12-02, verbatim): "not showing the seed to a point is fine. all i
+  meant is to make sure that there is not an easily accessible manual way of putting it in (via the website) to generate
+  a seed." RULING SEED-5 / 129-S5; 129-S4 IS WITHDRAWN AS A CONDITION OF LANDING.** It narrows SEED-1: THE BAR is that the
+  website offers no easily accessible manual way to put a seed in and generate; hiding the seed is welcome as far as it
+  has gone and need not be exhaustive. So: what is built to hide it stays (done and harmless); the reader's two findings
+  of 00:50 stay TRUE and become NAMED LIMITS for his list (the second unit's claim corrected to what is true and its
+  vacuous fixture given the missing part with a true assertion; nothing more built for them); the two statements given
+  to him for existing realms become OPTIONAL tidying. OWED INSTEAD, from the builder and above all from the reader, by
+  execution: EVERY way a person could hand the website a seed (a field, a knob, a route, a query string, a hash, a deep
+  link, a pasted or imported or edited file, a preset, a draft the page lets him edit, the gallery and account imports)
+  and what each does at the tip: refused, ignored or honoured. A road that still honours a typed or edited seed is the
+  one thing that holds point 129 back. The reader's two value-search lists (asked at 00:52) are dropped. Answered to the
+  owner first and in full (rule 41): the hold of twenty minutes earlier withdrawn out loud.
+- 00:59 UTC on 2026-12-02: **READER 130's FINAL: STANDS WITH NAMED LIMITS ON 60536f570 (its record `lane/reader-130-2026-12-01` 0488db194); RULING 130-S6 (by
+  message).** CONFIRMED by it: every door open on production's chain and the line's and closed after, in all nine
+  after-variants (twice, pasted, the owner's orders), 189 of 189 probes; every legitimate road; 14 of 1,551 catalogue
+  objects change, all in the migration, no grant added; the owner's EARLIER STEP correct, minimal and safe, the admin's
+  road kept after it alone (MEASURED), a second paste erroring harmlessly; the edge function's first rule; 20 mutants of
+  its own (16 killed by the builder's tests, 2 only by its own, 1 equivalent, 1 survives); `tests/security` 2,136;
+  `tests/lint` the line's four by name; the typechecks; the rehearsal 15 of 15; births 100 of 100; the urgent pack 69 to
+  0 on the line. ITS FINDINGS beyond those already sent by message: the corrected standing check is blind to three of
+  the four doors re-opened; every statement closes a rule BY NAME (PLAUSIBLE: a same-effect rule under another name on
+  the hosted project would survive); a hosted refusal on one table would roll back the whole migration or the owner's
+  whole paste (UNVERIFIED); three test holes; and two notes on the chair's 130-S1 and a test that reds on a long TMPDIR
+  on the base too. ITS WORD ON THE CHAIR: 130-S1 right in effect, its cause imprecise; "212 needs no change" TOO
+  NARROW; the tenth chair's acceptance of §6 TOO NARROW; the intake BLIND to rule doors. NOT CHECKED: anything hosted;
+  Deno; true concurrency; the builder's step and check bytes (they reached it after); the whole suite; the other edge
+  functions that charge. **RULED 130-S6, into the same tip as S3, S4 and S5:** the standing check returns a row for
+  EACH door re-opened (a mutant per unit); the function-fronted tables are closed BY PROPERTY with a notice of what is
+  dropped (what the loop would drop listed on both chains, nothing legitimate among it), the remaining table by name
+  with a check that lists by any name; that table's part isolated so a refusal there cannot take the rest down (a
+  warning in plain words; the check still returning its rows); for the owner that part is a SEPARATE, LAST paste; the
+  three test holes killed or named, one of them first (a finding if the code and not only the test is open). The reader
+  was asked to stay for the deltas (the bytes, the discrepancy, 805e068ea, then the last tip) or to say it cannot.
