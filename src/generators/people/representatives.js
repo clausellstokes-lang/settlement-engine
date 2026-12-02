@@ -444,7 +444,7 @@ function rememberedFacts(live) {
  * THE CAST: one card per face-bearing house in roster order, the seat always faced.
  *
  * @param {{ tier?: string, institutions?: RosterRow[], powerStructure?: { factions?: Array<Record<string, unknown>>, government?: unknown } | null,
- *   economicState?: Record<string, any> | null, _seed?: unknown }} settlement the roster and the powers as they
+ *   economicState?: Record<string, any> | null, _seed?: unknown, _heldDealing?: Set<string> | null }} settlement the roster and the powers as they
  *   stand, and the record's seed (the salt of a veiled face's opaque id)
  * @param {string} culture
  * @param {Record<string, any>} config the effective config (stress, priorities, the world law's inputs)
