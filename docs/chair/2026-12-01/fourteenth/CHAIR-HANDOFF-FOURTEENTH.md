@@ -809,3 +809,23 @@ finding outside the leak; pull request #74.
   check found printers its list had missed (event-time prose and DM screens). First paint +1,416 raw at ba5e2c8b9. The
   grounding carries her form (to be measured through to the narrated page). 127-35 not yet acknowledged.
   START-READER-129.txt is drafted (its sha to be filled on the new tip).
+- 00:09 UTC on 2026-12-02: **THE THREE-HOURLY CHECK-IN (due 00:07 UTC on 2026-12-02).** The line `lane/join-2026-11-14` 08bbea4e7: NOTHING LANDED since the
+  fourteenth chair sat. Master db832c892; #76 open, ready, clean, the owner's. The repository still public (the API at
+  23:48).
+
+  | point | builder (session) | tip | reader / shards | next |
+  |---|---|---|---|---|
+  | 124d | PERSON-RENAME 3 (…SSZ9rHyhzHYG623sn) | a9652ae56 DOES NOT LAND | READER 124d-5 (…RxwjRaW6sMxMYCJDV) two STOPPERS, its FINAL owed; LAND124D4 = the line's 60 (a baseline) | the builder's word small-or-not on K12-S19 BEFORE it builds; the reader's word closable-or-ids; then a sixth tip or THE CUT of 124d and 124e |
+  | 124e | POWER-CASCADE 2 (…RWUH8RxCcXRz7F85p) idle | built, unmerged | none yet | waits on 124d; goes with it if cut |
+  | 127 | CULTURE-TITLES 3 (…PXzzGNQ7A8TVnHgab) | f8fff1dc6, building 127-33 / 34 / 35 | READER 127-4 ended (FINAL 4 and its census); LAND127E = 60 (a baseline) | `ACK 127-35`; `TIP? 127`; a fifth reader and four shards |
+  | 128 | PAGE-TRUTH 3 (…SnxVcNFGYw4MM69tZ) | building 128-S7 / S8 / S9 | READER 128 ended | `TIP? 128`; a delta reader and four shards |
+  | 129 | SEED-CUT (…NuRp5yGJW2hV6Vns9) | 83537fccb (six of seven); U5 going in | START-READER-129.txt drafted | the new `TIP? 129`; reader and four shards on it |
+  | 130 | SEC-BUILD (…QmSAgtpncExhDmKNi) | 60536f570 | READER 130 (…SrLtoiL78H9ER8awP) seated 23:56, the particulars sent 23:57 and not arrived by 00:08 (it ended its turn to receive them: CHECK); LAND130 1 to 4 running | the shards (`cmp.sh LAND130`); the reader's FINAL; 212 named for the owner's hand |
+
+  AFTER the points: the merge of master (only once #76 is in it), the close, the acceptance read of 20 by V-BAR, the veto
+  list. WITH THE OWNER, unchanged: the SQL for the seven findings (his earlier step measured safe alone and one-time;
+  the storage lines' "must be owner" question unverified), the repository private, #76 + deploy + 204, "patch", #74.
+  **A NEW FACT FOR THE OWNER: READER 130's session metadata shows this account's SEVEN-DAY usage limit at
+  `allowed_warning` (resets about 2026-12-08 15:00 UTC by its epoch).** The twelfth chair's
+  RESUME-IF-THIS-ACCOUNT-RUNS-OUT.md applies if it runs out; the chair seats no shard set on a tip that is not a
+  landing candidate from here on, and says so to him.
