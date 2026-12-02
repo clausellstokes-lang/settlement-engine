@@ -1,0 +1,31 @@
+// READER 124d (fifth seat), ADDENDUM 7 (5), row 11 on a sample of MY OWN: every name the guard closes for a new person in a town
+// (the CUT-3 census's candidates, refused by the tip's `personNamingCollision`), lower-cased, asked again of the tip's naming check
+// (no copy, the record alone): refused or open; for the open, whether any card's lookup key (`personLookupKey`) equals its own.
+// Towns: every 45th of C and V from index 7. FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { otherNamesOf, printedFormsOf, storedNamesOf, text } from '../../src/domain/townRename.js';
+import { personNamingCollision, personLookupKey } from '../../src/domain/personRename.js';
+it('row 11 on my sample', async () => {
+  await loadGenerationLawPayloads();
+  const tot = { towns: 0, closed: 0, lowerDiffers: 0, lowerRefused: 0, lowerOpen: 0, openIsACardKey: 0 }; const openEx = [];
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`${process.env.PLANDIR}/plan-${K}.json`, 'utf8'));
+    for (const [i, row] of plan.entries()) {
+      if (i % 45 !== 7) continue;
+      const rec = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const all = printedFormsOf(rec, -1);
+      const cand = [...new Set([...storedNamesOf(rec), ...otherNamesOf(rec), ...all.people, ...all.powers, text(rec.name)].map(text).filter(Boolean))];
+      const closed = cand.filter((n) => personNamingCollision(rec, n));
+      const keys = new Set((rec.npcs || []).map((n) => personLookupKey(text(n?.name))));
+      tot.towns += 1; tot.closed += closed.length;
+      for (const n of closed) {
+        const l = n.toLowerCase(); if (l === n) continue; tot.lowerDiffers += 1;
+        if (personNamingCollision(rec, l)) tot.lowerRefused += 1; else { tot.lowerOpen += 1; if (keys.has(personLookupKey(l))) tot.openIsACardKey += 1; if (openEx.length < 6) openEx.push(`${row.seed}: ${l}`); }
+      }
+    }
+  }
+  appendFileSync(process.env.OUT, JSON.stringify({ tot, openEx }) + '\n');
+}, 3600000);
