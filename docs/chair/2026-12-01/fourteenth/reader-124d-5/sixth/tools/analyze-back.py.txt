@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), THE CONFIRMATION: the (a)/(b) probe (zz_r8_back) at the tip, summed; and act by act against 3ee4b445c.
+import json, sys, collections
+def load(f):
+    out = {}
+    for l in open(f):
+        o = json.loads(l); out[(o['K'], o['seed'], o['P'])] = o
+    return out
+T8 = load(sys.argv[1]); T7 = load(sys.argv[2]) if len(sys.argv) > 2 else {}
+c = collections.Counter(); notes = []
+for key, o in T8.items():
+    br = 'bracketed' if o['bracket'] else 'plain'; c[f'people {br}'] += 1
+    for k, v in o['a'].items():
+        c[f'(a) {br} acts'] += 1
+        if v['first'] != 'taken': c[f'(a) {br} first REFUSED'] += 1; notes.append(f'(a) first refused {key} {k} {v["first"]}'); continue
+        if v['putBack'] == 'taken': c[f'(a) {br} put-back taken'] += 1
+        else: notes.append(f'(a) put-back {key} {k} {v["putBack"]} | {v["sentence"]}')
+        if v['putBack'] == 'taken' and v['rec'] and v['copy'] and v['daily']: c[f'(a) {br} record, copy and daily life = birth'] += 1
+        elif v['putBack'] == 'taken': notes.append(f'(a) NOT BACK {key} {k} rec {v["rec"]} copy {v["copy"]} {v["recDiff"][:2]} {v["copyDiff"][:2]}')
+        cd = [x for x in v['campDiff'] if not x.startswith('.editedAt:')]
+        if cd: notes.append(f'(a) campaign state beyond editedAt {key} {k} {cd}')
+    for part in ('b1', 'b2', 'b3'):
+        for k, v in o[part].items():
+            if v.get('first', 'taken') != 'taken': c[f'({part}) first act refused (no test)'] += 1; continue
+            c[f'({part}) acts'] += 1
+            if v['r'].startswith('REFUSED'):
+                c[f'({part}) refused'] += 1
+                if v.get('byteEqual') is False: c[f'({part}) REFUSED NOT BYTE-EQUAL'] += 1; notes.append(f'({part}) not byte-equal {key} {k}')
+            else: notes.append(f'({part}) TAKEN {key} {k} {v}')
+    for k, v in o['s'].items():
+        c[f'(s) {k} chains'] += 1
+        c[f'(s) {k} the other act {v["act"] if v["act"] in ("done", "false") else "REFUSED/err"}'] += 1
+        c[f'(s) {k} put-back {"taken" if v["putBack"] == "taken" else "refused"}'] += 1
+        if v['otherLeavesAfter'] != v['otherLeavesBefore'] or v['other2'] != v['other0']: c[f'(s) {k} THE OTHER NAME MOVED'] += 1; notes.append(f'(s) moved {key} {k} {v}')
+        if (v.get('wrapped') or {}).get('nested'): c[f'(s) {k} nested tokens'] += 1
+for k in sorted(c): print(k, c[k])
+for n in notes[:40]: print('  ', n[:400])
+if T7:
+    print('=' * 90); print('ACT BY ACT AGAINST 3ee4b445c')
+    d = collections.Counter(); ex = collections.defaultdict(list)
+    for key, o in T8.items():
+        a = T7.get(key)
+        if not a: d['person not at 3ee4b445c'] += 1; continue
+        for part in ('a', 'b1', 'b2', 'b3', 's'):
+            for k, v in o[part].items():
+                w = a[part].get(k)
+                if w is None: d[f'{part} act not at 3ee4b445c'] += 1; continue
+                for fld in ('first', 'putBack', 'r', 'act'):
+                    if fld not in v: continue
+                    x, y = str(w.get(fld)), str(v.get(fld))
+                    if x == y: d[f'{part}.{fld} same'] += 1; continue
+                    tag = f'{part}.{fld}: {"REFUSED" if x.startswith("REFUSED") or x.startswith("refused") else x} -> {"REFUSED" if y.startswith("REFUSED") or y.startswith("refused") else y}'
+                    d[tag] += 1
+                    if len(ex[tag]) < 3: ex[tag].append(f'{key[1]} {key[2]} {k}: {x[:80]} => {y[:80]}')
+    for k in sorted(d): print('  ', k, d[k])
+    for k, v in ex.items():
+        for e in v: print('     ex', k, '|', e)

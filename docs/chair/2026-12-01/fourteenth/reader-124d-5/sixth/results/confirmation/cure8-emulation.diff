@@ -1,0 +1,13 @@
+diff --git a/src/domain/personRename.js b/src/domain/personRename.js
+index 69d2155e27..24c9d4f3e9 100644
+--- a/src/domain/personRename.js
++++ b/src/domain/personRename.js
+@@ -456,7 +456,7 @@ export function personNameRefusal(record, copies, oldName, newName) {
+   // name no record holds), its shields and all, over every string of the record and the AI copy; a form his own present name
+   // already has is no hit
+   const after = { ...rec, npcs: (Array.isArray(rec.npcs) ? rec.npcs : []).map((n) => (text(n?.name) === from ? { ...n, name: to } : n)) };
+-  const steps = (personStepsOf(after, to, NEXT_STAND_IN) || []).filter((st) => !own.has(st.from));
++  const steps = personStepsOf(after, to, NEXT_STAND_IN) || []; // READER 124d's EMULATION of the chair's cure (scratch, never pushed): K12-S28 (1)'s by-word exemption removed from the text arm
+   // a string holding the mask's range is one the rule fails closed on (`townRename.js`: K2-9 (b)), so it is no hit; joined whole,
+   // one such string (a new person's stand-in) would close the arm for every other
+   // the homes that say BY ID they mean him (his card, his edges, the goals keyed to him: K12-S32) are his own words, never a hit

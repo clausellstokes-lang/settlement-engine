@@ -1,0 +1,66 @@
+(info) consGained nodes 610
+(info) consGained nodes, every gain at his own card name 0
+people 5
+put-backs 605
+put-backs back 605
+put-backs right after an epithet 220
+put-backs right after an epithet, back 220
+refused 7980
+refused b (person) 665
+refused cq (person) 665
+refused i (institution) 665
+refused pw (power) 665
+refused q (quarter) 665
+refused s (person) 665
+refused sq (person) 665
+refused t (town) 665
+refused u1 (text) 665
+refused u3 (text) 665
+refused w (person) 665
+refused x (person) 665
+surviving 7315
+surviving with an epithet in the chain 5320
+FAILING by person: {('dp-hamlet-118', 'Itzel Hau (the innkeeper)'): 122, ('dp-hamlet-139', 'Fang Sun (the dairy farmer)'): 122, ('dp-village-63', 'Yafang Song (the miller)'): 122, ('dp-hamlet-7', 'Ix Chup Dzul (the alewife)'): 34}
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>fr>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>P>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>h>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>y>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>sr>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>el>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>cp>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>nb>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>ssn>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | f>sgn>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>f>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>P>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>h>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>y>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>sr>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>el>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>cp>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>nb>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>ssn>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | fr>sgn>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | h>f>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | h>fr>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | h>P>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | h>y>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | h>sr>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | h>el>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | h>cp>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+   (info) consGained elsewhere | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') | h>lq | r GAINED "Itzel Hau (the alewife)" at .npcs[3].name: Lord Itzel Hau (the alewife) || r GAINED "Itzel Hau (the alewife)" at .relationships[3].description: Lord Itzel Hau (the alewife) and Jade Ahau disagree often and trust completely. E
+====================================================================================================
+AGAINST 3ee4b445c, the same people, the letters both walks hold
+  OPENED:
+    node not reached at 3ee4b445c (a parent opened) 200
+    refused there, TAKEN here: ...h>P 40
+    refused there, TAKEN here: ...h>cp 40
+  CLOSED:
+     ex refused there, TAKEN here: ...h>P | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') f>h>P (there: text)
+     ex refused there, TAKEN here: ...h>P | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') fr>h>P (there: text)
+     ex refused there, TAKEN here: ...h>P | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') h>P (there: text)
+     ex refused there, TAKEN here: ...h>cp | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') f>h>cp (there: text)
+     ex refused there, TAKEN here: ...h>cp | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') fr>h>cp (there: text)
+     ex refused there, TAKEN here: ...h>cp | ('dp-hamlet-118', 'Itzel Hau (the innkeeper)') h>cp (there: text)

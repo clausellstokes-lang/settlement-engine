@@ -1,0 +1,8 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE CONFIRMATION: the (a)/(b) probe at the tip (t8), then the same at 3ee4b445c (t7) for the act-by-act comparison. Light.
+PEOPLE=/home/user/settlement-engine/docs/chair/2026-12-01/fourteenth/reader-124d-5/sixth/results/addendum7/people-45.json
+PLANDIR=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+for T in t8 t7; do
+  (cd /home/user/wt/$T && cp /home/user/r5/probes/zz_r8_back.test.js tests/domain/ && env PLANDIR=$PLANDIR PEOPLE=$PEOPLE LIMIT=15 OUT=/home/user/r5/out8/back-$T.jsonl npx vitest run --maxWorkers=1 tests/domain/zz_r8_back.test.js > /home/user/r5/out8/back-$T.log 2>&1; echo "exit=$?" >> /home/user/r5/out8/back-$T.log; rm -f tests/domain/zz_r8_back.test.js)
+  echo "$T $(tail -1 /home/user/r5/out8/back-$T.log) $(date -u +%H:%M:%S)" >> /home/user/r5/out8/back.progress
+done

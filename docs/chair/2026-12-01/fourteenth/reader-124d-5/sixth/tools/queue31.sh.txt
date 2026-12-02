@@ -1,0 +1,5 @@
+#!/bin/bash
+# READER 124d (fifth seat), the chair's (3) under K12-S39: the class counted over C and V at the tip; after queue 30 (one heavy run at a time).
+until grep -q "^done" /home/user/r5/out/queue30.progress 2>/dev/null; do sleep 10; done
+(cd /home/user/wt/t8 && cp /home/user/r5/probes/zz_r8_census.test.js tests/domain/ && env PLANDIR=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans OUT=/home/user/r5/out8/census-t8.jsonl npx vitest run --maxWorkers=1 tests/domain/zz_r8_census.test.js > /home/user/r5/out8/census-t8.log 2>&1; echo "exit=$?" >> /home/user/r5/out8/census-t8.log; rm -f tests/domain/zz_r8_census.test.js); echo "census $(tail -1 /home/user/r5/out8/census-t8.log) $(date -u +%H:%M:%S)" >> /home/user/r5/out/queue31.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue31.progress

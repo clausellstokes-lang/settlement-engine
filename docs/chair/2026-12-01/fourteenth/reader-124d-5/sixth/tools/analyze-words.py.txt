@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), the chair's (2): every word his present name holds (zz_r8_words), the tip (t8) beside the cure emulated
+# (cure8): taken or refused; where taken, standing elsewhere in exact case or not, and what the NEXT rename moved (FOREIGN: leaves
+# that did not name him at birth; loose: not by his given name or surname alone either).
+import json, sys, collections, re
+BR = re.compile(r'^(.*\S)\s*\(([^()]+)\)$')
+def load(f):
+    out = {}
+    for l in open(f):
+        o = json.loads(l)
+        for r in o['rows']: out[(o['K'], o['seed'], o['P'], r['pk'], r['w'])] = r
+    return out
+def kind(P, pk, w):
+    m = BR.match(P); base = m.group(1) if m else P; bw = base.split()
+    if w == P: return 'the born name'
+    if m and w == base: return 'the bare base'
+    if m and w == m.group(2): return 'the bracket'
+    if w in ('Old', 'Young', 'Sir', 'Elder', 'the') and pk != 'born': return 'an epithet word'
+    if w == bw[0]: return 'the given name'
+    if w == bw[-1]: return 'the surname'
+    if m and w in m.group(2).split(): return 'a bracket word'
+    return 'a middle word'
+T = {t: load(f) for t, f in (a.split('=', 1) for a in sys.argv[1:])}
+for t, D in T.items():
+    c = collections.Counter(); ex = collections.defaultdict(list)
+    for (K, seed, P, pk, w), r in D.items():
+        k = kind(P, pk, w)
+        if 'r0' in r: c['first act refused (no test)'] += 1; continue
+        c['tested'] += 1
+        taken = r['r1'] == 'taken'
+        c[f"{'TAKEN' if taken else 'refused'} | {k} | {'stands elsewhere' if r['elsewhere'] else 'nowhere else'}"] += 1
+        if taken and (r.get('looseR', 0) + r.get('looseC', 0)):
+            c['TAKEN and the next rename moved leaves (loose)'] += 1
+            tag = f'moved {k}'
+            if len(ex[tag]) < 4: ex[tag].append(f"{seed} {P} [{pk}] {w!r}: elsewhere {r['elsewhere']} | moved r{r['looseR']}/c{r['looseC']} | {(r.get('ex') or [''])[0][:150]}")
+        if taken and r['elsewhere'] and not (r.get('looseR', 0) + r.get('looseC', 0)):
+            tag = f'taken, stands elsewhere, nothing moved {k}'
+            if len(ex[tag]) < 3: ex[tag].append(f"{seed} {P} [{pk}] {w!r}: {r['whereEx'][:1]} | foreign r{r.get('foreignR')}/c{r.get('foreignC')}")
+    print('=' * 100); print('TREE', t)
+    for k in sorted(c): print('  ', k, c[k])
+    for k, v in ex.items():
+        for e in v: print('     ex', k, '|', e)
+if len(T) == 2:
+    (a, A), (b, B) = T.items()
+    print('=' * 100); print(f'{a} AGAINST {b}, act by act')
+    d = collections.Counter(); ex = collections.defaultdict(list)
+    for key, r in A.items():
+        s = B.get(key)
+        if not s or 'r0' in r or 'r0' in s: continue
+        x, y = r['r1'] == 'taken', s['r1'] == 'taken'
+        if x == y: d['same'] += 1; continue
+        k = kind(key[2], key[3], key[4])
+        moved = (s.get('looseR', 0) + s.get('looseC', 0)) if y else None
+        tag = f"{a} {'TAKEN' if x else 'refused'}, {b} {'TAKEN' if y else 'refused'} | {k}" + (f" | at {b} the next rename moved {'SOMETHING' if moved else 'nothing'}" if y else '')
+        d[tag] += 1
+        if len(ex[tag]) < 4: ex[tag].append(f"{key[1]} {key[2]} [{key[3]}] {key[4]!r}: {a} {r['r1'][:70]} | {b} {s['r1'][:40]} | elsewhere {s['elsewhere']} {s['whereEx'][:1]}")
+    for k in sorted(d): print('  ', k, d[k])
+    for k, v in ex.items():
+        for e in v: print('     ex', k, '|', e[:330])

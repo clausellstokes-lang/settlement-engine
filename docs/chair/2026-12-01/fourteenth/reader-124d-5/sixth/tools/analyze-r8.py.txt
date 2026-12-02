@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), THE CONFIRMATION on 81fdbffcb: the walk with the epithet letters (zz_r8_walk8 rows), scored by ADDENDUM
+# 7's rules (analyze-r7.py: I1, I2, another entity's leaf lost, a FOREIGN leaf moved, another person's link lost or gained, a
+# put-back not back); then, act by act on the letters both walks hold, against the same people walked at 3ee4b445c (zz_r6_walk7):
+# every act refused there and taken here, and every act taken there and refused here.
+import json, sys, collections
+d8, d7 = sys.argv[1], sys.argv[2]
+def load(d, p):
+    out = {}
+    for K in 'CV':
+        try: f = open(f'{d}/{p}-{K}.jsonl')
+        except FileNotFoundError: continue
+        for line in f:
+            o = json.loads(line)
+            if not o.get('skipped'): out[(o['seed'], o['P'])] = o
+    return out
+T8 = load(d8, 'zz_r8_walk8'); T7 = load(d7, 'zz_r6_walk7')
+c = collections.Counter(); fails = []
+for key, o in T8.items():
+    c['people'] += 1
+    for r in o['rows']:
+        last = r['s'].split('>')[-1]
+        if r.get('refused'):
+            c['refused'] += 1; c[f'refused {last} ({r["kind"]})'] += 1
+            if not r['byteEqual']: c['REFUSED NOT BYTE-EQUAL'] += 1; fails.append(('refused-not-byte-equal', key, r['s']))
+            continue
+        c['surviving'] += 1
+        why = [m for m in ('I1r', 'I1c', 'I2r', 'I2c', 'consLost', 'foreignr', 'foreignc', 'linkLostOther', 'linkGainedOther') if (r.get(m) or 0)]  # ADDENDUM 7's rules (analyze-r7.py): consGained is not a failing measure
+        if r.get('consGained'):
+            c['(info) consGained nodes'] += 1
+            own = all(('.name: ' in e and e.split('.name: ', 1)[1].startswith(('Lord ', 'Old ', 'Young ', 'Sir '))) or e.split(' at ', 1)[1].startswith(tuple(f'.npcs[{j}].name' for j in range(200))) and o['N'].get(r['s'].split('>')[-1], '') in e for e in r['consEx'] if 'GAINED' in e)
+            c['(info) consGained nodes, every gain at his own card name'] += own
+            if not own and len(fails) < 400: fails.append(('(info) consGained elsewhere', key, r['s'], r['consEx'][:2]))
+        if r['s'].endswith('P'):
+            c['put-backs'] += 1; c['put-backs back'] += not (r['dRN'] or r['dCN'])
+            prev = r['s'].split('>')[-2] if '>' in r['s'] else ''
+            if prev in ('h', 'y', 'sr', 'el'): c['put-backs right after an epithet'] += 1; c['put-backs right after an epithet, back'] += not (r['dRN'] or r['dCN'])
+            if r['dRN'] or r['dCN']: why.append(f"put-back off r{r['dRN']}/c{r['dCN']}")
+        if any(x in ('h', 'y', 'sr', 'el') for x in r['s'].split('>')): c['surviving with an epithet in the chain'] += 1
+        if why:
+            c['FAILING'] += 1
+            fails.append((','.join(why), key, r['s'], (r.get('foreignEx') or [])[:1] + r.get('ex', [])[:1] + r.get('consEx', [])[:1] + r.get('linkEx', [])[:1]))
+for k in sorted(c): print(k, c[k])
+print('FAILING by person:', dict(collections.Counter(f[1] for f in fails)))
+for f in fails[:30]: print('  ', f[0], '|', f[1], '|', f[2], '|', ' || '.join(x[:150] for x in (f[3] if len(f) > 3 else [])))
+print('=' * 100); print('AGAINST 3ee4b445c, the same people, the letters both walks hold')
+opened = collections.Counter(); closed = collections.Counter(); ex = collections.defaultdict(list)
+for key, o in T8.items():
+    o7 = T7.get(key)
+    if not o7: print('  not walked at 3ee4b445c:', key); continue
+    L7 = set(o7['letters']); r7 = {r['s']: r for r in o7['rows']}
+    for r in o['rows']:
+        seq = r['s'].split('>')
+        if not set(seq) <= L7: continue
+        a = r7.get(r['s'])
+        if a is None: opened['node not reached at 3ee4b445c (a parent opened)'] += 1; continue
+        if a.get('refused') and not r.get('refused'):
+            k = f"refused there, TAKEN here: ...{'>'.join(seq[-2:])}"; opened[k] += 1
+            if len(ex[k]) < 3: ex[k].append(f'{key} {r["s"]} (there: {a["kind"]})')
+        if r.get('refused') and not a.get('refused'):
+            k = f"taken there, REFUSED here: ...{'>'.join(seq[-2:])}"; closed[k] += 1
+            if len(ex[k]) < 3: ex[k].append(f'{key} {r["s"]} (here: {r["kind"]})')
+print('  OPENED:'); [print('   ', k, v) for k, v in sorted(opened.items())]
+print('  CLOSED:'); [print('   ', k, v) for k, v in sorted(closed.items())]
+for k, v in ex.items():
+    for e in v: print('     ex', k, '|', e)

@@ -1,0 +1,12 @@
+#!/bin/bash
+# READER 124d (fifth seat), the chair's (2), part two (after run-cure.sh): what a DM plainly types (the doors probe's (3), the 45
+# people) and a bracket dropped once the namesake is renamed away; cure8, then t8. Light.
+until grep -q "^done" /home/user/r5/out8/cure.progress 2>/dev/null; do sleep 5; done
+PEOPLE=/home/user/settlement-engine/docs/chair/2026-12-01/fourteenth/reader-124d-5/sixth/results/addendum7/people-45.json
+PLANDIR=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans
+run() { T=$1; P=$2; TAG=$3; shift 3; (cd /home/user/wt/$T && cp /home/user/r5/probes/$P.test.js tests/domain/ && env PLANDIR=$PLANDIR PEOPLE=$PEOPLE "$@" OUT=/home/user/r5/out8/$TAG-$T.jsonl npx vitest run --maxWorkers=1 tests/domain/$P.test.js > /home/user/r5/out8/$TAG-$T.log 2>&1; echo "exit=$?" >> /home/user/r5/out8/$TAG-$T.log; rm -f tests/domain/$P.test.js); echo "$TAG $T $(tail -1 /home/user/r5/out8/$TAG-$T.log) $(date -u +%H:%M:%S)" >> /home/user/r5/out8/cure2.progress; }
+run cure8 zz_r8_chain2 chains3 CHAINS=/home/user/r5/out8/chains3.json
+run t8 zz_r8_chain2 chains3 CHAINS=/home/user/r5/out8/chains3.json
+run cure8 zz_r7_doors doors
+run t8 zz_r7_doors doors
+echo "done $(date -u)" >> /home/user/r5/out8/cure2.progress
