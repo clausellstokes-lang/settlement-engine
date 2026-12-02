@@ -458,3 +458,117 @@ A set-up act the guard now refuses is asserted REFUSED (the record and the saves
 - **L13. A power's legacy `name`** shields by its stored letters (the old L12); a power's rename doubling (the old L8, 124e's).
 - **L14. The PDF's bytes inside a test** (the old L5); **L15. not reached:** cloud rows, the hosted database, the edge bundle (the old L7); **L16. a share imported without its ledger** (the old L10).
 - **CORRECTED at CUT-3:** the K12-S14 census's `who` row (above, in place).
+
+## K12-S25 TO K12-S34: A NEW NAME MUST BE NEW TO THE TOWN; READER 124d's FINAL 6 AND ADDENDUM 6 ANSWERED (PERSON-RENAME 4, 2026-12-02)
+
+> The fourteenth chair's rulings on READER 124d's sixth reading of 412d798ac: K12-S25 (the lookups; the grid; conservation), K12-S26 (the text; the holders), K12-S27 (both directions), K12-S28 (the family case stays open; the text sentence reworded), K12-S29 (this seat's predicate, accepted: it replaces K12-S26 (1)(a) and K12-S27 where they differ), K12-S30 (the copy's bracket-kept possessive; the grid extended), K12-S31 (L17), K12-S32 (the keyed homes; L16 below), K12-S33 (FINAL 6: one table), K12-S34 (ADDENDUM 6). Commits: red first db2f4f885; the guard d8a0954be; K12-S30 to K12-S34 1c15d9761 (pushed as work in progress, not offered); the tip @@SHA@@.
+
+### THE RULE (one function, `personRename.js :: personNameRefusal`, asked by every rename and naming door with the save's AI copy)
+A person's rename, or a new person's name, is REFUSED (the record, the campaign and the AI copy byte for byte untouched) where:
+1. **K12-S21's rule null set** (`personRenameCollision`): another entity's full stored name or printed form.
+2. **A lookup folds it onto another card** (K12-S25): `personLookupKey`, the kernel slug over the name's decomposition with its marks dropped, the coarsest fold of every lookup by name (`findNpc`, `localNpcId`, the dossier search, the entity anchors, the registry and kernel slugs, the gallery key). A test holds every lookup's fold inside it over every variant of every born name of two towns (case, doubled / no-break / tab space, curly apostrophe, en dash, accents, full-width letters).
+3. **The two cards collide, in either direction** (K12-S27, K12-S29): `personCardsCollide`, one symmetric predicate: a form EITHER card's next rename would rewrite (`personRewriteFormsOf`: its full name; its stripped possessive) is a form the cascade consults for the other (`personFormsOf`: the name, possessive, bare base, given name, surname). `laterMentionWords` stands only in the consulted set.
+4. **A holder the cascade consults holds it** (K12-S26 (b)): the houses, powers, quarters, services, the town, every stored name (`storedNamesOf`: history events, traditions, chains, labels).
+5. **The text** (K12-S26 (a), K12-S29 (ii)): a step the NEXT rename of the person would run (`personStepsOf`, its shields and all) moves a word of the record or the AI copy, outside the homes that say BY ID they mean him (K12-S32: his own card; an edge whose `from` / `to` / `npc1Id` / `npc2Id` holds him; a goal keyed to him; ONE list, `EDGE_END_KEYS` and `goalKeyedTo`, which the cascade reads too).
+NOT refused: a name new to the town; his own present name and its case or space variants; his own forms; THE FAMILY CASE (a living person's surname or given name beside a new word); ANOTHER's BASE PLUS A NEW BRACKET (the born towns' own shape); the put-back of a name the town's rename moved.
+
+### WHAT THE DM SEES (ON THE OWNER's VETO LIST; two new lines, the rest as at CUT-3)
+| where | a text hit (a service, a history event, a prose word, the copy's own words) | the reverse door ("Peiyun Yang (the smith)" while "Peiyun Yang" lives) |
+|---|---|---|
+| a rename (`{field}`: "Name" in the card editor, "the name" in the Library's row) | "The Religious Conflict already appears in this town's text, so the name is unchanged." | "Peiyun Yang would also read as Peiyun Yang (the smith), so Name is unchanged." |
+| a new person (the add-person errand; the composer's box and cart; the Surveyor's veto `detail`) | "The Religious Conflict already appears in this town's text, so the new person needs another name." | "Peiyun Yang would also read as Peiyun Yang (the smith), so the new person needs another name." |
+A house, power, quarter or the town keeps CUT-3's "is already the name of {who}" line; a service or a history event now takes the text line (no longer "an institution here").
+
+### THE MEASURES (K12-S26 (2), K12-S28 (2), K12-S29 (3); `results/cut3/s28-share.json`, `tools/cut3-s28-share.test.js.txt`)
+Over 200 born towns (every 9th of C and V), the first card renamed, through the guard itself (`personNameRefusal`, no copy):
+| tried as the new name | tried | refused | share | why refused |
+|---|---|---|---|---|
+| 300 born names from all the plans' people (one fixed draw) | 59,998 | 42 | **0.07%** | each the exact name of a card in that town |
+| 200 typed given + surname pairs from the engine's own pools | 40,000 | 0 | **0** | |
+| THE FAMILY CASE: "<new given> <a living person's surname>" | 16,999 | 13 | **0.076%** | each the exact name of a card (never for the shared surname) |
+| THE FAMILY CASE: "<a living person's given name> <new surname>" | 17,000 | 21 | **0.12%** | each the exact name of a card (never for the shared given name) |
+- Before K12-S28 and K12-S29 (the literal K12-S26 prototype): 3.5% of born names, 3.2% of typed pairs; the ten most refused then were all "<given> Power" (the prose word). After: the ten most refused are born names a town already holds (Nalini Lal, Umayma ibn Hajar, Kai Gao, 2 each; then 1 each).
+- THE DOOR's COST on the largest of the 200 (Neadthwaite, 463 KB, 94 people), with an AI copy as large as the record: **median 27 ms, p95 34 ms, max 61 ms** per refusal check.
+- THE STORED-NAME CENSUS (K12-S26's stopper: every value under a name-bearing key, by kind, tried as the new name): **49 kinds, every one refused, 100%** (institutions 7,417; relationship type names 5,823; people 5,669; the coherence receipt's labels 3,400; services by category 1,161 to 3,061; chains' and conditions' labels; history events 972 and their annotations 376; quarters 708; powers 743; the town 200; ...).
+- 0 of 2,800 born towns hold two cards one lookup cannot tell apart; the born token case on a person: 0.
+
+### THE GRID (K12-S25 (3), K12-S30; `tests/store/personRenameGrid.test.js`)
+- **13 forms x 14 position classes, record and copy, a free name and back: 182 of 182 back byte for byte; tip = line** (K12-S25 (3)); kept as `personRenameGrid.test.js` with each form's class pinned (moved: the full name, its possessives, its titled forms; kept: a given name, a surname, a namesake's base alone).
+- **EXTENDED by K12-S30:** the bracket-kept possessive through a FREE name (L17, pinned by name: the record and the copy, 14 cells a side, all else byte for byte), and one row per other arm of the cascade, each moved and back: the later mention (the generator's own composition), an id token, a pronoun token (kept), the bare base in a goal keyed to him, an edge keyed by its ids, the copy's exact and two-party references.
+
+### THE WALK WITH CONSERVATION AND EXPECTED OUTCOMES (K12-S25 (4), K12-S29 (2); `tools/cut3-s28-walk.test.js.txt`, rows `results/cut3/s28walk/`)
+@@WALK@@
+
+### "BASE PLUS A NEW BRACKET" ON THE SERVER-BUILT COPY (K12-S29 (1); `results/cut3/s29-chain.jsonl`)
+The chain A > "<C's base> (the cook)", C > a fresh name > a third > C, N > a fresh name > a third > A, through the store, a copy built by the server's own passes: after EVERY act, 0 leaves of any other entity moved in the record and 0 in the copy; at the end, record and copy byte for byte as born. C dp-hamlet-139 (Peiyun Yang; Fang Sun (the dairy farmer)) and C dp-town-2 (Li Yang; Masao Deng (the warehouse factor)). CONFIRMED.
+
+### PRODUCTION's TOWNS (K12-S31, K12-S32; `tools/cut3-s31-master.test.js.txt`, `results/cut3/s31-master.json`)
+- **THE RUN** (one process: master db832c892's own births of the bar's 128 towns, 2,588 people; master's two rename lanes, the store's (its cascade, the copy untouched) and the Library's (its cascade, then a plain-text copy rename); then the tip's guard asked for the OLD name back). Master's cascade renames the keys and leaves the person's own SENTENCES under the old name (dp-town-2's mayor: 5 relationship sentences).
+- **L16's table:**
+| production act, then the old name typed back at the tip | refused before K12-S32 | refused at the tip |
+|---|---|---|
+| a free name, unnarrated (either lane) | 2,577 of 2,578 | **793 of 2,578** |
+| a free name, narrated, the Library's lane (the copy renamed) | 2,577 | **793** |
+| a free name, narrated, the card editor (the copy never renamed on production) | 2,578 | **2,578** |
+| a drop (a bracketed person to his base; 10 bracketed people) | 10 of 10 | **3 of 10** (unnarrated) |
+- **Row (a), a production-renamed person renamed at the tip to a THIRD fresh name** (each town's first person, 128): never refused (0 of 128); the leaves under the OLDEST name stay as production left them (1,075 stay); the current name's 765 move to the third (637), 128 stay: one per person, the production-shaped `factions[].members[].name` the tip's cascade does not walk (L21); **0 leaves of another entity moved.** dp-town-2's mayor ("Koharu Tang" > "Odalric Venn" on production > "Brannoc Hale" at the tip): the card and 3 edge keys move; 5 relationship sentences stay under "Koharu Tang"; the faction-member copy keeps "Odalric Venn" (`results/cut3/s31-town2-third-name.txt`).
+- **Row (b), the 793, by home** (each a leaf naming him by no id): another person's `secret.what` (639) and its production faction-member copy (639), `secret.stakes` (215 and 215), `prominentRelationship.full` (154), `.phrasing` (148), `.tension` (132), `pressureSentence` (102). Printed: "Knows something about Asger Torvaldsson that Asger Torvaldsson believes no one else knows, and has been deciding for months whether to use it" (C dp-city-24); "The line between Fang Li's authority and Yang Zhou's has been redrawn four times and honoured never." (C dp-metropolis-30).
+- The reader's own run (ADDENDUM 6 (c)): 2,587 of 2,588 before the skip, 796 after; narrated 2,588 of 2,588. The figures stand within the populations' difference.
+
+### THE SET-UPS AND THE CURES ON THE WAY
+- Every store rename of a set-up in the five copy and held-forms suites goes by `renameAsTheLineWhereRefused` (42 calls; the helper now asks `personNameRefusal` with the copy). The K12-S13 bar had been PASSING ON 39 REFUSED PUT-BACKS (the copy then equalled the record because nothing moved); they are now asserted refused and taken by the line's road.
+- Red first, two cures the new tests found: the lookup key kept the accents' marks as separators ("Yáng" to "ya-ng"; the search folds it to "yang"); the naming doors' text arm was closed by the stand-in's mask character (one joined haystack; the rule fails closed per sentence, so the guard now skips such strings one by one) (`results/cut3/s28-red-first.txt`). K12-S32 red first on dp-town-2 (`results/cut3/s32-red-first.txt`).
+- The cascade reads the one list of an edge's id keys: a PRODUCTION-shaped edge (`npc1Id` / `npc2Id`) is keyed in the cascade too (K12-S6's rule), tested. The line's births carry `from` / `to` only (206 of 206 edges on four towns), so no born town's outcome moves.
+
+### THE MUTANTS (`tools/cut3-s28-mutants.py`, `results/cut3/s28-mutants.txt`)
+@@MUTANTS@@
+
+### THE GATES
+@@GATES@@
+
+
+### THE ONE TABLE (K12-S33, K12-S34): EVERY ROW OF READER 124d's FINAL 6 AND ADDENDUM 6
+Each row CURED (commit; red first; its mutant, killed) or NAMED (predicate, count, printed example). Commits: red first db2f4f885; the guard d8a0954be; K12-S30 to K12-S34 1c15d9761; the tip @@SHA@@. Mutants: `tools/cut3-s28-mutants.py`, `results/cut3/s28-mutants.txt`.
+
+| # | the row | answer | red first | mutant(s) |
+|---|---|---|---|---|
+| 1 | a SERVICE's name ("Hospitality", "Accommodation") | CURED: the holder arm (`personOtherHolders`: services; `storedNamesOf`), and the text arm | `s25-red-first.txt` (db2f4f885) | W4, W5 |
+| 2 | a HISTORY EVENT's name ("The Religious Conflict") | CURED: the holder arm (`storedNamesOf`: `historicalEvents[].name`, `eventName`); worded by the text line | db2f4f885 | W4, W18 |
+| 3 | a case or spacing variant (`localNpcId`, `findNpc`, `computePendingSuccession`, `rekeyBacksLine`, the id-less slug) | CURED: the lookup arm, `personLookupKey` (the kernel slug after the decomposition, marks dropped); every lookup's fold pinned inside it over every variant of two towns' born names; ONE TEST PER LOOKUP the reader confirmed (K12-S34 (2)), each refused at a rename and a naming | db2f4f885; the accent marks `s28-red-first.txt` | W1, W8, W8b |
+| 4 | the REVERSE DOOR ("Peiyun Yang (the smith)" while "Peiyun Yang" lives) | CURED: one symmetric predicate (`personCardsCollide`, K12-S29); its own sentence | db2f4f885 | W2, W3, W17 |
+| 5 | a bracketed person's FULL-NAME possessive in the copy back stripped (224 of 224) | NAMED, L19: both births ("X (role)'s", "X the role's") become "<new>'s" on the forward, so no rule without a memory can return them apart; pinned BY NAME in `personRenameGrid.test.js` (14 cells a side for one person; the record's planted cells too). Example: "Masao Deng (the warehouse factor)'s keeps the ledger." > "Odalric Venn's ..." > "Masao Deng the warehouse factor's ..." | the grid's observation run | (a limit: none) |
+| 6 | THE BATCH DOOR said only "Rename not applied" | CURED: the staged rename's receipt carries the refusal (`settlementPendingEdits.js`, `name_taken` + the collision); the workbench prints the door's sentence | the two new tests (red at d8a0954be) | B1, B2 |
+| 7 | L6: two queued namings make EXACT TWINS at the tick (1,800 of 1,800) | CURED at authoring: the naming guard reads the town's queued newcomers (`withQueuedNewcomers`; exact, form, case and spacing variants, K12-S34 (3)); the mutator and the drain untouched (K12-S23). A newcomer the ENGINE names at a tick stays L5 | `s33-queue-red-first.txt` | Q1, Q2 |
+| 8 | L1: twins cannot be renamed apart | CURED: a rename of ONE exact twin is scoped to its card by id (`applyNpcRenameToSettlement`'s `selfId`, threaded from the store and the copy pass): its card, its edges, the goals keyed to it, its crisis rows and their sentences follow; the twin's card and every home that names a person by name alone (the prominent tie, a neighbour's contact, unkeyed prose, the copy's by-name references) stay. The Library's lane, which names no card, still renames both (L1, narrowed). Reach: 0 exact twins at birth over 2,800 towns; DM-made only (the line's or master's road, the queue before row 7) | the twin test (red at 1c15d9761's parent) | T1, T2, T3 |
+| 9 | L2 untrue as written; L8 too narrow | REWRITTEN true (the limits below); L8 removed (the door now closes it) | | |
+| 10 | Y15, Y19 survived | KILLED: a cart of one newcomer colliding with the TOWN; every pass field classified (a name reference or a named non-name) | | Y15, Y19 |
+| 11 | "every closed name's lower case passes (80,913 of 80,913)" | @@LOWER@@ | | |
+| A1 | K12-S28 (4): the shares and the door's cost | 200 towns: born names 0.07% refused (42 of 59,998, each a card's exact name in that town); typed pairs 0 of 40,000; THE FAMILY CASE 0 refused for being a relative (13 of 16,999 and 21 of 17,000, each the exact name of a card); before K12-S28/S29 the prototype refused 3.5% and 3.2%. The door's cost on the largest town (Neadthwaite, 463 KB, 94 people, an equal copy): median 27 ms, p95 34, max 61. The stored-name census: every kind refused, 49 of 49 | | |
+| A2 | K12-S29's three conditions | (1) the chain on the SERVER-BUILT copy, both towns, every act: 0 leaves of another entity moved, back byte for byte (`s29-chain.jsonl`); (2) the walk tries each named act with its expected outcome at every node: @@WALK@@; (3) the measure, A1 | | |
+| A3 | K12-S32: L18 with its table and two rows | below, L18 | `s32-red-first.txt` | W22 to W25 |
+| A4 | K12-S34 (4): the text arm's homes are the cascade's | CURED: `PERSON_COPY_TEXT_HOMES` (the AI copy and its DAILY LIFE), read by the guard; a test holds it equal to the homes the copy pass moves. A PARTNER town's only person-rename is its contact keys by equality (`applyNpcRenameToPartner`), no sentence: not a text home | `s34-red-first.txt` | K1 |
+| A5 | K12-S34 (5): a lower-case prose word ("hope") the wrapper would link | CURED: the text arm asks the wrapper's own match (whole word, ANY case, `entityRefWrapper.ts :: wrapProse`): the name standing in the town's text in another case is refused | `s34-red-first.txt` | K2 |
+| A6 | L9 the undo | NAMED as it is: the record back 263 of 263, the copy 0 of 263, on both trees and both roads (the reader's run) | | |
+| A7 | the born token case on a person | none: 0 in 2,800 towns, 82,099 people (the reader's run); 0 on C and V (this seat's, `s25`) | | |
+
+
+### THE NAMED LIMITS AT THE TIP (K12-S33 (9): one list, numbered without a gap; it supersedes CUT-3's L1 to L16 and every earlier list)
+- **L1. Twins, NARROWED (FINAL 6 (8)).** Two cards of one exact name: a rename of ONE through the store's doors (the card editor, a staged rename) is scoped to that card by id and moves it and its keyed homes; the twin, and every home that names a person by name alone (the prominent tie, a neighbour's contact, unkeyed prose, the copy's by-name references), stay, since nothing in them says which twin they mean (V dp-city-143: 2 copy references left naming the twin, its put-back 262 of 263 for that reason). The Library's "Edit names" lane names no card and still renames both. Reach: 0 exact twins at birth over 2,800 towns; made only by a DM on an earlier line or production, or by the queue before FINAL 6 (7).
+- **L2. What an act the guard now refuses left in a town an earlier line or production saved (REWRITTEN TRUE, FINAL 6 (9)).** Such a town keeps what that act wrote: K12-S7's stale class (no-id leaves under the old bracketed name; 77 in the record at CUT-3's count), and its put-back is refused where the act was a drop onto a namesake's base (the reader's stored towns: 7 of 8; L16). No act the guard ALLOWS produces them: the reader's walk of the open letters (a fresh name, the put-back, another's base plus a new bracket, a shared surname or given name), 2,325 nodes to length 3, 0 leaves of another entity moved in the record or the copy, 375 of 375 put-backs back; this seat's walk @@WALK@@. F2's doubled form: none at any length walked.
+- **L3. Born collisions:** 5 (C 0; V 1, dp-city-143 "Rong Xu"; the soak 4), each a bare base of a namesake's bracketed name; after a free rename the copy keeps 3 leaves each under the old name (K12-S2 (2)). The guard closes the class for every NEW act (the reverse door, the queue).
+- **L4. An entry with no id:** the copy's exact references stay under the old name (146 of 146, the fifth reader's plant); the slug of an id-less card is held by the lookup arm. LATENT: no writer of an id-less card found.
+- **L5. Engine-named people are outside the guard, on purpose:** a successor, tick founders and practitioners, births, rerolls, imports; and a newcomer the engine names AT A TICK, which no door sees at authoring. Exact twins at birth 0; the engine's tick names NOT counted.
+- **L6. The queue (NARROWED, FINAL 6 (7)).** At authoring the naming guard reads the town's queued newcomers, so two queued namings of one name (or a form, or a case or spacing variant) can no longer meet at the tick. What remains is L5's: a queued newcomer and an engine-named one meeting at the same tick. A person's rename between the queue and the tick cannot happen (canon-locked).
+- **L7. The callers that reach `applyEvent` with an ADD_NPC (or ASSIGN_NPC_TO_ROLE):** the composer's Apply and batch cart, the Surveyor (AUTHOR: checked, the queue read); `SuccessorPrompt` (pre-fills the composer); `drainQueuedEvents` (REPLAYS: never checked, K12-S23); undo (a snapshot). The Surveyor's "Failed:" line prints the veto's code, the line's own form.
+- **L8. The undo restores the record and never the AI copy** (the line's; `INBOX-LINE-UNDO-AI-COPY.md`): record 263 of 263, copy 0 of 263, on both trees and both roads (READER 124d FINAL 6 (2d)).
+- **L9. A lived town's homes** (point 124f): impairment and condition texts and the campaign's stores keep the old name.
+- **L10. The AI copy's own edges of narration:** a card added or lost after narration; a partial first-run copy (the product keeps none); `scrubClerkRegister`.
+- **L11. A common word as a person's name:** refused where the town's text uses it (the text arm, any case); a word no text uses yet is taken, and a later narration's prose may use it.
+- **L12. A power's legacy `name`** shields by its stored letters; a power's rename doubling (124e's).
+- **L13. The PDF's bytes inside a test;** **L14. not reached:** cloud rows, the hosted database, the edge bundle; **L15. a share imported without its ledger.**
+- **L16 (K12-S32; the old L17 is its special case). A person renamed on production before this release may be refused their old name back:** about 1 in 3 where the town is not narrated; every one where the town is narrated and the rename was made in the card editor. Any other new name works. The door says: "<name> already appears in this town's text, so the name is unchanged." The table and rows (a) and (b): "PRODUCTION's TOWNS" above.
+- **L17 (K12-S30). A narrative that wrote a bracketed person's possessive with the bracket ("Itzel Hau (the alewife)'s") comes back, after a rename and its put-back, in the generator's own form ("Itzel Hau the alewife's").** Pinned by name in the grid.
+- **L18. Text that arrives after the rename** (a re-narration, a later event's sentence, an imported share) is not read at that rename's door; a later rename meets it as the cascade meets any text.
+- **L19. A rename's AI copy follows by the save's ordered pass,** milliseconds after the record: a second rename inside that window reads the copy before it moved and refuses where the copy still holds the name (the safe direction).
+- **L20. A word inside a stored name is shielded and allowed** (K12-S29 (ii)): "Harvest" where every "Harvest" stands inside a festival's name.
+- **L21. A production-shaped legacy home, `factions[].members[].name`** (master's records), is not walked by the tip's cascade: after a production rename and a third name at the tip it keeps the middle name (1 leaf per person, dp-town-2's mayor).
