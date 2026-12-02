@@ -96,7 +96,7 @@
 import { deepClone } from './clone.js';
 import { factionIdFromName } from '../lib/entities.js';
 // 124e-12 (2): THE ONE MATCHER of a power's name in text, shared with the rename's door (`powerNameHeld.js`)
-import { substitutePowerName, WORD_STARTS, WORD_ENDS, escapeForRegex } from './powerNameMatch.js';
+import { substitutePowerName, powerNameHits, WORD_STARTS, WORD_ENDS, escapeForRegex } from './powerNameMatch.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
 import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
@@ -722,11 +722,13 @@ function substituteName(text, oldName, newName, tokens = HOLD_TOKENS) {
       return `\u27E6entity:${token[2]}|${substitutePowerName(token[3], oldName, newName)}\u27E7`;
     }
     if (!tokens.move || token[2] !== idOld) return part;
-    // the shown text: the new name where it showed the old (all-lower or all-upper as written); a form of it inside a sentence
-    // ("the Martial Alliance") by the prose rule, so the rename back finds what it wrote; a pronoun keeps its word
-    const shown = token[1] === 'pronoun' ? token[3] : token[3] === oldName ? newName
-      : token[3] === oldName.toLowerCase() ? newName.toLowerCase() : token[3] === oldName.toUpperCase() ? newName.toUpperCase()
-        : substitutePowerName(token[3], oldName, newName);
+    // 124e-19 (3): a token whose shown words are NOT the power's own form, case kept, is not the power's to move: the server's
+    // wrapper matches names case-insensitively, so a house's words ("Merchant guilds (3-8)") can hold the power's id; it keeps
+    // its id and its words, and prints what the line prints
+    if (token[1] === 'entity' && !powerNameHits(token[3], oldName)) return part;
+    // the shown text: the new name where it showed the old; a form of it inside a sentence ("the Martial Alliance") by the prose
+    // rule, so the rename back finds what it wrote; a pronoun keeps its word
+    const shown = token[1] === 'pronoun' ? token[3] : token[3] === oldName ? newName : substitutePowerName(token[3], oldName, newName);
     return `\u27E6${token[1]}:${factionIdFromName(newName)}|${shown}\u27E7`;
   }).join('');
 }

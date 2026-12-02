@@ -4,7 +4,8 @@
  * THE NARRATIVE SERVER's ENTITY TOKENS MOVE WITH THE POWER, AS ONE KEYED MOVE. The server wraps a power's name in its prose as
  * `⟦entity:faction.<snake name>|<the name as written>⟧` (`generate-narrative/entityRefWrapper.ts`): the id is derived from the
  * NAME, so after a rename it no longer resolves (the link falls to plain text) and still spells the born name. A token whose id
- * is `factionIdFromName(old)` now takes `factionIdFromName(new)` and the new name (all-lower or all-upper as it was written),
+ * is `factionIdFromName(old)` now takes `factionIdFromName(new)` and the new name where its words are the power's own form, case
+ * kept (124e-19 (3): a token in another case, or a house's words the server folded in, keeps its id and words),
  * in the record's homes and the copy's alike (`factionRename.js :: substituteName`). Held:
  *   (i)   a token that resolved to the power before resolves to it after, in a home of the cascade (a card's goal) and in the
  *         copy's own prose (the thesis);
@@ -33,7 +34,9 @@ const ids = (rec) => rec.powerStructure.factions.map((/** @type {any} */ f) => f
 describe('(i) a power\'s token resolves to it after the rename, in the record\'s homes and the copy\'s own prose', () => {
   test('"Elder Council" renamed "Zyx Quorum": the goal (a home) and the thesis (the copy\'s own)', () => {
     const text = `Bring ${tok('faction.elder_council', 'Elder Council')} to heel; ${tok('faction.elder_council', 'elder council')} men laugh.`;
-    const want = `Bring ${tok('faction.zyx_quorum', 'Zyx Quorum')} to heel; ${tok('faction.zyx_quorum', 'zyx quorum')} men laugh.`;
+    // re-stated by the chair's ruling 124e-19 (3): a token's words that are not the power's own form, CASE KEPT ("elder council"),
+    // are not the power's to move: that token keeps its id and its words and prints what the line prints
+    const want = `Bring ${tok('faction.zyx_quorum', 'Zyx Quorum')} to heel; ${tok('faction.elder_council', 'elder council')} men laugh.`;
     const copy = renameCopy(town(['Elder Council', 'Merchant Guilds'], text), 'Elder Council', 'Zyx Quorum');
     expect(copy.npcs[0].goal.short).toBe(want);
     expect(copy.thesis).toBe(want);
