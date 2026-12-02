@@ -22,6 +22,7 @@ a minimal `Deno` global, driven in the repository's mocked form (injected client
 |---|---|---|---|
 | F1 | `supabase/functions/generate-narrative/index.ts :: handleGenerateNarrative` | RULE 2 holds in every case the builder's tests exercise; ONE further reachable case where it does not hold was found. It is pre-existing (the same on master and the base): the point neither opens nor closes it. Sent to the chair by message (rule 13), with a suggested cure. | CONFIRMED on Node (master, base, tip alike); real Deno UNVERIFIED |
 | F2, F3, F4 | (by message only) | Three siblings of the classes in (4). Each sent to the chair by message at once (rule 13); RULED 130-S3, 130-S4. F2's reach is narrower than first sent: corrected by message. | CONFIRMED, both chains |
+| F13 | (by message only) | A further sibling: an end-user write rule that no page or edge function uses, on a table the pages write otherwise. Sent by message (rule 13). | CONFIRMED, the line's chain |
 | F11 | my own "checked, not a sibling" list (the report tables) | My "report inserts refused directly" was right for another user's content (refused, both chains) and too broad as written: on the reporter's own public content one report per target lands. The builder's "all three accepted" differs from mine by fixture or by role; the exact statements went by message. | CONFIRMED (both chains) |
 | F12 | the builder's U7 read-only check (its exact bytes) | 8 rows before, 6 after, on production's chain and the line's, the step run once or twice, before or after the deploy. It lists UPDATE and SELECT rules by any name, but a rule written FOR ALL (which grants both) does not appear: planted after the step on the seat table, or as a bucket-wide rule on `storage.objects`, the check still shows its clean 6 rows. | CONFIRMED |
 | F5 | the corrected standing check (`for-the-owner/step-10-…sql`, `FOR-THE-OWNER-GRANTS/7-standing-check.sql`, `hostedDefaultHarness.js :: standingCheckSql`) | It returns a row when U1 is re-opened (to the visitor role: 1 row; through PUBLIC: 1 row) and when part 5's function is granted to signed-in users (1 row), and NONE when U2's, U3's or U4's rule is re-created on the whole chain. It is blind to three of the four doors. | CONFIRMED |
@@ -144,7 +145,7 @@ claim, register) or the three edge files on my Node shim; "mine" = differing pro
 | HM4 | `refundPolicy.ts` | daily life refunds unless all five streamed | 2 | 2 | killed |
 | HM5 | `index.ts` | the failure line says refunded whenever charged | 1 | 1 | killed |
 | HM6 | `index.ts` | an empty paragraph counts as streamed | 1 | 0 | killed (builder only) |
-| HM7 | `index.ts` | a claim RPC error refuses instead of failing open | 0 | 0 | SURVIVES BOTH: a HOLE (no test pins the fail-open on a claim error; latent while no page sends a key) |
+| HM7 | `index.ts` | a claim RPC error refuses instead of failing open | 0 | 0 | SURVIVES BOTH: a HOLE (no test pins the fail-open on a claim error; latent while no page sends a key). MEASURED at 60536f570 and 805e068ea: on a claim error the handler fails open; the same key twice runs twice and is charged twice, never free (an outage's cost falls on the user, not a door) |
 
 Twenty: 16 killed by the builder's tests, 2 more by mine only (holes), 1 equivalent, 1 surviving both (a hole).
 The builder's own mutants were not re-run (they are claims; mine are different by construction).
@@ -226,10 +227,11 @@ THE CHAIR'S RULINGS ON THIS POINT:
   of the 29 end-user write rules at 60536f570, the tables with a write rule open to an ORDINARY signed-in user, a
   fronting definer function, and no direct page or edge write on either tree are exactly the comment table, the
   three report tables, the vote table and the reaction table (CONFIRMED by grep over `src/` and
-  `supabase/functions/`); the staff-only update rules (tickets, deletion requests) and the tables pages write
-  directly (towns, campaigns, the profile's four columns, tickets on insert, deletion requests on insert) are
-  outside that class. Their direct rules reach only the actor's own content (F11's measure), which bounds what each
-  closes.
+  `supabase/functions/`, a scan of every multi-line `.from(t)` chain that inserts, updates, upserts or deletes); the
+  staff-only update rules and the tables pages write directly (towns, campaigns, the profile's four columns,
+  tickets and deletion requests on insert) are outside that class, but ONE more end-user rule that no page uses
+  exists on a page-written table (F13, by message). Their direct rules reach only the actor's own content (F11's
+  measure), which bounds what each closes.
 - **130-S4 (a): RIGHT** (see the delta's last line).
 
 ## THE DELTA: 60536f570 → 805e068ea (RULING 130-S2, my F1's cure)

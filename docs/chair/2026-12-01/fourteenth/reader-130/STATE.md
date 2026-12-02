@@ -6,7 +6,7 @@ Seat of the fourteenth chair (session_019yED1NvWK6am5kNmc2radA): the independent
 db832c892). This repository is public: this file says what was executed and whether a statement holds, never how an
 open door could be used. CONFIRMED = executed here; UNVERIFIED = not executed.
 
-## Done (2026-12-02: committed 01:11 UTC, pushed 01:14 UTC, by `date -u`)
+## Done (2026-12-02: first FINAL 00:57 UTC; updated 01:11 and 01:20 UTC, by `date -u`)
 The verdict and its receipts are in `FINAL-READER-130.md` beside this file:
 **STANDS WITH NAMED LIMITS on 60536f570 and on its delta 805e068ea.**
 
@@ -17,8 +17,10 @@ The verdict and its receipts are in `FINAL-READER-130.md` beside this file:
   blind to rules written FOR ALL. CONFIRMED.
 - 805e068ea (RULING 130-S2): the cure holds for what it names; one opposite case (a client gone before any content
   is charged when the runtime keeps the request's signal) and an honest-stall cost, named. CONFIRMED in Node.
-- Messages to the chair: the particulars note; four rule-13 messages (findings beside the doors, a correction, the
-  report discrepancy); one surprise on the delta; the final reports. Their contents are in no pushed file.
+- Messages to the chair: the particulars note; five rule-13 messages (findings beside the doors, a correction, the
+  report discrepancy, one more sibling, sent by 01:19 UTC by `date -u`); one surprise on the delta; the final reports and an addendum
+  (the claim-error path measured: it fails open and charges, never free). Their contents are in no pushed file.
 
 ## Next step
-The next tip (130-S3, 130-S4 (b), 130-S5) when the chair sends its sha; nothing else is owed by this seat.
+The last tip (130-S3, 130-S4 (b), 130-S5, 130-S6) when the chair sends its sha: its delta, and whether the builder's
+enumeration of the class is whole by my method (my census: six function-fronted tables, and F13).
