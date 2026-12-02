@@ -386,7 +386,7 @@ function presiderOf(houseName, settlement, reader) {
   for (const card of listOf(settlement.npcs).map(recordOf)) {
     const house = recordOf(card.institution);
     if (str(house.key) !== houseName || !str(house.title) || !str(card.name)) continue;
-    return { name: str(card.name), title: str(card.title) || str(house.title) }; // CULTURE-TRUE 127: the title AS THE CARD HOLDS IT (its holder's form: "the senior priestess" of the face "the dean", "the abbess" of "the abbot"), never the registry face
+    return { name: str(card.name), title: str(card.role) && str(card.role) === str(card.title) ? str(card.title) : str(officeAsHeld(card, str(house.title))) }; // 127-40 N5: the FACE's place (the line printed `house.title`): her stored role where it is her title (M-1b's older forms), else the face through the door (127's pairs only; a DM's free title, another face's form: the face)
   }
   return null;
 }
@@ -633,3 +633,4 @@ function compose(recIn, settlementIn, audience, taken) {
   if (taken) for (const s of [s1, s2, s3]) if (s) taken.add(s);
   return { text: [s1, s2, s3].filter(Boolean).join(' '), named, parts };
 }
+import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-40 N5): the one print door; at the end of the file, so no cited line moves

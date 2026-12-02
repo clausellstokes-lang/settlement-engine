@@ -31,3 +31,29 @@ describe('127 at the merge: the presider is named under the title the card holds
     expect(d.text).toMatch(/Ulla Brenner, the master smith, presid(?:es|ing)\./);
   });
 });
+
+/** a house of the dean's or the bishop's face (127's pairs) */
+const temple = (/** @type {string} */ face, /** @type {Record<string, unknown>} */ card) => ({
+  name: 'Ashford', tier: 'town',
+  institutions: [{ name: 'Blacksmiths (3-10)', category: 'Crafts' }, { name: 'Weekly market', category: 'Economy' }],
+  npcs: [{ id: 'n-smith', name: 'Yax Koh', gender: 'female', institution: { kind: 'house', key: 'Blacksmiths (3-10)', title: face, veiled: false }, role: face, ...card }],
+  powerStructure: { factions: [{ faction: 'Town Council', category: 'government', isGoverning: true, power: 20 }] },
+});
+
+// 127-40 N5 (READER 127-5, plant P5): the presider's clause is the FACE's place by the line's own print (the line printed the house's
+// face, `institution.title`, never a typed title), so 127-36 (2) holds there: a title prints in the face's place ONLY where (face,
+// title) is a pair 127 mints, or where her stored role is that title (the older forms, M-1b); a DM's free title, or another face's
+// form, prints the face as the line did. RED at 55385d72b ("Yax Koh, the senior priestess, presides" for a woman bishop).
+describe('127-40 N5: the presider\'s clause is the face\'s place; the door decides what prints there', () => {
+  it('a woman dean born in her form presides under it', () => {
+    expect(describeTradition(rite, temple('the dean', { title: 'the senior priestess' }), { audience: 'owner' }).text).toMatch(/Yax Koh, the senior priestess, presid(?:es|ing)\./);
+  });
+  it('a woman bishop whose title is typed as the DEAN\'s form presides under her face, as on the line', () => {
+    const d = describeTradition(rite, temple('the bishop', { title: 'the senior priestess' }), { audience: 'owner' });
+    expect(d.text).toMatch(/Yax Koh, the bishop, presid(?:es|ing)\./);
+  });
+  it('a DM\'s free title presides under the face, as on the line', () => {
+    const d = describeTradition(rite, temple('the dean', { title: 'Mother Superior' }), { audience: 'owner' });
+    expect(d.text).toMatch(/Yax Koh, the dean, presid(?:es|ing)\./);
+  });
+});
