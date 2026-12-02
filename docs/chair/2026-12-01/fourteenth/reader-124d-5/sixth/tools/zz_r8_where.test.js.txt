@@ -1,0 +1,28 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), THE CONFIRMATION: where a planted prose word stands (b3's six takes): every leaf of the born record, the
+// record the store holds after a fresh open, and the server-built copy, holding the word whole (any case), with its path.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const S = () => useStore.getState();
+it('where the word stands', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(`${process.env.PLANDIR}/plan-C.json`, 'utf8'));
+  for (const [seed, W, P] of [['dp-hamlet-139', 'Every', 'Fang Sun (the stable keeper)'], ['dp-town-2', 'Base', 'Masao Deng (the brewer)']]) {
+    const row = plan.find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const e = { id: `save-where-${seed}`, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: null };
+    useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e);
+    const re = new RegExp(`(?<![\\p{L}\\p{N}_])${W}(?![\\p{L}\\p{N}_])`, 'iu');
+    const id = born.npcs.find((n) => n.name === P)?.id;
+    const own = born.npcs.findIndex((n) => n.name === P);
+    const hitB = leaves(born).filter(([, t]) => re.test(t)).map(([q, t]) => `${q}: ${t.slice(0, 140)}`);
+    const hitS = leaves(S().settlement).filter(([, t]) => re.test(t)).map(([q, t]) => `${q}: ${t.slice(0, 140)}`);
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed, W, P, id, ownIndex: own, born: hitB, store: hitS })}\n`);
+  }
+}, 600000);
