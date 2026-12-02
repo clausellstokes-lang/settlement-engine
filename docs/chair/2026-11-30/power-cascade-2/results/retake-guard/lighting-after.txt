@@ -1,0 +1,2 @@
+[gate-tail] full log: /tmp/gate-tail.32625.log
+[gate-tail] exit: 0 (the gate's own status, not a pipe's)

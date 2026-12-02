@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "5290af1d969f6aad519ef648b6425e46a7b494a2",
+  "measuredAtSha": "8462365274fdef8bbf3c035f554f0d0f655b6d74",
   "measuredBy": "POWER-CASCADE 2 (point 124e)",
   "date": "2026-12-02",
-  "note": "124e-7/8/9: nine new test files and the cases added, refrozen at 5290af1d969f6aad519ef648b6425e46a7b494a2",
-  "files": 3910,
+  "note": "124e-10: the guard's test file and cases, refrozen at 8462365274fdef8bbf3c035f554f0d0f655b6d74",
+  "files": 3911,
   "parked": 522,
-  "credited": 3388,
-  "titles": 32550,
-  "suiteTitles": 9133
+  "credited": 3389,
+  "titles": 32557,
+  "suiteTitles": 9139
 }
