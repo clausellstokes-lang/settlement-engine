@@ -12,6 +12,7 @@
  * falling through the rows in seed order past a line the town holds, no further roll; every row held, the pick's row stands.
  * THE MUTANT: the town's held lines not handed to the overlay (narrativeGenerator.js :: enrichNpcCoherence) reds the first case.
  */
+import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline, regenNPCsPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -20,9 +21,6 @@ import { NPC_PRESENTATION_MODES } from '../../../src/data/npcData.js';
 import { getStressHistory } from '../../../src/generators/npcGenerator.js';
 import { enrichNpcCoherence } from '../../../src/generators/narrativeGenerator.js';
 import { titleLinesFor } from '../../../src/generators/people/poolMap.js';
-import { DEALING_POOL_OF_FIRST_LINE } from '../../../src/data/people/dealingLines.js';
-import { applyUserEdit } from '../../../src/domain/userEdits.js';
-import { mutateSettlement } from '../../../src/domain/events/mutate.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 import { setActiveRng, clearActiveRng, pick } from '../../../src/kernel/rngContext.js';
 
@@ -178,53 +176,6 @@ describe('POINT 128 U4 (128-S12): a reroll gives no fresh card a kept line while
 });
 
 /**
- * THE MERGE REMOVES THE CARDS THE GUARD DID NOT HOLD (READER 128 DELTA's finding 1; the chair's ruling 128-S14 (3)).
- * 128-S12 named the displaced cards on the roster BEFORE the enrichment; the merge chose again on the ENRICHED roster,
- * which the enrichment re-orders and may lengthen, so in 394 of the reader's 440 rerolls it removed other cards: a kept
- * card's slot-mate kept its line unheld and a fresh card drew it. The reader's plant, by the product's own roads: K1 an
- * overlay card, K2 a titled face on its title's row, K3 a trait-line card (each the DM's secret edit), K4 an old padlock,
- * K5 a person the DM added (ADD_NPC); the store's reroll (no mode). C dp-city-23, reroll rdd-C-dp-city-23-1, printed
- * "Asks reasonable questions. Gives reasonable answers. Nothing out of the ordinary." twice with a row of its mode free.
- * Cure: the merge takes the guard's choice by card id (regenerationPreservation.js :: displacedPlanOf, `slotIds`).
- * Red at fea8cff6b; THE MUTANT: the merge handed no `slotIds` reds it.
- */
-const POOLS_OF_LINE = (() => {
-  const m = new Map();
-  for (const rows of Object.values(NPC_PRESENTATION_MODES)) for (const r of rows) m.set(r.behaviour.trim(), rows.map((x) => x.behaviour.trim()));
-  for (const lines of DEALING_POOL_OF_FIRST_LINE.values()) for (const l of lines) m.set(l.trim(), lines.map((x) => x.trim()));
-  return m;
-})();
-/** Every line held twice whose own pool still had a row nobody holds (an UNFORCED repeat), title rows included. */
-const unforcedRepeats = (npcs) => {
-  const count = new Map(); for (const n of npcs) { const b = n?.presentation?.behaviour?.trim(); if (b) count.set(b, (count.get(b) || 0) + 1); }
-  return [...count].filter(([, c]) => c > 1).flatMap(([line]) => {
-    const titleRows = npcs.filter((n) => n?.presentation?.behaviour?.trim() === line).map((n) => (titleLinesFor(n.title)?.presentations || []).map((p) => p.behaviour.trim())).find((rows) => rows.includes(line));
-    const pool = POOLS_OF_LINE.get(line) || titleRows || [line];
-    return pool.some((row) => !count.has(row)) ? [line] : [];
-  });
-};
-
-describe('POINT 128 U4 (128-S14 (3)): the merge removes exactly the cards the guard did not hold', () => {
-  it('C city dp-city-23, the reader\'s plant (K1..K5 by the product\'s roads), reroll rdd-C-dp-city-23-1: no unforced repeat', () => {
-    const town = JSON.parse(JSON.stringify(born('city', 'dp-city-23')));
-    const npcs = town.npcs; const used = new Set();
-    const find = (pred) => { const i = npcs.findIndex((c, k) => !used.has(k) && pred(c)); if (i >= 0) used.add(i); return i; };
-    const line = (c) => c?.presentation?.behaviour?.trim();
-    const k1 = find((c) => OVERLAY_ROWS.has(JSON.stringify(c?.presentation)) || Object.values(NPC_PRESENTATION_MODES).flat().some((r) => r.behaviour.trim() === line(c)));
-    const k2 = find((c) => (titleLinesFor(c.title)?.presentations || []).some((p) => p.behaviour.trim() === line(c)));
-    const k3 = find((c) => [...DEALING_POOL_OF_FIRST_LINE.values()].flat().some((l) => l.trim() === line(c)));
-    for (const [k, tag] of [[k1, 'K1'], [k2, 'K2'], [k3, 'K3']]) if (k >= 0) applyUserEdit(npcs[k], 'secret.what', `READER-PLANT ${tag}: the DM's own secret for ${npcs[k].name}.`, { editedAt: '2026-12-02T00:00:00.000Z' });
-    const k4 = find((c) => typeof line(c) === 'string' && !c._authored);
-    if (k4 >= 0) npcs[k4].locked = true;
-    const added = mutateSettlement({ settlement: town, event: { id: 'rr-add-dp-city-23', type: 'ADD_NPC', targetId: 'Reader Plant', payload: { name: 'Reader Plant', role: 'a traveller the DM added' } } });
-    const edited = added && Array.isArray(added.npcs) && added.npcs.length === npcs.length + 1 ? added : town;
-    expect([k1, k2, k3, k4].every((k) => k >= 0)).toBe(true);
-    const out = regenNPCsPipeline(edited, edited.config, { seed: 'rdd-C-dp-city-23-1' });
-    expect(unforcedRepeats(out.npcs || [])).toEqual([]);
-  });
-});
-
-/**
  * THE DISPLACED CARD HOLDS NOTHING FROM THE START (READER 128 DELTA's surviving mutant E08; the chair's ruling 128-S14 (6)).
  * The overlay's starting held set counts every card's line but the displaced one's: the card a keeper replaces leaves the
  * town, so its line is free to the cards dealt before it as well as after. A staying card's line is not. One town
@@ -247,5 +198,41 @@ describe('POINT 128 U4 (128-S14 (6), E08): the displaced card\'s line is free to
     expect(dealtAgain(new Set()), 'the last card stays: its row is held').toEqual([]);
     expect(dealtAgain(new Set([2])).length, 'the last card displaced: its row is free').toBeGreaterThan(0);
   }, 120_000);
+});
+
+/**
+ * A KEPT OFFICE HOLDER HOLDS THE OFFICE ALONE THROUGH A REROLL (the line's rule; the chair's ruling 128-S15). The merge
+ * seats a kept card in the fresh slot of its own role (regenerationPreservation.js :: chooseSlot), so the fresh holder of
+ * the office leaves and the town still has one. 128-S14 (3) planned the slot on the roster BEFORE the enrichment and, on
+ * these towns, named another card: the office was held twice (V dp-village-126: Eadgyth Klein and Klara Zimmermann).
+ * Withdrawn. Here: 21 V villages, each town's first card of a role it holds once (its
+ * office) edited by the DM and so kept, five rerolls each; that role has exactly one holder, the kept card, every time.
+ * Green at the line and at fea8cff6b; red at f6e81a0fa (18 of 21 towns, every seed: 90 of 105 rerolls).
+ */
+describe('POINT 128 U4 (128-S15): a reroll with a kept office holder never deals a second holder of that office', () => {
+  it('V dp-village-126 and dp-village-100..119: the kept holder alone holds the office, five rerolls each', () => {
+    const plan = JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json', 'utf8'));
+    const norm = (r) => String(r ?? '').trim().toLowerCase();
+    const seeds = ['dp-village-126', ...Array.from({ length: 20 }, (_, i) => `dp-village-${100 + i}`)];
+    const doubled = []; let rerolls = 0; const kept = {};
+    for (const seed of seeds) {
+      const row = plan.find((r) => r.seed === seed);
+      const town = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+      const count = new Map(); for (const n of town.npcs) count.set(norm(n.role), (count.get(norm(n.role)) || 0) + 1);
+      const office = town.npcs.find((n) => n.role && count.get(norm(n.role)) === 1);
+      kept[seed] = `${office.name} (${office.role})`;
+      for (let k = 0; k < 5; k += 1) {
+        const t = JSON.parse(JSON.stringify(town));
+        t.npcs.find((n) => n.id === office.id)._authored = true; // a DM's edit keeps the card across a reroll
+        const npcs = regenNPCsPipeline(t, t.config, { seed: `reroll127-${k}` })?.npcs || [];
+        const holders = npcs.filter((n) => norm(n.role) === norm(office.role)).map((n) => n.name);
+        rerolls += 1;
+        if (holders.length !== 1 || holders[0] !== office.name) doubled.push(`${seed} reroll127-${k}: ${holders.join(', ')}`);
+      }
+    }
+    expect(kept['dp-village-126'], 'the reader\'s case').toBe('Eadgyth Klein (Elder Priest)');
+    expect(rerolls).toBe(105);
+    expect(doubled).toEqual([]);
+  }, 600_000);
 });
 
