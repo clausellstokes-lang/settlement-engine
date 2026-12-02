@@ -2272,3 +2272,16 @@ finding outside the leak; pull request #74.
   named). F5 and F7 cured; F8 and F9 as named; mutants 6 of 7 (R-G4 equivalent). Births 1,800 of 1,800; town and person renames, a reroll,
   50 ticks, an export equal the line's; first paint +657 raw; `tests/lint` the line's four. NOT checked: 42 of its 55 walk powers (time); a
   real model's prose; chains over four. 124e HOLDS at a3fce7863 for the join (with 124d it shares three files).
+- 10:29 UTC on 2026-12-02: #77's branch PUSHED at d4d133613 (the hook's whole suite and strict dist 568, green); CI running since 10:19; Vercel's daily limit again
+  (not a required check); the Cloudflare preview built. A watcher waits on the three required checks; the merge follows at the owner's word.
+- 10:29 UTC on 2026-12-02: SHARDS LANDJA on 3b04efafc: 3/4 26 failing of 11,093 (branch at 93bbcb6d8); 1/4 12 failing of 10,413 (e3e55d948): each the line's own
+  count for its shard; 2/4 and 4/4 running.
+- 10:29 UTC on 2026-12-02: **A STOPPER ON 127 (READER 127-5 on c89b504dc; CONFIRMED by execution; its reading goes on): A PRINTER OUTSIDE `src`; RULING 127-39.**
+  `tests/build/landingFixtureFreshness.test.js` is RED at the tip (2 tests) and GREEN at the line; not among the line's 60; the builder's
+  slice could not see it (the test spawns the script). Cause: `scripts/generate-landing-fixture.mjs` lines 599 and 602 compose the landing
+  card's NPC lead from the stored role outside the print door: the tip derives "Étaín Sullivan, the priest", the committed fixture says "…,
+  the priestess". **RULED 127-39 (sent `now`; the tip held for FINAL 5):** the door at those two lines, the committed fixture unchanged;
+  THE CLASS exhaustively: every reader of a person's role or title OUTSIDE `src` that produces something committed, shipped or shown
+  (scripts, api, the edge functions read only, fixture generators, prerender and share-card scripts), in a table; EVERY test that spawns a
+  script or a child process (outside any import-graph slice) run at the tip and at the line by name. A NOTE FOR EVERY POINT AND FOR THE
+  JOIN: an import-graph slice does not see a test that spawns a script; the whole-suite shards do.
