@@ -1,0 +1,9 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed | 134 passed (136)
+      Tests  4 failed | 1515 passed (1519)
+   Duration  1139.78s (transform 42.68s, setup 3.70s, import 141.01s, tests 3169.97s, environment 28.53s)
+
+ FAIL  tests/components/phoneChromeFloor.census.test.js > THE PHONE CHROME FLOOR — a census of the source, on every route the router declares > each surface matches its registry row, and an owned surface may only shrink
+ FAIL  tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group
+ FAIL  tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named
+ FAIL  tests/property/editCorpusRatchet.test.js > the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A7 the honesty figures are re-measured and the ride-along has its first population in the chain
