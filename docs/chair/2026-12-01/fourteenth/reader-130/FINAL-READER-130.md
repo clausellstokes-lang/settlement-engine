@@ -1,4 +1,4 @@
-# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its deltas 805e068ea, 43789fc0d, d852428a8 and 3da5eed3f
+# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its deltas 805e068ea, 43789fc0d, d852428a8, 3da5eed3f and 6b7fd57b1
 
 The independent reader of point 130 (the security read's cures in code), for the fourteenth chair
 (session_019yED1NvWK6am5kNmc2radA). Tip judged: `lane/sec-build-130-2026-12-01` at
@@ -6,7 +6,8 @@ The independent reader of point 130 (the security read's cures in code), for the
 130-S2, the section "THE DELTA" below), then the delta to 43789fc0d7e67edda52c95ff1d0e1f38a3ae4a17 (RULINGS 130-S3
 and 130-S4 (b), the section "THE SECOND DELTA"), then the delta to d852428a8cf9ecf913d9bf8b5dc883476a0a0d01 (RULINGS
 130-S5 to 130-S9, the section "THE LAST DELTA"), then the point's last tip 3da5eed3f290ff0cc04fa534112d0200fde3bd51 (RULINGS
-130-S10 and 130-S11, and the owner's one step as bytes: the section "THE LAST TIP AND THE OWNER'S STEP"); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
+130-S10 and 130-S11, and the owner's one step as bytes: the section "THE LAST TIP AND THE OWNER'S STEP"), and the point's last
+sha 6b7fd57b1f4867740bb5bce3b84515d9bed23e39 (RULING 130-S12 and two fixes to the owner's CHECK: the section "THE LAST SHA"); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
 db832c892. **This repository is public (COMMON rule 13):** this file says what each statement does and whether it
 holds, never how an open door could be used. Every new finding and every variation that shows a door's shape went
 to the chair BY MESSAGE ONLY; here they are named by place and verdict. CONFIRMED = executed by me; PLAUSIBLE = read,
@@ -37,13 +38,13 @@ a minimal `Deno` global, driven in the repository's mocked form (injected client
 | F14 | (by message only) | A further finding, pre-existing (the same at 805e068ea), sent to the chair by message (rule 13). | CONFIRMED, both tips |
 | F15 | `migration212AccessClosures.pglite.test.js` part 5 at 43789fc0d | Three holes, each shown by a mutant of mine that every builder test survives: (a) the ticket insert rule's own owner test removed (D8): every insert in that test and in my probe returns columns, and the read rule then refuses a row that is not the caller's own, so neither can see the insert rule's own test; issued without returned columns, a ticket for another account and a visitor's ticket are refused at the tip and accepted under D8; (b) a missing number no longer minted for the service role and definer writers (D11; the account page's own ticket road goes through such a writer); (c) a second draw per insert, every number skipping one (D13). (b) and (c) are killed by my probe; (a) by neither until the probe drops the returned columns. | CONFIRMED |
 | F16 | the standing check's two new arms (`hostedDefaultHarness.js :: standingCheckSql`; the owner's file 7 and step 10, byte-identical to it) | A row for a second ticket insert rule lacking a term, for any direct write rule on the comment table (FOR ALL included), and for a new user-executable function. NO row: for a ticket rule written FOR ALL with none of the four terms (the term arm reads INSERT rules only, as F12's check reads UPDATE and SELECT only); for the four terms present but inside an OR branch (the arm tests the text); for the insert rule without its owner test (the owner test is not one of the terms); and for the numbering trigger made SECURITY DEFINER or restored to its 055 body (trigger functions are left out), i.e. the number's cure has no row. | CONFIRMED (planted, one at a time, on the whole chain at 43789fc0d) |
-| F17 | 212 PART 2's loop at d852428a8, and the standing check's staff exclusion (the same text test) | The keep test reads a rule's text: a rule is kept when each of its expressions CONTAINS a call to a staff test (an OR with another branch passes; `has_role` takes any role list). No such rule is on either chain, so on the chain the keep branch keeps nothing; on a live catalogue holding one, the loop would keep it and the check would not show it. My mutant L1 (one expression enough) survives every test, mine included. | CONFIRMED (chain); hosted UNVERIFIED |
+| F17 | 212 PART 2's loop at d852428a8, and the standing check's staff exclusion (the same text test) | The keep test reads a rule's text: a rule is kept when each of its expressions CONTAINS a call to a staff test (an OR with another branch passes; `has_role` takes any role list). No such rule is on either chain, so on the chain the keep branch keeps nothing; on a live catalogue holding one, the loop would keep it and the check would not show it. My mutant L1 (one expression enough) survives every test, mine included. | CONFIRMED (chain); hosted UNVERIFIED. CLOSED at 6b7fd57b1 (130-S12, "THE LAST SHA") |
 | F18 | 212 PART 4's catch at d852428a8 | It catches a refusal of privilege only (CONFIRMED: a misspelt function or column still fails the whole paste). No builder test pins that: widening it to every error (my B1) survives their tests; my typo probe kills it. | CONFIRMED |
 | F19 | the function roads after the loop, on the live project | After 212 every write to the seven tables goes through a SECURITY DEFINER function, which must not be held by the tables' rules: on the chain the functions' owner owns the tables and no table forces row security. On the live project that needs the same ownership (or a role that bypasses row security): a read-only query for the owner went by message. | CONFIRMED (chain); hosted UNVERIFIED |
 | F20 | 212 PART 4's statements themselves (with or without the catch) | A misspelt relation in a `drop policy if exists` only prints "does not exist, skipping" (the old rule stays; the standing check shows it); a misspelt bucket id or a missing bucket never fails (no statement reads the bucket list), and for a misspelt id the check shows no row. | CONFIRMED (planted typos) |
 | F21 | the ticket trigger (212 PART 6) at d852428a8 | It takes no number for a refusal it checks itself; a refusal it does not check (an unknown category, a null message) still uses one. The pages' payloads meet neither. My T3 (the visitor role left out of the checked branch) survives the builder's tests; my probe kills it. | CONFIRMED |
 | F22 | outside the point: `supabase/functions/admin-actions/index.ts :: list_ticket_pool` | The staff page's pool listing calls the function through the service-role client, and the function requires a signed-in staff caller: refused before 212 and after (unchanged; a signed-in support caller is served). | CONFIRMED (PGlite, reading); hosted UNVERIFIED |
-| F23 | the owner's read-only CHECK for his step (its bytes, sent by the chair), and the standing check | Every one of the CHECK's ten row groups goes wrong when its own door is re-opened (one plant each; rows 8 and 10 two ways). It still reads every row as it must be in six planted re-openings or breakages, all of logic and none of formatting: a branch added inside a bucket's read rule; a read rule that covers the buckets without naming them; the staff status rule loosened (the check skips it by name); the number trigger keeping its words while its logic changes; a staff function's test words left in a comment; the ticket insert rule inverted (which breaks the pages' road). The standing check catches the second and the third only. Rows 5, 6 and 8 read printed rule text: a different printing would make them read wrong, loudly, never right by accident. | CONFIRMED (planted, on the step's end state and on the deployed chain) |
+| F23 | the owner's read-only CHECK for his step (its bytes, sent by the chair), and the standing check | Every one of the CHECK's ten row groups goes wrong when its own door is re-opened (one plant each; rows 8 and 10 two ways). It still reads every row as it must be in six planted re-openings or breakages, all of logic and none of formatting: a branch added inside a bucket's read rule; a read rule that covers the buckets without naming them; the staff status rule loosened (the check skips it by name); the number trigger keeping its words while its logic changes; a staff function's test words left in a comment; the ticket insert rule inverted (which breaks the pages' road). The standing check catches the second and the third only. At 6b7fd57b1 the CHECK also catches the first and the third ("THE LAST SHA"). Rows 5, 6 and 8 read printed rule text: a different printing would make them read wrong, loudly, never right by accident. | CONFIRMED (planted, on the step's end state and on the deployed chain) |
 
 ## (1) EACH DOOR, by my own harness
 Fifteen chain variants: production before (P0 = master 001..203), the line before (L0 = tip 001..211), P0 + 212,
@@ -408,6 +409,27 @@ every path, and the standing check reads 0. F23 names what it cannot see.
 6. The residual 130-S4 (a), named for the owner by the chair, is not built.
 7. Ticket numbers skip where an insert is refused by a table constraint (cosmetic).
 8. Outside the point: the staff page's pool listing is refused on its own road (F22).
+
+## THE LAST SHA: 3da5eed3f → 6b7fd57b1 (RULING 130-S12 and two fixes to the owner's CHECK)
+The migration changes in one header comment line and the loop's three lines between 3da5eed3f and 7572f4050, and
+is byte-identical from 7572f4050 to 6b7fd57b1; the edge function and `src/` are unchanged (CONFIRMED by `git diff`).
+The loop keeps a rule only when each of its expressions IS a bare call of one of three staff tests (`has_role`
+leaves the list): on production's chain and the line's it drops the same 10 rules (8 after either earlier step) and
+nothing on a second run; planted, a rule mixing an owner test with a staff call and a `has_role` rule are dropped,
+each with a NOTICE, and rowed by the standing check; a bare staff call, with or without the schema prefix, is kept;
+a staff call joined to anything else is dropped (it fails closed: no road writes these tables through a rule). F17
+is closed. The owner's three pastes at this sha (PASTE A and PASTE 2 as at 3da5eed3f, PASTE 1 changed in those three
+lines), alone and after the 21:52 bytes, each twice: never an error; the CHECK (its final bytes, by message) reads all
+26 rows as they must be after the step and after 204..212 (0 failures), and the standing check 0. The staff status
+rule prints as a bare staff call on both chains and reads as set aside in row 9, also when it prints with the schema
+prefix; a printing that wrapped the call or named another schema would make row 9 read wrong, loudly. Under F23's
+plants the CHECK now reads wrong for the branch inside a bucket rule (rows 5 and 6) and for the loosened staff rule
+(row 9, also when only its CHECK expression is loosened); a read rule covering the buckets without naming them still
+passes the CHECK and is rowed by the standing check; the remaining three of F23 are limits of a text check (a run as
+the role catches them).
+
+**The whole word, at the point's last sha: STANDS WITH NAMED LIMITS.** The owner's list above stands, its first item
+read with this section.
 
 ## WHAT I DID NOT CHECK
 - Anything hosted: the live catalogue (rule names, owners, grants), the storage server and its public road, the SQL
