@@ -1,8 +1,9 @@
-# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570
+# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its delta 805e068ea
 
 The independent reader of point 130 (the security read's cures in code), for the fourteenth chair
 (session_019yED1NvWK6am5kNmc2radA). Tip judged: `lane/sec-build-130-2026-12-01` at
-60536f570488db8e3695ff39f26590d1e34247ca; base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
+60536f570488db8e3695ff39f26590d1e34247ca, then its delta to 805e068ea5d4aa28e77853a12ff8629eb905c65b (RULING
+130-S2, the section "THE DELTA" below); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
 db832c892. **This repository is public (COMMON rule 13):** this file says what each statement does and whether it
 holds, never how an open door could be used. Every new finding and every variation that shows a door's shape went
 to the chair BY MESSAGE ONLY; here they are named by place and verdict. CONFIRMED = executed by me; PLAUSIBLE = read,
@@ -20,11 +21,13 @@ a minimal `Deno` global, driven in the repository's mocked form (injected client
 | # | where (`path :: symbol`) | what | status |
 |---|---|---|---|
 | F1 | `supabase/functions/generate-narrative/index.ts :: handleGenerateNarrative` | RULE 2 holds in every case the builder's tests exercise; ONE further reachable case where it does not hold was found. It is pre-existing (the same on master and the base): the point neither opens nor closes it. Sent to the chair by message (rule 13), with a suggested cure. | CONFIRMED on Node (master, base, tip alike); real Deno UNVERIFIED |
-| F2, F3, F4 | (by message only) | Three siblings of the classes in (4). Each sent to the chair by message at once (rule 13). | CONFIRMED, both chains |
+| F2, F3, F4 | (by message only) | Three siblings of the classes in (4). Each sent to the chair by message at once (rule 13); RULED 130-S3, 130-S4. F2's reach is narrower than first sent: corrected by message. | CONFIRMED, both chains |
+| F11 | my own "checked, not a sibling" list (the report tables) | My "report inserts refused directly" was right for another user's content (refused, both chains) and too broad as written: on the reporter's own public content one report per target lands. The builder's "all three accepted" differs from mine by fixture or by role; the exact statements went by message. | CONFIRMED (both chains) |
+| F12 | the builder's U7 read-only check (its exact bytes) | 8 rows before, 6 after, on production's chain and the line's, the step run once or twice, before or after the deploy. It lists UPDATE and SELECT rules by any name, but a rule written FOR ALL (which grants both) does not appear: planted after the step on the seat table, or as a bucket-wide rule on `storage.objects`, the check still shows its clean 6 rows. | CONFIRMED |
 | F5 | the corrected standing check (`for-the-owner/step-10-…sql`, `FOR-THE-OWNER-GRANTS/7-standing-check.sql`, `hostedDefaultHarness.js :: standingCheckSql`) | It returns a row when U1 is re-opened (to the visitor role: 1 row; through PUBLIC: 1 row) and when part 5's function is granted to signed-in users (1 row), and NONE when U2's, U3's or U4's rule is re-created on the whole chain. It is blind to three of the four doors. | CONFIRMED |
 | F6 | 212 parts 2 to 4; the owner's earlier step; the builder's step | Each closes a rule BY ITS NAME. If the live project holds a rule under another name (028's and 044's own headers name the dashboard as the fallback way to make them), 212's `drop policy if exists` does nothing and a permissive rule stays; the earlier step's `alter policy` instead fails loudly. Needs the live catalogue. | PLAUSIBLE (read) |
 | F7 | 212 as one file; the owner's one-paste steps | If the hosted role may not manage rules on `storage.objects`, part 4 raises and the whole file rolls back (parts 1 to 3 and 5 with it) and the deploy stops; a one-paste step rolls back whole the same way. For it: production's own chain made and dropped rules on that table in 028, 044 and 195. | UNVERIFIED (hosted only) |
-| F8 | RULING 130-S1's stated cause | The edge file went from 2,057 to 2,036 lines (not "a line shorter"); the cited line 2037 is past the end only at the tip. The three rows can never clear by themselves (the citing files are frozen). | CONFIRMED (`wc -l` on master, base, tip) |
+| F8 | RULING 130-S1's stated cause | The edge file went from 2,057 to 2,036 lines (not "a line shorter"); the cited line 2037 is past the end only at the tip. The three rows can never clear by themselves (the citing files are frozen). MOOT at 805e068ea: the file is 2,052 lines, the rows were cleared by the baseline's door (the set is empty; the walker 18 of 18). | CONFIRMED (`wc -l`; the walker at 805e068ea) |
 | F9 | `tests/lint/readerShapeResolver.test.js` ("versions a pulse-like mutable pipeline…") | Reds (260 > 256) whenever TMPDIR is a long path, on the base and the tip alike; green with the default TMPDIR. The line's, not the point's: an environment-sensitive bound. | CONFIRMED |
 | F10 | `tests/security/migration212AccessClosures.pglite.test.js` | My mutant MM3 (the staff list widened to the support role) survives every one of the builder's tests (no test refuses a support-role caller); my harness kills it. | CONFIRMED |
 
@@ -167,14 +170,16 @@ The builder's own mutants were not re-run (they are claims; mine are different b
   grant models. MINIMAL: six statements, each a narrowing, nothing granted. SAFE on production as it stands: one
   batch, 0 failures, all or nothing; pasted a second time it errors on its first unguarded drop and changes nothing.
   The deploy's 204..212 then applies with 0 failures and the line's end state. CONFIRMED.
-- THE BUILDER'S STEP: its bytes did not reach me. I judged a reconstruction from 212's own guarded lines (the three
-  guarded revoke-and-grant blocks, the two guarded drops, part 4 verbatim): correct, minimal, safe twice with no
-  error, the same end state before or after the earlier step; the deploy after it applies with 0 failures.
-  CONFIRMED for the reconstruction; the real bytes UNVERIFIED.
-- THE BUILDER'S READ-ONLY CHECK ("8 rows before, 6 after"): NOT judged (bytes not received). To be enough it must
-  show (F5, F6): every rule on the two tables, by ANY name; every read rule on `storage.objects` that names one of
-  the three buckets, by ANY name, with its condition; EXECUTE for the visitor role and PUBLIC on the three
-  functions.
+- THE BUILDER'S STEP (its bytes came later by the chair's message: five guarded lines, then 212's part 4 verbatim):
+  line for line the reconstruction I had already run (212's lines 194 to 196, 199, 202, and part 4). CORRECT,
+  MINIMAL, SAFE: pasted once or twice on production's chain, 0 failures and no error; the same end state before or
+  after the earlier step; the deploy after it applies with 0 failures. CONFIRMED.
+- THE BUILDER'S READ-ONLY CHECK (its exact bytes): 8 rows before and 6 after on production's chain and the line's,
+  the step once or twice, before or after the deploy (CONFIRMED). It lists the functions by name in every form, and
+  UPDATE and SELECT rules by ANY name with the read rules' conditions: it shows a second bucket-wide read rule under
+  another name (7 rows). It is blind to a rule written FOR ALL (F12): the filters should read `cmd in ('UPDATE',
+  'ALL')` and `cmd in ('SELECT','ALL')`, and the owner's expected result should say that every read row must show
+  the folder condition. It does not cover F5's general rules check, nor the next tip's insert rules.
 - ADVICE (vetoable): paste the storage lines as a step of their own, LAST (F7), so that a refusal on that table
   leaves the other doors closed instead of rolling them back with it (the dashboard's storage policies page is the
   fallback); deploy the edge function WITH or AFTER 212, never before ((2) above).
@@ -187,13 +192,15 @@ The builder's own mutants were not re-run (they are claims; mine are different b
 owner's steps; it changes nothing else (14 of 1,551 catalogue objects, all inside its five parts; no grant added);
 every legitimate road works; rule 1 holds; the suites and the typechecks sit where the line's do; nothing else moved.
 THE LIMITS, each to be cured before landing or named for the owner (the chair's call):
-1. F1: rule 2 does not hold in one case (pre-existing; a small cure in the same function). Since the point claims
-   the rule, I would add the cure to point 130, red first, before landing.
+1. F1: rule 2 did not hold in one case at 60536f570: RULED 130-S2 and cured at 805e068ea (CONFIRMED). Its cure has
+   ONE opposite case, D1 (charged with nothing received when the runtime keeps the request's signal): a one-line
+   cure, red first, before landing; and D2 (honest stalls are paid and not kept) for the owner.
 2. F5: the standing check cannot see U2 to U4. Add a read-only rules check (by any name) beside it.
 3. F6 and F7: closing by name, and one file rolling back whole. The owner's check by any name; the storage lines
    pasted on their own.
-4. F10 and HM7: three test holes (a support-role caller refused; a top-level object not listed; a claim error
-   failing open).
+4. F10, HM7 and DM2: four test holes (a support-role caller refused; a top-level object not listed; a claim error
+   failing open; the stream's failure path after exactly one delivered line).
+4b. F12: the owner's read-only check misses rules written FOR ALL; widen its two filters.
 5. Rule 1's refusal gives up 119's lost-stream retry (a paid run whose stream was lost cannot be fetched again by
    its key): latent while no page sends a key; the builder named it (its call 1).
 6. F2 to F4 (by message): outside this point's doors; each the chair's to route.
@@ -212,6 +219,69 @@ THE CHAIR'S RULINGS ON THIS POINT:
   state (69 to 0).
 - The particulars' "the public-URL GET does not go through these rules": the storage server's behaviour, not
   checkable here (UNVERIFIED).
+- **130-S2 (my F1 cured in this point): RIGHT, and TOO NARROW by one case (D1):** "a refund needs nothing delivered"
+  is built as "no refund once something was delivered"; a run that delivered nothing and then succeeds server-side
+  still keeps the charge.
+- **130-S3, 130-S4 (b), 130-S5: accepted as rulings; not yet judged** (their tip has not reached me). By my census
+  of the 29 end-user write rules at 60536f570, the tables with a write rule open to an ORDINARY signed-in user, a
+  fronting definer function, and no direct page or edge write on either tree are exactly the comment table, the
+  three report tables, the vote table and the reaction table (CONFIRMED by grep over `src/` and
+  `supabase/functions/`); the staff-only update rules (tickets, deletion requests) and the tables pages write
+  directly (towns, campaigns, the profile's four columns, tickets on insert, deletion requests on insert) are
+  outside that class. Their direct rules reach only the actor's own content (F11's measure), which bounds what each
+  closes.
+- **130-S4 (a): RIGHT** (see the delta's last line).
+
+## THE DELTA: 60536f570 → 805e068ea (RULING 130-S2, my F1's cure)
+Two commits: c438f51cc (the stream's close guarded; a count of CONTENT lines, a field's value or the result, taken
+only after the write succeeds; the daily-life rule and the stream's failure path refund only at count zero; at most
+one refund a run; every generation type) and 4ab887470 (130-S1's rows cleared, see F8). Read whole; my own harness
+(Node, the repository's mocked form), every case with the request's abort signal aborting on the cut AND kept (the
+runtime's behaviour is not known here). Outcomes at 805e068ea (the same cases on master and 60536f570 went to the
+chair by message, rule 13):
+
+| case at 805e068ea | outcome |
+|---|---|
+| daily life: 4 paragraphs received, then the client goes | not refunded |
+| daily life: all 5 received, the client goes before the result | not refunded |
+| narrative: thesis received, then the client goes | not refunded |
+| progression: thesis received, then the client goes | not refunded |
+| a free narrative: thesis received, then the client goes | the free claim is not given back |
+| daily life: all fail AND the client goes (refund calls) | 1 (the latch; 60536f570: 2) |
+| narrative: the client goes BEFORE any content, signal ABORTS | refunded |
+| narrative: the client goes BEFORE any content, signal KEPT | **NOT refunded, nothing received (D1); master and 60536f570: refunded** |
+| thesis provider failure, nothing delivered | refunded |
+| daily life 4 delivered + 1 failed, not cut | not refunded (as at 60536f570) |
+| narrative, every pass fails after the thesis, not cut | its result line, not refunded (as on master) |
+
+- THE CURE HOLDS for what F1 named: no refund after content was delivered, for every generation type; one refund at
+  most. CONFIRMED. The builder's 6 new tests are red on 60536f570 (6 of 13 in the file) and its function's 7 test
+  files pass 73 of 73 at 805e068ea on my Node shim (CONFIRMED; not Deno).
+- **D1, THE OPPOSITE DOOR** (CONFIRMED in Node; the runtime UNVERIFIED): when the edge runtime does not abort the
+  request's signal on a disconnect, a client gone BEFORE any content is now charged in full with nothing received.
+  Every content line then fails to enqueue (correctly uncounted), the run completes, and the SUCCESS path refunds
+  nothing. A real trigger: the browser's own 45 s idle watchdog firing before a slow thesis. Suggested cure, red
+  first: at the end of every success path, refund when the count is zero (the same latch). Sent to the chair at once.
+- D2 (read, both trees; PLAUSIBLE): the browser throws away a run that ends without its result line or with a
+  terminal error line (`src/lib/ai.js`), and the store clears the partial prose (`aiSlice.js`, F20). So after the
+  cure an honest user whose run stalls (45 s idle, 180 s overall) or drops after the thesis pays and keeps nothing.
+  On production's client `requestDailyLife` is live: at the tip a daily life that fails after one or more paragraphs
+  is not refunded, and the client clears its paragraphs. The owner's trade-off (the client keeping what arrived would
+  make "delivered" mean "kept"); at the least, ship the edge function with the line's client (which retires
+  `requestDailyLife`).
+- MY FIVE MUTANTS OF THE CURE: status lines counted as content (builder 4 red, mine 3: killed); the failure path
+  refunding up to one delivered line (0 and 0: SURVIVES BOTH, a hole: no test reaches the stream's failure path after
+  exactly one content line); daily life counting generated paragraphs again (builder 1: killed); only the result line
+  counted (2 and 2: killed); the narrative's success close unguarded (1 and 1: killed). Each restored, the tree clean.
+- Siblings in the other charging edge functions: only `generate-narrative` streams; `generate-chronicle` (read) and
+  the eight others (by their shape) return one body and refund only on a failure that returns no content; only
+  `generate-narrative` calls the request claim. No sibling found. The others were not read whole.
+- Nothing else moved by the delta: it touches one handler, its test file, two records and the citation baseline;
+  the citation walker 18 of 18 and the lighting census 34 of 34 at 805e068ea (CONFIRMED). `tests/security` and the
+  whole `tests/lint` were not re-run on it (no SQL or security test changed; the shards' job).
+- Ruling 130-S4 (a) (the map counter, named, not in this point): RIGHT. The column feeds only the tile's printed
+  count and the "most viewed" sort (every reader of it, by grep over the chain and `src/`): no money, gate, curated or
+  featured slot.
 
 ## WHAT I DID NOT CHECK
 - Anything hosted: the live catalogue (rule names, owners, grants), the storage server and its public road, the SQL
@@ -219,6 +289,8 @@ THE CHAIR'S RULINGS ON THIS POINT:
   was sent to anything hosted.
 - Deno (`deno check`, `deno test`, `deno lint`) and the edge runtime's own stream and abort behaviour.
 - True concurrency of the claim (PGlite is one connection).
-- The builder's U7 step and check BYTES (a reconstruction was judged); the owner's plain-words text.
+- The owner's plain-words text. (The builder's U7 step and check bytes came later and were judged exactly.)
+- At 805e068ea: `tests/security` and the whole `tests/lint` (only the two walkers its files touch); the next tip
+  (130-S3, 130-S4 (b), 130-S5) has not reached me.
 - The whole suite (the chair's four shards run it), the build, e2e, a browser.
 - Other edge functions' money paths (only `generate-narrative`'s handler was read whole); the payment webhook.
