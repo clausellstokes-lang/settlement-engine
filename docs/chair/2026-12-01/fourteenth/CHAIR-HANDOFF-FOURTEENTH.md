@@ -2395,3 +2395,13 @@ finding outside the leak; pull request #74.
   | master | the owner | ee77c6715 (#76 and #77 merged at his word); CI: all finished jobs green, the test ratchet running | - | HIS: the deploy confirmed, the four counts, MIGRATION 204, the later steps |
   | the git-fixture door (OD-6) | the chair | `lane/git-fixture-door-master-2026-12-02` 122e8208a, local; its push inside the hook since 11:48 | CI when pushed | the pull request; #74 left for the owner to close |
   EVERY GATING RULING ACKNOWLEDGED OR ANSWERED BY A TIP. Re-armed: a one-shot at about 15:17 UTC.
+- 12:28 UTC on 2026-12-02: **THE FIRST LANDING ON THE WORKING LINE UNDER THIS CHAIR: `lane/join-2026-11-14` FAST-FORWARDED 08bbea4e7 TO
+  3b04efafcff7eb5254df6de73ab9ef8ec780fac4 (96 commits: POINT 130, the security cures, and POINT 129, the seed cut, joined by JOIN A).** THE
+  GATES: both points read and standing (READER 130's last word on 6b7fd57b1; READER 129's ADDENDUM 3 on 3be789566); JOIN A's eight gates
+  (births 1,800 of 1,800; no source or test conflict; the registers by their doors); THE WHOLE SUITE ON THE JOINED TIP in four shards LANDJA:
+  12, 4, 26, 18 = 60 failing, BY NAME EXACTLY THE LINE'S 60: 0 new, 0 gone (`cmp.sh LANDJA`; shard 4/4 at aebdb3657: 18 of 12,190). The
+  push a plain fast-forward (the line's tip an ancestor of the join's), through the hook. Draft pull request #75 now carries both points.
+  NEXT ON THE LINE: its CI on 3b04efafc read (the audit job will be RED there: the line holds `ws` 8.21.0 until master is merged in at the
+  close, with its own register rung); JOIN B for the points that stand next (128 f6e81a0fa; 124e a3fce7863 unless the owner vetoes 124e-25;
+  127 after its one row; 124d after its last reading or its cut): ONE join and ONE shard set for all of them, so it waits for 127's
+  confirmation and 124d's word. THE BASE FOR EVERY SEAT IS NOW 3b04efafc; the line's 60 known reds are unchanged by name.
