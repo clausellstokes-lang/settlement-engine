@@ -1823,3 +1823,16 @@ finding outside the leak; pull request #74.
   brief's bar: the four classes 124e failed on in the last hour, tried on a person (a name-derived key shared by a case or spacing variant;
   the copy's other written forms by a generated grid; conservation after every act on chains not ending back; the undo's gap), the guard by
   plants at every door, the stored-record class, the converted set-ups diffed.
+- 05:36 UTC on 2026-12-02: **PERSON-RENAME 4 `ACK K12-S24` AND ITS OWN WORD ON THE FOUR CLASSES OF 124e (from reading and runs it holds, nothing built); RULING K12-S25
+  (the hold lifted for one delta, built while the reader reads 412d798ac).** (1) A CASE OR SPACING VARIANT: OPEN, plausible, not measured: the
+  guard compares trimmed with case kept; the record's cascade joins case-kept (`isSameName`); the event layer finds a target CASE-BLIND
+  (`mutateHelpers.js :: findNpc`; ADD_FACTION's check); a double inner space passes the trim; neither tested. (2) the copy's other written
+  forms: NO generated grid (its walk used the reader's answer shape B, seven planted references). (3) conservation: every surviving node
+  (1,350) checked for another stored name moved, I1, I2, stale-against-the-line: 0; not asserted as a count. (4) the undo: its L9, the line's
+  (36 of 36 people, 325 leaves). **RULED K12-S25 (sent `now`):** MEASURE FIRST in one message: the census of every lookup that finds, joins or
+  keys a person by name with its normalisation; the plant (a case variant and a double-space variant of a living person's name, then every
+  event that names a person, tip and line, by render); the count of names the widening closes; THEN the guard widened to the null set of every
+  such lookup, calling the lookups' own normalisers (the person's own variants allowed; the first sentence printed); THE GRID of written forms
+  x position classes measured and kept as a test, a failing class brought to the chair BEFORE its cure; conservation asserted with chains
+  ending on a third fresh name; L9 untouched; +1,000 or the figure first. The reader told: FINAL 6 on 412d798ac as asked, an addendum on the
+  new sha.
