@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), ADDENDUM: the walk's I1 / I2 / I0 split by whether the chain has made the person the exact namesake
+# (a twin: the person bears another living person's exact name, by x, or by b where the namesake IS the bare base).
+import json, sys, collections, os
+d = sys.argv[1]
+rows = []
+for K in 'CV':
+    f = f'{d}/zz_r5_walk-{K}.jsonl'
+    if not os.path.exists(f): continue
+    for line in open(f):
+        o = json.loads(line)
+        if o.get('skipped'): print('skipped', K, o['seed'], o['P'], o['skipped']); continue
+        tw = {r['s']: r['twin'] for r in o['rows']}
+        for r in o['rows']:
+            k = r['s'].split('>')
+            twinned = any(tw.get('>'.join(k[:j + 1])) for j in range(len(k)))
+            rows.append((K, o['seed'], o['P'], r, twinned))
+s = collections.Counter(); ex = []
+for K, seed, P, r, twinned in rows:
+    c = 'TWINNED (the person bore another living person\'s exact name at some act)' if twinned else 'never twinned'
+    s[f'{c}: nodes'] += 1
+    for side in 'rc':
+        if r[f'I1{side}']: s[f'{c}: I1{side} nodes'] += 1; s[f'{c}: I1{side} leaves'] += r[f'I1{side}']
+        if r[f'I2{side}']: s[f'{c}: I2{side} nodes'] += 1; s[f'{c}: I2{side} leaves'] += r[f'I2{side}']
+        if r[f'I2w{side}']: s[f'{c}: I2w{side} nodes'] += 1
+    if r['I0']: s[f'{c}: I0 nodes (another entity\'s stored name not as born)'] += 1
+    if not twinned and (r['I2r'] or r['I2c'] or r['I0']) and len(ex) < 10: ex.append(f"{K} {seed} {P} [{r['s']}] {r['ex'][:2]}")
+    if r['s'].endswith('P'):
+        s[f'{c}: put-back nodes'] += 1
+        if r['dRN']: s[f'{c}: put-back record not as born'] += 1
+        if r['dCN']: s[f'{c}: put-back copy not as born'] += 1
+people = collections.Counter((K, seed, P) for K, seed, P, r, t in rows)
+twinPeople = {(K, seed, P) for K, seed, P, r, t in rows if r['s'] == 'b' and r['twin']}
+print('people', len(people), 'nodes', len(rows), '; people whose bare base IS a namesake\'s exact name:', sorted(twinPeople))
+for k in sorted(s): print('  ', k, s[k])
+for e in ex: print('   ex', e[:400])

@@ -1,0 +1,5 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM queue: the K12-S19 walk to length 4, the tip then the line; one heavy run at a time.
+bash /home/user/r5/run-probe.sh /home/user/wt/tip zz_r5_walk walk4-tip orders MAXLEN=4; echo "tip exit=$?" >> /home/user/r5/out/queue6.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r5_walk walk4-line orders MAXLEN=4; echo "line exit=$?" >> /home/user/r5/out/queue6.progress
+date -u >> /home/user/r5/out/queue6.progress

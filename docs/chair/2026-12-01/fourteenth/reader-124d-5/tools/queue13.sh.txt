@@ -1,0 +1,12 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM queue 8 (after the worker restart killed queues 10 to 12): the every-leaf column on the LINE
+# (its variant without the tip's reasons); then the h walk with the corrected `half` detector: the tip; the scratch worktree with
+# the chair's invariant planted again from tools/whatif-invariant.diff.txt; that file restored; the line. One heavy run at a time.
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r5_everyl every-line3 bracket; echo "every-line exit=$?" >> /home/user/r5/out/queue13.progress
+for K in C V; do cp /home/user/r5/out/zz_r5_everyl-every-line3/zz_r5_everyl-$K.jsonl /home/user/r5/out/zz_r5_everyl-every-line3/zz_r5_every-$K.jsonl; done
+bash /home/user/r5/run-probe.sh /home/user/wt/tip zz_r5_walkh walkh2-tip orders MAXLEN=4 LETTERS=h,b,P,f; echo "walkh-tip exit=$?" >> /home/user/r5/out/queue13.progress
+(cd /home/user/wt/mut && git apply /home/user/settlement-engine/docs/chair/2026-12-01/fourteenth/reader-124d-5/tools/whatif-invariant.diff.txt && git diff --stat) >> /home/user/r5/out/queue13.progress 2>&1
+bash /home/user/r5/run-probe.sh /home/user/wt/mut zz_r5_walkh walkh2-whatif orders MAXLEN=4 LETTERS=h,b,P,f; echo "walkh-whatif exit=$?" >> /home/user/r5/out/queue13.progress
+(cd /home/user/wt/mut && git checkout -- src/domain/townRename.js && echo "mut restored: $(git status --short | wc -l) changed") >> /home/user/r5/out/queue13.progress 2>&1
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r5_walkh walkh2-line orders MAXLEN=4 LETTERS=h,b,P,f; echo "walkh-line exit=$?" >> /home/user/r5/out/queue13.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue13.progress

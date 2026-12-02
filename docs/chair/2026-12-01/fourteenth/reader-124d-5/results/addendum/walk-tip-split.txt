@@ -1,0 +1,21 @@
+skipped V dp-city-5 Messalina Ravilla (the grove elder) no namesake of the same base
+people 15 nodes 5100 ; people whose bare base IS a namesake's exact name: [('V', 'dp-city-143', 'Rong Xu (the lady)')]
+   TWINNED (the person bore another living person's exact name at some act): I0 nodes (another entity's stored name not as born) 2302
+   TWINNED (the person bore another living person's exact name at some act): I2c leaves 34246
+   TWINNED (the person bore another living person's exact name at some act): I2c nodes 3390
+   TWINNED (the person bore another living person's exact name at some act): I2r leaves 16712
+   TWINNED (the person bore another living person's exact name at some act): I2r nodes 3390
+   TWINNED (the person bore another living person's exact name at some act): I2wc nodes 384
+   TWINNED (the person bore another living person's exact name at some act): I2wr nodes 384
+   TWINNED (the person bore another living person's exact name at some act): nodes 3390
+   TWINNED (the person bore another living person's exact name at some act): put-back copy not as born 590
+   TWINNED (the person bore another living person's exact name at some act): put-back nodes 590
+   TWINNED (the person bore another living person's exact name at some act): put-back record not as born 590
+   never twinned: I1c leaves 136
+   never twinned: I1c nodes 28
+   never twinned: I1r leaves 52
+   never twinned: I1r nodes 18
+   never twinned: nodes 1710
+   never twinned: put-back copy not as born 84
+   never twinned: put-back nodes 430
+   never twinned: put-back record not as born 54

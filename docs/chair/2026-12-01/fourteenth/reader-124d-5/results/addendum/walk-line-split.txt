@@ -1,0 +1,30 @@
+skipped V dp-city-5 Messalina Ravilla (the grove elder) no namesake of the same base
+people 15 nodes 5100 ; people whose bare base IS a namesake's exact name: [('V', 'dp-city-143', 'Rong Xu (the lady)')]
+   TWINNED (the person bore another living person's exact name at some act): I0 nodes (another entity's stored name not as born) 2302
+   TWINNED (the person bore another living person's exact name at some act): I1c leaves 962
+   TWINNED (the person bore another living person's exact name at some act): I1c nodes 444
+   TWINNED (the person bore another living person's exact name at some act): I2c leaves 57366
+   TWINNED (the person bore another living person's exact name at some act): I2c nodes 3390
+   TWINNED (the person bore another living person's exact name at some act): I2r leaves 13718
+   TWINNED (the person bore another living person's exact name at some act): I2r nodes 3390
+   TWINNED (the person bore another living person's exact name at some act): nodes 3390
+   TWINNED (the person bore another living person's exact name at some act): put-back copy not as born 590
+   TWINNED (the person bore another living person's exact name at some act): put-back nodes 590
+   TWINNED (the person bore another living person's exact name at some act): put-back record not as born 590
+   never twinned: I1c leaves 520
+   never twinned: I1c nodes 240
+   never twinned: I2c leaves 600
+   never twinned: I2c nodes 300
+   never twinned: nodes 1710
+   never twinned: put-back copy not as born 240
+   never twinned: put-back nodes 430
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>fr>b>f] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>fr>b>fr] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>fr>b>P] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>f] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>f>fr] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>f>P] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>fr] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>fr>f] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>fr>P] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."]
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>P] ["I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."]

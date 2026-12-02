@@ -1,0 +1,61 @@
+THE TIP'S LEAVES HOLDING A FORM THE PERSON NO LONGER BEARS, the 263, by act, home and the predicate's parts
+   A copy: copy-only | no-id home | rule null (S7) | names no one living 42
+   A copy: copy-only | reference home | rule null (S7) | names no one living 29
+   A copy: record's own words | no-id home | rule null (S4) | names no one living 2
+   A copy: record's own words | no-id home | rule null (S7) | names no one living 75
+   A record | no-id home | rule null (S4) | names no one living 2
+   A record | no-id home | rule null (S7) | names no one living 75
+   C copy: copy-only | no-id home | rule null (S22) | names no one living 42
+   C copy: copy-only | reference home | rule null (S22) | names no one living 29
+   C copy: record's own words | no-id home | rule null (DO) | names no one living 2
+   C copy: record's own words | no-id home | rule null (S22) | names no one living 75
+   C record | no-id home | rule null (DO) | names no one living 2
+   C record | no-id home | rule null (S22) | names no one living 75
+   D copy: copy-only | reference home | rule moves (none) | names no one living 29
+BY FIELD PATH:
+   A copy: copy-only | no-id home | rule null (S7) | names no one living | .frictionPoints[].what: 42
+   A copy: copy-only | reference home | rule null (S7) | names no one living | .frictionPoints[].who: 29
+   A copy: record's own words | no-id home | rule null (S4) | names no one living | .relationships[].description: 1
+   A copy: record's own words | no-id home | rule null (S4) | names no one living | .relationships[].tension: 1
+   A copy: record's own words | no-id home | rule null (S7) | names no one living | .npcs[].secret.what: 20
+   A copy: record's own words | no-id home | rule null (S7) | names no one living | .pressureSentence: 9
+   A copy: record's own words | no-id home | rule null (S7) | names no one living | .relationships[].description: 8
+   A copy: record's own words | no-id home | rule null (S7) | names no one living | .relationships[].tension: 8
+   A copy: record's own words | no-id home | rule null (S7) | names no one living | .prominentRelationship.phrasing: 8
+   A copy: record's own words | no-id home | rule null (S7) | names no one living | .prominentRelationship.full: 8
+   A copy: record's own words | no-id home | rule null (S7) | names no one living | .prominentRelationship.tension: 8
+   A copy: record's own words | no-id home | rule null (S7) | names no one living | .npcs[].secret.stakes: 6
+   A record | no-id home | rule null (S4) | names no one living | .relationships[].description: 1
+   A record | no-id home | rule null (S4) | names no one living | .relationships[].tension: 1
+   A record | no-id home | rule null (S7) | names no one living | .npcs[].secret.what: 20
+   A record | no-id home | rule null (S7) | names no one living | .pressureSentence: 9
+   A record | no-id home | rule null (S7) | names no one living | .relationships[].description: 8
+   A record | no-id home | rule null (S7) | names no one living | .relationships[].tension: 8
+   A record | no-id home | rule null (S7) | names no one living | .prominentRelationship.phrasing: 8
+   A record | no-id home | rule null (S7) | names no one living | .prominentRelationship.full: 8
+   A record | no-id home | rule null (S7) | names no one living | .prominentRelationship.tension: 8
+   A record | no-id home | rule null (S7) | names no one living | .npcs[].secret.stakes: 6
+   C copy: copy-only | no-id home | rule null (S22) | names no one living | .frictionPoints[].what: 42
+   C copy: copy-only | reference home | rule null (S22) | names no one living | .frictionPoints[].who: 29
+   C copy: record's own words | no-id home | rule null (DO) | names no one living | .relationships[].description: 1
+   C copy: record's own words | no-id home | rule null (DO) | names no one living | .relationships[].tension: 1
+   C copy: record's own words | no-id home | rule null (S22) | names no one living | .npcs[].secret.what: 20
+   C copy: record's own words | no-id home | rule null (S22) | names no one living | .pressureSentence: 9
+   C copy: record's own words | no-id home | rule null (S22) | names no one living | .relationships[].description: 8
+   C copy: record's own words | no-id home | rule null (S22) | names no one living | .relationships[].tension: 8
+   C copy: record's own words | no-id home | rule null (S22) | names no one living | .prominentRelationship.phrasing: 8
+   C copy: record's own words | no-id home | rule null (S22) | names no one living | .prominentRelationship.full: 8
+   C copy: record's own words | no-id home | rule null (S22) | names no one living | .prominentRelationship.tension: 8
+   C copy: record's own words | no-id home | rule null (S22) | names no one living | .npcs[].secret.stakes: 6
+   C record | no-id home | rule null (DO) | names no one living | .relationships[].description: 1
+   C record | no-id home | rule null (DO) | names no one living | .relationships[].tension: 1
+   C record | no-id home | rule null (S22) | names no one living | .npcs[].secret.what: 20
+   C record | no-id home | rule null (S22) | names no one living | .pressureSentence: 9
+   C record | no-id home | rule null (S22) | names no one living | .relationships[].description: 8
+   C record | no-id home | rule null (S22) | names no one living | .relationships[].tension: 8
+   C record | no-id home | rule null (S22) | names no one living | .prominentRelationship.phrasing: 8
+   C record | no-id home | rule null (S22) | names no one living | .prominentRelationship.full: 8
+   C record | no-id home | rule null (S22) | names no one living | .prominentRelationship.tension: 8
+   C record | no-id home | rule null (S22) | names no one living | .npcs[].secret.stakes: 6
+   D copy: copy-only | reference home | rule moves (none) | names no one living | .frictionPoints[].who: 29
+EXAMPLES (rule not null, a token, or a living name):

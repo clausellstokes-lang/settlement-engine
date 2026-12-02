@@ -1,0 +1,5 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM queue 5: after queue 9, the walk with a name holding the old one (h) on the LINE.
+until grep -q "^restored" /home/user/r5/out/queue9.progress 2>/dev/null; do sleep 5; done
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r5_walkh walkh-line orders MAXLEN=4 LETTERS=h,b,P,f; echo "line exit=$?" >> /home/user/r5/out/queue10.progress
+date -u >> /home/user/r5/out/queue10.progress

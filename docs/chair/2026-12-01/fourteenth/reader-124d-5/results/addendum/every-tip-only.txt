@@ -1,0 +1,30 @@
+==============================================================================================================
+TREE tip people 263
+   A copy broken 0
+   A copy names another living person (I2) 3
+   A copy stale 148
+   A rec broken 0
+   A rec names another living person (I2) 2
+   A rec stale 77
+   A sharedDiffer (the record's own words in the copy not byte-equal to the record) 0
+   B copy broken 0
+   B copy names another living person (I2) 3
+   B copy stale 0
+   B rec broken 0
+   B rec names another living person (I2) 3
+   B rec stale 0
+   B sharedDiffer (the record's own words in the copy not byte-equal to the record) 0
+   C copy broken 0
+   C copy names another living person (I2) 6
+   C copy stale 148
+   C rec broken 0
+   C rec names another living person (I2) 5
+   C rec stale 77
+   C sharedDiffer (the record's own words in the copy not byte-equal to the record) 0
+   D copy broken 0
+   D copy names another living person (I2) 0
+   D copy stale 29
+   D rec broken 0
+   D rec names another living person (I2) 0
+   D rec stale 0
+   D sharedDiffer (the record's own words in the copy not byte-equal to the record) 0

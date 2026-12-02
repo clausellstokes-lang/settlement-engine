@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), ADDENDUM: the sums of THE WALK (zz_r5_walk) per tree, by sequence, and the tip beside the line.
+# usage: analyze-walk.py tip=<dir> line=<dir>
+import json, sys, collections, gzip, os
+trees = dict(a.split('=', 1) for a in sys.argv[1:])
+REFS = {'.connectionsMap[].from', '.connectionsMap[].to', '.connectionsMap[].via', '.frictionPoints[].who'}
+import re
+gen = lambda p: re.sub(r'\[\d+\]', '[]', p)
+def load(d):
+    out = {}
+    for K in 'CV':
+        f = f'{d}/zz_r5_walk-{K}.jsonl'
+        if not os.path.exists(f): f += '.gz'
+        if not os.path.exists(f): continue
+        op = gzip.open if f.endswith('.gz') else open
+        for line in op(f, 'rt'):
+            o = json.loads(line)
+            if o.get('skipped'): continue
+            out[(K, o['seed'], o['P'])] = o
+    return out
+data = {t: load(d) for t, d in trees.items()}
+def cls(s):
+    k = s.split('>')
+    if 'x' in k: return 'x (the namesake\'s full name in the chain)'
+    if 'b' in k: return 'b (the bare base in the chain)'
+    return 'neither'
+for t, D in data.items():
+    print('=' * 100); print('TREE', t, 'people', len(D))
+    rep = collections.Counter(); nodes = 0
+    for key, o in D.items():
+        nodes += o['nodes']
+        for r in o['replays']: rep['replay equal' if r['equal'] else 'REPLAY DIFFERS'] += 1
+    print('  nodes', nodes, dict(rep))
+    tot = collections.Counter(); kinds = collections.Counter(); bys = collections.defaultdict(collections.Counter); ex = collections.defaultdict(list)
+    for key, o in D.items():
+        for r in o['rows']:
+            c = cls(r['s'])
+            tot[f'nodes [{c}]'] += 1
+            for side in 'rc':
+                if r[f'I1{side}']: tot[f'I1{side} nodes [{c}]'] += 1; tot[f'I1{side} leaves [{c}]'] += r[f'I1{side}']; bys[r['s']][f'I1{side}'] += r[f'I1{side}']; bys[r['s']][f'I1{side} people'] += 1
+                if r[f'I2{side}']: tot[f'I2{side} nodes [{c}]'] += 1; tot[f'I2{side} leaves [{c}]'] += r[f'I2{side}']; bys[r['s']][f'I2{side}'] += r[f'I2{side}']; bys[r['s']][f'I2{side} people'] += 1
+                if r[f'I2u{side}']: tot[f'I2u{side} nodes [{c}]'] += 1; tot[f'I2u{side} leaves [{c}]'] += r[f'I2u{side}']
+                if r[f'I2w{side}']: tot[f'I2w{side} nodes [{c}]'] += 1; tot[f'I2w{side} leaves [{c}]'] += r[f'I2w{side}']; bys[r['s']][f'I2w{side}'] += r[f'I2w{side}']
+            if r['I0']: tot[f'I0 nodes [{c}]'] += 1
+            if r['twin']: tot[f'twin nodes [{c}]'] += 1
+            if r['newPaths']: tot['nodes with new paths'] += 1
+            for k, v in r['kinds'].items(): kinds[f'{k} [{c}]'] += v
+            if (r['I1r'] or r['I1c']) and len(ex[f'I1 {c}']) < 8: ex[f'I1 {c}'] += [f"{key[0]} {key[1]} {key[2]} [{r['s']}]: {e}" for e in r['ex'] if e.startswith('I1')][:2]
+            if (r['I2r'] or r['I2c']) and c == 'b (the bare base in the chain)' and len(ex['I2 b']) < 8: ex['I2 b'] += [f"{key[0]} {key[1]} {key[2]} [{r['s']}]: {e}" for e in r['ex'] if e.startswith('I2')][:2]
+            if (r['I2r'] or r['I2c']) and c == 'neither' and len(ex['I2 neither']) < 8: ex['I2 neither'] += [f"{key[0]} {key[1]} {key[2]} [{r['s']}]: {e}" for e in r['ex'] if e.startswith('I2')][:2]
+            if r['s'].endswith('P'):
+                tot[f'put-back nodes [{c}]'] += 1
+                if r['dRN']: tot[f'put-back: record not as born [{c}]'] += 1; tot[f'put-back: record leaves off [{c}]'] += r['dRN']
+                if r['dCN']: tot[f'put-back: copy not as born [{c}]'] += 1
+    for k in sorted(tot): print('  ', k, tot[k])
+    print('  I1 kinds:', dict(kinds))
+    print('  BY SEQUENCE (the sequences with any I1 or I2, summed over people; xN people):')
+    for s in sorted(bys, key=lambda x: (len(x.split('>')), x)):
+        c = bys[s]
+        if any(c[k] for k in ('I1r', 'I1c', 'I2r', 'I2c')):
+            print(f"    {s:16s} I1 record {c['I1r']} ({c['I1r people']} people), copy {c['I1c']} ({c['I1c people']}); I2 record {c['I2r']} ({c['I2r people']}), copy {c['I2c']} ({c['I2c people']}); I2w {c['I2wr']}/{c['I2wc']}  [{cls(s)[0]}]")
+    for k, v in ex.items():
+        for e in v: print('    ex', k, '|', e[:300])
+if 'line' in data:
+    for t in data:
+        if t == 'line': continue
+        W = collections.Counter(); B = collections.Counter(); wex = collections.defaultdict(list); paths = collections.Counter()
+        for key, o in data[t].items():
+            lo = data['line'].get(key)
+            if not lo: W['missing on the line'] += 1; continue
+            lrows = {r['s']: r for r in lo['rows']}
+            for r in o['rows']:
+                lr = lrows.get(r['s'])
+                if not lr: W['node missing on the line'] += 1; continue
+                c = cls(r['s'])
+                for side, pk in (('r', 'pathsR'), ('c', 'pathsC')):
+                    tp = o[pk]; lp = lo[pk]
+                    ts = {tp[j] for j in r[f's{side}']}; ls = {lp[j] for j in lr[f's{side}']}
+                    tb = {tp[j] for j in r[f'b{side}']}; lb = {lp[j] for j in lr[f'b{side}']}
+                    for q in (ts - ls) | (tb - lb):
+                        g = gen(q); ref = side == 'c' and g in REFS
+                        why = 'broken' if q in (tb - lb) else 'stale'
+                        cat = f'{c} | {"reference home" if ref else "other home"} | {why}'
+                        W[f'{"record" if side == "r" else "copy"} :: {cat}'] += 1
+                        paths[(side, c, why, g)] += 1
+                        if len(wex[cat]) < 4: wex[cat].append(f"{key[1]} {key[2]} [{r['s']}] {'record' if side == 'r' else 'copy'} {q}")
+                    for q in (ls - ts) | (lb - tb):
+                        g = gen(q); ref = side == 'c' and g in REFS
+                        why = 'broken' if q in (lb - tb) else 'stale'
+                        B[f'{"record" if side == "r" else "copy"} :: {c} | {"reference home" if ref else "other home"} | {why}'] += 1
+        print('=' * 100); print(t, 'AGAINST THE LINE (leaf-nodes; a leaf counted at every node where it is worse)')
+        print('  WORSE:'); [print('   ', k, v) for k, v in sorted(W.items())]
+        print('  BETTER:'); [print('   ', k, v) for k, v in sorted(B.items())]
+        print('  WORSE BY FIELD PATH (top 40):')
+        for (side, c, why, g), n in paths.most_common(40): print(f"    {'record' if side == 'r' else 'copy'} {c[0]} {why} {g}: {n}")
+        for k, v in wex.items():
+            for e in v: print('    ex', k, '|', e)

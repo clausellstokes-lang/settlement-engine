@@ -1,0 +1,8 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM queue 4: after queue 8, the walk with a name holding the old one (h), alphabet {h, b, P, f},
+# to length 4: the tip, then the scratch worktree holding the chair's invariant (the what-if); then that file restored.
+until grep -q "^whatif exit=" /home/user/r5/out/queue8.progress 2>/dev/null; do sleep 5; done
+bash /home/user/r5/run-probe.sh /home/user/wt/tip zz_r5_walkh walkh-tip orders MAXLEN=4 LETTERS=h,b,P,f; echo "tip exit=$?" >> /home/user/r5/out/queue9.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/mut zz_r5_walkh walkh-whatif orders MAXLEN=4 LETTERS=h,b,P,f; echo "whatif exit=$?" >> /home/user/r5/out/queue9.progress
+(cd /home/user/wt/mut && git checkout -- src/domain/townRename.js && git status --short) >> /home/user/r5/out/queue9.progress 2>&1
+echo "restored $(date -u)" >> /home/user/r5/out/queue9.progress

@@ -1,0 +1,7 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM queue 6: after queue 10, the every-leaf column on the LINE (its variant without the tip's
+# reasons: the line has no personRename.js); then its rows renamed to the analyzer's names.
+until grep -q "^line exit=" /home/user/r5/out/queue10.progress 2>/dev/null; do sleep 5; done
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r5_everyl every-line2 bracket; echo "line exit=$?" >> /home/user/r5/out/queue11.progress
+for K in C V; do cp /home/user/r5/out/zz_r5_everyl-every-line2/zz_r5_everyl-$K.jsonl /home/user/r5/out/zz_r5_everyl-every-line2/zz_r5_every-$K.jsonl; done
+date -u >> /home/user/r5/out/queue11.progress

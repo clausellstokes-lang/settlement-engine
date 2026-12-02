@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), ADDENDUM: THE EVERY-LEAF COLUMN (zz_r5_every), the tip beside the line, split by K12-S18's predicate.
+# usage: analyze-every.py tip=<dir> line=<dir>
+#   worse: the line's same leaf holds no form the person no longer bears and the tip's does, or the tip's holds a doubled / broken
+#   form the line's does not; better: the other way. Predicate (K12-S18): (i) the act chain drops to a bare base a namesake's name
+#   also carries (acts A, B, C, the person with a same-base namesake); (ii) not a reference home, and (copy) the held form in no
+#   token keyed to the person's id; (iii) the record's own no-id rule, read on the leaf's text before the act, refuses it for that
+#   reason (null, with K12-S7 the new name or K12-S2 (2) the old name the namesake's printed form); (iv) the leaf names no living
+#   person it did not name at birth, and the held form is no living entity's name.
+import json, sys, collections, gzip, os, re
+trees = dict(a.split('=', 1) for a in sys.argv[1:])
+REFS = {'.connectionsMap[].from', '.connectionsMap[].to', '.connectionsMap[].via', '.frictionPoints[].who'}
+gen = lambda p: re.sub(r'\[\d+\]', '[]', p)
+def load(d):
+    out = {}
+    for K in 'CV':
+        f = f'{d}/zz_r5_every-{K}.jsonl'
+        if not os.path.exists(f): f += '.gz'
+        if not os.path.exists(f): continue
+        op = gzip.open if f.endswith('.gz') else open
+        for line in op(f, 'rt'):
+            o = json.loads(line)
+            for p in o['persons']: out[(K, o['seed'], p['P'])] = p
+    return out
+data = {t: load(d) for t, d in trees.items()}
+ACTS = {'D': 'a free name', 'A': 'the drop', 'B': 'the drop, then put back', 'C': 'the drop, then a free name'}
+for t, D in data.items():
+    print('=' * 110); print('TREE', t, 'people', len(D))
+    s = collections.Counter()
+    for key, p in D.items():
+        for a, v in p['acts'].items():
+            s[f'{a} sharedDiffer (the record\'s own words in the copy not byte-equal to the record)'] += v['sharedDiffer']
+            for side in ('rec', 'copy'):
+                s[f'{a} {side} stale'] += sum(1 for e in v[side] if e.get('st'))
+                s[f'{a} {side} broken'] += sum(1 for e in v[side] if e.get('k'))
+                s[f'{a} {side} names another living person (I2)'] += sum(1 for e in v[side] if e.get('add') and e['ch'])
+    for k in sorted(s): print('  ', k, s[k])
+if 'line' in data and 'tip' in data:
+    T, L = data['tip'], data['line']
+    W = collections.Counter(); B = collections.Counter(); paths = collections.Counter(); outside = collections.defaultdict(list); inside_ex = collections.defaultdict(list)
+    lineWrong = collections.Counter(); lineWrongEx = []
+    for key, p in T.items():
+        lp = L.get(key)
+        if not lp: W['person missing on the line'] += 1; continue
+        ns = bool(p['namesakes'])
+        for a in 'DABC':
+            tv, lv = p['acts'][a], lp['acts'][a]
+            for side in ('rec', 'copy'):
+                tm = {e['q']: e for e in tv[side]}; lm = {e['q']: e for e in lv[side]}
+                for q in set(tm) | set(lm):
+                    te, le = tm.get(q, {}), lm.get(q, {})
+                    tst, lst = bool(te.get('st')), bool(le.get('st')); tbr, lbr = bool(te.get('k')), bool(le.get('k'))
+                    g = gen(q); ref = side == 'copy' and g in REFS
+                    home = 'record' if side == 'rec' else ('copy: the record\'s own words' if te.get('sh', le.get('sh')) else 'copy: copy-only')
+                    if le.get('add') and le.get('ch') and not (te.get('add') and te.get('ch')):
+                        lineWrong[f'{a} {home}'] += 1
+                        if len(lineWrongEx) < 8: lineWrongEx.append(f"{key[1]} {key[2]} {a} {home} {q}: line \"{le.get('t', '')[:150]}\"")
+                    worse = (tst and not lst) or (tbr and not lbr)
+                    better = (lst and not tst) or (lbr and not tbr)
+                    if better: B[f'{a} {home}'] += 1
+                    if not worse: continue
+                    why = 'broken' if (tbr and not lbr) else 'stale'
+                    # the predicate
+                    i1 = a in 'ABC' and ns
+                    i2 = not ref and not (side == 'copy' and te.get('tok'))
+                    rule = (te.get('rule') or ['-'])[-1]
+                    rs = tv.get('reasons') or []
+                    last = rs[-1] if rs else None
+                    i3 = rule == 'null' and bool(last) and (last.get('S7') or last.get('S22'))
+                    held = te.get('st') or []
+                    i4 = not (te.get('add') and te.get('ch')) and not any(h in tv.get('living', []) for h in held)
+                    inside = i1 and i2 and i3 and i4 and why == 'stale'
+                    tag = 'INSIDE' if inside else 'OUTSIDE'
+                    W[f'{a} {home} {tag}'] += 1
+                    paths[(a, home, tag, why, g)] += 1
+                    fails = [n for n, ok in (('(i)', i1), ('(ii)', i2), ('(iii)', i3), ('(iv)', i4), ('stale', why == 'stale')) if not ok]
+                    if not inside and len(outside[(a, home, g)]) < 3:
+                        outside[(a, home, g)].append(f"{key[0]} {key[1]} \"{key[2]}\" {q} fails {fails} rule {te.get('rule')} reasons {rs}: tip \"{te.get('t', '(as born)')[:170]}\" | line \"{le.get('t', '(as born)')[:170]}\"")
+                    if inside and len(inside_ex[(a, home)]) < 2:
+                        inside_ex[(a, home)].append(f"{key[0]} {key[1]} \"{key[2]}\" {q}: tip \"{te.get('t', '(as born)')[:150]}\" | line \"{le.get('t', '(as born)')[:150]}\"")
+    # K12-S7's harm, read on the line: a bare base the namesake shares, moved by the line to the new name where the tip (whose keyed
+    # rules move every goal and edge keyed to the person by id) leaves it: a mention the tip does not read as the person's
+    harm = collections.Counter(); harmEx = []
+    for key, p in T.items():
+        lp = L.get(key)
+        if not lp or not p['namesakes']: continue
+        base = p['base']; bre = re.compile(r'(?<![\w])' + re.escape(base) + r"(?![\w]|\s*\(|\s+the\s[^'\u2019()]+?['\u2019]s)")
+        for a in 'CD':
+            tv, lv = p['acts'][a], lp['acts'][a]
+            for side in ('rec', 'copy'):
+                tm = {e['q']: e for e in tv[side]}
+                for le in lv[side]:
+                    if not le.get('ch'): continue
+                    b0 = le.get('b', '')
+                    if not bre.search(b0) or bre.search(le.get('t', '')): continue
+                    te = tm.get(le['q'], {})
+                    tt = te.get('t', b0) if te.get('ch') else b0
+                    if bre.search(tt):
+                        harm[f'{a} {side} {gen(le["q"])}'] += 1
+                        if len(harmEx) < 8: harmEx.append(f"{key[1]} \"{key[2]}\" {a} {side} {le['q']}: born \"{b0[:120]}\" | line \"{le.get('t', '')[:120]}\" | tip \"{tt[:120]}\"")
+    print('=' * 110); print("THE LINE MOVES A BARE BASE THE NAMESAKE SHARES WHERE THE TIP DOES NOT (K12-S7's harm; the tip's keyed rules move what is keyed to the person)")
+    for k in sorted(harm): print('    ', k, harm[k])
+    for e in harmEx: print('      ex', e)
+    print('=' * 110); print('THE TIP AGAINST THE LINE (every leaf; each act from a fresh open)')
+    print('  WORSE (by act, home, the predicate):')
+    for k in sorted(W): print('    ', k, W[k])
+    print('  BETTER (the tip right where the line is not):')
+    for k in sorted(B): print('    ', k, B[k])
+    print('  THE LINE NAMES A LIVING PERSON THE LEAF DID NOT NAME AT BIRTH, THE TIP NOT (the line\'s own wrongs):')
+    for k in sorted(lineWrong): print('    ', k, lineWrong[k])
+    for e in lineWrongEx: print('      ex', e)
+    print('  WORSE BY FIELD PATH:')
+    for (a, home, tag, why, g), n in sorted(paths.items(), key=lambda x: (x[0][0], x[0][1], x[0][2], -x[1])): print(f'    {a} {home} {tag} {why} {g}: {n}')
+    print('  OUTSIDE, EXAMPLES:')
+    for k, v in outside.items():
+        for e in v: print('    ', k[0], k[1], k[2], '|', e)
+    print('  INSIDE, EXAMPLES:')
+    for k, v in inside_ex.items():
+        for e in v: print('    ', k[0], k[1], '|', e)

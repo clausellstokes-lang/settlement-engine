@@ -1,0 +1,832 @@
+====================================================================================================
+TREE tip people 15
+  nodes 5100 {'replay equal': 60}
+   I0 nodes [b (the bare base in the chain)] 60
+   I0 nodes [x (the namesake's full name in the chain)] 2242
+   I1c leaves [b (the bare base in the chain)] 136
+   I1c nodes [b (the bare base in the chain)] 28
+   I1r leaves [b (the bare base in the chain)] 52
+   I1r nodes [b (the bare base in the chain)] 18
+   I2c leaves [b (the bare base in the chain)] 778
+   I2c leaves [x (the namesake's full name in the chain)] 33468
+   I2c nodes [b (the bare base in the chain)] 90
+   I2c nodes [x (the namesake's full name in the chain)] 3300
+   I2r leaves [b (the bare base in the chain)] 344
+   I2r leaves [x (the namesake's full name in the chain)] 16368
+   I2r nodes [b (the bare base in the chain)] 90
+   I2r nodes [x (the namesake's full name in the chain)] 3300
+   I2uc leaves [b (the bare base in the chain)] 478
+   I2uc leaves [x (the namesake's full name in the chain)] 19130
+   I2uc nodes [b (the bare base in the chain)] 50
+   I2uc nodes [x (the namesake's full name in the chain)] 2122
+   I2ur leaves [b (the bare base in the chain)] 304
+   I2ur leaves [x (the namesake's full name in the chain)] 13660
+   I2ur nodes [b (the bare base in the chain)] 50
+   I2ur nodes [x (the namesake's full name in the chain)] 2122
+   I2wc leaves [x (the namesake's full name in the chain)] 1248
+   I2wc nodes [x (the namesake's full name in the chain)] 384
+   I2wr leaves [x (the namesake's full name in the chain)] 1248
+   I2wr nodes [x (the namesake's full name in the chain)] 384
+   nodes [b (the bare base in the chain)] 1350
+   nodes [neither] 450
+   nodes [x (the namesake's full name in the chain)] 3300
+   put-back nodes [b (the bare base in the chain)] 300
+   put-back nodes [neither] 150
+   put-back nodes [x (the namesake's full name in the chain)] 570
+   put-back: copy not as born [b (the bare base in the chain)] 104
+   put-back: copy not as born [x (the namesake's full name in the chain)] 570
+   put-back: record leaves off [b (the bare base in the chain)] 232
+   put-back: record leaves off [x (the namesake's full name in the chain)] 2806
+   put-back: record not as born [b (the bare base in the chain)] 74
+   put-back: record not as born [x (the namesake's full name in the chain)] 570
+   twin nodes [b (the bare base in the chain)] 90
+   twin nodes [x (the namesake's full name in the chain)] 3300
+  I1 kinds: {'c:dbr [b (the bare base in the chain)]': 136, 'c:stk [b (the bare base in the chain)]': 136, 'r:dbr [b (the bare base in the chain)]': 52, 'r:stk [b (the bare base in the chain)]': 52, 'r:rposs [b (the bare base in the chain)]': 6, 'c:rposs [b (the bare base in the chain)]': 6}
+  BY SEQUENCE (the sequences with any I1 or I2, summed over people; xN people):
+    b                I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    x                I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>P              I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>f              I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>fr             I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>x              I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    f>b              I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>x              I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>b             I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>x             I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>P              I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>b              I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>f              I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr             I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    b>P>b            I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>P>f            I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>P>fr           I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>P>x            I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>f>P            I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>f>b            I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>f>fr           I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>f>x            I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>fr>P           I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>fr>b           I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>fr>f           I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>fr>x           I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>x>P            I1 record 0 (0 people), copy 0 (0); I2 record 83 (15), copy 100 (15); I2w 39/39  [x]
+    b>x>b            I1 record 0 (0 people), copy 0 (0); I2 record 123 (15), copy 216 (15); I2w 0/0  [x]
+    b>x>f            I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    b>x>fr           I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    f>P>b            I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>P>x            I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>b>P            I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    f>b>f            I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    f>b>fr           I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    f>b>x            I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    f>fr>b           I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>fr>x           I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>x>P            I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    f>x>b            I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    f>x>f            I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    f>x>fr           I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    fr>P>b           I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>P>x           I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>b>P           I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    fr>b>f           I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    fr>b>fr          I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    fr>b>x           I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    fr>f>b           I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>f>x           I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>x>P           I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    fr>x>b           I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    fr>x>f           I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    fr>x>fr          I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    x>P>b            I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>P>f            I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>P>fr           I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>P>x            I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>b>P            I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>b>f            I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>b>fr           I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>b>x            I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>f>P            I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>f>b            I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>f>fr           I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>f>x            I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>fr>P           I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>fr>b           I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>fr>f           I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr>x           I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>P>b>P          I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>P>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>P>b>fr         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>P>b>x          I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    b>P>f>P          I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>P>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>P>f>fr         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>P>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>P>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>P>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>P>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>P>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>P>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    b>P>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    b>P>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    b>P>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    b>f>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>f>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>f>P>fr         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>f>P>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>f>b>P          I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>f>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>f>b>fr         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>f>b>x          I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    b>f>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>f>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>f>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>f>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>f>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    b>f>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    b>f>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 126 (15), copy 220 (15); I2w 0/0  [x]
+    b>f>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 126 (15), copy 220 (15); I2w 0/0  [x]
+    b>fr>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>fr>P>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>fr>P>fr        I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>fr>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>fr>b>P         I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>fr>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>fr>b>fr        I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>fr>b>x         I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    b>fr>f>P         I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    b>fr>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    b>fr>f>fr        I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    b>fr>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    b>fr>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    b>fr>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    b>fr>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    b>fr>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 126 (15), copy 220 (15); I2w 0/0  [x]
+    b>x>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 123 (15), copy 216 (15); I2w 0/0  [x]
+    b>x>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    b>x>P>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    b>x>P>x          I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    b>x>b>P          I1 record 0 (0 people), copy 0 (0); I2 record 83 (15), copy 100 (15); I2w 39/39  [x]
+    b>x>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    b>x>b>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    b>x>b>x          I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    b>x>f>P          I1 record 0 (0 people), copy 0 (0); I2 record 83 (15), copy 100 (15); I2w 39/39  [x]
+    b>x>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 123 (15), copy 216 (15); I2w 0/0  [x]
+    b>x>f>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    b>x>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    b>x>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 83 (15), copy 100 (15); I2w 39/39  [x]
+    b>x>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 123 (15), copy 216 (15); I2w 0/0  [x]
+    b>x>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    b>x>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    f>P>b>P          I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    f>P>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    f>P>b>fr         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    f>P>b>x          I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    f>P>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>P>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>P>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>P>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>P>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    f>P>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    f>P>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    f>P>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    f>b>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>b>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    f>b>P>fr         I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    f>b>P>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>b>f>P          I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    f>b>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>b>f>fr         I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    f>b>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>b>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    f>b>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>b>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    f>b>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>b>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 83 (15), copy 100 (15); I2w 39/39  [x]
+    f>b>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 123 (15), copy 216 (15); I2w 0/0  [x]
+    f>b>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 101 (15), copy 225 (15); I2w 39/39  [x]
+    f>b>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 101 (15), copy 225 (15); I2w 39/39  [x]
+    f>fr>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>fr>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>fr>b>P         I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    f>fr>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    f>fr>b>fr        I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    f>fr>b>x         I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    f>fr>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    f>fr>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>fr>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    f>fr>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    f>fr>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    f>fr>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    f>x>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    f>x>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    f>x>P>fr         I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    f>x>P>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>x>b>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    f>x>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    f>x>b>fr         I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    f>x>b>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>x>f>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    f>x>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    f>x>f>fr         I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    f>x>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    f>x>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    f>x>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    f>x>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    f>x>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>P>b>P         I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    fr>P>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    fr>P>b>fr        I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    fr>P>b>x         I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    fr>P>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>P>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>P>fr>b        I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>P>fr>x        I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>P>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    fr>P>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    fr>P>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    fr>P>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    fr>b>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>b>P>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    fr>b>P>fr        I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    fr>b>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>b>f>P         I1 record 26 (9 people), copy 68 (14); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    fr>b>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>b>f>fr        I1 record 26 (9 people), copy 68 (14); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    fr>b>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>b>fr>P        I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    fr>b>fr>b        I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>b>fr>f        I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 11 (1); I2w 0/0  [b]
+    fr>b>fr>x        I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>b>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 83 (15), copy 100 (15); I2w 39/39  [x]
+    fr>b>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 123 (15), copy 216 (15); I2w 0/0  [x]
+    fr>b>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 39/39  [x]
+    fr>b>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 101 (15), copy 225 (15); I2w 39/39  [x]
+    fr>f>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>f>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>f>b>P         I1 record 0 (0 people), copy 0 (0); I2 record 3 (1), copy 4 (1); I2w 0/0  [b]
+    fr>f>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    fr>f>b>fr        I1 record 0 (0 people), copy 0 (0); I2 record 7 (1), copy 15 (1); I2w 0/0  [b]
+    fr>f>b>x         I1 record 0 (0 people), copy 0 (0); I2 record 82 (15), copy 159 (15); I2w 39/39  [x]
+    fr>f>fr>b        I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 7 (1); I2w 0/0  [b]
+    fr>f>fr>x        I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>f>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    fr>f>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    fr>f>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    fr>f>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    fr>x>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    fr>x>P>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    fr>x>P>fr        I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    fr>x>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>x>b>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    fr>x>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    fr>x>b>fr        I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    fr>x>b>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>x>f>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    fr>x>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    fr>x>f>fr        I1 record 0 (0 people), copy 0 (0); I2 record 140 (15), copy 264 (15); I2w 0/0  [x]
+    fr>x>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    fr>x>fr>P        I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    fr>x>fr>b        I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    fr>x>fr>f        I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    fr>x>fr>x        I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>P>b>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>P>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>P>b>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>P>b>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>P>f>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>P>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>P>f>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>P>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>P>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>P>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>P>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>P>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>P>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>P>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>P>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>P>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>b>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>b>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>b>P>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>b>P>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>b>f>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>b>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>b>f>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>b>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>b>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>b>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>b>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>b>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>b>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>b>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>b>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>b>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>f>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>f>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>f>P>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>f>P>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>f>b>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>f>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>f>b>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>f>b>x          I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>f>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>f>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>f>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>f>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>f>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>f>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>f>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>f>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>fr>P>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr>P>fr        I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>fr>b>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>fr>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr>b>fr        I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr>b>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>fr>f>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>fr>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>fr>f>fr        I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 43 (15), copy 120 (15); I2w 0/0  [x]
+    x>fr>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 44 (15), copy 61 (15); I2w 0/0  [x]
+    x>fr>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 84 (15), copy 177 (15); I2w 0/0  [x]
+    x>fr>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    x>fr>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 87 (15), copy 181 (15); I2w 0/0  [x]
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f>fr]: I1c .frictionPoints[0].what: Odalric Venn (the alewife) (the alewife) resents the council.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f>fr]: I1c .frictionPoints[1].what: Odalric Venn (the alewife) (the alewife) owes Itzel Hau (the innkeeper) a debt.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f>P]: I1c .frictionPoints[0].what: Itzel Hau (the alewife) (the alewife) resents the council.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f>P]: I1c .frictionPoints[1].what: Itzel Hau (the alewife) (the alewife) owes Itzel Hau (the innkeeper) a debt.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the innkeeper) [fr>b>f>fr]: I1r .pressureSentence: Odalric Venn (the innkeeper) (the innkeeper) and Jade Ahau respect each other, and it is real. Odalric Venn (the innkeeper) (the innkeeper) is being pressed to act against Jade Ahau, and has not menti
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the innkeeper) [fr>b>f>fr]: I1c .pressureSentence: Odalric Venn (the innkeeper) (the innkeeper) and Jade Ahau respect each other, and it is real. Odalric Venn (the innkeeper) (the innkeeper) is being pressed to act against Jade Ahau, and has not menti
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the innkeeper) [fr>b>f>P]: I1r .pressureSentence: Itzel Hau (the innkeeper) (the innkeeper) and Jade Ahau respect each other, and it is real. Itzel Hau (the innkeeper) (the innkeeper) is being pressed to act against Jade Ahau, and has not mentioned i
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the innkeeper) [fr>b>f>P]: I1c .pressureSentence: Itzel Hau (the innkeeper) (the innkeeper) and Jade Ahau respect each other, and it is real. Itzel Hau (the innkeeper) (the innkeeper) is being pressed to act against Jade Ahau, and has not mentioned i
+    ex I2 b | V dp-city-143 Rong Xu (the lady) [f>fr>f>b]: I2r .npcs[4].name [npc_banking_houses]: Rong Xu
+    ex I2 b | V dp-city-143 Rong Xu (the lady) [f>fr>f>b]: I2r .relationships[4].npc1Name [npc_banking_houses]: Rong Xu
+    ex I2 b | V dp-city-143 Rong Xu (the lady) [f>fr>b]: I2r .npcs[4].name [npc_banking_houses]: Rong Xu
+    ex I2 b | V dp-city-143 Rong Xu (the lady) [f>fr>b]: I2r .relationships[4].npc1Name [npc_banking_houses]: Rong Xu
+    ex I2 b | V dp-city-143 Rong Xu (the lady) [f>fr>b>f]: I2r .npcs[4].name [npc_banking_houses]: Odalric Venn
+    ex I2 b | V dp-city-143 Rong Xu (the lady) [f>fr>b>f]: I2r .npcs[19].name [npc_power_noble_families]: Odalric Venn
+    ex I2 b | V dp-city-143 Rong Xu (the lady) [f>fr>b>fr]: I2r .npcs[4].name [npc_banking_houses]: Odalric Venn (the lady)
+    ex I2 b | V dp-city-143 Rong Xu (the lady) [f>fr>b>fr]: I2r .npcs[19].name [npc_power_noble_families]: Odalric Venn (the lady)
+====================================================================================================
+TREE line people 15
+  nodes 5100 {'replay equal': 60}
+   I0 nodes [b (the bare base in the chain)] 60
+   I0 nodes [x (the namesake's full name in the chain)] 2242
+   I1c leaves [b (the bare base in the chain)] 520
+   I1c leaves [x (the namesake's full name in the chain)] 962
+   I1c nodes [b (the bare base in the chain)] 240
+   I1c nodes [x (the namesake's full name in the chain)] 444
+   I2c leaves [b (the bare base in the chain)] 1860
+   I2c leaves [x (the namesake's full name in the chain)] 56106
+   I2c nodes [b (the bare base in the chain)] 390
+   I2c nodes [x (the namesake's full name in the chain)] 3300
+   I2r leaves [b (the bare base in the chain)] 320
+   I2r leaves [x (the namesake's full name in the chain)] 13398
+   I2r nodes [b (the bare base in the chain)] 90
+   I2r nodes [x (the namesake's full name in the chain)] 3300
+   I2uc leaves [b (the bare base in the chain)] 450
+   I2uc leaves [x (the namesake's full name in the chain)] 16158
+   I2uc nodes [b (the bare base in the chain)] 50
+   I2uc nodes [x (the namesake's full name in the chain)] 1818
+   I2ur leaves [b (the bare base in the chain)] 320
+   I2ur leaves [x (the namesake's full name in the chain)] 14758
+   I2ur nodes [b (the bare base in the chain)] 50
+   I2ur nodes [x (the namesake's full name in the chain)] 2160
+   nodes [b (the bare base in the chain)] 1350
+   nodes [neither] 450
+   nodes [x (the namesake's full name in the chain)] 3300
+   put-back nodes [b (the bare base in the chain)] 300
+   put-back nodes [neither] 150
+   put-back nodes [x (the namesake's full name in the chain)] 570
+   put-back: copy not as born [b (the bare base in the chain)] 260
+   put-back: copy not as born [x (the namesake's full name in the chain)] 570
+   put-back: record leaves off [b (the bare base in the chain)] 60
+   put-back: record leaves off [x (the namesake's full name in the chain)] 1558
+   put-back: record not as born [b (the bare base in the chain)] 20
+   put-back: record not as born [x (the namesake's full name in the chain)] 570
+   twin nodes [b (the bare base in the chain)] 90
+   twin nodes [x (the namesake's full name in the chain)] 3300
+  I1 kinds: {'c:rposs [b (the bare base in the chain)]': 520, "c:rposs [x (the namesake's full name in the chain)]": 962}
+  BY SEQUENCE (the sequences with any I1 or I2, summed over people; xN people):
+    b                I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    x                I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    b>P              I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>f              I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>fr             I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>x              I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>b              I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>x              I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>b             I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>x             I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>P              I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>b              I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>f              I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>fr             I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    b>P>b            I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>P>f            I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>P>fr           I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>P>x            I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>f>P            I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>f>b            I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>f>fr           I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>f>x            I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>fr>P           I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>fr>b           I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>fr>f           I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>fr>x           I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>x>P            I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    b>x>b            I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    b>x>f            I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    b>x>fr           I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    f>P>b            I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>P>x            I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    f>b>P            I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    f>b>f            I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>b>fr           I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>b>x            I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>fr>b           I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>fr>x           I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    f>x>P            I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    f>x>b            I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    f>x>f            I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>x>fr           I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>P>b           I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>P>x           I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>b>P           I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    fr>b>f           I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>b>fr          I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>b>x           I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    fr>f>b           I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>f>x           I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>x>P           I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    fr>x>b           I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    fr>x>f           I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>x>fr          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>P>b            I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>P>f            I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>P>fr           I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>P>x            I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>b>P            I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    x>b>f            I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    x>b>fr           I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    x>b>x            I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    x>f>P            I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>f>b            I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>f>fr           I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>f>x            I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>fr>P           I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>fr>b           I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>fr>f           I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>fr>x           I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    b>P>b>P          I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>P>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>P>b>fr         I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>P>b>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>P>f>P          I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>P>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>P>f>fr         I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>P>f>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>P>fr>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>P>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>P>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>P>fr>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>P>x>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    b>P>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    b>P>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    b>P>x>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    b>f>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>f>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>f>P>fr         I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>f>P>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>f>b>P          I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>f>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>f>b>fr         I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>f>b>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>f>fr>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>f>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>f>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>f>fr>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>f>x>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    b>f>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    b>f>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    b>f>x>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    b>fr>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>fr>P>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>fr>P>fr        I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>fr>P>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>fr>b>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>fr>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>fr>b>fr        I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>fr>b>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>fr>f>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    b>fr>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    b>fr>f>fr        I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    b>fr>f>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>fr>x>P         I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    b>fr>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    b>fr>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    b>fr>x>fr        I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    b>x>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    b>x>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    b>x>P>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    b>x>P>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>x>b>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    b>x>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    b>x>b>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    b>x>b>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>x>f>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    b>x>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    b>x>f>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    b>x>f>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    b>x>fr>P         I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    b>x>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    b>x>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    b>x>fr>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>P>b>P          I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    f>P>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>P>b>fr         I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>P>b>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>P>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>P>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    f>P>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>P>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    f>P>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    f>P>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    f>P>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>P>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>b>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>b>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>b>P>fr         I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>b>P>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>b>f>P          I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    f>b>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>b>f>fr         I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>b>f>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>b>fr>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    f>b>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>b>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>b>fr>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>b>x>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    f>b>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    f>b>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    f>b>x>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    f>fr>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>fr>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    f>fr>b>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    f>fr>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>fr>b>fr        I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    f>fr>b>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>fr>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    f>fr>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    f>fr>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    f>fr>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    f>fr>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>fr>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>x>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    f>x>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>x>P>fr         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>x>P>x          I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    f>x>b>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    f>x>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    f>x>b>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    f>x>b>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    f>x>f>P          I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    f>x>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    f>x>f>fr         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>x>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    f>x>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    f>x>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    f>x>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    f>x>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>P>b>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    fr>P>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>P>b>fr        I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>P>b>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    fr>P>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>P>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>P>fr>b        I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>P>fr>x        I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>P>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    fr>P>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    fr>P>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>P>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>b>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>b>P>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>b>P>fr        I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>b>P>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    fr>b>f>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    fr>b>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>b>f>fr        I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>b>f>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    fr>b>fr>P        I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    fr>b>fr>b        I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>b>fr>f        I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>b>fr>x        I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    fr>b>x>P         I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    fr>b>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    fr>b>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    fr>b>x>fr        I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    fr>f>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>f>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>f>b>P         I1 record 0 (0 people), copy 13 (6); I2 record 3 (1), copy 17 (6); I2w 0/0  [b]
+    fr>f>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>f>b>fr        I1 record 0 (0 people), copy 13 (6); I2 record 5 (1), copy 29 (6); I2w 0/0  [b]
+    fr>f>b>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    fr>f>fr>b        I1 record 0 (0 people), copy 0 (0); I2 record 2 (1), copy 12 (1); I2w 0/0  [b]
+    fr>f>fr>x        I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>f>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    fr>f>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    fr>f>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>f>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>x>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    fr>x>P>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>x>P>fr        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>x>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>x>b>P         I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    fr>x>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    fr>x>b>fr        I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    fr>x>b>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    fr>x>f>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    fr>x>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    fr>x>f>fr        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>x>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    fr>x>fr>P        I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    fr>x>fr>b        I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    fr>x>fr>f        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    fr>x>fr>x        I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>P>b>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    x>P>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    x>P>b>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    x>P>b>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    x>P>f>P          I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>P>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>P>f>fr         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>P>f>x          I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>P>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>P>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>P>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>P>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>P>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>P>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>P>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>P>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>b>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>b>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    x>b>P>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    x>b>P>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    x>b>f>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    x>b>f>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>b>f>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    x>b>f>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    x>b>fr>P         I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    x>b>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>b>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    x>b>fr>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    x>b>x>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    x>b>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>b>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    x>b>x>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    x>f>P>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>f>P>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>f>P>fr         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>f>P>x          I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>f>b>P          I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    x>f>b>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    x>f>b>fr         I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    x>f>b>x          I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    x>f>fr>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>f>fr>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>f>fr>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>f>fr>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>f>x>P          I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>f>x>b          I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>f>x>f          I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>f>x>fr         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>fr>P>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>fr>P>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>fr>P>fr        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>fr>P>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>fr>b>P         I1 record 0 (0 people), copy 13 (6); I2 record 41 (15), copy 125 (15); I2w 0/0  [x]
+    x>fr>b>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 327 (15); I2w 0/0  [x]
+    x>fr>b>fr        I1 record 0 (0 people), copy 13 (6); I2 record 81 (15), copy 333 (15); I2w 0/0  [x]
+    x>fr>b>x         I1 record 0 (0 people), copy 13 (6); I2 record 40 (15), copy 228 (15); I2w 0/0  [x]
+    x>fr>f>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>fr>f>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>fr>f>fr        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>fr>f>x         I1 record 0 (0 people), copy 0 (0); I2 record 40 (15), copy 212 (15); I2w 0/0  [x]
+    x>fr>x>P         I1 record 0 (0 people), copy 0 (0); I2 record 41 (15), copy 109 (15); I2w 0/0  [x]
+    x>fr>x>b         I1 record 0 (0 people), copy 0 (0); I2 record 78 (15), copy 314 (15); I2w 0/0  [x]
+    x>fr>x>f         I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    x>fr>x>fr        I1 record 0 (0 people), copy 0 (0); I2 record 81 (15), copy 321 (15); I2w 0/0  [x]
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b>fr]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Odalric Venn (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>f>fr]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Odalric Venn (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>f>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>fr]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Odalric Venn (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>fr>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 b (the bare base in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>P>fr]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Odalric Venn (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 x (the namesake's full name in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>b>x>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 x (the namesake's full name in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [f>x>b>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 x (the namesake's full name in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [fr>b>x>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 x (the namesake's full name in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [fr>x>b>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 x (the namesake's full name in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [b>f>x>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 x (the namesake's full name in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [b>fr>x>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 x (the namesake's full name in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [b>P>x>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I1 x (the namesake's full name in the chain) | C dp-hamlet-118 Itzel Hau (the alewife) [b>x>f>P]: I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+    ex I2 b | C dp-hamlet-118 Itzel Hau (the innkeeper) [f>fr>b>f]: I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now.
+    ex I2 b | C dp-hamlet-118 Itzel Hau (the innkeeper) [f>fr>b>fr]: I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn (the innkeeper) the alewife's hold obsolete. The politeness continues, for now.
+    ex I2 b | C dp-hamlet-118 Itzel Hau (the innkeeper) [f>fr>b>P]: I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now.
+    ex I2 b | C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>f]: I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now.
+    ex I2 b | C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>f>fr]: I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn (the innkeeper) the alewife's hold obsolete. The politeness continues, for now.
+    ex I2 b | C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>f>P]: I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now.
+    ex I2 b | C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>fr]: I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn (the innkeeper) the alewife's hold obsolete. The politeness continues, for now.
+    ex I2 b | C dp-hamlet-118 Itzel Hau (the innkeeper) [f>b>fr>f]: I2c .relationships[1].tension [npc_wayside_inn]: Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now.
+====================================================================================================
+tip AGAINST THE LINE (leaf-nodes; a leaf counted at every node where it is worse)
+  WORSE:
+    copy :: b (the bare base in the chain) | other home | broken 130
+    copy :: b (the bare base in the chain) | other home | stale 3879
+    copy :: b (the bare base in the chain) | reference home | stale 2100
+    copy :: neither | reference home | stale 600
+    copy :: x (the namesake's full name in the chain) | other home | stale 17544
+    copy :: x (the namesake's full name in the chain) | reference home | stale 5460
+    record :: b (the bare base in the chain) | other home | broken 52
+    record :: b (the bare base in the chain) | other home | stale 146
+    record :: x (the namesake's full name in the chain) | other home | stale 1220
+  BETTER:
+    copy :: b (the bare base in the chain) | other home | broken 514
+    copy :: b (the bare base in the chain) | other home | stale 527
+    copy :: neither | other home | stale 260
+    copy :: x (the namesake's full name in the chain) | other home | broken 962
+    copy :: x (the namesake's full name in the chain) | other home | stale 302
+    record :: b (the bare base in the chain) | other home | stale 3510
+    record :: neither | other home | stale 1400
+    record :: x (the namesake's full name in the chain) | other home | stale 3000
+  WORSE BY FIELD PATH (top 40):
+    copy x stale .frictionPoints[].what: 7920
+    copy x stale .frictionPoints[].who: 5460
+    copy x stale .relationships[].description: 3360
+    copy x stale .relationships[].tension: 2904
+    copy b stale .frictionPoints[].what: 2466
+    copy b stale .frictionPoints[].who: 2100
+    copy x stale .npcs[].secret.what: 880
+    copy n stale .frictionPoints[].who: 600
+    copy x stale .pressureSentence: 528
+    copy x stale .prominentRelationship.full: 528
+    copy x stale .prominentRelationship.tension: 416
+    copy x stale .prominentRelationship.phrasing: 416
+    record x stale .relationships[].description: 300
+    record x stale .relationships[].tension: 288
+    copy b stale .relationships[].description: 282
+    copy b stale .npcs[].secret.what: 270
+    copy b stale .relationships[].tension: 241
+    record x stale .npcs[].goal.long: 208
+    record x stale .npcs[].goal.short: 208
+    copy x stale .npcs[].goal.long: 208
+    copy x stale .npcs[].goal.short: 208
+    copy x stale .npcs[].secret.stakes: 176
+    copy b stale .pressureSentence: 162
+    copy b stale .prominentRelationship.full: 162
+    copy b stale .prominentRelationship.tension: 121
+    copy b stale .prominentRelationship.phrasing: 121
+    copy b broken .frictionPoints[].what: 84
+    record x stale .npcs[].secret.what: 60
+    copy b stale .npcs[].secret.stakes: 54
+    record x stale .pressureSentence: 36
+    record x stale .prominentRelationship.full: 36
+    record x stale .prominentRelationship.tension: 36
+    record x stale .prominentRelationship.phrasing: 36
+    record b stale .relationships[].description: 28
+    record b stale .relationships[].tension: 28
+    record b stale .npcs[].secret.what: 25
+    record b stale .pressureSentence: 15
+    record b stale .prominentRelationship.tension: 15
+    record b stale .prominentRelationship.phrasing: 15
+    record b stale .prominentRelationship.full: 15
+    ex neither | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f] copy .frictionPoints[1].who
+    ex neither | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f] copy .frictionPoints[2].who
+    ex neither | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr] copy .frictionPoints[1].who
+    ex neither | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr] copy .frictionPoints[2].who
+    ex b (the bare base in the chain) | other home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>b] copy .frictionPoints[1].what
+    ex b (the bare base in the chain) | other home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>b] copy .frictionPoints[2].what
+    ex b (the bare base in the chain) | other home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>b] copy .frictionPoints[0].what
+    ex b (the bare base in the chain) | other home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b] copy .frictionPoints[1].what
+    ex b (the bare base in the chain) | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>b] copy .frictionPoints[1].who
+    ex b (the bare base in the chain) | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>b] copy .frictionPoints[2].who
+    ex b (the bare base in the chain) | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b] copy .frictionPoints[1].who
+    ex b (the bare base in the chain) | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b] copy .frictionPoints[2].who
+    ex x (the namesake's full name in the chain) | other home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>x] copy .relationships[2].description
+    ex x (the namesake's full name in the chain) | other home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>x] copy .frictionPoints[1].what
+    ex x (the namesake's full name in the chain) | other home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>x] copy .frictionPoints[2].what
+    ex x (the namesake's full name in the chain) | other home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>x] copy .frictionPoints[0].what
+    ex x (the namesake's full name in the chain) | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>x] copy .frictionPoints[1].who
+    ex x (the namesake's full name in the chain) | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f>x] copy .frictionPoints[2].who
+    ex x (the namesake's full name in the chain) | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b>x] copy .frictionPoints[1].who
+    ex x (the namesake's full name in the chain) | reference home | stale | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>b>x] copy .frictionPoints[2].who
+    ex b (the bare base in the chain) | other home | broken | dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f>fr] copy .frictionPoints[1].what
+    ex b (the bare base in the chain) | other home | broken | dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f>fr] copy .frictionPoints[2].what
+    ex b (the bare base in the chain) | other home | broken | dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f>fr] copy .frictionPoints[0].what
+    ex b (the bare base in the chain) | other home | broken | dp-hamlet-118 Itzel Hau (the alewife) [fr>b>f>P] copy .frictionPoints[0].what

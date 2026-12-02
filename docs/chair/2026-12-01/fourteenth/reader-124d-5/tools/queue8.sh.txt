@@ -1,0 +1,7 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM queue 3: after queue 7, THE WHAT-IF: the walk to length 4 on the scratch worktree holding
+# the chair's own invariant (a match inside a longer qualified form is never a whole-name match), planted by this seat; then the
+# scratch file restored. A measurement, never a fix.
+until grep -q "^line exit=" /home/user/r5/out/queue7.progress 2>/dev/null; do sleep 5; done
+bash /home/user/r5/run-probe.sh /home/user/wt/mut zz_r5_walk walk4-whatif orders MAXLEN=4; echo "whatif exit=$?" >> /home/user/r5/out/queue8.progress
+date -u >> /home/user/r5/out/queue8.progress

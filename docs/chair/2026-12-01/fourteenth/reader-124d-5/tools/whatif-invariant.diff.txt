@@ -1,0 +1,14 @@
+diff --git a/src/domain/townRename.js b/src/domain/townRename.js
+index a6ebc8fedd..b1da432efa 100644
+--- a/src/domain/townRename.js
++++ b/src/domain/townRename.js
+@@ -197,6 +197,9 @@ function rewrite(sentence, steps) {
+   for (const { from, to, shields } of steps) {
+     const start = held.length;
+     for (const name of shields) out = out.replace(new RegExp(escapeRegex(name), 'gu'), mask);
++    // WHAT-IF of READER 124d (a measurement in scratch, never a fix): a match inside a longer QUALIFIED form of it (the name
++    // followed by a bracket, or by a role's stripped possessive) is never a whole-name match; the span is held like a shield
++    if (!/[()]/.test(from)) out = out.replace(new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${escapeRegex(from)}(?:\\s*\\([^()]+\\)|\\s+the\\s[^'\u2019()\\uE000]+?['\u2019]s(?![\\p{L}]))`, 'gu'), mask);
+     const end = held.length;
+     out = unmask(substituteWholeWord(out, from, mask(to)), (i) => i < start || i >= end); // the step's shields back; what it wrote stays masked
+   }

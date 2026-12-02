@@ -1,0 +1,7 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM queue 2: wait for queue 6 (the walk), then the every-leaf column on the 263: tip (with the
+# record's reasons) then the line; one heavy run at a time.
+until grep -q "^line exit=" /home/user/r5/out/queue6.progress 2>/dev/null; do sleep 5; done
+bash /home/user/r5/run-probe.sh /home/user/wt/tip zz_r5_every every-tip bracket REASONS=1; echo "tip exit=$?" >> /home/user/r5/out/queue7.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r5_every every-line bracket; echo "line exit=$?" >> /home/user/r5/out/queue7.progress
+date -u >> /home/user/r5/out/queue7.progress

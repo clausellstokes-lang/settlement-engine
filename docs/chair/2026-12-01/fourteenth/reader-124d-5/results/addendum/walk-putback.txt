@@ -1,0 +1,8 @@
+NEVER-TWINNED PUT-BACKS (the sequence ends in the born name): sequence: people / tip record not as born / line record not as born
+  f>b>P         14 /   9 /   0
+  fr>b>P        14 /   9 /   0
+  f>b>fr>P      14 /   9 /   0
+  f>fr>b>P      14 /   9 /   0
+  fr>b>f>P      14 /   9 /   0
+  fr>f>b>P      14 /   9 /   0
+  total [430, 54, 0]
