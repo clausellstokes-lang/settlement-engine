@@ -2463,3 +2463,6 @@ finding outside the leak; pull request #74.
   `tests/lint` 4 = 4 by name and message; first paint +2,201 raw / +861 gzip / +954 Brotli by its build, the budget test agreeing (the
   tip's Brotli is +954; +898 was 9220b607e's). Its sha SENT to JOIN B (`now`), to merge third. STANDING NOW: 127 e123fd768; 128 f6e81a0fa;
   129 and 130 LANDED; 124e a3fce7863 (124e-25, the owner's veto open); 124d: its last reading running.
+- 13:31 UTC on 2026-12-02: **#78 (the git-fixture door on the new master): CI ALL GREEN ON 122e8208a AT THE FIRST ATTEMPT (every job, the three required checks
+  among them; the browser job did not time out this time); marked READY FOR REVIEW; merging is the owner's hand (no word given).** MASTER's
+  CI on ee77c6715 (the merge of #77): every job green. Vercel's daily limit refused #78's preview (not a required check).
