@@ -76,3 +76,61 @@ The writers of a card's `presentation` in `src` (census by grep, then read): `np
   2026-09-17); the DM layer's re-derive (`dmLayer.js :: rederive`, held `npcs` pins: no re-deal) behind `canEditSettlement`,
   which answers false for every account today (READ).
 - The REMOTE reroll (`VITE_ENGINE_REMOTE === 'true'`) runs the edge `engineBundle.js`, stale until the close (the named limit).
+
+## D3. STOPPER: A SAVED OCCUPIED TOWN PRINTS THE COLLABORATOR SENTENCE TWICE (CONFIRMED by render; sent to the chair 02:2x UTC)
+`src/domain/crisis/crisisHooks.js :: CRISIS_HOOK_SLOTS.occupied` keys on the phrase `'known faces.'` since f2935e0b4 (fill
+`known faces. ${OCCUPIED_COLLABORATOR_SENTENCE}`). The stress entry STORES its template at birth (`stressGenerator.js:62`,
+`assembleSettlement.js:228`) and nothing re-reads it from the catalog on load (grep of `src/lib`, `src/store`, the normaliser
+and the migrations: no writer of `crisisHook` but the birth). Every town saved before the tip (the line's text, and master's,
+`git show origin/master:src/data/stressTypes.js`: the same sentence) stores "…people who aren't known faces. The occupation's
+local collaborators include someone the players will recognise." The new phrase occurs in it; the old sentence stays.
+Executed (`tools/probes/births-json` on the line, then `tools/probes/savedpage` on each tree; `results/f5-line-born-on-*.jsonl`):
+the 70 F5 towns born on the LINE and rendered whole on the line's page and on the TIP's page. The 6 occupied towns with a
+collaborator cast (C dp-city-23, dp-metropolis-132, dp-town-32, dp-village-86; V dp-city-23, dp-metropolis-132), on the tip:
+- C dp-city-23, Summary/Crisis: "A resistance cell needs outside help: people who aren't known faces. The occupation's local
+  collaborators include Pilgrim Noll. The occupation's local collaborators include someone the players will recognise."
+- the line, the same record: "…The occupation's local collaborators include Pilgrim Noll, someone the players will recognise."
+The 15 with no collaborator print the stored text unchanged on both (the party clause a saved town keeps, as on the line).
+`crisisHookFor` feeds OverviewTab, SummaryTab (and its copied "Active Crisis" text), the quick guide, crisisPage and the PDF's
+view model. The players' page and the session screen print no crisis hook for these towns (rendered). A NEWBORN at the tip
+prints right (D4). Not a named limit of the tip; not in the builder's account.
+
+## D4. (3) F3, F4, F7 (CONFIRMED)
+- **F3 as printed** (`tools/probes/f3`, a city holding a merchant power, DEPLETE_RESOURCE): the composer's preview "Hook seed: Two
+  guild houses are now openly bidding for anyone willing to source a substitute supply." and the PDF Timeline "Hook: Two guild
+  houses are now openly bidding for anyone willing to source a substitute supply." Grammatical, a fact of the town, no party.
+- **F4, the walker's plants** (`tools/walker-plants.json`, run in a scratch archive of the tip, each file restored and compared;
+  `results/f4-walker-plants.tsv`): SEEN (red): a second-person line in ARRIVAL_SCENES (W1) and in arrivalProse.js (W2); "your
+  group" anywhere (W5); F3's old line put back (W6). NOT SEEN (green): a second-person line in `narrativeData.js :: STRESS_DESCS`
+  (W3), a second-person "How they deal" row (W4), "any party prepared to" (W7, a sibling form the widened regex does not name).
+  The header's limit ("a second-person line OUTSIDE these three pools is not seen") is TRUE as written.
+- **THE FAMILY IS WIDER THAN THE THREE POOLS** (`tools/you-census.mjs`, `tools/you-printed.mjs` over my tip corpus): the arrival
+  scene draws from THREE pools (`src/generators/narrative/arrivalScene.js:52`: ARRIVAL_SCENES, **STRESS_DESCS**, arrivalProse.js);
+  the walker names two. STRESS_DESCS holds 41 second-person spans (it is the pool of the walker's own OWED arrival line, "…sees
+  your group, and is gone."), and prints on BOTH pages, e.g. "Oxteco is friendly. Everyone you meet is helpful, and everyone you
+  meet asks one question more than they need to: where you are going next, and who you know there." (the `infiltrated` stress).
+  Also unnamed and printing on both pages: `crisisSummaryVantage.js :: CRISIS_SUMMARY_POOLS` traveller rows ("Crossing {name},
+  you pass from one power's ground to another's, and each side notes which way you came."), `safetyProfile.js` ("You will see
+  the garrison and city watch on the rounds…"), `narrativeGenerator.js :: SMALL_PLACE_TIER_LINES` ("…you could greet everyone in
+  it before noon."). Counts by town: D6.
+- **F7, the frozen card clicked** (`tools/probes/pdf`, part B; the real `SettlementCard`, a retention-frozen save, the real
+  exporter): the title prints "Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions
+  as they are today." UNLIT town: a rite renamed after freezing prints renamed ("The Salt Wake"); a rite deleted drops; canon and
+  draft alike. TRUE. **LIT town** (its traditions mirror; canon): the PDF prints the mirror's 4 rites and NONE of the DM's; a lit
+  draft save prints no chapter at all. The sentence is NOT true of a lit town. A town is lit by the campaign: the DEFAULT
+  preset `realistic_regional` spreads `ONE_REGEN` with `traditionsEnabled: true` (`worldPulse/simulationRules.js:742–751,
+  873–901`); the mover mints the mirror at a settlement's first lit tick (`traditionsKernel.js`). So every campaign town that has
+  ticked is lit, and a lapsed campaign DM is who sees the frozen card.
+
+## D5. (4) F6, every variant by a run (CONFIRMED; `tools/probes/pdf`, part A, the real exporter)
+C dp-city-4 UNLIT with the DM's two rites: every variant (draft_brief, canon_dossier, timeline_packet, campaign_state) x both
+phases prints ONE Traditions chapter with both rites, and the table of contents lists it (8 of 8). Its LIT twin: no DM rite in
+any of the 8; the mirror prints in canon_dossier and campaign_state in canon only (the named residue (e)). Every variant declares
+`audience: 'owner'`. WHO PRODUCES EACH (read): the dossier's export sheet (`SettlementDetail.jsx:429`, the four variants, the
+library passed), the draft export (`ExportDraftButton.jsx:65`, default variant, library passed), the frozen card
+(`SettlementCard.jsx:164`, default variant, library passed): all the owner's. The single-dossier purchase page
+(`SingleDossierSuccessPage.jsx:186`) passes NO library: its buyer is an anonymous visitor of the homepage hero, so none exists.
+No player-facing page offers a PDF (grep of PartyLinkView, PublicDossierView, gallery); the World Book's player mode prints no
+traditions. A COLD READ the delta made false: the export sheet shows each variant's `description`
+(`ExportSheet.jsx:218,239`); `timeline_packet` says "Lean recap: cover, current state, timeline only." and now prints a
+Traditions chapter in an unlit town with the DM's rites (915ed0c32).

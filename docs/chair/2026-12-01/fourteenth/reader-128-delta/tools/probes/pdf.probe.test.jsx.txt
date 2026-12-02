@@ -1,0 +1,132 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * READER 128 DELTA (2026-12-02): F6 and F7 through the REAL exporter (`generateSettlementPDF`; react-pdf's `pdf` captured as
+ * tests/pdf/customRitesPdfChapter.test.jsx captures it). A READER's probe; nothing in the tree changes. Readings to RR_OUT.
+ *   A. F6: C dp-city-4 UNLIT and its LIT twin (`traditions: deriveFoundingTraditions(town)`), the DM's library of two rites,
+ *      every variant of `variants.js` x both phases: the Traditions chapter (count), the ToC's entry, the DM rites printed,
+ *      the lit mirror printed; and each variant's own description, as the export sheet shows it.
+ *   B. F7: THE FROZEN CARD ITSELF (`SettlementCard`, a retention-frozen save, the store mocked as tests/ui/frozenExport*
+ *      mock it), its Export PDF clicked: (1) the library as at freezing; (2) a rite RENAMED after freezing; (3) a rite
+ *      DELETED; (4) a LIT save with the renamed library; (5) a frozen DRAFT save, unlit; the button's title as printed.
+ */
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { render, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { appendFileSync } from 'node:fs';
+const say = (o) => appendFileSync(process.env.RR_OUT || '/tmp/pdf.out', `${JSON.stringify(o)}\n`);
+const R = '../../../../../../../src/';
+
+const renderedElements = [];
+vi.mock('@react-pdf/renderer', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, pdf: (element) => { renderedElements.push(element); return { toBlob: async () => new Blob(['%PDF-'], { type: 'application/pdf' }) }; } };
+});
+vi.mock('../../../../../../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn(), paidAction: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+const storeState = {};
+vi.mock('../../../../../../../src/store/index.js', () => {
+  function useStore(selector) { return selector(storeState); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => storeState;
+  return { useStore };
+});
+const origCreate = globalThis.URL.createObjectURL; const origRevoke = globalThis.URL.revokeObjectURL;
+beforeAll(() => { globalThis.URL.createObjectURL = () => 'blob:pdf'; globalThis.URL.revokeObjectURL = () => {}; });
+afterAll(() => { globalThis.URL.createObjectURL = origCreate; globalThis.URL.revokeObjectURL = origRevoke; });
+
+function collectText(node, out = []) {
+  if (node == null || typeof node === 'boolean') return out;
+  if (typeof node === 'string' || typeof node === 'number') { out.push(String(node)); return out; }
+  if (Array.isArray(node)) { for (const n of node) collectText(n, out); return out; }
+  if (typeof node === 'object') { if (typeof node.type === 'function') return collectText(node.type(node.props), out); return collectText(node.props?.children, out); }
+  return out;
+}
+function elementsOf(node, type, out = []) {
+  if (node == null || typeof node !== 'object') return out;
+  if (Array.isArray(node)) { for (const n of node) elementsOf(n, type, out); return out; }
+  if (node.type === type) out.push(node);
+  return elementsOf(node.props?.children, type, out);
+}
+const LIB0 = [
+  { id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' },
+  { id: 't1', name: 'The Salt Vigil', motifElement: 'tide', motifAct: 'vigil', epithet: 'kept since the first tide turned' },
+];
+const LIB_RENAMED = [LIB0[0], { ...LIB0[1], name: 'The Salt Wake' }];
+const LIB_DELETED = [LIB0[0]];
+
+describe('READER 128 DELTA: F6 and F7', () => {
+  it('A. every variant x phase, unlit and lit', async () => {
+    const pipe = await import(`${R}generators/generateSettlementPipeline.js`);
+    const dens = await import(`${R}domain/density/densityCreateBoundary.js`);
+    await dens.loadGenerationLawPayloads();
+    const { generateSettlementPDF } = await import(`${R}utils/generateSettlementPDF.js`);
+    const { SettlementPDF } = await import(`${R}pdf/SettlementPDF.jsx`);
+    const { Traditions } = await import(`${R}pdf/sections/Traditions.jsx`);
+    const { TableOfContents } = await import(`${R}pdf/sections/TableOfContents.jsx`).catch(() => ({ TableOfContents: null }));
+    const { PDF_VARIANTS } = await import(`${R}pdf/variants.js`);
+    const { deriveFoundingTraditions } = await import(`${R}domain/traditions/genesis.js`);
+    const town = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
+    const lit = { ...town, traditions: deriveFoundingTraditions(town) };
+    const mirrorNames = lit.traditions.map((t) => String(t.name)).filter(Boolean);
+    for (const [label, s] of [['unlit', town], ['lit', lit]]) {
+      for (const variant of Object.keys(PDF_VARIANTS)) {
+        for (const phase of ['draft', 'canon']) {
+          renderedElements.length = 0;
+          await generateSettlementPDF(s, { phase, variant, customTraditions: LIB0 });
+          const doc = renderedElements[0];
+          const tree = SettlementPDF(doc.props);
+          const chapters = elementsOf(tree, Traditions);
+          const text = collectText(chapters).join(' | ');
+          const toc = TableOfContents ? elementsOf(tree, TableOfContents).flatMap((t) => (t.props.entries || []).map((e) => e.title)) : null;
+          say({ part: 'A', town: label, variant, phase, audience: PDF_VARIANTS[variant].audience, chapters: chapters.length, tocHasTraditions: toc ? toc.includes('Traditions') : 'n/a',
+            dmRitesPrinted: LIB0.filter((c) => text.includes(c.name)).map((c) => c.name), mirrorPrinted: mirrorNames.filter((n) => text.includes(n)).length, description: PDF_VARIANTS[variant].description,
+            tocTitles: toc });
+        }
+      }
+    }
+    expect(true).toBe(true);
+  }, 600_000);
+
+  it('B. the frozen card, clicked', async () => {
+    const pipe = await import(`${R}generators/generateSettlementPipeline.js`);
+    const dens = await import(`${R}domain/density/densityCreateBoundary.js`);
+    await dens.loadGenerationLawPayloads();
+    const { SettlementPDF } = await import(`${R}pdf/SettlementPDF.jsx`);
+    const { Traditions } = await import(`${R}pdf/sections/Traditions.jsx`);
+    const { deriveFoundingTraditions } = await import(`${R}domain/traditions/genesis.js`);
+    const { SettlementCard } = await import(`${R}components/settlements/SettlementCard.jsx`);
+    const unlit = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
+    const lit = { ...unlit, traditions: deriveFoundingTraditions(unlit) };
+    const click = async (stored, library, phase) => {
+      for (const k of Object.keys(storeState)) delete storeState[k];
+      Object.assign(storeState, {
+        auth: { tier: 'premium', user: { id: 'u1' } }, isElevated: () => true, canExport: () => true, dossierEntitlements: { 'frozen-1': true },
+        customContent: { traditions: library }, settlement: null, activeSaveId: null, campaigns: [],
+        savedSettlements: [{ id: 'frozen-1', name: String(stored.name), settlement: stored }], advanceInFlight: [], campaignMutationLocks: [],
+        getSettlementDeletionBlock: () => null, getCampaignMutationBlock: () => null, getCampaignMembershipBlock: () => null, setPurchaseModalOpen: vi.fn(), markExported: vi.fn(),
+      });
+      const save = { id: 'frozen-1', name: String(stored.name), accessState: 'inactive_plan', settlement: stored, campaignState: { phase, eventLog: [], locks: {} }, savedAt: Date.parse('2026-02-01T00:00:00.000Z') };
+      renderedElements.length = 0;
+      render(<table><tbody><SettlementCard s={save} allModifiers={new Map()} onView={() => {}} deleteId={null} setDeleteId={() => {}}
+        deleteConfirmed={() => {}} campaigns={[]} addToCampaign={() => {}} removeFromCampaign={() => {}} currentCampaignId={null}
+        regionalCounts={{}} onReactivate={() => {}} canReactivate reactivatingId={null} /></tbody></table>);
+      const button = screen.getByRole('button', { name: /Export PDF/i });
+      const title = button.getAttribute('title');
+      fireEvent.click(button);
+      await waitFor(() => { if (renderedElements.length < 1) throw new Error('no document yet'); }, { timeout: 60_000 });
+      const doc = renderedElements[0];
+      const chapters = elementsOf(SettlementPDF(doc.props), Traditions);
+      const text = collectText(chapters).join(' | ');
+      cleanup();
+      return { title, chapters: chapters.length, text };
+    };
+    const mirrorNames = lit.traditions.map((t) => String(t.name)).filter(Boolean);
+    const cases = [['1 the library as at freezing, unlit, canon', unlit, LIB0, 'canon'], ['2 a rite RENAMED after freezing, unlit, canon', unlit, LIB_RENAMED, 'canon'],
+      ['3 a rite DELETED after freezing, unlit, canon', unlit, LIB_DELETED, 'canon'], ['4 a LIT save, the renamed library, canon', lit, LIB_RENAMED, 'canon'],
+      ['5 a frozen DRAFT save, unlit, the renamed library', unlit, LIB_RENAMED, 'draft'], ['6 a LIT DRAFT save, the renamed library', lit, LIB_RENAMED, 'draft']];
+    for (const [name, stored, lib, phase] of cases) {
+      const r = await click(stored, lib, phase);
+      say({ part: 'B', case: name, title: r.title, chapters: r.chapters, printed: ['Lantern Night', 'The Salt Vigil', 'The Salt Wake'].filter((n) => r.text.includes(n)), mirrorPrinted: mirrorNames.filter((n) => r.text.includes(n)).length, text: r.text.slice(0, 400) });
+    }
+    expect(true).toBe(true);
+  }, 600_000);
+});

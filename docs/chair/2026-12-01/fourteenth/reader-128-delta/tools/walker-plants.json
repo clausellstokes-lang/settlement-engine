@@ -1,0 +1,72 @@
+[
+ {
+  "id": "W1",
+  "rule": "NAMED pool: a second-person line in narrativeData.js ARRIVAL_SCENES",
+  "file": "src/data/narrativeData.js",
+  "old": "export const ARRIVAL_SCENES = {\n  market: [\n",
+  "new": "export const ARRIVAL_SCENES = {\n  market: [\n    (r) => `You arrive in ${r} at dusk, and a planted lamp greets you.`,\n",
+  "tests": [
+   "tests/lint/partyPlacingLines.walker.test.js"
+  ]
+ },
+ {
+  "id": "W2",
+  "rule": "NAMED pool: a second-person line in arrivalProse.js ARRIVAL_SENSES",
+  "file": "src/data/arrivalProse.js",
+  "old": "      { text: () => 'You hear the forge work before you see it: hammer on iron, steady as a heartbeat.', needs: ['trade at work: ironwork'] },\n",
+  "new": "      { text: () => 'You smell the planted forge before you see it.', needs: ['trade at work: ironwork'] },\n      { text: () => 'You hear the forge work before you see it: hammer on iron, steady as a heartbeat.', needs: ['trade at work: ironwork'] },\n",
+  "tests": [
+   "tests/lint/partyPlacingLines.walker.test.js"
+  ]
+ },
+ {
+  "id": "W3",
+  "rule": "UNNAMED pool, same file: a second-person line in narrativeData.js STRESS_DESCS",
+  "file": "src/data/narrativeData.js",
+  "old": "export const STRESS_DESCS = {\n  under_siege: [\n",
+  "new": "export const STRESS_DESCS = {\n  under_siege: [\n    { text: r => `You find ${r} quiet under a planted sky.` },\n",
+  "tests": [
+   "tests/lint/partyPlacingLines.walker.test.js"
+  ]
+ },
+ {
+  "id": "W4",
+  "rule": "UNNAMED pool: a second-person 'How they deal' row (npcData.js NPC_PRESENTATION_MODES)",
+  "file": "src/data/npcData.js",
+  "old": "      behaviour: 'Volunteers information before you ask. Seems invested in your success here.',",
+  "new": "      behaviour: 'Volunteers information before you ask. Seems invested in your journey to this planted town.',",
+  "tests": [
+   "tests/lint/partyPlacingLines.walker.test.js"
+  ]
+ },
+ {
+  "id": "W5",
+  "rule": "UNNAMED pool: 'your group' in STRESS_DESCS (the party, named)",
+  "file": "src/data/narrativeData.js",
+  "old": "export const STRESS_DESCS = {\n  under_siege: [\n",
+  "new": "export const STRESS_DESCS = {\n  under_siege: [\n    { text: r => `A planted guard at ${r} waves your group through.` },\n",
+  "tests": [
+   "tests/lint/partyPlacingLines.walker.test.js"
+  ]
+ },
+ {
+  "id": "W6",
+  "rule": "F3 cured line put back: 'any party willing' (the widened PARTY_RE)",
+  "file": "src/domain/events/factionResponses.js",
+  "old": "bidding for anyone willing to source a substitute supply.",
+  "new": "bidding for any party willing to source a substitute supply.",
+  "tests": [
+   "tests/lint/partyPlacingLines.walker.test.js"
+  ]
+ },
+ {
+  "id": "W7",
+  "rule": "F3's class, a sibling form the widened regex does not name: 'any party prepared to'",
+  "file": "src/domain/events/factionResponses.js",
+  "old": "bidding for anyone willing to source a substitute supply.",
+  "new": "bidding for any party prepared to source a substitute supply.",
+  "tests": [
+   "tests/lint/partyPlacingLines.walker.test.js"
+  ]
+ }
+]

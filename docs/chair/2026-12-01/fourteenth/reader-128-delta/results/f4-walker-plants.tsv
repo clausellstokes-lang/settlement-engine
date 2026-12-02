@@ -1,0 +1,7 @@
+W1	NAMED pool: a second-person line in narrativeData.js ARRIVAL_SCENES	KILLED	1	1 failed | 5 passed (6)	tests/lint/partyPlacingLines.walker.test.js > POINT 128 (128-S7 F4): the second-person arrival family is SEEN, pool by pool, and owed > each pool's count of sec
+W2	NAMED pool: a second-person line in arrivalProse.js ARRIVAL_SENSES	KILLED	1	1 failed | 5 passed (6)	tests/lint/partyPlacingLines.walker.test.js > POINT 128 (128-S7 F4): the second-person arrival family is SEEN, pool by pool, and owed > each pool's count of sec
+W3	UNNAMED pool, same file: a second-person line in narrativeData.js STRESS_DESCS	SURVIVED	0	6 passed (6)	
+W4	UNNAMED pool: a second-person 'How they deal' row (npcData.js NPC_PRESENTATION_MODES)	SURVIVED	0	6 passed (6)	
+W5	UNNAMED pool: 'your group' in STRESS_DESCS (the party, named)	KILLED	1	2 failed | 4 passed (6)	tests/lint/partyPlacingLines.walker.test.js > POINT 128 U1: no line of the town places the party > every span that names the party is EXEMPT or OWED (a new one 
+W6	F3 cured line put back: 'any party willing' (the widened PARTY_RE)	KILLED	1	2 failed | 4 passed (6)	tests/lint/partyPlacingLines.walker.test.js > POINT 128 U1: no line of the town places the party > every span that names the party is EXEMPT or OWED (a new one 
+W7	F3's class, a sibling form the widened regex does not name: 'any party prepared to'	SURVIVED	0	6 passed (6)	

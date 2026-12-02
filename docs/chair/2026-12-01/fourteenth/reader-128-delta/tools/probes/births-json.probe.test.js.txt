@@ -1,0 +1,19 @@
+// READER 128 DELTA: births of named plan rows on THIS tree, each written whole as { town } to RR_OUT.dir/<corpus>-<seed>.json
+// (a record exactly as this tree births it, before the public prose is stamped), for a page probe on another tree.
+import { it, expect } from 'vitest';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
+const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+await dens.loadGenerationLawPayloads();
+const OUT = `${process.env.RR_OUT}.dir`; mkdirSync(OUT, { recursive: true });
+const WANT = JSON.parse(process.env.RR_ROWS || '[]');
+const plans = { C: JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json', 'utf8')) };
+it('births', () => {
+  let n = 0;
+  for (const [c, seed] of WANT) {
+    const row = plans[c].find((r) => r.seed === seed);
+    const town = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    writeFileSync(`${OUT}/${c}-${seed}.json`, JSON.stringify({ town })); n++;
+  }
+  expect(n).toBe(WANT.length);
+}, 1_800_000);
