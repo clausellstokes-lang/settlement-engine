@@ -446,7 +446,9 @@ const ROUTE_BASELINE = Object.freeze({
   // 2026-12-01, POINT 128 U3 (c) (cc230cb6e; the chair's ruling 128-S6): the session view's list of the DM's rites, its
   // motif chip in SessionMode.jsx (one `chromeFontSize(FS.nano, mobile)` site, FLOORED, compliant) — `floored` 866 -> 867;
   // `bare` holds at 0; re-measured by this census at the tip (censusOfSource on SessionMode.jsx: chrome 9 -> 10, bare 0).
-  '/settlements':           { roots: 1, files: 206, floored: 867, ruled: 4, bare: 0 },
+  // 2026-12-02, JOIN B (the fourteenth chair) at the merge of point 128 onto the line 3b04efafc: 129's -1 and 128's +1
+  // composed, 865 -> 866 on the line; re-measured by this census at the merged tree, never a sum.
+  '/settlements':           { roots: 1, files: 206, floored: 866, ruled: 4, bare: 0 },
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
