@@ -69,6 +69,18 @@ describe('composeInstantWorld — determinism', () => {
   });
 });
 
+describe('composeInstantWorld — the realm\'s default name (point 129)', () => {
+  test('an unnamed realm is named plain "Instant Realm"', () => {
+    const { campaign } = composeInstantWorld({ seed: 'realm-name-plain', basicConfig: { realmSize: 'small' }, ...fixedFactories() });
+    expect(campaign.name).toBe('Instant Realm');
+  });
+
+  test('a given name is kept as given', () => {
+    const { campaign } = composeInstantWorld({ seed: 'realm-name-plain', basicConfig: { realmSize: 'small' }, name: 'The Marches', ...fixedFactories() });
+    expect(campaign.name).toBe('The Marches');
+  });
+});
+
 describe('composeInstantWorld — reviewed content runtime', () => {
   test('threads one exact runtime snapshot through every member mint and retry', () => {
     const calls = [];
