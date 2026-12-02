@@ -1554,3 +1554,22 @@ finding outside the leak; pull request #74.
   three lines under its own plant on both chains; whether the firmed pattern matches how the one kept rule is PRINTED
   on each chain and what a different printing would do; the three changed rows under its plants; the pastes once more;
   its whole word). THE OWNER is sent the changed paste and the changed check only after that addendum.
+- 04:10 UTC on 2026-12-02: THE OWNER ASKED WHERE EVERYTHING STANDS (04:0x UTC); answered first and in full from the branches: nothing landed; the six points each in
+  their last stretch; what he can do now in order (run the security step; make the repository private, still public by
+  the API at 04:09; merge #76, still open and clean); the decisions waiting on him; the risks carried.
+- 04:10 UTC on 2026-12-02: **READER 130's LAST WORD: STANDS WITH NAMED LIMITS ON 6b7fd57b1f4867740bb5bce3b84515d9bed23e39, unchanged (its record 03a762fbb); ITS
+  SEAT IS DONE. POINT 130 STANDS, READ, AND WAITS FOR THE JOIN.** CONFIRMED: the migration byte-identical from 7572f4050
+  to 6b7fd57b1; the loop drops the same 10 rules on both chains (8 after either earlier step; 0 on a second run),
+  nothing legitimate; its four plants of the firmed test all dropped with a notice and rowed by the standing check, a
+  bare staff call kept, plain or schema-qualified; the one kept rule prints the same way on both chains; a different
+  printing would read WRONG loudly and never silently, and the loop would then fail closed; the changed check rows go
+  wrong under its plants; one of its logical cases is caught only by the standing check, three by neither (only a run
+  as the role catches them); the three pastes at this sha, alone and after the owner's 21:52 bytes, each twice: never
+  an error; the check 22 wrong, then 16, 6, 0 (after the earlier bytes 12, 9, 0, 0); then the rest of the chain with 0
+  failures, the check and the standing check at 0. **THE OWNER WAS SENT VERSION 2 OF HIS STEP** (a file in the chair's
+  session scratch; each paste verified by the chair byte-equal to the migration at 6b7fd57b1; against version 1: three
+  lines of one paste and three rows of the check; if version 1 was run, only the new check is run).
+  WHAT POINT 130 STILL OWES, none of it a builder's: the whole-suite run on the JOINED tip (its own shards read
+  60536f570; every delta since moved the migration, one edge function, their tests and registers); CI's Deno job on the
+  edge function's tests; the migration's number (212 on the line; it moves if production's 204 lands first); and the
+  owner's hand for the migration, the edge deploy WITH the release's client, and the step.
