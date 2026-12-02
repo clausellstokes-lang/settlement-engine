@@ -1649,3 +1649,16 @@ finding outside the leak; pull request #74.
   cured (QUEUED: an export of about ten towns exceeds the import's node limit; a free account cannot import its own
   export; realm links drop on import). The reader's notes on the map are held by the chair (tabled). One last short
   addendum is asked of it on the final sha.
+- 04:30 UTC on 2026-12-02: **`TIP? 127` c89b504dc807e1eced8c7e6cf50a1eca0ea8b4e1 (CULTURE-TITLES 3; 127-33 to 127-38 in one tip; the remote tip checked by the chair); PASSED to a
+  FIFTH READER 127 (`prompts/START-READER-127-5.txt`, Opus max, `lane/reader-127-5-2026-12-02`); NO shards (the economy rule: the builder's slice,
+  then one full set on the joined tip).** The builder's claims: stored roles against the line 0 differing outside the 45 re-dealt towns; against the
+  tip with the forms off 0 of 160,061 leaves; the office reroll bar 8 of 7,700 and 8 of 8,100, seed for seed the line's own; the title-role bar 8 of
+  1,200, the line's; the render arm 74 towns, 543,905 lines: the office 86 of 86, the title-roles 424 of 424; first paint +2,201 / +855 / +801 (signed
+  127-37; the register not moved, 127-38); the slice 1,176 files (five of its own reds cured); `tests/lint` the line's four; the typechecks at their
+  ceilings. NAMED by it: `safetyReaderBytes` differs on one surface (hxd-town-14, pdf.defense; not re-recorded); the edge narrator is handed the
+  stored word; the edge's `aiGroundingBundle` is stale at the line and this tip's `aiGrounding.js` door adds an input to the owner's rebuild (FOR
+  THE CLOSE); the title-door guard does not see `FACES_127` lookups. The fifth reading's asks: the stored-record class (towns saved at the line, at
+  61c58ed56 and at master, opened at the tip; and the roll-back direction), the DM's own words (nine plants), the narrator's two words on one screen
+  counted, a second measure of the line's closure against its register.
+- 04:30 UTC on 2026-12-02: SEED-CUT `ACK 129-S16` (04:27): both repairs red first with the reader's cases, then `identity.seed`, the three older faults listed, the gates at
+  the final tip, one `TIP? 129`.
