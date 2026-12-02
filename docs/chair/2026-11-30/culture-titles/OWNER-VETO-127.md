@@ -22,7 +22,7 @@ The priest's old pool was Pastor, Father/Mother, Vicar and Reverend. On C + V, V
 | Connection: Lord Abbot Ziyad al-Hassan; Lady Abbess Wajiha al-Tusi | Abbot / Abbess X, or Senior Abbot / Senior Abbess X | the senior abbot |
 | Connection: Bishop Sigurd Nidudsson; Lord Bishop X | Chief Priest X / Chief Priestess X | the bishop |
 | Connection: Dean Zayd al-Rahman | Senior Priest X / Senior Priestess X | the dean |
-| Connection: Hospitaller Ola al-Hassan; Brother/Sister Hospitaller X | Infirmarian X; Keeper of the Sick X | the hospitaller |
+| Connection: Hospitaller Ola al-Hassan; Brother/Sister Hospitaller X | Infirmarian X (127-40: "Keeper of the Sick X" removed: at the pinned pick it never prints, §2a) | the hospitaller |
 | Connection: Goodman Donal MacQuarrie (a man who is a midwife) | Birth-Attendant X | the midwife (CORRECTED, 127-17 (8): at the pinned pick a woman prints "Birth-Attendant" too, so "Midwife" never prints; see 2a) |
 | Connection: Goodwife Thuraya al-Iraqi (the midwife's second form) | Birth-Attendant X | the midwife |
 | Goodman / Goodwife X (the eldest householder) | Householder X (or Elder X, as before) | the eldest householder |
@@ -113,7 +113,6 @@ A card's printed title and role take the plain word for the office, for every ho
 | old | new |
 |---|---|
 | a woman priest's card: "the priest" (her tie rows already said "the priestess") | **"the priestess"**: her card and her tie rows say one word. 140 births (C 70, V 70) |
-| a woman elder priest's card: "the elder priest" | **"the elder priestess"** (0 in the corpora) |
 | the players' page: "Senior Priest X" / "Chief Priest X" / "Priest X" for a woman (the owner's page said Priestess) | the SAME as the owner's page: "Senior Priestess X", "Chief Priestess X", "Priestess X" |
 
 **A saved town** keeps "the priest" for a woman priest and prints "Priest X" on both pages.
@@ -162,3 +161,16 @@ A card's printed title and role take the plain word for the office, for every ho
 ## 7. KEPT, BY RULING (each the owner's to veto)
 
 These are kept as plain cross-faith or cross-culture English: Abbot, Abbess; Almoner; the foundling home's "Mother X" (a house-mother, not clergy); Bailiff; Mayor; monastery, monastic, monk, nun.
+
+## 8. FOR THE RELEASE NOTE (127-40: READER 127-5's N1 and N2, named; nothing built)
+
+- **A roll-back (N1).** If a release is rolled back to a tree without 127's title door, every saved dean, bishop and peat-reeve
+  changes campaign agency, because the old code reads her new title words ("the senior priestess", "the chief priest"). Some of
+  them will also print two words: 1,199 cards in 900 towns, two words for 84 of 107 people, for example "Connection: Elder Priest
+  Eadgyth Klein, the priestess". The roll-back target must carry the title door, or the release note must say this.
+- **Saves from an earlier 127 lane tip (N2).** A town saved at 61c58ed56 (her form stored in `role`) and opened at this tip
+  misreads her office: 811 rerolls seat two holders, and 38 of 40 seats print "the priestess and Elder Priestess". Only lane
+  sessions made such saves; no user holds one, since no 127 commit is an ancestor of production.
+
+Two rows left this list at 127-40 because no birth prints them: "the elder priestess" (no C or V birth holds the face "the elder
+priest", and the reader found 0 in all corpora), and the honorific "Keeper of the Sick X" (the pinned pick prints "Infirmarian").
