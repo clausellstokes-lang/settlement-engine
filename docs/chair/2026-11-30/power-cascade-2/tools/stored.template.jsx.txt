@@ -1,0 +1,80 @@
+/** @vitest-environment jsdom */
+// POWER-CASCADE 2, ruling 124e-10: STORED records. STAGE=save (on the LINE): 20 towns (C and V, birth index 45 mod 90), each
+// stored three ways: born; every power renamed "Old <P>" on the line (the line's doubling writes into the record); every power
+// renamed a neutral name on the line. STAGE=open (on the TIP): each stored record opened through the tip's load migration
+// (`migrateSettlementToLatest`), the owner's page walked (every group, tab and disclosure: the tree's own walkDossier), every
+// power renamed a fresh name by the store's cascade, the page walked again; lines compared. Reads only.
+import { afterEach, expect, test, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { createElement } from 'react';
+import { appendFileSync, readFileSync } from 'node:fs';
+const TREE = String(process.env.R_TREE); const S = `${TREE}/src/`;
+const mocks = { store: {} };
+vi.doMock(`${S}store/index.js`, () => { const useStore = (sel) => (sel ? sel(mocks.store) : mocks.store); useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; useStore.setState = () => {}; return { useStore, default: useStore }; });
+vi.doMock(`${S}lib/supabase.js`, () => ({ supabase: {}, isConfigured: false }));
+vi.doMock(`${S}generators/aiLayer.js`, () => ({ runTemplateNarrative: vi.fn() }));
+vi.doMock(`${S}lib/analytics.js`, () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), { SF_CONTROLLED: true });
+afterEach(cleanup);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+let M = null;
+const load = async () => {
+  if (M) return M;
+  const [oc, pipe, pub, ppc, dens, walk, fr, mig] = await Promise.all([
+    import(/* @vite-ignore */ `${S}components/OutputContainer.jsx`), import(/* @vite-ignore */ `${S}generators/generateSettlementPipeline.js`),
+    import(/* @vite-ignore */ `${S}domain/display/publicProse.js`), import(/* @vite-ignore */ `${S}components/new/publicProseCompose.js`),
+    import(/* @vite-ignore */ `${S}domain/density/densityCreateBoundary.js`), import(/* @vite-ignore */ `${TREE}/tests/components/pageCensusWalk.shared.mjs`),
+    import(/* @vite-ignore */ `${S}domain/factionRename.js`), import(/* @vite-ignore */ `${S}domain/settlementMigrations.js`)]);
+  await dens.loadGenerationLawPayloads();
+  M = { OC: oc.default, gen: pipe.generateSettlementPipeline, wpp: pub.withPublicProse, cpp: ppc.composePublicProse, bc: dens.birthConfig, storeFor: walk.storeFor, walk: walk.walkDossier, rename: fr.applyFactionRenameToSettlement, mig: mig.migrateSettlementToLatest };
+  return M;
+};
+async function page(m, town) {
+  const t = m.wpp(town, m.cpp(town));
+  mocks.store = m.storeFor(t, vi.fn);
+  const { container } = render(createElement(m.OC, { settlement: t }));
+  const views = await m.walk(container, { fireEvent, waitFor, expect });
+  cleanup();
+  return views;
+}
+const names = (r) => (r.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name ?? ''));
+const renameAll = (m, rec, to) => { const r = clone(rec); names(rec).forEach((o, i) => { if (o) m.rename(r, o, to(o, i), { storeKind: true }); }); return r; };
+const DOUBLE = /(?<![\p{L}])(\p{Lu}[\p{L}'’-]+)\s+\1(?![\p{L}])|(?<![\p{L}])[Tt]he\s+[Tt]he(?![\p{L}])/u;
+const BROKEN = /⟦|⟧|undefined|\[object|NaN|\bnull\b/u;
+const all = (views) => Object.values(views).flat();
+const plans = { C: JSON.parse(readFileSync(String(process.env.PLAN_C), 'utf8')), V: JSON.parse(readFileSync(String(process.env.PLAN_V), 'utf8')) };
+const ROWS = ['C', 'V'].flatMap((K) => plans[K].filter((_, i) => i % 90 === 45).map((r) => ({ ...r, key: `${K}:${r.seed}` })));
+for (const row of ROWS) {
+  test(row.key, async () => {
+    const m = await load();
+    if (process.env.STAGE === 'save') {
+      const born = m.gen(m.bc(row.config), null, { seed: row.seed, customContent: {} });
+      const stored = { born, old: renameAll(m, born, (o) => `Old ${o}`), neutral: renameAll(m, born, (_o, i) => `Harrow Moot ${i + 1}`) };
+      appendFileSync(String(process.env.R_OUT), `${JSON.stringify({ key: row.key, stored: JSON.parse(JSON.stringify(stored)) })}\n`);
+      return;
+    }
+    const line = readFileSync(String(process.env.R_IN), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).find((o) => o.key === row.key);
+    for (const [which, rec] of Object.entries(line.stored)) {
+      const opened = m.mig(clone(rec));
+      const before = await page(m, opened);
+      const renamed = renameAll(m, opened, (_o, i) => `Zyx Quorum ${i + 1}`);
+      const after = await page(m, renamed);
+      const b = all(before); const a = all(after);
+      const doubledBefore = b.filter((t) => DOUBLE.test(t)).length; const doubledAfter = a.filter((t) => DOUBLE.test(t));
+      const brokenNew = a.filter((t) => BROKEN.test(t) && !b.some((x) => BROKEN.test(x) && x === t));
+      const blankNew = Object.keys(before).filter((v) => (after[v] || []).filter((t) => t.trim()).length < before[v].filter((t) => t.trim()).length);
+      const newNamesPrinted = names(renamed).filter((n) => a.some((t) => t.includes(n))).length;
+      const back = new Map(names(renamed).map((n, i) => [n, names(opened)[i]]));
+      const unmap = (t) => [...back.keys()].sort((x, y) => y.length - x.length).reduce((acc, n) => acc.split(n).join(back.get(n)), t);
+      const diffs = {};
+      for (const v of new Set([...Object.keys(before), ...Object.keys(after)])) {
+        const bag = new Map(); for (const t of before[v] || []) bag.set(t, (bag.get(t) || 0) + 1);
+        const appeared = []; for (const t of (after[v] || []).map(unmap)) { if (bag.get(t)) bag.set(t, bag.get(t) - 1); else appeared.push(t); }
+        const vanished = [...bag.entries()].flatMap(([t, n]) => Array(n).fill(t));
+        if (appeared.length || vanished.length) diffs[v] = { vanished: vanished.slice(0, 6), appeared: appeared.slice(0, 6), nv: vanished.length, na: appeared.length };
+      }
+      appendFileSync(String(process.env.R_OUT), `${JSON.stringify({ key: row.key, which, diffs, powers: names(opened).length, lines: [b.length, a.length], doubledBefore, doubledAfter: doubledAfter.length, doubledEx: doubledAfter.slice(0, 2), brokenNew: brokenNew.length, brokenEx: brokenNew.slice(0, 2), blankNew, newNamesPrinted })}\n`);
+    }
+  }, 900000);
+}

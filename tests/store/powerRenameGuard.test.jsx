@@ -120,3 +120,18 @@ describe('(e) the event composer offers no name a person goes by', () => {
     expect(held).toEqual(all.slice(1));
   });
 });
+
+describe('(f) towns stored before the guard stay editable', () => {
+  it('two powers already merged under one name, and a power already named as a person: each renames to a fresh name', async () => {
+    const merged = clone(town);
+    const [a, b] = names();
+    merged.powerStructure.factions[1].faction = a; // stored merged: two rows of one name (a rename before the guard)
+    const st = storeWith(merged);
+    expect((await st.getState().renameFaction(1, 'Zyx Quorum')).changed).toBe(true);
+    const asPerson = clone(town);
+    asPerson.powerStructure.factions[1].faction = town.npcs[0].name; // stored: a power named as a person
+    const st2 = storeWith(asPerson);
+    expect((await st2.getState().renameFaction(1, 'Ashen Hand')).changed).toBe(true);
+    expect(b).toBeTruthy();
+  }, HEAVY);
+});

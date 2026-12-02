@@ -1,0 +1,15 @@
+LIBRARY "Edit Names", Town Mayor -> Merchant Guilds:
+  Another power here is already called “Merchant Guilds”. Choose a different name: two powers with one name would be merged into one.
+  <p role="alert" style="margin: 6px 0px 0px; color: rgb(139, 26, 26); font-size: 10px; line-height: 1.45;">Another power here is already called “Merchant Guilds”. Choose a different name: two powers with one name would be merged into one.</p>
+
+WORKBENCH "Rename this power", Town Mayor -> Merchant Guilds:
+  Another power here is already called “Merchant Guilds”. Choose a different name: two powers with one name would be merged into one.
+  <p role="alert" style="margin: 4px 0px 0px; color: rgb(139, 26, 26); font-size: 10px; line-height: 1.45;">Another power here is already called “Merchant Guilds”. Choose a different name: two powers with one name would be merged into one.</p>
+
+LIBRARY "Edit Names", Town Mayor -> Decimia Silanus:
+  “Decimia Silanus” is the name of a person here. Choose a different name, so this power is never mistaken for them.
+  <p role="alert" style="margin: 6px 0px 0px; color: rgb(139, 26, 26); font-size: 10px; line-height: 1.45;">“Decimia Silanus” is the name of a person here. Choose a different name, so this power is never mistaken for them.</p>
+
+WORKBENCH "Rename this power", Town Mayor -> Decimia Silanus:
+  “Decimia Silanus” is the name of a person here. Choose a different name, so this power is never mistaken for them.
+  <p role="alert" style="margin: 4px 0px 0px; color: rgb(139, 26, 26); font-size: 10px; line-height: 1.45;">“Decimia Silanus” is the name of a person here. Choose a different name, so this power is never mistaken for them.</p>

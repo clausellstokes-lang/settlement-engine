@@ -11,6 +11,7 @@ import { generateSettlementPipeline } from 'TREE/src/generators/generateSettleme
 import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
 import * as FR from 'TREE/src/domain/factionRename.js';
 import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import * as GUARD from 'TREE/src/domain/powerNameHeld.js';
 import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
 import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
 
@@ -84,7 +85,13 @@ it('walk', async () => {
       grow([]);
       for (const chain of chains) {
         let s = { rec: born, ai: copy0 };
-        for (const k of chain) s = act(s, fi, A[k]);
+        let refused = null;
+        for (const k of chain) {
+          const cur = String(s.rec.powerStructure.factions[fi].faction ?? s.rec.powerStructure.factions[fi].name);
+          if (process.env.WALKGUARD && GUARD.powerNameHeldBy(s.rec, cur, A[k])) { refused = k; break; }
+          s = act(s, fi, A[k]);
+        }
+        if (refused) { appendFileSync(process.env.OUT, `${JSON.stringify({ town: `${K}:${seed}`, P, chain: chain.join('>'), refused })}\n`); continue; }
         const r = classify(noKind(born), noKind(s.rec), others);
         // the copy's tokens at the end: their row at birth, their row now (-1: resolves to none)
         const rowOf = (st, id) => { const rs = st?.powerStructure?.factions || []; const i = rs.findIndex((f) => factionIdFromName(String(f.faction ?? f.name)) === id); return i >= 0 ? i : rs.findIndex((f) => f?.id === id); };
