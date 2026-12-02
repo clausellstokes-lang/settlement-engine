@@ -1,0 +1,55 @@
+# READER 124d (fifth seat), THE SIXTH READING (6): MY OWN mutants against the guard and its doors at 412d798ac (none is one of
+# the builder's 27), each planted ALONE in a scratch worktree of the tip, the files restored after each; the tests that hold the
+# guard and its doors run against each. usage: python3 r6-mutants.py <worktree> <out file> [only ids]
+import subprocess, sys
+W = sys.argv[1]; ONLY = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
+PR = f'{W}/src/domain/personRename.js'; FR = f'{W}/src/domain/factionRename.js'; RH = f'{W}/src/store/settlementRenameHelpers.js'
+ES = f'{W}/src/store/editSlice.js'; NR = f'{W}/src/components/edit/personNameRefusal.js'; HL = f'{W}/src/components/settlements/helpers.js'
+IA = f'{W}/src/components/surveyor/InterpretApplyPanel.jsx'; EC = f'{W}/src/components/settlement/EventComposer.jsx'
+PP = f'{W}/supabase/functions/generate-narrative/prompts.ts'
+M = [
+ ('Y1', 'the guard never refuses', [(PR, "  if (!full && !forms.includes(to)) return null;", "  return null;")]),
+ ('Y2', 'the guard refuses only a held name (no printed forms: the drop, a given name, a surname go)', [(PR, "  if (!full && !forms.includes(to)) return null;", "  if (!full) return null;")]),
+ ('Y3', 'the guard refuses only a printed form (another\'s exact name goes)', [(PR, "  if (!full && !forms.includes(to)) return null;", "  if (!forms.includes(to)) return null;")]),
+ ('Y4', 'the store\'s seam ignores the refusal (the cascade runs anyway)', [(FR, "  return refused ? { changed: false, touched: [], refused } : applyNpcRenameToSettlement(settlement, oldName, newName);", "  return applyNpcRenameToSettlement(settlement, oldName, newName);")]),
+ ('Y5', 'the Library\'s seam unguarded', [(FR, "  if (refused) return { changed: false, touched: [], changes: {}, refused };", "")]),
+ ('Y6', 'the store\'s writer swallows the refusal (returns nothing for the editor to word)', [(RH, "  if (refused) return { refused };", "  if (refused) return false;")]),
+ ('Y7', 'the editor\'s cascade edit does not read the refusal (no name_taken)', [(ES, "  if (outcome && typeof outcome === 'object' && outcome.refused) return { ok: false, reason: 'name_taken', collision: outcome.refused };", "")]),
+ ('Y8', 'the add-person decree never asks the naming check', [(ES, "  if (cardType === 'npc' && typeof request?.namingCollision === 'function') {", "  if (false) {")]),
+ ('Y9', 'the authoring guard always goes on', [(NR, "  return refused ? refuse(refused.collision) : go();", "  return go();")]),
+ ('Y10', 'two new persons of one name in one authored list pass (the earlier one not stood in the town)', [(NR, "    rec = { ...rec, npcs: [...(Array.isArray(rec.npcs) ? rec.npcs : []), { name }] };", "")]),
+ ('Y11', 'a person holder worded as a house', [(PR, "return { holder: n, kind: 'person' };", "return { holder: n, kind: 'institution' };")]),
+ ('Y12', 'the Library\'s row says nothing', [(HL, "  return refused ? nameTakenLine(refused, 'the name') : null;", "  return null;")]),
+ ('Y13', 'the Surveyor reads an empty town (its guard blind)', [(IA, "withNamingGuard(useStore.getState().settlement, [event],", "withNamingGuard({}, [event],")]),
+ ('Y14', 'the composer\'s single Apply unguarded', [(EC, "onApply={() => withNamingGuard(settlement, [assembleEvent()],", "onApply={() => withNamingGuard({}, [assembleEvent()],")]),
+ ('Y15', 'the composer\'s batch cart unguarded', [(EC, "onApply={() => withNamingGuard(settlement, staged,", "onApply={() => withNamingGuard({}, staged,")]),
+ ('Y16', 'the naming check with no stand-in (the new person is no one: the first card of the town excepted as itself)', [(PR, "  return personRenameCollision({ ...rec, npcs: [...(Array.isArray(rec.npcs) ? rec.npcs : []), { name: STAND_IN }] }, STAND_IN, newName);", "  return personRenameCollision(rec, String(Array.isArray(rec.npcs) && rec.npcs[0] ? rec.npcs[0].name : ''), newName);")]),
+    ('Y17', 'K12-S20 F3: the closed list loses a name reference (connectionsMap[].via)', [(FR, "'connectionsMap[].to', 'connectionsMap[].via', 'frictionPoints[].who'", "'connectionsMap[].to', 'frictionPoints[].who'")]),
+    ('Y18', 'K12-S20 F3: a pass gains a name field the list lacks, asked as <name>', [(PP, '"what": "<1 sentence grievance>" }', '"what": "<1 sentence grievance>", "against": "<name>" }')]),
+    ('Y19', 'K12-S20 F3: a pass gains a name field the list lacks, asked as <the one they blame> (no NAMEISH word)', [(PP, '"what": "<1 sentence grievance>" }', '"what": "<1 sentence grievance>", "against": "<the one they blame>" }')]),
+    ('Y20', 'the guard compares case-blind (a case variant of another\'s name or form refused)', [(PR, "  const full = held.includes(to);\n  if (!full && !forms.includes(to)) return null;", "  const lc = (s) => String(s).toLowerCase(); const full = held.some((h) => lc(h) === lc(to));\n  if (!full && !forms.some((f) => lc(f) === lc(to))) return null;")]),
+]
+tests = ['tests/store/personRenameGuard.test.js', 'tests/components/personNamingRefusal.test.jsx', 'tests/components/personRenameRefusalLine.test.jsx', 'tests/components/editShellPlusDoor.test.jsx', 'tests/components/surveyorInterpretApplyPanel.test.jsx', 'tests/store/addDecreeIntent.test.js', 'tests/store/editSlice.test.js', 'tests/store/personRenameCopyReferences.test.js', 'tests/store/personRenameHeldForms.test.js']
+SRC = ['src/domain/personRename.js', 'src/domain/factionRename.js', 'src/store/settlementRenameHelpers.js', 'src/store/editSlice.js', 'src/components/edit/personNameRefusal.js', 'src/components/settlements/helpers.js', 'src/components/surveyor/InterpretApplyPanel.jsx', 'src/components/settlement/EventComposer.jsx', 'supabase/functions/generate-narrative/prompts.ts']
+def restore(): subprocess.run(['git', 'checkout', '--', *SRC], cwd=W, check=True)
+def run():
+    r = subprocess.run(['npx', 'vitest', 'run', '--maxWorkers=2', *tests], cwd=W, capture_output=True, text=True)
+    log = r.stdout + r.stderr
+    fails = [l.strip() for l in log.splitlines() if l.strip().startswith('×')]
+    summ = [l.strip() for l in log.splitlines() if l.strip().startswith('Tests ') or l.strip().startswith('Test Files ')]
+    return r.returncode, summ, fails
+out = open(sys.argv[2], 'a'); restore()
+if not ONLY:
+    rc, summ, fails = run(); out.write(f'## BASE (no mutant): exit {rc}; {summ}\n' + ''.join(f'  {x[:220]}\n' for x in fails[:8])); out.flush()
+for mid, name, edits in M:
+    if ONLY and mid not in ONLY: continue
+    ok = True
+    for f, old, new in edits:
+        s = open(f).read()
+        if s.count(old) != 1: out.write(f'## {mid} {name}: NOT PLANTED ({s.count(old)} occurrences)\n'); ok = False; break
+        open(f, 'w').write(s.replace(old, new))
+    if ok:
+        rc, summ, fails = run()
+        out.write(f"## {mid} {name}: {'RED' if rc else 'SURVIVES'}, exit {rc}; {summ}\n" + ''.join(f'  {x[:220]}\n' for x in fails[:5]))
+    out.flush(); restore()
+r = subprocess.run(['git', 'status', '--short'], cwd=W, capture_output=True, text=True); out.write('restored; git status: ' + (r.stdout.strip() or 'clean') + '\n')

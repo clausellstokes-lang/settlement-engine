@@ -1,0 +1,10 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING: after queue 17: my mutants (6); the guard's reach census over C, V and the soak
+# (3)/(5); the births of the tip (7); a fresh build and its first paint (7); `tests/lint` whole (7). One heavy run at a time.
+until grep -q "^done" /home/user/r5/out/queue17.progress 2>/dev/null; do sleep 10; done
+python3 /home/user/r5/probes/r6-mutants.py /home/user/wt/mut /home/user/r5/out6/mutants.txt; echo "mutants exit=$?" >> /home/user/r5/out/queue18.progress
+(cd /home/user/wt/t6 && cp /home/user/r5/probes/zz_r6_census.test.js tests/domain/ && env PLANDIR=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans SOAK=1 OUT=/home/user/r5/out6/census.jsonl npx vitest run --maxWorkers=1 tests/domain/zz_r6_census.test.js > /home/user/r5/out6/census.log 2>&1; echo "exit=$?" >> /home/user/r5/out6/census.log; rm -f tests/domain/zz_r6_census.test.js); echo "census done" >> /home/user/r5/out/queue18.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/t6 zz_r124d_births births-t6 all BIRTHS_ONLY=1; echo "births exit=$?" >> /home/user/r5/out/queue18.progress
+(cd /home/user/wt/t6 && npm run build > /home/user/r5/out6/build-t6.log 2>&1; echo "exit=$?" >> /home/user/r5/out6/build-t6.log); echo "build done" >> /home/user/r5/out/queue18.progress
+(cd /home/user/wt/t6 && npx vitest run tests/lint > /home/user/r5/out6/lint-t6.log 2>&1; echo "exit=$?" >> /home/user/r5/out6/lint-t6.log); echo "lint done" >> /home/user/r5/out/queue18.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue18.progress

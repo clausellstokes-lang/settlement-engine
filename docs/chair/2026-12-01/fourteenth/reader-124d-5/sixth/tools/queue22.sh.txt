@@ -1,0 +1,9 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING (7): after queue 21, the builder's touching set (40 files, results/cut3/gates.txt)
+# at the base 20017cd49 and at the tip 412d798ac, each by name (the JSON reporter), one tree at a time.
+until grep -q "^done" /home/user/r5/out/queue21.progress 2>/dev/null; do sleep 10; done
+FILES=$(sed -n '/^## the touching set at f31d53dbb/,/^$/p' /home/user/wt/t6/docs/chair/2026-11-28/twelfth/person-rename/results/cut3/gates.txt | grep '^tests/')
+for T in base t6; do
+  (cd /home/user/wt/$T && npx vitest run --maxWorkers=2 --reporter=json --outputFile=/home/user/r5/out6/slice/slice-$T.json $FILES > /home/user/r5/out6/slice/slice-$T.log 2>&1; echo "exit=$?" >> /home/user/r5/out6/slice/slice-$T.log); echo "slice-$T $(tail -1 /home/user/r5/out6/slice/slice-$T.log)" >> /home/user/r5/out/queue22.progress
+done
+echo "done $(date -u)" >> /home/user/r5/out/queue22.progress

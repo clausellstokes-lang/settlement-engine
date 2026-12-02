@@ -1,0 +1,6 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING: after queue 19, the every-leaf column on the 263 at the tip (its four acts: the
+# drop and its chains now refused where a namesake remains; a free name walks), against the line's rows of queue 13.
+until grep -q "^done" /home/user/r5/out/queue19.progress 2>/dev/null; do sleep 10; done
+bash /home/user/r5/run-probe.sh /home/user/wt/t6 zz_r5_every every-t6 bracket REASONS=1; echo "every-t6 exit=$?" >> /home/user/r5/out/queue20.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue20.progress

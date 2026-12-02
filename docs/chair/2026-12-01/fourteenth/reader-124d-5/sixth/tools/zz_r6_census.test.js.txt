@@ -1,0 +1,35 @@
+// READER 124d (fifth seat), THE SIXTH READING (3) and (5): THE GUARD's REACH, BY ITS OWN FUNCTION, over C, V and the soak.
+// Per town: every candidate name (every stored name, every printed form the record's own printers write for its people and
+// powers), asked of the tip's own `personNamingCollision` (a new person standing in the town): the names it closes; those
+// whose sentence rule the record's own `personNameRewrite` also nulls for the town's first person (the guard must refuse
+// nothing the rule does not); and every person whose BORN name the guard would refuse were they named now, the person left
+// out (L3's born collisions; exact twins, L1). FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { otherNamesOf, printedFormsOf, storedNamesOf, text } from '../../src/domain/townRename.js';
+import { personNamingCollision, personNameRewrite } from '../../src/domain/personRename.js';
+import { birth as soakBirth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+function census(plan, seed, rec) {
+  const all = printedFormsOf(rec, -1);
+  const cand = [...new Set([...storedNamesOf(rec), ...otherNamesOf(rec), ...all.people, ...all.powers, text(rec.name)].map(text).filter(Boolean))];
+  const closed = cand.filter((n) => personNamingCollision(rec, n));
+  const p0 = text(rec.npcs?.[0]?.name);
+  const ruleAlsoNull = p0 ? closed.filter((n) => n !== p0 && personNameRewrite(rec, p0, n) === null).length : null;
+  const ruleMovesYetRefused = p0 ? closed.filter((n) => n !== p0 && personNameRewrite(rec, p0, n) !== null).slice(0, 5) : [];
+  const words = closed.filter((n) => !/\s/.test(n));
+  const names = (rec.npcs || []).map((p) => text(p?.name));
+  const twins = names.filter((n, i) => n && names.indexOf(n) !== i);
+  const bornClosed = [];
+  (rec.npcs || []).forEach((p, i) => { const n = text(p?.name); if (!n) return; const c = personNamingCollision({ ...rec, npcs: rec.npcs.filter((_q, j) => j !== i) }, n); if (c) bornClosed.push({ name: n, holder: c.holder, kind: c.kind, held: c.held }); });
+  appendFileSync(process.env.OUT, JSON.stringify({ plan, seed, people: names.length, candidates: cand.length, closed: closed.length, words: words.length, ruleAlsoNull, ruleMovesYetRefused, twins, bornClosed }) + '\n');
+}
+it('the guard\'s reach', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of (process.env.PLANS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(`${process.env.PLANDIR}/plan-${K}.json`, 'utf8'));
+    for (const row of plan) census(K, row.seed, generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }));
+  }
+  if (process.env.SOAK) { await ensureLaws?.(); for (let i = 0; i < 1000; i += 1) census('soak', `soak1k-${i}`, soakBirth(i).settlement); }
+}, 7200000);

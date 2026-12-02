@@ -1,0 +1,36 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), THE SIXTH READING (4): TOWNS SAVED where this runs (production's master, or the line), some renamed
+// there. For each town of SEEDS: the save entry as the store holds it (born); after its first bracketed person (else its first
+// person) takes a free name;
+// and, where the store takes them (the line, master: no guard), after that person takes its namesake's exact name (a twin) and
+// after the drop to the bare base. One JSON line per saved entry. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const S = () => useStore.getState(); let SAVE = 's'; let seq = 0;
+function open(rec) { seq += 1; SAVE = `save-st-${process.env.TAG}-${seq}`; const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: null }; useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e); }
+const saved = () => { S().persistActiveSaveEdit?.(); const e = clone(S().savedSettlements.find((x) => x.id === SAVE)); e.settlement = clone(S().settlement); return e; };
+it('towns saved here', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = born.npcs.map((n) => n.name);
+    const bi = people.findIndex((n) => BR.test(n)); const i = bi >= 0 ? bi : 0;
+    const qi = bi >= 0 ? people.findIndex((x, j) => j !== i && (BR.exec(x)?.[1] ?? x) === BR.exec(people[i])[1]) : (people.length > 1 ? 1 : -1);
+    const put = (state, extra) => appendFileSync(process.env.OUT, `${JSON.stringify({ tag: process.env.TAG, seed: row.seed, state, ...extra, entry: saved() })}\n`);
+    open(born); put('born', {});
+    if (!people.length) continue;
+    open(born); await S().renameNPC(i, 'Odalric Venn'); await new Promise((r) => setTimeout(r, 5)); put('free', { person: people[i], to: 'Odalric Venn' });
+    if (qi >= 0) {
+      open(born); const r1 = await S().renameNPC(i, people[qi]); await new Promise((r) => setTimeout(r, 5)); put('twin', { person: people[i], to: people[qi], refused: !!r1?.refused });
+      if (BR.test(people[i])) { open(born); const r2 = await S().renameNPC(i, BR.exec(people[i])[1]); await new Promise((r) => setTimeout(r, 5)); put('drop', { person: people[i], to: BR.exec(people[i])[1], refused: !!r2?.refused }); }
+    }
+  }
+}, 3600000);

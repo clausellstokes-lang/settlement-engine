@@ -1,0 +1,61 @@
+// READER 124d (fifth seat), THE SIXTH READING (3) and (5): L6 COUNTED BY ITS PREDICATE, and THE REPLAY NEVER THROWS, at the tip.
+// L6's predicate (a clock-bound town: the composer checks the RECORD at authoring, then the store QUEUES the event; the drain
+// replays it at the tick): two namings of one name, each checked alone against a record that holds neither (B), and a newcomer
+// named by an earlier queued newcomer's bare base (B2), drained by the product's own `drainQueuedEvents`; the batch cart, which
+// reads its own earlier newcomers, as the control. The replay (C, every STEP-th town): every name the guard closes for a new
+// person in the born town, and each one lower-cased, added by a stored log, one by one through `applyEvent` and all at once
+// through the drain: throws, vetoes, refusals by code, persons added. FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import '../../src/domain/events/registryFull.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { otherNamesOf, printedFormsOf, storedNamesOf, text } from '../../src/domain/townRename.js';
+import { personNamingCollision } from '../../src/domain/personRename.js';
+import { eventsNamingCollision } from '../../src/components/edit/personNameRefusal.js';
+import { drainQueuedEvents } from '../../src/domain/events/drainQueuedEvents.js';
+import { applyEvent as domainApplyEvent } from '../../src/domain/events/applyEvent.js';
+const NOW = '2026-12-02T00:00:00.000Z';
+const ev = (id, name) => ({ id, type: 'ADD_NPC', targetId: name, payload: { role: 'Cook' } });
+const drain = (rec, events) => drainQueuedEvents({ queue: events.map((e) => ({ queueId: e.id, saveId: 's', event: e })), saves: [{ id: 's', settlement: rec, campaignState: {} }], now: NOW, tick: 1 });
+const count = (rec, n) => (rec?.npcs || []).filter((p) => text(p?.name) === n).length;
+function town(plan, seed, rec, i) {
+  const row = { plan, seed, people: (rec.npcs || []).length };
+  // B: two namings of one name, each alone against the record
+  const N = 'Odalric Venn';
+  const b = { check1: eventsNamingCollision(rec, [ev('q1', N)]), check2: eventsNamingCollision(rec, [ev('q2', N)]), cart: !!eventsNamingCollision(rec, [ev('q1', N), ev('q2', N)]) };
+  try { const d = drain(rec, [ev('q1', N), ev('q2', N)]); b.refusals = d.refusals.map((r) => r.code); b.drained = d.drainedCount; b.holders = count(d.updates[0]?.settlement, N); } catch (e) { b.threw = String(e?.message || e).slice(0, 200); }
+  row.B = b;
+  // B2: a newcomer, then a second named by the first's bare base
+  const N1 = 'Odalric Venn (the cook)'; const N2 = 'Odalric Venn';
+  const b2 = { check1: eventsNamingCollision(rec, [ev('q1', N1)]), check2: eventsNamingCollision(rec, [ev('q2', N2)]), cart: !!eventsNamingCollision(rec, [ev('q1', N1), ev('q2', N2)]) };
+  try { const d = drain(rec, [ev('q1', N1), ev('q2', N2)]); b2.refusals = d.refusals.map((r) => r.code); b2.drained = d.drainedCount; const out = d.updates[0]?.settlement; b2.both = count(out, N1) === 1 && count(out, N2) === 1; b2.n2IsFormOfN1 = !!personNamingCollision({ ...out, npcs: (out?.npcs || []).filter((p) => text(p?.name) !== N2) }, N2); } catch (e) { b2.threw = String(e?.message || e).slice(0, 200); }
+  row.B2 = b2;
+  // C: the replay of every closed name and its lower case
+  if (i % Number(process.env.STEP || 10) === 0) {
+    const all = printedFormsOf(rec, -1);
+    const cand = [...new Set([...storedNamesOf(rec), ...otherNamesOf(rec), ...all.people, ...all.powers, text(rec.name)].map(text).filter(Boolean))];
+    const closed = cand.filter((n) => personNamingCollision(rec, n));
+    const names = [...new Set([...closed, ...closed.map((n) => n.toLowerCase())])];
+    const c = { names: names.length, closed: closed.length, applyThrows: 0, applyVetoes: {}, added: 0, throwEx: [] };
+    let cur = JSON.parse(JSON.stringify(rec));
+    names.forEach((n, k) => {
+      try {
+        const out = domainApplyEvent({ settlement: cur, systemState: null, event: ev(`r${k}`, n) });
+        if (out.veto) { const code = String(out.veto.code || 'veto'); c.applyVetoes[code] = (c.applyVetoes[code] || 0) + 1; return; }
+        if ((out.nextSettlement?.npcs || []).length === (cur.npcs || []).length + 1) c.added += 1;
+        cur = out.nextSettlement;
+      } catch (e) { c.applyThrows += 1; if (c.throwEx.length < 3) c.throwEx.push(`${n}: ${String(e?.message || e).slice(0, 160)}`); }
+    });
+    try { const d = drain(rec, names.map((n, k) => ev(`d${k}`, n))); c.drainRefusals = {}; d.refusals.forEach((r) => { c.drainRefusals[r.code] = (c.drainRefusals[r.code] || 0) + 1; }); c.drained = d.drainedCount; c.drainAdded = (d.updates[0]?.settlement?.npcs || []).length - (rec.npcs || []).length; } catch (e) { c.drainThrew = String(e?.message || e).slice(0, 200); }
+    row.C = c;
+  }
+  appendFileSync(process.env.OUT, JSON.stringify(row) + '\n');
+}
+it('L6 and the replay', async () => {
+  await loadGenerationLawPayloads();
+  for (const K of (process.env.PLANS || 'C,V').split(',')) {
+    const plan = JSON.parse(readFileSync(`${process.env.PLANDIR}/plan-${K}.json`, 'utf8'));
+    plan.slice(0, Number(process.env.LIMIT || plan.length)).forEach((row, i) => town(K, row.seed, generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }), i));
+  }
+}, 7200000);

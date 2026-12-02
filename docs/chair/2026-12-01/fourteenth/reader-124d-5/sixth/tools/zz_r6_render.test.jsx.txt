@@ -1,0 +1,34 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), THE SIXTH READING (4): THE PAGES RENDERED. Each record of IN (the open probe's records after each
+// act) rendered through the real OutputContainer as the owner sees it, every group, sub-tab and disclosure walked by the repo's
+// own walker (tests/components/pageCensusWalk.shared.mjs, the page census's). Per record: thrown or not; the views; the
+// rendered lines holding a doubled or stacked bracket; the lines holding each person's card name. FACTS only.
+import { afterEach, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { storeFor, walkDossier } from '../components/pageCensusWalk.shared.mjs';
+const mocks = vi.hoisted(() => ({ store: {} }));
+vi.mock('../../src/store/index.js', () => { const useStore = (selector) => selector(mocks.store); useStore.subscribe = () => () => {}; useStore.getState = () => mocks.store; return { useStore }; });
+vi.mock('../../src/lib/supabase.js', () => ({ supabase: {}, isConfigured: false }));
+vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+import OutputContainer from '../../src/components/OutputContainer.jsx';
+const viewport = { matches: false, listeners: new Set() };
+window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: () => {}, removeListener: () => {} })), {});
+afterEach(cleanup);
+const ROWS = readFileSync(process.env.IN, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((r, i) => !process.env.EVERY || i % Number(process.env.EVERY) === 0);
+for (const [n, row] of ROWS.entries()) {
+  it(`render ${n} ${row.from} ${row.seed} ${row.state} ${row.act}`, async () => {
+    const town = row.record; let thrown = null; let views = {};
+    try {
+      mocks.store = storeFor(town, vi.fn);
+      const { container } = render(<OutputContainer settlement={town} />);
+      views = await walkDossier(container, { fireEvent, waitFor, expect });
+    } catch (e) { thrown = String(e?.message || e).slice(0, 300); }
+    const all = Object.values(views).flat();
+    const doubled = all.filter((l) => /\(([^()]+)\)\s*\(\1\)/.test(l) || /\)\s*\(/.test(l));
+    const names = (town.npcs || []).map((p) => p.name);
+    const twins = names.filter((x, i) => names.indexOf(x) !== i);
+    appendFileSync(process.env.OUT, `${JSON.stringify({ from: row.from, seed: row.seed, state: row.state, act: row.act, thrown, views: Object.keys(views).length, lines: all.length, noPanel: Object.values(views).filter((v) => v[0] === '[NO PANEL]').length, doubledLines: doubled.length, doubledEx: doubled.slice(0, 2).map((l) => l.slice(0, 160)), twins })}\n`);
+  }, 180000);
+}

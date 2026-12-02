@@ -1,0 +1,6 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING (3)/(5): after queue 20, L6 counted by its predicate and the replay, every C and V
+# town at the tip (the replay on every 10th).
+until grep -q "^done" /home/user/r5/out/queue20.progress 2>/dev/null; do sleep 10; done
+(cd /home/user/wt/t6 && cp /home/user/r5/probes/zz_r6_queue.test.js tests/domain/ && env PLANDIR=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans STEP=10 OUT=/home/user/r5/out6/queue/queue.jsonl npx vitest run --maxWorkers=1 tests/domain/zz_r6_queue.test.js > /home/user/r5/out6/queue/queue.log 2>&1; echo "exit=$?" >> /home/user/r5/out6/queue/queue.log; rm -f tests/domain/zz_r6_queue.test.js); echo "queue-probe $(tail -1 /home/user/r5/out6/queue/queue.log)" >> /home/user/r5/out/queue21.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue21.progress

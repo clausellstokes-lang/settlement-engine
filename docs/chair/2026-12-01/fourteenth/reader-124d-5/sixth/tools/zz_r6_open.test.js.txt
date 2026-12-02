@@ -1,0 +1,39 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), THE SIXTH READING (4): SAVED TOWNS OPENED HERE (the tip, or the line for towns the tip saved). For
+// each saved entry of IN: `hydrateFromSave` (thrown or not; the record as loaded against the stored one, leaves that differ);
+// then the town's first person with no namesake... or its first person, renamed to a free name and put back (refused or not;
+// the record back byte for byte); for a twin state, one twin renamed away (the record's join: L1). The records after each act,
+// one JSON line each, for the render probe (`zz_r6_render`). FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const S = () => useStore.getState();
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const diffN = (a, b) => { const m = new Map(leaves(b)); let n = 0; for (const [q, t] of leaves(a)) if (m.get(q) !== t) n += 1; return n; };
+it('saved towns opened here', async () => {
+  await loadGenerationLawPayloads();
+  const lines = readFileSync(process.env.IN, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  for (const s of lines) {
+    const entry = clone(s.entry); entry.id = `${entry.id}-opened`;
+    let thrown = null;
+    try { useStore.setState((st) => { st.savedSettlements = [entry]; }); S().hydrateFromSave(entry); } catch (e) { thrown = String(e?.message || e); }
+    const loaded = clone(S().settlement ?? null);
+    const o = { from: s.tag, seed: s.seed, state: s.state, thrown, loadedEqual: JSON.stringify(loaded) === JSON.stringify(s.entry.settlement), loadedOff: loaded ? diffN(loaded, s.entry.settlement) : null, acts: [] };
+    if (loaded && !thrown) {
+      const names = loaded.npcs.map((n) => n.name);
+      const i = s.person ? names.indexOf(s.state === 'free' ? 'Odalric Venn' : s.state === 'twin' ? s.to : s.state === 'drop' ? s.to : s.person) : 0;
+      const at = i >= 0 ? i : 0; const was = names[at];
+      for (const to of ['Bertram Ox', was]) {
+        let r = null; let err = null;
+        try { r = await S().renameNPC(S().settlement.npcs.findIndex((n, j) => j === at), to); await new Promise((z) => setTimeout(z, 5)); } catch (e) { err = String(e?.message || e); }
+        const rec = clone(S().settlement);
+        o.acts.push({ to, err, refused: r && typeof r === 'object' && r.refused ? `${r.refused.kind} ${r.refused.held ? 'held' : 'form'}` : null, card: rec.npcs[at]?.name, others: rec.npcs.map((n) => n.name).filter((n, j) => j !== at && n === rec.npcs[at]?.name).length, backToLoaded: to === was ? JSON.stringify(rec) === JSON.stringify(loaded) : undefined, offFromLoaded: diffN(rec, loaded) });
+        appendFileSync(`${process.env.OUT}.records.jsonl`, `${JSON.stringify({ from: s.tag, seed: s.seed, state: s.state, act: to, record: rec })}\n`);
+      }
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+  }
+}, 3600000);

@@ -1,0 +1,43 @@
+/** @vitest-environment jsdom */
+// READER 124d (fifth seat), THE SIXTH READING: THE REVERSE DOOR. The guard asks whether the NEW name is another's name or printed
+// form; it never asks whether ANOTHER's current name becomes a printed form of the new one. Two people of one town: R renamed to
+// "<P's full name> (the smith)" (P's name becomes R's bare base: the born collision L3 names, made by a DM), then P renamed to a
+// free name, then P's born name put back. After each act: whether the store refused; P's no-id leaves (record) that still hold P's
+// born name; those leaves read by name (the bare base no one bears exactly names R); the put-back. FACTS only.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const S = () => useStore.getState(); let SAVE = 's'; let seq = 0;
+function open(rec) { seq += 1; SAVE = `save-rv-${seq}`; const e = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: null }; useStore.setState((s) => { s.savedSettlements = [e]; }); S().hydrateFromSave(e); }
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const whole = (n) => new RegExp(`(?<![\\p{L}\\p{N}_])${esc(n)}(?![\\p{L}\\p{N}_])(?!\\s*\\()`, 'u');
+it('the reverse door', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8')); const seeds = new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8')));
+  for (const row of plan) {
+    if (!seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = born.npcs.map((n) => n.name);
+    for (let i = 0; i < people.length; i += 1) {
+      const P = people[i]; if (BR.test(P) || P.split(/\s+/).length < 2) continue; // an unbracketed person of two words or more
+      const ri = people.findIndex((x, j) => j !== i && !BR.test(x)); if (ri < 0) continue;
+      const R = people[ri]; const idP = born.npcs[i].id; const idR = born.npcs[ri].id;
+      const bornLeaves = leaves(born).filter(([, t]) => whole(P).test(t)).map(([q]) => q);
+      open(born);
+      const a1 = await S().renameNPC(ri, `${P} (the smith)`); await new Promise((r) => setTimeout(r, 5));
+      const a2 = await S().renameNPC(born.npcs.findIndex((n) => n.id === idP), 'Odalric Venn'); await new Promise((r) => setTimeout(r, 5));
+      const rec2 = clone(S().settlement); const m2 = new Map(leaves(rec2));
+      const staleP = bornLeaves.filter((q) => whole(P).test(m2.get(q) || ''));
+      const a3 = await S().renameNPC(rec2.npcs.findIndex((n) => n.id === idP), P); await new Promise((r) => setTimeout(r, 5));
+      const rec3 = clone(S().settlement);
+      appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, P, R, act1: { to: `${P} (the smith)`, refused: !!a1?.refused, card: rec2.npcs.find((n) => n.id === idR)?.name }, act2: { refused: !!a2?.refused, card: rec2.npcs.find((n) => n.id === idP)?.name, bornLeavesNamingP: bornLeaves.length, stillHoldingPsName: staleP.length, ex: staleP.slice(0, 3).map((q) => `${q}: ${String(m2.get(q)).slice(0, 140)}`) }, act3: { refused: !!a3?.refused, reason: a3?.refused ? `${a3.refused.kind} ${a3.refused.held ? 'held' : 'form'} ${a3.refused.holder}` : null, card: rec3.npcs.find((n) => n.id === idP)?.name, recordAsAfterAct1: null } })}\n`);
+      break; // one person per town
+    }
+  }
+}, 3600000);

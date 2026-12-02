@@ -1,0 +1,19 @@
+#!/bin/bash
+# READER 124d (fifth seat), THE SIXTH READING (4): towns saved at production's master and at the line (the nine act-order towns,
+# born / renamed / a twin / a drop), opened and renamed at the tip, the pages rendered; a town the tip saved, opened at the line.
+# Runs after queue 18 (one heavy run at a time).
+until grep -q "^done" /home/user/r5/out/queue18.progress 2>/dev/null; do sleep 10; done
+PL=/home/user/wt/tip/docs/chair/2026-11-28/twelfth/rename-tail/tools/plans; O=/home/user/r5/out6/stored
+run() { (cd "$1" && cp /home/user/r5/probes/$2 tests/domain/ && env "${@:4}" npx vitest run --maxWorkers=1 tests/domain/$2 > "$O/$3.log" 2>&1; echo "exit=$?" >> "$O/$3.log"; rm -f tests/domain/$2); echo "$3 $(tail -1 $O/$3.log)" >> /home/user/r5/out/queue19.progress; }
+for K in C V; do
+  run /home/user/wt/master zz_r6_save.test.js save-master-$K TAG=master PLAN=$PL/plan-$K.json SEEDS=/home/user/r5/seeds/orders-seeds-$K.json OUT=$O/saved-master.jsonl
+  run /home/user/wt/line zz_r6_save.test.js save-line-$K TAG=line PLAN=$PL/plan-$K.json SEEDS=/home/user/r5/seeds/orders-seeds-$K.json OUT=$O/saved-line.jsonl
+  run /home/user/wt/t6 zz_r6_save.test.js save-tip-$K TAG=tip PLAN=$PL/plan-$K.json SEEDS=/home/user/r5/seeds/orders-seeds-$K.json OUT=$O/saved-tip.jsonl
+done
+run /home/user/wt/t6 zz_r6_open.test.js open-tip-master IN=$O/saved-master.jsonl OUT=$O/opened-tip-from-master.jsonl
+run /home/user/wt/t6 zz_r6_open.test.js open-tip-line IN=$O/saved-line.jsonl OUT=$O/opened-tip-from-line.jsonl
+run /home/user/wt/line zz_r6_open.test.js open-line-tip IN=$O/saved-tip.jsonl OUT=$O/opened-line-from-tip.jsonl
+run /home/user/wt/t6 zz_r6_render.test.jsx render-tip-master EVERY=2 IN=$O/opened-tip-from-master.jsonl.records.jsonl OUT=$O/rendered-tip-from-master.jsonl
+run /home/user/wt/t6 zz_r6_render.test.jsx render-tip-line EVERY=2 IN=$O/opened-tip-from-line.jsonl.records.jsonl OUT=$O/rendered-tip-from-line.jsonl
+run /home/user/wt/line zz_r6_render.test.jsx render-line-tip EVERY=2 IN=$O/opened-line-from-tip.jsonl.records.jsonl OUT=$O/rendered-line-from-tip.jsonl
+echo "done $(date -u)" >> /home/user/r5/out/queue19.progress
