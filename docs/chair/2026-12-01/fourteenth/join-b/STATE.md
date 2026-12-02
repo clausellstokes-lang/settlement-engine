@@ -232,3 +232,35 @@ back to `factionIdFromName(n)`) red 2 of 3.
 
 ## NEXT: the end-of-join registers once, in order (JB-6's pin; A8's count; the pair; the phone-floor rows; the writer-reach door,
 JB-5; the wiring census if stale; the lighting census LAST); then gates (a) to (h); then `JOIN B <sha>`.
+
+## THE END-OF-JOIN REGISTERS (CONFIRMED; each its own commit, in the agreed order; pushed at fdc9cb316)
+
+| commit | register | figure |
+|---|---|---|
+| 09cabefb7 | JB-6: `personRenameAiCopyServerBar` references at narration | 62 -> 63 (127's re-dealt V dp-town-11, `.connectionsMap[7].from`) |
+| 2fcfc0285 | JB-2: A8's src importers of `factionRename.js` | 4 -> 5 (124e's `powerNameHeld.js`) |
+| c553b76f5 | JB-1 (4): the non-cascaded pair | [22, 14] -> [22, 2] (124e +1, 124d -12) |
+| d1ff18757 | JB-3: phone census `/settlements` floored | 866 -> 868 (129 -1, 128 +1, 124e +1, 124d +1) |
+| 72b016e33 | JB-7 / 124e-26: A8's anchored arm records the chair's grant (test only); mutants: a second ledger importer reds, a second use reds | A8 green |
+| 89f985840 | the wiring census | 1497 -> 1498 (124d's own +1) |
+| ac25f35f5 | JB-5: writer-reach `--write`, once | cohort 1365 -> 1365; HOLD 12,726 judged, DARK 1,405, no debt; walker 52/52 |
+| fdc9cb316 | the lighting census, LAST | files 3977, parked 537, credited 3440, titles 32967, suiteTitles 9287 (base + each point's own delta + the seat's test) |
+
+## J3 — THE GATES on fdc9cb316 (CONFIRMED), each against the base 3b04efafc
+
+| gate | at the tip | against the base |
+|---|---|---|
+| (a) births C and V | 1,317 differ: 128 636 and 127 1,115 (434 in both; 681 by 127 alone, 202 by 128 alone); 124e 0; 124d 0; 0 outside | the sum of the stated moves as a union |
+| (b) the points' own test files (128, outside lint and security, with the seat's test and the landing fixture's) and (c)'s spawning tests (128 files, the same list at base and tip), in 22 pieces | 2,447 passed, 18 red: the base's 20 spawning reds less the five golden-master and herald titles (green at the tip; the tip's goldens equal the base's state), plus `worldFactRederive` A7 and `powerEconomyFreshness` A4 (both on the base's whole-suite list), plus ONE new: `storedTitleHonorific127` F3 (JB-8 (1)) | see JB-8 |
+| (c) the import-graph slice | NOT RUN by the chair's word ("SHARDS COVER (c)": the four shards LANDJB2 on fdc9cb316) | — |
+| (d) `tests/lint` whole | 239 files, 3,472 passed, 4 red: proseComposed 1, proseCorpusBytes 2, siteCoherence 1 | the line's four |
+| (e) typechecks (the push hook at fdc9cb316) | full 167 / 167; strict 1,113 / 1,113; eslint 0 errors | at their ceilings |
+| (f) `tests/security` whole | 168 files, 2,194 passed, 0 red, 1 skipped | the base's 2,194 |
+| (g) `npm run build`; first paint raw / gzip / Brotli | 1,215,652 / 388,618 / 326,008 (+4,197 / +1,812 / +1,412 against the base; the points' own raw figures sum to +4,210: 127 +2,201, 124d +1,259, 124e +657, 128 +93). The generation worker 2,760,628 B (+7,725; ceiling 2,579,708, red at the base). The lazy engine chunk 939,075 B (+1,051; ceiling 909,928, red at the base). The same five budget reds as the base; none moved (127-38, 127-40). `personRenameLazy` green; `powerNameMatch.js` lands only in `coherence-lazy` and the two workers, outside the entry's 8-chunk static closure | base 1,211,455 / 386,806 / 324,596 |
+| (h) phone census `/settlements` | 868 by its door (the census green) | the base 865 |
+
+THE SHARDS' NEW REDS (JB-8; placed and sent, nothing committed until the chair's word): (1) `storedTitleHonorific127` F3:
+`personMention.js` 9 (listed 8) is the JSDoc word read as code after 124d's `SENTENCE_BREAK` regex literal holds quote marks;
+`factionRename.js` 2 (listed 0) is 124d's `withLaterMentions` handing `gender` to the pronoun rule. (2) `implementationPackets`
+"discharges a row…": `EM-R2` (128's `enrichNpcCoherence` signature) red at 128's tip; `EM-C4a` (124d's `renameNPC` call) red at
+124d's tip; green at the base and 124e. (3) `powerStructure` F31: `relationshipArchetypes.js` 1 packed line, 127's own (red at its tip).
