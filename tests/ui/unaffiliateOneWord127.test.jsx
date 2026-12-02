@@ -46,16 +46,21 @@ function campaignWithEnvoy() {
 }
 
 describe('127-41: the wanderer row prints the ledger\'s role as her card on the same page prints it', () => {
-  for (const [page, props] of /** @type {const} */ ([['owner\'s', {}], ['players\'', { playerView: true }]])) {
-    test(`the ${page} page: "former Elder Priestess" beneath her card, never "former Elder Priest"`, () => {
-      storeState.campaigns = [campaignWithEnvoy()];
-      storeState.savedSettlements = SAVES;
-      render(<UnaffiliatesSection saveId="sav_athen" settlement={TOWN} {...props} />);
-      const rows = screen.getAllByTestId('unaffiliate-row');
-      expect(rows.length, 'anti-vacuity: her row').toBe(1);
-      expect(rows[0].textContent).toContain('Matrona Kamytzes(former Elder Priestess)');
-    });
-  }
+  /** @param {Record<string, unknown>} props */
+  const herRow = (props) => {
+    storeState.campaigns = [campaignWithEnvoy()];
+    storeState.savedSettlements = SAVES;
+    render(<UnaffiliatesSection saveId="sav_athen" settlement={TOWN} {...props} />);
+    const rows = screen.getAllByTestId('unaffiliate-row');
+    expect(rows.length, 'anti-vacuity: her row').toBe(1);
+    return rows[0].textContent;
+  };
+  test('the owner\'s page: "former Elder Priestess" beneath her card, never "former Elder Priest"', () => {
+    expect(herRow({})).toContain('Matrona Kamytzes(former Elder Priestess)');
+  });
+  test('the players\' page: "former Elder Priestess" beneath her card, never "former Elder Priest"', () => {
+    expect(herRow({ playerView: true })).toContain('Matrona Kamytzes(former Elder Priestess)');
+  });
   test('a person the page holds no card for prints the ledger\'s word as stored', () => {
     storeState.campaigns = [campaignWithEnvoy()];
     storeState.savedSettlements = SAVES;
