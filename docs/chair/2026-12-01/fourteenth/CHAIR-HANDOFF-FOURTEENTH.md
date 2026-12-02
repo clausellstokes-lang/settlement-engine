@@ -1274,3 +1274,24 @@ finding outside the leak; pull request #74.
   two items, 129-S7's one line. PASSED to READER 129 as a delta (asked: its own value search on the files; its import
   case and the near misses; whether redacting the value inside every string can mangle a legitimate string, by an
   export-import round trip on 50 towns and 10 realms).
+- 02:30 UTC on 2026-12-02: **READER 128's DELTA SEAT: A STOPPER ON ab01c1481, CONFIRMED BY RENDER; THE TIP DOES NOT LAND AS IT IS; RULING 128-S10.** A town SAVED
+  before the tip prints the occupation's collaborator sentence TWICE: `src/domain/crisis/crisisHooks.js ::
+  CRISIS_HOOK_SLOTS.occupied` keys on a phrase that the hook text STORED on every earlier town also holds, and the
+  stored sentence is not removed. C dp-city-23 (a line-born record on the tip's own page, Summary / Crisis): "…people
+  who aren't known faces. The occupation's local collaborators include Pilgrim Noll. The occupation's local
+  collaborators include someone the players will recognise."; the line printed one sentence. 6 of the 21 occupied towns
+  of C and V (each with a collaborator cast; the 15 without print the stored text unchanged); the same function feeds
+  the Overview, the Summary and its copied text, the quick guide and the PDF; a newborn town prints right. WHY IT WAS
+  MISSED: every proof of 128 so far was on towns BORN at the tip; the owner's users hold towns SAVED under the old
+  text. **RULED 128-S10:** (1) THE BAR IS THE STORED-RECORD RENDER over the whole class: for every template, hook, slot
+  or pool that 128 touched, the line-born records of C and V (all 1,800: born by the line's code, stored, opened by the
+  tip's) on every surface, against the same record rendered by the line's code: a stored town prints either exactly
+  what the line printed or the tip's new form whole, NEVER both; the count = 0; red first with the 6; other finds told
+  to the chair before they are cured; (2) for the occupied slot: a stored hook that already carries its sentence
+  prints as the line printed it; no stored text rewritten on load; (3) a fixture test with a mutant, and the general arm
+  over a slice that bites; (4) the gates again, then a new tip. The delta reader goes on, and was asked to run that same
+  class itself on ab01c1481 beyond the occupied hook and say what it finds before its FINAL.
+  **A NOTE FOR EVERY OTHER POINT (the chair's, to check at each reading and at the acceptance read):** the same class
+  exists wherever a point changes a printed sentence, a slot or a derived form: 127 (titles and offices on a stored
+  town), 129 (a stored default name; a stored receipt), 124d and 124e (a stored record renamed). The acceptance read of
+  20 opens STORED line-born and master-born towns, not only newborn ones.
