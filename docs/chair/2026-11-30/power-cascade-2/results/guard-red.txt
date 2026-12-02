@@ -1,0 +1,13 @@
+124e-10 (3) THE GUARD, red first on 63cd227d1, Wed Dec  2 03:08:01 UTC 2026
+13:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+15: FAIL  tests/components/workbenchFactionRename.test.jsx > the door refuses a name another entity goes by (POINT 124e, ruling 124e-10 (3)) > another power's name and a person's full name: the sentence is printed, nothi
+16:TestingLibraryElementError: Unable to find role="alert"
+115: FAIL  tests/store/powerRenameGuard.test.jsx > (a) the store's writer refuses, the record untouched > C dp-town-14: "Town Mayor" renamed another power's name, then a person's full name: both refused
+116:AssertionError: Merchant Guilds: expected true to be false // Object.is equality
+134: FAIL  tests/store/powerRenameGuard.test.jsx > (b) the library's writer leaves the save unmoved > withFactionRenamed: another power's name and a person's name come back by reference; a house's name moves
+135:AssertionError: expected { id: 'h', settlement: { …(40) } } to be { id: 'h', settlement: { …(40) } } // Object.is equality
+461: FAIL  tests/store/powerRenameGuard.test.jsx > (c) the library's Edit Names row says it, and applies nothing > the sentence under the field, the name it collides with in it
+462:AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+488: FAIL  tests/store/powerRenameGuard.test.jsx > (e) the event composer offers no name a person goes by > a catalogue power named as a person here is not offered; the rest are
+489:AssertionError: expected [ 'The Trade Compact', …(35) ] to deeply equal [ 'The Merchant Bloc', …(34) ]
+515:      Tests  5 failed | 12 passed (17)
