@@ -6,8 +6,9 @@
  *
  * A power's rename is REFUSED, the record untouched, when the new name is (i) ANOTHER POWER's exact name (until now a silent
  * merge: the two rows then rename as one) or (ii) a PERSON's exact full name (a rename to it and back could rewrite that person
- * in prose). NOT refused: a house's name (the walk: 0 leaves on the record and the copy), a fresh name, the power's own earlier
- * name put back. Held at every authoring door that names a power:
+ * in prose). NOT refused: a fresh name, the power's own earlier name put back. (A house's name, open under 124e-10, is refused
+ * since 124e-13 (b), with every name the cascade's matcher hits inside another entity's: `powerRenameGuardCarried.test.jsx`.)
+ * Held at every authoring door that names a power:
  *   (a) the store's writer (`renameFactionImpl`, the end of the Workbench door's queue): refused with what the name collides with;
  *   (b) the library's writer (`withFactionRenamed`): the save comes back unmoved;
  *   (c) the library's Edit Names row: the sentence is printed under the field and nothing is applied;
@@ -79,10 +80,9 @@ describe('(a) the store\'s writer refuses, the record untouched', () => {
       expect(st.getState().savedSettlements[0].aiData.aiSettlement).toEqual(town);
     }
   }, HEAVY);
-  it('not refused: a house\'s name, a fresh name, the power\'s own earlier name put back', async () => {
+  it('not refused: a fresh name, the power\'s own earlier name put back (a house\'s name: refused since 124e-13 (b))', async () => {
     const i = names().indexOf('Town Mayor');
-    const house = town.institutions.map((/** @type {any} */ x) => x.name).find((/** @type {string} */ n) => n && !names().includes(n));
-    for (const to of [house, 'Zyx Quorum']) {
+    for (const to of ['Zyx Quorum']) {
       const st = storeWith(town);
       expect((await st.getState().renameFaction(i, to)).changed, to).toBe(true);
       expect((await st.getState().renameFaction(i, 'Town Mayor')).changed, `${to} and back`).toBe(true);
@@ -91,7 +91,7 @@ describe('(a) the store\'s writer refuses, the record untouched', () => {
 });
 
 describe('(b) the library\'s writer leaves the save unmoved', () => {
-  it('withFactionRenamed: another power\'s name and a person\'s name come back by reference; a house\'s name moves', () => {
+  it('withFactionRenamed: another power\'s name and a person\'s name come back by reference; a fresh name moves', () => {
     const save = { id: 'h', settlement: clone(town) };
     const other = names().find((/** @type {string} */ n) => n !== 'Town Mayor');
     expect(withFactionRenamed(save, true, town.name, 'Town Mayor', other)).toBe(save);

@@ -175,7 +175,7 @@ function availability(kind, payload, state) {
     }
     // POINT 124e (ruling 124e-10 (3)): a name another power or a person goes by, at admission and again before apply
     const held = powerNameHeldBy(settlement, target.currentName, payload.newName);
-    if (held) return { ok: false, reason: held.kind === 'power' ? 'name_held_by_power' : 'name_held_by_person' };
+    if (held) return { ok: false, reason: held.kind === 'power' ? 'name_held_by_power' : held.kind === 'person' ? 'name_held_by_person' : 'name_carried' };
     return { ok: true };
   }
 

@@ -93,9 +93,10 @@
  * PURE. No store, no persistence, no React. Callers own the write-back.
  */
 
-import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
 import { deepClone } from './clone.js';
 import { factionIdFromName } from '../lib/entities.js';
+// 124e-12 (2): THE ONE MATCHER of a power's name in text, shared with the rename's door (`powerNameHeld.js`)
+import { substitutePowerName, WORD_STARTS, WORD_ENDS, escapeForRegex } from './powerNameMatch.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
 import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
@@ -686,14 +687,6 @@ function rewriteProse(target, key, oldName, newName, tokens = HOLD_TOKENS) {
   return true;
 }
 
-/** NAMES-1 (CN1): a sentence's head (its start, or after its stop and a space) and a word's end, as regex literals (the copy's voice count reads no '!') */
-const SENTENCE_HEAD = /(^|[.?\u0021…]["”')]?\s+)/u.source;
-const WORD_ENDS = /(?![\p{L}\p{N}\p{M}_])/u.source;
-/** a word's start, the whole-word leaf's own boundary (`lib/wholeWord.js :: substituteWholeWord`) */
-const WORD_STARTS = /(?<![\p{L}\p{N}\p{M}_])/u.source;
-/** @param {string} s @returns {string} */
-const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 /**
  * THE NAME AND ITS PROSE FORM FOLLOW TOGETHER (POWERS-16; the chair's ruling (r2): a faction named in a sentence takes
  * its prose form, from one leaf, display/powerSentenceName.js). A sentence written through the leaf holds the power's
@@ -711,64 +704,31 @@ const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * and the person's rules keep theirs, `townRename.js`). Where the old and the new name share their body ("Elder Council"
  * renamed "The Elder Council") the two article forms are written as they stand, never "the The Elder Council", so the
  * rename back finds what it wrote. A text that IS the old name (a name field, a label) takes the new name whole, as typed,
- * on every rename (ruling 124e-6).
+ * on every rename (ruling 124e-6). The forms are the one matcher's (`powerNameMatch.js :: substitutePowerName`), which the door asks too.
  * @param {string} text @param {string} oldName @param {string} newName @returns {string}
  */
 function substituteName(text, oldName, newName, tokens = HOLD_TOKENS) {
-  if (!text.includes('\u27E6')) return substituteCore(text, oldName, newName);
+  if (!text.includes('\u27E6')) return substitutePowerName(text, oldName, newName);
   // THE NARRATIVE SERVER's ID TOKENS (the fourteenth chair's ruling 124e-8 (3)): held out of the prose rule; the power's own
   // (its id is `factionIdFromName(old)`, a key derived from the name) moves to the new name's id and the new name, as ONE
   // keyed move, unless another power of the town derives either id (`tokens.move` false: never pointed at another power)
   const idOld = factionIdFromName(oldName);
   return text.split(AI_TOKEN).map((part, k) => {
-    if (k % 2 === 0) return substituteCore(part, oldName, newName);
+    if (k % 2 === 0) return substitutePowerName(part, oldName, newName);
     const token = /** @type {RegExpMatchArray} */ (part.match(/^\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7$/u));
     // a POWER's name token that does not move keeps its id (never pointed at another power) and its shown name follows by the
     // prose rule, so where it resolves to no power a page prints the name the power now bears (ruling 124e-9 (2b))
     if (token[1] === 'entity' && token[2].startsWith('faction.') && (!tokens.move || token[2] !== idOld)) {
-      return `\u27E6entity:${token[2]}|${substituteCore(token[3], oldName, newName)}\u27E7`;
+      return `\u27E6entity:${token[2]}|${substitutePowerName(token[3], oldName, newName)}\u27E7`;
     }
     if (!tokens.move || token[2] !== idOld) return part;
     // the shown text: the new name where it showed the old (all-lower or all-upper as written); a form of it inside a sentence
     // ("the Martial Alliance") by the prose rule, so the rename back finds what it wrote; a pronoun keeps its word
     const shown = token[1] === 'pronoun' ? token[3] : token[3] === oldName ? newName
       : token[3] === oldName.toLowerCase() ? newName.toLowerCase() : token[3] === oldName.toUpperCase() ? newName.toUpperCase()
-        : substituteCore(token[3], oldName, newName);
+        : substitutePowerName(token[3], oldName, newName);
     return `\u27E6${token[1]}:${factionIdFromName(newName)}|${shown}\u27E7`;
   }).join('');
-}
-
-/** the one substitution over a text holding no token (`substituteName`) @param {string} text @param {string} oldName @param {string} newName @returns {string} */
-function substituteCore(text, oldName, newName) {
-  // NAMES-1 (the seventh chair's ruling CN1 of 2026-11-20): a sentence written through the leaf names the power WITH ITS
-  // ARTICLE ("the Guard" inside a sentence, "The Guard" at its head), so those move to the new name's own article form
-  // ("Stop the Guard from ..." -> "Stop the Military Party from ..."); the older spellings follow, in the same pass
-  if (!oldName || oldName === newName) return text;
-  // a text that IS the old name (a name field, a label: the tension's party roster, the AI copy's roster) takes the new name
-  // WHOLE, exactly as typed, on every rename (READER 124e's stopper, the chair's ruling 124e-6): the sentence forms below
-  // apply only inside longer text, so a head form never lands on a label ("The Independent Bloc" -> "Ashen Hand", never
-  // "The Ashen Hand"; "Military/Guard" typed stays "Military/Guard", never its prose form "The Guard")
-  if (text.trim() === oldName) return text.replace(oldName, () => newName);
-  const bodyOld = powerNameAfterArticle(oldName);
-  const bodyNew = powerNameAfterArticle(newName);
-  const saidOld = powerSentenceName(oldName);
-  const articles = !!(bodyOld && bodyNew);
-  const head = articles ? `(?<=${SENTENCE_HEAD})(?<head>The ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null;
-  const whole = `${WORD_STARTS}(?<whole>${escapeForRegex(oldName)})${WORD_ENDS}`;
-  const wholeFirst = oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`);
-  const forms = [
-    articles ? `${WORD_STARTS}(?<inside>the ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null,
-    ...(wholeFirst ? [whole, head] : [head, whole]),
-    saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(saidOld)})${WORD_ENDS}` : null,
-  ].filter(Boolean);
-  const saidNew = powerSentenceName(newName);
-  return text.replace(new RegExp(forms.join('|'), 'gu'), (/** @type {unknown[]} */ ...m) => {
-    const g = /** @type {{ inside?: string, head?: string, whole?: string }} */ (m[m.length - 1]);
-    if (g.inside !== undefined) return `the ${bodyNew}`;
-    if (g.head !== undefined) return `The ${bodyNew}`;
-    if (g.whole !== undefined) return newName;
-    return saidNew;
-  });
 }
 
 /**

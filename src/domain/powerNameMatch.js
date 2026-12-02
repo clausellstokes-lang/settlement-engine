@@ -1,0 +1,67 @@
+/**
+ * powerNameMatch.js — THE ONE MATCHER OF A POWER's NAME IN TEXT (point 124e; the fourteenth chair's rulings 124e-12 (2) and
+ * 124e-13): the substitution the power's rename cascade runs over every prose leaf (`factionRename.js :: substituteName`, which
+ * holds the narrative server's id tokens out and hands every other part here), and the HIT the rename's door asks before a
+ * name is given (`powerNameHeld.js :: powerNameHeldBy`): a rename to N is refused where the matcher the cascade WOULD RUN for N
+ * as an old name hits inside the name of another named entity of the town. One function, so the door can never refuse less,
+ * or other, than the cascade would later move (held one by `tests/store/powerRenameGuardCarried.test.jsx`).
+ *
+ * THE FORMS, ONE PASS (point 124e U1; NAMES-1, the seventh chair's ruling CN1; ruling 124e-6): the article inside a sentence
+ * ("the Guard"), the article at its head ("The Guard"), the whole stored name, the said form (`powerSentenceName`), as ONE
+ * regular expression over the text as it stood, so nothing written is read again; the whole name goes before the head's
+ * article where it is the longer of two that start at one place. Where the old and the new name share their body the two
+ * article forms are written as they stand. A text that IS the old name takes the new name whole, as typed.
+ *
+ * CASE IS THE MATCHER's OWN (a named limit): case-sensitive, so "watch" stays open beside "Watch".
+ * A leaf: it reads only the prose-form leaf, so the door's lazy chunk and the cascade share it with no new edge.
+ */
+import { powerNameAfterArticle, powerSentenceName } from './display/powerSentenceName.js';
+
+/** NAMES-1 (CN1): a sentence's head (its start, or after its stop and a space) and a word's end, as regex literals (the copy's voice count reads no '!') */
+export const SENTENCE_HEAD = /(^|[.?!…]["”')]?\s+)/u.source;
+export const WORD_ENDS = /(?![\p{L}\p{N}\p{M}_])/u.source;
+/** a word's start, the whole-word leaf's own boundary (`lib/wholeWord.js :: substituteWholeWord`) */
+export const WORD_STARTS = /(?<![\p{L}\p{N}\p{M}_])/u.source;
+/** @param {string} s @returns {string} */
+export const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * The cascade's substitution of a power's name over a text holding no id token.
+ * @param {string} text @param {string} oldName @param {string} newName @returns {string}
+ */
+export function substitutePowerName(text, oldName, newName) {
+  if (!oldName || oldName === newName) return text;
+  if (text.trim() === oldName) return text.replace(oldName, () => newName);
+  const bodyOld = powerNameAfterArticle(oldName);
+  const bodyNew = powerNameAfterArticle(newName);
+  const saidOld = powerSentenceName(oldName);
+  const articles = !!(bodyOld && bodyNew);
+  const head = articles ? `(?<=${SENTENCE_HEAD})(?<head>The ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null;
+  const whole = `${WORD_STARTS}(?<whole>${escapeForRegex(oldName)})${WORD_ENDS}`;
+  const wholeFirst = oldName.length > `The ${bodyOld}`.length && oldName.startsWith(`The ${bodyOld}`);
+  const forms = [
+    articles ? `${WORD_STARTS}(?<inside>the ${escapeForRegex(bodyOld)})${WORD_ENDS}` : null,
+    ...(wholeFirst ? [whole, head] : [head, whole]),
+    saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(saidOld)})${WORD_ENDS}` : null,
+  ].filter(Boolean);
+  const saidNew = powerSentenceName(newName);
+  return text.replace(new RegExp(forms.join('|'), 'gu'), (/** @type {unknown[]} */ ...m) => {
+    const g = /** @type {{ inside?: string, head?: string, whole?: string }} */ (m[m.length - 1]);
+    if (g.inside !== undefined) return `the ${bodyNew}`;
+    if (g.head !== undefined) return `The ${bodyNew}`;
+    if (g.whole !== undefined) return newName;
+    return saidNew;
+  });
+}
+
+/** a new name no text holds (a control character), so every hit shows as a change */
+const PROBE = '\u0001';
+
+/**
+ * Whether the cascade, renaming a power called `oldName`, would move anything in `text`: the cascade's own substitution, run
+ * to a name no text holds.
+ * @param {string} text @param {string} oldName @returns {boolean}
+ */
+export function powerNameHits(text, oldName) {
+  return typeof text === 'string' && !!oldName && substitutePowerName(text, oldName, PROBE) !== text;
+}

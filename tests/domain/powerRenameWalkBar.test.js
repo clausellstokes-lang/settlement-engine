@@ -1,16 +1,24 @@
 /**
- * tests/domain/powerRenameWalkBar.test.js — POINT 124e, the fourteenth chair's ruling 124e-9 (1): THE BAR OF THE WALK, a slice.
+ * tests/domain/powerRenameWalkBar.test.js — POINT 124e, the fourteenth chair's rulings 124e-9 (1) and 124e-13 (4), (d): THE BAR
+ * OF THE WALK, a slice.
  *
- * The walk (`docs/chair/2026-11-30/power-cascade-2/results/cut2/`) ran every chain of 2 to 4 renames, ending back, on twenty
- * powers, the record and the AI copy. This holds its bar for the chains that pass through NO name another POWER holds (that
- * class merges two rows: the line's own collision, named): a fresh name ("Zyx Quorum"), a third ("Ashen Hand"), a HOUSE's name,
- * back. THE SLICE: every power of C dp-town-14 (F2's "Military/Guard", F3's host) and V dp-city-32 (F7's titled tension, F6's
- * possessive, the article-born rosters), 30 chains a power; the copy built as the server builds it (its own passes over a
- * refinement that rewrites every string, then its entity tokens). WHY IT BITES: on the line the copy does not come back through
- * a house's name (the walk: 2,240 leaves) and every token of a renamed power resolves to none until it is renamed back; 124e-2's
- * copy wrote "The <body>" into names. Held, after every act: every power token resolves to the power it named at birth; no leaf
- * holds a doubled form; at the chain's end the record and the copy are their births, byte for byte (the stored kind aside).
- * People's names are left to the walk (a power renamed to a person's name and back is the line's own collision there).
+ * The walk (`docs/chair/2026-11-30/power-cascade-2/results/`) runs every chain of acts on twenty powers of the proof towns, the
+ * record and the AI copy, each act asking the rename's door first. THE SLICE: every power of C dp-town-14 (F2's
+ * "Military/Guard", F3's host) and V dp-city-32 (F7's titled tension, F6's possessive, the article-born rosters); the copy built
+ * as the server builds it (its own passes over a refinement that rewrites every string, then its entity tokens).
+ *   (1) THE ACTS THE DOOR LETS THROUGH: every chain of 1 to 4 over a fresh name ("Zyx Quorum"), a second ("Ashen Hand"), a third
+ *       ("Brass Lantern") and back, each act unlike the last. Held AFTER EVERY ACT (124e-13 (d)): the door lets it through;
+ *       CONSERVATION: for every OTHER named entity (power, person, house, quarter, the town), the leaves holding its name as
+ *       written (whole; a power's prose and article forms too), outside the renamed power's own name, are the same leaves as at
+ *       birth, record and copy (a name equal to the power's own born name aside: 124e-13 (a)); every power token resolves to the
+ *       power it named at birth; no leaf holds a doubled form. At a chain's end on the power's own name: the record and the copy
+ *       are their births, byte for byte (the stored kind aside).
+ *   (2) THE ACTS THE DOOR REFUSES (124e-10 (3), 124e-12 (2), 124e-13 (b)): at birth and after a fresh name, one carried act of
+ *       each kind (a bare word of another power's, a person's, a house's, a quarter's name, the town's name), a house's exact
+ *       name, another power's exact name, a person's full name: each refused, and the library's writer hands the save back
+ *       unmoved, so the chain stops there, byte-equal.
+ * WHY IT BITES: on the line the copy did not come back and every token of a renamed power resolved to none; through a house's
+ * name a later rename moved the house's prose (READER 124e-2); 124e-2's copy wrote "The <body>" into names.
  */
 import { describe, test, expect, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -19,6 +27,8 @@ import { applyFactionRenameToSettlement, powerRenameOfAiCopy } from '../../src/d
 import { applyPowerRenameToAiData } from '../../src/lib/narrativeMutations.js';
 import { factionIdFromName } from '../../src/lib/entities.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
+import { powerNameHeldBy } from '../../src/domain/powerNameHeld.js';
+import { powerNameAfterArticle, powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
 import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
 import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
 
@@ -64,66 +74,109 @@ beforeAll(async () => {
   born['V dp-city-32'] = generateSettlementPipeline(birthConfig({ ...V_CITY }), null, { seed: 'dp-city-32', customContent: {} });
 }, HEAVY);
 
-describe('the walk\'s bar, chains through no other power\'s name', () => {
+/** an entity's name as written (whole; a power's prose and article forms) @param {string} e @param {boolean} power */
+const formsOf = (e, power) => [...new Set([e, ...(power ? [powerSentenceName(e), `the ${powerNameAfterArticle(e)}`, `The ${powerNameAfterArticle(e)}`] : [])].filter((f) => f.length > 2))];
+/** @param {any} rec @param {string} P @returns {Record<string, string[]>} the town's named entities other than power P, by kind */
+const othersOf = (rec, P) => ({
+  power: rec.powerStructure.factions.map((/** @type {any} */ f) => f.faction).filter((/** @type {string} */ n) => n !== P),
+  person: rec.npcs.map((/** @type {any} */ n) => n.name).filter(Boolean), house: rec.institutions.map((/** @type {any} */ i) => i.name).filter(Boolean),
+  quarter: (rec.spatialLayout?.quarters || []).map((/** @type {any} */ q) => q.name).filter(Boolean), town: [rec.name],
+});
+/**
+ * CONSERVATION: the leaves (changed since birth) where another entity's written name, outside the power's own name, came or went
+ * @param {Map<string, string>} born @param {any} now @param {Array<{ name: string, forms: string[] }>} ents @param {string} ownBorn @param {string} ownNow
+ */
+function moved(born, now, ents, ownBorn, ownNow) {
+  /** @type {string[]} */ const out = [];
+  const n = new Map(leaves(noKind(now)));
+  for (const p of new Set([...born.keys(), ...n.keys()])) {
+    const o = born.get(p) ?? ''; const t = n.get(p) ?? '';
+    if (o === t) continue;
+    const os = o.split(ownBorn).join('\u0000'); const ts = t.split(ownNow).join('\u0000');
+    for (const e of ents) if (e.name !== ownBorn && e.forms.some((f) => os.includes(f) !== ts.includes(f))) out.push(`${e.name} at ${p}: ${t.slice(0, 100)}`);
+  }
+  return out;
+}
+
+describe('(1) the walk\'s bar over the acts the door lets through, held after every act', () => {
   for (const town of ['C dp-town-14', 'V dp-city-32']) {
-    test(`${town}: every power, every chain of 2 to 4 over a fresh name, a third, a house's name, back`, () => {
+    test(`${town}: every power, every chain of 1 to 4 over a fresh name, a second, a third, back`, () => {
       const rec0 = born[town];
       const copy0 = narrated(rec0);
-      const house = rec0.institutions.map((/** @type {any} */ i) => i.name).find(Boolean);
       const tokens0 = [...JSON.stringify(copy0).matchAll(TOKEN)].map((m) => rowOf(copy0, m[1]));
       expect(tokens0.filter((r) => r >= 0).length, 'the copy carries power tokens').toBeGreaterThan(0);
       const born0 = { rec: new Map(leaves(noKind(rec0))), copy: new Map(leaves(noKind(copy0))) };
       /** @type {string[]} */ const failures = [];
-      let chains = 0;
+      let acts = 0;
       for (const [fi, row] of rec0.powerStructure.factions.entries()) {
         const P = row.faction;
-        /** @type {Record<string, string>} */ const A = { N: 'Zyx Quorum', X: 'Ashen Hand', H: house, P };
-        /** @type {string[][]} */ const all = [];
-        const grow = (/** @type {string[]} */ c) => { if (c.length >= 2 && c.at(-1) === 'P') all.push(c); if (c.length === 4) return; for (const k of Object.keys(A)) if (k !== c.at(-1) && (c.length || k !== 'P')) grow([...c, k]); };
-        grow([]);
-        for (const chain of all) {
-          chains += 1;
-          let rec = rec0; let ai = { aiSettlement: copy0, aiDailyLife: null };
-          for (const k of chain) {
-            const from = rec.powerStructure.factions[fi].faction;
-            const next = clone(rec);
-            applyFactionRenameToSettlement(next, from, A[k], { storeKind: true });
-            ai = applyPowerRenameToAiData(ai, powerRenameOfAiCopy(next, from, A[k], { storeKind: true }));
-            rec = next;
+        const ents = Object.entries(othersOf(rec0, P)).flatMap(([kind, ns]) => ns.map((name) => ({ name, forms: formsOf(name, kind === 'power') })));
+        /** @type {Record<string, string>} */ const A = { N: 'Zyx Quorum', X: 'Ashen Hand', Y: 'Brass Lantern', P };
+        const visit = (/** @type {{ rec: any, ai: any }} */ s, /** @type {string[]} */ chain) => {
+          if (chain.length === 4) return;
+          for (const k of Object.keys(A)) {
+            if (k === chain.at(-1) || (!chain.length && k === 'P')) continue;
+            const c = [...chain, k].join('>');
+            const from = s.rec.powerStructure.factions[fi].faction;
+            if (powerNameHeldBy(s.rec, from, A[k])) { failures.push(`${P} ${c}: the door refused ${A[k]}`); continue; }
+            acts += 1;
+            const rec = clone(s.rec);
+            applyFactionRenameToSettlement(rec, from, A[k], { storeKind: true });
+            const ai = applyPowerRenameToAiData(s.ai, powerRenameOfAiCopy(rec, from, A[k], { storeKind: true }));
             const now = [...JSON.stringify(ai.aiSettlement).matchAll(TOKEN)].map((m) => rowOf(ai.aiSettlement, m[1]));
-            if (now.some((r, i) => tokens0[i] >= 0 && r !== tokens0[i])) failures.push(`${P} ${chain.join('>')} at ${k}: a token no longer resolves to its power`);
-            for (const [side, v] of /** @type {Array<[string, any]>} */ ([['record', rec], ['copy', ai.aiSettlement]])) {
+            if (now.some((r, i) => tokens0[i] >= 0 && r !== tokens0[i])) failures.push(`${P} ${c}: a token no longer resolves to its power`);
+            for (const [side, v, b0] of /** @type {Array<[string, any, Map<string, string>]>} */ ([['record', rec, born0.rec], ['copy', ai.aiSettlement, born0.copy]])) {
+              for (const m of moved(b0, v, ents, P, A[k])) failures.push(`${P} ${c}: ${side} moved another entity's name: ${m}`);
               for (const [p, t] of leaves(noKind(v))) {
-                const was = /** @type {Map<string, string>} */ (side === 'record' ? born0.rec : born0.copy).get(p) ?? '';
-                if (t !== was && DOUBLE.test(t) && !DOUBLE.test(was)) failures.push(`${P} ${chain.join('>')} at ${k}: ${side} doubled ${p}: ${t.slice(0, 120)}`);
+                const was = b0.get(p) ?? '';
+                if (t !== was && DOUBLE.test(t) && !DOUBLE.test(was)) failures.push(`${P} ${c}: ${side} doubled ${p}: ${t.slice(0, 120)}`);
               }
             }
+            if (k === 'P' && JSON.stringify(noKind(rec)) !== JSON.stringify(noKind(rec0))) failures.push(`${P} ${c}: the record not back`);
+            if (k === 'P' && JSON.stringify(noKind(ai.aiSettlement)) !== JSON.stringify(noKind(copy0))) failures.push(`${P} ${c}: the copy not back`);
+            visit({ rec, ai }, [...chain, k]);
           }
-          if (JSON.stringify(noKind(rec)) !== JSON.stringify(noKind(rec0))) failures.push(`${P} ${chain.join('>')}: the record not back`);
-          if (JSON.stringify(noKind(ai.aiSettlement)) !== JSON.stringify(noKind(copy0))) failures.push(`${P} ${chain.join('>')}: the copy not back`);
-        }
+        };
+        visit({ rec: rec0, ai: { aiSettlement: copy0, aiDailyLife: null } }, []);
       }
       expect(failures.slice(0, 8)).toEqual([]);
-      expect(chains).toBeGreaterThanOrEqual(30 * 4);
+      expect(acts).toBeGreaterThanOrEqual(120 * 4);
     }, HEAVY);
   }
 });
 
-describe('the walk\'s refused acts (ruling 124e-10 (3)): a chain through a name another power or a person goes by stops there', () => {
+describe('(2) the walk\'s refused acts: a chain through a name the door refuses stops there, byte-equal', () => {
   for (const town of ['C dp-town-14', 'V dp-city-32']) {
-    test(`${town}: every power renamed to every other power's name and every person's full name is refused, the record unmoved`, () => {
-      const rec = born[town];
-      const save = { id: 's', settlement: rec };
-      const powers = rec.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
-      const people = rec.npcs.map((/** @type {any} */ n) => n.name).filter(Boolean);
-      /** @type {string[]} */ const moved = [];
+    test(`${town}: at birth and after a fresh name, a carried word of each kind, a house's, another power's and a person's whole name: refused, the save unmoved`, () => {
+      const rec0 = born[town];
+      /** @type {string[]} */ const failures = [];
+      const kinds = new Set();
       let acts = 0;
-      for (const P of powers) for (const to of [...powers.filter((/** @type {string} */ n) => n !== P), ...people]) {
-        acts += 1;
-        if (withFactionRenamed(save, true, rec.name, P, to) !== save) moved.push(`${P} -> ${to}`);
+      for (const row of rec0.powerStructure.factions) {
+        const P = row.faction;
+        const o = othersOf(rec0, P);
+        const own = new Set(P.split(/[\s/,()'’-]+/));
+        const names = new Set(Object.values(o).flat());
+        /** a bare word of a name of this kind, not one of the power's own words nor a whole name @param {string[]} ns */
+        const wordOf = (ns) => ns.flatMap((n) => n.split(/[\s/,()'’-]+/)).find((w) => w.length >= 4 && !own.has(w) && !names.has(w));
+        const acts0 = /** @type {Array<[string, string | undefined]>} */ ([['a power\'s word', wordOf(o.power)], ['a person\'s word', wordOf(o.person)], ['a house\'s word', wordOf(o.house)],
+          ['a quarter\'s word', wordOf(o.quarter)], ['the town\'s name', rec0.name], ['a house\'s name', o.house.find((h) => !o.power.includes(h))],
+          ['another power\'s name', o.power[0]], ['a person\'s name', o.person[0]]]);
+        const fresh = clone(rec0);
+        applyFactionRenameToSettlement(fresh, P, 'Zyx Quorum', { storeKind: true });
+        for (const [state, cur] of /** @type {Array<[any, string]>} */ ([[rec0, P], [fresh, 'Zyx Quorum']])) {
+          for (const [what, to] of acts0) {
+            if (!to) continue;
+            acts += 1; kinds.add(what);
+            const save = { id: 's', settlement: state };
+            if (!powerNameHeldBy(state, cur, to)) failures.push(`${P} as ${cur} -> ${to} (${what}): not refused`);
+            if (withFactionRenamed(save, true, state.name, cur, to) !== save) failures.push(`${P} as ${cur} -> ${to} (${what}): the save moved`);
+          }
+        }
       }
-      expect(moved.slice(0, 5)).toEqual([]);
-      expect(acts).toBeGreaterThan(powers.length * 5);
+      expect(failures.slice(0, 8)).toEqual([]);
+      expect(kinds.size).toBe(8);
+      expect(acts).toBeGreaterThan(rec0.powerStructure.factions.length * 12);
     });
   }
 });
