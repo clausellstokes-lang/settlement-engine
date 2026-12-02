@@ -52,6 +52,7 @@ const P = Object.freeze({
   saved: 'PLANTED-saved-config-replay-seed',
   savedPlain: 'PLANTED-saved-config-plain-seed',
   regen: 'PLANTED-history-reroll-seed',
+  identity: 'PLANTED-identity-seed',
   receipt: 'PLANTED-receipt-seed',
   evidence: 'PLANTED-receipt-evidence',
   realmId: 'PLANTED-realm-provisional-id',
@@ -93,10 +94,15 @@ const NAMED_SURVIVORS = Object.freeze({
   // is reset on import). Read as an id for name and back-link lookups; parsed only by the export
   // redaction (lib/exportSeedStrip.js); nothing generates from it.
   realmId: 'id-only',
+  // The record's `identity.seed` (ruling 129-S16 (3)). Its readers are the traditions' key
+  // (domain/traditions/politics.js, genesis.js): `_seed ?? id ?? identity.seed`. The import drops
+  // `_seed` and every imported record holds an id (normalization mints one), so the key is the id
+  // and this value is never reached (asserted below).
+  identity: 'behind-the-id',
 });
 
 /** The structured import restores no lifecycle (the distrust reset), so no snapshot rides in. */
-const STRUCTURED_SURVIVORS = Object.freeze(['evidence', 'receipt', 'regen', 'strayRoot']);
+const STRUCTURED_SURVIVORS = Object.freeze(['evidence', 'identity', 'receipt', 'regen', 'strayRoot']);
 
 const town = (over = {}) => ({
   name: 'Plantford', tier: 'town',
@@ -104,6 +110,7 @@ const town = (over = {}) => ({
   config: { settType: 'town', _seed: P.config, seed: P.configPlain },
   _config: { settType: 'town', _seed: P.saved, seed: P.savedPlain },
   _regenSeed: P.regen,
+  identity: { seed: P.identity },
   generationCoherenceReceipt: {
     seed: P.receipt,
     findings: [{ path: 'seed', detail: 'Deterministic replay seed is recorded.', evidence: P.evidence }],
@@ -192,6 +199,9 @@ describe('the planted-value walk (129-S10)', () => {
     expect(JSON.stringify(written).includes('Plantford (before)'), 'anchor: the walk reads the snapshot').toBe(true);
     const found = survivors(written);
     expect(placesOf(found), JSON.stringify(found, null, 1)).toEqual(Object.keys(NAMED_SURVIVORS).sort());
+    // the traditions' key reaches `identity.seed` only on a record with no id: every imported town has one
+    const town = written.library.find((row) => row.name === 'Plantford');
+    expect(typeof town?.settlement?.id === 'string' && town.settlement.id !== '', 'an imported town holds an id').toBe(true);
   });
 
   test('THE STRUCTURED IMPORT: only the named survivors keep a planted value, in what it would persist', async () => {
