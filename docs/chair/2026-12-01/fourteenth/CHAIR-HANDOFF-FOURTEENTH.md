@@ -1355,3 +1355,23 @@ finding outside the leak; pull request #74.
   21:52 bytes and after its first step: 14 roads work, 5 direct doors shut, the rest of the chain 0 failures, the same
   end in all three) is HELD: the owner gets BYTES once the reader has judged the last tip. The reader is sent ONE sha
   for S10 and S11 together.
+- 02:45 UTC on 2026-12-02: **PERSON-RENAME 4's G0 (MEASURED before anything is built, on C dp-hamlet-139; its branch at 20017cd49): 10 ROADS BY WHICH A PERSON IS
+  NAMED OR RENAMED; RULING K12-S22.** Five a person drives: three RENAMES through one domain seam (the Library's "Edit
+  names"; the card editor; a staged rename no component queues) and two NAMINGS outside it (the editor's add-person
+  decree; the event that adds a person or assigns to an unknown name). Today each takes both colliding kinds, and the
+  Library's road shows NOTHING when a rename does nothing. Five no person drives: a successor and tick founders (an
+  engine-drawn name; may collide, read only); generation, reroll, regenerate (namesakes are born); import and undo (the
+  whole record as held; no new pair); the AI copy and neighbour saves (follow the record); the AI narrative, Foundry,
+  canon (no rename). ONE guard function covers the three renames, called at the seam and NOT inside the cascade (the AI
+  copy pass and the legacy-state tests call the cascade raw). Planted in scratch: 13 tests red in 4 of the 26 rename
+  test files, every one using a colliding rename as SET-UP. `ACK K12-S21`. **RULED K12-S22:** (1) the comparison is
+  against every card, the dead included (the join by name reads no status); (2) the 13 tests reach their state by the
+  raw cascade, every assertion kept, a refusal assertion added beside each, each listed in the TIP (a change of set-up,
+  not a weakening); (3) the two naming doors take THE SAME CHECK, each refusing visibly in its own form (the event door
+  as the faction door already vetoes); the Library's road says the refusal too; (4) the editor's frozen set of refusal
+  words 7 to 9 by its door; every new sentence on the owner's veto list with a render; first paint inside the signed
+  +1,000. The engine's own roads are outside the guard on purpose; if one can make an exact twin, that is L2's source:
+  counted and named, not cured here. Its counts (names closed per town; born collisions) come before it builds further.
+- 02:45 UTC on 2026-12-02: SEED-CUT `ACK 129-S8`, `ACK 129-S9` (it holds S5 to S9). Committed locally: 129-S7 (13dea33fc); 129-S6's first item (b5f236ea2): the
+  town page offers no Import on the owner's own closed town but "Forge your own"; the map page now does the same, by
+  render, two mutants; it was not silent before (a refusal notice). It builds 129-S9's cure, then one TIP.
