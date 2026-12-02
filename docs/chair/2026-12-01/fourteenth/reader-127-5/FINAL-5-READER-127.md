@@ -202,7 +202,34 @@ four women's titles (P3, P13: face-free by design and test), the base for a free
   envoy road: N3); 127-20's edge (true: P12). [PENDING: safetyReaderBytes, first paint, the title-door guard]
 
 ## (11) THE WHOLE WORD, AND THE CHAIR'S RULINGS 127-33 TO 127-38
-[PENDING]
+**The print-time design holds where the mint did not.** The mint failed because the rules that read `role` are an open class and
+a missed rule changes the TOWN (F1, F2). Measured here, every rule reads at the tip what it read at the line for every record born
+or saved at the line, at master or at this tip: 0 stored role leaves outside the 45; 0 of 26,900 rerolls differ seed for seed; the
+title-roles 11 = 11; the wound heals 158 of 158; the twin 0 on every rule arm; the pulse writes 0 roles in 900 ticks. And the print
+side is enumerable and checkable: over every woman holder of my corpora and every surface I could render (about 30 million lines),
+her form 0 wrong, 0 doubled. What the door's design does NOT reach: records that cross trees (N1 the roll-back, N2 the earlier tips),
+a door output that a writer stores (N3 the ledger; the stored sentences), and readers of the TITLE outside the door (N5).
+**What measurement would show it does not hold:** (a) any rule, now or later, that reads a string the door wrote into the record
+(the ledger's `identityFacets.role`, a contact sentence, a qualified name): today none does (names only), so a guard that no rule
+reads those leaves by their words would keep it so; (b) a release opened by a tree without the door (N1) or a record from a tree
+that minted into `role` (N2): measured here, both misfire; (c) a narrated page: the AI is handed the base word (19 of 20 towns would
+show both words) until the edge reads the door.
+
+- **127-33 RIGHT, confirmed by measurement; BLIND to the stored title crossing trees** (N1: her form still sits in `title`, which
+  the line's rules read by its words) and to records of the earlier 127 tips (N2: no migration).
+- **127-34 RIGHT in kind; the builder's arm TOO NARROW for its own words** ("every woman holder"): 74 towns, 14 office holders and
+  101 title-role women, its oracle in a tool (`tools/twin127/cmp35.mjs`, independent of `src`: no import) that counts a line holding
+  both words as right. My arm over every woman holder (144 office, 813 title-role, 714 towns) finds 0 wrong and 0 doubled, so the gap
+  is coverage, not outcome. "Guards made moot removed with their reason": right for every record this tip writes; the removed
+  "127-27 (1) the office minted in her form misses no rule" block guarded exactly N2's class (lane-only). The fingerprint stated.
+- **127-35** (1), (2), (4), (5), (6), (8) RIGHT and met. **(3) TOO WIDE as worded** ("the door is never called where a string is
+  written into the record"): the tip calls it in nine writers (the stored contact sentence, goal sentences, second mentions, the
+  pressure sentence, cross-town conflicts, the event narration, the legitimacy line, the qualified name, the envoy identity); its
+  purpose (no rule reads a printed word) holds on measurement everywhere but the envoy road, where no rule reads it either (N3).
+  **(7)**: the hard cases' "each prints the LINE's word" is false for the envoy road (N3).
+- **127-36** (1) met by my own two measurements (0 and 0). (2) met for the door (P1-P13); **blind** to readers of the title outside
+  the door (N5 (a) the tradition presider prints a DM's title where the line printed the face; (b) the honorific, named).
+- **127-37 / 127-38:** [PENDING my builds]
 
 ## WHAT I DID NOT CHECK
 A real browser (jsdom only); Foundry inside Foundry; the react-pdf binary and the World Book's PDF painter (models and text read; the

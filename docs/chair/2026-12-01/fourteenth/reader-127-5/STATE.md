@@ -24,11 +24,15 @@ Context was resumed from a summary at 06:17 UTC; COMMON-FOURTEENTH, the start fi
 - (6) The narrator is handed the stored word (20 towns); the stale edge bundle prints the base word; the door adds one input.
 - FINDINGS so far: N1 roll-back, N2 earlier-127 saves, N3 envoy road into the ledger, N4 players' page two words on one card.
 
-## RUNNING (06:19)
-- `renders.sh`: R6 (line code on tip-saved pages + surfaces), R7 (master saves at line and tip); then `after-renders.sh`: the
-  searches (975 towns), the plants P (17) at tip and line; then `final.sh`: the slice at the tip, builds line/tip + closure +
-  VERIFY_DIST, `tests/lint` whole, the two typechecks, the mutant control and my 22 mutants. One heavy run at a time.
+## RUNNING (07:20)
+- 07:19: the queued chain (renders -> searches -> plants -> final.sh) was STOPPED by the session's two-hour limit on one background
+  command, 52 minutes into the slice (1,259 files in ONE run, no output yet); final.sh's builds, lint, typechecks and mutants never
+  started; the mutant worktree is clean (the slice ran unmutated). Re-planned as separate jobs, each under two hours, one heavy at a
+  time: A builds line/tip + closure + VERIFY_DIST (running 07:19); B `tests/lint` whole + both typechecks at the tip; C the mutant
+  control, my 22 mutants, the 7 page-test mutants; D the slice in four parts; E the tip's reds re-run at the line by name, and the
+  safety reader probe at line and tip.
+- DONE since 06:19 (CONFIRMED): R6 roll-back rendered (two words: 84 of 107 people, 77 of 80 towns); R7 master saves (veto rows
+  only); both searches (1,303 people, 0 misses); 17 plants (the door never put a DM's title in a role's place; N5 found).
 
 ## NEXT
-oracle5s rollback on R6; R7 masked compare; plants (4); searches (5); slice vs the line's 60 known reds; build figures (9);
-lint/typechecks (8); mutants (7); then FINAL-5, the notifications, the push, ONE report.
+Step A's figures (9); then B, C, D, E in that order; then FINAL-5 (7)-(9) and the verdict, notifications, push, ONE report.
