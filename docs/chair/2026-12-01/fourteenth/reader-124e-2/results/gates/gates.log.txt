@@ -21,3 +21,12 @@
 07:33:39 START lint-base (by hand)
 07:40:53 DONE lint-tip exit 1
 07:54:47 DONE lint-base exit 1
+09:07:08 ADDENDUM START lint-tip2
+09:12:34 walk3-b (metropolis powers) stopped for memory
+09:15:34 walk3-a2 (city-39) stopped for memory after its finished powers
+09:18:31 START build-tip2
+09:20:24 DONE build-tip2 exit 0
+09:28:29 walk3-a1 and walk3-c stopped (time and load: the mutants' and lint's quiet run)
+09:44:47 DONE lint-tip2 exit 1
+09:45:11 START lint-tip2 (re-run alone: the first run lost three workers to memory and timed out eight tests while the walk, the mutants and the replays ran)
+10:03:14 DONE lint-tip2 (alone) exit 1

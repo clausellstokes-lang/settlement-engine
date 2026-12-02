@@ -1,0 +1,7 @@
+nodes by class {'L-THE': 5398, 'POSSESSIVE': 1332, 'L-BARE': 68}
+leaves by class {('L-THE', 'copy'): 10888, ('POSSESSIVE', 'rec'): 1332, ('POSSESSIVE', 'copy'): 1332, ('L-BARE', 'copy'): 136}
+ ex ('L-THE', 'copy') ('C:dp-town-14', 'Town Mayor', 'N>X>TF>N', '.frictionPoints[1].who', 'Town Mayor and Merchant Guilds', 'The Zyx Quorum and Merchant Guilds')
+ ex ('POSSESSIVE', 'rec') ('V:dp-city-32', 'Council of Syndics', 'N', '.pressureSentence', "The Council of Syndics' hold on Wuzhen is weaker than it looks from outside.", "The Zyx Quorum' hold on Wuzhen is weaker than it looks from outside.")
+ ex ('POSSESSIVE', 'copy') ('V:dp-city-32', 'Council of Syndics', 'N', '.pressureSentence', "The Council of Syndics' hold on Wuzhen is weaker than it looks from outside. ⟨r⟩", "The Zyx Quorum' hold on Wuzhen is weaker than it looks from outside. ⟨r⟩")
+ ex ('L-BARE', 'copy') ('soak:soak1k-268', 'Monster Hunters / Adventurers', 'N>X>N>P', '.thesis', '⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦ent', '⟦entity:faction.military_guard|Military/Guard⟧, ⟦entity:faction.noble_families|Noble Families⟧, ⟦entity:faction.royal_authority|Royal Authority⟧, ⟦entity:faction.merchant')
+OUTSIDE leaves 0

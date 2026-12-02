@@ -1,0 +1,120 @@
+    172|       }
+    173|     }
+    174|     expect(drift).toEqual([]);
+       |                   ^
+    175|   });
+    176|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions
+AssertionError: THE CONTRADICTION INVENTORY MOVED. `added` = new (terrain, siteKind, decisiveToken) identities, a regression until proven otherwise. `grown` = a frozen row rose. `shrunk` / `vanished` = a row FELL or DISAPPEARED: that is a WIN, and it reds until you bank it by lowering or removing the row in tests/lint/.site-coherence-baseline.json in the SAME change that earned it. Never regenerate the baseline to make this pass — UPDATE_SITE_COHERENCE_BASELINE=1 prints for review and always fails on purpose.: expected { added: [], …(3) } to deeply equal { added: [], grown: [], …(2) }
+
+- Expected
++ Received
+
+  {
+    "added": [],
+-   "grown": [],
+-   "shrunk": [],
++   "grown": [
++     "desert|mountain-flank|ore: 14 → 15",
++   ],
++   "shrunk": [
++     "desert|mountain-flank|iron: 2 → 1 — LOWER the row to 1 in the same change that earned the shrink, so the win is BANKED rather than absorbed into slack",
++   ],
+    "vanished": [],
+  }
+
+ ❯ tests/lint/siteCoherenceRatchet.test.js:424:8
+    422|       + ' the SAME change that earned it. Never regenerate the baselin…
+    423|       + ' UPDATE_SITE_COHERENCE_BASELINE=1 prints for review and alway…
+    424|       .toEqual({ added: [], grown: [], shrunk: [], vanished: [] });
+       |        ^
+    425|     expect(scan.totals, 'the category totals moved; re-record them bes…
+    426|     expect(BASELINE.corpusMeta.settlements, 'the frozen corpus size di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C5 — determinism: two scans in one run agree on rows, totals and vocabulary
+Error: Test timed out in 240000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/lint/siteCoherenceRatchet.test.js:466:5
+    464|   });
+    465|
+    466|   it('C5 — determinism: two scans in one run agree on rows, totals and…
+       |     ^
+    467|     const first = corpus();
+    468|     const second = scanCorpus();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/lint/sourceCitationIntegrity.walker.test.js > source citation integrity — the live estate > ARM 3 — REPORT-ONLY: citations whose named symbol has moved, over live code AND live docs
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/lint/sourceCitationIntegrity.walker.test.js:649:7
+    647|   });
+    648|
+    649|   test('ARM 3 — REPORT-ONLY: citations whose named symbol has moved, o…
+       |       ^
+    650|     const findings = symbolFindings({ files: symbolCorpus, resolve, re…
+    651|     // Never an assertion on the count: this arm exists to be READ, an…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.<anonymous> ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3446:22
+ ❯ EventEmitter.emit node:events:519:28
+ ❯ ChildProcess.emitUnexpectedExit ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3013:22
+ ❯ ChildProcess.emit node:events:519:28
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly
+ ❯ ChildProcess.emitUnexpectedExit ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3012:33
+ ❯ ChildProcess.emit node:events:519:28
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.<anonymous> ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3446:22
+ ❯ EventEmitter.emit node:events:519:28
+ ❯ ChildProcess.emitUnexpectedExit ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3013:22
+ ❯ ChildProcess.emit node:events:519:28
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly
+ ❯ ChildProcess.emitUnexpectedExit ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3012:33
+ ❯ ChildProcess.emit node:events:519:28
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:293:12
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.<anonymous> ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3446:22
+ ❯ EventEmitter.emit node:events:519:28
+ ❯ ChildProcess.emitUnexpectedExit ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3013:22
+ ❯ ChildProcess.emit node:events:519:28
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly
+ ❯ ChildProcess.emitUnexpectedExit ../tip/node_modules/vitest/dist/chunks/cli-api.BfdDOPPI.js:3012:33
+ ❯ ChildProcess.emit node:events:519:28
+ ❯ Process.ChildProcess._handle.onexit node:internal/child_process:293:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  7 failed | 227 passed (237)
+      Tests  12 failed | 3338 passed (3462)
+     Errors  3 errors
+   Start at  09:07:09
+   Duration  2257.05s (transform 67.09s, setup 13.03s, import 1831.50s, tests 2836.52s, environment 1.83s)
+
+[gate-tail] end:  09:44:47 up 41 min,  0 user,  load average: 1.21, 3.23, 5.76

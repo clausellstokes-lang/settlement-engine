@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+# READER 124e-2: each mutant alone on the plant worktree of the tip, the point's test files run by name, restored after.
+# Usage: mutants.py <spec.json> <out.jsonl> [ids...]   (FILES env: the test files, space separated; default the point's)
+import json, subprocess, sys, os, time
+PLANT = '/home/user/plant2'
+FILES = os.environ.get('FILES', '').split() or [
+  'tests/domain/powerRenameWritesOnce.test.js', 'tests/store/powerRenameAiCopyOnce.test.js', 'tests/domain/powerRenameCascadeHomes.test.js',
+  'tests/domain/voices/powerCardKeyStable.test.jsx', 'tests/store/powerRenameNameWhole.test.jsx', 'tests/domain/powerRenameTensionKeyed.test.js',
+  'tests/store/powerRenameNeighbourCopy.test.js', 'tests/domain/powerRenameFormsHeld.test.js', 'tests/components/libraryPowerRenameCopy.test.js',
+  'tests/store/powerRenameAiCopySecondTarget.test.js', 'tests/domain/powerRenameTokens.test.js', 'tests/components/powerTokenStrandedPrint.test.jsx',
+  'tests/domain/powerRenameWalkBar.test.js', 'tests/store/powerRenameGuard.test.jsx', 'tests/components/workbenchFactionRename.test.jsx',
+  'tests/domain/factionRename.test.js']
+spec = json.load(open(sys.argv[1])); out = sys.argv[2]; only = set(sys.argv[3:])
+for m in spec:
+    if only and m['id'] not in only: continue
+    path = os.path.join(PLANT, m['file']); src = open(path).read()
+    assert src.count(m['old']) == 1, m['id']
+    open(path, 'w').write(src.replace(m['old'], m['new']))
+    t0 = time.time()
+    try:
+        p = subprocess.run(['npx', 'vitest', 'run', '--maxWorkers=2', *FILES], cwd=PLANT, capture_output=True, text=True, timeout=3600)
+        lines = (p.stdout + p.stderr).splitlines()
+        fails = [l.strip() for l in lines if l.strip().startswith('FAIL ') or l.strip().startswith('×')][:12]
+        summary = [l.strip() for l in lines if l.strip().startswith('Tests ') or l.strip().startswith('Test Files ')]
+        rec = {'id': m['id'], 'what': m['what'], 'exit': p.returncode, 'killed': p.returncode != 0, 'summary': summary, 'failing': fails, 's': round(time.time() - t0)}
+    finally:
+        open(path, 'w').write(src)
+    with open(out, 'a') as f: f.write(json.dumps(rec) + '\n')
+    print(rec['id'], rec['killed'], rec['summary'], flush=True)
+# the control: the plant unchanged

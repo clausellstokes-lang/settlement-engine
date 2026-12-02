@@ -1,0 +1,51 @@
+[
+ {
+  "id": "R-G1",
+  "file": "src/domain/powerNameHeld.js",
+  "what": "the door does not trim the names it compares",
+  "old": "const text = (v) => (typeof v === 'string' ? v.trim() : '');",
+  "new": "const text = (v) => (typeof v === 'string' ? v : '');"
+ },
+ {
+  "id": "R-G2",
+  "file": "src/domain/powerNameHeld.js",
+  "what": "another power's name compared case-insensitively in the first rule (the sentence names the typed name)",
+  "old": "    if (powerLabel(row) === name) return { kind: 'power', name }; // the power's own rows never hold it: name !== own above",
+  "new": "    if (powerLabel(row).toLowerCase() === name.toLowerCase()) return { kind: 'power', name }; // the power's own rows never hold it: name !== own above"
+ },
+ {
+  "id": "R-G3",
+  "file": "src/store/settlementPendingEdits.js",
+  "what": "the queue's availability does not ask the door",
+  "old": "    const held = powerNameHeldBy(settlement, target.currentName, payload.newName, aiCopyOfState(state)); // 124e-19 (1): the copy too",
+  "new": "    const held = null;"
+ },
+ {
+  "id": "R-G4",
+  "file": "src/store/settlementRenameHelpers.js",
+  "what": "the store's writer does not re-ask inside its producer",
+  "old": "    if (powerNameHeldInState(state, oldName, trimmed)) return; // 124e-10 (3), 124e-19 (1), re-read inside the producer",
+  "new": ""
+ },
+ {
+  "id": "R-T3",
+  "file": "src/domain/factionRename.js",
+  "what": "(its old line gone) a token whose shown words are not the power's own form, case kept, moves anyway",
+  "old": "    if (token[1] === 'entity' && !powerNameHits(token[3], oldName)) return part;",
+  "new": ""
+ },
+ {
+  "id": "R-C1",
+  "file": "src/domain/factionRename.js",
+  "what": "the copy's list entries matched to the record's by position only, never by id",
+  "old": "          const match = typeof id === 'string' && id ? twins.find((t) => isRecord(t) && t.id === id) : twins[i];",
+  "new": "          const match = twins[i];"
+ },
+ {
+  "id": "R-C3",
+  "file": "src/domain/powerNameMatch.js",
+  "what": "a text that IS the old name takes it whole only when not padded",
+  "old": "  if (text.trim() === oldName) return text.replace(oldName, () => newName);",
+  "new": "  if (text === oldName) return newName;"
+ }
+]

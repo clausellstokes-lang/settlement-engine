@@ -1,0 +1,10 @@
+
+ RUN  v4.1.8 /home/user/plant2
+
+
+ Test Files  24 passed (24)
+      Tests  133 passed (133)
+   Start at  09:22:08
+   Duration  189.52s (transform 24.58s, setup 1.65s, import 64.73s, tests 253.10s, environment 14.24s)
+
+EXIT 0

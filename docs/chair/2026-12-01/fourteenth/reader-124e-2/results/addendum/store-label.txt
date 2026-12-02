@@ -1,0 +1,30 @@
+tip2 C:dp-town-14 Military/Guard
+  born : The Military/Guard resents the reeve for an old slight. Ask anyone: the Military/Guard keeps the north gate of Ripacolonia.
+  Zyx Quorum: changed | thesis: The Zyx Quorum resents the reeve for an old slight. Ask anyone: the Zyx Quorum keeps the north gate of Ripacolonia.
+  Military/Guard: changed | thesis: The Guard resents the reeve for an old slight. Ask anyone: the Guard keeps the north gate of Ripacolonia.
+  back byte for byte: false
+tip2 C:dp-town-15 Military/Guard
+  born : The Military/Guard resents the reeve for an old slight. Ask anyone: the Military/Guard keeps the north gate of Pengarth.
+  Zyx Quorum: changed | thesis: The Zyx Quorum resents the reeve for an old slight. Ask anyone: the Zyx Quorum keeps the north gate of Pengarth.
+  Military/Guard: changed | thesis: The Guard resents the reeve for an old slight. Ask anyone: the Guard keeps the north gate of Pengarth.
+  back byte for byte: false
+tip2 V:dp-village-96 Third Bloc (Neutrals)
+  born : The Third Bloc (Neutrals) resents the reeve for an old slight. Ask anyone: the Third Bloc (Neutrals) keeps the north gate of Warmbrunn.
+  Zyx Quorum: changed | thesis: The Zyx Quorum resents the reeve for an old slight. Ask anyone: the Zyx Quorum keeps the north gate of Warmbrunn.
+  Third Bloc (Neutrals): changed | thesis: The Neutrals resents the reeve for an old slight. Ask anyone: the Neutrals keeps the north gate of Warmbrunn.
+  back byte for byte: false
+base C:dp-town-14 Military/Guard
+  born : The Military/Guard resents the reeve for an old slight. Ask anyone: the Military/Guard keeps the north gate of Ripacolonia.
+  Zyx Quorum: changed | thesis: The Zyx Quorum resents the reeve for an old slight. Ask anyone: the Zyx Quorum keeps the north gate of Ripacolonia.
+  Military/Guard: changed | thesis: The Military/Guard resents the reeve for an old slight. Ask anyone: the Military/Guard keeps the north gate of Ripacolonia.
+  back byte for byte: true
+base C:dp-town-15 Military/Guard
+  born : The Military/Guard resents the reeve for an old slight. Ask anyone: the Military/Guard keeps the north gate of Pengarth.
+  Zyx Quorum: changed | thesis: The Zyx Quorum resents the reeve for an old slight. Ask anyone: the Zyx Quorum keeps the north gate of Pengarth.
+  Military/Guard: changed | thesis: The Military/Guard resents the reeve for an old slight. Ask anyone: the Military/Guard keeps the north gate of Pengarth.
+  back byte for byte: true
+base V:dp-village-96 Third Bloc (Neutrals)
+  born : The Third Bloc (Neutrals) resents the reeve for an old slight. Ask anyone: the Third Bloc (Neutrals) keeps the north gate of Warmbrunn.
+  Zyx Quorum: changed | thesis: The Zyx Quorum resents the reeve for an old slight. Ask anyone: the Zyx Quorum keeps the north gate of Warmbrunn.
+  Third Bloc (Neutrals): changed | thesis: The Third Bloc (Neutrals) resents the reeve for an old slight. Ask anyone: the Third Bloc (Neutrals) keeps the north gate of Warmbrunn.
+  back byte for byte: true

@@ -1,0 +1,206 @@
+// READER 124e (second seat), ADDENDUM (1): every failing node of the walk at a3fce7863, replayed, EVERY failing leaf printed (born and now,
+// record and copy) and the copy's power tokens, for the classing against the chair's named limits. FAIL = a json list of [town, P, chain].
+//   Pow another power's exact name · T Q with "The" added or dropped · L Q in another case · S Q with its spacing changed ·
+//   A Q's possessive · B a bare word Q carries · P the born name back,
+// no act repeating the name just given, the first act never P; tip (with the guard, the store's trim) and line side by side,
+// RECORD and SERVER-BUILT COPY (the narrative server's own passes and its entity tokens, built once from the birth).
+// A chain stops at a refused act (the tip's guard, `powerNameHeldBy`, as every door asks it). Over every node that remains,
+// on every string leaf of record and copy against birth: a leaf that moved must equal its birth text with the power's born
+// forms read as its present forms (whole, "the <body>", "The <body>", the said form; other entities' names held whole,
+// longest first); after the put-back (the chain ends at P) every leaf byte for byte (the renamed row's stored `kind` set aside
+// and counted). Classes of a failing leaf: doubled, otherEntity (another power's, person's or house's name counted otherwise
+// than at birth), possessive, partial (a born form left inside a moved leaf), other; the copy's power tokens: stranded
+// (resolving to no power), otherRow (to another power than at birth). WORSE than the line: a leaf failing at the tip that the
+// line holds right, or (not a put-back) left as born at the tip where the line moves it right. FACTS only, no verdict.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip2/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip2/src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '/home/user/tip2/src/store/configSlice.js';
+import * as FRT from '/home/user/tip2/src/domain/factionRename.js';
+import * as FRL from '/home/user/base/src/domain/factionRename.js';
+import * as NMT from '/home/user/tip2/src/lib/narrativeMutations.js';
+import * as NML from '/home/user/base/src/lib/narrativeMutations.js';
+import * as G from '/home/user/tip2/src/domain/powerNameHeld.js';
+import { powerSentenceName, powerNameAfterArticle } from '/home/user/tip2/src/data/people/powerSentenceName.js';
+import { factionIdFromName } from '/home/user/tip2/src/lib/entities.js';
+import { REFINEMENT_PASSES } from '/home/user/tip2/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '/home/user/tip2/supabase/functions/generate-narrative/entityRefWrapper.ts';
+import { scrubClerkRegister } from '/home/user/tip2/src/lib/ai.js';
+
+const MAXLEN = Number(process.env.MAXLEN || 4);
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const WS = '(?<![\\p{L}\\p{N}\\p{M}_])'; const WE = '(?![\\p{L}\\p{N}\\p{M}_])';
+const nameAt = (rec, fi) => String(rec.powerStructure.factions[fi].faction ?? rec.powerStructure.factions[fi].name);
+const KIND_PATH = /^\.powerStructure\.factions\[\d+\]\.kind(\.|\[|$)/;
+const TOK = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu;
+const DOUBLE = /(?<![\p{L}])(\p{L}[\p{L}'’-]+)\s+\1(?![\p{L}])/giu;
+const countRe = (re, t) => { re.lastIndex = 0; let n = 0; while (re.exec(t)) n += 1; re.lastIndex = 0; return n; };
+
+// ---- the copy, built by the narrative server's own passes over answers that name the powers in every form ----
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `${v} ⟨r⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answer(key, payload, P, Q) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  const said = powerSentenceName(P); const body = powerNameAfterArticle(P); const saidQ = powerSentenceName(Q); const bodyQ = powerNameAfterArticle(Q);
+  if (key === 'connectionsMap') return { items: [{ from: n[0]?.name || P, to: P, via: i[0]?.name || '', nature: 'owes money to' }, { from: P, to: Q, via: '', nature: 'competes with' }, { from: Q, to: P, via: i[1]?.name || '', nature: 'funds' }, ...f.slice(0, 4).map((x) => ({ from: x.name, to: i[0]?.name || P, via: '', nature: 'hides behind' }))] };
+  if (key === 'frictionPoints') return { items: [{ who: P, what: `The ${body} resents the ${bodyQ} for an old slight. ⟨r⟩` }, { who: `${P} and ${Q}`, what: `${said} owes ${saidQ} a debt; folk say ${P}'s word is worth less than ${Q}'s. ⟨r⟩` }, { who: n[0]?.name || Q, what: `${n[0]?.name || 'The reeve'} answers to the ${body}, not to ${Q}. ⟨r⟩` }] };
+  if (key === 'tabNotes') return { npcs: `${n.map((x) => x.name).join(', ')} hold the threads; the ${body} pays them. ⟨r⟩`, power: `${f.map((x) => x.name).join(' and ')} weigh on the town. The ${body} and the ${bodyQ} meet at dusk. ${P} decides. ⟨r⟩` };
+  if (key === 'identityMarkers') return { items: ['a bell that rings at noon ⟨r⟩'] };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record, P, Q) {
+  const c = clone(record);
+  const said = powerSentenceName(P); const body = powerNameAfterArticle(P);
+  c.thesis = `${(record.powerStructure?.factions || []).map((x) => x.faction || x.name).join(', ')}: these powers hold the town. The ${body} keeps the gate; ${said}'s word is law, and ${Q} knows it. ⟨r⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null || (typeof payload === 'object' && !Array.isArray(payload) && !Object.keys(payload).length) || (Array.isArray(payload) && !payload.length)) continue;
+    try { spec.apply(c, answer(key, payload, P, Q)); } catch { /* the shape does not fit */ }
+  }
+  wrapEntityRefsInProse(c);
+  return scrubClerkRegister(c);
+}
+
+// ---- the checker ----
+function formsOf(name) {
+  const said = powerSentenceName(name); const body = powerNameAfterArticle(name);
+  return { whole: name, inside: `the ${body}`, head: `The ${body}`, said };
+}
+const KINDS = ['whole', 'inside', 'head', 'said'];
+/** the token ids of a text normalised (a faction token's id erased), and the token list [id, shown] */
+const tokensOf = (t) => [...String(t).matchAll(TOK)].map((m) => [m[1], m[2], m[3]]);
+const eraseIds = (t) => String(t).replace(TOK, (_m, mode, id, shown) => `⟦${mode}:${id.startsWith('faction.') ? '@F' : id}|${shown}⟧`);
+/**
+ * Is `now` the birth text `born` with the power's born forms read as its present forms? `cur`, `born0`: the power's present
+ * and born names; `protectedNames`: every other entity's born name (held whole). Returns { ok, tags }.
+ */
+function judge(bornText, nowText, born0, cur, protectedNames, putBack) {
+  const tags = new Set();
+  const b = eraseIds(bornText); const n = eraseIds(nowText);
+  if (b === n) return { ok: true, tags };
+  if (countRe(DOUBLE, n) > countRe(DOUBLE, b)) tags.add('doubled');
+  // other entities' counts (longest first, the power's present forms and born forms competing)
+  const fc = formsOf(cur); const fb = formsOf(born0);
+  const alts = new Map();
+  for (const k of KINDS) { const s = fc[k]; if (!s) continue; const e = alts.get(s) || { kinds: new Set(), prot: false, stale: false }; e.kinds.add(k); alts.set(s, e); }
+  if (cur !== born0) for (const k of KINDS) { const s = fb[k]; if (!s) continue; const e = alts.get(s) || { kinds: new Set(), prot: false, stale: false }; if (!e.kinds.size) e.stale = true; alts.set(s, e); }
+  for (const s of protectedNames) { if (!s) continue; const e = alts.get(s) || { kinds: new Set(), prot: false, stale: false }; e.prot = true; alts.set(s, e); }
+  const keys = [...alts.keys()].sort((x, y) => y.length - x.length);
+  const re = new RegExp(`${WS}(?:${keys.map(esc).join('|')})${WE}`, 'gu');
+  // other-entity counts, at birth (the born forms for the power) and now (the present forms)
+  const countsOf = (t, isNow) => { const m = new Map(); re.lastIndex = 0; let x; while ((x = re.exec(t))) { const e = alts.get(x[0]); if (e.prot && !(isNow ? e.kinds.size : false)) m.set(x[0], (m.get(x[0]) || 0) + 1); } re.lastIndex = 0; return m; };
+  const cb = new Map(); { const reb = new RegExp(`${WS}(?:${[...new Set([...KINDS.map((k) => fb[k]), ...protectedNames])].filter(Boolean).sort((x, y) => y.length - x.length).map(esc).join('|')})${WE}`, 'gu'); let x; while ((x = reb.exec(b))) if (protectedNames.includes(x[0]) && !KINDS.some((k) => fb[k] === x[0])) cb.set(x[0], (cb.get(x[0]) || 0) + 1); }
+  const cn = countsOf(n, true);
+  for (const s of new Set([...cb.keys(), ...cn.keys()])) if ((cb.get(s) || 0) !== (cn.get(s) || 0) && !KINDS.some((k) => fc[k] === s)) { tags.add('otherEntity'); break; }
+  if (putBack) { if (!tags.size) tags.add('other'); return { ok: false, tags }; }
+  // the pattern: the now text, each present form allowing the born form of its kind (and its own letters), each stale form
+  // itself (a partial move), each protected name itself
+  let pat = ''; let last = 0; re.lastIndex = 0; let x;
+  while ((x = re.exec(n))) {
+    pat += esc(n.slice(last, x.index));
+    const e = alts.get(x[0]); const allow = new Set([x[0]]);
+    for (const k of e.kinds) allow.add(fb[k]);
+    if (e.stale && !e.kinds.size) tags.add('partial');
+    pat += `(?:${[...allow].filter(Boolean).sort((p, q) => q.length - p.length).map(esc).join('|')})`;
+    last = x.index + x[0].length;
+  }
+  pat += esc(n.slice(last));
+  const ok = new RegExp(`^${pat}$`, 'su').test(b);
+  if (ok && !tags.has('partial') && !tags.has('doubled')) {
+    // a plural's bare apostrophe left on a present form that is no plural (F6's named possessive)
+    if (/s$/.test(fb.whole) && !/s$/.test(fc.whole) && new RegExp(`${esc(fc.said)}'(?!s)`, 'u').test(n)) { tags.add('possessive'); return { ok: false, tags }; }
+    return { ok: true, tags };
+  }
+  if (!tags.size) tags.add('other');
+  return { ok: false, tags };
+}
+/** a side's state judged against birth: per leaf ok / bad (with tags), and the copy's token classes */
+function judgeSide(bornLeaves, nowLeaves, born0, cur, protectedNames, putBack, isCopy, rosterBorn, rosterNow) {
+  const res = new Map(); const tok = { stranded: 0, otherRow: 0, ex: null };
+  const nowMap = new Map(nowLeaves);
+  for (const [p, t] of nowLeaves) {
+    if (KIND_PATH.test(p)) continue;
+    const t0 = bornLeaves.get(p);
+    if (t0 === undefined) { res.set(p, { ok: false, tags: new Set(['newPath']), now: t }); continue; }
+    if (t0 === t) continue;
+    const j = judge(t0, t, born0, cur, protectedNames, putBack);
+    res.set(p, { ...j, now: t, born: t0 });
+    if (isCopy) {
+      const a = tokensOf(t0); const z = tokensOf(t);
+      if (a.length === z.length) a.forEach(([, id0], k) => { if (!id0.startsWith('faction.')) return; const r0 = rosterBorn.indexOf(id0); if (r0 < 0) return; const r1 = rosterNow.indexOf(z[k][1]); if (r1 < 0) { tok.stranded += 1; tok.ex ||= `${p}: ${id0}|${a[k][2]} => ${z[k][1]}|${z[k][2]}`; } else if (r1 !== r0) { tok.otherRow += 1; tok.ex ||= `${p}: ${id0}|${a[k][2]} => ${z[k][1]}|${z[k][2]} (row ${r0} -> ${r1})`; } });
+    }
+  }
+  for (const [p] of bornLeaves) if (!nowMap.has(p) && !KIND_PATH.test(p)) res.set(p, { ok: false, tags: new Set(['lostPath']), now: undefined });
+  return { res, tok };
+}
+const rosterIds = (rec) => (rec?.powerStructure?.factions || []).map((f) => factionIdFromName(String(f?.faction ?? f?.name ?? '')));
+
+// ---- the acts ----
+function actTip(st, fi, to) {
+  const cur = nameAt(st.rec, fi); const trimmed = to.trim();
+  if (!trimmed || trimmed === cur) return { st, idle: true };
+  const held = G.powerNameHeldBy(st.rec, cur, trimmed, st.ai); // a3fce7863: the door reads the save's copy too (its 4th argument)
+  if (held) return { st, refused: held.kind };
+  const rec = clone(st.rec);
+  FRT.applyFactionRenameToSettlement(rec, cur, trimmed, { storeKind: true });
+  const ai = NMT.applyPowerRenameToAiData(st.ai, FRT.powerRenameOfAiCopy(rec, cur, trimmed, { storeKind: true }));
+  return { st: { rec, ai } };
+}
+function actLine(st, fi, to) {
+  const cur = nameAt(st.rec, fi); const trimmed = to.trim();
+  if (!trimmed || trimmed === cur) return { st, idle: true };
+  const rec = clone(st.rec);
+  FRL.applyFactionRenameToSettlement(rec, cur, trimmed, { storeKind: true });
+  const ai = NML.applyRenameToAiData(st.ai, cur, trimmed);
+  return { st: { rec, ai } };
+}
+
+function towns() {
+  const spec = JSON.parse(readFileSync(process.env.TOWNS, 'utf8'));
+  const plans = { C: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8')) };
+  return { spec, plans };
+}
+async function birthOf(K, seed, plans) {
+  if (K === 'soak') {
+    const { cellFor } = await import('/home/user/tip2/scripts/audit/soak-review/corpus.mjs');
+    const i = Number(seed.replace('soak1k-', '')); const cell = cellFor(i);
+    return generateSettlementPipeline(birthConfig(cell.input), null, { seed: cell.seed });
+  }
+  const row = plans[K].find((r) => r.seed === seed);
+  return generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+}
+
+
+it('the failing nodes, every leaf', async () => {
+  await loadGenerationLawPayloads();
+  const { plans } = { plans: { C: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8')) } };
+  const fails = JSON.parse(readFileSync(process.env.FAIL, 'utf8'));
+  const byPower = new Map(); for (const [town, P, chain, alpha] of fails) { const k = `${town}|${P}`; if (!byPower.has(k)) byPower.set(k, { town, P, alpha, chains: [] }); byPower.get(k).chains.push(chain); }
+  for (const { town, P, alpha, chains } of byPower.values()) {
+    const [K, seed] = town.split(':');
+    const born = await birthOf(K, seed, plans);
+    const names = born.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+    const fi = names.indexOf(P);
+    const people = (born.npcs || []).map((n) => String(n?.name || '')).filter(Boolean);
+    const houses = (born.institutions || []).map((n) => String(n?.name || '')).filter(Boolean);
+    const protectedNames = [...new Set([...names.filter((n, j) => j !== fi && n !== P), ...people, ...houses])].filter((n) => n && n !== P);
+    const copy0 = narrate(born, P, alpha.Pow);
+    const bornRec = new Map(leaves(born)); const bornCopy = new Map(leaves(copy0)); const rosterBorn = rosterIds(copy0);
+    for (const chain of chains) {
+      let st = { rec: born, ai: { aiSettlement: copy0, aiDailyLife: null } }; let refusedAt = null;
+      for (const k of chain.split('>')) { const a = actTip(st, fi, alpha[k]); if (a.refused) { refusedAt = k; break; } st = a.st; }
+      const cur = nameAt(st.rec, fi); const putBack = cur === P;
+      const out = { town, P, chain, cur, putBack, refusedAt, rec: [], copy: [], tok: null };
+      const r = judgeSide(bornRec, leaves(st.rec), P, cur, protectedNames, putBack, false);
+      const c = judgeSide(bornCopy, leaves(st.ai.aiSettlement), P, cur, protectedNames, putBack, true, rosterBorn, rosterIds(st.ai.aiSettlement));
+      for (const [p, j] of r.res) if (!j.ok) out.rec.push([p, [...j.tags], j.born ?? null, j.now ?? null]);
+      for (const [p, j] of c.res) if (!j.ok) out.copy.push([p, [...j.tags], j.born ?? null, j.now ?? null]);
+      out.tok = c.tok;
+      say(out);
+    }
+  }
+}, 86_400_000);

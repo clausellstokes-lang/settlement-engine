@@ -1,0 +1,78 @@
+// READER 124e (second seat), ADDENDUM on a3fce7863 (tip2): the short-form powers only (said form not the label), every STEP-th birth;
+// READER 124e (second seat), (5) THE TOKENS by my own count: every birth of C and V, a copy built by the server's passes (its
+// wrapper makes the tokens); EVERY power renamed "Zyx Quorum" by the tip's cascade and copy rule, then back. Counted per power:
+// its tokens before (id = factionIdFromName(P)); after: on the new id (moved), on the old id (unresolved: P bears another name),
+// on another power's row, or none; the copy back byte for byte; tokens whose SHOWN words are not P's own forms (a house's words
+// in another case) and what they carry after.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '/home/user/tip2/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '/home/user/tip2/src/domain/density/densityCreateBoundary.js';
+import * as FR from '/home/user/tip2/src/domain/factionRename.js';
+import * as NM from '/home/user/tip2/src/lib/narrativeMutations.js';
+import { factionIdFromName } from '/home/user/tip2/src/lib/entities.js';
+import { powerSentenceName as powerSentenceNameT } from '/home/user/tip2/src/data/people/powerSentenceName.js';
+import { REFINEMENT_PASSES } from '/home/user/tip2/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from '/home/user/tip2/supabase/functions/generate-narrative/entityRefWrapper.ts';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const flat = (v, p = '', o = {}) => { if (typeof v === 'string') o[p] = v; else if (Array.isArray(v)) v.forEach((x, i) => flat(x, `${p}[${i}]`, o)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) flat(x, `${p}.${k}`, o); return o; };
+const TOK = /⟦(entity|pronoun):([^|⟧]+)\|([^⟧]+)⟧/gu;
+const refine = (v, k = '') => (typeof v === 'string' ? (k === 'id' ? v : `${v} ⟨r⟩`) : Array.isArray(v) ? v.map((x) => refine(x)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([kk, x]) => [kk, refine(x, kk)])) : v);
+function answer(key, payload) {
+  const n = payload?.npcs || []; const f = payload?.factions || []; const i = payload?.institutions || [];
+  if (key === 'connectionsMap') return { items: f.slice(0, 6).map((x, j) => ({ from: n[j]?.name || x.name, to: x.name, via: i[j % Math.max(1, i.length)]?.name || '', nature: 'reports to' })) };
+  if (key === 'frictionPoints') return { items: f.slice(0, 4).map((x, j) => ({ who: x.name, what: `The ${x.name.replace(/^The /, '')} resents the ${i[j]?.name || n[j]?.name || 'reeve'} for an old slight. ⟨r⟩` })) };
+  if (key === 'tabNotes') return { power: `${f.map((x) => x.name).join(' and ')} weigh on the town; the ${i.slice(0, 3).map((x) => x.name).join(' and the ')} keep their counsel. ⟨r⟩`, npcs: `${n.map((x) => x.name).join(', ')} hold the threads. ⟨r⟩` };
+  if (Array.isArray(payload)) return { items: refine(payload) };
+  return refine(payload);
+}
+function narrate(record) {
+  const c = clone(record);
+  c.thesis = `${(record.powerStructure?.factions || []).map((x) => x.faction || x.name).join(', ')}: these hold the town. ⟨r⟩`;
+  for (const [key, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, answer(key, payload)); } catch { /* shape */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+const forms = (n) => new Set([n, n.toLowerCase(), n.toUpperCase(), `the ${n.replace(/^The /, '')}`, `The ${n.replace(/^The /, '')}`]);
+it('tokens', async () => {
+  await loadGenerationLawPayloads();
+  // a resumed run skips the towns already written (READER 124e-2: the first run was stopped at 06:28 UTC to free memory)
+  let done = new Set(); try { done = new Set(readFileSync(process.env.OUT, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l).town)); } catch { /* none yet */ }
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-${K}.json`, 'utf8'));
+    for (const row of plan) {
+      if (done.has(`${K}:${row.seed}`)) continue;
+      if ((plan.indexOf(row) % Number(process.env.STEP || 1)) !== 0) continue;
+      const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const copy0 = narrate(born);
+      const names = (born.powerStructure?.factions || []).map((f) => String(f.faction ?? f.name ?? ''));
+      const ids = names.map((n) => factionIdFromName(n));
+      const s0 = JSON.stringify(copy0);
+      const out = { town: `${K}:${row.seed}`, powers: names.length, rows: [] };
+      for (let fi = 0; fi < names.length; fi += 1) {
+        const P = names[fi]; const idP = ids[fi];
+        if (powerSentenceNameT(P) === P) continue;
+        const shared = ids.some((x, j) => j !== fi && x === idP);
+        const before = [...s0.matchAll(TOK)].filter((m) => m[2] === idP);
+        const notOwn = before.filter((m) => !forms(P).has(m[3])).map((m) => m[3]);
+        const rec = clone(born); FR.applyFactionRenameToSettlement(rec, P, 'Zyx Quorum', { storeKind: true });
+        const c1 = NM.applyPowerRenameToAiData({ aiSettlement: copy0, aiDailyLife: null }, FR.powerRenameOfAiCopy(rec, P, 'Zyx Quorum', { storeKind: true })).aiSettlement;
+        const s1 = JSON.stringify(c1);
+        const after = [...s1.matchAll(TOK)];
+        const idsNow = (c1.powerStructure?.factions || []).map((f) => factionIdFromName(String(f.faction ?? f.name ?? '')));
+        const moved = after.filter((m) => m[2] === 'faction.zyx_quorum').length;
+        const stillOld = after.filter((m) => m[2] === idP).length;
+        const rec2 = clone(rec); FR.applyFactionRenameToSettlement(rec2, 'Zyx Quorum', P, { storeKind: true });
+        const c2 = NM.applyPowerRenameToAiData({ aiSettlement: c1, aiDailyLife: null }, FR.powerRenameOfAiCopy(rec2, 'Zyx Quorum', P, { storeKind: true })).aiSettlement;
+        const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return JSON.stringify(x); };
+        const L0 = new Map(Object.entries(flat(copy0))); const unlike = Object.entries(flat(c2)).filter(([p, t]) => !/\.kind(\.|$)/.test(p) && L0.get(p) !== t).slice(0, 2).map(([p, t]) => `${p}: ${String(L0.get(p)).slice(0, 120)} => ${String(t).slice(0, 120)}`);
+        out.rows.push({ P, shared, before: before.length, notOwn, moved, stillOld, unresolvedNow: after.filter((m) => m[2].startsWith('faction.') && !idsNow.includes(m[2])).length, back: noKind(c2) === noKind(copy0), unlike });
+      }
+      appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+    }
+  }
+}, 14400000);

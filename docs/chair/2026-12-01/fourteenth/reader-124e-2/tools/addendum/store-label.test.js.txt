@@ -1,0 +1,32 @@
+/** @vitest-environment jsdom */
+// READER 124e-2 (addendum): a PLAIN fresh name and back, through the REAL store (`useStore.renameFaction`), on a save whose AI copy
+// writes a short-form power's LABEL after an article ("The Military/Guard resents", "the Military/Guard keeps"). TREE: tip or line.
+import { it, vi } from 'vitest';
+import { readFileSync, appendFileSync } from 'node:fs';
+vi.mock('TREE/src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from 'TREE/src/store/index.js';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const S = () => useStore.getState();
+const tick = async (n = 10) => { for (let k = 0; k < n; k += 1) await new Promise((r) => setTimeout(r, 15)); };
+let seq = 0;
+it('a plain fresh name and back, the label after an article', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-C.json', 'utf8')), V: JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8')) };
+  for (const [K, seed, P, said] of [['C', 'dp-town-14', 'Military/Guard', 'The Guard'], ['C', 'dp-town-15', 'Military/Guard', 'The Guard'], ['V', 'dp-village-96', 'Third Bloc (Neutrals)', 'The Neutrals']]) {
+    const row = plans[K].find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const fi = born.powerStructure.factions.findIndex((f) => f.faction === P);
+    const copy = clone(born);
+    copy.thesis = `The ${P} resents the reeve for an old slight. Ask anyone: the ${P} keeps the north gate of ${born.name}.`;
+    seq += 1; const id = `save-said-${seq}`;
+    const e = { id, name: born.name, tier: born.tier, settlement: clone(born), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z', aiData: { narrativeMode: 'narrated', aiSettlement: clone(copy), aiDailyLife: null } };
+    useStore.setState((s) => { s.savedSettlements = [e]; s.activeSaveId = id; });
+    S().hydrateFromSave(e); useStore.setState((s) => { s.activeSaveId = id; });
+    const steps = [];
+    for (const to of [process.env.FRESHNAME || 'Zyx Quorum', P]) { const r = await S().renameFaction(fi, to); await tick(); steps.push(`${to}: ${r?.changed ? 'changed' : r?.refused ? 'REFUSED' : 'idle'} | thesis: ${S().savedSettlements.find((x) => x.id === id).aiData.aiSettlement.thesis}`); }
+    const back = S().savedSettlements.find((x) => x.id === id).aiData.aiSettlement.thesis;
+    appendFileSync(process.env.OUT, `TREE ${K}:${seed} ${P}\n  born : ${copy.thesis}\n  ${steps.join('\n  ')}\n  back byte for byte: ${back === copy.thesis}\n`);
+  }
+}, 600000);

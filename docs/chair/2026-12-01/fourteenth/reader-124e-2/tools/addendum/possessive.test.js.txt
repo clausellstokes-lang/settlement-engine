@@ -1,0 +1,21 @@
+// READER 124e-2, ADDENDUM: the plural possessive, as printed (record), tip a3fce7863 and line: "Council of Syndics" renamed and back
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+it('possessive', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync('/home/user/chair/docs/chair/2026-11-27/eleventh/rmeasure/tools/plan-V.json', 'utf8'));
+  for (const seed of ['dp-city-32', 'dp-city-87']) {
+    const row = plan.find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const rec = JSON.parse(JSON.stringify(born));
+    FR.applyFactionRenameToSettlement(rec, 'Council of Syndics', 'Zyx Quorum', { storeKind: true });
+    const hits = leaves(rec).filter(([, t]) => /Zyx Quorum'(?!s)/.test(t)).map(([p, t]) => `${p}: ${t.slice(0, 160)}`);
+    FR.applyFactionRenameToSettlement(rec, 'Zyx Quorum', 'Council of Syndics', { storeKind: true });
+    const bl = new Map(leaves(born)); const back = leaves(rec).filter(([p, t]) => !/\.kind(\.|\[|$)/.test(p) && bl.get(p) !== t).length;
+    appendFileSync(process.env.OUT, `TREE V:${seed} renamed "Zyx Quorum": ${hits.length} leaves with "Zyx Quorum'"; e.g. ${hits[0] || '-'} | back unlike birth: ${back}\n`);
+  }
+}, 600000);

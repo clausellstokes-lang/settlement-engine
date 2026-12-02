@@ -130,3 +130,15 @@ After a tip rename and back the copy is byte for byte but the stored kind.
 - 07:54 UTC the line's tests/lint ended (`results/gates/lint-base.*`): 237 files, 4 tests red of 3,462, the same four known
   reds as the tip's (proseComposed.walker A0b, proseCorpusBytes RAW and GZIP, siteCoherenceRatchet C1), their assertion
   messages identical to the tip's line for line. Tip = line on tests/lint. (The FINAL, as sent, says this run was not read.)
+
+## THE ADDENDUM on a3fce7863 (asked 09:03 UTC; `ADDENDUM-READER-124E-2.md`)
+- 09:03 the builder's one tip fetched (a3fce78636, the delta from 3e0d0a95d: 27 commits, 87 files; `src/domain/powerNameMatch.js`
+  new, `powerNameHeld.js` the door re-stated); its account read (`TIP-124e.md`, the table answering FINAL 2); the chair's 124e-22
+  read in its handoff ("FOR THE OWNER: the forward rename is exact; only a put-back from a 'The'-opening name is touched").
+- 09:07 THE CUT RULE'S EXAMPLE, CONFIRMED through the real store at the tip and the line (`results/addendum/store-label.txt`): a
+  copy writing a short-form power's label after an article ("The Military/Guard resents …"), renamed "Zyx Quorum" and back:
+  "The Guard resents …" at the tip, byte for byte at the line; no act refused. Reach (every 3rd birth, my copies): 225 of 259.
+- The walk at the tip (22 letters; the door given the copy), 13 powers to the end before the time ran out; every failing node
+  replayed and classed: after a "The"-opening name 5,398, the bare form 68, the possessive 1,332, outside 0.
+- The machine was overloaded at 09:10 to 09:30 (the walk's four workers, the lint, births, the pool, replays): the kernel killed
+  workers four times (a pool run, lint workers); the pool re-run, the lint re-run alone at 09:45.

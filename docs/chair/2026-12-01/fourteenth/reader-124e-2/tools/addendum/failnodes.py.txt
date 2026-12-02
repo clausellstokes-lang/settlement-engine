@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+# READER 124e-2, ADDENDUM: the walk's failing nodes at a3fce7863 (as ana-final.py: a bad record or copy leaf, or a put-back's
+# stranded / misrouted tokens), from powers that finished; out: the replay list [town, P, chain, alphabet] and the counts.
+import json,sys,collections
+done={}; heads={}; rows=[]; seen=set()
+for f in sys.argv[2:]:
+    for l in open(f):
+        r=json.loads(l)
+        if r.get('alphabet'): heads[(r['town'],r['P'])]=r['alphabet']; continue
+        if r.get('done'): done[(r['town'],r['P'])]=r; continue
+        if 'chain' in r and 'refused' not in r:
+            k=(r['town'],r['P'],r['chain'])
+            if k in seen: continue
+            seen.add(k); rows.append(r)
+fails=[]; cls=collections.Counter()
+for r in rows:
+    key=(r['town'],r['P'])
+    if key not in done: continue
+    pb=r['putBack']; recF=r['rec']['bad']>0; tokF=pb and (r['copy']['tok']['stranded']>0 or r['copy']['tok']['otherRow']>0); copF=r['copy']['bad']>0 or tokF
+    if recF or copF:
+        fails.append([r['town'],r['P'],r['chain'],heads[key]])
+nodes=sum(d['nodes'] for d in done.values()); ref=collections.Counter()
+for d in done.values():
+    for k,v in d['refused'].items(): ref[k]+=v
+json.dump(fails,open(sys.argv[1],'w'))
+print(f"powers {len(done)}; nodes let through {nodes}; refused {sum(ref.values())} {dict(ref)}; clean {sum(d['clean'] for d in done.values())}; failing nodes {len(fails)}")
+print('failing by power', collections.Counter((f[0],f[1]) for f in fails).most_common(20))

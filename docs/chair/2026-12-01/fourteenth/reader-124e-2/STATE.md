@@ -34,5 +34,8 @@ Judged: `lane/stack-124e-power-cascade-2026-11-30` at exactly 3e0d0a95d6f4702031
   first paint, typechecks; the slice and tests/lint at tip and line. Everything in `NOTES.md`, rows under `results/`.
 - The FINAL: `FINAL-2-READER-124E.md`.
 
+- 09:03 to 10:0x UTC: THE ADDENDUM on a3fce7863 (`ADDENDUM-READER-124E-2.md`): DOES NOT STAND (the cut rule: a plain fresh
+  name's put-back returns a short-form power's label as its short form, outside 124e-22 as worded; the crux named).
+
 ## NEXT
-- A short addendum on the builder's new sha, when the chair asks.
+- Nothing asked. The reading of 124e is done.

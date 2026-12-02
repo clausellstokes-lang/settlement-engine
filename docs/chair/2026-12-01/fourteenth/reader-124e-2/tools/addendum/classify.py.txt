@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# READER 124e-2, ADDENDUM: every failing leaf of every failing walk node at a3fce7863, classed against the chair's named limits.
+#  L-THE  (124e-22 (i)/(ii)): the chain holds a "The"-opening name; the leaf differs from birth only in the power's names and the
+#         article before them ("The" gained or lost; the short form for the label or the reverse).
+#  L-BARE (124e-18): an articleless short-form power ("Monster Hunters / Adventurers", "Crown Creditors (Noble Coalition)"); the
+#         leaf differs only in which of its names stands.
+#  POSSESSIVE (not ruled): the walk's possessive tag (a plural's bare apostrophe left on a name that is no plural).
+#  OUTSIDE: anything else (a short-form swap or an article change with NO "The"-opening name in the chain; any other leaf; any
+#         stranded or misrouted token at a put-back).
+import json,sys,re,collections
+PROSE={'Military/Guard':'The Guard','Monster Hunters / Adventurers':'Monster Hunters','Noble Claimant (Senior Line)':'The Senior Line','Noble Claimant (Reform Line)':'The Reform Line','Third Bloc (Neutrals)':'The Neutrals','Crown Creditors (Noble Coalition)':'Crown Creditors'}
+BARE={'Monster Hunters / Adventurers','Crown Creditors (Noble Coalition)'}
+def said(n):
+    n=n.strip()
+    if n in PROSE: return PROSE[n]
+    f=re.sub(r'\s*\([^)]*\)\s*$','',n.split('/')[0]); f=re.sub(r'\s+',' ',f).strip()
+    return f or n
+def body(n):
+    s=said(n); b=re.sub(r'^the\s+(?=\S)','',s,flags=re.I); return b or s
+def forms(n):
+    return sorted({n, said(n), body(n)}, key=len, reverse=True)
+PROTECT=[]
+def norm(t, names):
+    if t is None: return None
+    # the narrative server's faction token ids erased (a power's own token moves to its new id, as the walk's judge reads it)
+    t=re.sub(r'⟦entity:faction\.[^|⟧]+\|','⟦entity:faction.@|',t)
+    # the power's own whole names first (a name of its may CARRY another's: "The Military/Guard"), then other entities' whole
+    # names held (another power, a house, a person, the town, a quarter), so a form of the power's present name that is a word of
+    # theirs is never read inside them
+    for n in sorted(set(names), key=len, reverse=True): t=re.sub(r'(?<![\w])'+re.escape(n)+r'(?![\w])','⊕',t)
+    for i,q in enumerate(sorted({q for q in PROTECT if q and q not in names}, key=len, reverse=True)):
+        t=re.sub(r'(?<![\w])'+re.escape(q)+r'(?![\w])','⟨Q%d⟩'%i,t)
+    fs=sorted({f for n in names for f in forms(n) if f}, key=len, reverse=True)
+    for f in fs: t=re.sub(r'(?<![\w])'+re.escape(f)+r'(?![\w])','⊕',t)
+    t=re.sub(r'\b[Tt]he ⊕','⊕',t)
+    return t
+ALPHA_THE=lambda alpha,k: isinstance(alpha.get(k),str) and alpha[k].lower().startswith('the ')
+def main():
+    alpha={}
+    for a in json.load(open(sys.argv[1])): alpha[(a[0],a[1])]=a[3]
+    cls=collections.Counter(); nodecls=collections.Counter(); ex={}; outside=[]
+    for f in sys.argv[2:]:
+        for l in open(f):
+            r=json.loads(l); A=alpha[(r['town'],r['P'])]; acts=r['chain'].split('>')
+            PROTECT[:]=[A.get(k) for k in ('Pow','H','Per','Town','Quarter') if isinstance(A.get(k),str)]
+            theAct=any(ALPHA_THE(A,k) for k in acts)
+            P=r['P']; cur=r['cur']; ncls=set()
+            tok=r['tok'] or {}
+            if r['putBack'] and (tok.get('stranded') or tok.get('otherRow')):
+                ncls.add('OUTSIDE:tokens'); outside.append((r['town'],P,r['chain'],'tokens',str(tok)))
+            for side in ('rec','copy'):
+                for p,tags,b,n in r[side]:
+                    same = b is not None and n is not None and norm(b,[P])==norm(n,[cur,P])
+                    if 'possessive' in tags: c='POSSESSIVE'
+                    elif same and theAct: c='L-THE'
+                    elif same and P in BARE: c='L-BARE'
+                    elif same and P in PROSE: c='OUTSIDE:short-form swap, no The-name'
+                    elif same: c='OUTSIDE:article change, no The-name'
+                    else: c='OUTSIDE:other'
+                    cls[(c,side)]+=1; ncls.add(c)
+                    ex.setdefault((c,side),(r['town'],P,r['chain'],p,str(b)[:150],str(n)[:170]))
+                    if c.startswith('OUTSIDE'): outside.append((r['town'],P,r['chain'],p,str(b)[:150],str(n)[:170]))
+            worst='OUTSIDE' if any(c.startswith('OUTSIDE') for c in ncls) else ('POSSESSIVE' if 'POSSESSIVE' in ncls else ('L-BARE' if 'L-BARE' in ncls and 'L-THE' not in ncls else ('L-THE' if ncls else 'none')))
+            nodecls[worst]+=1
+    print('nodes by class', dict(nodecls)); print('leaves by class', dict(cls))
+    for k,v in ex.items(): print(' ex',k,v)
+    print('OUTSIDE leaves', len(outside))
+    for o in outside[:15]: print('   ',o)
+main()
