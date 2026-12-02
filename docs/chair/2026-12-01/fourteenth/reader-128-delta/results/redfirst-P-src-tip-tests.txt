@@ -1,0 +1,25 @@
+# READER 128 DELTA, red-first: 0ec4cf5fe src + the tip ab01c1481 test files (the 8 the delta changed), run by name 05:17-05:19 UTC 2026-12-02; gate exit 1
+
+passed	tests/components/phoneChromeFloor.census.test.js	failed 0	passed 9
+failed	tests/generators/powerEconomyFreshness.test.js	failed 1	passed 9
+  RED	EM-R3 — the power structure is final under a held pin > A4 — the golden is unmoved by construction, and a held bag does move it
+failed	tests/lint/partyPlacingLines.walker.test.js	failed 2	passed 4
+  RED	POINT 128 U1: no line of the town places the party > every span that names the party is EXEMPT or OWED (a new one reds)
+  RED	POINT 128 U1: no line of the town places the party > exact, as a multiset (a span printed twice is listed twice), and never vacuous
+failed	tests/pdf/customRitesPdfChapter.test.jsx	failed 1	passed 4
+  RED	POINT 128 (128-S7 F6): an unlit town's DM rites print in every variant the owner reads, in any phase > C dp-city-4, unlit, the DM's two rites: one Traditions chapter with both, for each variant in draft and in canon
+passed	tests/domain/contentSamplePreview.test.js	failed 0	passed 11
+failed	tests/domain/crisisHooks.test.js	failed 5	passed 26
+  RED	POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says > the occupation's collaborator slot names the person and stops; with no collaborator the sentence is omitted
+  RED	POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says > an occupation with no collaborator person prints no "include" clause, no dangling space, no double full stop
+  RED	POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says > C thorp dp-thorp-81 (no collaborator cast, on the line and at the tip): the hook ends on the sentence before
+  RED	POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says > C city dp-city-23: the occupation hook names its collaborator and says nothing more of them
+  RED	POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no clause the town already says > C city dp-city-34: the succession hook does not repeat the clause the town's tension already prints
+failed	tests/ui/frozenExportNoLiveRites.test.jsx	failed 1	passed 3
+  RED	U5: the frozen export carries the DM's authored rites, and nothing live > the frozen card's export says it prints the DM's own traditions as they are today
+failed	tests/generators/people/dealingLineOnceInTown.test.js	failed 3	passed 8
+  RED	POINT 128 U4 (128-S7 F2): through a people reroll, a kept card's line is held first > C town dp-town-4, reroll reader128-regen-2: no fresh card takes the kept card's line
+  RED	POINT 128 U4 (128-S7 F2): through a people reroll, a kept card's line is held first > C town dp-town-4, reroll reader128-regen-5: no fresh card takes the kept card's line
+  RED	POINT 128 U4 (128-S7 F2): through a people reroll, a kept card's line is held first > C town dp-town-13, reroll reader128-regen-3: no fresh card takes the kept card's line
+
+Test Files  6 failed | 2 passed (8); Tests  13 failed | 74 passed (87)

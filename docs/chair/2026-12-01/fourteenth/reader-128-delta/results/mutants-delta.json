@@ -1,0 +1,284 @@
+[
+ {
+  "id": "D01",
+  "rule": "F2: the reroll hands the overlay no kept lines (enrichNpcCoherence(view) alone)",
+  "file": "src/generators/generateSettlementPipeline.js",
+  "old": "const enrichedNpcs = enrichNpcCoherence(view, { heldDealing: new Set(keptNpcsOf(",
+  "new": "const enrichedNpcs = enrichNpcCoherence(view, { heldDealingOFF: new Set(keptNpcsOf(",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js"
+  ]
+ },
+ {
+  "id": "D02",
+  "rule": "F2: enrichNpcCoherence ignores opts.heldDealing",
+  "file": "src/generators/narrativeGenerator.js",
+  "old": "[...(opts.heldDealing || [])].reduce((held, line) => held.add(line), heldByOthers(dealingNow, idx))",
+  "new": "heldByOthers(dealingNow, idx)",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js"
+  ]
+ },
+ {
+  "id": "D03",
+  "rule": "F2: keptNpcsOf returns no keeper",
+  "file": "src/domain/regenerationPreservation.js",
+  "old": "  return keepersOf(previousNpcs, options.mode, lockedNpcIdSet(options.locks), options.lockedIdsOnly === true);\n}\n\n/**\n * How many",
+  "new": "  return [];\n}\n\n/**\n * How many",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js"
+  ]
+ },
+ {
+  "id": "D04",
+  "rule": "F2: keptNpcsOf reads the lock map only (the full-generate carry's policy): a DM-edited card's line not held",
+  "file": "src/domain/regenerationPreservation.js",
+  "old": "  return keepersOf(previousNpcs, options.mode, lockedNpcIdSet(options.locks), options.lockedIdsOnly === true);\n}\n\n/**\n * How many",
+  "new": "  return keepersOf(previousNpcs, options.mode, lockedNpcIdSet(options.locks), true);\n}\n\n/**\n * How many",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js"
+  ]
+ },
+ {
+  "id": "D05",
+  "rule": "F2: the reroll holds EVERY previous card's line (over-holding; a dormant reroll no longer byte-identical)",
+  "file": "src/generators/generateSettlementPipeline.js",
+  "old": "keptNpcsOf(/** @type {{npcs?: Array<Record<string, unknown>>}} */ (settlement).npcs, { mode: options.mode, locks: options.locks })",
+  "new": "(/** @type {any} */ (settlement).npcs || [])",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js"
+  ]
+ },
+ {
+  "id": "D06",
+  "rule": "F5: the collaborator sentence printed with a double space",
+  "file": "src/domain/crisis/crisisHooks.js",
+  "old": "fill: `known faces. ${OCCUPIED_COLLABORATOR_SENTENCE}`",
+  "new": "fill: `known faces.  ${OCCUPIED_COLLABORATOR_SENTENCE}`",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/data/w2FixData6Rows.test.js",
+   "tests/lint/partyPlacingLines.walker.test.js",
+   "tests/lint/presumedThings.walker.test.js"
+  ]
+ },
+ {
+  "id": "D07",
+  "rule": "F5: the slot keyed on 'known faces' (no stop): the sentence lands before the hook's own full stop",
+  "file": "src/domain/crisis/crisisHooks.js",
+  "old": "phrase: 'known faces.', fill: `known faces. ${OCCUPIED_COLLABORATOR_SENTENCE}`",
+  "new": "phrase: 'known faces', fill: `known faces ${OCCUPIED_COLLABORATOR_SENTENCE}`",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/data/w2FixData6Rows.test.js",
+   "tests/lint/partyPlacingLines.walker.test.js",
+   "tests/lint/presumedThings.walker.test.js"
+  ]
+ },
+ {
+  "id": "D08",
+  "rule": "F5: the refused filler for a town with no collaborator ('\u2026include someone here.')",
+  "file": "src/data/stressTypes.js",
+  "old": "\"A resistance cell needs outside help: people who aren't known faces.\",",
+  "new": "\"A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators include someone here.\",",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/data/w2FixData6Rows.test.js",
+   "tests/lint/partyPlacingLines.walker.test.js",
+   "tests/lint/presumedThings.walker.test.js"
+  ]
+ },
+ {
+  "id": "D09",
+  "rule": "F5: U1's occupied fact back ('{holder}, someone everyone here knows.')",
+  "file": "src/data/stressTypes.js",
+  "old": "export const OCCUPIED_COLLABORATOR_SENTENCE = \"The occupation's local collaborators include {holder}.\";",
+  "new": "export const OCCUPIED_COLLABORATOR_SENTENCE = \"The occupation's local collaborators include {holder}, someone everyone here knows.\";",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/data/w2FixData6Rows.test.js",
+   "tests/lint/partyPlacingLines.walker.test.js",
+   "tests/lint/presumedThings.walker.test.js"
+  ]
+ },
+ {
+  "id": "D10",
+  "rule": "F5: the succession clause the tension already prints, back",
+  "file": "src/data/stressTypes.js",
+  "old": "\"The would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right.\",",
+  "new": "\"The would-be successors are each gathering support, each believing theirs is the legitimate or best claim. Each of them is partly right.\",",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/data/w2FixData6Rows.test.js",
+   "tests/lint/partyPlacingLines.walker.test.js",
+   "tests/lint/presumedThings.walker.test.js"
+  ]
+ },
+ {
+  "id": "D11",
+  "rule": "F6: a LIT town prints the DM's rites too (the !lit test dropped)",
+  "file": "src/pdf/variants.js",
+  "old": "  return !lit && (dmRites ?? 0) > 0 && spec.audience === 'owner';",
+  "new": "  return (dmRites ?? 0) > 0 && spec.audience === 'owner';",
+  "tests": [
+   "tests/pdf/customRitesPdfChapter.test.jsx",
+   "tests/pdf/statePrintParity.test.jsx",
+   "tests/pdf/faithWarGate.test.js"
+  ]
+ },
+ {
+  "id": "D12",
+  "rule": "F6: the DM's chapter gated on the variant's traditions row again",
+  "file": "src/pdf/SettlementPDF.jsx",
+  "old": "  const showTraditions = (litTraditions && inc('traditions')) || dmRitesOnly;",
+  "new": "  const showTraditions = (litTraditions || dmRitesOnly) && inc('traditions');",
+  "tests": [
+   "tests/pdf/customRitesPdfChapter.test.jsx",
+   "tests/pdf/statePrintParity.test.jsx",
+   "tests/pdf/faithWarGate.test.js"
+  ]
+ },
+ {
+  "id": "D13",
+  "rule": "F6: the lit chapter handed the DM's rites",
+  "file": "src/pdf/SettlementPDF.jsx",
+  "old": "customTraditions={dmRitesOnly ? customTraditions : null}",
+  "new": "customTraditions={customTraditions}",
+  "tests": [
+   "tests/pdf/customRitesPdfChapter.test.jsx",
+   "tests/pdf/statePrintParity.test.jsx",
+   "tests/pdf/faithWarGate.test.js"
+  ]
+ },
+ {
+  "id": "D14",
+  "rule": "F6: the Timeline Packet declared a players' variant",
+  "file": "src/pdf/variants.js",
+  "old": "  timeline_packet: {\n    audience: 'owner',",
+  "new": "  timeline_packet: {\n    audience: 'players',",
+  "tests": [
+   "tests/pdf/customRitesPdfChapter.test.jsx",
+   "tests/pdf/statePrintParity.test.jsx",
+   "tests/pdf/faithWarGate.test.js"
+  ]
+ },
+ {
+  "id": "D15",
+  "rule": "F7: the card's sentence promises a snapshot ('\u2026as they were when frozen.')",
+  "file": "src/components/settlements/SettlementCard.jsx",
+  "old": "it prints your own traditions as they are today.\"",
+  "new": "it prints your own traditions as they were when frozen.\"",
+  "tests": [
+   "tests/ui/frozenExportNoLiveRites.test.jsx",
+   "tests/ui/frozenExportRightsFloor.test.jsx",
+   "tests/lint/presumedThings.walker.test.js"
+  ]
+ },
+ {
+  "id": "D16",
+  "rule": "128-S4: HBF-101's reason reverted to the seeded week (a register row's words)",
+  "file": "src/domain/worldPulse/habitForkRegistry.js",
+  "old": "MEASURED AT PAGE TRUTH (U3 (a)): the adapter DRAWS NOTHING.",
+  "new": "A DM-authored custom tradition's `startWeekOfYear` is seeded off the tradition's OWN id (randInt(0,51)+1).",
+  "tests": [
+   "tests/domain/habitForkRegistry.test.js",
+   "tests/lint/chooserTotality.walker.test.js",
+   "tests/lint/styleLaw.walker.test.js",
+   "tests/copy/voiceMechanics.test.js"
+  ]
+ },
+ {
+  "id": "D17",
+  "rule": "F3: the 15th seed's party clause back",
+  "file": "src/domain/events/factionResponses.js",
+  "old": "bidding for anyone willing to source a substitute supply.",
+  "new": "bidding for any party willing to source a substitute supply.",
+  "tests": [
+   "tests/lint/partyPlacingLines.walker.test.js"
+  ]
+ },
+ {
+  "id": "M13b",
+  "rule": "F8 (predecessor's M13b): the compromised mode unguarded",
+  "file": "src/generators/npcGenerator.js",
+  "old": "presentationOnce(NPC_PRESENTATION_MODES.compromised_presents_professional, held)",
+  "new": "presentationOnce(NPC_PRESENTATION_MODES.compromised_presents_professional, null)",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js"
+  ]
+ },
+ {
+  "id": "M18",
+  "rule": "F8 (predecessor's M18): every field of a rite handed to the document",
+  "file": "src/utils/generateSettlementPDF.js",
+  "old": "id: str(c.id), name: str(c.name),",
+  "new": "...c, id: str(c.id), name: str(c.name),",
+  "tests": [
+   "tests/pdf/customRitesPdfChapter.test.jsx",
+   "tests/ui/frozenExportNoLiveRites.test.jsx"
+  ]
+ },
+ {
+  "id": "D16b",
+  "rule": "128-S4: HBF-101's reason reverted to the seeded week (a register row's words)",
+  "file": "src/domain/worldPulse/habitForkRegistry.js",
+  "old": "MEASURED AT PAGE TRUTH (U3 (a)): the adapter DRAWS NOTHING.",
+  "new": "A DM-authored custom tradition\\'s `startWeekOfYear` is seeded off the tradition\\'s OWN id (randInt(0,51)+1).",
+  "tests": [
+   "tests/domain/habitForkRegistry.test.js",
+   "tests/lint/chooserTotality.walker.test.js",
+   "tests/lint/styleLaw.walker.test.js",
+   "tests/copy/voiceMechanics.test.js"
+  ]
+ }
+]

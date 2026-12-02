@@ -253,3 +253,31 @@ only. Lines mixing a sentence only the line prints with one only the tip's newbo
 line's stored records, the tip's `regenNPCsPipeline`; `results/s10-rr-line-born-on-tip.jsonl`): 440 rerolls, kept cards
 unchanged in 440, 14 with a repeat, the same 2 unforced (V dp-city-15 #9, V dp-city-22 #4) as on newborns (D1).
 SENT TO THE CHAIR (04:5x UTC): "the class is clean beyond the six", with (1) to (4) above.
+
+## D15. (6) THE TESTS: MUTANTS AND RED-FIRST (CONFIRMED; `tools/mk-mutants.py`, `tools/rd-mutants.py`, `results/mutants-delta.*`)
+Each mutant is one exact replacement in the TIP's `src`, made in a scratch copy of the tip (`/home/user/wt/mut`), the test files
+named for it run BY NAME through `scripts/gate-tail.sh`, then the file restored byte-equal. KILLED = a test FAILED BY AN ASSERTION
+(a load error is not a kill: D16's first form had unescaped quotes and broke a file's syntax; re-run well-formed as D16b).
+- **F8's two (my predecessor's, re-run on this tip):** M13b (`src/generators/npcGenerator.js`: the compromised mode handed
+  `presentationOnce(…, null)`) KILLED, 3 of 11 in `dealingLineOnceInTown`; M18 (`src/utils/generateSettlementPDF.js`: `...c`
+  spread into the rite, every field handed to the document) KILLED, 1 of 9 in `customRitesPdfChapter`.
+- **Mine, 17 on the delta's own lines:** F2: D01 (the reroll hands the overlay no kept lines), D02 (`enrichNpcCoherence` ignores
+  `opts.heldDealing`), D03 (`keptNpcsOf` returns no keeper), D04 (`keptNpcsOf` reads the lock map only), D05 (EVERY previous
+  card's line held: over-holding) KILLED, each by U4's reroll arms (D05 by the dormant byte-identity arm). F5: D06 (a double
+  space), D07 (the slot keyed on "known faces" without its stop), D08 (the refused filler "…include someone here."), D09 (U1's
+  "someone everyone here knows"), D10 (the tension's succession clause back) KILLED (crisisHooks; D08 and D09 by the
+  presumed-things walker's ARM 1). F6: D11 (a LIT town prints the DM's rites too), D12 (the chapter gated on the variant's
+  traditions row again), D14 (the Timeline Packet declared a players' variant) KILLED; **D13 SURVIVED, EQUIVALENT**: handing the
+  lit chapter the DM's rites changes nothing, because `src/pdf/sections/Traditions.jsx:68` drops them when lit
+  (`const dmRites = !lit && …`). F7: D15 (the card's sentence promising a snapshot) KILLED. F3: D17 (the 15th seed's party clause
+  back) KILLED by the walker. 128-S4: **D16b SURVIVED**: HBF-101's reason (`habitForkRegistry.js:858`) reverted to the seeded
+  week; no test reads a register reason's words (a documentation survivor; the reason prints nowhere).
+- Tally: 19 run, 17 killed by an assertion, 1 equivalent (named, with the line that makes it so), 1 documentation survivor.
+- What none of them can see: finding 1 (every hook test builds its template from the CURRENT catalog), finding 2's two shapes
+  (the reroll arms keep one overlay-row card, no titled keeper, no keeper displacing a fresh card), F7 for a lit save (D11).
+- **Red-first** (`results/redfirst-P-src-tip-tests.txt`): 0ec4cf5fe's `src` with the tip's 8 changed test files, run by name
+  (05:17-05:19 UTC): 13 red of 87. The 12 new arms are red, each for the delta's own change (F2's three reroll arms, F5's five,
+  F6's one, F7's one, the walker's two); A4 (`powerEconomyFreshness`, "the pin-aware guards moved generated output with no pin
+  bag") is red too: a known red of the line, red on both. The three tests the delta moved by meaning are GREEN on 0ec4cf5fe's
+  `src` with the tip's words (the `/settlements` census at 867, the sample's `window: null`, A5's 35/46): their `src` change
+  landed before 0ec4cf5fe, so the delta's edits are test-only cures of three of the shards' 63 (the line's 60 + these 3).
