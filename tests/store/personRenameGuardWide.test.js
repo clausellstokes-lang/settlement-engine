@@ -342,18 +342,19 @@ describe('K12-S34 (5): A NAME THE NARRATION\'S WRAPPER WOULD LINK TO EXISTING PR
 
 describe('K12-S37: A NAME THAT HOLDS HIS OWN NAME, AND THE PUT-BACK ("Old <P>", "Sir <P>", "<P> the Elder", "Young <P>")', () => {
   const SHAPES = [(/** @type {string} */ p) => `Old ${p}`, (/** @type {string} */ p) => `Sir ${p}`, (/** @type {string} */ p) => `${p} the Elder`, (/** @type {string} */ p) => `Young ${p}`];
-  for (const P of ['Peiyun Yang', DAIRY]) {
-    it(`C dp-hamlet-139, "${P}": each shape taken, then the born name put back (his own present name is no other's text)`, async () => {
-      for (const shape of SHAPES) {
-        open(born.hamlet139);
-        const id = S().settlement.npcs.find((/** @type {any} */ n) => n.name === P).id;
-        const at = () => S().settlement.npcs.findIndex((/** @type {any} */ n) => n.id === id);
-        expect(await S().renameNPC(at(), shape(P)), `to "${shape(P)}"`).toBe(true);
-        await vi.waitFor(() => expect(S().aiSettlement.npcs.find((/** @type {any} */ n) => n.id === id).name).toBe(shape(P)));
-        expect(await S().renameNPC(at(), P), `"${shape(P)}" back to "${P}"`).toBe(true);
-      }
-    });
-  }
+  /** each shape taken, then the born name put back (his own present name is no other's text) @param {string} P */
+  const shapesAndBack = async (P) => {
+    for (const shape of SHAPES) {
+      open(born.hamlet139);
+      const id = S().settlement.npcs.find((/** @type {any} */ n) => n.name === P).id;
+      const at = () => S().settlement.npcs.findIndex((/** @type {any} */ n) => n.id === id);
+      expect(await S().renameNPC(at(), shape(P)), `to "${shape(P)}"`).toBe(true);
+      await vi.waitFor(() => expect(S().aiSettlement.npcs.find((/** @type {any} */ n) => n.id === id).name).toBe(shape(P)));
+      expect(await S().renameNPC(at(), P), `"${shape(P)}" back to "${P}"`).toBe(true);
+    }
+  };
+  it('C dp-hamlet-139, a plain person ("Peiyun Yang"): each shape taken, then the born name put back', async () => { await shapesAndBack('Peiyun Yang'); });
+  it('C dp-hamlet-139, a bracketed person ("Fang Sun (the dairy farmer)"): each shape taken, then the born name put back', async () => { await shapesAndBack(DAIRY); });
   it('the mask takes ONLY what his rename rewrites: his surname alone in another\'s text still refuses ("Yang Clan" for Peiyun Yang where "The Yang Clan holds the ford")', () => {
     const rec = clone(born.hamlet139); rec.history = { ...(rec.history || {}), note: 'The Yang Clan holds the ford.' };
     expect(personNameRefusal(rec, null, 'Peiyun Yang', 'Yang Clan')).toMatchObject({ kind: 'text' });
