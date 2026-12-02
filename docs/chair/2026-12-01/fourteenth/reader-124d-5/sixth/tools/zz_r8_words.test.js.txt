@@ -102,6 +102,9 @@ it('every word his present name holds', async () => {
     const presents = { born: P, old: `Old ${P}`, young: `Young ${P}`, sir: `Sir ${P}`, elder: `${P} the Elder` };
     const rows = [];
     for (const [pk, PN] of Object.entries(presents)) {
+      // the STRAIGHT road for this present name: to "Odalric Venn" at once; a detour through a word must end where it ends
+      open0(); let rD = null; if (pk !== 'born') rD = await ren(PN); if (!rD?.refused) await ren('Odalric Venn');
+      const stD = snap(); const dR = new Map(leaves(stD.settlement)); const dC = new Map(leaves(stD.aiData?.aiSettlement).map(([q, t]) => [q, norm(t)]));
       const subs = new Set(PN.split(/[\s()]+/).filter((w) => w.length >= 2));
       if (m) { subs.add(m[1]); subs.add(m[2]); }
       if (pk !== 'born') subs.add(P);
@@ -122,6 +125,12 @@ it('every word his present name holds', async () => {
           for (const [q, t] of leaves(st.settlement)) { const b = bornR.get(q); if (b !== undefined && b !== t && !named.test(b)) { fr += 1; if (!namedLoose.test(b)) lr += 1; if (fx.length < 2) fx.push(`r ${q}: ${b.slice(0, 80)} => ${t.slice(0, 80)}`); } }
           for (const [q, t0] of leaves(st.aiData?.aiSettlement)) { const t = norm(t0); const b = bornC.get(q); if (b !== undefined && b !== t && !named.test(b)) { fc += 1; if (!namedLoose.test(b)) lc += 1; if (fx.length < 4) fx.push(`c ${q}: ${b.slice(0, 80)} => ${t.slice(0, 80)}`); } }
           Object.assign(o, { r2: ref(r2), foreignR: fr, foreignC: fc, looseR: lr, looseC: lc, ex: fx });
+          // THE DETOUR: every leaf of record and copy where going through the word ends otherwise than the straight road
+          let xr = 0; let xc = 0; const xx = [];
+          const nowR = new Map(leaves(st.settlement)); const nowC = new Map(leaves(st.aiData?.aiSettlement).map(([q, t]) => [q, norm(t)]));
+          for (const q of new Set([...dR.keys(), ...nowR.keys()])) if (dR.get(q) !== nowR.get(q)) { xr += 1; if (xx.length < 2) xx.push(`r ${q}: ${String(dR.get(q)).slice(0, 80)} | ${String(nowR.get(q)).slice(0, 80)}`); }
+          for (const q of new Set([...dC.keys(), ...nowC.keys()])) if (dC.get(q) !== nowC.get(q)) { xc += 1; if (xx.length < 4) xx.push(`c ${q}: ${String(dC.get(q)).slice(0, 80)} | ${String(nowC.get(q)).slice(0, 80)}`); }
+          Object.assign(o, { detourR: xr, detourC: xc, detourEx: xx });
         }
         rows.push(o);
       }

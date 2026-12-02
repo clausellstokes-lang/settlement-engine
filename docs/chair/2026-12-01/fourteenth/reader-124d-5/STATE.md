@@ -108,6 +108,10 @@
 | **the chair's (1) sent at about 15:22 UTC (delivered)**: the line's column | EQUAL on every recipe (24 / 24, 9 / 9, record 0 / 0); BETTER on the class (the one-act form the line takes and moves, the tip refuses) |
 | **the chair's RULING K12-S39 (about 15:25 UTC)** | the class is the line's own: named and queued, no cut; 124d stays; 81fdbffcb into JOIN B. Owed: (2) the deletion emulated (by 16:30 UTC), (3) my word on 81fdbffcb as it stands with the class's predicate and count |
 | (2) the deletion emulated in `/home/user/wt/cure8` (scratch, never pushed; `confirmation/cure8-emulation.diff`) | the three recipes: each stops at a refusal ("Base", "Every": text), nothing moved |
+| (2) on cure8 beside the tip and the line (15:23 to 15:48 UTC) | the 23 put-backs: 89 of 92, as at the tip; the stoppers' names, "Old <Q>", planted names all refused (552 of 552); bracket dropped 30 of 30 taken; every word of his present name (762 acts): 12 newly refused ("Elder" 8, five of which move at the tip: more of the class; "Ahau" 4: his surname alone, harmless at the tip); STILL THROUGH at the cure and the tip: his bracket's words standing only in his own homes (65 acts; the next rename rewrites his role, title, his edges' role and description); the line takes all 65 and mangles as many or more wrong leaves; plain typing (45 people) identical |
+| `tests/lint` whole at the tip (15:20 to 15:43 UTC) | 3,458 of 3,462: exactly 3ee4b445c's (the line's) four failures by name |
+| births at the tip (15:43 to 15:49 UTC) | 1,800 of 1,800 equal to the line's and to 3ee4b445c's |
+| **the chair's (2) sent at about 15:50 UTC (delivered)** | the deletion: the recipes refused; the put-backs pass; one plain act newly refused ("Ahau"); the by-home class still through, the line's in equal or greater measure |
 
 ## NEXT
-- (2) by 16:30 UTC: the words, the 23 put-backs, plain typing and a bracket dropped on cure8 beside the tip; (3) the class counted over C and V (queue 31), then the word.
+- (3): my build and first paint (queue 30), the class counted over C and V (queue 31); then the word on 81fdbffcb (at most 120 words).

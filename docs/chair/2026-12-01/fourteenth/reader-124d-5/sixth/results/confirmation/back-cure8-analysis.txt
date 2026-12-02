@@ -1,0 +1,46 @@
+(a) bracketed acts 60
+(a) bracketed put-back taken 57
+(a) bracketed record, copy and daily life = birth 57
+(a) plain acts 32
+(a) plain put-back taken 32
+(a) plain record, copy and daily life = birth 32
+(b1) acts 530
+(b1) refused 530
+(b2) acts 184
+(b2) refused 184
+(b3) acts 552
+(b3) refused 552
+(s) power chains 23
+(s) power put-back refused 1
+(s) power put-back taken 22
+(s) power the other act done 23
+(s) q2 chains 23
+(s) q2 put-back refused 1
+(s) q2 put-back taken 22
+(s) q2 the other act done 23
+(s) town chains 23
+(s) town put-back refused 1
+(s) town put-back taken 22
+(s) town the other act false 23
+people bracketed 15
+people plain 8
+   (a) put-back ('V', 'dp-city-143', 'Rong Xu (the lady)') old REFUSED person readsAs form <Rong Xu> | Rong Xu would also read as Rong Xu (the lady), so Name is unchanged.
+   (a) put-back ('V', 'dp-city-143', 'Rong Xu (the lady)') young REFUSED person readsAs form <Rong Xu> | Rong Xu would also read as Rong Xu (the lady), so Name is unchanged.
+   (a) put-back ('V', 'dp-city-143', 'Rong Xu (the lady)') sir REFUSED person readsAs form <Rong Xu> | Rong Xu would also read as Rong Xu (the lady), so Name is unchanged.
+==========================================================================================
+ACT BY ACT AGAINST 3ee4b445c
+   a.first same 92
+   a.putBack same 92
+   b1.first same 424
+   b1.r same 530
+   b2.first same 184
+   b2.r same 184
+   b3.first same 552
+   b3.r same 544
+   b3.r: taken -> REFUSED 8
+   s.act same 69
+   s.first same 69
+   s.putBack same 69
+     ex b3.r: taken -> REFUSED | dp-hamlet-139 Fang Sun (the stable keeper) cap2@old: taken => REFUSED text form <Every>
+     ex b3.r: taken -> REFUSED | dp-hamlet-139 Fang Sun (the stable keeper) cap2@elder: taken => REFUSED text form <Every>
+     ex b3.r: taken -> REFUSED | dp-town-2 Masao Deng (the warehouse factor) cap1@old: taken => REFUSED text form <Base>

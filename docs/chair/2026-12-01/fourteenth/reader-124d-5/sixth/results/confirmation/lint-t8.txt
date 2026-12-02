@@ -1,0 +1,36 @@
+  {
+    "added": [],
+-   "grown": [],
+-   "shrunk": [],
++   "grown": [
++     "desert|mountain-flank|ore: 14 → 15",
++   ],
++   "shrunk": [
++     "desert|mountain-flank|iron: 2 → 1 — LOWER the row to 1 in the same change that earned the shrink, so the win is BANKED rather than absorbed into slack",
++   ],
+    "vanished": [],
+  }
+
+ ❯ tests/lint/siteCoherenceRatchet.test.js:424:8
+    422|       + ' the SAME change that earned it. Never regenerate the baselin…
+    423|       + ' UPDATE_SITE_COHERENCE_BASELINE=1 prints for review and alway…
+    424|       .toEqual({ added: [], grown: [], shrunk: [], vanished: [] });
+       |        ^
+    425|     expect(scan.totals, 'the category totals moved; re-record them bes…
+    426|     expect(BASELINE.corpusMeta.settlements, 'the frozen corpus size di…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 234 passed (237)
+      Tests  4 failed | 3458 passed (3462)
+   Start at  15:20:16
+   Duration  1365.83s (transform 31.61s, setup 7.12s, import 1285.27s, tests 1342.99s, environment 774ms)
+
+exit=1
+
+the failing tests, against 3ee4b445c's (sixth/results/addendum7/lint-t7.txt):
+ FAIL  tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions

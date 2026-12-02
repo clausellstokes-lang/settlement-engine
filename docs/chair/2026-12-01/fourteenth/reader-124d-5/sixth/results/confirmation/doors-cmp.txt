@@ -1,0 +1,12 @@
+   cp: cure8 taken / t8 taken 45
+   f2: cure8 taken / t8 taken 45
+   f: cure8 taken / t8 taken 45
+   nb: cure8 taken / t8 taken 45
+   putBack: cure8 REFUSED / t8 REFUSED 1
+   putBack: cure8 taken / t8 taken 44
+   rs: cure8 taken / t8 taken 45
+   sgn: cure8 taken / t8 taken 45
+   sp: cure8 taken / t8 taken 45
+   ssn: cure8 taken / t8 taken 45
+   up: cure8 taken / t8 taken 45
+other parts: rows 4 4 identical

@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat): the every-word probe's DETOUR column (zz_r8_words with the straight road): where a word his present name
+# holds is taken, does going through it and on to "Odalric Venn" end where the straight road ends? Per tree, by the word's kind.
+import json, sys, collections, re
+BR = re.compile(r'^(.*\S)\s*\(([^()]+)\)$')
+def kind(P, pk, w):
+    m = BR.match(P); base = m.group(1) if m else P; bw = base.split()
+    if w == P: return 'the born name'
+    if m and w == base: return 'the bare base'
+    if m and w == m.group(2): return 'the bracket'
+    if w in ('Old', 'Young', 'Sir', 'Elder', 'the') and pk != 'born': return 'an epithet word'
+    if w == bw[0]: return 'the given name'
+    if w == bw[-1]: return 'the surname'
+    if m and w in m.group(2).split(): return 'a bracket word'
+    return 'a middle word'
+for arg in sys.argv[1:]:
+    t, f = arg.split('=', 1)
+    c = collections.Counter(); ex = collections.defaultdict(list)
+    for l in open(f):
+        o = json.loads(l)
+        for r in o['rows']:
+            if 'r0' in r or r['r1'] != 'taken': continue
+            k = kind(o['P'], r['pk'], r['w']); d = (r.get('detourR') or 0) + (r.get('detourC') or 0)
+            c[f'{k}: taken'] += 1
+            if d:
+                c[f'{k}: taken, the detour ends ELSEWHERE'] += 1
+                if len(ex[k]) < 3: ex[k].append(f"{o['seed']} {o['P']} [{r['pk']}] {r['w']!r}: r{r.get('detourR')}/c{r.get('detourC')} | " + ' || '.join(e[:150] for e in (r.get('detourEx') or [])[:2]))
+    print('=' * 100); print('TREE', t)
+    for k in sorted(c): print('  ', k, c[k])
+    for k, v in ex.items():
+        for e in v: print('     ex', k, '|', e[:400])

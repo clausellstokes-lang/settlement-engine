@@ -1,0 +1,17 @@
+====================================================================================================
+TREE cure8
+   a bracket word: taken 50
+   a bracket word: taken, the detour ends ELSEWHERE 50
+   a middle word: taken 10
+   an epithet word: taken 48
+   the born name: taken 89
+   the bracket: taken 70
+   the bracket: taken, the detour ends ELSEWHERE 15
+   the given name: taken 35
+   the surname: taken 21
+     ex a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'alewife': r0/c5 | c .npcs[1].role: the alewife | the Odalric Venn || c .npcs[1].title: the alewife | the Odalric Venn
+     ex a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'alewife': r0/c5 | c .npcs[1].role: the alewife | the Odalric Venn || c .npcs[1].title: the alewife | the Odalric Venn
+     ex a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [young] 'alewife': r0/c5 | c .npcs[1].role: the alewife | the Odalric Venn || c .npcs[1].title: the alewife | the Odalric Venn
+     ex the bracket | dp-hamlet-139 Fang Sun (the stable keeper) [born] 'the stable keeper': r1/c1 | r .relationships[3].description: Odalric Venn taught Fang Sun (the dairy farmer) everything, including how to get | Odalric Venn taught Fang Sun (the  || c .relationships[3].description: Odalric Venn taught Fang Sun (the dairy farmer) everything, including how to get | Odalric Venn taught Fang Sun (the 
+     ex the bracket | dp-hamlet-139 Fang Sun (the stable keeper) [old] 'the stable keeper': r1/c1 | r .relationships[3].description: Odalric Venn taught Fang Sun (the dairy farmer) everything, including how to get | Odalric Venn taught Fang Sun (the  || c .relationships[3].description: Odalric Venn taught Fang Sun (the dairy farmer) everything, including how to get | Odalric Venn taught Fang Sun (the 
+     ex the bracket | dp-hamlet-139 Fang Sun (the stable keeper) [young] 'the stable keeper': r1/c1 | r .relationships[3].description: Odalric Venn taught Fang Sun (the dairy farmer) everything, including how to get | Odalric Venn taught Fang Sun (the  || c .relationships[3].description: Odalric Venn taught Fang Sun (the dairy farmer) everything, including how to get | Odalric Venn taught Fang Sun (the 

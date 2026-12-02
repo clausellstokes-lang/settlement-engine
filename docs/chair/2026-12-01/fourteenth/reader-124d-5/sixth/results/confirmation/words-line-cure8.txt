@@ -1,0 +1,122 @@
+====================================================================================================
+TREE line
+   TAKEN and the next rename moved leaves (loose) 280
+   TAKEN | a bracket word | nowhere else 1
+   TAKEN | a bracket word | stands elsewhere 119
+   TAKEN | a middle word | stands elsewhere 10
+   TAKEN | an epithet word | nowhere else 74
+   TAKEN | an epithet word | stands elsewhere 86
+   TAKEN | the bare base | stands elsewhere 75
+   TAKEN | the born name | stands elsewhere 92
+   TAKEN | the bracket | nowhere else 1
+   TAKEN | the bracket | stands elsewhere 74
+   TAKEN | the given name | nowhere else 7
+   TAKEN | the given name | stands elsewhere 108
+   TAKEN | the surname | nowhere else 4
+   TAKEN | the surname | stands elsewhere 111
+   tested 762
+     ex taken, stands elsewhere, nothing moved the given name | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Itzel': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the given name | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Itzel': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the given name | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Itzel': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the surname | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Hau': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the surname | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Hau': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the surname | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Hau': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'the': elsewhere 230 | moved r0/c112 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. => Common ground where Odalric Venn settlement's beasts ar
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'alewife': elsewhere 9 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [young] 'alewife': elsewhere 9 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex taken, stands elsewhere, nothing moved the bare base | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Itzel Hau': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the bare base | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Itzel Hau': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the bare base | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Itzel Hau': ['r.npcs[3].name: Itzel Hau (the innkeeper)'] | foreign r0/c0
+     ex moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [born] 'the alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => Odalric Venn
+     ex moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [old] 'the alewife': elsewhere 9 | moved r0/c5 | c .npcs[1].role: the alewife => Odalric Venn
+     ex moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [young] 'the alewife': elsewhere 9 | moved r0/c5 | c .npcs[1].role: the alewife => Odalric Venn
+     ex moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'the alewife': elsewhere 9 | moved r0/c5 | c .npcs[1].role: the alewife => Odalric Venn
+     ex moved an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'the': elsewhere 234 | moved r0/c112 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. => Common ground where Odalric Venn settlement's beasts ar
+     ex moved an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [young] 'the': elsewhere 234 | moved r0/c112 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. => Common ground where Odalric Venn settlement's beasts ar
+     ex moved an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'the': elsewhere 234 | moved r0/c112 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. => Common ground where Odalric Venn settlement's beasts ar
+     ex moved an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [elder] 'the': elsewhere 234 | moved r0/c112 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. => Common ground where Odalric Venn settlement's beasts ar
+     ex taken, stands elsewhere, nothing moved the born name | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Itzel Hau (the alewife)': ['r.relationships[1].description: Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the born name | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Itzel Hau (the alewife)': ['r.relationships[1].description: Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the born name | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'Itzel Hau (the alewife)': ['r.relationships[1].description: Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [born] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [old] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [young] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-city-143 Rong Xu (the lady) [elder] 'Elder': ['r.institutions[38].name: Elder Grove Council'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-city-143 Wenhao Sasaki [elder] 'Elder': ['r.institutions[38].name: Elder Grove Council'] | foreign r0/c0
+====================================================================================================
+TREE cure8
+   TAKEN and the next rename moved leaves (loose) 60
+   TAKEN | a bracket word | nowhere else 5
+   TAKEN | a bracket word | stands elsewhere 45
+   TAKEN | a middle word | stands elsewhere 10
+   TAKEN | an epithet word | nowhere else 37
+   TAKEN | an epithet word | stands elsewhere 11
+   TAKEN | the born name | nowhere else 89
+   TAKEN | the bracket | nowhere else 5
+   TAKEN | the bracket | stands elsewhere 65
+   TAKEN | the given name | nowhere else 35
+   TAKEN | the surname | nowhere else 21
+   refused | a bracket word | stands elsewhere 70
+   refused | an epithet word | nowhere else 19
+   refused | an epithet word | stands elsewhere 93
+   refused | the bare base | stands elsewhere 75
+   refused | the born name | nowhere else 3
+   refused | the bracket | stands elsewhere 5
+   refused | the given name | stands elsewhere 80
+   refused | the surname | stands elsewhere 94
+   tested 762
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [young] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [born] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [old] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [young] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-hamlet-139 Fang Sun (the dairy farmer) [young] 'Young': ['r.npcs[0].goal.long: Make Young Fang Sun admit, in public, that they were wrong.'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-hamlet-139 Fang Sun (the dairy farmer) [sir] 'Sir': ['r.npcs[0].goal.long: Make Sir Fang Sun admit, in public, that they were wrong.'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-town-2 Masao Deng (the warehouse factor) [young] 'Young': ['r.npcs[7].goal.short: Fix a problem Young Masao Deng has left standing in the Merchant Guilds, and make sure everyone know'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [born] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [old] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [young] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [born] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [old] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [young] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [sir] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+====================================================================================================
+line AGAINST cure8, act by act
+   line TAKEN, cure8 refused | a bracket word 70
+   line TAKEN, cure8 refused | an epithet word 112
+   line TAKEN, cure8 refused | the bare base 75
+   line TAKEN, cure8 refused | the born name 3
+   line TAKEN, cure8 refused | the bracket 5
+   line TAKEN, cure8 refused | the given name 80
+   line TAKEN, cure8 refused | the surname 94
+   same 323
+     ex line TAKEN, cure8 refused | the given name | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Itzel': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the given name | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Itzel': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the given name | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Itzel': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the given name | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'Itzel': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the surname | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Hau': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the surname | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Hau': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the surname | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Hau': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the surname | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'Hau': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'the': line taken | cure8 REFUSED text form <The> | elsewhere 230 ["r.institutions[1].desc: Common ground where the settlement's beasts are pastured together."]
+     ex line TAKEN, cure8 refused | a bracket word | dp-hamlet-118 Itzel Hau (the innkeeper) [born] 'the': line taken | cure8 REFUSED text form <The> | elsewhere 228 ["r.institutions[1].desc: Common ground where the settlement's beasts are pastured together."]
+     ex line TAKEN, cure8 refused | a bracket word | dp-hamlet-139 Fang Sun (the dairy farmer) [born] 'the': line taken | cure8 REFUSED text form <The> | elsewhere 192 ['r.institutions[0].desc: Strips worked in the open fields.']
+     ex line TAKEN, cure8 refused | a bracket word | dp-hamlet-139 Fang Sun (the dairy farmer) [born] 'dairy': line taken | cure8 REFUSED text form <Dairy> | elsewhere 12 ['r.institutions[2].desc: A dairy for milk, butter, and cheese from cattle or goats, whenever livestock can be had. Seasonal. ']
+     ex line TAKEN, cure8 refused | the bare base | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Itzel Hau': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the bare base | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Itzel Hau': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the bare base | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Itzel Hau': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | the bare base | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'Itzel Hau': line taken | cure8 REFUSED person form <Itzel Hau (the innk | elsewhere 15 ['r.npcs[3].name: Itzel Hau (the innkeeper)']
+     ex line TAKEN, cure8 refused | an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Old': line taken | cure8 REFUSED text form <old> | elsewhere 0 []
+     ex line TAKEN, cure8 refused | an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'the': line taken | cure8 REFUSED text form <The> | elsewhere 230 ["r.institutions[1].desc: Common ground where the settlement's beasts are pastured together."]
+     ex line TAKEN, cure8 refused | an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [young] 'the': line taken | cure8 REFUSED text form <The> | elsewhere 230 ["r.institutions[1].desc: Common ground where the settlement's beasts are pastured together."]
+     ex line TAKEN, cure8 refused | an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'the': line taken | cure8 REFUSED text form <The> | elsewhere 230 ["r.institutions[1].desc: Common ground where the settlement's beasts are pastured together."]
+     ex line TAKEN, cure8 refused | the bracket | dp-town-2 Masao Deng (the warehouse factor) [born] 'the warehouse factor': line taken | cure8 REFUSED text form <the warehouse factor> | elsewhere 10 ['r.relationships[2].npc1Role: the warehouse factor']
+     ex line TAKEN, cure8 refused | the bracket | dp-town-2 Masao Deng (the warehouse factor) [old] 'the warehouse factor': line taken | cure8 REFUSED text form <the warehouse factor> | elsewhere 10 ['r.relationships[2].npc1Role: the warehouse factor']
+     ex line TAKEN, cure8 refused | the bracket | dp-town-2 Masao Deng (the warehouse factor) [young] 'the warehouse factor': line taken | cure8 REFUSED text form <the warehouse factor> | elsewhere 10 ['r.relationships[2].npc1Role: the warehouse factor']
+     ex line TAKEN, cure8 refused | the bracket | dp-town-2 Masao Deng (the warehouse factor) [sir] 'the warehouse factor': line taken | cure8 REFUSED text form <the warehouse factor> | elsewhere 10 ['r.relationships[2].npc1Role: the warehouse factor']
+     ex line TAKEN, cure8 refused | the born name | dp-city-143 Rong Xu (the lady) [old] 'Rong Xu (the lady)': line taken | cure8 REFUSED person form <Rong Xu> | elsewhere 0 []
+     ex line TAKEN, cure8 refused | the born name | dp-city-143 Rong Xu (the lady) [young] 'Rong Xu (the lady)': line taken | cure8 REFUSED person form <Rong Xu> | elsewhere 0 []
+     ex line TAKEN, cure8 refused | the born name | dp-city-143 Rong Xu (the lady) [sir] 'Rong Xu (the lady)': line taken | cure8 REFUSED person form <Rong Xu> | elsewhere 0 []

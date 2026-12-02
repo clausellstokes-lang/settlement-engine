@@ -1,0 +1,38 @@
+====================================================================================================
+TREE line
+   a bracket word: taken 120
+   a bracket word: taken, the detour ends ELSEWHERE 120
+   a middle word: taken 10
+   a middle word: taken, the detour ends ELSEWHERE 10
+   an epithet word: taken 160
+   an epithet word: taken, the detour ends ELSEWHERE 85
+   the bare base: taken 75
+   the bare base: taken, the detour ends ELSEWHERE 65
+   the born name: taken 92
+   the bracket: taken 75
+   the bracket: taken, the detour ends ELSEWHERE 75
+   the given name: taken 115
+   the given name: taken, the detour ends ELSEWHERE 60
+   the surname: taken 115
+   the surname: taken, the detour ends ELSEWHERE 65
+     ex the given name | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Itzel': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex the given name | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Itzel': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex the given name | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Itzel': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex the surname | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Hau': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex the surname | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Hau': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex the surname | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Hau': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'the': r0/c118 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. | Common ground where Odalric Venn settlement's beasts are || c .institutions[2].desc: A dairy for milk, butter, and cheese, from a herd of cattle or goats, whenever l | A dairy for milk, butter, and cheese, from
+     ex a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'alewife': r0/c6 | c .npcs[1].role: the alewife | the Odalric Venn || c .npcs[1].title: the alewife | the Odalric Venn
+     ex a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'alewife': r0/c6 | c .npcs[1].role: the alewife | the Odalric Venn || c .npcs[1].title: the alewife | the Odalric Venn
+     ex the bare base | dp-hamlet-118 Itzel Hau (the alewife) [born] 'Itzel Hau': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex the bare base | dp-hamlet-118 Itzel Hau (the alewife) [old] 'Itzel Hau': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex the bare base | dp-hamlet-118 Itzel Hau (the alewife) [young] 'Itzel Hau': r0/c1 | c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau the alewif | Venus Woman Balam has recently secured
+     ex the bracket | dp-hamlet-118 Itzel Hau (the alewife) [born] 'the alewife': r0/c6 | c .npcs[1].role: the alewife | Odalric Venn || c .npcs[1].title: the alewife | Odalric Venn
+     ex the bracket | dp-hamlet-118 Itzel Hau (the alewife) [old] 'the alewife': r0/c6 | c .npcs[1].role: the alewife | Odalric Venn || c .npcs[1].title: the alewife | Odalric Venn
+     ex the bracket | dp-hamlet-118 Itzel Hau (the alewife) [young] 'the alewife': r0/c6 | c .npcs[1].role: the alewife | Odalric Venn || c .npcs[1].title: the alewife | Odalric Venn
+     ex an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'the': r0/c118 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. | Common ground where Odalric Venn settlement's beasts are || c .institutions[2].desc: A dairy for milk, butter, and cheese, from a herd of cattle or goats, whenever l | A dairy for milk, butter, and cheese, from
+     ex an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [young] 'the': r0/c118 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. | Common ground where Odalric Venn settlement's beasts are || c .institutions[2].desc: A dairy for milk, butter, and cheese, from a herd of cattle or goats, whenever l | A dairy for milk, butter, and cheese, from
+     ex an epithet word | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'the': r0/c118 | c .institutions[1].desc: Common ground where the settlement's beasts are pastured together. | Common ground where Odalric Venn settlement's beasts are || c .institutions[2].desc: A dairy for milk, butter, and cheese, from a herd of cattle or goats, whenever l | A dairy for milk, butter, and cheese, from
+     ex a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [born] 'Chup': r0/c5 | c .npcs[3].goal.long: Reach the head of the Elder Council and run it the way Ix Chup Dzul never would. | Reach the head of the Elder Council and run i || c .npcs[6].goal.short: Ask Ix Chup Dzul for advice on one hard decision this season. | Ask Ix Odalric Venn Dzul for advice on one hard decision this s
+     ex a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [old] 'Chup': r0/c5 | c .npcs[3].goal.long: Reach the head of the Elder Council and run it the way Ix Chup Dzul never would. | Reach the head of the Elder Council and run i || c .npcs[6].goal.short: Ask Ix Chup Dzul for advice on one hard decision this season. | Ask Ix Odalric Venn Dzul for advice on one hard decision this s
+     ex a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [young] 'Chup': r0/c5 | c .npcs[3].goal.long: Reach the head of the Elder Council and run it the way Ix Chup Dzul never would. | Reach the head of the Elder Council and run i || c .npcs[6].goal.short: Ask Ix Chup Dzul for advice on one hard decision this season. | Ask Ix Odalric Venn Dzul for advice on one hard decision this s

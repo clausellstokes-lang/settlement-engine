@@ -1,0 +1,99 @@
+====================================================================================================
+TREE t8
+   TAKEN and the next rename moved leaves (loose) 65
+   TAKEN | a bracket word | nowhere else 5
+   TAKEN | a bracket word | stands elsewhere 45
+   TAKEN | a middle word | stands elsewhere 10
+   TAKEN | an epithet word | nowhere else 37
+   TAKEN | an epithet word | stands elsewhere 19
+   TAKEN | the born name | nowhere else 89
+   TAKEN | the bracket | nowhere else 5
+   TAKEN | the bracket | stands elsewhere 65
+   TAKEN | the given name | nowhere else 35
+   TAKEN | the surname | nowhere else 21
+   TAKEN | the surname | stands elsewhere 4
+   refused | a bracket word | stands elsewhere 70
+   refused | an epithet word | nowhere else 19
+   refused | an epithet word | stands elsewhere 85
+   refused | the bare base | stands elsewhere 75
+   refused | the born name | nowhere else 3
+   refused | the bracket | stands elsewhere 5
+   refused | the given name | stands elsewhere 80
+   refused | the surname | stands elsewhere 90
+   tested 762
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [young] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [born] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [old] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [young] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-hamlet-139 Fang Sun (the dairy farmer) [young] 'Young': ['r.npcs[0].goal.long: Make Young Fang Sun admit, in public, that they were wrong.'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-hamlet-139 Fang Sun (the dairy farmer) [sir] 'Sir': ['r.npcs[0].goal.long: Make Sir Fang Sun admit, in public, that they were wrong.'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-town-2 Masao Deng (the warehouse factor) [young] 'Young': ['r.npcs[7].goal.short: Fix a problem Young Masao Deng has left standing in the Merchant Guilds, and make sure everyone know'] | foreign r0/c0
+     ex moved an epithet word | dp-town-2 Masao Deng (the warehouse factor) [elder] 'Elder': elsewhere 4 | moved r0/c2 | c .economicViability.suggestions[0].description: Processing foraging_areas but missing Elder Grove Council, Chandler, Warden's Lo => Processing foragi
+     ex moved an epithet word | dp-town-2 Masao Deng (the brewer) [elder] 'Elder': elsewhere 4 | moved r0/c2 | c .economicViability.suggestions[0].description: Processing foraging_areas but missing Elder Grove Council, Chandler, Warden's Lo => Processing foragi
+     ex moved an epithet word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [elder] 'Elder': elsewhere 50 | moved r1/c1 | r .pressureSentence: The defences of Uaxacxochitl were built for quieter years than these, as Lakin C => The defences of Uaxacxochitl were built for q
+     ex moved an epithet word | dp-hamlet-7 Ix Chup Dzul (the alewife) [elder] 'Elder': elsewhere 50 | moved r1/c1 | r .pressureSentence: The defences of Uaxacxochitl were built for quieter years than these, as Lakin C => The defences of Uaxacxochitl were built for q
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [born] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [old] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [young] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [born] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [old] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [young] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [sir] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex taken, stands elsewhere, nothing moved the surname | dp-hamlet-118 Jade Ahau [born] 'Ahau': ['r.relationships[0].description: Years ago Venus Woman Balam did Jade Ahau a favour too large to repay, and Ahau has been paying it b'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the surname | dp-hamlet-118 Jade Ahau [old] 'Ahau': ['r.relationships[0].description: Years ago Venus Woman Balam did Old Jade Ahau a favour too large to repay, and Ahau has been paying '] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the surname | dp-hamlet-118 Jade Ahau [young] 'Ahau': ['r.relationships[0].description: Years ago Venus Woman Balam did Young Jade Ahau a favour too large to repay, and Ahau has been payin'] | foreign r0/c0
+====================================================================================================
+TREE cure8
+   TAKEN and the next rename moved leaves (loose) 60
+   TAKEN | a bracket word | nowhere else 5
+   TAKEN | a bracket word | stands elsewhere 45
+   TAKEN | a middle word | stands elsewhere 10
+   TAKEN | an epithet word | nowhere else 37
+   TAKEN | an epithet word | stands elsewhere 11
+   TAKEN | the born name | nowhere else 89
+   TAKEN | the bracket | nowhere else 5
+   TAKEN | the bracket | stands elsewhere 65
+   TAKEN | the given name | nowhere else 35
+   TAKEN | the surname | nowhere else 21
+   refused | a bracket word | stands elsewhere 70
+   refused | an epithet word | nowhere else 19
+   refused | an epithet word | stands elsewhere 93
+   refused | the bare base | stands elsewhere 75
+   refused | the born name | nowhere else 3
+   refused | the bracket | stands elsewhere 5
+   refused | the given name | stands elsewhere 80
+   refused | the surname | stands elsewhere 94
+   tested 762
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [born] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [old] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [young] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex moved a bracket word | dp-hamlet-118 Itzel Hau (the alewife) [sir] 'alewife': elsewhere 4 | moved r0/c5 | c .npcs[1].role: the alewife => the Odalric Venn
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [born] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [old] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved the bracket | dp-hamlet-118 Itzel Hau (the alewife) [young] 'the alewife': ['r.relationships[1].npc1Role: the alewife'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-hamlet-139 Fang Sun (the dairy farmer) [young] 'Young': ['r.npcs[0].goal.long: Make Young Fang Sun admit, in public, that they were wrong.'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-hamlet-139 Fang Sun (the dairy farmer) [sir] 'Sir': ['r.npcs[0].goal.long: Make Sir Fang Sun admit, in public, that they were wrong.'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved an epithet word | dp-town-2 Masao Deng (the warehouse factor) [young] 'Young': ['r.npcs[7].goal.short: Fix a problem Young Masao Deng has left standing in the Merchant Guilds, and make sure everyone know'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [born] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [old] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex taken, stands elsewhere, nothing moved a middle word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [young] 'Chup': ['r.npcs[3].name: Ix Chup Dzul (the alewife)'] | foreign r0/c0
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [born] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [old] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [young] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+     ex moved the bracket | dp-village-99 Pradeep Kapur (the boat-headman) [sir] 'the boat-headman': elsewhere 0 | moved r0/c1 | c .npcs[0].structuralPosition: Holds the seat, and in a place this small everyone knows it; most quarrels end a => Holds the seat, and in a place this
+====================================================================================================
+t8 AGAINST cure8, act by act
+   same 750
+   t8 TAKEN, cure8 refused | an epithet word 8
+   t8 TAKEN, cure8 refused | the surname 4
+     ex t8 TAKEN, cure8 refused | an epithet word | dp-town-2 Masao Deng (the warehouse factor) [elder] 'Elder': t8 taken | cure8 REFUSED text form <Elder> | elsewhere 4 ["r.economicViability.suggestions[0].description: Processing foraging_areas but missing Elder Grove Council, Chandler, Warden's Lodge for the full cha"]
+     ex t8 TAKEN, cure8 refused | an epithet word | dp-town-2 Masao Deng (the brewer) [elder] 'Elder': t8 taken | cure8 REFUSED text form <Elder> | elsewhere 4 ["r.economicViability.suggestions[0].description: Processing foraging_areas but missing Elder Grove Council, Chandler, Warden's Lodge for the full cha"]
+     ex t8 TAKEN, cure8 refused | an epithet word | dp-hamlet-7 Ix Chup Dzul (the head shepherd) [elder] 'Elder': t8 taken | cure8 REFUSED text form <Elder> | elsewhere 50 ['r.powerStructure.factions[0].faction: Elder Council']
+     ex t8 TAKEN, cure8 refused | an epithet word | dp-hamlet-7 Ix Chup Dzul (the alewife) [elder] 'Elder': t8 taken | cure8 REFUSED text form <Elder> | elsewhere 50 ['r.powerStructure.factions[0].faction: Elder Council']
+     ex t8 TAKEN, cure8 refused | the surname | dp-hamlet-118 Jade Ahau [born] 'Ahau': t8 taken | cure8 REFUSED text form <Ahau> | elsewhere 4 ['r.relationships[0].description: Years ago Venus Woman Balam did Jade Ahau a favour too large to repay, and Ahau has been paying it b']
+     ex t8 TAKEN, cure8 refused | the surname | dp-hamlet-118 Jade Ahau [old] 'Ahau': t8 taken | cure8 REFUSED text form <Ahau> | elsewhere 4 ['r.relationships[0].description: Years ago Venus Woman Balam did Old Jade Ahau a favour too large to repay, and Ahau has been paying ']
+     ex t8 TAKEN, cure8 refused | the surname | dp-hamlet-118 Jade Ahau [young] 'Ahau': t8 taken | cure8 REFUSED text form <Ahau> | elsewhere 4 ['r.relationships[0].description: Years ago Venus Woman Balam did Young Jade Ahau a favour too large to repay, and Ahau has been payin']
+     ex t8 TAKEN, cure8 refused | the surname | dp-hamlet-118 Jade Ahau [sir] 'Ahau': t8 taken | cure8 REFUSED text form <Ahau> | elsewhere 4 ['r.relationships[0].description: Years ago Venus Woman Balam did Sir Jade Ahau a favour too large to repay, and Ahau has been paying ']

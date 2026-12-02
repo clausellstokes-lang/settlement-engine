@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat): the doors probe (zz_r7_doors) on two trees, act by act: (3) what a DM plainly types (refused or not), and
+# every other part's rows compared whole.
+import json, sys, collections
+def load(f):
+    rows = [json.loads(l) for l in open(f)]
+    return rows
+A = load(sys.argv[1]); B = load(sys.argv[2]); na, nb = sys.argv[3], sys.argv[4]
+c = collections.Counter(); ex = []
+pa = [r for r in A if r.get('part') == 3]; pb = {(r['K'], r['seed'], r['P']): r for r in B if r.get('part') == 3}
+for r in pa:
+    s = pb.get((r['K'], r['seed'], r['P']))
+    if not s: c['person missing'] += 1; continue
+    for k, v in r['acts'].items():
+        w = s['acts'].get(k)
+        if w is None: continue
+        x = bool(v.get('refused')); y = bool(w.get('refused'))
+        c[f"{k}: {na} {'REFUSED' if x else 'taken'} / {nb} {'REFUSED' if y else 'taken'}"] += 1
+        if x != y and len(ex) < 12: ex.append(f"{r['seed']} {r['P']} {k} {v.get('name')!r}: {na} {v.get('refused')} | {nb} {w.get('refused')}")
+for k in sorted(c): print('  ', k, c[k])
+for e in ex: print('   ex', e[:300])
+oa = [json.dumps(r, sort_keys=True) for r in A if r.get('part') != 3]; ob = [json.dumps(r, sort_keys=True) for r in B if r.get('part') != 3]
+print('other parts: rows', len(oa), len(ob), 'identical' if oa == ob else 'DIFFER')
+if oa != ob:
+    for x, y in zip(oa, ob):
+        if x != y: print('   first differing row:', x[:300], '\n   vs', y[:300]); break
