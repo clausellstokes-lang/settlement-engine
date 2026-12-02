@@ -74,4 +74,20 @@ baseline and STRESS_TYPE_MAP (128); factLayers register and the dossier phone fl
 - 128's own test files (16, from `git diff --name-only 08bbea4e7 f6e81a0fa -- tests`) on the merged tree: 177 passed, 1 red:
   `powerEconomyFreshness` A4, on the base's whole-suite red list (shards LANDJA `failures.tsv`) and named by 128 as the line's.
 
-### 124e (a3fce7863) — next
+### 124e (a3fce7863) — CONFIRMED, 13:35 UTC
+
+- `git merge --no-ff a3fce7863`: merge commit 7fb0040f3. ONE conflict, the lighting census (the line's side; its door LAST).
+  No source or test conflict (the three files 124e shares with 124d are not yet in play).
+- The wiring census merged textually and went stale: 124e's own move is 1492 -> 1494 (`powerNameHeld.js`, `powerNameMatch.js`);
+  its door (6383ee84d): 1494 -> 1496; `--check` exit 0.
+- Mechanical check: HEAD differs from a3fce7863 only in the line's and 128's files and this STATE.
+- Births (CONFIRMED): 124e's tip against the base: 1,800 of 1,800 byte-equal (its claim); the merged tree against 128's join
+  (8259a5dae): 1,800 of 1,800 byte-equal; against the base: the same 636 as 128.
+- 124e's own test files (28) on the merged tree, in seven pieces: 316 passed, 4 red, all in `tests/property/editCorpusRatchet.test.js`:
+  A3, A4, A7 (on the base's whole-suite red list) and **A8 "the family declared instruments hold at this seam", RED BY NAME AS
+  124e's OWN (ruling JB-2)**: "the scan is not vacuous: factionRename.js HAS src/ importers: expected 5 to be 4". Run alone at
+  124e's own tip a3fce7863: the same red (1 failed, 7 skipped). Cause: 124e-10's guard (7e3756381) added `src/domain/powerNameHeld.js`,
+  a fifth static importer; 124e's gates ran before the guard. By JB-2 the pin is set ONCE, by measurement, after the last merge,
+  in its own commit naming each importer and the point that added it.
+
+### 127 (e123fd768) — named by the chair; merged on a side worktree (81784b812, census 8faf32fa4), brought on after this push
