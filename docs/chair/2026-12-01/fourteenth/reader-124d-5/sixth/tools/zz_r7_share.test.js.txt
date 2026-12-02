@@ -1,0 +1,43 @@
+// READER 124d (fifth seat), ADDENDUM 7 (3): THE DOOR's COST TO A DM, the builder's measure re-run on a sample of MY OWN at
+// 3ee4b445c. Towns: every 18th of C and V from index 4 (the builder took every 9th from 0). The first card renamed, through the
+// guard itself (`personNameRefusal`, no copy, as the builder). Tried as the new name: 300 born names (every 20th person of the
+// sample's own towns, one fixed draw); 200 typed pairs (the given word of one born name with the surname of another, 11 apart);
+// THE FAMILY CASE ("Odalric <a living person's surname>", "<a living person's given name> Venn"). Each refusal classed: the exact
+// name of a card in that town, or not (its kind and holder). The check's own time per call. FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { performance } from 'node:perf_hooks';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { personNameRefusal } from '../../src/domain/personRename.js';
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const baseOf = (n) => (BR.exec(n)?.[1] ?? n);
+it('the door\'s cost to a DM, my sample', async () => {
+  await loadGenerationLawPayloads();
+  const towns = [];
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`${process.env.PLANDIR}/plan-${K}.json`, 'utf8'));
+    plan.forEach((row, i) => { if (i % 18 === 4) towns.push({ K, seed: row.seed, rec: generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }) }); });
+  }
+  const everyone = towns.flatMap((t) => (t.rec.npcs || []).map((n) => String(n.name || '').trim()).filter(Boolean));
+  const born = everyone.filter((_n, j) => j % 20 === 0).slice(0, 300);
+  const pairs = []; for (let j = 0; pairs.length < 200 && j + 11 < everyone.length; j += 7) { const g = baseOf(everyone[j]).split(/\s+/); const s = baseOf(everyone[j + 11]).split(/\s+/); if (g.length > 1 && s.length > 1) pairs.push(`${g[0]} ${s[s.length - 1]}`); }
+  const tally = {}; const ex = {}; const times = [];
+  const add = (cls, rec, P, name) => {
+    const t0 = performance.now(); const r = personNameRefusal(rec, null, P, name); times.push(performance.now() - t0);
+    const T = (tally[cls] = tally[cls] || { tried: 0, refused: 0, exactCard: 0, other: 0 }); T.tried += 1;
+    if (!r) return; T.refused += 1;
+    const exact = (rec.npcs || []).some((n) => String(n.name || '').trim() === name.trim());
+    if (exact) T.exactCard += 1; else { T.other += 1; (ex[cls] = ex[cls] || []).length < 8 && ex[cls].push(`${name} (${r.kind}${r.readsAs ? ' readsAs' : ''} <${r.holder}>)`); }
+  };
+  for (const t of towns) {
+    const rec = t.rec; const P = String(rec.npcs?.[0]?.name || ''); if (!P) continue;
+    for (const n of born) if (n !== P) add('born names', rec, P, n);
+    for (const n of pairs) if (n !== P) add('typed pairs', rec, P, n);
+    const alive = (rec.npcs || []).slice(1).filter((n) => n.status !== 'dead').map((n) => baseOf(String(n.name || '')).split(/\s+/)).filter((w) => w.length > 1);
+    for (const s of new Set(alive.map((w) => w[w.length - 1]))) add('family: new given + a living surname', rec, P, `Odalric ${s}`);
+    for (const g of new Set(alive.map((w) => w[0]))) add('family: a living given + new surname', rec, P, `${g} Venn`);
+  }
+  times.sort((a, b) => a - b);
+  appendFileSync(process.env.OUT, JSON.stringify({ towns: towns.length, tally, ex, ms: { median: times[Math.floor(times.length / 2)], p95: times[Math.floor(times.length * 0.95)], max: times[times.length - 1] } }) + '\n');
+}, 3600000);

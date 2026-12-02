@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), ADDENDUM 7 (1): the walk at 3ee4b445c (zz_r6_walk7 rows): refused acts by letter (byte-equal or not),
+# surviving nodes by letter class, and EVERY failing node (I1, I2, another entity's leaf lost, a FOREIGN leaf moved, another
+# person's link lost or gained, a put-back not back) listed by person and chain, for classing against the named limits.
+import json, sys, collections
+d = sys.argv[1]
+c = collections.Counter(); fails = []
+for K in 'CV':
+    try: f = open(f'{d}/zz_r6_walk7-{K}.jsonl')
+    except FileNotFoundError: continue
+    for line in f:
+        o = json.loads(line)
+        if o.get('skipped'): c['skipped'] += 1; continue
+        c['people'] += 1
+        for r in o['rows']:
+            last = r['s'].split('>')[-1]
+            if r.get('refused'):
+                c[f'refused {last}'] += 1; c['refused'] += 1
+                if not r['byteEqual']: c['REFUSED NOT BYTE-EQUAL'] += 1; fails.append(('refused-not-byte-equal', o['seed'], o['P'], r['s']))
+                continue
+            c['surviving'] += 1; c[f'surviving ends {last}'] += 1
+            why = [m for m in ('I1r', 'I1c', 'I2r', 'I2c', 'consLost', 'foreignr', 'foreignc', 'linkLostOther', 'linkGainedOther') if (r.get(m) or 0)]
+            if r['s'].endswith('P') and (r['dRN'] or r['dCN']): why.append(f"put-back off r{r['dRN']}/c{r['dCN']}")
+            if r['s'].endswith('P'): c['put-backs'] += 1; c['put-backs back'] += not (r['dRN'] or r['dCN'])
+            if why:
+                c['FAILING'] += 1
+                fails.append((','.join(why), o['seed'], o['P'], r['s'], (r.get('foreignEx') or [])[:1] + r.get('ex', [])[:1] + r.get('consEx', [])[:1] + r.get('linkEx', [])[:1]))
+for k in sorted(c): print(k, c[k])
+by = collections.Counter((f[1], f[2]) for f in fails)
+print('FAILING by person:', dict(by))
+for f in fails[:40]: print('  ', f[0], '|', f[1], f[2], '|', f[3], '|', ' || '.join(x[:150] for x in (f[4] if len(f) > 4 else [])))

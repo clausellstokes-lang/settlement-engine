@@ -1,0 +1,31 @@
+people 15
+put-backs 778
+put-backs back 778
+refused 12971
+refused P 160
+refused b 1053
+refused cp 120
+refused cq 1053
+refused i 1053
+refused nb 55
+refused pw 1053
+refused q 1053
+refused s 1053
+refused sq 1053
+refused t 1053
+refused u1 1053
+refused u3 1053
+refused w 1053
+refused x 1053
+skipped 1
+surviving 8089
+surviving ends P 778
+surviving ends cp 828
+surviving ends f 933
+surviving ends fr 933
+surviving ends h 933
+surviving ends lq 933
+surviving ends nb 885
+surviving ends sgn 933
+surviving ends ssn 933
+FAILING by person: {}

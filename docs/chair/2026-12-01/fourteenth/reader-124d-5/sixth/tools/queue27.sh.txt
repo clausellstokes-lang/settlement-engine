@@ -1,0 +1,5 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM 7 (1): the walk at 3ee4b445c, my tools unchanged (zz_r6_walk7), every letter of FINAL 6 and
+# ADDENDUM 6, length 3, the 15 people.
+bash /home/user/r5/run-probe.sh /home/user/wt/t7 zz_r6_walk7 r7-tip orders MAXLEN=3 RENDER=1 LETTERS=f,fr,b,P,x,h,w,s,i,pw,q,t,u1,u2,u3,cq,sq,cp,lq,nb,ssn,sgn; echo "r7 exit=$?" >> /home/user/r5/out/queue27.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue27.progress
