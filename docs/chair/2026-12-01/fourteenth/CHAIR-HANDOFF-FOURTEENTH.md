@@ -1342,3 +1342,6 @@ finding outside the leak; pull request #74.
   mutants killed; THE OWNER'S ONE STEP MADE COMPLETE FROM ZERO (with the two pastes alone the three functions stay open
   to a visitor until the migration is deployed): three pastes as BYTES, each safe twice, the bucket one separate and
   last; the check as bytes, read by VALUES and not by a count of rows; two read-only pre-checks; the properties named.
+- 02:39 UTC on 2026-12-02: SEED-CUT sent one finding under 129-S5 (4) (rule 13: by message only; nothing of it here). RULING 129-S9, sent by message: it is cured in
+  this point's last delta, with 129-S6 and 129-S7; the builder's executed list becomes the point's answer to the owner's
+  question; READER 129 was told by message and asked to check the list independently. The owner was told in chat.
