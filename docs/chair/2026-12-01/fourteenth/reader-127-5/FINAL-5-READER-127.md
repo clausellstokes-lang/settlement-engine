@@ -1,4 +1,4 @@
-# READER 127 FINAL 5: [VERDICT PENDING THE GATES AND THE MUTANTS] on c89b504dc
+# READER 127 FINAL 5: DOES NOT STAND on c89b504dc
 
 **Seat:** READER 127, fifth seat, for the fourteenth chair (session_019yED1NvWK6am5kNmc2radA). Opus at max.
 **Judged:** `lane/culture-titles-127-2026-11-30` at exactly c89b504dc807e1eced8c7e6cf50a1eca0ea8b4e1 (fetched from origin 04:35 UTC
@@ -7,7 +7,10 @@ over: every figure below was re-run on my own births (C 900 + V 900, the soak 1,
 harvest H2 528 of my own seeds; on the line, the tip, the tip with 127's forms switched off, 61c58ed56 and production's master) by my
 own tools (`tools/`), results in `results/`, the run log `NOTES-5.md`. CONFIRMED = executed or rendered. Times from `date -u`.
 
-**What decides it:** the print-time design does what the mint could not. By my own diff, rerolls, plants, twin and advance, every
+**What decides it:** ONE RED THE LINE LACKS (N0, sent as a STOPPER at 10:28 UTC): `tests/build/landingFixtureFreshness.test.js`,
+because a printer outside the census, `scripts/generate-landing-fixture.mjs`, reads the stored `role` without the door; the test's
+own cure would put the man's word for her on the landing page. It is two lines to cure (the door), after which my reading is
+**STANDS WITH NAMED LIMITS**: the print-time design does what the mint could not. By my own diff, rerolls, plants, twin and advance, every
 rule reads at the tip what it read at the line for every record born or saved at the line, at production's master or at this tip
 (0 of 162,775 stored role leaves outside the 45; 0 of 26,900 rerolls seed for seed; the title-roles 11 = 11 of 1,200; the wound heals
 158 of 158; 0 roles written in 900 ticks), and over every woman holder of my corpora, on every surface I could render (about 30
@@ -19,6 +22,17 @@ may be (N3 the envoy ledger; N6 the kept seat's face branch, my mutant M21 survi
 are each one line and one test; the rest are the owner's to sign.
 
 ## FINDINGS (most severe first; each CONFIRMED by execution or render unless marked)
+
+**N0 (THE STOPPER). `tests/build/landingFixtureFreshness.test.js` IS RED AT THE TIP AND GREEN AT THE LINE: A PRINTER OUTSIDE THE
+CENSUS READS `role` WITHOUT THE DOOR.** My slice (1,259 files, 14,051 tests) finds 44 reds: 42 are the line's known 60 by name, the
+other 2 are this file's two tests (the byte-for-byte derivation and its `--check` arm). At the line a fresh `node
+scripts/generate-landing-fixture.mjs --seed lf-033 --emit` equals the committed `src/components/home/landingFixture.js` byte for
+byte. At the tip it differs in one field: committed (77630bc7a, re-made under 127-22's mint) `"lead": "Étaín Sullivan, the
+priestess"`, derived `"Étaín Sullivan, the priest"`. `scripts/generate-landing-fixture.mjs :599 / :602` compose the landing card's
+NPC `lead` as `${npc.name}, ${npc.role}`; under 127-35 her `role` is the face word. The test names its own cure ("re-run the
+script"), which would print the MAN's word for her on the product's landing page; the right cure is the door at those two lines,
+after which the fixture derives exactly as committed. The builder's "no red the line lacks" is false; its import-graph slice
+could not see this test (it spawns the script; nothing imports it). The page today prints the committed "the priestess".
 
 **N1. THE ROLL-BACK: A TOWN SAVED AT THE TIP AND OPENED AT THE LINE IS MISREAD BY THE LINE'S OWN RULES AND PRINTS TWO WORDS FOR
 HER. Named nowhere (no "roll back" in TIP-127, STATE, RULINGS or OWNER-VETO).**
@@ -133,7 +147,7 @@ beside the three first-paint budgets 127-38 named. Not first paint; for the clos
   BOOK painted to a file and read back, the owner's Relationships tab, the quick guide, the template narrator, the persona slice, the
   event log ("Npc parish church took up Elder Priestess."; "Popular new Elder Priestess Eadgyth Klein is widely accepted."), the
   successor prompt ("Eadgyth Klein - Elder Priestess is gone."; its payload `outgoingRole` "Elder Priest"), the gallery, the names
-  editor, the chronicle: 0 wrong; the players' Relationships tab: N4.
+  editor, the chronicle: 0 wrong; the players' Relationships tab: N4. One printer outside `src` misses the door: N0.
 - **R2, the seat empty** (54 towns): "Acting Elder Priestess" in all 54 (680 lines), 0 wrong, 0 doubled.
 - **R3, the title-roles** (368 C+V towns; 408 women and 78 men of the dean/bishop/priest, 101 holders of the sexless faces, 8 office
   women; pages every tab): 21,924 surfaces, 1,856,985 lines: wrong 0, doubled 0; tie rows 1,269 of 1,269. **R3all**, every C+V town
@@ -224,7 +238,7 @@ four women's titles (P3, P13: face-free by design and test), the base for a free
   tests), **M20** the template narrator handed the stored word (`aiLayer.js`; also 6 files, 69 tests), **M21** the kept seat's
   hand-over writing her printed form into `role` (`rulingPower.js:743`, the 127-35 face branch reverted to the line's `role:
   n.title`). M19 and M20 are printers that my render arm reaches (R3, R1's template narrator), so they are a suite gap the design
-  accepts (127-34: the proof is the arm, not a guard). **M21 is a WRITE of the stored role that no test and no guard pins**: run
+  accepts (127-34: the proof is the arm, not a guard; that my arm reds them is inferred, not executed). **M21 is a WRITE of the stored role that no test and no guard pins**: run
   through my hand-over plant on a scratch copy of the tip with M21, 7 of the 77 women holders are written her form into `role` at
   site 1 (V dp-village-126 "the priestess") where the tip writes "the priest" (the line's word). A regression no CI run would see.
 - **The title-door guard's blindness to `FACES_127` lookups:** HARMLESS at `ties.js` (M17, M18 killed by executed tests, not by the
@@ -238,7 +252,23 @@ four women's titles (P3, P13: face-free by design and test), the base for a free
   of the sick 22); 0 non-string leaves outside the 45; 685 equal. With the public-prose stamp: 1,138 (23 by the stamp alone); the
   stamp differs in 399 towns by 22 pairs (the 19, parish church(es) => house(s) of worship, the seven boat-master seat phrases).
   Tip against forms-off: 1,115 by 16 title-form pairs only. The builder's "1,115 move" is confirmed.
-- [PENDING: safetyReaderBytes, the slice at tip and base, tests/lint whole, the typechecks]
+- **The slice at the tip** (four parts; 1,259 files = every test importing or reading by path one of the 87 `src` files the
+  branch changed, plus every changed test; 14,051 tests): 44 red in 25 files; 42 are among the line's 60 known reds (LAND129) by
+  name; **2 are not: N0**. **The 25 red files re-run at the line by name:** 42 red, exactly the known 42; red at the line and not at
+  the tip 0. Two shared reds carry another figure: the fork census A1's control hash (127's births) and **safetyReaderBytes, 3,172
+  moved at the line, 3,173 at the tip**.
+- **safetyReaderBytes, measured surface by surface** (my scratch probe: the test's own 300 towns, every reader surface's hash AND
+  text, at the line and the tip; `results/safety-cmp.json`): **380 of 3,300 reader surfaces change bytes from the line to the tip,
+  not one** (Foundry 187, the PDF view model 184, the PDF defense chapter 6, the gallery / reveal / players' Overview 1 each). Every
+  one of the 196 whose text I recorded moves by veto-list words only (127's words masked: residue 0); the other 184 are the view
+  model's JSON. The test counts ONE because its record (pinned at ff51769f7) is already stale on 3,172 surfaces AT THE LINE, so 379
+  of the tip's 380 changes land on surfaces it already counts as moved; the one it newly sees is hxd-town-14 `pdf.defense`
+  ("Monastery or friary." -> "Monastic house.", U5, signed). The words are right. Its record should be re-recorded by its door
+  (`SAFETY_READER_BYTES_RECORD=1`) at the close, for the line's 3,172 first: as it stands it guards nothing at the line. Not
+  re-recorded (rule 5).
+- **`tests/lint` whole** at the tip and at the line: 852 files, 3,462 tests each; 4 red each, the same four by name AND message
+  (proseComposed A0b, proseCorpusBytes RAW and GZIP, siteCoherenceRatchet C1). **Typechecks** at the tip: ratchet 167 / 167,
+  domain strict 1,113 / 1,113.
 
 ## (9) THE COST (CONFIRMED: `npm run build` on each tree, exit 0 and 0; `tools/closure.mjs`, the entry's static closure)
 - **The LINE 08bbea4e7: 1,211,785 raw / 386,830 gzip / 324,619 Brotli** (8 files): the chair's held figure to the byte, a second
@@ -259,7 +289,14 @@ four women's titles (P3, P13: face-free by design and test), the base for a free
 - Named limits checked: the edge narrator's word (true, 19 of 20 towns); the stale edge bundle (true, 20 of 20); "8 women saved as
   Elder Priest … print the man's word" (true; 40 of 40 on my corpora); "a DM-edited woman dean prints Senior Priest" (true; 5 plants,
   and "Chief Priest" for a bishop); the players' partner (true, and N4); the hard cases H4/H5 "print the LINE's word" (FALSE for the
-  envoy road: N3); 127-20's edge (true: P12). [PENDING: safetyReaderBytes, first paint, the title-door guard]
+  envoy road: N3); 127-20's edge (true: P12); `safetyReaderBytes` "ONE surface" (true of the test's count against a stale record;
+  380 surfaces in bytes, all veto words); first paint "+2,201 / +855 / +801" (raw exact; +872 / +828 at this tip); "the title-door
+  guard does not see FACES_127 lookups" (true; harmless at ties.js, a hole at rulingPower.js:743: N6); "an import-graph slice of
+  1,176 files with no red the line lacks" (FALSE: N0).
+- Every form on the list prints in my renders (towns printing it: the senior priestess 750, the chief priestess 267, the priestess
+  410, Elder Priestess 214, Acting Elder Priestess 60, Grand temple 310, Temple Tithes 489, "Lord's overseer" in two thorps
+  rendered for it, …) but two: "the elder priestess" (the list itself: 0 in the corpora) and the honorific "Keeper of the Sick X"
+  (§2 lists it beside "Infirmarian X"; at the pinned pick of §2a the hospitaller prints "Infirmarian" only).
 
 ## (11) THE WHOLE WORD, AND THE CHAIR'S RULINGS 127-33 TO 127-38
 **The print-time design holds where the mint did not.** The mint failed because the rules that read `role` are an open class and
@@ -282,17 +319,22 @@ show both words) until the edge reads the door.
   both words as right. My arm over every woman holder (144 office, 813 title-role, 714 towns) finds 0 wrong and 0 doubled, so the gap
   is coverage, not outcome. "Guards made moot removed with their reason": right for every record this tip writes; the removed
   "127-27 (1) the office minted in her form misses no rule" block guarded exactly N2's class (lane-only). The fingerprint stated.
-- **127-35** (1), (2), (4), (5), (6), (8) RIGHT and met. **(3) TOO WIDE as worded** ("the door is never called where a string is
+- **127-35** (1), (2), (4), (5), (8) RIGHT and met. **(6) met for the six composers, and TOO NARROW**: a seventh printer, in `scripts/`
+  (the landing fixture's `lead`), reads `role` and is red at the tip (N0); the fourth seat's census of 65 printers walked `src`
+  only. **(3) TOO WIDE as worded** ("the door is never called where a string is
   written into the record"): the tip calls it in nine writers (the stored contact sentence, goal sentences, second mentions, the
   pressure sentence, cross-town conflicts, the event narration, the legitimacy line, the qualified name, the envoy identity); its
   purpose (no rule reads a printed word) holds on measurement everywhere but the envoy road, where no rule reads it either (N3).
   **(7)**: the hard cases' "each prints the LINE's word" is false for the envoy road (N3).
 - **127-36** (1) met by my own two measurements (0 and 0). (2) met for the door (P1-P13); **blind** to readers of the title outside
   the door (N5 (a) the tradition presider prints a DM's title where the line printed the face; (b) the honorific, named).
-- **127-37 / 127-38:** [PENDING my builds]
+- **127-37 RIGHT; its figure holds in raw at this tip** (+2,201 exact; +872 gzip / +828 Brotli here against +855 / +801 at
+  3af273ef5). **127-38 RIGHT and CONFIRMED by a second seat** (the line's closure 1,211,785 / 386,830 / 324,619, past its register
+  by +36,293), and TOO NARROW: the same dist reds a fourth register, the lazy engine chunk's ceiling (N7).
 
 ## WHAT I DID NOT CHECK
 A real browser (jsdom only); Foundry inside Foundry; the react-pdf binary and the World Book's PDF painter (models and text read; the
 jsPDF campaign book painted and read back); a model's narration (payloads only); the edge functions running (no Deno); the hosted
 gallery and any hosted record (no request); the card editor driven through its UI (its pool and fields read; the edits planted);
-realm and world pages beyond the herald rows.
+realm and world pages beyond the herald rows; the whole suite (my slice is 1,259 files; the rest is the shards'); my render arm with
+M19 / M20 applied (that it reds them is inferred from what R3 and R1's template narrator read, not executed).

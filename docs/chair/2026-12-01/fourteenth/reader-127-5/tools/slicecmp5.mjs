@@ -17,6 +17,8 @@ for (const [k, m] of T.out) (known.has(k) ? res.inKnown : res.notInKnown).push(`
 for (const k of known.keys()) { const f = k.split('\t')[0]; if (!sliced.has(f)) res.knownFileNotInSlice.push(k); else if (!T.out.has(k)) res.knownNotRedInSlice.push(k); }
 if (LINEJ && existsSync(LINEJ)) { const L = reds(LINEJ); res.line = { files: L.files, tests: L.tests, passed: L.passed, red: L.out.size };
   res.redAtTipNotLine = [...T.out.keys()].filter((k) => !L.out.has(k) && !known.has(k));
-  res.redAtLineNotTip = [...L.out.keys()].filter((k) => !T.out.has(k)); }
+  res.redAtLineNotTip = [...L.out.keys()].filter((k) => !T.out.has(k));
+  const norm = (m) => String(m).split('\n')[0].replace(/\/home\/user\/(mut|tip|line)\//g, '<tree>/').replace(/\s+/g, ' ').trim();
+  res.sameRedMessageDiffers = [...T.out.keys()].filter((k) => L.out.has(k) && norm(T.out.get(k)) !== norm(L.out.get(k))).map((k) => `${k}\n   line: ${norm(L.out.get(k)).slice(0, 240)}\n   tip : ${norm(T.out.get(k)).slice(0, 240)}`); }
 writeFileSync(OUT, JSON.stringify(res, null, 1));
-console.log(JSON.stringify({ tip: res.tip, inKnown: res.inKnown.length, notInKnown: res.notInKnown.length, knownNotRedInSlice: res.knownNotRedInSlice.length, knownFileNotInSlice: res.knownFileNotInSlice.length, line: res.line, redAtTipNotLine: res.redAtTipNotLine?.length, redAtLineNotTip: res.redAtLineNotTip?.length }, null, 1));
+console.log(JSON.stringify({ tip: res.tip, inKnown: res.inKnown.length, notInKnown: res.notInKnown.length, knownNotRedInSlice: res.knownNotRedInSlice.length, knownFileNotInSlice: res.knownFileNotInSlice.length, line: res.line, redAtTipNotLine: res.redAtTipNotLine?.length, redAtLineNotTip: res.redAtLineNotTip?.length, sameRedMessageDiffers: res.sameRedMessageDiffers?.length }, null, 1));

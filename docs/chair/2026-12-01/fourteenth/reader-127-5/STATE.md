@@ -24,16 +24,14 @@ Context was resumed from a summary at 06:17 UTC; COMMON-FOURTEENTH, the start fi
 - (6) The narrator is handed the stored word (20 towns); the stale edge bundle prints the base word; the door adds one input.
 - FINDINGS so far: N1 roll-back, N2 earlier-127 saves, N3 envoy road into the ledger, N4 players' page two words on one card.
 
-## RUNNING (09:34)
-- Done since 07:20 (CONFIRMED): A builds (line closure 1,211,785 / 386,830 / 324,619, past its register +36,293; tip +2,201 /
-  +872 / +828; VERIFY_DIST red 4 = 4 at both, the fourth the lazy engine chunk's ceiling 909,928: line 938,024, tip 938,445);
-  C mutants (22 own: 19 killed, M19 / M20 / M21 survive; page-test mutants: the oracle independent; M21 reds my hand-over plant on
-  7 of 77 women); B `tests/lint` whole 4 = 4 by name and message at line and tip, typechecks 167 / 167 and 1,113 / 1,113; the veto
-  forms all printed but "the elder priestess" (0 in corpora) and the honorific "Keeper of the Sick X" (pinned pick: Infirmarian).
-- D the slice in four parts: part 0 (315 files, 3,342 tests) 2 red, both the line's known; part 1 running since 09:08; then 2, 3.
-- E after D: the tip's reds re-run at the line by name; the safety reader probe at line and tip.
-- The push of the record is held while timed tests run (last push 07:22, ce44ce8fc); next push between D and E.
+## DONE (10:50) — VERDICT: DOES NOT STAND on c89b504dc (one red the line lacks); with it cured, STANDS WITH NAMED LIMITS
+- N0 STOPPER (sent 10:28 by message): tests/build/landingFixtureFreshness.test.js red at the tip (2 tests), green at the line;
+  `scripts/generate-landing-fixture.mjs :599/:602` read `role` without the door (the fixture would say "Étaín Sullivan, the priest").
+- The slice: 1,259 files, 14,051 tests, 44 red = the line's 42 known (re-run at the line by name: exactly those) + N0's 2.
+- safetyReaderBytes: 380 of 3,300 reader surfaces change line -> tip, all veto words; the test counts 1 against a record stale on
+  3,172 at the line. Lint 4 = 4 by name and message; typechecks at ceilings; builds and first paint as in FINAL (9).
+- Mutants: 22 own, 19 killed; M19, M20, M21 survive (M21 a stored-role write, observable by my plant: 7 of 77 women).
+- Findings N0-N7 in FINAL-5-READER-127.md; every run in NOTES-5.md; tools in tools/, summaries in results/.
 
 ## NEXT
-D parts 1-3; E; FINAL (8) and the verdict (drafted: STANDS WITH NAMED LIMITS, N1-N7); notifications (read 09:03: none); push; ONE
-report to the chair.
+Push this; read notifications; send the ONE report (<= 400 words) to the chair. Then nothing: the seat ends with its report.

@@ -248,3 +248,18 @@ Village overseer 23, Temple Tithes 489, house of worship 808, Temple Council 21,
 (its 30 houses stand in thorps I had not rendered): two rendered (C dp-thorp-102, -110): 24 lines, "Lord's reeve" 0. NOT PRINTED:
 "the elder priestess" (the list itself: 0 in the corpora) and the honorific "Keeper of the Sick X" (§2 lists it beside "Infirmarian
 X"; at the pinned pick (§2a) the hospitaller prints "Infirmarian" only: 9 page towns).
+
+## (8) THE SLICE AT THE TIP (stepD.sh, four parts, 08:43-10:27; in /home/user/mut, unmutated) AND A STOPPER
+- 1,259 files (every test importing or reading by path one of the 87 src files the branch changed, plus every changed test), 14,051
+  tests: 13,956 passed, 44 red in 25 files. 42 of the 44 are among the line's 60 known reds (LAND129), by name. 2 ARE NOT:
+- **tests/build/landingFixtureFreshness.test.js** (both tests: the byte-for-byte derivation and its --check arm). At the LINE a
+  fresh `node scripts/generate-landing-fixture.mjs --seed lf-033 --emit` equals the committed fixture byte for byte (GREEN). At the
+  TIP it differs in ONE field: the committed fixture (77630bc7a, 127-22) says `"lead": "Étaín Sullivan, the priestess"`; the tip's
+  engine derives `"Étaín Sullivan, the priest"`. CAUSE: `scripts/generate-landing-fixture.mjs` :599 and :602 compose the NPC card's
+  `lead` from the stored `role` outside the door; under 127-35 her role is the face word. The test's own cure (re-emit) would
+  print the MAN's word for her on the landing page; the cure is the door at those two lines. The builder's import-graph slice
+  could not see the test (it spawns the script). STOPPER sent to the chair at 10:28 (by message).
+- THE TIP'S 25 RED FILES RE-RUN AT THE LINE BY NAME (stepE.sh, 10:27-10:43): 309 tests, 42 red: exactly the 42 known; red at the line
+  and not at the tip 0; red at the tip and not at the line: landingFixtureFreshness's 2 only. Same red, other figure: 2 (the fork
+  census A1 control hash, line 992a6d… / tip b2d45c… against the pinned 71ea4d…: 127's births; safetyReaderBytes 3,172 at the line,
+  3,173 at the tip: the builder's named surface, measured below).
