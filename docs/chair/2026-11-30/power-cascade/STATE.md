@@ -54,3 +54,11 @@ The predecessor's record stands below this seat's in `TIP-124e.md`; this seat's 
 - 124d's landed line: then merge once, plainly (conflicts expected in factionRename.js, aiSlice.js, the lighting census,
   editCorpusRatchet), re-take births (vs the reader's base hashes), U1 at scale, U3, the F-rows, tests/lint whole, the
   typechecks, first paint from fresh builds; the lighting census by its door last; then `TIP? 124e <sha>`.
+
+## CUT-2 (the chair, 01:05 UTC 2026-12-02: 124d is cut; "can 124e stand on the line without it?")
+- (1) merge-base with the line = 08bbea4e7 = the line's tip (it has not moved); with 124d's branch the same: 0 of 124d's commits
+  here. Files both touch: factionRename.js, narrativeMutations.js, aiSlice.js (+ the census, editCorpusRatchet); this branch
+  changes only the power's parts; the person and town paths are the line's byte for byte.
+- (2) my 12 test files at 85e7b2cfa (the line + 124e only): 64 of 64 green; no 124d machinery is called.
+- (3) the walk (`results/cut2/`): 20 powers of 7 proof towns, 2,538 chains of length 2-4 ending back, record and copy.
+- Answer sent to the chair; nothing pushed but these notes.

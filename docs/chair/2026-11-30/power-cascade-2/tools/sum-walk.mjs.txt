@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+const rd = (f) => readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const T = rd('out/walk-tip.jsonl'); const L = rd('out/walk-line.jsonl');
+const key = (o) => `${o.town}|${o.P}|${o.chain}`;
+const Lm = new Map(L.map((o) => [key(o), o]));
+const powers = new Set(T.map((o) => `${o.town}|${o.P}`)).size;
+for (const side of ['rec', 'copy']) {
+  for (const [name, rows] of [['line', L], ['tip', T]]) {
+    const s = { chains: rows.length, chainsNotBack: 0, leaves: 0, doubled: 0, wrongEntity: 0, broken: 0, shapeChange: 0 };
+    for (const o of rows) { const m = o[side]; if (m.differ === -1) { s.shapeChange += 1; s.chainsNotBack += 1; continue; } if (m.differ) s.chainsNotBack += 1; s.leaves += m.differ; s.doubled += m.doubled; s.wrongEntity += m.wrongEntity; s.broken += m.broken; }
+    console.log(side, name, `powers ${powers}`, JSON.stringify(s));
+  }
+  // tip vs line, chain for chain
+  let worse = 0, better = 0, same = 0; const ex = []; const byChain = {};
+  for (const o of T) { const l = Lm.get(key(o)); if (!l) continue; const a = o[side].differ, b = l[side].differ; if (a > b || (a === -1 && b !== -1)) { worse += 1; byChain[o.chain.replace(/[^>]+/g, (x) => x)] = (byChain[o.chain] || 0) + 1; if (ex.length < 4) ex.push(`${o.town} ${o.P} ${o.chain}: tip ${a} line ${b}: ${o[side].ex[0]}`); } else if (a < b) better += 1; else same += 1; }
+  console.log(side, 'tip vs line chain for chain:', { worse, better, same }); for (const e of ex) console.log('   WORSE', e.slice(0, 300));
+}

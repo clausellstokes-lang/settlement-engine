@@ -1,0 +1,91 @@
+// POWER-CASCADE 2, CUT-2 (3): a bounded walk of act orders on twenty powers of the proof towns, the record AND the AI copy (the
+// server's narration built by its own code: refined prose and entity tokens). For each power P: every chain of renames of length
+// 2 to 4 over {N "Zyx Quorum", X "Ashen Hand", Opow another power's name, Oper a person's name, Ohouse a house's name, P}, each
+// act unlike the last, the first not P, the last P (back). Each act as the store makes it (the row's current name renamed,
+// every row of that name with it), the copy after it (WALKMODE tip: the copy pass; line: the line's `applyRenameToAiData`).
+// After the chain, against the birth: leaves unlike it, classed DOUBLED (a capitalised word or "the the" repeated, not so at
+// birth), WRONG-ENTITY (another power's, person's or house's name counted otherwise than at birth), else BROKEN. Reads only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from 'TREE/src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from 'TREE/src/domain/density/densityCreateBoundary.js';
+import * as FR from 'TREE/src/domain/factionRename.js';
+import * as NM from 'TREE/src/lib/narrativeMutations.js';
+import { REFINEMENT_PASSES } from 'TREE/supabase/functions/generate-narrative/prompts.ts';
+import { wrapEntityRefsInProse } from 'TREE/supabase/functions/generate-narrative/entityRefWrapper.ts';
+
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const refine = (v) => (typeof v === 'string' ? `R⟨${v}⟩` : Array.isArray(v) ? v.map(refine) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' ? x : refine(x)])) : v);
+function server(record) {
+  const c = clone(record);
+  c.thesis = `R⟨${(record.powerStructure?.factions || []).map((f) => f.faction).join('; ')}⟩`;
+  for (const [, spec] of Object.entries(REFINEMENT_PASSES)) {
+    let payload; try { payload = spec.extract(record, { pinnedNpcIds: [] }); } catch { continue; }
+    if (payload == null) continue;
+    try { spec.apply(c, refine(payload)); } catch { /* shape */ }
+  }
+  wrapEntityRefsInProse(c);
+  return c;
+}
+const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.factions || []) delete f.kind; return x; };
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const count = (t, n) => (n ? (t.match(new RegExp(`(?<![\\p{L}\\p{N}_])${esc(n)}(?![\\p{L}\\p{N}_])`, 'gu')) || []).length : 0);
+const DOUBLE = /(?<![\p{L}])(\p{Lu}[\p{L}'’-]+)\s+\1(?![\p{L}])|(?<![\p{L}])[Tt]he\s+[Tt]he(?![\p{L}])/u;
+function classify(bornV, nowV, others) {
+  const b = new Map(leaves(bornV)); const n = leaves(nowV);
+  const out = { differ: 0, doubled: 0, wrongEntity: 0, broken: 0, ex: [] };
+  if (n.length !== b.size) { out.differ = -1; return out; }
+  for (const [p, t] of n) {
+    const o = b.get(p); if (o === t) continue;
+    out.differ += 1;
+    let cls = 'broken';
+    if (DOUBLE.test(t) && !DOUBLE.test(o ?? '')) cls = 'doubled';
+    else if (others.some((x) => count(t, x) !== count(o ?? '', x))) cls = 'wrongEntity';
+    out[cls] += 1;
+    if (out.ex.length < 2) out.ex.push(`${cls} ${gen(p)}: ${String(o).slice(0, 110)} => ${t.slice(0, 130)}`);
+  }
+  return out;
+}
+function act(state, fi, to) {
+  const cur = String(state.rec.powerStructure.factions[fi].faction ?? state.rec.powerStructure.factions[fi].name);
+  if (cur === to) return state;
+  const rec = clone(state.rec);
+  FR.applyFactionRenameToSettlement(rec, cur, to, { storeKind: true });
+  const ai = process.env.WALKMODE === 'line' ? NM.applyRenameToAiData(state.ai, cur, to)
+    : NM.applyPowerRenameToAiData(state.ai, FR.powerRenameOfAiCopy(rec, cur, to, { storeKind: true }));
+  return { rec, ai };
+}
+it('walk', async () => {
+  await loadGenerationLawPayloads();
+  const plans = { C: JSON.parse(readFileSync(process.env.PLAN_C, 'utf8')), V: JSON.parse(readFileSync(process.env.PLAN_V, 'utf8')) };
+  const TOWNS = [['C', 'dp-town-14'], ['V', 'dp-city-32'], ['C', 'dp-city-39'], ['C', 'dp-hamlet-66'], ['C', 'dp-thorp-24'], ['C', 'dp-hamlet-2'], ['C', 'dp-town-15']];
+  let powers = 0;
+  for (const [K, seed] of TOWNS) {
+    if (powers >= 20) break;
+    const row = plans[K].find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const copy0 = { aiSettlement: server(born), aiDailyLife: null };
+    const names = born.powerStructure.factions.map((f) => String(f.faction ?? f.name));
+    const people = (born.npcs || []).map((n) => n?.name).filter(Boolean);
+    const houses = (born.institutions || []).map((n) => n?.name).filter(Boolean);
+    for (const [fi, P] of names.entries()) {
+      if (powers >= 20) break;
+      powers += 1;
+      const others = [...names.filter((n, j) => j !== fi && n !== P), ...people, ...houses].filter((n) => n && n !== P);
+      const A = { N: 'Zyx Quorum', X: 'Ashen Hand', Opow: names.find((n, j) => j !== fi && n !== P) || null, Oper: people[0] || null, Ohouse: houses[0] || null, P };
+      const keys = Object.keys(A).filter((k) => A[k]);
+      const chains = [];
+      const grow = (c) => { if (c.length >= 2 && c.at(-1) === 'P') chains.push(c); if (c.length === 4) return; for (const k of keys) { if (k === c.at(-1)) continue; if (!c.length && k === 'P') continue; grow([...c, k]); } };
+      grow([]);
+      for (const chain of chains) {
+        let s = { rec: born, ai: copy0 };
+        for (const k of chain) s = act(s, fi, A[k]);
+        const r = classify(noKind(born), noKind(s.rec), others);
+        const a = classify(noKind(copy0.aiSettlement), noKind(s.ai.aiSettlement), others);
+        appendFileSync(process.env.OUT, `${JSON.stringify({ town: `${K}:${seed}`, P, chain: chain.join('>'), rec: r, copy: a })}\n`);
+      }
+    }
+  }
+}, 14_400_000);
