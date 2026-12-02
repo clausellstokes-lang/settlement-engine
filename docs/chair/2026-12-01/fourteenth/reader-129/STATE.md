@@ -1,4 +1,4 @@
-# READER 129 STATE (updated 2026-12-02 05:55 UTC by `date -u`)
+# READER 129 STATE (updated 2026-12-02 07:03 UTC by `date -u`)
 
 Seat: READER 129 (the seed cut), fourteenth chair. Branch `lane/reader-129-2026-12-02`.
 
@@ -22,5 +22,8 @@ at 02:58 UTC and its correction; addendum 1's report; addendum 2's report and it
 **Disclosed:** throwaway local commits in a scratch worktree were made with `--no-verify` (COMMON rule 1), then rebuilt
 without commits; nothing of them was pushed.
 
-**Next step:** none. The seat is done (the chair, 05:54 UTC). If the owner asks for the four held commits to be reverted
-on the builder's own branch, the chair asks this seat for one mechanical check of that tip, in one message.
+**Addendum 3** (`ADDENDUM-3-READER-129.md`): the owner had the four held map-adjacent commits reverted (129-S19). On the
+final tip `3be789566` the diff is exactly their inverse plus the manifest, the lighting census and docs; no seed work
+moved; the seed tests and `tests/lint` are as at 9885adc1a. **STANDS WITH NAMED LIMITS on 3be789566.**
+
+**Next step:** none. The seat is done.
