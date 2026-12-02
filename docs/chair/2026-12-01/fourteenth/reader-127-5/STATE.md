@@ -35,3 +35,11 @@ Context was resumed from a summary at 06:17 UTC; COMMON-FOURTEENTH, the start fi
 
 ## NEXT
 Push this; read notifications; send the ONE report (<= 400 words) to the chair. Then nothing: the seat ends with its report.
+
+## ADDENDUM ON 9220b607e (12:12) — STANDS WITH NAMED LIMITS (ADDENDUM-5-READER-127.md)
+- Asked by the chair after FINAL 5. N0, N4, N5 (a) cured and N6 pinned, CONFIRMED; N3's storage cured, but its page now shows two
+  words: her home town's NPCs tab prints her card's form above "(former <the line's word>)", 122 of 122 envoys, owner and players
+  (c89b504dc printed one word). Births = c89b504dc; role leaves 0 outside the 45; F1 2,000 seeds = the line; lint 4 = 4; the delta's
+  slice 0 red; first paint +2,201 / +870 / +898 (the builder's Brotli +823 is not what this tree builds).
+- `results/ledger6-*.jsonl` keep the 122 envoy rows of the 975 towns run. Next: push; ONE reply (<= 200 words) to the chair.
+

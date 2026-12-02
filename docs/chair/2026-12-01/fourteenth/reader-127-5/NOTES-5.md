@@ -263,3 +263,13 @@ X"; at the pinned pick (§2a) the hospitaller prints "Infirmarian" only: 9 page 
   and not at the tip 0; red at the tip and not at the line: landingFixtureFreshness's 2 only. Same red, other figure: 2 (the fork
   census A1 control hash, line 992a6d… / tip b2d45c… against the pinned 71ea4d…: 127's births; safetyReaderBytes 3,172 at the line,
   3,173 at the tip: the builder's named surface, measured below).
+
+## ADDENDUM ON 9220b607e (the chair's message; 11:37-12:10 UTC; ADDENDUM-5-READER-127.md)
+- Worktree /home/user/tip2 at 9220b607e (the remote tip checked; no package change). (a) landingFixtureFreshness 3 / 3 green,
+  fixture unchanged; the seven named sites read (one latent: foundry-module build-journals, the world export unwired). (b)
+  ledger6.jsx 975 towns both tips: ledger stores base 122 / 122 at 9220b607e (form 122 / 122 at c89b504dc); npctab6.jsx renders
+  her home town's NPCs tab: card form above "(former <base>)" 122 / 122, owner and players (c89b504dc: one word). (c) rel6.jsx 144
+  pairs: one word per person per page; DM-edited sentence as typed 144 / 144. (d) P0 / P1 / P5 / P7 rendered: "Yax Koh, the bishop,
+  presides" for the typed other-face title. (e) M21 reds roleHandOver127; control green; file restored. (f) births = c89b504dc
+  1,800 / 1,800; role leaves vs line 0 (596 one-side in 39 of the 45); F1 2,000 seeds = the line; first paint 1,213,986 / 387,700 /
+  325,517 (+2,201 / +870 / +898; two builds identical; the budget test's own count agrees); lint 4 = 4; delta slice 55 files 0 red.

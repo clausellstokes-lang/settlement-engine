@@ -1,0 +1,27 @@
+{
+ "w": {
+  "holders": 10,
+  "seeds": 1000,
+  "twoAtLine": 0,
+  "twoAtTip": 0,
+  "twoBoth": 0,
+  "structDiffer": 0,
+  "maskedDiffer": 0,
+  "errors": 0,
+  "towns": [],
+  "ex": []
+ },
+ "m": {
+  "holders": 10,
+  "seeds": 1000,
+  "twoAtLine": 0,
+  "twoAtTip": 0,
+  "twoBoth": 0,
+  "structDiffer": 0,
+  "maskedDiffer": 0,
+  "errors": 0,
+  "towns": [],
+  "ex": []
+ },
+ "missing": []
+}
