@@ -1,0 +1,59 @@
+// READER 128 DELTA (2026-12-02): THE OTHER ROADS THAT SEAT PEOPLE, executed (a READER's probe; nothing in the tree changes).
+// On born towns of C (sizes town, city, metropolis), each road is driven through the product's own function and the roster
+// is read before and after: does any road WRITE a "How they deal" line, and does any line come to be held twice?
+//   ADD_NPC (a DM adds a person), KILL_NPC of a pillar then ASSIGN_NPC_TO_ROLE of a new name (the succession prompt's own
+//   follow-up), EXPOSE_CORRUPTION of a corrupt card (its successor), the tick's ousting (npcVerdictPulse :: replaceOustedNpcs),
+//   the history reroll (regenHistoryPipeline: which keys it returns), the undo of an ADD_NPC (undoEvent).
+import { describe, it, expect } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+const OUT = process.env.RR_OUT || '/tmp/roads.out';
+const say = (o) => appendFileSync(OUT, `${JSON.stringify(o)}\n`);
+const R = '../../../../../../../src/';
+const pipe = await import(`${R}generators/generateSettlementPipeline.js`);
+const dens = await import(`${R}domain/density/densityCreateBoundary.js`);
+const { mutateSettlement } = await import(`${R}domain/events/mutate.js`);
+const succ = await import(`${R}domain/worldPulse/successorNpc.js`);
+await dens.loadGenerationLawPayloads();
+const lines = (s) => (s?.npcs || []).map((c) => (typeof c?.presentation?.behaviour === 'string' ? c.presentation.behaviour.trim() : null));
+const repeats = (s) => { const m = new Map(); for (const l of lines(s)) if (l) m.set(l, (m.get(l) || 0) + 1); return [...m].filter(([, n]) => n > 1).length; };
+const written = (a, b) => { // lines on cards of b that no card of a held under that id
+  const was = new Map((a?.npcs || []).map((c) => [String(c.id), c?.presentation?.behaviour ?? null]));
+  return (b?.npcs || []).filter((c) => c?.presentation?.behaviour != null && was.get(String(c.id)) !== c.presentation.behaviour).map((c) => `${c.id}: ${c.presentation.behaviour}`);
+};
+const plan = JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-C.json', 'utf8'));
+const ROWS = [...plan.filter((r) => r.size === 'town').slice(40, 46), ...plan.filter((r) => r.size === 'city').slice(40, 46), ...plan.filter((r) => r.size === 'metropolis').slice(10, 13)];
+describe('roads', () => {
+  it('each road, before and after', () => {
+    let n = 0;
+    for (const row of ROWS) {
+      const born = pipe.generateSettlementPipeline(dens.birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const base = JSON.parse(JSON.stringify(born));
+      const rec = { seed: row.seed, cards: base.npcs.length, repeatsBorn: repeats(base) };
+      // ADD_NPC
+      const added = mutateSettlement({ settlement: base, event: { id: 'r-add', type: 'ADD_NPC', targetId: 'Roads Plant', payload: { name: 'Roads Plant', role: 'a newcomer' } } });
+      rec.add = { written: written(base, added), cards: added.npcs.length, repeats: repeats(added) };
+      // KILL_NPC of a pillar, then ASSIGN_NPC_TO_ROLE of a new name to its house (the successor prompt's follow-up)
+      const pillar = base.npcs.find((c) => c.importance === 'pillar') || base.npcs[0];
+      const killed = mutateSettlement({ settlement: base, event: { id: 'r-kill', type: 'KILL_NPC', targetId: pillar.id, payload: { importance: 'pillar' } } });
+      const inst = (pillar.linkedInstitutionIds || [])[0] || (base.institutions || [])[0]?.id || null;
+      const seated = mutateSettlement({ settlement: killed, event: { id: 'r-assign', type: 'ASSIGN_NPC_TO_ROLE', targetId: 'Roads Successor', payload: { institutionId: inst, role: pillar.role || 'leader' } } });
+      const newcomer = (seated.npcs || []).find((c) => c?.name === 'Roads Successor');
+      rec.succession = { killedWritten: written(base, killed), seatedWritten: written(killed, seated), successorHasLine: newcomer ? newcomer.presentation?.behaviour ?? null : 'no card', repeats: repeats(seated) };
+      // EXPOSE_CORRUPTION of a corrupt card, if the town has one
+      const corrupt = base.npcs.find((c) => c?.corrupt || c?.allegiance || c?.hiddenAllegiance || c?.secret?.allegiance);
+      if (corrupt) {
+        const exposed = mutateSettlement({ settlement: base, event: { id: 'r-expose', type: 'EXPOSE_CORRUPTION', targetId: corrupt.id, payload: {} } });
+        const s = (exposed.npcs || []).find((c) => c?.replacedNpc === corrupt.name);
+        rec.expose = { written: written(base, exposed), successor: s ? { id: s.id, line: s.presentation?.behaviour ?? null } : null, repeats: repeats(exposed) };
+      }
+      // the tick's ousting: the successor it mints for a card
+      const ousted = succ.successorNpc(base.npcs[1] || base.npcs[0], null);
+      rec.tickSuccessorKeys = Object.keys(ousted).includes('presentation');
+      // the history reroll
+      const hist = pipe.regenHistoryPipeline(base, base.config, { seed: 'roads-h' });
+      rec.historyReturns = Object.keys(hist);
+      say(rec); n++;
+    }
+    expect(n).toBe(ROWS.length);
+  }, 1_800_000);
+});
