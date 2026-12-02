@@ -1,10 +1,11 @@
-# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its deltas 805e068ea and 43789fc0d
+# READER 130 — FINAL: STANDS WITH NAMED LIMITS on 60536f570 and on its deltas 805e068ea, 43789fc0d and d852428a8
 
 The independent reader of point 130 (the security read's cures in code), for the fourteenth chair
 (session_019yED1NvWK6am5kNmc2radA). Tip judged: `lane/sec-build-130-2026-12-01` at
 60536f570488db8e3695ff39f26590d1e34247ca, then its delta to 805e068ea5d4aa28e77853a12ff8629eb905c65b (RULING
 130-S2, the section "THE DELTA" below), then the delta to 43789fc0d7e67edda52c95ff1d0e1f38a3ae4a17 (RULINGS 130-S3
-and 130-S4 (b), the section "THE SECOND DELTA"); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
+and 130-S4 (b), the section "THE SECOND DELTA"), then the delta to d852428a8cf9ecf913d9bf8b5dc883476a0a0d01 (RULINGS
+130-S5 to 130-S9, the section "THE LAST DELTA"); base `lane/join-2026-11-14` 08bbea4e7; production's tree `master`
 db832c892. **This repository is public (COMMON rule 13):** this file says what each statement does and whether it
 holds, never how an open door could be used. Every new finding and every variation that shows a door's shape went
 to the chair BY MESSAGE ONLY; here they are named by place and verdict. CONFIRMED = executed by me; PLAUSIBLE = read,
@@ -35,6 +36,12 @@ a minimal `Deno` global, driven in the repository's mocked form (injected client
 | F14 | (by message only) | A further finding, pre-existing (the same at 805e068ea), sent to the chair by message (rule 13). | CONFIRMED, both tips |
 | F15 | `migration212AccessClosures.pglite.test.js` part 5 at 43789fc0d | Three holes, each shown by a mutant of mine that every builder test survives: (a) the ticket insert rule's own owner test removed (D8): every insert in that test and in my probe returns columns, and the read rule then refuses a row that is not the caller's own, so neither can see the insert rule's own test; issued without returned columns, a ticket for another account and a visitor's ticket are refused at the tip and accepted under D8; (b) a missing number no longer minted for the service role and definer writers (D11; the account page's own ticket road goes through such a writer); (c) a second draw per insert, every number skipping one (D13). (b) and (c) are killed by my probe; (a) by neither until the probe drops the returned columns. | CONFIRMED |
 | F16 | the standing check's two new arms (`hostedDefaultHarness.js :: standingCheckSql`; the owner's file 7 and step 10, byte-identical to it) | A row for a second ticket insert rule lacking a term, for any direct write rule on the comment table (FOR ALL included), and for a new user-executable function. NO row: for a ticket rule written FOR ALL with none of the four terms (the term arm reads INSERT rules only, as F12's check reads UPDATE and SELECT only); for the four terms present but inside an OR branch (the arm tests the text); for the insert rule without its owner test (the owner test is not one of the terms); and for the numbering trigger made SECURITY DEFINER or restored to its 055 body (trigger functions are left out), i.e. the number's cure has no row. | CONFIRMED (planted, one at a time, on the whole chain at 43789fc0d) |
+| F17 | 212 PART 2's loop at d852428a8, and the standing check's staff exclusion (the same text test) | The keep test reads a rule's text: a rule is kept when each of its expressions CONTAINS a call to a staff test (an OR with another branch passes; `has_role` takes any role list). No such rule is on either chain, so on the chain the keep branch keeps nothing; on a live catalogue holding one, the loop would keep it and the check would not show it. My mutant L1 (one expression enough) survives every test, mine included. | CONFIRMED (chain); hosted UNVERIFIED |
+| F18 | 212 PART 4's catch at d852428a8 | It catches a refusal of privilege only (CONFIRMED: a misspelt function or column still fails the whole paste). No builder test pins that: widening it to every error (my B1) survives their tests; my typo probe kills it. | CONFIRMED |
+| F19 | the function roads after the loop, on the live project | After 212 every write to the seven tables goes through a SECURITY DEFINER function, which must not be held by the tables' rules: on the chain the functions' owner owns the tables and no table forces row security. On the live project that needs the same ownership (or a role that bypasses row security): a read-only query for the owner went by message. | CONFIRMED (chain); hosted UNVERIFIED |
+| F20 | 212 PART 4's statements themselves (with or without the catch) | A misspelt relation in a `drop policy if exists` only prints "does not exist, skipping" (the old rule stays; the standing check shows it); a misspelt bucket id or a missing bucket never fails (no statement reads the bucket list), and for a misspelt id the check shows no row. | CONFIRMED (planted typos) |
+| F21 | the ticket trigger (212 PART 6) at d852428a8 | It takes no number for a refusal it checks itself; a refusal it does not check (an unknown category, a null message) still uses one. The pages' payloads meet neither. My T3 (the visitor role left out of the checked branch) survives the builder's tests; my probe kills it. | CONFIRMED |
+| F22 | outside the point: `supabase/functions/admin-actions/index.ts :: list_ticket_pool` | The staff page's pool listing calls the function through the service-role client, and the function requires a signed-in staff caller: refused before 212 and after (unchanged; a signed-in support caller is served). | CONFIRMED (PGlite, reading); hosted UNVERIFIED |
 
 ## (1) EACH DOOR, by my own harness
 Fifteen chain variants: production before (P0 = master 001..203), the line before (L0 = tip 001..211), P0 + 212,
@@ -229,7 +236,8 @@ THE CHAIR'S RULINGS ON THIS POINT:
   still keeps the charge.
 - **130-S3: RIGHT** (judged at 43789fc0d, "THE SECOND DELTA": the comment road is unchanged for every role; no
   caller loses a road). **130-S4 (b): RIGHT, with named limits** (the same section: F14, by message; F15's
-  holes; F16's blind arms). **130-S5 to 130-S9: not yet judged** (their tip has not reached me). By my census
+  holes; F16's blind arms). **130-S5, 130-S7, 130-S8, 130-S9: RIGHT; 130-S6: RIGHT with named limits** (judged at d852428a8, "THE LAST
+  DELTA": F17 to F21). By my census
   of the 29 end-user write rules at 60536f570, the tables with a write rule open to an ORDINARY signed-in user, a
   fronting definer function, and no direct page or edge write on either tree are exactly the comment table, the
   three report tables, the vote table and the reaction table (CONFIRMED by grep over `src/` and
@@ -321,6 +329,39 @@ own, the service role), run on the line's chain (001..212) at both tips, and on 
 - NOT JUDGED: the owner's lines for 130-S3 and 130-S4 (b) (their bytes did not reach me); anything hosted; the
   draw under true concurrency.
 
+## THE LAST DELTA: 43789fc0d → d852428a8 (RULINGS 130-S5 to 130-S9)
+Read whole: 212 PART 2 becomes one loop that drops, by property, every INSERT, UPDATE, DELETE or ALL rule for
+public, anon or authenticated on seven tables pages write only through SECURITY DEFINER functions (each drop named in
+a NOTICE; a rule whose expressions call a staff test is kept); PART 4's three bucket blocks catch a refusal of
+privilege and WARN; PART 6's trigger checks a user's direct insert before it takes a number, and the ticket owner's
+update rule is dropped; the standing check reads every door by any name (FOR ALL as every command); the edge
+function refunds a successful run that delivered nothing, through the same once-only refund. My own probes: the
+loop on four chain states; 49 road and door lines as the real roles on ten chain states; the bucket catch under a
+real refusal (a role that does not own the table) and a planted one; the trigger's order; every generation type in
+both runtime behaviours; the owner's two pastes assembled by me from the migration's text at this sha and run as
+the SQL editor runs them (one implicit transaction a paste). Outcomes at d852428a8 (rule 13: tip only):
+
+| the chair's question | at d852428a8 |
+|---|---|
+| (i) the loop | On production's chain (203) and the line's (211) the seven tables carry 16 rules: it drops the 10 end-user write rules, each named, and keeps the 6 own-row read rules; after the owner's 21:52 bytes or the builder's U7 step it drops 8; a second run drops nothing. Every rule there has no TO clause (in scope); a rule TO the signed-in role is in scope too. No road writes these tables through a rule: the pages call 8 definer functions; the only direct write in code (`stripe-webhook`, the seat) uses the service-role client. Limits: F17 (the keep test), F19 (the live project's ownership). |
+| (i) the class | WHOLE by my census: after 212, 18 end-user write rules remain, the same on both chains, every one on a table the pages write directly (towns, maps, profiles, deletion requests and ticket inserts) or on `storage.objects` (the owner's own folder). The seven are my six plus `founder_seats`. |
+| (ii) every road | 38 roads, as the real roles (eight comment cases, a listing, deleting one's own; a vote and unvote; a reaction and un-reaction; a dossier, map and comment report by a non-owner through their functions; the seat holder's opt-in and the service role's seat write; the page's ticket insert; staff claim, status, FAQ and reply as the admin edge function calls them; the owner's reply; the owner reading the ticket directly, in the list and in the thread): IDENTICAL before (production and the line) and after, on all seven after-states and between the two pastes. The 11 direct writes 212 closes are refused or change nothing in every after-state. |
+| (iii) the bucket catch | A real refusal: three WARNINGs, the rules unchanged, the paste commits, and the standing check then shows the three rules. The whole 212 with the refusal planted on those rules only: three WARNINGs, every other part applied, the check shows the three rules. A refusal after the block's own drop: the old rule is restored with the block. Loud: a misspelt function or column fails the paste. F18, F20. |
+| (iv) the trigger's order | A refusal the trigger makes (a visitor, another user's ticket, a staff column) takes no number; a named existing number is stored as the next one and the page's next insert follows in order; my D13 is now red in the builder's tests. F21. |
+| (v) the stream cure | Every type (narrative, progression, daily life) and a free narrative, the request's signal aborting on the cut AND kept: a client gone before any content is refunded once (the free claim released once); content received and then cut is never refunded; everything received: none; a failure with nothing delivered: one; all failing and cut: one call. No case refunds twice or after a content line was delivered. The function's seven test files 82/82 on my Node shim. Unchanged limit: a client that stops reading but stays connected is charged with nothing read (the stream counts what it accepted). The claim error still fails open and charges, as designed. |
+| (vi) the owner's two pastes | PASTE 1 (the loop; the ticket rule, the trigger function, the owner-update drop) and PASTE 2 (the three bucket blocks) run alone, after the 21:52 bytes and after the U7 step, each twice: no error; printed: the loop's 10 (or 8) drop NOTICEs, then only "does not exist, skipping" NOTICEs; no WARNING. 204..212 then apply with 0 failures and the end equals the line's chain on all 1,536 catalogue entries (also with no pastes). The builder's new CHECK's bytes did not reach me: the doors it reads number 8 after the pastes on every path (3 functions, 3 own-folder read rules, the ticket insert and staff update rules); ALONE, the 3 function rows keep whatever grants they had (the pastes do not touch them; the 21:52 bytes or 212 do), so the count alone does not tell: their values must be read. The standing check (step 10, byte-identical to the generated text) is for after the deploy: 0 rows on every path. |
+
+- Gates at d852428a8: the builder's four changed files 135 of 135 (`migration212AccessClosures`, `hostedDefaultGrants`,
+  `tests/ops/migrationRehearsal`, the lighting census walker). The rest of `tests/security` and `tests/lint` not re-run
+  by me (the builder reports 2,176 and the line's four).
+- MY SIXTEEN MUTANTS OF THE DELTA (each restored, the tree clean): 13 killed by the builder's tests (the loop's role
+  filter, its DELETE rules, a table left out; the warning lowered; a second draw; the trigger's own-author test, its
+  priority test, the service role always minted; the owner-update rule kept; the edge's success refund for one
+  delivered line, the progression path without it, the latch removed, the success refund never firing), 2 by mine only
+  (B1 the catch widened, T3 the visitor role left out of the checked branch), 1 by neither (L1, F17).
+- NOT JUDGED: the builder's new CHECK's bytes; whether the dashboard's SQL editor shows NOTICEs and WARNINGs;
+  anything hosted (ownership, the editor's rights); the last small delta (130-S10) has not reached me.
+
 ## WHAT I DID NOT CHECK
 - Anything hosted: the live catalogue (rule names, owners, grants), the storage server and its public road, the SQL
   editor's rights on `storage.objects`, the API layer between a page and the tables, the edge runtime. No request
@@ -330,6 +371,7 @@ own, the service role), run on the line's chain (001..212) at both tips, and on 
 - The owner's plain-words text. (The builder's U7 step and check bytes came later and were judged exactly.)
 - At 805e068ea: `tests/security` and the whole `tests/lint` (only the two walkers its files touch). At 43789fc0d:
   the rest of `tests/security` and `tests/lint` (only the builder's two changed files), and the owner's lines for
-  130-S3 and 130-S4 (b) (their bytes did not reach me). The last tip (130-S5 to 130-S9) has not reached me.
+  130-S3 and 130-S4 (b) (their bytes did not reach me). At d852428a8: the builder's new CHECK's bytes; the rest of
+  `tests/security` and `tests/lint`. The last small delta (130-S10) has not reached me.
 - The whole suite (the chair's four shards run it), the build, e2e, a browser.
 - Other edge functions' money paths (only `generate-narrative`'s handler was read whole); the payment webhook.
