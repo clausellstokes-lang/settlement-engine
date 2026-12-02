@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "e28b84be044420a08b5b3f46834cc38120dc14df",
-  "measuredBy": "SEC-BUILD (point 130, the reader's final)",
+  "measuredAtSha": "7a19e6ea7d0a1c7f1c1461c02fb782a70a314805",
+  "measuredBy": "JOIN A (fourteenth chair)",
   "date": "2026-12-02",
-  "note": "130, the reader's two check fixes: the register test's two new plants (their titles counted)",
-  "files": 3898,
-  "parked": 519,
-  "credited": 3379,
-  "titles": 32594,
-  "suiteTitles": 9119
+  "note": "the join of point 130 (6b7fd57b1) and point 129 (3be789566): both points test files and titles counted together",
+  "files": 3906,
+  "parked": 521,
+  "credited": 3385,
+  "titles": 32606,
+  "suiteTitles": 9126
 }
