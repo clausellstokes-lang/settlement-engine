@@ -81,6 +81,7 @@
 | the census's rest (07:57 to 08:06 UTC; the heavy counts on every 50th) | over 2,800 towns: exact twins at birth 0 (L1); born collisions 5, exactly the tip's L3 (V dp-city-143; soak 749, 814, 863, 995). On the 806 heavy towns: closed per town median 51, single words 22; the first person's rename guard refused 78,846 names, the rule null for every one; open stored names median 64 (a service's in 806 of 806, a history event's in 798); every closed name's lower case passes, 80,913 of 80,913 |
 | the every-leaf column at the tip (queue 20b) | stopped for time before it ran; named NOT CHECKED |
 | `sixth/FINAL-6-READER-124D.md` written (about 08:08 UTC) | DOES NOT STAND on 412d798ac: five stoppers, each a surviving chain with no refused act; 1, 2 and 4 the line's own classes left open by the guard, 5 the tip's own |
+| **THE REPORT SENT at about 08:11 UTC (delivered)** | 399 words, first line `READER 124d FINAL 6: DOES NOT STAND on 412d798ac`, naming this branch at 5d42e53235 |
 
 ## NEXT
-- Send ONE report (at most 400 words, first line `READER 124d FINAL 6: DOES NOT STAND on 412d798ac`) to the chair, naming this branch's pushed head; then mark the report sent here.
+- The sixth reading is done: wait for the chair. The scratch worktrees (`/home/user/wt/*`) and probes (`/home/user/r5/`) are lost with the container; the tools and rows that matter are under `sixth/`.
