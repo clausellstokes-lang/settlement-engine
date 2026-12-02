@@ -44,7 +44,6 @@
  */
 import { cloneJson, persistSaveUpdate } from './settlementSliceHelpers.js'; import { renameTownInRecord, renameTownInCampaign, campaignOtherNames, renameTownInEventLog, townNameRewrite } from '../domain/townRename.js'; // point 124 K2; 124c K2-12, (A)
 import { persistCampaignState } from './campaignSliceShared.js'; // point 124c K2-12: the campaign row, saved in the same act
-import { powerNameHeldBy } from '../domain/powerNameHeld.js'; // 124e-10 (3): the door refuses a name another entity goes by
 
 // NO STATIC IMPORT OF ../domain/factionRename.js — see the FIRST-PAINT note on
 // renameFactionImpl. This module is reached from the EAGER settlementSlice, so a
@@ -401,6 +400,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     applyFactionRenameToPartner,
     applyFactionRenameToSettlement,
     resolveFactionForRename,
+    powerNameHeldBy, // 124e-10 (3), through the lazy cascade module so the guard stays off first paint
   } = await import('../domain/factionRename.js');
   // Re-read after the await: `before` is a pre-fetch snapshot, and resolving
   // against the CURRENT settlement is what keeps the oldName this call commits
