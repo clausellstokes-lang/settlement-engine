@@ -232,3 +232,37 @@ The lighting census by its door, LAST, on a clean tree; then ONE `TIP? 128 <sha>
 | The three original files at the tip | contentSamplePreview, phoneChromeFloor.census, powerEconomyFreshness. | CONFIRMED: 29 of 30, the one red A4, the line's own. |
 | The registers | 128-S6 phone floor 19efc783b; presumedThings f8b74ebed (signed); the lighting census LAST 38c1eaaa1 (titles 32540 → 32555, suiteTitles 9113 → 9119, files unmoved), re-run 34 of 34. | CONFIRMED. |
 | Typechecks | The pre-push hook on every push. | CONFIRMED: 167 of 167; 1113 of 1113; eslint 0 errors. |
+
+### 128-S10, 128-S11, 128-S12 (READER 128 DELTA's stopper and finding, 2026-12-02), PAGE-TRUTH 3
+
+THE ENUMERATION (128-S11 (1)). Every function point 128 changed under src (against the line 08bbea4e7), classed by the
+import graph (`tools/pt3-reach.mjs`: the generator entry and the print roots: the dossier, the session view, the players'
+page, the PDF exporter, the frozen card). File by file the pages reach the generators too (the people reroll), so the
+graph alone calls nearly every file PRINT-TIME; each row therefore also says what runs when a STORED town is opened.
+
+| Changed (unit) | Graph | What runs when a stored town is opened | Stored input it reads | Predicate (C and V, line-born) | Render (1,800 stored, 5 surfaces) |
+|---|---|---|---|---|---|
+| stressTypes.js crisis hooks (U1, F5) | both | crisisHookFor prints the STORED hook (the catalog text is read at birth) | the stored hook + cast | a crisis entry | equal to the line but the occupied six |
+| crisisHooks.js CRISIS_HOOK_SLOTS, slotCrisisHook (U1, F5, 128-S8/S9) | both | the slot fills the stored hook at print | stored hook + cast | occupied (21) | red 6 at ab01c1481 (doubled, page and PDF); 0 at the cure |
+| STRESS_TYPE_PRINT_SIBLINGS keys (U1 reworded famine) | both | resolveSibling keys on the catalog text | the stored famine hook | famine | 0 diffs (a born town's twin is chosen at birth); see the limit below |
+| historyData.js infiltration hook (U1) | both | the stored plot hooks print as stored | stored history | infiltrated | 0 diffs |
+| safetyProfile.js (U1) | both | written at birth | stored profile | all | 0 diffs |
+| power.generated.js DS-POW (U1) | print | drawn at print from facts | none (facts) | DS-POW-6 fires | 61 towns page + 61 PDF: the tip's form whole |
+| causalState.js deriveSocialTrust (U2) | both | the players' grade at print | stored cards (the players' record) | all | 696 towns, the players' grade row: the tip's form whole |
+| traditionProse.js TRAD_HOOKS (128b) | both | drawn at print from a LIT mirror | stored mirror | lit towns | 0 (no birth is lit) |
+| factionResponses.js (128b, F3) | event time | written into an event at its time; printed as stored | stored event log | towns with events | 0 (no birth has events) |
+| customFounding, shownTraditions, TraditionsTab, SessionMode, pdf Traditions, variants, generateSettlementPDF, SettlementPDF, SettlementCard (U3, U5, F6, F7) | print | at print, from the DM's library (the store) | the library; a stored mirror | a library (none in the corpus) | 0 diffs; covered by their own tests |
+| regenerationPreservation, generateSettlementPipeline, narrativeGenerator, npcGenerator, dealingGuard, representatives (U4, F2, 128-S12) | both | a REROLL (an action), not a print | the stored kept cards | a reroll | the reroll probes (below) |
+| habitForkRegistry.js | none | nothing | – | – | – |
+
+| Item | What was done | Proof (CONFIRMED = executed) |
+|---|---|---|
+| 128-S10 the stored-record render | The line births C and V (1,800), stores each record as JSON and renders it: owner's page, session view, players' page, the PDF's text, the quick guide (`tools/pt.measure.jsx` PT_SAVE / PT_STORED / PT_LINES); the stored round trip reproduces measure/line on every hash. Then the same records opened by ab01c1481 and by the cure; every differing line paired and classed (`tools/pt3-sr-classify.mjs`). `measure/stored-render/`. | CONFIRMED: ab01c1481: explained 818 lines (U2's players' grade 696 towns; DS-POW-6's clause deleted 61 towns × page and PDF); unexplained 24 and defects 12 = the 6 occupied towns with a collaborator, Summary/Crisis and the PDF, the sentence twice. The cure: unexplained 0, defects 0. Session view and quick guide: 0 lines differ. READER 128 DELTA's own run agrees (128-S12 (1)). |
+| 128-S10 the occupied cure | slotCrisisHook: a slot that `carries` a sentence finds its lead words in the stored hook and prints it as the line did (the name and a comma before the stored words; with no holder, as stored); a newborn hook keeps 128-S9's forms; nothing stored rewritten; no party literal in src. cde2d9345. | CONFIRMED: two arms over two LINE-BORN stored records (C dp-city-23, C dp-thorp-81), and the general arm over all 21 occupied towns of C and V (each word for word as the line's render printed it): red on ab01c1481's crisisHooks.js, green 34 of 34, the mutant (the guard removed) red. |
+| 128-S12 (2) the reroll | The displaced card holds nothing (displacedSlotsOf); on a reroll a titled face's row deals around the kept lines (keptDealingOf, presentationOnce). 1d5d866db, cc9f83474 (types). | CONFIRMED: five kept, 360 rerolls: unforced 1 → 0; title rows kept, 560 rerolls: unforced 6 → 0; the reader's one-keeper 300: 7 → 7, every one FORCED (every row of its pool held in the final roster: 4 overlay, 3 trait); births 1,800 of 1,800 equal. Two arms red 2 of 13, green 13 of 13, each mutant red. A birth's titled rows stay unguarded (U4's residue, named). |
+| 128-S12 (3) | The Systems/Power advisory's dropped clause is on the owner's veto list (U1's DS-POW-6), before and after as printed. | see OWNER-VETO-128b.md |
+
+LIMIT (named, not built): STRESS_TYPE_PRINT_SIBLINGS keys on the catalog text, which U1 reworded for the famine; a town
+saved under the line whose mill is LOST later in its campaign would, on the line, swap to the famine's twin at print; at
+the tip its old stored text matches no key and prints as stored (naming a merchant the place now lacks). No birth shows
+it (the corpus is born, not played).
