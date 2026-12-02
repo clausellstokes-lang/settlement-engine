@@ -1,0 +1,7 @@
+# K12-S7 RED at 8fb663d93's src (tests only), 15:37 UTC 2026-11-30
+     × C dp-hamlet-139: "Fang Sun (the stable keeper)" dropped to "Fang Sun", then put back: another person's SECRET that names him is as born after each act 51ms
+     × C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town's PRESSURE SENTENCE is as born after each act 32ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: after the drop: as born, never "Fang Sun" alone beside the dairy farmer: expected [ [ 'npcs[0].secret.what', …(1) ] ] to deeply equal [ [ 'npcs[0].secret.what', …(1) ] ]
+AssertionError: after the drop: as born: expected [ [ 'pressureSentence', …(1) ] ] to deeply equal [ [ 'pressureSentence', …(1) ] ]
+      Tests  2 failed | 1 passed | 16 skipped (19)

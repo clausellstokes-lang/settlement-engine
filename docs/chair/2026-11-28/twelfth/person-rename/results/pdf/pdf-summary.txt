@@ -1,0 +1,8 @@
+# 124d: the PDF BYTES of a renamed person's town, read by pdftotext (poppler), whitespace joined. V's six towns of the rename-page run, at f1ee003a3's src (the bare-base build included).
+# The person the record's sentences name most, renamed to 'Odalric Venn' by applyNpcRenameToSettlement.
+dp-city-21 | Onggur Uighur (the senior craft-guild master) | the full old name: before 26, after 0 | the new name after 29 | the stripped possessive: before 2, after 0 | the bare base 'Onggur Uighur' (no bracket after it) left: 0 []
+dp-city-78 | Bolontiku Ox | the full old name: before 22, after 0 | the new name after 22
+dp-metropolis-31 | Sky Woman Chel | the full old name: before 26, after 0 | the new name after 26
+dp-town-137 | Judith Steiner (the senior guild master) | the full old name: before 18, after 0 | the new name after 20 | the stripped possessive: before 1, after 0 | the bare base 'Judith Steiner' (no bracket after it) left: 1 ["Outstanding Debt Wolfhard Schröder paid Judith Steiner the ferry keeper's bail eleven years ag"]
+dp-village-91 | Serranus Maximus | the full old name: before 32, after 0 | the new name after 32
+dp-village-99 | Pradeep Kapur (the militia captain) | the full old name: before 21, after 0 | the new name after 23 | the stripped possessive: before 1, after 0 | the bare base 'Pradeep Kapur' (no bracket after it) left: 0 []

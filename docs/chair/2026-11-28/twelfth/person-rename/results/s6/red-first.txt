@@ -1,0 +1,7 @@
+# K12-S6 RED at e8b055ce1's src (tests only), 15:20 UTC 2026-11-30
+     × the PUT-BACK after a drop: the factor's edge sentences (edges without the brewer) come back byte for byte
+     × the SECOND RENAME after a drop: the factor's edge sentences (edges without the brewer) follow to the new name
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ [ …(2) ], [ …(2) ], [ …(2) ] ] to deeply equal [ [ …(2) ], [ …(2) ], [ …(2) ] ]
+AssertionError: the factor's own edge sentences left under the bare base: expected [ …(6) ] to deeply equal []
+      Tests  2 failed | 14 skipped (16)

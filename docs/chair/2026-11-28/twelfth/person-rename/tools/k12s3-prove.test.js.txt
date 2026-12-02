@@ -1,0 +1,45 @@
+// K12-S3 PROOF (PERSON-RENAME 2): through the product's writer (applyNpcRenameToSettlement), over plan-C and plan-V: every person
+// one of whose sentences names them in full and later by a word the generator gives that name (laterMentionWords), renamed to
+// "Odalric Venn". LEFT: in a sentence of the renamed record that names the new name, a whole-word occurrence of the old name's
+// later word that is no word of another stored name in that sentence. BACK: the rename back byte for byte.
+import { appendFileSync, readFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+import { storedNamesOf } from '../../src/domain/townRename.js';
+const NEW = 'Odalric Venn';
+const NAMEKEY = /(?:^|\.)(?:name|faction|label|[a-z]+Name|npc1|npc2|holderName)$/;
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const ww = (n) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(n)}(?![\\p{L}\\p{N}])`, 'u');
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x) => leaves(x, `${p}[]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const bareWords = (name) => name.replace(/\s+\([^()]+\)$/, '').split(/\s+/);
+const possOf = (n) => { const m = /^(.+?)\s+\(([^()]+)\)$/.exec(n); return m ? [`${m[1]} ${m[2]}'s`, m[1]] : []; };
+const laterWords = (name) => (/^The\s/.test(name) ? [] : (bareWords(name).length > 1 ? [bareWords(name).at(-1), bareWords(name)[0]] : []));
+const SPLIT = /((?<=[.!?…]["”')]?)\s+(?=["“'(]?\p{Lu}))/u;
+const sentencesOf = (rec) => leaves(rec).filter(([p]) => !NAMEKEY.test(p)).flatMap(([p, t]) => t.split(SPLIT).filter((_x, i) => i % 2 === 0).map((s) => [p, s]));
+it('k12s3 prove', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const row of plan) {
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const names = [...new Set((born.npcs || []).map((n) => String(n?.name || '')).filter(Boolean))];
+    const sents = sentencesOf(born);
+    const out = { seed: row.seed, people: [] };
+    for (const who of names) {
+      const words = laterWords(who);
+      const others = names.filter((n) => n !== who).flatMap((n) => [n, ...possOf(n)]).sort((a, b) => b.length - a.length);
+      const own = [who, ...possOf(who).slice(0, 1)];
+      const strip = (s) => others.reduce((x, n) => x.split(n).join('\uE000'), own.reduce((x, n) => x.split(n).join('\uE001'), s));
+      const cand = sents.filter(([, s]) => own.some((o) => ww(o).test(s)) && words.some((w) => ww(w).test(strip(s))));
+      if (!cand.length) continue;
+      const rec = JSON.parse(JSON.stringify(born)); applyNpcRenameToSettlement(rec, who, NEW);
+      const held = storedNamesOf(rec).filter((n) => n !== NEW);
+      const masks = [...held, ...others].sort((a, b) => b.length - a.length);
+      const leftS = sentencesOf(rec).filter(([, s]) => ww(NEW).test(s)).filter(([, s]) => { const m = masks.reduce((x, h) => (words.some((w) => ww(w).test(h)) ? x.split(h).join('\uE000') : x), s.split(NEW).join('\uE001')); return words.some((w) => ww(w).test(m)); });
+      const back = JSON.parse(JSON.stringify(rec)); applyNpcRenameToSettlement(back, NEW, who);
+      out.people.push({ who, candidates: cand.length, left: leftS.length, ex: leftS.slice(0, 2).map(([p, s]) => `${p}: ${s.slice(0, 200)}`), back: JSON.stringify(back) === JSON.stringify(born) });
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7_200_000);

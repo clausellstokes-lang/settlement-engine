@@ -1,0 +1,301 @@
+{
+ "people": 263,
+ "towns": 128,
+ "copyCardDiffersFromTheRecord": {
+  "drop": 0,
+  "back": 0,
+  "dropThenNew": 0,
+  "second": 0
+ },
+ "cardEx": [],
+ "copyBackByteForByte": 253,
+ "theDrop": {
+  "leavesDiffering": 1773,
+  "pointingAtTheNamesake": 1674,
+  "sentencesPointing": 933,
+  "byHome": {
+   ".npcs[].name [key]": {
+    "leaves": 263,
+    "pointAtTheNamesake": 246
+   },
+   ".relationships[].description [edge]": {
+    "leaves": 495,
+    "pointAtTheNamesake": 469
+   },
+   ".relationships[].tension [edge]": {
+    "leaves": 488,
+    "pointAtTheNamesake": 464
+   },
+   ".relationships[].npc1Name [key]": {
+    "leaves": 263,
+    "pointAtTheNamesake": 246
+   },
+   ".relationships[].npc2Name [key]": {
+    "leaves": 241,
+    "pointAtTheNamesake": 231
+   },
+   ".prominentRelationship.npc2 [key]": {
+    "leaves": 5,
+    "pointAtTheNamesake": 5
+   },
+   ".prominentRelationship.npc1 [key]": {
+    "leaves": 3,
+    "pointAtTheNamesake": 3
+   },
+   ".stress.cast.levers[].holderName [key]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 2
+   },
+   ".stressors.cast.levers[].holderName [key]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 2
+   },
+   ".stress.cast.roles[].name [key]": {
+    "leaves": 4,
+    "pointAtTheNamesake": 3
+   },
+   ".stressors.cast.roles[].name [key]": {
+    "leaves": 4,
+    "pointAtTheNamesake": 3
+   },
+   ".npcs[].secret.what [no id]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].secret.stakes [no id]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   }
+  },
+  "ex": [
+   {
+    "home": ".relationships[].description",
+    "id": "edge",
+    "points": true,
+    "born": "Itzel Hau (the alewife) and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.",
+    "now": "Itzel Hau and Venus Woman Balam deal with each other slowly and politely, each knowing one slip could ruin them both.",
+    "who": "C dp-hamlet-118 (Oxtetzin) Itzel Hau (the alewife)"
+   },
+   {
+    "home": ".relationships[].tension",
+    "id": "edge",
+    "points": true,
+    "born": "Venus Woman Balam has recently secured something that makes Itzel Hau the alewife's hold obsolete. The politeness continues, for now.",
+    "now": "Venus Woman Balam has recently secured something that makes Itzel Hau's hold obsolete. The politeness continues, for now.",
+    "who": "C dp-hamlet-118 (Oxtetzin) Itzel Hau (the alewife)"
+   },
+   {
+    "home": ".relationships[].description",
+    "id": "edge",
+    "points": true,
+    "born": "Venus Woman Balam and Itzel Hau (the alewife) have each watched the other do good work. They argue, but each trusts the other's judgment in their own field.",
+    "now": "Venus Woman Balam and Itzel Hau have each watched the other do good work. They argue, but each trusts the other's judgment in their own field.",
+    "who": "C dp-hamlet-118 (Oxtetzin) Itzel Hau (the alewife)"
+   }
+  ]
+ },
+ "thePutBack": {
+  "leavesDiffering": 13,
+  "pointingAtTheNamesake": 0,
+  "sentencesPointing": 0,
+  "byHome": {
+   ".npcs[].goal.short [goal]": {
+    "leaves": 5,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].goal.long [goal]": {
+    "leaves": 5,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].name [key]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].npc1Name [key]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].npc2Name [key]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   }
+  },
+  "ex": [],
+  "remainder": [
+   {
+    "who": "C dp-city-98 (Vishnukot) Santosh Chaudhary (the senior charter master)",
+    "home": ".npcs[].goal.short",
+    "id": "goal",
+    "points": false,
+    "born": "Settle one quarrel inside the Garrison Bloc before Santosh Chaudhary can settle it and take the credit.",
+    "now": "Settle one quarrel inside the Garrison Bloc before Santosh Chaudhary (the senior charter master) can settle it and take the credit."
+   },
+   {
+    "who": "C dp-city-122 (Xiawan) Sohee Jang (the master tanner)",
+    "home": ".npcs[].goal.short",
+    "id": "goal",
+    "points": false,
+    "born": "Keep Sohee Jang paid well enough to stay loyal to the rookery.",
+    "now": "Keep Sohee Jang (the master tanner) paid well enough to stay loyal to the rookery."
+   },
+   {
+    "who": "C dp-metropolis-121 (Hvaligrad) Gordanka Alexeyev (the house boss)",
+    "home": ".npcs[].goal.short",
+    "id": "goal",
+    "points": false,
+    "born": "Keep out of Gordanka Alexeyev's way this season, and get on with their own work in peace.",
+    "now": "Keep out of Gordanka Alexeyev the house boss's way this season, and get on with their own work in peace."
+   },
+   {
+    "who": "V dp-city-5 (Sanctaforum) Messalina Ravilla (the grove elder)",
+    "home": ".npcs[].goal.long",
+    "id": "goal",
+    "points": false,
+    "born": "Rise together with Messalina Ravilla, and share what they win.",
+    "now": "Rise together with Messalina Ravilla (the grove elder), and share what they win."
+   },
+   {
+    "who": "V dp-city-24 (Ioannorion) Sophronios Chomatenos (the potter)",
+    "home": ".npcs[].goal.long",
+    "id": "goal",
+    "points": false,
+    "born": "Turn the bargain with Sophronios Chomatenos into real trust over the years.",
+    "now": "Turn the bargain with Sophronios Chomatenos (the potter) into real trust over the years."
+   },
+   {
+    "who": "V dp-city-98 (Vishnukot) Santosh Chaudhary (the senior charter master)",
+    "home": ".npcs[].goal.short",
+    "id": "goal",
+    "points": false,
+    "born": "Speak for the Guard in one dispute this season where Santosh Chaudhary would usually speak.",
+    "now": "Speak for the Guard in one dispute this season where Santosh Chaudhary (the senior charter master) would usually speak."
+   },
+   {
+    "who": "V dp-city-143 (Jingang) Rong Xu (the lady)",
+    "home": ".npcs[].name",
+    "id": "key",
+    "points": false,
+    "born": "Rong Xu",
+    "now": "Rong Xu (the lady)"
+   },
+   {
+    "who": "V dp-city-143 (Jingang) Rong Xu (the lady)",
+    "home": ".relationships[].npc1Name",
+    "id": "key",
+    "points": false,
+    "born": "Rong Xu",
+    "now": "Rong Xu (the lady)"
+   },
+   {
+    "who": "V dp-city-143 (Jingang) Rong Xu (the lady)",
+    "home": ".relationships[].npc2Name",
+    "id": "key",
+    "points": false,
+    "born": "Rong Xu",
+    "now": "Rong Xu (the lady)"
+   },
+   {
+    "who": "V dp-metropolis-130 (Mayanhuitz) Rain Goddess Uc (the smelt master)",
+    "home": ".npcs[].goal.long",
+    "id": "goal",
+    "points": false,
+    "born": "Settle things with Rain Goddess Uc for good, one way or another.",
+    "now": "Settle things with Rain Goddess Uc (the smelt master) for good, one way or another."
+   },
+   {
+    "who": "V dp-metropolis-130 (Mayanhuitz) Rain Goddess Uc (the smelt master)",
+    "home": ".npcs[].goal.short",
+    "id": "goal",
+    "points": false,
+    "born": "Beat Rain Goddess Uc at something this season, in front of people who matter.",
+    "now": "Beat Rain Goddess Uc (the smelt master) at something this season, in front of people who matter."
+   },
+   {
+    "who": "V dp-metropolis-146 (Ardfield) Háken MacTaggart (the senior guild master)",
+    "home": ".npcs[].goal.long",
+    "id": "goal",
+    "points": false,
+    "born": "Be free of what is owed to Háken MacTaggart, completely.",
+    "now": "Be free of what is owed to Háken MacTaggart (the senior guild master), completely."
+   },
+   {
+    "who": "V dp-metropolis-149 (Chernoko) Aleksander Petrov (the master weaver)",
+    "home": ".npcs[].goal.long",
+    "id": "goal",
+    "points": false,
+    "born": "Clear the debt to Aleksander Petrov without anyone ever learning there was one.",
+    "now": "Clear the debt to Aleksander Petrov (the master weaver) without anyone ever learning there was one."
+   }
+  ]
+ },
+ "theSecondRename": {
+  "leavesDiffering": 1786,
+  "pointingAtTheNamesake": 0,
+  "sentencesPointing": 0,
+  "byHome": {
+   ".npcs[].name [key]": {
+    "leaves": 264,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].description [edge]": {
+    "leaves": 495,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].tension [edge]": {
+    "leaves": 488,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].npc1Name [key]": {
+    "leaves": 264,
+    "pointAtTheNamesake": 0
+   },
+   ".relationships[].npc2Name [key]": {
+    "leaves": 242,
+    "pointAtTheNamesake": 0
+   },
+   ".prominentRelationship.npc2 [key]": {
+    "leaves": 5,
+    "pointAtTheNamesake": 0
+   },
+   ".prominentRelationship.npc1 [key]": {
+    "leaves": 3,
+    "pointAtTheNamesake": 0
+   },
+   ".stress.cast.levers[].holderName [key]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 0
+   },
+   ".stressors.cast.levers[].holderName [key]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].goal.short [goal]": {
+    "leaves": 5,
+    "pointAtTheNamesake": 0
+   },
+   ".stress.cast.roles[].name [key]": {
+    "leaves": 4,
+    "pointAtTheNamesake": 0
+   },
+   ".stressors.cast.roles[].name [key]": {
+    "leaves": 4,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].secret.what [no id]": {
+    "leaves": 2,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].goal.long [goal]": {
+    "leaves": 5,
+    "pointAtTheNamesake": 0
+   },
+   ".npcs[].secret.stakes [no id]": {
+    "leaves": 1,
+    "pointAtTheNamesake": 0
+   }
+  },
+  "ex": []
+ },
+ "copyLeavesUnderTheOldBracketedNameAfterASecondRename": 77,
+ "peopleWithThose": 40
+}

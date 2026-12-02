@@ -1,0 +1,18 @@
+// PERSON-RENAME 2, K12-S9: the AI copy of the 263. usage: node analyze-s9.mjs <dir with unbracket-{C,V}.jsonl>
+import { readFileSync } from 'node:fs';
+const dir = process.argv[2];
+const P = ['C', 'V'].flatMap((K) => readFileSync(`${dir}/unbracket-${K}.jsonl`, 'utf8').trim().split('\n').map((l) => JSON.parse(l)).flatMap((r) => r.people.map((p) => ({ ...p, seed: `${K} ${r.seed}`, town: r.town }))));
+const act = (w) => {
+  const all = P.flatMap((p) => p.s9[w].map((d) => ({ ...d, points: d.points && p.namesakes.length > 0, who: `${p.seed} (${p.town}) ${p.name}` })));
+  const byHome = {}; for (const d of all) { const k = `${d.home} [${d.id || 'no id'}]`; byHome[k] = byHome[k] || { leaves: 0, pointAtTheNamesake: 0 }; byHome[k].leaves += 1; if (d.points) byHome[k].pointAtTheNamesake += 1; }
+  return { leavesDiffering: all.length, pointingAtTheNamesake: all.filter((d) => d.points).length, sentencesPointing: all.filter((d) => d.points && d.id !== 'key').length, byHome, ex: all.filter((d) => d.points && d.id !== 'key').slice(0, 3) };
+};
+const cards = Object.fromEntries(['drop', 'back', 'dropThenNew', 'second'].map((w) => [w, P.filter((p) => p.s9.card[w][0] !== p.s9.card[w][1]).map((p) => `${p.seed} ${p.name}: copy ${p.s9.card[w][0]} / record ${p.s9.card[w][1]}`)]));
+const out = { people: P.length, towns: new Set(P.map((p) => p.seed)).size,
+  copyCardDiffersFromTheRecord: Object.fromEntries(Object.entries(cards).map(([k, v]) => [k, v.length])), cardEx: Object.values(cards).flat().slice(0, 4),
+  copyBackByteForByte: P.filter((p) => p.s9.copyEqualBack).length,
+  theDrop: act('drop'), thePutBack: act('back'), theSecondRename: act('second'),
+  copyLeavesUnderTheOldBracketedNameAfterASecondRename: P.reduce((a, p) => a + p.s9.staleAfterSecond, 0),
+  peopleWithThose: P.filter((p) => p.s9.staleAfterSecond > 0).length };
+out.thePutBack.remainder = P.flatMap((p) => p.s9.back.map((d) => ({ who: `${p.seed} (${p.town}) ${p.name}`, ...d })));
+console.log(JSON.stringify(out, null, 1));

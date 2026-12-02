@@ -1,0 +1,40 @@
+// SCRATCH PROBE (not committed): K12-S1, a new name that holds the old one. V dp-village-98 / -99, every plain person a stored
+// sentence names, renamed to four shapes (prefix, suffix, bracket, title + bracket) by the product's writer; the ORACLE is the
+// same rename to a neutral name of the same shape, its forms then swapped textually for the new name's forms.
+import { writeFileSync, readFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+const V = { settType: 'village', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random' };
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const strip = (n) => { const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(n); return m ? `${m[1]} ${m[2]}` : null; };
+const bare = (n) => { const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(n); return m ? m[1] : n; };
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function swap(text, Z, B) {
+  const pairs = [[strip(Z) && `${strip(Z)}'s`, strip(B) ? `${strip(B)}'s` : `${B}'s`], [Z, B], [bare(Z), bare(B)]].filter(([a]) => a);
+  const re = new RegExp(pairs.map(([a]) => esc(a)).join('|'), 'g');
+  return text.replace(re, (m) => pairs.find(([a]) => a === m)[1]);
+}
+it('k12s1 probe', async () => {
+  await loadGenerationLawPayloads();
+  const rows = [];
+  for (const seed of ['dp-village-98', 'dp-village-99']) {
+    const row = JSON.parse(readFileSync('docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json', 'utf8')).find((r) => r.seed === seed);
+    const s = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const all = leaves(s).map(([, v]) => v);
+    const people = (s.npcs || []).map((n) => String(n.name)).filter((n) => !/\(/.test(n) && all.some((t) => t !== n && t.includes(n)));
+    for (const who of people) {
+      for (const [B, Z] of [[`Old ${who}`, 'Odalric Venn'], [`${who} II`, 'Odalric Venn'], [`${who} (the elder)`, 'Odalric Venn (the elder)'], [`Sir ${who} (the elder)`, 'Odalric Venn (the elder)']]) {
+        const got = clone(s); applyNpcRenameToSettlement(got, who, B);
+        const ora = clone(s); applyNpcRenameToSettlement(ora, who, Z);
+        const g = leaves(got); const o = leaves(ora);
+        const wrong = g.filter(([p, v], i) => v !== swap(o[i][1], Z, B)).map(([p, v]) => ({ p, v }));
+        const back = clone(got); applyNpcRenameToSettlement(back, B, who);
+        rows.push({ seed, who, B, wrong: wrong.length, sample: wrong.slice(0, 2), back: JSON.stringify(back) === JSON.stringify(s), lenEq: g.length === o.length });
+      }
+    }
+  }
+  writeFileSync(process.env.PROBE_OUT, rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+}, 600_000);

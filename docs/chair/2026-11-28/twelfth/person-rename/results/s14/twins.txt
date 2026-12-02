@@ -1,0 +1,13 @@
+# K12-S14, another person of the exact name (PERSON-RENAME 3's call on the ruling's line column), 19:51 UTC 2026-12-01
+## red: the twin case at 2a3def61b's rule
+     × C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record's join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows them, as on the line 33ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the reference follows every holder of the old name: expected 'Gregor Weber' to be 'Odalric Venn' // Object.is equality
+      Tests  1 failed | 20 passed (21)
+## at the change: tests/store/personRenameAiCopyHomes.test.js
+      Tests  21 passed (21)
+exit=0
+## tests/store/personRenameAiCopyServerBar.test.js
+      Tests  5 passed (5)
+exit=0
+## the probe beside the line: results/s14/probe/analysis.jsonl (line / 5f510d6e7 = prev / the tip = tip2)

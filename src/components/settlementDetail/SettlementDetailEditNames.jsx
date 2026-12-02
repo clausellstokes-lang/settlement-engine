@@ -18,6 +18,7 @@ export default function SettlementDetailEditNames({
   editDraft, setEditDraft,
   isCanonLocked,
   handleApplyRename,
+  renameRefusal = null,
 }) {
   // Owner queue #14. This section used to iterate `settlement.factions` ONLY —
   // the NPC-grouping mirror, which is empty on every generated settlement — so
@@ -71,7 +72,10 @@ export default function SettlementDetailEditNames({
             <div style={{display:'flex',flexDirection:'column',gap:4,marginBottom:12}}>
               {(settlement.npcs||[]).map(npc=>{
                 const isEditing = editingName?.type==='npc' && editingName?.id===npc.id;
-                return <div key={npc.id} style={{display:'flex',alignItems:'center',gap:8}}>
+                // CUT-3 (point 124d): the guard's refusal, said in the rename's own place, under the open row
+                const refusal = isEditing && renameRefusal?.id===npc.id
+                  ? <div role="alert" style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY,paddingLeft:138}}>{renameRefusal.line}</div> : null;
+                return <div key={npc.id}><div style={{display:'flex',alignItems:'center',gap:8}}>
                   {/* The role is load-bearing DATA — it tells the GM WHICH NPC
                       they're renaming — so it reads at BODY (AA), not chrome
                       MUTED (P7). */}
@@ -102,7 +106,7 @@ export default function SettlementDetailEditNames({
                       <Button variant="ghost" size="md" onClick={()=>{setEditingName({type:'npc',id:npc.id,oldName:npc.name});setEditDraft(npc.name);}}>
                         Rename
                       </Button></>}
-                </div>;
+                </div>{refusal}</div>;
               })}
             </div>
           </>}

@@ -1,0 +1,6 @@
+store renameNPC x: returned true; names now ["Fang Sun (the stable keeper)","Fang Sun (the stable keeper)"]
+library withNpcRenamed x: moved true; names ["Fang Sun (the stable keeper)","Fang Sun (the stable keeper)"]
+event ADD_NPC x: veto null; names ["Fang Sun (the dairy farmer)","Fang Sun (the stable keeper)","Fang Sun (the stable keeper)"]
+store renameNPC b: returned true; names now ["Fang Sun","Fang Sun (the stable keeper)"]
+library withNpcRenamed b: moved true; names ["Fang Sun","Fang Sun (the stable keeper)"]
+event ADD_NPC b: veto null; names ["Fang Sun (the dairy farmer)","Fang Sun (the stable keeper)","Fang Sun"]

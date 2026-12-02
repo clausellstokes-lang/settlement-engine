@@ -1,0 +1,42 @@
+[gate-tail] start:  07:47:27 up  5:22,  0 user,  load average: 0.97, 1.04, 1.14 · cores: 4
+
+ RUN  v4.1.8 /home/user/settlement-engine
+
+ ❯ tests/store/personRenameGuardWide.test.js (18 tests | 1 failed) 2567ms
+     × C dp-town-2: the person with the most edges, renamed by production, can have the old name back: his edges, his card and the goals keyed to him are his own words (from / to, and npc1Id / npc2Id) 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > K12-S32: THE TEXT ARM SKIPS THE HOMES THAT SAY BY ID THEY MEAN HIM (a town PRODUCTION renamed: its rename moved the keys and left his sentences) > C dp-town-2: the person with the most edges, renamed by production, can have the old name back: his edges, his card and the goals keyed to him are his own words (from / to, and npc1Id / npc2Id)
+AssertionError: line: the put-back: expected { name: 'Jun Sun', held: false, …(2) } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "held": false,
+  "holder": "Jun Sun",
+  "kind": "text",
+  "name": "Jun Sun",
+}
+
+ ❯ tests/store/personRenameGuardWide.test.js:228:78
+    226|       const after = asProduction(rec, P, X, shape);
+    227|       expect(JSON.stringify(after.relationships).includes(P), 'the pre…
+    228|       expect(personNameRefusal(after, null, X, P), `${shape}: the put-…
+       |                                                                              ^
+    229|     }
+    230|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  07:47:28
+   Duration  9.31s (transform 4.48s, setup 58ms, import 5.91s, tests 2.57s, environment 650ms)
+
+[gate-tail] end:  07:47:38 up  5:22,  0 user,  load average: 1.20, 1.09, 1.16
+[gate-tail] full log: /tmp/gate-tail.6346.log
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)

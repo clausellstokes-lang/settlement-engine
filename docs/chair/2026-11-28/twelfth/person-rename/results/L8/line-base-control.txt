@@ -1,0 +1,1 @@
+# the line probe on b340f50a0 (FROM=0 TO=200, C and V: 400 towns) against the tip's rows for the same towns: cases equal 1690, differ 0; wrong leaves 790 on both trees: the power rename's doubling is the line's own

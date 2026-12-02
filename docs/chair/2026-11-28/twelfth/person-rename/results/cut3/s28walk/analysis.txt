@@ -1,0 +1,46 @@
+people 45 (skipped 4); surviving nodes 11490; refused acts 30774, byte for byte 30774
+MISMATCH (an outcome other than its letter expects): 32
+CONSERVATION: nodes where another entity's leaf set moved 135 (record 135, copy 135)
+I1 record/copy 0/0; I2 record/copy 0/0; I0 0
+put-backs 1585: record byte for byte 1585, copy 1585; replays 222 of 225
+outcome by letter: {('P', 'allowed'): 1585, ('P', 'refused'): 30, ('b', 'refused'): 1925, ('ds', 'refused'): 1925, ('ev', 'refused'): 1839, ('f', 'allowed'): 1655, ('fg', 'allowed'): 1655, ('fr', 'allowed'): 1655, ('fs', 'allowed'): 1655, ('g', 'allowed'): 1655, ('in', 'refused'): 1925, ('lc', 'refused'): 1925, ('nb', 'refused'): 1925, ('pw', 'refused'): 1925, ('q', 'refused'): 1925, ('rd', 'refused'): 1925, ('sv', 'refused'): 1925, ('t', 'refused'): 1925, ('tb', 'refused'): 1925, ('w1', 'refused'): 1925, ('w2', 'refused'): 1925, ('wd', 'refused'): 1925, ('x', 'refused'): 1925, ('xb', 'allowed'): 1630, ('xb', 'refused'): 30}
+  MISMATCH V dp-city-143 Rong Xu (the lady) f>fr>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) f>g>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) f>fs>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) f>fg>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) f>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) fr>f>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) fr>g>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) fr>fs>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) fr>fg>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) fr>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) g>f>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) g>fr>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) g>fs>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) g>fg>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) g>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) xb allowed
+  MISMATCH V dp-city-143 Rong Xu (the lady) xb>f>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) xb>fr>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) xb>g>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  MISMATCH V dp-city-143 Rong Xu (the lady) xb>fs>P refused {"name": "Rong Xu (the lady)", "held": false, "holder": "Rong Xu", "kind": "person", "readsAs": true}
+  CONS V dp-city-143 Rong Xu (the lady) f: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fr: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fr>f: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fr>g: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fr>fs: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fr>fg: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>g: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>g>f: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>g>fr: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>g>fs: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>g>fg: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fs: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fs>f: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fs>fr: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fs>g: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fs>fg: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fg: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fg>f: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fg>fr: ['Rong Xu']
+  CONS V dp-city-143 Rong Xu (the lady) f>fg>g: ['Rong Xu']

@@ -1,0 +1,8 @@
+== C: towns 750, renames 9276 (bracketed old 504, plain old 8772), people 2319
+  wrong against the oracle: 0 renames, 0 leaves
+  back byte for byte: 9276 of 9276
+  back exceptions: {}
+== V: towns 746, renames 9220 (bracketed old 548, plain old 8672), people 2305
+  wrong against the oracle: 0 renames, 0 leaves
+  back byte for byte: 9220 of 9220
+  back exceptions: {}

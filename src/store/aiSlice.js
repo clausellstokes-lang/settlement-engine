@@ -855,7 +855,7 @@ export const createAiSlice = (set, get) => ({
    * This is the cosmetic tier of the AI-2 change classifier — mechanical
    * substitution is semantically safe, no credit spend, no user confirm.
    */
-  applyCosmeticRename: ({ saveId, oldName, newName, kind, power }) => {
+  applyCosmeticRename: ({ saveId, oldName, newName, kind, power, selfId }) => {
     if (!saveId || !oldName || oldName === newName) return Promise.resolve();
     // POINT 124c (K2-10): THE RENAMES OF ONE SAVE REACH THE AI COPY IN THE ORDER THEY ARE CALLED, EACH READING WHAT THE ONE
     // BEFORE WROTE. This read the saved row, awaited its lazy modules, then wrote what it computed from the row it had read, so
@@ -870,15 +870,16 @@ export const createAiSlice = (set, get) => ({
       // one helper, over the saved record's other names; K2-10: a PERSON's takes the same rule; 124e (rulings 124e-2, 124e-7):
       // a POWER's copy is a second target of the record's own cascade (`factionRename.js :: powerRenameOfAiCopy`; `power.host`
       // names the renamed power's settlement on a NEIGHBOUR save, whose copy takes only its keyed links).
-      const rules = kind === 'town' || kind === 'person' ? await import('../domain/townRename.js') : null;
+      const rules = kind === 'town' ? await import('../domain/townRename.js') : null;
+      const personRules = kind === 'person' ? await import('../domain/factionRename.js') : null; // K12-S13: the record's own cascade (lazy)
       const powerRules = kind === 'power' ? await import('../domain/factionRename.js') : null;
       const state = get();
       const entry = state.savedSettlements.find(s => s.id === saveId);
       if (!entry) return;
       const nextAiData = kind === 'town' && rules
         ? applyTownRenameToAiData(entry.aiData, oldName, newName, rules.townNameRewrite(entry.settlement, oldName, newName))
-        : kind === 'person' && rules
-          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, rules.personNameRewrite(entry.settlement, oldName, newName))
+        : kind === 'person' && personRules
+          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, personRules.personAiCopyPass(entry.settlement, entry.aiData?.aiSettlement, oldName, newName, selfId))
           : kind === 'power' && powerRules
             ? applyPowerRenameToAiData(entry.aiData, powerRules.powerRenameOfAiCopy(entry.settlement, oldName, newName, power || {}))
             : applyRenameToAiData(entry.aiData, oldName, newName);

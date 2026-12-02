@@ -1,0 +1,58 @@
+# K12-S13 mutants (tools/k12s13-mutants.py), planted one at a time in a scratch worktree of 10eae9750f, 16:47-17:02 UTC 2026-12-01
+## BASE (no mutant), the near files: exit 0; ['Tests  103 passed (103)']
+## S9-f (re-matched) every list entry's `name` equal to the old name moves in the copy (the old key pass): RED, exit 1; ['Tests  3 failed | 100 passed (103)']
+  × C dp-thorp-109: an institution named "Gregor Weber" beside the man; the man renamed to a free name: the copy keeps the institution's name, as the record does; the copy equals the record 34ms
+  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 54m
+  × C dp-town-2: the factor renamed "Weekly market" (an institution's and a service's exact name), then a free name: the copy keeps both names, as the record does; every list home with a name: 0 moved 1
+## S9-f2 a leaf that IS the old name takes the no-id rule (the equality guard dropped): RED, exit 1; ['Tests  1 failed | 102 passed (103)']
+  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 59m
+## S9-d (re-matched) a new blob is returned where nothing moved: RED, exit 1; ['Tests  1 failed | 102 passed (103)']
+  × a rename that moves nothing in the copy (the copy holds no such person) returns the very blob 9ms
+## S9-c (re-matched) the cascade's homes take the no-id rule again: RED, exit 1; ['Tests  2 failed | 101 passed (103)']
+  × C dp-thorp-109: the copy's thesis and daily life name "Gregor Weber"; a free name moves them whole; a new name that holds the old one ("Old Gregor Weber", K12-S1) is written once; the rest of the co
+  × C dp-thorp-109: a goal the DM EDITED (its ledger in the copy, as the record's): the DM's words stay as typed in the copy, field and ledger; the engine's original follows; the copy equals the record 
+## S11-M4 (re-matched) the prominent tie takes the keyed rule (N21, the record's, against the copy): RED, exit 1; ['Tests  2 failed | 101 passed (103)']
+  × K12-S10 (READER 124d's N21): the PROMINENT TIE holds no id: after the drop its sentences are left as born, and the put-back is byte for byte 11ms
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prom
+## N9b the keyed goal's rule with no later mention (unchanged code; no born goal holds a later mention): the near files exit 0 ['Tests  103 passed (103)']; THE BAR: exit 0; ['Tests  3 passed (3)']
+## O1 the shields from the record as handed (renamed already), not as it stood before: RED, exit 1; ['Tests  6 failed | 97 passed (103)']
+  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 68m
+  × C dp-thorp-109: the copy's thesis and daily life name "Gregor Weber"; a free name moves them whole; a new name that holds the old one ("Old Gregor Weber", K12-S1) is written once; the rest of the co
+  × C dp-thorp-109: a goal the DM EDITED (its ledger in the copy, as the record's): the DM's words stay as typed in the copy, field and ledger; the engine's original follows; the copy equals the record 
+  × C dp-town-2: after the factor's bracket is dropped to the brewer's base (the no-id rule null), the copy's own prose stays as it stood, as the record's no-id homes do 128ms
+  × K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record's does by ids; an edge holding both stays as i
+  × the drop ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): his own edge moves; an edge that also holds the brewer, the brewer's own edge, an edge holding neither and the prom
+## O2 a token moves by its shown name, not by its id: RED, exit 1; ['Tests  1 failed | 102 passed (103)']
+  × a token of ANOTHER entity whose shown text is the person's old name never moves (its id says it is not the person) 51ms
+## O3 the copy's own prose takes no rule: RED, exit 1; ['Tests  4 failed | 99 passed (103)']
+  × C dp-thorp-109: the copy's thesis and daily life name "Gregor Weber"; a free name moves them whole; a new name that holds the old one ("Old Gregor Weber", K12-S1) is written once; the rest of the co
+  × a person alone reaches the AI copy 451ms
+  × person + person, and person + power: all land 460ms
+  × the old name inside another stored name is left; the person's own name moves 445ms
+## O4 the record's cascade is not run on the copy (the copy's homes by the no-id rule alone): RED, exit 1; ['Tests  13 failed | 90 passed (103)']
+  × C dp-hamlet-139, "Fang Sun (the dairy farmer)": the bracket dropped (beside "Fang Sun (the stable keeper)"), then a free name: every goal keyed to her reads the new name in the copy as in the record
+  × C dp-thorp-109: an institution named "Gregor Weber" beside the man; the man renamed to a free name: the copy keeps the institution's name, as the record does; the copy equals the record 25ms
+  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 61m
+  × C dp-town-2: the factor renamed "Weekly market" (an institution's and a service's exact name), then a free name: the copy keeps both names, as the record does; every list home with a name: 0 moved 1
+  × C dp-town-2: the drop, the put-back and a free name each move the copy's card, as the record's 112ms
+  × C dp-thorp-109: the copy's thesis and daily life name "Gregor Weber"; a free name moves them whole; a new name that holds the old one ("Old Gregor Weber", K12-S1) is written once; the rest of the co
+  × C dp-thorp-109: a goal the DM EDITED (its ledger in the copy, as the record's): the DM's words stay as typed in the copy, field and ledger; the engine's original follows; the copy equals the record 
+  × C dp-town-2: after the factor's bracket is dropped to the brewer's base (the no-id rule null), the copy's own prose stays as it stood, as the record's no-id homes do 131ms
+## O5 the edit ledgers are no home (the DM's ledger value takes the no-id rule): RED, exit 1; ['Tests  1 failed | 102 passed (103)']
+  × C dp-thorp-109: a goal the DM EDITED (its ledger in the copy, as the record's): the DM's words stay as typed in the copy, field and ledger; the engine's original follows; the copy equals the record 
+## O6 the copy's no-id rule has no later mention (the record's has): the near files exit 0 ['Tests  103 passed (103)']; THE BAR: exit 0; ['Tests  3 passed (3)']
+restored; git status of the scratch worktree: ?? node_modules
+exit=0
+Tue Dec  1 17:01:59 UTC 2026
+
+## the two survivors, each killed by a new case (17:03-17:08 UTC; the case added to tests/store/personRenameAiCopyHomes.test.js, the mutant planted alone again)
+### O6 (the copy's no-id rule without the later mention)
+     × C dp-thorp-109: the copy's own prose that says the generator's own sentence with its later mention ("...; Weber needs ...", K12-S3) takes it as the record does: the same words after the rename 53ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed (12)
+exit=1
+### N9b (READER 124d's survivor: the keyed goal's rule without the later mention)
+     × C dp-thorp-109: a goal KEYED BY ID to him that says the generator's sentence with its later mention (READER 124d's N9b: no born goal does) follows with its later mention, in the record and the copy alike 46ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+exit=1

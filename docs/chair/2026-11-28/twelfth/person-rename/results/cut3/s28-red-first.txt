@@ -1,0 +1,15 @@
+# K12-S26 door copies, RED FIRST (before the mask filter in personNameRefusal's haystack), 2026-12-02T06:57:30Z
+      Tests  4 failed | 109 passed (113)
+ FAIL  tests/components/editShellPlusDoor.test.jsx > EM-D1c — the plus opens the door, and a new roster row waits in the registry > D2c (K12-S26): the guard the shell hands in reads the save's AI copy too: a name only the narration uses is refused at staging
+ FAIL  tests/components/personNamingRefusal.test.jsx > K12-S26: the composer reads the save's AI copy too (a name only the narration uses) > Apply and the batch cart: "The Ashen Pact", a name the copy's thesis uses, refused with the text line
+ FAIL  tests/components/personRenameRefusalLine.test.jsx > G2: the Library's "Edit names" row says the refusal under the open row > K12-S26: the row and the Library's rename read the save's AI copy (a name only the narration uses)
+ FAIL  tests/components/surveyorInterpretApplyPanel.test.jsx > InterpretApplyPanel > K12-S26: the Surveyor reads the save's AI copy too: a newcomer named for a phrase only the narration uses is refused
+ Test Files  4 failed | 6 passed (10)
+AssertionError: expected "vi.fn()" to be called +0 times, but got 1 times
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+AssertionError: nothing was ordered: expected [ { …(6) } ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+# the lookup pin, RED FIRST (before \p{M} dropped in personLookupKey), from the traced run:
+AssertionError: foldSearchText folds "Peiyun Yang" onto "Peiyun Yáng": expected 'peiyun-yang' to be 'peiyun-ya-ng' // Object.is equality
+Expected: "peiyun-ya-ng"

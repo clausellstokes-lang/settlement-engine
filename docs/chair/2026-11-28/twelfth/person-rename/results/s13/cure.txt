@@ -1,0 +1,9 @@
+# K12-S13 at the cure (working tree = the cure commit's code), 16:42 UTC 2026-12-01
+## tests/store/personRenameAiCopyBar.test.js
+      Tests  3 passed (3)
+   Duration  353.56s (transform 3.21s, setup 53ms, import 4.33s, tests 348.53s, environment 537ms)
+exit=0
+## the near files (11)
+ Test Files  11 passed (11)
+      Tests  155 passed (155)
+exit=0

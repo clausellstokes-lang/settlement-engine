@@ -1,0 +1,201 @@
+
+ RUN  v4.1.8 /home/user/settlement-engine
+
+ ❯ tests/store/personRenameGuardWide.test.js (10 tests | 9 failed) 1203ms
+     × stopper 1: a SERVICE's name ("Hospitality", C dp-hamlet-139), the store and the library 77ms
+     × stopper 2: a HISTORY EVENT's name ("The Religious Conflict", C dp-hamlet-118) 53ms
+     × a word the town's prose uses that is no entity's name, and a surname a living person carries 41ms
+     × the AI copy's own text counts too (a name only the narration used) 36ms
+     × "Wen Wang" to "Peiyun Yang (the smith)" while "Peiyun Yang" lives: refused (his name is the new name's base); "Peiyun Yang" to "Peiyun Yang (the miller)": his own base, allowed where no one else carries it 43ms
+     × another's full name minus its bracket, and another's base plus a new bracket: refused 34ms
+     × case, doubled space, no-break space, tab, curly apostrophe, en dash: each refused, x's sentence 34ms
+     × a town an earlier line left with two cards one lookup cannot tell apart stays loadable, and each is renamable away 36ms
+     × a service's name, a case variant, another's base with a new bracket: refused; a fresh name: not 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > (a) TEXT: a name the town's text already uses (the reader's stoppers) > stopper 1: a SERVICE's name ("Hospitality", C dp-hamlet-139), the store and the library
+AssertionError: "Fang Sun (the dairy farmer)" to "Hospitality": refused: expected false to be truthy
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused tests/store/personRenameGuardWide.test.js:53:90
+     51|   const before = snap();
+     52|   const out = await S().renameNPC(idx(S().settlement, from), to);
+     53|   expect(out && typeof out === 'object' && out.refused, `"${from}" to …
+       |                                                                                          ^
+     54|   expect(snap(), `"${to}": nothing moved`).toBe(before);
+     55|   return out.refused;
+ ❯ tests/store/personRenameGuardWide.test.js:63:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > (a) TEXT: a name the town's text already uses (the reader's stoppers) > stopper 2: a HISTORY EVENT's name ("The Religious Conflict", C dp-hamlet-118)
+AssertionError: "Itzel Hau (the alewife)" to "The Religious Conflict": refused: expected false to be truthy
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused tests/store/personRenameGuardWide.test.js:53:90
+     51|   const before = snap();
+     52|   const out = await S().renameNPC(idx(S().settlement, from), to);
+     53|   expect(out && typeof out === 'object' && out.refused, `"${from}" to …
+       |                                                                                          ^
+     54|   expect(snap(), `"${to}": nothing moved`).toBe(before);
+     55|   return out.refused;
+ ❯ tests/store/personRenameGuardWide.test.js:69:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > (a) TEXT: a name the town's text already uses (the reader's stoppers) > a word the town's prose uses that is no entity's name, and a surname a living person carries
+AssertionError: "Fang Sun (the dairy farmer)" to "Power": refused: expected false to be truthy
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused tests/store/personRenameGuardWide.test.js:53:90
+     51|   const before = snap();
+     52|   const out = await S().renameNPC(idx(S().settlement, from), to);
+     53|   expect(out && typeof out === 'object' && out.refused, `"${from}" to …
+       |                                                                                          ^
+     54|   expect(snap(), `"${to}": nothing moved`).toBe(before);
+     55|   return out.refused;
+ ❯ tests/store/personRenameGuardWide.test.js:74:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > (a) TEXT: a name the town's text already uses (the reader's stoppers) > the AI copy's own text counts too (a name only the narration used)
+AssertionError: expected undefined to be 'text' // Object.is equality
+
+- Expected:
+"text"
+
++ Received:
+undefined
+
+ ❯ tests/store/personRenameGuardWide.test.js:81:32
+     79|     open(born.hamlet139, ai);
+     80|     const out = await S().renameNPC(idx(S().settlement, DAIRY), 'The A…
+     81|     expect(out?.refused?.kind).toBe('text');
+       |                                ^
+     82|   });
+     83| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > (b) BOTH DIRECTIONS (K12-S27, the reader's fourth stopper) > "Wen Wang" to "Peiyun Yang (the smith)" while "Peiyun Yang" lives: refused (his name is the new name's base); "Peiyun Yang" to "Peiyun Yang (the miller)": his own base, allowed where no one else carries it
+AssertionError: "Wen Wang" to "Peiyun Yang (the smith)": refused: expected false to be truthy
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused tests/store/personRenameGuardWide.test.js:53:90
+     51|   const before = snap();
+     52|   const out = await S().renameNPC(idx(S().settlement, from), to);
+     53|   expect(out && typeof out === 'object' && out.refused, `"${from}" to …
+       |                                                                                          ^
+     54|   expect(snap(), `"${to}": nothing moved`).toBe(before);
+     55|   return out.refused;
+ ❯ tests/store/personRenameGuardWide.test.js:87:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > (b) BOTH DIRECTIONS (K12-S27, the reader's fourth stopper) > another's full name minus its bracket, and another's base plus a new bracket: refused
+AssertionError: "Wen Wang" to "Fang Sun (the cook)": refused: expected false to be truthy
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused tests/store/personRenameGuardWide.test.js:53:90
+     51|   const before = snap();
+     52|   const out = await S().renameNPC(idx(S().settlement, from), to);
+     53|   expect(out && typeof out === 'object' && out.refused, `"${from}" to …
+       |                                                                                          ^
+     54|   expect(snap(), `"${to}": nothing moved`).toBe(before);
+     55|   return out.refused;
+ ❯ tests/store/personRenameGuardWide.test.js:93:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > (c) LOOKUPS (K12-S25, the reader's third stopper): no lookup may fold the new name onto another card > case, doubled space, no-break space, tab, curly apostrophe, en dash: each refused, x's sentence
+AssertionError: "Fang Sun (the dairy farmer)" to "fang sun (the stable keeper)": refused: expected false to be truthy
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ refused tests/store/personRenameGuardWide.test.js:53:90
+     51|   const before = snap();
+     52|   const out = await S().renameNPC(idx(S().settlement, from), to);
+     53|   expect(out && typeof out === 'object' && out.refused, `"${from}" to …
+       |                                                                                          ^
+     54|   expect(snap(), `"${to}": nothing moved`).toBe(before);
+     55|   return out.refused;
+ ❯ tests/store/personRenameGuardWide.test.js:100:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > (c) LOOKUPS (K12-S25, the reader's third stopper): no lookup may fold the new name onto another card > a town an earlier line left with two cards one lookup cannot tell apart stays loadable, and each is renamable away
+AssertionError: the guard refuses "fang sun (the stable keeper)": expected false to be truthy
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Module.refusedThenAsTheLine tests/helpers/refusedRenameLegacyRoad.js:23:91
+     21|   const before = JSON.stringify({ record: store.getState().settlement,…
+     22|   const out = await store.getState().renameNPC(npcIndex, newName);
+     23|   expect(out && typeof out === 'object' && out.refused, `the guard ref…
+       |                                                                                           ^
+     24|   expect(JSON.stringify({ record: store.getState().settlement, saves: …
+     25|   // the line's road (renameNpcImpl before CUT-3, line for line, the g…
+ ❯ tests/store/personRenameGuardWide.test.js:112:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > the naming doors take the same guard (a new person standing in the town) > a service's name, a case variant, another's base with a new bracket: refused; a fresh name: not
+AssertionError: Hospitality: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ tests/store/personRenameGuardWide.test.js:123:139
+    121| describe('the naming doors take the same guard (a new person standing …
+    122|   it('a service\'s name, a case variant, another\'s base with a new br…
+    123|     for (const n of ['Hospitality', STABLE.toUpperCase(), 'Peiyun Yang…
+       |                                                                                                                                           ^
+    124|     expect(personNamingCollision(born.hamlet139, 'Odalric Venn')).toBe…
+    125|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 1 passed (10)
+   Start at  06:02:16
+   Duration  6.56s (transform 3.41s, setup 58ms, import 4.60s, tests 1.20s, environment 564ms)
+
+exit=1

@@ -1,0 +1,36 @@
+/** @vitest-environment node */
+// 124d K12: the PDF BYTES of a renamed person's town. For V's six towns of the rename-page run: the person the record's
+// sentences name most, renamed by the product's writer; the whole SettlementPDF rendered to bytes before and after, written to
+// $OUTDIR/<seed>.{before,after}.pdf with the names in <seed>.json, then read by `pdftotext` (tools/k12d-pdf-read.sh).
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import React from 'react';
+import { it } from 'vitest';
+import { Font, renderToBuffer } from '@react-pdf/renderer';
+const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../public/fonts');
+Font.register({ family: 'Lora', fonts: [{ src: join(FONT_DIR, 'Lora-Regular.ttf'), fontWeight: 400 }, { src: join(FONT_DIR, 'Lora-Bold.ttf'), fontWeight: 700 }, { src: join(FONT_DIR, 'Lora-Italic.ttf'), fontWeight: 400, fontStyle: 'italic' }, { src: join(FONT_DIR, 'Lora-BoldItalic.ttf'), fontWeight: 700, fontStyle: 'italic' }] });
+Font.register({ family: 'Nunito', fonts: [{ src: join(FONT_DIR, 'Nunito-Regular.ttf'), fontWeight: 400 }, { src: join(FONT_DIR, 'Nunito-Bold.ttf'), fontWeight: 700 }, { src: join(FONT_DIR, 'Nunito-ExtraBold.ttf'), fontWeight: 800 }, { src: join(FONT_DIR, 'Nunito-Italic.ttf'), fontWeight: 400, fontStyle: 'italic' }] });
+const SEEDS = ['dp-village-91', 'dp-village-99', 'dp-town-137', 'dp-city-21', 'dp-city-78', 'dp-metropolis-31'];
+const NEW = 'Odalric Venn';
+it('k12d pdf', async () => {
+  const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+  const { birthConfig, loadGenerationLawPayloads } = await import('../../src/domain/density/densityCreateBoundary.js');
+  const { normalizeSettlement } = await import('../../src/domain/normalizeSettlement.js');
+  const { applyNpcRenameToSettlement } = await import('../../src/domain/factionRename.js');
+  const { SettlementPDF } = await import('../../src/pdf/SettlementPDF.jsx');
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  for (const seed of SEEDS) {
+    const row = plan.find((r) => r.seed === seed);
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
+    const text = JSON.stringify(born);
+    const who = (born.npcs || []).map((n) => String(n.name)).sort((a, b) => text.split(b).length - text.split(a).length)[0];
+    const rec = JSON.parse(JSON.stringify(born)); applyNpcRenameToSettlement(rec, who, NEW);
+    for (const [tag, s] of [['before', born], ['after', rec]]) {
+      const buf = await renderToBuffer(React.createElement(SettlementPDF, { settlement: normalizeSettlement(s), now: 'Cyfrin 1, 2026', creationDate: new Date('1987-06-05T12:00:00Z') }));
+      writeFileSync(join(process.env.OUTDIR, `${seed}.${tag}.pdf`), buf);
+    }
+    writeFileSync(join(process.env.OUTDIR, `${seed}.json`), JSON.stringify({ seed, who, NEW }));
+  }
+}, 1_800_000);

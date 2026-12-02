@@ -1,0 +1,60 @@
+## BASE (no mutant), the near files: exit 0; ['Tests  61 passed (61)']
+## R9 "nothing moved" asks the settlement only (a daily-life-only move dropped): RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × R9: a person only the DAILY LIFE names: the daily life moves, so a new blob is returned (the "nothing moved" test asks both narratives) 9ms
+## R15 names-before restores every new-name leaf, whatever the copy holds there: the near files exit 0 ['Tests  61 passed (61)']; THE BAR: exit 0; ['Tests  13 passed (13)']
+## R19 the cascade on the copy takes its shields from the copy itself (namesFrom not handed): RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × R19: C dp-town-2, a copy narrated before the record LOST the brewer (the factor's namesake): every leaf both hold agrees (the copy's cascade takes the record's shields, never the copy's own) 137ms
+## M15-a the shields read by PLACE again (F2: 4b14c3c7b's walk): RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × F2: C dp-town-2, a copy narrated before the record LOST its first card (which stands before the factor): the factor's drop, then a free name: every leaf the copy and the record both hold agrees (the
+## M15-b a name reference walked as prose (4b14c3c7b's rule): RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a name reference is never walked as prose (K12-S14's addendum): a "who" naming two people is
+## M15-c an entry with no id read from the copy by place: the near files exit 0 ['Tests  61 passed (61)']; THE BAR: exit 0; ['Tests  13 passed (13)']
+## M14-a (re-matched) the name reference never follows: RED, exit 1; ['Tests  3 failed | 58 passed (61)']
+  × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a name reference is never walked as prose (K12-S14's addendum): a "who" naming two people is
+  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 95ms
+  × C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record's join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows
+## M14-b (re-matched) follows whoever else held the name: RED, exit 1; ['Tests  5 failed | 56 passed (61)']
+  × C dp-thorp-109: the old name ALSO an institution's exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution's name kept 29ms
+  × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 39ms
+  × C dp-thorp-109: a power (its label) also named "Gregor Weber": the reference is left as it stood; the card follows 24ms
+  × C dp-thorp-109: a quarter also named "Gregor Weber": the reference is left as it stood; the card follows 25ms
+  × C dp-thorp-109: the town also named "Gregor Weber": the reference is left as it stood; the card follows 25ms
+## M14-c `via` not in the list: RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a name reference is never walked as prose (K12-S14's addendum): a "who" naming two people is
+## M14-d `who` not in the list: RED, exit 1; ['Tests  2 failed | 59 passed (61)']
+  × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a name reference is never walked as prose (K12-S14's addendum): a "who" naming two people is
+  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 92ms
+## M14-e another PERSON of the exact name counted as a holder (twins block): RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record's join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows
+## M14-f the services not counted: RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × C dp-thorp-109: a service also named "Gregor Weber": the reference is left as it stood; the card follows 39ms
+## M14-g the town not counted: RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × C dp-thorp-109: the town also named "Gregor Weber": the reference is left as it stood; the card follows 37ms
+## M14-h powers, houses and quarters not counted: RED, exit 1; ['Tests  3 failed | 58 passed (61)']
+  × C dp-thorp-109: the old name ALSO an institution's exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution's name kept 40ms
+  × C dp-thorp-109: a power (its label) also named "Gregor Weber": the reference is left as it stood; the card follows 28ms
+  × C dp-thorp-109: a quarter also named "Gregor Weber": the reference is left as it stood; the card follows 28ms
+## M14-i (re-matched) asked of the record as handed (renamed): RED, exit 1; ['Tests  3 failed | 58 passed (61)']
+  × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a name reference is never walked as prose (K12-S14's addendum): a "who" naming two people is
+  × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 116ms
+  × C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record's join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows
+## S9-f2 (re-matched) the equality guard dropped: RED, exit 1; ['Tests  1 failed | 60 passed (61)']
+  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 47m
+## S9-f (re-matched) every list entry `name` equal to the old name moves: RED, exit 1; ['Tests  4 failed | 57 passed (61)']
+  × C dp-thorp-109: an institution named "Gregor Weber" beside the man; the man renamed to a free name: the copy keeps the institution's name, as the record does; the copy equals the record 38ms
+  × C dp-thorp-109: a SERVICE alone named "Gregor Weber" (no house of that name, so the no-id rule is not null): the man renamed to a free name, the copy keeps the service's name, as the record does 44m
+  × C dp-town-2: the factor renamed "Weekly market" (an institution's and a service's exact name), then a free name: the copy keeps both names, as the record does; every list home with a name: 0 moved 1
+  × C dp-thorp-109: the old name ALSO an institution's exact name: an exact-name reference cannot say whom it means and is left as it stood (counted, the ids point); the institution's name kept 25ms
+restored; git status of the scratch worktree: ?? node_modules
+exit=0
+Tue Dec  1 21:44:24 UTC 2026
+
+## the two survivors, each killed by a new assertion (21:46 UTC; the case added to tests/store/personRenameAiCopyHomes.test.js, the mutant planted alone again)
+### R15 (first given a reference case, which it survived too: under K12-S15 an id-less entry is no longer read, so R15 reaches only another person who held the new name, where every rule does nothing either way); then the contract of personNamesBefore asserted directly
+     × R15 (the contract): `personNamesBefore` reads back ONLY where the copy holds the old name at that id; another person who already held the new name (the copy says so) stays under it; an entry with no id is read as the record holds it 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 25 passed (26)
+### M15-c (an id-less entry read by place): the same contract assertion (the institution entry)
+     × R15 (the contract): `personNamesBefore` reads back ONLY where the copy holds the old name at that id; another person who already held the new name (the copy says so) stays under it; an entry with no id is read as the record holds it 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 25 passed (26)

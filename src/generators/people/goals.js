@@ -46,7 +46,7 @@ import { familyOfInstitution, isLawEnforcementInstitution, isNoPowerInstitution 
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
 import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { fillAgreement, powerNameWithArticle } from '../../domain/display/powerSentenceName.js';
-import { heldCardLine, reflexiveOf, secondMentions } from '../../data/people/personMention.js';
+import { bareNameOf, heldCardLine, reflexiveOf, secondMentions } from '../../data/people/personMention.js';
 import { filterDeclared, lineText, resolveSibling } from '../../domain/facts/drawDeclared.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { notePresumption, withPresumptionLedger } from '../../domain/facts/presumptionLedger.js';
@@ -184,7 +184,7 @@ const arr = (v) => (Array.isArray(v) ? v : []);
 const str = (v) => (typeof v === 'string' ? v : '');
 
 /** A person slot: the name before any parenthetical ("Milko Solovyov (the lanista)" → "Milko Solovyov"). @param {unknown} card */
-export const personName = (card) => str(rec(card).name).replace(/\s*\(.*$/, '').trim();
+export const personName = (card) => bareNameOf(rec(card).name); // the bare base, by the leaf's one spelling (K12-S2)
 
 /**
  * THE {house} FILL (WRITE-GOALS §6): "the" + the display noun, lower-cased, the parenthetical stripped;

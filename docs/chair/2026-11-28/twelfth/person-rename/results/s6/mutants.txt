@@ -1,0 +1,17 @@
+# K12-S6 mutants, each planted alone in the cure, 15:20 UTC 2026-11-30; tests: personRenameHeldForms, personRenameReachesSentences
+## S6-M1 the edge rule not keyed: exit 1; Tests  2 failed | 47 passed (49)
+     × the PUT-BACK after a drop: the factor's edge sentences (edges without the brewer) come back byte for byte
+     × the SECOND RENAME after a drop: the factor's edge sentences (edges without the brewer) follow to the new name
+## S6-M2 the namesake check dropped: exit 0; Tests  49 passed (49)
+## S6-M3 the self check dropped (every edge keyed): exit 0; Tests  49 passed (49)
+# re-run with one more case (K12-S6: a fixture for each arm), 15:22 UTC
+## S6-M1 the edge rule not keyed: exit 1; Tests  3 failed | 47 passed (50)
+     × the PUT-BACK after a drop: the factor's edge sentences (edges without the brewer) come back byte for byte
+     × the SECOND RENAME after a drop: the factor's edge sentences (edges without the brewer) follow to the new name
+     × after a drop, renaming the factor ("Masao Deng"): his own edge moves; an edge that also holds the brewer, and the brewer's own edge, never move
+## S6-M2 the namesake check dropped: exit 1; Tests  1 failed | 49 passed (50)
+     × after a drop, renaming the factor ("Masao Deng"): his own edge moves; an edge that also holds the brewer, and the brewer's own edge, never move
+## S6-M3 the self check dropped (every edge keyed): exit 0; Tests  50 passed (50)
+# re-run with the fixture's fourth edge (holding neither), 15:23 UTC
+## S6-M3 the self check dropped (every edge keyed): exit 1; Tests  1 failed | 49 passed (50)
+     × after a drop, renaming the factor ("Masao Deng"): his own edge moves; an edge that also holds the brewer, the brewer's own edge, and an edge holding neither, neve

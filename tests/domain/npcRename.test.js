@@ -23,18 +23,26 @@
  * or NPC_NON_CASCADED_SURFACES (a written ruling), so a FUTURE field carrying a
  * character name reds this file instead of hiding behind an un-probed path.
  *
- * WHY THE EXEMPTION LIST IS ALL PROSE. No rename lane has ever rewritten
- * generated prose about a person, and doing so is new capability rather than
- * repair of the lane divergence this cascade closes — it is owner-gated and
- * recorded in NPC_NON_CASCADED_SURFACES rather than taken silently. These pins
- * therefore assert the KEY joins all move and the prose deliberately does not.
+ * WHY THE EXEMPTION LIST IS ALL PROSE. No rename lane rewrote generated prose
+ * about a person until K12, and doing so was new capability the code reserved to
+ * the owner (NPC_NON_CASCADED_SURFACES). The owner left K12 to the chair by name
+ * (02:04 UTC on 2026-11-30), and the chair decided the TOWN's rule:
+ * `docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md` (lane/chair-2026-11-08).
+ * Point 124d builds it: the person's GENERATED sentences are their own declared
+ * list, NPC_SENTENCE_SURFACES, rewritten by `townRename.js :: personNameRewrite`
+ * (the town's shields and do-nothing rule); the DM's own words are never
+ * rewritten, on any path (a home the DM edited keeps its field and ledger value;
+ * the engine's original follows, as for a town, K2-3 (A)). The two prose rows
+ * still exempted (the contact sentence, the receipt) stay in the ledger.
  */
 
 import { describe, expect, test, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { applyUserEdit, getOriginalValue, revertUserEdit } from '../../src/domain/userEdits.js'; // K12: the edit ledger's one writer
 import {
   NPC_NON_CASCADED_SURFACES,
+  NPC_SENTENCE_SURFACES,
   NPC_RENAME_SURFACES,
   applyNpcRenameToPartner,
   applyNpcRenameToSettlement,
@@ -124,7 +132,7 @@ function walkNpcNamePaths(root, name) {
   return shapes;
 }
 
-const DECLARED_PATHS = new Set(NPC_RENAME_SURFACES.map(s => s.path));
+const DECLARED_PATHS = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES].map(s => s.path)); // K12: the joins and the sentences
 const NON_CASCADED_PATHS = new Set(NPC_NON_CASCADED_SURFACES.map(s => s.path));
 
 /** Roster names that whole-word contain, or are contained by, another roster name. */
@@ -219,9 +227,13 @@ describe('NPC rename — the INDEPENDENT denominator', () => {
       expect(entry.why.length, `NPC_NON_CASCADED_SURFACES entry ${entry.path} has no written reason`)
         .toBeGreaterThan(10);
     }
-    // Every cascaded surface is an exact-name join; the prose is exempted, not
-    // substituted. A 'prose' entry appearing here means that ruling changed.
+    // Every cascaded JOIN is an exact-name join; the prose is not in this list. K12 (point 124d; OWNER-ANSWERS-2026-11-30.md): the person's
+    // generated sentences are their own declared list, NPC_SENTENCE_SURFACES, substituted by the town's shielded rule.
     expect(NPC_RENAME_SURFACES.filter(s => s.kind !== 'key')).toEqual([]);
+    expect(NPC_SENTENCE_SURFACES.filter(s => s.kind === 'key').map(s => s.path)).toEqual(['prominentRelationship.npc1', 'prominentRelationship.npc2']);
+    expect(NPC_SENTENCE_SURFACES.filter(s => s.kind !== 'key' && s.kind !== 'prose')).toEqual([]);
+    const sentence = new Set(NPC_SENTENCE_SURFACES.map(s => s.path));
+    expect([...NON_CASCADED_PATHS].filter(p => sentence.has(p)), 'the sentences and the non-cascaded ledger are disjoint').toEqual([]);
     expect(NPC_RENAME_SURFACES.length).toBeGreaterThanOrEqual(5);
   });
 });
@@ -263,6 +275,8 @@ describe('NPC rename — the declared surface set', () => {
     const OLD = 'Aldis Vane';
     /** One character record, built fresh at each home — a RELOADED save has no aliases. */
     const npcRecord = () => ({ id: 'npc.1', name: OLD, role: 'Guildmaster' });
+    // K12: the person's stored sentences, at the canonical home
+    const npcHome = () => ({ ...npcRecord(), goal: { short: `See ${OLD} seated on the bench`, long: `Outlast every rival of ${OLD}` }, secret: { what: `${OLD} sells manifests.`, stakes: `${OLD}'s partners would pay to bury it.` } });
     const castFixture = () => ({
       nature: 'natural',
       roles: [
@@ -274,10 +288,10 @@ describe('NPC rename — the declared surface set', () => {
     });
     const settlement = {
       name: 'Bramblewatch',
-      npcs: [npcRecord()],
+      npcs: [npcHome()],
       factions: [{ name: 'Harbour Compact', members: [npcRecord()] }],
       relationships: [
-        { npc1Id: 'npc.1', npc2Id: 'npc.2', npc1Name: OLD, npc2Name: 'Mira Solt' },
+        { npc1Id: 'npc.1', npc2Id: 'npc.2', npc1Name: OLD, npc2Name: 'Mira Solt', description: `${OLD} owes Mira Solt.`, tension: `Mira Solt wants ${OLD} gone.` },
         { npc1Id: 'npc.3', npc2Id: 'npc.1', npc1Name: 'Bex Harrow', npc2Name: OLD },
       ],
       interSettlementRelationships: [
@@ -288,12 +302,19 @@ describe('NPC rename — the declared surface set', () => {
       // holds the other two.
       stress: { type: 'famine', cast: castFixture() },
       stressors: [{ type: 'famine', cast: castFixture() }],
+      // K12: the town's prominent tie and its pressure line
+      prominentRelationship: { npc1: OLD, npc2: 'Mira Solt', type: 'rivalry', phrasing: `${OLD} and Mira Solt`, full: `${OLD} and Mira Solt are rivals.`, tension: `${OLD} will not yield.` },
+      pressureSentence: `${OLD} holds the granary keys.`,
     };
-    const mirror = { stress: [{ type: 'famine', cast: castFixture() }], stressors: { type: 'famine', cast: castFixture() } };
+    const mirror = { stress: [{ type: 'famine', cast: castFixture() }], stressors: { type: 'famine', cast: castFixture() },
+      prominentRelationship: { npc1: 'Mira Solt', npc2: OLD, type: 'rivalry', phrasing: `Mira Solt and ${OLD}` } }; // K12: the tie's other end
     const fixtures = [settlement, mirror];
-    const anyHits = (surface, name) => fixtures.some(f => exactHits(valuesAtPath(f, surface.path), name) > 0);
+    // a KEY surface holds the name exactly; a PROSE surface (K12) holds it as a whole word
+    const hitsOf = (surface, values, name) => (surface.kind === 'prose' ? values.filter(v => typeof v === 'string' && wholeWordRe(name).test(v)).length : exactHits(values, name));
+    const anyHits = (surface, name) => fixtures.some(f => hitsOf(surface, valuesAtPath(f, surface.path), name) > 0);
     // Anti-vacuity: prove the fixture really holds every surface BEFORE renaming.
-    const unheld = NPC_RENAME_SURFACES
+    const ALL = [...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES]; // K12: the joins and the sentences
+    const unheld = ALL
       .filter(surface => !anyHits(surface, OLD))
       .map(surface => surface.path);
     expect(unheld, `totality fixture does not exercise: ${unheld.join(', ')}`).toEqual([]);
@@ -302,13 +323,13 @@ describe('NPC rename — the declared surface set', () => {
     const mirrorResult = applyNpcRenameToSettlement(mirror, OLD, NEW_NAME);
     expect(result.changed).toBe(true);
     expect(mirrorResult.changed).toBe(true);
-    expect([...new Set([...result.touched, ...mirrorResult.touched])].sort()).toEqual([...NPC_RENAME_SURFACES.map(s => s.path)].sort());
+    expect([...new Set([...result.touched, ...mirrorResult.touched])].sort()).toEqual([...ALL.map(s => s.path)].sort());
 
-    const stale = NPC_RENAME_SURFACES
+    const stale = ALL
       .filter(surface => anyHits(surface, OLD))
       .map(surface => surface.path);
     expect(stale, `surfaces STILL holding the old name: ${stale.join(', ')}`).toEqual([]);
-    const lost = NPC_RENAME_SURFACES
+    const lost = ALL
       .filter(surface => !anyHits(surface, NEW_NAME))
       .map(surface => surface.path);
     expect(lost, `surfaces that did not gain the new name: ${lost.join(', ')}`).toEqual([]);
@@ -320,19 +341,55 @@ describe('NPC rename — the declared surface set', () => {
 });
 
 describe('NPC rename — what it must NOT touch', () => {
-  test('generated prose keeps the old name (the owner-gated exemption, asserted)', () => {
-    // This is the ledger's claim stated as behavior. If the prose policy is ever
-    // ruled and the cascade widened, THIS is the test that must be rewritten —
-    // deliberately, rather than a silent widening nobody notices.
+  test('K12 (point 124d): the person\'s generated sentences follow; the contact sentence and the receipt keep the old name', () => {
+    // REWRITTEN DELIBERATELY, BY THE REGISTER's OWN DOOR: this pin asserted the owner-gated exemption ("generated prose keeps
+    // the old name"). The owner left K12 to the chair by name and the chair decided the town's rule
+    // (docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md on lane/chair-2026-11-08), so the person's generated
+    // sentences now cascade (NPC_SENTENCE_SURFACES) and the two rows still exempted are pinned here.
     const settlement = {
+      name: 'Bramblewatch',
       npcs: [{ id: 'npc.1', name: 'Aldis Vane', secret: { what: 'Aldis Vane sells manifests.' } }],
       relationships: [{ npc1Name: 'Aldis Vane', npc2Name: 'Mira Solt', description: 'Aldis Vane owes Mira Solt.' }],
+      interSettlementRelationships: [{ partnerSettlement: 'Elsewhere', npcName: 'Odo Wick', partnerName: 'Pell Rook', description: 'Aldis Vane once wrote to Elsewhere.' }],
     };
     applyNpcRenameToSettlement(settlement, 'Aldis Vane', NEW_NAME);
     expect(settlement.npcs[0].name).toBe(NEW_NAME);
     expect(settlement.relationships[0].npc1Name).toBe(NEW_NAME);
-    expect(settlement.npcs[0].secret.what).toBe('Aldis Vane sells manifests.');
-    expect(settlement.relationships[0].description).toBe('Aldis Vane owes Mira Solt.');
+    expect(settlement.npcs[0].secret.what).toBe(`${NEW_NAME} sells manifests.`);
+    expect(settlement.relationships[0].description).toBe(`${NEW_NAME} owes Mira Solt.`);
+    expect(settlement.interSettlementRelationships[0].description, 'the contact sentence: non-cascaded').toBe('Aldis Vane once wrote to Elsewhere.');
+  });
+
+  test('K12 (the town\'s rule, K2-3 (A)): a DM-EDITED home keeps the DM\'s words in its field and its ledger value; the engine\'s original follows', () => {
+    const settlement = {
+      name: 'Bramblewatch',
+      pressureSentence: 'Aldis Vane holds the granary keys.',
+      prominentRelationship: { npc1: 'Aldis Vane', npc2: 'Mira Solt', type: 'rivalry', phrasing: 'Aldis Vane and Mira Solt', full: 'They are rivals.' },
+      npcs: [{ id: 'npc.1', name: 'Aldis Vane', goal: { short: 'Seat Aldis Vane on the bench', long: 'Outlast Aldis Vane\'s rivals' }, secret: { what: 'Aldis Vane sells manifests.' } }],
+    };
+    // the DM's words, by the ledger's one writer: each names the person too (`goal.long` is not a registered editable path:
+    // the rule holds on any path the ledger holds)
+    /** @type {Array<[any, string, string]>} */
+    const edits = [
+      [settlement, 'pressureSentence', 'Aldis Vane keeps the keys, and the town knows it.'],
+      [settlement, 'prominentRelationship.phrasing', 'Aldis Vane against Mira Solt'],
+      [settlement.npcs[0], 'goal.short', 'Aldis Vane wants the bench'],
+      [settlement.npcs[0], 'goal.long', 'Aldis Vane wants it all'],
+      [settlement.npcs[0], 'secret.what', 'Aldis Vane forged the manifests.'],
+    ];
+    for (const [owner, path, words] of edits) applyUserEdit(owner, path, words);
+    applyNpcRenameToSettlement(settlement, 'Aldis Vane', NEW_NAME);
+    expect(settlement.npcs[0].name).toBe(NEW_NAME);
+    for (const [owner, path, words] of edits) {
+      const record = owner._userEdits[path];
+      const field = path.split('.').reduce((o, k) => o?.[k], owner);
+      expect(field, `${path}: the field is the DM's words, as typed`).toBe(words);
+      expect(record.value, `${path}: the ledger value is the DM's words, as typed`).toBe(words);
+      expect(wholeWordRe('Aldis Vane').test(String(getOriginalValue(owner, path))), `${path}: the engine's original follows`).toBe(false);
+      expect(wholeWordRe(NEW_NAME).test(String(record.originalValue)), `${path}: the original says the new name`).toBe(true);
+    }
+    revertUserEdit(settlement, 'pressureSentence');
+    expect(settlement.pressureSentence, 'a revert prints the engine\'s sentence under the new name').toBe(`${NEW_NAME} holds the granary keys.`);
   });
 
   test('a character record never GAINS a field it did not carry', () => {

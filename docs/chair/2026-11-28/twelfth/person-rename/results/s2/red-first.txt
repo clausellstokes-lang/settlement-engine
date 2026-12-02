@@ -1,0 +1,17 @@
+# K12-S2 / K12-S4 RED at 6ed1a0fb7's src (tests only), 11:56 UTC 2026-11-30: tests/store/personRenameHeldForms.test.js
+     × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move
+     × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves
+     × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move
+     × V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power's name moves in NO form
+     × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves
+     × V dp-village-99: a person renamed to the house's name, and back
+     × V dp-village-99: a person renamed to the power's name, and back
+     × V dp-village-99: a person renamed to the town's name, and back
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  8 failed (8)
+AssertionError: the other man's possessive: expected [ …(2) ] to deeply equal []
+AssertionError: every goal keyed to the warehouse factor: expected [ Array(1) ] to deeply equal [ Array(1) ]
+AssertionError: every goal keyed to the dairy farmer: expected [ …(3) ] to deeply equal [ …(3) ]
+AssertionError: the power's name, in any form: expected [ Array(1) ] to deeply equal []
+AssertionError: another man's later mention: expected [ Array(1) ] to deeply equal []
+AssertionError: no sentence moved: expected +0 to be 10 // Object.is equality

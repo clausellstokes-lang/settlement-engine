@@ -1,0 +1,36 @@
+better than the line, copy (leaf-nodes): 520
+better than the line, record (leaf-nodes): 3620
+nodes compared with the line: 1350
+people: 45
+people from the nine act-order towns: 16
+put-back: copy byte for byte as born: 450
+put-back: record byte for byte as born: 450
+put-backs: 450
+refused acts: 5400
+refused, by letter b: 675
+refused, by letter in: 675
+refused, by letter pw: 675
+refused, by letter q: 675
+refused, by letter t: 675
+refused, by letter w1: 675
+refused, by letter w2: 675
+refused, by letter x: 675
+replays: 135
+replays equal: 135
+surviving nodes: 1350
+worse than the line, copy (leaf-nodes): 0
+worse than the line, record (leaf-nodes): 0
+--- examples (at most 60)
+--- the line (08bbea4e7) on the same surviving chains
+line I1c: 0
+line I1r: 0
+line I2c: 0
+line I2r: 0
+line nodes: 1350
+line people: 45
+line put-back copy as born: 450
+line put-back record as born: 450
+line put-backs: 450
+line replays equal: 135
+line stale copy leaf-nodes: 520
+line stale record leaf-nodes: 3620

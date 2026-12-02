@@ -1,0 +1,4 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 63 passed (64)
+(then personRenameAiCopyHomes alone after R19's site took the conditional helper: 27 of 27)

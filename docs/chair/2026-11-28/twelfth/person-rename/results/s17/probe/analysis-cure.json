@@ -1,0 +1,184 @@
+{
+ "tree": "/tmp/claude-0/-home-user-settlement-engine/104a54cd-4475-5161-b7da-1a78cb335261/scratchpad/p17/cure.jsonl",
+ "line": "/tmp/claude-0/-home-user-settlement-engine/104a54cd-4475-5161-b7da-1a78cb335261/scratchpad/p17/line.jsonl",
+ "people": 263,
+ "sum": {
+  "worse": {
+   "A copy-only": {
+    "total": 93,
+    "byHome": {
+     ".aiSettlement.frictionPoints[].what": 42,
+     ".aiDailyLife.dawn": 23,
+     ".aiSettlement.pressureSentence": 9,
+     ".aiSettlement.npcs[].secret.what": 8,
+     ".aiSettlement.prominentRelationship.phrasing": 7,
+     ".aiDailyLife.night": 4
+    }
+   },
+   "C copy-only": {
+    "total": 94,
+    "byHome": {
+     ".aiSettlement.frictionPoints[].what": 42,
+     ".aiDailyLife.dawn": 23,
+     ".aiSettlement.pressureSentence": 9,
+     ".aiSettlement.npcs[].secret.what": 8,
+     ".aiSettlement.prominentRelationship.phrasing": 8,
+     ".aiDailyLife.night": 4
+    }
+   },
+   "A record's words": {
+    "total": 48,
+    "byHome": {
+     ".aiSettlement.npcs[].secret.what": 12,
+     ".aiSettlement.npcs[].secret.stakes": 6,
+     ".aiSettlement.relationships[].description": 9,
+     ".aiSettlement.relationships[].tension": 8,
+     ".aiSettlement.prominentRelationship.full": 6,
+     ".aiSettlement.prominentRelationship.tension": 7
+    }
+   },
+   "C record's words": {
+    "total": 52,
+    "byHome": {
+     ".aiSettlement.npcs[].secret.what": 12,
+     ".aiSettlement.npcs[].secret.stakes": 6,
+     ".aiSettlement.relationships[].description": 9,
+     ".aiSettlement.relationships[].tension": 9,
+     ".aiSettlement.prominentRelationship.full": 8,
+     ".aiSettlement.prominentRelationship.tension": 8
+    }
+   }
+  },
+  "better": {
+   "D copy-only": {
+    "total": 63,
+    "byHome": {
+     ".aiSettlement.relationships[].description": 41,
+     ".aiSettlement.relationships[].tension": 18,
+     ".aiSettlement.prominentRelationship.phrasing": 1,
+     ".aiSettlement.prominentRelationship.tension": 1,
+     ".aiSettlement.prominentRelationship.full": 2
+    }
+   },
+   "A copy-only": {
+    "total": 58,
+    "byHome": {
+     ".aiSettlement.relationships[].description": 41,
+     ".aiSettlement.relationships[].tension": 17
+    }
+   },
+   "B copy-only": {
+    "total": 558,
+    "byHome": {
+     ".aiSettlement.npcs[].goal.short": 155,
+     ".aiSettlement.npcs[].goal.long": 151,
+     ".aiSettlement.relationships[].description": 132,
+     ".aiSettlement.relationships[].tension": 112,
+     ".aiSettlement.prominentRelationship.phrasing": 2,
+     ".aiSettlement.prominentRelationship.tension": 2,
+     ".aiSettlement.prominentRelationship.full": 4
+    }
+   },
+   "D record's words": {
+    "total": 64,
+    "byHome": {
+     ".aiSettlement.relationships[].tension": 38,
+     ".aiSettlement.relationships[].description": 26
+    }
+   },
+   "A record's words": {
+    "total": 64,
+    "byHome": {
+     ".aiSettlement.relationships[].tension": 38,
+     ".aiSettlement.relationships[].description": 26
+    }
+   }
+  }
+ },
+ "ex": {
+  "worse": [
+   "A Qinglong Liang (the garrison commander): .aiSettlement.frictionPoints[2].what tree \"R⟨Qinglong Liang (the garrison commander) resents City Council for an old slight.⟩\" | line \"(no)\"",
+   "A Qinglong Liang (the garrison commander): .aiDailyLife.dawn tree \"R⟨Seoyeon Zhu and Ming Hayashi and Qinglong Liang (the garrison commander) open the stalls.⟩\" | line \"(no)\"",
+   "C Qinglong Liang (the garrison commander): .aiSettlement.frictionPoints[2].what tree \"R⟨Qinglong Liang (the garrison commander) resents City Council for an old slight.⟩\" | line \"(no)\"",
+   "C Qinglong Liang (the garrison commander): .aiDailyLife.dawn tree \"R⟨Seoyeon Zhu and Ming Hayashi and Qinglong Liang (the garrison commander) open the stalls.⟩\" | line \"(no)\"",
+   "A Seoyeon Song (the scroll scribe): .aiSettlement.npcs[48].secret.what tree \"Knows something about Seoyeon Song (the scroll scribe) that Seoyeon Song (the scroll scribe) believes no one else knows, and has been decidi\" | line \"(no)\"",
+   "A Seoyeon Song (the scroll scribe): .aiSettlement.npcs[48].secret.stakes tree \"Seoyeon Song (the scroll scribe) would move against them immediately if they suspected\" | line \"(no)\"",
+   "C Seoyeon Song (the scroll scribe): .aiSettlement.npcs[48].secret.what tree \"Knows something about Seoyeon Song (the scroll scribe) that Seoyeon Song (the scroll scribe) believes no one else knows, and has been decidi\" | line \"(no)\"",
+   "C Seoyeon Song (the scroll scribe): .aiSettlement.npcs[48].secret.stakes tree \"Seoyeon Song (the scroll scribe) would move against them immediately if they suspected\" | line \"(no)\"",
+   "A Itzel Hau (the alewife): .aiSettlement.frictionPoints[1].what tree \"R⟨Itzel Hau (the alewife) owes Jade Ahau a debt.⟩\" | line \"(no)\"",
+   "A Itzel Hau (the alewife): .aiDailyLife.dawn tree \"R⟨Jade Ahau and Itzel Hau (the alewife) and Venus Woman Balam open the stalls.⟩\" | line \"(no)\"",
+   "C Itzel Hau (the alewife): .aiSettlement.frictionPoints[1].what tree \"R⟨Itzel Hau (the alewife) owes Jade Ahau a debt.⟩\" | line \"(no)\"",
+   "C Itzel Hau (the alewife): .aiDailyLife.dawn tree \"R⟨Jade Ahau and Itzel Hau (the alewife) and Venus Woman Balam open the stalls.⟩\" | line \"(no)\"",
+   "A Itzel Hau (the innkeeper): .aiSettlement.pressureSentence tree \"R⟨Itzel Hau (the innkeeper) and Jade Ahau respect each other, and it is real. Itzel Hau (the innkeeper) is being pressed to act against Jade\" | line \"(no)\"",
+   "A Itzel Hau (the innkeeper): .aiSettlement.frictionPoints[3].what tree \"R⟨Itzel Hau (the innkeeper) owes Jade Ahau a debt.⟩\" | line \"(no)\"",
+   "C Itzel Hau (the innkeeper): .aiSettlement.pressureSentence tree \"R⟨Itzel Hau (the innkeeper) and Jade Ahau respect each other, and it is real. Itzel Hau (the innkeeper) is being pressed to act against Jade\" | line \"(no)\"",
+   "C Itzel Hau (the innkeeper): .aiSettlement.frictionPoints[3].what tree \"R⟨Itzel Hau (the innkeeper) owes Jade Ahau a debt.⟩\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiSettlement.npcs[3].secret.what tree \"R⟨Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was th\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiSettlement.relationships[3].description tree \"Fang Sun (the stable keeper) taught Fang Sun (the dairy farmer) everything, including how to get the better of the stable keeper.\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiSettlement.relationships[3].tension tree \"A third party has asked Fang Sun (the stable keeper), quietly, whether Fang Sun (the dairy farmer) can be trusted. The answer took too long.\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiSettlement.prominentRelationship.phrasing tree \"R⟨Fang Sun (the dairy farmer) has recently secured something that makes Peiyun Yang's hold obsolete. The politeness continues, for now.⟩\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiSettlement.prominentRelationship.full tree \"Peiyun Yang and Fang Sun (the dairy farmer) deal with each other slowly and politely, each knowing one slip could ruin them both.\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiSettlement.prominentRelationship.tension tree \"Fang Sun (the dairy farmer) has recently secured something that makes Peiyun Yang's hold obsolete. The politeness continues, for now.\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiSettlement.pressureSentence tree \"R⟨Fang Sun (the dairy farmer) has one favour left to call in, and is saving it. Wen Wang knows, and is watching for it.⟩\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiSettlement.frictionPoints[2].what tree \"R⟨Fang Sun (the dairy farmer) resents Feudal Stewardship for an old slight.⟩\" | line \"(no)\"",
+   "A Fang Sun (the dairy farmer): .aiDailyLife.dawn tree \"R⟨Peiyun Yang and Wen Wang and Fang Sun (the dairy farmer) open the stalls.⟩\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiSettlement.npcs[3].secret.what tree \"R⟨Was present when Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was th\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiSettlement.relationships[3].description tree \"Fang Sun (the stable keeper) taught Fang Sun (the dairy farmer) everything, including how to get the better of the stable keeper.\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiSettlement.relationships[3].tension tree \"A third party has asked Fang Sun (the stable keeper), quietly, whether Fang Sun (the dairy farmer) can be trusted. The answer took too long.\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiSettlement.prominentRelationship.phrasing tree \"R⟨Fang Sun (the dairy farmer) has recently secured something that makes Peiyun Yang's hold obsolete. The politeness continues, for now.⟩\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiSettlement.prominentRelationship.full tree \"Peiyun Yang and Fang Sun (the dairy farmer) deal with each other slowly and politely, each knowing one slip could ruin them both.\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiSettlement.prominentRelationship.tension tree \"Fang Sun (the dairy farmer) has recently secured something that makes Peiyun Yang's hold obsolete. The politeness continues, for now.\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiSettlement.pressureSentence tree \"R⟨Fang Sun (the dairy farmer) has one favour left to call in, and is saving it. Wen Wang knows, and is watching for it.⟩\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiSettlement.frictionPoints[2].what tree \"R⟨Fang Sun (the dairy farmer) resents Feudal Stewardship for an old slight.⟩\" | line \"(no)\"",
+   "C Fang Sun (the dairy farmer): .aiDailyLife.dawn tree \"R⟨Peiyun Yang and Wen Wang and Fang Sun (the dairy farmer) open the stalls.⟩\" | line \"(no)\"",
+   "A Fang Sun (the stable keeper): .aiSettlement.npcs[0].secret.what tree \"R⟨Owes Fang Sun (the stable keeper) a debt from before either of them held their current position: one that Fang Sun (the stable keeper) has\" | line \"(no)\"",
+   "A Fang Sun (the stable keeper): .aiSettlement.relationships[3].description tree \"Fang Sun (the stable keeper) taught Fang Sun (the dairy farmer) everything, including how to get the better of the stable keeper.\" | line \"(no)\"",
+   "A Fang Sun (the stable keeper): .aiSettlement.relationships[3].tension tree \"A third party has asked Fang Sun (the stable keeper), quietly, whether Fang Sun (the dairy farmer) can be trusted. The answer took too long.\" | line \"(no)\"",
+   "A Fang Sun (the stable keeper): .aiSettlement.frictionPoints[3].what tree \"R⟨Fang Sun (the stable keeper) owes Peiyun Yang a debt.⟩\" | line \"(no)\"",
+   "C Fang Sun (the stable keeper): .aiSettlement.npcs[0].secret.what tree \"R⟨Owes Fang Sun (the stable keeper) a debt from before either of them held their current position: one that Fang Sun (the stable keeper) has\" | line \"(no)\"",
+   "C Fang Sun (the stable keeper): .aiSettlement.relationships[3].description tree \"Fang Sun (the stable keeper) taught Fang Sun (the dairy farmer) everything, including how to get the better of the stable keeper.\" | line \"(no)\""
+  ],
+  "better": [
+   "D Qinglong Liang (the garrison commander): .aiSettlement.relationships[48].description tree \"(no)\" | line \"Liang Sasaki borrowed Qinglong Liang the garrison commander's good name to win a post. Odalric Venn has never asked for it back.\"",
+   "A Qinglong Liang (the garrison commander): .aiSettlement.relationships[48].description tree \"(no)\" | line \"Liang Sasaki borrowed Qinglong Liang the garrison commander's good name to win a post. Qinglong Liang has never asked for it back.\"",
+   "B Qinglong Liang (the garrison commander): .aiSettlement.npcs[2].goal.short tree \"(no)\" | line \"R⟨Prove what Qinglong Liang (the garrison commander) answers to.⟩\"",
+   "B Qinglong Liang (the garrison commander): .aiSettlement.npcs[13].goal.long tree \"(no)\" | line \"Keep Qinglong Liang (the garrison commander) in debt for as long as it is useful.\"",
+   "B Qinglong Liang (the garrison commander): .aiSettlement.npcs[19].goal.short tree \"(no)\" | line \"Win over one of Qinglong Liang (the garrison commander)'s friends.\"",
+   "B Qinglong Liang (the garrison commander): .aiSettlement.npcs[48].goal.long tree \"(no)\" | line \"Repay Qinglong Liang (the garrison commander) in full, and owe nobody anything again.\"",
+   "B Qinglong Liang (the garrison commander): .aiSettlement.relationships[48].description tree \"(no)\" | line \"Liang Sasaki borrowed Qinglong Liang (the garrison commander) the garrison commander's good name to win a post. Qinglong Liang (the garrison\"",
+   "B Qinglong Liang (the chief magistrate): .aiSettlement.npcs[2].goal.short tree \"(no)\" | line \"R⟨Prove what Qinglong Liang (the chief magistrate) answers to.⟩\"",
+   "B Qinglong Liang (the chief magistrate): .aiSettlement.npcs[13].goal.long tree \"(no)\" | line \"Keep Qinglong Liang (the chief magistrate) in debt for as long as it is useful.\"",
+   "B Qinglong Liang (the chief magistrate): .aiSettlement.npcs[19].goal.short tree \"(no)\" | line \"Win over one of Qinglong Liang (the chief magistrate)'s friends.\"",
+   "B Qinglong Liang (the chief magistrate): .aiSettlement.npcs[48].goal.long tree \"(no)\" | line \"Repay Qinglong Liang (the chief magistrate) in full, and owe nobody anything again.\"",
+   "B Qinglong Liang (the chief magistrate): .aiSettlement.relationships[48].description tree \"(no)\" | line \"Liang Sasaki borrowed Qinglong Liang (the chief magistrate) the garrison commander's good name to win a post. Qinglong Liang (the garrison c\"",
+   "B Seoyeon Song (the scroll scribe): .aiSettlement.relationships[71].tension tree \"(no)\" | line \"Seoyeon Song (the scroll scribe) the potter's rivals have learned that Yue Yamada is family, and have started asking the guild's master ques\"",
+   "B Seoyeon Song (the scroll scribe): .aiSettlement.relationships[84].tension tree \"(no)\" | line \"Ho Lee has learned something about Seoyeon Song (the scroll scribe) the potter's family that she does not know.\"",
+   "D Seoyeon Song (the potter): .aiSettlement.relationships[71].tension tree \"(no)\" | line \"Seoyeon Song the potter's rivals have learned that Yue Yamada is family, and have started asking the guild's master questions.\"",
+   "D Seoyeon Song (the potter): .aiSettlement.relationships[84].tension tree \"(no)\" | line \"Ho Lee has learned something about Seoyeon Song the potter's family that she does not know.\"",
+   "A Seoyeon Song (the potter): .aiSettlement.relationships[71].tension tree \"(no)\" | line \"Seoyeon Song the potter's rivals have learned that Yue Yamada is family, and have started asking the guild's master questions.\"",
+   "A Seoyeon Song (the potter): .aiSettlement.relationships[84].tension tree \"(no)\" | line \"Ho Lee has learned something about Seoyeon Song the potter's family that she does not know.\"",
+   "B Seoyeon Song (the potter): .aiSettlement.relationships[71].tension tree \"(no)\" | line \"Seoyeon Song (the potter) the potter's rivals have learned that Yue Yamada is family, and have started asking the guild's master questions.\"",
+   "B Seoyeon Song (the potter): .aiSettlement.relationships[84].tension tree \"(no)\" | line \"Ho Lee has learned something about Seoyeon Song (the potter) the potter's family that she does not know.\"",
+   "D Nott Hrollasson (the blade captain): .aiSettlement.relationships[21].description tree \"(no)\" | line \"Bard Halfdarson keeps a witness to Nott Hrollasson the blade captain's secret fed and housed. Every few weeks Bard Halfdarson sends Odalric \"",
+   "D Nott Hrollasson (the blade captain): .aiSettlement.relationships[21].tension tree \"(no)\" | line \"The witness has started talking where people can hear. Bard Halfdarson says the witness is Nott Hrollasson the blade captain's problem now, \"",
+   "D Nott Hrollasson (the blade captain): .aiSettlement.relationships[57].description tree \"(no)\" | line \"Odalric Venn kept Gisli Rognvaldsson's name out of a scandal that ruined two others. Gisli Rognvaldsson has taken Nott Hrollasson the blade \"",
+   "A Nott Hrollasson (the blade captain): .aiSettlement.relationships[21].description tree \"(no)\" | line \"Bard Halfdarson keeps a witness to Nott Hrollasson the blade captain's secret fed and housed. Every few weeks Bard Halfdarson sends Nott Hro\"",
+   "A Nott Hrollasson (the blade captain): .aiSettlement.relationships[21].tension tree \"(no)\" | line \"The witness has started talking where people can hear. Bard Halfdarson says the witness is Nott Hrollasson the blade captain's problem now, \"",
+   "A Nott Hrollasson (the blade captain): .aiSettlement.relationships[57].description tree \"(no)\" | line \"Nott Hrollasson kept Gisli Rognvaldsson's name out of a scandal that ruined two others. Gisli Rognvaldsson has taken Nott Hrollasson the bla\"",
+   "B Nott Hrollasson (the blade captain): .aiSettlement.npcs[5].goal.long tree \"(no)\" | line \"Use what Nott Hrollasson (the blade captain) owes to bind them as an ally for life.\"",
+   "B Nott Hrollasson (the blade captain): .aiSettlement.relationships[21].description tree \"(no)\" | line \"Bard Halfdarson keeps a witness to Nott Hrollasson (the blade captain) the blade captain's secret fed and housed. Every few weeks Bard Halfd\"",
+   "B Nott Hrollasson (the blade captain): .aiSettlement.relationships[21].tension tree \"(no)\" | line \"The witness has started talking where people can hear. Bard Halfdarson says the witness is Nott Hrollasson (the blade captain) the blade cap\"",
+   "B Nott Hrollasson (the blade captain): .aiSettlement.relationships[57].description tree \"(no)\" | line \"Nott Hrollasson (the blade captain) kept Gisli Rognvaldsson's name out of a scandal that ruined two others. Gisli Rognvaldsson has taken Not\"",
+   "B Eilif Sigvaldsson (the hospital's master): .aiSettlement.relationships[74].tension tree \"(no)\" | line \"Iðunn Yngvarsson has been telling clients that Eilif Sigvaldsson (the hospital's master) the fortune teller's work is slipping. Two of the c\"",
+   "B Nott Hrollasson (the woodcarver): .aiSettlement.npcs[5].goal.long tree \"(no)\" | line \"Use what Nott Hrollasson (the woodcarver) owes to bind them as an ally for life.\"",
+   "B Nott Hrollasson (the woodcarver): .aiSettlement.relationships[21].description tree \"(no)\" | line \"Bard Halfdarson keeps a witness to Nott Hrollasson (the woodcarver) the blade captain's secret fed and housed. Every few weeks Bard Halfdars\"",
+   "B Nott Hrollasson (the woodcarver): .aiSettlement.relationships[21].tension tree \"(no)\" | line \"The witness has started talking where people can hear. Bard Halfdarson says the witness is Nott Hrollasson (the woodcarver) the blade captai\"",
+   "B Nott Hrollasson (the woodcarver): .aiSettlement.relationships[57].description tree \"(no)\" | line \"Nott Hrollasson (the blade captain) kept Gisli Rognvaldsson's name out of a scandal that ruined two others. Gisli Rognvaldsson has taken Not\"",
+   "D Eilif Sigvaldsson (the fortune teller): .aiSettlement.relationships[74].tension tree \"(no)\" | line \"Iðunn Yngvarsson has been telling clients that Eilif Sigvaldsson the fortune teller's work is slipping. Two of the clients have repeated it \"",
+   "A Eilif Sigvaldsson (the fortune teller): .aiSettlement.relationships[74].tension tree \"(no)\" | line \"Iðunn Yngvarsson has been telling clients that Eilif Sigvaldsson the fortune teller's work is slipping. Two of the clients have repeated it \"",
+   "B Eilif Sigvaldsson (the fortune teller): .aiSettlement.relationships[74].tension tree \"(no)\" | line \"Iðunn Yngvarsson has been telling clients that Eilif Sigvaldsson (the fortune teller) the fortune teller's work is slipping. Two of the clie\"",
+   "B Chimalli Itza (the dean): .aiSettlement.npcs[5].goal.short tree \"(no)\" | line \"R⟨Keep Chimalli Itza (the dean) busy with real work for the ⟦entity:faction.religious_authorities|Religious Authorities⟧, too busy to gather\"",
+   "B Chimalli Itza (the dean): .aiSettlement.npcs[6].goal.long tree \"(no)\" | line \"Lead the Arcane Orders so long and so well that no one, Chimalli Itza (the dean) included, thinks of replacing them.\""
+  ]
+ }
+}

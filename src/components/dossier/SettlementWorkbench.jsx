@@ -24,6 +24,7 @@ import {
   useState,
 } from 'react';
 import { useStore } from '../../store/index.js';
+import { nameTakenLine } from '../edit/personNameRefusal.js'; // CUT-3: the one wording of a refused name
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { activeEdits } from '../../domain/pendingEdits.js';
 import {
@@ -186,6 +187,12 @@ function receiptExplanation(receipt) {
     veto.reason,
     veto.code,
   );
+}
+
+/** a person's name the guard refused, worded as every door words it (FINAL 6 (6), K12-S33), or null @param {any} receipt */
+function receiptNameLine(receipt) {
+  const collision = recordOf(receipt?.domainReceipt).collision;
+  return collision && typeof collision === 'object' ? nameTakenLine(/** @type {any} */ (collision), 'the name') : null;
 }
 
 function undoButtonLabel(status) {
@@ -564,7 +571,8 @@ function ChangeDock({ readOnly = false }) {
               const key = `${receipt?.id || receipt?.intentId || 'receipt'}:${receipt?.attempt || 0}:${index}`;
               const status = receiptOutcomeStatus(receipt);
               const outcomeDetail = receiptOutcomeDetail(receipt);
-              const explanation = receiptExplanation(receipt);
+              const nameLine = receiptNameLine(receipt);
+              const explanation = nameLine || receiptExplanation(receipt);
               return (
                 <li key={key} style={{ marginBottom: 5 }}>
                   <div>
@@ -575,7 +583,7 @@ function ChangeDock({ readOnly = false }) {
                   {explanation && (
                     <div style={{ color: MUTED, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
                       <strong>Explanation</strong>{' '}
-                      {words(explanation)}
+                      {nameLine || words(explanation)}
                     </div>
                   )}
                 </li>

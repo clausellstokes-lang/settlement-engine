@@ -1,0 +1,17 @@
+# the reader's surviving mutants against the five-hole tests, at 6ed1a0fb7's src (before the S2 cure), 11:55 UTC
+## R2 the Library's form takes its shields from the buckets alone: exit 1; Tests  2 failed | 24 passed (26)
+     × R2: the Library's road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name
+     × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences
+## R9 the possessive pass runs with no shield: exit 1; Tests  1 failed | 25 passed (26)
+     × R9: the stripped possessive's pass is shielded too (a stored name that holds that form stays whole)
+## R10 the renamed person always found under the old name: exit 1; Tests  1 failed | 25 passed (26)
+     × R10: a rename INTO a name another person holds moves no sentence; and the AI copy's road (a record renamed already) still takes the rule
+## R11 only people, houses, powers and quarters shield: exit 1; Tests  3 failed | 23 passed (26)
+     × R2: the Library's road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name
+     × R11: every stored name shields a person's rename, not the people, houses, powers and quarters alone (a tradition's name)
+     × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences
+## R15 the prominent tie is no bucket of the immutable form: exit 1; Tests  1 failed | 25 passed (26)
+     × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences
+## R16 the pressure sentence is no bucket of the immutable form: exit 1; Tests  2 failed | 24 passed (26)
+     × R2: the Library's road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name
+     × R15 / R16: the Library's road moves an unedited pressure sentence and the prominent tie's three sentences

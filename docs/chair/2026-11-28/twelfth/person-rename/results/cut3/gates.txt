@@ -1,0 +1,103 @@
+# CUT-3 gates, 2026-12-02T04:23Z
+## births: tools/k12d-measure.test.js.txt BIRTHS_ONLY over plan-C and plan-V (900 + 900), at the tip's code (the guard touches no generator)
+C: the line 08bbea4e7 (results/merge08/births-base-C.jsonl.gz) 05a0a5f1d245899c345f67fa785f5f75540dca132b6b836d8ac67efe04894c96; the tip 05a0a5f1d245899c345f67fa785f5f75540dca132b6b836d8ac67efe04894c96
+V: the line 08bbea4e7 (results/merge08/births-base-V.jsonl.gz) 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636; the tip 65144b7feaca2fd167c74ff3d95402442b6e6edc7a02f15788223eecbb82c636
+1,800 of 1,800 equal (the files byte-equal).
+## first paint: fresh builds of the line 08bbea4e7 and of the tip's src (tools/firstpaint.mjs)
+### the line
+     5362     2610     2244  content-identity-BiMB_uYV.js
+   163954    49152    40342  data-Bif2hF7f.js
+   329713   105973    89074  engine-core-DD3qLW1U.js
+   493308   157227   130582  index-PH_7IYxp.js
+     5647     2836     2562  kernel-Djecq0v0.js
+     3579     1472     1319  vendor-icons-aOW4IQH8.js
+   193176    60454    52076  vendor-react-DsScxBXT.js
+    17046     7106     6420  vendor-state-DXnjcO3h.js
+TOTAL files 8 raw 1211785 gzip 386830 brotli 324619
+### the tip
+     5362     2610     2244  content-identity-BiMB_uYV.js
+   164157    49269    40453  data-B0CuJ3qt.js
+   335366   108081    90895  engine-core-lI7xNbEY.js
+   488441   155609   129213  index-CEPAvz1x.js
+     5647     2836     2562  kernel-3OVgcuBd.js
+     3579     1472     1319  vendor-icons-aOW4IQH8.js
+   193176    60454    52076  vendor-react-DsScxBXT.js
+    17046     7106     6420  vendor-state-DXnjcO3h.js
+TOTAL files 8 raw 1212774 gzip 387437 brotli 325182
+against the line: raw +989, gzip +607, Brotli +563 (signed: +1,000 raw). The K12-S17 tip stood at +914.
+On the way: the guard as two lazy exports called from the store, and the words and the event guard as two new modules, measured +1,156 then +1,024 raw (each new lazy module mints a chunk whose preload entries ride the entry); cured by ONE lazy export the store calls (factionRename.js :: applyPersonRename) and ONE module for the doors (components/edit/personNameRefusal.js): +989.
+## the eager set (vite.config.js EAGER_FIRST_PAINT_MODULES): the line 348, the tip 348, identical; personRename.js lazy
+## VERIFY_DIST=1 tests/build whole, on each tree's own fresh dist
+the tip:  Test Files 5 failed | 68 passed (73) /  Tests 13 failed | 621 passed | 6 skipped (640)
+the line:  Test Files 5 failed | 67 passed (72) /  Tests 13 failed | 618 passed | 6 skipped (637)
+the 13 reds are the SAME by title on both trees (the committed generation bundle and worker, the line's; the first-paint budget pins, the line's); the tip's one more file is personRenameLazy, green:
+     × derive: the remote re-derivation of a store-born world equals the local one
+     × entry static closure Brotli bytes stay under 313994
+     × entry static closure gzip bytes stay under 373999
+     × entry static closure raw bytes stay under the first-paint budget (1175492)
+     × every golden-corpus config: the committed bundle's settlement JSON equals the in-process pipeline's, byte for byte
+     × generate: an account that may customize, with custom content turned off — neither side stamps
+     × generate: the bundle's birth for the wire body equals the local core on the store's request, stamp included
+     × regenSection: the bundle's passes over the wire body equal the local passes over the store-born world
+     × the bundle's runGenerationRequest equals the in-process core for the service's request
+     × the engine chunk still exists (lazy) and remains large
+     × the engine-generate birth: for the three service cases, the bundle's stamped birth equals the in-process birth under the STORE's runtime
+     × the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets the fence constant (known-stale rule)
+     × the generation worker bundle stays under its measured ceiling (monotone-down; WORKER_BUNDLE_CEILING_BYTES)
+
+## tests/lint whole at 46151e8c9 (04:3x-04:50 UTC): Test Files 7 failed | 230 passed (237); Tests 13 failed | 3449 passed (3462)
+the line's 4 (proseComposed A0b, proseCorpusBytes RAW / GZIP, siteCoherenceRatchet C1); the lighting census (its door, last); and THREE of mine, each cured at the next commit by the code, no register moved:
+- domainAnyCastBaseline: personRename.js 2 any-holes (holderOf's record typed as Record<string, any>) -> a declared shape
+- ruinFilterRoster: personRename.js read the raw .institutions roster (holderOf) -> it reads none: what the rule holds and no person, power, quarter or the town names is a house
+- observedShapeReaders: personRename.js read factions[].name (no writer) -> the label (faction) only
+the three files then 78 of 78; check-observed-shape-readers exit 0.
+
+## tests/lint whole at f31d53dbb (05:0x-05:18 UTC): Test Files 3 failed | 234 passed (237); Tests 4 failed | 3458 passed (3462): the line's 4 by name:
+ FAIL  tests/lint/proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure
+ FAIL  tests/lint/proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered
+ FAIL  tests/lint/siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both di
+
+## the touching set at f31d53dbb: 40 files, Test Files 40 passed (40), Tests 448 passed (448), exit 0:
+tests/components/cardEditorDialog.test.jsx
+tests/components/editNamesFactionRoster.test.jsx
+tests/components/editShellPlusDoor.test.jsx
+tests/components/eventComposerApplyFlow.test.jsx
+tests/components/personNamingRefusal.test.jsx
+tests/components/personRenameRefusalLine.test.jsx
+tests/components/surveyorInterpretApplyPanel.test.jsx
+tests/domain/crisisRenameCascade.test.js
+tests/domain/determinismLeaks.test.js
+tests/domain/dmEditKeysFollowRename.test.js
+tests/domain/editOperations.test.js
+tests/domain/events/predicateParity.walker.test.js
+tests/domain/npcRename.test.js
+tests/domain/pendingEdits.test.js
+tests/domain/personRenameReachesSentences.test.js
+tests/domain/renameKeepsThePage.test.js
+tests/foundry/personRenamePrints.test.js
+tests/lib/editFingerprint.test.js
+tests/lib/narrativeMutations.test.js
+tests/security/intentCorpusAtlas.pglite.test.js
+tests/security/retentionNumbers.pglite.test.js
+tests/store/addDecreeIntent.test.js
+tests/store/aiCopyRenamesInOrder.test.js
+tests/store/commitPendingEditsTotality.walker.test.js
+tests/store/editActionPersist.test.js
+tests/store/editSlice.test.js
+tests/store/npcOpsCovenant.test.js
+tests/store/pendingEditTransaction.test.js
+tests/store/personRenameAiCopy.test.js
+tests/store/personRenameAiCopyBar.test.js
+tests/store/personRenameAiCopyHomes.test.js
+tests/store/personRenameAiCopyServerBar.test.js
+tests/store/personRenameCopyReferences.test.js
+tests/store/personRenameGuard.test.js
+tests/store/personRenameHeldForms.test.js
+tests/store/settlementSlice.test.js
+tests/store/tableEventCommit.test.js
+tests/ui/eventComposer.smoke.test.jsx
+tests/ui/eventComposerDecomp.smoke.test.jsx
+tests/ui/settlementdetail.smoke.test.jsx
+
+## typecheck:ratchet 167 of 167; typecheck:domain:strict 1,113 of 1,113 (at 572c034e0's src)

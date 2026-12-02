@@ -1,0 +1,25 @@
+# K12-S2 / K12-S4 mutants, each planted alone in the cured source, 11:59 UTC 2026-11-30; tests: personRenameHeldForms (store), personRenameReachesSentences
+## S2-M1 another person's STRIPPED POSSESSIVE is no form: exit 0; Tests  34 passed (34)
+## S2-M2 another person's BARE BASE is no form: exit 1; Tests  2 failed | 32 passed (34)
+     × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves
+     × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move
+## S2-M3 another person's LATER-MENTION words are no form: exit 1; Tests  1 failed | 33 passed (34)
+     × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves
+## S2-M4 a power's printed forms are no form: exit 1; Tests  1 failed | 33 passed (34)
+     × V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power's name moves in NO form
+## S2-M5 the old name's collision with a printed form does nothing no more (unkeyed texts move): exit 1; Tests  3 failed | 31 passed (34)
+     × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves
+     × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move
+     × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves
+## S2-M6 the keyed goal takes the do-nothing too (keyed ignored): exit 1; Tests  1 failed | 33 passed (34)
+     × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move
+## S4-M1 a new name another entity holds runs the cascade: exit 1; Tests  4 failed | 30 passed (34)
+     × V dp-village-99: a person renamed to the house's name, and back
+     × V dp-village-99: a person renamed to the power's name, and back
+     × V dp-village-99: a person renamed to the town's name, and back
+     × R10: a rename INTO a name another person holds moves no sentence; and the AI copy's road (a record renamed already) still takes the rule
+## S2-M7 the printed forms shield nothing (do-nothing only): exit 1; Tests  1 failed | 33 passed (34)
+     × V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power's name moves in NO form
+## S2-M8 a keyed goal skipped where the text rule does nothing: exit 1; Tests  1 failed | 33 passed (34)
+     × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move
+## S2-M1 re-run with the new case (another person's stripped possessive, the old name inside the role): exit 1 (red); the same case is red at ae0488ccc's src

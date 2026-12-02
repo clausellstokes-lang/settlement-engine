@@ -1,0 +1,5 @@
+{"K":"V","seed":"dp-city-143","P":"Rong Xu","Q":"Rong Xu (the lady)","out":true,"record":[".relationships[19].description",".relationships[34].description",".relationships[34].tension"],"copy":[]}
+{"K":"soak","seed":"soak1k-749","P":"Stylianos Chrysoberges","Q":"Stylianos Chrysoberges (the lord)","out":true,"record":[".relationships[19].description",".relationships[19].tension",".relationships[76].description",".relationships[76].tension"],"copy":[]}
+{"K":"soak","seed":"soak1k-814","P":"Underworld Queen May","Q":"Underworld Queen May (the bloc's speaker)","out":true,"record":[".relationships[36].description",".relationships[36].tension"],"copy":[]}
+{"K":"soak","seed":"soak1k-863","P":"Dharmaraj Bajaj","Q":"Dharmaraj Bajaj (the lord)","out":true,"record":[".npcs[0].goal.short",".relationships[26].description",".relationships[26].tension"],"copy":[]}
+{"K":"soak","seed":"soak1k-995","P":"Tertulla Corvinus","Q":"Tertulla Corvinus (the lady)","out":true,"record":[".relationships[53].description",".relationships[53].tension"],"copy":[]}

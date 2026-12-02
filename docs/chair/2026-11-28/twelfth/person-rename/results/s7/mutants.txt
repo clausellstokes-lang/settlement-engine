@@ -1,0 +1,21 @@
+# K12-S7 mutants, each planted alone in the cure, 15:38 UTC 2026-11-30; tests: personRenameHeldForms, personRenameReachesSentences
+## S7-M1 the new name's check dropped (a no-id leaf written under a namesake's form): exit 1; ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed | 51 passed (53)
+     × C dp-hamlet-139: "Fang Sun (the stable keeper)" dropped to "Fang Sun", then put back: another person's SECRET that names him is as born after each act 43ms
+     × C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town's PRESSURE SENTENCE is as born after each act 42ms
+## S7-M2 a namesake by the old name only (an edge holding both moved by the drop): exit 0; Tests  53 passed (53)
+## S7-M3 the new name's check on keyed texts too (edges and keyed goals left by the drop): exit 1; ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Tests  2 failed | 51 passed (53)
+     × step 1, THE DROP: the factor's sentences follow, save a leaf with no id, left AS BORN (K12-S7); the brewer's forms and keyed goals moved 0 47ms
+     × the PUT-BACK after a drop: the factor's edge sentences (edges without the brewer) come back byte for byte 79ms
+# re-run with one more case (K12-S7: the drop itself on an edge holding both, in the S6 fixture), 15:40 UTC
+## S7-M1 the new name's check dropped: exit 1; Tests  3 failed | 51 passed (54)
+     × C dp-hamlet-139: "Fang Sun (the stable keeper)" dropped to "Fang Sun", then put back: another person's SECRET that names him is as born after each act 27ms
+     × C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town's PRESSURE SENTENCE is as born after each act 25ms
+     × K12-S7: THE DROP itself ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): an edge holding both is left as born, his own edge moves, and the put-back is byte for byte 14ms
+## S7-M2 a namesake by the old name only: exit 1; Tests  1 failed | 53 passed (54)
+     × K12-S7: THE DROP itself ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): an edge holding both is left as born, his own edge moves, and the put-back is byte for byte 15ms
+## S7-M3 the new name's check on keyed texts too: exit 1; Tests  3 failed | 51 passed (54)
+     × step 1, THE DROP: the factor's sentences follow, save a leaf with no id, left AS BORN (K12-S7); the brewer's forms and keyed goals moved 0 53ms
+     × the PUT-BACK after a drop: the factor's edge sentences (edges without the brewer) come back byte for byte 128ms
+     × K12-S7: THE DROP itself ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): an edge holding both is left as born, his own edge moves, and the put-back is byte for byte 11ms

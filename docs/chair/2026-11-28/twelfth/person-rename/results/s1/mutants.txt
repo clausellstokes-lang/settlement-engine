@@ -1,0 +1,26 @@
+# K12-S1 mutants, 10:00 UTC 2026-11-30, each applied alone to the cured src/domain/townRename.js, then restored
+## S1-M1 the shield dropped (what a step writes is not masked from later steps): exit 1; Tests  2 failed | 19 passed (21)
+     × READER 124d's four renames on V dp-village-98, through the writer: each new name written once
+     × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral orac
+## S1-M2 the claim dropped (an equal bare base claims nothing): exit 1; Tests  1 failed | 20 passed (21)
+     × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral orac
+## S1-M3 the keyed goal's bare step run LAST, not first: exit 1; Tests  3 failed | 18 passed (21)
+     × a rename back (A to B to A) is byte for byte (both towns)
+     × the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte
+     × V dp-village-99 (the measured case): the militia captain's keyed goal moves; the boat-headman's keyed goals do not; back byte for byte
+# the earlier townRename mutants re-run on the cure (their lines moved in 89f8c61a8), 11:43 UTC; tests: personRenameReachesSentences, npcRename, personRenameDuringAdvance, personRenamePrints, townRename
+## M4 (re-run) the stripped possessive form dropped: exit 1; Tests  3 failed | 52 passed (55)
+     × THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name's FULL possessive comes back STRIPPED
+     × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket
+     × READER 124d's four renames on V dp-village-98, through the writer: each new name written once
+## M5 (re-run) the do-nothing rule dropped: exit 1; Tests  3 failed | 52 passed (55)
+     × where the old name IS another stored name (a house called Ford), only `name` changes: the rename does not guess
+     × TWO PEOPLE OF ONE NAME: both keys move (the join cannot tell them apart), and no sentence moves (the do-nothing rule)
+     × the bare rule's own do-nothing: null where two people share the name, or where a stored name IS the bare base
+## M8 (re-run) the shields dropped: exit 1; Tests  6 failed | 49 passed (55)
+     × an occurrence inside another stored proper name is masked ("Ford Abbey", "Ana Ford")
+     × READER 124's plant 1: the town "1", people "Lot 1" and "Gate 1", renamed Ford
+     × READER 124's plant 2: the town "0", "Fort 0", renamed Ford
+     × THE PROPERTY: a town named each of "0" to "12", "a" and "I", with thirteen shielded names in one sentence: no private-use character, every shield byte for byte, in the record and the AI copy; 
+     × a town named Vigil: the name moves; the common noun "vigil", a plural "Vigils" and a festival named for it do not
+     × a keyed goal that holds the person's FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket

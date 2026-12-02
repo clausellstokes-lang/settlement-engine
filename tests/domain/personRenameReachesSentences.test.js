@@ -1,0 +1,547 @@
+/**
+ * tests/domain/personRenameReachesSentences.test.js — POINT 124d, K12: A PERSON's RENAME REACHES THE GENERATED SENTENCES
+ * ABOUT THAT PERSON, BY THE TOWN's RULE (the owner left K12 to the chair by name, 02:04 UTC on 2026-11-30; the chair decided
+ * the town's rule: `docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md` on `lane/chair-2026-11-08`; the measure
+ * `docs/chair/2026-11-28/twelfth/rename-tail/K12-MEASURE.md`).
+ *
+ * The product's person rename (`renameNpcImpl` / the Library's `withNpcRenamed` -> `factionRename.js ::
+ * applyNpcRenameToSettlement`) rewrote the name KEYS only, so every stored sentence kept the old name (C 465 leaves on 61
+ * towns, V 542 on 67) and the owner's page printed it. The writer now passes the person's stored sentence homes
+ * (`relationships[].description` / `.tension`, `npcs[].goal.short` / `.long`, `npcs[].secret.what` / `.stakes`,
+ * `prominentRelationship.full` / `.phrasing` / `.tension`, `pressureSentence`; and `prominentRelationship.npc1` / `.npc2` by
+ * equality) through `townRename.js :: personNameRewrite`, the town's shielded rule with its do-nothing arm, which knows TWO
+ * FORMS: the full stored name, and the possessive the generator writes for a born name that holds its role in brackets,
+ * "Masao Deng the brewer's".
+ *
+ * THE DM's OWN WORDS ARE NEVER REWRITTEN, ON ANY PATH (the town's rule, K2-3 (A)): a home the DM edited keeps its field and
+ * its ledger `value` as typed; only the ledger's `originalValue`, the ENGINE's sentence, follows, so a revert prints the
+ * generated sentence under the new name. The filed patch moved the DM's words too (the power's rule); that half is not taken.
+ */
+import { beforeAll, describe, expect, it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement, npcRenameChanges } from '../../src/domain/factionRename.js';
+import { applyUserEdit, getOriginalValue, isEdited, revertUserEdit } from '../../src/domain/userEdits.js';
+import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.js';
+import { personBareNameRewrite, personNameRewrite } from '../../src/domain/personRename.js';
+import { applySettlementLifecycleOutcomeToSettlement } from '../../src/domain/worldPulse/settlementLifecycleFirstClass.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+
+const HEAVY = 120_000;
+const NEW = 'Odalric Venn';
+const V_CONFIG = Object.freeze({ settType: 'city', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+/** @type {Record<string, any>} */ const born = {};
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
+  born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
+  born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
+  born.C109 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-109', customContent: {} }); // K12-S3 (READER 124d's F2)
+  born.C87 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-87', customContent: {} }); // K12-S3
+  born.V78 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} }); // K12-S3 (a bracketed later possessive)
+  born.C_M98 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} }); // K12-S3 (a first mention in the stripped possessive)
+}, HEAVY);
+
+/** @param {unknown} v @returns {string[]} */
+const strings = (v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+/** every other person's and house's name @param {any} s @param {string} except */
+const otherNames = (s, except) => [...(s.npcs || []).map((n) => n.name).filter((n) => n !== except), ...(s.institutions || []).map((i) => i.name)];
+/** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
+/** @param {any} o @param {string} path */ const at = (o, path) => path.split('.').reduce((x, k) => x?.[k], o);
+
+/** the renamed person: V's bracketed seat holder, and C's first plain-named person a stored sentence names @param {'V'|'C'} k */
+function personOf(k) {
+  const s = born[k];
+  if (k === 'V') return 'Senggum Chagatai (the senior guild master)';
+  return (s.npcs || []).map((n) => n.name).find((n) => !/\(/.test(n) && (s.relationships || []).some((r) => String(r.description || '').includes(n)));
+}
+
+/** no stored sentence keeps the old name, in either form @param {'V'|'C'} k */
+function reachesTheSentences(k) {
+  const s = born[k]; const who = personOf(k);
+  expect(who && (s.npcs || []).some((n) => n.name === who), `${k}: the premise: the person stands`).toBe(true);
+  const before = strings(s).filter((t) => t !== who && t.includes(who));
+  expect(before.length, `${k}: the premise: stored sentences name the person`).toBeGreaterThan(2);
+  const rec = clone(s);
+  expect(applyNpcRenameToSettlement(rec, who, NEW).changed).toBe(true);
+  const stripped = who.replace(/\s*\(([^)]+)\)$/, ' $1');
+  expect(strings(rec).filter((t) => t.includes(who)), `${k}: the full old name left`).toEqual([]);
+  if (stripped !== who) expect(strings(rec).filter((t) => t.includes(`${stripped}'s`)), `${k}: the possessive left`).toEqual([]);
+  expect(strings(rec).filter((t) => t.includes(NEW)).length, `${k}: the new name stands in the sentences`).toBeGreaterThanOrEqual(before.length);
+  expect(otherNames(rec, NEW), `${k}: every other person's and house's name unmoved`).toEqual(otherNames(s, who));
+}
+
+describe('K12: the person\'s rename reaches the generated sentences (the town\'s rule)', () => {
+  it('V dp-city-21, a bracketed name: no stored sentence keeps the old name, in either form', () => { reachesTheSentences('V'); });
+  it('C dp-town-2, a plain name: no stored sentence keeps the old name', () => { reachesTheSentences('C'); });
+  it('the Library\'s immutable form (npcRenameChanges) moves the same sentences and never mutates its input', () => {
+    for (const k of /** @type {const} */ (['V', 'C'])) {
+      const s = clone(born[k]); const who = personOf(k); const before = JSON.stringify(s);
+      const { changed, changes } = npcRenameChanges(s, who, NEW);
+      expect(changed).toBe(true);
+      expect(JSON.stringify(s), `${k}: the input is untouched`).toBe(before);
+      const inPlace = clone(born[k]); applyNpcRenameToSettlement(inPlace, who, NEW);
+      expect(JSON.stringify({ ...s, ...changes }), `${k}: the two forms agree`).toBe(JSON.stringify(inPlace));
+    }
+  });
+  it('a rename back (A to B to A) is byte for byte (both towns)', () => {
+    for (const k of /** @type {const} */ (['V', 'C'])) {
+      const s = born[k]; const who = personOf(k);
+      const rec = clone(s);
+      applyNpcRenameToSettlement(rec, who, NEW);
+      applyNpcRenameToSettlement(rec, NEW, who);
+      expect(JSON.stringify(rec), k).toBe(JSON.stringify(s));
+    }
+  });
+  it('THE NAMED EXCEPTION to the byte-for-byte rename back: a sentence that wrote a bracketed name\'s FULL possessive comes back STRIPPED', () => {
+    // The generator writes the possessive of a bracketed name stripped ("Masao Deng the brewer's"); where a sentence holds the
+    // full name's possessive instead ("Masao Deng (the brewer)'s"), the rename writes "Odalric Venn's" and the rename back can
+    // only write the form the generator writes, the stripped one. Everything else in the record comes back byte for byte.
+    const who = 'Masao Deng (the brewer)';
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'npc.1', name: who }, { id: 'npc.2', name: 'Mira Solt' }],
+      relationships: [{ npc1Name: who, npc2Name: 'Mira Solt', description: `Mira Solt keeps ${who}'s books.`, tension: `Masao Deng the brewer's debts are due.` }] };
+    const back = clone(rec);
+    applyNpcRenameToSettlement(back, who, NEW);
+    expect(back.relationships[0].description).toBe(`Mira Solt keeps ${NEW}'s books.`);
+    applyNpcRenameToSettlement(back, NEW, who);
+    expect(back.relationships[0].description, 'the full possessive comes back stripped').toBe('Mira Solt keeps Masao Deng the brewer\'s books.');
+    expect(back.relationships[0].tension, 'the stripped possessive comes back byte for byte').toBe(rec.relationships[0].tension);
+    expect(JSON.stringify({ ...back, relationships: [{ ...back.relationships[0], description: null }] }))
+      .toBe(JSON.stringify({ ...rec, relationships: [{ ...rec.relationships[0], description: null }] }));
+  });
+});
+
+describe('K12: the DM\'s own words are never rewritten (the town\'s rule, K2-3 (A))', () => {
+  it('a DM-EDITED home keeps its field and its ledger value as typed; the engine\'s original follows (both towns)', () => {
+    for (const k of /** @type {const} */ (['V', 'C'])) {
+      const who = personOf(k);
+      const rec = clone(born[k]);
+      // every person-sentence home, edited by the ledger's one writer to DM words that name the person (the registered
+      // editable paths AND two that are not, `goal.long` and `secret.stakes`: the rule holds on ANY path the ledger holds)
+      /** @type {Array<[any, string]>} */ const homes = [[rec, 'pressureSentence'], [rec, 'prominentRelationship.phrasing'], [rec, 'prominentRelationship.full']];
+      for (const npc of rec.npcs || []) homes.push([npc, 'goal.short'], [npc, 'goal.long'], [npc, 'secret.what'], [npc, 'secret.stakes']);
+      for (const rel of rec.relationships || []) homes.push([rel, 'description']);
+      const edited = homes.filter(([owner, path]) => typeof at(owner, path) === 'string');
+      /** @type {Map<any, Map<string, { typed: string, original: string }>>} */ const typed = new Map();
+      for (const [owner, path] of edited) {
+        const original = String(at(owner, path));
+        const words = `${original} So says ${who}.`;
+        applyUserEdit(owner, path, words, { editedAt: '2026-11-30T00:00:00.000Z' });
+        if (!typed.has(owner)) typed.set(owner, new Map());
+        typed.get(owner)?.set(path, { typed: words, original });
+      }
+      expect(edited.length, `${k}: the premise: edited homes`).toBeGreaterThan(5);
+      expect(edited.filter(([owner, path]) => String(getOriginalValue(owner, path)).includes(who)).length, `${k}: the premise: originals that name the person`).toBeGreaterThan(0);
+      expect(applyNpcRenameToSettlement(rec, who, NEW).changed).toBe(true);
+      for (const [owner, path] of edited) {
+        const was = typed.get(owner)?.get(path);
+        expect(isEdited(owner, path), `${k} ${path}: still the DM's edit`).toBe(true);
+        expect(at(owner, path), `${k} ${path}: the field is the DM's words, as typed`).toBe(was?.typed);
+        expect(owner._userEdits[path].value, `${k} ${path}: the ledger value is the DM's words, as typed`).toBe(was?.typed);
+        expect(owner._userEdits[path].editedAt, `${k} ${path}: the edit's stamp is kept`).toBe('2026-11-30T00:00:00.000Z');
+        const original = String(getOriginalValue(owner, path));
+        expect(original.includes(who), `${k} ${path}: the engine's original follows the rename`).toBe(false);
+        // the original names the person by the full name, or (a goal keyed to the person by id) by the bare base
+        const self = rec.npcs.find((/** @type {any} */ n) => n.name === NEW);
+        const which = path.startsWith('goal.') ? path.slice(5) : null;
+        const keyedToSelf = which && owner.goal?.intent?.[which]?.target?.kind === 'npc' && owner.goal.intent[which].target.id === self?.id;
+        const bareBase = who.replace(/\s*\([^()]+\)$/, '');
+        if (was?.original.includes(who) || (keyedToSelf && was?.original.includes(bareBase))) expect(original.includes(NEW), `${k} ${path}: the original says the new name`).toBe(true);
+        else expect(original, `${k} ${path}: an original that never named the person is unmoved`).toBe(was?.original);
+      }
+    }
+  });
+  it('a revert prints the engine\'s sentence under the new name; the DM\'s words name the old one until the DM changes them', () => {
+    const rec = { name: 'Bramblewatch', pressureSentence: 'Aldis Vane holds the granary keys.',
+      npcs: [{ id: 'npc.1', name: 'Aldis Vane', secret: { what: 'Aldis Vane sells manifests.', stakes: 'Aldis Vane would hang.' } }] };
+    applyUserEdit(rec, 'pressureSentence', 'Li Yang trusts nobody, least of all Aldis Vane.');
+    applyNpcRenameToSettlement(rec, 'Aldis Vane', NEW);
+    expect(rec.pressureSentence, 'the DM\'s words').toBe('Li Yang trusts nobody, least of all Aldis Vane.');
+    expect(rec.npcs[0].secret.what, 'the generated sentence on the same card follows').toBe(`${NEW} sells manifests.`);
+    revertUserEdit(rec, 'pressureSentence');
+    expect(rec.pressureSentence).toBe(`${NEW} holds the granary keys.`);
+  });
+  it('the Library\'s immutable form keeps the DM\'s words too, and moves the settlement root\'s originals on a copy', () => {
+    const rec = { name: 'Bramblewatch', pressureSentence: 'Aldis Vane holds the granary keys.', npcs: [{ id: 'npc.1', name: 'Aldis Vane' }] };
+    applyUserEdit(rec, 'pressureSentence', 'Aldis Vane, says the DM.');
+    const before = JSON.stringify(rec);
+    const { changes } = npcRenameChanges(rec, 'Aldis Vane', NEW);
+    expect(JSON.stringify(rec), 'the input is untouched').toBe(before);
+    const after = /** @type {any} */ ({ ...rec, ...changes });
+    expect(after.pressureSentence).toBe('Aldis Vane, says the DM.');
+    expect(after._userEdits.pressureSentence.value).toBe('Aldis Vane, says the DM.');
+    expect(after._userEdits.pressureSentence.originalValue).toBe(`${NEW} holds the granary keys.`);
+  });
+  it('the DM\'s notes, canon and chronicle are not person-sentence homes: never touched', () => {
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'npc.1', name: 'Aldis Vane' }], dmNotes: 'Aldis Vane is the twist.',
+      userCanon: [{ text: 'Aldis Vane drowned the reeve.' }], campaignState: { eventLog: [{ type: 'DM_NOTE', narrativeSummary: 'Aldis Vane was seen.' }] } };
+    const kept = JSON.stringify({ dmNotes: rec.dmNotes, userCanon: rec.userCanon, campaignState: rec.campaignState });
+    applyNpcRenameToSettlement(rec, 'Aldis Vane', NEW);
+    expect(rec.npcs[0].name).toBe(NEW);
+    expect(JSON.stringify({ dmNotes: rec.dmNotes, userCanon: rec.userCanon, campaignState: rec.campaignState })).toBe(kept);
+  });
+});
+
+describe('K12: the cases READER 124c named NOT CHECKED', () => {
+  it('TWO PEOPLE OF ONE NAME: both keys move (the join cannot tell them apart), and no sentence moves (the do-nothing rule)', () => {
+    const s = clone(born.C); const who = personOf('C');
+    const twin = (s.npcs || []).find((n) => n.name !== who && strings(s).some((t) => t !== n.name && t.includes(n.name)));
+    expect(twin, 'the premise: a second person a sentence names').toBeTruthy();
+    twin.name = who; // the data defect: two people of one name
+    const base = clone(s);
+    /** the person-sentence homes alone (K12-MEASURE's list) @param {any} r */
+    const sentencesOf = (r) => JSON.stringify([r.pressureSentence, r.prominentRelationship?.full, r.prominentRelationship?.phrasing, r.prominentRelationship?.tension,
+      ...(r.npcs || []).flatMap((/** @type {any} */ n) => [n.goal?.short, n.goal?.long, n.secret?.what, n.secret?.stakes]),
+      ...(r.relationships || []).flatMap((/** @type {any} */ e) => [e.description, e.tension])]);
+    expect(sentencesOf(s).includes(who), 'the premise: a sentence names the old name').toBe(true);
+    expect(applyNpcRenameToSettlement(s, who, NEW).changed).toBe(true);
+    expect(s.npcs.filter((/** @type {any} */ n) => n.name === NEW).length, 'both records move').toBe(2);
+    expect(strings(s).filter((t) => t !== who && t.includes(who)).length, 'the premise: sentences still name the old name').toBeGreaterThan(0);
+    expect(sentencesOf(s).includes(NEW), 'no sentence says the new name').toBe(false);
+    applyNpcRenameToSettlement(s, NEW, who);
+    expect(JSON.stringify(s), 'and back, byte for byte').toBe(JSON.stringify(base));
+  });
+  it('a LIFECYCLE "New X" after the owner\'s rename of the town: a person\'s rename moves the person\'s sentences and none of the town\'s', () => {
+    const who = personOf('C');
+    const owned = renameTownInRecord(clone(born.C), born.C.name, 'Quillmarsh');
+    const dead = /** @type {any} */ ({ ...owned, lifecycleStatus: 'abandoned_site' });
+    const reborn = /** @type {any} */ (applySettlementLifecycleOutcomeToSettlement(dead, { id: 'o.1', lifecyclePatch: { kind: 'resettle', name: 'New Quillmarsh' }, metadata: { tick: 5 } }));
+    expect(reborn.name).toBe('New Quillmarsh');
+    expect(ownerSetNameOf(reborn), 'the lifecycle\'s name carries no owner mark').toBe(null);
+    const town = (/** @type {any} */ r) => JSON.stringify({ name: r.name, nameSetByOwner: r.nameSetByOwner, config: r.config, _config: r._config, lifecycleHistory: r.lifecycleHistory, history: r.history, arrivalScene: r.arrivalScene });
+    const rec = clone(reborn);
+    expect(applyNpcRenameToSettlement(rec, who, NEW).changed).toBe(true);
+    expect(strings(rec).filter((t) => t.includes(who)), 'the person\'s old name left').toEqual([]);
+    expect(town(rec), 'the town\'s name, mark, configs and chronicle unmoved').toBe(town(reborn));
+    applyNpcRenameToSettlement(rec, NEW, who);
+    expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(reborn));
+  });
+  it('the SHARED page\'s projection (toPublicSafe, both modes) of the renamed town carries no old name', () => {
+    for (const k of /** @type {const} */ (['V', 'C'])) {
+      const who = personOf(k); const rec = clone(born[k]);
+      expect(JSON.stringify(toPublicSafe(rec, { full: true })).includes(who), `${k}: the premise: the share prints the person`).toBe(true);
+      applyNpcRenameToSettlement(rec, who, NEW);
+      for (const full of [false, true]) {
+        const page = JSON.stringify(toPublicSafe(rec, { full }));
+        expect(page.includes(who), `${k} full=${full}: the old name`).toBe(false);
+        expect(page.includes(NEW), `${k} full=${full}: the new name`).toBe(true);
+      }
+    }
+  });
+});
+
+describe('K12: THE BARE BASE IN A KEYED GOAL (the chair\'s ruling of 03:09 UTC on 2026-11-30: BUILD)', () => {
+  // The generator names a bracketed person in a goal by the BARE BASE ("Clear the debt to Pradeep Kapur ..."), and the base is
+  // shared by a second person ("Pradeep Kapur (the boat-headman)"), so the text alone cannot say who is meant. A goal whose keyed
+  // intent targets the renamed person BY ID (`goal.intent[w].target` {kind: 'npc', id}) names that person: its bare base moves,
+  // to the new name's own bare form. A goal keyed to ANOTHER person never moves; every other home of the bare base is a NAMED
+  // LIMIT under the do-nothing rule (the text cannot say which of the two it means).
+  const WHO = 'Pradeep Kapur (the militia captain)';
+  const fixture = () => ({ name: 'Bramblewatch', npcs: [
+    { id: 'm', name: WHO },
+    { id: 'b', name: 'Pradeep Kapur (the boat-headman)' },
+    { id: 't', name: 'Tukaram Kapoor', goal: { long: 'Clear the debt to Pradeep Kapur without anyone ever learning there was one.', short: 'Learn what Pradeep Kapur has been saying about them.',
+      intent: { long: { kind: 'debtor', target: { kind: 'npc', id: 'm' } }, short: { kind: 'rival', target: { kind: 'npc', id: 'b' } } } } },
+  ], relationships: [{ npc1Name: WHO, npc2Name: 'Tukaram Kapoor', description: 'Pradeep Kapur keeps a boat on the reach.' }] });
+  it('the goal keyed to the renamed person moves; the goal keyed to the other Pradeep Kapur and the unkeyed home do not; back byte for byte', () => {
+    const rec = fixture(); const base = clone(rec);
+    applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.npcs[2].goal.long, 'keyed to the renamed person, by id').toBe(`Clear the debt to ${NEW} without anyone ever learning there was one.`);
+    expect(rec.npcs[2].goal.short, 'keyed to ANOTHER person: never moves').toBe(base.npcs[2].goal.short);
+    expect(rec.relationships[0].description, 'unkeyed: the named limit (the do-nothing rule)').toBe(base.relationships[0].description);
+    expect(rec.npcs[1].name, 'the other person').toBe('Pradeep Kapur (the boat-headman)');
+    applyNpcRenameToSettlement(rec, NEW, WHO);
+    expect(JSON.stringify(rec), 'and back, the bare base restored').toBe(JSON.stringify(base));
+  });
+  it('a renamed name that holds a bracket writes its own bare base into the keyed goal', () => {
+    const rec = fixture();
+    applyNpcRenameToSettlement(rec, WHO, 'Odalric Venn (the reeve)');
+    expect(rec.npcs[2].goal.long).toBe('Clear the debt to Odalric Venn without anyone ever learning there was one.');
+  });
+  it('a keyed goal that holds the person\'s FULL bracketed form, or its stripped possessive, takes the sentence rule there, never a half-renamed bracket', () => {
+    const rec = fixture();
+    rec.npcs[2].goal.long = `Watch ${WHO} closely, and Pradeep Kapur the militia captain's men, and Pradeep Kapur.`;
+    applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.npcs[2].goal.long).toBe(`Watch ${NEW} closely, and ${NEW}'s men, and ${NEW}.`);
+  });
+  it('the bare rule\'s own do-nothing: null where two people share the name, or where a stored name IS the bare base', () => {
+    const twins = { name: 'Bramblewatch', npcs: [{ id: 'm', name: WHO }, { id: 'n', name: WHO }] };
+    expect(personBareNameRewrite(twins, WHO, NEW), 'two people of one name').toBe(null);
+    const plain = { name: 'Bramblewatch', npcs: [{ id: 'm', name: WHO }, { id: 'p', name: 'Pradeep Kapur' }] };
+    expect(personBareNameRewrite(plain, WHO, NEW), 'a person named the bare base').toBe(null);
+    const rec = fixture(); rec.npcs.push({ id: 'p', name: 'Pradeep Kapur' }); const base = clone(rec);
+    applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.npcs[2].goal.long, 'the keyed goal cannot say which: it stays').toBe(base.npcs[2].goal.long);
+    expect(rec.npcs[0].name).toBe(NEW);
+  });
+  it('a keyed goal the DM edited keeps the DM\'s words; its original (the engine\'s) takes the bare rule', () => {
+    const rec = fixture();
+    applyUserEdit(rec.npcs[2], 'goal.long', 'Pradeep Kapur owes me, says the DM.');
+    applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.npcs[2].goal.long).toBe('Pradeep Kapur owes me, says the DM.');
+    expect(rec.npcs[2]._userEdits['goal.long'].value).toBe('Pradeep Kapur owes me, says the DM.');
+    expect(getOriginalValue(rec.npcs[2], 'goal.long')).toBe(`Clear the debt to ${NEW} without anyone ever learning there was one.`);
+  });
+  it('V dp-village-99 (the measured case): the militia captain\'s keyed goal moves; the boat-headman\'s keyed goals do not; back byte for byte', () => {
+    const s = born.V99; const who = 'Pradeep Kapur (the militia captain)';
+    const person = s.npcs.find((/** @type {any} */ n) => n.name === who);
+    expect(person && s.npcs.some((/** @type {any} */ n) => n.name === 'Pradeep Kapur (the boat-headman)'), 'the premise: two people of one base').toBeTruthy();
+    /** @param {any} r @param {(id: string) => boolean} pick */
+    const keyed = (r, pick) => r.npcs.flatMap((/** @type {any} */ n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && pick(n.goal.intent[w].target.id)).map((w) => String(n.goal[w])));
+    const mine = keyed(s, (id) => id === person.id);
+    const others = keyed(s, (id) => id !== person.id);
+    expect(mine.some((g) => /Pradeep Kapur(?! \()/.test(g)), 'the premise: a keyed goal names the bare base').toBe(true);
+    const rec = clone(s);
+    applyNpcRenameToSettlement(rec, who, NEW);
+    expect(keyed(rec, (id) => id === person.id).filter((g) => g.includes('Pradeep Kapur')), 'the renamed person\'s keyed goals').toEqual([]);
+    expect(keyed(rec, (id) => id !== person.id), 'every goal keyed to another person, unmoved').toEqual(others);
+    applyNpcRenameToSettlement(rec, NEW, who);
+    expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
+  });
+});
+
+describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old name ONCE (the thirteenth chair\'s ruling of 09:53 UTC on 2026-11-30; READER 124d\'s stopper)', () => {
+  // The person's rename runs up to three forms over one text: the keyed goal's bare base, the stripped possessive, the full name.
+  // Where the new name holds the old one ("Old Minghao Ma", "Minghao Ma II", "Minghao Ma (the elder)"), a later form must never
+  // find the old name inside what an earlier form wrote: "Old Old Minghao Ma", "Daiyu Li (the elder) the elder's".
+  // THE ORACLE: the same rename to a NEUTRAL name of the same shape (one that holds no old name), whose forms are then swapped
+  // for the new name's own: the stripped possessive, the full name, the bare base.
+  /** @param {string} n */ const stripped = (n) => { const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(n); return m ? `${m[1]} ${m[2]}` : null; };
+  /** @param {string} n */ const bareOf = (n) => { const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(n); return m ? m[1] : n; };
+  /** @param {string} t */ const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  /** the oracle's text, its neutral forms swapped for the new name's @param {string} t @param {string} Z @param {string} B */
+  const swap = (t, Z, B) => {
+    const pairs = /** @type {[string, string][]} */ ([[stripped(Z) ? `${stripped(Z)}'s` : '', stripped(B) ? `${stripped(B)}'s` : `${B}'s`], [Z, B], [bareOf(Z), bareOf(B)]].filter(([a]) => a));
+    return t.replace(new RegExp(pairs.map(([a]) => esc(a)).join('|'), 'g'), (m) => /** @type {[string, string]} */ (pairs.find(([a]) => a === m))[1]);
+  };
+  /** the four shapes of a new name that holds `who`, each with its neutral twin @param {string} who */
+  const shapes = (who) => [[`Old ${who}`, 'Odalric Venn'], [`${who} II`, 'Odalric Venn'], [`${who} (the elder)`, 'Odalric Venn (the elder)'], [`Sir ${who} (the elder)`, 'Odalric Venn (the elder)']];
+  /** rename `who` to `B` on a copy of `s`; the leaves that differ from the oracle; and whether the rename back is byte for byte
+   * @param {any} s @param {string} who @param {string} B @param {string} Z */
+  const judge = (s, who, B, Z) => {
+    const got = clone(s); applyNpcRenameToSettlement(got, who, B);
+    const ora = clone(s); applyNpcRenameToSettlement(ora, who, Z);
+    const g = strings(got); const o = strings(ora);
+    const wrong = g.filter((t, i) => t !== swap(o[i], Z, B));
+    const back = clone(got); applyNpcRenameToSettlement(back, B, who);
+    return { got, wrong, back: JSON.stringify(back) === JSON.stringify(s) };
+  };
+  /** @param {any} s @param {string} needle */ const leafWith = (s, needle) => strings(s).filter((t) => t.includes(needle));
+
+  it('READER 124d\'s four renames on V dp-village-98, through the writer: each new name written once', () => {
+    const s = born.V98;
+    expect(leafWith(s, 'how much is owed to Minghao Ma.').length, 'the premise: a keyed goal names Minghao Ma').toBe(1);
+    expect(leafWith(s, 'Daiyu Li\'s first post').length, 'the premise: a sentence holds Daiyu Li\'s possessive').toBe(1);
+    const old = judge(s, 'Minghao Ma', 'Old Minghao Ma', 'Odalric Venn').got;
+    expect(leafWith(old, 'how much is owed to'), 'Old Minghao Ma, once').toEqual(['Make sure no one else learns how much is owed to Old Minghao Ma.']);
+    const second = judge(s, 'Minghao Ma', 'Minghao Ma II', 'Odalric Venn').got;
+    expect(leafWith(second, 'how much is owed to'), 'Minghao Ma II, once').toEqual(['Make sure no one else learns how much is owed to Minghao Ma II.']);
+    const elder = judge(s, 'Minghao Ma', 'Minghao Ma (the elder)', 'Odalric Venn (the elder)').got;
+    expect(leafWith(elder, 'the elder) the elder'), 'no possessive rewritten twice').toEqual([]);
+    expect(leafWith(elder, 'Minghao Ma the elder\'s').length, 'the possessive, written once in the generator\'s stripped form').toBeGreaterThan(0);
+    const sir = judge(s, 'Daiyu Li', 'Sir Daiyu Li (the elder)', 'Odalric Venn (the elder)').got;
+    expect(leafWith(sir, 'first post'), 'Sir Daiyu Li the elder\'s, once').toEqual([leafWith(s, 'Daiyu Li\'s first post')[0]
+      .replace('vouched for Daiyu Li when', 'vouched for Sir Daiyu Li (the elder) when').replace('Daiyu Li\'s first post', 'Sir Daiyu Li the elder\'s first post')]);
+  });
+  it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
+    /** @type {string[]} */ const faults = [];
+    let renames = 0;
+    for (const s of [born.V98, born.V99]) {
+      const all = strings(s);
+      const people = (s.npcs || []).map((/** @type {any} */ n) => String(n.name)).filter((n) => !/\(/.test(n) && all.some((t) => t !== n && t.includes(n)));
+      for (const who of people) {
+        for (const [B, Z] of shapes(who)) {
+          renames += 1;
+          const { wrong, back } = judge(s, who, B, Z);
+          if (wrong.length) faults.push(`${who} -> ${B}: ${wrong.length} leaf(s), first: ${wrong[0]}`);
+          if (!back) faults.push(`${B} -> ${who}: the rename back is not byte for byte`);
+        }
+      }
+    }
+    expect(renames, 'the premise: the reader\'s 36 renames').toBe(36);
+    expect(faults).toEqual([]);
+  });
+  it('THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written once, and back byte for byte', () => {
+    const WHO = 'Pradeep Kapur (the militia captain)';
+    const fixture = () => ({ name: 'Bramblewatch', npcs: [
+      { id: 'm', name: WHO },
+      { id: 't', name: 'Tukaram Kapoor', goal: { long: `Clear the debt to Pradeep Kapur before ${WHO} learns of it, or Pradeep Kapur the militia captain's men will.`,
+        intent: { long: { kind: 'debtor', target: { kind: 'npc', id: 'm' } } } } },
+    ], relationships: [{ npc1Name: WHO, npc2Name: 'Tukaram Kapoor', description: `Tukaram Kapoor keeps Pradeep Kapur the militia captain's books for ${WHO}.` }] });
+    /** @type {string[]} */ const faults = [];
+    for (const [B, Z] of [[`Old ${WHO}`, 'Odalric Venn (the reeve)'], ['Sir Pradeep Kapur (the militia captain)', 'Odalric Venn (the reeve)'], ['Pradeep Kapur II (the militia captain)', 'Odalric Venn (the reeve)'], ['Pradeep Kapur (the elder)', 'Odalric Venn (the elder)']]) {
+      const { wrong, back } = judge(fixture(), WHO, B, Z);
+      if (wrong.length) faults.push(`${B}: ${wrong.join(' | ')}`);
+      if (!back) faults.push(`${B}: the rename back is not byte for byte`);
+    }
+    expect(faults).toEqual([]);
+  });
+});
+
+describe('K12-S2 (1): ANOTHER PERSON\'s STRIPPED POSSESSIVE shields, where the old name sits inside that person\'s role', () => {
+  it('"Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow\'s": renaming Masao Deng leaves it whole', () => {
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'm', name: 'Masao Deng' }, { id: 'a', name: 'Ana Ford (the Masao Deng widow)' }],
+      pressureSentence: 'Mira Solt keeps Ana Ford the Masao Deng widow\'s books, and Masao Deng keeps quiet.' };
+    applyNpcRenameToSettlement(rec, 'Masao Deng', NEW);
+    expect(rec.pressureSentence).toBe(`Mira Solt keeps Ana Ford the Masao Deng widow's books, and ${NEW} keeps quiet.`);
+  });
+});
+
+describe('K12-S4 (2): THE FIVE TEST HOLES READER 124d\'s surviving mutants found (R2, R9, R10, R11, R15 / R16)', () => {
+  const WHO = 'Aldis Vane';
+  /** a record whose sentences name the person beside stored names that hold the person's name */
+  const fixture = () => ({ name: 'Aldis Vane Crossing', npcs: [{ id: 'a', name: WHO, goal: { short: `Outlast every rival of ${WHO}.` } }, { id: 'm', name: 'Mira Solt' }],
+    institutions: [{ name: 'Aldis Vane Hall' }], powerStructure: { factions: [{ faction: 'Aldis Vane Company' }] }, spatialLayout: { quarters: [{ name: 'Aldis Vane Row' }] },
+    traditions: [{ name: 'The Aldis Vane Vigil' }],
+    relationships: [{ npc1Name: WHO, npc2Name: 'Mira Solt', description: `${WHO} owes Mira Solt.` }],
+    prominentRelationship: { npc1: WHO, npc2: 'Mira Solt', full: `${WHO} and Mira Solt share a debt.`, phrasing: `${WHO} owes Mira Solt`, tension: `${WHO} has not paid.` },
+    pressureSentence: `${WHO} keeps the keys of Aldis Vane Hall, pays the Aldis Vane Company, walks Aldis Vane Row in Aldis Vane Crossing and leads The Aldis Vane Vigil.` });
+  const PRESSURE_AFTER = `${NEW} keeps the keys of Aldis Vane Hall, pays the Aldis Vane Company, walks Aldis Vane Row in Aldis Vane Crossing and leads The Aldis Vane Vigil.`;
+  it('R2: the Library\'s road (npcRenameChanges) is shielded by the WHOLE record: the house, the power, the quarter, the town and every stored name', () => {
+    const { changes } = npcRenameChanges(fixture(), WHO, NEW);
+    expect(/** @type {any} */ (changes).pressureSentence).toBe(PRESSURE_AFTER);
+  });
+  it('R11: every stored name shields a person\'s rename, not the people, houses, powers and quarters alone (a tradition\'s name)', () => {
+    const rec = fixture(); applyNpcRenameToSettlement(rec, WHO, NEW);
+    expect(rec.pressureSentence).toBe(PRESSURE_AFTER);
+  });
+  it('R15 / R16: the Library\'s road moves an unedited pressure sentence and the prominent tie\'s three sentences', () => {
+    const { changes } = /** @type {{ changes: any }} */ (npcRenameChanges(fixture(), WHO, NEW));
+    expect(changes.pressureSentence).toBe(PRESSURE_AFTER);
+    expect([changes.prominentRelationship?.npc1, changes.prominentRelationship?.full, changes.prominentRelationship?.phrasing, changes.prominentRelationship?.tension])
+      .toEqual([NEW, `${NEW} and Mira Solt share a debt.`, `${NEW} owes Mira Solt`, `${NEW} has not paid.`]);
+  });
+  it('R9: the stripped possessive\'s pass is shielded too (a stored name that holds that form stays whole)', () => {
+    const who = 'Masao Deng (the brewer)';
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'b', name: who }, { id: 'm', name: 'Mira Solt' }], institutions: [{ name: 'Masao Deng the brewer\'s Yard' }],
+      pressureSentence: 'Mira Solt keeps Masao Deng the brewer\'s books beside Masao Deng the brewer\'s Yard.' };
+    applyNpcRenameToSettlement(rec, who, NEW);
+    expect(rec.pressureSentence).toBe(`Mira Solt keeps ${NEW}'s books beside Masao Deng the brewer's Yard.`);
+  });
+  it('R10: a rename INTO a name another person holds moves no sentence; and the AI copy\'s road (a record renamed already) still takes the rule', () => {
+    const rec = fixture(); const base = clone(rec);
+    applyNpcRenameToSettlement(rec, WHO, 'Mira Solt');
+    expect(rec.npcs[0].name, 'the card\'s name moves').toBe('Mira Solt');
+    expect([rec.pressureSentence, rec.relationships[0].description, rec.npcs[0].goal.short], 'no sentence moves').toEqual([base.pressureSentence, base.relationships[0].description, base.npcs[0].goal.short]);
+    const renamed = fixture(); applyNpcRenameToSettlement(renamed, WHO, NEW);
+    const rule = personNameRewrite(renamed, WHO, NEW);
+    expect(rule && rule(`${WHO} rules.`), 'the AI copy reads the renamed record').toBe(`${NEW} rules.`);
+  });
+});
+
+describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirteenth chair\'s ruling of 10:07 UTC on 2026-11-30; READER 124d\'s F2)', () => {
+  // The generator names a person once in full and later in the same sentence by the surname or the given name
+  // (`data/people/personMention.js :: secondMentions`). Where the generator's own function reproduces the sentence from the
+  // full name, the later mention takes the form that function gives the NEW name; anywhere else the sentence is left to the rule.
+  /** @param {any} s @param {string} needle */ const lineWith = (s, needle) => strings(s).find((t) => t.includes(needle));
+  it('C dp-thorp-109: "... Gregor Weber\'s seal ...; Weber needs ..." follows: "... Odalric Venn\'s seal ...; Venn needs ..."; back byte for byte', () => {
+    const s = born.C109; const line = lineWith(s, '; Weber needs the fence');
+    expect(line, 'the premise: the later mention').toBeTruthy();
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Gregor Weber', NEW);
+    expect(lineWith(rec, 'needs the fence')).toBe(String(line).replace('Gregor Weber\'s', `${NEW}'s`).replace('; Weber needs', '; Venn needs'));
+    applyNpcRenameToSettlement(rec, NEW, 'Gregor Weber');
+    expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
+  });
+  it('K12-S10 (READER 124d\'s N9): a later mention OUTSIDE an edge (the pressure sentence, the prominent tie) follows by the sentence rule; back byte for byte', () => {
+    // The reader counted 36 later mentions in those homes on its sample (31 in the prominent tie, 5 in the pressure sentence); since
+    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-109's own sentence, set in the two homes that hold no id.
+    const s = born.C109; const line = String(lineWith(s, '; Weber needs the fence'));
+    const rec0 = clone(s); rec0.relationships = []; rec0.pressureSentence = line;
+    rec0.prominentRelationship = { npc1: 'Gregor Weber', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
+    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Gregor Weber', NEW);
+    const want = line.replace('Gregor Weber\'s', `${NEW}'s`).replace('; Weber needs', '; Venn needs');
+    expect(rec.pressureSentence, 'the pressure sentence').toBe(want);
+    expect([rec.prominentRelationship.full, rec.prominentRelationship.phrasing, rec.prominentRelationship.tension], 'the prominent tie').toEqual([want, want, want]);
+    applyNpcRenameToSettlement(rec, NEW, 'Gregor Weber');
+    expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(rec0));
+  });
+  it('C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
+    const s = born.C87; const line = lineWith(s, 'a hold on Ragnarsson too');
+    expect(line, 'the premise').toBeTruthy();
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Eirik Ragnarsson', NEW);
+    expect(strings(rec).filter((t) => /\bRagnarsson\b/.test(t) && !/Eirik Ragnarsson/.test(t)), 'no later mention of the old name').toEqual([]);
+    expect(lineWith(rec, 'a hold on Venn too'), 'the new surname').toBeTruthy();
+    applyNpcRenameToSettlement(rec, NEW, 'Eirik Ragnarsson');
+    expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
+  });
+  it('a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte', () => {
+    const s = born.C109; const rec = clone(s);
+    applyNpcRenameToSettlement(rec, 'Gregor Weber', 'Bjorn');
+    expect(lineWith(rec, 'needs the fence')).toBe(String(lineWith(s, '; Weber needs the fence')).replace('Gregor Weber\'s', 'Bjorn\'s').replace('; Weber needs', '; Bjorn needs'));
+    applyNpcRenameToSettlement(rec, 'Bjorn', 'Gregor Weber');
+    expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
+  });
+  it('V dp-city-78: a BRACKETED name\'s later possessive ("as Koh\'s own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator)', () => {
+    const s = born.V78; const who = 'Chac Chel Koh (the senior guild master)';
+    const line = lineWith(s, 'as Koh\'s own');
+    expect(line, 'the premise').toBeTruthy();
+    const rec = clone(s); applyNpcRenameToSettlement(rec, who, NEW);
+    expect(lineWith(rec, 'as Venn\'s own'), 'the new surname\'s possessive').toBeTruthy();
+    applyNpcRenameToSettlement(rec, NEW, who);
+    expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
+  });
+  it('C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master\'s surety ...; Illugason would like ...") follows too, and back byte for byte', () => {
+    const s = born.C_M98; const who = 'Hildigunn Illugason (the exchange master)';
+    const line = lineWith(s, 'and Illugason would like');
+    expect(line && line.includes('Hildigunn Illugason the exchange master\'s'), 'the premise').toBe(true);
+    const rec = clone(s); applyNpcRenameToSettlement(rec, who, NEW);
+    expect(lineWith(rec, 'would like to be released')).toBe(String(line).replace('Hildigunn Illugason the exchange master\'s', `${NEW}'s`).replace('and Illugason would', 'and Venn would'));
+    applyNpcRenameToSettlement(rec, NEW, who);
+    expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
+  });
+  it('FAIL CLOSED: a later word another stored name in the sentence holds (a house "Weber Mill") is left to the rule; and a word the generator\'s own function does not reproduce stays', () => {
+    const held = { name: 'Bramblewatch', npcs: [{ id: 'g', name: 'Gregor Weber' }, { id: 'a', name: 'Ana Ford' }], institutions: [{ name: 'Weber Mill' }],
+      pressureSentence: 'Gregor Weber owes Ana Ford; Weber pays at Weber Mill.' };
+    applyNpcRenameToSettlement(held, 'Gregor Weber', NEW);
+    expect(held.pressureSentence).toBe(`${NEW} owes Ana Ford; Weber pays at Weber Mill.`);
+    const gated = { name: 'Bramblewatch', npcs: [{ id: 'g', name: 'Gregor Weber', gender: 'male' }], pressureSentence: 'Gregor Weber walks the Weber road.' };
+    applyNpcRenameToSettlement(gated, 'Gregor Weber', NEW);
+    expect(gated.pressureSentence, 'the generator would print a pronoun there: not its later mention').toBe(`${NEW} walks the Weber road.`);
+  });
+});
+
+describe('K12-S6: an edge says whom it means by its own ids (a fixture for each arm)', () => {
+  it('after a drop, renaming the factor ("Masao Deng"): his own edge moves; an edge that also holds the brewer, the brewer\'s own edge, and an edge holding neither, never move', () => {
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'f', name: 'Masao Deng' }, { id: 'b', name: 'Masao Deng (the brewer)' }, { id: 'm', name: 'Mira Solt' }, { id: 'a', name: 'Ana Ford' }],
+      relationships: [
+        { from: 'f', to: 'm', npc1Name: 'Masao Deng', npc2Name: 'Mira Solt', description: 'Masao Deng owes Mira Solt.' },
+        { from: 'f', to: 'b', npc1Name: 'Masao Deng', npc2Name: 'Masao Deng (the brewer)', description: 'Masao Deng and Masao Deng (the brewer) quarrel over Masao Deng the brewer\'s still.' },
+        { from: 'b', to: 'm', npc1Name: 'Masao Deng (the brewer)', npc2Name: 'Mira Solt', description: 'Masao Deng keeps Mira Solt\'s books.' },
+        { from: 'm', to: 'a', npc1Name: 'Mira Solt', npc2Name: 'Ana Ford', description: 'Mira Solt and Ana Ford heard Masao Deng sing.' },
+      ] };
+    const base = clone(rec);
+    applyNpcRenameToSettlement(rec, 'Masao Deng', NEW);
+    expect(rec.relationships[0].description, 'his own edge: its ids say whom it means').toBe(`${NEW} owes Mira Solt.`);
+    expect(rec.relationships[1].description, 'an edge holding both: the limit').toBe(base.relationships[1].description);
+    expect(rec.relationships[2].description, 'the brewer\'s own edge').toBe(base.relationships[2].description);
+    expect(rec.relationships[3].description, 'an edge holding neither: its ids do not say whom the base means').toBe(base.relationships[3].description);
+  });
+  it('K12-S10 (READER 124d\'s N21): the PROMINENT TIE holds no id: after the drop its sentences are left as born, and the put-back is byte for byte', () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)';
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'f', name: FACTOR }, { id: 'b', name: 'Masao Deng (the brewer)' }, { id: 'm', name: 'Mira Solt' }],
+      relationships: [{ from: 'f', to: 'm', npc1Name: FACTOR, npc2Name: 'Mira Solt', description: `${FACTOR} owes Mira Solt.` }],
+      prominentRelationship: { npc1: FACTOR, npc2: 'Mira Solt', full: `${FACTOR} owes Mira Solt, and everyone knows it.`, phrasing: `${FACTOR} and Mira Solt`, tension: `Mira Solt will not wait on ${FACTOR} much longer.` } };
+    const base = clone(rec);
+    applyNpcRenameToSettlement(rec, FACTOR, 'Masao Deng');
+    const tie = (/** @type {any} */ r) => [r.prominentRelationship.full, r.prominentRelationship.phrasing, r.prominentRelationship.tension];
+    expect(tie(rec), 'the prominent tie: as born, never "Masao Deng" beside the brewer').toEqual(tie(base));
+    expect(rec.relationships[0].description, 'his own edge: its ids say whom it means').toBe('Masao Deng owes Mira Solt.');
+    applyNpcRenameToSettlement(rec, 'Masao Deng', FACTOR);
+    expect(JSON.stringify(rec), 'the put-back').toBe(JSON.stringify(base));
+  });
+  it('K12-S7: THE DROP itself ("Masao Deng (the warehouse factor)" to "Masao Deng", beside the brewer): an edge holding both is left as born, his own edge moves, and the put-back is byte for byte', () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)';
+    const rec = { name: 'Bramblewatch', npcs: [{ id: 'f', name: FACTOR }, { id: 'b', name: 'Masao Deng (the brewer)' }, { id: 'm', name: 'Mira Solt' }],
+      relationships: [
+        { from: 'f', to: 'm', npc1Name: FACTOR, npc2Name: 'Mira Solt', description: `${FACTOR} owes Mira Solt.` },
+        { from: 'f', to: 'b', npc1Name: FACTOR, npc2Name: 'Masao Deng (the brewer)', description: `${FACTOR} taught Masao Deng (the brewer) everything.` },
+      ] };
+    const base = clone(rec);
+    applyNpcRenameToSettlement(rec, FACTOR, 'Masao Deng');
+    expect(rec.relationships[0].description, 'his own edge: its ids say whom it means').toBe('Masao Deng owes Mira Solt.');
+    expect(rec.relationships[1].description, 'an edge holding both: never "Masao Deng taught Masao Deng (the brewer)"').toBe(base.relationships[1].description);
+    applyNpcRenameToSettlement(rec, 'Masao Deng', FACTOR);
+    expect(JSON.stringify(rec), 'the put-back').toBe(JSON.stringify(base));
+  });
+});

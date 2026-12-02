@@ -1,0 +1,36 @@
+// 124d K12: THE BARE BASE FORM. A bracketed person "B (role)" is named in a stored sentence by the bare base "B" (no bracket,
+// not the stripped possessive). Over plan-C and plan-V, every bracketed person: the leaves naming the bare base, split by
+// whether a GOAL whose keyed intent targets that person holds it (attributable by the durable id), a goal that targets ANOTHER
+// person holds it, or another home holds it (unattributable by text); and whether the rename moved any (expected 0).
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+const NEW = 'Odalric Venn';
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+it('bare', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length);
+  for (let i = from; i < to && i < plan.length; i += 1) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const out = [];
+    for (const p of born.npcs || []) {
+      const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(String(p.name || '')); if (!m) continue;
+      const base = m[1]; const role = m[2];
+      const bare = new RegExp(`(?<![\\p{L}\\p{N}\\p{M}_])${esc(base)}(?![\\p{L}\\p{N}\\p{M}_])(?! \\()(?! ${esc(role)}'s)`, 'u');
+      const sharers = (born.npcs || []).filter((n) => n !== p && String(n.name).startsWith(`${base} (`)).length;
+      const count = (s) => { const r = { goalSelf: 0, goalOther: 0, elsewhere: 0, ex: [] };
+        for (const n of s.npcs || []) for (const w of ['short', 'long']) { const t = n.goal?.[w]; if (typeof t !== 'string' || !bare.test(t)) continue; const tid = n.goal?.intent?.[w]?.target?.id; if (tid === p.id) { r.goalSelf += 1; r.ex.push(t.slice(0, 120)); } else r.goalOther += 1; }
+        const walk = (v, k) => { if (typeof v === 'string') { if (!/^(?:name|faction|label|[a-z]+Name)$/.test(k) && bare.test(v)) r.elsewhere += 1; return; } if (v && typeof v === 'object') for (const [kk, x] of Object.entries(v)) { if (kk === 'goal') continue; walk(x, kk); } };
+        walk(s, ''); return r; };
+      const before = count(born);
+      const rec = JSON.parse(JSON.stringify(born)); applyNpcRenameToSettlement(rec, p.name, NEW);
+      const after = count(rec);
+      if (before.goalSelf + before.goalOther + before.elsewhere) out.push({ name: p.name, sharers, before: { ...before, ex: before.ex.slice(0, 2) }, after: { goalSelf: after.goalSelf, goalOther: after.goalOther, elsewhere: after.elsewhere } });
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, people: out })}\n`);
+  }
+}, 7_200_000);

@@ -750,6 +750,13 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // goal.intent.*.target.id) declared non-cascaded for a PERSON rename, owner-gated prose; neither declares `readable`.
     // POINT 124e U2 (2026-11-30, the thirteenth chair's ruling 124e-3, measured by import): [21, 14] -> [22, 14], the
     // criminal income row's `economicState.incomeSources[].source` (a house's label, never the power's); it declares no `readable`.
+    // K12 (point 124d, 2026-11-30: the owner left K12 to the chair by name, and the chair decided the town's rule,
+    // docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md on lane/chair-2026-11-08): [21, 14] -> [21, 2], a SHRINK. The
+    // person's generated sentences and the prominent tie (twelve paths) cascade by `townRename.js :: personNameRewrite` (the
+    // town's shields and do-nothing rule; the DM's own words never) and move to NPC_SENTENCE_SURFACES; the contact sentence
+    // and the coherence receipt stay non-cascaded.
+    // JOIN B (the fourteenth chair's rulings JB-1 (4) and JB-2): 124e's [21, 14] -> [22, 14] and 124d's [21, 14] -> [21, 2] are
+    // joined here; the pair is MEASURED on the final merged tree and set in its own commit. Until then, 124e's side:
     expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([22, 14]);
     expect(declaring(FACTION_NON_CASCADED).length + declaring(NPC_NON_CASCADED_SURFACES).length).toBe(0);
     const importers = srcModules()

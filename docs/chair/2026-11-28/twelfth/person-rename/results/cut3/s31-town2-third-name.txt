@@ -1,0 +1,22 @@
+BEFORE (production, after its rename):
+.npcs[0].name :: Odalric Venn
+.relationships[0].description :: Koharu Tang and Li Guo are rivals for the same patron's favour. Each has spent the year trying to be
+.relationships[0].tension :: Koharu Tang lost the last contract to Li Guo by a single vote, and has learned who cast it.
+.relationships[0].npc1Name :: Odalric Venn
+.relationships[1].description :: Koharu Tang borrowed Juan Gao's good name to win a post. Juan Gao has never asked for it back.
+.relationships[1].tension :: Juan Gao has fallen on hard times, and the debt Koharu Tang owes is now the only asset Juan Gao has.
+.relationships[1].npc1Name :: Odalric Venn
+.relationships[2].description :: Koharu Tang owes Jun Shimizu something significant: a favour, a secret kept, a crisis managed. The d
+.relationships[2].npc1Name :: Odalric Venn
+.factions[0].members[0].name :: Odalric Venn
+AFTER (the tip, a third fresh name):
+.npcs[0].name :: Brannoc Hale
+.relationships[0].description :: Koharu Tang and Li Guo are rivals for the same patron's favour. Each has spent the year trying to be
+.relationships[0].tension :: Koharu Tang lost the last contract to Li Guo by a single vote, and has learned who cast it.
+.relationships[0].npc1Name :: Brannoc Hale
+.relationships[1].description :: Koharu Tang borrowed Juan Gao's good name to win a post. Juan Gao has never asked for it back.
+.relationships[1].tension :: Juan Gao has fallen on hard times, and the debt Koharu Tang owes is now the only asset Juan Gao has.
+.relationships[1].npc1Name :: Brannoc Hale
+.relationships[2].description :: Koharu Tang owes Jun Shimizu something significant: a favour, a secret kept, a crisis managed. The d
+.relationships[2].npc1Name :: Brannoc Hale
+.factions[0].members[0].name :: Odalric Venn

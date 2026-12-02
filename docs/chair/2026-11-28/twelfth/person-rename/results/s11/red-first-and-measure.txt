@@ -1,0 +1,18 @@
+# K12-S11 RED at 8a16e0139's src (tests only), 19:00 UTC 2026-11-30
+     × K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record's does by ids; an edge holding both stays as it stood 147ms
+AssertionError: the copy's own edges under the old bracketed name: expected [ …(6) ] to deeply equal []
+      Tests  1 failed | 2 passed (3)
+
+# the measure before the build (the 1,010 stale copy leaves after the drop and a free name, by home; probe s9 with staleHomes, at 8a16e0139)
+{
+ ".relationships[].description edge:self ids:self": 470,
+ ".relationships[].tension edge:self ids:self": 465,
+ ".pressureSentence ": 9,
+ ".npcs[].secret.what ": 20,
+ ".relationships[].description edge:self+sake ids:self": 8,
+ ".relationships[].tension edge:self+sake ids:self": 8,
+ ".prominentRelationship.phrasing ": 8,
+ ".prominentRelationship.full ": 8,
+ ".prominentRelationship.tension ": 8,
+ ".npcs[].secret.stakes ": 6
+}

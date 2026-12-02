@@ -1,0 +1,13 @@
+# 124d, step 3 (PDF bytes in a test): can the repo's own reader read a react-pdf SettlementPDF? 08:57 UTC 2026-11-30, at 1d758f5d4's code
+# A scratch probe (not committed) rendered C dp-town-2's whole SettlementPDF with renderToBuffer (11.9 s in vitest), then read
+# the same bytes with tests/helpers/jsPdfPaintedText.js :: paintedText (the jsPDF books' ToUnicode reader) and with pdftotext.
+"Guild Council" pdftotext 74 paintedText 0
+"Plot Hooks" pdftotext 2 paintedText 0
+"Power Structure" pdftotext 2 paintedText 0
+"Viability Assessment" pdftotext 2 paintedText 0
+"Quick Reference" pdftotext 2 paintedText 0
+"Daily Life" pdftotext 2 paintedText 0
+"Food Security" pdftotext 3 paintedText 0
+"Economic Disparity" pdftotext 6 paintedText 0
+# Verdict: the reader reads none of react-pdf's painted text (it parses jsPDF's bfchar `<hex> Tj` form only). A byte-level
+# test of the dossier needs a new decoder (react-pdf's CMaps and TJ runs), or the pdftotext binary in CI. Not cheap: NAMED LIMIT.

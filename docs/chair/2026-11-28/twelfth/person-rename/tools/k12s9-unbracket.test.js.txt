@@ -1,0 +1,128 @@
+/** @vitest-environment jsdom */
+// READER 124d PROBE 14 (THE DM DROPS A BRACKET; for the chair's ruling K12-S4, and S2 as a census): every bracketed person of a
+// plan, renamed to its BARE BASE through the real store ("Masao Deng (the warehouse factor)" -> "Masao Deng", beside
+// "Masao Deng (the brewer)"). The new name is a printed form of ANOTHER stored person: the bare base stands in goals keyed to
+// the namesake, and inside the namesake's stripped possessive. Counted, for each such rename:
+//   1 what is left of the OLD bracketed name in the sentences (what a DM would still read), and what moved;
+//   2 what moved of the NAMESAKE's: its full name, its stripped possessive, the goals keyed to it by id;
+//   3 whether the rename back is byte for byte;
+//   4 THE SECOND ACT (S2's rows 1 to 3, here for every bracketed person): from a fresh open, the bracket dropped and then the
+//     person renamed again to a name no one holds; what of the namesake's the second rename moved.
+import { it, vi } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: () => Promise.resolve(), isConfigured: false } }));
+import { useStore } from '../../src/store/index.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+
+const NEW = 'Odalric Venn';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const gen = (p) => p.replace(/\[\d+\]/g, '[]');
+const PROSE = /^\.(npcs\[\]\.(goal\.(short|long)|secret\.(what|stakes))|relationships\[\]\.(description|tension)|prominentRelationship\.(full|phrasing|tension)|pressureSentence)$/;
+const NAMEBEARING = /(?:^|\.)(?:name|faction|label|[A-Za-z0-9]*Name|npc1|npc2)$/;
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const say = (o) => appendFileSync(process.env.OUT, `${JSON.stringify(o)}\n`);
+const S = () => useStore.getState();
+let SAVE = 'save-0'; let seq = 0;
+const live = () => clone(S().settlement);
+const aiCopy = () => clone(S().savedSettlements.find((e) => e.id === SAVE)?.aiData?.aiSettlement);
+function open(rec) {
+  seq += 1; SAVE = `save-unbracket-${seq}`;
+  const entry = { id: SAVE, name: rec.name, tier: rec.tier, settlement: clone(rec), aiData: { aiSettlement: clone(rec), aiDailyLife: null, narrativeMode: 'narrated', narrativeGeneratedAt: '2020-01-01T00:00:00.000Z' }, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' };
+  useStore.setState((s) => { s.savedSettlements = [entry]; });
+  S().hydrateFromSave(entry);
+}
+const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, oldName: '\u0001zz', newName: '\u0001yy', kind: 'person' }); await new Promise((r) => setTimeout(r, 5)); };
+const keyed = (rec, ids) => rec.npcs.flatMap((n, k) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && ids.has(n.goal.intent[w].target.id)).map((w) => [`${k}.${w}`, String(n.goal[w])]));
+const changed = (a, b) => a.filter(([, t], k) => b[k]?.[1] !== t);
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = '[\\p{L}\\p{N}\\p{M}_]';
+const ww = (n) => new RegExp(`(?<!${W})${esc(n)}(?!${W})`, 'u');
+// BY THE IDS (K12-S5's counts): an edge's two sentences belong to its two ends; a goal keyed to an id belongs to that person
+const edgeSent = (rec, selfId, sakeIds) => (rec.relationships || []).flatMap((e) => ['description', 'tension'].map((w) => ({ mine: [e?.from, e?.to].includes(selfId), sake: [e?.from, e?.to].some((x) => sakeIds.has(x)), t: String(e?.[w] ?? '') })));
+const keyedNotTo = (rec, selfId) => rec.npcs.flatMap((n) => ['short', 'long'].filter((w) => n.goal?.intent?.[w]?.target?.kind === 'npc' && n.goal.intent[w].target.id !== selfId).map((w) => String(n.goal[w])));
+/** what of OTHER people's moved between two states of one record: the sentences of edges that do not hold the person, and the goals keyed by id to anyone else */
+const othersMoved = (a, b, selfId, sakeIds) => { const ea = edgeSent(a, selfId, sakeIds); const eb = edgeSent(b, selfId, sakeIds); const ka = keyedNotTo(a, selfId); const kb = keyedNotTo(b, selfId); return { edgesNotHoldingThePerson: ea.filter((x, k) => !x.mine && eb[k]?.t !== x.t).length, goalsKeyedToAnyoneElse: ka.filter((t, k) => kb[k] !== t).length }; };
+
+// K12-S7 (PERSON-RENAME 2's fields): every leaf by home, after each act. An ID home says whom it means: a name key, an edge whose
+// from/to hold the person and no namesake, a goal keyed by id to the person. Every other leaf is a NO-ID home.
+const idHome = (rec, q, selfId, sakeIds) => {
+  if (NAMEBEARING.test(q)) return 'key';
+  let m = /^\.relationships\[(\d+)\]\.(description|tension)$/.exec(q);
+  if (m) { const e = rec.relationships[Number(m[1])]; const ends = [e?.from, e?.to]; return ends.includes(selfId) && !ends.some((x) => sakeIds.has(x)) ? 'edge' : null; }
+  m = /^\.npcs\[(\d+)\]\.goal\.(short|long)$/.exec(q);
+  if (m) { const t = rec.npcs[Number(m[1])]?.goal?.intent?.[m[2]]?.target; return t?.kind === 'npc' && t.id === selfId ? 'goal' : null; }
+  return null;
+};
+/** the leaves of `now` that differ from birth, each classed: its home, id or not, and whether it now POINTS at the namesake (the bare base alone where birth had none) */
+const diffs = (lp, ln, bornRec, selfId, sakeIds, bareAlone) => lp.length !== ln.length ? [{ shape: true }] : lp.map(([q, t], k) => (ln[k][1] === t ? null : { home: gen(q), id: idHome(bornRec, q, selfId, sakeIds), points: bareAlone(ln[k][1]) && !bareAlone(t), born: t.slice(0, 160), now: ln[k][1].slice(0, 160) })).filter(Boolean);
+
+it('unbracket', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const seeds = process.env.SEEDS ? new Set(JSON.parse(readFileSync(process.env.SEEDS, 'utf8'))) : null;
+  for (const row of plan) {
+    if (seeds && !seeds.has(row.seed)) continue;
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const people = (born.npcs || []).map((n) => String(n?.name || ''));
+    const out = { seed: row.seed, town: born.name, n: people.length, people: [] };
+    for (let i = 0; i < people.length; i += 1) {
+      const name = people[i]; const m = BR.exec(name); if (!m) continue;
+      const base = m[1]; const stripped = `${base} ${m[2]}'s`;
+      const sakes = people.filter((q, j) => j !== i && (q === base || BR.exec(q)?.[1] === base));
+      const sakeForms = sakes.map((q) => { const mm = BR.exec(q); return [q, mm ? `${mm[1]} ${mm[2]}'s` : null, mm ? `${NEW} ${mm[2]}'s` : null]; });
+      const forms = (ls) => sakeForms.map(([q, sp]) => [ls.filter(([p, t]) => !NAMEBEARING.test(p) && t.includes(q)).length, sp ? ls.filter(([, t]) => t.includes(sp)).length : 0]);
+      const allBracketed = people.filter((q) => BR.test(q)).flatMap((q) => { const mm = BR.exec(q); return [q, `${mm[1]} ${mm[2]}'s`]; });
+      const oldForm = (t) => t.includes(name) || t.includes(stripped);
+      const maskThese = [...people.filter((q, j) => j !== i), ...allBracketed].sort((x, y) => y.length - x.length); // every OTHER person's full name (an epithet name too), every bracketed form of everyone, the longest first
+      const bareAlone = (t) => ww(base).test(maskThese.reduce((x, f) => x.split(f).join('#'), t)); // the base standing alone
+      // 1 to 3: the bracket dropped, and back
+      open(born); const pre = live(); const lp = leaves(pre);
+      const selfId = pre.npcs[i].id; const selfIds = new Set([selfId]); const sakeIds = new Set(pre.npcs.filter((q) => sakes.includes(q.name)).map((q) => q.id));
+      const holdFull = (ls) => ls.filter(([q, t]) => !NAMEBEARING.test(q) && t.includes(name));
+      const fullBefore = holdFull(lp); const strippedBefore = lp.filter(([, t]) => t.includes(stripped)).length;
+      const kSelf0 = keyed(pre, selfIds); const kSake0 = keyed(pre, sakeIds); const sake0 = forms(lp);
+      const ownOf = (rec) => edgeSent(rec, selfId, sakeIds).filter((x) => x.mine);
+      const ok = await S().renameNPC(i, base); await settle(); const r1 = live(); const l1 = leaves(r1); const c1 = aiCopy();
+      const moved = lp.filter(([q, t], k) => l1[k] && l1[k][0] === q && l1[k][1] !== t);
+      const fullLeft = holdFull(l1); const fullLeftSent = fullLeft.filter(([q]) => PROSE.test(gen(q)));
+      const kSelf1 = keyed(r1, selfIds); const kSake1 = keyed(r1, sakeIds);
+      const okBack = await S().renameNPC(i, name); await settle(); const r2 = live(); const c2 = aiCopy();
+      const l2 = leaves(r2); const backDiff = lp.length === l2.length ? lp.map(([q, t], k) => (l2[k][1] !== t || l2[k][0] !== q ? [q, t, l2[k][1]] : null)).filter(Boolean) : [['<shape>', String(lp.length), String(l2.length)]];
+      // 4: the second act, from a fresh open
+      open(born); await S().renameNPC(i, base); await settle(); const a1 = live(); const ca1 = aiCopy(); const ok3 = await S().renameNPC(i, NEW); await settle(); const a2 = live(); const ca2 = aiCopy();
+      const la1 = leaves(a1); const la2 = leaves(a2); const kA1 = keyed(a1, sakeIds); const kA2 = keyed(a2, sakeIds);
+      const sakeMoved2 = changed(kA1, kA2);
+      const own1 = edgeSent(a1, selfId, sakeIds).filter((x) => x.mine); const own2 = edgeSent(a2, selfId, sakeIds).filter((x) => x.mine);
+      const kOwn1 = keyed(a1, selfIds); const kOwn2 = keyed(a2, selfIds);
+      const underNew = la2.filter(([, t]) => sakeForms.some(([, , np]) => np && t.includes(np)));
+      const cardOf = (rec) => rec?.npcs?.find((n) => n.id === selfId)?.name; const lcb = leaves(clone(born));
+      const s9 = { card: { drop: [cardOf(c1), cardOf(r1)], back: [cardOf(c2), cardOf(r2)], dropThenNew: [cardOf(ca1), cardOf(a1)], second: [cardOf(ca2), cardOf(a2)] },
+        copyEqualBack: JSON.stringify(c2) === JSON.stringify(clone(born)),
+        drop: diffs(lcb, leaves(c1), pre, selfId, sakeIds, bareAlone), back: diffs(lcb, leaves(c2), pre, selfId, sakeIds, bareAlone), second: diffs(lcb, leaves(ca2), pre, selfId, sakeIds, bareAlone),
+        staleAfterSecond: leaves(ca2).filter(([q, t]) => !NAMEBEARING.test(q) && (t.includes(name) || t.includes(stripped))).length,
+        staleHomes: leaves(ca2).filter(([q, t]) => !NAMEBEARING.test(q) && (t.includes(name) || t.includes(stripped))).map(([q]) => { const m = /^\.relationships\[(\d+)\]/.exec(q); const g = /^\.npcs\[(\d+)\]\.goal/.exec(q); let tag = ''; if (m) { const e = ca2.relationships[Number(m[1])]; const ks = [e?.npc1Name, e?.npc2Name]; tag = ks.includes(NEW) ? (ks.some((k) => sakes.includes(k)) ? 'edge:self+sake' : 'edge:self') : 'edge:not-self'; tag += [e?.from, e?.to].includes(selfId) ? ' ids:self' : ''; } else if (g) { const n = ca2.npcs[Number(g[1])]; const w = /goal\.(short|long)/.exec(q)?.[1]; tag = n?.id === selfId ? 'goal:own-card' : (n?.goal?.intent?.[w]?.target?.id === selfId ? 'goal:keyed-to-self' : 'goal:other'); } return `${gen(q)} ${tag}`; }) };
+      const s7 = { drop: diffs(lp, l1, pre, selfId, sakeIds, bareAlone), back: diffs(lp, l2, pre, selfId, sakeIds, bareAlone), second: diffs(lp, la2, pre, selfId, sakeIds, bareAlone) };
+      out.people.push({ name, base, namesakes: sakes, ok, nameNow: r1.npcs[i]?.name, s7, s9,
+        fullBefore: fullBefore.length, fullBeforeInSentences: fullBefore.filter(([q]) => PROSE.test(gen(q))).length, fullLeft: fullLeft.length, fullLeftInSentences: fullLeftSent.length,
+        strippedBefore, strippedLeft: l1.filter(([, t]) => t.includes(stripped)).length, leavesMoved: moved.length, sentencesMoved: moved.filter(([q]) => PROSE.test(gen(q))).length,
+        keyedToSelf: kSelf0.length, keyedToSelfMoved: changed(kSelf0, kSelf1).length, keyedToNamesake: kSake0.length, keyedToNamesakeMoved: changed(kSake0, kSake1).length,
+        namesakeFormsBefore: sake0, namesakeFormsAfter: forms(l1), okBack, backEqual: JSON.stringify(r2) === JSON.stringify(pre), backLeavesDiffering: backDiff.length, backEx: backDiff.slice(0, 3).map(([q, t, u]) => `${gen(q)}: ${t.slice(0, 150)} => ${u.slice(0, 170)}`),
+        othersMovedByTheDrop: othersMoved(pre, r1, selfId, sakeIds), othersMovedByTheDropAndThePutBack: othersMoved(pre, r2, selfId, sakeIds),
+        // the person's OWN edge sentences by the ids: after the drop, and after the put-back (under the old bracketed name again = restored; under the bare base alone = left)
+        ownAfterTheDrop: { sentences: ownOf(r1).length, underTheOldBracketedName: ownOf(r1).filter((x) => oldForm(x.t)).length, underTheBareBase: ownOf(r1).filter((x) => bareAlone(x.t)).length },
+        ownAfterThePutBack: { underTheOldBracketedName: ownOf(r2).filter((x) => oldForm(x.t)).length, underTheBareBase: ownOf(r2).filter((x) => bareAlone(x.t)).length, atBirth: ownOf(pre).filter((x) => oldForm(x.t)).length },
+        second: { ok: ok3, keyedToNamesakeMoved: sakeMoved2.length, namesakeFormsBefore: forms(la1), namesakeFormsAfter: forms(la2), theNamesakeUnderTheNewName: underNew.length,
+          othersMoved: othersMoved(a1, a2, selfId, sakeIds),
+          // the renamed person's OWN sentences by the ids (edges that hold the person): under the old bracketed name, under the bare base alone, under the new name
+          ownEdgeSentences: own2.length, ownUnderTheOldBracketedName: [own1.filter((x) => oldForm(x.t)).length, own2.filter((x) => oldForm(x.t)).length],
+          ownUnderTheBareBase: [own1.filter((x) => bareAlone(x.t)).length, own2.filter((x) => bareAlone(x.t)).length], ownUnderTheBareBaseWhereTheEdgeHoldsNoNamesake: own2.filter((x) => !x.sake && bareAlone(x.t)).length,
+          ownUnderTheNewName: own2.filter((x) => x.t.includes(NEW)).length, ownGoalsKeyedToThePerson: [kOwn1.filter(([, t]) => ww(base).test(t)).length, kOwn2.filter(([, t]) => ww(base).test(t)).length, kOwn2.filter(([, t]) => t.includes(NEW)).length],
+          leftEx: own2.filter((x) => bareAlone(x.t)).slice(0, 2).map((x) => x.t.slice(0, 200)) },
+        leftEx: fullLeftSent.slice(0, 2).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`),
+        secondEx: [...sakeMoved2.slice(0, 1).map(([p, t]) => `goal ${p}: ${t} => ${kA2.find(([q]) => q === p)?.[1]}`), ...underNew.slice(0, 1).map(([q, t]) => `${gen(q)}: ${t.slice(0, 200)}`)] });
+    }
+    say(out);
+  }
+}, 7_200_000);

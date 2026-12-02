@@ -264,6 +264,35 @@ describe('Change Dock', () => {
     expect(screen.getByText(/source changed/i)).toBeTruthy();
   });
 
+  test('CUT-3 (FINAL 6 (6)): a staged rename the guard refused says the sentence every door says, never "Rename not applied"', () => {
+    renderWorkbench(null, {
+      ...savedSettlement,
+      pendingEditReceipts: [{
+        intentId: 'rename-refused',
+        ownerRef: { id: 'save:save-a', saveId: 'save-a' },
+        status: 'failed',
+        reason: 'name_taken',
+        domainReceipt: { reason: 'name_taken', collision: { name: 'Fang Sun', held: false, holder: 'Fang Sun (the stable keeper)', kind: 'person' } },
+      }],
+    });
+    expect(screen.getByText('Fang Sun is already how this town names Fang Sun (the stable keeper), so the name is unchanged.')).toBeTruthy();
+    expect(screen.queryByText(/Name taken/)).toBeNull();
+  });
+
+  test('CUT-3: the sentence is printed as the door words it, never re-worded as a code (a hyphenated name keeps its hyphen)', () => {
+    renderWorkbench(null, {
+      ...savedSettlement,
+      pendingEditReceipts: [{
+        intentId: 'rename-refused-hyphen',
+        ownerRef: { id: 'save:save-a', saveId: 'save-a' },
+        status: 'failed',
+        reason: 'name_taken',
+        domainReceipt: { reason: 'name_taken', collision: { name: "Aoife O'Brien-Kelly", held: true, holder: "Aoife O'Brien-Kelly", kind: 'person' } },
+      }],
+    });
+    expect(screen.getByText("Aoife O'Brien-Kelly is already the name of another person here, so the name is unchanged.")).toBeTruthy();
+  });
+
   test('does not turn a receipt with no outcome status into a fabricated failure', () => {
     renderWorkbench(null, {
       pendingEditReceipts: [{

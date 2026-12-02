@@ -1,0 +1,119 @@
+{
+ "unbracket-tip-8bb8d7418 C": {
+  "towns": 61,
+  "bracketedPeople": 126,
+  "withANamesake": 118,
+  "renameTaken": 126,
+  "nameNowTheBase": 126,
+  "oldFullNameInSentences": {
+   "before": 462,
+   "left": 0,
+   "peopleWithOneLeft": 0,
+   "townsWithOneLeft": 0
+  },
+  "oldFullNameAnywhereOutsideNameKeys": {
+   "before": 462,
+   "left": 0
+  },
+  "strippedPossessive": {
+   "before": 49,
+   "left": 0
+  },
+  "sentencesMoved": 489,
+  "goalsKeyedToTheNamesake": {
+   "count": 76,
+   "movedByTheBracketDrop": 0
+  },
+  "namesakeForms_fullAndPossessive": {
+   "before": [
+    437,
+    49
+   ],
+   "after": [
+    437,
+    49
+   ]
+  },
+  "backByteForByte": "8 of 126",
+  "theSecondAct": {
+   "taken": 126,
+   "goalsKeyedToTheNamesakeMoved": 0,
+   "peopleWithOne": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "peopleWithThat": 0,
+   "peopleWithEither": 0,
+   "townsWithEither": 0,
+   "namesakeFormsBefore": [
+    437,
+    49
+   ],
+   "namesakeFormsAfter": [
+    437,
+    49
+   ]
+  },
+  "leftExample": null,
+  "leftExampleWho": null,
+  "secondExample": null
+ },
+ "unbracket-tip-8bb8d7418 V": {
+  "towns": 67,
+  "bracketedPeople": 137,
+  "withANamesake": 129,
+  "renameTaken": 137,
+  "nameNowTheBase": 137,
+  "oldFullNameInSentences": {
+   "before": 537,
+   "left": 2,
+   "peopleWithOneLeft": 1,
+   "townsWithOneLeft": 1
+  },
+  "oldFullNameAnywhereOutsideNameKeys": {
+   "before": 537,
+   "left": 2
+  },
+  "strippedPossessive": {
+   "before": 78,
+   "left": 0
+  },
+  "sentencesMoved": 572,
+  "goalsKeyedToTheNamesake": {
+   "count": 74,
+   "movedByTheBracketDrop": 0
+  },
+  "namesakeForms_fullAndPossessive": {
+   "before": [
+    516,
+    73
+   ],
+   "after": [
+    516,
+    73
+   ]
+  },
+  "backByteForByte": "8 of 137",
+  "theSecondAct": {
+   "taken": 137,
+   "goalsKeyedToTheNamesakeMoved": 0,
+   "peopleWithOne": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "peopleWithThat": 0,
+   "peopleWithEither": 0,
+   "townsWithEither": 0,
+   "namesakeFormsBefore": [
+    516,
+    73
+   ],
+   "namesakeFormsAfter": [
+    516,
+    73
+   ]
+  },
+  "leftExample": [
+   ".relationships[].description: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the better of her.",
+   ".relationships[].tension: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be trusted. The answer took too long."
+  ],
+  "leftExampleWho": "dp-city-143 (Jingang): Rong Xu (the lady), beside Rong Xu",
+  "secondExample": null
+ }
+}

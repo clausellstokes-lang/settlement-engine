@@ -54,3 +54,6 @@ export function batchRefusalText(reason) {
     ? (ADVANCE_ERROR_TEXT[reason] || 'These changes could not be queued right now. Try again in a moment.')
     : null;
 }
+
+// CUT-3 (point 124d, K12-S23): the composer's naming guard (the domain's) and its wording, re-exported beside the refusal payloads
+export { withNamingGuard, namingTakenLine } from '../../edit/personNameRefusal.js';

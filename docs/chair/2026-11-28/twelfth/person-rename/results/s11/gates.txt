@@ -1,0 +1,26 @@
+# K12-S9 + S10 + S11 tip gates (code = 728fb6ccf), 19:14-19:50 UTC 2026-11-30
+## touching set (116 files, results/s9/touching-files.txt)
+ Test Files  2 failed | 114 passed (116)
+      Tests  4 failed | 2234 passed | 9 skipped (2247)
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+     × A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group
+     × A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named
+     × A7 the honesty figures are re-measured and the ride-along has its first population in the chain
+(the line's 4: the same titles and messages at 08bbea4e7)
+## VERIFY_DIST=1 engineChunkLazy, personRenameLazy, vendorPdfLazy, customContentCharsetLazy
+     × the engine chunk still exists (lazy) and remains large
+     × entry static closure raw bytes stay under the first-paint budget (1175492)
+     × entry static closure gzip bytes stay under 373999
+     × entry static closure Brotli bytes stay under 313994
+      Tests  4 failed | 96 passed (100)
+(vendorPdfLazy's 4, the line's)
+## tests/lint whole (sh scripts/gate-tail.sh npx vitest run tests/lint)
+ Test Files  3 failed | 234 passed (237)
+      Tests  4 failed | 3458 passed (3462)
+     × C1 — the live row set equals the frozen baseline in both directions
+     × GZIP sits inside the 1 % band around its committed figure
+     × RAW is EXACT: above fails, below demands the row be lowered
+     × ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+(the line's 4: results/s8/lint.txt)
+## typecheck:ratchet 167; typecheck:domain:strict 1,113; observed-shape 0; writer-reach 0; wiring-census --check verified; lighting walker 34 of 34 (963432f21)
+## first paint vs 08bbea4e7: raw 1,212,732 (+947) gzip 387,421 (+591) brotli 325,145 (+526); index +55 since K12-S9 (aiSlice.js's call passes the copy's two more rules)

@@ -184,6 +184,7 @@ import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import { BORDER, GOLD, GOLD_TXT, INK, MUTED, sans, serif_, FS, SP } from '../theme.js';
 import CardEditorDialog from './CardEditorDialog.jsx';
 import DecreeRegistryPage from './DecreeRegistryPage.jsx';
+import { personNamingCollision } from '../../domain/personRename.js'; // CUT-3 (K12-S23): the naming guard, lazy with this leaf
 
 /** @typedef {import('../../domain/edit/types.js').FieldDeclaration} FieldDeclaration */
 
@@ -526,7 +527,8 @@ export default function EditModeShell() {
   const addTo = (cardType) => (
     /** @param {Record<string, string>} values @param {object} pools */
     (values, pools) => stageAddDecreeIntent(
-      useStore.getState, useStore.setState, { cardType, values, pools },
+      // CUT-3 (K12-S23): the new person's name is checked at staging by the domain's own guard (this leaf is lazy)
+      useStore.getState, useStore.setState, { cardType, values, pools, namingCollision: (rec, name) => personNamingCollision(rec, name, useStore.getState()) },
     )
   );
 

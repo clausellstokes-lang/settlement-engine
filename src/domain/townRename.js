@@ -35,6 +35,8 @@
  * Pure: the record handed in is never mutated.
  */
 import { substituteWholeWord } from '../lib/wholeWord.js'; // K2-6: the leaf, never `narrativeMutations.js` (a lazy chunk)
+import { bareNameOf, laterMentionWords, qualifiedPossessiveOf } from '../data/people/personMention.js'; // K12-S2: the printed forms, by the leaf that prints them
+import { powerNameAfterArticle, powerNameWithArticle, powerPossessive, powerSentenceName } from '../data/people/powerSentenceName.js'; // K12-S2: a power's printed forms
 import { isEdited, rekeyUserEditOriginal } from './userEdits.js';
 import { deepClone } from './clone.js';
 import { derivedSettlementIdOf } from './settlementId.js'; // K6: the id a record derives, one rule with the normalize
@@ -52,7 +54,7 @@ export const TOWN_NAME_CONFIG_KEYS = Object.freeze(['config', '_config']);
 export const TOWN_NAME_CRISIS_KEYS = Object.freeze(['stress', 'stressors']);
 
 /** @param {unknown} v @returns {string} */
-const text = (v) => (typeof v === 'string' ? v.trim() : '');
+export const text = (v) => (typeof v === 'string' ? v.trim() : '');
 
 /**
  * THE OWNER's MARK, `nameSetByOwner` (point 124c (C); the twelfth chair's rulings of 20:17 and 21:20 UTC on 2026-11-29): a top-level key of the
@@ -107,7 +109,7 @@ export function configWithOwnerName(config, settlement) {
  * `scripts/check-observed-shape-readers.mjs`; the legacy top-level `factions` is not read, PEOPLE-5's FPZ).
  * @param {{ npcs?: unknown, institutions?: unknown, powerStructure?: { factions?: unknown } | null, spatialLayout?: { quarters?: unknown } | null }} s @returns {string[]}
  */
-function otherNamesOf(s) {
+export function otherNamesOf(s) {
   /** @type {string[]} */
   const out = [];
   /** @param {unknown} list @param {string[]} keys */
@@ -157,7 +159,7 @@ export function storedNamesOf(record) {
 }
 
 /** The shields of one rename: the record's stored names less the old and the new name. @param {unknown} record @param {string} from @param {string} to */
-const storedShieldsOf = (record, from, to) => storedNamesOf(record).filter((n) => n !== from && n !== to);
+export const storedShieldsOf = (record, from, to) => storedNamesOf(record).filter((n) => n !== from && n !== to);
 
 /** @param {string} str @returns {string} */
 const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -175,21 +177,30 @@ const maskDigits = (i) => { let n = i; let out = ''; do { out = String.fromCharC
 /** @param {string} digits @returns {number} */
 const unmaskDigits = (digits) => [...digits].reduce((n, c) => n * 255 + (c.charCodeAt(0) - 0xE001), 0);
 
+/** @typedef {{ from: string, to: string, shields: string[] }} RenameStep one form of the old name, what is written in its place, the stored names that shield it */
+
 /**
- * One sentence, the old name rewritten wherever it is not inside another stored name.
- * @param {string} sentence @param {string} oldName @param {string} newName @param {string[]} shields the names that hold it
+ * One sentence, each step's old form rewritten wherever it is not inside another stored name, IN ONE PASS (K12-S1, the
+ * thirteenth chair's ruling of 09:53 UTC on 2026-11-30, READER 124d's stopper): what a step writes is MASKED (the K2-9
+ * placeholder) from every later step, so a later form never finds the old name inside a new name that holds it ("Minghao Ma"
+ * -> "Old Minghao Ma" never writes "Old Old Minghao Ma"); a step's shields are restored after it, as the steps ran apart before.
+ * @param {string} sentence @param {RenameStep[]} steps
  * @returns {string}
  */
-function rewrite(sentence, oldName, newName, shields) {
+function rewrite(sentence, steps) {
   if (MASK_RANGE.test(sentence)) return sentence; // FAIL CLOSED (K2-9 (b)): a home already holding the mask's range
-  if (!shields.length) return substituteWholeWord(sentence, oldName, newName);
   /** @type {string[]} */
   const held = [];
-  let masked = sentence;
-  for (const name of shields) {
-    masked = masked.replace(new RegExp(escapeRegex(name), 'gu'), (m) => { held.push(m); return `\uE000${maskDigits(held.length - 1)}\uE000`; });
+  const mask = (/** @type {string} */ m) => { held.push(m); return `\uE000${maskDigits(held.length - 1)}\uE000`; };
+  const unmask = (/** @type {string} */ t, /** @type {(i: number) => boolean} */ keep) => t.replace(/\uE000([\uE001-\uE0FF]+)\uE000/gu, (/** @type {string} */ m, /** @type {string} */ d) => (keep(unmaskDigits(d)) ? m : held[unmaskDigits(d)]));
+  let out = sentence;
+  for (const { from, to, shields } of steps) {
+    const start = held.length;
+    for (const name of shields) out = out.replace(new RegExp(escapeRegex(name), 'gu'), mask);
+    const end = held.length;
+    out = unmask(substituteWholeWord(out, from, mask(to)), (i) => i < start || i >= end); // the step's shields back; what it wrote stays masked
   }
-  return substituteWholeWord(masked, oldName, newName).replace(/\uE000([\uE001-\uE0FF]+)\uE000/gu, (/** @type {string} */ _m, /** @type {string} */ d) => held[unmaskDigits(d)]);
+  return unmask(out, () => false);
 }
 
 /**
@@ -203,28 +214,29 @@ function rewrite(sentence, oldName, newName, shields) {
 export function townNameRewrite(settlement, oldName, newName) {
   if (!settlement || typeof settlement !== 'object') return null;
   const others = otherNamesOf(/** @type {Parameters<typeof otherNamesOf>[0]} */ (settlement));
-  return ruleOver([...others, ...storedShieldsOf(settlement, text(oldName), text(newName))], oldName, newName);
+  const { people, powers } = printedFormsOf(/** @type {Parameters<typeof printedFormsOf>[0]} */ (settlement)); // T2: every printed form shields (a power's "the Xiaxian Company")
+  const step = stepOver([...others, ...storedShieldsOf(settlement, text(oldName), text(newName))], oldName, newName, false, [...people, ...powers]);
+  return step ? ruleOf([step]) : null;
 }
 
 /**
- * THE SAME RULE FOR A PERSON's RENAME (point 124c, K2-10: the person's rename reaches the AI copy, with the town's shields). The
- * other stored names are the record's people, houses, powers and quarters, AND the town's own name, less the renamed person
- * itself (its entry, under its new name where the record handed in is renamed already, else under its old one). Where the old
- * name IS another stored name (two people of one name, a house of the same name, the town), nothing is rewritten (null).
- * @param {object} settlement the town's record (before or after the person's rename)
- * @param {string} oldName @param {string} newName
- * @returns {((v: unknown) => unknown) | null}
+ * EVERY OTHER FORM THE GENERATOR PRINTS THE RECORD's ENTITIES IN (K12-S2; T2), each from the function that prints it: a person's
+ * stripped possessive, bare base and later-mention words (`data/people/personMention.js`), a power's sentence name, article
+ * forms and possessive (`data/people/powerSentenceName.js`, from its generated label, `faction`; a legacy `name` shields by its
+ * stored letters). A house's prose forms are the twelve catalogue labels (`houseSentenceName.js`), none of which holds a
+ * person's or a town's name, so its stored name is its one form. Shields of a person's rename and of the town's.
+ * @param {{ npcs?: unknown, powerStructure?: { factions?: unknown } | null }} rec @param {number} [skip] a person left out (the renamed one)
+ * @returns {{ people: string[], powers: string[] }}
  */
-export function personNameRewrite(settlement, oldName, newName) {
-  if (!settlement || typeof settlement !== 'object') return null;
-  const from = text(oldName); const to = text(newName);
-  const rec = /** @type {Parameters<typeof otherNamesOf>[0] & { name?: unknown }} */ (settlement);
-  const people = Array.isArray(rec.npcs) ? rec.npcs.map((n) => text(n?.name)) : [];
-  const self = people.includes(to) ? people.indexOf(to) : people.indexOf(from);
-  const others = otherNamesOf({ ...rec, npcs: Array.isArray(rec.npcs) ? rec.npcs.filter((_n, i) => i !== self) : rec.npcs });
-  const town = text(rec.name);
-  const named = [...others, ...storedShieldsOf(rec, from, to)]; // the stopper: every stored name shields
-  return ruleOver(town ? [...named, town] : named, from, to);
+export function printedFormsOf(rec, skip = -1) {
+  /** @type {string[]} */ const people = [];
+  /** @type {string[]} */ const powers = [];
+  (Array.isArray(rec.npcs) ? rec.npcs : []).forEach((p, i) => { const n = text(p?.name); if (i !== skip && n) people.push(qualifiedPossessiveOf(n) || '', bareNameOf(n), ...laterMentionWords(n)); });
+  for (const f of Array.isArray(rec.powerStructure?.factions) ? rec.powerStructure.factions : []) {
+    const n = text(f?.faction);
+    if (n) powers.push(powerSentenceName(n), powerNameWithArticle(n), powerNameWithArticle(n, true), powerNameAfterArticle(n), powerPossessive(n));
+  }
+  return { people: people.filter(Boolean), powers: powers.filter(Boolean) };
 }
 
 /**
@@ -234,14 +246,28 @@ export function personNameRewrite(settlement, oldName, newName) {
  * @returns {((v: unknown) => unknown) | null}
  */
 function ruleOver(others, oldName, newName) {
+  const step = stepOver(others, oldName, newName);
+  return step ? ruleOf([step]) : null;
+}
+
+/**
+ * One step of the rule (K12-S1): null where nothing is rewritten. `claim`: a step whose two forms are equal still claims its
+ * form (it is written as it stands, and no later step of the pass rewrites it). `printed` (K12-S2): other entities' printed
+ * forms, which shield (each that holds the old name) and never make the step do nothing.
+ * @param {string[]} others @param {string} oldName @param {string} newName @param {boolean} [claim] @param {string[]} [printed]
+ * @returns {RenameStep | null}
+ */
+export function stepOver(others, oldName, newName, claim = false, printed = []) {
   const from = text(oldName);
   const to = text(newName);
-  if (!from || !to || from === to) return null;
+  if (!from || !to || (from === to && !claim)) return null;
   if (MASK_RANGE.test(from) || MASK_RANGE.test(to)) return null; // FAIL CLOSED (K2-9 (b)): a name holding the mask's range
   if (others.includes(from)) return null;
-  const shields = others.filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n);
-  return (v) => (typeof v === 'string' ? rewrite(v, from, to, shields) : v);
+  return { from, to, shields: [...others, ...printed].filter((n) => n !== from && substituteWholeWord(n, from, '\uE001') !== n) };
 }
+
+/** @param {RenameStep[]} steps @returns {(v: unknown) => unknown} */
+export const ruleOf = (steps) => (v) => (typeof v === 'string' ? rewrite(v, steps) : v);
 
 /**
  * THE CAMPAIGN's STORES THAT NAME ITS TOWNS (point 124c, K2-12: measured on observed-shape-corpus.mjs producer 2's campaign,

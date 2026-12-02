@@ -1,0 +1,33 @@
+# CUT-3 mutants on the final layout (the store's applyPersonRename; components/edit/personNameRefusal.js), each alone in a scratch worktree, restored
+G1	RED	Tests  3 failed | 4 passed (7)	the store asks no guard (the cascade called raw)
+G2	RED	Tests  3 failed | 26 passed (29)	the store drops the refusal it was handed (says nothing)
+G3	RED	Tests  1 failed | 6 passed (7)	the library asks no guard
+G4	RED	Tests  4 failed | 3 passed (7)	the guard reads `held` only (forms dropped)
+G5	RED	Tests  4 failed | 3 passed (7)	the guard reads `forms` only (held dropped)
+G6	RED	Tests  1 failed | 6 passed (7)	the guard trims nothing
+G7	RED	Tests  1 failed | 28 passed (29)	the editor maps the writer's refusal to rename_not_applied
+G8	RED	Tests  2 failed | 8 passed (10)	the holder's kind is always a person
+G9	RED	Tests  3 failed (3)	the line swaps held and form
+G10	RED	Tests  1 failed | 2 passed (3)	the Library row's line asks no guard
+N1	RED	Tests  7 failed | 11 passed (18)	a new person is checked with no stand-in (the holder excluded as self)
+N2	RED	Tests  1 failed | 6 passed (7)	ASSIGN to an unknown name names no one new
+N3	RED	Tests  2 failed | 5 passed (7)	a batch reads no earlier newcomer
+N4	RED	Tests  1 failed | 6 passed (7)	the composer's Apply unguarded
+N5	RED	Tests  1 failed | 6 passed (7)	the batch cart unguarded
+N6	RED	Tests  1 failed | 10 passed (11)	the shell hands no check to the add-person decree
+N7	RED	Tests  2 failed | 9 passed (11)	the binder ignores the check it is handed
+N8	RED	Tests  2 failed | 16 passed (18)	the create errand's line falls to the map (no holder named)
+ tests/components/personNamingRefusal.test.jsx      |  2 +-
+ tests/components/personRenameRefusalLine.test.jsx  |  2 +-
+N9	RED	Tests  1 failed | 15 passed (16)	the Surveyor applies unguarded (killed by the panel test added after its first run SURVIVED)
+
+# G4 (the reader's holes; F3; the trim) at cf4cae77e
+X3	RED	Tests  1 failed | 6 passed (7)	the person-holds guard dropped
+X11	RED	Tests  1 failed | 6 passed (7)	a reference matched case-blind
+X12	RED	Tests  1 failed | 6 passed (7)	a reference matched untrimmed
+X13	RED	Tests  1 failed | 6 passed (7)	a blocked reference home falls to the prose walk
+X19	RED	Tests  1 failed | 6 passed (7)	the holders asked of the COPY
+F3a	RED	Tests  1 failed | 6 passed (7)	the list loses a name field (via)
+F3b	RED	Tests  1 failed | 6 passed (7)	the list gains a field no pass asks
+G6	RED	Tests  1 failed | 6 passed (7)	the guard trims nothing
+G8 re-run after holderOf read no institutions[] and no factions[].name (the ruin roster, the observed-shape gate): RED, Tests 2 failed | 8 passed (10)

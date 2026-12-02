@@ -55,7 +55,7 @@ import {
 } from './eventComposer/EventComposerConstants.js';
 // Clock-bound queue-refusal + batch-outcome helpers (store-hooks-state-1) — the
 // DM's-order-is-sacred surfacing, kept out of this file for the max-lines split.
-import { applyRefusalPayload, applyRefusalMessage, batchApplyOutcome, batchRefusalText } from './eventComposer/applyOutcome.js';
+import { applyRefusalPayload, applyRefusalMessage, batchApplyOutcome, batchRefusalText, withNamingGuard, namingTakenLine } from './eventComposer/applyOutcome.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { firstPowerOf, powerOrderOf } from '../../domain/people/cardPowers.js';
@@ -738,7 +738,7 @@ export default function EventComposer({ onLink = null }) {
         pendingPreview={pendingPreview}
         dismissPreview={dismissPreview}
         onPreview={onPreview}
-        onApply={onApply}
+        onApply={() => withNamingGuard(settlement, [assembleEvent()], (c) => setApplyRefusal(applyRefusalPayload({ veto: { code: 'npc_name_taken', detail: namingTakenLine(c) } }, currentKey)), onApply, useStore.getState())} // CUT-3 (K12-S23, K12-S26: the copy's text too)
         onAddToBatch={() => { setStaged(prev => [...prev, assembleEvent()]); setTarget(''); setDesc(''); setPartyCaused(false); setSwapWithNpcId(''); setCustomResourceName(''); setSessionEventId(mintComposeEventId()); }}
       />
 
@@ -765,11 +765,11 @@ export default function EventComposer({ onLink = null }) {
           settlement={settlement}
           phase={phase}
           pendingBatchPreview={pendingBatchPreview}
-          refusalNotice={batchRefusalText(batchRefusal)}
+          refusalNotice={batchRefusal?.line || batchRefusalText(batchRefusal)}
           onRemove={(i) => { setBatchRefusal(null); setStaged(prev => prev.filter((_, idx) => idx !== i)); }}
           onClear={() => { setBatchRefusal(null); setStaged([]); dismissBatchPreview(); }}
           onPreview={() => previewBatch(staged)}
-          onApply={() => {
+          onApply={() => withNamingGuard(settlement, staged, (c) => setBatchRefusal({ line: namingTakenLine(c) }), () => { // CUT-3 (K12-S23): the cart kept
             // A clock-bound queue refusal with nothing landed KEEPS the staged
             // batch and surfaces the reason (store-hooks-state-1); a commit fires
             // one staleness notice (skipped when the batch only queued).
@@ -779,7 +779,7 @@ export default function EventComposer({ onLink = null }) {
             setBatchRefusal(null);
             if (o.fireStale && narrated) setStaleNotice({ label: `${staged.length} changes` });
             setStaged([]);
-          }}
+          }, useStore.getState())}
         />
       )}
 

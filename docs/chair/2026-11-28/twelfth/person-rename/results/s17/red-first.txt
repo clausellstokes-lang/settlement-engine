@@ -1,0 +1,15 @@
+# K12-S17 red first at a9652ae56's src, 23:31 UTC 2026-12-01
+     × C dp-thorp-109: "Gregor Weber" renamed to a free name: his exact-name references follow; a power's stays; a "who" naming him BESIDE another party follows by the record's keyed rule (K12-S17, the fifth reader's stopper; it re-pins this branch's own K12-S15 pin); the rest of the copy equals the record 41ms
+     × C dp-hamlet-118 shape: "Itzel Hau (the alewife) and Jade Ahau" beside the namesake "Itzel Hau (the innkeeper)": the drop, the put-back, the drop again, then a free name: the two-party who follows each act; the namesake's never moves; no bracket is doubled; back byte for byte 34ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: the friction points' parties: the whole name and the two-party text follow: expected [ 'Odalric Venn', …(1) ] to deeply equal [ 'Odalric Venn', …(1) ]
+AssertionError: after "Fang Sun (the dairy farmer)" -> "Fang Sun": expected [ …(2) ] to deeply equal [ 'Fang Sun and Peiyun Yang', …(1) ]
+      Tests  2 failed | 25 passed (27)
+exit=1
+     × (5) K12-S17, every leaf of the copy and its daily life: after a free name no leaf carries the old full name or its stripped possessive; after any act no NAME REFERENCE does (a two-party `who` included); no bracket doubled anywhere 16ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: after a free name: expected [ …(29) ] to deeply equal []
+      Tests  1 failed | 7 passed (8)
+exit=1
+
+## the exhaustive probe (tools/k12s17-probe.test.js.txt), the line beside a9652ae56: results/s17/probe/analysis-a9652ae56.json

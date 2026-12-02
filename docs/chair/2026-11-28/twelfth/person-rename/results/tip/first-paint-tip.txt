@@ -1,0 +1,9 @@
+     5362     2610     2244  content-identity-BiMB_uYV.js
+   163954    49152    40385  data-DNaCoAnN.js
+   330307   106203    89308  engine-core-CrTwJvuG.js
+   487296   155176   128935  index-BVppRoWz.js
+     5647     2836     2562  kernel-3OVgcuBd.js
+     3579     1472     1319  vendor-icons-aOW4IQH8.js
+   193176    60454    52076  vendor-react-DsScxBXT.js
+    17046     7106     6420  vendor-state-DXnjcO3h.js
+TOTAL files 8 raw 1206367 gzip 385009 brotli 323249

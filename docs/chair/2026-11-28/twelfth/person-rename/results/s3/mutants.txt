@@ -1,0 +1,56 @@
+# K12-S3 mutants, each planted alone in the cure (factionRename.js :: withLaterMentions), 12:25 UTC 2026-11-30; test: personRenameReachesSentences
+## S3-M1 the gate dropped (no secondMentions check): exit 1; Tests  3 failed | 29 passed (32)
+     × a rename back (A to B to A) is byte for byte (both towns)
+     × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames)
+     × FAIL CLOSED: a later word another stored name in the sentence holds (a house "Weber Mill") is left to the rule; and a word the generator's own function does not r
+## S3-M2 the held-word check dropped: exit 1; Tests  1 failed | 31 passed (32)
+     × FAIL CLOSED: a later word another stored name in the sentence holds (a house "Weber Mill") is left to the rule; and a word the generator's own function does not r
+## S3-M3 the placeholder dropped (the expanded full name rides the rule): exit 1; Tests  1 failed | 31 passed (32)
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the gen
+## S3-M4 no full-name branch (a one-word name's later mention): exit 1; Tests  1 failed | 31 passed (32)
+     × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte
+## S3-M5 the cards not snapshotted (the cascade's renamed records read): exit 1; Tests  6 failed | 26 passed (32)
+     × the Library's immutable form (npcRenameChanges) moves the same sentences and never mutates its input
+     × a rename back (A to B to A) is byte for byte (both towns)
+     × C dp-thorp-109: "... Gregor Weber's seal ...; Weber needs ..." follows: "... Odalric Venn's seal ...; Venn needs ..."; back byte for byte
+     × C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte
+     × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the gen
+## S3-M6 the renamed cards not used (the old cards re-shorten): exit 1; Tests  4 failed | 28 passed (32)
+     × C dp-thorp-109: "... Gregor Weber's seal ...; Weber needs ..." follows: "... Odalric Venn's seal ...; Venn needs ..."; back byte for byte
+     × C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte
+     × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the gen
+# K12-S3 mutants RE-RUN on the final wrapper (a first mention in the stripped possessive; every own mention a placeholder), 12:49 UTC
+## S3-M1 the gate dropped: exit 1; Tests  5 failed | 28 passed (33)
+     × a rename back (A to B to A) is byte for byte (both towns)
+     × THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a 
+     × THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written on
+     × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole
+     × FAIL CLOSED: a later word another stored name in the sentence holds (a house "Weber Mill") is left to the rule; and a word the generator's own
+## S3-M2 the held-word check dropped: exit 1; Tests  1 failed | 32 passed (33)
+     × FAIL CLOSED: a later word another stored name in the sentence holds (a house "Weber Mill") is left to the rule; and a word the generator's own
+## S3-M3 the placeholder dropped: exit 1; Tests  2 failed | 31 passed (33)
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessi
+     × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ..
+## S3-M4 no full-name branch: exit 1; Tests  1 failed | 32 passed (33)
+     × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte
+## S3-M5 the cards not snapshotted: exit 1; Tests  8 failed | 25 passed (33)
+     × the Library's immutable form (npcRenameChanges) moves the same sentences and never mutates its input
+     × a rename back (A to B to A) is byte for byte (both towns)
+     × "Ana Ford (the Masao Deng widow)" prints "Ana Ford the Masao Deng widow's": renaming Masao Deng leaves it whole
+     × C dp-thorp-109: "... Gregor Weber's seal ...; Weber needs ..." follows: "... Odalric Venn's seal ...; Venn needs ..."; back byte for byte
+     × C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte
+     × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessi
+     × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ..
+## S3-M6 the old cards re-shorten: exit 1; Tests  5 failed | 28 passed (33)
+     × C dp-thorp-109: "... Gregor Weber's seal ...; Weber needs ..." follows: "... Odalric Venn's seal ...; Venn needs ..."; back byte for byte
+     × C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte
+     × a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte
+     × V dp-city-78: a BRACKETED name's later possessive ("as Koh's own") follows, and back byte for byte (the full name, never its stripped possessi
+     × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ..
+## S3-M7 the stripped possessive is no first mention: exit 1; Tests  1 failed | 32 passed (33)
+     × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ..
+## S3-M8 the first own mention rides the rule (not a placeholder): exit 1; Tests  1 failed | 32 passed (33)
+     × C dp-metropolis-98: a FIRST mention in the stripped possessive ("Hildigunn Illugason the exchange master's surety ...; Illugason would like ..

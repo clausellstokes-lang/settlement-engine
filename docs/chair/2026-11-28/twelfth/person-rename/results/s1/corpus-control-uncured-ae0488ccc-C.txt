@@ -1,0 +1,15 @@
+== C: towns 750, renames 9276 (bracketed old 504, plain old 8772), people 2319
+  wrong against the oracle: 7718 renames, 18542 leaves
+   WRONG dp-thorp-1 Old Dominik Bauer ['.npcs[0].goal.long: Repay Old Old Dominik Bauer in full, and owe nobody anything again.']
+   WRONG dp-thorp-1 Dominik Bauer II ['.npcs[0].goal.long: Repay Dominik Bauer II II in full, and owe nobody anything again.']
+   WRONG dp-thorp-1 Dominik Bauer (the elder) ['.npcs[0].goal.long: Repay Dominik Bauer (the elder) in full, and owe nobody anything again.']
+   WRONG dp-thorp-1 Sir Dominik Bauer (the elder) ['.npcs[0].goal.long: Repay Sir Sir Dominik Bauer (the elder) in full, and owe nobody anything again.']
+   WRONG dp-thorp-13 Old Eochaidh O'Connor [".npcs[1].goal.long: Be remembered alongside Old Old Eochaidh O'Connor as one of the best at the work."]
+   WRONG dp-thorp-13 Eochaidh O'Connor II [".npcs[1].goal.long: Be remembered alongside Eochaidh O'Connor II II as one of the best at the work."]
+  back byte for byte: 5827 of 9276
+  back exceptions: {'OTHER': 3447, 'FULL-POSSESSIVE (named)': 2}
+   BACK dp-thorp-1 Dominik Bauer -> Dominik Bauer (the elder) | .relationships[1].description: Rosamund Weber still keeps Dominik Bauer's hours and his ledger format. Everyone who deals with Rosamund Weber recognises the teacher. => Rosamund Weber still keeps Dominik Bauer the elder's hours and his ledger format. Everyone 
+   BACK dp-thorp-1 Dominik Bauer -> Sir Dominik Bauer (the elder) | .npcs[0].goal.long: Repay Dominik Bauer in full, and owe nobody anything again. => Repay Sir Dominik Bauer in full, and owe nobody anything again.
+   BACK dp-thorp-13 Eochaidh O'Connor -> Sir Eochaidh O'Connor (the elder) | .npcs[1].goal.long: Be remembered alongside Eochaidh O'Connor as one of the best at the work. => Be remembered alongside Sir Eochaidh O'Connor as one of the best at the work.
+   BACK dp-thorp-13 Brian Walsh -> Sir Brian Walsh (the elder) | .npcs[0].goal.short: Ask Brian Walsh for advice on one hard decision this season. => Ask Sir Brian Walsh for advice on one hard decision this season.
+   BACK dp-thorp-14 Stephanos Alexios -> Sir Stephanos Alexios (the elder) | .npcs[1].goal.short: Keep Stephanos Alexios from getting the thing they want most this season. => Keep Sir Stephanos Alexios from getting the thing they want most this season.

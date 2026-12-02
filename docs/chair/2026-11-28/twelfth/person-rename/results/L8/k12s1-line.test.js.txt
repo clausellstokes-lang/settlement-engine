@@ -1,0 +1,49 @@
+// SCRATCH PROBE (not committed; K12-S1's "ALSO MEASURE, do not cure"): does the LINE's own town rename (renameTownInRecord) or a
+// power's rename (applyFactionRenameToSettlement) write a doubled name when the new name holds the old one? Over plan-C and
+// plan-V (FROM..TO), each town renamed to `Old ${name}` and `${name} Reach`, each power to `Old ${name}` and `${name} Reformed`,
+// judged against the same rename to a neutral name (the oracle, swapped textually); the rename back compared byte for byte.
+import { appendFileSync, readFileSync } from 'node:fs';
+import { it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { renameTownInRecord } from '../../src/domain/townRename.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const swap = (t, Z, B) => t.split(Z).join(B);
+const judge = (s, rename, A, B, Z) => {
+  const got = rename(clone(s), A, B); const ora = rename(clone(s), A, Z);
+  const g = leaves(got); const o = leaves(ora);
+  if (g.length !== o.length) return { wrong: [['LEN', `${g.length} vs ${o.length}`]], back: false };
+  const wrong = g.filter(([p, v], i) => v !== swap(o[i][1], Z, B));
+  const back = rename(clone(got), B, A);
+  return { wrong, back: JSON.stringify(back) === JSON.stringify(s) };
+};
+const town = (s, A, B) => renameTownInRecord(s, A, B);
+const power = (s, A, B) => { applyFactionRenameToSettlement(s, A, B); return s; };
+it('k12s1 line', async () => {
+  await loadGenerationLawPayloads();
+  for (const k of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-${k}.json`, 'utf8'));
+    const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length);
+    for (let i = from; i < to && i < plan.length; i += 1) {
+      const row = plan[i];
+      const s = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+      const out = { k, seed: row.seed, cases: [] };
+      const name = String(s.name || '');
+      for (const B of [`Old ${name}`, `${name} Reach`]) {
+        const { wrong, back } = judge(s, town, name, B, 'Quillmarsh');
+        out.cases.push({ kind: 'town', A: name, B, wrong: wrong.length, ex: wrong.slice(0, 2).map(([p, v]) => `${p}: ${v.slice(0, 200)}`), back });
+      }
+      for (const f of (s.powerStructure?.factions || [])) {
+        const A = String(f.faction ?? f.name ?? ''); if (!A) continue;
+        for (const B of [`Old ${A}`, `${A} Reformed`]) {
+          const { wrong, back } = judge(s, power, A, B, 'The Quill Compact');
+          out.cases.push({ kind: 'power', A, B, wrong: wrong.length, ex: wrong.slice(0, 2).map(([p, v]) => `${p}: ${v.slice(0, 200)}`), back });
+        }
+      }
+      appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+    }
+  }
+}, 7_200_000);

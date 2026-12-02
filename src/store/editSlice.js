@@ -72,13 +72,15 @@ export const EDITOR_MODE_PREF_KEY = 'editorMode';
 
 /**
  * The closed refusal set, EXPORTED so a test asserts it in both directions rather than
- * re-typing it. SEVEN, frozen, in `compareCodepoint` order. `rename_not_applied` is
+ * re-typing it. EIGHT, frozen, in `compareCodepoint` order. `rename_not_applied` is
  * not a new word: it is the spelling the estate's own dispatcher already derived from
- * the same writer (settlementPendingEdits.js:321).
+ * the same writer (settlementPendingEdits.js:321). `name_taken` (CUT-3, point 124d) is the
+ * declared writer's refusal of a person's name another entity of the town goes by; it
+ * carries the writer's `collision` (what the name already names) for the door's line.
  * @type {readonly string[]}
  */
 export const PLAIN_EDIT_REFUSALS = Object.freeze([
-  'canon_locked', 'invalid_op', 'no_save', 'not_a_draft_field',
+  'canon_locked', 'invalid_op', 'name_taken', 'no_save', 'not_a_draft_field',
   'rename_not_applied', 'undeclared_field', 'unknown_target',
 ]);
 
@@ -274,7 +276,7 @@ function soleIndexOf(rows, entityId) {
  * @param {Readonly<{key: string, cardType: string, entityId: string, field: string}>} coords
  * @param {unknown} value @param {object} layerOp
  * @returns {Promise<{ok: true, saveId: string, keys: string[], layer: object}
- *                  | {ok: false, reason: string}>}
+ *                  | {ok: false, reason: string, collision?: object}>} `collision` with `name_taken` only (CUT-3)
  */
 async function applyCascadeEdit(get, set, coords, value, layerOp) {
   const action = CASCADE_WRITERS[`${coords.cardType}:${coords.field}`];
@@ -287,7 +289,9 @@ async function applyCascadeEdit(get, set, coords, value, layerOp) {
   // seam to keep it off first paint, so the write lands a microtask later; reading the
   // roster off the un-awaited call would score every real rename as a refusal while
   // the write still landed - a FALSE REFUSAL over a REAL WRITE.
-  await CASCADE_DISPATCH[action](get, index, value);
+  const outcome = await CASCADE_DISPATCH[action](get, index, value);
+  // CUT-3 (K12-S21): the declared writer REFUSED a name another entity of the town goes by, and says which (`refused`)
+  if (outcome && typeof outcome === 'object' && outcome.refused) return { ok: false, reason: 'name_taken', collision: outcome.refused };
 
   // ⛔ READ BACK. The writer returns a bare `false` for five different causes and names
   // none of them, so the record is re-resolved and compared; this is the same
@@ -655,7 +659,7 @@ const DM_MINT_KIND = 'minted';
  * @type {readonly string[]}
  */
 export const ADD_DECREE_REFUSALS = Object.freeze([
-  'invalid_op', 'no_save', 'no_seed', 'not_staged', 'stale_vocabulary', 'unknown_target',
+  'invalid_op', 'name_taken', 'no_save', 'no_seed', 'not_staged', 'stale_vocabulary', 'unknown_target',
 ]);
 
 /** One shared frozen empty list, returned BY IDENTITY for every card with no add-op. */
@@ -802,12 +806,12 @@ function mintNewcomerId(seed, layer, decrees) {
  *
  * @param {Function} get @param {Function} set
  * @param {{cardType: string, values: object, pools: object, orderedAt?: string, when?: object,
- *   addedBy?: string}} request
+ *   addedBy?: string, namingCollision?: (record: unknown, name: string) => object | null}} request
  *   `pools` is the live pool catalogue, `<pool name> -> readonly values`; `orderedAt` is the
  *   caller's stamp (HZ-STAMP) and an absent one is read from the clock HERE, in the command
  *   that writes it; `addedBy` is a `DECREE_AUTHORS` member and an absent one reads `dm`.
  * @returns {{ok: true, saveId: string, decreeId: string, op: object, decrees: readonly object[]}
- *          |{ok: false, reason: string, errors: readonly string[]}} NEITHER branch throws; on
+ *          |{ok: false, reason: string, errors: readonly string[], collision?: object}} NEITHER branch throws; on
  *   `ok:false` the store is unchanged and no argument is mutated.
  */
 export function stageAddDecreeIntent(get, set, request) {
@@ -841,6 +845,14 @@ export function stageAddDecreeIntent(get, set, request) {
   if (op === null) return refuseAdd('invalid_op');
   const verdict = validateOp(op, null);
   if (verdict.ok === false) return refuseAdd('invalid_op', verdict.errors);
+
+  // 4b. CUT-3 (point 124d; K12-S22 (3), K12-S23): A NEW PERSON's NAME another entity of the town already goes by is refused
+  //     at staging, by the domain's check the door hands in (`personRename.js :: personNamingCollision`: this module imports
+  //     no rename module, and the door loads it lazily). The refusal carries what the name already names, for the door's line.
+  if (cardType === 'npc' && typeof request?.namingCollision === 'function') {
+    const collision = request.namingCollision(record, String(/** @type {{name?: unknown}} */ (request.values)?.name ?? ''));
+    if (collision) return { ...refuseAdd('name_taken'), collision };
+  }
 
   // 5. THE VOCABULARY, through EM-C1's own resolver against the caller's catalogue.
   const resolution = /** @type {{ok: boolean, missing?: string, was?: string}} */ (

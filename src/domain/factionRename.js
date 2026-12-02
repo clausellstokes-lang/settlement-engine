@@ -93,6 +93,10 @@
  * PURE. No store, no persistence, no React. Callers own the write-back.
  */
 
+import { substituteWholeWord } from '../lib/narrativeMutations.js';
+import { printedFormsOf, storedNamesOf } from './townRename.js';
+import { edgeEndsOf, goalKeyedTo, personBareNameRewrite, personHoldsNameAlone, personNameRefusal, personNameRewrite, personNamesBefore, personRenameCollision } from './personRename.js'; // K12 (point 124d): the person's generated sentences, the town's one rule (K12-SIZE: its own lazy module)
+import { bareNameOf, laterMentionWords, qualifiedPossessiveOf, secondMentions, SENTENCE_BREAK } from '../data/people/personMention.js'; // K12-S3: the generator's later mention
 import { deepClone } from './clone.js';
 import { factionIdFromName } from '../lib/entities.js';
 // 124e-12 (2): THE ONE MATCHER of a power's name in text, shared with the rename's door (`powerNameHeld.js`)
@@ -108,7 +112,7 @@ import { formVerdicts } from './seat/formVerdicts.js';
 import { formSlotOf } from './seat/seatTable.js';
 import { rewriteTransferForm } from './seat/holderOfSeat.js';
 import { SOVEREIGN_WORDS } from './facts/sovereign.js';
-import { rekeyUserEdit, walkUserEdits } from './userEdits.js';
+import { isEdited, rekeyUserEdit, rekeyUserEditOriginal, walkUserEdits } from './userEdits.js'; // K12: isEdited, rekeyUserEditOriginal (the town's rule)
 import { BACKS_PATH, CAST_EDIT_PATH, rekeyBacksLine, rekeyCastLine } from './userEditLines.js';
 
 /**
@@ -176,7 +180,27 @@ const NPC_CASCADE_BUCKETS = Object.freeze([
   // RUNG1B-F7: the crisis cast names people (CRISIS_CAST_HOMES).
   'stress',
   'stressors',
+  // K12 (point 124d): the person's generated sentences outside those buckets (PERSON_SENTENCE_HOMES), and the town's edit
+  // ledger, whose ORIGINALS of the settlement-root homes (`pressureSentence`, `prominentRelationship.phrasing`) follow them.
+  'prominentRelationship',
+  'pressureSentence',
+  '_userEdits',
 ]);
+
+/**
+ * THE PERSON's GENERATED SENTENCE HOMES (K12, point 124d; the owner left K12 to the chair by name, 02:04 UTC on 2026-11-30, and
+ * the chair decided the TOWN's rule: `docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md` on lane/chair-2026-11-08). By a
+ * sweep of every birth of plan-C and plan-V (`docs/chair/2026-11-28/twelfth/rename-tail/K12-MEASURE.md`): every stored string
+ * that names a person outside the name keys. Each is passed through `townRename.js :: personNameRewrite`, the town's shielded,
+ * fail-closed whole-word rule (every other person's, house's and power's name and the town's shield it; nothing moves where
+ * the old name IS another stored name), which knows the full name and the bracketed name's stripped possessive.
+ */
+const PERSON_SENTENCE_HOMES = Object.freeze({
+  relationships: Object.freeze(['description', 'tension']),
+  npcGoal: Object.freeze(['short', 'long']),
+  npcSecret: Object.freeze(['what', 'stakes']),
+  prominentRelationship: Object.freeze(['full', 'phrasing', 'tension']),
+});
 
 /**
  * THE HOMES OF THE CRISIS CAST (RUNG1B-F7). `resolveCrisisCast` writes `cast` on
@@ -275,7 +299,7 @@ const NPC_FACTION_FIELDS = Object.freeze([
   // faction lane's ALREADY-RATIFIED prose policy (the same policy that moves
   // secret.what and secret.stakes on these very records); the owner gate recorded in
   // NPC_NON_CASCADED_SURFACES governs rewriting prose about a PERSON during a PERSON
-  // rename, which is a different lane and is untouched here.
+  // rename, which is a different lane and is untouched here (K12 has since ruled that gate: NPC_SENTENCE_SURFACES).
   { parent: null, key: 'role', kind: 'prose',
     why: 'the character\'s title is faction-token prose ("Thieves\' Guild Master"); leaving it stale renders a member chip that still names the dissolved faction' },
   // ADDED 2026-09-30, the same latent class as role and the (retired) factionGoal above: npcGenerator's
@@ -466,8 +490,9 @@ export const NON_CASCADED_SURFACES = Object.freeze([
  * holding the dead name on every reloaded save. That member copy is what the
  * dossier renders as a faction member chip (tabs/RelationshipsTab.jsx).
  *
- * KEY SURFACES ONLY. Every entry is an exact-name join; the prose that NAMES a
- * character is ruled out in writing below rather than substituted.
+ * KEY SURFACES ONLY. Every entry is an exact-name join. The GENERATED prose that
+ * names a character is its own declared list, NPC_SENTENCE_SURFACES (K12, point
+ * 124d), and the prose still exempted is ruled out in writing below.
  *
  * @type {ReadonlyArray<{ path: string, kind: 'key' | 'prose', why: string }>}
  */
@@ -485,43 +510,55 @@ export const NPC_RENAME_SURFACES = Object.freeze([
 ]);
 
 /**
+ * THE PERSON's GENERATED SENTENCES (K12, point 124d; OWNER-ANSWERS-2026-11-30.md: the town's rule). The denominator of the
+ * person's rename beside its JOINS (NPC_RENAME_SURFACES, every one an exact-name join): the paths whose generated sentences
+ * `applyNpcRenameToSettlement` rewrites by `townRename.js :: personNameRewrite` (the town's shielded, fail-closed rule: the
+ * full name and the bracketed name's stripped possessive), and the prominent tie's two ends by equality.
+ * THE DM's OWN WORDS ARE NEVER REWRITTEN, ON ANY PATH (the town's rule, K2-3 (A), `townRename.js :: renameTownInRecord`): a
+ * home the DM EDITED (any path its entity's ledger holds, registered editable or not) keeps its field and its ledger `value`
+ * as typed; only the ledger's `originalValue`, the ENGINE's sentence, follows (`rekeyUserEditOriginal`), so a revert prints
+ * the generated sentence under the new name. The DM's notes, canon and chronicle are no home here, so nothing reaches them.
+ * @type {ReadonlyArray<{ path: string, kind: 'key' | 'prose', why: string }>}
+ */
+export const NPC_SENTENCE_SURFACES = Object.freeze([
+  { path: `${NPC_HOMES[0]}.secret.what`, kind: 'prose', why: 'the secret names the characters it implicates; a registered EDITABLE path: an edited home keeps the DM\'s words, its original follows' },
+  { path: `${NPC_HOMES[0]}.secret.stakes`, kind: 'prose', why: 'the stakes sentence names who would pay to bury the secret' },
+  { path: `${NPC_HOMES[0]}.goal.short`, kind: 'prose', why: 'the short goal names the people it binds (its durable join stays goal.intent.short.target.id); a registered EDITABLE path' },
+  { path: `${NPC_HOMES[0]}.goal.long`, kind: 'prose', why: 'the long goal names the people it binds (its durable join stays goal.intent.long.target.id)' },
+  { path: 'relationships[].description', kind: 'prose', why: 'the relationship paragraph names both ends' },
+  { path: 'relationships[].tension', kind: 'prose', why: 'the tension line names both ends' },
+  { path: 'prominentRelationship.npc1', kind: 'key', why: 'the first end of the prominent tie, by equality' },
+  { path: 'prominentRelationship.npc2', kind: 'key', why: 'the second end of the prominent tie, by equality' },
+  { path: 'prominentRelationship.full', kind: 'prose', why: 'the quoted relationship description' },
+  { path: 'prominentRelationship.tension', kind: 'prose', why: 'the quoted tension line' },
+  { path: 'prominentRelationship.phrasing', kind: 'prose', why: 'the overview line drawn from that record; a registered EDITABLE path: an edited home keeps the DM\'s words, its original follows' },
+  { path: 'pressureSentence', kind: 'prose', why: 'the pressure line can name a character; a registered EDITABLE path: an edited home keeps the DM\'s words, its original follows' },
+]);
+
+/**
  * The ledger of stored fields that DO hold a character's name and are left
- * alone. Every one of them is PROSE, and the ruling is the same for all:
+ * alone. Every one of them is PROSE.
  *
- *   NO RENAME LANE HAS EVER REWRITTEN GENERATED PROSE ABOUT A PERSON. The
- *   faction cascade substitutes faction names into prose under a ratified
- *   policy (see FACTION_RENAME_SURFACES' prose entries); that policy was
- *   decided for organizations and does not extend itself to people. Making a
- *   character rename rewrite the generated sentences about that character is
- *   NEW CAPABILITY rather than repair of the two-lane divergence this module
- *   closes, so it is owner-gated and recorded here rather than taken silently.
- *   Until it is ruled, these fields keep the name the generator wrote — stale
- *   after a rename, and deliberately so.
+ *   THE HISTORY OF THIS LEDGER. No rename lane rewrote generated prose about a
+ *   person: the faction cascade's prose policy was ratified for organizations
+ *   only, and making a character rename rewrite the generated sentences about
+ *   that character was NEW CAPABILITY, owner-gated and recorded here rather than
+ *   taken silently (fourteen rows). K12 RULED IT: the owner left the question to
+ *   the chair by name (02:04 UTC on 2026-11-30), and the chair decided the
+ *   TOWN's rule (`docs/chair/2026-11-28/twelfth/OWNER-ANSWERS-2026-11-30.md` on
+ *   lane/chair-2026-11-08): a person's rename moves the GENERATED sentences
+ *   about that person, with the town's shields and do-nothing rule, and never
+ *   the DM's own words. Point 124d moved twelve rows, by this ledger's own door,
+ *   to NPC_SENTENCE_SURFACES. The two below stay: the contact sentence, and the
+ *   generation receipt, which is history.
  *
  * @type {ReadonlyArray<{ path: string, why: string }>}
  */
 export const NPC_NON_CASCADED_SURFACES = Object.freeze([
-  { path: `${NPC_HOMES[0]}.secret.what`, why: 'the secret is generated prose that names the characters it implicates; prose policy for people is owner-gated (see above)' },
-  { path: `${NPC_HOMES[0]}.secret.stakes`, why: 'the stakes sentence names who would pay to bury the secret; prose policy for people is owner-gated' },
-  // ALLEGIANCE-CAR4 (2026-11-09): the goals rebuilt name the people a goal binds (the card above, the tie's other end, the
-  // handler, a pursuit's target); the simulation's join is the durable id in `goal.intent.*.target`, never the name.
-  { path: `${NPC_HOMES[0]}.goal.short`, why: 'the short goal is generated prose that names the people it binds (its durable join is goal.intent.short.target.id); prose policy for people is owner-gated' },
-  { path: `${NPC_HOMES[0]}.goal.long`, why: 'the long goal is generated prose that names the people it binds (its durable join is goal.intent.long.target.id); prose policy for people is owner-gated' },
-  { path: 'relationships[].description', why: 'the generated relationship paragraph names both ends; prose policy for people is owner-gated' },
-  { path: 'relationships[].tension', why: 'the generated tension line names both ends; prose policy for people is owner-gated' },
   { path: 'interSettlementRelationships[].description', why: 'the generated contact sentence names both people and the partner settlement; prose policy for people is owner-gated' },
-  // The prominent-relationship record, enumerated from its PRODUCER rather than
-  // from whichever fields a sample seed happened to fill: genRelNarrative
-  // (generators/power/settlementNarrative.js) emits exactly npc1, npc2, type,
-  // phrasing, full, tension — and `type` is a relationship label, never a person.
-  // It is a rendered quotation of one relationship, so it moves as a unit or not
-  // at all, and the unit is prose.
-  { path: 'prominentRelationship.npc1', why: 'the first end of a generated micro-record whose reader-facing half is prose; the record moves as a unit or not at all' },
-  { path: 'prominentRelationship.npc2', why: 'the second end of that same generated micro-record' },
-  { path: 'prominentRelationship.full', why: 'the quoted relationship description inside that record; prose policy for people is owner-gated' },
-  { path: 'prominentRelationship.tension', why: 'the quoted tension line inside that record; prose policy for people is owner-gated' },
-  { path: 'prominentRelationship.phrasing', why: 'the overview line drawn from that record; it is also a registered EDITABLE prose path (domain/userEdits.js), so a user may already own its wording' },
-  { path: 'pressureSentence', why: 'the generated pressure line can name a character; it is a faction-rename PROSE surface, and extending it to people is the same owner-gated decision' },
+  // K12 (point 124d; OWNER-ANSWERS-2026-11-30.md, the chair's decision on the owner's grant): twelve paths moved, by this
+  // register's own door, to NPC_SENTENCE_SURFACES (the person's generated sentences and the prominent tie). Two stay: the
+  // contact sentence (no birth carries it; PLAUSIBLE, READER 124c) and the receipt (history).
   // RUNG1B-F7: the eighth formal judgment (record_coherence_battery, b7a5f778) quotes the stored
   // strings its findings read, people's names among them.
   { path: 'generationCoherenceReceipt.judgments[].findings[].evidence', why: 'the generation RECEIPT quoting what the battery read while the character bore the old name; a receipt is history (the institution ledger classes generationCoherenceReceipt the same way), and the quote is prose about a person, which is owner-gated' },
@@ -1337,6 +1374,66 @@ export function applyFactionRenameToPartner(partnerSettlement, hostName, oldName
   };
 }
 
+/** the placeholder a later mention rides through the rule (K12-S3): no word character, outside the K2-9 mask's range */
+const LATER = '\uF8FF';
+
+/**
+ * THE GENERATOR's LATER MENTION FOLLOWS THE RENAME (K12-S3, the thirteenth chair's ruling of 10:07 UTC on 2026-11-30; READER
+ * 124d's F2). The generator names a person once in full and LATER in the same sentence by the surname or the given name
+ * (`data/people/personMention.js :: secondMentions`): "Florentin Schneider needs Gregor Weber's seal on certain papers; Weber
+ * needs the fence's silence ...". Sentence by sentence (the generator's own break, `SENTENCE_BREAK`), where a sentence names the
+ * renamed person in full and later by a word `laterMentionWords` gives the old name, and expanding that word back to the full
+ * name and running the generator's own `secondMentions` over the record's cards gives the stored sentence EXACTLY, the later
+ * mention follows: the expanded sentence takes the rule, then `secondMentions` over the renamed cards writes the later mention
+ * the generator writes for the NEW name (its surname, its given name, or the whole name where it has one word). FAIL CLOSED: a
+ * sentence the gate does not reproduce, a word another stored name in that sentence holds, or a text that holds the placeholder
+ * takes the rule alone, as before. A rename back restores it.
+ * @param {((v: unknown) => unknown) | null} rule the person's rule (null: nothing moves) @param {StoredRecord} record the record
+ *   before the rename (its cards) @param {string} oldName @param {string} newName
+ * @returns {((v: unknown) => unknown) | null}
+ */
+function withLaterMentions(rule, record, oldName, newName) {
+  if (!rule) return rule;
+  const words = laterMentionWords(oldName);
+  // the cards as the record holds them BEFORE the rename (a snapshot: the cascade renames the records it walks)
+  const cards = (listOf(record.npcs) || []).filter(isRecord).filter((n) => typeof n.name === 'string' && n.name).map((n) => ({ name: String(n.name), gender: n.gender, role: n.role }));
+  const renamed = cards.map((n) => (isSameName(n.name, oldName) ? { ...n, name: newName } : n));
+  const held = storedNamesOf(record).filter((n) => n !== oldName);
+  const esc = (/** @type {string} */ t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const whole = (/** @type {string} */ t) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(t)}(?![\\p{L}\\p{N}])`, 'gu');
+  const ownPossessive = qualifiedPossessiveOf(oldName); // the person's own first mention may be its stripped possessive
+  /** one sentence, its later mention followed where the gate holds @param {string} part @returns {string} */
+  const one = (part) => {
+    /** @type {Array<[number, number, string]>} the person's own mentions in full: [start, end, the form] */
+    const own = [];
+    for (const f of [oldName, ownPossessive]) { if (f) for (const m of part.matchAll(whole(f))) own.push([m.index, m.index + m[0].length, f]); }
+    own.sort((x, y) => x[0] - y[0]);
+    if (!own.length || part.includes(LATER)) return /** @type {string} */ (rule(part));
+    const firstEnd = own[0][1];
+    /** @type {Array<[number, number]>} every card's printed name in the sentence: the full name, the stripped possessive, a bracketed name's bare base */
+    const named = [];
+    for (const c of cards) for (const f of [c.name, qualifiedPossessiveOf(c.name), qualifiedPossessiveOf(c.name) && bareNameOf(c.name)]) { if (f) for (const m of part.matchAll(whole(f))) named.push([m.index, m.index + m[0].length]); }
+    // the later word the generator gives the old name, or, for a name with none (one word) or a rung that gave none, the full name again
+    for (const w of [...words, oldName]) {
+      const at = w === oldName ? own.filter(([x, , f]) => f === oldName && x >= firstEnd).map(([x]) => x)
+        : [...part.matchAll(whole(w))].map((m) => m.index).filter((x) => x >= firstEnd && !named.some(([p, q]) => x < q && x + w.length > p));
+      if (!at.length) continue;
+      if (held.some((h) => whole(w).test(h) && whole(h).test(part))) return /** @type {string} */ (rule(part)); // the word is another name's: fail closed
+      // the generator's own composition: every own mention as the full name ("{name}'s" for the stripped possessive), the later one
+      // too; and EVERY own mention rides the rule as the placeholder, so the generator (`secondMentions`) prints each of them anew
+      /** @type {Array<[number, number, string, string]>} */
+      const edits = [...at.filter((x) => !own.some(([p]) => p === x)).map((x) => /** @type {[number, number, string, string]} */ ([x, x + w.length, oldName, LATER])),
+        ...own.map(([x, y, f]) => /** @type {[number, number, string, string]} */ (f === oldName ? [x, y, oldName, LATER] : [x, y, `${oldName}'s`, `${LATER}'s`]))];
+      let full = part; let marked = part;
+      for (const [x, y, f, m] of edits.sort((p, q) => q[0] - p[0])) { full = full.slice(0, x) + f + full.slice(y); marked = marked.slice(0, x) + m + marked.slice(y); }
+      if (secondMentions(full, cards) !== part) continue; // not the generator's later mention of this person: fail closed
+      return secondMentions(String(rule(marked)).split(LATER).join(newName), renamed);
+    }
+    return /** @type {string} */ (rule(part));
+  };
+  return (v) => (typeof v === 'string' && (whole(oldName).test(v) || (!!ownPossessive && whole(ownPossessive).test(v))) ? v.split(SENTENCE_BREAK).map((part, i) => (i % 2 === 1 ? part : one(part))).join('') : rule(v));
+}
+
 /**
  * Apply an NPC rename across every in-settlement surface in
  * NPC_RENAME_SURFACES — THE ONE NPC-RENAME WRITER.
@@ -1352,6 +1449,9 @@ export function applyFactionRenameToPartner(partnerSettlement, hostName, oldName
  * characters sharing a display name is a data defect, and the joins below CANNOT
  * tell them apart — `relationships[].npc1Name` is a name, not an id — so
  * renaming only one of them would silently split the join instead of healing it.
+ * EXCEPT where the caller names the card (`selfId`, FINAL 6 (8)): a DM renaming
+ * ONE twin away moves that card and every home that names it BY ID, and leaves
+ * the twin and every home that names a person by name alone.
  *
  * MUTATES `settlement` IN PLACE, on the same reasoning as
  * applyFactionRenameToSettlement: both callers already hold a draft they own.
@@ -1359,10 +1459,16 @@ export function applyFactionRenameToPartner(partnerSettlement, hostName, oldName
  * @param {unknown} settlement  the settlement draft to rewrite
  * @param {string} oldName  the character's current display name
  * @param {string} newName  the new display name (already trimmed by the caller)
+ * @param {unknown} [namesFrom]  the whole record whose OTHER stored names shield the sentence rule (K12, point 124d; default the draft)
+ * @param {string | null} [selfId]  THE CARD the DM renames (FINAL 6 (8), K12-S33): where ANOTHER card holds the same exact name (twins
+ *   an earlier line or the queue made), the rename is SCOPED TO THIS CARD BY ID: its name, the edges, goals and crisis rows that hold
+ *   its id, and their sentences (the keyed rule, the twin not a holder) follow; the twin's card and every home that names a person
+ *   by name alone (no id: the prominent tie, a neighbour's contact, unkeyed prose) stay as they stood, since nothing in them says
+ *   which twin they mean. Without twins, `selfId` changes nothing.
  * @returns {{ changed: boolean, touched: string[] }} `touched` names the
  *   surfaces that actually moved, for receipts and for the cascade pin.
  */
-export function applyNpcRenameToSettlement(settlement, oldName, newName) {
+export function applyNpcRenameToSettlement(settlement, oldName, newName, namesFrom = settlement, selfId = null) {
   /** @type {string[]} */
   const touched = [];
   if (!isRecord(settlement) || !oldName || !newName || oldName === newName) {
@@ -1371,20 +1477,108 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName) {
   const mark = (/** @type {string} */ surface, /** @type {boolean} */ moved) => {
     if (moved && !touched.includes(surface)) touched.push(surface);
   };
+  // FINAL 6 (8): twins, renamed apart by the card's id
+  const cards0 = (listOf(settlement.npcs) || []).filter(isRecord);
+  const twinScoped = typeof selfId === 'string' && !!selfId && cards0.some((n) => n.id === selfId && isSameName(n.name, oldName))
+    && cards0.some((n) => n.id !== selfId && isSameName(n.name, oldName));
+  /** is this id-bearing home the renamed card's? (every home, where no twin is scoped) @param {unknown} id */
+  const ownsId = (id) => !twinScoped || id === selfId;
+  // K12 (point 124d): the rule over the record's OTHER stored names, taken before any name key moves (`namesFrom`: the whole
+  // record, where the caller hands in only its cascade buckets)
+  const sentence = withLaterMentions(personNameRewrite(isRecord(namesFrom) ? namesFrom : settlement, oldName, newName), isRecord(namesFrom) ? namesFrom : settlement, oldName, newName);
+  // THE BARE BASE IN A KEYED GOAL (the chair's ruling of 03:09 UTC on 2026-11-30: BUILD): a goal whose keyed intent targets the
+  // renamed person BY ID names that person, so its bare base moves too: `personBareNameRewrite` is that goal's whole rule, the
+  // bare base and the sentence rule's forms in ONE pass (K12-S1: never one rule over another's output, which wrote "Old Old
+  // Minghao Ma"). The ids are taken before any name key moves; a goal keyed to another person never takes it.
+  // FINAL 6 (8): a keyed home's rule reads the record without the twin (the twin is no holder of a text that names the card by id)
+  const keyedFrom0 = isRecord(namesFrom) ? namesFrom : settlement;
+  const keyedFrom = twinScoped ? { ...keyedFrom0, npcs: (listOf(keyedFrom0.npcs) || []).filter((n) => !(isRecord(n) && n.id !== selfId && isSameName(n.name, oldName))) } : keyedFrom0;
+  // and a text that already holds the NEW name, or its stripped possessive, whole keeps it whole (an earlier line left it as born:
+  // "Rong Xu (the lady)" beside her twin "Rong Xu"; put back, the old name inside it is no mention of her)
+  /** @param {((v: unknown) => unknown) | null} rule @returns {((v: unknown) => unknown) | null} */
+  const keepNew = (rule) => (!rule || !twinScoped ? rule : (v) => {
+    if (typeof v !== 'string') return rule(v);
+    const held = /** @type {string[]} */ ([qualifiedPossessiveOf(newName), newName].filter((x) => typeof x === 'string' && x));
+    let t = v; held.forEach((h, i) => { t = substituteWholeWord(t, h, String.fromCharCode(0xF8F0 + i)); });
+    let out = /** @type {string} */ (rule(t));
+    held.forEach((h, i) => { out = out.split(String.fromCharCode(0xF8F0 + i)).join(h); });
+    return out;
+  });
+  const keyedGoal = keepNew(withLaterMentions(personBareNameRewrite(keyedFrom, oldName, newName), keyedFrom, oldName, newName));
+  /** @type {Set<string>} */
+  const selfIds = twinScoped ? new Set([/** @type {string} */ (selfId)]) : new Set((listOf(settlement.npcs) || []).filter((n) => isRecord(n) && isSameName(n.name, oldName) && typeof n.id === 'string').map((n) => String(/** @type {StoredRecord} */ (n).id)));
+  // K12-S6 (the thirteenth chair's ruling of 15:10 UTC): AN EDGE SAYS WHOM IT MEANS BY ITS OWN IDS. An edge whose `from` / `to` hold
+  // the renamed person and NO namesake (another person one of whose printed forms IS the old name: after a bracket drop, "Masao
+  // Deng" is also "Masao Deng (the brewer)"'s bare base) means that person, as a keyed goal does: its sentences take the rule as a
+  // keyed text. An edge that also holds a namesake does nothing there (the limit, for the ids point). Only the edge's own ids; the
+  // namesakes by the one printed-forms rule (`townRename.js :: printedFormsOf`), no new matcher by name.
+  const namesFrom0 = isRecord(namesFrom) ? namesFrom : settlement;
+  // K12-S7 (15:34 UTC): a namesake is also a person one of whose printed forms IS the NEW name (the drop's own act: "Masao Deng
+  // (the warehouse factor)" to "Masao Deng" beside the brewer), so an edge holding both is left as born by the drop and the put-back.
+  const namesakeIds = new Set((listOf(namesFrom0.npcs) || []).filter((n) => isRecord(n) && typeof n.id === 'string' && !isSameName(n.name, oldName)
+    && printedFormsOf({ npcs: [n] }).people.some((f) => f === String(oldName).trim() || f === String(newName).trim())).map((n) => String(/** @type {StoredRecord} */ (n).id)));
+  const edgeRule = keepNew(withLaterMentions(personNameRewrite(keyedFrom, oldName, newName, true), keyedFrom, oldName, newName));
+  /** the rule of one edge: the keyed rule where its own ids hold the person and no namesake @param {StoredRecord} edge */
+  const edgeRuleOf = (edge) => {
+    const ends = edgeEndsOf(edge); // K12-S32: the one list of an edge's id keys (the line's `from` / `to`; production's `npc1Id` / `npc2Id`)
+    return edgeRule && ends.some((id) => typeof id === 'string' && selfIds.has(id)) && !ends.some((id) => typeof id === 'string' && namesakeIds.has(id)) ? edgeRule : sentence;
+  };
+  /** the rule of one goal of `npc`: the keyed goal's one-pass rule (the bare base with the sentence forms) where the goal is keyed to the renamed person @param {StoredRecord} npc @param {string} which */
+  const goalRuleOf = (npc, which) => {
+    // the keyed intent at one vantage, read by its own key, never by a computed index (generators/people/goals.js :: the intent's convention)
+    return keyedGoal && (which === 'short' || which === 'long') && goalKeyedTo(npc.goal, which, selfIds) ? keyedGoal : sentence; // K12-S32: the one list
+  };
+  // THE TOWN's RULE FOR A HOME THE DM EDITED (K2-3 (A); OWNER-ANSWERS-2026-11-30.md: "The DM's own words are never rewritten,
+  // on every path"): the field and the ledger's `value` are the DM's words and stay as typed; the ledger's `originalValue`, the
+  // engine's sentence, follows through the ledger's own writer (`rekeyUserEditOriginal`), so a revert prints it under the new
+  // name. ANY path the owner's ledger holds is the DM's, registered editable or not. The edit record has one writer, userEdits.js.
+  /** @param {unknown} host @param {readonly string[]} keys @param {string} surface the path of `host` (each key's surface is `<surface>.<key>`, or the key at the root)
+   *  @param {unknown} owner the edit ledger's owner (`_userEdits`) @param {string} base `host`'s path on that owner ('' where it IS the owner)
+   *  @param {(key: string) => ((v: unknown) => unknown) | null} [ruleOf] the rule of one key (default the sentence rule) */
+  const rewriteSentences = (host, keys, surface, owner, base, ruleOf = () => sentence) => {
+    if (!isRecord(host)) return;
+    const ledgerOwner = /** @type {import('./userEdits.js').EditableEntity | null} */ (isRecord(owner) ? owner : null);
+    for (const key of keys) {
+      const path = base ? `${base}.${key}` : key;
+      const rule = ruleOf(key) || sentence; // K12-S2 (2): a goal keyed to the person takes its own rule where the text rule does nothing
+      if (!rule) continue;
+      if (isEdited(ledgerOwner, path)) {
+        mark(surface ? `${surface}.${key}` : key, rekeyUserEditOriginal(ledgerOwner, path, rule));
+        continue;
+      }
+      const before = host[key];
+      if (typeof before !== 'string') continue;
+      const after = rule(before);
+      if (after !== before) { host[key] = after; mark(surface ? `${surface}.${key}` : key, true); }
+    }
+  };
 
   // 1. The canonical home.
   for (const npc of listOf(settlement.npcs) || []) {
     if (!isRecord(npc)) continue;
-    mark(`${NPC_HOMES[0]}.name`, rewriteKey(npc, 'name', oldName, newName));
+    if (ownsId(npc.id)) mark(`${NPC_HOMES[0]}.name`, rewriteKey(npc, 'name', oldName, newName));
+    rewriteSentences(npc.goal, PERSON_SENTENCE_HOMES.npcGoal, `${NPC_HOMES[0]}.goal`, npc, 'goal', (key) => goalRuleOf(npc, key)); // K12 (the card's ledger; a keyed goal's bare base)
+    rewriteSentences(npc.secret, PERSON_SENTENCE_HOMES.npcSecret, `${NPC_HOMES[0]}.secret`, npc, 'secret'); // K12 (the card's ledger)
   }
 
   // 3. The in-settlement relationship edges. Both ends are display names: miss
   // one and the edge points at a character who no longer exists.
   for (const relationship of listOf(settlement.relationships) || []) {
     if (!isRecord(relationship)) continue;
-    mark('relationships[].npc1Name', rewriteKey(relationship, 'npc1Name', oldName, newName));
-    mark('relationships[].npc2Name', rewriteKey(relationship, 'npc2Name', oldName, newName));
+    const ends = edgeEndsOf(relationship); // the one list (K12-S32): its first end is npc1's, its second npc2's, in either shape
+    if (ownsId(ends[0])) mark('relationships[].npc1Name', rewriteKey(relationship, 'npc1Name', oldName, newName));
+    if (ownsId(ends[1])) mark('relationships[].npc2Name', rewriteKey(relationship, 'npc2Name', oldName, newName));
+    rewriteSentences(relationship, PERSON_SENTENCE_HOMES.relationships, 'relationships[]', relationship, '', () => edgeRuleOf(relationship)); // K12 (the edge's own ledger, where one is held); K12-S6: the edge's own ids
   }
+
+  // K12: the town's one prominent tie (its two names by equality, its sentences by the rule) and its pressure sentence
+  const prominent = settlement.prominentRelationship;
+  if (isRecord(prominent) && !twinScoped) { // no id: which twin it names cannot be said (FINAL 6 (8))
+    mark('prominentRelationship.npc1', rewriteKey(prominent, 'npc1', oldName, newName));
+    mark('prominentRelationship.npc2', rewriteKey(prominent, 'npc2', oldName, newName));
+    rewriteSentences(prominent, PERSON_SENTENCE_HOMES.prominentRelationship, 'prominentRelationship', settlement, 'prominentRelationship'); // the town's ledger (phrasing is editable)
+  }
+  rewriteSentences(settlement, ['pressureSentence'], '', settlement, ''); // the town's ledger (pressureSentence is editable)
 
   // 4. This save's own neighbour contacts. Scoped to links whose `npcName` IS
   // this character: on any save that field holds THAT save's own person, while
@@ -1395,7 +1589,7 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName) {
   if (links) {
     for (let i = 0; i < links.length; i += 1) {
       const before = links[i];
-      if (!isRecord(before) || before.npcName !== oldName) continue;
+      if (!isRecord(before) || before.npcName !== oldName || (twinScoped && before.npcId !== selfId)) continue;
       links[i] = renameInterSettlementReference(before, oldName, newName);
       mark('interSettlementRelationships[].npcName', true);
     }
@@ -1405,11 +1599,11 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName) {
   // lever's office-holder. The row's id is the durable character id and stays.
   for (const [home, cast] of castsOf(settlement)) {
     for (const row of castRowsOfKind(cast, 'npc')) {
-      mark(`${home}.roles[].name`, rewriteKey(row, 'name', oldName, newName));
+      if (ownsId(row.id)) mark(`${home}.roles[].name`, rewriteKey(row, 'name', oldName, newName));
     }
     for (const lever of listOf(cast.levers) || []) {
       if (!isRecord(lever)) continue;
-      mark(`${home}.levers[].holderName`, rewriteKey(lever, 'holderName', oldName, newName));
+      if (ownsId(lever.holderId)) mark(`${home}.levers[].holderName`, rewriteKey(lever, 'holderName', oldName, newName));
     }
   }
 
@@ -1417,24 +1611,102 @@ export function applyNpcRenameToSettlement(settlement, oldName, newName) {
 }
 
 /**
+ * THE AI COPY IS A SECOND TARGET OF THE RECORD's OWN RULE SET (K12-S13, the thirteenth chair's ruling of 20:07 UTC on 2026-11-30,
+ * replacing K12-S9's key pass, K12-S11's edge rule and K12-S12's patch). The copy (`aiData.aiSettlement`) is the record's deep clone
+ * with prose refined in place: its ids, edges and keyed goal targets byte for byte. So the copy takes THIS cascade, with the copy as
+ * its target and the record's names before the rename as its shields (`personRename.js :: personNamesBefore`): the card and every
+ * key home by equality, the person's goals keyed by id, the edges by their own ids, each no-id home by the no-id rule, exactly as
+ * the record. What the record does not hold (the copy's own prose) takes the record's no-id rule (`sentence`), every leaf that IS
+ * the old name excepted (a name: only its own home moves it). The copy's NAME REFERENCES (K12-S14) are no prose: where no entity
+ * the rename leaves in place held the old name (`referenceFollows`), a leaf there that IS the old name takes the new name, and a
+ * leaf naming him beside another party takes the keyed rule (K12-S17), never where the new name already stands in it, so no
+ * bracket is ever appended twice (K12-S14's addendum, V dp-city-5). The narrative server's id tokens (`⟦entity:<id>|Name⟧`) say by id
+ * whom they mean: the person's takes the rule of a text keyed to the person (`keyed`), another entity's never moves.
+ * `narrativeMutations.js :: applyPersonRenameToAiData` applies it and keeps no rule of its own.
+ * @param {unknown} record the town's record (after the rename, or before it) @param {unknown} copy the AI copy before the rename
+ * @param {string} oldName @param {string} newName
+ * @returns {{ cascade: (copy: StoredRecord) => unknown, home: (path: string) => boolean, sentence: ((v: unknown) => unknown) | null, keyed: ((v: unknown) => unknown) | null, ids: string[], references: ReadonlySet<string>, referenceFollows: boolean }}
+ */
+export function personAiCopyPass(record, copy, oldName, newName, selfId = null) {
+  const before = personNamesBefore(record, copy, oldName, newName);
+  const namesFrom = isRecord(before) ? before : {};
+  const named = (isRecord(copy) ? listOf(copy.npcs) || [] : []).filter((n) => isRecord(n) && isSameName(n.name, oldName))
+    .map((n) => { const c = /** @type {StoredRecord} */ (n); return typeof c.id === 'string' && c.id ? c.id : typeof c.refId === 'string' ? c.refId : ''; }).filter(Boolean);
+  // FINAL 6 (8): twins renamed apart: only the card's own id moves in the copy
+  const ids = typeof selfId === 'string' && selfId && named.length > 1 && named.includes(selfId) ? [selfId] : named;
+  return {
+    cascade: (c) => applyNpcRenameToSettlement(c, oldName, newName, namesFrom, selfId),
+    home: (path) => PERSON_COPY_HOMES.has(path) || /(?:^|[.\]])_userEdits(?:[.[]|$)/.test(path),
+    sentence: withLaterMentions(personNameRewrite(namesFrom, oldName, newName), namesFrom, oldName, newName),
+    keyed: personNameRewrite(namesFrom, oldName, newName, true), // a text that says by id whom it means, as the record's edge (K12-S6)
+    ids,
+    // K12-S14: a NAME REFERENCE of the copy moves only as a whole name (never walked as prose: K12-S14's addendum), and only where
+    // no entity the rename leaves in place held the old name
+    references: PERSON_COPY_NAME_REFERENCES,
+    // FINAL 6 (8): where a twin still bears the old name after the act (a twin renamed apart), a reference by name alone names it
+    referenceFollows: personHoldsNameAlone(namesFrom, oldName) && !(isRecord(record) ? listOf(record.npcs) || [] : []).some((n) => isRecord(n) && isSameName(n.name, oldName)),
+  };
+}
+
+/**
+ * THE AI COPY's NAME REFERENCES (K12-S14, a closed list, read from the narrative server's passes, not guessed): the copy-only leaves
+ * meant to hold EXACTLY an entity's name. `supabase/functions/generate-narrative/prompts.ts :: REFINEMENT_PASSES.connectionsMap`
+ * ("ONLY use names that appear in the provided NPCs / factions / institutions lists": `from`, `to`, and `via`, "<name or empty>")
+ * and `.frictionPoints` (`who`, "<named party or parties>"; a leaf naming him beside another party takes the keyed rule, the
+ * rule of a text that says whom it means: K12-S17). Every
+ * other copy-only leaf the passes write is prose (`thesis`, `identityMarkers[]`, `frictionPoints[].what`, `connectionsMap[].nature`,
+ * `dmCompass`, `narrativeNotes`, the daily life). A new name-reference field joins here, or it is frozen under the old name.
+ */
+export const PERSON_COPY_NAME_REFERENCES = Object.freeze(new Set(['connectionsMap[].from', 'connectionsMap[].to', 'connectionsMap[].via', 'frictionPoints[].who']));
+
+/** the homes the person's cascade owns (its keys, its sentences, the two it leaves as they are), by path; the edit ledgers besides */
+const PERSON_COPY_HOMES = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFACES, ...NPC_NON_CASCADED_SURFACES].map((s) => s.path));
+
+/**
+ * THE GUARD AT A PERSON's RENAME DOOR (CUT-3; K12-S21): `personRename.js :: personRenameCollision`, the rule's own null set for a
+ * colliding new name. Both lanes a DM drives call it before the cascade: the store's `renameNpcImpl` (the card editor, a staged
+ * 'rename-npc') and the library's `npcRenameChanges` below. The cascade itself (`applyNpcRenameToSettlement`) stays unguarded:
+ * the AI copy takes it after the record has moved, and a record an earlier line left with a twin or a dropped bracket stays
+ * loadable and editable.
+ */
+export { personNameRefusal, personRenameCollision };
+
+/**
+ * THE PERSON's RENAME AT A DM's DOOR, GUARDED (CUT-3): the guard (`personRenameCollision`), then, where it does not refuse, the
+ * cascade (`applyNpcRenameToSettlement`). The store's `renameNpcImpl` calls this one name (first paint: the eager store names one
+ * lazy export, never two). Mutates `settlement` in place where the rename goes on; a refused rename touches nothing.
+ * @param {unknown} settlement @param {string} oldName @param {string} newName
+ * @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null} [copies] the save's AI copy (K12-S26: the town's text; the store hands its state)
+ * @param {string | null} [selfId] the card the DM renames (twins renamed apart by id: `applyNpcRenameToSettlement`, FINAL 6 (8))
+ * @returns {{ changed: boolean, touched: string[], refused?: NonNullable<ReturnType<typeof personNameRefusal>> }}
+ */
+export function applyPersonRename(settlement, oldName, newName, copies = null, selfId = null) {
+  const refused = personNameRefusal(settlement, copies, oldName, newName);
+  return refused ? { changed: false, touched: [], refused } : applyNpcRenameToSettlement(settlement, oldName, newName, settlement, selfId);
+}
+
+/**
  * The IMMUTABLE form of the NPC cascade, for the library lane's saved rows.
  * Returns only the top-level buckets the cascade touched, ready to spread over
- * the existing settlement.
+ * the existing settlement. A rename the guard refuses (`personRenameCollision`) moves nothing and says why (`refused`).
  *
  * @param {unknown} settlement
  * @param {string} oldName
  * @param {string} newName
- * @returns {{ changed: boolean, touched: string[], changes: StoredRecord }}
+ * @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null} [copies] the save's AI copy (K12-S26)
+ * @returns {{ changed: boolean, touched: string[], changes: StoredRecord, refused?: NonNullable<ReturnType<typeof personNameRefusal>> }}
  */
-export function npcRenameChanges(settlement, oldName, newName) {
+export function npcRenameChanges(settlement, oldName, newName, copies = null) {
   if (!isRecord(settlement)) return { changed: false, touched: [], changes: {} };
+  const refused = personNameRefusal(settlement, copies, oldName, newName);
+  if (refused) return { changed: false, touched: [], changes: {}, refused };
   /** @type {StoredRecord} */
   const draft = {};
   for (const bucket of NPC_CASCADE_BUCKETS) {
     if (settlement[bucket] === undefined) continue;
     draft[bucket] = deepClone(settlement[bucket]);
   }
-  const { changed, touched } = applyNpcRenameToSettlement(draft, oldName, newName);
+  const { changed, touched } = applyNpcRenameToSettlement(draft, oldName, newName, settlement); // K12: the shields from the whole record
   if (!changed) return { changed: false, touched: [], changes: {} };
   return { changed: true, touched, changes: draft };
 }

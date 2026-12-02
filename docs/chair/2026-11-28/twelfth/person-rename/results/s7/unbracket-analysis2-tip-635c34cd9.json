@@ -1,0 +1,51 @@
+{
+ "s7census": {
+  "people": 263,
+  "towns": 128,
+  "theDrop": {
+   "sentencesUnderTheOldBracketedName": [
+    999,
+    77
+   ],
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 18,
+   "ownUnderTheBareBase": 983,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0
+  },
+  "thePutBack": {
+   "byteForByte": 262,
+   "leavesDiffering": 3,
+   "ownAtBirth": 1001,
+   "ownRestoredUnderTheBracketedName": 1001,
+   "ownLeftUnderTheBareBase": 0,
+   "peopleWithOwnLeft": 0,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0,
+   "peopleWithOthersMoved": 0,
+   "ex": "V dp-city-143 (Jingang), Rong Xu (the lady), beside Rong Xu: .npcs[].name: Rong Xu => Rong Xu (the lady)"
+  },
+  "theSecondRename": {
+   "taken": 263,
+   "othersEdgesMoved": 0,
+   "othersGoalsMoved": 0,
+   "goalsKeyedToTheNamesakeMoved": 0,
+   "theNamesakesPossessiveUnderTheNewName": 0,
+   "peopleWithOthersMoved": 0,
+   "townsWithOthersMoved": 0,
+   "ownEdgeSentences": 1008,
+   "ownUnderTheOldBracketedName": 18,
+   "ownUnderTheBareBase": 0,
+   "ownUnderTheBareBaseWhereTheEdgeHoldsNoNamesake": 0,
+   "peopleWithOwnLeftUnderTheBareBase": 0,
+   "townsWithThat": 0,
+   "ownUnderTheNewName": 983,
+   "ownGoalsKeyed_underTheBaseBefore_after_underTheNewName": [
+    158,
+    0,
+    158
+   ],
+   "ex": null
+  }
+ }
+}

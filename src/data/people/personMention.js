@@ -170,6 +170,37 @@ const capFirst = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 /** a name's words, its bracket qualifier set aside ("Chac Chel Koh (the senior guild master)": its surname is "Koh") @param {string} name */
 const bareWords = (name) => name.replace(/\s+\([^()]+\)$/, '').split(/\s+/);
 
+/**
+ * THE WORDS A LATER MENTION PRINTS FOR A NAME (rungs 3 and 4 of THE RULE, and a description's name): a name that is a
+ * description ("The Veteran Soldier") prints "the Veteran Soldier"; a name of two words or more prints its SURNAME, else its
+ * GIVEN NAME; a one-word name prints itself in full (no shorter word). The one spelling: `mentionOf` prints these, and a
+ * person's rename (`domain/townRename.js`, K12-S2) shields another person's later mention by them.
+ * @param {string} name @returns {string[]} the description's form, or [surname, given name], or []
+ */
+export function laterMentionWords(name) {
+  if (/^The\s/.test(name)) return [`the${name.slice(3)}`];
+  const words = bareWords(name);
+  return words.length > 1 ? [words[words.length - 1], words[0]] : [];
+}
+
+/**
+ * A NAME's BARE BASE: the name with a bracketed qualifier set aside ("Pradeep Kapur (the militia captain)" -> "Pradeep Kapur"),
+ * as a goal's line names a person (`generators/people/goals.js :: personName`, which reads it here: the one spelling).
+ * @param {unknown} name @returns {string}
+ */
+export const bareNameOf = (name) => str(name).replace(/\s*\(.*$/, '').trim();
+
+/**
+ * The possessive a composed sentence prints for a name that holds its role in brackets (NAMES-3, `qualifiedPossessives`):
+ * "Masao Deng (the brewer)" -> "Masao Deng the brewer's"; null for any other name. The one spelling: `qualifiedPossessives`
+ * prints it, and a person's rename (`domain/townRename.js`) moves and shields it.
+ * @param {string} name @param {string} [quote] the apostrophe the sentence uses @returns {string | null}
+ */
+export function qualifiedPossessiveOf(name, quote = "'") {
+  const m = /^(.+?)\s+\(([^()]+)\)$/.exec(name);
+  return m ? `${m[1]} ${m[2]}${quote}s` : null;
+}
+
 /** a role that reads as a description in a sentence: it carries its article ("the miller"); a bare title ("Elder") does not (R13) */
 const ROLE_AS_DESCRIPTION = /^the\s/;
 
@@ -183,11 +214,10 @@ function mentionOf(p, named, noPronoun = false) {
   const others = named.filter((q) => q !== p);
   if (!noPronoun && (p.gender === 'female' || p.gender === 'male') && !others.some((q) => q.gender === p.gender)) return { pronoun: p.gender };
   if (ROLE_AS_DESCRIPTION.test(p.role) && !others.some((q) => q.role.toLowerCase() === p.role.toLowerCase())) return { word: p.role };
-  if (/^The\s/.test(p.name)) return { word: `the${p.name.slice(3)}` }; // a name that is a description ("The Veteran Soldier") has no surname
-  const words = bareWords(p.name);
-  const surname = words[words.length - 1];
-  if (words.length > 1 && !others.some((q) => bareWords(q.name).includes(surname))) return { word: surname };
-  if (words.length > 1 && !others.some((q) => bareWords(q.name).includes(words[0]))) return { word: words[0] };
+  const [said, given] = laterMentionWords(p.name); // the one spelling of a later mention's words
+  if (/^The\s/.test(p.name)) return { word: said }; // a name that is a description ("The Veteran Soldier") has no surname
+  if (said && !others.some((q) => bareWords(q.name).includes(said))) return { word: said };
+  if (given && !others.some((q) => bareWords(q.name).includes(given))) return { word: given };
   return null;
 }
 
@@ -291,12 +321,18 @@ export function qualifiedPossessives(text, cards) {
   let out = text;
   for (const c of cards || []) {
     const name = str(c?.name);
-    const m = /^(.+?)\s+\(([^()]+)\)$/.exec(name);
-    if (!m) continue;
-    out = out.replace(new RegExp(`${NOT_AFTER_LETTER}${esc(name)}(['’])s${NOT_BEFORE_LETTER}`, 'gu'), (_w, q) => `${m[1]} ${m[2]}${q}s`);
+    if (!qualifiedPossessiveOf(name)) continue;
+    out = out.replace(new RegExp(`${NOT_AFTER_LETTER}${esc(name)}(['’])s${NOT_BEFORE_LETTER}`, 'gu'), (_w, q) => /** @type {string} */ (qualifiedPossessiveOf(name, q)));
   }
   return out;
 }
+
+/**
+ * THE SENTENCE BREAK of a composed text: a sentence ends at . ! or ? (a closing quote kept with it) before a capital or an opening
+ * quote. `secondMentions` splits by it (the break kept, at the odd places), and so does a person's rename where it follows a later
+ * mention (`domain/factionRename.js`, K12-S3): the one spelling.
+ */
+export const SENTENCE_BREAK = /((?<=[.!?…]["”')]?)\s+(?=["“'(]?\p{Lu}))/u;
 
 /**
  * A composed text with every person's later mention in each sentence changed (the rule in the header); the first
@@ -317,8 +353,7 @@ export function secondMentions(text, cards) {
     people.push({ name, gender: str(c?.gender), role: str(officeAsHeld(c)), shared: false, card: c }); // 127-35: a second mention by the role word as printed
   }
   if (people.length === 0) return text;
-  // a sentence ends at . ! or ? (a closing quote kept with it) before a capital or an opening quote
-  const parts = text.split(/((?<=[.!?…]["”')]?)\s+(?=["“'(]?\p{Lu}))/u);
+  const parts = text.split(SENTENCE_BREAK);
   // NAMES-3 (item 3 (d)): a first mention's possessive of a qualified name opens its bracket (`qualifiedPossessives`)
   return qualifiedPossessives(parts.map((part, i) => (i % 2 === 1 ? part : oneSentence(part, people))).join(''), cards);
 }

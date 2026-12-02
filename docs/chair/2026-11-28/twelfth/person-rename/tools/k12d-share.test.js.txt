@@ -1,0 +1,40 @@
+// 124d K12, at the merge with the survey (b340f50a0): THE SHARED PAGE's STORED PROSE. Every cloud write stamps
+// `publicProse` from the record it writes (lib/saves.js :: publicProseForRow -> publicProseCompose.js :: composePublicProse),
+// so a person's rename reaches the shared page by the stamp composed from the RENAMED record. Over plan-C / plan-V: the person
+// the record's stored sentences name most, renamed by the product's writer; the stamp composed before and after; the old
+// name's forms counted in it (the full name, the stripped possessive, and the bare base for a bracketed name); the new name.
+// Also the public projection (toPublicSafe) with the stamp written, as the share serves it.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { applyNpcRenameToSettlement } from '../../src/domain/factionRename.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+const NEW = 'Odalric Venn';
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const count = (text, re) => (text.match(re) || []).length;
+it('share', async () => {
+  await loadGenerationLawPayloads();
+  const plan = JSON.parse(readFileSync(process.env.PLAN, 'utf8'));
+  const from = Number(process.env.FROM || 0); const to = Number(process.env.TO || plan.length);
+  for (let i = from; i < to && i < plan.length; i += 1) {
+    const row = plan[i];
+    const born = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const text = JSON.stringify(born);
+    const who = (born.npcs || []).map((n) => String(n.name)).sort((a, b) => text.split(b).length - text.split(a).length)[0];
+    if (!who) { appendFileSync(process.env.OUT, `${JSON.stringify({ seed: row.seed, who: null })}\n`); continue; }
+    const m = /^(.*\S)\s*\(([^()]+)\)$/.exec(who);
+    const forms = { full: new RegExp(esc(who), 'g') };
+    if (m) { forms.stripped = new RegExp(esc(`${m[1]} ${m[2]}'s`), 'g'); forms.bare = new RegExp(`${esc(m[1])}(?! \\()(?! ${esc(m[2])}'s)`, 'g'); }
+    const rec = JSON.parse(JSON.stringify(born)); applyNpcRenameToSettlement(rec, who, NEW);
+    const out = { seed: row.seed, who, bracketed: !!m };
+    for (const [tag, s] of [['before', born], ['after', rec]]) {
+      const stamp = composePublicProse(s);
+      const page = JSON.stringify(toPublicSafe({ ...s, publicProse: stamp }, { full: false }));
+      const st = JSON.stringify(stamp);
+      out[tag] = { stampBytes: st.length, ...Object.fromEntries(Object.entries(forms).map(([k, re]) => [`stamp_${k}`, count(st, re)])), ...Object.fromEntries(Object.entries(forms).map(([k, re]) => [`page_${k}`, count(page, re)])), stamp_new: count(st, /Odalric Venn/g), page_new: count(page, /Odalric Venn/g) };
+    }
+    appendFileSync(process.env.OUT, `${JSON.stringify(out)}\n`);
+  }
+}, 7_200_000);

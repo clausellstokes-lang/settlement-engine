@@ -511,7 +511,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
  * @param {Function} set  the slice's set() (Immer producer)
  * @param {number} npcIndex  position in `settlement.npcs`
  * @param {string} newName
- * @returns {Promise<boolean>} whether anything moved.
+ * @returns {Promise<boolean | { refused: object }>} whether anything moved; a rename the guard refuses returns why (CUT-3).
  */
 export async function renameNpcImpl(get, set, npcIndex, newName) {
   const trimmed = String(newName || '').trim();
@@ -520,23 +520,27 @@ export async function renameNpcImpl(get, set, npcIndex, newName) {
   // the affordance post-canon; this is the guard on the mutation itself.
   if (!trimmed || before.phase === 'canon') return false;
   const oldName = String(before.settlement?.npcs?.[npcIndex]?.name || '');
+  const selfId = before.settlement?.npcs?.[npcIndex]?.id;
   if (!oldName || oldName === trimmed) return false;
-  const { applyNpcRenameToSettlement } = await import('../domain/factionRename.js');
+  const { applyPersonRename } = await import('../domain/factionRename.js');
   let changed = false;
+  let refused;
   set(state => {
     // Re-read inside the producer: the index is a stable target only for as long
     // as the roster has not moved under a concurrent write, and the await above
     // widens that window. A concurrent write can only make this rename REFUSE.
     if (state.phase === 'canon') return;
     if (state.settlement?.npcs?.[npcIndex]?.name !== oldName) return;
-    changed = applyNpcRenameToSettlement(state.settlement, oldName, trimmed).changed;
+    // CUT-3 (K12-S21): the domain's guarded rename: a name another entity of the town goes by is refused, nothing touched
+    ({ changed, refused } = applyPersonRename(state.settlement, oldName, trimmed, state, selfId)); // FINAL 6 (8): the card by id (twins renamed apart)
   });
+  if (refused) return { refused };
   // Persist so the rename survives reload instead of ghosting until some later
   // action happens to write the blob (§10.4). No-op without a hydrated save.
   if (changed) get().persistActiveSaveEdit?.();
   // POINT 124c (K2-10): the AI narrative follows, as the town's and the power's do, by the one registered writer (in order
   // with the other renames of the commit), with the town's shields (`townRename.js :: personNameRewrite`).
   const activeSaveId = get().activeSaveId;
-  if (changed && activeSaveId != null) get().applyCosmeticRename?.({ saveId: activeSaveId, oldName, newName: trimmed, kind: 'person' });
+  if (changed && activeSaveId != null) get().applyCosmeticRename?.({ saveId: activeSaveId, oldName, newName: trimmed, kind: 'person', selfId });
   return changed;
 }

@@ -1,0 +1,8 @@
+# K12-S10: READER 124d's mutants N21, N9, V7 (its tools/mutants*.py, the same lines), planted alone at the tip, 18:36 UTC 2026-11-30; tests: personRenameReachesSentences, personRenameHeldForms, personRenameAiCopy, aiCopyRenamesInOrder
+## N21 (K12-S7) the prominent tie's sentences take the keyed rule (no id read): exit 1; Tests  1 failed | 64 passed (65)
+     × K12-S10 (READER 124d's N21): the PROMINENT TIE holds no id: after the drop its sentences are left as born, and the put-back is byte for byte 16ms
+## N9 (K12-S3) no later mention follows (the sentence rule alone): exit 1; Tests  1 failed | 64 passed (65)
+     × K12-S10 (READER 124d's N9): a later mention OUTSIDE an edge (the pressure sentence, the prominent tie) follows by the sentence rule; back byte for byte 19ms
+## V7 (K12-S2) the AI copy's person rule is the keyed one: exit 1; Tests  2 failed | 63 passed (65)
+     × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 149ms
+     × C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man's surname alone): the copy's card follows, as the record's does; then back, byte for byte 39ms
