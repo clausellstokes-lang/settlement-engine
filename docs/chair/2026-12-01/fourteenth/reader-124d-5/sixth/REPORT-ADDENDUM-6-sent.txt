@@ -1,0 +1,20 @@
+READER 124d ADDENDUM 6 on 412d798ac (K12-S29/32/33 emulated arm by arm)
+
+(a) Under it, stoppers 1 to 4 close: a service's or event's name by (iv) and (ii), case and spacing by (iii), the reverse door by (i). (iii) must hold every lookup in (d).
+STILL FAILING WITH NO REFUSAL: STOPPER 5. The put-back is open, and the rule writes a bracketed person's full-name possessive in the copy back stripped ("Itzel Hau (the alewife)'s" to "Itzel Hau the alewife's"): 224 of 224 cells; the line byte for byte. The rule's arm: no name predicate closes it; under your cut rule, name it or cure it. Already named: L3's 5 born collisions on a fresh rename.
+The open letters (f, fr, P, another's base plus a new bracket, a shared surname or given name), 15 people, length 3: 2,325 nodes, 0 leaves of another entity moved in record or COPY at any act; I1, I2, other names and links 0; 375 of 375 put-backs back; a positive control fires.
+Open unless the guard reads them (read): a case variant of a name queued for another person ((iii) must read the queue as (v) does); the daily life and a partner town, if (ii) reads only the record and the copy.
+A name whose lower case alone is in the prose ("hope") passes a case-kept (ii); a later narration's wrapper makes "hope" the person's token; the next rename leaves the word, but the link stays: a mis-link, not a rewrite.
+
+(b) The born case on a person: none. 2,800 towns, 82,099 people: 0 stored names and 0 goals hold a person's full name in any case.
+
+(c) L18 at master: 2,588 people of the 128 bracket towns, renamed by master's store. The old name is still held at the tip's door for 2,587 before the id-homes skip and 796 after: others' secrets, the prominent relationship, the pressure sentence. Narrated: 2,588 of 2,588 before the skip. Your builder's figures stand.
+
+(d) With a case twin standing (the tip lets one stand), CONFIRMED:
+- findNpc: KILL_NPC by name kills the twin when it stands first;
+- computePendingSuccession: the same outgoing person;
+- rekeyBacksLine: renaming one re-keys both, and the twin vanishes from the DM's backs line;
+- localNpcId, as in FINAL 6.
+The workbench route fails closed; the slug matters only for id-less cards; no person lookup folds accents.
+
+Record: lane/reader-124d-5-2026-12-01 at 220b7557e1, reader-124d-5/sixth/ADDENDUM-6-READER-124D.md.
