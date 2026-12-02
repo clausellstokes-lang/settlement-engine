@@ -723,6 +723,11 @@ function substituteName(text, oldName, newName, tokens = HOLD_TOKENS) {
   return text.split(AI_TOKEN).map((part, k) => {
     if (k % 2 === 0) return substituteCore(part, oldName, newName);
     const token = /** @type {RegExpMatchArray} */ (part.match(/^\u27E6(entity|pronoun):([^|\u27E7]+)\|([^\u27E7]+)\u27E7$/u));
+    // a POWER's name token that does not move keeps its id (never pointed at another power) and its shown name follows by the
+    // prose rule, so where it resolves to no power a page prints the name the power now bears (ruling 124e-9 (2b))
+    if (token[1] === 'entity' && token[2].startsWith('faction.') && (!tokens.move || token[2] !== idOld)) {
+      return `\u27E6entity:${token[2]}|${substituteCore(token[3], oldName, newName)}\u27E7`;
+    }
     if (!tokens.move || token[2] !== idOld) return part;
     // the shown text: the new name where it showed the old (all-lower or all-upper as written); a form of it inside a sentence
     // ("the Martial Alliance") by the prose rule, so the rename back finds what it wrote; a pronoun keeps its word
