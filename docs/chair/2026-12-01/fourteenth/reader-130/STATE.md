@@ -6,7 +6,7 @@ Seat of the fourteenth chair (session_019yED1NvWK6am5kNmc2radA): the independent
 db832c892). This repository is public: this file says what was executed and whether a statement holds, never how an
 open door could be used. CONFIRMED = executed here; UNVERIFIED = not executed.
 
-## Done (2026-12-02, 01:20 UTC)
+## Done (2026-12-02: committed 01:11 UTC, pushed 01:14 UTC, by `date -u`)
 The verdict and its receipts are in `FINAL-READER-130.md` beside this file:
 **STANDS WITH NAMED LIMITS on 60536f570 and on its delta 805e068ea.**
 
