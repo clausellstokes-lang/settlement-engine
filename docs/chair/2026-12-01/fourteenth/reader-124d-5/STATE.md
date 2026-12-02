@@ -99,6 +99,7 @@
 | my build of the tip, first paint (13:25 UTC); `tests/lint` whole (13:26 to 13:47 UTC) | raw 1,213,044: +1,259 against the line, the builder's figure, inside K12-S35's +1,300; the eager set 348 = 348. Lint 3,458 of 3,462, exactly the line's 4 by name; `writerReach.walker` GREEN (52 of 52 whole and alone): its register already reads `web-transitive=R` for "long on intent" (124d's 68c843ee07), so K12-S36's expected red does not occur |
 | row 11 on my sample; my twenty mutants at the tip (13:47 to 13:57 UTC) | 9,646 of 9,803 lower-cased closed names refused, 157 open, 0 a card's lookup key. Mutants: 18 planted, 18 RED (Y15, Y19 killed); Y4, Y16 no longer plant |
 | `sixth/ADDENDUM-7-READER-124D.md` written (about 13:57 UTC) | STANDS WITH NAMED LIMITS on 3ee4b445c; the put-back after a name holding the born name refused, unnamed (a refusal, not the cut rule) |
+| **THE ADDENDUM 7 REPORT SENT at about 14:01 UTC (delivered)** | 299 words, first line `READER 124d ADDENDUM 7: STANDS WITH NAMED LIMITS on 3ee4b445c`, naming this branch at c972657298 |
 
 ## NEXT
-- Send the ADDENDUM 7 report (at most 300 words, first line `READER 124d ADDENDUM 7: STANDS WITH NAMED LIMITS on 3ee4b445c`), naming this branch's pushed head; then mark it sent.
+- The last reading of 124d is done: wait for the chair.

@@ -1,0 +1,12 @@
+READER 124d ADDENDUM 7: STANDS WITH NAMED LIMITS on 3ee4b445c
+
+(2) No such chain (CONFIRMED).
+(1) My walk (15 people, all my letters, length 3): 12,971 refusals, each byte for byte; 8,089 nodes, 0 failing; 778 of 778 put-backs back. Grid: L17 210 cells, L3 112, nothing else.
+(3) Taken 45 of 45 (my 15, your builder's 30): fresh names, a relative's surname, a shared given name, a third's surname, another's base plus a new bracket, own case and space variants. The put-back: 44 of 45 (Rong Xu, L3).
+NOT MET, UNNAMED: after a name holding the born name ("Old <P>", "Young", "Sir", "<P> the Elder"), the put-back is REFUSED: bracketed 15 of 15, plain 7 of 8, 112 in my walk. "Jade Ahau already appears in this town's text": the text is his own present name. A refusal, not the cut rule: name it, or read his present name as his own.
+My sample: born names refused only as a card's exact name; typed pairs 10 of 19,998; family 0 of 4,187; median 5.8 ms.
+(4) No case twin through any door, the queue included (six variants; exact, case, space, accent, form). A stored twin renamed apart: links, kills and succession right, both orders. Correction: rekeyBacksLine is the power's path.
+(5) Batch door: "Fang Sun (the stable keeper) is already the name of another person here, so the name is unchanged." Rows 9 to 11 true; mutants 18 of 18 red, Y15 and Y19 killed.
+(6) Births 1,800 equal; power and town renames byte for byte the line's (editedAt aside); first paint +1,259 raw. Lint: the line's four, and writerReach GREEN: its register already reads R (68c843ee07), so K12-S36's red doesn't occur.
+Not checked: beyond length 3, a real narration, daily life, L5.
+Record: lane/reader-124d-5-2026-12-01 at c972657298, sixth/ADDENDUM-7-READER-124D.md.
