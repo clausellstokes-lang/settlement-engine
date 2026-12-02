@@ -901,7 +901,11 @@ export function carryCanonicalWords(served, source) {
     for (const side of ['1', '2']) {
       const key = `npc${side}Role`;
       if (!owns(tie, key)) continue;
-      const party = onlyMatch(people, 'id', tie[`npc${side}Id`]);
+      // THE CLOSE (2026-12-02): the working line's tie is DIRECTED (PEOPLE-4 TIES, R-P7): its
+      // ends are `from` (npc1's) and `to` (npc2's), and it carries no npc1Id/npc2Id, so the end is
+      // read there first (as the veil-bit pass above reads it); a legacy tie keeps its npcNId.
+      const end = side === '1' ? tie.from : tie.to;
+      const party = onlyMatch(people, 'id', typeof end === 'string' && end ? end : tie[`npc${side}Id`]);
       if (party && owns(party, 'role')) tie[key] = party.role;
       else delete tie[key];
     }

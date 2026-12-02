@@ -165,6 +165,18 @@ describe('LL-5 and LL-10: a second home that answers to no single entity fails c
     expect(read.relationships[0].npc1Role).toBe('Smith');
   });
 
+  it("LL-10 on the working line's DIRECTED tie (THE CLOSE: ends `from`/`to`, no npcNId): a party's role is carried, an absent party's withheld", () => {
+    const s = { name: 'X', tier: 'town',
+      npcs: [{ id: 'n1', name: 'Ana', role: 'Smith' }, { id: 'n2', name: 'Bo', role: 'Guard' }],
+      relationships: [{ id: 'tie_n1', from: 'n1', to: 'n2', type: 'rivals', npc1Role: 'OLD smith', npc2Role: 'OLD guard' },
+        { id: 'tie_n2', from: 'n2', to: 'n9', type: 'kin', npc1Role: 'OLD guard', npc2Role: 'absent party role' }] };
+    const pub = toPublicSafe(s);
+    expect(pub.relationships[0].npc1Role).toBe('Smith');
+    expect(pub.relationships[0].npc2Role).toBe('Guard');
+    expect(pub.relationships[1].npc1Role).toBe('Guard');
+    expect('npc2Role' in pub.relationships[1]).toBe(false); // the party is absent
+  });
+
   it('LL-9 (b): the prominent tension, a copy of the generated phrasing, takes the DM\'s phrasing', () => {
     const s = { name: 'X', prominentRelationship: { phrasing: 'gen words', tension: 'gen words' }, pressureSentence: 'p' };
     applyUserEdit(s, 'prominentRelationship.phrasing', 'DM words');
