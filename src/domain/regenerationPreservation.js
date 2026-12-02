@@ -217,7 +217,7 @@ export function keptNpcsOf(previousNpcs, options = {}) {
  * @returns {Set<string>}
  */
 export function keptDealingOf(previousNpcs, options = {}) {
-  return new Set(keptNpcsOf(previousNpcs, options).map((n) => /** @type {any} */ (n)?.presentation?.behaviour)
+  return new Set(keptNpcsOf(previousNpcs, options).map((n) => /** @type {{ presentation?: { behaviour?: unknown } }} */ (n)?.presentation?.behaviour)
     .filter((b) => typeof b === 'string' && b.trim()).map((b) => b.trim()));
 }
 

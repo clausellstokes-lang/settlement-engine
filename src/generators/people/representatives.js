@@ -444,15 +444,15 @@ function rememberedFacts(live) {
  * THE CAST: one card per face-bearing house in roster order, the seat always faced.
  *
  * @param {{ tier?: string, institutions?: RosterRow[], powerStructure?: { factions?: Array<Record<string, unknown>>, government?: unknown } | null,
- *   economicState?: Record<string, any> | null, _seed?: unknown, _heldDealing?: Set<string> | null }} settlement the roster and the powers as they
+ *   economicState?: Record<string, any> | null, _seed?: unknown }} settlement the roster and the powers as they
  *   stand, and the record's seed (the salt of a veiled face's opaque id)
  * @param {string} culture
  * @param {Record<string, any>} config the effective config (stress, priorities, the world law's inputs)
  * @param {unknown} generationContext
- * @param {{ fork: (label: string) => any } | null} [rng] the caller's stream; the ambient stream when omitted
+ * @param {{ fork: (label: string) => any } | null} [rng] the caller's stream; the ambient stream when omitted. [heldDealing] (128-S12): on a reroll, the kept people's "How they deal" lines (Set<string>); a birth passes none
  * @returns {Array<Record<string, any>>} the cards, roster order, display names disambiguated
  */
-export function generateRepresentatives(settlement, culture = 'germanic', config = {}, generationContext = null, rng = null) {
+export function generateRepresentatives(settlement, culture = 'germanic', config = {}, generationContext = null, rng = null, /** @type {Set<string> | null} */ heldDealing = null) {
   const root = rng || getActiveRng();
   if (!root || typeof root.fork !== 'function') throw new Error('representatives: no stream to draw the cast on');
   const tier = String(settlement?.tier || 'town');
@@ -461,7 +461,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   // FIX-PUBLIC-VEIL (the second seat): the record's seed salts a veiled face's opaque id. It rides the
   // first argument (never the config, whose seed-keyed pickers it would move): the population step
   // and the section regen pass `_seed`.
-  const veil = { seed: settlement?._seed ?? null }; const heldTitleRows = settlement?._heldDealing instanceof Set ? new Set(settlement._heldDealing) : null; // 128-S12: on a reroll, the kept people's lines; each face's title row adds its own. A birth passes none.
+  const veil = { seed: settlement?._seed ?? null }; const heldTitleRows = heldDealing instanceof Set ? new Set(heldDealing) : null; // 128-S12: on a reroll, the kept people's lines; each face's title row adds its own. A birth passes none.
   const economicState = settlement?.economicState || {};
   const worldLaw = resolveGenerationWorldLaw(generationContext, config);
   const faces = root.fork(FACES_FORK_LABEL);
