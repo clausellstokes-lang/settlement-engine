@@ -1,0 +1,34 @@
+{
+ "towns": 1800,
+ "occupied": 21,
+ "withCollaborator": 6,
+ "noCollaborator": 15,
+ "hookLinesPrinted": {
+  "owner": 21,
+  "session": 0,
+  "players": 0
+ },
+ "broken": 0,
+ "successionClause": {
+  "towns": 118,
+  "maxLinesOnOnePage": 4,
+  "byPageAndCount": {
+   "owner:2": 29,
+   "players:2": 69,
+   "owner:3": 47,
+   "session:1": 50,
+   "owner:1": 33,
+   "owner:4": 9
+  }
+ }
+}
+THE COLLABORATORS NAMED:
+  C:dp-city-23	Pilgrim Noll	reason corrupt, with ties to the underworld	card {"name":"Pilgrim Noll","role":"the luxury merchant","importance":"minor"}
+  C:dp-metropolis-132	Mimir Flokason	reason corrupt, with ties to the underworld	card {"name":"Mimir Flokason","role":"the alchemist","importance":"notable"}
+  C:dp-town-32	Heracles Melas	reason corrupt, with ties to the underworld	card {"name":"Heracles Melas","role":"the master butcher","importance":"minor"}
+  C:dp-village-86	Mathilde Müller	reason the most ambitious of a power that gains	card {"name":"Mathilde Müller","role":"the priest","importance":"key"}
+  V:dp-city-23	Pansa Nasica	reason corrupt, with ties to the underworld	card {"name":"Pansa Nasica","role":"the luxury merchant","importance":"key"}
+  V:dp-metropolis-132	Sisinnios Nikerites	reason the most ambitious of a power that gains	card {"name":"Sisinnios Nikerites","role":"Archmage of the Senate","importance":"pillar"}
+THE SUCCESSION HOOK AS PRINTED:
+  49	The would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right.
+BROKEN:

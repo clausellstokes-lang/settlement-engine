@@ -1,0 +1,58 @@
+towns read 1800; matchers 701
+NAMED	owner towns	players towns	session towns	pool	example
+NOT	1399	1399	0	src/data/people/titleSecretsPresentations.js :: (module top)	How they deal Tells you the mint strikes coin and does not change it.
+NOT	1200	1200	0	src/data/npcData.js :: NPC_DEALING_BY_TRAIT	How they deal Answers questions without volunteering anything, and watches who you talk to next.
+part(visitor rows)	906	896	0	src/data/dossierStateProse/defense.generated.js :: DOSSIER_STATE_PROSE_DEFENSE	Approaching Markazpur, you see the walls and the soldiers who belong on them, and any attacker would think again about the cost. While the trades behind Markazp
+NOT	1746	0	0	src/domain/dossier/faithReading.js :: FAITH_YOURS_LINE	The faith’s god and the church’s name are yours to set.
+named	828	828	0	src/data/narrativeData.js :: ARRIVAL_SCENES	A child runs past you on the road into Markazpur, chasing something or being chased by something (unclear which). Nobody in the street pays attention. The citad
+NOT	562	562	0	src/data/people/dealingLines.js :: NPC_DEALING_LINES	How they deal Avoids you to stay clear of trouble, and passes you on to someone else whenever possible.
+part(visitor rows)	513	513	0	src/data/dossierStateProse/general.generated.js :: DOSSIER_STATE_PROSE_GENERAL	The sickness has thinned Uaymtzal's market: the stalls still open. Townsfolk at Uaymtzal keep their savings at the bank and go there when they need to borrow. G
+NOT	457	457	0	src/data/npcData.js :: NPC_PRESENTATION_MODES	How they deal Volunteers information before you ask. Seems invested in your success here.
+NOT	406	406	0	src/domain/summary/settlementQuickGuide.js :: SCOPE_LINE_FRAMES	Mesoamerican-inspired. Ask about the place and you are told it is built around a civic-ritual plaza, tribute, and market-and-waterworks. Governed by City Counci
+part(visitor rows)	294	275	0	src/data/dossierStateProse/economy.generated.js :: DOSSIER_STATE_PROSE_ECONOMY	Ask what Markazpur lives on and you will hear more than one trade named. Magic is reckoned with in Markazpur's dealings, whatever it earns. No amount of work in
+named	248	248	0	src/data/arrivalProse.js :: ARRIVAL_SENSES	Oxteco is friendly. Everyone you meet is helpful, and everyone you meet asks one question more than they need to: where you are going next, and who you know the
+NOT	420	0	0	src/generators/servicesGenerator.js :: generateAvailableServices	Magical practitioners outside guild oversight: identity work, scrying, targeted effects. Available if you know where to ask.
+NOT	204	204	0	src/data/narrativeData.js :: STRESS_DESCS	Oxteco is friendly. Everyone you meet is helpful, and everyone you meet asks one question more than they need to: where you are going next, and who you know the
+NOT	167	167	0	src/generators/narrativeText.js :: POLITICAL_FLAVOR	"Ask anyone here what year something happened and they will tell you whether it was before or after the Occupation. Time is measured by it"
+NOT	247	73	0	src/data/institutionServices.js :: INSTITUTION_SERVICES	Be put in front of the one broker who deals in your subject.
+NOT	148	148	0	src/data/npcData.js :: NPC_PLOT_HOOKS_DATA	How they deal Answers questions without volunteering; watches who you talk to next.
+NOT	124	124	0	src/generators/narrativeGenerator.js :: SMALL_PLACE_TIER_LINES	A handful of houses; you could greet everyone in it before noon.
+NOT	123	123	0	src/generators/safetyProfile.js :: COURT_NO_PRISON	You will see the garrison and city watch on the rounds most hours of the day; they catch the careless and miss the careful. A functioning court and prison mean 
+part(visitor rows)	95	95	0	src/data/dossierStateProse/stressors.generated.js :: DOSSIER_STATE_PROSE_STRESSORS	Ask who leads Bhagathal and you hear several names, each from someone who backs a different one.
+NOT	65	65	0	src/data/safetyDescLines.js :: MIXED_OPENING	Safety here depends on where you are, and when. The garrison and the watch share the main streets; the quiet ones after dark are less safe. Residents know which
+NOT	65	65	0	src/domain/crisis/crisisSummaryVantage.js :: CRISIS_SUMMARY_POOLS	Crossing Qaryahbazaar, you pass from one power's ground to another's, and each side notes which way you came.
+named	50	50	0	src/data/arrivalProse.js :: ARRIVAL_PEOPLE	Nahrhaven has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a bench beside a house. The walls are seriou
+NOT	24	24	0	src/data/dailyLife/outsiderImpressions.js :: OUTSIDER_IMPRESSIONS	The settlement reads to outsiders as ordinary. Quiet streets, predictable bells, faces that don't yet know yours.
+part(visitor rows)	27	0	0	src/data/dossierStateProse/power.generated.js :: DOSSIER_STATE_PROSE_POWER	You can trade at Hongyuan with a respectable house and never learn what else it does.
+NOT	15	10	0	src/data/institutionDescVariants.js :: (module top)	Stolen property passes through the hamlet without fuss. You would know the go-between by sight, never by name.
+NOT	10	10	0	src/data/institutionDescVariants.js :: DESC_VARIANT_DECLARATIONS	A plain hall held under a regional adventurers' charter. It posts bounties, houses monster hunters, and takes up the local defence no garrison is here to keep. 
+named	4	4	0	src/data/arrivalProse.js :: ARRIVAL_MEMORIES	Xochitlan does not announce itself: the road simply gathers more doors, then a well, and then you are in it. The citadel on the high ground makes clear that thi
+NOT	5	0	0	src/data/institutionDescColour.js :: DESC_VARIANT_COLOUR_DECLARATIONS	Stolen property passes through the hamlet without fuss. You would know the go-between by sight, never by name.
+NOT	2	2	0	src/generators/narrativeText.js :: (module top)	The new faith has taken the young of Maghthorpe first, which the old faith has noticed and cannot answer. You cannot argue a congregation back, and every festiv
+towns printing a line of a NAMED pool: 1587; of a pool NOT named: 1786
+unmatched second-person printed lines (first 25 by count):
+  3600	owner	Safety, viability and defense, read side by side. As judged at the first survey · Food Security is re-judged as your cam
+  3600	owner	Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a depend
+  3600	owner	Each bar shows how ready the settlement is for that threat, as judged at the first survey; Disasters & Famine is re-judg
+  3600	owner	Type freely. Save this settlement to keep your notes with it.
+  1800	owner	Woven into AI narration as established campaign flavor. Settlement facts still win where they conflict. It may therefore
+  68	owner	Design your own piece.
+  58	owner	How they deal Tells you to see the clerk.
+  26	owner	How they deal Sends you to the clerk.
+  24	owner	How they deal Sends you on your way.
+  22	owner	How they deal Points you back to the road.
+  22	owner	How they deal Sends you to a secretary.
+  20	owner	Ask what this thorp sells and you get one answer, given without hesitation and without a second item.
+  12	owner	"Ask what shaped this settlement and you will get different answers depending on who you ask and which generation they l
+  10	owner	Ask what this village sells and you get one answer, given without hesitation and without a second item.
+  6	owner	From here you raise Staroburg's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Gangamandal's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Vishnukot's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Polako's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Ulfby's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Celonick's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Bailton's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Hvalivich's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Novosk's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Onongol's troops, send them out, call them home, and read what they report back.
+  6	owner	From here you raise Fionnham's troops, send them out, call them home, and read what they report back.

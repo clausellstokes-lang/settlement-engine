@@ -134,3 +134,92 @@ No player-facing page offers a PDF (grep of PartyLinkView, PublicDossierView, ga
 traditions. A COLD READ the delta made false: the export sheet shows each variant's `description`
 (`ExportSheet.jsx:218,239`); `timeline_packet` says "Lean recap: cover, current state, timeline only." and now prints a
 Traditions chapter in an unlit town with the DM's rites (915ed0c32).
+
+## D6. (2) F5's words on NEWBORN towns, counted on every page (CONFIRMED; `tools/f5-words.mjs` over my tip corpus)
+My corpus measure on T (C and V, 1,800 births, the owner's page walked whole, the session screen, the players' page; 3 forks,
+all exit 0): 21 occupied towns, 6 with a collaborator person in the cast, 15 with none (C 8, V 7). The occupation hook prints
+21 times, all on the owner's page (Summary/Crisis), never on the session screen or the players' page. BROKEN: 0. Each of the
+15 prints exactly "A resistance cell needs outside help: people who aren't known faces." (no "include", no double space, no
+"..", no " .", no trailing space, no lower-case sentence start); each of the 6 exactly that and "The occupation's local
+collaborators include <name>." The six named are cards of their town, alive, and the same tab's cast row names them
+("collaborates: Pilgrim Noll · corrupt, with ties to the underworld"): C dp-city-23 Pilgrim Noll, C dp-metropolis-132 Mimir
+Flokason, C dp-town-32 Heracles Melas (all "corrupt, with ties to the underworld"), C dp-village-86 Mathilde Müller ("the most
+ambitious of a power that gains"), V dp-city-23 Pansa Nasica, V dp-metropolis-132 Sisinnios Nikerites. (The cast's own choice,
+the line's: no card mentions the occupiers.) The succession hook prints in all 49 succession towns as "The would-be successors
+each believe theirs is the legitimate or best claim. Each of them is partly right." The tension's clause ("…are each gathering
+support") prints in 69 towns, at most TWICE a page (Summary/Overview and World/History, owner's AND players' page), never thrice.
+LINE → TIP on the 70 (line-born on the line's page against tip-born on the tip's page, `results/f5-*`): 6 lose ", someone the
+players will recognise"; 15 lose the sentence "The occupation's local collaborators include someone the players will
+recognise." (128-S9's); 49 lose "have each approached the players for support". Nothing else in those hook lines.
+
+## D7. (5) NOTHING ELSE MOVED (CONFIRMED; `tools/rd-vs-builder.mjs`, my T run against the builder's stored runs, which my
+predecessor showed equal to its own runs of the line and of 0ec4cf5fe on every hash)
+- T against the builder's f2935e0b4 births (`measure/tip6-births`): births equal on 1,800 of 1,800.
+- T against 0ec4cf5fe (`measure/tip3`, 0ec4cf5fe's src): births move in 70 (C 40, V 30), EXACTLY the 21 occupied + 49
+  succession towns, all inside the 636; the owner's page moves in those 70 only; the session screen 0; the PLAYERS' PAGE 0 of
+  1,800 (every veiled town included); the owner's and the players' grades 0. So no new tell: the players' page, its trust row
+  and its length are byte-equal to 0ec4cf5fe's in every town, and the 70 moved lines are owner-only hook lines (D6).
+- T against the line (`measure/line4`): births move in 636, the SAME 636 towns as 0ec4cf5fe's; the owner's page 667, the
+  players' page 1,473, the players' grades 1,798, the owner's grades 0 (the builder's figures and my predecessor's).
+
+## D8. (8) THE `/settlements` PHONE FLOOR (CONFIRMED)
+At T: `tests/components/phoneChromeFloor.census.test.js` 9 of 9; `/settlements` floored 867. JOINED with point 129 (its branch
+now at 39ff911a4, not e66c63d70): `git merge-tree` of ab01c1481 and 39ff911a4 conflicts only in three registers (the mutation
+manifest, this census file, the lighting baseline); `src` merges clean. On that merged source with T's census file the census
+measures `/settlements` floored **866** (867 → 866: 128's motif chip +1, 129's Provenance chip −1; 129's own file says 865), and
+two reds that are 129's own (the `/world` route gone: the route floor 36 → 35 and its stale row). So the joined row is 866, both
+causes named, once, by the census's door (`results/f8-phone-census-joined-128-129.log`).
+
+## D9. (2)/(5) LINE BY LINE ON THE 70 MOVED TOWNS, 0ec4cf5fe AGAINST THE TIP (CONFIRMED)
+The 70 born on 0ec4cf5fe and rendered whole there (`results/f5-0ec4cf5fe-born-all-lines.jsonl.gz`) against my tip corpus:
+the players' page equal in 70 of 70, the session screen equal in 70 of 70; the owner's page differs ONLY in the hook lines:
+49 × "The would-be successors are each gathering support, each believing…" → "The would-be successors each believe…";
+21 × "…include {name}, someone everyone here knows." / "…include someone everyone here knows." → 6 × "…include {name}." and
+15 × "…known faces." Four more lines differed in ONE town, C dp-city-23, the first town of an un-warmed process (a quote, a card
+head and the Systems/Power deity panel missing on the 0ec4cf5fe side); rendered again second in line, it differs in the hook line
+alone. (My savedpage probe has no warm-up test; every finding above was re-checked warmed where it mattered, the stopper's town
+included: `results/f5-line-born-on-tip-warm-city23.jsonl` prints the doubled sentence.)
+
+## D10. THE BUILDER'S 7 PIGEONHOLES ON THE PAGE (CONFIRMED; `results/f2-predecessor-plant-pages-tip.jsonl`)
+V dp-city-0 #3, dp-city-2 #0 and #8, dp-city-3 #6, dp-city-5 #11, dp-city-6 #8, dp-city-7 #8: each FORCED in the final roster
+(4 holders on a 3-row overlay mode or a 3-line trait pool), each fresh + fresh; each prints its line exactly twice on the owner's
+page AND the players' page (World/NPCs). Three of the seven are "Asks good questions about your journey. Remembers the answers."
+
+## D11. THE DELTA'S TESTS, READ (what each can and cannot see)
+- `tests/domain/crisisHooks.test.js` (5 new): every arm builds the hook from the CURRENT catalog text; none hands
+  `crisisHookFor` / `slotCrisisHook` a template stored by an earlier engine, so the suite is blind to D3. Its header comment is
+  stale ("with no collaborator cast, 'someone here'"), the arms assert the omission.
+- `tests/generators/people/dealingLineOnceInTown.test.js` (3 reroll arms, 2 M13b arms): the reroll arms are my predecessor's
+  plant (one overlay-row card kept, an explicit `mode: 'rebalance'`); no titled keeper, no keeper displacing a same-mode fresh
+  card: blind to both leaks of D1.
+- `tests/pdf/customRitesPdfChapter.test.jsx` (F6, M18): 8 (variant, phase) pairs and the audiences; the planted field. Sound.
+- `tests/ui/frozenExportNoLiveRites.test.jsx` (F7): the title's exact words only; nothing renders a lit save (D4).
+- `tests/lint/partyPlacingLines.walker.test.js` (F3, F4): the widened regex is literal ("any party prepared to" unseen, W7);
+  the pools are two of the arrival scene's three (D4).
+- `contentSamplePreview` (window null), `powerEconomyFreshness` A5 (35/46), `phoneChromeFloor.census` (867): moved by meaning
+  or by their doors, each with the cause in the comment.
+- 128-S5's slice is direct importers only. A grep of `tests/`, `e2e/`, `scripts/` for the delta's changed words finds 7 test
+  files OUTSIDE the 1,023 (exportSheetStrandedPick, seat/holderOfSeat, seat/seatContest, seat/seatTransfer, foundryFaithGate,
+  foundryManifest, and the sameness walker in tests/lint): run separately (D12).
+
+## D12. THE NAMED LIMITS, EACH CHECKED
+1. "Two edge bundles stale until the close rebuilds them": TRUE (READ, counted). `supabase/functions/_shared/aiGroundingBundle.js`
+   and `engineBundle.js` (built 2026-11-19, 319d75ac1) hold the line's occupation sentence ("someone the players will
+   recognise": 1 and 2 times), the line's succession clause ("have each approached the players for support": 1 and 1), "The
+   players arrive as" (1 and 1), and no `presentationOnce` / `heldDealing` (0 and 0). A remote build (`VITE_ENGINE_REMOTE`) births
+   and rerolls through the second until then.
+2. "The fourth unit re-plans 7 quotes in 6 towns": my predecessor's executed figure against the line. NOT re-counted against the
+   line by me; at this tip every page equals 0ec4cf5fe's but the 70 owner hook lines (D7, D9), so the count stands.
+3. "The arrival scenes' voice": the owner's; the chair recorded (CUT-1) that they stay in the second person. TRUE as a limit;
+   the walker's instrument names two of the arrival scene's three pools (D4).
+4. "The occupied slot carries its own sentence": TRUE (`crisisHooks.js` CRISIS_HOOK_SLOTS.occupied, its comment names the
+   exception); it prints in 6 of the 21 occupied births. It is ALSO the slot that doubles a saved town's sentence (D3).
+
+## D13. THE LIST FOR THE OWNER'S VETO (READ against the delta's `src` diff)
+Every printed sentence the delta changes is on `OWNER-VETO-128b.md` as a newborn prints it: F15 "Two guild houses are now openly
+bidding for anyone willing to source a substitute supply."; F7 "Export this settlement as a PDF, yours to keep even while frozen;
+it prints your own traditions as they are today."; the occupation hook's two forms ("A resistance cell needs outside help: people
+who aren't known faces." and that with "The occupation's local collaborators include {name}."); the succession hook ("The
+would-be successors each believe theirs is the legitimate or best claim. Each of them is partly right."). The same catalog text
+also prints in the Compendium ("At the table: …") and the stressor picker. Not on it (not a wording): the saved town's doubled
+sentence (D3). HBF-101's reason and the variants' comments print nowhere.
