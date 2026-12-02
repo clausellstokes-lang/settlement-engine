@@ -1573,3 +1573,20 @@ finding outside the leak; pull request #74.
   60536f570; every delta since moved the migration, one edge function, their tests and registers); CI's Deno job on the
   edge function's tests; the migration's number (212 on the line; it moves if production's 204 lands first); and the
   owner's hand for the migration, the edge deploy WITH the release's client, and the step.
+- 04:13 UTC on 2026-12-02: **THE OWNER'S TWO WORDS (his message, about 04:12 UTC on 2026-12-02, verbatim): "oh i didn't ask you to harden. also.... just stop with the
+  map editing. anything related to the map is tabled because that is PLAT."** Answered first.
+  **(1) ON HARDENING.** He did not ask for it. The rounds 130-S12 and after (the firmed test; the check's extra rows)
+  were the chair's own addition on a reader's word, not his ask. They are built, read and CLOSED; nothing is reverted;
+  no further hardening is ruled into any point unless he asks: a reader's or a builder's proposal to harden beyond the
+  finding being cured is NAMED for him as optional and not built. Both versions of his step file are valid; version 1
+  is the one without the extra lines.
+  **(2) RULING 129-S13: THE MAP IS TABLED; IT IS HIS SEPARATE PROGRAM (PLAT); 129-S12 IS WITHDRAWN WHOLE.** SEED-CUT was
+  stopped at once (sent to interrupt its turn): nothing of the map editor is built, tested or pushed; anything committed
+  locally stays out of the push; anything already pushed is NOT reverted by the seat. ALSO HELD until he says whether
+  BUILT map work stays or comes out: 129-S6's change to the map page; 129-S11's item on the gallery map import's name;
+  and, already on the branch and read by the shards, the sixth unit (the gallery's map import through the server's
+  gate). The builder lists every commit of the point that touches a map file, page or import. READER 129 was told to
+  judge nothing of the map. FOR EVERY SEAT AND EVERY LATER CHAIR: no work on the map editor, map pages or map features
+  in this program; such items are named "tabled for PLAT". NOT touched by this ruling without his further word: the
+  database permission fixes of point 130 that happen to name map tables or the map bucket (they are in the migration
+  and in the step he holds): the chair asks him.
