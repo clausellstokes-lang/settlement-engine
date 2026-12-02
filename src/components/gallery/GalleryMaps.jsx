@@ -132,21 +132,6 @@ export default function GalleryMaps({ onNavigate }) {
     }
   }, [isPremium, importGalleryMap, importGalleryMapWithCampaign, setActiveCampaign, onNavigate]);
 
-  // ⛔ IMPORT IS OFFERED WHERE IT CAN HAPPEN (point 129, ruling 129-S6 (1)). A map whose owner
-  // left "Allow import" off imports for no one through the gallery, its owner included
-  // (store/galleryImportMap.js asks the server, which answers null). The town page offers such
-  // a dossier no Import and offers the forge next-step instead (GalleryDetail's
-  // `importEligible`); this page does the same, from the tile's own `importable`. The preview
-  // reads the tile it was opened from, because the preview's own payload carries no flag.
-  const viewingImportable = viewingSlug != null
-    && items.some((it) => it?.slug === viewingSlug && it.importable === true);
-  const forgeYourOwn = (style, size) => (
-    <Button variant="primary" size={size} onClick={() => onNavigate?.('generate')}
-      title="Forge a settlement of your own" style={style}>
-      {t('gallery.forgeYourOwn')}
-    </Button>
-  );
-
   const isFiltered = activeMapFilterCount(filters) > 0 || !!debouncedSearch.trim();
 
   return (
@@ -195,13 +180,11 @@ export default function GalleryMaps({ onNavigate }) {
                       </div>
                     </div>
                   )}
-                  {viewingImportable ? (
-                    <Button variant="gold" size="md" onClick={() => handleImport(d.slug, d.kind)} busy={importingSlug === d.slug}
-                      title={isPremium ? 'Import into a new campaign' : 'Importing is a premium feature'}
-                      style={{ alignSelf: 'flex-start', marginTop: SP.xs }}>
-                      {importingSlug === d.slug ? 'Importing…' : (isPremium ? (d.kind === 'map_with_campaign' ? 'Import map + settlements' : 'Import map') : 'Import (premium)')}
-                    </Button>
-                  ) : forgeYourOwn({ alignSelf: 'flex-start', marginTop: SP.xs }, 'md')}
+                  <Button variant="gold" size="md" onClick={() => handleImport(d.slug, d.kind)} busy={importingSlug === d.slug}
+                    title={isPremium ? 'Import into a new campaign' : 'Importing is a premium feature'}
+                    style={{ alignSelf: 'flex-start', marginTop: SP.xs }}>
+                    {importingSlug === d.slug ? 'Importing…' : (isPremium ? (d.kind === 'map_with_campaign' ? 'Import map + settlements' : 'Import map') : 'Import (premium)')}
+                  </Button>
                 </div>
               </div>
             )}
@@ -287,18 +270,16 @@ export default function GalleryMaps({ onNavigate }) {
                   onClick={() => setViewingSlug(m.slug)}
                   title="Preview this map (and its settlements) before importing"
                 >View</Button>
-                {m.importable === true ? (
-                  <Button
-                    variant="gold"
-                    size="sm"
-                    onClick={() => handleImport(m.slug, m.kind)}
-                    busy={importingSlug === m.slug}
-                    title={isPremium ? 'Import this map into a new campaign' : 'Importing maps is a premium feature'}
-                    style={{ flex: 1 }}
-                  >
-                    {importingSlug === m.slug ? 'Importing…' : (isPremium ? 'Import' : 'Import (premium)')}
-                  </Button>
-                ) : forgeYourOwn({ flex: 1 }, 'sm')}
+                <Button
+                  variant="gold"
+                  size="sm"
+                  onClick={() => handleImport(m.slug, m.kind)}
+                  busy={importingSlug === m.slug}
+                  title={isPremium ? 'Import this map into a new campaign' : 'Importing maps is a premium feature'}
+                  style={{ flex: 1 }}
+                >
+                  {importingSlug === m.slug ? 'Importing…' : (isPremium ? 'Import' : 'Import (premium)')}
+                </Button>
               </div>
             </div>
           </div>
