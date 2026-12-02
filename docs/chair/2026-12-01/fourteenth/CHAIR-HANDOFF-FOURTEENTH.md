@@ -1543,3 +1543,14 @@ finding outside the leak; pull request #74.
   lighting census last. The chair's ask of 03:2x (the reader's two cheap fixes to the check) had not reached it: ONE
   more commit; the reader was told to judge THAT sha as its last. The chair read the migration's diff 3da5eed3f to
   7572f4050 itself (see below in this commit's message if it differs from three lines).
+- 04:05 UTC on 2026-12-02: **`TIP? 130` 6b7fd57b1f4867740bb5bce3b84515d9bed23e39 (SEC-BUILD; the reader's two fixes to the check on top of 130-S12); POINT 130 IS
+  CLOSED TO NEW SCOPE, by the chair and by the builder's own word.** Its claims: the two fixes, each red first by a
+  plant the earlier check missed, a mutant each; the register test 53 of 53; the three-way rehearsal again with the new
+  check: every row as it must be after the pastes and after the rest of the chain, 0 failures; `tests/security` 2,194;
+  `tests/lint` the line's own four; the lighting census last. Three limits of a text check named by message (only a
+  run as the role catches them). THE CHAIR READ: the migration's diff 3da5eed3f to 7572f4050 is one header comment
+  line and three lines of the loop; the migration is byte-identical from 7572f4050 to 6b7fd57b1; the new check differs
+  from the one the owner holds in rows 5, 6 and 9 only. PASSED to READER 130 as its LAST sha (a short addendum: the
+  three lines under its own plant on both chains; whether the firmed pattern matches how the one kept rule is PRINTED
+  on each chain and what a different printing would do; the three changed rows under its plants; the pastes once more;
+  its whole word). THE OWNER is sent the changed paste and the changed check only after that addendum.
