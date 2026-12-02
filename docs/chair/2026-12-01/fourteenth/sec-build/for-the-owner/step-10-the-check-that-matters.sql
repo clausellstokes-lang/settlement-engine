@@ -5,8 +5,9 @@
 -- call it signed in; migration 212 closes it to visitors) that a visitor can execute; and, by ANY name, every rule
 -- for visitors or signed-in users that 212 closes: a write rule on a table pages write only through functions
 -- (comments, seats, votes, reactions, the three report tables), an end-user update rule on support tickets, a
--- ticket insert rule that does not hold a new ticket's staff-owned columns at their defaults, and a read rule on
--- storage.objects without the own-folder test (rules written FOR ALL included; staff-only rules aside).
+-- ticket insert rule that does not hold its owner test and a new ticket's staff-owned columns at their defaults
+-- (or holds them inside an OR), and a read rule on storage.objects without the own-folder test (rules written FOR
+-- ALL included; staff-only rules aside); and one row if the ticket number trigger is not in its 212 form.
 -- GENERATED from the register; regenerate it when the register changes.
 select regexp_replace(p.oid::regprocedure::text, '^public\.', '') as function,
        has_function_privilege('anon', p.oid, 'execute') as visitor_can_execute,
@@ -168,7 +169,18 @@ select 'rule ' || p.schemaname || '.' || p.tablename || ' [' || p.cmd || ']: ' |
      (p.schemaname = 'public' and p.tablename in ('gallery_comments', 'founder_seats', 'gallery_votes', 'gallery_reactions', 'gallery_reports', 'gallery_map_reports', 'gallery_comment_reports')
       and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL') and not (coalesce(p.qual, p.with_check) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\(' and coalesce(p.with_check, p.qual) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\('))
      or (p.schemaname = 'public' and p.tablename = 'support_messages' and p.cmd in ('UPDATE', 'DELETE', 'ALL') and not (coalesce(p.qual, p.with_check) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\(' and coalesce(p.with_check, p.qual) ~ '(current_user_is_support_or_higher|current_user_is_privileged|current_user_is_highest|has_role)\('))
-     or (p.schemaname = 'public' and p.tablename = 'support_messages' and p.cmd in ('INSERT', 'ALL') and not (position('(status = ''new''::text)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(priority = ''normal''::text)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(assignee IS NULL)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(linked_faq IS NULL)' in coalesce(p.with_check, p.qual, '')) > 0))
+     or (p.schemaname = 'public' and p.tablename = 'support_messages' and p.cmd in ('INSERT', 'ALL')
+         and (not (position('(auth.uid() = user_id)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(status = ''new''::text)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(priority = ''normal''::text)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(assignee IS NULL)' in coalesce(p.with_check, p.qual, '')) > 0 and position('(linked_faq IS NULL)' in coalesce(p.with_check, p.qual, '')) > 0)
+              or position(' OR ' in upper(coalesce(p.with_check, p.qual, ''))) > 0))
      or (p.schemaname = 'storage' and p.tablename = 'objects' and p.cmd in ('SELECT', 'ALL')
          and position('(storage.foldername(name))[1] = (auth.uid())::text' in coalesce(p.qual, '')) = 0))
+union all
+select 'trigger public.support_messages: trg_support_ticket_number is not in its 212 form', null::boolean, null::boolean
+ where to_regclass('public.support_messages') is not null and not exists (
+   select 1 from pg_trigger t join pg_proc f on f.oid = t.tgfoid
+    where t.tgrelid = to_regclass('public.support_messages') and t.tgname = 'trg_support_ticket_number'
+      and not t.tgisinternal and t.tgenabled <> 'D' and f.proname = 'support_ticket_assign_number' and not f.prosecdef
+      and position('if current_user in (''anon'', ''authenticated'') then' in f.prosrc) > 0
+      and position('raise exception' in f.prosrc) > 0
+      and position('raise exception' in f.prosrc) < position('nextval' in f.prosrc))
  order by 1;

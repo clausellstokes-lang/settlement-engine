@@ -199,7 +199,17 @@ export const STAFF_TEST = '(current_user_is_support_or_higher|current_user_is_pr
  * row of the standing check.
  */
 export const PINNED_INSERT_RULES = Object.freeze({
-  support_messages: Object.freeze(["(status = 'new'::text)", "(priority = 'normal'::text)", '(assignee IS NULL)', '(linked_faq IS NULL)']),
+  support_messages: Object.freeze(['(auth.uid() = user_id)', "(status = 'new'::text)", "(priority = 'normal'::text)", '(assignee IS NULL)', '(linked_faq IS NULL)']),
+});
+
+/**
+ * The ticket number trigger in its 212 form (212 PART 6): attached and enabled, its function SECURITY INVOKER, with
+ * the role test for a direct insert by anon or authenticated, and its refusal BEFORE the number is drawn. Any
+ * other form is a row of the standing check.
+ */
+export const TICKET_TRIGGER = Object.freeze({
+  table: 'public.support_messages', trigger: 'trg_support_ticket_number', fn: 'support_ticket_assign_number',
+  roleTest: "if current_user in ('anon', 'authenticated') then",
 });
 
 /** The test every read rule on storage.objects for public, anon or authenticated must carry, by ANY name (212 PART 4). */
@@ -210,8 +220,9 @@ export const OWN_FOLDER_TEST = '(storage.foldername(name))[1] = (auth.uid())::te
  * signed-in user can execute and that the register does not class as theirs (USER, ANYONE, or
  * KEPT_OPEN with its reason), AND every function of the register's SIGNED_IN_ONLY list that a visitor
  * can execute, AND every rule for public, anon or authenticated that 212 closes, by ANY name: a write rule on a
- * FUNCTION_ONLY_TABLES table, an UNUSED_END_USER_COMMANDS rule, a PINNED_INSERT_RULES rule missing a term, and a
- * read rule on storage.objects without OWN_FOLDER_TEST (staff-only rules aside, ALL read as every command).
+ * FUNCTION_ONLY_TABLES table, an UNUSED_END_USER_COMMANDS rule, a PINNED_INSERT_RULES rule missing a term or
+ * holding one inside an OR, and a read rule on storage.objects without OWN_FOLDER_TEST (staff-only rules aside, ALL
+ * read as every command); and the ticket number trigger when it is not in its 212 form (TICKET_TRIGGER).
  * Trigger functions and extension members are left out.
  * @param {Record<string, string>} classes the register (tests/security/functionGrantClasses.js)
  * @param {Record<string, string> | string[]} signedInOnly the register's SIGNED_IN_ONLY (keys or a list)
@@ -246,8 +257,19 @@ select 'rule ' || p.schemaname || '.' || p.tablename || ' [' || p.cmd || ']: ' |
      (p.schemaname = 'public' and p.tablename in (${FUNCTION_ONLY_TABLES.map((t) => `'${t}'`).join(', ')})
       and p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL') and not ${staffOnly})
 ${Object.entries(UNUSED_END_USER_COMMANDS).map(([t, cmds]) => `     or (p.schemaname = 'public' and p.tablename = '${t}' and p.cmd in (${[...cmds, 'ALL'].map((c) => `'${c}'`).join(', ')}) and not ${staffOnly})`).join('\n')}
-${Object.entries(PINNED_INSERT_RULES).map(([t, terms]) => `     or (p.schemaname = 'public' and p.tablename = '${t}' and p.cmd in ('INSERT', 'ALL') and not (${terms.map((x) => `position('${x.replace(/'/g, "''")}' in coalesce(p.with_check, p.qual, '')) > 0`).join(' and ')}))`).join('\n')}
+${Object.entries(PINNED_INSERT_RULES).map(([t, terms]) => `     or (p.schemaname = 'public' and p.tablename = '${t}' and p.cmd in ('INSERT', 'ALL')
+         and (not (${terms.map((x) => `position('${x.replace(/'/g, "''")}' in coalesce(p.with_check, p.qual, '')) > 0`).join(' and ')})
+              or position(' OR ' in upper(coalesce(p.with_check, p.qual, ''))) > 0))`).join('\n')}
      or (p.schemaname = 'storage' and p.tablename = 'objects' and p.cmd in ('SELECT', 'ALL')
          and position('${OWN_FOLDER_TEST}' in coalesce(p.qual, '')) = 0))
+union all
+select 'trigger ${TICKET_TRIGGER.table}: ${TICKET_TRIGGER.trigger} is not in its 212 form', null::boolean, null::boolean
+ where to_regclass('${TICKET_TRIGGER.table}') is not null and not exists (
+   select 1 from pg_trigger t join pg_proc f on f.oid = t.tgfoid
+    where t.tgrelid = to_regclass('${TICKET_TRIGGER.table}') and t.tgname = '${TICKET_TRIGGER.trigger}'
+      and not t.tgisinternal and t.tgenabled <> 'D' and f.proname = '${TICKET_TRIGGER.fn}' and not f.prosecdef
+      and position('${TICKET_TRIGGER.roleTest.replace(/'/g, "''")}' in f.prosrc) > 0
+      and position('raise exception' in f.prosrc) > 0
+      and position('raise exception' in f.prosrc) < position('nextval' in f.prosrc))
  order by 1;`;
 }

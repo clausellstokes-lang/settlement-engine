@@ -231,6 +231,7 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         'rule storage.objects [SELECT]: gallery images are publicly readable',
         'rule storage.objects [SELECT]: map backdrops are publicly readable',
         ...Object.keys(SIGNED_IN_ONLY).sort(),
+        'trigger public.support_messages: trg_support_ticket_number is not in its 212 form',
       ]);
     } finally {
       await before212.db.close();
@@ -265,6 +266,32 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
   it("re-opened, S9 a ticket rule written FOR ALL: the check returns its row", () => reopened('create policy zz_s9all on public.support_messages for all using (auth.uid() = user_id)', 'drop policy zz_s9all on public.support_messages', 'rule public.support_messages [ALL]: zz_s9all'));
   it("re-opened, S9 a ticket rule written FOR ALL that carries the four insert pins (it still lets the owner update): the check returns its row", () => reopened("create policy zz_s9pinned on public.support_messages for all using (auth.uid() = user_id) with check (auth.uid() = user_id and status = 'new' and priority = 'normal' and assignee is null and linked_faq is null)", 'drop policy zz_s9pinned on public.support_messages', 'rule public.support_messages [ALL]: zz_s9pinned'));
 
+  it('re-opened, S10 a ticket insert rule without its owner test: the check returns its row', () => reopened(
+    "create policy zz_s10o on public.support_messages for insert with check (status = 'new' and priority = 'normal' and assignee is null and linked_faq is null)",
+    'drop policy zz_s10o on public.support_messages', 'rule public.support_messages [INSERT]: zz_s10o'));
+  it('re-opened, S10 a ticket insert rule holding its terms inside an OR: the check returns its row', () => reopened(
+    "create policy zz_s10or on public.support_messages for insert with check ((auth.uid() = user_id and status = 'new' and priority = 'normal' and assignee is null and linked_faq is null) or category = 'billing')",
+    'drop policy zz_s10or on public.support_messages', 'rule public.support_messages [INSERT]: zz_s10or'));
+  it('re-opened, S10 a staff-only ticket rule written FOR ALL without the insert terms: the check returns its row', () => reopened(
+    'create policy zz_s10all on public.support_messages for all using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())',
+    'drop policy zz_s10all on public.support_messages', 'rule public.support_messages [ALL]: zz_s10all'));
+  it('re-opened, S10 the ticket number trigger function made a definer: the check returns its row', () => reopened(
+    'alter function public.support_ticket_assign_number() security definer',
+    'alter function public.support_ticket_assign_number() security invoker',
+    'trigger public.support_messages: trg_support_ticket_number is not in its 212 form'));
+  it('re-opened, S10 the ticket number trigger disabled: the check returns its row', () => reopened(
+    'alter table public.support_messages disable trigger trg_support_ticket_number',
+    'alter table public.support_messages enable trigger trg_support_ticket_number',
+    'trigger public.support_messages: trg_support_ticket_number is not in its 212 form'));
+  it("re-opened, S10 the ticket number trigger function put back to 055's body: the check returns its row", async () => {
+    const [{ def }] = (await chain.db.query("select pg_get_functiondef('public.support_ticket_assign_number()'::regprocedure) as def")).rows;
+    await reopened(`create or replace function public.support_ticket_assign_number() returns trigger language plpgsql set search_path = public as $f$
+      begin
+        if new.ticket_number is null then new.ticket_number := public.format_ticket_number(nextval('public.support_ticket_seq')); end if;
+        new.updated_at := now();
+        return new;
+      end $f$`, def, 'trigger public.support_messages: trg_support_ticket_number is not in its 212 form');
+  });
   it('a staff-only rule on one of those tables is not a row (every expression calls a staff test)', async () => {
     await chain.db.exec('create policy zz_staff on public.gallery_comments for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())');
     try {

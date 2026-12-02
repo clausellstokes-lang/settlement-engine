@@ -473,6 +473,31 @@ describe('5. support_messages: a new ticket\'s staff-owned columns', () => {
   });
 });
 
+describe('5c. support_messages: inserts as the pages send them (no RETURNING) and the server\'s own roads', () => {
+  const plain = (userId) => `insert into public.support_messages (user_id, email, subject, message, category, generation_ref)
+    values (${userId === null ? 'null' : `'${userId}'`}, 'x@example.test', 'In-app feedback', 'Hello.', 'other', 'gen-212c')`;
+  const latest = async (n) => (await after.db.query(`select ticket_number from public.support_messages
+    where generation_ref = 'gen-212c' order by created_at desc, ticket_number desc limit ${n}`)).rows.map((r) => ticketNo(r.ticket_number)).reverse();
+  it("after 212: the page's insert without RETURNING is accepted, and two in a row take consecutive numbers", async () => {
+    expect(await as(after.db, 'authenticated', OTHER, plain(OTHER))).toMatchObject({ count: 1 });
+    expect(await as(after.db, 'authenticated', OTHER, plain(OTHER))).toMatchObject({ count: 1 });
+    const [a, b] = await latest(2);
+    expect(b).toBe(a + 1);
+  });
+  it('after 212: without RETURNING, a ticket filed for another account is refused, and so is a visitor\'s', async () => {
+    expect((await as(after.db, 'authenticated', OTHER, plain(AUTHOR))).error).toMatch(/filed by its own author/);
+    expect((await as(after.db, 'anon', null, plain(null))).error).toMatch(/filed by its own author|row-level security/);
+  });
+  it('after 212: the service role and create_ticket (a definer, the server\'s road) still get the next number when they name none', async () => {
+    const svc = await as(after.db, 'service_role', null, `insert into public.support_messages (user_id, email, subject, message)
+      values ('${OTHER}', 'x@example.test', 'By the server', 'Hello.') returning ticket_number`);
+    expect(svc.rows[0].ticket_number).toMatch(/^SF-\d+$/);
+    const made = await as(after.db, 'service_role', null, "select public.create_ticket($1, 'Through create_ticket', 'Hello.', 'x@example.test') as r", [OTHER]);
+    expect(made.error).toBeUndefined();
+    expect(ticketNo(made.rows[0].r.ticket_number)).toBe(ticketNo(svc.rows[0].ticket_number) + 1);
+  });
+});
+
 describe("5b. support_messages: the ticket owner's direct update rule", () => {
   const RULE = 'Users update own support ticket';
   const fileTicket = async (db) => (await db.query(`insert into public.support_messages (user_id, email, subject, message)

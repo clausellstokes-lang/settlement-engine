@@ -66,8 +66,9 @@ files['7-standing-check.sql'] = ['-- READS ONLY. THE STANDING CHECK: run it afte
   '-- call it signed in; migration 212 closes it to visitors) that a visitor can execute; and, by ANY name, every rule',
   '-- for visitors or signed-in users that 212 closes: a write rule on a table pages write only through functions',
   '-- (comments, seats, votes, reactions, the three report tables), an end-user update rule on support tickets, a',
-  '-- ticket insert rule that does not hold a new ticket\'s staff-owned columns at their defaults, and a read rule on',
-  '-- storage.objects without the own-folder test (rules written FOR ALL included; staff-only rules aside).',
+  '-- ticket insert rule that does not hold its owner test and a new ticket\'s staff-owned columns at their defaults',
+  '-- (or holds them inside an OR), and a read rule on storage.objects without the own-folder test (rules written FOR',
+  '-- ALL included; staff-only rules aside); and one row if the ticket number trigger is not in its 212 form.',
   '-- GENERATED from the register; regenerate it when the register changes.',
   standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY), ''].join('\n');
 files['6a-read-after-part-c-profiles.sql'] = ['-- READS ONLY, after file 3. Every column of public.profiles, and whether a signed-in user may UPDATE it.',
