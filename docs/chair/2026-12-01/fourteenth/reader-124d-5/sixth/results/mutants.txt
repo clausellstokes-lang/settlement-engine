@@ -1,0 +1,73 @@
+## BASE (no mutant): exit 0; ['Test Files  9 passed (9)', 'Tests  77 passed (77)']
+## Y1 the guard never refuses: RED, exit 1; ['Test Files  7 failed | 2 passed (9)', 'Tests  27 failed | 50 passed (77)']
+  × C dp-hamlet-139: x, b, a first name alone, a surname alone, a house's, a power's and the town's own name are each refused, the record byte for byte as before, nothing persisted or sent to the AI copy 34ms
+  × a quarter's name is refused (C dp-town-2, the first quarter) 35ms
+  × x and b: the save comes back as the same reference (nothing persisted), npcRenameChanges says why; a free name moves 30ms
+  × over the first twelve people and every bracketed one of three towns and every name the town goes by (stored names and printed forms): where the guard refuses, the sentence rule is null; a free name is refused nowhere 1
+  × `name_taken` is a member of the closed set, and carries what the name collides with; the record and the layer untouched 12ms
+## Y2 the guard refuses only a held name (no printed forms: the drop, a given name, a surname go): RED, exit 1; ['Test Files  5 failed | 4 passed (9)', 'Tests  23 failed | 54 passed (77)']
+  × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move 138ms
+  × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves 75ms
+  × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move 28ms
+  × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves 49ms
+  × step 1, THE DROP: the factor's sentences follow, save a leaf with no id, left AS BORN (K12-S7); the brewer's forms and keyed goals moved 0 66ms
+## Y3 the guard refuses only a printed form (another's exact name goes): RED, exit 1; ['Test Files  6 failed | 3 passed (9)', 'Tests  10 failed | 67 passed (77)']
+  × L2 IN ONE ACT (V dp-city-143): "Rong Xu (the lady)" renamed "Rong Xu", the FULL stored name of a plain Rong Xu: the card's name moves and no sentence moves (the do-nothing rule) 518ms
+  × C dp-hamlet-139: x, b, a first name alone, a surname alone, a house's, a power's and the town's own name are each refused, the record byte for byte as before, nothing persisted or sent to the AI copy 38ms
+  × a quarter's name is refused (C dp-town-2, the first quarter) 50ms
+  × x and b: the save comes back as the same reference (nothing persisted), npcRenameChanges says why; a free name moves 33ms
+  × `name_taken` is a member of the closed set, and carries what the name collides with; the record and the layer untouched 38ms
+## Y4 the store's seam ignores the refusal (the cascade runs anyway): RED, exit 1; ['Test Files  2 failed | 7 passed (9)', 'Tests  19 failed | 58 passed (77)']
+  × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move 132ms
+  × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves 85ms
+  × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move 26ms
+  × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves 30ms
+  × V dp-village-99: a person renamed to the house's name, and back 21ms
+## Y5 the Library's seam unguarded: RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  1 failed | 76 passed (77)']
+  × x and b: the save comes back as the same reference (nothing persisted), npcRenameChanges says why; a free name moves 55ms
+## Y6 the store's writer swallows the refusal (returns nothing for the editor to word): RED, exit 1; ['Test Files  2 failed | 7 passed (9)', 'Tests  19 failed | 58 passed (77)']
+  × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move 92ms
+  × C dp-town-2: the brewer's bracket dropped, then renamed: a goal KEYED BY ID to the warehouse factor never moves 40ms
+  × C dp-hamlet-139: "Fang Sun (the stable keeper)" to "Fang Sun" to a new name: the goals keyed by id to Fang Sun (the dairy farmer) never move 13ms
+  × C dp-hamlet-8: a person renamed "Petrov" (another man's later mention), then renamed again: Vasili Petrov's later mention never moves 21ms
+  × V dp-village-99: a person renamed to the house's name, and back 10ms
+## Y7 the editor's cascade edit does not read the refusal (no name_taken): RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  1 failed | 76 passed (77)']
+  × `name_taken` is a member of the closed set, and carries what the name collides with; the record and the layer untouched 29ms
+## Y8 the add-person decree never asks the naming check: RED, exit 1; ['Test Files  2 failed | 7 passed (9)', 'Tests  2 failed | 75 passed (77)']
+  × D2b (CUT-3, point 124d, K12-S23): a new person named into a name the town already goes by is refused AT STAGING by the domain's guard the shell hands in: nothing ordered, the naming line said, the door open 167ms
+  × A5 carries EXACTLY the exported refusal set, in both directions (CUT-3: `name_taken` joins) 11ms
+## Y9 the authoring guard always goes on: RED, exit 1; ['Test Files  2 failed | 7 passed (9)', 'Tests  3 failed | 74 passed (77)']
+  × CUT-3 (point 124d, K12-S23): an accepted proposal that adds a person under a name the town already goes by is refused before the store, and reported as the veto 438ms
+  × Apply: "Fang Sun" refused with the line, the form kept; "Odalric Venn" applied 391ms
+  × the batch cart: a cart holding a colliding newcomer applies nothing, keeps the cart and says the line once 267ms
+## Y10 two new persons of one name in one authored list pass (the earlier one not stood in the town): RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  2 failed | 75 passed (77)']
+  × the events: ADD_NPC; ASSIGN_NPC_TO_ROLE to an existing card names no one new; to an unknown colliding name refused; a batch reads its own earlier newcomers 10ms
+  × the batch cart: a cart holding a colliding newcomer applies nothing, keeps the cart and says the line once 353ms
+## Y11 a person holder worded as a house: RED, exit 1; ['Test Files  4 failed | 5 passed (9)', 'Tests  7 failed | 70 passed (77)']
+  × refused: x, b, a first name, a surname, a house, a power, the town, a DEAD card's name (K12-S22 (1)); free: a name no one goes by 11ms
+  × D2b (CUT-3, point 124d, K12-S23): a new person named into a name the town already goes by is refused AT STAGING by the domain's guard the shell hands in: nothing ordered, the naming line said, the door open 127ms
+  × x and b on C dp-hamlet-139: the domain's refusal, worded as printed; the dialog stays open 219ms
+  × x and b: the line as printed, with role="alert", only under the row being renamed 2ms
+  × C dp-hamlet-139: x, b, a first name alone, a surname alone, a house's, a power's and the town's own name are each refused, the record byte for byte as before, nothing persisted or sent to the AI copy 29ms
+## Y12 the Library's row says nothing: RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  1 failed | 76 passed (77)']
+  × x and b: the line as printed, with role="alert", only under the row being renamed 51ms
+## Y13 the Surveyor reads an empty town (its guard blind): RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  1 failed | 76 passed (77)']
+  × CUT-3 (point 124d, K12-S23): an accepted proposal that adds a person under a name the town already goes by is refused before the store, and reported as the veto 364ms
+## Y14 the composer's single Apply unguarded: RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  1 failed | 76 passed (77)']
+  × Apply: "Fang Sun" refused with the line, the form kept; "Odalric Venn" applied 342ms
+## Y15 the composer's batch cart unguarded: SURVIVES, exit 0; ['Test Files  9 passed (9)', 'Tests  77 passed (77)']
+## Y16 the naming check with no stand-in (the new person is no one: the first card of the town excepted as itself): RED, exit 1; ['Test Files  4 failed | 5 passed (9)', 'Tests  6 failed | 71 passed (77)']
+  × D2b (CUT-3, point 124d, K12-S23): a new person named into a name the town already goes by is refused AT STAGING by the domain's guard the shell hands in: nothing ordered, the naming line said, the door open 147ms
+  × CUT-3 (point 124d, K12-S23): an accepted proposal that adds a person under a name the town already goes by is refused before the store, and reported as the veto 423ms
+  × refused: x, b, a first name, a surname, a house, a power, the town, a DEAD card's name (K12-S22 (1)); free: a name no one goes by 11ms
+  × Apply: "Fang Sun" refused with the line, the form kept; "Odalric Venn" applied 327ms
+  × a create refused `name_taken` shows the naming line, the door open 115ms
+## Y17 K12-S20 F3: the closed list loses a name reference (connectionsMap[].via): RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  1 failed | 76 passed (77)']
+  × every name-asking field of every refinement pass is on the list, and the list holds no other 13ms
+## Y18 K12-S20 F3: a pass gains a name field the list lacks, asked as <name>: RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  2 failed | 75 passed (77)']
+  × every name-asking field of every refinement pass is on the list, and the list holds no other 10ms
+  × no other prompt of the narrative server asks for a name in a shape (a pass outside REFINEMENT_PASSES would escape the list) 2ms
+## Y19 K12-S20 F3: a pass gains a name field the list lacks, asked as <the one they blame> (no NAMEISH word): SURVIVES, exit 0; ['Test Files  9 passed (9)', 'Tests  77 passed (77)']
+## Y20 the guard compares case-blind (a case variant of another's name or form refused): RED, exit 1; ['Test Files  1 failed | 8 passed (9)', 'Tests  1 failed | 76 passed (77)']
+  × over the first twelve people and every bracketed one of three towns and every name the town goes by (stored names and printed forms): where the guard refuses, the sentence rule is null; a free name is refused nowhere 1
+restored; git status: clean
