@@ -2127,3 +2127,15 @@ finding outside the leak; pull request #74.
   prints the sentence; AT AUTHORING THE GUARD READS THE QUEUE (a name queued for another person is held); a twin is renamable AWAY (cured
   if the door blocks it; named with its reach if the cascade cannot tell unkeyed leaves apart); L2 rewritten true, L8 dropped; Y15 and Y19
   killed; the lower-case count split into refused and rightly open. Then ONE addendum; THE CUT RULE; the owner may cut on L18.
+- 08:19 UTC on 2026-12-02: READER 124d: the chair's messages of 05:34 and 05:41 reached it at 08:14, after FINAL 6; an ADDENDUM 6 on 412d798ac follows (about an
+  hour). SENT `now`: the predicate AS BUILT (K12-S29, K12-S32, K12-S33) to emulate; its asks in order of worth (every act still failing with
+  no refusal; base-plus-bracket and a shared surname on the COPY; the born token case; L18's reach by its own run; the event layer's
+  lookups). PERSON-RENAME 4 told `now`: the tip is held for ADDENDUM 6. A RULE FROM NOW: what a seat needs before its next step goes `now`.
+- 08:19 UTC on 2026-12-02: **#77: `Gate / test ratchet` RED on 2fc6d1f40: ONE test of 36,370, NOT in the patch's diff, A LATENT WEAKNESS OF #76's OWN TEST.**
+  `tests/security/ledgerLeakSql.pglite.test.js` (the backfill arm) was cut by the 20 s default at 20.95 s on a slow runner (that run's
+  browser install took 19 minutes; the job 65). Measured by the chair: the arm alone runs about 16.4 s locally; the other database tests of
+  `tests/security/` declare 60 s; this one declared none. CURE, committed locally on #77's branch (b51f4fe23, not yet pushed): the arm
+  declares `60_000`; no assertion changed; the file 8 of 8 green; eslint 0. It is pushed together with DEPS-WS's unit (one whole-suite hook
+  run, one CI run, one Vercel attempt). The failed jobs of the first run were re-run once at the run's end. A second comment posted on #77.
+  FOR THE OWNER: #76 holds the weak test; master's CI can time out on it after #76 merges until this line lands (it rides #77, or goes onto
+  #76 at his word).
