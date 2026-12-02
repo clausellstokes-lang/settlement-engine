@@ -1004,3 +1004,10 @@ finding outside the leak; pull request #74.
   warning in plain words; the check still returning its rows); for the owner that part is a SEPARATE, LAST paste; the
   three test holes killed or named, one of them first (a finding if the code and not only the test is open). The reader
   was asked to stay for the deltas (the bytes, the discrepancy, 805e068ea, then the last tip) or to say it cannot.
+- 01:02 UTC on 2026-12-02: SHARD LAND129 2/4 on f362a9561: 4 failing (the line's count for that shard).
+- 01:02 UTC on 2026-12-02: THE DISCREPANCY ON POINT 130, THE READER'S SIDE (by message): it re-ran both chains as a role subject to row security and gives the
+  reason the two measurements differ; it LOWERS the rank of its own second finding and of the builder's sweep's
+  members (the reach is narrower than first sent); 130-S3 and 130-S5 STAND (same class, same cheap cure). The builder
+  was asked, before its tip, for the target and the ROLE of each of its "accepted" runs, and to state for every
+  door-open-then-closed test of the migration which role it runs as: a test run as a role that skips row security
+  proves nothing about a door. The owner was told the lower rank.
