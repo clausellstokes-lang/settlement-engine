@@ -1662,3 +1662,5 @@ finding outside the leak; pull request #74.
   counted, a second measure of the line's closure against its register.
 - 04:30 UTC on 2026-12-02: SEED-CUT `ACK 129-S16` (04:27): both repairs red first with the reader's cases, then `identity.seed`, the three older faults listed, the gates at
   the final tip, one `TIP? 129`.
+- 04:33 UTC on 2026-12-02: READER 127's fifth seat is session_019yED1Qj1ZJ9qXdbcNKz58i (`lane/reader-127-5-2026-12-02`). CULTURE-TITLES 3 told to HOLD its tip until
+  FINAL 5 is forwarded.
