@@ -1,0 +1,16 @@
+     × C dp-hamlet-139, "Fang Sun (the dairy farmer)": the bracket dropped (beside "Fang Sun (the stable keeper)"), then a free name: every goal keyed to her reads the new name in the copy as in the record; none stays u
+     × C dp-town-2: the drop, the put-back and a free name each move the copy's card, as the record's 43ms
+     × C dp-town-2: the factor's bracket dropped, put back, dropped again, then a free name: his references follow each act (the old name his alone each time); the brewer's never move 65ms
+     × C dp-hamlet-118 shape: "Itzel Hau (the alewife) and Jade Ahau" beside the namesake "Itzel Hau (the innkeeper)": the drop, the put-back, the drop again, then a free name: the two-party who follows each act; the na
+     × C dp-town-2, the copy's thesis links the factor and the brewer: the drop, a free name, then the put-back move the factor's token by id; the brewer's token and the pronoun token stay; the plain prose follows the r
+     × C dp-town-2: the warehouse factor's bracket dropped, then renamed: the BREWER's possessive and the brewer's keyed goals never move 49ms
+     × step 1, THE DROP: the factor's sentences follow, save a leaf with no id, left AS BORN (K12-S7); the brewer's forms and keyed goals moved 0 18ms
+     × L2 IN ONE ACT (V dp-city-143): "Rong Xu (the lady)" renamed "Rong Xu", the FULL stored name of a plain Rong Xu: the card's name moves and no sentence moves (the do-nothing rule) 586ms
+     × the SECOND RENAME after a drop: the factor's edge sentences (edges without the brewer) follow to the new name 12ms
+     × C dp-town-2: the factor's bracket DROPPED, then a FREE name: the copy's card equals the record's after each act; its sentences as they stood; never "Odalric Venn the brewer's" 105ms
+     × K12-S11: C dp-town-2, the drop then a free name: the copy's EDGE that holds the factor and not the brewer (by its own name keys) follows, as the record's does by ids; an edge holding both stays as it stood 96ms
+     × (5) K12-S17, every leaf of the copy and its daily life: after a free name no leaf carries the old full name or its stripped possessive; after any act no NAME REFERENCE does (a two-party `who` included); no bracke
+     × (4) the put-back: the copy the server built comes back byte for byte for 262 of 263 (the record's figure; the one is L2, V dp-city-143) 2ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  4 failed | 22 passed (26)
+      Tests  13 failed | 345 passed (358)

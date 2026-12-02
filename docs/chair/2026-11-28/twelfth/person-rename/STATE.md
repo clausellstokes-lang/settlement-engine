@@ -1,3 +1,12 @@
+# PERSON-RENAME 4 — LIVE STATE, updated 02:40 UTC on 2026-12-02: CUT-3 (the guard at the rename's door); G0 SENT; G1 next
+
+- **The seat:** PERSON-RENAME 4, seated by the fourteenth chair (session_019yED1NvWK6am5kNmc2radA) on the owner's word of about 02:15 UTC (CUT-3: 124d back in the release with a guard). Start: 20017cd49 (96e6b30f7's code plus the hand-over).
+- **G0 SENT (02:39 UTC):** 10 roads, 5 a person drives: 3 renames (the Library's "Edit names", the card editor, the staged 'rename-npc') through `npcRenameChanges` / `renameNpcImpl` and one cascade; 2 namings (the editor's add-npc decree; events ADD_NPC / ASSIGN_NPC) outside it. CONFIRMED by execution (`results/cut3/g0-doors-probe.txt`, `tools/cut3-g0-probe.test.js.txt`): today the store, the Library and ADD_NPC each take x and b. A planted guard (scratch, restored) reds 13 tests in 4 files, each a drop or twin act driven through the store (`results/cut3/g0-planted-guard-reds.txt`).
+- **Asked of the chair:** (1) the dead counted as holders; (2) the 13 reach the drop state by the raw cascade, assertions kept, a refusal assertion beside each; (3) the two naming doors guarded too or a limit; (4) two new refusal words in the editor's frozen set (7 to 9).
+- **Next:** G1 red first (the refusal at both lanes), unless vetoed.
+
+---
+
 # PERSON-RENAME 3 — LIVE STATE, updated 01:10 UTC on 2026-12-02: CUT-2: stopped at the commit carrying this entry; nothing owed
 
 - **CUT-2** (the fourteenth chair, 01:1x UTC on 2026-12-02): point 124d is cut from this release and goes to the ids point, first after the deploy. The branch is KEPT; nothing reverted. `TIP? 124d 96e6b30f7` is withdrawn (rulings K12-S18, K12-S19 and K12-S20 reached this seat only at 01:09 UTC, after it was sent; none of them was built).

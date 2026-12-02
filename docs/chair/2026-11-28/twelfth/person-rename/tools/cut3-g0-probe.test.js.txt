@@ -1,0 +1,34 @@
+/** @vitest-environment jsdom */
+// SCRATCH PROBE (PERSON-RENAME 4, G0): never committed. What each person-driven door does TODAY with x and b.
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+vi.mock('../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
+import { useStore } from '../src/store/index.js';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { withNpcRenamed } from '../src/components/settlements/helpers.js';
+import { mutateSettlementChecked } from '../src/domain/events/mutate.js';
+const clone = (v) => JSON.parse(JSON.stringify(v));
+let born;
+beforeAll(async () => { await loadGenerationLawPayloads(); born = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} }); }, 120000);
+const S = () => useStore.getState();
+function open(rec) { const entry = { id: 'g0', name: rec.name, tier: rec.tier, settlement: clone(rec), campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, timestamp: '2020-01-01T00:00:00.000Z' }; useStore.setState((s) => { s.savedSettlements = [entry]; }); S().hydrateFromSave(entry); }
+const names = (r) => r.npcs.map((n) => n.name);
+const A = 'Fang Sun (the dairy farmer)', B = 'Fang Sun (the stable keeper)';
+describe('G0', () => {
+  it('doors', async () => {
+    const out = [];
+    expect(names(born)).toContain(A); expect(names(born)).toContain(B);
+    for (const [act, nn] of [['x', B], ['b', 'Fang Sun']]) {
+      open(born); const i = S().settlement.npcs.findIndex((n) => n.name === A);
+      const r = await S().renameNPC(i, nn);
+      out.push(`store renameNPC ${act}: returned ${r}; names now ${JSON.stringify(names(S().settlement).filter((n) => n.startsWith('Fang')))}`);
+      const save = { id: 'g0', settlement: clone(born) };
+      const after = withNpcRenamed(save, true, born.name, A, nn);
+      out.push(`library withNpcRenamed ${act}: moved ${after !== save}; names ${JSON.stringify(names(after.settlement).filter((n) => n.startsWith('Fang')))}`);
+      const ev = { id: 'ev1', type: 'ADD_NPC', targetId: nn, payload: { name: nn, role: 'cook' } };
+      const m = mutateSettlementChecked({ settlement: clone(born), event: ev });
+      out.push(`event ADD_NPC ${act}: veto ${JSON.stringify(m.veto)}; names ${JSON.stringify(names(m.settlement).filter((n) => n.startsWith('Fang')))}`);
+    }
+    (await import('node:fs')).writeFileSync('/tmp/claude-0/-home-user-settlement-engine/5200a708-a7e0-57e7-89f9-0163ab06c0aa/scratchpad/g0-out.txt', out.join('\n'));
+  }, 120000);
+});
