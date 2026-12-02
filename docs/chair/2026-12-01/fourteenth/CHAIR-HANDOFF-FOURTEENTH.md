@@ -862,3 +862,15 @@ finding outside the leak; pull request #74.
   findings lie than rule 13 allows ("the record says only that a finding was sent"). They are pushed and are not
   rewritten (no history rewrite without the owner's word); from here an entry for a finding says only that it was sent
   and how it was ruled. The owner's count of findings and what each needs from him is kept in chat, not here.
+- 00:20 UTC on 2026-12-02: **CULTURE-TITLES 3 `ACK 127-35` at c248f77fa ("holdable in one tip; building"); RULING 127-36.** What it changes to meet 127-35: only
+  127's own faces keep the face word in `role` at both mints and both tie copies, the title stays minted, older forms as
+  on the line; the door gains a title-role branch (a role equal to her house's face beside a stored title that differs
+  prints the title); composers that store text at birth take the door; `titleWordKey`'s office row restored; the kill
+  stamp the line's bytes; both searches to index both words. ITS ONE PART THAT CANNOT BE MET AS STATED: "every stored
+  role equal to the line's" fails in the 45 V towns that 127-11 re-dealt by a government name (886 role leaves, the
+  people differ altogether). **RULED 127-36:** (1) two measurements: against the line, differing = 0 in the other 1,755
+  C and V towns and the soak, the 45 by count as 127-11's; and against the tip with 127's forms switched off, over all
+  1,800 and the soak, differing stored role leaves = 0; (2) the no-table title-role branch must not put a DM's free
+  title where a role stood: three plants on a saved town (a free title typed by the DM, for a woman and a man; one of
+  127's forms typed by hand; a title emptied); if the branch cannot hold the first, it reads the forms from the table
+  (the door prints in a role's place only a form 127 itself mints); the older forms left byte for byte, with the count.
