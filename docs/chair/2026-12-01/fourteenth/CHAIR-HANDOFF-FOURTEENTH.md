@@ -893,3 +893,8 @@ finding outside the leak; pull request #74.
   sent by message at 00:36). Shards LAND129 1 to 4 on f362a9561: session_019yED1QDoQEc9PakBqgYTNG,
   session_019yED1SB7U86JepPDpmCCyN, session_019yED1QghQKsSJeK1nAzmt2, session_019yED1QKn53HquePA6f1kYE (Sonnet, seated
   00:35). Compare with `sh /home/user/shards/cmp.sh LAND129`.
+- 00:38 UTC on 2026-12-02: SEED-CUT's branch tip is now e66c63d703cdecb27c6d634b1a4e18ed14ea785a: the chair read the diff from f362a9561: ONE file, TIP-129.md, +7
+  lines (129-S2's sentence, CONFIRMED by the builder's run on three births: a re-imported town's restored snapshot loses
+  nothing, restore and regenerate work, and its town map now matches the town's own instead of being redrawn from a
+  different key; and U3's three-line resolution for master). The reader and the shards stay on f362a9561 (the code is
+  the same); THE LANDING TIP IS e66c63d70; the reader was told. SHARD LAND130 2/4: 4 failing (the line's count).
