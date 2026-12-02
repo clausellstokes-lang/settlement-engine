@@ -1033,3 +1033,13 @@ finding outside the leak; pull request #74.
   its base and its dependence on 124d; its three conditions on the line's own code; a bounded walk of act orders on
   twenty powers; small, not small, or wait for ids). THE RELEASE IS NOW: 128, 127, 129, 130, and 124e only if it stands
   alone; then the merge of master (after #76), one full shard set on the joined tip, the close, the acceptance read.
+- 01:08 UTC on 2026-12-02: POWER-CASCADE 2 `ACK CUT-2`; measuring the four questions; nothing pushed but notes.
+- 01:08 UTC on 2026-12-02: **READER 130 JUDGED THE DELTA 805e068ea BY ITS OWN HARNESS (by message); RULING 130-S7.** The cure of 130-S2 is CONFIRMED closed as asked
+  (every case it sent; the once-only latch holds). It then found THE OPPOSITE DOOR, CONFIRMED in Node: in one of the two
+  ways the runtime may behave (which one is UNVERIFIED), a person can now be charged with nothing received where before
+  he was refunded. And by reading both trees' browser code: what a page keeps of a paid run that ends early. **RULED
+  130-S7, into the same tip:** (1) the missing arm built, red first, tested in both worlds and for every generation
+  type, a mutant red, the earlier four outcomes still held; (2) MEASURED, not built: a table of what each client (the
+  line's, master's) keeps and what the user is charged, by where a run stops; no client change in this point; (3) two
+  plain sentences for the owner on the trade the cure makes, and one line on whether the function may be deployed before
+  the release's client. THE TRADE IS THE OWNER'S TO VETO and was put to him in chat with the chair's recommendation.
