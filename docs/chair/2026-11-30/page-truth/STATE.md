@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 06:51 UTC on 2026-12-02, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 11:21 UTC on 2026-12-02, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -52,7 +52,12 @@ empty-holder mutant, a8f847e07; F7's sentence as accepted, ea18c6003; the presum
 ## ab01c1481 did not land (128-S10, READER 128 DELTA's stopper); the tip after 128-S10, S11, S12 (06:51 UTC on 2026-12-02)
 The stored-record render (1,800 line-born records, five surfaces): red 6 at ab01c1481, 0 unexplained at the cure. The
 occupied cure, its line-born fixture tests (2 + the general arm of 21). The reroll's two unforced causes cured (128-S12).
-DS-POW-6 on the owner's veto list. Every gate again: DONE, CONFIRMED (UNIT-PROOFS' last table). NEXT: ONE `TIP? 128`.
+DS-POW-6 on the owner's veto list. Every gate again: DONE, CONFIRMED (UNIT-PROOFS' last table).
+
+## 128-S14 (the chair's ruling on READER 128 DELTA's FINAL; read 09:5x UTC, ACK sent): DONE, CONFIRMED (11:21 UTC)
+(1) the frozen card's sentence, (2) the Timeline Packet's description, both red first and on the owner's veto list; (3) the
+displaced card cured by the reader's plant, births 0 moved; (4) STRESS_DESCS owed (41 spans); (5) named; (6) E08 killed,
+E11 named (equivalent on births). Gates: UNIT-PROOFS' last table. NEXT: ONE `TIP? 128`, then the reader's addendum.
 
 ---
 
