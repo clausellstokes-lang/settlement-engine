@@ -2307,3 +2307,18 @@ finding outside the leak; pull request #74.
   births' new figure); N4 cured by a render; N5 answered (a title's place or a role's) then cured or named; N6 pinned by the reader's plant;
   N7, N1, N2 named (N1 for the owner's release note); the veto list corrected; M19 and M20 killed or named; `safetyReaderBytes` left to
   the close. Then ONE tip and a short addendum.
+- 11:24 UTC on 2026-12-02: CULTURE-TITLES 3 `ACK 127-40` (10:53); it pushes its lane again (127-39's two commits were local).
+- 11:24 UTC on 2026-12-02: **`TIP? 128` f6e81a0faa3a135c27520427e4939c9485322ffc (PAGE-TRUTH 3; 128-S14; the remote tip checked by the chair; 13 files, +200 /
+  -27 against fea8cff6b); PASSED to READER 128 DELTA for a short mechanical addendum.** (1) the frozen card: "Export this settlement as a PDF,
+  yours to keep even while frozen."; (2) the Timeline Packet: "Lean recap: cover, current state, the timeline, and your own traditions where
+  the town has none of its own. For reviewing what changed." (F6 kept; an arm checks the description against the packet, lit and unlit);
+  (3) THE DISPLACED CARD CURED (the reader's plant red then green; its 440 rerolls byte-identical after a trim; births 0 moved); (4)
+  `STRESS_DESCS` owed, 41 second-person spans, a mutant reds the row; E08 killed; E11 named as equivalent on births; its slice of 107 files
+  5 reds, the same 5 as fea8cff6b; `tests/lint` the line's three; typechecks at their ceilings; the census last (32,563 titles); FIRST PAINT
+  +225 raw / +182 gzip / +264 Brotli against the line (inside the +300 signed; it read +338 and trimmed the cure). FOR THE OWNER'S VETO: the
+  two sentences as printed.
+- 11:24 UTC on 2026-12-02: **THE CHAIR'S MISS, OWNED: SHARDS LANDJA 2/4 AND 4/4 STOPPED AT 09:35 ON THE SAME BRANCH REFUSAL AS 3/4 AND SAID SO ONLY IN THEIR OWN FINAL
+  MESSAGES (no message reached the chair); the chair, told by 3/4 at 09:35, wrote that the others would get the same instruction and DID NOT
+  LOOK.** Found at 11:24 by the missing branches; both told `now` (a work branch, pushed by refspec). Cost: about one hour fifty minutes
+  on the join's landing. A RULE FROM NOW: when one shard of a set reports a set-up refusal, the chair reads the state of the other three at
+  once; and a shard file says "if you stop early, SEND the chair a message" before its final words.
