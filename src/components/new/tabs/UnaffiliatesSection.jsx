@@ -40,7 +40,7 @@ import { useMemo } from 'react';
 
 import { useStore } from '../../../store/index.js';
 import { viewerCanAuthor } from '../../../lib/viewerAuthority.js';
-import { unaffiliateRows, wanderersDoorOpen } from '../../map/heraldWanderers.js';
+import { formerTitle, unaffiliateRows, wanderersDoorOpen } from '../../map/heraldWanderers.js'; import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // 127-41: the ledger's role as the page's own card prints it
 import WandererVerbControls, { WandererUndoControl } from '../../map/WandererVerbControls.jsx';
 import { FS, swatch, MUTED, BODY, BORDER, BORDER2, CARD_ALT, sans } from '../../theme.js';
 import { serif } from '../Primitives';
@@ -49,7 +49,7 @@ import useIsMobile from '../../../hooks/useIsMobile.js';
 
 /** One person, as a card. Deliberately quieter than the Herald's register row: this is
  *  a sidebar in somebody else's dossier, not the page the register owns. */
-function UnaffiliateCard({ row, campaignId, seesSecrets }) {
+function UnaffiliateCard({ row, campaignId, seesSecrets, people }) {
   const mobile = useIsMobile();
   return (
     <div
@@ -64,7 +64,7 @@ function UnaffiliateCard({ row, campaignId, seesSecrets }) {
     >
       <div style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: swatch.inkMag }}>
         {row.name}
-        <span style={{ fontWeight: 600, color: MUTED, marginLeft: 6 }}>({row.title})</span>
+        <span style={{ fontWeight: 600, color: MUTED, marginLeft: 6 }}>({formerTitle(copiedRoleAsHeld(people, { name: row.name }, row.role))})</span>
       </div>
       <div style={{ fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), color: BODY, lineHeight: 1.45 }}>
         {row.whyLine} {row.notorietyLine}
@@ -137,10 +137,10 @@ export default function UnaffiliatesSection({ saveId = null, settlement = null, 
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
           {rows.roaming.map(row => (
-            <UnaffiliateCard key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} />
+            <UnaffiliateCard key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} people={settlement?.npcs} />
           ))}
           {rows.settled.map(row => (
-            <UnaffiliateCard key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} />
+            <UnaffiliateCard key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} people={settlement?.npcs} />
           ))}
         </div>
       )}
