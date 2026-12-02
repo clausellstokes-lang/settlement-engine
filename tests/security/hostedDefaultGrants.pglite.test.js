@@ -239,51 +239,32 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
 
   // Each door 212 closes, re-opened on the whole chain (as the rule or grant stood before 212, or under another
   // name, or written FOR ALL): the check returns its row, and only its row.
-  const REOPENED = [
-    ['U1 a staff function granted to visitors again', 'grant execute on function public.set_featured(uuid,boolean,integer) to anon',
-      'revoke execute on function public.set_featured(uuid,boolean,integer) from anon', 'set_featured(uuid,boolean,integer)'],
-    ['U2 the comment update rule', 'create policy zz_u2 on public.gallery_comments for update using (auth.uid() = user_id)',
-      'drop policy zz_u2 on public.gallery_comments', 'rule public.gallery_comments [UPDATE]: zz_u2'],
-    ['U3 the seat update rule', 'create policy zz_u3 on public.founder_seats for update using (auth.uid() = holder_user_id)',
-      'drop policy zz_u3 on public.founder_seats', 'rule public.founder_seats [UPDATE]: zz_u3'],
-    ['U4 a bucket read rule by the bucket alone', "create policy zz_u4 on storage.objects for select using (bucket_id = 'avatars')",
-      'drop policy zz_u4 on storage.objects', 'rule storage.objects [SELECT]: zz_u4'],
-    ['U4 a bucket rule written FOR ALL', "create policy zz_u4all on storage.objects for all using (bucket_id = 'gallery-images')",
-      'drop policy zz_u4all on storage.objects', 'rule storage.objects [ALL]: zz_u4all'],
-    ['S3 the comment insert rule', 'create policy zz_s3 on public.gallery_comments for insert with check (auth.uid() = user_id)',
-      'drop policy zz_s3 on public.gallery_comments', 'rule public.gallery_comments [INSERT]: zz_s3'],
-    ['S4 a ticket insert rule without its pins', 'create policy zz_s4 on public.support_messages for insert with check (auth.uid() = user_id)',
-      'drop policy zz_s4 on public.support_messages', 'rule public.support_messages [INSERT]: zz_s4'],
-    ['S5 a vote rule', 'create policy zz_s5v on public.gallery_votes for insert with check (auth.uid() = user_id)',
-      'drop policy zz_s5v on public.gallery_votes', 'rule public.gallery_votes [INSERT]: zz_s5v'],
-    ['S5 a reaction rule', 'create policy zz_s5r on public.gallery_reactions for delete using (auth.uid() = user_id)',
-      'drop policy zz_s5r on public.gallery_reactions', 'rule public.gallery_reactions [DELETE]: zz_s5r'],
-    ['S5 a dossier report rule', 'create policy zz_s5d on public.gallery_reports for insert with check (auth.uid() = user_id)',
-      'drop policy zz_s5d on public.gallery_reports', 'rule public.gallery_reports [INSERT]: zz_s5d'],
-    ['S5 a map report rule', 'create policy zz_s5m on public.gallery_map_reports for insert with check (auth.uid() = user_id)',
-      'drop policy zz_s5m on public.gallery_map_reports', 'rule public.gallery_map_reports [INSERT]: zz_s5m'],
-    ['S5 a comment report rule', 'create policy zz_s5c on public.gallery_comment_reports for insert with check (auth.uid() = user_id)',
-      'drop policy zz_s5c on public.gallery_comment_reports', 'rule public.gallery_comment_reports [INSERT]: zz_s5c'],
-    ['S8 a vote rule written FOR ALL', 'create policy zz_s8 on public.gallery_votes for all using (auth.uid() = user_id)',
-      'drop policy zz_s8 on public.gallery_votes', 'rule public.gallery_votes [ALL]: zz_s8'],
-    ['S9 the ticket owner update rule', 'create policy zz_s9 on public.support_messages for update using (auth.uid() = user_id)',
-      'drop policy zz_s9 on public.support_messages', 'rule public.support_messages [UPDATE]: zz_s9'],
-    ['S9 a ticket rule written FOR ALL', 'create policy zz_s9all on public.support_messages for all using (auth.uid() = user_id)',
-      'drop policy zz_s9all on public.support_messages', 'rule public.support_messages [ALL]: zz_s9all'],
-    ['S9 a ticket rule written FOR ALL that carries the four insert pins (it still lets the owner update)',
-      "create policy zz_s9pinned on public.support_messages for all using (auth.uid() = user_id) with check (auth.uid() = user_id and status = 'new' and priority = 'normal' and assignee is null and linked_faq is null)",
-      'drop policy zz_s9pinned on public.support_messages', 'rule public.support_messages [ALL]: zz_s9pinned'],
-  ];
-  for (const [door, open, close, row] of REOPENED) {
-    it(`re-opened, ${door}: the check returns its row`, async () => {
-      await chain.db.exec(open);
-      try {
-        expect((await chain.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function)).toEqual([row]);
-      } finally {
-        await chain.db.exec(close);
-      }
-    });
-  }
+  /** Re-open one door on the whole chain; the check must return its row and only its row; then close it again. */
+  const reopened = async (open, close, row) => {
+    await chain.db.exec(open);
+    try {
+      expect((await chain.db.query(standingCheckSql(FUNCTION_CLASSES, SIGNED_IN_ONLY))).rows.map((r) => r.function)).toEqual([row]);
+    } finally {
+      await chain.db.exec(close);
+    }
+  };
+  it("re-opened, U1 a staff function granted to visitors again: the check returns its row", () => reopened('grant execute on function public.set_featured(uuid,boolean,integer) to anon', 'revoke execute on function public.set_featured(uuid,boolean,integer) from anon', 'set_featured(uuid,boolean,integer)'));
+  it("re-opened, U2 the comment update rule: the check returns its row", () => reopened('create policy zz_u2 on public.gallery_comments for update using (auth.uid() = user_id)', 'drop policy zz_u2 on public.gallery_comments', 'rule public.gallery_comments [UPDATE]: zz_u2'));
+  it("re-opened, U3 the seat update rule: the check returns its row", () => reopened('create policy zz_u3 on public.founder_seats for update using (auth.uid() = holder_user_id)', 'drop policy zz_u3 on public.founder_seats', 'rule public.founder_seats [UPDATE]: zz_u3'));
+  it("re-opened, U4 a bucket read rule by the bucket alone: the check returns its row", () => reopened("create policy zz_u4 on storage.objects for select using (bucket_id = 'avatars')", 'drop policy zz_u4 on storage.objects', 'rule storage.objects [SELECT]: zz_u4'));
+  it("re-opened, U4 a bucket rule written FOR ALL: the check returns its row", () => reopened("create policy zz_u4all on storage.objects for all using (bucket_id = 'gallery-images')", 'drop policy zz_u4all on storage.objects', 'rule storage.objects [ALL]: zz_u4all'));
+  it("re-opened, S3 the comment insert rule: the check returns its row", () => reopened('create policy zz_s3 on public.gallery_comments for insert with check (auth.uid() = user_id)', 'drop policy zz_s3 on public.gallery_comments', 'rule public.gallery_comments [INSERT]: zz_s3'));
+  it("re-opened, S4 a ticket insert rule without its pins: the check returns its row", () => reopened('create policy zz_s4 on public.support_messages for insert with check (auth.uid() = user_id)', 'drop policy zz_s4 on public.support_messages', 'rule public.support_messages [INSERT]: zz_s4'));
+  it("re-opened, S5 a vote rule: the check returns its row", () => reopened('create policy zz_s5v on public.gallery_votes for insert with check (auth.uid() = user_id)', 'drop policy zz_s5v on public.gallery_votes', 'rule public.gallery_votes [INSERT]: zz_s5v'));
+  it("re-opened, S5 a reaction rule: the check returns its row", () => reopened('create policy zz_s5r on public.gallery_reactions for delete using (auth.uid() = user_id)', 'drop policy zz_s5r on public.gallery_reactions', 'rule public.gallery_reactions [DELETE]: zz_s5r'));
+  it("re-opened, S5 a dossier report rule: the check returns its row", () => reopened('create policy zz_s5d on public.gallery_reports for insert with check (auth.uid() = user_id)', 'drop policy zz_s5d on public.gallery_reports', 'rule public.gallery_reports [INSERT]: zz_s5d'));
+  it("re-opened, S5 a map report rule: the check returns its row", () => reopened('create policy zz_s5m on public.gallery_map_reports for insert with check (auth.uid() = user_id)', 'drop policy zz_s5m on public.gallery_map_reports', 'rule public.gallery_map_reports [INSERT]: zz_s5m'));
+  it("re-opened, S5 a comment report rule: the check returns its row", () => reopened('create policy zz_s5c on public.gallery_comment_reports for insert with check (auth.uid() = user_id)', 'drop policy zz_s5c on public.gallery_comment_reports', 'rule public.gallery_comment_reports [INSERT]: zz_s5c'));
+  it("re-opened, S8 a vote rule written FOR ALL: the check returns its row", () => reopened('create policy zz_s8 on public.gallery_votes for all using (auth.uid() = user_id)', 'drop policy zz_s8 on public.gallery_votes', 'rule public.gallery_votes [ALL]: zz_s8'));
+  it("re-opened, S9 the ticket owner update rule: the check returns its row", () => reopened('create policy zz_s9 on public.support_messages for update using (auth.uid() = user_id)', 'drop policy zz_s9 on public.support_messages', 'rule public.support_messages [UPDATE]: zz_s9'));
+  it("re-opened, S9 a ticket rule written FOR ALL: the check returns its row", () => reopened('create policy zz_s9all on public.support_messages for all using (auth.uid() = user_id)', 'drop policy zz_s9all on public.support_messages', 'rule public.support_messages [ALL]: zz_s9all'));
+  it("re-opened, S9 a ticket rule written FOR ALL that carries the four insert pins (it still lets the owner update): the check returns its row", () => reopened("create policy zz_s9pinned on public.support_messages for all using (auth.uid() = user_id) with check (auth.uid() = user_id and status = 'new' and priority = 'normal' and assignee is null and linked_faq is null)", 'drop policy zz_s9pinned on public.support_messages', 'rule public.support_messages [ALL]: zz_s9pinned'));
+
   it('a staff-only rule on one of those tables is not a row (every expression calls a staff test)', async () => {
     await chain.db.exec('create policy zz_staff on public.gallery_comments for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())');
     try {
