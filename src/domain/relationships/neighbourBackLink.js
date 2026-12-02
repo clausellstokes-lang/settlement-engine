@@ -220,13 +220,14 @@ export function liveNeighbourEngagements(settlement) {
  * prints for the row's two people; the sentence is re-composed with them ONLY when it equals, byte for byte, this module's own
  * composition from the row's stored words (the row's relation, or `neutral`, `SettlementDetail.jsx`'s fallback): a sentence a DM
  * edited, or one stored by an earlier tree, prints as it stands. Print only; no rule reads it.
- * @param {any} row @param {unknown} ownShown @param {unknown} partnerShown @returns {unknown}
+ * @param {{ description?: unknown, relType?: unknown, npcName?: unknown, npcRole?: unknown, partnerName?: unknown, partnerRole?: unknown, partnerSettlement?: unknown } | null | undefined} row
+ * @param {unknown} ownShown @param {unknown} partnerShown @returns {unknown}
  */
 export function contactDescriptionAsHeld(row, ownShown, partnerShown) {
   const d = row?.description;
   if (typeof d !== 'string') return d;
-  for (const fn of new Set([CONTACT_DESC[row.relType], CONTACT_DESC.neutral])) {
-    if (fn && fn(row.npcName, row.npcRole, row.partnerName, row.partnerRole, row.partnerSettlement) === d) return fn(row.npcName, ownShown, row.partnerName, partnerShown, row.partnerSettlement);
+  for (const fn of new Set([CONTACT_DESC[String(row?.relType)], CONTACT_DESC.neutral])) {
+    if (row && fn && fn(row.npcName, row.npcRole, row.partnerName, row.partnerRole, row.partnerSettlement) === d) return fn(row.npcName, ownShown, row.partnerName, partnerShown, row.partnerSettlement);
   }
   return d;
 }
