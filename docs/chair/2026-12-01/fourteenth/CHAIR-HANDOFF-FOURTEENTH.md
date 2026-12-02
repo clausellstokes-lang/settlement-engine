@@ -1502,3 +1502,12 @@ finding outside the leak; pull request #74.
   the reader has judged them); the repository private; #76 + deploy + 204; "patch"; #74; and newly: the refund trade on
   the stream cure; the Terms / Privacy sentence and the Covenant's "No lock-in"; the guard's refusal sentences for
   people and for powers; the staff queue's listing to check on the live site; the first page load's size at the close.
+- 03:18 UTC on 2026-12-02: The 03:10 check-in fired (its table is the entry above); the next is set for 06:12 UTC (trig_013th2exSueLM9hbNBuz6tc8). SEC-BUILD `ACK
+  130-S12`. PERSON-RENAME 4 `ACK K12-S23`; the renames' cure pushed (340411b4c); the 13 set-ups come to about 40 sites
+  (two of the branch's bars passed VACUOUSLY under the guard: converted too, and listed in its TIP).
+- 03:18 UTC on 2026-12-02: SEED-CUT MEASURED 129-S11's first item by a browser run and brought it to the chair before building (rule 13: by message only; nothing of
+  it here). RULING 129-S12, by message: its recommended pair of cures, as its own commit; the chair read on production's
+  tree that the page concerned is not an offered feature (no page links to it; the sitemap does not list it); the gate
+  to be one a stranger cannot satisfy; the product's own road shown working at the tip in a browser; the opposite door
+  shown (10 saved maps regenerate, reroll and reload byte-equal); what the host's headers say for that path stated, the
+  host's config not changed without the chair's word; the vendored tool's licence read and kept. Told to the owner.
