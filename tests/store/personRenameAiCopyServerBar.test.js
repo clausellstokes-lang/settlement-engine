@@ -23,6 +23,7 @@
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 import { useStore } from '../../src/store/index.js';
+import { renameAsTheLineWhereRefused } from '../helpers/refusedRenameLegacyRoad.js'; // CUT-3 (K12-S22 (2)): a set-up act the guard now refuses, asserted refused, then the line's road
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { scrubClerkRegister } from '../../src/lib/ai.js';
@@ -153,10 +154,10 @@ async function corpus(plan) {
         }
       };
       open(born, copy0); let pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} D a free name at once`, pre);
-      open(born, copy0); pre = record(); await S().renameNPC(i, base); await settle(); check(`${plan} A the bracket dropped`, pre);
+      open(born, copy0); pre = record(); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); check(`${plan} A the bracket dropped`, pre);
       pre = record(); await S().renameNPC(i, name); await settle(); check(`${plan} B then put back`, pre);
       if (JSON.stringify(copy()) === JSON.stringify(copy0)) ROWS.backByteForByte += 1; else ROWS.backNot.push(`${plan} ${seed} ${name}`);
-      open(born, copy0); await S().renameNPC(i, base); await settle(); pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} C dropped, then a free name`, pre);
+      open(born, copy0); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); pre = record(); await S().renameNPC(i, NEW); await settle(); check(`${plan} C dropped, then a free name`, pre);
     }
   }
 }

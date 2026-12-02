@@ -15,6 +15,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 import { useStore } from '../../src/store/index.js';
+import { refusedThenAsTheLine } from '../helpers/refusedRenameLegacyRoad.js'; // CUT-3 (K12-S22 (2)): a set-up act the guard now refuses, asserted refused, then the line's road
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { applyPersonRenameToAiData } from '../../src/lib/narrativeMutations.js';
@@ -57,7 +58,7 @@ describe('K12-S9: the AI copy follows every act of a person\'s rename (the card 
     open(born.town2); const pre = record(); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR);
     expect(factor && pre.npcs.some((/** @type {any} */ n) => n.name === BREWER), 'the premise: the factor beside the brewer').toBe(true);
     const copy0 = copy(); expect(cardName(copy0, factor.id), 'the premise: the copy carries the card').toBe(FACTOR);
-    await S().renameNPC(idx(pre, FACTOR), 'Masao Deng'); await settle();
+    await refusedThenAsTheLine(useStore, idx(pre, FACTOR), 'Masao Deng'); await settle();
     expect(cardName(copy(), factor.id), 'after the drop: the copy\'s card is the record\'s').toBe(cardName(record(), factor.id));
     expect(cardName(copy(), factor.id)).toBe('Masao Deng');
     // K12-S11 narrows K12-S9's "no sentence moved": the copy's OWN edges (their name keys hold the factor and not the brewer) follow,
@@ -76,7 +77,7 @@ describe('K12-S9: the AI copy follows every act of a person\'s rename (the card 
     const edges = (rec, a, b, withB) => (rec.relationships || []).filter((/** @type {any} */ e) => [e.npc1Name, e.npc2Name].includes(a) && [e.npc1Name, e.npc2Name].includes(b) === withB).map((/** @type {any} */ e) => [e.description, e.tension]);
     const mine0 = edges(copy(), FACTOR, BREWER, false); const both0 = edges(copy(), FACTOR, BREWER, true);
     expect(mine0.flat().filter((t) => String(t).includes(FACTOR)).length, 'the premise: the factor\'s edges name him in full').toBeGreaterThan(0);
-    await S().renameNPC(idx(pre, FACTOR), 'Masao Deng'); await settle();
+    await refusedThenAsTheLine(useStore, idx(pre, FACTOR), 'Masao Deng'); await settle();
     await S().renameNPC(idx(record(), 'Masao Deng'), NEW); await settle();
     const mine = edges(copy(), NEW, BREWER, false).flat().map(String);
     expect(mine.filter((t) => t.includes(FACTOR) || t.includes('Masao Deng the warehouse factor\'s')), 'the copy\'s own edges under the old bracketed name').toEqual([]);
@@ -89,7 +90,7 @@ describe('K12-S9: the AI copy follows every act of a person\'s rename (the card 
     open(born.thorp109); const pre = record(); const who = pre.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber');
     expect(who && pre.npcs.some((/** @type {any} */ n) => n.name !== 'Gregor Weber' && / Schneider$/.test(n.name)), 'the premise: another man\'s surname is Schneider').toBe(true);
     const copy0 = copy();
-    await S().renameNPC(idx(pre, 'Gregor Weber'), 'Schneider'); await settle();
+    await refusedThenAsTheLine(useStore, idx(pre, 'Gregor Weber'), 'Schneider'); await settle();
     expect(cardName(record(), who.id), 'the record\'s card').toBe('Schneider');
     expect(cardName(copy(), who.id), 'the copy\'s card').toBe('Schneider');
     // K12-S13 (the copy a second target of the record's rule set) narrows K12-S9's "no sentence moved": a goal KEYED BY ID to him

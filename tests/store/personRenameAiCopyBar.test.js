@@ -19,6 +19,7 @@
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), isConfigured: false } }));
 import { useStore } from '../../src/store/index.js';
+import { renameAsTheLineWhereRefused } from '../helpers/refusedRenameLegacyRoad.js'; // CUT-3 (K12-S22 (2)): a set-up act the guard now refuses, asserted refused, then the line's road
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 
@@ -80,10 +81,10 @@ async function corpus(plan) {
       // D: a free name at once
       open(born); await S().renameNPC(i, NEW); await settle(); note(`${plan} D a free name at once`, differing(record(), copy()));
       // A: the bracket dropped; B: then put back
-      open(born); await S().renameNPC(i, base); await settle(); note(`${plan} A the bracket dropped`, differing(record(), copy()));
+      open(born); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); note(`${plan} A the bracket dropped`, differing(record(), copy()));
       await S().renameNPC(i, name); await settle(); note(`${plan} B then put back`, differing(record(), copy()));
       // C: the bracket dropped, then a free name
-      open(born); await S().renameNPC(i, base); await settle(); await S().renameNPC(i, NEW); await settle();
+      open(born); await renameAsTheLineWhereRefused(useStore, i, base); await settle(); await S().renameNPC(i, NEW); await settle();
       const rec = record(); const cp = copy(); note(`${plan} C dropped, then a free name`, differing(rec, cp));
       const rm = new Map(leaves(rec)); const cm = new Map(leaves(cp));
       ROWS.keyedGoalsFollowInTheRecord += keyed.filter((q) => String(rm.get(q)).includes(NEW)).length;
@@ -136,7 +137,7 @@ async function lostCard(plan) {
       const note2 = (act, before) => { for (const q of disagreeing(record(), copy())) if (!before.has(q)) (LOST.added[act] = LOST.added[act] || []).push(`${plan} ${seed} ${name}: ${q.replace(/\[\d+\]/g, '[]')}`); };
       const at = () => S().settlement.npcs.findIndex((/** @type {any} */ n) => n.id === id);
       open(rec); useStore.setState((s) => { const e = s.savedSettlements.find((/** @type {any} */ x) => x.id === SAVE); e.aiData.aiSettlement = clone(born); });
-      let before = disagreeing(record(), copy()); await S().renameNPC(at(), m[1]); await settle(); note2(`${plan} the drop`, before);
+      let before = disagreeing(record(), copy()); await renameAsTheLineWhereRefused(useStore, at(), m[1]); await settle(); note2(`${plan} the drop`, before);
       open(rec); useStore.setState((s) => { const e = s.savedSettlements.find((/** @type {any} */ x) => x.id === SAVE); e.aiData.aiSettlement = clone(born); });
       before = disagreeing(record(), copy()); await S().renameNPC(at(), NEW); await settle(); note2(`${plan} a free name`, before);
     }
