@@ -2344,3 +2344,13 @@ finding outside the leak; pull request #74.
   ahead of the tip: mutants 56 planted, 55 red, 1 equivalent; its walk 0 unexpected outcomes outside L3's one born collision; FINAL 6's row
   11 done. Still running: births, `tests/lint`, the touching set, the census. FOR THE CLOSE: the release's first-paint sum is now 127
   +2,201, 124d +1,259, 124e +657, 128 +225, 129 -330 (re-measured at each join).
+- 11:43 UTC on 2026-12-02: **PULL REQUEST #77 IS MERGED INTO `master` AT THE OWNER'S WORD OF 08:34 ("Then 77"): a merge commit,
+  ee77c67153c471f2d6239367706ca7221e3db423, at 11:42 UTC, guarded by the head d4d133613, once the ruleset's three required checks were green
+  on it (`Validate, test, build`; `Edge function execution tests (Deno)`; `Chromium end-to-end` on its one re-run).** MASTER NOW HOLDS: the
+  ledger-leak cure (#76), the seed patch (U3 and U4: no typed seed on the website; a plain default realm name), the `ws` 8.23.1 bump by the
+  observed-shape register's schema-29 rung (its two acts' shas intact), and the leak test's 60 s budget. Master's audit job is green again
+  with this merge. STILL THE OWNER'S: confirming the deploy; the four counts; MIGRATION 204 and the later steps of his note; the security SQL
+  step (v2). FOR THE CHAIR NEXT: OD-6 (#74's work brought up to date on master ee77c6715 and its pull request); the `appliedHead` follow-up
+  when he says 204 is applied; AT THE CLOSE the working line merges master (ee77c6715): the line's own `ws` rung, its register ladder
+  against master's schema 29, and the seed patch's two units against point 129's own (the same commits by content: expect a clean take of the
+  line's side).
