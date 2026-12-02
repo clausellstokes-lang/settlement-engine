@@ -765,7 +765,9 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // 2026-11-07 (LANDING-R2 seat C2, the pool census composed): 3 → 4, census-1i unit 1 R-AW (ba7887862) adds
     // src/generators/power/factionLabelClose.js, which imports `applyFactionRenameToSettlement` (the rename cascade) and
     // no NON_CASCADED surface; the file is created by that commit (git log --diff-filter=A).
-    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(4);
+    // JOIN B (the fourteenth chair's ruling JB-2, 2026-12-02): 4 -> 5, by measurement on the joined tree: point 124e (124e-10's
+    // guard, 7e3756381) adds src/domain/powerNameHeld.js, which imports the one matcher's door from factionRename.js.
+    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(5);
     // THE POSITIVE CONTROL. `importers.length` proves the importer SCAN is live; nothing proved the
     // CLAUSE READER would fire on a real violation — a renamed ledger export, a dropped `NPC_`
     // alternation or a lost `\b` leaves a reader that matches NOTHING, and the empty filter below
