@@ -331,6 +331,19 @@ describe("2d. 212's by-property drop (PART 2's loop)", () => {
   });
 });
 
+describe("2e. 212's by-property drop keeps a rule only when BOTH its expressions call a staff test", () => {
+  it('it drops a rule whose USING calls a staff test but whose CHECK does not, and one the other way round', async () => {
+    await after.db.exec(`create policy zz_half_using on public.gallery_reports for update using (public.current_user_is_support_or_higher()) with check (true);
+      create policy zz_half_check on public.gallery_votes for update using (true) with check (public.current_user_is_privileged());`);
+    try {
+      expect(dropsIn(await noticesOf(after.db, LOOP_212))).toEqual(['gallery_reports UPDATE zz_half_using', 'gallery_votes UPDATE zz_half_check']);
+      expect((await after.db.query("select policyname from pg_policies where policyname like 'zz_half_%'")).rows).toEqual([]);
+    } finally {
+      await after.db.exec('drop policy if exists zz_half_using on public.gallery_reports; drop policy if exists zz_half_check on public.gallery_votes;');
+    }
+  });
+});
+
 describe("3. founder_seats: the holder's direct-update rule", () => {
   const RULE = 'Holder updates own founder seat';
   it('before 212: the rule stands, and the holder changes their seat row directly', async () => {
@@ -488,6 +501,14 @@ describe('5c. support_messages: inserts as the pages send them (no RETURNING) an
     expect((await as(after.db, 'authenticated', OTHER, plain(AUTHOR))).error).toMatch(/filed by its own author/);
     expect((await as(after.db, 'anon', null, plain(null))).error).toMatch(/filed by its own author|row-level security/);
   });
+  it("after 212: a visitor's refused insert takes no ticket number: the page's next insert gets the next number in order", async () => {
+    expect(await as(after.db, 'authenticated', OTHER, plain(OTHER))).toMatchObject({ count: 1 });
+    const [a] = await latest(1);
+    expect((await as(after.db, 'anon', null, plain(null))).error).toMatch(/filed by its own author/);
+    expect(await as(after.db, 'authenticated', OTHER, plain(OTHER))).toMatchObject({ count: 1 });
+    const [b] = await latest(1);
+    expect(b).toBe(a + 1);
+  });
   it('after 212: the service role and create_ticket (a definer, the server\'s road) still get the next number when they name none', async () => {
     const svc = await as(after.db, 'service_role', null, `insert into public.support_messages (user_id, email, subject, message)
       values ('${OTHER}', 'x@example.test', 'By the server', 'Hello.') returning ticket_number`);
@@ -534,6 +555,18 @@ describe("5b. support_messages: the ticket owner's direct update rule", () => {
 });
 
 describe('6. a refusal of privilege on storage.objects (212 PART 4 in its own blocks)', () => {
+  it('a bucket block catches only that refusal: a misspelt function or column inside it still fails the paste, and changes no rule', async () => {
+    const start = SRC_212.indexOf("do $$ begin if to_regclass('storage.objects') is not null then");
+    const block = SRC_212.slice(start, SRC_212.indexOf('end if; end $$;', start) + 'end if; end $$;'.length);
+    const misspelt = [block.replace('storage.foldername(name)', 'storage.foldernme(name)'), block.replace("bucket_id = 'gallery-images'", "bucket_idd = 'gallery-images'")];
+    const rulesBefore = await policyNames(after.db, 'storage', 'objects');
+    for (const sql of misspelt) {
+      expect(sql).not.toBe(block);
+      await expect(after.db.exec(sql)).rejects.toThrow(/does not exist/);
+      expect(await policyNames(after.db, 'storage', 'objects')).toEqual(rulesBefore);
+    }
+    expect(rulesBefore).toContain('gallery images: owner reads own folder');
+  });
   it('leaves the bucket rules unchanged with one plain WARNING per bucket, the rest of 212 applies, and the standing check still shows the three rules', async () => {
     const c = await bootHostedChain({ upTo: 211 });
     try {

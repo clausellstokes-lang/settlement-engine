@@ -292,6 +292,9 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         return new;
       end $f$`, def, 'trigger public.support_messages: trg_support_ticket_number is not in its 212 form');
   });
+  it('re-opened, S11 a rule whose USING calls a staff test but whose CHECK does not: the check returns its row', () => reopened(
+    'create policy zz_s11half on public.gallery_reports for update using (public.current_user_is_support_or_higher()) with check (true)',
+    'drop policy zz_s11half on public.gallery_reports', 'rule public.gallery_reports [UPDATE]: zz_s11half'));
   it('a staff-only rule on one of those tables is not a row (every expression calls a staff test)', async () => {
     await chain.db.exec('create policy zz_staff on public.gallery_comments for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())');
     try {
