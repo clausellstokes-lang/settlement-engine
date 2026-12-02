@@ -1011,3 +1011,25 @@ finding outside the leak; pull request #74.
   was asked, before its tip, for the target and the ROLE of each of its "accepted" runs, and to state for every
   door-open-then-closed test of the migration which role it runs as: a test run as a role that skips row security
   proves nothing about a door. The owner was told the lower rank.
+- 01:06 UTC on 2026-12-02: **RULING CUT-2 (a change of CUT-1, on the owner's deferral of the cut line of 2026-12-01; VETOABLE): POINT 124d (A PERSON'S RENAME) IS CUT
+  FROM THIS RELEASE AND GOES TO THE IDS POINT, FIRST AFTER THE DEPLOY. 124e IS ASKED WHETHER IT STANDS ON THE LINE WITHOUT
+  IT.** THE EVIDENCE: five readings, each DOES NOT STAND, each on a new class in text that holds no id; the fifth found
+  two stoppers at once, one of them in the record's own cascade as it has stood since 83a2faaa2 (over the 263: 75 record
+  leaves, 39 people, 32 towns doubled on one four-act order; the put-back short in 72 of 112 "x > b" sequences; the line
+  0 and byte for byte), with five mutant holes and limits untrue; two of the chair's own rulings on this lane were too
+  narrow (K12-S14's addendum; K12-S17's "worse"). THE STATE WHEN DECIDED: the builder had built K12-S17 only
+  (8ff24a55a on its branch); K12-S18, K12-S19 and K12-S20 had not reached it; its context stood at 746k of 1M; the
+  reader's answers to K12-S19's deciding question were promised for 03:30 UTC. THE CHAIR DID NOT WAIT FOR THE STOP
+  RULE'S TWO FORMAL TRIGGERS, and says so: (a) the FINAL's own counts settle what the rule was set to find out (the
+  design keeps yielding new classes, now in the record itself); (b) the account this program runs on shows a seven-day
+  usage warning, and a sixth tip, a sixth reader at max effort and a joined shard set for a narrow population compete
+  with four points that are one reading from landing; (c) nothing is lost that ids does not need: the branch
+  `lane/stack-124d-person-rename-2026-11-30` is KEPT whole, the five readers' records stand, and the builder writes
+  HAND-OVER-TO-IDS.md. WHAT THE RELEASE THEN CARRIES for a person's rename: the LINE's own behaviour, unchanged from
+  today's line. THE COST, not yet counted for the owner: what the line's rename gets wrong for people who share a name
+  in a town and for the AI copy after a rename: the reader's SHORT addendum (30 minutes, from runs it already holds)
+  gives the counts; its long addendum is called off. SENT: PERSON-RENAME 3 (stop; push tools; the hand-over; `ACK
+  CUT-2`); READER 124d-5 (the short addendum; its word if the cut is wrong); POWER-CASCADE 2 (four measured questions:
+  its base and its dependence on 124d; its three conditions on the line's own code; a bounded walk of act orders on
+  twenty powers; small, not small, or wait for ids). THE RELEASE IS NOW: 128, 127, 129, 130, and 124e only if it stands
+  alone; then the merge of master (after #76), one full shard set on the joined tip, the close, the acceptance read.
