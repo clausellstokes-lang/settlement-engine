@@ -2049,3 +2049,14 @@ finding outside the leak; pull request #74.
   1,113 at their ceiling; THE WHOLE SUITE 0 failures of 36,370 tests; the strict built-bundle check 60 files, 568 tests, 0 failed. NOT run
   locally: the browser jobs (the phone census among them); CI on #77 is their first run. The chair is subscribed to #77's activity. OD-5's
   second condition (after #76 merges) was set aside by the owner's word; the body says: merge #76 first. Merging is the owner's hand.
+- 07:15 UTC on 2026-12-02: **#77's FIRST CI AND TWO THINGS FOR THE OWNER THAT ARE NOT THE PATCH'S.** (1) `Gate / validation` RED on 2fc6d1f40: `npm audit
+  --audit-level=high --omit=dev` fails on an advisory published against `ws` 8.0.0 to 8.22.2 (GHSA-37g9-w4hg-h9qr; reached through
+  `@supabase/realtime-js`); the same job was green on #76's head (67e9ec480) hours ago, so the advisory is new and reds EVERY branch,
+  master included, on its next run; reproduced by the chair (exit 1). CURE on #77's branch: 3de410f0e, the lockfile's `ws` entry alone
+  8.21.0 to 8.23.1 (published 2026-11-27); `npm ci` then `npm audit`: 0 vulnerabilities; being pushed (the hook runs the whole suite
+  again). #76 does NOT hold this: once merged, master's validation job is red until #77 (or the same bump) lands. (2) **VERCEL REFUSED THE
+  PREVIEW DEPLOYMENT: "Resource is limited - try again in 24 hours (more than 100 … api-deployments-free-per-day)".** The free plan's daily
+  deployment count is spent, by today's lane-branch pushes (every push of every seat asks one project for a preview; the second project
+  cancels by its Ignored Build Step). NOT a code failure. FOR THE OWNER: a production deployment from master in the next 24 hours may be
+  refused for the same reason; whether that project should build lane branches at all is a Vercel setting, his hand. The other jobs of #77
+  were still running at this hour.
