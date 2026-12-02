@@ -2440,3 +2440,8 @@ finding outside the leak; pull request #74.
   the spawning tests run by name (a slice does not see them); the writer-reach door (K12-S36) tried, the chair runs it if refused; the
   first-paint sum against the points' own figures. 124e is joined under 124e-25 with the owner's veto open: if he vetoes, it comes out by a
   revert of its merge commit before the landing.
+- 12:49 UTC on 2026-12-02: JOIN B is session_019yED1SYRt3iJt3oooBNTaC (`lane/join-b-2026-12-02`, Opus high), seated 12:49.
+- 12:49 UTC on 2026-12-02: **OD-6 DONE: PULL REQUEST #78 IS OPEN (a DRAFT): `lane/git-fixture-door-master-2026-12-02` (122e8208a) into `master`: #74's work brought
+  up to date on ee77c6715.** Four commits, ten files. Its push went THROUGH THE NEW HOOK ITSELF: typecheck 167 and strict 1,113 at their
+  ceilings; the whole suite 0 failures of 36,379; strict dist 60 files, 568 tests. The chair is subscribed to #78. #74 is left open for the
+  owner to close. Merging #78 is the owner's hand (no word given for it).
