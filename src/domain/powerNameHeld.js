@@ -9,7 +9,9 @@
  * (`withoutNamesHeld`, in `components/settlement/EventComposer.jsx`). A REPLAY of a stored log never asks it: the event mutator
  * is not touched.
  *   • ANOTHER POWER's exact name: the rename would merge the two rows (the cascade renames every row of a name together);
- *   • a PERSON's exact full name;
+ *   • a PERSON's exact full name, or that name in another case (124e-17: the narrative server folds people and powers together);
+ *   • a name an IDENTITY RULE folds into another power's (124e-17: `IDENTITY_KEYS`, case, spacing, punctuation), which is
+ *     refused as that power, named as it is written;
  *   • A NAME THE CASCADE WOULD HIT INSIDE ANOTHER ENTITY's NAME (124e-12 (2)): the matcher the cascade would run for the new
  *     name, as an old name on the power's next rename (`powerNameMatch.js :: powerNameHits`, the cascade's own), hits inside the
  *     name of another power, a person, a house or institution, a quarter, or the town, as that name is written: whole, in its
@@ -24,11 +26,23 @@
 import { nameOf } from './rulingPower.js';
 import { powerNameHits } from './powerNameMatch.js';
 import { powerNameAfterArticle, powerSentenceName, powerPossessive } from './display/powerSentenceName.js';
+// 124e-17: THE IDENTITY RULES that derive a key from a power's name (the census, results/124e-17/census.md), called themselves
+import { factionIdFromName } from '../lib/entities.js';
+import { stablePart } from './worldPulse/stablePart.js';
+import { ladderFactionKey } from './worldPulse/npcLadderFactionMembership.js';
 
 /**
  * @typedef {'power' | 'person' | 'house' | 'quarter' | 'town'} EntityKind
  * @typedef {{ kind: 'power' | 'person', name: string } | { kind: 'carried', name: string, carrier: string, of: EntityKind }} HeldName
  */
+
+/**
+ * THE IDENTITY RULES (124e-17), the coarsest folds of the census: the dossier's and the narrative's entity id, the world pulse's
+ * faction slug (capped), the ladder's key (the same slug as `traditions/politics.js :: factionOwnerKey`). Every other rule the
+ * census lists folds less (a lowercase, a whitespace run), so what they join, these join.
+ * @type {Array<(name: string) => unknown>}
+ */
+const IDENTITY_KEYS = [factionIdFromName, stablePart, (name) => ladderFactionKey({ faction: name })];
 
 /** @param {unknown} v @returns {string} */
 const text = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -82,7 +96,18 @@ export function powerNameHeldBy(settlement, oldName, newName) {
   for (const row of list(s.powerStructure?.factions)) {
     if (powerLabel(row) === name) return { kind: 'power', name }; // the power's own rows never hold it: name !== own above
   }
+  // 124e-17: a name an identity rule folds into ANOTHER power's (case, spacing, punctuation: whatever each folds) is that power
+  for (const row of list(s.powerStructure?.factions)) {
+    const label = powerLabel(row);
+    if (label && label !== own && IDENTITY_KEYS.some((key) => key(label) === key(name))) return { kind: 'power', name: label };
+  }
   for (const person of list(s.npcs)) if (nameField(person) === name) return { kind: 'person', name };
+  // 124e-17: the narrative server dedupes people's and powers' names in one lowercased set (`collectEntityNameRefs`): a power
+  // named as a person in another case would be given no token
+  for (const person of list(s.npcs)) {
+    const n = nameField(person);
+    if (n && n.toLowerCase() === name.toLowerCase()) return { kind: 'person', name: n };
+  }
   for (const [of, carrier] of namedEntitiesOf(s, own)) {
     if (writtenFormsOf(carrier, of).some((form) => powerNameHits(form, name))) return { kind: 'carried', name, carrier, of };
   }
