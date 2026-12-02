@@ -26,6 +26,8 @@ import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
 import { FACES_127, OFFICE_HOLDER_FORMS, PAIRS_127, WOMAN_TITLES, officeAsHeld } from '../../src/data/officeHolderForms.js';
 import { copiedRoleAsHeld, roleSearchWordsOf } from '../../src/data/copiedRoleAsHeld.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { disambiguateNPCDisplayNames } from '../../src/generators/npcDisplayNames.js';
+import { extractFullContext } from '../../src/generators/aiLayer.js';
 
 /** every (face, form) pair of 127 */
 const PAIRS = CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => [face, form]));
@@ -219,5 +221,19 @@ describe('127-35: a 127 face\'s ROLE keeps the face word; the door prints her ti
       expect(titleWordKey(`Ask ${form} about the stores.`), form).toBe(`Ask ${key} about the stores.`);
     }
     expect(Object.fromEntries(fromSrc), 'the table written here is the door\'s own, form for form').toEqual({ ...PRINTED_TO_KEY });
+  });
+});
+
+// 127-40 (READER 127-5's M19, M20): two printers the render arm reached and no test did. Each now pinned by an assertion; each RED with
+// its mutant (M19: the qualifier composed from the stored `role`; M20: the template narrator handed `n.role`).
+describe('127-40: the display-name qualifier and the template narrator print the role as she holds it', () => {
+  const dean = Object.freeze({ id: 'd1', name: 'Alfhild Leidolfsson', gender: 'female', role: 'the dean', title: 'the senior priestess', institution: { title: 'the dean' }, influence: 'high' });
+  const office = Object.freeze({ id: 'o1', name: 'Eadgyth Klein', gender: 'female', role: 'Elder Priest', title: 'the priestess', institution: { title: 'the priest' }, influence: 'high' });
+  test('M19: a woman dean sharing her name is qualified by her form, the office holder by hers', () => {
+    const named = disambiguateNPCDisplayNames([dean, { ...dean, id: 'd2', role: 'the miller', title: 'the miller', institution: { title: 'the miller' } }, office, { ...office, id: 'o2', role: 'the miller', title: 'the miller', institution: { title: 'the miller' } }]);
+    expect(named.map((n) => n.name)).toEqual(['Alfhild Leidolfsson (the senior priestess)', 'Alfhild Leidolfsson (the miller)', 'Eadgyth Klein (Elder Priestess)', 'Eadgyth Klein (the miller)']);
+  });
+  test('M20: the template narrator is handed her form', () => {
+    expect(extractFullContext({ npcs: [dean, office] }).keyNPCs).toEqual(['Alfhild Leidolfsson (the senior priestess)', 'Eadgyth Klein (Elder Priestess)']);
   });
 });
