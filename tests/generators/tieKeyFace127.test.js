@@ -34,3 +34,21 @@ describe('127 U3 (ii): the tie draw keys on the face, so a face\'s form draws th
     expect(first[1].description).not.toContain('the dean'); // anchored: the line above reads the form in this same description
   });
 });
+
+describe('127-35: a dean born as 127-35 births her (role the face word, the name\'s bracket her printed title) keys as the face', () => {
+  // RED at 156f81e18: the key mapped a bracket only where it equalled the STORED role, so "(the senior priestess)" beside the role
+  // "the dean" was hashed raw and 6 towns of C + V re-drew a tie's prose (C dp-metropolis-73, -81, -138, V dp-city-132,
+  // dp-metropolis-101, dp-village-91)
+  const as35 = { ...asDean, name: 'Safiya al-Tusi (the senior priestess)', role: 'the dean', title: 'the senior priestess' };
+  test('the same variants as the dean\'s card, first tie and the next; the line prints her printed name', () => {
+    const partners = Array.from({ length: 24 }, (_, i) => ({ ...partner, id: `npc_p${i}`, name: `Partner ${String.fromCharCode(65 + i)} al-Basri` }));
+    expect(partners.map((p) => createTieProseDraw()(ARCHETYPE, as35, p).proseVariant))
+      .toEqual(partners.map((p) => createTieProseDraw()(ARCHETYPE, asDean, p).proseVariant));
+    const a = createTieProseDraw(); const b = createTieProseDraw();
+    const first = [a(ARCHETYPE, asDean, partner), b(ARCHETYPE, as35, partner)];
+    expect(first[1].proseVariant).toBe(first[0].proseVariant);
+    const other = { id: 'npc_x', name: 'Lina al-Fasi', gender: 'female', role: 'the potter', title: 'the potter', institution: { kind: 'house', key: 'Potter', title: 'the potter' } };
+    expect(b(ARCHETYPE, other, partner).proseVariant).toBe(a(ARCHETYPE, other, partner).proseVariant);
+    expect(first[1].description).toContain('the senior priestess');
+  });
+});

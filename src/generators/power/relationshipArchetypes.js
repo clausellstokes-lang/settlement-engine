@@ -366,9 +366,12 @@ export const createTieProseDraw = (force, facts = null) => {
  */
 function tieKeyName(card) {
   const name = String(card?.name ?? '');
-  const role = card?.role;
-  if (typeof role !== 'string' || !name.endsWith(`(${role})`)) return name;
   const face = cultureTrueFaceOfRole(card);
-  return typeof face === 'string' && face !== role ? `${name.slice(0, name.length - role.length - 2)}(${face})` : name;
+  // 127-35: the name's qualifier is the role AS PRINTED (npcDisplayNames.js reads the door: "(the senior priestess)") beside a
+  // stored face word ("the dean"); either word reads as the face, so the key is the line's
+  for (const w of new Set([card?.role, officeAsHeld(card)])) {
+    if (typeof w === 'string' && typeof face === 'string' && w !== face && name.endsWith(`(${w})`)) return `${name.slice(0, name.length - w.length - 2)}(${face})`;
+  }
+  return name;
 }
-import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face
+import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
