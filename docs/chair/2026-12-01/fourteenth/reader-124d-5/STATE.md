@@ -117,6 +117,7 @@
 | the class counted over C and V (15:49 to 16:23 UTC: `zz_r8_census` at the tip, each candidate confirmed by the deletion's guard, `zz_r8_census2`) | 7 persons in 6 towns of 1,800 (C 3, V 4: "Maize" 3, "Quetzal" 2, "May", "Pilgrim"), each one word of his own standing in the town's economy or institution prose; 140 candidates, the rest shielded (nothing moves) |
 | JOIN B's (a) at the tip (16:23 UTC) | `personRenameDuringAdvance` (a) RED: the call carries `selfId: "npc.1"`, the assertion lacks it (stale; the same call at 3ee4b445c). (1) and 3ee4b445c's column: queue 32, running |
 | `sixth/CONFIRMATION-READER-124D.md` written (about 16:24 UTC) | STANDS WITH NAMED LIMITS on 81fdbffcb as it stands: the class (K12-S39), L20 (K12-S41), L3; the predicates of the class, L19 and L20 |
+| **THE CONFIRMATION's WORD SENT at about 16:27 UTC (delivered)** | 119 words, first line `READER 124d CONFIRMATION: STANDS WITH NAMED LIMITS on 81fdbffcb`, naming this branch at 8a2054317c |
 
 ## NEXT
-- Send the word (at most 120 words, first line `READER 124d CONFIRMATION: STANDS WITH NAMED LIMITS on 81fdbffcb`), naming this branch's pushed head; then mark it sent; then the new sha's delta when it comes.
+- Wait for the chair's new sha; then its delta only: (i) the src diff against 81fdbffcb byte-compared with cure8's; (ii) the two reds (stale or a behaviour hidden by a number; the 63rd); (iii) the builder's touching set and `tests/lint` by my own run. Queue 32 (the two reds at 81fdbffcb and 3ee4b445c) runs meanwhile.
