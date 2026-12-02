@@ -874,3 +874,18 @@ finding outside the leak; pull request #74.
   title where a role stood: three plants on a saved town (a free title typed by the DM, for a woman and a man; one of
   127's forms typed by hand; a title emptied); if the branch cannot hold the first, it reads the forms from the table
   (the door prints in a role's place only a form 127 itself mints); the older forms left byte for byte, with the count.
+- 00:31 UTC on 2026-12-02: SHARD LAND130 3/4 on 60536f570: 26 failing (the line's count for that shard); the other three not yet in.
+- 00:31 UTC on 2026-12-02: **`TIP? 129` f362a9561b3b2410c0d1d974f03885b20cfaee3d (SEED-CUT; ALL SEVEN UNITS; the remote tip checked by the chair); SIGNED 129-S3;
+  PASSED to a fresh READER 129 (`prompts/START-READER-129.txt`, Opus max, `lane/reader-129-2026-12-02`; one finding of
+  the measure by message only) and four Sonnet shards LAND129 (`prompts/SHARD-LAND129-{1..4}.txt`).** The builder's
+  figures (claims): U5 c9f8ea4d9 under 129-S1 (the two floors 36 to 35 and 29 to 28, the measured figures equal to the
+  floors; with another route also removed the arm reds; the retired route's row left by the stale-row arm; in the same
+  commit, because their arms require it: `tests/build`'s cwd ceiling 30 to 29, the anchor inventory's metaShell row 5 to
+  4 and one lazy-page row removed); 3 red on the base, 155 green, a mutant red. A REGISTER IT HAD MISSED, found with U5
+  and bisected to U1: the removal of the Provenance chip moves the phone census's `/settlements` row, floored 866 to
+  865, recorded by its own commit 984a68041. At the tip: births 1,800 of 1,800 byte-equal; `tests/lint` and the phone
+  census the line's own four; typechecks at their ceilings; first paint -343 raw / -62 gzip / -98 Brotli; the lighting
+  census last. On master in sequence: U4, U6, U7, U4b, U1, U2 clean; U3 and U5 conflict (U5 rides the line's later
+  edits). **SIGNED 129-S3 (vetoable):** the `/settlements` phone floor 866 to 865 for the Provenance chip's removal, by
+  its own door and commit. NOTE FOR THE MERGE: point 128 signs the same row 866 to 867 (128-S6); when both land the row
+  is re-measured ONCE at the joined tip by its door, the two causes named.
