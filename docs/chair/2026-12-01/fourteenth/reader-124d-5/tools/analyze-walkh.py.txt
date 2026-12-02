@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), ADDENDUM: the h walk (zz_r5_walkh) per tree: I1 by kind and by sequence, I2, the put-back; never twinned.
+import json, sys, collections, os
+for arg in sys.argv[1:]:
+    t, d = arg.split('=', 1)
+    rows = []; rep = collections.Counter()
+    for K in 'CV':
+        f = f'{d}/zz_r5_walkh-{K}.jsonl'
+        if not os.path.exists(f): continue
+        for line in open(f):
+            o = json.loads(line)
+            if o.get('skipped'): continue
+            for r in o['replays']: rep[r['equal']] += 1
+            tw = {r['s']: r['twin'] for r in o['rows']}
+            for r in o['rows']:
+                k = r['s'].split('>')
+                rows.append((K, o['seed'], o['P'], r, any(tw.get('>'.join(k[:j + 1])) for j in range(len(k)))))
+    print('=' * 100); print('TREE', t, 'people', len({(a, b, c) for a, b, c, _, _ in rows}), 'nodes', len(rows), 'replays equal', dict(rep))
+    by = collections.defaultdict(collections.Counter); kinds = collections.Counter(); ex = []; tot = collections.Counter()
+    for K, seed, P, r, tw in rows:
+        c = 'twinned' if tw else 'never twinned'
+        tot[f'{c} nodes'] += 1
+        for k in ('I1r', 'I1c', 'I2r', 'I2c'):
+            if r[k]: tot[f'{c} {k} leaves'] += r[k]; tot[f'{c} {k} nodes'] += 1
+        if tw: continue
+        for k in ('I1r', 'I1c', 'I2r', 'I2c'):
+            if r[k]: by[r['s']][k] += r[k]
+        for k, v in r['kinds'].items(): kinds[k] += v
+        if r['s'].endswith('P'):
+            tot['never twinned put-backs'] += 1
+            if r['dRN']: by[r['s']]['put-back record short'] += 1; tot['never twinned put-back record short'] += 1
+        if (r['I1r'] or r['I1c']) and len(ex) < 8: ex += [f"{K} {seed} {P} [{r['s']}] {e[:210]}" for e in r['ex'] if e.startswith('I1')][:1]
+    for k in sorted(tot): print('  ', k, tot[k])
+    print('  never twinned I1 kinds', dict(kinds))
+    withI1 = [s for s in by if by[s]['I1r'] or by[s]['I1c']]
+    print('  never twinned sequences with I1:', len(withI1), 'of', len({r['s'] for _, _, _, r, tw in rows if not tw}), '; every one holds b:', all('b' in s.split('>') for s in withI1), '; every one holds h before b:', all(s.split('>').index('h') < s.split('>').index('b') if 'h' in s.split('>') and 'b' in s.split('>') else False for s in withI1))
+    for s in sorted(by, key=lambda x: (len(x.split('>')), x)):
+        if by[s]['I1r'] or by[s]['I1c'] or by[s]['I2r'] or by[s]['I2c'] or by[s]['put-back record short']: print('    ', s, dict(by[s]))
+    for e in ex: print('   ex', e)

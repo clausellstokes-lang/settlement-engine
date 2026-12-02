@@ -1,0 +1,8 @@
+#!/bin/bash
+# READER 124d (fifth seat), ADDENDUM queue 9: after queue 13, the h walk once more with h's bare base masked from the `half` kind
+# (a keyed goal writes "Old <base>" rightly): the tip, then the line. The what-if is not re-run: its h rows equal the tip's node for
+# node (queue 13).
+until grep -q "^done" /home/user/r5/out/queue13.progress 2>/dev/null; do sleep 5; done
+bash /home/user/r5/run-probe.sh /home/user/wt/tip zz_r5_walkh walkh3-tip orders MAXLEN=4 LETTERS=h,b,P,f; echo "walkh3-tip exit=$?" >> /home/user/r5/out/queue14.progress
+bash /home/user/r5/run-probe.sh /home/user/wt/line zz_r5_walkh walkh3-line orders MAXLEN=4 LETTERS=h,b,P,f; echo "walkh3-line exit=$?" >> /home/user/r5/out/queue14.progress
+echo "done $(date -u)" >> /home/user/r5/out/queue14.progress

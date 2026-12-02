@@ -1,0 +1,115 @@
+====================================================================================================
+TREE tip people 15 nodes 1800 replays equal {True: 30}
+   never twinned I1c leaves 136
+   never twinned I1c nodes 28
+   never twinned I1r leaves 52
+   never twinned I1r nodes 18
+   never twinned nodes 1710
+   never twinned put-back record short 54
+   never twinned put-backs 430
+   twinned I2c leaves 762
+   twinned I2c nodes 90
+   twinned I2r leaves 336
+   twinned I2r nodes 90
+   twinned nodes 90
+  never twinned I1 kinds {'c:dword': 68, 'c:half': 68, 'r:dword': 26, 'r:half': 26}
+  never twinned sequences with I1: 2 of 120 ; every one holds b: True ; every one holds h before b: True
+     f>b>P {'put-back record short': 9}
+     h>b>P {'put-back record short': 9}
+     f>b>h>P {'put-back record short': 9}
+     f>h>b>P {'put-back record short': 9}
+     h>b>P>f {'I1c': 68, 'I1r': 26}
+     h>b>P>h {'I1c': 68, 'I1r': 26}
+     h>b>f>P {'put-back record short': 9}
+     h>f>b>P {'put-back record short': 9}
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>P>h] I1c .frictionPoints[0].what: Old Old Itzel Hau (the alewife) resents the council.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>P>f] I1c .frictionPoints[0].what: Old Odalric Venn resents the council.
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [h>b>P>h] I1r .pressureSentence: Old Old Itzel Hau (the innkeeper) and Jade Ahau respect each other, and it is real. Old Old Itzel Hau (the innkeeper) is being pressed to act against Jade Ahau, and has not mentioned it.
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [h>b>P>f] I1r .pressureSentence: Old Odalric Venn and Jade Ahau respect each other, and it is real. Old Odalric Venn is being pressed to act against Jade Ahau, and has not mentioned it.
+   ex C dp-hamlet-139 Fang Sun (the dairy farmer) [h>b>P>h] I1r .npcs[3].secret.what: Was present when Old Old Fang Sun (the dairy farmer) did something they've never accounted for publicly. Neither has acknowledged the other was there
+   ex C dp-hamlet-139 Fang Sun (the dairy farmer) [h>b>P>f] I1r .npcs[3].secret.what: Was present when Old Odalric Venn did something they've never accounted for publicly. Neither has acknowledged the other was there
+   ex C dp-hamlet-139 Fang Sun (the stable keeper) [h>b>P>h] I1r .npcs[0].secret.what: Owes Old Old Fang Sun (the stable keeper) a debt from before either of them held their current position: one that Old Old Fang Sun (the stable keeper) has never formally called in
+   ex C dp-hamlet-139 Fang Sun (the stable keeper) [h>b>P>f] I1r .npcs[0].secret.what: Owes Old Odalric Venn a debt from before either of them held their current position: one that Old Odalric Venn has never formally called in
+====================================================================================================
+TREE line people 15 nodes 1800 replays equal {True: 30}
+   never twinned I1c leaves 520
+   never twinned I1c nodes 240
+   never twinned I2c leaves 600
+   never twinned I2c nodes 300
+   never twinned nodes 1710
+   never twinned put-backs 430
+   twinned I2c leaves 1260
+   twinned I2c nodes 90
+   twinned I2r leaves 320
+   twinned I2r nodes 90
+   twinned nodes 90
+  never twinned I1 kinds {'c:rposs': 520}
+  never twinned sequences with I1: 40 of 120 ; every one holds b: True ; every one holds h before b: False
+     b>P {'I1c': 13, 'I2c': 10}
+     b>f {'I2c': 10}
+     b>h {'I1c': 13, 'I2c': 10}
+     b>P>f {'I2c': 10}
+     b>P>h {'I1c': 13, 'I2c': 10}
+     b>f>P {'I1c': 13, 'I2c': 10}
+     b>f>h {'I1c': 13, 'I2c': 10}
+     b>h>P {'I1c': 13, 'I2c': 10}
+     b>h>f {'I2c': 10}
+     f>b>P {'I1c': 13, 'I2c': 10}
+     f>b>f {'I2c': 10}
+     f>b>h {'I1c': 13, 'I2c': 10}
+     h>b>P {'I1c': 13, 'I2c': 10}
+     h>b>f {'I2c': 10}
+     h>b>h {'I1c': 13, 'I2c': 10}
+     b>P>b>P {'I1c': 13, 'I2c': 10}
+     b>P>b>f {'I2c': 10}
+     b>P>b>h {'I1c': 13, 'I2c': 10}
+     b>P>f>P {'I1c': 13, 'I2c': 10}
+     b>P>f>h {'I1c': 13, 'I2c': 10}
+     b>P>h>P {'I1c': 13, 'I2c': 10}
+     b>P>h>f {'I2c': 10}
+     b>f>P>f {'I2c': 10}
+     b>f>P>h {'I1c': 13, 'I2c': 10}
+     b>f>b>P {'I1c': 13, 'I2c': 10}
+     b>f>b>f {'I2c': 10}
+     b>f>b>h {'I1c': 13, 'I2c': 10}
+     b>f>h>P {'I1c': 13, 'I2c': 10}
+     b>f>h>f {'I2c': 10}
+     b>h>P>f {'I2c': 10}
+     b>h>P>h {'I1c': 13, 'I2c': 10}
+     b>h>b>P {'I1c': 13, 'I2c': 10}
+     b>h>b>f {'I2c': 10}
+     b>h>b>h {'I1c': 13, 'I2c': 10}
+     b>h>f>P {'I1c': 13, 'I2c': 10}
+     b>h>f>h {'I1c': 13, 'I2c': 10}
+     f>P>b>P {'I1c': 13, 'I2c': 10}
+     f>P>b>f {'I2c': 10}
+     f>P>b>h {'I1c': 13, 'I2c': 10}
+     f>b>P>f {'I2c': 10}
+     f>b>P>h {'I1c': 13, 'I2c': 10}
+     f>b>f>P {'I1c': 13, 'I2c': 10}
+     f>b>f>h {'I1c': 13, 'I2c': 10}
+     f>b>h>P {'I1c': 13, 'I2c': 10}
+     f>b>h>f {'I2c': 10}
+     f>h>b>P {'I1c': 13, 'I2c': 10}
+     f>h>b>f {'I2c': 10}
+     f>h>b>h {'I1c': 13, 'I2c': 10}
+     h>P>b>P {'I1c': 13, 'I2c': 10}
+     h>P>b>f {'I2c': 10}
+     h>P>b>h {'I1c': 13, 'I2c': 10}
+     h>b>P>f {'I2c': 10}
+     h>b>P>h {'I1c': 13, 'I2c': 10}
+     h>b>f>P {'I1c': 13, 'I2c': 10}
+     h>b>f>h {'I1c': 13, 'I2c': 10}
+     h>b>h>P {'I1c': 13, 'I2c': 10}
+     h>b>h>f {'I2c': 10}
+     h>f>b>P {'I1c': 13, 'I2c': 10}
+     h>f>b>f {'I2c': 10}
+     h>f>b>h {'I1c': 13, 'I2c': 10}
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>h] I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Old Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>h>P] I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>P] I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>P>h] I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Old Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>f>h] I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Old Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>f>P] I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>P>b>h] I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Old Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>P>b>P] I1c .relationships[1].tension: Venus Woman Balam has recently secured something that makes Itzel Hau (the alewife) the alewife's hold obsolete. The politeness continues, for now.

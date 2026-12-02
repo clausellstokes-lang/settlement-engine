@@ -1,7 +1,8 @@
 /** @vitest-environment jsdom */
 // READER 124d (fifth seat), ADDENDUM: THE WALK WITH A NAME HOLDING THE OLD ONE (h = "Old <born name>"), the alphabet from LETTERS;
 // otherwise the walk of zz_r5_walk, with one more I1 kind: `half`, a name of the alphabet under "Old " outside h and its stripped
-// possessive (the first run counted h's own possessive as a half: corrected, and re-run).
+// possessive and its bare base (the first runs counted h's own possessive, then a keyed goal's bare base "Old <base>", as a half:
+// corrected, and re-run).
 // Every act order up to length 4 over {f a free name, fr the free name with the role's bracket, b the bare base the namesake
 // shares, P the born name, x the namesake's own full name}; no act gives the name just given; the first act is never P. The
 // tree is walked depth first from saved states (each node opened from its parent's record, campaign state and copy), and
@@ -116,7 +117,7 @@ it('the walk, every act order up to MAXLEN', async () => {
       const Q = people[qi];
       const N = { f: NEW, fr: `${NEW} (${role})`, b: base, P, x: Q, h: `Old ${P}` };
       const HALF = words([N.f, N.fr, N.b, N.P].map((n) => `Old ${n}`));
-      const HMASK = words([N.h, poss(N.h)].filter(Boolean)); // h and its stripped possessive are the person's own forms, never a half
+      const HMASK = words([N.h, poss(N.h), `Old ${base}`].filter(Boolean)); // h, its stripped possessive and its bare base (a keyed goal's form) are the person's own forms, never a half
       const halfIn = (t) => { const u = String(t).replace(HMASK, '\uE000'); HALF.lastIndex = 0; let n = 0; while (HALF.exec(u)) n += 1; HALF.lastIndex = 0; return n; };
       const copy0 = narrate(born, P, Q);
       openState({ settlement: born, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, aiData: { narrativeMode: 'narrated', aiSettlement: copy0, aiDailyLife: null } });

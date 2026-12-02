@@ -1,0 +1,97 @@
+====================================================================================================
+TREE tip people 15 nodes 1800 replays equal {True: 30}
+   never twinned I1c leaves 376
+   never twinned I1c nodes 202
+   never twinned I1r leaves 292
+   never twinned I1r nodes 193
+   never twinned nodes 1710
+   never twinned put-back record short 54
+   never twinned put-backs 430
+   twinned I2c leaves 762
+   twinned I2c nodes 90
+   twinned I2r leaves 336
+   twinned I2r nodes 90
+   twinned nodes 90
+  never twinned I1 kinds {'c:dword': 68, 'c:half': 308, 'r:dword': 26, 'r:half': 266}
+  never twinned sequences with I1: 31 of 120 ; every one holds b: False ; every one holds h before b: False
+     h {'I1r': 8, 'I1c': 8}
+     b>h {'I1r': 8, 'I1c': 8}
+     f>h {'I1r': 8, 'I1c': 8}
+     b>P>h {'I1r': 8, 'I1c': 8}
+     b>f>h {'I1r': 8, 'I1c': 8}
+     f>P>h {'I1r': 8, 'I1c': 8}
+     f>b>P {'put-back record short': 9}
+     f>b>h {'I1r': 8, 'I1c': 8}
+     h>P>h {'I1r': 8, 'I1c': 8}
+     h>b>P {'put-back record short': 9}
+     h>b>h {'I1r': 8, 'I1c': 8}
+     h>f>h {'I1r': 8, 'I1c': 8}
+     b>P>b>h {'I1r': 8, 'I1c': 8}
+     b>P>f>h {'I1r': 8, 'I1c': 8}
+     b>f>P>h {'I1r': 8, 'I1c': 8}
+     b>f>b>h {'I1r': 8, 'I1c': 8}
+     b>h>P>h {'I1r': 8, 'I1c': 8}
+     b>h>b>h {'I1r': 8, 'I1c': 8}
+     b>h>f>h {'I1r': 8, 'I1c': 8}
+     f>P>b>h {'I1r': 8, 'I1c': 8}
+     f>P>f>h {'I1r': 8, 'I1c': 8}
+     f>b>P>h {'I1r': 8, 'I1c': 8}
+     f>b>f>h {'I1r': 8, 'I1c': 8}
+     f>b>h>P {'put-back record short': 9}
+     f>h>P>h {'I1r': 8, 'I1c': 8}
+     f>h>b>P {'put-back record short': 9}
+     f>h>b>h {'I1r': 8, 'I1c': 8}
+     f>h>f>h {'I1r': 8, 'I1c': 8}
+     h>P>b>h {'I1r': 8, 'I1c': 8}
+     h>P>f>h {'I1r': 8, 'I1c': 8}
+     h>b>P>f {'I1c': 68, 'I1r': 26}
+     h>b>P>h {'I1c': 76, 'I1r': 34}
+     h>b>f>P {'put-back record short': 9}
+     h>b>f>h {'I1r': 8, 'I1c': 8}
+     h>f>P>h {'I1r': 8, 'I1c': 8}
+     h>f>b>P {'put-back record short': 9}
+     h>f>b>h {'I1r': 8, 'I1c': 8}
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>P>h] I1c .frictionPoints[0].what: Old Old Itzel Hau (the alewife) resents the council.
+   ex C dp-hamlet-118 Itzel Hau (the alewife) [h>b>P>f] I1c .frictionPoints[0].what: Old Odalric Venn resents the council.
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [h>b>P>h] I1r .pressureSentence: Old Old Itzel Hau (the innkeeper) and Jade Ahau respect each other, and it is real. Old Old Itzel Hau (the innkeeper) is being pressed to act against Jade Ahau, and has not mentioned it.
+   ex C dp-hamlet-118 Itzel Hau (the innkeeper) [h>b>P>f] I1r .pressureSentence: Old Odalric Venn and Jade Ahau respect each other, and it is real. Old Odalric Venn is being pressed to act against Jade Ahau, and has not mentioned it.
+   ex C dp-hamlet-139 Fang Sun (the dairy farmer) [h] I1r .npcs[0].goal.long: Make Old Fang Sun admit, in public, that they were wrong.
+   ex C dp-hamlet-139 Fang Sun (the dairy farmer) [h>b>h] I1r .npcs[0].goal.long: Make Old Fang Sun admit, in public, that they were wrong.
+   ex C dp-hamlet-139 Fang Sun (the dairy farmer) [h>b>P>h] I1r .npcs[0].goal.long: Make Old Fang Sun admit, in public, that they were wrong.
+   ex C dp-hamlet-139 Fang Sun (the dairy farmer) [h>b>P>f] I1r .npcs[3].secret.what: Was present when Old Odalric Venn did something they've never accounted for publicly. Neither has acknowledged the other was there
+====================================================================================================
+TREE whatif people 15 nodes 1800 replays equal {True: 30}
+   never twinned I1c leaves 376
+   never twinned I1c nodes 202
+   never twinned I1r leaves 292
+   never twinned I1r nodes 193
+   never twinned nodes 1710
+   never twinned put-back record short 54
+   never twinned put-backs 430
+   twinned I2c leaves 762
+   twinned I2c nodes 90
+   twinned I2r leaves 336
+   twinned I2r nodes 90
+   twinned nodes 90
+  never twinned I1 kinds {'c:dword': 68, 'c:half': 308, 'r:dword': 26, 'r:half': 266}
+  never twinned sequences with I1: 31 of 120 ; every one holds b: False ; every one holds h before b: False
+     h {'I1r': 8, 'I1c': 8}
+     b>h {'I1r': 8, 'I1c': 8}
+     f>h {'I1r': 8, 'I1c': 8}
+     b>P>h {'I1r': 8, 'I1c': 8}
+     b>f>h {'I1r': 8, 'I1c': 8}
+     f>P>h {'I1r': 8, 'I1c': 8}
+     f>b>P {'put-back record short': 9}
+     f>b>h {'I1r': 8, 'I1c': 8}
+     h>P>h {'I1r': 8, 'I1c': 8}
+     h>b>P {'put-back record short': 9}
+     h>b>h {'I1r': 8, 'I1c': 8}
+     h>f>h {'I1r': 8, 'I1c': 8}
+     b>P>b>h {'I1r': 8, 'I1c': 8}
+     b>P>f>h {'I1r': 8, 'I1c': 8}
+     b>f>P>h {'I1r': 8, 'I1c': 8}
+     b>f>b>h {'I1r': 8, 'I1c': 8}
+     b>h>P>h {'I1r': 8, 'I1c': 8}
+     b>h>b>h {'I1r': 8, 'I1c': 8}
+     b>h>f>h {'I1r': 8, 'I1c': 8}
+     f>P>b>h {'I1r': 8, 'I1c': 8}

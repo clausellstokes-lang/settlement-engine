@@ -1,0 +1,154 @@
+==============================================================================================================
+TREE tip people 263
+   A copy broken 0
+   A copy names another living person (I2) 3
+   A copy stale 148
+   A rec broken 0
+   A rec names another living person (I2) 2
+   A rec stale 77
+   A sharedDiffer (the record's own words in the copy not byte-equal to the record) 0
+   B copy broken 0
+   B copy names another living person (I2) 3
+   B copy stale 0
+   B rec broken 0
+   B rec names another living person (I2) 3
+   B rec stale 0
+   B sharedDiffer (the record's own words in the copy not byte-equal to the record) 0
+   C copy broken 0
+   C copy names another living person (I2) 6
+   C copy stale 148
+   C rec broken 0
+   C rec names another living person (I2) 5
+   C rec stale 77
+   C sharedDiffer (the record's own words in the copy not byte-equal to the record) 0
+   D copy broken 0
+   D copy names another living person (I2) 0
+   D copy stale 29
+   D rec broken 0
+   D rec names another living person (I2) 0
+   D rec stale 0
+   D sharedDiffer (the record's own words in the copy not byte-equal to the record) 0
+==============================================================================================================
+TREE line people 263
+   A copy broken 0
+   A copy names another living person (I2) 5
+   A copy stale 127
+   A rec broken 0
+   A rec names another living person (I2) 2
+   A rec stale 1071
+   A sharedDiffer (the record's own words in the copy not byte-equal to the record) 1007
+   B copy broken 127
+   B copy names another living person (I2) 125
+   B copy stale 0
+   B rec broken 0
+   B rec names another living person (I2) 3
+   B rec stale 0
+   B sharedDiffer (the record's own words in the copy not byte-equal to the record) 558
+   C copy broken 0
+   C copy names another living person (I2) 130
+   C copy stale 0
+   C rec broken 0
+   C rec names another living person (I2) 5
+   C rec stale 1071
+   C sharedDiffer (the record's own words in the copy not byte-equal to the record) 1499
+   D copy broken 0
+   D copy names another living person (I2) 0
+   D copy stale 127
+   D rec broken 0
+   D rec names another living person (I2) 0
+   D rec stale 1071
+   D sharedDiffer (the record's own words in the copy not byte-equal to the record) 1007
+==============================================================================================================
+THE LINE MOVES A BARE BASE THE NAMESAKE SHARES WHERE THE TIP DOES NOT (K12-S7's harm; the tip's keyed rules move what is keyed to the person)
+     C copy .npcs[].goal.long 73
+     C copy .npcs[].goal.short 75
+     C copy .relationships[].description 2
+     C copy .relationships[].tension 1
+      ex dp-hamlet-139 "Fang Sun (the stable keeper)" C copy .npcs[0].goal.long: born "Make Fang Sun admit, in public, that they were wrong." | line "Make Odalric Venn admit, in public, that they were wrong." | tip "Make Fang Sun admit, in public, that they were wrong."
+      ex dp-hamlet-139 "Fang Sun (the stable keeper)" C copy .npcs[1].goal.short: born "Show the rest of the Feudal Stewardship that Fang Sun can be wrong, without ever saying so aloud." | line "Show the rest of the Feudal Stewardship that Odalric Venn can be wrong, without ever saying so aloud." | tip "Show the rest of the Feudal Stewardship that Fang Sun can be wrong, without ever saying so aloud."
+      ex dp-hamlet-139 "Fang Sun (the stable keeper)" C copy .npcs[3].goal.long: born "Be remembered alongside Fang Sun as one of the best at the work." | line "Be remembered alongside Odalric Venn as one of the best at the work." | tip "Be remembered alongside Fang Sun as one of the best at the work."
+      ex dp-town-2 "Masao Deng (the brewer)" C copy .npcs[7].goal.short: born "Fix a problem Masao Deng has left standing in the Merchant Guilds, and make sure everyone knows who fixed it." | line "Fix a problem Odalric Venn has left standing in the Merchant Guilds, and make sure everyone knows who fixed it." | tip "Fix a problem Masao Deng has left standing in the Merchant Guilds, and make sure everyone knows who fixed it."
+      ex dp-city-4 "Muluc Zam (the bath-keeper)" C copy .npcs[19].goal.short: born "Take over one of Muluc Zam's duties in the Tower Alliance this season, and be seen to do it well." | line "Take over one of Odalric Venn's duties in the Tower Alliance this season, and be seen to do it well." | tip "Take over one of Muluc Zam's duties in the Tower Alliance this season, and be seen to do it well."
+      ex dp-city-4 "Muluc Zam (the bath-keeper)" C copy .npcs[25].goal.short: born "Learn what Muluc Zam has been saying about them, and to whom." | line "Learn what Odalric Venn has been saying about them, and to whom." | tip "Learn what Muluc Zam has been saying about them, and to whom."
+      ex dp-city-4 "Muluc Zam (the bath-keeper)" C copy .npcs[26].goal.short: born "Ask Muluc Zam for advice on one hard decision this season." | line "Ask Odalric Venn for advice on one hard decision this season." | tip "Ask Muluc Zam for advice on one hard decision this season."
+      ex dp-city-8 "Noh Ek Kab (the innkeeper)" C copy .npcs[58].goal.long: born "Rise together with Noh Ek Kab, and share what they win." | line "Rise together with Odalric Venn, and share what they win." | tip "Rise together with Noh Ek Kab, and share what they win."
+==============================================================================================================
+THE TIP AGAINST THE LINE (every leaf; each act from a fresh open)
+  WORSE (by act, home, the predicate):
+     A copy: copy-only INSIDE 42
+     A copy: copy-only OUTSIDE 29
+     A copy: the record's own words INSIDE 70
+     A copy: the record's own words OUTSIDE 2
+     C copy: copy-only INSIDE 42
+     C copy: copy-only OUTSIDE 29
+     C copy: the record's own words INSIDE 75
+     C copy: the record's own words OUTSIDE 2
+     D copy: copy-only OUTSIDE 29
+  BETTER (the tip right where the line is not):
+     A copy: the record's own words 122
+     A record 994
+     B copy: the record's own words 127
+     C record 994
+     D copy: the record's own words 127
+     D record 1071
+  THE LINE NAMES A LIVING PERSON THE LEAF DID NOT NAME AT BIRTH, THE TIP NOT (the line's own wrongs):
+     A copy: the record's own words 2
+     B copy: the record's own words 122
+     C copy: the record's own words 124
+      ex dp-hamlet-118 Itzel Hau (the innkeeper) B copy: the record's own words .relationships[1].tension: line "Venus Woman Balam has recently secured something that makes Itzel Hau (the innkeeper) the alewife's hold obsolete. The politeness continues, for now."
+      ex dp-hamlet-118 Itzel Hau (the innkeeper) C copy: the record's own words .relationships[1].tension: line "Venus Woman Balam has recently secured something that makes Odalric Venn the alewife's hold obsolete. The politeness continues, for now."
+      ex dp-town-2 Masao Deng (the warehouse factor) B copy: the record's own words .relationships[26].tension: line "Lingling Zhang has mentioned the debt aloud, at a dinner, in front of Masao Deng (the warehouse factor) the brewer's partners."
+      ex dp-town-2 Masao Deng (the warehouse factor) B copy: the record's own words .relationships[26].description: line "Lingling Zhang kept Masao Deng (the warehouse factor) the brewer's name out of a scandal that ruined two others. Masao Deng (the brewer) has voted wit"
+      ex dp-town-2 Masao Deng (the warehouse factor) C copy: the record's own words .relationships[26].description: line "Lingling Zhang kept Odalric Venn the brewer's name out of a scandal that ruined two others. Masao Deng (the brewer) has voted with Lingling Zhang ever"
+      ex dp-town-2 Masao Deng (the warehouse factor) C copy: the record's own words .relationships[26].tension: line "Lingling Zhang has mentioned the debt aloud, at a dinner, in front of Odalric Venn the brewer's partners."
+      ex dp-city-8 Noh Ek Kab (the innkeeper) B copy: the record's own words .relationships[20].tension: line "Noh Ek Nah has been telling clients that Noh Ek Kab (the innkeeper) the master furrier's work is slipping. Two of the clients have repeated it to Noh "
+      ex dp-city-8 Noh Ek Kab (the innkeeper) C copy: the record's own words .relationships[20].tension: line "Noh Ek Nah has been telling clients that Odalric Venn the master furrier's work is slipping. Two of the clients have repeated it to Noh Ek Kab (the ma"
+  WORSE BY FIELD PATH:
+    A copy: copy-only INSIDE stale .frictionPoints[].what: 42
+    A copy: copy-only OUTSIDE stale .frictionPoints[].who: 29
+    A copy: the record's own words INSIDE stale .npcs[].secret.what: 20
+    A copy: the record's own words INSIDE stale .pressureSentence: 9
+    A copy: the record's own words INSIDE stale .relationships[].description: 8
+    A copy: the record's own words INSIDE stale .relationships[].tension: 7
+    A copy: the record's own words INSIDE stale .prominentRelationship.phrasing: 7
+    A copy: the record's own words INSIDE stale .prominentRelationship.tension: 7
+    A copy: the record's own words INSIDE stale .prominentRelationship.full: 6
+    A copy: the record's own words INSIDE stale .npcs[].secret.stakes: 6
+    A copy: the record's own words OUTSIDE stale .relationships[].description: 1
+    A copy: the record's own words OUTSIDE stale .relationships[].tension: 1
+    C copy: copy-only INSIDE stale .frictionPoints[].what: 42
+    C copy: copy-only OUTSIDE stale .frictionPoints[].who: 29
+    C copy: the record's own words INSIDE stale .npcs[].secret.what: 20
+    C copy: the record's own words INSIDE stale .pressureSentence: 9
+    C copy: the record's own words INSIDE stale .relationships[].description: 8
+    C copy: the record's own words INSIDE stale .relationships[].tension: 8
+    C copy: the record's own words INSIDE stale .prominentRelationship.phrasing: 8
+    C copy: the record's own words INSIDE stale .prominentRelationship.tension: 8
+    C copy: the record's own words INSIDE stale .prominentRelationship.full: 8
+    C copy: the record's own words INSIDE stale .npcs[].secret.stakes: 6
+    C copy: the record's own words OUTSIDE stale .relationships[].description: 1
+    C copy: the record's own words OUTSIDE stale .relationships[].tension: 1
+    D copy: copy-only OUTSIDE stale .frictionPoints[].who: 29
+  OUTSIDE, EXAMPLES:
+     D copy: copy-only .frictionPoints[].who | C dp-hamlet-118 "Itzel Hau (the alewife)" .frictionPoints[1].who fails ['(i)', '(ii)', '(iii)'] rule ['moves'] reasons [{'S4': False, 'S22': False, 'S7': False, 'DO': False}]: tip "(as born)" | line "Odalric Venn and Jade Ahau"
+     D copy: copy-only .frictionPoints[].who | C dp-hamlet-118 "Itzel Hau (the innkeeper)" .frictionPoints[3].who fails ['(i)', '(ii)', '(iii)'] rule ['moves'] reasons [{'S4': False, 'S22': False, 'S7': False, 'DO': False}]: tip "(as born)" | line "Odalric Venn and Jade Ahau"
+     D copy: copy-only .frictionPoints[].who | C dp-hamlet-139 "Fang Sun (the stable keeper)" .frictionPoints[3].who fails ['(i)', '(ii)', '(iii)'] rule ['moves'] reasons [{'S4': False, 'S22': False, 'S7': False, 'DO': False}]: tip "(as born)" | line "Odalric Venn and Peiyun Yang"
+     A copy: copy-only .frictionPoints[].who | C dp-hamlet-118 "Itzel Hau (the alewife)" .frictionPoints[1].who fails ['(ii)'] rule ['null'] reasons [{'S4': False, 'S22': False, 'S7': True, 'DO': False}]: tip "(as born)" | line "Itzel Hau and Jade Ahau"
+     A copy: copy-only .frictionPoints[].who | C dp-hamlet-118 "Itzel Hau (the innkeeper)" .frictionPoints[3].who fails ['(ii)'] rule ['null'] reasons [{'S4': False, 'S22': False, 'S7': True, 'DO': False}]: tip "(as born)" | line "Itzel Hau and Jade Ahau"
+     A copy: copy-only .frictionPoints[].who | C dp-hamlet-139 "Fang Sun (the stable keeper)" .frictionPoints[3].who fails ['(ii)'] rule ['null'] reasons [{'S4': False, 'S22': False, 'S7': True, 'DO': False}]: tip "(as born)" | line "Fang Sun and Peiyun Yang"
+     C copy: copy-only .frictionPoints[].who | C dp-hamlet-118 "Itzel Hau (the alewife)" .frictionPoints[1].who fails ['(ii)'] rule ['null'] reasons [{'S4': False, 'S22': False, 'S7': True, 'DO': False}, {'S4': False, 'S22': True, 'S7': False, 'DO': False}]: tip "(as born)" | line "Odalric Venn and Jade Ahau"
+     C copy: copy-only .frictionPoints[].who | C dp-hamlet-118 "Itzel Hau (the innkeeper)" .frictionPoints[3].who fails ['(ii)'] rule ['null'] reasons [{'S4': False, 'S22': False, 'S7': True, 'DO': False}, {'S4': False, 'S22': True, 'S7': False, 'DO': False}]: tip "(as born)" | line "Odalric Venn and Jade Ahau"
+     C copy: copy-only .frictionPoints[].who | C dp-hamlet-139 "Fang Sun (the stable keeper)" .frictionPoints[3].who fails ['(ii)'] rule ['null'] reasons [{'S4': False, 'S22': False, 'S7': True, 'DO': False}, {'S4': False, 'S22': True, 'S7': False, 'DO': False}]: tip "(as born)" | line "Odalric Venn and Peiyun Yang"
+     A copy: the record's own words .relationships[].description | V dp-city-143 "Rong Xu (the lady)" .relationships[4].description fails ['(iii)'] rule ['null'] reasons [{'S4': True, 'S22': False, 'S7': False, 'DO': False}]: tip "(as born)" | line "Rong Xu taught Wenhao Sasaki everything, including how to get the better of her."
+     A copy: the record's own words .relationships[].tension | V dp-city-143 "Rong Xu (the lady)" .relationships[4].tension fails ['(iii)'] rule ['null'] reasons [{'S4': True, 'S22': False, 'S7': False, 'DO': False}]: tip "(as born)" | line "A third party has asked Rong Xu, quietly, whether Wenhao Sasaki can be trusted. The answer took too long."
+     C copy: the record's own words .relationships[].description | V dp-city-143 "Rong Xu (the lady)" .relationships[4].description fails ['(iii)'] rule ['null'] reasons [{'S4': True, 'S22': False, 'S7': False, 'DO': False}, {'S4': False, 'S22': False, 'S7': False, 'DO': True}]: tip "(as born)" | line "Odalric Venn taught Wenhao Sasaki everything, including how to get the better of her."
+     C copy: the record's own words .relationships[].tension | V dp-city-143 "Rong Xu (the lady)" .relationships[4].tension fails ['(iii)'] rule ['null'] reasons [{'S4': True, 'S22': False, 'S7': False, 'DO': False}, {'S4': False, 'S22': False, 'S7': False, 'DO': True}]: tip "(as born)" | line "A third party has asked Odalric Venn, quietly, whether Wenhao Sasaki can be trusted. The answer took too long."
+  INSIDE, EXAMPLES:
+     A copy: copy-only | C dp-hamlet-118 "Itzel Hau (the alewife)" .frictionPoints[1].what: tip "(as born)" | line "Itzel Hau owes Jade Ahau a debt."
+     A copy: copy-only | C dp-hamlet-118 "Itzel Hau (the innkeeper)" .frictionPoints[3].what: tip "(as born)" | line "Itzel Hau owes Jade Ahau a debt."
+     C copy: copy-only | C dp-hamlet-118 "Itzel Hau (the alewife)" .frictionPoints[1].what: tip "(as born)" | line "Odalric Venn owes Jade Ahau a debt."
+     C copy: copy-only | C dp-hamlet-118 "Itzel Hau (the innkeeper)" .frictionPoints[3].what: tip "(as born)" | line "Odalric Venn owes Jade Ahau a debt."
+     A copy: the record's own words | C dp-hamlet-118 "Itzel Hau (the innkeeper)" .pressureSentence: tip "(as born)" | line "Itzel Hau and Jade Ahau respect each other, and it is real. Itzel Hau is being pressed to act against Jade Ahau, and has not mentioned it."
+     A copy: the record's own words | C dp-hamlet-139 "Fang Sun (the dairy farmer)" .relationships[3].description: tip "(as born)" | line "Fang Sun (the stable keeper) taught Fang Sun everything, including how to get the better of the stable keeper."
+     C copy: the record's own words | C dp-hamlet-118 "Itzel Hau (the innkeeper)" .pressureSentence: tip "(as born)" | line "Odalric Venn and Jade Ahau respect each other, and it is real. Odalric Venn is being pressed to act against Jade Ahau, and has not mentioned it."
+     C copy: the record's own words | C dp-hamlet-139 "Fang Sun (the dairy farmer)" .relationships[3].description: tip "(as born)" | line "Fang Sun (the stable keeper) taught Odalric Venn everything, including how to get the better of the stable keeper."
