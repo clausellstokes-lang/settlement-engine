@@ -1295,3 +1295,27 @@ finding outside the leak; pull request #74.
   exists wherever a point changes a printed sentence, a slot or a derived form: 127 (titles and offices on a stored
   town), 129 (a stored default name; a stored receipt), 124d and 124e (a stored record renamed). The acceptance read of
   20 opens STORED line-born and master-born towns, not only newborn ones.
+- 02:33 UTC on 2026-12-02: **READER 124d, BEFORE PERSON-RENAME 4 BUILDS (executed on a9652ae56): THE GUARD AS BRIEFED MISSES TWO THINGS; RULING K12-S21.** (1) The
+  rule's own null set is WIDER than the two acts the chair named to the owner: K12-S7 nulls when the new name is ANY
+  other entity's printed form (another person's first name or surname alone, a stripped possessive, a power's sentence
+  or article forms) and K12-S4 on any other entity's full name (an institution, a power's name or label, a quarter, the
+  town). C dp-hamlet-139: fr > "Peiyun" (another's first name) > f > P doubles the name in 7 record and 10 copy leaves.
+  (2) A born state no guard reaches: a person BORN under a name that is another's printed form (V dp-city-143): a plain
+  rename leaves 3 copy leaves the line moves. **RULED K12-S21:** G1 is RE-STATED: the guard refuses a rename EXACTLY
+  when the cascade's own no-id rule would go null for a collision, by CALLING the rule's own shields (never re-deriving
+  them), so guard and rule agree by construction: a person may not be renamed to a name another person, a power, an
+  institution, a quarter or the town already goes by in any printed form the product uses; the set stated precisely
+  with a count of how many names a typical town closes; any form the builder thinks should not be refused comes to the
+  chair with its failing chain; the refusal's sentence names what the new name collides with; the walk gains a letter
+  for each kind; the born collisions NAMED with L2 and counted, the bar stated outside them. **TO THE OWNER, said in
+  chat: the guard he agreed to is WIDER than the two moves the chair described.**
+- 02:33 UTC on 2026-12-02: SEED-CUT `ACK 129-S5`, `ACK 129-S6`, `ACK 129-S7` (they reached it at 02:27, after its tip); a trial revert of 129-S4's five commits is
+  clean and byte-identical to e66c63d70; it asked LEAVE or REVERT: LEAVE (129-S8). It builds 129-S7, 129-S6 and the
+  executed list of 129-S5 (4).
+- 02:33 UTC on 2026-12-02: PAGE-TRUTH 3 `ACK 128-S10`: the occupied cure is small; the general bar as written needs a new harness, 3 to 4 hours. **RULED 128-S11
+  (narrowing 128-S10 (1) to the exact class):** a stored town is at risk only where 128 changed code that runs AT PRINT
+  TIME over stored text or cards; so: every changed function classed birth-only or print-time by the import graph; for
+  each print-time change a predicate selecting the line-born towns that hold its stored input, those towns rendered
+  stored-then-opened on the surfaces it feeds against the line's render (count = 0); and a NET of 200 line-born towns
+  by a fixed rule on all four surfaces, every differing line classified, unexplained = 0. The delta reader runs the
+  class too with its own harness.
