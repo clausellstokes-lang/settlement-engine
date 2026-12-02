@@ -71,6 +71,11 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   mutants red. 130-S1's three citation rows cleared (file 2,052 lines) and were deleted by the door. Gates again:
   security 2,136 passed; lint the line's own four; census unmoved. UNVERIFIED: the edge runtime's own cancel.
 
+- RULINGS 130-S3 and 130-S4 (b) (2026-12-02): 212 removes the comment table's direct insert rule and holds a new
+  ticket's staff-owned columns (a rule for four, the trigger for the number). 212 test 29/29, register test 26/26,
+  mutants red; the owner's lines rehearsed three ways on 001..203; security 2,145 passed; lint the line's own four;
+  census LAST (titles 32545). Siblings sent to the chair by message only; 130-S4 (a) named for the owner, not built.
+
 ## Done
 All of U1 to U7. TIP-130.md is the hand-in.
 
