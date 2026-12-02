@@ -2520,3 +2520,11 @@ finding outside the leak; pull request #74.
   the landing fixture's test: 606 green, 2 red (this one, and the base's `worldFactRederive` A7). A8's importers: 4 at the old line, the
   base and 128; 5 at 124e and its join. **A LESSON FOR EVERY READING: a point that changes how a reroll seats people is read with the
   line's rules for kept cards (one holder an office), not only by births: a reroll is not a birth.**
+- 14:08 UTC on 2026-12-02: **K12-S36 IS VOID (PERSON-RENAME 4, 14:04, answering K12-S37's question plainly): no register was moved, by a door or by hand.**
+  `scripts/.writer-reach-baseline.json` has read `long on intent … web-transitive=R` since 68c843ee07 (2026-11-30, an earlier seat's own
+  `--write` at the 124b merge); no commit between it and 3ee4b445c touches the file. The builder had read the assertion backwards: the
+  FROZEN side was R and the LIVE scan N: its own K12-S32 refactor had hidden the cascade's goal read behind a computed index; its cure at
+  c425735f1 (each vantage read by its own key) restored the read; it had not re-run `writerReach` after that cure and reported it red;
+  at 3ee4b445c it is 52 of 52 green, as the reader found. The `--write` it asked for was never needed; its permission check refused it
+  rightly. JOIN B told. `ACK K12-S37`: the text arm masks the forms his own next rename would rewrite before it looks for N.
+- 14:08 UTC on 2026-12-02: PAGE-TRUTH 3 `ACK 128-S15` (14:04): measuring first (a kept-office reroll, 21 towns x 5 seeds, at f6e81a0fa, fea8cff6b and the line).
