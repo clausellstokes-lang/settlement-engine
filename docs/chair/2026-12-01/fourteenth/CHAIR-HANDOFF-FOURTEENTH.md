@@ -1590,3 +1590,28 @@ finding outside the leak; pull request #74.
   in this program; such items are named "tabled for PLAT". NOT touched by this ruling without his further word: the
   database permission fixes of point 130 that happen to name map tables or the map bucket (they are in the migration
   and in the step he holds): the chair asks him.
+- 04:16 UTC on 2026-12-02: **THE OWNER DEFERRED SIX THINGS TO THE CHAIR'S JUDGEMENT (his message, about 04:15 UTC on 2026-12-02: "to the rest of these, i defer to your
+  judgement", quoting the chair's list). DECIDED, each vetoable by him:**
+  **OD-1, the refund trade:** SHIP the stream cure as ruled (130-S7): no refund once any text was delivered; a refund
+  when nothing was. NAMED as a limit: a user whose connection drops midway pays and, on today's page, keeps nothing.
+  QUEUED for after the deploy: the page keeps partial text. The function is deployed WITH the release's client.
+  **OD-2, the Terms and Privacy sentence:** REWORDED to what is true ("never exposed" becomes "not shown"; "surfaces"
+  becomes "pages" on the Privacy page): 129-S14, sent to SEED-CUT with the exact words. It is true of every shared and
+  gallery PAGE but one known case (a default-named realm stored before the cut, on a visitor's tile): so THE OWNER'S
+  FIRST RENAME STATEMENT IS NOW A RELEASE STEP (after the deploy), not optional tidying; the tile itself is not touched
+  (the map is tabled).
+  **OD-3, the Covenant's "No lock-in":** its first sentence becomes "The simulation is deterministic: a saved world
+  rebuilds the same way, every time." (the reader measured 100 saved towns' rerolls byte-equal). The other "same seed"
+  marketing lines stay untouched on his list.
+  **OD-4, the rename guard for powers (124e-10):** STANDS.
+  **OD-5, "patch":** YES, but not now: a patch for production is cut AFTER point 129 stands and AFTER #76 is merged
+  (production's CI cannot go green without #76's runner fix); its contents: the third unit (the two typed fields) and
+  the fourth (a new realm's plain default name), nothing of the map; opened as its own pull request then (the owner's
+  deferral covers opening it); the merge and the deploy stay his hand.
+  **OD-6, pull request #74** (read by the chair: a draft of 2026-11-15, tests and the pre-push hook only, 10 files; it
+  stops a hook's repository variables reaching a test's throw-away repositories, the cause of the damaged git config of
+  2026-11-15; its two browser jobs are red for master's own reason, the runner): IT SHOULD BE MERGED, AFTER #76: once
+  #76 is in master the chair brings #74's work up to date on a branch of its own (both move the lighting census) and
+  opens that as the pull request to merge; the merge is his hand. Until then nobody pushes master from a local checkout
+  through its hook.
+  Words changed on his deferral go on his veto list all the same.
