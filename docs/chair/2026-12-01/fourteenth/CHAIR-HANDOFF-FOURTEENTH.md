@@ -2251,3 +2251,24 @@ finding outside the leak; pull request #74.
   frozen."; the Timeline Packet's description made true of what it prints (the behaviour kept), on the veto list; the displaced card cured
   if a few lines with births unmoved, else named; `STRESS_DESCS` on the walker's OWED list; the stored towns and the mill named with
   figures; E08 and E11 killed or named. Then ONE tip and a short mechanical addendum.
+- 10:09 UTC on 2026-12-02: PAGE-TRUTH 3 `ACK 128-S14` (09:51).
+- 10:09 UTC on 2026-12-02: **READER 124e's ADDENDUM ON a3fce7863 (its record cc13175bc5): ITS FIRST LINE "DOES NOT STAND", ON ONE CRUX IT NAMES ITSELF; RULING
+  124e-25: THE CRUX IS RULED; POINT 124e IS READ AND STANDS WITH NAMED LIMITS, SUBJECT TO THE OWNER'S VETO.** THE ONE CHAIN: a copy that wrote a
+  short-form power's LABEL after an article, renamed to a PLAIN fresh name and back: C dp-town-14 "The Military/Guard resents the reeve … the
+  Military/Guard keeps the north gate" returns "The Guard resents … the Guard keeps …"; V dp-village-96 "The Third Bloc (Neutrals)" back as
+  "The Neutrals"; the line byte for byte; no act refused; reach 225 of 259 short-form powers in its copies. The reader: "Not named as worded:
+  124e-22 (ii) 'only a put-back from a The-opening name is touched' … if (ii) covers a put-back from any name (the TIP's F2(b) row), my word
+  is STANDS WITH NAMED LIMITS." **RULED 124e-25: (ii) COVERS A PUT-BACK FROM ANY NAME.** Why: one mechanism (a short-form power's two names
+  collide on the forward text after an article; the back cannot tell them apart without memory); the reader's own FINAL 2 listed it ("The
+  Military/Guard" back as "The Guard", 644 of 728); the builder's table names it without the restriction; the narrow wording was THE CHAIR'S
+  (in 124e-22 and to the owner). It is not a new class under the cut rule; the reader is invited to object in one line, which goes to the
+  owner in its words. THE LIMIT AS IT NOW READS: "After a power that has a short form ('the Guard' for 'Military/Guard') is renamed and then
+  renamed back, narrative that named it may come back under the other of its two names, and a sentence may gain or lose the word 'The'
+  before it." ITS OTHER ANSWERS: its walk to the end on 13 powers (the door given the copy; 22 letters): 19,900 nodes let through; 49,442
+  refused, the record unmoved at each; 6,798 failing, every leaf classed (after a "The"-opening name 5,398; the bare short form 68; the
+  possessive 1,332), outside 0. The plural possessive ("The Zyx Quorum' hold on Wuzhen"): the right power, the line's own print, identical:
+  NAMED, queued after the deploy. The pool: 93 names x 120 towns: 3.0 per cent refused (332 of 336 another power's name); a fresh two-word
+  name, "The <fresh>", the own name in upper case: 452 of 452 allowed; the own name in lower case refused 170 of 452 (the text holds it;
+  named). F5 and F7 cured; F8 and F9 as named; mutants 6 of 7 (R-G4 equivalent). Births 1,800 of 1,800; town and person renames, a reroll,
+  50 ticks, an export equal the line's; first paint +657 raw; `tests/lint` the line's four. NOT checked: 42 of its 55 walk powers (time); a
+  real model's prose; chains over four. 124e HOLDS at a3fce7863 for the join (with 124d it shares three files).
