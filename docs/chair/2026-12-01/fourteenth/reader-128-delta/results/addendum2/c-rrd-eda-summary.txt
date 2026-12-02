@@ -1,0 +1,5 @@
+NF C dp-city-23 1 overlay fresh+fresh holders 2 rows 3 "Asks reasonable questions. Gives reasonable answers. Nothing out of the ordinary."
+towns 44 rolls 440 with a repeat 13 (keeper involved 7) not forced 1 rerolls with a keeper changed 0
+{"overlay/fresh+fresh/forced":4,"trait/fresh+fresh/forced":3,"trait/fresh+keeper/forced":6,"overlay/fresh+fresh/NOT-FORCED":1,"overlay/fresh+keeper/forced":1}
+K1 280 K2 440 K3 430 K4 440 K5 440
+kept/keptBefore {"5/5":270,"4/4":170} added person line [null]

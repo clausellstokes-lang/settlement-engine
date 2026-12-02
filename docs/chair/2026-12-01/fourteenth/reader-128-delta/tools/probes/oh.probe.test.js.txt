@@ -1,0 +1,60 @@
+// READER 128 DELTA (2026-12-02, the chair's addendum 2 after 128-S15): THE ONE-HOLDER RULE BY MY OWN PLANT. A READER's probe:
+// nothing in the tree changes (rr-probe.sh copies it in as an untracked file). The SAME input in every tree: 30 towns of C and V
+// (villages, hamlets, thorps, towns, cities, metropolises; the builder's V dp-village-126 and 100..104 among them), each the
+// record my LINE run born and stored (RR_STORED/t/), so only the reroll code differs between trees. In each town, of the cards
+// whose role ONE card holds, three KINDS are kept by the product's own road (the DM's secret edit, `applyUserEdit`, which sets
+// `_authored`): an OFFICE (category government, religious, military, criminal or civic), a TITLE-ROW FACE (a card whose title
+// has the table's rows and which wears one of them), a TRADE (category economy, other or magic); four plants a town: each kind
+// alone, then all three; five rerolls each as the store calls it (no mode), seeds `oh-<corpus>-<seed>-<plant>-<k>`: 600.
+// READ OFF EACH REROLL: for each kept card, the holders of its role in the final roster (role trimmed, lower case): a SECOND
+// HOLDER when more than one; whether the kept card is among them; and, for EVERY role one card held before (kept or not), a
+// second holder after (the line's own baseline). The reroll's whole result hashed (`outHash`), for tree-to-tree identity.
+import { describe, it, expect } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+const OUT = String(process.env.RR_OUT);
+const STORED = String(process.env.RR_STORED);
+const say = (o) => appendFileSync(OUT, `${JSON.stringify(o)}\n`);
+const pipe = await import('../../../../../../../src/generators/generateSettlementPipeline.js');
+const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+const { titleLinesFor } = await import('../../../../../../../src/generators/people/poolMap.js');
+const { applyUserEdit } = await import('../../../../../../../src/domain/userEdits.js');
+await dens.loadGenerationLawPayloads();
+const TOWNS = ['V-dp-village-126', 'V-dp-village-100', 'V-dp-village-101', 'V-dp-village-102', 'V-dp-village-103', 'V-dp-village-104',
+  'V-dp-town-10', 'V-dp-town-11', 'V-dp-city-30', 'V-dp-city-31', 'V-dp-hamlet-20', 'V-dp-hamlet-21', 'V-dp-thorp-20', 'V-dp-thorp-21',
+  'V-dp-metropolis-10', 'C-dp-village-10', 'C-dp-village-11', 'C-dp-village-12', 'C-dp-village-13', 'C-dp-village-14', 'C-dp-town-40',
+  'C-dp-town-41', 'C-dp-city-40', 'C-dp-city-41', 'C-dp-hamlet-20', 'C-dp-hamlet-21', 'C-dp-thorp-20', 'C-dp-thorp-21',
+  'C-dp-metropolis-10', 'C-dp-metropolis-11'];
+const norm = (r) => String(r ?? '').trim().toLowerCase();
+const OFFICE = new Set(['government', 'religious', 'military', 'criminal', 'civic']);
+const TRADE = new Set(['economy', 'other', 'magic']);
+const wearsTitleRow = (c) => { const tl = c?.title ? titleLinesFor(c.title) : null; const b = String(c?.presentation?.behaviour ?? '').trim(); return !!tl && (tl.presentations || []).some((p) => String(p?.behaviour ?? '').trim() === b) && !!b; };
+describe('oh', () => {
+  it('a kept card whose role one card holds, through people rerolls', () => {
+    let n = 0;
+    for (const key of TOWNS) {
+      const town0 = JSON.parse(gunzipSync(readFileSync(`${STORED}/t/${key}.json.gz`)).toString('utf8')).town;
+      const count = new Map(); for (const c of town0.npcs || []) count.set(norm(c.role), (count.get(norm(c.role)) || 0) + 1);
+      const once = (town0.npcs || []).filter((c) => c?.role && count.get(norm(c.role)) === 1);
+      const picked = []; const pick = (kind, pred) => { const c = once.find((x) => !picked.some((p) => p.id === x.id) && pred(x)); if (c) picked.push({ kind, id: c.id, name: c.name, role: c.role }); };
+      pick('office', (c) => OFFICE.has(c.category));
+      pick('title-row', wearsTitleRow);
+      pick('trade', (c) => TRADE.has(c.category));
+      const plants = [...picked.map((p) => [p.kind, [p]]), ['all three', picked]];
+      for (const [label, keep] of plants) {
+        for (let k = 0; k < 5; k++) {
+          const town = JSON.parse(JSON.stringify(town0));
+          for (const p of keep) { const c = town.npcs.find((x) => x.id === p.id); applyUserEdit(c, 'secret.what', `READER-PLANT ${p.kind}: the DM's own secret for ${c.name}.`, { editedAt: '2026-12-02T00:00:00.000Z' }); }
+          const out = pipe.regenNPCsPipeline(town, town.config, { seed: `oh-${key}-${label.replace(/ /g, '')}-${k}` });
+          const after = out?.npcs || [];
+          const kept = keep.map((p) => { const holders = after.filter((c) => norm(c.role) === norm(p.role)).map((c) => c.name); return { kind: p.kind, role: p.role, name: p.name, holders, second: Math.max(0, holders.length - 1), keptHolds: holders.includes(p.name) }; });
+          const anyDoubled = once.map((c) => norm(c.role)).filter((r) => after.filter((c) => norm(c.role) === r).length > 1);
+          say({ town: key, plant: label, k, kept, anyDoubled, outHash: createHash('sha256').update(JSON.stringify(out)).digest('hex').slice(0, 16) });
+          n++;
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(0);
+  }, 3_600_000);
+});

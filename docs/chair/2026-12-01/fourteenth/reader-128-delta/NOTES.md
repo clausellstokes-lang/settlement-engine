@@ -528,3 +528,35 @@ arm (6); the Timeline Packet and frozen-card arms; the census +3 titles; `crisis
 - (d) `tests/lint` whole: 238 files, 3,468 tests, 4 red in the line's three files, 0 new. `npm run build`: exit 0; first paint
   raw 1,212,010 / gzip 387,012 / Brotli 324,883: **+225 / +182 / +264 against the line**, the builder's exactly (+132 / +87 /
   +150 against fea8cff6b); VERIFY_DIST `tests/build`: the line's 13 reds.
+
+## D25. ADDENDUM 2 ON edae4c23a (128-S15: 128-S14 (3) withdrawn; the chair's message of 14:5x UTC), THE DELTA ONLY (CONFIRMED)
+WHY (the chair's): JOIN B, the builder and the join seat each measured that 128-S14 (3)'s cure, which I passed in D24, dealt a
+SECOND HOLDER of a kept office through a people reroll on f6e81a0fa (105 of 210; 32 of 360). My plant of D1/D19/D24 counted
+"How they deal" lines and the kept cards' bytes; it never counted who holds each role after the merge, and D24's instrument
+("the guard's cards are the merge's, 440 of 440") measured the new rule against itself. `tools/rd-chain-addendum2.sh`, serial,
+by name, 14:53 to 15:3x UTC; `results/addendum2/`.
+- (a) `git diff fea8cff6b edae4c23a -- src`: `SettlementCard.jsx` (the frozen card's sentence, 128-S14 (1)) and
+  `src/pdf/variants.js` (the Timeline Packet's description, (2)), one line each; `regenerationPreservation.js` and
+  `generateSettlementPipeline.js` byte-equal to fea8cff6b's (0 diff lines). (4) and (6) are test files.
+- (b) **THE ONE-HOLDER RULE, MY OWN PLANT** (`tools/probes/oh`): the SAME 30 line-born STORED records (15 C, 15 V: villages,
+  hamlets, thorps, towns, cities, metropolises; the builder's V dp-village-126 and 100..104 among them), rerolled by each tree's
+  code; of the cards whose role one card holds, an OFFICE (29 towns), a TITLE-ROW FACE (27), a TRADE (28) kept by the DM's
+  secret edit, each alone and all three together (114 plants), five rerolls each: 570 rerolls a tree. A kept card's role held
+  twice: **the line 2** (C dp-city-40, all three: "the watch commander", Egil Nidudsson and Vagn Jokullsson; C dp-village-11,
+  the title-row face "Reeve", Sarnai Olqunu'ud and Qutula Jalayir; trades 0); **fea8cff6b 2**, the same; **f6e81a0fa 165**
+  (office 11, title-row 105, trade 52; V dp-village-126 "Elder Priest": Eadgyth Klein and a fresh holder in every reroll);
+  **edae4c23a 2**, the line's own, its 570 rerolls byte-identical to fea8cff6b's (and to the line's in 550; the other 20 differ by
+  the dealing guard's lines). The kept card held its role in every reroll of every tree. Every role one card held before and two
+  hold after (kept or not): the line 9, fea8cff6b 9, f6e81a0fa 175, edae4c23a 9.
+- (c) My 440 (`tools/probes/rrd`): at edae4c23a byte-identical to fea8cff6b's 440 of 440: 13 with a line twice, 1 unforced (the
+  named repeat), kept cards unchanged.
+- (d) `tools/probes/pdf`: the frozen card's title "Export this settlement as a PDF, yours to keep even while frozen." on six
+  saves lit and unlit; the Timeline Packet's description as in D24, unlit printing the DM's two rites (draft and canon), lit no
+  Traditions chapter. Births: 1,800 of 1,800 equal to fea8cff6b's. `tests/lint` whole: 238 files, 3,468 tests, 4 red in the
+  line's three, 0 new (its pool-dominance walker re-measured its 2,050-town corpus cold, alone, after the container restarted).
+- `npm run build` at edae4c23a (15:26 to 15:31 UTC): exit 0; first paint raw 1,211,878 / gzip 386,906 / Brotli 324,811: **+93 /
+  +76 / +192 against the line**, the builder's exactly; VERIFY_DIST `tests/build`: the line's 13 reds. Machine time 14:53:11 to
+  15:31:27 UTC: 38 minutes.
+- WHAT MY READINGS OF A REROLL-CHANGING POINT DID NOT CHECK: who holds each role after the merge. D1, D19 and D24 counted the
+  lines dealt and the kept cards' bytes; a reroll reading must also count every role's holders (offices, title-row faces,
+  trades) against the line's on the same stored towns, and never take an instrument that compares a rule with itself as proof.

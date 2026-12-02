@@ -1,0 +1,20 @@
+{"tree":"line","rerolls":570,"rerollsWithAKeptRoleHeldTwice":2,"secondHoldersByKind":{"office":{"kept":290,"second":1},"title-row":{"kept":270,"second":1},"trade":{"kept":280,"second":0}},"keptCardNotHoldingItsRole":0,"anyOnceHeldRoleHeldTwice":9}
+   C-dp-village-11 title-row #3: title-row "Reeve" held by Sarnai Olqunu'ud, Qutula Jalayir
+   C-dp-city-40 all three #2: office "the watch commander" held by Egil Nidudsson, Vagn Jokullsson
+{"tree":"fea","rerolls":570,"rerollsWithAKeptRoleHeldTwice":2,"secondHoldersByKind":{"office":{"kept":290,"second":1},"title-row":{"kept":270,"second":1},"trade":{"kept":280,"second":0}},"keptCardNotHoldingItsRole":0,"anyOnceHeldRoleHeldTwice":9}
+   C-dp-village-11 title-row #3: title-row "Reeve" held by Sarnai Olqunu'ud, Qutula Jalayir
+   C-dp-city-40 all three #2: office "the watch commander" held by Egil Nidudsson, Vagn Jokullsson
+{"tree":"f6e","rerolls":570,"rerollsWithAKeptRoleHeldTwice":165,"secondHoldersByKind":{"office":{"kept":290,"second":11},"title-row":{"kept":270,"second":105},"trade":{"kept":280,"second":52}},"keptCardNotHoldingItsRole":0,"anyOnceHeldRoleHeldTwice":175}
+   V-dp-village-126 office #0: office "Elder Priest" held by Frieda Becker, Eadgyth Klein
+   V-dp-village-126 office #1: office "Elder Priest" held by Dorothea Fischer, Eadgyth Klein
+   V-dp-village-126 office #2: office "Elder Priest" held by Norbert Müller, Eadgyth Klein
+   V-dp-village-126 office #3: office "Elder Priest" held by Ursula Werner, Eadgyth Klein
+   V-dp-village-126 office #4: office "Elder Priest" held by Wolfger Wolf, Eadgyth Klein
+   V-dp-village-126 all three #0: office "Elder Priest" held by Vilbirg Lehmann, Eadgyth Klein
+{"tree":"eda","rerolls":570,"rerollsWithAKeptRoleHeldTwice":2,"secondHoldersByKind":{"office":{"kept":290,"second":1},"title-row":{"kept":270,"second":1},"trade":{"kept":280,"second":0}},"keptCardNotHoldingItsRole":0,"anyOnceHeldRoleHeldTwice":9}
+   C-dp-village-11 title-row #3: title-row "Reeve" held by Sarnai Olqunu'ud, Qutula Jalayir
+   C-dp-city-40 all three #2: office "the watch commander" held by Egil Nidudsson, Vagn Jokullsson
+fea vs line: rerolls byte-identical 550 of 570
+f6e vs line: rerolls byte-identical 373 of 570
+eda vs line: rerolls byte-identical 550 of 570
+eda vs fea: rerolls byte-identical 570 of 570

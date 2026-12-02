@@ -1,0 +1,29 @@
+ src/components/settlements/SettlementCard.jsx | 2 +-
+ src/pdf/variants.js                           | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+diff --git a/src/components/settlements/SettlementCard.jsx b/src/components/settlements/SettlementCard.jsx
+index afe54c41e2..764c5357f5 100644
+--- a/src/components/settlements/SettlementCard.jsx
++++ b/src/components/settlements/SettlementCard.jsx
+@@ -508,7 +508,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
+                   disabled={exportBusy}
+                   busy={exportBusy}
+                   icon={<FileText size={12}/>}
+-                  title="Export this settlement as a PDF, yours to keep even while frozen; it prints your own traditions as they are today."
++                  title="Export this settlement as a PDF, yours to keep even while frozen."
+                 >
+                   {exportBusy ? 'Exporting…' : 'Export PDF'}
+                 </Button>
+diff --git a/src/pdf/variants.js b/src/pdf/variants.js
+index cc98d88054..e9cb11ed50 100644
+--- a/src/pdf/variants.js
++++ b/src/pdf/variants.js
+@@ -102,7 +102,7 @@ export const PDF_VARIANTS = {
+   timeline_packet: {
+     audience: 'owner',
+     label: 'Timeline Packet',
+-    description: 'Lean recap: cover, current state, timeline only. For reviewing what changed.',
++    description: 'Lean recap: cover, current state, the timeline, and your own traditions where the town has none of its own. For reviewing what changed.',
+     chapters: {
+       cover: true,
+       toc: true,
