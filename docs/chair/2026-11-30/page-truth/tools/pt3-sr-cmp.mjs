@@ -12,6 +12,7 @@ const sentences = (l) => l.split(/(?<=[.!?])\s+/).map((x) => x.trim()).filter((x
 const defects = (l) => {
   const d = []; const ss = sentences(l.replace(/^[^\t]*\t/, ''));
   const seen = new Set(); for (const x of ss) { if (seen.has(x)) d.push('sentence twice'); seen.add(x); }
+  const leads = new Set(); for (const x of ss) { const w = x.split(/\s+/); if (w.length < 6) continue; const lead = w.slice(0, 5).join(' '); if (leads.has(lead)) d.push(`two sentences open "${lead}"`); leads.add(lead); }
   if (/\.\./.test(l.replace(/…/g, ''))) d.push('..'); if (/\S\s\.(\s|$)/.test(l)) d.push('space before .'); if (/\S {2,}\S/.test(l)) d.push('double space');
   return d;
 };
@@ -20,7 +21,7 @@ for (const f of files) {
   let b; try { b = load(B, f); } catch { out.missing++; continue; }
   const a = load(A, f); out.towns++;
   const key = f.replace('.lines.json.gz', '');
-  const name = ((a.owner || [])[0] || '').split('\t')[1]?.split(/[a-z]+·|·/)[0]?.replace(/(thorp|hamlet|village|town|city|metropolis)$/, '').trim();
+  const name = (/^(.*?)(?:thorp|hamlet|village|town|city|metropolis)·/.exec(((a.owner || [])[0] || '').split('\t')[1] || '') || [])[1] || null;
   for (const s of new Set([...Object.keys(a), ...Object.keys(b)])) {
     const ca = new Map(); for (const l of a[s] || []) ca.set(l, (ca.get(l) || 0) + 1);
     const cb = new Map(); for (const l of b[s] || []) cb.set(l, (cb.get(l) || 0) + 1);
