@@ -92,7 +92,7 @@
 import { useState } from 'react';
 
 import { t } from '../../copy/index.js';
-import { nameTakenLine, namingTakenLine } from './nameTakenLine.js'; // CUT-3: a refused person's name, worded once
+import { nameTakenLine, namingTakenLine } from './personNameRefusal.js'; // CUT-3: a refused person's name, worded once
 import { declarationsFor, isEditableCard } from '../../domain/edit/fieldDeclarations.js';
 import { poolValues, rollFrom } from '../../domain/edit/pools.js';
 import useIsMobile from '../../hooks/useIsMobile.js';

@@ -13,7 +13,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { EVENT_REGISTRY } from '../../src/domain/events/registryFull.js';
 import { personNamingCollision } from '../../src/domain/personRename.js';
-import { eventsNamingCollision } from '../../src/domain/events/namingGuard.js';
+import { eventsNamingCollision } from '../../src/components/edit/personNameRefusal.js';
 import { applyEvent as domainApplyEvent } from '../../src/domain/events/applyEvent.js';
 import CardEditorDialog from '../../src/components/edit/CardEditorDialog.jsx';
 

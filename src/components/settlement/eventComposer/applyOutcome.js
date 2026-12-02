@@ -55,5 +55,5 @@ export function batchRefusalText(reason) {
     : null;
 }
 
-// CUT-3 (point 124d, K12-S23): the composer's naming guard, re-exported beside the refusal payloads it fills
-export { withNamingGuard } from './namingRefusal.js';
+// CUT-3 (point 124d, K12-S23): the composer's naming guard (the domain's) and its wording, re-exported beside the refusal payloads
+export { withNamingGuard, namingTakenLine } from '../../edit/personNameRefusal.js';

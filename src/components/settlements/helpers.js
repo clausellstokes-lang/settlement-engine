@@ -5,7 +5,7 @@ import {
   npcRenameChanges,
   personRenameCollision,
 } from '../../domain/factionRename.js'; import { configWithOwnerName, renameTownInRecord } from '../../domain/townRename.js'; // point 124 K2; 124c (D)
-import { nameTakenLine } from '../edit/nameTakenLine.js'; // CUT-3: a refused person's name, worded once
+import { nameTakenLine } from '../edit/personNameRefusal.js'; // CUT-3: a refused person's name, worded once
 
 // ── Save migration ─────────────────────────────────────────────────────────
 // MG-3f (leak L8): the magicExists inference used to be spelled here, in

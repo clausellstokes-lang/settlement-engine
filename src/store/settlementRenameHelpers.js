@@ -510,20 +510,19 @@ export async function renameNpcImpl(get, set, npcIndex, newName) {
   if (!trimmed || before.phase === 'canon') return false;
   const oldName = String(before.settlement?.npcs?.[npcIndex]?.name || '');
   if (!oldName || oldName === trimmed) return false;
-  const { applyNpcRenameToSettlement, personRenameCollision } = await import('../domain/factionRename.js');
-  // CUT-3 (K12-S21): a name another entity of the town goes by is refused, the record untouched; the refusal is returned
-  const refused = personRenameCollision(get().settlement, oldName, trimmed);
-  if (refused) return { refused };
+  const { applyPersonRename } = await import('../domain/factionRename.js');
   let changed = false;
+  let refused;
   set(state => {
     // Re-read inside the producer: the index is a stable target only for as long
     // as the roster has not moved under a concurrent write, and the await above
     // widens that window. A concurrent write can only make this rename REFUSE.
     if (state.phase === 'canon') return;
     if (state.settlement?.npcs?.[npcIndex]?.name !== oldName) return;
-    if (personRenameCollision(state.settlement, oldName, trimmed)) return;
-    changed = applyNpcRenameToSettlement(state.settlement, oldName, trimmed).changed;
+    // CUT-3 (K12-S21): the domain's guarded rename: a name another entity of the town goes by is refused, nothing touched
+    ({ changed, refused } = applyPersonRename(state.settlement, oldName, trimmed));
   });
+  if (refused) return { refused };
   // Persist so the rename survives reload instead of ghosting until some later
   // action happens to write the blob (§10.4). No-op without a hydrated save.
   if (changed) get().persistActiveSaveEdit?.();

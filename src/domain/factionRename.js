@@ -1500,6 +1500,18 @@ const PERSON_COPY_HOMES = new Set([...NPC_RENAME_SURFACES, ...NPC_SENTENCE_SURFA
 export { personRenameCollision };
 
 /**
+ * THE PERSON's RENAME AT A DM's DOOR, GUARDED (CUT-3): the guard (`personRenameCollision`), then, where it does not refuse, the
+ * cascade (`applyNpcRenameToSettlement`). The store's `renameNpcImpl` calls this one name (first paint: the eager store names one
+ * lazy export, never two). Mutates `settlement` in place where the rename goes on; a refused rename touches nothing.
+ * @param {unknown} settlement @param {string} oldName @param {string} newName
+ * @returns {{ changed: boolean, touched: string[], refused?: NonNullable<ReturnType<typeof personRenameCollision>> }}
+ */
+export function applyPersonRename(settlement, oldName, newName) {
+  const refused = personRenameCollision(settlement, oldName, newName);
+  return refused ? { changed: false, touched: [], refused } : applyNpcRenameToSettlement(settlement, oldName, newName);
+}
+
+/**
  * The IMMUTABLE form of the NPC cascade, for the library lane's saved rows.
  * Returns only the top-level buckets the cascade touched, ready to spread over
  * the existing settlement. A rename the guard refuses (`personRenameCollision`) moves nothing and says why (`refused`).

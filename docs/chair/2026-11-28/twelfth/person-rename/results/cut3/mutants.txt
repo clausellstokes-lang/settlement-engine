@@ -1,10 +1,10 @@
-# CUT-3 mutants at 72a05c06d (each alone in a scratch worktree, restored); G2 EQUIVALENT: the outer ask and the producer run in one microtask after the await, no write can come between them; G6 then killed by the trim assertion (below)
-G1	RED	Tests  3 failed | 4 passed (7)	the store asks no guard
-G2	SURVIVES	Tests  7 passed (7)	the producer's second ask dropped (a concurrent write between the await and the set)
+# CUT-3 mutants on the final layout (the store's applyPersonRename; components/edit/personNameRefusal.js), each alone in a scratch worktree, restored
+G1	RED	Tests  3 failed | 4 passed (7)	the store asks no guard (the cascade called raw)
+G2	RED	Tests  3 failed | 26 passed (29)	the store drops the refusal it was handed (says nothing)
 G3	RED	Tests  1 failed | 6 passed (7)	the library asks no guard
-G4	RED	Tests  3 failed | 4 passed (7)	the guard reads `held` only (forms dropped)
+G4	RED	Tests  4 failed | 3 passed (7)	the guard reads `held` only (forms dropped)
 G5	RED	Tests  4 failed | 3 passed (7)	the guard reads `forms` only (held dropped)
-G6	SURVIVES	Tests  7 passed (7)	the guard trims nothing
+G6	RED	Tests  1 failed | 6 passed (7)	the guard trims nothing
 G7	RED	Tests  1 failed | 28 passed (29)	the editor maps the writer's refusal to rename_not_applied
 G8	RED	Tests  2 failed | 8 passed (10)	the holder's kind is always a person
 G9	RED	Tests  3 failed (3)	the line swaps held and form
@@ -17,9 +17,11 @@ N5	RED	Tests  1 failed | 6 passed (7)	the batch cart unguarded
 N6	RED	Tests  1 failed | 10 passed (11)	the shell hands no check to the add-person decree
 N7	RED	Tests  2 failed | 9 passed (11)	the binder ignores the check it is handed
 N8	RED	Tests  2 failed | 16 passed (18)	the create errand's line falls to the map (no holder named)
-EXIT 0
+ tests/components/personNamingRefusal.test.jsx      |  2 +-
+ tests/components/personRenameRefusalLine.test.jsx  |  2 +-
+N9	RED	Tests  1 failed | 15 passed (16)	the Surveyor applies unguarded (killed by the panel test added after its first run SURVIVED)
 
-# G4 (the reader's holes; F3; G6) at 72a05c06d plus the new assertions
+# G4 (the reader's holes; F3; the trim) at cf4cae77e
 X3	RED	Tests  1 failed | 6 passed (7)	the person-holds guard dropped
 X11	RED	Tests  1 failed | 6 passed (7)	a reference matched case-blind
 X12	RED	Tests  1 failed | 6 passed (7)	a reference matched untrimmed

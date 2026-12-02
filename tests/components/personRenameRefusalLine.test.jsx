@@ -11,7 +11,7 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false, getIsMobile: () => false }));
 import CardEditorDialog from '../../src/components/edit/CardEditorDialog.jsx';
 import SettlementDetailEditNames from '../../src/components/settlementDetail/SettlementDetailEditNames.jsx';
-import { nameTakenLine } from '../../src/components/edit/nameTakenLine.js';
+import { nameTakenLine } from '../../src/components/edit/personNameRefusal.js';
 import { personRenameCollision } from '../../src/domain/factionRename.js';
 import { npcRenameRefusalLine } from '../../src/components/settlements/helpers.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';

@@ -39,7 +39,7 @@ import { useSurveyorContext } from './useSurveyorContext.js';
 import { MoneyLine, RefusalNote, MusingsBlock, Eyebrow, PromptArea, ReceiptLine, ProposalSlipLine } from './surveyorPanelKit.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
-import { withNamingGuard } from '../settlement/eventComposer/namingRefusal.js'; // CUT-3 (K12-S23)
+import { withNamingGuard, namingTakenLine } from '../edit/personNameRefusal.js'; // CUT-3 (K12-S23)
 
 let reviewSequence = 0;
 
@@ -160,7 +160,7 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
   // CUT-3 (point 124d; K12-S23): an accepted proposal is AUTHORED here, so an event naming a NEW person into a name the town
   // already goes by is refused before the store (the composer's own check: a veto `npc_name_taken`, the line its detail)
   const applyEvent = useCallback((event, options) => withNamingGuard(useStore.getState().settlement, [event],
-    (detail) => ({ ok: false, veto: { code: 'npc_name_taken', detail } }), () => storeApplyEvent(event, options)), [storeApplyEvent]);
+    (c) => ({ ok: false, veto: { code: 'npc_name_taken', detail: namingTakenLine(c) } }), () => storeApplyEvent(event, options)), [storeApplyEvent]);
   const recordPartyImpact = useStore((s) => s.recordPartyImpact);
   // Wave R-1 (named-fate consent): the lifecycle phase feeds the protected context the
   // compile POSTs and the client-side identity-flag hardening below.
