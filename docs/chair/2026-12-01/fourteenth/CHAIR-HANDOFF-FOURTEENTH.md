@@ -1682,3 +1682,22 @@ finding outside the leak; pull request #74.
   by a point (127-38). The builder HOLDS its tip for the reader's FINAL.
 - 04:41 UTC on 2026-12-02: READER 124e's second seat is session_019yED1RKANmqAM2Y2nFk7D2 (`lane/reader-124e-2-2026-12-02`). POWER-CASCADE 2 told 124e-11 and to HOLD
   its tip until the reader's FINAL is forwarded.
+- 04:53 UTC on 2026-12-02: POWER-CASCADE 2 `ACK 124e-11` (04:41): the first-paint register not moved (its diff touches no line naming it); holding at 3e0d0a95d.
+- 04:53 UTC on 2026-12-02: **A STOPPER ON 124e (READER 124e-2, ten minutes in, by execution through `useStore.renameFaction` on C dp-town-14): A FAILING CHAIN THAT
+  HOLDS NO REFUSED ACT; RULING 124e-12; THE CHAIR'S ERROR.** `src/domain/powerNameHeld.js :: powerNameHeldBy` allows a rename to a BARE WORD
+  another power's name carries; the power's NEXT rename (the put-back included) rewrites the other power's name in prose and in a tension's
+  roster: "Merchant Guilds" to "Religious" and back: `powerStructure.factionRelationships[2].narrative` reads "the Merchant Guilds Authorities
+  tell people …" (born "the Religious Authorities"), the copy's token names it so too; "Religious Authorities" to "Guard" and back:
+  `history.currentTensions[0].factions[0]` "Military/Guard" becomes "Military/Religious Authorities"; "Military/Guard" to "Mayor" and back: 16
+  leaves "the Town Military/Guard". The line does the same leaf for leaf (not worse than the line); by the bar the chains fail. **THE ERROR,
+  OWNED:** 124e-10 named two exact collisions; K12-S21 (for a person) had already taught that a guard must be the rule's own null set, and the
+  chair did not carry it to a power; the builder's walk had no carried act. **RULED 124e-12 (sent to join the builder's turn, an ACK asked; the
+  hold lifted for this delta):** (1) MEASURE FIRST, one message: over every power of C and V the BORN CARRIES (a born name the cascade's own
+  matcher hits inside another power's, person's, house's, quarter's or the town's name), by kind, and what one fresh rename and back does there at
+  the tip and the line; and how many names the widened guard closes per proof town; (2) the guard RE-STATED AS THE CASCADE'S OWN MATCH: a rename
+  to N refused when the matcher the cascade would run for N as an old name hits inside any other named entity's name; one function shared with
+  the cascade (a test, a mutant); nothing closed that the matcher would not hit; (3) one sentence more, for the veto; (4) the walk again with the
+  carried acts of each kind and the near-twins: 0 failing chains without a refused act; (5) a BORN carry that breaks on a plain fresh rename
+  STOPS the builder: a door guard cannot close it; the chair rules between a shield in the cascade and a named limit; (6) towns already holding
+  a carried name stay editable and renamable away; (7) first paint inside +700 or the figure first. The reader finishes its list on 3e0d0a95d
+  (its FINAL there), sends ONE interim with the complete predicate and the born carries, and gives an addendum on the new sha.
