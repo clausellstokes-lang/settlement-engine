@@ -1190,3 +1190,21 @@ finding outside the leak; pull request #74.
   shape, red first by a render, a mutant; nothing else of the display side is chased; it rides in the same tip as
   129-S5's and 129-S6's items, with the import-graph slice of that file at base and tip. SEED-CUT has not yet
   acknowledged 129-S5 or 129-S6 (asked again in one line).
+- 02:08 UTC on 2026-12-02: **`TIP? 130` d852428a8cf9ecf913d9bf8b5dc883476a0a0d01 (SEC-BUILD; 130-S5 to S9 on top of 43789fc0d; the remote tip checked by the chair);
+  PASSED to READER 130 as a delta with six questions; 130-S10 HAD NOT REACHED IT: one last small delta owed.** Its claims
+  (by unit; particulars by message): the class of 130-S5 closed BY PROPERTY in the migration's second part, each rule
+  it drops named in a notice, staff-only rules kept: exactly 10 on production's chain and on the line (its census and
+  the reader's agree); the migration's test 44 of 44, red on the old text, the loop's mutants red; the standing check
+  sees every door by any name, the all-commands form counted: 17 per-door re-open cases and a staff case, 42 of 42; the
+  bucket part catches a privilege refusal, WARNS, and the rest applies (planted: 3 warnings, the check shows 3 rows);
+  the numbering trigger checks before it takes a number; 130-S9's rule dropped, the owner's reading and the staff's road
+  kept; the stream cure's opposite arm, tests at zero and at one delivered line, the claim-error behaviour pinned: 82 of
+  82 on the Node shim (not Deno), 3 mutants red; `tests/security` 2,176; `tests/lint` the line's own four; the ratchets
+  at their ceilings; the lighting census last. ITS TABLE OF WHAT EACH CLIENT KEEPS (130-S7 (2)): both clients drop a
+  partial run; a regenerate or a progression keeps the prior prose; master's daily life clears its partial. ITS WORD ON
+  DEPLOY ORDER: for two of the three generation types the function is no worse before the release's client than with
+  it; master's live Daily Life button adds one charged-and-kept-nothing case: DEPLOY THE FUNCTION WITH THE RELEASE, not
+  before (passed to the owner). ITS STEP FOR THE OWNER, two pastes (the second, the bucket part, separate and last),
+  each safe twice, rehearsed alone, after his 21:52 bytes and after its first step, then the rest of the chain with 0
+  failures: HELD by the chair until the reader has judged this delta and the last one, then given to him as bytes
+  assembled from the migration's text.
