@@ -103,10 +103,6 @@ const FoundersHallPage  = lazy(() => import('./components/founders/FoundersHallP
 // Lazy — off the first-paint graph; each renders from a committed data module.
 const FirstHundredPage  = lazy(() => import('./components/founders/FirstHundredPage.jsx'));
 const RoadmapPage       = lazy(() => import('./components/howto/RoadmapPage.jsx'));
-// THE SEED POST (V-13): /world/<code> regenerates a shared world client-side.
-// Lazy — its dynamic import of the composer/engine stays off the first-paint graph
-// (tests/build/worldPageLazy.test.js).
-const WorldPage         = lazy(() => import('./components/WorldPage.jsx'));
 
 export function Loading() {
   // The diegetic loading emblem — the still house mark over the plain word (owner
@@ -210,7 +206,6 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
       {view === 'founders'    && <FoundersHallPage onNavigate={setView} />}
       {view === 'first-hundred' && <FirstHundredPage onNavigate={setView} />}
       {view === 'roadmap'     && <RoadmapPage onNavigate={setView} />}
-      {view === 'world'       && <WorldPage code={params.code} onNavigate={setView} />}
       {view === 'terms'       && <TermsPage />}
       {view === 'privacy'     && <PrivacyPage />}
       {view === 'covenant'    && <CovenantPage />}

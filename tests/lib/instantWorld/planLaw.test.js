@@ -6,6 +6,11 @@
  * the surprise-me sentinels, the magic knob finally reaching the share code — is only
  * safe BECAUSE an old code still names the world it always named. That arm is therefore
  * written against the plan's raw bytes, not against a summary of it.
+ *
+ * (Point 129, 2026-12-01: the share code is RETIRED with the /world route, and its five
+ * arms (v2 minting, the mundane realm's carry, v1 decoding, a smuggled key, an unknown
+ * version) went with the module they tested. The plan law's own arms below stay: every
+ * saved realm's plan was derived under a law and keeps it.)
  */
 import { describe, test, expect } from 'vitest';
 import {
@@ -15,12 +20,6 @@ import {
   REALM_SIZES,
   TONES,
 } from '../../../src/domain/instantWorld/worldPlan.js';
-import {
-  encodeWorldCode,
-  decodeWorldCode,
-  WORLD_CODE_PAYLOAD_VERSION,
-  WORLD_CODE_PAYLOAD_LEGACY,
-} from '../../../src/lib/worldCode.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const SEEDS = ['promise-1', 'promise-2', 'promise-3', 'realm-alpha', '12345'];
@@ -176,66 +175,3 @@ describe('POLIS-1 — the surprise-me sentinels (#11a, law 2 only)', () => {
   });
 });
 
-describe('POLIS-1 — worldCode v2 and the magic-knob defect', () => {
-  test('a new code mints at v2 and selects plan law 2', () => {
-    const code = encodeWorldCode({ seed: 'w2', basicConfig: { realmSize: 'small', magic: 'no' } });
-    const decoded = decodeWorldCode(code);
-    expect(decoded.version).toBe(WORLD_CODE_PAYLOAD_VERSION);
-    expect(decoded.planLaw).toBe(2);
-  });
-
-  test('⛔ THE DEFECT IS CURED IN v2: a mundane realm survives being shared', () => {
-    const decoded = decodeWorldCode(encodeWorldCode({ seed: 'mundane', basicConfig: { magic: 'no' } }));
-    expect(decoded.basicConfig.magic).toBe('no');
-  });
-
-  test('a v1 code still decodes, selects law 1, and carries NO magic — forever', () => {
-    // Hand-built v1 payload: the shape every code minted before this car used.
-    const v1 = buildLegacyCode({ v: 1, s: 'old-world', c: { realmSize: 'small', tone: 'quiet_local' } });
-    const decoded = decodeWorldCode(v1);
-    expect(decoded.version).toBe(WORLD_CODE_PAYLOAD_LEGACY);
-    expect(decoded.planLaw).toBe(1);
-    expect(decoded.seed).toBe('old-world');
-    // The defect is PRESERVED in v1 rather than back-patched: adding a key would change
-    // what an existing code decodes to, and an existing code must keep naming the world
-    // it always named — defect included.
-    expect(decoded.basicConfig.magic).toBeUndefined();
-  });
-
-  test('a v1 code IGNORES a magic key even if one is smuggled into its payload', () => {
-    const v1 = buildLegacyCode({ v: 1, s: 'smuggle', c: { realmSize: 'small', magic: 'no' } });
-    expect(decodeWorldCode(v1).basicConfig.magic).toBeUndefined();
-  });
-
-  test('an UNKNOWN payload version still fails closed', () => {
-    const v3 = buildLegacyCode({ v: 3, s: 'future', c: {} });
-    expect(decodeWorldCode(v3)).toBeNull();
-  });
-});
-
-/**
- * Build a code at an arbitrary payload version, mirroring the module's own envelope.
- * Needed because `encodeWorldCode` (correctly) only ever mints the CURRENT version, and
- * the v1-forever promise cannot be tested without a v1 code to test it with.
- * @param {{v:number,s:string,c:object}} payload
- */
-function buildLegacyCode(payload) {
-  const json = JSON.stringify(payload);
-  const bytes = new TextEncoder().encode(json);
-  const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-  let b64 = '';
-  for (let i = 0; i < bytes.length; i += 3) {
-    const b0 = bytes[i];
-    const has1 = i + 1 < bytes.length;
-    const has2 = i + 2 < bytes.length;
-    const b1 = has1 ? bytes[i + 1] : 0;
-    const b2 = has2 ? bytes[i + 2] : 0;
-    b64 += B64[b0 >> 2];
-    b64 += B64[((b0 & 0x03) << 4) | (b1 >> 4)];
-    if (has1) b64 += B64[((b1 & 0x0f) << 2) | (b2 >> 6)];
-    if (has2) b64 += B64[b2 & 0x3f];
-  }
-  let h = 0x811c9dc5;
-  for (let i = 0; i < b64.length; i++) { h ^= b64.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-  return `w1.${b64}.${(h >>> 0).toString(16).padStart(8, '0')}`;
-}

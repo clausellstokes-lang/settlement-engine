@@ -4,7 +4,7 @@
  * Wave-D AI-crawler posture (legitimate search + unfurl bots must not be blocked).
  *
  * All pure / file-reading — no deploy, no network. The seam the fold connects
- * (V-E's /gallery?slug= unlisted + /world/:code) is verified by classification
+ * (V-E's /gallery?slug= unlisted; the /world/:code seed post is retired, point 129) is verified by classification
  * and card-building here so the guarantees hold before the routes exist.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -15,19 +15,15 @@ import { resolveMetaRoute, buildMetaForKind } from '../../api/_metaShell.js';
 import { injectGalleryMeta, ORIGIN } from '../../api/_galleryMeta.js';
 import metaShellHandler from '../../api/meta-shell.js';
 import galleryMetaHandler from '../../api/gallery-meta.js';
-import { encodeWorldCode } from '../../src/lib/worldCode.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const SUPA = 'https://proj.supabase.co';
-// A REAL share code (dotted: `w1.<b64>.<checksum>`), not a hand-typed token —
-// the path matcher must accept what encodeWorldCode actually emits.
-const REAL_CODE = encodeWorldCode({
-  seed: 'sb4-probe-seed',
-  basicConfig: { realmSize: 'medium', tone: 'realistic_regional' },
-});
+// A share code as the retired /world route took it (dotted: `w1.<b64>.<checksum>`).
+// The route is retired (point 129): such an address now classifies as nothing at all.
+const RETIRED_CODE = 'w1.eyJ2IjoyfQ.0badc0de';
 
 describe('meta-shell route resolver (the fold seam)', () => {
-  it('classifies the gallery family + seed posts from path OR the fold query flags', () => {
+  it('classifies the gallery family from path OR the fold query flags; a retired seed post is inert', () => {
     // bare gallery index
     expect(resolveMetaRoute({ pathname: '/gallery' }).kind).toBe('gallery-index');
     expect(resolveMetaRoute({ pathname: '/api/meta-shell', searchParams: 'gallery=1' }).kind).toBe('gallery-index');
@@ -41,12 +37,10 @@ describe('meta-shell route resolver (the fold seam)', () => {
       expect(r.slug).toBe('ab12');
       expect(r.noindex).toBe(true);
     }
-    // seed post /world/<code> (path form AND fold form)
-    expect(resolveMetaRoute({ pathname: '/world/Zx9-Ab' })).toMatchObject({ kind: 'world', code: 'Zx9-Ab' });
-    expect(resolveMetaRoute({ pathname: '/api/meta-shell', searchParams: 'worldCode=Zx9-Ab' })).toMatchObject({ kind: 'world', code: 'Zx9-Ab' });
-    // SB4: REAL codes are dotted (w1.<b64>.<checksum>) — the path form must
-    // accept them (the old dot-less matcher classified every real code 'none').
-    expect(resolveMetaRoute({ pathname: `/world/${REAL_CODE}` })).toMatchObject({ kind: 'world', code: REAL_CODE });
+    // the retired seed post /world/<code> (path form AND the old fold form): inert
+    expect(resolveMetaRoute({ pathname: '/world/Zx9-Ab' }).kind).toBe('none');
+    expect(resolveMetaRoute({ pathname: '/api/meta-shell', searchParams: 'worldCode=Zx9-Ab' }).kind).toBe('none');
+    expect(resolveMetaRoute({ pathname: `/world/${RETIRED_CODE}` }).kind).toBe('none');
     // anything else is inert (serve the shell unchanged)
     expect(resolveMetaRoute({ pathname: '/pricing' }).kind).toBe('none');
   });
@@ -102,7 +96,6 @@ describe('every served kind is its OWN canonical (never the homepage)', () => {
   const KINDS = [
     { req: { pathname: '/gallery' }, label: 'gallery-index' },
     { req: { pathname: '/gallery', searchParams: 'slug=cryptoSlug42' }, label: 'gallery-unlisted' },
-    { req: { pathname: '/world/Zx9-Ab' }, label: 'world' },
   ];
 
   for (const { req, label } of KINDS) {
@@ -118,43 +111,23 @@ describe('every served kind is its OWN canonical (never the homepage)', () => {
   }
 });
 
-// SB4 — the seed post: decoded facts on the card, and the world family is
-// UNFURL-BUT-NOINDEX (an unbounded generated URL space must never index; the
-// posture mirrors the unlisted gallery class).
-describe('the seed post unfurls with decoded facts yet never indexes (SB4)', () => {
-  it('a real code yields realm-size + tone facts, never the seed', () => {
-    const route = resolveMetaRoute({ pathname: `/world/${REAL_CODE}` });
-    expect(route.noindex).toBe(true);
-    const m = buildMetaForKind(route, null, { supabaseUrl: SUPA });
-    expect(m.title).toBe('A shared medium realm · SettlementForge');
-    expect(m.description).toContain('medium realm');
-    expect(m.description).toContain('realistic tone');
-    expect(m.url).toBe(`${ORIGIN}/world/${encodeURIComponent(REAL_CODE)}`);
-    expect(m.noindex).toBe(true);
-    // The seed is inside the code, but it must never surface in the head copy.
-    expect(m.title).not.toContain('sb4-probe-seed');
-    expect(m.description).not.toContain('sb4-probe-seed');
+// POINT 129 — the seed post is RETIRED (the product takes no seed from a person): a
+// /world/ address builds no card, and no view is left for the noindex set to name.
+describe('the retired seed post builds no card', () => {
+  it('a /world/ address, valid-looking or not, builds no meta at all', () => {
+    for (const pathname of [`/world/${RETIRED_CODE}`, '/world/not-a-real-code']) {
+      const route = resolveMetaRoute({ pathname });
+      expect(route.kind).toBe('none');
+      expect(buildMetaForKind(route, null, { supabaseUrl: SUPA })).toBeNull();
+    }
   });
 
-  it('an undecodable code degrades to the generic card, still noindex', () => {
-    const route = resolveMetaRoute({ pathname: '/world/not-a-real-code' });
-    const m = buildMetaForKind(route, null, { supabaseUrl: SUPA });
-    expect(m.title).toMatch(/A shared world/);
-    expect(m.description).toBe('A living world generated and shared on SettlementForge.');
-    expect(m.noindex).toBe(true);
-  });
-
-  it('the served world HTML carries robots:noindex while the card still unfurls', () => {
-    const shell = readFileSync(join(ROOT, 'index.html'), 'utf8');
-    const route = resolveMetaRoute({ pathname: `/world/${REAL_CODE}` });
-    const out = injectGalleryMeta(shell, buildMetaForKind(route, null, { supabaseUrl: SUPA }));
-    expect(out).toMatch(/<meta name="robots" content="noindex, nofollow"/);
-    expect(out).toContain('og:title" content="A shared medium realm');
-  });
-
-  it('the world view is noindex on the SPA + sitemap side too (one posture, one set)', async () => {
+  it('no view named world is left on the SPA + sitemap side', async () => {
     const { NOINDEX_VIEWS } = await import('../../src/lib/seo.js');
-    expect(NOINDEX_VIEWS.has('world')).toBe(true);
+    const { isKnownView } = await import('../../src/lib/routes.js');
+    expect(NOINDEX_VIEWS.has('world')).toBe(false);
+    expect(isKnownView('world')).toBe(false);
+    expect(NOINDEX_VIEWS.has('settlements'), 'anchor: the noindex set was read').toBe(true);
   });
 });
 
@@ -179,17 +152,13 @@ describe('the meta-shell + gallery-meta HANDLERS serve what the pure halves prom
   }
   afterEach(() => vi.unstubAllGlobals());
 
-  it('a world request serves a self-canonical, noindex-headed, CDN-cacheable card', async () => {
+  it('a request in the retired world form serves the shell unchanged: no card, no world canonical', async () => {
     stubFetch();
-    const res = await metaShellHandler(new Request(`https://x.test/api/meta-shell?worldCode=${encodeURIComponent(REAL_CODE)}`));
+    const res = await metaShellHandler(new Request(`https://x.test/api/meta-shell?worldCode=${encodeURIComponent(RETIRED_CODE)}`));
     expect(res.status).toBe(200);
-    expect(res.headers.get('x-robots-tag')).toBe('noindex');
-    // Public-by-link, not per-party: the CDN may cache it (NOT private/no-store).
-    expect(res.headers.get('cache-control')).toContain('s-maxage');
     const html = await res.text();
-    const canonical = (html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || [])[1];
-    expect(canonical).toBe(`https://x.test/world/${encodeURIComponent(REAL_CODE)}`);
-    expect(html).toMatch(/<meta name="robots" content="noindex, nofollow"/);
+    expect(html).toBe(SHELL_HTML);
+    expect(html).not.toContain('/world/');
   });
 
   it('an unlisted request adds the private no-store posture on top of noindex', async () => {
@@ -238,7 +207,6 @@ describe('the dynamic injection holds against the ACTUAL dist shell (VERIFY_DIST
     for (const req of [
       { pathname: '/gallery' },
       { pathname: '/gallery', searchParams: 'slug=zz9' },
-      { pathname: `/world/${REAL_CODE}` },
     ]) {
       const m = buildMetaForKind(resolveMetaRoute(req), null, { supabaseUrl: SUPA });
       const out = injectGalleryMeta(shell, m);

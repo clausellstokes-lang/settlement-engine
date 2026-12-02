@@ -296,3 +296,41 @@ describe('routes — isSafeNextPath (open-redirect guard)', () => {
     expect(isSafeNextPath(undefined)).toBe(false);
   });
 });
+
+// POINT 129 (the owner, 2026-12-01): the product takes no seed from a person. The
+// /world/<code> page rebuilt a realm from a seed carried in its address, so the route,
+// its page, its code library and its share card are retired. An old address resolves
+// as any unknown path does.
+describe('the /world/ route is retired (point 129)', () => {
+  it('no route names the world view, and a /world/ address is an unknown path', async () => {
+    const { ROUTES: routes, resolveLocation: resolve, isKnownView: known } = await import('../../src/lib/routes.js');
+    expect(routes.some((r) => r.view === 'world'), 'a route still names the world view').toBe(false);
+    expect(known('world')).toBe(false);
+    for (const pathname of ['/world', '/world/w1.abc.def']) {
+      expect(resolve(pathname).notFound, pathname).toBe(true);
+    }
+    // anchored: a live public route still resolves.
+    expect(resolve('/pricing').view).toBe('pricing');
+  });
+
+  it('the share card and the host rewrite no longer serve /world/', async () => {
+    const { resolveMetaRoute } = await import('../../api/_metaShell.js');
+    expect(resolveMetaRoute({ pathname: '/world/w1.abc.def' }).kind).toBe('none');
+    expect(resolveMetaRoute({ pathname: '/api/meta-shell', searchParams: 'worldCode=w1.abc.def' }).kind).toBe('none');
+    expect(resolveMetaRoute({ pathname: '/gallery' }).kind, 'anchor: the card still classifies').toBe('gallery-index');
+    const { readFileSync } = await import('node:fs');
+    const vercel = JSON.parse(readFileSync(new URL('../../vercel.json', import.meta.url), 'utf8'));
+    const sources = (vercel.rewrites || []).map((r) => r.source);
+    expect(sources.filter((s) => s.startsWith('/world'))).toEqual([]);
+    expect(sources.length, 'anchor: the rewrites were read').toBeGreaterThan(0);
+  });
+
+  it('the page and the code library are gone from the source tree', async () => {
+    const { existsSync, readFileSync } = await import('node:fs');
+    expect(existsSync(new URL('../../src/components/WorldPage.jsx', import.meta.url))).toBe(false);
+    expect(existsSync(new URL('../../src/lib/worldCode.js', import.meta.url))).toBe(false);
+    const views = readFileSync(new URL('../../src/AppViews.jsx', import.meta.url), 'utf8');
+    expect(views).not.toMatch(/WorldPage/);  // anchored: AppViews is asserted read (its lazy imports) on the next line
+    expect(views, 'anchor: AppViews was read').toMatch(/lazy\(/);
+  });
+});

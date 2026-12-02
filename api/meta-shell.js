@@ -4,14 +4,13 @@
  * The I/O shell around the pure route-pattern resolver in _metaShell.js. The fold
  * connects the rewrites (see _metaShell.js header):
  *   /gallery        -> /api/meta-shell?gallery=1     (bare index + ?slug= unlisted)
- *   /world/:code    -> /api/meta-shell?worldCode=:code
  * It fetches the served index.html, classifies the request, best-effort fetches
  * the item record, and stamps the per-item Open-Graph card in (via the shared
  * injector). Unlisted links get robots:noindex baked AND an X-Robots-Tag header,
  * so a party-shared world unfurls yet never indexes.
  *
  * Resilience mirrors gallery-meta.js: every I/O step is best-effort; a missing
- * RPC (the V-E unlisted/world fetchers are the fold's) degrades to a generic
+ * RPC (the V-E unlisted fetcher is the fold's) degrades to a generic
  * per-slug card rather than failing. If index.html itself can't be fetched, we
  * redirect to `/` (static-served, rewrite-free) so the visitor is never
  * stranded AND the redirect can never loop back into this function.
@@ -59,8 +58,8 @@ async function rpc(name, body) {
 }
 
 /**
- * Fetch the sanitized record for a route kind. The unlisted + world fetchers name
- * V-E's RPCs (get_unlisted_dossier(p_slug); the /world decode is the fold's) and
+ * Fetch the sanitized record for a route kind. The unlisted fetcher names
+ * V-E's RPC (get_unlisted_dossier(p_slug)) and
  * degrade to null (generic card) until the fold lands them — so this file needs
  * no V-E code on its base.
  */
@@ -68,8 +67,8 @@ async function fetchDataForRoute(route) {
   if (route.kind === 'gallery-unlisted') {
     return rpc('get_unlisted_dossier', { p_slug: route.slug });
   }
-  // 'world' + 'gallery-index' carry no per-record fetch on this base (the seed
-  // decode is the fold's). Generic-but-valid cards render without it.
+  // 'gallery-index' carries no per-record fetch. A generic-but-valid card renders
+  // without it. (The /world seed post is retired, point 129.)
   return null;
 }
 
@@ -102,14 +101,13 @@ export default async function handler(request) {
   const out = injectGalleryMeta(html, meta);
   const headers = { 'content-type': 'text/html; charset=utf-8' };
   // Belt-and-suspenders the noindex with the header (defense in depth beside
-  // the robots meta). SB4: applies to BOTH noindex kinds (unlisted + world).
+  // the robots meta). SB4: applies to the noindex kind (unlisted).
   if (meta.noindex) headers['x-robots-tag'] = 'noindex';
   if (route.kind === 'gallery-unlisted') {
     // Unlisted: never cache a per-party card at the shared CDN.
     headers['cache-control'] = 'private, no-store';
   } else {
-    // Public-by-link kinds (gallery index, seed posts): cacheable — a world
-    // card is noindex yet not private, so the CDN may keep it.
+    // Public kinds (the gallery index): cacheable, so the CDN may keep it.
     headers['cache-control'] = 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400';
   }
   return new Response(out, { status: 200, headers });

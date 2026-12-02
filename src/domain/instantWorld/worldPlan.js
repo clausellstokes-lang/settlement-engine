@@ -26,6 +26,8 @@ import { assignGenesisRelations } from './genesisDiplomacy.js';
 /**
  * ⭐⭐ THE PLAN LAW VERSION — POLIS-1, and it is THE PROMISE made mechanical (Q-W3,
  * pre-ruled: worldCode v2 ships and v1 codes REPLAY AS v1 FOREVER).
+ * (The /world share code is RETIRED, point 129, 2026-12-01: the product takes no seed from
+ * a person. The law stays: every saved realm's plan was derived under one, and keeps it.)
  *
  * A share code is a world. The commons promise is that anyone who holds an old code
  * gets back the world it always named — not "the same seed re-run under whatever laws

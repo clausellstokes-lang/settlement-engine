@@ -92,11 +92,13 @@ const GUARDED_DIRS = Object.freeze(['tests/build', 'tests/lint']);
  * bank, and the cure lowers the literal in THE SAME COMMIT — never leave the old ceiling
  * standing above the truth.
  */
+// 2026-12-01, point 129 U5: tests/build 30 -> 29 — tests/build/worldPageLazy.test.js (a working-directory root)
+// left with the retired /world page; measured on U5's tree, whose parent is the as-of sha below.
 const POPULATION_CEILING = Object.freeze({
-  'tests/build': 30,
+  'tests/build': 29,
   'tests/lint': 17,
 });
-const CEILING_AS_OF_SHA = '80e855f269a1e8ca3dbcefa0a68a28507ecb339a';
+const CEILING_AS_OF_SHA = '984a680414366615d384b8fd966f81f888659389';
 
 /**
  * The anti-vacuity floor on the WALK itself, well below the 244 files scanned at the as-of
