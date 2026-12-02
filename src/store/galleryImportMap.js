@@ -23,8 +23,6 @@ import {
   isCurrentCampaignSession,
 } from './campaignSliceShared.js';
 import { staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
-// A realm shared under its old stored default name imports plain (point 129, ruling 129-S11 (2)).
-import { realmNameOf } from '../domain/display/realmName.js';
 
 // ── Trust and session boundaries ─────────────────────────────────────────────
 
@@ -193,8 +191,7 @@ export async function importGalleryMapImpl(get, slug, expectedSession = null) {
   }
 
   assertGalleryImportSession(get, session);
-  const sharedName = realmNameOf(shared);
-  const campaignName = sharedName ? `${sharedName} (imported)` : 'Imported map';
+  const campaignName = shared.name ? `${shared.name} (imported)` : 'Imported map';
   const newId = get().createCampaign(campaignName);
   if (!newId) {
     throw new Error('Could not create a campaign for the imported map.');
@@ -418,7 +415,7 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
   });
 
   const campaignId = get().createCampaign(
-    realmNameOf(payload) ? `${realmNameOf(payload)} (imported)` : 'Imported campaign',
+    payload.name ? `${payload.name} (imported)` : 'Imported campaign',
   );
   if (!campaignId) {
     throw new Error('Could not create the imported campaign.');
