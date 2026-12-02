@@ -1,0 +1,6 @@
+ RUN  v4.1.8 /home/user/wt/t8
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  16:23:08
+   Duration  598.59s (transform 3.81s, setup 68ms, import 5.13s, tests 592.62s, environment 632ms)
+exit=0

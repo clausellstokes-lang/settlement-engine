@@ -118,6 +118,8 @@
 | JOIN B's (a) at the tip (16:23 UTC) | `personRenameDuringAdvance` (a) RED: the call carries `selfId: "npc.1"`, the assertion lacks it (stale; the same call at 3ee4b445c). (1) and 3ee4b445c's column: queue 32, running |
 | `sixth/CONFIRMATION-READER-124D.md` written (about 16:24 UTC) | STANDS WITH NAMED LIMITS on 81fdbffcb as it stands: the class (K12-S39), L20 (K12-S41), L3; the predicates of the class, L19 and L20 |
 | **THE CONFIRMATION's WORD SENT at about 16:27 UTC (delivered)** | 119 words, first line `READER 124d CONFIRMATION: STANDS WITH NAMED LIMITS on 81fdbffcb`, naming this branch at 8a2054317c |
+| JOIN B's two reds by my runs (queue 32, 16:23 to 16:33 UTC) | `personRenameAiCopyServerBar` GREEN at 81fdbffcb (8 of 8; its count 62): the 63 is JOIN B's merge's. `personRenameDuringAdvance` (a) RED at 81fdbffcb AND at 3ee4b445c, the same `selfId` call: stale, older than K12-S37 |
+| **a note to the chair at about 16:33 UTC (delivered)** | the two reds as measured; a sha that edits the count to 63 on the stack would turn it red there unless it carries the merge |
 
 ## NEXT
 - Wait for the chair's new sha; then its delta only: (i) the src diff against 81fdbffcb byte-compared with cure8's; (ii) the two reds (stale or a behaviour hidden by a number; the 63rd); (iii) the builder's touching set and `tests/lint` by my own run. Queue 32 (the two reds at 81fdbffcb and 3ee4b445c) runs meanwhile.
