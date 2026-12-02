@@ -441,7 +441,9 @@ const ROUTE_BASELINE = Object.freeze({
   // unmoved; re-measured by this census at the build's tip.
   // 2026-11-20, PAGE-4's merge of CARD (-2) and MAGIC (+1): 864 -> 863, re-measured by this census at the merged tree.
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 863 -> 862, re-measured by this census at the merged tree.
-  '/settlements':           { roots: 1, files: 206, floored: 866, ruled: 4, bare: 0 },
+  // 2026-12-01, point 129 U1 (7d69789ef): the owner's Provenance "Seed" row left with its code chip (one `chromeFontSize`
+  // site) — `floored` 866 -> 865; `bare` unmoved; re-measured by this census at the committed tip.
+  '/settlements':           { roots: 1, files: 206, floored: 865, ruled: 4, bare: 0 },
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
