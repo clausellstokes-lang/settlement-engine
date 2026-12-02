@@ -1,0 +1,4 @@
+====================================================================================================
+L6 AND THE REPLAY
+  C: {'towns': 900, 'B both namings pass alone': 900, 'B the cart refuses the pair': 900, 'B drained, no refusal, an exact twin': 900, 'B threw': 0, 'B2 both pass alone': 900, 'B2 drained, both added, the second a form of the first': 900, 'B2 threw': 0, 'C towns': 90, 'C names': 23556, 'C apply throws': 0, 'C apply vetoes': 0, 'C added': 23556, 'C drain threw': 0, 'C drain refusals': 0, 'C drain added': 23556}
+  V: {'towns': 900, 'B both namings pass alone': 900, 'B the cart refuses the pair': 900, 'B drained, no refusal, an exact twin': 900, 'B threw': 0, 'B2 both pass alone': 900, 'B2 drained, both added, the second a form of the first': 900, 'B2 threw': 0, 'C towns': 90, 'C names': 22092, 'C apply throws': 0, 'C apply vetoes': 0, 'C added': 22092, 'C drain threw': 0, 'C drain refusals': 0, 'C drain added': 22092}
