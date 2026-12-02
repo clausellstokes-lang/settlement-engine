@@ -273,3 +273,10 @@ X"; at the pinned pick (§2a) the hospitaller prints "Infirmarian" only: 9 page 
   presides" for the typed other-face title. (e) M21 reds roleHandOver127; control green; file restored. (f) births = c89b504dc
   1,800 / 1,800; role leaves vs line 0 (596 one-side in 39 of the 45); F1 2,000 seeds = the line; first paint 1,213,986 / 387,700 /
   325,517 (+2,201 / +870 / +898; two builds identical; the budget test's own count agrees); lint 4 = 4; delta slice 55 files 0 red.
+
+## CONFIRMATION ON e123fd768 (12:45-13:10 UTC; CONFIRMATION-5-READER-127.md)
+- npctab7.jsx (owner = record, players = the shared projection; plus HeraldWanderers rendered): e123fd768 one word 122 / 122 on
+  each view, 9220b607e 0 / 122; the register: the line's word for all 122, no form on screen. Births tip3 = tip2 1,800 / 1,800.
+  ledger6 at tip3: base 122 / 122. Build: 1,213,986 / 387,691 / 325,573 (+2,201 / +861 / +954; vendorPdfLazy's own count agrees).
+  tests/lint whole 4 = 4 by name and message.
+

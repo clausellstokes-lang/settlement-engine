@@ -1,0 +1,14 @@
+{
+ "towns": 1800,
+ "equal": 1800,
+ "differ": 0,
+ "govTowns": 0,
+ "govDiffer": 0,
+ "nonGovDiffer": 0,
+ "nonString": 0,
+ "nonStringEx": [],
+ "nonStringTowns": [],
+ "pairs": {},
+ "paths": {},
+ "perTown": {}
+}

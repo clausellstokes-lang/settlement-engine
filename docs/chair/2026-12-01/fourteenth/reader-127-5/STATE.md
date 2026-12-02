@@ -52,3 +52,9 @@ Push this; read notifications; send the ONE report (<= 400 words) to the chair. 
   against the new tree with `tools/bundle.mjs`, run with `tools/boot127.mjs`); (2) births C + V (`tools/births5.sh`, then
   `tools/bdiff5.mjs` against tip2's births); (3) `tests/lint` whole (gate-tail, JSON, compare by name and message to the line's four).
 
+## CONFIRMATION ON e123fd768 (13:11) — STANDS WITH NAMED LIMITS (CONFIRMATION-5-READER-127.md)
+- 127-41's one mechanical confirmation, CONFIRMED: the 122 envoys' own NPCs tab one word, owner 122 / players 122 (9220b607e: 0);
+  the realm register one word (the line's), no form of hers on that screen; births = 9220b607e 1,800 / 1,800; the ledger stores the
+  line's word 122 / 122; lint 4 = 4; first paint +2,201 / +861 / +954 (the tip's Brotli is +954; +898 was 9220b607e's).
+- Next: push; ONE reply (<= 100 words) to the chair. Then nothing is asked.
+
