@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 01:29 UTC on 2026-12-02, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 06:51 UTC on 2026-12-02, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -49,9 +49,10 @@ empty-holder mutant, a8f847e07; F7's sentence as accepted, ea18c6003; the presum
 - F3/F5's slice (407 files) and tests/lint whole at ccaa30cb7: the line's reds only, after the scratch directory was moved
   out and three negatives anchored (46466b520).
 
-## THE TIP (01:29 UTC on 2026-12-02): every item of 128-S4 .. 128-S9 built and proven (UNIT-PROOFS' last table)
-The literal slice (1,023 files), tests/lint whole, first paint, the births, the registers (the lighting census last,
-38c1eaaa1): DONE, CONFIRMED. NEXT: push; ONE `TIP? 128 <sha>` to the chair; then hold for the delta reader and shards.
+## ab01c1481 did not land (128-S10, READER 128 DELTA's stopper); the tip after 128-S10, S11, S12 (06:51 UTC on 2026-12-02)
+The stored-record render (1,800 line-born records, five surfaces): red 6 at ab01c1481, 0 unexplained at the cure. The
+occupied cure, its line-born fixture tests (2 + the general arm of 21). The reroll's two unforced causes cured (128-S12).
+DS-POW-6 on the owner's veto list. Every gate again: DONE, CONFIRMED (UNIT-PROOFS' last table). NEXT: ONE `TIP? 128`.
 
 ---
 
