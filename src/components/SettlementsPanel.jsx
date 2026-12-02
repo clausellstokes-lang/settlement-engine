@@ -475,8 +475,9 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     if ((type === 'npc' || type === 'faction') && canonPhaseOf(detail?.saveData) === 'canon') return;
     const trimmed = newName.trim();
     // POINT 124e (ruling 124e-10 (3)): no save moves when the host refuses the name (the Edit Names row said why)
-    if (type === 'faction' && powerNameHeldBy(detail?.settlement, oldName, trimmed)) return;
     const saveId = detail?.saveData?.id;
+    // 124e-19 (1): the save's AI copy is the town's text too
+    if (type === 'faction' && powerNameHeldBy(detail?.settlement, oldName, trimmed, findSaveById(saves, saveId)?.aiData)) return;
     // Owner queue #14: BOTH arms route ENTIRELY through the ONE converged writer
     // (domain/factionRename.js), which the store lane calls too, so a rename
     // means the same thing on every lane and can only regress in one place. The

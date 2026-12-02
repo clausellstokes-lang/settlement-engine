@@ -24,7 +24,9 @@
  * so the doors carry it without the cascade.
  */
 import { nameOf } from './rulingPower.js';
-import { powerNameHits } from './powerNameMatch.js';
+import { powerNameHits, substitutePowerName } from './powerNameMatch.js';
+// 124e-19 (1): the homes the cascade declares (read, not restated: the text it would run over at the next rename)
+import { FACTION_RENAME_SURFACES, NON_CASCADED_SURFACES } from './factionRename.js';
 import { powerNameAfterArticle, powerSentenceName, powerPossessive } from './display/powerSentenceName.js';
 // 124e-17: THE IDENTITY RULES that derive a key from a power's name (the census, results/124e-17/census.md), called themselves
 import { factionIdFromName } from '../lib/entities.js';
@@ -33,7 +35,7 @@ import { ladderFactionKey } from './worldPulse/npcLadderFactionMembership.js';
 
 /**
  * @typedef {'power' | 'person' | 'house' | 'quarter' | 'town'} EntityKind
- * @typedef {{ kind: 'power' | 'person', name: string } | { kind: 'carried', name: string, carrier: string, of: EntityKind }} HeldName
+ * @typedef {{ kind: 'power' | 'person', name: string } | { kind: 'carried', name: string, carrier: string, of: EntityKind } | { kind: 'carried', name: string, carrier: null, of: 'text' }} HeldName
  */
 
 /**
@@ -82,13 +84,82 @@ export function writtenFormsOf(name, of) {
   return [...new Set(forms.filter(Boolean))];
 }
 
+/** what the power's own forward rename will rewrite is masked by this (a control character no name holds) */
+const MASK = '\u0002';
+/** every string leaf of a value with its path, generic (`npcs[].goal.short`) @param {unknown} root @returns {Generator<[string, string, string]>} */
+function* leavesOf(root) {
+  /** @type {Array<[unknown, string, string]>} */ const stack = [[root, '', '']];
+  while (stack.length) {
+    const [v, path, generic] = /** @type {[unknown, string, string]} */ (stack.pop());
+    if (typeof v === 'string') yield [path, generic, v];
+    else if (Array.isArray(v)) for (let i = v.length - 1; i >= 0; i -= 1) stack.push([v[i], `${path}[${i}]`, `${generic}[]`]);
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) stack.push([x, path ? `${path}.${k}` : k, generic ? `${generic}.${k}` : k]);
+  }
+}
+// the cascade's PROSE homes take its matcher; its KEY homes move only a field that IS the name; the tension moves only inside its
+// edge's own end titles (ruling 124e-7 (c)), which are prose homes of their own, so it is not read beside them
+const PROSE_HOMES = new Set(FACTION_RENAME_SURFACES.filter((h) => h.kind === 'prose' && h.path !== 'relationships[].tension').map((h) => h.path));
+const KEY_HOMES = new Set(FACTION_RENAME_SURFACES.filter((h) => h.kind === 'key').map((h) => h.path));
+const HOMES = new Set(FACTION_RENAME_SURFACES.map((h) => h.path));
+const LEDGERS = new Set(NON_CASCADED_SURFACES.map((h) => h.path));
+/**
+ * THE TEXT THE CASCADE WOULD RUN OVER at the power's next rename (124e-19 (1)): the record's declared homes; the AI copy's homes
+ * and its OWN prose (a leaf unlike the record's twin at its place, or absent from the record, and not a ledger's home: the copy
+ * pass's own rule, `factionRename.js :: powerRenameOfAiCopy`); the daily life whole. A ledger (the trace, the receipts) is
+ * never rewritten, so a name there is never moved: not read.
+ * @param {object} settlement @param {unknown} copy @returns {{ prose: string[], keys: Set<string> }}
+ */
+function cascadeTextOf(settlement, copy) {
+  /** @type {string[]} */ const prose = [];
+  /** @type {Set<string>} */ const keys = new Set();
+  /** @type {Map<string, string>} */ const twin = new Map();
+  /** @param {string} generic @param {string} t @param {boolean} own the copy's own prose */
+  const take = (generic, t, own) => {
+    if (PROSE_HOMES.has(generic) || own) prose.push(t);
+    else if (KEY_HOMES.has(generic)) keys.add(t.trim());
+  };
+  for (const [path, generic, t] of leavesOf(settlement)) { twin.set(path, t); take(generic, t, false); }
+  const c = /** @type {any} */ (copy);
+  const ai = c && typeof c === 'object' ? c.aiSettlement : null;
+  for (const [path, generic, t] of leavesOf(ai)) take(generic, t, !HOMES.has(generic) && !LEDGERS.has(generic) && twin.get(path) !== t);
+  for (const [, , t] of leavesOf(c && typeof c === 'object' ? c.aiDailyLife : null)) prose.push(t);
+  return { prose, keys };
+}
+/** a token the cascade never rewrites (another entity's, any pronoun): its words are not the town's text for the door */
+const UNTOUCHED_TOKEN = /\u27E6(?:pronoun:[^|\u27E7]+|entity:(?!faction\.)[^|\u27E7]+)\|[^\u27E7]+\u27E7/gu;
+/** the town's text, joined once per (record, copy): leaves apart by a line and a control character, so no arm reaches across */
+const SEP = '\n\u0003\n';
+/** @type {WeakMap<object, { copy: unknown, joined: string, keys: Set<string> }>} */
+const JOINED = new WeakMap();
+/** @param {object} settlement @param {unknown} copy @returns {{ joined: string, keys: Set<string> }} */
+function townText(settlement, copy) {
+  const hit = JOINED.get(settlement);
+  if (hit && hit.copy === copy) return hit;
+  const { prose, keys } = cascadeTextOf(settlement, copy);
+  const out = { copy, joined: prose.join(SEP).replace(UNTOUCHED_TOKEN, MASK), keys };
+  JOINED.set(settlement, out);
+  return out;
+}
+/**
+ * 124e-19 (1): whether the matcher the cascade would run for `name` at the power's next rename hits anywhere in the town's
+ * text, outside what the power's own rename to it rewrites (its present name in all its forms, masked by the cascade's own
+ * pass). Every arm starts at a word's start, and the joining characters are no word's, so the joined text answers as its
+ * leaves would one by one.
+ * @param {object} settlement @param {unknown} copy @param {string} own @param {string} name @returns {boolean}
+ */
+function textHolds(settlement, copy, own, name) {
+  const { joined, keys } = townText(settlement, copy);
+  return keys.has(name) || powerNameHits(own ? substitutePowerName(joined, own, MASK) : joined, name);
+}
+
 /**
  * @param {unknown} settlement the town the power belongs to
  * @param {unknown} oldName the power's present name (its own rows are not "another power")
  * @param {unknown} newName the name asked for
+ * @param {unknown} [copy] the save's AI copy (`aiData`, or `{ aiSettlement, aiDailyLife }`), read as the town's text too
  * @returns {HeldName | null}
  */
-export function powerNameHeldBy(settlement, oldName, newName) {
+export function powerNameHeldBy(settlement, oldName, newName, copy) {
   const name = text(newName);
   const own = text(oldName);
   if (!name || name === own || !settlement || typeof settlement !== 'object') return null;
@@ -111,6 +182,8 @@ export function powerNameHeldBy(settlement, oldName, newName) {
   for (const [of, carrier] of namedEntitiesOf(s, own)) {
     if (writtenFormsOf(carrier, of).some((form) => powerNameHits(form, name))) return { kind: 'carried', name, carrier, of };
   }
+  // 124e-19 (1): A NEW NAME MUST BE NEW TO THIS TOWN's TEXT, the record and the save's AI copy as they stand at the door
+  if (textHolds(s, copy, own, name)) return { kind: 'carried', name, carrier: null, of: 'text' };
   return null;
 }
 
@@ -120,6 +193,7 @@ export function powerNameHeldBy(settlement, oldName, newName) {
  * @returns {string}
  */
 export function powerNameHeldSentence(held) {
+  if (held.kind === 'carried' && held.carrier === null) return `“${held.name}” is already written in this town's text. Choose a different name, so renaming this power never rewrites it.`;
   if (held.kind === 'carried') {
     // a house's, a quarter's or the town's WHOLE name says so plainly (124e-13 (e): the first sentence's shape, the carried ending)
     const whole = held.name === held.carrier ? { house: 'a house', quarter: 'a quarter', town: 'this town' }[/** @type {string} */ (held.of)] : null;
@@ -137,9 +211,9 @@ export function powerNameHeldSentence(held) {
  * every power present) without a name the door would refuse: a person's, or one the cascade would hit inside another entity's
  * name (124e-12 (2)). A group left empty is dropped.
  * @template {{ options: Array<{ name: string }> }} G
- * @param {G[]} groups @param {unknown} settlement @returns {G[]}
+ * @param {G[]} groups @param {unknown} settlement @param {unknown} [copy] the save's AI copy @returns {G[]}
  */
-export function withoutNamesHeld(groups, settlement) {
-  return groups.map((g) => ({ ...g, options: g.options.filter((o) => !powerNameHeldBy(settlement, '', o.name)) }))
+export function withoutNamesHeld(groups, settlement, copy) {
+  return groups.map((g) => ({ ...g, options: g.options.filter((o) => !powerNameHeldBy(settlement, '', o.name, copy)) }))
     .filter((g) => g.options.length > 0);
 }

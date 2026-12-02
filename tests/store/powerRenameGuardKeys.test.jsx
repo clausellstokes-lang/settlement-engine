@@ -13,7 +13,7 @@
  *   (2) a new name whose key, by any of those functions (called themselves), equals ANOTHER power's is refused, the record
  *       untouched, with the first sentence naming that power; a person's full name in another case likewise, with the person's
  *       sentence; a house's name in another case stays as the matcher rules it (open);
- *   (3) the power's OWN variants (case, spacing) are allowed;
+ *   (3) the power's OWN variants (case, spacing) are allowed where they are new to the town's text (124e-19 (1));
  *   (5) a stored town ALREADY holding two powers of one derived id: loadable, the variant renamable away, and after it both
  *       powers resolve in the dossier's index (no degraded collision) and the copy's tokens of the other power still resolve.
  */
@@ -92,12 +92,15 @@ describe('(2) a name one of the identity rules folds into another power\'s is re
   });
 });
 
-describe('(3) the power\'s own variants are allowed', () => {
-  it('"Merchant Guilds" to "merchant guilds", to "Merchant  Guilds", and back', async () => {
+describe('(3) the power\'s own variants are allowed, where they are new to the town\'s text (124e-19 (1))', () => {
+  it('"Merchant Guilds" to "Merchant  Guilds" and to "MERCHANT GUILDS", and back; "merchant guilds" is already written here', async () => {
     const i = town.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OTHER);
-    for (const v of ['merchant guilds', 'Merchant  Guilds', 'MERCHANT GUILDS']) expect(powerNameHeldBy(town, OTHER, v), v).toBe(null);
+    for (const v of ['Merchant  Guilds', 'MERCHANT GUILDS']) expect(powerNameHeldBy(town, OTHER, v), v).toBe(null);
+    // re-stated by 124e-19 (1): a person's goal reads "Grow the work at the merchant guilds ...", which the lower-case name's
+    // next rename would move
+    expect(powerNameHeldBy(town, OTHER, 'merchant guilds')).toEqual({ kind: 'carried', name: 'merchant guilds', carrier: null, of: 'text' });
     const st = storeWith(town);
-    expect((await st.getState().renameFaction(i, 'merchant guilds')).changed).toBe(true);
+    expect((await st.getState().renameFaction(i, 'Merchant  Guilds')).changed).toBe(true);
     expect((await st.getState().renameFaction(i, OTHER)).changed).toBe(true);
   }, HEAVY);
 });

@@ -176,7 +176,7 @@ export default function EventComposer({ onLink = null }) {
   );
   // Factions: descriptor database + the user's Compendium factions ('Custom'
   // group) — the merge FactionEventBanner's arrives-through-an-event copy sells.
-  const factionGroups = useMemo(() => withoutNamesHeld(factionCompendium(settlement, customContent?.factions || []), settlement), [settlement, customContent?.factions]); // 124e-10 (3): no name a person here goes by
+  const aiCopy = useStore(s => s.aiSettlement); const aiDaily = useStore(s => s.aiDailyLife); const factionGroups = useMemo(() => withoutNamesHeld(factionCompendium(settlement, customContent?.factions || []), settlement, { aiSettlement: aiCopy, aiDailyLife: aiDaily }), [settlement, customContent?.factions, aiCopy, aiDaily]); // 124e-10 (3), 124e-19 (1): no name the door refuses (the copy is the town's text)
   // APPLY_STRESSOR — the FULL stressor vocabulary: generation types +
   // campaign-only types (rebellion, market shock, criminal corridor, magical
   // instability, coup d'état) + the user's custom stressors, deduped.

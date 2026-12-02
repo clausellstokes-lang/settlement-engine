@@ -143,8 +143,11 @@ describe('(2) one matcher: the door asks the cascade\'s own', () => {
     const src = (/** @type {string} */ f) => readFileSync(resolve(__dirname, '../../src/domain', f), 'utf8');
     expect(src('factionRename.js')).toMatch(/import \{[^}]*\bsubstitutePowerName\b[^}]*\} from '\.\/powerNameMatch\.js'/);
     expect(src('factionRename.js').includes('function substituteCore')).toBe(false);
-    expect(src('powerNameHeld.js')).toMatch(/import \{ powerNameHits \} from '\.\/powerNameMatch\.js'/);
-    expect(/new RegExp|\.test\(|\.match\(|\.replace\(/.test(src('powerNameHeld.js'))).toBe(false);
+    expect(src('powerNameHeld.js')).toMatch(/import \{ powerNameHits, substitutePowerName \} from '\.\/powerNameMatch\.js'/);
+    // the one structural pattern it holds masks the tokens the cascade never touches; it matches no name
+    expect(/new RegExp|\.test\(|\.match\(/.test(src('powerNameHeld.js'))).toBe(false);
+    expect(src('powerNameHeld.js').match(/\.replace\(/g)).toEqual(['.replace(']);
+    expect(src('powerNameHeld.js')).toContain('.replace(UNTOUCHED_TOKEN, MASK)');
   });
   it('by identity: the cascade\'s prose rule IS the shared substitution, every power of the town over every form a sentence writes', () => {
     const powers = town.powerStructure.factions.map((/** @type {any} */ f) => f.faction);

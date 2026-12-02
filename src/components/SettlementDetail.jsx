@@ -723,6 +723,7 @@ export default function SettlementDetail({
       {/* ── Edit Names ─────────────────────────────────────────────────────── */}
       <SettlementDetailEditNames
         settlement={currentSettlement}
+        aiData={liveSaveEntry?.aiData}
         editNamesOpen={editNamesOpen}
         setEditNamesOpen={setEditNamesOpen}
         editingName={editingName}

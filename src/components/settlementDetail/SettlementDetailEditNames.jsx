@@ -12,6 +12,7 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 // the parent SettlementDetail and threaded in via props.
 export default function SettlementDetailEditNames({
   settlement,
+  aiData = null,
   editNamesOpen, setEditNamesOpen,
   editingName, setEditingName,
   editDraft, setEditDraft,
@@ -28,7 +29,7 @@ export default function SettlementDetailEditNames({
   // the row, and nothing is applied
   const [refusal, setRefusal] = useState(/** @type {{ row: string, text: string } | null} */ (null));
   const applyPower = (/** @type {string} */ name) => {
-    const held = powerNameHeldBy(settlement, name, editDraft);
+    const held = powerNameHeldBy(settlement, name, editDraft, aiData); // 124e-19 (1): the save's copy is the town's text too
     if (held) { setRefusal({ row: name, text: powerNameHeldSentence(held) }); return; }
     setRefusal(null);
     handleApplyRename('faction', name, name, editDraft);

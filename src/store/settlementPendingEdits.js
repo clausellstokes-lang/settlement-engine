@@ -174,7 +174,9 @@ function availability(kind, payload, state) {
       return { ok: false, reason: 'no_effect' };
     }
     // POINT 124e (ruling 124e-10 (3)): a name another power or a person goes by, at admission and again before apply
-    const held = powerNameHeldBy(settlement, target.currentName, payload.newName);
+    // 124e-19 (1): the save's AI copy is the town's text too
+    const copy = (state.savedSettlements || []).find((/** @type {any} */ s) => s && String(s.id) === String(state.activeSaveId ?? ''))?.aiData ?? { aiSettlement: state.aiSettlement, aiDailyLife: state.aiDailyLife };
+    const held = powerNameHeldBy(settlement, target.currentName, payload.newName, copy);
     if (held) return { ok: false, reason: held.kind === 'power' ? 'name_held_by_power' : held.kind === 'person' ? 'name_held_by_person' : 'name_carried' };
     return { ok: true };
   }

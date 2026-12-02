@@ -75,6 +75,16 @@ beforeAll(async () => {
   born['V dp-city-32'] = generateSettlementPipeline(birthConfig({ ...V_CITY }), null, { seed: 'dp-city-32', customContent: {} });
 }, HEAVY);
 
+/** a capitalised word that opens a person's goal and is no entity's name, nor in one (124e-19's common word) @param {any} rec */
+function commonWordOf(rec) {
+  const names = [...rec.powerStructure.factions.map((/** @type {any} */ f) => f.faction), ...rec.npcs.map((/** @type {any} */ n) => n.name),
+    ...rec.institutions.map((/** @type {any} */ i) => i.name), ...(rec.spatialLayout?.quarters || []).map((/** @type {any} */ q) => q.name), rec.name];
+  for (const n of rec.npcs) {
+    const w = String(n?.goal?.short ?? '').match(/^[A-Z][a-z]{3,}/)?.[0];
+    if (w && !names.some((x) => x.includes(w))) return w;
+  }
+  return 'Watch';
+}
 /** an entity's name as written (whole; a power's prose and article forms) @param {string} e @param {boolean} power */
 const formsOf = (e, power) => [...new Set([e, ...(power ? [powerSentenceName(e), `the ${powerNameAfterArticle(e)}`, `The ${powerNameAfterArticle(e)}`] : [])].filter((f) => f.length > 2))];
 /** @param {any} rec @param {string} P @returns {Record<string, string[]>} the town's named entities other than power P, by kind */
@@ -128,22 +138,41 @@ describe('(1) the walk\'s bar over the acts the door lets through, held after ev
       const links0 = linksOf(copy0, rec0);
       expect([...links0.values()].some((v) => v.split(',').some((x) => x !== '-1')), 'the copy links powers at birth').toBe(true);
       /** @type {string[]} */ const failures = [];
-      let acts = 0;
+      let acts = 0; let refused = 0; let nearRefused = 0;
       for (const [fi, row] of rec0.powerStructure.factions.entries()) {
         const P = row.faction;
         const ents = Object.entries(othersOf(rec0, P)).flatMap(([kind, ns]) => ns.map((name) => ({ name, forms: formsOf(name, kind === 'power') })));
         // 124e-17 (3): the power's OWN case and spacing variants are acts the door lets through
-        /** @type {Record<string, string>} */ const A = { N: 'Zyx Quorum', X: 'Ashen Hand', Y: 'Brass Lantern', P, Oc: P.toLowerCase(), Os: P.replace(/ /g, '  ') };
+        // 124e-19 (6): the reader's near acts, each the first act or after one fresh name, then a third name: "The" before
+        // another power's name (T), its possessive (S), its lower-case prose form (B), a common capitalised word of the prose
+        // (W), "The" itself, a word of a house's name (Hw), the town's name (Tn); each refused, or moving no other entity's leaf
+        const other = rec0.powerStructure.factions.map((/** @type {any} */ f) => f.faction).find((/** @type {string} */ n) => n !== P);
+        const near = { T: `The ${other}`, S: `${other}'s`, B: `the ${powerNameAfterArticle(other)}`, W: commonWordOf(rec0), The: 'The',
+          Hw: String(rec0.institutions[0]?.name ?? '').split(' ')[0], Tn: rec0.name };
+        /** @type {Record<string, string>} */ const A = { N: 'Zyx Quorum', X: 'Ashen Hand', Y: 'Brass Lantern', P, Oc: P.toLowerCase(), Os: P.replace(/ /g, '  '), ...near };
         const ownVariant = (/** @type {string} */ k) => k === 'Oc' || k === 'Os';
+        const isNear = (/** @type {string} */ k) => k in near;
         const visit = (/** @type {{ rec: any, ai: any }} */ s, /** @type {string[]} */ chain) => {
           if (chain.length === 4) return;
           for (const k of Object.keys(A)) {
             if (k === chain.at(-1) || (!chain.length && k === 'P')) continue;
             // the own variants are taken where the power bears its own name (so they are ITS variants), once a chain
             if (ownVariant(k) && (s.rec.powerStructure.factions[fi].faction !== P || chain.some(ownVariant))) continue;
+            // a near act: first, or after one fresh name; after it only the third name, and the chain ends there
+            if (isNear(k) && (chain.length > 1 || (chain.length === 1 && chain[0] !== 'N'))) continue;
+            if (chain.some(isNear) && k !== 'X') continue;
             const c = [...chain, k].join('>');
             const from = s.rec.powerStructure.factions[fi].faction;
-            if (powerNameHeldBy(s.rec, from, A[k])) { failures.push(`${P} ${c}: the door refused ${A[k]}`); continue; }
+            // a refused act stops its chain there, the save unmoved (124e-14 (4)); only an own variant or the put-back may be
+            // refused (124e-19 (1): the town's text already holds it), never a fresh name
+            if (powerNameHeldBy(s.rec, from, A[k], { aiSettlement: s.ai.aiSettlement })) {
+              refused += 1;
+              if (!['Oc', 'Os', 'P'].includes(k) && !isNear(k)) failures.push(`${P} ${c}: the door refused the fresh name ${A[k]}`);
+              if (isNear(k)) nearRefused += 1;
+              const save = { id: 's', settlement: s.rec, aiData: { aiSettlement: s.ai.aiSettlement } };
+              if (withFactionRenamed(save, true, s.rec.name, from, A[k]) !== save) failures.push(`${P} ${c}: a refused act moved the save`);
+              continue;
+            }
             acts += 1;
             const rec = clone(s.rec);
             applyFactionRenameToSettlement(rec, from, A[k], { storeKind: true });
@@ -163,13 +192,15 @@ describe('(1) the walk\'s bar over the acts the door lets through, held after ev
             const viaCase = [...chain, k].includes('Oc');
             if (k === 'P' && !viaCase && JSON.stringify(noKind(rec)) !== JSON.stringify(noKind(rec0))) failures.push(`${P} ${c}: the record not back`);
             if (k === 'P' && !viaCase && JSON.stringify(noKind(ai.aiSettlement)) !== JSON.stringify(noKind(copy0))) failures.push(`${P} ${c}: the copy not back`);
-            visit({ rec, ai }, [...chain, k]);
+            if (!chain.some(isNear)) visit({ rec, ai }, [...chain, k]);
           }
         };
         visit({ rec: rec0, ai: { aiSettlement: copy0, aiDailyLife: null } }, []);
       }
       expect(failures.slice(0, 8)).toEqual([]);
       expect(acts).toBeGreaterThanOrEqual(120 * 4);
+      expect(refused).toBeLessThan(acts);
+      expect(nearRefused, 'the near acts are refused where the town\'s text holds them').toBeGreaterThan(rec0.powerStructure.factions.length * 3);
     }, HEAVY);
   }
 });

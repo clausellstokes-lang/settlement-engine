@@ -411,7 +411,9 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
   const oldName = resolved.currentName;
   // POINT 124e (the fourteenth chair's ruling 124e-10 (3)): a name another power or a person already goes by is REFUSED, the
   // record untouched; the caller says why (`powerNameHeld.js :: powerNameHeldSentence`)
-  const held = powerNameHeldBy(get().settlement, oldName, trimmed);
+  // 124e-19 (1): the save's AI copy is the town's text too
+  const copyOf = (/** @type {any} */ st) => (st.savedSettlements || []).find((/** @type {any} */ s) => s && String(s.id) === String(st.activeSaveId ?? ''))?.aiData ?? { aiSettlement: st.aiSettlement, aiDailyLife: st.aiDailyLife };
+  const held = powerNameHeldBy(get().settlement, oldName, trimmed, copyOf(get()));
   if (held) return { ...idle, refused: held };
 
   // K4 (point 124b): a share's stored hides are keyed on the power's name; the record before the rename is kept, only where
@@ -430,7 +432,7 @@ export async function renameFactionImpl(get, set, factionIndex, newName) {
     // long as the roster has not moved under a concurrent write.
     const target = resolveFactionForRename(state.settlement, factionIndex);
     if (!target || target.currentName !== oldName) return;
-    if (powerNameHeldBy(state.settlement, oldName, trimmed)) return; // 124e-10 (3), re-read inside the producer
+    if (powerNameHeldBy(state.settlement, oldName, trimmed, copyOf(state))) return; // 124e-10 (3), 124e-19 (1), re-read inside the producer
     // POINT 124b K3 (A2): the DM's rename, and only it, writes down the power's kind beside the new name (`storeKind`)
     const result = applyFactionRenameToSettlement(state.settlement, oldName, trimmed, { storeKind: true });
     if (!result.changed) return;

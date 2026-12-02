@@ -38,6 +38,23 @@ export const escapeForRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function substitutePowerName(text, oldName, newName) {
   if (!oldName || oldName === newName) return text;
   if (text.trim() === oldName) return text.replace(oldName, () => newName);
+  const { re, bodyNew, saidNew } = formsOf(oldName, newName);
+  return text.replace(re, (/** @type {unknown[]} */ ...m) => {
+    const g = /** @type {{ inside?: string, head?: string, whole?: string }} */ (m[m.length - 1]);
+    if (g.inside !== undefined) return `the ${bodyNew}`;
+    if (g.head !== undefined) return `The ${bodyNew}`;
+    if (g.whole !== undefined) return newName;
+    return saidNew;
+  });
+}
+
+/** the compiled forms of the last few (old, new) pairs: a rename runs one pair over every leaf, the door two @type {Map<string, { re: RegExp, bodyNew: string, saidNew: string }>} */
+const FORMS = new Map();
+/** @param {string} oldName @param {string} newName */
+function formsOf(oldName, newName) {
+  const key = `${oldName}\u0000${newName}`;
+  const hit = FORMS.get(key);
+  if (hit) return hit;
   const bodyOld = powerNameAfterArticle(oldName);
   const bodyNew = powerNameAfterArticle(newName);
   const saidOld = powerSentenceName(oldName);
@@ -53,14 +70,10 @@ export function substitutePowerName(text, oldName, newName) {
     ...(wholeFirst ? [whole, head] : [head, whole]),
     saidOld && saidOld !== oldName ? `${WORD_STARTS}(?<said>${escapeForRegex(saidOld)})${WORD_ENDS}` : null,
   ].filter(Boolean);
-  const saidNew = powerSentenceName(newName);
-  return text.replace(new RegExp(forms.join('|'), 'gu'), (/** @type {unknown[]} */ ...m) => {
-    const g = /** @type {{ inside?: string, head?: string, whole?: string }} */ (m[m.length - 1]);
-    if (g.inside !== undefined) return `the ${bodyNew}`;
-    if (g.head !== undefined) return `The ${bodyNew}`;
-    if (g.whole !== undefined) return newName;
-    return saidNew;
-  });
+  const out = { re: new RegExp(forms.join('|'), 'gu'), bodyNew, saidNew: powerSentenceName(newName) };
+  if (FORMS.size >= 16) FORMS.clear();
+  FORMS.set(key, out);
+  return out;
 }
 
 /** a new name no text holds (a control character), so every hit shows as a change */
