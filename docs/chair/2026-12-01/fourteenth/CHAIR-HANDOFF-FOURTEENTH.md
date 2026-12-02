@@ -1897,3 +1897,13 @@ finding outside the leak; pull request #74.
   the old one): C dp-hamlet-118 "Itzel Hau (the alewife)" to "The Religious Conflict" and back: the copy's `history.historicalCharacter`
   reads "…the accumulated weight of Itzel Hau (the alewife), The Great Harvest Compact and The Occupation…" (born "…of The Religious
   Conflict, …"). No new ruling: passed to the builder as a red-first case; its census to list every kind of stored name the record holds.
+- 05:51 UTC on 2026-12-02: **A THIRD STOPPER ON 124d (05:47; CONFIRMED, `zz_r6_casekey`), INSIDE K12-S25:** `src/domain/dossier/entityLinks.js :: localNpcId`
+  (lower-cased, first card wins) is the key the dossier's NPC-agency links, their rivals and a neighbour's contact resolve by; C dp-hamlet-139
+  "Fang Sun (the dairy farmer)" to "fang sun (the stable keeper)" is not refused and the namesake's link then opens the wrong card; a double
+  space and a no-break space pass too (their slugs equal the namesake's). The key is the line's. No new ruling: passed to the builder as a
+  red-first case; its census to cover every folding of case, white space and look-alike punctuation.
+- 05:51 UTC on 2026-12-02: **124e-20 (POWER-CASCADE 2's surprise on 124e-19 (1), accepted):** read literally the door would refuse every governing power's own born
+  name back, because the birth's simulationTrace (a ledger the cascade never rewrites) keeps it; the scan is therefore exactly the text the
+  NEXT rename would run over (the record's declared homes from the cascade's own surface list; the copy's homes and its own prose), masked by
+  what the power's own rename rewrites; ledgers are not read. Conditions: one list shared with the cascade (a test, a mutant); what a ledger
+  shows after a rename named as the line's own limit.
