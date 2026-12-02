@@ -291,7 +291,7 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 |---|---|---|---|
 | `connectionsMap[].from`, `.to` | server, connectionsMap ("ONLY use names that appear in the provided NPCs / factions / institutions lists") | **name reference** | a leaf that IS the old name takes the new name where the old name was the person's alone (K12-S14); else left as it stood (counted); any other text: the record's no-id rule |
 | `connectionsMap[].via` | server, connectionsMap ("<name or empty>") | **name reference** | the same |
-| `frictionPoints[].who` | server, frictionPoints ("<named party or parties>") | **name reference** (one party); prose where it names several | the same; "Gregor Weber and Florentin Schneider" takes the no-id rule |
+| `frictionPoints[].who` | server, frictionPoints ("<named party or parties>") | **name reference**, of one party or several | the same; **CORRECTED at CUT-3 (K12-S20, F4):** since K12-S14's addendum and K12-S17 a `who` naming him beside another party takes the record's KEYED rule (the rule of a text that says whom it means: the person's forms, whole word, every other entity's printed form shielding), never the no-id rule and never walked as prose; where another entity held the exact old name it stays as it stood |
 | `frictionPoints[].what`, `connectionsMap[].nature` | server | prose | the record's no-id rule |
 | `thesis`, `narrativeNotes.*` | server (and the template) | prose, with the server's id tokens | the no-id rule; the person's `⟦entity:<id>|…⟧` token by id |
 | `identityMarkers[]`, `dmCompass.hooks[]`, `.redFlags[]`, `.twist` | server (and the template) | prose | the no-id rule |
@@ -381,3 +381,72 @@ A person's rename (`factionRename.js :: applyNpcRenameToSettlement`; the Library
 - **Mutants** (`tools/k12s17-mutants.py`, `results/s17/mutants.txt`): M17-a, M17-c red; M17-d red by the holder cases' two-party who; M17-b equivalent by reading (above).
 - **Births** 1,800 of 1,800 equal to the line's. **First paint**, a fresh build: raw **+914**, gzip +553, Brotli +480 against the line. VERIFY_DIST: the line's 4.
 - **The touching set** (119 files) 2,275 passed, the line's 4; **`tests/lint` whole** 3,458 of 3,462, the line's 4; typecheck:ratchet 167; typecheck:domain:strict 1,113. One register by its door, last: the lighting census (654c0a13b). A container restart at 00:43 UTC killed one `tests/lint` run; nothing was lost (every commit was on disk); it was run again whole.
+
+## CUT-3: THE GUARD (PERSON-RENAME 4, 2026-12-02)
+
+> The owner's word (about 02:15 UTC on 2026-12-02, "do what you recomend") on the fourteenth chair's road B: CUT-2 reversed, 124d in this release WITH A GUARD at the rename's door. Rulings since: K12-S21 (02:31 UTC: the guard IS the rule's own null set), K12-S22 (02:42: the dead count; the set-ups by the line's road; the naming doors guarded; the words), K12-S23 (02:50: the naming doors refuse AT AUTHORING). Base: 20017cd49 (96e6b30f7's code, F1 cured). Commits: G0 229538fcc; red b046533b2; cure 340411b4c; set-ups cdc20fefe; type 8fac589b5; the naming doors 72a05c06d; G4 cf4cae77e; this record after it.
+
+### THE RULE (what a DM meets)
+- **A person's rename is REFUSED, the record, the campaign and the AI copy byte for byte untouched,** where the new name is one another entity of the town already goes by in a printed form the product itself uses for it: another person's full name (x, its bracket kept), another person's bare base (b, a bracket dropped while a namesake remains), another person's given name or surname standing alone, a stripped possessive, an institution's name, a power's name, label or article or sentence forms, a quarter's name, the town's own name.
+- **By construction, not by a list of its own:** `personRename.js :: personRenameCollision` reads the sentence rule's own shields (`personShieldsOf`: `held`, the full stored names, K12-S4; `forms`, every other printed form, K12-S7) of the record as it stands; it refuses exactly where the rule would go null for a COLLISION OF THE NEW NAME. Asserted over every name three towns go by (`personRenameGuard.test.js`): where the guard refuses, the rule is null.
+- **Compared as the record compares:** trimmed on both sides, case kept (`fang sun` is not `Fang Sun (the stable keeper)`'s base and is not refused), the bracket by `bareNameOf` (" (" to the end). **Every card counts, the dead included** (K12-S22 (1)): the join by name reads no status, and no sentence calls a holder "living".
+- **NOT refused:** a name no other entity goes by; the person's own born or earlier name put back where no other holds it; a bracket dropped where no namesake remains (V dp-city-5's grove elder); the person's OWN forms; the OLD name's being another's form (a born collision, L3).
+- **The doors** (G0, 10 roads; `results/cut3/g0-doors-probe.txt`): the three RENAME doors pass ONE domain function at two seams: the store's `renameNpcImpl` (the card editor's free-cascade field; a staged 'rename-npc') and the Library's `npcRenameChanges` ("Edit names"). The cascade itself stays unguarded: the AI copy takes it after the record moved, and a town an earlier line left with a drop or a twin stays loadable and editable. The two NAMING doors (K12-S22 (3), K12-S23) refuse AT AUTHORING by the same function with the new person standing in the town (`personNamingCollision`): the editor's add-person decree at staging (`stageAddDecreeIntent`, the shell hands the check in), the event composer's Apply and its batch cart, and the Surveyor's applied proposal (`eventComposer/namingRefusal.js :: withNamingGuard`, `events/namingGuard.js`). **The mutator is not touched** (`mutateEntities.js` is the line's): a stored log holding such a person replays whole (tested). Engine roads (a successor, tick founders and practitioners, births, rerolls, imports, undo) are outside the guard on purpose.
+
+### WHAT THE DM SEES (G2; ON THE OWNER's VETO LIST, words to his users; renders `results/cut3/g2-renders.png`, `.html`)
+| where | x (another person's exact name) | b (the bare base a namesake's name carries) |
+|---|---|---|
+| the card editor's refusal box (a rename; `{field}` is the row's label) | "Fang Sun (the stable keeper) is already the name of another person here, so Name is unchanged." | "Fang Sun is already how this town names Fang Sun (the stable keeper), so Name is unchanged." |
+| the Library's "Edit names" row (it said NOTHING before; the row stays open) | "... is already the name of another person here, so the name is unchanged." | "... is already how this town names Fang Sun (the stable keeper), so the name is unchanged." |
+| a NEW person (the add-person errand's line; the composer's box after "✕ The world refuses: "; the batch cart after "✕ ") | "... is already the name of another person here, so the new person needs another name." | "... is already how this town names Fang Sun (the dairy farmer), so the new person needs another name." |
+- The words in `{who}` for a full name: "another person here", "an institution here", "a power here", "a quarter here", "this town". The composer's code `npc_name_taken` has a fallback line no composer path reaches: "That name is already one this town uses, so the new person needs another name."
+- **The Surveyor** reports a refused proposal in its own existing form, the veto's code in its "Failed:" line ("Add an NPC (npc_name_taken)"), as it reports every other veto; the worded line rides the veto's `detail` unread. Named (L7).
+
+### THE BAR (G3): THE FIFTH READER's WALK WITH THE GUARD (`tools/cut3-walk.test.js.txt` from its `zz_r5_walk`, `tools/cut3-walk-run.sh`, `tools/cut3-walk-analyze.py`; rows `results/cut3/walk/`)
+- **Who:** the reader's 15 people of the nine act-order towns and **30 more** bracketed people with a same-base namesake (the clone bar's towns in order, 15 on C and 15 on V): **45 people**.
+- **The alphabet:** the reader's {f, fr, b, P, x} and K12-S21's letters {another's given name alone, another's surname alone, an institution's name, a power's label, a quarter's name, the town}; every order up to length 4; a refused act ENDS its chain. Copies built by the server's own passes (the reader's shape B, its seven references planted).
+| | the tip (the guard) | the line 08bbea4e7, the same surviving chains |
+|---|---|---|
+| refused acts, each byte for byte (record, campaign, copy) | **5,400 of 5,400** (675 per letter: b, x, w1, w2, in, pw, q, t) | (no guard) |
+| surviving nodes (the orders over f, fr, P) | 1,350 | 1,350 |
+| a surviving chain holding x or b | **0** | |
+| I1 (a doubled or stacked bracket, a bracket before its own possessive, a doubled word), record / copy | **0 / 0** | 0 / 0 |
+| I2 (a leaf naming a living person it did not name at birth), record / copy | **0 / 0** | 0 / 0 |
+| another entity's stored name moved (I0) | **0** | |
+| WORSE than the line, leaf-nodes, record / copy | **0 / 0** | |
+| better than the line (the line leaves the sentence under a name the person no longer bears) | **3,620 / 520** | |
+| a chain ending in the put-back: record / copy byte for byte as born | **450 / 450 of 450** | 450 / 450 |
+| straight replays from birth equal to their nodes | 135 of 135 | 135 of 135 |
+- **No failing chain holds neither x nor b** (the STOP of the start file did not fire): every one of the reader's failures sat in a chain the guard now ends.
+- **The single acts on the 263 as before** (the bars, green at the tip, with the drop reached by the line's road where the guard refuses it: 247 of 263 drops are refused in the product, the other 16 drop a bracket no living namesake's base shares): the exact references 62 of 62 every act; the composed references (F1) 0 worse; the put-back 262 of 263 (L1's one); V dp-city-5 byte for byte; the lost card 0 / 0; the clone bar (`personRenameAiCopyServerBar`, `personRenameAiCopyBar`, 14 of 14).
+
+### THE SET-UPS (K12-S22 (2)): 30 sites in 5 files; every assertion kept (`results/cut3/g1-refused-setup-sites.txt`)
+A set-up act the guard now refuses is asserted REFUSED (the record and the saves byte for byte), then reached by the line's road (`tests/helpers/refusedRenameLegacyRoad.js :: refusedThenAsTheLine`: `renameNpcImpl` as it stood, the guard left out). Where a loop's acts are refused only sometimes, the domain's own verdict decides per act (`renameAsTheLineWhereRefused`).
+| file | sites | what the set-up did | what it does now |
+|---|---|---|---|
+| `personRenameHeldForms.test.js` | 12 fixed (59, 71, 80, 99, 132, 144, 151, 160, 194, 201, 226, 236) + 1 loop (113) | the drop (b), x at V dp-city-143, "Petrov" (a surname), a house's name, through the store | asserted refused; the line's road; K12-S2/S4/S5/S6 assertions untouched |
+| `personRenameAiCopyHomes.test.js` | 5 fixed (65, 104, 191, 301, 345) + 4 per act (122, 221, 234, 325: R19's drop is NOT refused, its namesake lost) | the drop; "Weekly market"; "Subsistence farming" | the same |
+| `personRenameAiCopy.test.js` | 3 fixed (60, 79, 92) | the drop; "Schneider" | the same |
+| `personRenameAiCopyBar.test.js` | 3 per act (83, 86, 139) | the drop over the 263: **it had passed VACUOUSLY under the guard** (nothing moved, so the copy equalled the record) | per act |
+| `personRenameAiCopyServerBar.test.js` | 2 per act (156, 159) | the drop over the 263 | per act |
+(Line numbers before the conversion. `editSlice.test.js` A3's pin 7 to 8 and `addDecreeIntent.test.js` A5's matrix gained `name_taken`, each by its own door, K12-S22 (4).)
+
+### THE MUTANTS (`results/cut3/mutants.txt`; `tools/cut3-mutants.py`, `tools/cut3-g4-mutants.py`)
+26 planted alone: **25 red**; G2 (the producer's second ask) EQUIVALENT: the outer ask and the producer run in one microtask after the await, no write can come between them. The reader's five holes X3, X11, X12, X13, X19 each killed by an assertion (`personRenameCopyReferences.test.js`); F3's closed list read from the passes (two mutants red).
+
+### THE NAMED LIMITS AT CUT-3 (one list, numbered without a gap; it supersedes every earlier list above)
+- **L1. Twins (the old L2; the ids point).** Two people of one exact name: renaming one moves both name keys (the join by name), on the line as here. Exact twins at birth: **0** on C, V and the soak (K12-S21's census); the guard closes NEW ones by a rename and by a naming. A town that holds twins (an import; an earlier line) keeps them; the put-back's 1 of 263 (V dp-city-143) is that class.
+- **L2. What the guard makes UNREACHABLE FOR NEW ACTS, said as such.** A town an earlier line left after a drop to a namesake's base or a rename into another's exact name keeps what the reader measured there: K12-S7's stale class (the old L2b, L2c, L11, L18: no-id leaves left as born under the old bracketed name; 77 in the record), F2's doubled form under act orders (75 record leaves on fr > b > f > P), the "x > b" put-back short (72 of 112). No act a DM can take now produces them.
+- **L3. Born collisions (K12-S21 (2)).** A person BORN under another entity's printed form: **5** (C 0; V 1, dp-city-143 "Rong Xu"; the soak 4: soak1k-749, -814, -863, -995), each a bare base. After a plain free rename the copy keeps **3** leaves each under the old name (`frictionPoints[].what`, the planted answer shape: 15 leaf-acts worse than the line), by K12-S2 (2); the record is better than the line by 13 (`results/cut3/walk/born-*.jsonl`).
+- **L4. An entry with no id** (K12-S20, F4): every exact reference of the copy stays under the old name (146 of 146, the fifth reader's plant). LATENT: no writer of an id-less card found.
+- **L5. Engine-named people are outside the guard, on purpose** (K12-S22): a successor, tick founders and practitioners, births, rerolls, imports. Exact twins at birth 0; successors and tick founders NOT measured.
+- **L6. An event already QUEUED on a clock-bound town is not re-checked at the tick.** It was checked when the DM queued it (the composer asks before `applyEvent`, which queues); a rename or naming between the queue and the tick reads the record, which does not yet hold the queued newcomer, so the two can meet at the tick. Not counted: no corpus of queues.
+- **L7. The callers that reach `applyEvent` with an ADD_NPC (or ASSIGN_NPC_TO_ROLE)**, by a search of `src/`: the composer's Apply and batch cart (AUTHOR: checked); the Surveyor's applied proposal and its same-session recovery (AUTHOR: checked by the wrapped `applyEvent`; its "Failed:" line shows the code); `SuccessorPrompt` (pre-fills the composer: checked there); `drainQueuedEvents` (REPLAYS a queued event: not checked, L6); undo (a snapshot, no replay); `contentSampleCategoryFixtures.js` (a content fixture through the pure pipeline: SET_PRIMARY_DEITY, ADD_FACTION, APPLY_STRESSOR, no ADD_NPC); the user-route charter (CREATE_ROUTE) and the deity helpers (no ADD_NPC). The AI narrative writes no name (`aiOverlayVerifier.js` refuses a renamed entity).
+- **L8. A service's name** is no holder of the sentence rule, so the guard does not refuse it (a reference left by K12-S14's holder rule; F5, the line's: a stored name equal to a new name that holds the old one, "Gregor Weber Hall Hall", planted, 0 on born towns).
+- **L9. The undo restores the record and never the AI copy** (the old L17, the line's; `INBOX-LINE-UNDO-AI-COPY.md`).
+- **L10. A lived town's homes** (the old F3, point 124f): impairment and condition texts and the campaign's stores keep the old name.
+- **L11. The AI copy's own edges of narration** (the old L13 to L15): a card added or lost after narration; a partial first-run copy (the product keeps none); `scrubClerkRegister`.
+- **L12. A common word as a person's name** (the old L9), rewritten by whole word, by case.
+- **L13. A power's legacy `name`** shields by its stored letters (the old L12); a power's rename doubling (the old L8, 124e's).
+- **L14. The PDF's bytes inside a test** (the old L5); **L15. not reached:** cloud rows, the hosted database, the edge bundle (the old L7); **L16. a share imported without its ledger** (the old L10).
+- **CORRECTED at CUT-3:** the K12-S14 census's `who` row (above, in place).
