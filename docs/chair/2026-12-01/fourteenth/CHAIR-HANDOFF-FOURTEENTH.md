@@ -1511,3 +1511,26 @@ finding outside the leak; pull request #74.
   to be one a stranger cannot satisfy; the product's own road shown working at the tip in a browser; the opposite door
   shown (10 saved maps regenerate, reroll and reload byte-equal); what the host's headers say for that path stated, the
   host's config not changed without the chair's word; the vendored tool's licence read and kept. Told to the owner.
+- 03:21 UTC on 2026-12-02: SEED-CUT narrowed 129-S12 by reading (one of the two cures is not needed where the product embeds the editor): TAKEN, with a browser run
+  kept as the check; `ACK 129-S12` as amended. ITS CATCH before building: production serves the map editor on its own
+  host, so the gate cannot be a literal same-origin test; it will state the test before it builds. The owner was told
+  that the map host must be deployed with it.
+- 03:21 UTC on 2026-12-02: **READER 130's FINAL ON 3da5eed3f: STANDS WITH NAMED LIMITS (its record 7686cae61). THE OWNER'S STEP HAS GONE TO HIM.** CONFIRMED by its
+  own probes: the migration, the edge function and `src/` byte-identical to d852428a8; the builder's changed test
+  files 133 of 133; all SIX of its surviving mutants now killed by the builder's tests; THE THREE PASTES assembled by
+  it from the chair's line ranges and run as one transaction each, alone on production's chain, after the owner's 21:52
+  bytes and after the builder's first step, each twice: NEVER an error; then the rest of the chain with 0 failures, the
+  end equal to the line's chain on all 1,536 catalogue entries on all three paths, 49 road and door lines identical;
+  PASTE A's bodies differ from production's only in the one role-test line; the PRE-CHECK's 15 rows as expected; THE
+  CHECK's 26 rows: alone 22 wrong before, 16 after A, 6 after 1, 0 after 2 (after the earlier steps 12, 9, 0, 0); each
+  row goes wrong under its own plant. ITS LIMITS, one list for the owner: the check and the standing check are TEXT
+  tests (six logical cases pass one or both while a door is open; two have cheap fixes); live-only and unverified: the
+  pre-check's rows on the hosted project, whether the editor shows notices, whether it may change the storage table;
+  the product question on the ticket rule; the stream cure's three costs to a user; deploy the function with the
+  release's client; the one residual named and unbuilt; two cosmetic properties; and, outside the point, the staff
+  queue's listing. NOT CHECKED: Deno itself; true concurrency; the whole suite (the shards did); anything hosted.
+  **THE STEP GIVEN TO THE OWNER (03:2x UTC):** one file in the chair's session scratch (not in any repository): a
+  read-only pre-check, three pastes each safe twice (the bucket one separate and last), a read-only check read by
+  values; the chair verified each paste byte-equal to the migration's lines at 3da5eed3f. It supersedes the SQL of
+  21:52. The two-line change of 130-S12 and the reader's two cheap fixes to the check ride in one last delta; the owner
+  is then sent only what CHANGED.
