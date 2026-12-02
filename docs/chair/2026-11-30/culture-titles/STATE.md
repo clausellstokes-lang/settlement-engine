@@ -1,3 +1,16 @@
+# CULTURE-TITLES 3: STATE at 11:25 UTC on 2026-12-02 (`date -u`). 127-39 AND 127-40 BUILT; THE CENSUS LAST, THEN ONE `TIP? 127`
+
+127-39 (the landing card, the class outside `src`, the 169 spawning tests) and 127-40 (READER 127 FINAL 5: N0 to N7, M19 to M21,
+the veto list) are answered one row an item in TIP-127.md's last section. CURED: N0 3d26eaee8, N3 ee76c9d2d, N4 55385d72b, N5 (a)
+d51c0df49, N6 5cbaf96f2, M19/M20 d826a5911. NAMED: N1, N2 (OWNER-VETO §8), N5 (b), N7. First paint +2,201 raw (unchanged).
+NEXT: the lighting census by its own door, its verification run, ONE `TIP? 127 <sha>` with `git diff --stat c89b504dc <sha>`.
+
+LESSONS (127-39/40): (6) an import-graph slice misses a test that SPAWNS a script: run the spawning tests by name too; (7) a JSDoc
+`{any}` is an any-hole to the domain ratchet; (8) a writer that stores a sentence takes the stored word, and the printer re-composes
+it only on an exact match with the composer's own output.
+
+---
+
 # CULTURE-TITLES 3: STATE at 04:06 UTC on 2026-12-02 (`date -u`). 127-33 TO 127-38 DONE; THE CENSUS LAST, THEN ONE `TIP? 127`
 
 DONE AND PUSHED since 01:10: the bars, the plants, the render arm, first paint (+2,201 / +855 / +801, signed 127-37/38; the register
