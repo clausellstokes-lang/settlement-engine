@@ -2231,3 +2231,23 @@ finding outside the leak; pull request #74.
 - 09:34 UTC on 2026-12-02: SHARDS LANDJA on 3b04efafc, seated 09:33: 1/4 session_019yED1RSsjL9wehrx2ZjDQk, 2/4 session_019yED1P8eZGhqTg7LV3yDJL, 3/4
   session_019yED1PPDAJpPD963qawLkY, 4/4 session_019yED1QKM2H151vXrfwhUW2 (branches `lane/shard-landja-{k}of4-2026-12-01`; `cmp.sh LANDJA`).
   JOIN A told to hold.
+- 09:51 UTC on 2026-12-02: SHARD LANDJA 3/4 stopped before running: its container held a local branch of the outcome's name at the record's tip, and its permission
+  check refused `git switch -C` (the refusal stands). Told `now`: a different local name, pushed by refspec to the same remote branch.
+  A NOTE FOR THE NEXT SHARD SET: the template's `git switch -c @BRANCH@` meets an existing local branch; cut a work branch and push by refspec.
+- 09:51 UTC on 2026-12-02: **READER 128 DELTA's FINAL: STANDS WITH NAMED LIMITS ON fea8cff6b (its record `lane/reader-128-delta-2026-12-02` 9f06e3085); RULING
+  128-S14: ONE SMALL DELTA BEFORE THE JOIN (two sentences false on a page).** Its findings, all confirmed: (1) NEW: `regenerationPreservation.js
+  :: displacedSlotsOf` picks on the roster before `enrichNpcCoherence`, the merge on the enriched one: 13 of 440 rerolls repeat, 1 unforced
+  (C dp-city-23, rdd-C-dp-city-23-1: a line twice on the owner's and the players' page); ab01c1481's two gone; (2) THE FROZEN CARD'S SENTENCE
+  ("…it prints your own traditions as they are today.") is FALSE FOR A LIT TOWN (a lit save prints none of the DM's traditions): THE CHAIR'S
+  128-S9 ACCEPTED IT; (3) the Timeline Packet's description ("…timeline only.") is false since F6 (it prints a Traditions chapter in an unlit
+  town, 8 of 8 variant x phase); not on the veto list; (4) `narrativeData.js :: STRESS_DESCS` prints second person in 204 of 1,800 towns,
+  unseen by the walker; (5) 15 stored no-cast occupied towns keep "…include someone the players will recognise." (128-S10 (2)); the mill: 18
+  stored towns print the stored famine hook where the line printed its twin: a missing refinement, not an untruth. Its answers: page and PDF
+  21 of 21 equal the line's; stored and newborn never both; 1,800 stored: 743 move (U2 696, the advisory 61), 0 unexplained; births 1,800 of
+  1,800; first paint +93 / +95 / +114; the `/settlements` floor 867; mutants 8 of 10 (E08, E11 survive); the slices 0 new. ITS WORD ON THE
+  CHAIR: S4, S6, S8 sound; S5 too narrow; S7 blind on F2 and F5, narrow on F4, wide on F6; S9 blind to stored and lit; S10 right; S11 blind
+  to acts before print; S12 (2) displaced uncured. NOT checked: the whole suite; a browser; the AI; an advance; master's saves; the join with
+  129. **RULED 128-S14 (sent `now`):** the frozen card's sentence becomes "Export this settlement as a PDF, yours to keep even while
+  frozen."; the Timeline Packet's description made true of what it prints (the behaviour kept), on the veto list; the displaced card cured
+  if a few lines with births unmoved, else named; `STRESS_DESCS` on the walker's OWED list; the stored towns and the mill named with
+  figures; E08 and E11 killed or named. Then ONE tip and a short mechanical addendum.
