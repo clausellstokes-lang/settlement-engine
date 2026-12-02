@@ -82,6 +82,12 @@ says what each statement does, never more. CONFIRMED = executed here; UNVERIFIED
   generate-narrative refunds a successful run that delivered nothing. 212 test 44/44, register 42/42, edge 82/82
   (Node shim); mutants red; security 2,176 passed; lint the line's own four; census LAST (titles 32576).
 
+- **RULING 130-S10 (2026-12-02):** TIP-130 names the residual that is not built only as named for the owner by
+  message; the ticket tests insert as the pages send them (no RETURNING); the standing check holds the ticket
+  rule's owner test (FOR ALL and OR included) and the number trigger's form; TIP-130 says in plain words which
+  inserts take a number. 212 test 47/47, register 48/48; mutants red; security 2,185 passed. The owner's ONE step
+  (everything since his 21:52 bytes, the bucket lines separate and last) went by message.
+
 ## Done
 All of U1 to U7. TIP-130.md is the hand-in.
 
