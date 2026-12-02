@@ -1,0 +1,1 @@
+{"towns":1800,"townsWithAnyMovedLine":743,"linesByClass":{"U2":1392,"DSPOW6":122,"OCCUPIED":0,"UNEXPLAINED":0},"townsByClass":{"U2":696,"DSPOW6":61,"OCCUPIED":0,"UNEXPLAINED":0},"doubled":0}

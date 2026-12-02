@@ -347,3 +347,86 @@ tree `/home/user/wt/mut` re-copied from fea8cff6b's `src` and `tests`.
   line **−180 raw, −11 gzip, +178 Brotli, EXACTLY the builder's claim** for that tip.
 - **ab01c1481's dist** (VERIFY_DIST `tests/build` after its build, to 07:22 UTC): the SAME 13 reds in the same 5 files as the
   line's, title for title (`diff` of the two FAIL lists empty): 0 new with a built dist.
+
+## D20. (c) THE NAMED LIMIT BY A PLANT; U1's REWORDED KEYS AGAINST EVERY STORED HOOK (CONFIRMED where executed)
+**The keys** (`tools/sibkeys.mjs`, each tree's own `stressTypes.js` imported; `results/c-print-twin-keys-line-vs-fea.txt`): the
+print-time twin map `STRESS_TYPE_PRINT_SIBLINGS` has 5 keys on the line and 5 on fea8cff6b; U1 reworded EXACTLY ONE, the
+famine's hook (the line's key ends "…their price is not money. The players can intervene in how this plays out."; fea's
+drops that clause); plague_onset's and religious_conversion's hook and note keys are byte-equal. Only `crisisHookFor`
+re-answers a STORED text against it, and only the `crisisHook` (grep of every reader: `assembleSettlement.js` reads the
+birth set at birth; READ). The line's other reworded sentences (the infiltration hook, the two safety plot hooks, DS-POW-6,
+the occupation and succession hooks) are each written only in their own data file on the line (grep), so no other keyed
+lookup holds them. **The stored hooks of the 1,800** (`tools/famine-scan.mjs` over my line run's stored records;
+`results/c-famine-stored-hooks-1800.txt`): 42 stored hooks are line keys: famine 18 (the reworded key: 14 villages/towns
+with a "Mill", 4 cities/metropolises with "Mills (2-5)"), plague_onset 8, religious_conversion 16; the last 24 still find
+their twins on fea8cff6b (keys byte-equal), so U1's rewording breaks NO OTHER stored hook's twin. (The 27 other famine towns
+store the line's twin, which is no key on either tree: printed as stored on both.)
+**The plant** (`tools/probes/mill`, the product's own road: `mutateSettlement` REMOVE_INSTITUTION on every grain mill of the
+18 stored records, the same events code on both trees; 07:25 UTC; `results/c-mill-*.jsonl`): before, both trees print the
+stored hook with the lever's name, e.g. C dp-village-117 "Sang Xu has stores laid in before the shortage, enough to matter.
+They will sell, but their price is not money. The players can intervene in how this plays out." After the mill is removed
+(the fact `institution: mill` false on both trees after the grain mill alone, 18 of 18): the LINE prints its twin, "Someone
+here still has food put by, enough to matter. They will sell it, but their price is not money. The players can intervene in
+how this plays out." (18 of 18); fea8cff6b prints the stored hook unchanged, "Sang Xu has stores laid in before the
+shortage, …" (18 of 18). In every one the lever is a cast member still on the roster (the miller 12, the fishmonger 4, the
+granary keeper 2), so the slot names a living person: NO "A grain merchant" prints in any of the 18. "A grain merchant"
+would print only with the lever gone from the cast; the engine's stored cast keeps a killed lever (`effectiveCastOf` filters
+only a DM's cast edit, READ), so only a DM's cast edit dropping the lever reaches it (not planted).
+**Verdict on the limit:** what a user sees is the hook as it was before the mill was lost, naming a person who is still in the
+town; the words do not mention the mill, so nothing printed is false on its face. It breaks the line's own DECLARED rule (the
+main hook `needs: ['institution: mill']`; on the line a refused hook gives way to its twin), and a NEWBORN famine town on
+fea8cff6b swaps (its stored key is fea's own; READ here, the run below). So: a missing refinement, not a visible untruth, in 18 of 1,800 saved
+line-born towns (1 %), reached only after the DM removes the mill; the builder's wording "naming a merchant the place now
+lacks" is not what prints in any of them.
+The PDF (the real exporter, `tools/probes/pdfocc`, canon dossier, every text leaf; 07:27 UTC): each of the 18 planted towns'
+PDF prints what its page reader prints: the LINE's "Someone here still has food put by, …" 18 of 18, fea8cff6b's "{lever} has
+stores laid in before the shortage, …" 18 of 18. The LINE's page (savedpage, owner's Summary/Crisis): the twin, 18 of 18.
+(fea's page render failed to LOAD at 07:27, its helper not yet in that tree; re-run at the gates chain's start.)
+
+## D18. (a) THE OCCUPIED CURE ON MY OWN STORED FIXTURES (CONFIRMED where executed)
+The 21 occupied towns of C and V (6 with a collaborator cast: C dp-city-23, dp-metropolis-132, dp-town-32, dp-village-86;
+V dp-city-23, dp-metropolis-132; 15 without), each the record BORN AND STORED BY THE LINE (`<scratch>/f5/base-born.dir`), and
+the same seed BORN BY THE TIP (ab01c1481's birth, which fea8cff6b's births equal: D19).
+**The PDF** (`tools/probes/pdfocc`, the real exporter; 07:27 to 07:28 UTC; `results/a-occ-pdf-*.jsonl`): the stored record in
+fea8cff6b's PDF equals the LINE's PDF of the same record in **21 of 21**; the collaborator sentence twice: **0**. As printed:
+STORED (6, a cast): "A resistance cell needs outside help: people who aren't known faces. The occupation's local collaborators
+include Pilgrim Noll, someone the players will recognise." (C dp-city-23); STORED (15, none): "… The occupation's local
+collaborators include someone the players will recognise."; NEWBORN (6): "… people who aren't known faces. The occupation's
+local collaborators include Pilgrim Noll."; NEWBORN (15): "A resistance cell needs outside help: people who aren't known faces."
+
+## D19. (b) THE REROLL GUARD ON fea8cff6b: MY PLANT AGAIN, WITH AN INSTRUMENT (CONFIRMED; `tools/probes/rrd`, 07:28 to 07:29 UTC)
+My plant of D1 unchanged (44 towns, five kept cards by the product's own roads, ten rerolls each as the store calls them: 440),
+with ONE instrument: `displacedSlotsOf`'s cards (read on the fresh roster BEFORE the enrichment) against the cards
+`mergePreservedNpcs` removes (on the ENRICHED roster), by name, each reroll (`results/b-rrd-fea*.`).
+| | ab01c1481 (D1) | fea8cff6b |
+|---|---|---|
+| rerolls with a line held twice | 14 of 440 | 13 of 440 |
+| NOT forced | 2 (V dp-city-15 #9 title row; V dp-city-22 #4 the displaced card) | **1, NEW** (C dp-city-23 #1) |
+| keepers changed / kept | 0 / 440 | 0 / 440 (5/5 270, 4/4 170); the ADD_NPC person dealt no line |
+The two old leaks are GONE (both rerolls now hold no repeat). **The new one:** C dp-city-23, reroll `rdd-C-dp-city-23-1`: "Asks
+reasonable questions. Gives reasonable answers. Nothing out of the ordinary." held by TWO FRESH cards, Felix Uhl (the wizard) and
+Hedwig Eisenberg (the chief magistrate): overlay mode `compromised_presents_professional`, 2 holders on 3 rows, a row free, NOT
+forced; the same reroll on ab01c1481 held no repeat. **Its cause, by the instrument:** `displacedSlotsOf` named Hedwig Eisenberg
+and Josef Kern as displaced, so the overlay held nothing for them; the merge, choosing on the enriched roster (62 cards became 63
+and were re-ordered), removed Christine Schulz and Johann Werner instead and KEPT Hedwig, whose line the wizard had drawn.
+**The rule's premise fails in most rerolls:** the named set equals the merge's in 46 of 440; in 394 it differs (640 cards named
+displaced survive the merge, 640 cards the merge removes were held); the enriched roster keeps the fresh order in 10 of 440 and
+is longer (a minted face) in 130; `chooseSlot` scans same-role, same-category and the fallback FROM THE END, so the order picks
+the card. So 128-S12's displaced-card cure is not "the merge's own rule": it names the wrong card in 9 rerolls of 10, cures the
+two cases it was built on, and makes a new unforced repeat (1 of 440 here). The title-row cure holds (V dp-city-15 #9 clean).
+**Births** (`tools/rdb-run.sh` + `rdb.measure.jsx`, births only, C and V, 3 forks, 07:29 to 07:32 UTC; `tools/births-cmp.mjs`):
+fea8cff6b's births equal ab01c1481's on BOTH hashes (born, stamped) in **1,800 of 1,800** (C 900, V 900): the guard moves no
+birth (so against the line the same 636, against 0ec4cf5fe the same 70). **The named residue** (`tools/residue.mjs` on fea's own
+births, its cards' titles and lines): 31 towns print a "How they deal" line twice (34 repeats: 25 trait-pool, 9 overlay, ALL
+forced); a titled face's own row held twice: **0 of 1,800**. So "a birth's titled rows stay unguarded" is true of the code and
+reaches no town of C or V.
+**The whole stored class on fea8cff6b** (`tools/rds.measure.jsx` via `rds-run.sh`: each of the 1,800 records BORN AND STORED BY
+MY LINE RUN opened by fea8cff6b's code, the owner's page walked whole, the session screen, the players' page; 3 forks, 07:32 to
+08:29 UTC, 601 + 601 + 601 passed; `tools/sr-classify.mjs` and `tools/s10-diff.mjs` against my line run's render of the same
+records; `results/a-stored-class-fea*.txt`): **743 towns move (749 on ab01c1481: the six occupied are gone); every moved line
+is U2's players' Foundations grade row (696 towns, 1,392 lines) or DS-POW-6's advisory less its party clause (61 towns, 122
+lines); the occupation hook 0; UNEXPLAINED 0; a sentence twice 0; a line mixing the line's and the newborns' sentences 0;**
+the session screen 0. The 21 occupied towns' owner's-page hook lines equal the line's render in **21 of 21** (C dp-city-23,
+Summary/Crisis: "…The occupation's local collaborators include Pilgrim Noll, someone the players will recognise."); none on
+the players' page or the session screen. So the builder's claim (1) holds on my own run, page side: the line's text or the
+tip's form whole, never both, 0 unexplained (its PDF side for the 61 advisory towns not re-run by me; the 21 occupied PDFs are).
