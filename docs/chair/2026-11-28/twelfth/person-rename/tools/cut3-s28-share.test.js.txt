@@ -1,0 +1,63 @@
+// PERSON-RENAME 4, K12-S28 (2) and (4): THE REFUSED SHARES BY THE GUARD ITSELF (`personRename.js :: personNameRefusal`), on 200
+// born towns (every 9th of the C and V plans, as K12-S26's measure): the first card renamed to (a) 300 born names drawn from all
+// the plans' people (one fixed draw, the same in every town), (b) 200 typed given+surname pairs from the engine's own pools, (c) THE
+// FAMILY CASE: 100 "<new given> <a living card's surname>", (d) 100 "<a living card's given> <new surname>". FACTS only.
+import { it } from 'vitest';
+import { appendFileSync, readFileSync } from 'node:fs';
+import { generateSettlementPipeline } from './src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from './src/domain/density/densityCreateBoundary.js';
+import { text } from './src/domain/townRename.js';
+import { personNameRefusal } from './src/domain/personRename.js';
+import { NAMING_DATA } from './src/data/namingData.js';
+import { createPRNG } from './src/kernel/prng.js';
+it('share', async () => {
+  await loadGenerationLawPayloads();
+  const towns = []; const allNames = new Set();
+  for (const K of ['C', 'V']) {
+    const plan = JSON.parse(readFileSync(`docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-${K}.json`, 'utf8'));
+    plan.forEach((r, i) => {
+      const rec = generateSettlementPipeline(birthConfig(r.config), null, { seed: r.seed, customContent: {} });
+      for (const n of rec.npcs || []) if (text(n?.name)) allNames.add(text(n.name));
+      if (i % 9 === 0 && towns.length < 200) towns.push({ K, seed: r.seed, rec });
+    });
+  }
+  const prng = createPRNG('k12s28-share'); const rng = () => prng.random(); const pick = (a) => a[Math.floor(rng() * a.length)];
+  const cultures = Object.values(NAMING_DATA).filter((c) => [...(c.maleNames || []), ...(c.femaleNames || [])].length && (c.surnames || []).length);
+  const givenOf = () => { const c = pick(cultures); return pick([...(c.maleNames || []), ...(c.femaleNames || [])]); };
+  const surOf = () => pick(pick(cultures).surnames);
+  const pool = [...allNames].sort(); const bornDraw = Array.from({ length: 300 }, () => pick(pool));
+  const typed = Array.from({ length: 200 }, () => `${givenOf()} ${surOf()}`);
+  const B = () => ({ tried: 0, refused: 0, byKind: {}, top: new Map(), examples: [] });
+  const T = { towns: towns.length, born: B(), typed: B(), famSurname: B(), famGiven: B() };
+  const judge = (rec, P, N, bucket) => {
+    if (!N || N === P) return;
+    const b = T[bucket]; b.tried += 1;
+    const r = personNameRefusal(rec, null, P, N);
+    if (r) { b.refused += 1; b.byKind[r.kind + (r.readsAs ? ':readsAs' : '')] = (b.byKind[r.kind + (r.readsAs ? ':readsAs' : '')] || 0) + 1; b.top.set(N, (b.top.get(N) || 0) + 1); if (b.examples.length < 8) b.examples.push([N, r]); }
+  };
+  let biggest = null; const CEN = new Map();
+  for (const { rec } of towns) {
+    const P = text(rec.npcs[0].name);
+    const living = rec.npcs.slice(1).map((n) => text(n?.name)).filter((n) => n && !/\(/.test(n) && n.split(' ').length >= 2);
+    for (const N of bornDraw) judge(rec, P, N, 'born');
+    for (const N of typed) judge(rec, P, N, 'typed');
+    for (let k = 0; k < 100 && living.length; k += 1) judge(rec, P, `${givenOf()} ${pick(living).split(' ').slice(-1)[0]}`, 'famSurname');
+    for (let k = 0; k < 100 && living.length; k += 1) judge(rec, P, `${pick(living).split(' ')[0]} ${surOf()}`, 'famGiven');
+    // THE STORED-NAME CENSUS (K12-S26's stopper): every value under a name-bearing key (`townRename.js :: storedNamesOf`'s keys), by
+    // its kind (the path with its indices dropped), tried as P's new name
+    const walk = (v, path, key) => {
+      if (typeof v === 'string') { if (key && /^(?:name|faction|label)$|[a-z]Name$/.test(key) && v.trim() && v.trim() !== P) { const k = path.replace(/\[\d+\]/g, '[]'); const c = CEN.get(k) || { tried: 0, refused: 0, kinds: {}, ex: '' }; c.tried += 1; const r = personNameRefusal(rec, null, P, v); if (r) { c.refused += 1; c.kinds[r.kind] = (c.kinds[r.kind] || 0) + 1; } else if (!c.ex) c.ex = v; CEN.set(k, c); } return; }
+      if (Array.isArray(v)) v.forEach((x, j) => walk(x, `${path}[${j}]`, key)); else if (v && typeof v === 'object') for (const [kk, x] of Object.entries(v)) walk(x, `${path}.${kk}`, kk);
+    };
+    walk(rec, '', '');
+    const size = JSON.stringify(rec).length; if (!biggest || size > biggest.size) biggest = { size, rec };
+  }
+  // the door's cost on the largest town, with an AI copy as large as the record (the store hands both)
+  const rec = biggest.rec; const copies = { aiSettlement: JSON.parse(JSON.stringify(rec)), aiDailyLife: null }; const P = text(rec.npcs[0].name);
+  const ms = []; for (let k = 0; k < 60; k += 1) { const t0 = performance.now(); personNameRefusal(rec, copies, P, typed[k % typed.length]); ms.push(performance.now() - t0); }
+  ms.sort((a, b) => a - b);
+  const out = { towns: T.towns, largest: { bytes: biggest.size, npcs: rec.npcs.length, name: rec.name, medianMs: +ms[30].toFixed(2), p95Ms: +ms[57].toFixed(2), maxMs: +ms[59].toFixed(2) } };
+  for (const k of ['born', 'typed', 'famSurname', 'famGiven']) { const b = T[k]; out[k] = { tried: b.tried, refused: b.refused, share: +(100 * b.refused / Math.max(1, b.tried)).toFixed(3), byKind: b.byKind, top10: [...b.top].sort((x, y) => y[1] - x[1]).slice(0, 10), examples: b.examples.map(([n, r]) => `${n} <- ${r.kind}${r.readsAs ? ':readsAs' : ''} ${r.holder}`) }; }
+  out.storedNameCensus = Object.fromEntries([...CEN].sort((a, b) => b[1].tried - a[1].tried));
+  appendFileSync('s28-share.jsonl', `${JSON.stringify(out)}\n`);
+}, 7200000);

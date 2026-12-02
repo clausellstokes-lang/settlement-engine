@@ -32,6 +32,21 @@ describe('F3: the closed list of the copy\'s name references is the passes\' own
     expect(found.length, 'anchor: the scan reads the passes').toBeGreaterThanOrEqual(4);
     expect(found).toEqual([...PERSON_COPY_NAME_REFERENCES].sort());
   });
+  it('FINAL 6 (10), Y19: EVERY field of every pass\'s shape is CLASSIFIED, a name reference or a named non-name: a new field reds until someone classifies it, however its placeholder is worded', () => {
+    /** the fields that hold a sentence or a phrase the model writes, never an entity's name (each read from its pass, 2026-12-02) */
+    const NOT_NAMES = ['__opening.arrivalScene', '__opening.pressureSentence', '__opening.settlementReason', '__opening.historicalCharacter',
+      '__opening.prominentRelationshipPhrasing', 'coherenceNotes[].note', 'stress[].summary', 'stress[].crisisHook', 'powerStructure.factions[].desc',
+      'powerStructure.conflicts[].issue', 'powerStructure.conflicts[].stakes', 'powerStructure.conflicts[].recentConflict', 'history.description',
+      'institutions[].desc', 'npcs[].goalShort', 'npcs[].secretWhat', '__safety.viabilitySummary', '__safety.guardEffectivenessDesc', '__safety.safetyDesc',
+      '__safety.economicDragDesc', '__safety.desc', 'frictionPoints[].what', 'connectionsMap[].nature', 'dmCompass.twist', 'narrativeNotes.economics',
+      'narrativeNotes.services', 'narrativeNotes.power', 'narrativeNotes.defense', 'narrativeNotes.npcs', 'narrativeNotes.history', 'narrativeNotes.resources',
+      'narrativeNotes.viability', 'narrativeNotes.plot_hooks'];
+    const every = [...new Set(Object.values(REFINEMENT_PASSES).flatMap((spec) => [...String(spec.instruction).matchAll(/"([A-Za-z_]+)":\s*"<([^>"]*)>"/g)]
+      .map((m) => (/"items":\s*\[/.test(spec.instruction) ? `${spec.snapshotPath}[].${m[1]}` : `${spec.snapshotPath}.${m[1]}`))))].sort();
+    expect(every.length, 'anchor: the inventory reads the passes').toBeGreaterThanOrEqual(30);
+    expect(every, 'each field classified, no field twice').toEqual([...new Set([...PERSON_COPY_NAME_REFERENCES, ...NOT_NAMES])].sort());
+    expect([...PERSON_COPY_NAME_REFERENCES].filter((p) => NOT_NAMES.includes(p)), 'no field both').toEqual([]);
+  });
   it('no other prompt of the narrative server asks for a name in a shape (a pass outside REFINEMENT_PASSES would escape the list)', () => {
     const dir = 'supabase/functions/generate-narrative';
     const all = readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'))

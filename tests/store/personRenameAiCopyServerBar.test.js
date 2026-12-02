@@ -101,9 +101,11 @@ const settle = async () => { await S().applyCosmeticRename?.({ saveId: SAVE, old
 const record = () => clone(S().settlement);
 const copy = () => clone(S().savedSettlements.find((/** @type {any} */ e) => e.id === SAVE)?.aiData?.aiSettlement ?? null);
 const aiAll = () => clone(S().savedSettlements.find((/** @type {any} */ e) => e.id === SAVE)?.aiData ?? null);
-/** the names the rename leaves where they are, held by other entities (powers, institutions, services, quarters, the town; another person
- * of the exact name is renamed with him by the record's join, L2) @param {any} rec @param {number} _self */
-const othersHold = (rec, _self) => new Set([
+/** the names the rename leaves where they are, held by other entities (powers, institutions, services, quarters, the town; and, since
+ * K12-S33 (8), a TWIN: another card of the exact name, renamed apart by id, keeps it) @param {any} rec @param {number} self */
+const othersHold = (rec, self) => new Set([
+  // K12-S33 (8): ANOTHER CARD of the exact name (a twin) is renamed apart, so it holds the name the act leaves in place
+  ...(rec.npcs || []).filter((/** @type {any} */ n, /** @type {number} */ j) => j !== self && rec.npcs.filter((/** @type {any} */ m) => m.name === n.name).length > 1).map((/** @type {any} */ n) => n.name),
   ...(rec.powerStructure?.factions || []).flatMap((/** @type {any} */ f) => [f?.name, f?.faction]),
   ...(rec.institutions || []).map((/** @type {any} */ x) => x?.name),
   ...Object.values(rec.availableServices || {}).flatMap((/** @type {any} */ l) => (Array.isArray(l) ? l.map((x) => x?.name) : [])),
@@ -189,7 +191,7 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
     expect(ROWS.oldInAReference, 'in a name reference, after the free name, the drop, the drop then a free name').toEqual([]);
     expect(ROWS.doubled, 'a doubled bracket').toEqual([]);
   });
-  it('(4) the put-back: the copy the server built comes back byte for byte for 262 of 263 (the record\'s figure; the one is L2, V dp-city-143)', () => {
+  it('(4) the put-back: the copy the server built comes back byte for byte for 262 of 263; the one is V dp-city-143, where the drop made TWINS (K12-S33 (8): renamed apart by id, a reference by name alone names the twin still and stays)', () => {
     expect(ROWS.backNot, 'not byte for byte').toEqual(['V dp-city-143 Rong Xu (the lady)']);
     expect(ROWS.backByteForByte).toBe(262);
   });
@@ -202,8 +204,12 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
 });
 
 /**
- * The measured remainder of (1): none. (The cure of 2a3def61b left V dp-city-143's two leaves, "Rong Xu", where the plain Rong Xu
- * held the exact name too; the record's join by name renames BOTH cards there (L2), so every holder of the old name takes the new
- * one and the reference follows, as on the line: K12-S14's line column, PERSON-RENAME 3's call of 2026-12-01.)
+ * The measured remainder of (1): V dp-city-143's two leaves, "Rong Xu", where the plain Rong Xu holds the exact name too. Since
+ * K12-S33 (8) (the fourteenth chair's ruling on READER 124d's FINAL 6) TWINS ARE RENAMED APART BY ID: the renamed card moves, the
+ * twin keeps the name, and a reference by name alone names the twin still and stays (before, the record's join renamed BOTH cards,
+ * L2, and the reference followed them).
  */
-const LEFT_HELD_BY_ANOTHER = /** @type {string[]} */ ([]);
+const LEFT_HELD_BY_ANOTHER = /** @type {string[]} */ ([
+  'V dp-city-143 V B then put back Rong Xu (the lady): .connectionsMap[].from "Rong Xu"',
+  'V dp-city-143 V C dropped, then a free name Rong Xu (the lady): .connectionsMap[].from "Rong Xu"',
+]);

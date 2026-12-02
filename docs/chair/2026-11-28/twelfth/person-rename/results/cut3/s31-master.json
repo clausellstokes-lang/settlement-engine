@@ -1,0 +1,254 @@
+{
+ "master": "db832c892",
+ "towns": 128,
+ "people": 2588,
+ "bracketed": 10,
+ "T": {
+  "S free plain": {
+   "tried": 2578,
+   "refused": 2578,
+   "byKind": {
+    "text": 2578
+   }
+  },
+  "S free plain (no narration)": {
+   "tried": 2578,
+   "refused": 793,
+   "byKind": {
+    "text": 793
+   }
+  },
+  "L free plain": {
+   "tried": 2578,
+   "refused": 793,
+   "byKind": {
+    "text": 793
+   }
+  },
+  "L free plain (no narration)": {
+   "tried": 2578,
+   "refused": 793,
+   "byKind": {
+    "text": 793
+   }
+  },
+  "S free bracketed": {
+   "tried": 10,
+   "refused": 10,
+   "byKind": {
+    "text": 10
+   }
+  },
+  "S free bracketed (no narration)": {
+   "tried": 10,
+   "refused": 3,
+   "byKind": {
+    "text": 3
+   }
+  },
+  "L free bracketed": {
+   "tried": 10,
+   "refused": 3,
+   "byKind": {
+    "text": 3
+   }
+  },
+  "L free bracketed (no narration)": {
+   "tried": 10,
+   "refused": 3,
+   "byKind": {
+    "text": 3
+   }
+  },
+  "S drop bracketed": {
+   "tried": 10,
+   "refused": 10,
+   "byKind": {
+    "text": 10
+   }
+  },
+  "S drop bracketed (no narration)": {
+   "tried": 10,
+   "refused": 3,
+   "byKind": {
+    "text": 3
+   }
+  },
+  "L drop bracketed": {
+   "tried": 10,
+   "refused": 3,
+   "byKind": {
+    "text": 3
+   }
+  },
+  "L drop bracketed (no narration)": {
+   "tried": 10,
+   "refused": 3,
+   "byKind": {
+    "text": 3
+   }
+  }
+ },
+ "ex": {
+  "S free plain": [
+   "Asger Torvaldsson <- text Asger Torvaldsson",
+   "Frigg Halfdarson <- text Frigg Halfdarson",
+   "Hrolf Þorkellsson <- text Hrolf Þorkellsson",
+   "Þorbjörg Finsson <- text Þorbjörg Finsson"
+  ],
+  "S free plain (no narration)": [
+   "Asger Torvaldsson <- text Asger Torvaldsson",
+   "Frigg Halfdarson <- text Frigg Halfdarson",
+   "Myrkjartan Thorsson <- text Myrkjartan Thorsson",
+   "Asger Ljotsson <- text Asger Ljotsson"
+  ],
+  "L free plain": [
+   "Asger Torvaldsson <- text Asger Torvaldsson",
+   "Frigg Halfdarson <- text Frigg Halfdarson",
+   "Myrkjartan Thorsson <- text Myrkjartan Thorsson",
+   "Asger Ljotsson <- text Asger Ljotsson"
+  ],
+  "L free plain (no narration)": [
+   "Asger Torvaldsson <- text Asger Torvaldsson",
+   "Frigg Halfdarson <- text Frigg Halfdarson",
+   "Myrkjartan Thorsson <- text Myrkjartan Thorsson",
+   "Asger Ljotsson <- text Asger Ljotsson"
+  ],
+  "S free bracketed": [
+   "Zayn al-Yafi (Royal Envoy) <- text Zayn al-Yafi (Royal Envoy)",
+   "Zayn al-Yafi (Reeve) <- text Zayn al-Yafi (Reeve)",
+   "Yusuf al-Wahabi (Notary/Scrivener) <- text Yusuf al-Wahabi (Notary/Scrivener)",
+   "Yusuf al-Wahabi (Lord/Lady of the Manor) <- text Yusuf al-Wahabi (Lord/Lady of the Manor)"
+  ],
+  "S drop bracketed": [
+   "Zayn al-Yafi (Royal Envoy) <- text Zayn al-Yafi (Royal Envoy)",
+   "Zayn al-Yafi (Reeve) <- text Zayn al-Yafi (Reeve)",
+   "Yusuf al-Wahabi (Notary/Scrivener) <- text Yusuf al-Wahabi (Notary/Scrivener)",
+   "Yusuf al-Wahabi (Lord/Lady of the Manor) <- text Yusuf al-Wahabi (Lord/Lady of the Manor)"
+  ],
+  "S free bracketed (no narration)": [
+   "Yusuf al-Wahabi (Notary/Scrivener) <- text Yusuf al-Wahabi (Notary/Scrivener)",
+   "Yusuf al-Wahabi (Lord/Lady of the Manor) <- text Yusuf al-Wahabi (Lord/Lady of the Manor)",
+   "Charis Exazenos (Duke/Duchess) <- text Charis Exazenos (Duke/Duchess)"
+  ],
+  "L free bracketed": [
+   "Yusuf al-Wahabi (Notary/Scrivener) <- text Yusuf al-Wahabi (Notary/Scrivener)",
+   "Yusuf al-Wahabi (Lord/Lady of the Manor) <- text Yusuf al-Wahabi (Lord/Lady of the Manor)",
+   "Charis Exazenos (Duke/Duchess) <- text Charis Exazenos (Duke/Duchess)"
+  ],
+  "L free bracketed (no narration)": [
+   "Yusuf al-Wahabi (Notary/Scrivener) <- text Yusuf al-Wahabi (Notary/Scrivener)",
+   "Yusuf al-Wahabi (Lord/Lady of the Manor) <- text Yusuf al-Wahabi (Lord/Lady of the Manor)",
+   "Charis Exazenos (Duke/Duchess) <- text Charis Exazenos (Duke/Duchess)"
+  ],
+  "S drop bracketed (no narration)": [
+   "Yusuf al-Wahabi (Notary/Scrivener) <- text Yusuf al-Wahabi (Notary/Scrivener)",
+   "Yusuf al-Wahabi (Lord/Lady of the Manor) <- text Yusuf al-Wahabi (Lord/Lady of the Manor)",
+   "Charis Exazenos (Duke/Duchess) <- text Charis Exazenos (Duke/Duchess)"
+  ],
+  "L drop bracketed": [
+   "Yusuf al-Wahabi (Notary/Scrivener) <- text Yusuf al-Wahabi (Notary/Scrivener)",
+   "Yusuf al-Wahabi (Lord/Lady of the Manor) <- text Yusuf al-Wahabi (Lord/Lady of the Manor)",
+   "Charis Exazenos (Duke/Duchess) <- text Charis Exazenos (Duke/Duchess)"
+  ],
+  "L drop bracketed (no narration)": [
+   "Yusuf al-Wahabi (Notary/Scrivener) <- text Yusuf al-Wahabi (Notary/Scrivener)",
+   "Yusuf al-Wahabi (Lord/Lady of the Manor) <- text Yusuf al-Wahabi (Lord/Lady of the Manor)",
+   "Charis Exazenos (Duke/Duchess) <- text Charis Exazenos (Duke/Duchess)"
+  ]
+ },
+ "homes": [
+  [
+   ".npcs[].secret.what",
+   {
+    "n": 639,
+    "ex": "dp-city-24 \"Asger Torvaldsson\": Knows something about Asger Torvaldsson that Asger Torvaldsson believes no one else knows, and has been deciding for months whether to use it"
+   }
+  ],
+  [
+   ".factions[].members[].secret.what",
+   {
+    "n": 639,
+    "ex": "dp-city-24 \"Asger Torvaldsson\": Knows something about Asger Torvaldsson that Asger Torvaldsson believes no one else knows, and has been deciding for months whether to use it"
+   }
+  ],
+  [
+   ".npcs[].secret.stakes",
+   {
+    "n": 215,
+    "ex": "dp-city-24 \"Asger Torvaldsson\": Asger Torvaldsson would move against them immediately if they suspected"
+   }
+  ],
+  [
+   ".factions[].members[].secret.stakes",
+   {
+    "n": 215,
+    "ex": "dp-city-24 \"Asger Torvaldsson\": Asger Torvaldsson would move against them immediately if they suspected"
+   }
+  ],
+  [
+   ".prominentRelationship.full",
+   {
+    "n": 154,
+    "ex": "dp-metropolis-30 \"Yang Zhou\": The line between Fang Li's authority and Yang Zhou's has been redrawn four times and honoured never. Each keeps the map that favours them."
+   }
+  ],
+  [
+   ".prominentRelationship.phrasing",
+   {
+    "n": 148,
+    "ex": "dp-metropolis-30 \"Yang Zhou\": Yang Zhou has begun drilling in the square without asking. Fang Li has begun writing letters to the capital."
+   }
+  ],
+  [
+   ".prominentRelationship.tension",
+   {
+    "n": 132,
+    "ex": "dp-metropolis-30 \"Yang Zhou\": Yang Zhou has begun drilling in the square without asking. Fang Li has begun writing letters to the capital."
+   }
+  ],
+  [
+   ".pressureSentence",
+   {
+    "n": 102,
+    "ex": "dp-metropolis-30 \"Yang Zhou\": Yang Zhou's relationship with Lingling Yamada is more complicated than their public roles suggest. Yang Zhou and Lingling Yamada will both present proposals at "
+   }
+  ],
+  [
+   ".prominentRelationship.npc2",
+   {
+    "n": 77,
+    "ex": "dp-metropolis-30 \"Yang Zhou\": Yang Zhou"
+   }
+  ],
+  [
+   ".prominentRelationship.npc1",
+   {
+    "n": 77,
+    "ex": "dp-metropolis-30 \"Fang Li\": Fang Li"
+   }
+  ]
+ ],
+ "third": {
+  "n": 128,
+  "refused": 0,
+  "oldestBefore": 1075,
+  "oldestAfter": 1075,
+  "xBefore": 765,
+  "xAfter": 128,
+  "thirdAfter": 637,
+  "othersMoved": 0,
+  "town2": {
+   "P": "Koharu Tang",
+   "X": "Odalric Venn",
+   "third": "Brannoc Hale",
+   "refused": false,
+   "oldestBefore": 5,
+   "oldestAfter": 5,
+   "xBefore": 5,
+   "xAfter": 1,
+   "thirdAfter": 4,
+   "othersMoved": 0
+  }
+ }
+}

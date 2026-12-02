@@ -274,14 +274,15 @@ describe('K12-S14: where ANOTHER entity held the person\'s exact old name, the c
   it('C dp-thorp-109: the town also named "Gregor Weber": the reference is left as it stood; the card follows', async () => {
     await leftFor((rec) => { rec.name = 'Gregor Weber'; });
   });
-  it('C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): the record\'s join by name renames both cards (L2), so every holder of the old name takes the new one, and the reference follows them, as on the line', async () => {
+  it('C dp-thorp-109: ANOTHER PERSON of the exact name (two "Gregor Weber"): K12-S33 (8): ONE is renamed apart by its id (the old L2 renamed both); the twin still bears the old name, so the reference by name alone is left as it stood, naming it', async () => {
     const rec = clone(born.thorp109); rec.npcs = [...rec.npcs, { ...clone(rec.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber')), id: 'npc_second_gregor' }];
     const c0 = clone(rec);
     REFINEMENT_PASSES.connectionsMap.apply(c0, { items: [{ from: 'Gregor Weber', to: 'Florentin Schneider', via: '', nature: 'owes money to' }] });
     open(rec, c0);
     await renameAsTheLineWhereRefused(useStore, idx(record(), 'Gregor Weber'), NEW); await settle();
-    expect(record().npcs.filter((/** @type {any} */ n) => n.name === NEW).length, 'the premise: the record renames both (L2)').toBe(2);
-    expect(copy().connectionsMap[0].from, 'the reference follows every holder of the old name').toBe(NEW);
+    expect(record().npcs.filter((/** @type {any} */ n) => n.name === NEW).length, 'the card renamed apart').toBe(1);
+    expect(record().npcs.filter((/** @type {any} */ n) => n.name === 'Gregor Weber').length, 'the twin keeps its name').toBe(1);
+    expect(copy().connectionsMap[0].from, 'the reference by name alone stays: it names the twin still').toBe('Gregor Weber');
   });
 });
 

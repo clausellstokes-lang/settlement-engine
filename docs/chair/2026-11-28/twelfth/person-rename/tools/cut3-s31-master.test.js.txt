@@ -1,0 +1,76 @@
+// PERSON-RENAME 4, K12-S31: CAN A TOWN SAVED BY PRODUCTION's TREE (master db832c892) BE IN A STATE WHERE THE TIP's GUARD REFUSES
+// THE PUT-BACK? In one process: master's own birth and its two person-rename lanes, then the tip's guard asked for the name back.
+//   lane S (the store: the card editor's free-cascade field, renameNPC): master's applyNpcRenameToSettlement; the AI copy UNTOUCHED
+//     (master's renameNpcImpl calls no copy pass);
+//   lane L (the Library's "Edit names"): master's npcRenameChanges, then master's applyRenameToAiData on the copy (plain text).
+// Acts: the drop (a bracketed person to his bare base), and a free name ("Odalric Venn"), for every person of the bar's 128 towns.
+// The copy at narration: the record's deep clone (the copy IS the record's clone with prose refined in place). FACTS only.
+import { it } from 'vitest';
+import { appendFileSync } from 'node:fs';
+const M = '<scratchpad>/m/src';
+const { generateSettlementPipeline } = await import(`${M}/generators/generateSettlementPipeline.js`);
+const { birthConfig, loadGenerationLawPayloads } = await import(`${M}/domain/density/densityCreateBoundary.js`);
+const mf = await import(`${M}/domain/factionRename.js`);
+const mn = await import(`${M}/lib/narrativeMutations.js`);
+import { personNameRefusal } from './src/domain/personRename.js';
+import { applyPersonRename } from './src/domain/factionRename.js';
+const SEEDS = {
+  C: ['dp-city-24', 'dp-city-66', 'dp-metropolis-18', 'dp-metropolis-30', 'dp-metropolis-84', 'dp-metropolis-132', 'dp-metropolis-138', 'dp-metropolis-144', 'dp-hamlet-118', 'dp-hamlet-139', 'dp-village-63', 'dp-town-2', 'dp-town-3', 'dp-city-4', 'dp-city-8', 'dp-city-14', 'dp-city-15', 'dp-city-16', 'dp-city-19', 'dp-city-21', 'dp-city-29', 'dp-city-37', 'dp-city-40', 'dp-city-47', 'dp-city-50', 'dp-city-55', 'dp-city-77', 'dp-city-98', 'dp-city-122', 'dp-city-124', 'dp-city-135', 'dp-city-137', 'dp-city-146', 'dp-metropolis-5', 'dp-metropolis-7', 'dp-metropolis-17', 'dp-metropolis-19', 'dp-metropolis-23', 'dp-metropolis-28', 'dp-metropolis-29', 'dp-metropolis-37', 'dp-metropolis-50', 'dp-metropolis-52', 'dp-metropolis-67', 'dp-metropolis-73', 'dp-metropolis-81', 'dp-metropolis-82', 'dp-metropolis-87', 'dp-metropolis-89', 'dp-metropolis-98', 'dp-metropolis-99', 'dp-metropolis-100', 'dp-metropolis-101', 'dp-metropolis-117', 'dp-metropolis-121', 'dp-metropolis-130', 'dp-metropolis-135', 'dp-metropolis-137', 'dp-metropolis-140', 'dp-metropolis-141', 'dp-metropolis-149'],
+  V: ['dp-city-24', 'dp-city-66', 'dp-city-78', 'dp-city-108', 'dp-city-132', 'dp-metropolis-72', 'dp-metropolis-78', 'dp-metropolis-120', 'dp-hamlet-7', 'dp-hamlet-118', 'dp-village-91', 'dp-village-99', 'dp-town-11', 'dp-town-19', 'dp-town-35', 'dp-town-63', 'dp-town-67', 'dp-town-116', 'dp-town-137', 'dp-town-142', 'dp-town-148', 'dp-city-5', 'dp-city-8', 'dp-city-15', 'dp-city-16', 'dp-city-19', 'dp-city-21', 'dp-city-37', 'dp-city-50', 'dp-city-65', 'dp-city-69', 'dp-city-91', 'dp-city-92', 'dp-city-98', 'dp-city-106', 'dp-city-128', 'dp-city-135', 'dp-city-143', 'dp-city-146', 'dp-city-149', 'dp-metropolis-7', 'dp-metropolis-9', 'dp-metropolis-19', 'dp-metropolis-29', 'dp-metropolis-31', 'dp-metropolis-43', 'dp-metropolis-55', 'dp-metropolis-57', 'dp-metropolis-64', 'dp-metropolis-65', 'dp-metropolis-74', 'dp-metropolis-81', 'dp-metropolis-82', 'dp-metropolis-86', 'dp-metropolis-87', 'dp-metropolis-98', 'dp-metropolis-100', 'dp-metropolis-101', 'dp-metropolis-113', 'dp-metropolis-116', 'dp-metropolis-117', 'dp-metropolis-118', 'dp-metropolis-130', 'dp-metropolis-134', 'dp-metropolis-135', 'dp-metropolis-146', 'dp-metropolis-149'],
+};
+const PLAN_V = (settType) => ({ settType, population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+const birth = (plan, seed) => { const settType = seed.split('-')[1]; return generateSettlementPipeline(birthConfig(plan === 'C' ? { settType } : PLAN_V(settType)), null, { seed, customContent: {} }); };
+const clone = (v) => JSON.parse(JSON.stringify(v));
+const BR = /^(.*\S)\s*\(([^()]+)\)$/;
+const leaves = (v, p = '', out = []) => { if (typeof v === 'string') out.push([p, v]); else if (Array.isArray(v)) v.forEach((x, i) => leaves(x, `${p}[${i}]`, out)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leaves(x, `${p}.${k}`, out); return out; };
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const whole = (t) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(t)}(?![\\p{L}\\p{N}])`, 'u');
+const holding = (rec, name) => leaves(rec).filter(([, t]) => whole(name).test(t)).map(([q]) => q);
+it('master', async () => {
+  await loadGenerationLawPayloads();
+  const T = {}; const ex = {};
+  const tally = (k, r) => { T[k] = T[k] || { tried: 0, refused: 0, byKind: {} }; T[k].tried += 1; if (r) { T[k].refused += 1; T[k].byKind[r.kind] = (T[k].byKind[r.kind] || 0) + 1; if (!ex[k] || ex[k].length < 4) (ex[k] = ex[k] || []).push(`${r.name} <- ${r.kind} ${r.holder}`); } };
+  let towns = 0; let people = 0; let bracketed = 0; const HOMES = {}; const THIRD = { n: 0 };
+  for (const plan of ['C', 'V']) for (const seed of SEEDS[plan]) {
+    const born = birth(plan, seed); towns += 1;
+    for (const p of born.npcs || []) {
+      const P = String(p?.name || '').trim(); if (!P) continue; people += 1;
+      const m = BR.exec(P); if (m) bracketed += 1;
+      const acts = [['free', 'Odalric Venn']]; if (m) acts.push(['drop', m[1]]);
+      for (const [act, X] of acts) {
+        // lane S
+        const rs = clone(born); const cs = clone(born);
+        const outS = mf.applyNpcRenameToSettlement(rs, P, X);
+        if (!outS.changed) { tally(`S ${act} master moved nothing`, null); continue; }
+        tally(`S ${act}${m ? ' bracketed' : ' plain'}`, personNameRefusal(rs, { aiSettlement: cs, aiDailyLife: null }, X, P));
+        const rS = personNameRefusal(rs, null, X, P);
+        tally(`S ${act}${m ? ' bracketed' : ' plain'} (no narration)`, rS);
+        if (rS && act === 'free') { // (b) the homes of what still refuses: the leaves holding the old name outside his keyed homes
+          const self = rs.npcs.find((n) => n.name === X)?.id;
+          for (const [q, t] of leaves(rs)) if (whole(P).test(t)) {
+            const g = q.replace(/\[\d+\]/g, '[]'); const i = Number((q.match(/^\.(?:npcs|relationships)\[(\d+)\]/) || [])[1]);
+            const e = q.startsWith('.relationships[') ? rs.relationships[i] : null; const c = q.startsWith('.npcs[') ? rs.npcs[i] : null;
+            if (e && [e.from, e.to, e.npc1Id, e.npc2Id].includes(self)) continue; if (c && c.id === self) continue;
+            HOMES[g] = HOMES[g] || { n: 0, ex: `${seed} "${P}": ${t.slice(0, 160)}` }; HOMES[g].n += 1;
+          }
+        }
+        if (act === 'free' && P === String(born.npcs[0]?.name || '').trim()) { // (a) at the tip (each town's first person), a rename to a THIRD fresh name: what moves, what stays, another entity untouched
+          const third = 'Brannoc Hale'; const before = JSON.parse(JSON.stringify(rs));
+          const others = [...new Set([...rs.npcs.filter((n) => n.name !== X).map((n) => n.name), ...(rs.institutions || []).map((x) => x?.name), rs.name].filter(Boolean))];
+          const out = applyPersonRename(rs, X, third);
+          const row = { refused: !!out.refused, oldestBefore: holding(before, P).length, oldestAfter: holding(rs, P).length, xBefore: holding(before, X).length, xAfter: holding(rs, X).length, thirdAfter: holding(rs, third).length,
+            othersMoved: others.filter((o) => holding(before, o).join('|') !== holding(rs, o).join('|')).length };
+          THIRD.n += 1; for (const k of Object.keys(row)) THIRD[k] = (THIRD[k] || 0) + Number(row[k]);
+          if (seed === 'dp-town-2' && P === born.npcs[0].name) THIRD.town2 = { P, X, third, ...row };
+        }
+        // lane L
+        const ch = mf.npcRenameChanges(clone(born), P, X);
+        const rl = { ...clone(born), ...ch.changes };
+        const al = mn.applyRenameToAiData({ aiSettlement: clone(born), aiDailyLife: null }, P, X);
+        tally(`L ${act}${m ? ' bracketed' : ' plain'}`, personNameRefusal(rl, al, X, P));
+        tally(`L ${act}${m ? ' bracketed' : ' plain'} (no narration)`, personNameRefusal(rl, null, X, P));
+      }
+    }
+  }
+  appendFileSync('<scratchpad>/s31-master.json', JSON.stringify({ master: 'db832c892', towns, people, bracketed, T, ex, homes: Object.entries(HOMES).sort((a, b) => b[1].n - a[1].n).slice(0, 12), third: THIRD }, null, 1) + '\n');
+}, 7200000);

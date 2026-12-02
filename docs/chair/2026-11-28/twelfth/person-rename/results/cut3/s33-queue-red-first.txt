@@ -1,0 +1,42 @@
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "cause": "player_action",
+        "description": undefined,
+        "id": "ev_1796199825504_ri7e",
+        "partyCaused": undefined,
+        "payload": Object {
+          "importance": "notable",
+        },
+        "targetId": "Odalric Venn",
+        "type": "ADD_NPC",
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/components/personNamingRefusal.test.jsx:117:34
+    115|     fireEvent.change(screen.getByPlaceholderText(EVENT_REGISTRY.ADD_NP…
+    116|     fireEvent.click(screen.getByRole('button', { name: /Apply to Timel…
+    117|     expect(state.applyEvent).not.toHaveBeenCalled();
+       |                                  ^
+    118|     expect(container.textContent).toContain('✕ The world refuses: Odal…
+    119|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  08:23:42
+   Duration  3.90s (transform 1.42s, setup 80ms, import 1.90s, tests 1.17s, environment 602ms)
+
+[gate-tail] end:  08:23:46 up  5:58,  0 user,  load average: 1.57, 1.48, 1.39
+[gate-tail] full log: /tmp/gate-tail.7725.log
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)

@@ -6,7 +6,12 @@
 //       living person's given name> Hale");
 //   (2) CONSERVATION after every act: for every OTHER entity (every other card by id, every house, power label, quarter, the town),
 //       the set of leaves (record and AI copy, by path) that hold its name whole-word equals birth's (`cons`: the names that moved);
-//   (3) MAXLEN 3 by default (the letters grew; the run stays one plan's hour).
+//   (3) MAXLEN 3 by default (the letters grew; the run stays one plan's hour);
+//   (4) K12-S29 (2): EVERY NAMED ACT WITH ITS EXPECTED OUTCOME, tried at every node: ALLOWED f, fr, g, xb, fs, fg and the put-back P;
+//       REFUSED x (another's exact name), b (another's full name minus its bracket), rd (the reverse door: "<a living person's
+//       name> (the smith)"), w1, w2, in (a house), pw, q, t, sv (a service's name), ev (a history event's name), wd (a prose word
+//       no entity holds), and each lookup variant of x: lc (lower case), ds (a doubled space), nb (a no-break space), tb (a tab).
+//       A row whose outcome differs from its letter's is `mismatch`.
 // FACTS only, no verdict.
 import { it, vi } from 'vitest';
 import { appendFileSync, readFileSync } from 'node:fs';
@@ -16,6 +21,7 @@ import { useStore } from '../../src/store/index.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { scrubClerkRegister } from '../../src/lib/ai.js';
+import { storedNamesOf } from '../../src/domain/townRename.js';
 import { REFINEMENT_PASSES } from '../../supabase/functions/generate-narrative/prompts.ts';
 import { wrapEntityRefsInProse } from '../../supabase/functions/generate-narrative/entityRefWrapper.ts';
 
@@ -117,7 +123,15 @@ it('the walk, every act order up to MAXLEN', async () => {
       const qn = (born.spatialLayout?.quarters || []).map((x) => String(x?.name || '').trim()).find(Boolean); if (qn) N.q = qn;
       if (String(born.name || '').trim()) N.t = String(born.name).trim();
       N.g = 'Brannoc Hale'; N.xb = `${base} (the cook)`;
-      if (two[0]) { N.fs = `Odalric ${two[0].split(' ')[1]}`; N.fg = `${two[0].split(' ')[0]} Hale`; }
+      if (two[0]) { N.fs = `Odalric ${two[0].split(' ')[1]}`; N.fg = `${two[0].split(' ')[0]} Hale`; N.rd = `${two[0]} (the smith)`; }
+      const svc = Object.values(born.availableServices || {}).flat().map((x) => String(x?.name || '').trim()).find(Boolean); if (svc) N.sv = svc;
+      const evs = []; (function ev(v, k) { if (typeof v === 'string') { if (k === 'eventName' && v.trim()) evs.push(v.trim()); return; } if (Array.isArray(v)) v.forEach((x) => ev(x, k)); else if (v && typeof v === 'object') for (const [kk, x] of Object.entries(v)) ev(x, kk); })(born, ''); if (evs[0]) N.ev = evs[0];
+      // a prose word no entity holds, standing OUTSIDE every stored name (inside one it is shielded, K12-S29 (ii), and allowed)
+      const stored = storedNamesOf(born).sort((a, b) => b.length - a.length);
+      const bare = leaves(born).map(([, t]) => stored.reduce((acc, n) => acc.split(n).join(' '), t)).join('\u0000');
+      const wd = ['Harvest', 'Watch', 'Market', 'Council', 'Power', 'Temple', 'Guild', 'Crown', 'River', 'Old'].find((w) => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'u').test(bare) && !people.some((n) => n.split(/\s+/).includes(w))); if (wd) N.wd = wd;
+      N.lc = Q.toLowerCase(); N.ds = Q.replace(' ', '  '); N.nb = Q.replace(' ', '\u00a0'); N.tb = Q.replace(' ', '\t');
+      const ALLOWED = new Set(['f', 'fr', 'g', 'xb', 'fs', 'fg', 'P']); if (Q === base) ALLOWED.delete('xb'); // beside an unbracketed namesake, base plus a bracket IS the reverse door
       const copy0 = narrate(born, P, Q);
       openState({ settlement: born, campaignState: { phase: 'draft', eventLog: [], systemState: {}, editedAt: null }, aiData: { narrativeMode: 'narrated', aiSettlement: copy0, aiDailyLife: null } });
       const st0 = snap();
@@ -185,7 +199,7 @@ it('the walk, every act order up to MAXLEN', async () => {
         nodes += 1;
         return o;
       };
-      const LET = ['f', 'fr', 'g', 'xb', 'fs', 'fg', 'b', 'P', 'x', 'w1', 'w2', 'in', 'pw', 'q', 't'].filter((k) => N[k] && (!process.env.ONLYLET || process.env.ONLYLET.split(',').includes(k)));
+      const LET = ['f', 'fr', 'g', 'xb', 'fs', 'fg', 'b', 'P', 'x', 'rd', 'w1', 'w2', 'in', 'pw', 'q', 't', 'sv', 'ev', 'wd', 'lc', 'ds', 'nb', 'tb'].filter((k) => N[k] && (!process.env.ONLYLET || process.env.ONLYLET.split(',').includes(k)));
       const rows = [];
       const dfs = async (st, s) => {
         for (const k of LET) {
@@ -196,11 +210,11 @@ it('the walk, every act order up to MAXLEN', async () => {
           const at = S().settlement.npcs.findIndex((n) => n.id === id);
           const out = await S().renameNPC(at, N[k]); await settle();
           if (out && typeof out === 'object' && out.refused) {
-            rows.push({ s: [...s, k].join('>'), n: s.length + 1, refused: out.refused, equal: sha([S().settlement, entryOf()?.campaignState ?? null, entryOf()?.aiData ?? null]) === before });
+            rows.push({ s: [...s, k].join('>'), n: s.length + 1, refused: out.refused, equal: sha([S().settlement, entryOf()?.campaignState ?? null, entryOf()?.aiData ?? null]) === before, mismatch: ALLOWED.has(k) });
             continue;
           }
           const next = snap();
-          rows.push(check(next, [...s, k]));
+          rows.push({ ...check(next, [...s, k]), mismatch: !ALLOWED.has(k) });
           if (s.length + 1 < MAXLEN) await dfs(next, [...s, k]);
         }
       };

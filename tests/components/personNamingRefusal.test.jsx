@@ -97,6 +97,43 @@ describe('the event composer refuses at authoring, in its own box; nothing reach
   });
 });
 
+describe('FINAL 6 (7), K12-S33: AT AUTHORING THE GUARD READS THE QUEUE TOO (a clock-bound town\'s queued newcomers count as held)', () => {
+  const queued = (...events) => ({ activeSaveId: 'save-1', campaigns: [{ id: 'c1', worldState: { pendingEvents: [
+    ...events.map((event, i) => ({ queueId: `q${i}`, saveId: 'save-1', event })),
+    { queueId: 'qx', saveId: 'save-OTHER', event: { type: 'ADD_NPC', targetId: 'Brannoc Hale' } }] } }] });
+  test('the domain: a name already queued for another person here is held; another save\'s queue is not read; a bare base of a queued name is a form', () => {
+    const st = queued({ type: 'ADD_NPC', targetId: 'Odalric Venn (the cook)' });
+    expect(eventsNamingCollision(TOWN(), [{ type: 'ADD_NPC', targetId: 'Odalric Venn (the cook)' }], st)?.collision).toMatchObject({ name: 'Odalric Venn (the cook)', held: true, kind: 'person' });
+    expect(eventsNamingCollision(TOWN(), [{ type: 'ADD_NPC', targetId: 'Odalric Venn' }], st)?.collision).toMatchObject({ name: 'Odalric Venn', holder: 'Odalric Venn (the cook)' });
+    expect(eventsNamingCollision(TOWN(), [{ type: 'ADD_NPC', targetId: 'Brannoc Hale' }], st), 'another save\'s queue').toBe(null);
+    expect(eventsNamingCollision(TOWN(), [{ type: 'ADD_NPC', targetId: 'Odalric Venn (the cook)' }], null), 'no state, no queue').toBe(null);
+    // K12-S34 (3): the lookup arm reads the queue too: a case or spacing variant of a queued name
+    for (const v of ['odalric venn (the cook)', 'Odalric  Venn (the cook)']) expect(eventsNamingCollision(TOWN(), [{ type: 'ADD_NPC', targetId: v }], st)?.collision, v).toMatchObject({ holder: 'Odalric Venn (the cook)' });
+  });
+  test('the composer\'s Apply: a second naming of a queued name is refused with the sentence, nothing reaches the store', () => {
+    state = baseState(queued({ type: 'ADD_NPC', targetId: 'Odalric Venn' }));
+    const { container } = render(<EventComposer />);
+    fireEvent.change(screen.getByLabelText('Event type'), { target: { value: 'ADD_NPC' } });
+    fireEvent.change(screen.getByPlaceholderText(EVENT_REGISTRY.ADD_NPC.targetPrompt), { target: { value: 'Odalric Venn' } });
+    fireEvent.click(screen.getByRole('button', { name: /Apply to Timeline/ }));
+    expect(state.applyEvent).not.toHaveBeenCalled();
+    expect(container.textContent).toContain('✕ The world refuses: Odalric Venn is already the name of another person here, so the new person needs another name.');
+  });
+});
+
+describe('FINAL 6 (10), Y15: the batch cart reads the TOWN, not only its own newcomers', () => {
+  test('a cart of ONE newcomer named for another\'s bare base ("Fang Sun") applies nothing and says the line', () => {
+    state = baseState();
+    const { container } = render(<EventComposer />);
+    fireEvent.change(screen.getByLabelText('Event type'), { target: { value: 'ADD_NPC' } });
+    fireEvent.change(screen.getByPlaceholderText(EVENT_REGISTRY.ADD_NPC.targetPrompt), { target: { value: 'Fang Sun' } });
+    fireEvent.click(screen.getByRole('button', { name: /Add to batch/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Apply 1 to timeline/ }));
+    expect(state.applyEventBatch).not.toHaveBeenCalled();
+    expect(container.textContent).toContain(`✕ ${B}`);
+  });
+});
+
 describe('K12-S26: the composer reads the save\'s AI copy too (a name only the narration uses)', () => {
   const typeName = (name) => {
     fireEvent.change(screen.getByLabelText('Event type'), { target: { value: 'ADD_NPC' } });

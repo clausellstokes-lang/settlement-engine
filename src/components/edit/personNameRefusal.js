@@ -12,8 +12,9 @@
  * Pure: no store, no clock.
  */
 import { t } from '../../copy/index.js';
-import { personNamingCollision } from '../../domain/personRename.js';
-import { findNpc, labelFromTarget } from '../../domain/events/mutateHelpers.js';
+import { newPersonNameOf, personNamingCollision } from '../../domain/personRename.js';
+
+export { newPersonNameOf }; // FINAL 6 (7): moved to the domain (the queue's reader needs it); kept here for its callers
 
 /** the words for whom a held name names, by the domain's `kind` (each key spelled whole, for the copy-key walker) @param {string} kind */
 const whoOf = (kind) => ({
@@ -45,18 +46,6 @@ export function namingTakenLine(collision) {
   return collision.held
     ? t('edit.dialog.namingRefusedHeld', { name: collision.name, who: whoOf(collision.kind) })
     : t('edit.dialog.namingRefusedForm', { name: collision.name, holder: collision.holder });
-}
-
-/**
- * The name an event would give a NEW person, exactly as the mutator writes it (`mutateEntities.js :: addNpc`,
- * `assignNpcMutation`), or '' where the event names no new person.
- * @param {any} settlement @param {any} event @returns {string}
- */
-export function newPersonNameOf(settlement, event) {
-  if (!event || typeof event !== 'object') return '';
-  if (event.type === 'ADD_NPC') return String(labelFromTarget(event.targetId) || event.payload?.name || '');
-  if (event.type === 'ASSIGN_NPC_TO_ROLE' && settlement && !findNpc(settlement, event.targetId)) return String(labelFromTarget(event.targetId) || '');
-  return '';
 }
 
 /**

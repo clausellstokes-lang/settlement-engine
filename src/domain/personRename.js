@@ -9,7 +9,8 @@
  */
 import { bareNameOf, qualifiedPossessiveOf } from '../data/people/personMention.js'; // K12-S2: the printed forms, by the leaf that prints them
 import { otherNamesOf, printedFormsOf, ruleOf, stepOver, storedNamesOf, storedShieldsOf, text } from './townRename.js';
-import { slugify } from '../kernel/slugify.js'; // K12-S25: the kernel's slug, the coarsest fold any person lookup by name makes
+import { slugify } from '../kernel/slugify.js';
+import { findNpc, labelFromTarget } from './events/mutateHelpers.js'; // FINAL 6 (7): the name an authored event gives a new person, as the mutator writes it // K12-S25: the kernel's slug, the coarsest fold any person lookup by name makes
 
 /** @typedef {import('./townRename.js').RenameStep} RenameStep */
 
@@ -245,6 +246,9 @@ const STAND_IN = '';
 const NEXT_STAND_IN = '\uF8FE';
 /** the mask's range (`townRename.js :: MASK_RANGE`): a string holding it is one the rule leaves alone */
 const MASK = /[\uE000-\uE0FF]/u;
+/** THE AI COPY's HOMES A PERSON's RENAME RUNS OVER (`lib/narrativeMutations.js :: applyPersonRenameToAiData`; K12-S34 (4): one list, the
+ * guard's text arm reads the record and these; a partner town's only person-rename is its contact keys, by equality, no text) */
+export const PERSON_COPY_TEXT_HOMES = Object.freeze(['aiSettlement', 'aiDailyLife']);
 
 /**
  * THE SAME GUARD AT A DOOR THAT GIVES A NEW PERSON A NAME (K12-S22 (3), K12-S23: the editor's add-person decree; the event that
@@ -258,8 +262,49 @@ const MASK = /[\uE000-\uE0FF]/u;
  */
 export function personNamingCollision(settlement, newName, copies = null) {
   if (!settlement || typeof settlement !== 'object') return null;
-  const rec = /** @type {Record<string, unknown>} */ (settlement);
+  // FINAL 6 (7), K12-S33: a newcomer already QUEUED on this town (a clock-bound town's `worldState.pendingEvents`, drained at the
+  // tick) stands in the town as a card: a second naming of that name, or of its form, is refused at authoring like any other
+  const rec = /** @type {Record<string, unknown>} */ (withQueuedNewcomers(settlement, copies));
   return personNameRefusal({ ...rec, npcs: [...(Array.isArray(rec.npcs) ? rec.npcs : []), { name: STAND_IN }] }, copies, STAND_IN, newName);
+}
+
+/**
+ * The name an event would give a NEW person, exactly as the mutator writes it (`events/mutateEntities.js :: addNpc`,
+ * `assignNpcMutation`), or '' where the event names no new person.
+ * @param {any} settlement @param {any} event @returns {string}
+ */
+export function newPersonNameOf(settlement, event) {
+  if (!event || typeof event !== 'object') return '';
+  if (event.type === 'ADD_NPC') return String(labelFromTarget(event.targetId) || event.payload?.name || '');
+  if (event.type === 'ASSIGN_NPC_TO_ROLE' && settlement && !findNpc(settlement, event.targetId)) return String(labelFromTarget(event.targetId) || '');
+  return '';
+}
+
+/**
+ * THE QUEUED NEWCOMERS OF THE SAVE ON SCREEN (FINAL 6 (7), K12-S33): the events a clock-bound town has queued on its campaign
+ * (`worldState.pendingEvents`, entries `{ saveId, event }`), in queue order, read from the store's state at authoring; never at
+ * the drain, which replays what was authored (K12-S23).
+ * @param {unknown} state the store's state (`activeSaveId`, `campaigns`) @returns {any[]}
+ */
+export function queuedEventsOf(state) {
+  const st = /** @type {{ activeSaveId?: unknown, campaigns?: unknown } | null} */ (state && typeof state === 'object' ? state : null);
+  if (!st || st.activeSaveId == null) return [];
+  const save = String(st.activeSaveId);
+  return (Array.isArray(st.campaigns) ? st.campaigns : []).flatMap((c) => (Array.isArray(c?.worldState?.pendingEvents) ? c.worldState.pendingEvents : []))
+    .filter((q) => q && String(q.saveId) === save).map((q) => q.event);
+}
+
+/**
+ * The town with its queued newcomers standing in it as cards (a name, no id), in queue order: what it will hold after the tick.
+ * @param {unknown} settlement @param {unknown} state @returns {unknown}
+ */
+export function withQueuedNewcomers(settlement, state) {
+  let rec = /** @type {Record<string, any>} */ (settlement);
+  for (const event of queuedEventsOf(state)) {
+    const name = newPersonNameOf(rec, event);
+    if (name) rec = { ...rec, npcs: [...(Array.isArray(rec.npcs) ? rec.npcs : []), { name }] };
+  }
+  return rec;
 }
 
 /**
@@ -282,7 +327,7 @@ export function personFormsOf(name) {
  */
 export function personRewriteFormsOf(name) {
   const n = text(name);
-  return n ? [n, qualifiedPossessiveOf(n)].filter(Boolean) : [];
+  return n ? /** @type {string[]} */ ([n, qualifiedPossessiveOf(n)].filter((x) => typeof x === 'string' && x)) : [];
 }
 
 /**
@@ -319,6 +364,39 @@ export function personLookupKey(name) {
   return n ? slugify(n.normalize('NFKD').replace(/\p{M}/gu, '')) || n.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ') : '';
 }
 
+/**
+ * THE HOMES THAT SAY BY ID WHOM THEY MEAN (K12-S6, K12-S15; K12-S32, the fourteenth chair's ruling of 07:22 UTC on 2026-12-02: ONE
+ * LIST, the cascade's and the guard's). An EDGE names its two people by the ids at these keys (the line's births: `from` / `to`;
+ * production's: `npc1Id` / `npc2Id`); a GOAL is keyed to a person by its intent's target at one vantage (`short`, `long`).
+ */
+export const EDGE_END_KEYS = Object.freeze(['from', 'to', 'npc1Id', 'npc2Id']);
+/** the ids an edge's own keys hold @param {unknown} edge @returns {string[]} */
+export const edgeEndsOf = (edge) => (edge && typeof edge === 'object'
+  ? EDGE_END_KEYS.map((k) => /** @type {Record<string, unknown>} */ (edge)[k]).filter((x) => typeof x === 'string').map(String) : []);
+/** is a goal keyed, at `which` vantage, to one of `ids`? @param {unknown} goal @param {string} which @param {ReadonlySet<string>} ids */
+export const goalKeyedTo = (goal, which, ids) => {
+  const intent = goal && typeof goal === 'object' ? /** @type {{ intent?: Record<string, { target?: { kind?: unknown, id?: unknown } } | undefined> }} */ (goal).intent : undefined;
+  const target = intent && typeof intent === 'object' ? intent[which]?.target : undefined;
+  return !!target && target.kind === 'npc' && typeof target.id === 'string' && ids.has(target.id);
+};
+/**
+ * A record (or its AI copy) with the homes that say BY ID they mean the person left out (K12-S32): his own card; every edge whose
+ * ends hold him; each goal text keyed to him. What remains is text the guard cannot tell from another's.
+ * @param {unknown} v @param {ReadonlySet<string>} ids @returns {unknown}
+ */
+const ownHomesOut = (v, ids) => {
+  if (!ids.size || !v || typeof v !== 'object' || Array.isArray(v)) return v;
+  const r = /** @type {Record<string, unknown>} */ (v);
+  const npcs = Array.isArray(r.npcs) ? r.npcs.filter((n) => !(n && typeof n === 'object' && ids.has(String(/** @type {{ id?: unknown }} */ (n).id)))).map((n) => {
+    const g = n && typeof n === 'object' ? /** @type {Record<string, unknown>} */ (n).goal : null;
+    if (!g || typeof g !== 'object') return n;
+    const keyed = ['short', 'long'].filter((w) => goalKeyedTo(g, w, ids));
+    return keyed.length ? { ...n, goal: Object.fromEntries(Object.entries(g).filter(([k]) => !keyed.includes(k))) } : n;
+  }) : r.npcs;
+  const relationships = Array.isArray(r.relationships) ? r.relationships.filter((e) => !edgeEndsOf(e).some((id) => ids.has(id))) : r.relationships;
+  return { ...r, npcs, relationships };
+};
+
 /** every string of a value @param {unknown} v @param {string[]} [out] @returns {string[]} */
 const stringsOf = (v, out = []) => {
   if (typeof v === 'string') out.push(v);
@@ -335,7 +413,8 @@ const stringsOf = (v, out = []) => {
  *   3. it and another card collide, in EITHER direction (`personCardsCollide`, K12-S27, K12-S28 (2));
  *   4. a holder the cascade consults holds it (`personOtherHolders`; every stored name, `storedNamesOf`);
  *   5. a step the cascade would run for it as an old name at the next rename (`personStepsOf`, its shields and all) moves a word
- *      of the town's record or the save's AI copy (K12-S26; K12-S28 (2): only what that rename would rewrite).
+ *      of the town's record or the save's AI copy (K12-S26; K12-S28 (2): only what that rename would rewrite), outside the homes
+ *      that say BY ID they mean him (`EDGE_END_KEYS`, `goalKeyedTo`: the cascade's own list, K12-S32).
  * The person's OWN present forms are no hit (his own words), and his own name's case or spacing variant is allowed where no other
  * card folds onto it. Pure.
  * @param {unknown} record the town's record at the door @param {{ aiSettlement?: unknown, aiDailyLife?: unknown } | null | undefined} copies the save's AI copy
@@ -370,10 +449,17 @@ export function personNameRefusal(record, copies, oldName, newName) {
   // already has is no hit
   const after = { ...rec, npcs: (Array.isArray(rec.npcs) ? rec.npcs : []).map((n) => (text(n?.name) === from ? { ...n, name: to } : n)) };
   const steps = (personStepsOf(after, to, NEXT_STAND_IN) || []).filter((st) => !own.has(st.from));
-  if (!steps.length) return null;
   // a string holding the mask's range is one the rule fails closed on (`townRename.js`: K2-9 (b)), so it is no hit; joined whole,
   // one such string (a new person's stand-in) would close the arm for every other
-  const hay = [record, copies?.aiSettlement, copies?.aiDailyLife].flatMap((v) => stringsOf(v)).filter((x) => !MASK.test(x)).join('\u0000');
+  // the homes that say BY ID they mean him (his card, his edges, the goals keyed to him: K12-S32) are his own words, never a hit
+  const selfIds = new Set((Array.isArray(rec.npcs) ? rec.npcs : []).filter((n) => text(n?.name) === from && typeof n?.id === 'string').map((n) => String(n.id)));
+  const cp = /** @type {Record<string, unknown> | null | undefined} */ (copies);
+  const hay = [record, ...PERSON_COPY_TEXT_HOMES.map((k) => cp?.[k])].flatMap((v) => stringsOf(ownHomesOut(v, selfIds))).filter((x) => !MASK.test(x)).join('\u0000');
+  // K12-S34 (5): the narration's wrapper links a person's FULL name whole word in ANY case (`entityRefWrapper.ts :: wrapProse`), so
+  // the name standing in the town's text in another case ("hope" for "Hope") would be linked to this person at the next narration
+  const anyCase = new RegExp(`(?<![\\p{L}\\p{N}_])${to.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}_])`, 'giu');
+  const otherCase = [...hay.matchAll(anyCase)].find((m) => m[0] !== to);
+  if (otherCase) return { name: to, held: false, holder: otherCase[0], kind: 'text' };
   const hit = steps.find((st) => ruleOf([st])(hay) !== hay);
   return hit ? { name: to, held: false, holder: hit.from, kind: 'text' } : null;
 }

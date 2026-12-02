@@ -855,7 +855,7 @@ export const createAiSlice = (set, get) => ({
    * This is the cosmetic tier of the AI-2 change classifier — mechanical
    * substitution is semantically safe, no credit spend, no user confirm.
    */
-  applyCosmeticRename: ({ saveId, oldName, newName, kind }) => {
+  applyCosmeticRename: ({ saveId, oldName, newName, kind, selfId }) => {
     if (!saveId || !oldName || oldName === newName) return Promise.resolve();
     // POINT 124c (K2-10): THE RENAMES OF ONE SAVE REACH THE AI COPY IN THE ORDER THEY ARE CALLED, EACH READING WHAT THE ONE
     // BEFORE WROTE. This read the saved row, awaited its lazy modules, then wrote what it computed from the row it had read, so
@@ -876,7 +876,7 @@ export const createAiSlice = (set, get) => ({
       const nextAiData = kind === 'town' && rules
         ? applyTownRenameToAiData(entry.aiData, oldName, newName, rules.townNameRewrite(entry.settlement, oldName, newName))
         : kind === 'person' && personRules
-          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, personRules.personAiCopyPass(entry.settlement, entry.aiData?.aiSettlement, oldName, newName))
+          ? applyPersonRenameToAiData(entry.aiData, oldName, newName, personRules.personAiCopyPass(entry.settlement, entry.aiData?.aiSettlement, oldName, newName, selfId))
           : applyRenameToAiData(entry.aiData, oldName, newName);
       // If nothing changed (no narrative, or the name didn't appear anywhere),
       // skip the network round-trip.

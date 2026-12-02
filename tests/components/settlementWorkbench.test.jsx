@@ -264,6 +264,21 @@ describe('Change Dock', () => {
     expect(screen.getByText(/source changed/i)).toBeTruthy();
   });
 
+  test('CUT-3 (FINAL 6 (6)): a staged rename the guard refused says the sentence every door says, never "Rename not applied"', () => {
+    renderWorkbench(null, {
+      ...savedSettlement,
+      pendingEditReceipts: [{
+        intentId: 'rename-refused',
+        ownerRef: { id: 'save:save-a', saveId: 'save-a' },
+        status: 'failed',
+        reason: 'name_taken',
+        domainReceipt: { reason: 'name_taken', collision: { name: 'Fang Sun', held: false, holder: 'Fang Sun (the stable keeper)', kind: 'person' } },
+      }],
+    });
+    expect(screen.getByText('Fang Sun is already how this town names Fang Sun (the stable keeper), so the name is unchanged.')).toBeTruthy();
+    expect(screen.queryByText(/Name taken/)).toBeNull();
+  });
+
   test('does not turn a receipt with no outcome status into a fabricated failure', () => {
     renderWorkbench(null, {
       pendingEditReceipts: [{

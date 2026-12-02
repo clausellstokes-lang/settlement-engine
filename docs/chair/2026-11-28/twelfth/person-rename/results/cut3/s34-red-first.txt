@@ -1,0 +1,42 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > K12-S34 (4): THE TEXT ARM READS THE CASCADE'S OWN HOMES (one list) > the copy's homes the person's rename runs over are exactly the guard's (`PERSON_COPY_TEXT_HOMES`): the AI copy and its daily life
+TypeError: PERSON_COPY_TEXT_HOMES is not iterable
+ ❯ tests/store/personRenameGuardWide.test.js:328:38
+    326|     const out = applyPersonRenameToAiData(aiData, DAIRY, 'Odalric Venn…
+    327|     const moved = Object.keys(aiData).filter((k) => JSON.stringify(out…
+    328|     expect(moved.sort()).toEqual([...PERSON_COPY_TEXT_HOMES].sort());
+       |                                      ^
+    329|   });
+    330| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/store/personRenameGuardWide.test.js > K12-S34 (5): A NAME THE NARRATION'S WRAPPER WOULD LINK TO EXISTING PROSE (whole word, ANY case: `entityRefWrapper.ts :: wrapProse`) > "Hope" while the copy says "their hope is thin": refused, the text line; the same at a naming
+AssertionError: expected undefined to be 'text' // Object.is equality
+
+- Expected:
+"text"
+
++ Received:
+undefined
+
+ ❯ tests/store/personRenameGuardWide.test.js:337:32
+    335|     open(born.hamlet139, ai);
+    336|     const out = await S().renameNPC(idx(S().settlement, DAIRY), 'Hope'…
+    337|     expect(out?.refused?.kind).toBe('text');
+       |                                ^
+    338|     expect(personNamingCollision(born.hamlet139, 'Hope', { aiSettlemen…
+    339|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 36 passed (38)
+   Start at  09:06:59
+   Duration  10.19s (transform 6.48s, setup 163ms, import 8.87s, tests 4.33s, environment 1.55s)
+
+[gate-tail] end:  09:07:09 up  6:42,  0 user,  load average: 2.30, 2.30, 2.23
+[gate-tail] full log: /tmp/gate-tail.9767.log
+[gate-tail] exit: 1 (the gate's own status, not a pipe's)

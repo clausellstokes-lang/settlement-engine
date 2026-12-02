@@ -1,3 +1,12 @@
+# PERSON-RENAME 4 — LIVE STATE, updated 09:35 UTC on 2026-12-02: WORK IN PROGRESS, PUSHED TO PROTECT IT; THE TIP IS NOT YET OFFERED
+
+- **Built since 412d798ac (rulings K12-S25 to K12-S34, FINAL 6 and ADDENDUM 6):** one guard, `personRename.js :: personNameRefusal`, at every door with the save's AI copy: K12-S21's null set; the lookup key (slug after the decomposition, marks dropped); one symmetric collision predicate; the holders (services, events, every stored name); the text arm (the next rename's own steps over the record and `PERSON_COPY_TEXT_HOMES`, outside the homes keyed to him by id, K12-S32; the narration wrapper's any-case link, K12-S34 (5)); the queue read at authoring (FINAL 6 (7)); the batch door's sentence (FINAL 6 (6)); twins renamed apart by id (FINAL 6 (8)); Y15 and Y19 killed (FINAL 6 (10)); the grid kept and extended (K12-S30, L19 pinned by name).
+- **CONFIRMED so far:** the touching set (43 files, 501 of 503 before the twin cure; the copy suites re-pinned for K12-S33 (8)); the share measure (200 towns); the copy chain (K12-S29 (1)); production's probe (L18; rows (a) and (b)); typecheck ratchet 167 and strict 1,113.
+- **NOT YET RUN at this commit:** the walk with conservation and expected outcomes; the mutants (`tools/cut3-s28-mutants.py`); the lower-case measure (FINAL 6 (11)); births; first paint; `tests/lint`; the lighting census; the TIP section.
+- **Next:** the runs above, the ONE table in `TIP-124d.md`, then "TIP? 124d <sha>".
+
+---
+
 # PERSON-RENAME 4 — LIVE STATE, updated 05:29 UTC on 2026-12-02: CUT-3 BUILT; THE TIP IS THIS COMMIT
 
 - **CUT-3 (the guard at a person's rename door), with K12-S21, K12-S22 and K12-S23**, built and proven; the TIP's section "CUT-3: the guard" (`TIP-124d.md`) holds the rule, the words for the owner's veto, the bar, the set-ups, the mutants, the gates and the limits renumbered L1 to L16.

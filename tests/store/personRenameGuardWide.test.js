@@ -23,10 +23,12 @@ vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.
 import { useStore } from '../../src/store/index.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
-import { npcRenameChanges } from '../../src/domain/factionRename.js';
+import { applyNpcRenameToSettlement, npcRenameChanges } from '../../src/domain/factionRename.js';
 import { localNpcId, buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { findNpc } from '../../src/domain/events/mutateHelpers.js';
-import { personCardsCollide, personLookupKey, personNamingCollision } from '../../src/domain/personRename.js';
+import { goalKeyedTo, personCardsCollide, personLookupKey, personNameRefusal, personNamingCollision, PERSON_COPY_TEXT_HOMES } from '../../src/domain/personRename.js';
+import { computePendingSuccession } from '../../src/store/settlementSliceHelpers.js';
+import { rekeyBacksLine } from '../../src/domain/userEditLines.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { foldSearchText } from '../../src/domain/dossier/dossierSearch.js';
 import { slugify as kernelSlugify } from '../../src/kernel/slugify.js';
@@ -204,5 +206,135 @@ describe('THE LOOKUPS\' NORMALISERS ARE PINNED TO THE GUARD\'S KEY (K12-S25, K12
       const keys = rec.npcs.map((/** @type {any} */ c) => personLookupKey(c.name));
       expect(new Set(keys).size).toBe(keys.length);
     }
+  });
+});
+
+describe('K12-S32: THE TEXT ARM SKIPS THE HOMES THAT SAY BY ID THEY MEAN HIM (a town PRODUCTION renamed: its rename moved the keys and left his sentences)', () => {
+  /** production's rename (master db832c892, `results/cut3/s31-master.json`): the name keys move, his own sentences stay under the
+   * old name; `shape` 'production' also writes the edges as production's births key them (`npc1Id` / `npc2Id`, no `from` / `to`)
+   * @param {any} rec @param {string} from @param {string} to @param {'line' | 'production'} shape */
+  const asProduction = (rec, from, to, shape) => {
+    const r = clone(rec);
+    for (const n of r.npcs) if (n.name === from) n.name = to;
+    if (shape === 'production') r.relationships = (r.relationships || []).map((/** @type {any} */ e) => { const { from: a, to: b, ...rest } = e; return { ...rest, npc1Id: a, npc2Id: b }; });
+    return r;
+  };
+  it('C dp-town-2: the person with the most edges, renamed by production, can have the old name back: his edges, his card and the goals keyed to him are his own words (from / to, and npc1Id / npc2Id)', () => {
+    const rec = born.town2; const ids = new Map();
+    for (const e of rec.relationships || []) for (const id of [e.from, e.to]) ids.set(id, (ids.get(id) || 0) + 1);
+    const top = rec.npcs.filter((/** @type {any} */ n) => ids.has(n.id)).sort((/** @type {any} */ a, /** @type {any} */ b) => ids.get(b.id) - ids.get(a.id))[0];
+    const P = top.name; const X = 'Odalric Venn';
+    for (const shape of /** @type {const} */ (['line', 'production'])) {
+      const after = asProduction(rec, P, X, shape);
+      expect(JSON.stringify(after.relationships).includes(P), 'the premise: his sentences still say the old name').toBe(true);
+      expect(personNameRefusal(after, null, X, P), `${shape}: the put-back`).toBe(null);
+    }
+  });
+  it('ONE LIST: the cascade reads the same keys (a production-shaped edge, `npc1Id` / `npc2Id`, is keyed in the cascade too: the factor\'s drop beside the brewer moves his edges as K12-S6 moves the line\'s)', () => {
+    const FACTOR = 'Masao Deng (the warehouse factor)';
+    const rec = asProduction(born.town2, '\u0001none', '\u0001none', 'production');
+    const factor = rec.npcs.find((/** @type {any} */ n) => n.name === FACTOR); const brewer = rec.npcs.find((/** @type {any} */ n) => n.name === 'Masao Deng (the brewer)');
+    const mine = (/** @type {any} */ r) => (r.relationships || []).filter((/** @type {any} */ e) => [e.npc1Id, e.npc2Id].includes(factor.id) && ![e.npc1Id, e.npc2Id].includes(brewer.id));
+    expect(mine(rec).some((/** @type {any} */ e) => e.description.includes(FACTOR)), 'the premise: his own edges name him in full').toBe(true);
+    const out = clone(rec); applyNpcRenameToSettlement(out, FACTOR, 'Masao Deng');
+    expect(mine(out).map((/** @type {any} */ e) => e.description), 'his keyed edges follow him').toEqual(mine(rec).map((/** @type {any} */ e) => e.description.split(FACTOR).join('Masao Deng')));
+  });
+  it('a hit OUTSIDE his keyed homes still refuses: the same town with his old name in a sentence that names him by no id', () => {
+    const rec = clone(born.town2); const P = rec.npcs[0].name;
+    rec.history = { ...(rec.history || {}), note: `${P} once kept the ledger here.` };
+    const after = asProduction(rec, P, 'Odalric Venn', 'production');
+    expect(personNameRefusal(after, null, 'Odalric Venn', P)?.kind).toBe('text');
+  });
+});
+
+describe('FINAL 6 (6): THE BATCH DOOR (a staged \'rename-npc\') carries the guard\'s refusal to its receipt', () => {
+  it('x through the staged batch: failed, `name_taken`, the collision on the receipt (the workbench words it), nothing moved', async () => {
+    open(born.hamlet139);
+    const before = snap();
+    await S().queueEdit('rename-npc', { npcIndex: idx(S().settlement, DAIRY), newName: STABLE });
+    await S().commitPendingEdits();
+    const r = (S().pendingEditReceipts || []).at(-1);
+    expect(r).toMatchObject({ status: 'failed', reason: 'name_taken', domainReceipt: { reason: 'name_taken', collision: { name: STABLE, held: true, holder: STABLE, kind: 'person' } } });
+    expect(nameTakenLine(r.domainReceipt.collision, 'the name')).toBe(`${STABLE} is already the name of another person here, so the name is unchanged.`);
+    expect(JSON.stringify({ r: S().settlement, a: S().aiSettlement })).toBe(JSON.stringify({ r: JSON.parse(before).r, a: JSON.parse(before).a }));
+  });
+});
+
+describe('FINAL 6 (8), K12-S33: TWINS RENAMED APART (a town an earlier line or the queue left with two cards of one exact name)', () => {
+  it('C dp-hamlet-139: the dairy farmer made the stable keeper\'s exact twin by the line\'s road; renaming ONE away moves that card and the homes that name it by id; the other card and its homes stay byte for byte', async () => {
+    open(born.hamlet139);
+    const dairy = S().settlement.npcs.find((/** @type {any} */ n) => n.name === DAIRY); const stable = S().settlement.npcs.find((/** @type {any} */ n) => n.name === STABLE);
+    await refusedThenAsTheLine(useStore, idx(S().settlement, DAIRY), STABLE);
+    expect(S().settlement.npcs.filter((/** @type {any} */ n) => n.name === STABLE).length, 'the premise: exact twins').toBe(2);
+    const twinState = clone(S().settlement);
+    const keyedTo = (/** @type {any} */ r, /** @type {string} */ id) => (r.relationships || []).filter((/** @type {any} */ e) => [e.from, e.to].includes(id));
+    const at = S().settlement.npcs.findIndex((/** @type {any} */ n) => n.id === dairy.id);
+    expect(await S().renameNPC(at, 'Odalric Venn'), 'a name new to the town: never refused for the collision it leaves').toBe(true);
+    const after = S().settlement;
+    expect(after.npcs.find((/** @type {any} */ n) => n.id === dairy.id).name, 'the card renamed').toBe('Odalric Venn');
+    // the twin's card: its name and every field byte for byte, but a goal KEYED BY ID to the renamed card, which follows that card
+    const unkeyed = (/** @type {any} */ c) => ({ ...c, goal: Object.fromEntries(Object.entries(c.goal || {}).filter(([k]) => !goalKeyedTo(c.goal, k, new Set([dairy.id])))) });
+    const twinAfter = after.npcs.find((/** @type {any} */ n) => n.id === stable.id); const twinBefore = twinState.npcs.find((/** @type {any} */ n) => n.id === stable.id);
+    expect(twinAfter.name).toBe(STABLE);
+    expect(unkeyed(twinAfter), 'the twin\'s card byte for byte, but for a goal keyed to the renamed card').toEqual(unkeyed(twinBefore));
+    for (const k of ['short', 'long']) if (goalKeyedTo(twinBefore.goal, k, new Set([dairy.id]))) expect(twinAfter.goal[k], `the twin\'s goal.${k}, keyed to the renamed card, follows it`).not.toBe(twinBefore.goal[k]);
+    expect(keyedTo(after, stable.id).filter((/** @type {any} */ e) => ![e.from, e.to].includes(dairy.id)), 'the twin\'s own edges byte for byte').toEqual(keyedTo(twinState, stable.id).filter((/** @type {any} */ e) => ![e.from, e.to].includes(dairy.id)));
+    const mine = keyedTo(after, dairy.id).filter((/** @type {any} */ e) => ![e.from, e.to].includes(stable.id));
+    expect(mine.length, 'the premise: the card has edges of its own').toBeGreaterThan(0);
+    expect(mine.some((/** @type {any} */ e) => `${e.description} ${e.tension}`.includes('Odalric Venn')) || mine.every((/** @type {any} */ e) => !`${e.description} ${e.tension}`.includes(STABLE)), 'its keyed edges follow it').toBe(true);
+    expect(mine.some((/** @type {any} */ e) => `${e.description} ${e.tension}`.includes(STABLE)), 'none of its keyed edges keeps the twin\'s name').toBe(false);
+    // the AI copy, by its ordered pass: the card moves by its id, the twin's card stays
+    await vi.waitFor(() => expect(S().aiSettlement.npcs.find((/** @type {any} */ n) => n.id === dairy.id).name).toBe('Odalric Venn'));
+    expect(S().aiSettlement.npcs.find((/** @type {any} */ n) => n.id === stable.id).name, 'the copy\'s twin card').toBe(STABLE);
+  });
+});
+
+describe('K12-S34 (2): EVERY LOOKUP THE READER CONFIRMED with a case twin standing: the guard refuses what that lookup cannot tell apart', () => {
+  const v = STABLE.toLowerCase();
+  /** the guard refuses `v` at a rename and at a naming @param {any} rec */
+  const refusedBoth = async (rec) => { expect(personNamingCollision(rec, v), 'the naming door').toMatchObject({ holder: STABLE }); expect((await refused(rec, DAIRY, v)).holder, 'the rename door').toBe(STABLE); };
+  it('`findNpc` (an event\'s target: KILL_NPC kills the first card it folds onto)', async () => {
+    expect(findNpc(born.hamlet139, v)?.name, 'the premise: the lookup folds the variant onto the card').toBe(STABLE);
+    await refusedBoth(born.hamlet139);
+  });
+  it('`computePendingSuccession` (the outgoing person of a KILL_NPC, by name lower-cased)', async () => {
+    const rec = clone(born.hamlet139);
+    expect(computePendingSuccession(rec, { type: 'KILL_NPC', targetId: v, id: 'e1', payload: { importance: 'pillar' } })?.outgoingNpcName, 'the premise').toBe(STABLE);
+    await refusedBoth(rec);
+  });
+  it('`rekeyBacksLine` (a DM\'s "backs" line, re-keyed by the old name lower-cased)', async () => {
+    expect(rekeyBacksLine(`${STABLE}, Peiyun Yang`, v, 'Odalric Venn'), 'the premise: the lookup re-keys the card\'s entry').not.toBe(`${STABLE}, Peiyun Yang`);
+    await refusedBoth(born.hamlet139);
+  });
+  it('`localNpcId` (the dossier\'s links, by name trimmed and lower-cased) and the id-less slug (`slugifyEntity`)', async () => {
+    const index = buildDossierEntityIndex(born.hamlet139);
+    expect(localNpcId(index, v), 'the premise').toBe(born.hamlet139.npcs.find((/** @type {any} */ n) => n.name === STABLE).id);
+    await refusedBoth(born.hamlet139);
+    const ds = STABLE.replace(' ', '  ');
+    expect(slugifyEntity(ds), 'the premise: the slug folds the doubled space').toBe(slugifyEntity(STABLE));
+    expect(personNamingCollision(born.hamlet139, ds)).toMatchObject({ holder: STABLE });
+  });
+});
+
+describe('K12-S34 (4): THE TEXT ARM READS THE CASCADE\'S OWN HOMES (one list)', () => {
+  it('the copy\'s homes the person\'s rename runs over are exactly the guard\'s (`PERSON_COPY_TEXT_HOMES`): the AI copy and its daily life', async () => {
+    const { applyPersonRenameToAiData } = await import('../../src/lib/narrativeMutations.js');
+    const rec = clone(born.hamlet139); const after = clone(rec); applyNpcRenameToSettlement(after, DAIRY, 'Odalric Venn');
+    const line = `${DAIRY} keeps the ledger.`;
+    const aiData = { aiSettlement: { ...clone(rec), thesis: line }, aiDailyLife: { dawn: line }, aiUnread: { note: line } };
+    const { personAiCopyPass } = await import('../../src/domain/factionRename.js');
+    const out = applyPersonRenameToAiData(aiData, DAIRY, 'Odalric Venn', personAiCopyPass(after, aiData.aiSettlement, DAIRY, 'Odalric Venn'));
+    const moved = Object.keys(aiData).filter((k) => JSON.stringify(out[k]) !== JSON.stringify(/** @type {any} */ (aiData)[k]));
+    expect(moved.sort()).toEqual([...PERSON_COPY_TEXT_HOMES].sort());
+  });
+});
+
+describe('K12-S34 (5): A NAME THE NARRATION\'S WRAPPER WOULD LINK TO EXISTING PROSE (whole word, ANY case: `entityRefWrapper.ts :: wrapProse`)', () => {
+  it('"Hope" while the copy says "their hope is thin": refused, the text line; the same at a naming', async () => {
+    const ai = { ...clone(born.hamlet139), thesis: 'Their hope is thin this winter.' };
+    open(born.hamlet139, ai);
+    const out = await S().renameNPC(idx(S().settlement, DAIRY), 'Hope');
+    expect(out?.refused?.kind).toBe('text');
+    expect(personNamingCollision(born.hamlet139, 'Hope', { aiSettlement: ai })?.kind).toBe('text');
   });
 });

@@ -314,7 +314,9 @@ async function applyRename(get, set, intent) {
     // its cascade module at the call seam, so the write lands a microtask later.
     // Reading the roster off the un-awaited call would score every real rename as
     // 'rename_not_applied' while the write still landed.
-    await get().renameNPC?.(index, payload.newName);
+    const out = /** @type {any} */ (await get().renameNPC?.(index, payload.newName));
+    // CUT-3 (FINAL 6 (6), K12-S33): the guard's refusal rides the receipt, so the batch door says the sentence every door says
+    if (out && typeof out === 'object' && out.refused) return { ok: false, status: 'failed', reason: 'name_taken', receipt: { reason: 'name_taken', collision: out.refused } };
     const after = npcFor(get().settlement, payload.npcId);
     return after?.name === payload.newName
       ? { ok: true, status: 'applied', reason: null }
