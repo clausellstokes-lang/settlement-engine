@@ -90,4 +90,72 @@ baseline and STRESS_TYPE_MAP (128); factLayers register and the dossier phone fl
   a fifth static importer; 124e's gates ran before the guard. By JB-2 the pin is set ONCE, by measurement, after the last merge,
   in its own commit naming each importer and the point that added it.
 
-### 127 (e123fd768) — named by the chair; merged on a side worktree (81784b812, census 8faf32fa4), brought on after this push
+### 127 (e123fd768) — merged; ONE JOIN RED, a STOP sent to the chair (14:10 UTC)
+
+- The chair's message named e123fd768cf7323c4d87f774ae48a2501780ae59. Merged first on a detached side worktree (81784b812, census
+  8faf32fa4) while 124e's tests ran; brought onto the branch after 124e's push by the same merge (`git merge --no-ff e123fd768`,
+  the six conflicted paths taken from 81784b812; commit 7d3b36824, its message reused) and the census commit cherry-picked
+  (3fa277c79). The branch's tree equals 8faf32fa4's but for this STATE.
+- Conflicts: registers four (the manifest and the presumedThings widened register: the union, JSON valid, `presumed-things-door
+  --check` fresh 0 stale 0; the wiring and lighting censuses: the join's side); sources two, by ruling JB-1:
+
+**JB-1 (1) `src/domain/crisis/crisisHooks.js`, BOTH** (`git show 7d3b36824`, combined diff; first column 124e's join, second 127):
+```
+-       && (!slot.holds || slot.holds.test(rosterRoleOf(r))));
++       && (!slot.holds || slot.holds.test(titleWordKey(rosterRoleOf(r))))); // CULTURE-TRUE 127 (127-17) …
+ +    // A STORED HOOK THAT ALREADY CARRIES THE SLOT'S SENTENCE (128-S10): … (128's block, 13 lines, unchanged)
+ +    const lead = slot.carries ? slot.carries.split('{holder}')[0] : '';
+ +    if (lead && line.includes(lead)) { … continue; }
+ -import { STRESS_TYPE_PRINT_SIBLINGS } from '../../data/stressTypes.js'; // …
+ +import { STRESS_TYPE_PRINT_SIBLINGS, OCCUPIED_COLLABORATOR_SENTENCE } from '../../data/stressTypes.js'; // …
++ 
++ import { titleWordKey } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-17 (3))
+```
+PROOF (CONFIRMED): 128's arms (`tests/domain/crisisHooks.test.js`: the two line-born stored towns, the 21 occupied towns, the
+newborn arms) and 127's (`tests/domain/titleKeyDoor127.test.js`, `tests/generators/resolveCrisisCast.test.js`): 60 of 60.
+THE RENDER: of the 21 occupied towns of C and V on the join, one collaborator is a woman holding a minted office: C dp-village-86,
+Mathilde Müller (female; role "the priest", title "the priestess"). `CrisisTab` rendered (jsdom, the owner's audience) on her
+NEWBORN town (the join) and on her town BORN BY THE LINE and stored (record sha256 f1ae368d…, equal to the base's birth):
+newborn "…The occupation's local collaborators include Mathilde Müller."; stored "…include Mathilde Müller, someone the players
+will recognise." (the line's own print, 128-S10). Each: the collaborator sentence ONCE; her name in the hook once (the tab's
+other mention is the cast row "collaborates: Mathilde Müller"); no "priest" and no "priestess" anywhere on the tab. The other five
+collaborator casts are men.
+
+**JB-1 (2) `src/domain/voices/cardIds.js :: powerCardId`, COMBINED BY ROAD:**
+```
+ +export const powerCardId = (name, settlement) => {      (124e's signature and roster road, unchanged)
+ +  const at = roster.findIndex((f) => … === n);
+-   return at >= 0 ? `power.${at}` : factionIdFromName(n) || n;
+++  return at >= 0 ? `power.${at}` : factionIdFromName(governmentMatchName(n)) || n;   (127's key as the fallback)
+ -export const powerCardId = (name) => (str(name) ? factionIdFromName(governmentMatchName(str(name))) || str(name) : '');
+```
+THE CASE NEITHER POINT TESTED (a settlement given, its roster lacking the name, the name a government's new form): the combined
+function returns 127's alias key (`factionIdFromName('Church Council')` for "Temple Council"), where 124e alone returned the bare
+name's key. 124e's roster match compares the exact display name (`.faction`, else `.name`). MEASURED (CONFIRMED; a measure module
+over every power card a surface asks for: the owner's strata roster names and the roster rows' `.faction`/`.name`): C and V,
+1,800 newborn towns, 6,678 cards: differing from 124e 0, differing from 127 (name alone) 0, the roster road missed 0. The 45 V
+towns that hold a government name plus 20 others (every 90th of C from 0, of V from 45), NEWBORN: 249 cards, 0 / 0, missed 0;
+the same 65 as the LINE BORE AND STORED them (old names in the roster), read by the join's code: 249 cards, 0 / 0, missed 0. So
+the fallback never fires on today's surfaces, and 124e's match need not try the alias: every caller in `src` passes the
+settlement and every name it passes is a roster row's own. THE SEAT'S ONE TEST, `tests/domain/voices/powerCardIdRoads.test.js`
+(cf3a3ae55): the three cases; RED FIRST on each point's tip (124e 2 of 3, 127 2 of 3), green on the join; MUTANT (the fallback
+back to `factionIdFromName(n)`) red 2 of 3.
+
+- Births (CONFIRMED): 127's tip against the base: 1,115 differ (C 562, V 553), its stated figure. The join against the base:
+  1,317 = the union of 128's 636 and 127's 1,115: 681 moved by 127 only, each byte-equal to 127's tip; 202 by 128 only, each
+  byte-equal to 128's tip; 434 by both (a new record: both points' changes in one town); 483 moved by neither, 0 of them moved.
+- Wiring census by its door (3fa277c79): 1496 -> 1497 (127's own +1).
+- 127's own test files (63, outside `tests/lint`; plus `tests/build/landingFixtureFreshness.test.js`, which spawns a script, and
+  the seat's test) on the join, in nine pieces: 606 passed, 2 red. `landingFixtureFreshness` green (the committed fixture
+  unchanged); `unaffiliateOneWord127` green.
+  - `tests/domain/worldFactRederive.test.js` A7: on the base's whole-suite red list.
+  - **`tests/domain/officeTwinRules127.test.js` "127-33: … a KEPT woman holder in a people reroll keeps the office's one slot >
+    V dp-village-126, Eadgyth Klein edited (kept), five reroll seeds": A JOIN RED.** Each reroll seed deals a SECOND holder of
+    her office beside her ("0: Klara Zimmermann, Eadgyth Klein", …). Green at 127's tip; placed by scratch merges (not pushed)
+    of 127 onto each tree: the old line 08bbea4e7 green, the base 3b04efafc green, 124e's tip green, **128's tip f6e81a0fa RED**.
+    Narrowed on the 128+127 scratch: each of 128's 17 generator/domain/data/store files set back to 127's version in turn: only
+    `src/generators/generateSettlementPipeline.js` turns it green; within it, dropping only 128-S14 (3)'s
+    `slotIds: plan.ids` from `regenNPCsPipeline`'s `mergePreservedNpcs` call turns it green. INFERRED, not traced: 128's plan
+    chooses each keeper's fresh slot on the roster BEFORE enrichment (`displacedPlanOf`), and 127-33's one-slot rule needs the
+    office's fresh holder to be the card the keeper displaces; the planned id names another card. A behaviour interaction of
+    two points: NOT the seat's to cure. SENT TO THE CHAIR; the merge stays, nothing further merged.
