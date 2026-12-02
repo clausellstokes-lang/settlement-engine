@@ -281,3 +281,17 @@ named for it run BY NAME through `scripts/gate-tail.sh`, then the file restored 
   bag") is red too: a known red of the line, red on both. The three tests the delta moved by meaning are GREEN on 0ec4cf5fe's
   `src` with the tip's words (the `/settlements` census at 867, the sample's `window: null`, A5's 35/46): their `src` change
   landed before 0ec4cf5fe, so the delta's edits are test-only cures of three of the shards' 63 (the line's 60 + these 3).
+
+## D16. (7) THE SLICE AND THE GATES (CONFIRMED; `tools/rd-chain-7.sh`, `tools/slice-run.sh`, `tools/slice-fails.mjs`,
+`tools/tip-vs-base.mjs`, `tools/rd-build.sh`; every run BY NAME through `scripts/gate-tail.sh`, one at a time, its exit kept)
+- **The typechecks at the tip** (02:41 and 02:42 UTC): `typecheck:ratchet` "OK — no type regressions (167 error(s), ceiling
+  167)", exit 0; `typecheck:domain:strict` "no strict-type regressions (1113 errors, ceiling 1113)", exit 0. The delta touches
+  no ceiling (its diff is `src`, `tests` and `docs` only). **ESLint at the tip** (02:44): 0 errors, 39 warnings, exit 0.
+- **The six test files outside the slice that pin a word the delta changed** (05:24 UTC, at the tip): exportSheetStrandedPick,
+  seat/holderOfSeat, seat/seatContest, seat/seatTransfer, foundryFaithGate, foundryManifest: 6 files, 141 tests, 141 passed,
+  exit 0. (The seventh, the sameness walker, runs in `tests/lint` below.)
+- **`tests/lint` whole at the tip** (05:24 to 05:40 UTC): 238 files, 3,468 tests, 4 red in 3 files, exit 1; all 4 among the
+  shards' known reds, 0 new: `proseComposed.walker` (A0b, "THE SHIPPED CORPUS READING … SHRINK-ONLY"), `proseCorpusBytes`
+  ("RAW is EXACT…", "GZIP sits inside the 1 % band…"), `siteCoherenceRatchet` (C1, "the live row set equals the frozen
+  baseline in both directions"): the line's own three files, as the builder says. The delta's walker
+  (`partyPlacingLines.walker`) and the sameness walkers green.
