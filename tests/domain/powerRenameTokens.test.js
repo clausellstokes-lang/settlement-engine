@@ -67,18 +67,27 @@ describe('(ii) a power born with its article, matched inside a sentence ("the In
   });
 });
 
-describe('(iii) a shared id is never moved onto another power', () => {
-  test('another power derives the OLD name\'s id ("Elder-Council"): the token stays as it stood', () => {
+describe('(iii) a shared id is never moved onto another power; its shown name follows (ruling 124e-9 (2b))', () => {
+  // the id is the pointer and never moves where another power derives either id; the SHOWN name follows by the prose rule, so a
+  // token left unresolved prints (EntityLink's fallback) the name its power now bears, never one no power holds
+  test('another power derives the OLD name\'s id ("Elder-Council"): the id stays; the shown name follows', () => {
     const text = `${tok('faction.elder_council', 'Elder Council')} rules.`;
     const copy = renameCopy(town(['Elder Council', 'Elder-Council'], text), 'Elder Council', 'Zyx Quorum');
-    expect(copy.thesis).toBe(text);
-    expect(copy.npcs[0].goal.short).toBe(text);
+    expect(copy.thesis).toBe(`${tok('faction.elder_council', 'Zyx Quorum')} rules.`);
+    expect(copy.npcs[0].goal.short).toBe(`${tok('faction.elder_council', 'Zyx Quorum')} rules.`);
   });
-  test('another power derives the NEW name\'s id (a rename to its name): the token stays; another power\'s token never moves', () => {
+  test('another power derives the NEW name\'s id (a rename to its name): the id stays; another power\'s token never moves', () => {
     const text = `${tok('faction.elder_council', 'Elder Council')} and ${tok('faction.merchant_guilds', 'Merchant Guilds')}.`;
     const copy = renameCopy(town(['Elder Council', 'Merchant Guilds'], text), 'Elder Council', 'Merchant Guilds');
-    expect(copy.thesis).toBe(text);
+    expect(copy.thesis).toBe(`${tok('faction.elder_council', 'Merchant Guilds')} and ${tok('faction.merchant_guilds', 'Merchant Guilds')}.`);
     const other = renameCopy(town(['Elder Council', 'Merchant Guilds'], text), 'Elder Council', 'Zyx Quorum');
     expect(other.thesis).toBe(`${tok('faction.zyx_quorum', 'Zyx Quorum')} and ${tok('faction.merchant_guilds', 'Merchant Guilds')}.`);
+  });
+  test('THE WALK\'s CHAIN (C dp-town-14\'s "Town Mayor"): a new name, a third, another power\'s name, back: the token shows "Town Mayor"', () => {
+    const text = `Every decision of ${tok('faction.town_mayor', 'Town Mayor')} goes out under its name.`;
+    let copy = town(['Town Mayor', 'Merchant Guilds'], text);
+    for (const [from, to] of [['Town Mayor', 'Zyx Quorum'], ['Zyx Quorum', 'Ashen Hand'], ['Ashen Hand', 'Merchant Guilds'], ['Merchant Guilds', 'Town Mayor']]) copy = renameCopy(copy, from, to);
+    // the two rows merged at the third act (the line's collision): the id stays as the move left it; the shown name is the power's
+    expect(copy.thesis).toMatch(/\u27E6entity:faction\.[a-z_]+\|Town Mayor\u27E7 goes out/u);
   });
 });

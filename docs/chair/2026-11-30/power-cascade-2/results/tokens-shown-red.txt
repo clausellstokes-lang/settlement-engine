@@ -1,0 +1,15 @@
+124e-9 (2b) red first on 6320a839b: a power's token left by the collision rule kept its born shown name, and a page printed it ('Ask Elder Council first.' where no power is named so), Wed Dec  2 01:20:50 UTC 2026
+12:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+14: FAIL  tests/components/powerTokenStrandedPrint.test.jsx > a stranded token prints the name it carries, plain > "Elder Council" renamed "Merchant Guilds" (another power's name): the page prints "Merchant Guilds", no token, no blank
+17:Expected: "Ask Merchant Guilds first."
+18:Received: "Ask Elder Council first."
+30: FAIL  tests/domain/powerRenameTokens.test.js > (iii) a shared id is never moved onto another power; its shown name follows (ruling 124e-9 (2b)) > another power derives the OLD name's id ("Elder-Council"): the id stays; the shown name fo
+33:Expected: "⟦entity:faction.elder_council|Zyx Quorum⟧ rules."
+34:Received: "⟦entity:faction.elder_council|Elder Council⟧ rules."
+46: FAIL  tests/domain/powerRenameTokens.test.js > (iii) a shared id is never moved onto another power; its shown name follows (ruling 124e-9 (2b)) > another power derives the NEW name's id (a rename to its name): the id stays; another powe
+49:Expected: "⟦entity:faction.elder_council|Merchant Guilds⟧ and ⟦entity:faction.merchant_guilds|Merchant Guilds⟧."
+50:Received: "⟦entity:faction.elder_council|Elder Council⟧ and ⟦entity:faction.merchant_guilds|Merchant Guilds⟧."
+62: FAIL  tests/domain/powerRenameTokens.test.js > (iii) a shared id is never moved onto another power; its shown name follows (ruling 124e-9 (2b)) > THE WALK's CHAIN (C dp-town-14's "Town Mayor"): a new name, a third, another power's name,
+65:- Expected:
+68:+ Received:
+83:      Tests  4 failed | 3 passed (7)
