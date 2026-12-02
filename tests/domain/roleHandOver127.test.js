@@ -18,6 +18,7 @@ import { officeAsHeld } from '../../src/data/officeHolderForms.js';
 import { connectionOf } from '../../src/domain/people/seatKeeperDisplay.js';
 import { applyEvent } from '../../src/domain/events/applyEvent.js';
 import { computePendingSuccession } from '../../src/store/settlementSliceHelpers.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
 /** @type {any} */ let born = null;
@@ -69,8 +70,9 @@ describe('127-33: a role handed on is the stored base word; each holder prints i
   test('the DM\'s successor prompt stages the outgoing role as stored (the line\'s code); no hand-over door remains in src', () => {
     const src = readFileSync('src/components/settlement/SuccessorPrompt.jsx', 'utf8');
     expect(src.match(/role:\s*pending\.outgoingRole\b/g)?.length, 'both staged roles as stored').toBe(2);
-    expect(src).not.toMatch(/roleHandedTo/);
-    expect(readFileSync('src/data/officeHolderForms.js', 'utf8')).not.toMatch(/roleHandedTo|officeKeyOf/);
+    expectAbsentWithAnchor(src, 'roleHandedTo', 'pending.outgoingRole', 'the prompt stages the stored role, no hand-over door');
+    const leaf = readFileSync('src/data/officeHolderForms.js', 'utf8');
+    for (const gone of ['roleHandedTo', 'officeKeyOf']) expectAbsentWithAnchor(leaf, gone, 'export function officeAsHeld', 'the leaf holds the print door, no hand-over door');
   });
 });
 

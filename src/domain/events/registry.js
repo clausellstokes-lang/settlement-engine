@@ -300,7 +300,7 @@ export const EVENT_REGISTRY = /** @type {Record<string, EventSpec>} */ ({
     },
     narrate(event, settlement) {
       // CULTURE-TRUE 127 (127-34): the role as the person who takes it holds it (the one print door); the payload keeps the stored word
-      const taker = (Array.isArray(settlement?.npcs) ? settlement.npcs : []).find((/** @type {any} */ n) => n && (n.id === event.targetId || n.name === event.targetId));
+      const taker = (Array.isArray(settlement?.npcs) ? settlement.npcs : []).find((/** @type {{ id?: unknown, name?: unknown } | null} */ n) => n && (n.id === event.targetId || n.name === event.targetId));
       const role = officeAsHeld(taker, event.payload?.role) || 'a vacant role';
       const inst = event.payload?.institution ? ` at the ${event.payload.institution}` : '';
       return `${labelOf(event.targetId)} took up ${role}${inst}.`;

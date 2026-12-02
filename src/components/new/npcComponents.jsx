@@ -136,10 +136,7 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
   const keeperSettlement = useStore(s => s.settlement);
   const seatKeeper = seatKeeperOf(keeperSettlement);
   const seatKeeperForm = seatKeeper ? keeperFormOf(keeperSettlement) : '';
-  // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role prints through the one door, by the tie's person (the page's own
-  // town where the caller passes it: the players' page holds no store town)
-  const people = (settlement || keeperSettlement)?.npcs;
-  const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : copiedRoleAsHeld(people, { id, name }, stored));
+  const people = (settlement || keeperSettlement)?.npcs; const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : copiedRoleAsHeld(people, { id, name }, stored)); // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role prints through the one door, by the tie's person (the page's own town where the caller passes it: the players' page holds no store town); one line, so no cited line below moves
   const [open,setOpen]=useState(false);
   // THE TWO PHONE FLOORS — the card's two paragraphs take the PROSE floor; the
   // role line beneath the names takes the CHROME floor.

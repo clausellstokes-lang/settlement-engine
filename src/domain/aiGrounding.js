@@ -414,8 +414,8 @@ export function buildAiGroundingPayload(settlement, options = {}) {
   const causal = deriveCausalState(settlement);
   const capacities = deriveAllCapacities(settlement);
   // CULTURE-TRUE 127 (127-33): the AI reads a person's office as the pages print it (the one print door, by the card)
-  const cardById = new Map((Array.isArray(settlement?.npcs) ? settlement.npcs : []).map((/** @type {any} */ n) => [n?.id, n]));
-  const allNpcs = deriveAllNpcProfiles(settlement).map((/** @type {any} */ p) => (cardById.has(p.id) && p.role ? { ...p, role: officeAsHeld(cardById.get(p.id), p.role) } : p));
+  const cardById = new Map((Array.isArray(settlement?.npcs) ? settlement.npcs : []).map((n) => [/** @type {{ id?: unknown } | null | undefined} */ (n)?.id, n]));
+  const allNpcs = deriveAllNpcProfiles(settlement).map((/** @type {import('./settlement.schema.js').NpcProfile} */ p) => (cardById.has(p.id) && p.role ? { ...p, role: officeAsHeld(cardById.get(p.id), p.role) } : p));
   const lockedEntities = collectLockedEntities(settlement);
 
   return {

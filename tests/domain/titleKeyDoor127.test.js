@@ -25,6 +25,7 @@ import { SOVEREIGN_WORDS, sovereignOf } from '../../src/domain/facts/sovereign.j
 import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
 import { FACES_127, OFFICE_HOLDER_FORMS, PAIRS_127, WOMAN_TITLES, officeAsHeld } from '../../src/data/officeHolderForms.js';
 import { copiedRoleAsHeld, roleSearchWordsOf } from '../../src/data/copiedRoleAsHeld.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /** every (face, form) pair of 127 */
 const PAIRS = CULTURE_TRUE_127_FACES.flatMap((face) => Object.values(HOLDER_TITLE_FORMS[face]).filter((f) => f !== face).map((form) => [face, form]));
@@ -165,7 +166,7 @@ describe('127-33: THE ONE PRINT DOOR OF A PERSON\'S OFFICE (officeHolderForms.js
       expect(officeAsHeld({ role: office, title: 'the high priestess', institution: { title: 'the high priest' } })).toBe(office);
     }
     expect(officeAsHeld({ role: 'Lord Mayor', title: 'the priestess', institution: { title: 'the priest' } }), 'an office with no woman\'s form').toBe('Lord Mayor');
-    expect(readFileSync('src/data/officeHolderForms.js', 'utf8'), 'the door reads no gender').not.toMatch(/\bgender\b/);
+    expectAbsentWithAnchor(readFileSync('src/data/officeHolderForms.js', 'utf8'), 'gender', 'Object.hasOwn(WOMAN_TITLES, c.title)', 'the door reads her stored title, no gender');
   });
 });
 
