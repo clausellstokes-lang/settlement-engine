@@ -1,4 +1,4 @@
-# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 23:41 UTC, `date -u`)
+# PAGE-TRUTH 128: STATE (PAGE-TRUTH 3, seated 17:19 UTC on 2026-12-01 by the fourteenth chair; this section updated 01:29 UTC on 2026-12-02, `date -u`)
 
 PAGE-TRUTH 2's state at 0ec4cf5fe follows this section unchanged. The start message: the chair's record,
 `docs/chair/2026-12-01/fourteenth/prompts/START-PAGE-TRUTH-3.txt`; rulings 128-S4 (16:34 UTC) and 128-S5 (17:13 UTC).
@@ -49,13 +49,9 @@ empty-holder mutant, a8f847e07; F7's sentence as accepted, ea18c6003; the presum
 - F3/F5's slice (407 files) and tests/lint whole at ccaa30cb7: the line's reds only, after the scratch directory was moved
   out and three negatives anchored (46466b520).
 
-## Running (since about 23:40 UTC)
-The tip's literal slice (every test importing a changed src file directly or through one re-export: 1,023 files,
-`governing/pt3-slice/SLICE-tip.txt`).
-
-## Next (UNVERIFIED until done)
-tests/lint whole at the tip; first paint rebuilt at the tip; the lighting census by its door, LAST; UNIT-PROOFS' last rows;
-ONE `TIP? 128 <sha>`.
+## THE TIP (01:29 UTC on 2026-12-02): every item of 128-S4 .. 128-S9 built and proven (UNIT-PROOFS' last table)
+The literal slice (1,023 files), tests/lint whole, first paint, the births, the registers (the lighting census last,
+38c1eaaa1): DONE, CONFIRMED. NEXT: push; ONE `TIP? 128 <sha>` to the chair; then hold for the delta reader and shards.
 
 ---
 
