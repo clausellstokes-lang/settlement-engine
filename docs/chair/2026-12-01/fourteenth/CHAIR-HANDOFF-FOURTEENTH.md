@@ -843,3 +843,14 @@ finding outside the leak; pull request #74.
   reached it). THE SHARDS LAND130 on 60536f570 stand as the whole-suite reading of all but the delta (the account's
   limit: no second full set; only the files the delta can move are re-run). **FOR THE OWNER: an eighth finding; it needs
   code and an edge deploy, no SQL; told to him in chat.**
+- 00:14 UTC on 2026-12-02: SEC-BUILD `ACK 130-S2` (00:11): reproducing the reader's four cases red on 60536f570 first.
+- 00:14 UTC on 2026-12-02: **READER 130 SENT A SECOND RULE-13 FINDING, a SIBLING of the point's second unit (by message only; CONFIRMED on PGlite on production's
+  chain and on the tip's whole chain: migration 212 leaves it); RULING 130-S3.** It is on a table the point already
+  treats; no page uses the road; the record says no more (rule 13). **RULED 130-S3:** cured in 212's second part, in the
+  same tip as 130-S2: red first; the legitimate road MEASURED on both chains BEFORE the statement is chosen (if it does
+  not hold, the builder says so at once and proposes the smallest other statement); guarded and twice-safe; the standing
+  check gains its row and a mutant; every rule on that table and on every table whose pages write only through
+  functions read for the same shape (a further sibling by message; the migration not widened beyond this table without
+  the chair's word); for the owner, one guarded line rehearsed alone, after his earlier step and after the builder's.
+  SENT to SEC-BUILD (`ACK 130-S3` asked). FOR THE OWNER: a ninth finding, told in chat; NO line is given to him until
+  the road is measured.
