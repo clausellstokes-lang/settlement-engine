@@ -48,7 +48,7 @@ describe('K12: a person\'s rename that meets an advance\'s write in its await', 
     expect(s.relationships[0].description).toBe(`${NEW} owes Mira Solt.`);
     expect(s.pressureSentence, 'the advance\'s own sentence, on the record it wrote').toBe(`${NEW} holds the granary keys after the long winter.`);
     expect(JSON.stringify(s).includes(OLD), 'no old name left on the written record').toBe(false);
-    expect(applyCosmeticRename).toHaveBeenCalledWith({ saveId: 'save-1', oldName: OLD, newName: NEW, kind: 'person' });
+    expect(applyCosmeticRename).toHaveBeenCalledWith({ saveId: 'save-1', oldName: OLD, newName: NEW, kind: 'person', selfId: 'npc.1' }); // FINAL 6 (8): the card's id rides along (twins renamed apart)
   });
   it('(b) the write moved the roster under the index: the rename refuses and nothing moves', async () => {
     const { store, applyCosmeticRename, persistActiveSaveEdit } = storeOf();
