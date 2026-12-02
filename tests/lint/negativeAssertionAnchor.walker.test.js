@@ -242,14 +242,13 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   // its own act with its own census); named so the next hand does not re-find it by
   // accident, and worked around by describing the assertion instead of quoting it.
   'tests/build/injectGalleryMeta.test.js': 6,
-  'tests/build/metaShell.test.js': 5,
+  'tests/build/metaShell.test.js': 4, // 5 -> 4: point 129 U5, the retired seed post's head-copy negatives left with it
   'tests/build/ogImageRaster.test.js': 2,
   'tests/build/sitemap.test.js': 2,
   'tests/build/statusPageSelfContained.test.js': 5,
   'tests/build/surveyorPanelsLazy.test.js': 2,
   'tests/build/townSceneLocalMatrixAudit.test.js': 1,
   'tests/build/vendorPdfLazy.test.js': 4,
-  'tests/build/worldPageLazy.test.js': 3,
   'tests/components/adminSimTuningPantheon.test.jsx': 1,
   'tests/components/advanceReport.test.jsx': 1,
   'tests/components/aiAnalystPanelMusings.test.jsx': 1,

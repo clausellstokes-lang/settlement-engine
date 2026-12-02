@@ -441,7 +441,9 @@ const ROUTE_BASELINE = Object.freeze({
   // unmoved; re-measured by this census at the build's tip.
   // 2026-11-20, PAGE-4's merge of CARD (-2) and MAGIC (+1): 864 -> 863, re-measured by this census at the merged tree.
   // 2026-11-20, PAGE-4's merge of OUTPUT (-1, its Output chip): 863 -> 862, re-measured by this census at the merged tree.
-  '/settlements':           { roots: 1, files: 206, floored: 866, ruled: 4, bare: 0 },
+  // 2026-12-01, point 129 U1 (7d69789ef): the owner's Provenance "Seed" row left with its code chip (one `chromeFontSize`
+  // site) — `floored` 866 -> 865; `bare` unmoved; re-measured by this census at the committed tip.
+  '/settlements':           { roots: 1, files: 206, floored: 865, ruled: 4, bare: 0 },
   // /compendium files 51 -> 50 with the same T6 cut: the size grid's one helper module left the
   // compendium's import closure when ConfigurationPanel stopped importing it; floored 211 -> 206.
   // floored 208 -> 206 (2026-11-10, COMPENDIUM-HUB H1, the owner's word "Rather than a horizontal
@@ -483,10 +485,7 @@ const ROUTE_BASELINE = Object.freeze({
   '/founders':              { roots: 1, files: 13, floored: 8, ruled: 1, bare: 0 },
   '/first-hundred':         { roots: 1, files: 6, floored: 4, ruled: 1, bare: 0 },
   '/roadmap':               { roots: 1, files: 6, floored: 3, ruled: 1, bare: 0 },
-  // files 4 -> 7, floored 5 -> 6 (GREEN-BASE, 2026-11-08, re-measured; red at the base 262e8b255 and on every wave lane):
-  // ENGINE-5 unit 2 (fc8a82704) — WorldPage says a build without an engine, importing the launch pill
-  // (primitives/AvailableAtLaunchPill.jsx -> Pill.jsx, one floored site) and the export gate; 0 bare.
-  '/world':                 { roots: 1, files: 7, floored: 8, ruled: 1, bare: 0 },
+  // '/world' DELETED (point 129, 2026-12-01): the route and its page are retired.
   '/terms':                 { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
   '/privacy':               { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
   '/refunds':               { roots: 1, files: 5, floored: 2, ruled: 0, bare: 0 },
@@ -595,11 +594,11 @@ describe('THE PHONE CHROME FLOOR — a census of the source, on every route the 
     // relaxed to admit a budget: 36 routes, 514 component files, 10 sub-floor
     // FS keys (pico nano micro xxs xs 7.5 8.5 9.5 10.5 11.5).
     expect(ROUTES.length, 'the router declared no routes — has src/lib/routes.js moved?')
-      .toBeGreaterThanOrEqual(36);
+      .toBeGreaterThanOrEqual(35); // 36 -> 35: the /world route retired, point 129 (the owner's word of 2026-12-01; SIGNED 129-S1)
     expect(
       ROUTES.filter((r) => r.roots.length > 0).length,
       'no route resolved a page component — has AppViews stopped declaring them as lazy() imports?',
-    ).toBeGreaterThanOrEqual(29);
+    ).toBeGreaterThanOrEqual(28); // 29 -> 28: the /world route retired, point 129 (the owner's word of 2026-12-01; SIGNED 129-S1)
     expect(CENSUS_FILES.length, 'the census tree is empty — has src/components moved?')
       .toBeGreaterThanOrEqual(514);
     expect(SUB_FLOOR_KEYS.size, 'no FS token reads below the chrome floor — the token table or the floor moved')

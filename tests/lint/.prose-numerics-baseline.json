@@ -133,7 +133,7 @@
   },
   {
     "path": "src/components/home/LandingArtifacts.jsx",
-    "line": 242,
+    "line": 241,
     "category": "floatInterpolation",
     "snippet": "{town.pressure}"
   },
@@ -193,49 +193,49 @@
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 189,
+    "line": 190,
     "category": "floatInterpolation",
     "snippet": "{aStrength}"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 189,
+    "line": 190,
     "category": "percentToken",
     "snippet": "{aStrength}"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 191,
+    "line": 192,
     "category": "floatInterpolation",
     "snippet": "{bStrength}"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 191,
+    "line": 192,
     "category": "percentToken",
     "snippet": "{bStrength}"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 234,
+    "line": 235,
     "category": "floatInterpolation",
-    "snippet": "`Faith strength ${Math.round(strength * 100)} percent (${statusWord})`"
-  },
-  {
-    "path": "src/components/map/PantheonPanel.jsx",
-    "line": 234,
-    "category": "percentToken",
     "snippet": "`Faith strength ${Math.round(strength * 100)} percent (${statusWord})`"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
     "line": 235,
+    "category": "percentToken",
+    "snippet": "`Faith strength ${Math.round(strength * 100)} percent (${statusWord})`"
+  },
+  {
+    "path": "src/components/map/PantheonPanel.jsx",
+    "line": 236,
     "category": "floatInterpolation",
     "snippet": "`Base faith strength: ${Math.round(strength * 100)}%`"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
-    "line": 235,
+    "line": 236,
     "category": "percentToken",
     "snippet": "`Base faith strength: ${Math.round(strength * 100)}%`"
   },
@@ -247,49 +247,49 @@
   },
   {
     "path": "src/components/map/TimelapsePanel.jsx",
-    "line": 160,
+    "line": 161,
     "category": "floatInterpolation",
     "snippet": "` (peak ${Math.round(drill.peakSeverity * 100) / 100})`"
   },
   {
     "path": "src/components/map/TimelapsePanel.jsx",
-    "line": 160,
+    "line": 161,
     "category": "floatInterpolation",
     "snippet": "{drill.peakSeverity > 0 ? ` (peak ${Math.round(drill.peakSeverity * 100) / 100})` : ''}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 632,
+    "line": 633,
     "category": "floatInterpolation",
     "snippet": "{percent(roll.roll)}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 632,
+    "line": 633,
     "category": "percentToken",
     "snippet": "{percent(roll.roll)}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 633,
+    "line": 634,
     "category": "floatInterpolation",
-    "snippet": "{percent(roll.probability)}"
-  },
-  {
-    "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 633,
-    "category": "percentToken",
     "snippet": "{percent(roll.probability)}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
     "line": 634,
+    "category": "percentToken",
+    "snippet": "{percent(roll.probability)}"
+  },
+  {
+    "path": "src/components/map/WorldPulsePanel.jsx",
+    "line": 635,
     "category": "floatInterpolation",
     "snippet": "{percent(roll.severity)}"
   },
   {
     "path": "src/components/map/WorldPulsePanel.jsx",
-    "line": 634,
+    "line": 635,
     "category": "percentToken",
     "snippet": "{percent(roll.severity)}"
   },
@@ -511,13 +511,13 @@
   },
   {
     "path": "src/components/region/RegionalImpactInbox.jsx",
-    "line": 152,
+    "line": 153,
     "category": "floatInterpolation",
     "snippet": "{Math.round((impact.severity || 0) * 100)}"
   },
   {
     "path": "src/components/region/RegionalImpactInbox.jsx",
-    "line": 152,
+    "line": 153,
     "category": "percentToken",
     "snippet": "{Math.round((impact.severity || 0) * 100)}"
   },

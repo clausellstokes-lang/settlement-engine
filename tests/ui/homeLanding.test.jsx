@@ -19,7 +19,7 @@
  *     FRESHNESS — that those facts are the ones the engine still derives — is a
  *     different question, and tests/build/landingFixtureFreshness.test.js asks
  *     it: a stale fixture has a perfect shape;
- *   - the mono seed provenance tag renders (determinism is the promise);
+ *   - the mono provenance tag renders the world's age, and no seed (point 129);
  *   - COMMONS FALLBACK: with the gallery unreachable (jsdom → supabase
  *     unconfigured) the strip renders the Create page's three curated Founding
  *     Worlds with their real 'Fork this sample' buttons, and NOTHING on the page
@@ -358,14 +358,15 @@ describe('HomeLanding — scrollable landing', () => {
     }
   });
 
-  test('the mono seed provenance tag renders on the artifacts', async () => {
-    renderLanding();
+  test('the mono provenance tag renders the world\'s age, and the page prints no seed', async () => {
+    const { container } = renderLanding();
     await screen.findByText(landing.closer.h2);
-    const tags = screen.getAllByText(new RegExp(`seed · ${fixture.seed}`));
-    expect(tags.length).toBeGreaterThanOrEqual(2); // brief + voice (+ why-trace with week)
     // §69.3 (DA-A1): the landing page is the PUBLIC surface, so the provenance stamp
     // states an elapsed SPAN rather than a raw engine week counter.
-    expect(screen.getByText(`seed · ${fixture.seed} · ${fixture.weeks} weeks in`)).toBeTruthy();
+    expect(screen.getByText(`${fixture.weeks} weeks in`)).toBeTruthy();
+    // Point 129: the seed is shown to no one, the product's own fixture seed included.
+    expect(container.textContent).not.toContain(fixture.seed);  // anchored: the age tag is asserted rendered just above
+    expect(container.textContent).not.toMatch(/seed · /);  // anchored: the age tag is asserted rendered just above
   });
 
   // ── W-DOC — THE MAP ARTIFACT: RETIRED BY TE-STRIP-1 (owner ruling, ODQ §725) ──

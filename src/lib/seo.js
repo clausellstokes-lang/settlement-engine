@@ -125,21 +125,13 @@ export const NOINDEX_VIEWS = new Set([
   // V-18 — the DM Screen is an at-the-table app tool (reads active state),
   // not indexable content. covenant/bounty ARE public content (absent here).
   'screen',
-  // SB4 — the seed-post family. /world/<code> is an UNBOUNDED generated URL
-  // space (any decodable code 200s with a near-identical card) and bare /world
-  // without a code renders an invalid-code state: indexing either is soft-200
-  // duplicate/dead-end content. The class mirrors the unlisted gallery: it
-  // UNFURLS richly (api/meta-shell.js serves the card) but never indexes.
-  // Deliberately NOT in robots.txt — the noindex meta must stay crawlable and
-  // unfurl bots must reach the card.
-  'world',
   // THE COMPARE FAMILY (2026-09-18). The dedicated competitor pages were deleted
   // and every /compare* URL now REDIRECTS to /about/what-this-is#how-we-compare
   // (routes.js redirectForView). The sitemap already excluded them as RETIRED, but
   // the runtime head did not: a JS-executing crawler landing on /compare/kanka got
   // one indexable frame carrying the generic site description, for a path whose
   // content is a section of another page. Four near-duplicate soft-200s of one
-  // anchor is the exact class 'world' is here for.
+  // anchor is soft-200 duplicate content, the class this set exists for.
   'compare', 'compare-chatgpt', 'compare-worldographer', 'compare-kanka',
 ]);
 

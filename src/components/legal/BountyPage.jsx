@@ -41,8 +41,7 @@ export default function BountyPage() {
           'A claim on any page that the product cannot actually back.',
         ]} />
         <LegalP>
-          Include the world seed and what you were looking at, if you can. The seed is the
-          world, bit for bit, so a seed lets us stand exactly where you stood.
+          Tell us what you were looking at, and send it from the feedback button inside that town.
         </LegalP>
       </LegalSection>
 

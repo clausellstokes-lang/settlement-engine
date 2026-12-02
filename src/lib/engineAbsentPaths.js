@@ -8,7 +8,7 @@
  *   (a) the campaign content-binding sample (`store/campaignContentBindingSession.js`), which
  *       forges a same-seed before/after pair under two content runtimes the service does not
  *       take;
- *   (b) instant world (`InstantWorldEntry`, `WorldPage`), whose composer is synchronous by
+ *   (b) instant world (`InstantWorldEntry`), whose composer is synchronous by
  *       design and runs the whole pipeline once per member;
  *   (c) the custom-content preview (`CustomContentPanel`, `compendium/CustomContent`), whose
  *       worker forges a sample with reviewed homebrew the service does not take.

@@ -21,6 +21,7 @@ import RealmLockedGate from './RealmLockedGate.jsx';
 import { threatDisplay, isCalmThreat } from './settlementThreat.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 // S2r re-home (C5): InstantWorldEntry — the premium one-click realm composer —
 // was orphaned when the owner's create-page walk fix unmounted its only card
@@ -96,7 +97,7 @@ export default function SettlementPalette({
           fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: SECOND,
           textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6,
         }}>
-          {activeCampaign ? activeCampaign.name : 'All Settlements'}
+          {activeCampaign ? realmNameOf(activeCampaign) : 'All Settlements'}
         </div>
         <div style={{ position: 'relative' }}>
           <Search size={12} color={MUTED}

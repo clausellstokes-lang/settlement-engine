@@ -48,6 +48,7 @@ import { t } from '../../copy/index.js';
 import { readerHeadline, readerSummary } from '../../domain/display/newsBody.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 // The reader's words for the panel's three engine figures (STYLE-2 SW-12, ledger D):
 // an echo's memory and a lifted trouble's odds read as bands, never a raw per cent;
@@ -255,7 +256,7 @@ export default function WorldPulsePanel({ campaign, advancing = false }) {
               World Pulse
             </h2>
             <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginTop: 4, color: SECOND, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
-              <span>{campaign.name}</span>
+              <span>{realmNameOf(campaign)}</span>
               <span>Draft world</span>
             </div>
           </div>
@@ -317,7 +318,7 @@ export default function WorldPulsePanel({ campaign, advancing = false }) {
             World Pulse
           </h2>
           <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginTop: 4, color: SECOND, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
-            <span>{campaign.name}</span>
+            <span>{realmNameOf(campaign)}</span>
             <span>Tick {worldState.tick || 0}</span>
             <span>{human(worldState.calendar?.season || 'spring')}</span>
             <span>{human(rules.propagationMode || 'full')}</span>

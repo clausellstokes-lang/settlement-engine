@@ -210,11 +210,10 @@ export const PIPELINE_REACHERS = Object.freeze({
     why: 'the realm composer mints every member settlement from DEFAULT_CONFIG via '
       + 'memberConfigFor; there is no prior world in the call at all.',
     // The composer is SYNCHRONOUS by design, so it cannot await anything itself;
-    // its three callers do it, and it re-exports the loader so a caller that has
+    // its two callers do it, and it re-exports the loader so a caller that has
     // already paid for the composer's chunk needs no second dynamic import.
     payloadAwaitedBy: Object.freeze([
       'src/store/instantWorldBody.js',
-      'src/components/WorldPage.jsx',
       'src/components/surveyor/ConstructionPanel.jsx',
     ]),
   }),

@@ -48,6 +48,8 @@ import {
   accountTransferByteLength,
 } from './accountTransferContract.js';
 
+import { filesWithoutSeeds } from './exportSeedStrip.js';
+
 export { ACCOUNT_EXPORT_VERSION };
 
 const ACCOUNT_EXPORT_PREFLIGHT_SCHEMA_VERSION = 1;
@@ -347,11 +349,12 @@ function withoutParkedSnapshotEditState(campaign) {
  */
 export function preflightAccountExport(state = {}) {
   const auth = state.auth || {};
-  const settlements = (Array.isArray(state.savedSettlements)
-    ? state.savedSettlements
-    : []).map(withoutEditState);
-  const campaigns = (Array.isArray(state.campaigns) ? state.campaigns : [])
-    .map(withoutParkedSnapshotEditState);
+  // Point 129 (decision SEED-3, ruling 129-S4): the file carries no seed, by key or by
+  // value (lib/exportSeedStrip.js :: filesWithoutSeeds).
+  const { saves: settlements, campaigns } = filesWithoutSeeds({
+    saves: (Array.isArray(state.savedSettlements) ? state.savedSettlements : []).map(withoutEditState),
+    campaigns: (Array.isArray(state.campaigns) ? state.campaigns : []).map(withoutParkedSnapshotEditState),
+  });
   const contentCount = customContentCount(state.customContent);
   const parsedServiceRecords = state.serviceRecords
     && typeof state.serviceRecords === 'object'

@@ -271,7 +271,7 @@ export function composeInstantWorld({
     { name: 'openCampaignIdentity', fn: (/** @type {any} */ c) => ({
       // FIRST call on the id counter — see coupling `id_order`.
       campaignId: mkId(),
-      campaignName: String(c.name || '').trim() || `Instant Realm ${c.plan.seed}`.trim(),
+      campaignName: String(c.name || '').trim() || 'Instant Realm',
     }) },
 
     { name: 'mintMembers', fn: (/** @type {any} */ c) => ({

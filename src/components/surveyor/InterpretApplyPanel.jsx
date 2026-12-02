@@ -470,7 +470,7 @@ export default function InterpretApplyPanel({ initialPrompt = '' }) {
                   {recoveryError}
                 </div>
               )}
-              <ReceiptLine engineVersion={applyResult.log?.engineVersion} seed={applyResult.log?.seed} applied={applyResult.log?.appliedCount} />
+              <ReceiptLine engineVersion={applyResult.log?.engineVersion} applied={applyResult.log?.appliedCount} />
             </div>
           )}
         </div>

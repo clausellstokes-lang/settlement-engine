@@ -43,6 +43,7 @@ import Button from '../primitives/Button.jsx';
 import { MUTED, GREEN, RED, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { proseFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 /** Member settlement items ({ id, settlement }) for a campaign, from the store roster. */
 function membersOf(campaign, savedSettlements) {
@@ -109,7 +110,7 @@ export default function AdminSimTuningPanel() {
   const [auditResult, setAuditResult] = useState(/** @type {any} */ (null));
 
   const options = useMemo(
-    () => [{ key: '', label: 'Select a campaign' }, ...(campaigns || []).map(c => ({ key: String(c.id), label: c.name || String(c.id) }))],
+    () => [{ key: '', label: 'Select a campaign' }, ...(campaigns || []).map(c => ({ key: String(c.id), label: realmNameOf(c, String(c.id)) }))],
     [campaigns],
   );
 

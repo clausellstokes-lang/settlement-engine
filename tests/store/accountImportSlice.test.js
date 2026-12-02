@@ -423,6 +423,20 @@ describe('importAccountData — campaigns', () => {
     expect(camp.settlementIds.every(id => id.startsWith('fresh-'))).toBe(true);
   });
 
+  test('a stored default realm name is imported plain; a name a DM typed is kept (point 129)', async () => {
+    const store = makeStore();
+    const res = await store.getState().importAccountData(fileFor({
+      settlements: [{ ...SETTLEMENT('Member A'), id: 'old-a' }],
+      campaigns: [
+        { id: 'c1', name: 'Instant Realm k3x9q2m1ab', instantWorld: { seed: 'k3x9q2m1ab', realmSize: 'small' }, settlementIds: ['old-a'] },
+        { id: 'c2', name: 'Instant Realm of the North', instantWorld: { seed: 'n0rth0rth0', realmSize: 'small' }, settlementIds: [] },
+      ],
+    }));
+    expect(res.ok).toBe(true);
+    const names = store.getState().campaigns.map((c) => c.name).sort();
+    expect(names).toEqual(['Instant Realm (imported)', 'Instant Realm of the North (imported)']);
+  });
+
   test('keeps imported campaigns fresh instead of smuggling source-world envoy authority', async () => {
     const sourceWorldState = {
       tick: 91,

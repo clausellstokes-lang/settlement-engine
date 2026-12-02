@@ -30,6 +30,7 @@ import { track, EVENTS } from '../../lib/analytics.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
 // stood here was NOT a cosmetic duplicate — it rendered `allied` in the canonical
@@ -213,8 +214,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
 
   // The row's "world" after the interpunct — its owning campaign's name (the
   // ledger idiom "name · world"), resolved from the campaigns roster. Null for an
-  // unassigned row (no campaign ⇒ just the name).
-  const campaignName = currentCampaignId ? (campaigns || []).find(c => c.id === currentCampaignId)?.name : null;
+  // unassigned row (no campaign ⇒ just the name). A stored default realm name prints
+  // plain: the found campaign is printed by realmNameOf (point 129).
+  const campaignName = currentCampaignId ? (realmNameOf((campaigns || []).find(c => c.id === currentCampaignId)) || null) : null;
 
   // Whole-row click is a MOUSE-ONLY convenience: the explicit Open button (and,
   // in select mode, the checkbox) is the real accessible affordance, so the row
@@ -575,9 +577,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                               if (result?.ok !== false) setMenuOpen(false);
                             }}
                               icon={<FolderOpen size={13} color={GOLD}/>}
-                              title={currentCampaignId ? `Move to ${c.name}` : `Add to ${c.name}`}
+                              title={currentCampaignId ? `Move to ${realmNameOf(c)}` : `Add to ${realmNameOf(c)}`}
                               style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
-                              {currentCampaignId ? 'Move to' : 'Add to'} {c.name}
+                              {currentCampaignId ? 'Move to' : 'Add to'} {realmNameOf(c)}
                             </Button>
                           ))}
                           {/* Premium but no campaigns yet: route to the create-campaign

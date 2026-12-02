@@ -67,6 +67,7 @@ import {
   isCurrentCampaignSession,
 } from './campaignSliceShared.js';
 import { staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
+import { realmNameOf } from '../domain/display/realmName.js';
 
 /** Whether the importing user may create campaigns (premium / elevated only). */
 function canImportCampaigns(auth) {
@@ -766,7 +767,7 @@ export const createAccountImportSlice = (set, get) => ({
       if (!canImportCampaigns(stateAtStart.auth)) {
         for (const rawCampaign of rawCampaigns) {
           campaignsSkipped.push({
-            name: rawCampaign?.name || 'Imported campaign',
+            name: realmNameOf(rawCampaign, 'Imported campaign'),
             reason: 'Campaign import needs premium.',
           });
         }
@@ -782,7 +783,9 @@ export const createAccountImportSlice = (set, get) => ({
             campaignsSkipped.push({ name: 'Imported campaign', reason: 'Not a campaign record.' });
             continue;
           }
-          const campaignName = rawCampaign.name || 'Imported campaign';
+          // A stored default realm name, read against the file's own record, is written plain
+          // before the suffix (ruling 129-S4); every other name is kept as given.
+          const campaignName = realmNameOf(rawCampaign, 'Imported campaign');
           const remappedIds = (
             Array.isArray(rawCampaign.settlementIds)
               ? rawCampaign.settlementIds

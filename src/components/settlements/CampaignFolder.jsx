@@ -32,6 +32,7 @@ import RealmStrip from './RealmStrip.jsx';
 import { regionalCountsForSave } from './helpers.js';
 import { track, EVENTS } from '../../lib/analytics.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 // Screen-reader-only clip (the hidden caption + column heads) and a zero-box
 // <th> style so the folder table carries accessible column semantics without
@@ -197,7 +198,7 @@ export function CampaignFolder({
         opacity:0.72, color:MUTED, fontFamily:sans,
       }}>
         <FolderOpen size={14}/>
-        <span style={{ flex:1, fontFamily:serif_, fontWeight:700, color:SECOND }}>{campaign.name}</span>
+        <span style={{ flex:1, fontFamily:serif_, fontWeight:700, color:SECOND }}>{realmNameOf(campaign)}</span>
         <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700 }}>
           {retainedInactive
             ? `Frozen${retainedUntil ? ` until ${retainedUntil}` : ''}`
@@ -230,7 +231,7 @@ export function CampaignFolder({
             <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="danger" size="sm"/>
           </div>
         ) : (
-          <span style={{ flex:1, minWidth: isMobile ? '60%' : undefined, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{campaign.name}</span>
+          <span style={{ flex:1, minWidth: isMobile ? '60%' : undefined, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
         )}
         <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length} settlement{settlements.length !== 1 ? 's' : ''}</span>
         {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
@@ -290,7 +291,7 @@ export function CampaignFolder({
                 </div>
               )}
             </div>
-            <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(campaign.name); }} tone="ghost" size="sm"/>
+            <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }} tone="ghost" size="sm"/>
             <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>
           </div>
         )}
@@ -316,7 +317,7 @@ export function CampaignFolder({
       {/* Campaign delete confirmation */}
       {confirmDelete && (
         <DeleteConfirmation
-          entityName={campaign.name}
+          entityName={realmNameOf(campaign)}
           details={`This campaign contains ${settlements.length} settlement(s). They will become unassigned, not deleted.${campaign.mapState ? ' The saved map state will be lost.' : ''}`}
           onConfirm={() => { onDeleteCampaign(campaign.id); setConfirmDelete(false); }}
           onCancel={() => setConfirmDelete(false)}
@@ -353,7 +354,7 @@ export function CampaignFolder({
           ) : (
           <div style={{ overflowX:'auto', maxWidth:PROSE_MAX }}>
             <table style={{ width:'100%', borderCollapse:'collapse' }}>
-              <caption style={SR_ONLY}>Settlements in {campaign.name}</caption>
+              <caption style={SR_ONLY}>Settlements in {realmNameOf(campaign)}</caption>
               {/* Column heads are stated for screen readers but kept visually
                   hidden — the folder header already names the campaign, so the
                   design does not repeat the heads on screen. Mirrors the visible

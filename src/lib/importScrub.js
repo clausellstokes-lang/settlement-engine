@@ -5,6 +5,9 @@
 // also `scrubImportedConfig`'s JSDoc and must abut its function.)
 import { LIVING_CONTENT_LAW_CONFIG_KEY } from '../domain/content/livingContentLawVersion.js';
 import { withoutOwnerMark } from '../domain/townRename.js'; // point 124c (C): the owner's rename mark
+// point 129 (129-S9): the save layer's own phantom predicate (a zero-import module, already on
+// every import's path; its spelling is joined to the editor leaf's by tests/store/phantomQuota.test.js).
+import { isPhantomSave } from './saveAccess.js';
 
 /**
  * importScrub.js — the SINGLE writer for the imported-settlement dormancy strip.
@@ -26,6 +29,12 @@ import { withoutOwnerMark } from '../domain/townRename.js'; // point 124c (C): t
  *     marker). Its own note says why it is gallery-scoped and why the account path
  *     must NOT share it.
  *   • `scrubImportedEditState` — over the SETTLEMENT (the editor's two private keys).
+ *   • `scrubImportedPhantomSeed` — over the SETTLEMENT, on the ACCOUNT import (point 129,
+ *     ruling 129-S9): a phantom record's own seed, which the Forge would generate from.
+ *   • `scrubImportedSeeds` — over the SETTLEMENT and every version-history SNAPSHOT, on the
+ *     ACCOUNT import (point 129, ruling 129-S10): the root `_seed`, the phantom's seed, and the
+ *     seed keys of `config` and `_config` (`scrubImportedConfigSeedKeys`), so no seed a file
+ *     names is one revert away from the live record.
  *
  * The keys dropped, and why each is a dormancy hazard:
  *   • primaryDeitySnapshot / cultDeitySnapshots — the religion subsystem gate flips
@@ -222,6 +231,85 @@ export function scrubImportedEditState(settlement) {
     dmLayer, decrees,
     ...rest
   } = /** @type {Record<string, any>} */ (settlement);
+  return rest;
+}
+
+/**
+ * AN IMPORTED PHANTOM ARRIVES WITHOUT ITS SEED (point 129, ruling 129-S9).
+ *
+ * A phantom record (an off-stage counterparty, `domain/edit/phantoms.js`) carries its own
+ * `seed`, and the Forge promotes the phantom into the settlement that seed names
+ * (`store/settlementGenerateAction.js`). A town row's seeds are dropped on import (`_seed`
+ * above, the envelope's column, `config._seed`), but this one key was not, so a seed written
+ * into an account file survived the import and the Forge generated from it: a manual way to
+ * put a seed in. The record is KEPT (an honest export holds a DM's off-stage counterparties;
+ * refusing the row would lose them); only its seed goes, and the Forge mints one for a phantom
+ * that carries none. The cost, named: an imported phantom forges a different town than the
+ * same phantom would have before the export.
+ *
+ * Pure, and REFERENCE-IDENTICAL for anything that is not a phantom record holding a seed.
+ *
+ * @param {Record<string, any>|null|undefined} settlement
+ * @returns {Record<string, any>|null|undefined}
+ */
+export function scrubImportedPhantomSeed(settlement) {
+  if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return settlement;
+  if (!isPhantomSave({ settlement }) || !Object.hasOwn(settlement, 'seed')) return settlement;
+  const {
+    // eslint-disable-next-line no-unused-vars -- intentional drop of the phantom's own seed
+    seed,
+    ...rest
+  } = /** @type {Record<string, any>} */ (settlement);
+  return rest;
+}
+
+/**
+ * A CONFIGURATION'S SEED KEYS (point 129, ruling 129-S10): `_seed` (the replay key the pipeline
+ * reads) and `seed` (a key the birth drops). Applied to a record's `config` and to its saved
+ * configuration `_config`, which the Library's "Apply Saved Configuration" loads into the store.
+ * Pure, and REFERENCE-IDENTICAL when the configuration carries neither key.
+ * @param {unknown} config
+ * @returns {unknown}
+ */
+export function scrubImportedConfigSeedKeys(config) {
+  if (!config || typeof config !== 'object' || Array.isArray(config)) return config;
+  if (!Object.hasOwn(config, '_seed') && !Object.hasOwn(config, 'seed')) return config;
+  const {
+    // eslint-disable-next-line no-unused-vars -- intentional drop of the configuration's seed keys
+    _seed, seed,
+    ...rest
+  } = /** @type {Record<string, any>} */ (config);
+  return rest;
+}
+
+/**
+ * EVERY SEED A RECORD CAN CARRY INTO A REVERT, DROPPED (point 129, ruling 129-S10).
+ *
+ * `revertToSnapshotAction` promotes a version-history snapshot onto the live record, so a seed a
+ * file wrote into a snapshot reached the live record one click after the import; the campaign
+ * content preview forges from the live `_seed` and the history reroll keys its prose on it. This
+ * is the live record's seed scrub, applied to a snapshot (and to the live record's two
+ * configurations): the root `_seed`, a phantom's own seed, and the seed keys of `config` and
+ * `_config`. It drops seeds only; nothing is refused.
+ *
+ * Pure, and REFERENCE-IDENTICAL when the record carries no seed in any of those places.
+ * @param {Record<string, any>|null|undefined} settlement
+ * @returns {Record<string, any>|null|undefined}
+ */
+export function scrubImportedSeeds(settlement) {
+  if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return settlement;
+  const phantomFree = /** @type {Record<string, any>} */ (scrubImportedPhantomSeed(settlement));
+  const { config, _config } = phantomFree;
+  const nextConfig = scrubImportedConfigSeedKeys(config);
+  const nextSaved = scrubImportedConfigSeedKeys(_config);
+  if (!Object.hasOwn(phantomFree, '_seed') && nextConfig === config && nextSaved === _config) return phantomFree;
+  const {
+     
+    _seed,
+    ...rest
+  } = phantomFree;
+  if (Object.hasOwn(rest, 'config')) rest.config = nextConfig;
+  if (Object.hasOwn(rest, '_config')) rest._config = nextSaved;
   return rest;
 }
 

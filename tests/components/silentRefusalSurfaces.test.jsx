@@ -7,9 +7,9 @@
  * records WHY it refused and four surfaces were wired to render it. Three were not,
  * and an adversarial review of the second wave found each one with a receipt:
  *
- *   generate/LayeredConfigurationPanel.jsx  SeedField.forge — `await generate(seed)`
- *     with no null check, no catch, and a `finally` that cleared the spinner. A visitor
- *     typing an exact seed at their cap watched the button think, and stop.
+ *   generate/LayeredConfigurationPanel.jsx  the exact-seed forge — `await generate(seed)`
+ *     with no null check, no catch, and a `finally` that cleared the spinner. (The
+ *     field is REMOVED by point 129, 2026-12-01; its arm now proves it stays gone.)
  *   HomeHero.jsx — turned the null into a hand-made throw, so the catch rendered
  *     `errors.forgeStart` ("The forge stalled… Try once more") OVER the recorded
  *     reason. "Try once more" is false advice at a cap: the retry cannot succeed.
@@ -44,8 +44,8 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 vi.mock('../../src/components/home/WelcomeBackCard.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/AnonTierTeaser.jsx', () => ({ default: () => null }));
 // The Create panel's heavy Deep-constraints editors are not the subject here and each
-// wants a store surface of its own; SeedField is what is on trial. Stubbed to nothing so
-// the arm measures the seed field's refusal wiring rather than a mount budget.
+// wants a store surface of its own; the panel's mount is what is on trial. Stubbed to
+// nothing so the arm measures the panel's surfaces rather than a mount budget.
 vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ default: () => null }));
@@ -184,37 +184,29 @@ describe('HomeHero — a gate is not a stall', () => {
   });
 });
 
-describe('SeedField — the exact-seed forge says why it stopped', () => {
-  // SeedField is ADVANCED-only (the panel mounts it behind `advanced &&`).
+describe('The exact-seed forge is removed (point 129), and with it its refusal surface', () => {
+  // The field this arm once clicked is gone: the product gives no person a way to type a
+  // seed in to generate. What stays true is the arm's subject: no surface on the Advanced
+  // panel can raise a refusal nobody renders, because the only one that passed a key here
+  // no longer exists and the register names no key for it.
   async function renderPanel() {
     const Panel = (await import('../../src/components/generate/LayeredConfigurationPanel.jsx')).default;
     return render(<Panel mode="advanced" showPlaceInRegion={false} />);
   }
 
-  test('a refusal on an exact seed is announced where the reader typed it', async () => {
-    storeState.generateSettlement = refusesWith(REFUSAL_REASONS.DAILY_CAP);
+  test('the Advanced panel mounts no exact-seed field and no forge button', async () => {
     await renderPanel();
-    fireEvent.change(screen.getByLabelText('Exact seed'), { target: { value: 'ABC-123' } });
-    fireEvent.click(screen.getByRole('button', { name: /forge seed/i }));
-
-    const said = (await screen.findByRole('alert')).textContent;
-    expect(said).toContain(capWords().rubric);
-    // The seed is still the generation ARGUMENT, and the bag beside it now names WHERE
-    // the reader clicked (REVIEW-P F12), so this field's notice is the only one that
-    // speaks for this field's click.
-    expect(storeState.generateSettlement)
-      .toHaveBeenCalledWith('ABC-123', { at: REFUSAL_SURFACES.SEED_FIELD });
+    expect(screen.queryByLabelText(/exact seed/i), 'the exact-seed field is still mounted').toBeNull();
+    expect(screen.queryByRole('button', { name: /forge seed/i }), 'the seed forge button is still mounted').toBeNull();
+    // anchored: the same mount drew the panel's Foundations band.
+    expect(screen.getByText('1 · Foundations')).toBeTruthy();
   });
 
-  test('CONTROL: with nothing refused the field is quiet', async () => {
-    storeState.generateSettlement = vi.fn(async () => ({ name: 'Forged', tier: 'town' }));
-    await renderPanel();
-    fireEvent.change(screen.getByLabelText('Exact seed'), { target: { value: 'ABC-123' } });
-    fireEvent.click(screen.getByRole('button', { name: /forge seed/i }));
-    expect(storeState.lastRefusal).toBeNull();
-    // anchored: the forge above is proven to have run and recorded nothing, so an empty
-    // alert set here means silence rather than an unmounted surface.
-    expect(screen.queryByRole('alert')).toBeNull();
+  test('the refusal register keys no exact-seed surface', () => {
+    expect(Object.keys(REFUSAL_SURFACES)).not.toContain('SEED_FIELD');  // anchored: the register is read: its live keys are asserted present below
+    expect(Object.values(REFUSAL_SURFACES)).not.toContain('seedField');  // anchored: the register is read: its live keys are asserted present below
+    // anchored: the register is read (its live keys are present).
+    expect(Object.keys(REFUSAL_SURFACES)).toContain('HOME_HERO');
   });
 });
 

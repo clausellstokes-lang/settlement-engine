@@ -23,6 +23,7 @@ import Button from '../primitives/Button.jsx';
 import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, INK, SECOND, SLATE, SLATE_DEEP, sans, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 const TIER_ORDER = ['major', 'minor', 'cult'];
 const TIER_LABEL = { major: 'Major Powers', minor: 'Minor Faiths', cult: 'Cults & Remnants' };
@@ -134,7 +135,7 @@ export default function PantheonPanel({ campaign }) {
         <div style={{ minWidth: 0 }}>
           <h2 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.lg, lineHeight: 1.2, fontWeight: 900 }}>Pantheon</h2>
           <div style={{ display: 'flex', gap: 7, flexWrap: 'wrap', marginTop: 4, color: SECOND, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700 }}>
-            <span>{campaign.name}</span>
+            <span>{realmNameOf(campaign)}</span>
             <span>{deities.length} deit{deities.length === 1 ? 'y' : 'ies'}</span>
           </div>
         </div>

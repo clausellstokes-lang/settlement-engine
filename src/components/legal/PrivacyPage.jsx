@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           Your private campaign text, NPC secrets, and personal notes are never
           collected. The research tier captures settlement structure only, never
           names, prose, or secrets. Generation seeds and private configuration are
-          never exposed on shared or gallery surfaces. We do not sell your
+          not shown on shared or gallery pages. We do not sell your
           personal data; if you opt in to anonymous market research, aggregate
           structural statistics may be shared or licensed to the worldbuilding
           market: never your names, prose, seeds, or campaign content, and never

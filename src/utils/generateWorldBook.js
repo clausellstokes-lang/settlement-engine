@@ -39,6 +39,7 @@ import { track, EVENTS } from '../lib/analytics.js';
 import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { concludedWarRows, warRemembranceChapterLines } from '../domain/display/warRemembrance.js';
 import { slugify } from '../kernel/slugify.js';
+import { realmNameOf } from '../domain/display/realmName.js';
 
 // ── Page geometry + palette (mirrors the campaign PDF) ───────────────────────────
 const PW = 210, PH = 297;
@@ -269,7 +270,7 @@ export function collectWorldBook(campaign, allSaves = [], opts = {}) {
   return {
     present: true,
     mode,
-    title: campaign.name || 'Untitled Campaign',
+    title: realmNameOf(campaign, 'Untitled Campaign'),
     description: campaign.description || '',
     settlementCount: members.length,
     chronicle,

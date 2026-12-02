@@ -209,8 +209,7 @@ export default function ContentSampleReceipt({ sample }) {
         </span>
       </Eyebrow>
       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>
-        Seed {sample.seed} · this preview did not alter your library, saves, or
-        campaigns.
+        This preview did not alter your library, saves, or campaigns.
       </div>
       {changes.length > 0 ? (
         <table style={{

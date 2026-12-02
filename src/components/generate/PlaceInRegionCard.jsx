@@ -25,6 +25,7 @@ import { INK, SECOND, BODY, BORDER, BORDER2, CARD, GOLD, sans, serif_, FS, SP, P
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 export default function PlaceInRegionCard() {
   const config = useStore(s => s.config);
@@ -96,7 +97,7 @@ export default function PlaceInRegionCard() {
             style={{ width: '100%', padding: '6px 10px', border: `1px solid ${BORDER2}`, fontSize: FS.sm, fontFamily: sans, color: INK, background: CARD, cursor: 'pointer' }}
           >
             <option value="">Unassigned (keep it standalone)</option>
-            {campaigns.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+            {campaigns.map(c => <option key={c.id} value={c.id}>{realmNameOf(c)}</option>)}
           </select>
           {campaigns.length === 0 && (
             <span style={{ fontSize: FS.xs, color: BODY }}>No campaigns yet. Create one in the Realm, then return here.</span>

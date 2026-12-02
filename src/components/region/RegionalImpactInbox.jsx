@@ -23,6 +23,7 @@ import IconButton from '../primitives/IconButton.jsx';
 import { BORDER, BODY, CARD, FS, GOLD, GOLD_BG, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 function kindLabel(kind) {
   return String(kind || 'regional impact').replace(/_/g, ' ');
@@ -115,7 +116,7 @@ export default function RegionalImpactInbox({ saveId, onApplied }) {
           Regional Causality
         </div>
         <span style={{ marginLeft: 'auto', fontSize: chromeFontSize(FS.xxs, mobile), color: SECOND, fontFamily: sans }}>
-          {context.campaign.name}
+          {realmNameOf(context.campaign)}
         </span>
       </div>
 

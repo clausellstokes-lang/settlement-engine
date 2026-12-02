@@ -44,6 +44,7 @@ import { AdvanceAutoResolveToggle } from './map/AdvanceAutoResolveToggle.jsx';
 import { useWorldMapCampaignModel } from './map/useWorldMapCampaignModel.js';
 import { findEntityById, resolveEntityId, sameEntityId } from './map/mapEntityIds.js';
 import { persistCampaignMapForShare } from '../store/campaignMapSharePersist.js';
+import { realmNameOf } from '../domain/display/realmName.js';
 
 // The share-to-gallery editor mount. A thin store-reading wrapper (sources the
 // active campaign + its members itself) so WorldMap stays under the size ratchet
@@ -446,7 +447,7 @@ export default function WorldMap({ onNavigate } = {}) {
           // `activeCampaign` is the PREVIOUS selection when this fires from a
           // fresh select, so the toast would name the wrong (or no) campaign.
           const camp = findEntityById(useStore.getState().campaigns, campaignId);
-          showToast('success', `Loaded map for ${camp?.name || 'campaign'}`);
+          showToast('success', `Loaded map for ${realmNameOf(camp, 'campaign')}`);
         } else if (Array.isArray(ms._legacyPlacements) && ms._legacyPlacements.length) {
           await bridge.clearAllPlacements();
           await bridge.restorePlacements(ms._legacyPlacements);
@@ -543,7 +544,7 @@ export default function WorldMap({ onNavigate } = {}) {
           is_update: isUpdate,
         });
       } catch { /* analytics is best-effort */ }
-      showToast('success', `Saved ${placementCount} placement(s) to ${activeCampaign?.name}`);
+      showToast('success', `Saved ${placementCount} placement(s) to ${realmNameOf(activeCampaign)}`);
     } catch (err) {
       console.warn('[WorldMap] save snapshot failed', err);
       showToast('error', t('errors.mapSaveFail'));

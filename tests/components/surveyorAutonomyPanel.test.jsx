@@ -122,7 +122,8 @@ describe('AutonomyPanel', () => {
     expect(args.condition.root.signalId).toBe('world.tick');
     expect(screen.getByTestId('autonomy-receipt').textContent).toMatch(/condition fired/i);
     expect(screen.getByTestId('surveyor-receipt').textContent).toMatch(/gen-1\/sim-1/);
-    expect(screen.getByTestId('surveyor-receipt').textContent).toMatch(/seed-1/);
+    // Point 129: the receipt prints no seed (the seed is shown to no one).
+    expect(screen.getByTestId('surveyor-receipt').textContent).not.toMatch(/seed/i);  // anchored: the receipt is asserted to name the engine version just above
   });
 
   it('a composed run proposal renders; approving a nudge dispatches the registered op with the clamped emission', async () => {

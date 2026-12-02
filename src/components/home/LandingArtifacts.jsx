@@ -114,12 +114,11 @@ const dotColor = { danger: RED, success: GREEN, gold: GOLD, warning: AMBER };
 export const cardStyle = { background: CARD, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[2] };
 const eyebrowGold = { fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: GOLD_DEEP };
 const monoTag = { fontFamily: MONO, fontSize: FS.xs, color: MUTED };
-// The quiet provenance stamp: `seed · lf-010` (+ how far the artifact's world was
-// advanced). Mono, muted, deliberately unshouty. §69.3: this is the PUBLIC landing
-// page, so the raw counter `week K` is forbidden — the same fact reads as an
-// elapsed span, which is what a visitor can actually use.
-const seedTag = (withWeek = false) =>
-  `seed · ${fixture.seed}${withWeek ? ` · ${fixture.weeks} weeks in` : ''}`;
+// The quiet provenance stamp: how far the artifact's world was advanced. Mono, muted,
+// deliberately unshouty. §69.3: this is the PUBLIC landing page, so the raw counter
+// `week K` is forbidden — the same fact reads as an elapsed span, which is what a
+// visitor can actually use. It prints no seed (point 129: the seed is shown to no one).
+const ageTag = `${fixture.weeks} weeks in`;
 
 // A small status chip (band label). radius 4 = R.sm.
 export function Chip({ tone, children, style }) {
@@ -270,7 +269,6 @@ export function MiniDossierCard({ onNavigate }) {
           <span style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 700, color: MUTED }}>
             {tl('brief.saveNote')}
           </span>
-          <span style={{ ...monoTag, marginLeft: 'auto' }}>{seedTag()}</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md, flexWrap: 'wrap' }}>
           <ForgeExactButton onNavigate={onNavigate} />
@@ -348,7 +346,6 @@ export function VoiceCards() {
         <div style={{ fontFamily: MONO, fontSize: FS['12.5'], lineHeight: 1.75, color: BODY, flex: 1 }}>
           {receipts.map((r) => <div key={r.label}>{r.label}: {r.text}</div>)}
         </div>
-        <div style={{ ...monoTag, marginTop: SP.md, textAlign: 'right' }}>{seedTag()}</div>
       </div>
       {/* NARRATED — the one violet border on the page (§3.2/§7). Stock prose,
           owner-sanctioned, grounded exclusively in the receipts at left. */}
@@ -429,7 +426,7 @@ export function AdvanceTimeCard() {
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: SP.sm, flexWrap: 'wrap', borderTop: `1px solid ${BORDER}`, marginTop: SP.lg, paddingTop: SP.md }}>
         <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: MUTED }}>{tl('realm.derivedLine')}</span>
-        <span style={monoTag}>{seedTag(true)}</span>
+        <span style={monoTag}>{ageTag}</span>
       </div>
     </div>
   );

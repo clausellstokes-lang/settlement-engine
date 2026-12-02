@@ -16,8 +16,8 @@ the same way twice.
 ## 1. Curated seeds (the flagship asset)
 
 The product's proof is that a seed rebuilds the same world forever. That makes a
-**curated seed** the most honest marketing asset there is: anyone can paste it and get
-the exact town in the screenshot.
+**curated seed** the most honest marketing asset there is: the town in the screenshot is
+one the product keeps in its committed showcase set and rebuilds exactly, every time.
 
 - **What it is.** A short, vetted list of settlement configs (seed + size + culture +
   a note on what makes the result dramatic — a slave-revolt town on shut gates, a
@@ -34,8 +34,8 @@ the exact town in the screenshot.
 ## 2. Screenshots
 
 - **What.** The dossier read, the realm map, the chronicle scroll, the treaty table,
-  the map/dossier toggle. Each captured from a **curated seed** so the caption can name
-  the seed and a reader can reproduce it.
+  the map/dossier toggle. Each captured from a **curated seed**, so the shot is one the
+  product can rebuild exactly.
 - **Where from.** Captured by hand from the running app against the curated seeds.
 - **Stored.** Outside the repo (a design/press folder), not committed as binaries.
 - **Honesty rule.** A screenshot shows a real generation. No mocked-up UI, no numbers

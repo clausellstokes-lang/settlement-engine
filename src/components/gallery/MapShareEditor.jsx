@@ -34,6 +34,7 @@ import {
   BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, GREEN, GREEN_BG, RED, INK, BODY, MUTED } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { realmNameOf } from '../../domain/display/realmName.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -445,7 +446,7 @@ export default function MapShareEditor({
             onChange={setImageUrl}
             ownerId={ownerId}
             settlementId={campaignId}
-            alt={imageAlt || campaign?.name || ''}
+            alt={imageAlt || realmNameOf(campaign)}
           />
         )}
       </Field>
@@ -455,7 +456,7 @@ export default function MapShareEditor({
           aria-label="Image alt (description for screen readers)"
           value={imageAlt}
           onChange={event => setImageAlt(event.target.value)}
-          placeholder={campaign?.name ? `Map of ${campaign.name}` : 'Image description'}
+          placeholder={realmNameOf(campaign) ? `Map of ${realmNameOf(campaign)}` : 'Image description'}
           style={{
             minHeight: 32, border: `1px solid ${BORDER}`,
             background: CARD, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), padding: '6px 8px',

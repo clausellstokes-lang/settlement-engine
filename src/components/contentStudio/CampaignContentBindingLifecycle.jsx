@@ -103,9 +103,7 @@ function ReviewPanel({ review, busy, onCancel, onConfirm }) {
           fontSize: proseFontSize(FS.micro, mobile),
           lineHeight: 1.45,
         }}>
-          Same-seed unsaved sample <strong style={{ color: SEC }}>
-            {sample.seed}
-          </strong>: {materializedCount(sample, 'before')} custom entities before
+          Same-seed unsaved sample: {materializedCount(sample, 'before')} custom entities before
           {' → '}{materializedCount(sample, 'after')} after.
         </div>
       )}

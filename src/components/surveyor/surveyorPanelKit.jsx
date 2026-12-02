@@ -192,13 +192,13 @@ export function Eyebrow({ children }) {
   );
 }
 
-/** The reproducibility receipt line (engine version + seed) the accept→mint surfaces. */
-export function ReceiptLine({ engineVersion, seed, applied }) {
+/** The reproducibility receipt line (engine version + how many applied) the accept→mint
+ *  surfaces. It prints no seed: the seed is engineering, shown to no one (point 129). */
+export function ReceiptLine({ engineVersion, applied }) {
   const mobile = useIsMobile();
   return (
     <div data-testid="surveyor-receipt" style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5 }}>
       <span style={{ color: GREEN }}>◆</span> Reproducible: engine {engineVersion || 'unknown'}
-      {seed != null && <span> · seed {String(seed)}</span>}
       {Number.isFinite(applied) && <span> · {applied} applied</span>}
     </div>
   );
