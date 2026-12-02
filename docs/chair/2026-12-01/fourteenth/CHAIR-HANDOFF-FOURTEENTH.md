@@ -2503,3 +2503,20 @@ finding outside the leak; pull request #74.
   then a mechanical confirmation. **A QUESTION PUT TO THE BUILDER:** the reader finds `writerReach` GREEN at the tip, its register
   reading R at 68c843ee07, though K12-S36 ruled that row carried open after the builder's permission check refused its door: how did it
   move? A hand-edited register is not kept. NOT checked by the reader: beyond length 3; a real narration; the daily life; L5.
+- 14:05 UTC on 2026-12-02: **A JOIN RED BETWEEN 128 AND 127 (JOIN B, 14:04; a behaviour, no textual conflict), PLACED ON 128-S14 (3); RULINGS JB-4 AND 128-S15: THAT
+  CURE COMES OUT. THE CHAIR'S 128-S14 (3) ORDERED IT.** With 127 merged (7d3b36824), `tests/domain/officeTwinRules127.test.js` "127-33: a
+  KEPT woman holder in a people reroll keeps the office's one slot" (V dp-village-126, Eadgyth Klein, five seeds) is RED: every seed deals a
+  SECOND HOLDER of her office. By scratch merges: 127 on the old line, the new line and 124e's tip green; on 128's tip f6e81a0fa red; within
+  128 only `generateSettlementPipeline.js`, and within it only 128-S14 (3)'s `slotIds: plan.ids` in `regenNPCsPipeline`'s
+  `mergePreservedNpcs` call. **RULED 128-S15 (to PAGE-TRUTH 3, `now`):** the cure of the displaced card is REVERTED whole; the one
+  unforced repeated dealing line it cured (1 in the reader's 440 rerolls) is NAMED, as 128-S12's fallback allowed and the reader accepted
+  at fea8cff6b; a test of the one-slot rule in 128's own files (a kept office holder never gets a second holder of that office; 20 towns);
+  measured first: whether f6e81a0fa ALONE doubles an office on a reroll (then (3) regressed the line by itself and no birth could show
+  it); a new sha, a mechanical confirmation, JOIN B merges it on top. **JB-4:** 127's merge pushed with the red named. JOIN B's other
+  figures on 127's merge, all executed: births 1,317 against the base = the union of 128's 636 and 127's 1,115 (681 equal to 127's tip, 202
+  to 128's, 434 both, 0 outside); JB-1 (2)'s card-id bar MET (6,678 power cards of 1,800 births and 249 cards of 65 line-stored records:
+  0 differ from 124e and 0 from 127; the roster road never misses; its own test cf3a3ae55, a mutant red); JB-1 (1): 60 of 60 crisis arms;
+  the render of C dp-village-86 (Mathilde Müller, "the priestess"), newborn and line-stored: one sentence, named once; 127's 63 files and
+  the landing fixture's test: 606 green, 2 red (this one, and the base's `worldFactRederive` A7). A8's importers: 4 at the old line, the
+  base and 128; 5 at 124e and its join. **A LESSON FOR EVERY READING: a point that changes how a reroll seats people is read with the
+  line's rules for kept cards (one holder an office), not only by births: a reroll is not a birth.**
