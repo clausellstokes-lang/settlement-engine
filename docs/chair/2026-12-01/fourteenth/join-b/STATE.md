@@ -287,3 +287,19 @@ THE SHARDS' NEW REDS (JB-8; placed and sent, nothing committed until the chair's
   Wounds and fevers treated one at a time; …". Placed: 127's tip prints the join's words; the base, 128's, 124e's and 124d's
   tips print the base's. 127's U5 display name ("Monastery or friary" -> "Monastic house"), ruled in RULINGS-127 and on the
   owner's veto list (OWNER-VETO-127.md:73): covered by 127's own reading.
+
+## THE GATES AGAIN on the tip after JB-9 (e797f5074 = the code of 15a9e7160 plus STATE), CONFIRMED
+
+| gate | figure | against the base 3b04efafc |
+|---|---|---|
+| (a) births | equal to fdc9cb316 1,800 of 1,800 (the regex escape moves none); 1,317 against the base (128 636 ∪ 127 1,115; 124e 0; 124d 0; 0 outside) | the union of the stated moves |
+| (b)+(c) the points' own test files and the 128 spawning files (32 pieces) | 2,831 passed, 25 red, 3 skipped: the base's 20 spawning reds; editCorpusRatchet A3, A4, A7; worldFactRederive A7; powerEconomyFreshness A4 (all on the base's lists); JB-8's two GONE; 0 new | 0 red not red at the base |
+| (c) the slice | the shards (the chair's word) | — |
+| (d) `tests/lint` whole | 239 files, 3,472 passed, 4 red: the line's four (proseComposed 1, proseCorpusBytes 2, siteCoherence 1) | the line's four |
+| (e) typechecks | the push hook (full 167, strict 1,113, eslint 0 errors at fdc9cb316; re-read at this push) | at ceilings |
+| (f) `tests/security` whole | 2,194 passed, 0 red, 1 skipped | the base's |
+| (g) first paint raw / gzip / Brotli | 1,215,668 / 388,609 / 326,064 (+4,213 / +1,803 / +1,468; the points' raw figures sum +4,210); worker 2,760,644 B; engine chunk 939,075 B; the same five budget reds; none moved | 1,211,455 / 386,806 / 324,596 |
+| (h) phone census `/settlements` | 868, the census 9 of 9 | 865 |
+| the registers a source line could move, by check | wiring census `--check` 0; writer-reach HOLD 12,726 / DARK 1,405, exit 0; the lighting census walker green (in `tests/lint`); the phone census green | none moved |
+
+## NEXT: push; `JOIN B <sha>` to the chair; the chair re-seats four shards; HOLD.
