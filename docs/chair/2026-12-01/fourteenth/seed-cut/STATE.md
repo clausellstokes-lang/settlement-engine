@@ -13,7 +13,7 @@ Branch `lane/seed-cut-129-2026-12-01`, started at the line `lane/join-2026-11-14
 **Rulings 129-S5 to 129-S16 (TIP-129.md's last section):**
 - in the tip: 129-S7 13dea33fc, 129-S9 e545e14d2, 129-S10 bbdd2412b, the walk 29398dbe1 (+ c8aabb86e), the round-trip arm 781f406f5, 129-S14 216d3ba94, 129-S16 23fc4638a and 24a979e8d;
 - REVERTED: 129-S12's map editor gate 0a7ba7362, by 64d7338ea (the owner's word on the map);
-- HELD for the owner's word: U6 9732464f1, 129-S6 (1) b5f236ea2, 129-S11 (2) 873f3fb51, and the `GalleryMaps.jsx` half of 0c49dd33e; their reverts are ready on the local side branch `local/129-map-held-reverts`, not pushed;
+- REVERTED by 129-S19 (the owner's standing word on the map): U6 9732464f1, 129-S6 (1) b5f236ea2, 129-S11 (2) 873f3fb51 and the `GalleryMaps.jsx` half of 0c49dd33e (79add2c19, 805224846, a1c7818ac, 5ffb73230; the manifest 904bf21e8; the lighting census LAST b2e742499);
 - registers by their doors: presumed-things 0a4fe0b19; the lighting census LAST 8428d58b4.
 
-**Next step:** the chair's reading of `TIP? 129`.
+**Next step:** `TIP 129 FINAL` sent; a JOIN seat merges it.
