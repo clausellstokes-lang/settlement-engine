@@ -789,3 +789,23 @@ finding outside the leak; pull request #74.
   NAMED LIMIT counted per site, never a form guessed from `gender`; (8) the narrator's prompt source reads `role` six
   times and is not changed or rebuilt in this point: the AI writes the line's word for her, measured and named.
 - 00:02 UTC on 2026-12-02: the 00:07 check-in is due; its table follows.
+- 00:05 UTC on 2026-12-02: **`TIP? 129` 83537fccb33764e73b9ccb571c87504fe8017513 (SEED-CUT; six of seven units; U5 held because 129-S1, signed at 22:06 and re-sent
+  at 23:31 to join its turn, reached it only at 00:02: "the turn held it"); `ACK 129-S1`; U5 being committed; A NEW TIP
+  FOLLOWS and the reader and shards are seated on THAT sha; RULING 129-S2.** The builder's figures (claims): U3 6 red /
+  47 green / 2 mutants; U4 1 / 22; U4b 3 / 7 / 2; U6 confirmed open by a run first, 4 / 6, no migration; U1 16 sites to
+  0 with its walker; U2 3 / 5; U7 1 / 1; births 1,800 of 1,800 byte-equal; `tests/lint` the line's own four; the
+  typechecks at their ceilings; first paint FALLS 343 raw / 62 gzip / 98 Brotli; registers by their doors, the lighting
+  census last. On master: U3 conflicts (the card's styling; deleted on both sides); the rest apply in sequence; U6 holds
+  on master too (master reads the same ungated way). **RULED 129-S2:** (2) ACCEPTED, vetoable: a re-imported town's
+  version-history snapshots no longer carry the seed (it follows SEED-1 and SEED-3; the line already dropped the live
+  settlement's on import); one sentence owed on what a DM can no longer do with such a snapshot; (3) NOTED: nothing is
+  cherry-picked unless the owner says "patch"; the U3 resolution to be written in TIP-129.md. A LESSON AMENDED:
+  `priority: "next"` does not always join a running turn (half an hour here); a ruling that gates a tip is ALSO checked
+  against the seat's next pushed STATE.
+- 00:05 UTC on 2026-12-02: CULTURE-TITLES 3: `ACK 127-34` at f8fff1dc6 (pushed). ITS SURPRISE, CURED: its first build of 127-33 (ba5e2c8b9) had re-opened F2 by
+  routing the staffing wound's line (`entities/npcs.js`) through the print door; the reader's own plant at fca0c9502:
+  the women's wounds 3 of 3 stay; at f8fff1dc6 3 of 3 heal, an executed test red before and green now (127-35 (3) rules
+  the same). F1 shown with and without the mint (5 seeds: one holder each time; the mint as a mutant 2 of 5). Its census
+  check found printers its list had missed (event-time prose and DM screens). First paint +1,416 raw at ba5e2c8b9. The
+  grounding carries her form (to be measured through to the narrated page). 127-35 not yet acknowledged.
+  START-READER-129.txt is drafted (its sha to be filled on the new tip).
