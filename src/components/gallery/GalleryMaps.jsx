@@ -142,7 +142,7 @@ export default function GalleryMaps({ onNavigate }) {
     && items.some((it) => it?.slug === viewingSlug && it.importable === true);
   const forgeYourOwn = (style, size) => (
     <Button variant="primary" size={size} onClick={() => onNavigate?.('generate')}
-      title={t('gallery.forgeYourOwn')} style={style}>
+      title="Forge a settlement of your own" style={style}>
       {t('gallery.forgeYourOwn')}
     </Button>
   );
