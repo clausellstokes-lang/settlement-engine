@@ -1118,3 +1118,18 @@ finding outside the leak; pull request #74.
   the signed-in role through one helper (role, claim and user id set), so row security applies; the service role only
   for the service-role roads; ONE test runs as the database owner on purpose (a function's own refusal of a caller with
   no role), not a door test. The chair's worry that the tests might prove nothing is WITHDRAWN.
+- 01:34 UTC on 2026-12-02: **`TIP? 128` ab01c1481f103bef70e6a456a490748374e829e0 (PAGE-TRUTH 3; 128-S4 to 128-S9 at one tip; the remote tip checked by the chair);
+  PASSED to a fresh delta reader (`prompts/START-READER-128-DELTA.txt`, Opus max, `lane/reader-128-delta-2026-12-02`).
+  NO shard set on this tip (the account's limit: the builder's 1,023-file slice stands for it; one full set runs on the
+  joined tip).** The builder's figures (claims until read; proofs in its UNIT-PROOFS.md): (a) the first reading's
+  stopper: the test read the null, no `src` reader throws; (b) the `/settlements` phone floor 866 to 867 by its door;
+  (c) 36 to 35 and 47 to 46, one file moved; F2 a people reroll holds the kept cards' lines first: a line printed twice
+  on 44 of 300 rerolls before, 0 after, 7 left are pigeonholes; F3 the fifteenth seed reworded, the walker widened; F4
+  the walker's owed list names the arrival scenes' pool; F5 births against 0ec4cf5fe 70 (49 succession, 21 occupied),
+  against the line the same 636 towns; the no-cast occupation omits its sentence (15 of 21); the succession clause at
+  most twice (69 towns, the line's own); F6 every owner-facing export variant prints the DM's rites, no players' PDF; F7
+  the frozen card's sentence as accepted; F8 both mutants killed; the slice 24 red files / 42 tests, each a red of the
+  earlier whole-suite shards, counts equal; `tests/lint` the line's own three; first paint -180 raw / -11 gzip / +178
+  Brotli; the registers by their doors, the lighting census last; typechecks at their ceilings. Its named limits: two
+  edge bundles stale until the close; the fourth unit re-plans 7 quotes in 6 towns; the arrival scenes' voice (the
+  owner's); the occupied slot carries its own sentence.
