@@ -6,6 +6,9 @@
  * slot, filled by name only where the sentence names a role the cast holds.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import {
   CRISIS_HOOK_SLOTS, CRISIS_NOUN, crisisHookFor, crisisHooksOf, lineRoleHolderOf, slotCrisisHook,
 } from '../../src/domain/crisis/crisisHooks.js';
@@ -360,3 +363,40 @@ describe('POINT 128 U1 (128-S7 F5): a reworded hook adds no fact and repeats no 
     expectAbsentWithAnchor(crisisHookFor(t, entry), 'gathering support', 'would-be successors', 'the hook repeats no clause the tension prints');
   });
 });
+
+/**
+ * A TOWN SAVED BEFORE THE TIP (the chair's ruling 128-S10; READER 128's delta stopper, CONFIRMED by render at ab01c1481).
+ * Every town saved under the line stores the line's occupation hook, its collaborator sentence included ("…include someone
+ * the players will recognise."). At ab01c1481 the tip's slot keyed on "known faces." and printed its own collaborator
+ * sentence BESIDE the stored one: "…include Pilgrim Noll. The occupation's local collaborators include someone the
+ * players will recognise." RULED: a stored hook that already carries its collaborator sentence prints as the line printed
+ * it, one sentence; the slot adds nothing; nothing stored is rewritten; a newborn town keeps 128-S9's forms.
+ * The two records are BORN BY THE LINE 08bbea4e7 and stored as JSON (tests/fixtures/legacy-saves/
+ * page-truth-128-occupied-line-born.json.gz). THE MUTANT: the stored-sentence guard in slotCrisisHook removed reds both.
+ */
+describe('POINT 128 (128-S10): a town saved under the line prints its occupation hook as the line printed it', () => {
+  const stored = JSON.parse(gunzipSync(readFileSync(join(__dirname, '../fixtures/legacy-saves/page-truth-128-occupied-line-born.json.gz'))).toString('utf8'));
+  const occupiedOf = (rec) => [rec.stress].flat().find((e) => e?.type === 'occupied');
+  const LEAD = OCCUPIED_COLLABORATOR_SENTENCE.split('{holder}')[0];
+  it('C city dp-city-23 (line-born, a collaborator cast): one collaborator sentence, the name before the stored words', () => {
+    const rec = stored['C-dp-city-23'];
+    const entry = occupiedOf(rec);
+    const name = (entry.cast?.roles || []).find((r) => r.role === 'collaborator' && r.kind === 'npc')?.name;
+    expect(name).toBeTruthy();
+    const at = entry.crisisHook.indexOf(LEAD) + LEAD.length;
+    expect(at).toBeGreaterThan(LEAD.length);
+    const hook = crisisHookFor(rec, entry);
+    // exactly as the line's slot printed it: the stored text, the holder's name and a comma before the stored words
+    expect(hook).toBe(`${entry.crisisHook.slice(0, at)}${name}, ${entry.crisisHook.slice(at)}`);
+    expect(hook.split(LEAD).length - 1).toBe(1);
+  });
+  it('C thorp dp-thorp-81 (line-born, no collaborator cast): the stored hook exactly, one collaborator sentence', () => {
+    const rec = stored['C-dp-thorp-81'];
+    const entry = occupiedOf(rec);
+    expect((entry.cast?.roles || []).filter((r) => r.role === 'collaborator')).toEqual([]);
+    const hook = crisisHookFor(rec, entry);
+    expect(hook).toBe(entry.crisisHook);
+    expect(hook.split(LEAD).length - 1).toBe(1);
+  });
+});
+
