@@ -2382,3 +2382,16 @@ finding outside the leak; pull request #74.
   Brotli figure is +898, not the builder's +823). NOT checked: the herald map rendered; the whole suite. **RULED 127-41 (sent `now`):**
   that row through `copiedRoleAsHeld` by the page's card, red first by a render, a mutant; any other printer of a ledger row beside a
   card looked for; the Brotli figure corrected; the Foundry script named. Then ONE tip and a mechanical confirmation of that tab.
+- 12:19 UTC on 2026-12-02: CULTURE-TITLES 3 `ACK 127-41` (12:15). **THE 12:17 CHECK-IN (the table).**
+  | point | builder | tip | reader | next |
+  |---|---|---|---|---|
+  | 130 | done | 6b7fd57b1 STANDS | done | in JOIN A's tip |
+  | 129 | SEED-CUT holding | 3be789566 STANDS WITH NAMED LIMITS | done | in JOIN A's tip |
+  | JOIN A | holding | 3b04efafc | shards LANDJA: 1/4 12, 2/4 4, 3/4 26 (each the line's count); 4/4 restarted 11:55, running | `cmp.sh LANDJA`; the working line fast-forwarded (it is still 08bbea4e7); #75 carries both |
+  | 128 | PAGE-TRUTH 3 holding | f6e81a0fa STANDS WITH NAMED LIMITS (the addendum) | done | JOIN B |
+  | 124e | POWER-CASCADE 2 holding | a3fce7863 STANDS WITH NAMED LIMITS by 124e-25 (the owner's veto open) | done | JOIN B (with 124d it shares three files) |
+  | 127 | CULTURE-TITLES 3 building 127-41 (one row) | 9220b607e stands with named limits but for that row | READER 127-5: a mechanical confirmation | ONE tip; the confirmation; JOIN B |
+  | 124d | PERSON-RENAME 4 (its branch at c7ce6db10, work in progress) | 412d798ac does not stand; the tip owed (K12-S25 to K12-S35) | READER 124d-5: ONE addendum, the last reading | `TIP? 124d`; the addendum; THE CUT RULE; the owner may cut on L18 |
+  | master | the owner | ee77c6715 (#76 and #77 merged at his word); CI: all finished jobs green, the test ratchet running | - | HIS: the deploy confirmed, the four counts, MIGRATION 204, the later steps |
+  | the git-fixture door (OD-6) | the chair | `lane/git-fixture-door-master-2026-12-02` 122e8208a, local; its push inside the hook since 11:48 | CI when pushed | the pull request; #74 left for the owner to close |
+  EVERY GATING RULING ACKNOWLEDGED OR ANSWERED BY A TIP. Re-armed: a one-shot at about 15:17 UTC.
