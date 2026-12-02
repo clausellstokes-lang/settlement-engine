@@ -1,0 +1,8 @@
+{"lineKeys":5,"tipKeys":5}
+REWORDED 	famine.crisisHook	the line: A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money. The players can intervene in how this plays out.
+		-> the tip: A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money.
+SAME KEY 	plague_onset.crisisHook	The healer who identified the outbreak first has gone quiet. Their last message suggested the disease is not natural. Ac
+SAME KEY 	plague_onset.viabilityNote	Fewer people come to market, travel is discouraged, and some goods stop arriving.
+SAME KEY 	religious_conversion.crisisHook	The contested religious authority has left a gap in the institutions that depended on it: records, oaths, property, sanc
+SAME KEY 	religious_conversion.viabilityNote	The tithe is split, feast days and fairs are held twice over, the old house's property has no clear owner, and trade acr
+NEW AT TIP	famine.crisisHook	A grain merchant has stores laid in before the shortage, enough to matter. They will sell, but their price is not money.

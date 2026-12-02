@@ -1,0 +1,221 @@
+[
+ {
+  "id": "E01",
+  "rule": "128-S10 guard removed (the builder's own mutant): the stored-sentence branch never runs",
+  "file": "src/domain/crisis/crisisHooks.js",
+  "old": "if (lead && line.includes(lead)) {",
+  "new": "if (false && lead && line.includes(lead)) {",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/data/w2FixData6Rows.test.js"
+  ]
+ },
+ {
+  "id": "E02",
+  "rule": "128-S10: the holder's name printed without the line's comma",
+  "file": "src/domain/crisis/crisisHooks.js",
+  "old": "line = `${line.slice(0, at)}${row.name}, ${line.slice(at)}`;",
+  "new": "line = `${line.slice(0, at)}${row.name} ${line.slice(at)}`;",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/data/w2FixData6Rows.test.js"
+  ]
+ },
+ {
+  "id": "E03",
+  "rule": "128-S10: a stored hook with no holder REWRITTEN at print (its collaborator sentence cut)",
+  "file": "src/domain/crisis/crisisHooks.js",
+  "old": "        line = `${line.slice(0, at)}${row.name}, ${line.slice(at)}`;\n      }\n      continue;",
+  "new": "        line = `${line.slice(0, at)}${row.name}, ${line.slice(at)}`;\n      } else if (!row) line = line.slice(0, line.indexOf(lead)).trimEnd();\n      continue;",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/data/w2FixData6Rows.test.js"
+  ]
+ },
+ {
+  "id": "E04",
+  "rule": "128-S10: the lead read as the whole sentence (never found in a stored hook)",
+  "file": "src/domain/crisis/crisisHooks.js",
+  "old": "const lead = slot.carries ? slot.carries.split('{holder}')[0] : '';",
+  "new": "const lead = slot.carries ? slot.carries : '';",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/data/w2FixData6Rows.test.js"
+  ]
+ },
+ {
+  "id": "E05",
+  "rule": "128-S10: the occupied slot carries no sentence (the data row)",
+  "file": "src/domain/crisis/crisisHooks.js",
+  "old": "carries: OCCUPIED_COLLABORATOR_SENTENCE, ",
+  "new": "",
+  "tests": [
+   "tests/domain/crisisHooks.test.js",
+   "tests/domain/crisisStandInWords.test.js",
+   "tests/components/publicCrisisHookLabel.test.jsx",
+   "tests/security/crisisHookPrintGate.test.jsx",
+   "tests/domain/tailCrisisBatch6.test.js",
+   "tests/generators/resolveCrisisCast.test.js",
+   "tests/data/w2FixData6Rows.test.js"
+  ]
+ },
+ {
+  "id": "E06",
+  "rule": "128-S12: displacedSlotsOf names no slot",
+  "file": "src/domain/regenerationPreservation.js",
+  "old": "    if (slot !== -1) claimed.add(slot);\n  }\n  return claimed;",
+  "new": "    if (slot !== -1) claimed.add(slot);\n  }\n  return new Set();",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/domain/regenerationPreservation.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js",
+   "tests/domain/regenIdentityFold.test.js"
+  ]
+ },
+ {
+  "id": "E07",
+  "rule": "128-S12: keptDealingOf holds no kept line",
+  "file": "src/domain/regenerationPreservation.js",
+  "old": "return new Set(keptNpcsOf(previousNpcs, options).map(",
+  "new": "return new Set([].map(",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/domain/regenerationPreservation.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js",
+   "tests/domain/regenIdentityFold.test.js"
+  ]
+ },
+ {
+  "id": "E08",
+  "rule": "128-S12: the overlay's starting held lines count the displaced card again",
+  "file": "src/generators/narrativeGenerator.js",
+  "old": "const dealingNow = npcs.map((n, i) => (opts.displaced?.has(i) ? null : n?.presentation?.behaviour));",
+  "new": "const dealingNow = npcs.map((n, i) => (n?.presentation?.behaviour));",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/domain/regenerationPreservation.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js",
+   "tests/domain/regenIdentityFold.test.js"
+  ]
+ },
+ {
+  "id": "E09",
+  "rule": "128-S12: the displaced card's dealt line is held after its own deal",
+  "file": "src/generators/narrativeGenerator.js",
+  "old": "dealingNow[idx] = opts.displaced?.has(idx) ? null : e?.presentation?.behaviour;",
+  "new": "dealingNow[idx] = e?.presentation?.behaviour;",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/domain/regenerationPreservation.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js",
+   "tests/domain/regenIdentityFold.test.js"
+  ]
+ },
+ {
+  "id": "E10",
+  "rule": "128-S12: a titled face's row drawn with nothing held on a reroll (at the draw)",
+  "file": "src/generators/npcGenerator.js",
+  "old": "presentationOnce(titled.presentations, options.heldDealing ?? null)",
+  "new": "presentationOnce(titled.presentations, null)",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/domain/regenerationPreservation.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js",
+   "tests/domain/regenIdentityFold.test.js"
+  ]
+ },
+ {
+  "id": "E11",
+  "rule": "128-S12 residue: a BIRTH's titled rows guarded town-wide (births move)",
+  "file": "src/generators/people/representatives.js",
+  "old": "const heldTitleRows = heldDealing instanceof Set ? new Set(heldDealing) : null;",
+  "new": "const heldTitleRows = heldDealing instanceof Set ? new Set(heldDealing) : new Set();",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/generators/people/representatives.test.js",
+   "tests/generators/people/titleLineDisqualifiers.test.js",
+   "tests/generators/people/castPowers.test.js",
+   "tests/generators/people/powersOnThePage.test.js",
+   "tests/generators/people/goals.test.js",
+   "tests/generators/people/dualHatPoliticalMass.test.js",
+   "tests/data/cultureOfficeTitles.test.js",
+   "tests/domain/seat/holderOfSeat.test.js",
+   "tests/domain/seat/seatTable.test.js",
+   "tests/generators/misfitSecretSettle.test.js"
+  ]
+ },
+ {
+  "id": "E12",
+  "rule": "128-S12: the displaced slots not handed on (the builder's own mutant)",
+  "file": "src/generators/generateSettlementPipeline.js",
+  "old": ", displaced: displacedSlotsOf(",
+  "new": ", displacedOFF: displacedSlotsOf(",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/domain/regenerationPreservation.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js",
+   "tests/domain/regenIdentityFold.test.js"
+  ]
+ },
+ {
+  "id": "E13",
+  "rule": "128-S12: the kept lines not handed to the representatives (the builder's own mutant: the parameter null)",
+  "file": "src/generators/generateSettlementPipeline.js",
+  "old": "config.culture || 'germanic', config, generationContext, null, keptDealingOf(",
+  "new": "config.culture || 'germanic', config, generationContext, null, null && keptDealingOf(",
+  "tests": [
+   "tests/generators/people/dealingLineOnceInTown.test.js",
+   "tests/domain/regenerationPreservation.test.js",
+   "tests/generators/regenPreservesUserCanon.test.js",
+   "tests/generators/regenNpcEnrichment.test.js",
+   "tests/generators/locksSurviveReroll.test.js",
+   "tests/generators/regenDerivedState.test.js",
+   "tests/generators/regenRngRestore.test.js",
+   "tests/domain/regenIdentityFold.test.js"
+  ]
+ }
+]

@@ -1,0 +1,50 @@
+// READER 128 DELTA (2026-12-02, the chair's ask (c) on fea8cff6b): THE BUILDER'S NAMED LIMIT (7) BY A PLANT. A READER's probe:
+// nothing in the tree changes (rr-probe.sh copies it in as an untracked file). RR_FILES: the LINE-BORN stored records
+// (`t/<corpus>-<seed>.json.gz` of my line run: each the town as the line stamped and stored it) whose famine entry stores the
+// line's own main hook (the print-time twin map's key on the line). In each: THIS tree's crisisHookFor on every famine entry,
+// and whether this tree's twin map admits its main hook on the record's facts (`resolveSibling`, the reader crisisHookFor uses);
+// then EVERY mill of the place REMOVED by the product's own road (`mutateSettlement` REMOVE_INSTITUTION, the event composer's
+// "Remove institution", as a DM does in a campaign after saving), and the same read again. The planted town is written to
+// RR_OUT.towns/ so the page and the PDF can be rendered by each tree. The events and facts code is the same on the line and on
+// fea8cff6b (`git diff 08bbea4e7 fea8cff6b -- src/domain/events src/domain/facts`: factionResponses.js only).
+import { test, expect } from 'vitest';
+import { readFileSync, appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const OUT = String(process.env.RR_OUT);
+const FILES = JSON.parse(readFileSync(String(process.env.RR_FILES), 'utf8'));
+const dens = await import('../../../../../../../src/domain/density/densityCreateBoundary.js');
+const { mutateSettlement } = await import('../../../../../../../src/domain/events/mutate.js');
+const { crisisHookFor } = await import('../../../../../../../src/domain/crisis/crisisHooks.js');
+const { factsOf } = await import('../../../../../../../src/domain/facts/factsOf.js');
+const { resolveSibling } = await import('../../../../../../../src/domain/facts/drawDeclared.js');
+const st = await import('../../../../../../../src/data/stressTypes.js');
+await dens.loadGenerationLawPayloads();
+const MAIN = st.STRESS_TYPE_MAP.famine.crisisHook;
+const say = (o) => appendFileSync(OUT, `${JSON.stringify(o)}\n`);
+mkdirSync(`${OUT}.towns`, { recursive: true });
+const famineOf = (t) => { const sr = t.stress; return (Array.isArray(sr) ? sr : sr ? [sr] : []).filter((e) => e && e.type === 'famine'); };
+const admitted = (t) => resolveSibling(MAIN, st.STRESS_TYPE_PRINT_SIBLINGS, { facts: () => factsOf(t), poolId: 'reader-probe', surface: 'crisis', drawKind: 'T' }) === MAIN;
+test('the mill lost after saving', () => {
+  let n = 0;
+  for (const f of FILES) {
+    const name = f.split('/').pop().replace('.json.gz', '');
+    let town = JSON.parse(gunzipSync(readFileSync(f)).toString('utf8')).town;
+    const before = { hooks: famineOf(town).map((e) => crisisHookFor(town, e)), storedIsThisTreesKey: famineOf(town).map((e) => Object.prototype.hasOwnProperty.call(st.STRESS_TYPE_PRINT_SIBLINGS, e.crisisHook)), millAdmitted: admitted(town) };
+    // TWO STEPS: (1) the GRAIN mills alone ("Mill", "Mills (2-5)": the facts' word `\bmill(?:s|er|ers)?\b`), the precise "mill
+    // lost"; (2) then any other institution the word /mill/ names (a sawmill), in case the fact still holds. The planted town
+    // written for the page and the PDF is the FIRST state in which this tree's twin map refuses the main hook (else step 2's).
+    const live = () => (town.institutions || []).filter((i) => i?.status !== 'removed' && !/external/i.test(String(i?.name || '')));
+    const removeAll = (pred, tag) => { const removed = []; const vetoed = []; for (const m of live().filter(pred)) { const next = mutateSettlement({ settlement: town, event: { id: `reader-mill-${tag}-${removed.length + vetoed.length}`, type: 'REMOVE_INSTITUTION', targetId: m.id || m.name, payload: {} } }); if (next && !next.__mutationVeto && Array.isArray(next.institutions)) { town = next; removed.push(m.name); } else vetoed.push([m.name, next?.code || 'no record']); } return { removed, vetoed }; };
+    const readNow = () => ({ hooks: famineOf(town).map((e) => crisisHookFor(town, e)), millAdmitted: admitted(town), storedUnchanged: famineOf(town).map((e) => e.crisisHook) });
+    const step1 = { ...removeAll((i) => /\bmills?\b/i.test(String(i?.name || '')), 'grain'), ...readNow() };
+    let planted = JSON.parse(JSON.stringify(town));
+    const step2 = { ...removeAll((i) => /mill/i.test(`${i?.name || ''} ${i?.type || ''}`), 'any'), ...readNow() };
+    if (step1.millAdmitted) planted = JSON.parse(JSON.stringify(town));
+    const cast = famineOf(town).map((e) => (e.cast?.roles || []).map((r) => `${r.role}:${r.name}`));
+    const lever = famineOf(town).map((e) => (e.cast?.roles || []).filter((r) => r.role === 'lever').map((r) => ({ name: r.name, id: r.id, onRoster: (town.npcs || []).some((c) => String(c?.id) === String(r.id) && !c?.removedByEventId) })));
+    say({ town: name, cast, lever, before, step1, step2, plantedAt: step1.millAdmitted ? 'step2' : 'step1' });
+    writeFileSync(`${OUT}.towns/${name}.json`, JSON.stringify({ town: planted }));
+    n++;
+  }
+  expect(n).toBe(FILES.length);
+}, 3_600_000);

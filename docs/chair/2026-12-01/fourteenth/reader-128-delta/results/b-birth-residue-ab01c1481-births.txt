@@ -1,0 +1,1 @@
+{"towns":1800,"townsWithARepeat":31,"repeats":34,"titleRow":{"forced":0,"unforced":0,"towns":0},"other":34,"trait/forced":25,"overlay/forced":9}

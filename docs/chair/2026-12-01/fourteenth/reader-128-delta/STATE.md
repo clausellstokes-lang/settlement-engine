@@ -1,19 +1,21 @@
-# READER 128 DELTA: STATE (written 05:3x UTC on 2026-12-02, `date -u`)
+# READER 128 DELTA: STATE (updated 07:20 UTC on 2026-12-02, `date -u`)
 
-Seat: READER 128 (PAGE TRUTH), the delta seat, fourteenth chair (session_019yED1NvWK6am5kNmc2radA); Opus at max. Judges
-`lane/page-truth-128-2026-11-30` at EXACTLY ab01c1481f103bef70e6a456a490748374e829e0; the last read 0ec4cf5fe; the line
-08bbea4e7. Start file: `docs/chair/2026-12-01/fourteenth/prompts/START-READER-128-DELTA.txt`. Builds nothing; changes no source
-or test. Pushes ONLY this directory on `lane/reader-128-delta-2026-12-02`. No pull request.
+THE FINAL SHA MOVED: the chair's message (queued 06:55:02 UTC): the FINAL is on `lane/page-truth-128-2026-11-30` at EXACTLY
+fea8cff6b5b0b6c422be7b20c680cabe5b1960ac; what was executed on ab01c1481 stands wherever `git diff ab01c1481 fea8cff6b` does
+not touch it (NOTES D17, by file); re-run only what the delta touches. The asks: (a) the occupied cure on my stored fixtures,
+all 21, page and PDF, cast and none, what stored and newborn print; (b) my reroll plant again, births unmoved, the residue
+counted; (c) the mill limit by a plant, U1's reworded keys against every stored hook of the 1,800; (d) the hook's refused reds;
+(e) ten mutants; (f) first paint, the phone floor. Then the whole word, the start file's items, rulings 128-S4 to 128-S12.
 
-## Done (CONFIRMED unless marked; NOTES.md D1 to D15, the FINAL's draft)
-- STOPPER sent 02:2x UTC (a saved occupied town prints the collaborator sentence twice); the chair accepted it, ruled 128-S10.
-- 128-S10's class run over every stored line-born record of C and V: clean beyond the six; sent to the chair 04:5x UTC (D14).
-- (1) to (5), (8), (9), (10) answered in the FINAL's draft. (6): red-first (13 red of 87 on 0ec4cf5fe's `src`), 19 mutants
-  (17 killed, D13 equivalent, D16b a documentation survivor) (D15).
-- Gates done: the typechecks (167/167, 1113/1113), lint (0 errors).
+DONE: ab01c1481's (7) whole (D16: the slice 24 files / 42 tests, every red red at the line, 0 new; builds: the line 1,211,785
+raw, ab01c1481 −180/−11/+178 exactly the builder's). The delta read (D17). U1's reworded print-time keys enumerated (famine
+only; plague 8 and religious 16 stored keys still found). The births' titled-row residue on ab01c1481's births: 0 of 34 repeats.
 
-## Running / next
-- (7) the builder's slice at the tip, parts 1 to 3 (part 0: 9 red in 3 files, all known, 0 new); then the base on the tip's
-  red files; the six outside-slice files; `tests/lint` whole; `npm run build` on the line and the tip, first paint. One chain,
-  in the background, alone on the machine (`tools/rd-chain-7.sh`).
-- Notifications read before the FINAL; the FINAL sent by message (<= 400 words).
+RUNNING (serial, one heavy at a time): `tools/rd-chain-fea.sh` (mill plant line+fea, its page and PDF; the 21 occupied stored and
+newborn on fea's page and PDF, the line's PDF; rrd; rdb births; rds stored render), log `<scratch>/chainfea.log`; THEN start
+`tools/rd-chain-fea2.sh` (red-first, fea's new tests, mutant baseline, rrs, 13 mutants, the 385-file slice, typechecks, eslint,
+(d) at 1d5d866db/cc9f83474/bc352b800, phone floor, build) as its own background run (the 2-hour cap).
+
+NEXT: read each result (tools/fea-occ.mjs, fea-mill.mjs, disp-summ.js + rr-summ.js, births-cmp.mjs, residue.mjs,
+sr-classify.mjs, slice-fails.mjs + tip-vs-base.mjs against `<scratch>/ab01-all`); NOTES D18..D23; rewrite the FINAL on
+fea8cff6b; commit by paths; push only if ls-remote differs and no heavy run; ReadNotifications; ONE message ≤400 words.

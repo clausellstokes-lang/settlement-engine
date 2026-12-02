@@ -295,3 +295,55 @@ named for it run BY NAME through `scripts/gate-tail.sh`, then the file restored 
   ("RAW is EXACT…", "GZIP sits inside the 1 % band…"), `siteCoherenceRatchet` (C1, "the live row set equals the frozen
   baseline in both directions"): the line's own three files, as the builder says. The delta's walker
   (`partyPlacingLines.walker`) and the sameness walkers green.
+- **The builder's slice at the tip** (1,023 files, the builder's own list, in four parts of 256/256/256/255 by name; 05:44 to
+  06:56 UTC, part 1 re-run whole after the push's gap): 10,363 tests, 10,321 passed, **42 red in 24 files**, 0 suite errors:
+  EXACTLY the builder's "24 red files / 42 tests", and all 42 among the shards' known reds (`results/slice-tip-summary.txt`).
+- **Every red at the tip, run BY NAME at the BASE** (the line 08bbea4e7; the 25 files red at the tip in the slice, `tests/lint`
+  and the outside six, all present there; 06:56 to 07:12 UTC): `tools/tip-vs-base.mjs` over 13,969 tip tests: 46 red at the
+  tip in 25 files, **46 red at the base too, 0 new at the tip, 0 outside the LAND128 shards' list** (`results/tip-vs-base.txt`).
+  So at ab01c1481 the only reds are the line's own, as claimed.
+
+## D17. THE FINAL SHA fea8cff6b (the chair's message, queued 06:55:02 UTC, read 06:55:05 UTC): THE DELTA ab01c1481..fea8cff6b, READ
+"YOUR FINAL IS ON THIS SHA … what you executed on ab01c1481 STANDS wherever `git diff ab01c1481 fea8cff6b` does not touch it (say
+so by file); re-run only what the delta touches." Fetched; `fea8cff6b5b0b6c422be7b20c680cabe5b1960ac` the remote tip (06:51:15
+UTC commit). 13 commits; 31 files: `src` 6, `tests` 2 + 2 fixtures, the lighting census, `docs` (the builder's proofs and
+measure). Worktrees added: `/home/user/wt/fea` (fea8cff6b), `/home/user/wt/rf2` (ab01c1481 with fea8cff6b's two changed test
+files and two fixtures: the red-first tree), `/home/user/wt/hist` (moved between the delta's own commits for (d)); the mutant
+tree `/home/user/wt/mut` re-copied from fea8cff6b's `src` and `tests`.
+- `src/domain/crisis/crisisHooks.js`: the occupied slot `carries` OCCUPIED_COLLABORATOR_SENTENCE; `slotCrisisHook`: when the
+  (resolved) stored hook already holds the sentence's lead ("The occupation's local collaborators include "), the holder's name
+  and ", " go after the lead if the cast holds one, else nothing; the slot's own fill is skipped. The LINE's slot was phrase
+  "someone the players will recognise" → "{holder}, someone the players will recognise" (`git show 08bbea4e7:…` and master's
+  db832c892 the same), so a stored line hook prints the line's words exactly. Only `occupied` has `carries`.
+- `src/domain/regenerationPreservation.js`: `keptDealingOf` (the kept cards' lines, trimmed: the old inline expression, typed) and
+  `displacedSlotsOf` (each keeper's slot by the merge's own `chooseSlot`, read on the fresh roster BEFORE the enrichment; the
+  merge itself chooses on the ENRICHED roster).
+- `src/generators/generateSettlementPipeline.js :: regenNPCsPipeline`: keptDealingOf to `generateRepresentatives` (a 6th
+  parameter) and { heldDealing, displaced } to `enrichNpcCoherence`; `narrativeGenerator.js`: a displaced slot holds no line,
+  before and after its own deal; `npcGenerator.js`: a titled face's row by `presentationOnce(rows, options.heldDealing ?? null)`;
+  `people/representatives.js`: on a reroll a COPY of the kept lines, each dealt title row joining it; at a birth null.
+- Births cannot move for ANY seed (READ): with nothing held `presentationOnce` → `drawRefusingHeldThrough` spends ONE roll,
+  `random()` = `_roll()`, index `Math.floor(u * len)`, exactly `rngContext.pick`'s (`pick` = `arr[Math.floor(_roll() * len)]`);
+  an empty pool rolls neither. Executed for C and V below (D19).
+- No escape hatch added: no `any`, `ts-ignore`, `ts-expect-error` or `eslint-disable` on a `+` line of the `src`/`tests` diff;
+  the one `any` cast of the line's inline expression is gone. Registers: ONLY `tests/lint/.lighting-census-baseline.json`
+  (titles 32,555 → 32,560, suiteTitles 9,119 → 9,122: the 5 new `it`s and 3 new `describe`s of the two test files).
+- The two test files: `crisisHooks.test.js` 3 arms (C dp-city-23 stored, a cast; C dp-thorp-81 stored, none; the general arm, all
+  21 line-born occupied entries word for word as the line's render printed them); `dealingLineOnceInTown.test.js` 2 reroll arms
+  (C dp-city-1 five kept; C dp-town-27 titled-row faces kept), each asserting no FRESH card holds a KEPT card's line.
+- WHAT STANDS FROM ab01c1481, BY FILE (the delta touches none of these): finding 3 (F4: `narrativeData.js`, `arrivalScene.js`,
+  `partyPlacingLines.walker`), finding 4 (F7: `SettlementCard.jsx`), finding 5 (F6: `src/pdf/variants.js`), finding 6 (the
+  regex literal; `crisisHooks.test.js:310` still "with no collaborator cast, 'someone here'"; `entropyRootCensus.walker:799`
+  still "36 … 47"); answers (3) and (4) whole; (2)'s newborn words (`stressTypes.js` untouched; the slot re-checked in (a));
+  (6)'s results for the previous delta's six other test files and its mutants (files untouched); (7) at ab01c1481 (D16) as
+  ab01c1481's; (9) items 1 to 3. RE-RUN on fea8cff6b: everything the six `src` files and two test files reach (D18 on).
+- **`npm run build` on the line** (`tools/rd-build.sh` on /home/user/wt/base, 07:12 to 07:17 UTC): exit 0; the first paint
+  (`rd-first-paint.cjs`, the entry and every modulepreload `index.html` names: 8 files) **raw 1,211,785, gzip -9 386,830,
+  Brotli 11 324,619** (the builder's line figure, 1,211,785 raw, exactly). VERIFY_DIST `tests/build` on the line: 72 files, 13
+  red in 5 (`engineBundleReplay` 3, `engineServiceCore` 1, `engineServiceStoreParity` 4, `generationWorkerLazy` 1 (the worker
+  ceiling), `vendorPdfLazy` 4 (the first-paint budget tests: the line is itself over 1,175,492 raw)), exit 1: the line's own,
+  the reference for the tip's build (`results/build-line.txt`).
+- **`npm run build` at ab01c1481** (07:17 UTC on): exit 0; first paint raw 1,211,605, gzip 386,819, Brotli 324,797: against the
+  line **−180 raw, −11 gzip, +178 Brotli, EXACTLY the builder's claim** for that tip.
+- **ab01c1481's dist** (VERIFY_DIST `tests/build` after its build, to 07:22 UTC): the SAME 13 reds in the same 5 files as the
+  line's, title for title (`diff` of the two FAIL lists empty): 0 new with a built dist.
