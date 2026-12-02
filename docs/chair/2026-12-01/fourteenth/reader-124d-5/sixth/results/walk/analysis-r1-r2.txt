@@ -1,0 +1,968 @@
+==============================================================================================================
+TREE tip people 15
+   refused acts 10920
+   refused b (person, form) 1274
+   refused b (person, held) 91
+   refused i (institution, held) 1365
+   refused pw (power, held) 1365
+   refused q (quarter, held) 1365
+   refused s (person, form) 1365
+   refused t (town, held) 1365
+   refused w (person, form) 1365
+   refused x (person, held) 1365
+   surviving nodes 12285
+   [plain] linkGained 70, linkGained nodes 40, nodes 210, put-backs 60
+   [cp] linkGained 70, linkGained nodes 40, nodes 375, put-backs 75
+   [cp+cq] linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [cp+cq+h] nodes 90
+   [cp+cq+lq] consGained 572, consGained nodes 28, nodes 90
+   [cp+cq+sq] nodes 90
+   [cp+cq+u1] consGained 1242, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [cp+cq+u3] I2c 24, I2c nodes 24, consGained 822, consGained nodes 30, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [cp+h] linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [cp+h+lq] consGained 572, consGained nodes 28, nodes 90
+   [cp+h+sq] nodes 90
+   [cp+h+u1] consGained 1242, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [cp+h+u3] I2c 24, I2c nodes 24, consGained 822, consGained nodes 30, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [cp+lq] consGained 2002, consGained nodes 98, linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [cp+lq+sq] consGained 572, consGained nodes 28, nodes 90
+   [cp+lq+u1] consGained 1646, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [cp+lq+u3] I2c 24, I2c nodes 24, consGained 1406, consGained nodes 58, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [cp+sq] linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [cp+sq+u1] consGained 1242, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [cp+sq+u3] I2c 24, I2c nodes 24, consGained 822, consGained nodes 30, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [cp+u1] consGained 4242, consGained nodes 300, linkGained 231, linkGained nodes 121, nodes 300, put-back copy off 30, put-backs 30
+   [cp+u1+u3] I2c 24, I2c nodes 24, consGained 1866, consGained nodes 90, consLost 24, consLost nodes 24, linkGained 182, linkGained nodes 60, nodes 90
+   [cp+u3] I2c 78, I2c nodes 78, consGained 2877, consGained nodes 105, consLost 78, consLost nodes 78, linkGained 462, linkGained nodes 121, nodes 300, put-back copy off 12, put-backs 30
+   [cq] linkGained 70, linkGained nodes 40, nodes 375, put-backs 75
+   [cq+h] linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [cq+h+lq] consGained 572, consGained nodes 28, nodes 90
+   [cq+h+sq] nodes 90
+   [cq+h+u1] consGained 1242, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [cq+h+u3] I2c 24, I2c nodes 24, consGained 822, consGained nodes 30, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [cq+lq] consGained 2002, consGained nodes 98, linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [cq+lq+sq] consGained 572, consGained nodes 28, nodes 90
+   [cq+lq+u1] consGained 1646, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [cq+lq+u3] I2c 24, I2c nodes 24, consGained 1406, consGained nodes 58, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [cq+sq] linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [cq+sq+u1] consGained 1242, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [cq+sq+u3] I2c 24, I2c nodes 24, consGained 822, consGained nodes 30, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [cq+u1] consGained 4242, consGained nodes 300, linkGained 231, linkGained nodes 121, nodes 300, put-back copy off 30, put-backs 30
+   [cq+u1+u3] I2c 24, I2c nodes 24, consGained 1866, consGained nodes 90, consLost 24, consLost nodes 24, linkGained 182, linkGained nodes 60, nodes 90
+   [cq+u3] I2c 78, I2c nodes 78, consGained 2877, consGained nodes 105, consLost 78, consLost nodes 78, linkGained 462, linkGained nodes 121, nodes 300, put-back copy off 12, put-backs 30
+   [h] linkGained 70, linkGained nodes 40, nodes 375, put-backs 75
+   [h+lq] consGained 2002, consGained nodes 98, linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [h+lq+sq] consGained 572, consGained nodes 28, nodes 90
+   [h+lq+u1] consGained 1646, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [h+lq+u3] I2c 24, I2c nodes 24, consGained 1406, consGained nodes 58, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [h+sq] linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [h+sq+u1] consGained 1242, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [h+sq+u3] I2c 24, I2c nodes 24, consGained 822, consGained nodes 30, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [h+u1] consGained 4242, consGained nodes 300, linkGained 231, linkGained nodes 121, nodes 300, put-back copy off 30, put-backs 30
+   [h+u1+u3] I2c 24, I2c nodes 24, consGained 1866, consGained nodes 90, consLost 24, consLost nodes 24, linkGained 182, linkGained nodes 60, nodes 90
+   [h+u3] I2c 78, I2c nodes 78, consGained 2877, consGained nodes 105, consLost 78, consLost nodes 78, linkGained 462, linkGained nodes 121, nodes 300, put-back copy off 12, put-backs 30
+   [lq] consGained 2860, consGained nodes 140, linkGained 70, linkGained nodes 40, nodes 375, put-backs 75
+   [lq+sq] consGained 2002, consGained nodes 98, linkGained 28, linkGained nodes 16, nodes 300, put-backs 30
+   [lq+sq+u1] consGained 1646, consGained nodes 90, linkGained 58, linkGained nodes 30, nodes 90
+   [lq+sq+u3] I2c 24, I2c nodes 24, consGained 1406, consGained nodes 58, consLost 24, consLost nodes 24, linkGained 124, linkGained nodes 30, nodes 90
+   [lq+u1] consGained 5656, consGained nodes 300, linkGained 231, linkGained nodes 121, nodes 300, put-back copy off 30, put-backs 30
+   [lq+u1+u3] I2c 24, I2c nodes 24, consGained 2282, consGained nodes 90, consLost 24, consLost nodes 24, linkGained 182, linkGained nodes 60, nodes 90
+   [lq+u3] I2c 78, I2c nodes 78, consGained 4921, consGained nodes 203, consLost 78, consLost nodes 78, linkGained 462, linkGained nodes 121, nodes 300, put-back copy off 12, put-backs 30
+   [sq] linkGained 70, linkGained nodes 40, nodes 375, put-backs 75
+   [sq+u1] consGained 4242, consGained nodes 300, linkGained 231, linkGained nodes 121, nodes 300, put-back copy off 30, put-backs 30
+   [sq+u1+u3] I2c 24, I2c nodes 24, consGained 1866, consGained nodes 90, consLost 24, consLost nodes 24, linkGained 182, linkGained nodes 60, nodes 90
+   [sq+u3] I2c 78, I2c nodes 78, consGained 2877, consGained nodes 105, consLost 78, consLost nodes 78, linkGained 462, linkGained nodes 121, nodes 300, put-back copy off 12, put-backs 30
+   [u1] consGained 5685, consGained nodes 375, linkGained 360, linkGained nodes 190, nodes 375, put-back copy off 75, put-backs 75
+   [u1+u3] I2c 78, I2c nodes 78, consGained 6426, consGained nodes 300, consLost 78, consLost nodes 78, linkGained 665, linkGained nodes 226, nodes 300, put-back copy off 30, put-backs 30
+   [u3] I2c 90, I2c nodes 90, consGained 4110, consGained nodes 150, consLost 90, consLost nodes 90, linkGained 690, linkGained nodes 190, nodes 375, put-back copy off 30, put-backs 75
+     ex linkGained plain | dp-hamlet-118 Itzel Hau (the alewife) [f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained plain | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>P>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>P>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained h | dp-hamlet-118 Itzel Hau (the alewife) [f>h>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained h | dp-hamlet-118 Itzel Hau (the alewife) [fr>h>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>h>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>h>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>h>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>h>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex put-back copy off u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex put-back copy off u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex linkGained u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex I2c u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>f] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Odalric Venn, The Great Harvest Compact and The Occupation: no single de
+     ex I2c u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>fr] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Odalric Venn (the alewife), The Great Harvest Compact and The Occupation
+     ex consLost u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>f] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Odalric Venn, The Great Harvest Compact and The Occupati
+     ex consLost u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>fr] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Odalric Venn (the alewife), The Great Harvest Compact an
+     ex consLost u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>P] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great Harvest Compact and T
+     ex put-back copy off u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex put-back copy off u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex I2c h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>h] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact and The Occupatio
+     ex I2c h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>h] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact and The Occupatio
+     ex consLost h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>h] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a
+     ex consLost h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>h] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a
+     ex consLost h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>f] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Odalric Venn, The Great Harvest Compact and The Occupati
+     ex I2c u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>u1] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Hospitality, The Great Harvest Compact and The Occupation: no single def
+     ex I2c u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>u1] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Hospitality, The Great Harvest Compact and The Occupation: no single def
+     ex consLost u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>u1] 
+     ex consLost u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>u1] 
+     ex consLost u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>f] 
+     ex I2c cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex I2c cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex consLost cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>cq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and
+     ex consLost cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>cq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and
+     ex consLost cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>f>cq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and
+     ex I2c sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex I2c sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex consLost sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex consLost sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex consLost sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>f>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex I2c cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex I2c cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex consLost cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex consLost cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex consLost cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>f>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex I2c lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex I2c lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex consLost lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>lq] 
+     ex consLost lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>lq] 
+     ex consLost lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>f>lq] 
+     ex linkGained cq | dp-hamlet-118 Itzel Hau (the alewife) [f>cq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cq | dp-hamlet-118 Itzel Hau (the alewife) [fr>cq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>cq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>cq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>cq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>cq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained sq | dp-hamlet-118 Itzel Hau (the alewife) [f>sq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained sq | dp-hamlet-118 Itzel Hau (the alewife) [fr>sq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>sq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>sq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>sq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>sq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp | dp-hamlet-118 Itzel Hau (the alewife) [f>cp>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp | dp-hamlet-118 Itzel Hau (the alewife) [fr>cp>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>cp>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>cp>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>cp>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>cp>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained lq | dp-hamlet-118 Itzel Hau (the alewife) [f>lq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained lq | dp-hamlet-118 Itzel Hau (the alewife) [fr>lq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>lq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>lq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>lq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>lq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex put-back copy off h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex put-back copy off h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex linkGained h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex put-back copy off h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex put-back copy off h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex I2c h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>u1] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Hospitality, The Great Harvest Compact and The Occupation: no single def
+     ex I2c h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>h] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact and The Occupatio
+     ex consLost h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>u1] 
+     ex consLost h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>h] 
+     ex consLost h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>u1] 
+     ex I2c cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex I2c cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex consLost cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>cq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and
+     ex consLost cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>cq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and
+     ex consLost cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>h] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a
+     ex I2c h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex I2c h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex consLost h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex consLost h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex consLost h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>h] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a
+     ex I2c cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex I2c cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex consLost cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex consLost cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex consLost cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>h] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a
+     ex I2c h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex I2c h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex consLost h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>lq] 
+     ex consLost h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>lq] 
+     ex consLost h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>h] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a
+     ex linkGained cq+h | dp-hamlet-118 Itzel Hau (the alewife) [h>cq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cq+h | dp-hamlet-118 Itzel Hau (the alewife) [cq>h>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>cq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>h>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>cq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>h>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained h+sq | dp-hamlet-118 Itzel Hau (the alewife) [h>sq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained h+sq | dp-hamlet-118 Itzel Hau (the alewife) [sq>h>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>sq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>h>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>sq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>h>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+h | dp-hamlet-118 Itzel Hau (the alewife) [h>cp>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+h | dp-hamlet-118 Itzel Hau (the alewife) [cp>h>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>cp>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>h>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>cp>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>h>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained h+lq | dp-hamlet-118 Itzel Hau (the alewife) [h>lq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained h+lq | dp-hamlet-118 Itzel Hau (the alewife) [lq>h>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>lq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>h>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>lq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>h>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex put-back copy off u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>P] copy off 8; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex put-back copy off u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>P] copy off 8; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex I2c cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex I2c cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex consLost cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>cq] 
+     ex consLost cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>cq] 
+     ex consLost cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>u1] 
+     ex I2c sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex I2c sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex consLost sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>sq] 
+     ex consLost sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>sq] 
+     ex consLost sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>u1] 
+     ex I2c cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex I2c cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex consLost cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>cp] 
+     ex consLost cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>cp] 
+     ex consLost cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>u1] 
+     ex I2c lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex I2c lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex consLost lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>lq] 
+     ex consLost lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>lq] 
+     ex consLost lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>u1] 
+     ex put-back copy off cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex put-back copy off cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u1>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex linkGained cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex put-back copy off sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex put-back copy off sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u1>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex linkGained sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex put-back copy off cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex put-back copy off cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>u1>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex linkGained cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex put-back copy off lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex put-back copy off lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>u1>P] copy off 7; c GAINED "Hospitality" at .frictionPoints[0].who: Hospitality | c GAINED "Hospitality" at .frictionPoints[1].who: Hospitality and Itzel Hau (the innkeeper) | c GAINED "Hospitality" at .frictionPoints[2].who: Hospitality, Free Elder Council | c GAINED "Hospitality" at .connectionsMap[0].from: Hospitality
+     ex linkGained lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex put-back copy off cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex put-back copy off cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u3>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex I2c cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex I2c cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex consLost cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex consLost cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>cq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and
+     ex consLost cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u3>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex I2c cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex I2c cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex consLost cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex consLost cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>cq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and
+     ex consLost cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u3>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex I2c cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex I2c cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>cq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation:
+     ex consLost cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>lq] 
+     ex consLost cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>cq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and
+     ex consLost cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u3>lq] 
+     ex put-back copy off sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex put-back copy off sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u3>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex I2c cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex I2c cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex consLost cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex consLost cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex consLost cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u3>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex I2c lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex I2c lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>sq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation
+     ex consLost lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>lq] 
+     ex consLost lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>sq] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an
+     ex consLost lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u3>lq] 
+     ex put-back copy off cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex put-back copy off cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>u3>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex I2c cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>lq] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa
+     ex I2c cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>cp] I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n
+     ex consLost cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>lq] 
+     ex consLost cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>cp] c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T
+     ex consLost cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>u3>lq] 
+     ex put-back copy off lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex put-back copy off lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>u3>P] copy off 1; c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H
+     ex linkGained cq+sq | dp-hamlet-118 Itzel Hau (the alewife) [cq>sq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cq+sq | dp-hamlet-118 Itzel Hau (the alewife) [sq>cq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>sq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>cq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>sq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>cq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+cq | dp-hamlet-118 Itzel Hau (the alewife) [cq>cp>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+cq | dp-hamlet-118 Itzel Hau (the alewife) [cp>cq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>cp>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>cq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>cp>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>cq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cq+lq | dp-hamlet-118 Itzel Hau (the alewife) [cq>lq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cq+lq | dp-hamlet-118 Itzel Hau (the alewife) [lq>cq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>lq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>cq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>lq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>cq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+sq | dp-hamlet-118 Itzel Hau (the alewife) [sq>cp>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+sq | dp-hamlet-118 Itzel Hau (the alewife) [cp>sq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>cp>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>sq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>cp>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>sq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained lq+sq | dp-hamlet-118 Itzel Hau (the alewife) [sq>lq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained lq+sq | dp-hamlet-118 Itzel Hau (the alewife) [lq>sq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>lq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>sq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>lq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>sq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+lq | dp-hamlet-118 Itzel Hau (the alewife) [cp>lq>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+lq | dp-hamlet-118 Itzel Hau (the alewife) [lq>cp>f] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Odalric Venn's hold obsolete. The politeness continue
+     ex linkGained cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>lq>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>cp>u1] .availableServices.lodging[0].name lost [] gained [npc_alehouse]: Hospitality | .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes Hospitality's hold obsolete. The politeness continues
+     ex linkGained cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>lq>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+     ex linkGained cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>cp>u3] .relationships[1].tension lost [] gained [npc_alehouse]: Venus Woman Balam has recently secured something that makes The Religious Conflict's hold obsolete. The politenes | .history.historicalEvents[0].name lost [] gained [npc_alehouse]: The Religious Conflict | .history.historicalCharacter lost [] gained [npc_alehouse]: A settlement shaped by the accumulated weight of The Religious Conflict, The 
+==============================================================================================================
+TREE line people 15
+   surviving nodes 12285
+   [plain] linkGained 20, linkGained nodes 10, linkLost 640, linkLost nodes 150, nodes 210, put-backs 60
+   [cp] linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 375, put-backs 75
+   [cp+cq] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [cp+cq+h] linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+cq+lq] consGained 476, consGained nodes 28, linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+cq+sq] linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+cq+u1] I2c 60, I2c nodes 60, consGained 638, consGained nodes 30, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+cq+u3] I2c 192, I2c nodes 60, consGained 638, consGained nodes 30, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+h] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [cp+h+lq] consGained 476, consGained nodes 28, linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+h+sq] linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+h+u1] I2c 60, I2c nodes 60, consGained 638, consGained nodes 30, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+h+u3] I2c 192, I2c nodes 60, consGained 638, consGained nodes 30, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+lq] consGained 1666, consGained nodes 98, linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [cp+lq+sq] consGained 476, consGained nodes 28, linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+lq+u1] I2c 60, I2c nodes 60, consGained 1142, consGained nodes 58, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+lq+u3] I2c 192, I2c nodes 60, consGained 1206, consGained nodes 58, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+sq] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [cp+sq+u1] I2c 60, I2c nodes 60, consGained 638, consGained nodes 30, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+sq+u3] I2c 192, I2c nodes 60, consGained 638, consGained nodes 30, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+u1] I2c 195, I2c nodes 195, consGained 2233, consGained nodes 105, consLost 195, consLost nodes 195, linkGained 141, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [cp+u1+u3] I2c 252, I2c nodes 90, consGained 1402, consGained nodes 60, consLost 252, consLost nodes 90, linkGained 138, linkGained nodes 62, linkLost 384, linkLost nodes 90, nodes 90
+   [cp+u3] I2c 624, I2c nodes 195, consGained 2233, consGained nodes 105, consLost 624, consLost nodes 195, linkGained 372, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [cq] linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 375, put-backs 75
+   [cq+h] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [cq+h+lq] consGained 476, consGained nodes 28, linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+h+sq] linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+h+u1] I2c 60, I2c nodes 60, consGained 638, consGained nodes 30, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+h+u3] I2c 192, I2c nodes 60, consGained 638, consGained nodes 30, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+lq] consGained 1666, consGained nodes 98, linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [cq+lq+sq] consGained 476, consGained nodes 28, linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+lq+u1] I2c 60, I2c nodes 60, consGained 1142, consGained nodes 58, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+lq+u3] I2c 192, I2c nodes 60, consGained 1206, consGained nodes 58, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+sq] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [cq+sq+u1] I2c 60, I2c nodes 60, consGained 638, consGained nodes 30, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+sq+u3] I2c 192, I2c nodes 60, consGained 638, consGained nodes 30, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+u1] I2c 195, I2c nodes 195, consGained 2233, consGained nodes 105, consLost 195, consLost nodes 195, linkGained 141, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [cq+u1+u3] I2c 252, I2c nodes 90, consGained 1402, consGained nodes 60, consLost 252, consLost nodes 90, linkGained 138, linkGained nodes 62, linkLost 384, linkLost nodes 90, nodes 90
+   [cq+u3] I2c 624, I2c nodes 195, consGained 2233, consGained nodes 105, consLost 624, consLost nodes 195, linkGained 372, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [h] linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 375, put-backs 75
+   [h+lq] consGained 1666, consGained nodes 98, linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [h+lq+sq] consGained 476, consGained nodes 28, linkGained 12, linkGained nodes 6, linkLost 384, linkLost nodes 90, nodes 90
+   [h+lq+u1] I2c 60, I2c nodes 60, consGained 1142, consGained nodes 58, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [h+lq+u3] I2c 192, I2c nodes 60, consGained 1206, consGained nodes 58, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [h+sq] linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [h+sq+u1] I2c 60, I2c nodes 60, consGained 638, consGained nodes 30, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [h+sq+u3] I2c 192, I2c nodes 60, consGained 638, consGained nodes 30, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [h+u1] I2c 195, I2c nodes 195, consGained 2233, consGained nodes 105, consLost 195, consLost nodes 195, linkGained 141, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [h+u1+u3] I2c 252, I2c nodes 90, consGained 1402, consGained nodes 60, consLost 252, consLost nodes 90, linkGained 138, linkGained nodes 62, linkLost 384, linkLost nodes 90, nodes 90
+   [h+u3] I2c 624, I2c nodes 195, consGained 2233, consGained nodes 105, consLost 624, consLost nodes 195, linkGained 372, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [lq] consGained 2380, consGained nodes 140, linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 375, put-backs 75
+   [lq+sq] consGained 1666, consGained nodes 98, linkGained 36, linkGained nodes 18, linkLost 1152, linkLost nodes 270, nodes 300, put-backs 30
+   [lq+sq+u1] I2c 60, I2c nodes 60, consGained 1142, consGained nodes 58, consLost 60, consLost nodes 60, linkGained 42, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [lq+sq+u3] I2c 192, I2c nodes 60, consGained 1206, consGained nodes 58, consLost 192, consLost nodes 60, linkGained 108, linkGained nodes 34, linkLost 384, linkLost nodes 90, nodes 90
+   [lq+u1] I2c 195, I2c nodes 195, consGained 3997, consGained nodes 203, consLost 195, consLost nodes 195, linkGained 141, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [lq+u1+u3] I2c 252, I2c nodes 90, consGained 1998, consGained nodes 88, consLost 252, consLost nodes 90, linkGained 138, linkGained nodes 62, linkLost 384, linkLost nodes 90, nodes 90
+   [lq+u3] I2c 624, I2c nodes 195, consGained 4221, consGained nodes 203, consLost 624, consLost nodes 195, linkGained 372, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [sq] linkGained 40, linkGained nodes 20, linkLost 1280, linkLost nodes 300, nodes 375, put-backs 75
+   [sq+u1] I2c 195, I2c nodes 195, consGained 2233, consGained nodes 105, consLost 195, consLost nodes 195, linkGained 141, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [sq+u1+u3] I2c 252, I2c nodes 90, consGained 1402, consGained nodes 60, consLost 252, consLost nodes 90, linkGained 138, linkGained nodes 62, linkLost 384, linkLost nodes 90, nodes 90
+   [sq+u3] I2c 624, I2c nodes 195, consGained 2233, consGained nodes 105, consLost 624, consLost nodes 195, linkGained 372, linkGained nodes 116, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [u1] I2c 225, I2c nodes 225, consGained 3190, consGained nodes 150, consLost 225, consLost nodes 225, linkGained 190, linkGained nodes 160, linkLost 1280, linkLost nodes 300, nodes 375, put-back copy off 75, put-backs 75
+   [u1+u3] I2c 819, I2c nodes 300, consGained 4907, consGained nodes 210, consLost 819, consLost nodes 300, linkGained 477, linkGained nodes 214, linkLost 1152, linkLost nodes 270, nodes 300, put-back copy off 30, put-backs 30
+   [u3] I2c 720, I2c nodes 225, consGained 3190, consGained nodes 150, consLost 720, consLost nodes 225, linkGained 520, linkGained nodes 160, linkLost 1280, linkLost nodes 300, nodes 375, put-back copy off 75, put-backs 75
+     ex linkGained u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>u1] 
+     ex linkGained u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>P>u1] 
+     ex linkGained u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>fr>u3] 
+     ex linkGained u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>P>u3] 
+     ex linkGained h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>h>u1] 
+     ex linkGained h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>h>u1] 
+     ex linkGained h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>h>u3] 
+     ex linkGained h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>h>u3] 
+     ex I2c u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>f] I2c .availableServices.lodging[0].name [npc_alehouse]: Odalric Venn
+     ex I2c u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>fr] I2c .availableServices.lodging[0].name [npc_alehouse]: Odalric Venn (the alewife)
+     ex consLost u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>f] c LOST "Hospitality" at .availableServices.lodging[0].name: Odalric Venn
+     ex consLost u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>fr] c LOST "Hospitality" at .availableServices.lodging[0].name: Odalric Venn (the alewife)
+     ex consLost u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>P] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex put-back copy off u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex put-back copy off u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex I2c h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>h] I2c .availableServices.lodging[0].name [npc_alehouse]: Old Itzel Hau (the alewife)
+     ex I2c h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>h] I2c .availableServices.lodging[0].name [npc_alehouse]: Old Itzel Hau (the alewife)
+     ex consLost h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>h] c LOST "Hospitality" at .availableServices.lodging[0].name: Old Itzel Hau (the alewife)
+     ex consLost h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>h] c LOST "Hospitality" at .availableServices.lodging[0].name: Old Itzel Hau (the alewife)
+     ex consLost h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>f] c LOST "Hospitality" at .availableServices.lodging[0].name: Odalric Venn
+     ex I2c u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>u3] I2c .availableServices.lodging[0].name [npc_alehouse]: The Religious Conflict
+     ex I2c u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>u1] I2c .history.historicalEvents[0].name [npc_alehouse]: Hospitality | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Hospitality, The Great Harvest Compact and The Occupation: no single def | I2c .history.eventsTimeline[0].name [npc_alehouse]: Hospitality | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Hospitality
+     ex consLost u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>u3] 
+     ex consLost u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>u1] 
+     ex consLost u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>u3] 
+     ex linkGained u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>u3] 
+     ex linkGained u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>u1] 
+     ex I2c cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>cq] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the innkeeper)
+     ex I2c cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>cq] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the innkeeper)
+     ex consLost cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper)
+     ex consLost cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper)
+     ex consLost cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>f>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper)
+     ex I2c sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>sq] I2c .availableServices.lodging[0].name [npc_alehouse]: Itzel  Hau (the innkeeper)
+     ex I2c sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>sq] I2c .availableServices.lodging[0].name [npc_alehouse]: Itzel  Hau (the innkeeper)
+     ex consLost sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex consLost sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex consLost sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>f>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex I2c cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>cp] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the alewife)
+     ex I2c cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>cp] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the alewife)
+     ex consLost cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex consLost cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex consLost cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>f>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex I2c lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>lq] I2c .availableServices.lodging[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper)
+     ex I2c lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>lq] I2c .availableServices.lodging[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper)
+     ex consLost lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>u1>lq] 
+     ex consLost lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u1>lq] 
+     ex consLost lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>f>lq] 
+     ex I2c u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>f] I2c .history.historicalEvents[0].name [npc_alehouse]: Odalric Venn | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Odalric Venn, The Great Harvest Compact and The Occupation: no single de | I2c .history.eventsTimeline[0].name [npc_alehouse]: Odalric Venn | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Odalric Venn
+     ex I2c u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>fr] I2c .history.historicalEvents[0].name [npc_alehouse]: Odalric Venn (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Odalric Venn (the alewife), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Odalric Venn (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Oda
+     ex consLost u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>f] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Odalric Venn | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Odalric Venn, The Great Harvest Compact and The Occupati | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Odalric Venn | c LOST "The Religious Conflict" at .history.legacyAnnotatio
+     ex consLost u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>fr] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Odalric Venn (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Odalric Venn (the alewife), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Odalric Venn (the alewife) | c LOST "The Religious Conflict"
+     ex consLost u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>P] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex put-back copy off u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex put-back copy off u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex I2c h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>h] I2c .history.historicalEvents[0].name [npc_alehouse]: Old Itzel Hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact and The Occupatio | I2c .history.eventsTimeline[0].name [npc_alehouse]: Old Itzel Hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: O
+     ex I2c h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>h] I2c .history.historicalEvents[0].name [npc_alehouse]: Old Itzel Hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact and The Occupatio | I2c .history.eventsTimeline[0].name [npc_alehouse]: Old Itzel Hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: O
+     ex consLost h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>h] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflic
+     ex consLost h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>h] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflic
+     ex consLost h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>f] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Odalric Venn | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Odalric Venn, The Great Harvest Compact and The Occupati | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Odalric Venn | c LOST "The Religious Conflict" at .history.legacyAnnotatio
+     ex I2c cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>cq] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation: | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel
+     ex I2c cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>cq] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation: | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel
+     ex consLost cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>cq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" a
+     ex consLost cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>cq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" a
+     ex consLost cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>f>cq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" a
+     ex I2c sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>sq] I2c .history.historicalEvents[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Itz
+     ex I2c sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>sq] I2c .history.historicalEvents[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Itz
+     ex consLost sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex consLost sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex consLost sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>f>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex I2c cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>cp] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel hau
+     ex I2c cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>cp] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel hau
+     ex consLost cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex consLost cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex consLost cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>f>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex I2c lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>lq] I2c .history.historicalEvents[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa | I2c .history.eventsTimeline[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehou
+     ex I2c lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>lq] I2c .history.historicalEvents[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa | I2c .history.eventsTimeline[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehou
+     ex consLost lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>u3>lq] 
+     ex consLost lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>u3>lq] 
+     ex consLost lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>f>lq] 
+     ex linkGained cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>cq>u1] 
+     ex linkGained cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>cq>u1] 
+     ex linkGained cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>cq>u3] 
+     ex linkGained cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>cq>u3] 
+     ex linkGained sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>sq>u1] 
+     ex linkGained sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>sq>u1] 
+     ex linkGained sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>sq>u3] 
+     ex linkGained sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>sq>u3] 
+     ex linkGained cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>cp>u1] 
+     ex linkGained cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>cp>u1] 
+     ex linkGained cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>cp>u3] 
+     ex linkGained cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>cp>u3] 
+     ex linkGained lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [f>lq>u1] 
+     ex linkGained lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [fr>lq>u1] 
+     ex linkGained lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [f>lq>u3] 
+     ex linkGained lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [fr>lq>u3] 
+     ex put-back copy off h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex put-back copy off h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex I2c h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>u3] I2c .availableServices.lodging[0].name [npc_alehouse]: The Religious Conflict
+     ex I2c h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>u1] I2c .history.historicalEvents[0].name [npc_alehouse]: Hospitality | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Hospitality, The Great Harvest Compact and The Occupation: no single def | I2c .history.eventsTimeline[0].name [npc_alehouse]: Hospitality | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Hospitality
+     ex consLost h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>u3] 
+     ex consLost h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>u1] 
+     ex consLost h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>u3] 
+     ex linkGained h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>u3] 
+     ex linkGained h+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>u1] 
+     ex I2c cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>cq] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the innkeeper)
+     ex I2c cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>cq] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the innkeeper)
+     ex consLost cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper)
+     ex consLost cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper)
+     ex consLost cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>h] c LOST "Hospitality" at .availableServices.lodging[0].name: Old Itzel Hau (the alewife)
+     ex I2c h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>sq] I2c .availableServices.lodging[0].name [npc_alehouse]: Itzel  Hau (the innkeeper)
+     ex I2c h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>sq] I2c .availableServices.lodging[0].name [npc_alehouse]: Itzel  Hau (the innkeeper)
+     ex consLost h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex consLost h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex consLost h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>h] c LOST "Hospitality" at .availableServices.lodging[0].name: Old Itzel Hau (the alewife)
+     ex I2c cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>cp] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the alewife)
+     ex I2c cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>cp] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the alewife)
+     ex consLost cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex consLost cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex consLost cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>h] c LOST "Hospitality" at .availableServices.lodging[0].name: Old Itzel Hau (the alewife)
+     ex I2c h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>lq] I2c .availableServices.lodging[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper)
+     ex I2c h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>lq] I2c .availableServices.lodging[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper)
+     ex consLost h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>u1>lq] 
+     ex consLost h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>h>lq] 
+     ex consLost h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>h] c LOST "Hospitality" at .availableServices.lodging[0].name: Old Itzel Hau (the alewife)
+     ex put-back copy off h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex put-back copy off h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex I2c cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>cq] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation: | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel
+     ex I2c cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>cq] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation: | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel
+     ex consLost cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>cq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" a
+     ex consLost cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>cq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" a
+     ex consLost cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>h] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflic
+     ex I2c h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>sq] I2c .history.historicalEvents[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Itz
+     ex I2c h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>sq] I2c .history.historicalEvents[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Itz
+     ex consLost h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex consLost h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex consLost h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>h] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflic
+     ex I2c cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>cp] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel hau
+     ex I2c cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>cp] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel hau
+     ex consLost cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex consLost cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex consLost cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>h] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflic
+     ex I2c h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>lq] I2c .history.historicalEvents[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa | I2c .history.eventsTimeline[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehou
+     ex I2c h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>lq] I2c .history.historicalEvents[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa | I2c .history.eventsTimeline[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehou
+     ex consLost h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>u3>lq] 
+     ex consLost h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>h>lq] 
+     ex consLost h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>h] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Old Itzel Hau (the alewife), The Great Harvest Compact a | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Old Itzel Hau (the alewife) | c LOST "The Religious Conflic
+     ex linkGained cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>cq>u1] 
+     ex linkGained cq+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>h>u1] 
+     ex linkGained cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>cq>u3] 
+     ex linkGained cq+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>h>u3] 
+     ex linkGained h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>sq>u1] 
+     ex linkGained h+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>h>u1] 
+     ex linkGained h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>sq>u3] 
+     ex linkGained h+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>h>u3] 
+     ex linkGained cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>cp>u1] 
+     ex linkGained cp+h+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>h>u1] 
+     ex linkGained cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>cp>u3] 
+     ex linkGained cp+h+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>h>u3] 
+     ex linkGained h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [h>lq>u1] 
+     ex linkGained h+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>h>u1] 
+     ex linkGained h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [h>lq>u3] 
+     ex linkGained h+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>h>u3] 
+     ex put-back copy off u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>P] copy off 5; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].nam
+     ex put-back copy off u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>P] copy off 5; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].nam
+     ex I2c cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>cq] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation: | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau 
+     ex I2c cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>u3] I2c .availableServices.lodging[0].name [npc_alehouse]: The Religious Conflict
+     ex consLost cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .histo
+     ex consLost cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>u3] 
+     ex consLost cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .histo
+     ex I2c sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>sq] I2c .availableServices.lodging[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalEvents[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Itzel  H
+     ex I2c sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>u3] I2c .availableServices.lodging[0].name [npc_alehouse]: The Religious Conflict
+     ex consLost sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .his
+     ex consLost sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>u3] 
+     ex consLost sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .his
+     ex I2c cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>cp] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the
+     ex I2c cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>u3] I2c .availableServices.lodging[0].name [npc_alehouse]: The Religious Conflict
+     ex consLost cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.e
+     ex consLost cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>u3] 
+     ex consLost cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.e
+     ex I2c lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>lq] I2c .availableServices.lodging[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalEvents[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa | I2c .history.eventsTimeline[0].name [npc_alehouse]: 
+     ex I2c lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>u3] I2c .availableServices.lodging[0].name [npc_alehouse]: The Religious Conflict
+     ex consLost lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>u3>lq] 
+     ex consLost lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>u3] 
+     ex consLost lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>u1>lq] 
+     ex put-back copy off cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex put-back copy off cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u1>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex linkGained cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>u3] 
+     ex linkGained cq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>u1] 
+     ex I2c cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>sq] I2c .availableServices.lodging[0].name [npc_alehouse]: Itzel  Hau (the innkeeper)
+     ex I2c cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>cq] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the innkeeper)
+     ex consLost cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex consLost cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper)
+     ex consLost cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u1>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex I2c cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>cp] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the alewife)
+     ex I2c cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>cq] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the innkeeper)
+     ex consLost cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex consLost cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper)
+     ex consLost cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u1>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex I2c cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>lq] I2c .availableServices.lodging[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper)
+     ex I2c cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>cq] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the innkeeper)
+     ex consLost cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cq>lq] 
+     ex consLost cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>cq] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the innkeeper)
+     ex consLost cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u1>lq] 
+     ex put-back copy off sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex put-back copy off sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u1>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex linkGained sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>u3] 
+     ex linkGained sq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>u1] 
+     ex I2c cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>cp] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the alewife)
+     ex I2c cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>sq] I2c .availableServices.lodging[0].name [npc_alehouse]: Itzel  Hau (the innkeeper)
+     ex consLost cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex consLost cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex consLost cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u1>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex I2c lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>lq] I2c .availableServices.lodging[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper)
+     ex I2c lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>sq] I2c .availableServices.lodging[0].name [npc_alehouse]: Itzel  Hau (the innkeeper)
+     ex consLost lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>sq>lq] 
+     ex consLost lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>sq] c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel  Hau (the innkeeper)
+     ex consLost lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u1>lq] 
+     ex put-back copy off cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex put-back copy off cp+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>u1>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex linkGained cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>u3] 
+     ex linkGained cp+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>u1] 
+     ex I2c cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>lq] I2c .availableServices.lodging[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper)
+     ex I2c cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>cp] I2c .availableServices.lodging[0].name [npc_alehouse]: itzel hau (the alewife)
+     ex consLost cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>cp>lq] 
+     ex consLost cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>cp] c LOST "Hospitality" at .availableServices.lodging[0].name: itzel hau (the alewife)
+     ex consLost cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>u1>lq] 
+     ex put-back copy off lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex put-back copy off lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>u1>P] copy off 1; c LOST "Hospitality" at .availableServices.lodging[0].name: Itzel Hau (the alewife)
+     ex linkGained lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u1>lq>u3] 
+     ex linkGained lq+u1+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>u1] 
+     ex put-back copy off cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex put-back copy off cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u3>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex I2c cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>sq] I2c .history.historicalEvents[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Itz
+     ex I2c cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>cq] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation: | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel
+     ex consLost cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex consLost cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>cq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" a
+     ex consLost cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u3>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex I2c cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>cp] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel hau
+     ex I2c cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>cq] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation: | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel
+     ex consLost cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex consLost cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>cq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" a
+     ex consLost cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u3>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex I2c cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>lq] I2c .history.historicalEvents[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa | I2c .history.eventsTimeline[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehou
+     ex I2c cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>cq] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and The Occupation: | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel
+     ex consLost cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cq>lq] 
+     ex consLost cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>cq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the innkeeper), The Great Harvest Compact and | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the innkeeper) | c LOST "The Religious Conflict" a
+     ex consLost cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>u3>lq] 
+     ex put-back copy off sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex put-back copy off sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u3>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex I2c cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>cp] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel hau
+     ex I2c cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>sq] I2c .history.historicalEvents[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Itz
+     ex consLost cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex consLost cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex consLost cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u3>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex I2c lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>lq] I2c .history.historicalEvents[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa | I2c .history.eventsTimeline[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehou
+     ex I2c lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>sq] I2c .history.historicalEvents[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact and The Occupation | I2c .history.eventsTimeline[0].name [npc_alehouse]: Itzel  Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: Itz
+     ex consLost lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>sq>lq] 
+     ex consLost lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>sq] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel  Hau (the innkeeper), The Great Harvest Compact an | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel  Hau (the innkeeper) | c LOST "The Religious Conflict"
+     ex consLost lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>u3>lq] 
+     ex put-back copy off cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex put-back copy off cp+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>u3>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex I2c cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>lq] I2c .history.historicalEvents[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of Lord Itzel Hau (the innkeeper), The Great Harvest Compact and The Occupa | I2c .history.eventsTimeline[0].name [npc_alehouse]: Lord Itzel Hau (the innkeeper) | I2c .history.legacyAnnotations[1].eventName [npc_alehou
+     ex I2c cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>cp] I2c .history.historicalEvents[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.historicalCharacter [npc_alehouse]: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and The Occupation: n | I2c .history.eventsTimeline[0].name [npc_alehouse]: itzel hau (the alewife) | I2c .history.legacyAnnotations[1].eventName [npc_alehouse]: itzel hau
+     ex consLost cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>cp>lq] 
+     ex consLost cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>cp] c LOST "The Religious Conflict" at .history.historicalEvents[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of itzel hau (the alewife), The Great Harvest Compact and T | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: itzel hau (the alewife) | c LOST "The Religious Conflict" at .h
+     ex consLost cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>u3>lq] 
+     ex put-back copy off lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [u3>lq>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex put-back copy off lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>u3>P] copy off 4; c LOST "The Religious Conflict" at .history.historicalEvents[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.historicalCharacter: A settlement shaped by the accumulated weight of Itzel Hau (the alewife), The Great H | c LOST "The Religious Conflict" at .history.eventsTimeline[0].name: Itzel Hau (the alewife) | c LOST "The Religious Conflict" at .history.legacyAnnotat
+     ex linkGained cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>sq>u1] 
+     ex linkGained cq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>cq>u1] 
+     ex linkGained cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>sq>u3] 
+     ex linkGained cq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>cq>u3] 
+     ex linkGained cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>cp>u1] 
+     ex linkGained cp+cq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>cq>u1] 
+     ex linkGained cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>cp>u3] 
+     ex linkGained cp+cq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>cq>u3] 
+     ex linkGained cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cq>lq>u1] 
+     ex linkGained cq+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>cq>u1] 
+     ex linkGained cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cq>lq>u3] 
+     ex linkGained cq+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>cq>u3] 
+     ex linkGained cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>cp>u1] 
+     ex linkGained cp+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>sq>u1] 
+     ex linkGained cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>cp>u3] 
+     ex linkGained cp+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>sq>u3] 
+     ex linkGained lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [sq>lq>u1] 
+     ex linkGained lq+sq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>sq>u1] 
+     ex linkGained lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [sq>lq>u3] 
+     ex linkGained lq+sq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>sq>u3] 
+     ex linkGained cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [cp>lq>u1] 
+     ex linkGained cp+lq+u1 | dp-hamlet-118 Itzel Hau (the alewife) [lq>cp>u1] 
+     ex linkGained cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [cp>lq>u3] 
+     ex linkGained cp+lq+u3 | dp-hamlet-118 Itzel Hau (the alewife) [lq>cp>u3] 
+     ex linkGained plain | dp-city-143 Rong Xu (the lady) [f] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained plain | dp-city-143 Rong Xu (the lady) [f>fr] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h | dp-city-143 Rong Xu (the lady) [f>fr>h] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h | dp-city-143 Rong Xu (the lady) [f>P>h] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq | dp-city-143 Rong Xu (the lady) [f>fr>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq | dp-city-143 Rong Xu (the lady) [f>P>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained sq | dp-city-143 Rong Xu (the lady) [f>fr>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained sq | dp-city-143 Rong Xu (the lady) [f>P>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp | dp-city-143 Rong Xu (the lady) [f>fr>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp | dp-city-143 Rong Xu (the lady) [f>P>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained lq | dp-city-143 Rong Xu (the lady) [f>fr>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained lq | dp-city-143 Rong Xu (the lady) [f>P>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+h | dp-city-143 Rong Xu (the lady) [f>h>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+h | dp-city-143 Rong Xu (the lady) [f>cq>h] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h+sq | dp-city-143 Rong Xu (the lady) [f>h>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h+sq | dp-city-143 Rong Xu (the lady) [f>sq>h] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+h | dp-city-143 Rong Xu (the lady) [f>h>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+h | dp-city-143 Rong Xu (the lady) [f>cp>h] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h+lq | dp-city-143 Rong Xu (the lady) [f>h>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h+lq | dp-city-143 Rong Xu (the lady) [f>lq>h] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+sq | dp-city-143 Rong Xu (the lady) [f>cq>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+sq | dp-city-143 Rong Xu (the lady) [f>sq>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+cq | dp-city-143 Rong Xu (the lady) [f>cq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+cq | dp-city-143 Rong Xu (the lady) [f>cp>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+lq | dp-city-143 Rong Xu (the lady) [f>cq>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+lq | dp-city-143 Rong Xu (the lady) [f>lq>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+sq | dp-city-143 Rong Xu (the lady) [f>sq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+sq | dp-city-143 Rong Xu (the lady) [f>cp>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained lq+sq | dp-city-143 Rong Xu (the lady) [f>sq>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained lq+sq | dp-city-143 Rong Xu (the lady) [f>lq>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+lq | dp-city-143 Rong Xu (the lady) [f>cp>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+lq | dp-city-143 Rong Xu (the lady) [f>lq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+h+sq | dp-city-143 Rong Xu (the lady) [h>cq>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+h+sq | dp-city-143 Rong Xu (the lady) [h>sq>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+cq+h | dp-city-143 Rong Xu (the lady) [h>cq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+cq+h | dp-city-143 Rong Xu (the lady) [h>cp>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+h+lq | dp-city-143 Rong Xu (the lady) [h>cq>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+h+lq | dp-city-143 Rong Xu (the lady) [h>lq>cq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+h+sq | dp-city-143 Rong Xu (the lady) [h>sq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+h+sq | dp-city-143 Rong Xu (the lady) [h>cp>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h+lq+sq | dp-city-143 Rong Xu (the lady) [h>sq>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained h+lq+sq | dp-city-143 Rong Xu (the lady) [h>lq>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+h+lq | dp-city-143 Rong Xu (the lady) [h>cp>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+h+lq | dp-city-143 Rong Xu (the lady) [h>lq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+cq+sq | dp-city-143 Rong Xu (the lady) [cq>sq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+cq+sq | dp-city-143 Rong Xu (the lady) [cq>cp>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+lq+sq | dp-city-143 Rong Xu (the lady) [cq>sq>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cq+lq+sq | dp-city-143 Rong Xu (the lady) [cq>lq>sq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+cq+lq | dp-city-143 Rong Xu (the lady) [cq>cp>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+cq+lq | dp-city-143 Rong Xu (the lady) [cq>lq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+lq+sq | dp-city-143 Rong Xu (the lady) [sq>cp>lq] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+     ex linkGained cp+lq+sq | dp-city-143 Rong Xu (the lady) [sq>lq>cp] .relationships[4].description lost [npc_power_noble_families] gained [npc_banking_houses]: Rong Xu (the lady) taught Wenhao Sasaki everything, including how to get the be | .relationships[4].tension lost [npc_power_noble_families] gained [npc_banking_houses]: A third party has asked Rong Xu (the lady), quietly, whether Wenhao Sasaki can be t
+==============================================================================================================
+THE TIP AGAINST THE LINE, the chains that survive the guard (leaf-nodes, or nodes where said)
+  WORSE:
+    [cp+cq+lq] conservation: more leaves GAINED than the line 28
+    [cp+cq+u1] conservation: more leaves GAINED than the line 90
+    [cp+cq+u1] render links gained above the line 16
+    [cp+cq+u3] conservation: more leaves GAINED than the line 30
+    [cp+cq+u3] render links gained above the line 16
+    [cp+cq] render links gained above the line 16
+    [cp+h+lq] conservation: more leaves GAINED than the line 28
+    [cp+h+u1] conservation: more leaves GAINED than the line 90
+    [cp+h+u1] render links gained above the line 16
+    [cp+h+u3] conservation: more leaves GAINED than the line 30
+    [cp+h+u3] render links gained above the line 16
+    [cp+h] render links gained above the line 16
+    [cp+lq+sq] conservation: more leaves GAINED than the line 28
+    [cp+lq+u1] conservation: more leaves GAINED than the line 90
+    [cp+lq+u1] render links gained above the line 16
+    [cp+lq+u3] conservation: more leaves GAINED than the line 40
+    [cp+lq+u3] render links gained above the line 16
+    [cp+lq] conservation: more leaves GAINED than the line 98
+    [cp+lq] render links gained above the line 16
+    [cp+sq+u1] conservation: more leaves GAINED than the line 90
+    [cp+sq+u1] render links gained above the line 16
+    [cp+sq+u3] conservation: more leaves GAINED than the line 30
+    [cp+sq+u3] render links gained above the line 16
+    [cp+sq] render links gained above the line 16
+    [cp+u1+u3] conservation: more leaves GAINED than the line 82
+    [cp+u1+u3] render links gained above the line 32
+    [cp+u1] conservation: more leaves GAINED than the line 300
+    [cp+u1] render links gained above the line 72
+    [cp+u3] conservation: more leaves GAINED than the line 105
+    [cp+u3] render links gained above the line 72
+    [cp] render links gained above the line 40
+    [cq+h+lq] conservation: more leaves GAINED than the line 28
+    [cq+h+u1] conservation: more leaves GAINED than the line 90
+    [cq+h+u1] render links gained above the line 16
+    [cq+h+u3] conservation: more leaves GAINED than the line 30
+    [cq+h+u3] render links gained above the line 16
+    [cq+h] render links gained above the line 16
+    [cq+lq+sq] conservation: more leaves GAINED than the line 28
+    [cq+lq+u1] conservation: more leaves GAINED than the line 90
+    [cq+lq+u1] render links gained above the line 16
+    [cq+lq+u3] conservation: more leaves GAINED than the line 40
+    [cq+lq+u3] render links gained above the line 16
+    [cq+lq] conservation: more leaves GAINED than the line 98
+    [cq+lq] render links gained above the line 16
+    [cq+sq+u1] conservation: more leaves GAINED than the line 90
+    [cq+sq+u1] render links gained above the line 16
+    [cq+sq+u3] conservation: more leaves GAINED than the line 30
+    [cq+sq+u3] render links gained above the line 16
+    [cq+sq] render links gained above the line 16
+    [cq+u1+u3] conservation: more leaves GAINED than the line 82
+    [cq+u1+u3] render links gained above the line 32
+    [cq+u1] conservation: more leaves GAINED than the line 300
+    [cq+u1] render links gained above the line 72
+    [cq+u3] conservation: more leaves GAINED than the line 105
+    [cq+u3] render links gained above the line 72
+    [cq] render links gained above the line 40
+    [h+lq+sq] conservation: more leaves GAINED than the line 28
+    [h+lq+u1] conservation: more leaves GAINED than the line 90
+    [h+lq+u1] render links gained above the line 16
+    [h+lq+u3] conservation: more leaves GAINED than the line 40
+    [h+lq+u3] render links gained above the line 16
+    [h+lq] conservation: more leaves GAINED than the line 98
+    [h+lq] render links gained above the line 16
+    [h+sq+u1] conservation: more leaves GAINED than the line 90
+    [h+sq+u1] render links gained above the line 16
+    [h+sq+u3] conservation: more leaves GAINED than the line 30
+    [h+sq+u3] render links gained above the line 16
+    [h+sq] render links gained above the line 16
+    [h+u1+u3] conservation: more leaves GAINED than the line 82
+    [h+u1+u3] render links gained above the line 32
+    [h+u1] conservation: more leaves GAINED than the line 300
+    [h+u1] render links gained above the line 72
+    [h+u3] conservation: more leaves GAINED than the line 105
+    [h+u3] render links gained above the line 72
+    [h] render links gained above the line 40
+    [lq+sq+u1] conservation: more leaves GAINED than the line 90
+    [lq+sq+u1] render links gained above the line 16
+    [lq+sq+u3] conservation: more leaves GAINED than the line 40
+    [lq+sq+u3] render links gained above the line 16
+    [lq+sq] conservation: more leaves GAINED than the line 98
+    [lq+sq] render links gained above the line 16
+    [lq+u1+u3] conservation: more leaves GAINED than the line 64
+    [lq+u1+u3] render links gained above the line 32
+    [lq+u1] conservation: more leaves GAINED than the line 300
+    [lq+u1] render links gained above the line 72
+    [lq+u3] conservation: more leaves GAINED than the line 140
+    [lq+u3] render links gained above the line 72
+    [lq] conservation: more leaves GAINED than the line 140
+    [lq] render links gained above the line 40
+    [plain] render links gained above the line 40
+    [sq+u1+u3] conservation: more leaves GAINED than the line 82
+    [sq+u1+u3] render links gained above the line 32
+    [sq+u1] conservation: more leaves GAINED than the line 300
+    [sq+u1] render links gained above the line 72
+    [sq+u3] conservation: more leaves GAINED than the line 105
+    [sq+u3] render links gained above the line 72
+    [sq] render links gained above the line 40
+    [u1+u3] conservation: more leaves GAINED than the line 272
+    [u1+u3] render links gained above the line 128
+    [u1] conservation: more leaves GAINED than the line 375
+    [u1] render links gained above the line 120
+    [u3] conservation: more leaves GAINED than the line 150
+    [u3] render links gained above the line 120
+  BETTER:
+    [cp+cq+h] copy 78
+    [cp+cq+h] record 420
+    [cp+cq+lq] copy 78
+    [cp+cq+lq] record 420
+    [cp+cq+sq] copy 78
+    [cp+cq+sq] record 420
+    [cp+cq+u1] copy 78
+    [cp+cq+u1] record 420
+    [cp+cq+u3] copy 78
+    [cp+cq+u3] record 420
+    [cp+cq] copy 234
+    [cp+cq] record 1260
+    [cp+h+lq] copy 78
+    [cp+h+lq] record 420
+    [cp+h+sq] copy 78
+    [cp+h+sq] record 420
+    [cp+h+u1] copy 78
+    [cp+h+u1] record 420
+    [cp+h+u3] copy 78
+    [cp+h+u3] record 420
+    [cp+h] copy 234
+    [cp+h] record 1260
+    [cp+lq+sq] copy 78
+    [cp+lq+sq] record 420
+    [cp+lq+u1] copy 78
+    [cp+lq+u1] record 420
+    [cp+lq+u3] copy 78
+    [cp+lq+u3] record 420
+    [cp+lq] copy 234
+    [cp+lq] record 1260
+    [cp+sq+u1] copy 78
+    [cp+sq+u1] record 420
+    [cp+sq+u3] copy 78
+    [cp+sq+u3] record 420
+    [cp+sq] copy 234
+    [cp+sq] record 1260
+    [cp+u1+u3] copy 78
+    [cp+u1+u3] record 420
+    [cp+u1] copy 234
+    [cp+u1] record 1260
+    [cp+u3] copy 234
+    [cp+u3] record 1260
+    [cp] copy 260
+    [cp] record 1400
+    [cq+h+lq] copy 78
+    [cq+h+lq] record 420
+    [cq+h+sq] copy 78
+    [cq+h+sq] record 420
+    [cq+h+u1] copy 78
+    [cq+h+u1] record 420
+    [cq+h+u3] copy 78
+    [cq+h+u3] record 420
+    [cq+h] copy 234
+    [cq+h] record 1260
+    [cq+lq+sq] copy 78
+    [cq+lq+sq] record 420
+    [cq+lq+u1] copy 78
+    [cq+lq+u1] record 420
+    [cq+lq+u3] copy 78
+    [cq+lq+u3] record 420
+    [cq+lq] copy 234
+    [cq+lq] record 1260
+    [cq+sq+u1] copy 78
+    [cq+sq+u1] record 420
+    [cq+sq+u3] copy 78
+    [cq+sq+u3] record 420
+    [cq+sq] copy 234
+    [cq+sq] record 1260
+    [cq+u1+u3] copy 78
+    [cq+u1+u3] record 420
+    [cq+u1] copy 234
+    [cq+u1] record 1260
+    [cq+u3] copy 234
+    [cq+u3] record 1260
+    [cq] copy 260
+    [cq] record 1400
+    [h+lq+sq] copy 78
+    [h+lq+sq] record 420
+    [h+lq+u1] copy 78
+    [h+lq+u1] record 420
+    [h+lq+u3] copy 78
+    [h+lq+u3] record 420
+    [h+lq] copy 234
+    [h+lq] record 1260
+    [h+sq+u1] copy 78
+    [h+sq+u1] record 420
+    [h+sq+u3] copy 78
+    [h+sq+u3] record 420
+    [h+sq] copy 234
+    [h+sq] record 1260
+    [h+u1+u3] copy 78
+    [h+u1+u3] record 420
+    [h+u1] copy 234
+    [h+u1] record 1260
+    [h+u3] copy 234
+    [h+u3] record 1260
+    [h] copy 260
+    [h] record 1400
+    [lq+sq+u1] copy 78
+    [lq+sq+u1] record 420
+    [lq+sq+u3] copy 78
+    [lq+sq+u3] record 420
+    [lq+sq] copy 234
+    [lq+sq] record 1260
+    [lq+u1+u3] copy 78
+    [lq+u1+u3] record 420
+    [lq+u1] copy 234
+    [lq+u1] record 1260
+    [lq+u3] copy 234
+    [lq+u3] record 1260
+    [lq] copy 260
+    [lq] record 1400
+    [plain] copy 130
+    [plain] record 700
+    [sq+u1+u3] copy 78
+    [sq+u1+u3] record 420
+    [sq+u1] copy 234
+    [sq+u1] record 1260
+    [sq+u3] copy 234
+    [sq+u3] record 1260
+    [sq] copy 260
+    [sq] record 1400
+    [u1+u3] copy 234
+    [u1+u3] record 1260
+    [u1] copy 260
+    [u1] record 1400
+    [u3] copy 260
+    [u3] record 1400
+  WORSE BY PATH (top 25):

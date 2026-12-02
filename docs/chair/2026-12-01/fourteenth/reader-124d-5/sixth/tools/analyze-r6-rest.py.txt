@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+# READER 124d (fifth seat), THE SIXTH READING: the sums of every probe but the walk (each section runs where its rows exist).
+import json, os, statistics, collections, glob, gzip, sys
+O = '/home/user/r5/out'; O6 = '/home/user/r5/out6'
+def rows(f):
+    if not os.path.exists(f): return None
+    op = gzip.open if f.endswith('.gz') else open
+    return [json.loads(l) for l in op(f, 'rt') if l.strip()]
+def med(xs): return statistics.median(xs) if xs else None
+want = set(sys.argv[1:]) or {'census', 'queue', 'undo', 'grid', 'stored', 'slice', 'mutants', 'lint', 'build'}
+
+if 'census' in want and (R := rows(f'{O6}/census.jsonl')):
+    print('=' * 100); print('CENSUS (the guard\'s reach, by its own function)')
+    by = collections.defaultdict(list)
+    for r in R: by[r['plan']].append(r)
+    for plan, L in by.items():
+        closed = [r['closed'] for r in L]; words = [r['words'] for r in L]; opn = [r['open'] for r in L]
+        print(f"  {plan}: towns {len(L)}, people {sum(r['people'] for r in L)}; closed per town median {med(closed)} (p10 {sorted(closed)[len(closed)//10]}, p90 {sorted(closed)[9*len(closed)//10]}, max {max(closed)}); one-word closed median {med(words)}")
+        print(f"     the rename guard for the first person against its own rule: refused {sum(r.get('closedP0') or 0 for r in L)}, rule null for {sum(r['ruleAlsoNull'] or 0 for r in L)}, rule MOVES yet refused {sum(r.get('ruleMovesYetRefusedCount') or 0 for r in L)} {[ (r['seed'], r['ruleMovesYetRefused']) for r in L if r.get('ruleMovesYetRefusedCount')][:4]}")
+        print(f"     exact twins at birth: {sum(len(r['twins']) for r in L)} {[ (r['seed'], r['twins']) for r in L if r['twins']][:5]}")
+        bc = [(r['seed'], b) for r in L for b in r['bornClosed']]
+        print(f"     born under another entity's name or form (L3's predicate): {len(bc)} {bc[:8]}")
+        print(f"     names the town goes by left OPEN by the guard (stored name-bearing fields): median {med(opn)}, total {sum(opn)}; every closed name's lower case passing: {sum(r['caseOpen'] for r in L)} of {sum(r['closed'] for r in L)}; doubled-space variants passing: {sum(r['spaceOpen'] for r in L)}")
+        paths = collections.Counter()
+        towns_with = collections.Counter()
+        for r in L:
+            for p, n in r['openByPath'].items(): paths[p] += n; towns_with[p] += 1
+        for p, n in paths.most_common(14): print(f"        open {p}: {n} names in {towns_with[p]} towns")
+
+if 'queue' in want and (R := rows(f'{O6}/queue/queue.jsonl')):
+    print('=' * 100); print('L6 AND THE REPLAY')
+    for plan in ('C', 'V'):
+        L = [r for r in R if r['plan'] == plan]
+        if not L: continue
+        c = collections.Counter()
+        for r in L:
+            b, b2 = r['B'], r['B2']
+            c['towns'] += 1
+            c['B both namings pass alone'] += (b['check1'] is None and b['check2'] is None)
+            c['B the cart refuses the pair'] += b['cart']
+            c['B drained, no refusal, an exact twin'] += (not b.get('threw') and not b['refusals'] and b['holders'] == 2)
+            c['B threw'] += bool(b.get('threw'))
+            c['B2 both pass alone'] += (b2['check1'] is None and b2['check2'] is None)
+            c['B2 drained, both added, the second a form of the first'] += (not b2.get('threw') and not b2['refusals'] and b2.get('both') and b2.get('n2IsFormOfN1'))
+            c['B2 threw'] += bool(b2.get('threw'))
+            if 'C' in r:
+                k = r['C']; c['C towns'] += 1; c['C names'] += k['names']; c['C apply throws'] += k['applyThrows']; c['C apply vetoes'] += sum(k['applyVetoes'].values()); c['C added'] += k['added']
+                c['C drain threw'] += bool(k.get('drainThrew')); c['C drain refusals'] += sum((k.get('drainRefusals') or {}).values()); c['C drain added'] += k.get('drainAdded') or 0
+        print(f'  {plan}:', dict(c))
+
+if 'undo' in want:
+    for tree in ('tip', 'line'):
+        R = []
+        for K in 'CV': R += rows(f'{O}/zz_r6_undo-undo-{tree}/zz_r6_undo-{K}.jsonl') or []
+        if not R: continue
+        print('=' * 100); print(f'THE UNDO at the {tree}')
+        c = collections.Counter(); ex = []
+        for t in R:
+            for p in t['persons']:
+                for road in ('V', 'B'):
+                    v = p.get(road)
+                    if not v: continue
+                    c[f'{road} persons'] += 1; c[f'{road} moved'] += bool(v.get('moved')); c[f'{road} reverted'] += bool(v.get('reverted'))
+                    c[f'{road} record back'] += bool(v.get('recordBack')); c[f'{road} copy back'] += bool(v.get('copyBack')); c[f'{road} copy leaves off'] += v.get('copyOff') or 0
+                r = p.get('R')
+                if r:
+                    c['R refused-batch persons'] += 1; c[f"R status {r.get('status')} reason {r.get('reason')}"] += 1; c['R record same'] += bool(r.get('recordSame')); c['R copy same'] += bool(r.get('copySame'))
+        for k in sorted(c): print('  ', k, c[k])
+
+if 'grid' in want:
+    for tree in ('tip', 'line'):
+        R = []
+        for K in 'CV': R += rows(f'{O}/zz_r6_grid-grid-{tree}/zz_r6_grid-{K}.jsonl') or []
+        if not R: continue
+        print('=' * 100); print(f'THE GRID at the {tree}')
+        c = collections.Counter(); ex = collections.defaultdict(list)
+        for t in R:
+            for p in t['persons']:
+                for act, v in p['acts'].items():
+                    if v.get('refused'): c[f'{act} refused'] += 1; continue
+                    for key, cls, back, extra in v['rows']:
+                        form = key.split('@')[0]
+                        c[(act, form, cls)] += 1; c[(act, form, 'back' if back else 'NOT BACK')] += 1
+                        if (not back or cls in ('broken', 'other')) and len(ex[(act, form)]) < 2: ex[(act, form)].append(f"{t['seed']} {p['P']} {key} {cls} {extra}")
+        for k in sorted(c, key=str): print('  ', k, c[k])
+        for k, v in ex.items():
+            for e in v: print('     ex', k, '|', e[:300])
+
+if 'stored' in want:
+    S = f'{O6}/stored'
+    for name in ('opened-tip-from-master', 'opened-tip-from-line', 'opened-line-from-tip'):
+        R = rows(f'{S}/{name}.jsonl')
+        if not R: continue
+        print('=' * 100); print('STORED:', name)
+        c = collections.Counter(); ex = []
+        for o in R:
+            c[f"{o['state']} towns"] += 1; c[f"{o['state']} thrown"] += bool(o['thrown']); c[f"{o['state']} loaded equal"] += bool(o['loadedEqual'])
+            for a in o['acts']:
+                tag = 'away' if a['to'] == 'Bertram Ox' else 'back'
+                c[f"{o['state']} {tag} refused {a['refused']}"] += 1; c[f"{o['state']} {tag} err"] += bool(a['err'])
+                if tag == 'back': c[f"{o['state']} back to loaded {a.get('backToLoaded')}"] += 1
+                if a['err'] and len(ex) < 4: ex.append(f"{o['seed']} {o['state']} {a}")
+        for k in sorted(c): print('  ', k, c[k])
+        for e in ex: print('    ex', e[:300])
+    for name in ('rendered-tip-from-master', 'rendered-tip-from-line', 'rendered-line-from-tip'):
+        R = rows(f'{S}/{name}.jsonl')
+        if not R: continue
+        print('  RENDER', name, 'rows', len(R), 'threw', sum(1 for r in R if r.get('threw') or r.get('error')), 'keys', sorted(R[0].keys())[:12])
+
+if 'slice' in want:
+    for T in ('base', 't6'):
+        f = f'{O6}/slice/slice-{T}.json'
+        if not os.path.exists(f): continue
+        j = json.load(open(f))
+        res = {}
+        for tf in j['testResults']:
+            for a in tf['assertionResults']: res[(tf['name'].split('/settlement')[-1].split('/wt/')[-1], a['fullName'])] = a['status']
+        globals()[f'slice_{T}'] = res
+        print('=' * 100); print(f'SLICE {T}: files {len(j["testResults"])}, tests {len(res)}, by status {dict(collections.Counter(res.values()))}')
+    if 'slice_base' in globals() and 'slice_t6' in globals():
+        b = {(k[0].split('/', 1)[-1], k[1]): v for k, v in slice_base.items()}; t = {(k[0].split('/', 1)[-1], k[1]): v for k, v in slice_t6.items()}
+        print('  green at base, not green at the tip:', [k for k in b if b[k] == 'passed' and t.get(k) != 'passed'][:20])
+        print('  at base, gone at the tip:', [k for k in b if k not in t][:20])
+        print('  new at the tip:', len([k for k in t if k not in b]), 'of which not passed:', [k for k in t if k not in b and t[k] != 'passed'][:10])
+        print('  not passed at the tip:', [k for k, v in t.items() if v != 'passed'][:20])
+
+if 'mutants' in want and os.path.exists(f'{O6}/mutants.txt'):
+    print('=' * 100); print('MUTANTS'); print(open(f'{O6}/mutants.txt').read()[:6000])
+if 'lint' in want and os.path.exists(f'{O6}/lint-t6.log'):
+    print('=' * 100); print('LINT'); os.system(f"grep -E 'Test Files|Tests  |FAIL|exit=' {O6}/lint-t6.log | head -30")
+if 'build' in want and os.path.exists(f'{O6}/build-t6.log'):
+    print('=' * 100); print('BUILD'); os.system(f"tail -3 {O6}/build-t6.log")

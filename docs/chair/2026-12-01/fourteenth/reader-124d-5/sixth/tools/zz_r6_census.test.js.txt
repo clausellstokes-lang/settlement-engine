@@ -9,21 +9,32 @@ import { appendFileSync, readFileSync } from 'node:fs';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { otherNamesOf, printedFormsOf, storedNamesOf, text } from '../../src/domain/townRename.js';
-import { personNamingCollision, personNameRewrite } from '../../src/domain/personRename.js';
+import { personNamingCollision, personNameRewrite, personRenameCollision } from '../../src/domain/personRename.js';
 import { birth as soakBirth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 function census(plan, seed, rec) {
   const all = printedFormsOf(rec, -1);
   const cand = [...new Set([...storedNamesOf(rec), ...otherNamesOf(rec), ...all.people, ...all.powers, text(rec.name)].map(text).filter(Boolean))];
   const closed = cand.filter((n) => personNamingCollision(rec, n));
   const p0 = text(rec.npcs?.[0]?.name);
-  const ruleAlsoNull = p0 ? closed.filter((n) => n !== p0 && personNameRewrite(rec, p0, n) === null).length : null;
-  const ruleMovesYetRefused = p0 ? closed.filter((n) => n !== p0 && personNameRewrite(rec, p0, n) !== null).slice(0, 5) : [];
+  // the RENAME guard for the town's first person p0 against p0's own sentence rule: every name p0's rename is refused into, the
+  // rule must be null for (the guard refuses nothing the rule's match would not hit)
+  const closedP0 = p0 ? cand.filter((n) => n !== p0 && personRenameCollision(rec, p0, n)) : [];
+  const ruleAlsoNull = p0 ? closedP0.filter((n) => personNameRewrite(rec, p0, n) === null).length : null;
+  const ruleMovesYetRefused = p0 ? closedP0.filter((n) => personNameRewrite(rec, p0, n) !== null).slice(0, 5) : [];
+  const ruleMovesYetRefusedCount = p0 ? closedP0.filter((n) => personNameRewrite(rec, p0, n) !== null).length : null;
   const words = closed.filter((n) => !/\s/.test(n));
   const names = (rec.npcs || []).map((p) => text(p?.name));
   const twins = names.filter((n, i) => n && names.indexOf(n) !== i);
   const bornClosed = [];
   (rec.npcs || []).forEach((p, i) => { const n = text(p?.name); if (!n) return; const c = personNamingCollision({ ...rec, npcs: rec.npcs.filter((_q, j) => j !== i) }, n); if (c) bornClosed.push({ name: n, holder: c.holder, kind: c.kind, held: c.held }); });
-  appendFileSync(process.env.OUT, JSON.stringify({ plan, seed, people: names.length, candidates: cand.length, closed: closed.length, words: words.length, ruleAlsoNull, ruleMovesYetRefused, twins, bornClosed }) + '\n');
+  // the names the town goes by that the guard leaves OPEN for a new person (stored name-bearing fields: services, history
+  // events, relationships' kinds ...), by generic path; and the case / doubled-space variants of every closed name it lets pass
+  const openByPath = {}; let open = 0; const seenOpen = new Set();
+  const walkLeaves = (v, q = '') => { if (typeof v === 'string') { const k = q.replace(/\[\d+\]$/, '').split('.').pop(); const t = v.trim(); if (/^(?:name|faction|label)$|[a-z]Name$/.test(k) && t && !seenOpen.has(t)) { seenOpen.add(t); if (!personNamingCollision(rec, t)) { open += 1; const g = q.replace(/\[\d+\]/g, '[]'); openByPath[g] = (openByPath[g] || 0) + 1; } } return; } if (Array.isArray(v)) v.forEach((x, i) => walkLeaves(x, `${q}[${i}]`)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walkLeaves(x, `${q}.${k}`); };
+  walkLeaves(rec);
+  const caseOpen = closed.filter((n) => n.toLowerCase() !== n && !personNamingCollision(rec, n.toLowerCase())).length;
+  const spaceOpen = closed.filter((n) => /\s/.test(n) && !personNamingCollision(rec, n.replace(' ', '  '))).length;
+  appendFileSync(process.env.OUT, JSON.stringify({ plan, seed, people: names.length, candidates: cand.length, closed: closed.length, words: words.length, closedP0: closedP0.length, ruleAlsoNull, ruleMovesYetRefused, ruleMovesYetRefusedCount, twins, bornClosed, open, openByPath, caseOpen, spaceOpen }) + '\n');
 }
 it('the guard\'s reach', async () => {
   await loadGenerationLawPayloads();
