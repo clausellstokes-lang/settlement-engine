@@ -30,3 +30,4 @@ X19	RED	Tests  1 failed | 6 passed (7)	the holders asked of the COPY
 F3a	RED	Tests  1 failed | 6 passed (7)	the list loses a name field (via)
 F3b	RED	Tests  1 failed | 6 passed (7)	the list gains a field no pass asks
 G6	RED	Tests  1 failed | 6 passed (7)	the guard trims nothing
+G8 re-run after holderOf read no institutions[] and no factions[].name (the ruin roster, the observed-shape gate): RED, Tests 2 failed | 8 passed (10)

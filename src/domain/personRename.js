@@ -201,13 +201,16 @@ export function personRenameCollision(settlement, oldName, newName) {
   const { forms, held } = personShieldsOf(settlement, from, to);
   const full = held.includes(to);
   if (!full && !forms.includes(to)) return null;
-  return { name: to, held: full, ...holderOf(/** @type {Record<string, any>} */ (settlement), from, to) };
+  return { name: to, held: full, ...holderOf(/** @type {Parameters<typeof holderOf>[0]} */ (settlement), from, to) };
 }
 
 /**
  * Whom a closed name names, for the DM's sentence only (the refusal itself is `personRenameCollision`'s): the first entity one of
- * whose printed forms (the record's own printers, `printedFormsOf`) or stored names is the name; the town where none is.
- * @param {Record<string, any>} rec @param {string} from @param {string} to
+ * whose printed forms (the record's own printers, `printedFormsOf`) or stored names is the name: a person, a power (by its label), a
+ * quarter, the town by its own name; any other name the rule holds is a house's (or a legacy power's stored `name`). It reads no
+ * roster the rule does not (no `institutions[]` walk: what is left is a house).
+ * @param {{ npcs?: unknown, powerStructure?: { factions?: unknown } | null, spatialLayout?: { quarters?: unknown } | null, name?: unknown }} rec
+ * @param {string} from @param {string} to
  * @returns {{ holder: string, kind: 'person' | 'institution' | 'power' | 'quarter' | 'town' }}
  */
 function holderOf(rec, from, to) {
@@ -216,13 +219,12 @@ function holderOf(rec, from, to) {
     if (n && n !== from && (n === to || printedFormsOf({ npcs: [p] }).people.includes(to))) return { holder: n, kind: 'person' };
   }
   for (const f of Array.isArray(rec.powerStructure?.factions) ? rec.powerStructure.factions : []) {
-    const n = text(f?.faction) || text(f?.name);
-    if (n && (text(f?.name) === to || text(f?.faction) === to || printedFormsOf({ powerStructure: { factions: [f] } }).powers.includes(to))) return { holder: n, kind: 'power' };
+    const n = text(f?.faction);
+    if (n && (n === to || printedFormsOf({ powerStructure: { factions: [f] } }).powers.includes(to))) return { holder: n, kind: 'power' };
   }
-  for (const [list, kind] of /** @type {const} */ ([[rec.institutions, 'institution'], [rec.spatialLayout?.quarters, 'quarter']])) {
-    for (const x of Array.isArray(list) ? list : []) if (text(x?.name) === to) return { holder: to, kind };
-  }
-  return { holder: text(rec.name) || to, kind: 'town' };
+  for (const q of Array.isArray(rec.spatialLayout?.quarters) ? rec.spatialLayout.quarters : []) if (text(q?.name) === to) return { holder: to, kind: 'quarter' };
+  // what else the rule holds is a house (or a legacy power's stored name): the town's own name is said as the town
+  return text(rec.name) === to ? { holder: to, kind: 'town' } : { holder: to, kind: 'institution' };
 }
 
 /** the stand-in a new person's card takes while its name is checked (a name no record holds: the private use range) */

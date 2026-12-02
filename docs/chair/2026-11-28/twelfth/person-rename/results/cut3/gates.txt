@@ -44,3 +44,10 @@ the 13 reds are the SAME by title on both trees (the committed generation bundle
      × the engine-generate birth: for the three service cases, the bundle's stamped birth equals the in-process birth under the STORE's runtime
      × the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets the fence constant (known-stale rule)
      × the generation worker bundle stays under its measured ceiling (monotone-down; WORKER_BUNDLE_CEILING_BYTES)
+
+## tests/lint whole at 6d12faec9 (04:3x-04:50 UTC): Test Files 7 failed | 230 passed (237); Tests 13 failed | 3449 passed (3462)
+the line's 4 (proseComposed A0b, proseCorpusBytes RAW / GZIP, siteCoherenceRatchet C1); the lighting census (its door, last); and THREE of mine, each cured at the next commit by the code, no register moved:
+- domainAnyCastBaseline: personRename.js 2 any-holes (holderOf's record typed as Record<string, any>) -> a declared shape
+- ruinFilterRoster: personRename.js read the raw .institutions roster (holderOf) -> it reads none: what the rule holds and no person, power, quarter or the town names is a house
+- observedShapeReaders: personRename.js read factions[].name (no writer) -> the label (faction) only
+the three files then 78 of 78; check-observed-shape-readers exit 0.
