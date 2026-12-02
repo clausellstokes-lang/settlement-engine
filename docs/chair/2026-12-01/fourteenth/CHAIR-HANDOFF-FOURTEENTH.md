@@ -1715,3 +1715,16 @@ finding outside the leak; pull request #74.
   the two unforced causes cured red first if a few lines each inside the fourth unit's guard with births unmoved, else named with count and
   predicate, the word "pigeonholes" corrected either way, the guard not widened beyond the two; the advisory's dropped clause confirmed on the
   veto list as printed; then ONE `TIP? 128`.
+- 04:59 UTC on 2026-12-02: **`G 124e-12` (POWER-CASCADE 2, measured at 3e0d0a95d and the line, nothing built): ACCEPTED; RULING 124e-13.** (i) BORN CARRIES by the
+  cascade's own matcher over the 1,800 births: 116 powers in 116 towns (C 62, V 54), ALL the exact name of a HOUSE ("Merchant oligarchy" 82,
+  "Democratic assembly" 34, the power named after its body); power, person, quarter, town 0; no bare word. A fresh rename and back on each: 0
+  leaves unlike birth at the tip and the line; forward 7,296 prose leaves move, the same on both; the house's own name row never moves. (ii) THE
+  WIDENED GUARD closes every whole name and every run of words of any other entity's name, same capitals: per proof town 65, 69, 81, 178, 240,
+  378, 447 (median 178), "The" and "of" among them; "watch" stays open beside "Watch". **RULED 124e-13:** (a) the born carries are a NAMED LIMIT
+  by predicate (the line's own), no shield built; (b) a HOUSE's exact name is now REFUSED (it supersedes 124e-10's "stays open": a power renamed
+  to a house's name and then to a THIRD name moves the house's prose; the walk's chains all ended back and could not see it: A SECOND HOLE IN
+  THE CHAIR'S 124e-10 AND IN THE BAR OF 124e-9, which measured only at a chain's end); (c) the one exception: the power's own BORN name may
+  always be put back; (d) the walk checks AFTER EVERY ACT by a conservation count of every other entity's name-holding leaves, record and copy,
+  with chains ending on a third name; (e) the carried case's sentence names the carrier, one sentence, on the veto list; case is the matcher's
+  own, named; +700 stands. The reader is asked to check the 116 by a matcher-independent count, any failing act that is NOT a carried name, and
+  chains not ending back on 3e0d0a95d.
