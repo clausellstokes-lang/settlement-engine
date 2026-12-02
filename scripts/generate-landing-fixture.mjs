@@ -64,7 +64,7 @@ import { deriveCausalState, compareCausalState } from '../src/domain/causalState
 import { chronicleTimeline } from '../src/domain/display/chronicleTimeline.js';
 import { tickCalendarLabel } from '../src/domain/display/humanizeEngineTokens.js';
 import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
-import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js'; import { officeAsHeld } from '../src/data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-39): a person's role as printed, the one print door
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -596,10 +596,10 @@ export function buildFixture(seed, { weeks = DEFAULT_WEEKS, settType = DEFAULT_S
       // never prints one hook where it promised two (2026-09-30: the urban band's same-seed shift
       // left lf-033 without a conflict, ODQ §934.86). `hooksMore` counts what the card does not show.
       hooks: [
-        npc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${npc.name}, ${String(npc.role || '').toLowerCase()}`, rest: ` · goal: ${npc.goal.short.replace(/\.$/, '').toLowerCase()}.` },
+        npc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${npc.name}, ${String(officeAsHeld(npc) || '').toLowerCase()}`, rest: ` · goal: ${npc.goal.short.replace(/\.$/, '').toLowerCase()}.` },
         conflict?.plotHooks?.[0]
           ? { kind: 'Hook', tone: 'warning', tag: 'derived · factions', text: conflict.plotHooks[0] }
-          : secondNpc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${secondNpc.name}, ${String(secondNpc.role || '').toLowerCase()}`, rest: ` · goal: ${secondNpc.goal.short.replace(/\.$/, '').toLowerCase()}.` },
+          : secondNpc && { kind: 'NPC', tone: 'success', tag: 'derived · npcs', lead: `${secondNpc.name}, ${String(officeAsHeld(secondNpc) || '').toLowerCase()}`, rest: ` · goal: ${secondNpc.goal.short.replace(/\.$/, '').toLowerCase()}.` },
       ].filter(Boolean),
       hooksMore: Math.max(0, hooksTotal - (conflict?.plotHooks?.[0] ? 1 : 0)) + Math.max(0, npcGoals - (conflict?.plotHooks?.[0] ? 1 : 2)),
     },
