@@ -461,7 +461,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   // FIX-PUBLIC-VEIL (the second seat): the record's seed salts a veiled face's opaque id. It rides the
   // first argument (never the config, whose seed-keyed pickers it would move): the population step
   // and the section regen pass `_seed`.
-  const veil = { seed: settlement?._seed ?? null };
+  const veil = { seed: settlement?._seed ?? null }; const heldTitleRows = settlement?._heldDealing instanceof Set ? new Set(settlement._heldDealing) : null; // 128-S12: on a reroll, the kept people's lines; each face's title row adds its own. A birth passes none.
   const economicState = settlement?.economicState || {};
   const worldLaw = resolveGenerationWorldLaw(generationContext, config);
   const faces = root.fork(FACES_FORK_LABEL);
@@ -505,7 +505,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   const birth = (id, pool, title, institution, hookPool) => {
     const category = pool.category === 'magic' && !magicFunctions ? 'other' : pool.category;
     const card = onStream(faces.fork(id), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title, heldDealing: heldTitleRows }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)
     ));
     // MERGE-234 (the chair's ruling of 10:4x UTC): a magic-swapped face draws its hook from the pool its
     // EFFECTIVE category maps to after the swap (`other` has its own loyalty list, so no further fallback)

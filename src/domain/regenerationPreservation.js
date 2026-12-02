@@ -210,6 +210,37 @@ export function keptNpcsOf(previousNpcs, options = {}) {
 }
 
 /**
+ * The "How they deal" lines the kept people hold, trimmed (POINT 128 U4, 128-S7 F2 and 128-S12): the reroll holds them
+ * before any fresh card deals, the titled faces' rows included.
+ * @param {RosterMember[]|null|undefined} previousNpcs
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
+ * @returns {Set<string>}
+ */
+export function keptDealingOf(previousNpcs, options = {}) {
+  return new Set(keptNpcsOf(previousNpcs, options).map((n) => /** @type {any} */ (n)?.presentation?.behaviour)
+    .filter((b) => typeof b === 'string' && b.trim()).map((b) => b.trim()));
+}
+
+/**
+ * The fresh roster's slots the kept people will take, by the merge's OWN rule (keepersOf, then chooseSlot in roster
+ * order), so the fresh card a keeper displaces holds no line while the others deal (128-S12: it is gone after the merge).
+ * Read-only; the merge itself still chooses its slots.
+ * @param {RosterMember[]|null|undefined} previousNpcs @param {RosterMember[]|null|undefined} freshNpcs
+ * @param {{ mode?: string, locks?: Record<string, unknown>|null, lockedIdsOnly?: boolean }} [options]
+ * @returns {Set<number>}
+ */
+export function displacedSlotsOf(previousNpcs, freshNpcs, options = {}) {
+  const fresh = Array.isArray(freshNpcs) ? freshNpcs : [];
+  /** @type {Set<number>} */
+  const claimed = new Set();
+  for (const keeper of keptNpcsOf(previousNpcs, options)) {
+    const slot = chooseSlot(fresh, keeper, claimed);
+    if (slot !== -1) claimed.add(slot);
+  }
+  return claimed;
+}
+
+/**
  * How many characters a reroll in this mode must find room for.
  *
  * Exported so a caller can size the fresh roll BEFORE generating it. Roster

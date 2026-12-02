@@ -18,6 +18,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/dens
 import { presentationOnce } from '../../../src/generators/npc/dealingGuard.js';
 import { NPC_PRESENTATION_MODES } from '../../../src/data/npcData.js';
 import { getStressHistory } from '../../../src/generators/npcGenerator.js';
+import { titleLinesFor } from '../../../src/generators/people/poolMap.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
 import { setActiveRng, clearActiveRng, pick } from '../../../src/kernel/rngContext.js';
 
@@ -133,3 +134,42 @@ describe('POINT 128 U4 (128-S7 F8): every mode the overlay guards refuses a line
   it('the dangerous mode (a secret of selling information) gives the one row the town does not hold', () => { leftOne('dangerous_presents_safe', 'Has been selling information to a rival town.'); });
   it('the compromised mode (a secret of side payments) gives the one row the town does not hold', () => { leftOne('compromised_presents_professional', 'Takes a side payment on every contract.'); });
 });
+
+/**
+ * TWO UNFORCED REPEATS THROUGH A REROLL (READER 128 DELTA; the chair's ruling 128-S12 (2)). Each repeat below had a free
+ * row of its own pool left, so it was not forced:
+ *  - THE DISPLACED CARD: the fresh card a keeper takes the slot of still held its line while the others dealt, so a
+ *    fresh card found every row of its mode held and stood on a kept card's line (C dp-city-1, five people kept). Cure:
+ *    regenerationPreservation.js :: displacedSlotsOf (the merge's own slot rule), and enrichNpcCoherence holds nothing
+ *    for those slots.
+ *  - A TITLED FACE'S OWN ROW: a fresh face of a kept face's title drew the title's rows with nothing held and took the
+ *    kept face's row (C dp-town-27, the mint master kept). Cure: on a reroll only, the face's title row is drawn by
+ *    presentationOnce against the kept people's lines (representatives.js, npcGenerator.js); a birth holds none, so no
+ *    birth moves (C and V, 1,800 of 1,800 equal).
+ * Red at 8b8689e63 on both; THE MUTANTS: the displaced slots not handed on reds the first; the title row drawn with
+ * nothing held reds the second.
+ */
+const rerollKeeping = (seed, size, regenSeed, pickKept) => {
+  const town = born(size, seed);
+  const kept = new Set(pickKept(town.npcs).map((n) => n.id));
+  expect(kept.size).toBeGreaterThan(0);
+  const edited = { ...town, npcs: town.npcs.map((n) => (kept.has(n.id) ? { ...n, _authored: true, _userEdits: { name: { value: n.name, originalValue: n.name, editedAt: '2026-12-01T00:00:00.000Z' } } } : n)) };
+  const out = regenNPCsPipeline(edited, town.config, { seed: regenSeed, mode: 'rebalance' });
+  return out?.npcs || out?.settlement?.npcs || [];
+};
+const keptLinesTakenAgain = (npcs) => {
+  const keptLines = new Set(npcs.filter((n) => n?._authored).map((n) => n?.presentation?.behaviour));
+  return npcs.filter((n) => !n?._authored && keptLines.has(n?.presentation?.behaviour)).map((n) => `${n.title || n.role}: ${n.presentation.behaviour}`);
+};
+
+describe('POINT 128 U4 (128-S12): a reroll gives no fresh card a kept line while a row of its pool is free', () => {
+  it('C city dp-city-1, five people kept, reroll pt3-keep5-8: the displaced card holds nothing, no fresh card takes a kept line', () => {
+    const npcs = rerollKeeping('dp-city-1', 'city', 'pt3-keep5-8', (all) => all.slice(0, 5));
+    expect(keptLinesTakenAgain(npcs)).toEqual([]);
+  });
+  it('C town dp-town-27, the faces wearing their title\'s row kept, reroll pt3-keepT-3: no fresh face takes a kept face\'s row', () => {
+    const npcs = rerollKeeping('dp-town-27', 'town', 'pt3-keepT-3', (all) => all.filter((n) => (titleLinesFor(n.title)?.presentations || []).some((p) => p.behaviour === n?.presentation?.behaviour)).slice(0, 5));
+    expect(keptLinesTakenAgain(npcs)).toEqual([]);
+  });
+});
+

@@ -151,7 +151,7 @@ export const generateSingleNPC = ( // exported for people/representatives.js (th
     plotHooks,
     influence: powerLevel.level,
     power: powerLevel.power,
-    presentation: titled && titled.presentations.length ? { ...pickFromArray(titled.presentations) } : pickTitle(category, birthFactsOf({ institutions, config, tier }, worldLaw), religion), // ITEM 15: the title's own first impression; STYLE-2 SW-7 (B10(b)): else the card's own traits key "How they deal"
+    presentation: titled && titled.presentations.length ? { ...presentationOnce(titled.presentations, options.heldDealing ?? null) } : pickTitle(category, birthFactsOf({ institutions, config, tier }, worldLaw), religion), // ITEM 15: the title's own first impression; STYLE-2 SW-7 (B10(b)): else the card's own traits key "How they deal"
   }; noteSecretSource(card, secretSource); return card;
 };
 
