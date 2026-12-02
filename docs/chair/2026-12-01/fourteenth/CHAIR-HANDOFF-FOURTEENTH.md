@@ -1922,3 +1922,20 @@ finding outside the leak; pull request #74.
   5,824 passed, the same three red as at 9885adc1a (658 files, 5,836 passed), the line's own; `tests/lint` the line's four. **RULED 129-S18:**
   nothing is pushed; if the owner says "revert the held four", the six commits go onto `lane/seed-cut-129-2026-12-01` itself and READER 129
   checks that tip then; the reader's variant check falls away until then; its seat is done. POINT 129 IS READ AT 9885adc1a.
+- 06:01 UTC on 2026-12-02: **`G K12-S25/S26` (PERSON-RENAME 4; measured at 412d798ac and the line; nothing built): ACCEPTED; RULING K12-S28.** (a) about 45 sites look
+  a person up BY NAME: exact (event narrate, ladder and seat joins, ledger keys); trimmed (the cascade, the guard, `linkMentions`);
+  CASE-FOLDED (`findNpc`, every NPC event, first match wins; `computePendingSuccession`; `replaceOustedNpcs`, which replaces EVERY match;
+  batch `nsHas`; `localNpcId`; the narrative wrapper); white-space-collapsed (`tonightSheet`, `crisisPage`, `dossierSearch` with an
+  accent fold); slugs (`createNpc` id, the wrapper's id fallback, `npcAgency.stablePart`, `snakeCase`, the gallery key). Holder kinds:
+  `personShieldsOf.held` (people, houses, powers, quarters, town); `personHoldsNameAlone` adds SERVICES; `stepOver`'s do-nothing set is
+  every stored name field. (b) THE PLANT (C dp-town-2): after a case-variant rename every NPC event fired at B's NAME hits A (KILL_NPC,
+  IMPOSE_CORRUPTION, ASSIGN, KILL_LEADER), tip = line; by id correct; a double space correct in events. (c) born pairs one lookup cannot tell
+  apart: 0 in 2,800 towns. THE WIDENED GUARD PROTOTYPED over 200 towns: born names 3.5 per cent refused (8.6 million tries; the top ten all
+  "<given> Power"); typed pool pairs 3.2 per cent; the text arm nearly all of it, holders and lookups 0.07 per cent each. The born token case:
+  0 on C and V. THE GRID (13 forms x 14 positions, record and copy, tip and line): 182 of 182 back byte for byte; left under the old word,
+  tip = line: a given name alone, a surname alone, the namesake's shared base; NO class fails. **RULED K12-S28:** the one function as
+  described, with K12-S27's symmetric predicate; (1) a hit by a form the person's OWN present name has is not refused (accepted); (2) THE
+  FAMILY CASE STAYS OPEN: the text arm and the form sets use only forms the next rename would rewrite or a holder test match; a shared surname
+  or given name refused 0 of the time over 200 towns unless a failing chain shows why, in which case the builder STOPS and the owner chooses;
+  (3) the sentence: "{name} already appears in this town's text, so {field} is unchanged."; (4) the shares, the top ten and the door's cost in
+  the TIP for the owner.
