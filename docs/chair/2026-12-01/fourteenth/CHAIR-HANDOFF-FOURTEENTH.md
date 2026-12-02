@@ -854,3 +854,11 @@ finding outside the leak; pull request #74.
   the chair's word); for the owner, one guarded line rehearsed alone, after his earlier step and after the builder's.
   SENT to SEC-BUILD (`ACK 130-S3` asked). FOR THE OWNER: a ninth finding, told in chat; NO line is given to him until
   the road is measured.
+- 00:17 UTC on 2026-12-02: READER 130 sent two more findings of lower rank (rule 13: by message only; nothing of them here). RULING 130-S4, sent to SEC-BUILD by
+  message: one is cured in this point at the same tip as 130-S2 and 130-S3; the other is NOT built in this point: it is
+  named for the owner as a residual and queued for after the deploy. The reader also sent the list of what it checked and
+  found sound (its own; by message). The next `TIP? 130` carries 130-S2, 130-S3 and the first of 130-S4 together.
+  A CORRECTION OF THE CHAIR'S OWN RECORD-KEEPING: the two entries above for 130-S2 and 130-S3 say more about where those
+  findings lie than rule 13 allows ("the record says only that a finding was sent"). They are pushed and are not
+  rewritten (no history rewrite without the owner's word); from here an entry for a finding says only that it was sent
+  and how it was ruled. The owner's count of findings and what each needs from him is kept in chat, not here.
