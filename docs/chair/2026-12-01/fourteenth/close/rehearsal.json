@@ -1,0 +1,102 @@
+{
+ "head": 214,
+ "files": 214,
+ "clean": {
+  "applied": 3365,
+  "failsByFile": {
+   "008_public_gallery.sql": 1,
+   "024_billing_retention_and_atomic_mutations.sql": 1,
+   "028_gallery_image_storage.sql": 5,
+   "034_email_rate_limit.sql": 1,
+   "035_dossier_verify_rate_limit.sql": 1,
+   "039_analytics_cron.sql": 1,
+   "044_map_backdrop_storage.sql": 5,
+   "054_account_deletion_processing.sql": 1,
+   "066_security_questions_and_recovery.sql": 2,
+   "079_ai_spend_safety.sql": 1,
+   "086_ai_spend_reservation.sql": 1,
+   "115_pricing_resync_cron.sql": 1,
+   "122_dossier_purchases.sql": 1,
+   "125_action_velocity_guards.sql": 1,
+   "156_ai_ip_token_bucket.sql": 1,
+   "166_retention_warning_cron.sql": 1,
+   "195_civility_guard_and_public_identity.sql": 5
+  }
+ },
+ "prod": {
+  "applied": 3378,
+  "failsByFile": {
+   "008_public_gallery.sql": 1,
+   "024_billing_retention_and_atomic_mutations.sql": 1,
+   "028_gallery_image_storage.sql": 5,
+   "034_email_rate_limit.sql": 1,
+   "035_dossier_verify_rate_limit.sql": 1,
+   "039_analytics_cron.sql": 1,
+   "044_map_backdrop_storage.sql": 5,
+   "054_account_deletion_processing.sql": 1,
+   "066_security_questions_and_recovery.sql": 2,
+   "079_ai_spend_safety.sql": 1,
+   "086_ai_spend_reservation.sql": 1,
+   "115_pricing_resync_cron.sql": 1,
+   "122_dossier_purchases.sql": 1,
+   "125_action_velocity_guards.sql": 1,
+   "156_ai_ip_token_bucket.sql": 1,
+   "166_retention_warning_cron.sql": 1,
+   "195_civility_guard_and_public_identity.sql": 5
+  }
+ },
+ "failsAt205Plus": {
+  "clean": {},
+  "prod": {},
+  "same": true
+ },
+ "catalogue": {
+  "functions": {
+   "count": 415,
+   "onlyClean": 0,
+   "onlyProd": 0,
+   "differ": []
+  },
+  "policies": {
+   "count": 56,
+   "onlyClean": 0,
+   "onlyProd": 0,
+   "differ": []
+  },
+  "tables": {
+   "count": 104,
+   "onlyClean": 0,
+   "onlyProd": 0,
+   "differ": []
+  },
+  "triggers": {
+   "count": 29,
+   "onlyClean": 0,
+   "onlyProd": 0,
+   "differ": []
+  },
+  "defaultAcl": {
+   "count": 0,
+   "onlyClean": 0,
+   "onlyProd": 0,
+   "differ": []
+  }
+ },
+ "ownerQueries": {
+  "n": 4,
+  "counts": {
+   "clean": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "prod": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
