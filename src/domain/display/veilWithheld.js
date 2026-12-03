@@ -234,7 +234,7 @@ function withholdHouseLabelledIncome(s, es, hiddenEntry) {
   const ps = isRec(s.powerStructure) ? s.powerStructure : {};
   // a power's name: `powerStructure.factions[].faction` (THE CLOSE, 2026-12-02: master also read the served roster's
   // top-level `factions[].name`, which the working line retired and its public projection never serves)
-  const powers = recordsOf(ps.factions).flatMap(f => [f.faction, f.name]);
+  const powers = recordsOf(ps.factions).map(f => f.faction);
   es.incomeSources = es.incomeSources.filter((row) => {
     if (!isRec(row) || !criminalIncomeRowUnlabelled(row, all, shownInsts, sp.blackMarketCapture)) return true;
     const carriesName = namesAnyOf([String(row.source).replace(/\s+Revenue$/, '')]);
