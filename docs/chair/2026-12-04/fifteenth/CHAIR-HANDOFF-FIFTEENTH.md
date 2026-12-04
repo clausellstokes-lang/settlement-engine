@@ -1,0 +1,96 @@
+# THE CHAIR'S FIFTEENTH HANDOFF (2026-12-04; a new session, a different account from the fourteenth chair's)
+
+**Why this file exists.** The fourteenth chair (session_019yED1NvWK6am5kNmc2radA) wrote its last entry at 22:06 UTC on
+2026-12-02 (THE CLOSE seated) and left no stop note. Its builder pushed `lane/close-2026-12-02` at 05feb0a4b at 01:05 UTC
+on 2026-12-03 and reported by message to a chair that was no longer there. At 17:08 UTC on 2026-12-04 the owner opened a
+new session with the words "Please continue the pending work!".
+**THIS CHAIR IS session_01FE9mEv3RC6AWnTvt7pqn3C.** First written 17:35 UTC on 2026-12-04 (`date -u`).
+
+**Read in this order.** `docs/OPERATING_STANDARD.md`; this file; `docs/chair/2026-12-01/fourteenth/CHAIR-HANDOFF-FOURTEENTH.md`
+(section 2 and its entries of 2026-12-02 from 18:15 UTC on); `docs/chair/2026-12-01/fourteenth/close/STATE.md` and
+`REDS-60.md` on `lane/close-2026-12-02`.
+
+## 0. THE STATE AT THE TAKEOVER (read from origin at 17:10 UTC on 2026-12-04)
+- No seat of the fourteenth chair can be reached from this session (`get_session` on the chair: not found). Every seat
+  below is a FRESH seat started from the branches.
+| item | where | state at the takeover |
+|---|---|---|
+| master | 8faa616da (#76, #77, #78) | production's database head 204 by the owner's hand; pull request #79 (the applied head recorded) open as a draft, every check green on e679218a4 |
+| THE LINE | `lane/join-2026-11-14` f4d5d3e1f | the six points of the round landed; pull request #75 (draft) CONFLICTED with master, so GitHub runs no CI on it (last run 2026-11-30) |
+| THE CLOSE | `lane/close-2026-12-02` 05feb0a4b | built (C1 to C5 by its own STATE); NOT read by anyone; the whole suite NOT run on it; seven register rows held for the chair |
+| the owner's five UI notes of 2026-12-02 | no branch | answered by the fourteenth chair; no builder seated; waiting for his word |
+
+## 1. THE OWNER'S WORDS THAT GOVERN (this session, 2026-12-04, verbatim)
+- 17:08 UTC: "Please continue the pending work!"
+- Asked (rule 17) whether the chair may work under the grants the previous chair held, described to him as: every
+  judgement of the program; child sessions as seats (readers Opus at max, builders Opus at high, shards Sonnet); pushes of
+  the record, of lane branches, and of the line as a fast-forward after a landing's gates; STILL HIS ALONE: the merge of
+  #75, deploys, migrations or SQL on the hosted database, credentials, size and golden signings beyond what he signed.
+  He chose: **"Same grants"**.
+- Asked who merges pull request #79, he chose: **"You merge it now"**.
+- About 17:23 UTC: "how far are we from release?" (answered in the chat: the steps below).
+- About 17:34 UTC: **"i sign these: * Signing the size overruns: first paint is about 40 KB raw over its ceiling, the
+  generation worker about 181 KB, the engine chunk about 29 KB. * Signing the refreshed reference captures, and your veto
+  list of wordings."**
+
+## 2. DECISIONS OF THIS CHAIR (each vetoable by the owner)
+- **FF-1 THE GRANTS** are as described to him above. NOTE, said to him in the chat: my description was NARROWER than the
+  thirteenth chair's T-1 (which held the signings of sizes and re-recorded reference outputs); his signatures of 17:34 UTC
+  then gave exactly those two for this close.
+- **FF-2 PULL REQUEST #79 MERGED AT HIS WORD:** marked ready, merged by the merge method at the checked head e679218a4;
+  master is 813e14228b4279187b633cdcd9a5db2d14409b80 (17:22 UTC). Vercel's build gate no longer skips master for drift.
+- **FF-3 THE NEW MASTER IS IN THE CLOSE:** `lane/close-2026-12-02` = 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b, a merge of
+  813e14228 made by the chair; ONE conflict (the head sentence of `docs/CURRENT_STATE.md`), the close's side kept (head
+  214, 10 ahead of 204); `supabase/applied-head.json` already equal. THE MERGE'S TREE IS IDENTICAL TO 05feb0a4b
+  (`git diff HEAD^1 HEAD` empty: CONFIRMED). `validate:migration-head` exit 0; `tests/docs` 146 of 146; pushed through
+  the lane hook. `git merge-tree` of 9ef2cdc3a and master: clean, so #75 becomes mergeable once the line holds it.
+- **CL-1 THE SEVEN HELD REGISTER ROWS MOVE WITH THEIR CODE.** Master's cure moved the criminal-income code from
+  `src/generators/economy/economicState.js` to `src/domain/criminalIncome.js`; `presumedThings.register.json` (4 rows)
+  and `factLayers.register.json` (3 reader lines) key by file. Run by the chair at 9ef2cdc3a: the fresh rows and the
+  stale rows are exactly these seven. The same presumptions at a new address: each register's count unchanged, no new
+  presumption admitted. Given to CLOSE 2 as U1 (two commits by hand, each register its own). Put to READER CLOSE to judge.
+- **FF-4 THE SIZES ARE SIGNED BY THE OWNER (17:34 UTC), at the figures measured at 05feb0a4b by THE CLOSE:** first paint
+  raw 1,215,782 (register 1,175,492; +40,290), gzip 388,662 (373,999; +14,663), Brotli 326,136 (313,994; +12,142); the
+  lazy engine chunk 938,476 (909,928; +28,548); the generation worker 2,761,290 (2,579,708; +181,582). Read as: the
+  ceilings are re-recorded at the final build's measure if it is AT OR BELOW these figures; anything above comes back to
+  him. Told to him so in the chat.
+- **FF-5 THE REFRESH OF THE STORED REFERENCE FIGURES AND THE GOLDEN DOOR IS SIGNED BY THE OWNER (17:34 UTC) FOR THIS
+  CLOSE.** It runs LAST (after READER CLOSE's word, the acceptance read and every cure), announced in the chat when it
+  starts. The veto list of wordings (points 54 to 130) is signed by him unseen; it is still compiled into #75's
+  description so he can strike a wording afterwards (a historian seat when a lane frees).
+- **FF-6 THE ORDER TO THE RELEASE** (CUT-1 of the fourteenth chair stands): READER CLOSE's word and the four shards on
+  9ef2cdc3a -> cures -> the acceptance read's stops cured -> THE LAST CLOSE's real run (CLOSE 2's `doors.sh`: the doors
+  that read `src/`, then the golden door, then the edge bundles, sizes, the mutation manifest, the lighting census LAST)
+  -> the whole suite in four shards, 0 red -> the line fast-forwarded to that tip (GitHub then runs CI on #75) -> CI
+  green -> #75's description completed -> the owner's merge, deploy, migrations 205..214, edge functions.
+  AFTER THE DEPLOY: the IDs, point 125 (range), the share veil's in-bar list, the prerelease list, points 48 to 52.
+
+## 3. THE SEATS OF THIS CHAIR (all started on `lane/close-2026-12-02` at 9ef2cdc3a; each start message is the first
+event of its session; the shard start files are in `prompts/`)
+| seat | session | model, effort | branch it pushes | its task |
+|---|---|---|---|---|
+| SHARD LANDCLOSE 1/4 | session_01FE9mEtiuBVwbTe2ZoRnjj9 | Sonnet | none (reports by message) | the whole suite, `--shard=1/4`, failures by name |
+| SHARD LANDCLOSE 2/4 | session_01FE9mEx6FuhWJ4mK9E4GbVj | Sonnet | none | `--shard=2/4` |
+| SHARD LANDCLOSE 3/4 | session_01FE9mExJe39ZpzH2qMWD1YR | Sonnet | none | `--shard=3/4` |
+| SHARD LANDCLOSE 4/4 | session_01FE9mEx1rzMhW2KyhiyxHSz | Sonnet | none | `--shard=4/4` |
+| READER CLOSE | session_01FE9mEswAbeBSgpGuHMeNRo | Opus, max | `lane/reader-close-2026-12-04` | the independent security read of the close, ten questions: the cure on every non-owner road (40 edited births); the merge's resolutions and the silently merged files; the chain and the ten functions by behaviour; its own rehearsal (the hand-run statements twice, 214 twice); 214 as a statement; client and server agree; 12 mutants; nothing else moved; the release's safe order for the owner; the whole word and CL-1 |
+| CLOSE 2 (builder) | session_01FE9mEv4sFyysPcUsfT2Qa2 | Opus, high | `lane/close-2026-12-02` | U1: CL-1. U2: the plan and DRY RUN (scratch only) of every stored figure's door: the 60 classed, the order, before and after with causes, the two rows that stop by their own text (`hookThemeDraws` pin:no-hook-is-lost; the espionage fence's chartered window), the sizes; `close2/DOORS-PLAN.md` and `close2/tools/doors.sh`. U3: hold for rulings and the word for the real run |
+| ACCEPT READ A | session_01FE9mEtCQdPEfnZLLRjR1zN | Opus, max | `lane/accept-read-a-2026-12-04` | ten towns: five at the product's own defaults, five of the two smallest tiers; owner's page, players' page, PDF; the pilot's instrument beside the reader |
+| ACCEPT READ B | session_01FE9mEwG7TcgnYNpLvnR54E | Opus, max | `lane/accept-read-b-2026-12-04` | ten towns: five cities in a non-default culture with magic lowest or off, five of the largest tier |
+THE ACCEPTANCE'S TWO STOPS (CUT-1; the owner's bar of 2026-12-02: campaign and setting agnostic, generic hooks in a
+coherent world, coherence and plausibility, not interest): (S1) a page that contradicts itself, an implausible statement
+or a broken configured setting included; (S2) a page worse than production's on a point a game master notices at once.
+Everything else is queued by class.
+THE BASELINE every shard list is compared with by name: the line's 60 (`lane/shard-landjb2-{1..4}of4-2026-12-01`,
+`docs/chair/2026-12-01/fourteenth/shards/LANDJB2/<k>-of-4/failures.tsv`, less JB-8's three), plus the three arms CL-1
+cures, expected red at 9ef2cdc3a.
+
+## 4. WITH THE OWNER
+1. His five UI notes of 2026-12-02 (the launch pill on hover; the Create page's header; the three first-dossier
+   callouts removed; the texts between cards; where the connections to institutions are): in this release or after it?
+   Asked in the chat at 17:23 UTC; no builder seated until he says.
+2. The merge of #75, the deploy, migrations 205..214, the edge functions: his hand, in the order READER CLOSE's
+   question (9) establishes.
+3. Pull request #74 (superseded by #78): his to close. The repository's visibility (public): unanswered since 2026-11-30.
+
+## 5. SINCE THIS FILE WAS WRITTEN (newest last; each hour from `date -u`)
