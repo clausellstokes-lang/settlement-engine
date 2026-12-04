@@ -1377,3 +1377,25 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   CLOSE as item 2 of its last delta, which I asked it to START NOW on the four final branches (they will
   not move), with AR-3, AR-4 powers, AR-4m and AR-24. At the joined sha it then owes only: the join
   carried the files unchanged, CL-4 and AR-25c, and the migrations byte-equal.
+
+### 23:28 UTC on 2026-12-04 — READER CLOSE's delta finds one STOP; ruled CL-5, cured before release
+
+- READER CLOSE, reading the final branches early, reports one finding on what a shared page is served
+  about a relationship. It is not worse than production. The detail came BY MESSAGE ONLY (rule 13) and
+  is in no pushed file. It is older than this close's cures; one of them (AR-24) moves which rows carry
+  it. The reader's word on 9ef2cdc3a gains it as a limit until it is cured.
+- **Ruled CL-5, cured before release.** The guarantee: a tie with a withheld end is served without its
+  description and its tension, on the server (migration 214, edited in place: it is applied nowhere,
+  so no new head) and in the client's twin (publicSafe.js), row for row. Reason for curing now and not
+  after deploy: the release promises the hiding; the cure sits in a migration that is still pending,
+  so it costs one unit and one re-read now, against a new head and a client release later.
+- Builder: PAGE-CURE (done and holding; it owns the client side and has the 700-birth harness), on a
+  new branch lane/tie-veil-2026-12-04 = its tip d4380d2d2 merged with the close line at 8c207b559.
+  Measure first (how many tie lines lose their prose; what the row prints without it; a sweep of every
+  served string, residue named to me by message). Stop conditions: more than a quarter of all tie
+  lines a players' page prints would lose their prose; or server and client cannot agree row for row.
+- Consequences ruled: the join takes the tie-veil branch in place of PAGE-CURE's plain tip; CL-4 is
+  built on the final 214 and so waits for CL-5; 214's two fingerprints (which the owner checks after
+  his push) move and are re-taken at the joined sha; READER CLOSE re-reads CL-5.
+- Sent: PAGE-CURE "now"; READER CLOSE and CLOSE 2 "next" (both mid-turn).
+- CLOSE 2 has still not acknowledged the AR-7b ruling of 22:22 or the join shas of 22:58.
