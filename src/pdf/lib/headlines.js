@@ -306,7 +306,11 @@ export function defenseHeadline(def, _identity) {
   // The readiness label carries the grade; the 0-100 mean stays in the section's bars (a digit
   // in prose is the machinery the owner struck).
   const head = readiness ? sentenceCase(readiness) : 'Defences';
-  const magic = def.magicDependency ? ' It leans on magic to hold.' : '';
+  // AR-23 (the fifteenth chair's acceptance read, 2026-12-04): `magicDependency` is the TOWN's dependency on magic (its
+  // healing, its food), not its defence's. The clause prints only where the chapter's own Arcane Support row (the slice's
+  // `supportingCapabilities`, defenseDisplay.js :: deriveSupportingCapabilities) says a practitioner stands with the defence.
+  const arcane = (def.supportingCapabilities || []).find((c) => c?.label === 'Arcane Support');
+  const magic = def.magicDependency && arcane?.status === 'Present' ? ' It leans on magic to hold.' : '';
   return `${head}: ${what}.${magic}`;
 }
 

@@ -73,5 +73,12 @@ passed by the call, not the section's list) is no longer read.
 - `tests/pdf/headlines.test.js` "resources: …": its exact expectation moves to the new wording (same exactness).
 - Red first: AR-20 arms 3 of 3 red on the base; the mutant restoring "It sends out" reds 3.
 
+### AR-23 — the magic clause reads the chapter's Arcane Support row (CONFIRMED red first, cure, mutant)
+`def.magicDependency` is the town's dependency on magic, not its defence's. The clause now also needs the slice's
+`supportingCapabilities` row "Arcane Support" (deriveSupportingCapabilities, the row the chapter prints) to say Present.
+- OLD: `… It leans on magic to hold.` wherever magicDependency → NEW: the same clause only where Arcane Support is Present
+  (and magicDependency); otherwise absent. No new words.
+- Red first: AR-23 arms 2 of 2 red on the base; the mutant restoring the old read reds 2.
+
 ## NEXT
-AR-23; then the census after; then AR-21.
+The census after (all five); the named seeds re-rendered; the stored figures read; then AR-21.

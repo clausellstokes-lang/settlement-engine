@@ -143,3 +143,28 @@ describe('AR-20: the Resources head names export potential as potential', () => 
     expect(resourcesHeadline(/** @type {any} */ ({ primaryExports: ['grain'] }))).toBe(null);
   });
 });
+
+// ── AR-23: "It leans on magic to hold." ────────────────────────────────────────────────────────────────────────────
+// `def.magicDependency` is the TOWN's dependency on magic (its healing, its food), not its defence's. The clause prints only
+// where the chapter's own Arcane Support row (deriveSupportingCapabilities, in the slice the head is handed) says Present.
+import { defenseHeadline } from '../../src/pdf/lib/headlines.js';
+
+describe('AR-23: the magic clause reads the chapter\'s Arcane Support row', () => {
+  const base = { readiness: { label: 'Lightly Defended' }, scoreAvg: 30,
+    institutions: { walls: [{ name: 'Town walls' }], garrison: [], watch: [{ name: 'Town watch' }], militia: [], mercenary: [], charter: [] } };
+  const row = (status) => ({ label: 'Arcane Support', status, color: '#000', score: null, note: '' });
+  it('Palaiopetra (ACCEPT A w1-town-5): Arcane Support None, no clause', () => {
+    expect(defenseHeadline({ ...base, magicDependency: true, supportingCapabilities: [row('None')] }))
+      .toBe('Lightly defended: town walls, held by the town watch.');
+  });
+  it('a practitioner standing with the defence keeps the clause; no row (magic does not work) keeps none', () => {
+    expect(defenseHeadline({ ...base, magicDependency: true, supportingCapabilities: [row('Present')] }))
+      .toBe('Lightly defended: town walls, held by the town watch. It leans on magic to hold.');
+    expect(defenseHeadline({ ...base, magicDependency: true, supportingCapabilities: [] }))
+      .toBe('Lightly defended: town walls, held by the town watch.');
+    expect(defenseHeadline({ ...base, magicDependency: true }))
+      .toBe('Lightly defended: town walls, held by the town watch.');
+    expect(defenseHeadline({ ...base, magicDependency: false, supportingCapabilities: [row('Present')] }))
+      .toBe('Lightly defended: town walls, held by the town watch.');
+  });
+});
