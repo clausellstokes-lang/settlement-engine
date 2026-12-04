@@ -1399,3 +1399,25 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   his push) move and are re-taken at the joined sha; READER CLOSE re-reads CL-5.
 - Sent: PAGE-CURE "now"; READER CLOSE and CLOSE 2 "next" (both mid-turn).
 - CLOSE 2 has still not acknowledged the AR-7b ruling of 22:22 or the join shas of 22:58.
+
+### 23:29 UTC on 2026-12-04 — CLOSE 2: AR-7b lands by branch (a); ruling 1(b) AMENDED; AR-5b built; AR-26 ruled to PDF-CURE
+
+- **AR-7b BUILT f1ce40350** (local on CLOSE 2 at its report of 23:27; it rides with AR-5b's push). The
+  measure the ruling turned on: the badge on the six rows reads "Weak" (five, scores 34 to 38) and
+  "Critical" (one, ar-hamlet-13, score 15): grades, not words about pay. So branch (a).
+- **I AMEND an earlier chair's decided ruling, out loud:** COHERENCE-UPKEEP-6 ruling 1(b), "one label
+  speaks for pay" (pin tests/domain/defencePayReadsStanding.test.js, re-keyed at 0c0e8f99f), now reads:
+  the money line never speaks for a different number than its row's badge; in a town the desk reads as
+  well off, the line's lead is withheld and the badge is unchanged. The pin keeps its old arms for
+  every shape not read well off and gains an arm for the well-off shapes (force and no-force); both
+  mutants killed (the seat's run). The owner may veto; it is question 5 of the PR draft.
+- **NL-7 is not opened.** AR-7b's six old → new lines go on the veto list as CLOSE 2 gave them at 22:18.
+- **AR-5b BUILT** (sha with its push): a walled town with no gate of record takes the no-walls branch
+  for its walls sentence in every band; 42 and 46 births before, 0 of 1,200 after across every band;
+  golden rows 24 of 525 and fence rows 14 of 360 named, not refreshed. **NL-6 stays struck.**
+- **Side observation by CLOSE 2, ruled AR-26 to PDF-CURE (conditional):** for the same score the
+  Defense tab's badge on the Economic Survival row reads "Weak" and the PDF's reads "Critical". Measure
+  over 600 births for every threat-readiness row, with production's figures; if the cure is one reader
+  (the PDF takes the tab's grade reader), build; if the right grade is unclear or a threshold must
+  move, name it with the table. PDF-CURE's join sha stays 737f630642 until it says otherwise.
+- CLOSE 2 next: lint, push, AR-2b, U2, the join (which now waits for CL-5's branch).
