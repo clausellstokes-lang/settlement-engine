@@ -168,10 +168,41 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   — the new shared lazy chunk's name in the entry's preload maps (index.js 486,804 -> 486,896), from AR-2 on; engine
   chunk 938,488 (+12) and generation worker 2,761,302 (+12) — AR-5's gate read in generation code. Brotli 326,109 (under).
 
+## AR-5b — every band's walls sentence follows the gate of record — DONE
+- In the Moderate and Unsafe bands a walled town with no gate of record takes the band's no-walls branch (no walls line):
+  the band prints nothing about walls where it has none, so no new words (the condition (1) "pool" is that empty branch).
+  The draw is a keyed hash (pickVariantMixed): no stream moves.
+- BIRTHS (both trees, one process, against 8c207b559): defaults 42 (Moderate 41, Unsafe 1), soak 46; one leaf each,
+  economicState.safetyProfile.safetyDesc; 0 other towns by a byte. Readers of that leaf (Defense tab, the PDF's Defense
+  chapter, the desk projections, the players' page stamp at save, the AI grounding) read the stored leaf; none re-derives it.
+- AFTER: 0 of 600 defaults and 0 of 600 soak print a walls'-effect line beside a no-gate sentence, every band (before 88).
+- Re-rendered (safetyDesc): ar-thorp-22 "If real trouble comes, the militia turns out; day to day, the neighbours watch one
+  another. The palisade keeps out what comes from beyond; what trouble there is starts within." -> the same less the
+  palisade sentence. ar-hamlet-70 "Trouble here is settled among neighbours, mostly before it grows. The walls see to what
+  comes from outside; what trouble there is starts at home." -> the same less the walls sentence.
+- Test: safeBandWallNoteGate's AR-5b arms red at 8c207b559; the Moderate gate read taken off reds them. safetyDescSpread's
+  canonical-at-zero pin follows the gate (the walls line where the gate stands; branch names unchanged).
+- STORED FIGURES NAMED, NOT MOVED: golden master 24 of 525; espionage fence 14 of 360 (thorp 8, hamlet 1, village 5); the
+  prose manifest's red diff identical on base and tip; institutionBudgetPromise, editWorldFactResources, generationForkCensus
+  red diffs identical.
+
+## AR-7b — no lead that denies the money in a town the desk reads well off; ruling 1(b) amended — DONE
+- The badge on the six: Weak x5 (scores 34-38), Critical x1 (ar-hamlet-13): neutral grades -> branch (a).
+- FOR THE OWNER'S VETO LIST (old -> new): ar-hamlet-13 "There is no money to meet a crisis; any lasting trouble would find
+  nothing to spend." -> "A long crisis would empty the reserves."; ar-hamlet-30, ar-hamlet-72, ar-village-93, soak-270,
+  soak-276 "The defenders are already paid late; a long crisis would empty the reserves and wear down the people who defend
+  the place." -> "A long crisis would empty the reserves and wear down the people who defend the place."
+- Ruling 1(b) AMENDED (the chair, 22:22Z): its pin tests/domain/defencePayReadsStanding.test.js (last form 0c0e8f99f) keeps
+  its arms for every shape not read well off; a new arm pins the withholding (force and none). Mutants: the well-off
+  condition removed -> the new arm reds; the lead withheld everywhere -> the old arm reds. The banked literal of the
+  late-pay line stays whole (presumedThings). 6 of 1,200 -> 0.
+- SIDE OBSERVATION sent: on those five the PDF's badge reads Critical where the tab's reads Weak (same score).
+- Gates at the tip: typechecks 167/1113; tests/lint = the line's four + the census (titles 33084 -> 33090, LAST).
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
 ## U2 — door notes gathered (three read-only readers); dry run not started.
 
 ## NEXT
-- AR-2b; then U2; then the join (AR-25c inside it). Sizes: the chair's call (a) buy back the +92 or (b) to the owner. (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
+- AR-2b (the posture is stamped into publicProse at save: measure, then stop and tell the chair); U2; the join: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PAGE-CURE d4380d2d2, PDF-CURE 737f630642 LAST; inside it the 10->10 re-key, AR-25c, CL-4, the size measure (stop early above 1,024 B) (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
