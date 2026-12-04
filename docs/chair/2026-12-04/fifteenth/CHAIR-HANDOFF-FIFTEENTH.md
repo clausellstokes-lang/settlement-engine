@@ -1211,3 +1211,10 @@ At guarantee level (the detail, every query and the statement's text are by mess
 **The chair's trial join (local, never pushed; `git merge-tree`):** into `lane/close-2026-12-02` at 6053bce1a, in order: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PAGE-CURE 08786afa4, PDF-CURE 1ccfa9986: every one merges with no textual conflict. That says nothing of the gates: the registers and censuses are re-taken by their doors at the join.
 
 Seats done: HEADLINES, FAITH-CURE. Still building: PAGE-CURE (AR-4m, the AR-3 proposal), PDF-CURE (AR-24), CLOSE 2 (AR-7b, AR-9, AR-5b, AR-2b, U2, then the join with CL-4, AR-25c, the re-key and the size measure).
+
+### 22:06 UTC on 2026-12-04 — PAGE-CURE: AR-4m built
+
+- **AR-4m BUILT bb38210e4** (`lane/page-cure-2026-12-04`). Measured on 700 births each (Create dials / slider raised): the SHARED players' page printed the modifier on a veiled row in 0 / 0 towns already (its one print site prints that family only where a state the page's record does not carry bears it out); the OWNER'S "player view" preview printed it in 12 / 46 → 0 / 0, so the preview now equals the shared page. The owner's Power and People tabs byte-equal in 210 of 210. Mutants red.
+- **The sweep of a veiled row on the players' page at rest** (a reader's own tool on 3 towns, base against tip, and the source): the chip withheld (AR-4); the modifier withheld; description and crisis note do not print; colour, sort and group carry no class; aria-labels carry name, figure and "holds" only; no tooltip; the search index carries no category word and no other row word.
+- **Two things the builder named, ruled to the share veil's list (after the deploy), by message in their detail:** one tell by absence on the players' page for a veiled row that does not rule; and what the served data still carries (the security reader's measure was of the served data, as the builder shows).
+- Still owed by PAGE-CURE: the AR-3 proposal, DONE.
