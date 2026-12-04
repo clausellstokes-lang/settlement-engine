@@ -142,3 +142,12 @@ cures, expected red at 9ef2cdc3a.
   withheld; U2's shape), each with what a careful reader could infer from it; nothing built before the chair's ruling.
   THE CHAIR'S OPEN CHOICE, to be made on those counts: cure it in this release, or carry it as a NAMED LIMIT that
   production already has (said to the owner in the chat).
+- 17:58 UTC on 2026-12-04: **ACCEPT READ B's VEIL NOTE (17:57; by message only; NOT a stop by its own word: production is worse on the
+  point); RULING AR-4, to PAGE-CURE right after AR-1.** On the players' page a printed label still gives the category of
+  some people whose role the veil withholds (a count was sent: most of its ten towns). ACCEPT READ A's second observation
+  under AR-1 is likely the same class on a power. **AR-4: on a players' page no printed label tells the category of a
+  person or a power whose role, house or nature that page's veil withholds;** cured at the PRINT (each place the label
+  is printed: the card, the power's label, any chip, heading, count or PDF line), the veil's floor unchanged; 600 births
+  before and after; the owner's page byte-equal; no heading or count giving the same away by its arithmetic. WHY IN THIS
+  RELEASE although CUT-1 put the veil's list after the deploy: it is one print-side rule, it shows on most shared pages,
+  and it is the veil's plainest promise (the owner's V-BAR words: "the veil remains functional and coherent").
