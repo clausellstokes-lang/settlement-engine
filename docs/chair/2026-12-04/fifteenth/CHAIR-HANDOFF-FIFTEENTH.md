@@ -683,3 +683,12 @@ Rulings on its report:
   quotation of a ruled wording, not a stored figure).
 - Named, not moved: the prose byte baseline, warFaith −10 B raw.
 - AR-10's grant (18:23 UTC) had crossed its report; sent again.
+
+### Check-in (18:59 UTC on 2026-12-04)
+
+Seats, read with list_sessions: the four shards finished (compared by name above; nothing new);
+ACCEPT A and ACCEPT B idle, holding for cure shas; working: CLOSE 2 (CL-3's mutants red on the
+right heads, `tests/security` whole running), PAGE-CURE (AR-1's births proof green, security gates
+running), FAITH-CURE (after AR-8), PDF-CURE (after AR-14), HEADLINES (setting up its measure),
+READER CLOSE (its remaining questions and the owner's deploy order; CL-2's delta queued).
+Built so far: CL-2 f2a243c71, AR-14 ac50831f5, AR-8 6c83c5c29. Nothing joined yet.
