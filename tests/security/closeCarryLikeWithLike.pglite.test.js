@@ -18,6 +18,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
 import { toPublicSafe, HIDDEN_POWER_MASK } from '../../src/domain/display/publicSafe.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -104,6 +105,10 @@ beforeAll(async () => {
 }, PGLITE_BOOT_TIMEOUT_MS);
 
 const client = (town) => JSON.parse(JSON.stringify(toPublicSafe(town)));
+/** Each marker is in the stored record (the liveness anchor) and absent from what is served. */
+const servedWithout = (stored, served, markers, context) => {
+  for (const m of markers) expectPresentThenAbsent(JSON.stringify(stored), JSON.stringify(served), m, `${context}: ${m}`);
+};
 
 describe('the prominent tie\'s tension is carried like with like: the replaced words are never served, the hidden name stays masked', () => {
   for (const c of TENSION_CASES) {
@@ -112,15 +117,12 @@ describe('the prominent tie\'s tension is carried like with like: the replaced w
     it(`${c.slug} (${c.path}): the client serves the DM's current words, masked`, () => {
       const out = client(town);
       expect(out.prominentRelationship.tension).toBe(want);
-      expect(JSON.stringify(out)).not.toContain('ORIGWORDS');
-      for (const h of c.hidden) expect(JSON.stringify(out)).not.toContain(h);
+      servedWithout(town, out, [...(c.original.includes('ORIGWORDS') ? ['ORIGWORDS'] : []), ...c.hidden, EDITED_AT], `${c.slug} client`);
     });
     it(`${c.slug} (${c.path}): the server serves the DM's current words, masked, as the client does`, async () => {
       const out = await dossier(c.slug);
       expect(out.prominentRelationship.tension).toBe(want);
-      expect(JSON.stringify(out)).not.toContain('ORIGWORDS');
-      expect(JSON.stringify(out)).not.toContain(EDITED_AT);
-      for (const h of c.hidden) expect(JSON.stringify(out)).not.toContain(h);
+      servedWithout(town, out, [...(c.original.includes('ORIGWORDS') ? ['ORIGWORDS'] : []), ...c.hidden, EDITED_AT], `${c.slug} server`);
       expect(sorted(out)).toBe(sorted(client(town)));
     });
   }
@@ -145,8 +147,7 @@ describe('every other carry of 204 holds with a hidden name in the leaf it compa
       expect(served.defenseProfile.institutions.watch[0].desc).toBe(`The DM desc of the ${HIDDEN_POWER_MASK} house.`);
       expect(served.relationships[0].npc1Role).toBe(`Agent of the ${HIDDEN_POWER_MASK}`);
       expect(served.stressors[0].castRoles).toBe(`The DM cast of the ${HIDDEN_POWER_MASK}.`);
-      expect(JSON.stringify(served)).not.toContain('ORIGWORDS');
-      expect(JSON.stringify(served)).not.toContain('Velvet Hand');
+      servedWithout(OTHER_CARRIES, served, ['ORIGWORDS', 'Velvet Hand', EDITED_AT], 'the other carries');
     }
     expect(sorted(out)).toBe(sorted(client(OTHER_CARRIES)));
   });
