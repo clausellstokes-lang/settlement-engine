@@ -1461,3 +1461,17 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   (none arose in its births).
 - Still owed by the reader: the re-read of CL-5; at the joined sha, that the join carried the files
   unchanged, CL-4, AR-25c, and the migrations.
+
+### 23:53 UTC on 2026-12-04 — CLOSE 2 pushed AR-5b + AR-7b at 8808df471; AR-2b measuring
+
+- The record's push landed earlier: remote = a25cdf709 (CONFIRMED).
+- **CLOSE 2's line is at 8808df471** (CONFIRMED by ls-remote). AR-5b: in the Moderate and Unsafe bands
+  a walled town with no gate of record takes the band's no-walls branch, which prints no walls line; no
+  new words; a keyed-hash draw, no stream moves. Births against 8c207b559: 42 at the defaults (Moderate
+  41, Unsafe 1) and 46 in the soak set move, one leaf each, 0 other towns. After: 0 of 600 and 0 of 600
+  (before 88). Named for the last close: golden rows 24 of 525, fence rows 14 of 360. I confirmed the
+  seat's reading of the condition. AR-7b as recorded.
+- AR-2b: CLOSE 2 notes the economy desk's sentence is composed into the stored public prose at every
+  owner save, so a cure changes future stamps only. It measures both directions before building. My
+  word sent: reaching future stamps only is acceptable if said in STATE and the veto row; a re-stamp of
+  stored records is not this release (STOP).
