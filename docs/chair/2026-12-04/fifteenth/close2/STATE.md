@@ -53,10 +53,32 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   passed, 1 skipped (pre-existing), 0 red. Typechecks 0/0. tests/ops/migrationRehearsal 15/15.
 - tests/lint whole at 7f9769664: the line's four + the lighting census (one new file), refrozen by its door LAST (3989 -> 3990 files, parked 540 -> 541); the walker green after.
 
+## AR-2 — the Resilience export risk and driver count the exports as the page prints them — DONE
+- MEASURED (600 births, 100 a tier, seeds ar-<tier>-<i>, birthConfig at defaults): "Single-export dependency" printed
+  where the page prints != 1 export: 9 (thorp 4, village 4, town 1; e.g. ar-thorp-8: record [Transit trade], page
+  none); absent where the page prints exactly one: 8; "Diversified exports (N)" with N != the printed count: 287 of 408
+  (23 where the page prints < 5); "No exports" wrong: 0. The page drops more than transit (tourism, tolls, revenues):
+  only tradeListDisplay.js :: exportsAsPrinted gives the count; it is a heavy display module, the state model is eager.
+- CURE (display only): src/domain/display/systemStateLinesShown.js :: dimensionLinesShown, the one reader of both print
+  sites (SystemStateBar.jsx, the owner's page; pdf/sections/SystemStateSnapshot.jsx): only the resilience export lines
+  follow exportsAsPrinted (the single risk in the model's own slot; the diversified driver with the printed count).
+  deriveSystemState's output unchanged (two line constants exported). After, on the 600: single risk leaves 9, joins 8;
+  diversified leaves 23, recounted 264; no other line moves; 0 wrong.
+- commits: d38da3c14 (test, red at 899ce2795: reader absent) · e37429213 (cure) · JSDoc fix · cast/import fix · the
+  wiring census by its door (producerIndexFiles 1501 -> 1502) · the lighting census LAST (3990 -> 3991 files).
+- CONFIRMED: own test 6/6; mutant (reader prints the lines as held) 2 arms red; the 51 test files reading the model or
+  the print sites 51 (50 passed, 1 skipped); typechecks 167/1113; tests/lint whole at e37429213 = the line's four +
+  four of mine (domainAnyCast, proseNumerics, the wiring census, the lighting census), each cured and re-run green.
+- STORED FIGURES: none moved (display only; births and the stored state unchanged). safetyReaderBytes: 3,173 of 3,300
+  moved, the base count unchanged. NAMED, NOT CURED (the sweep): the resilience VALUE and band still count the record's
+  list (the model's -5 / +5; curing it needs the printed list in the eager graph = first-paint bytes); the export
+  posture (DS-ECO-10's status, economy desk) counts the record: 9 of 600 towns whose record holds an export print none.
+  The players' page: no print site of these lines found (ReadSystemStateBar has no importer).
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
 ## U2 — door notes gathered (three read-only readers); dry run not started.
 
 ## NEXT
-- CL-3's push and report; then AR-2, AR-5, AR-6, AR-7, AR-9; then U2 (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
+- AR-5, AR-6, AR-7, AR-9; then U2 (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
