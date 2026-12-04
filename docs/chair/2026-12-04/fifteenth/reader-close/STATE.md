@@ -1,0 +1,46 @@
+seat: READER CLOSE (independent security reader) of the fifteenth chair (session_01FE9mEv3RC6AWnTvt7pqn3C)
+judged tip: lane/close-2026-12-02 at 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked: `git rev-parse HEAD`)
+deltas read at the chair's word: f2a243c71 (CL-2), 899ce2795 (CL-2 + CL-3), bc449d37b (PAGECURE AR-1)
+branch: lane/reader-close-2026-12-04 (only files under this folder)
+started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's context was summarised twice (about 19:03
+and about 21:24 UTC), and each time the brief and this file were re-read.
+
+## The word (see FINAL-READER-CLOSE.md)
+- 9ef2cdc3a: STANDS WITH NAMED LIMITS.
+- DELTA CL-2: STANDS. DELTA CL-3: STANDS. DELTA AR-1: STANDS. CL-1: right.
+- Three findings were sent to the chair BY MESSAGE (rule 13), and later the answers the chair asked for by message only
+  (the delta reads' particulars, the five older limits, the engine-service order, the wire's governing-power category,
+  the owner's rename statement for stored default realm names); nothing of them is written here beyond what
+  FINAL-READER-CLOSE.md says holds.
+
+## Set-up (CONFIRMED)
+- HEAD = 9ef2cdc3a. `git diff 05feb0a4b 9ef2cdc3a` is EMPTY (0 bytes): the merge of master 813e14228 changed no byte of the
+  builder's tree. The line f4d5d3e1f and master 813e14228 are both ancestors of the tip.
+- master's 204 is the same blob on master 813e14228, master 8faa616da and the tip (2c971d5ff44c34b148a017e825944e45bbf04ef4).
+  The tip changes no file of 001..204 (only additions 205..214 under supabase/migrations against master).
+
+## Method
+- My own harness (scratch, outside the repository): my own PGlite platform model (the three request roles,
+  service_role BYPASSRLS, auth readers of a session setting, a storage stub with RLS on storage.objects and
+  storage.foldername, cron/net/vault stubs, pgcrypto/uuid-ossp/citext/pg_trgm/unaccent, a migration-history table,
+  the hosted default privileges of the migrating role), my own statement splitter, my own catalogue (every function's
+  whole definition md5, owner, ACL, comment, config, volatility, strictness, parallel safety; every rule; every
+  relation with owner, ACL, RLS and FORCE RLS, columns with types, defaults, column ACLs and comments, view bodies;
+  constraints; indexes; triggers; default privileges; schemas and their ACLs; types; extensions). Each file at 204 and
+  above is applied as ONE transaction (the CLI's per-file transaction, as I model it), never statement by statement.
+- The client's own code is executed in plain Node (module hooks answer the Supabase singleton from PGlite as the
+  viewer's role; .jsx through the repository's own esbuild; nothing hosted is reached).
+- Births: every draw is seeded; a birth by its seed string is byte-identical however many births precede it (checked).
+- Tools: `tools/` here (those that carry no recipe; the constructed cases of the findings, the per-head window measure,
+  the delta's constructed cases and the five limits' probes stay in scratch). Runs over five minutes went in the
+  background, one at a time, each exit code appended to its own log. Two scheduling slips, both corrected and neither
+  overlapping a gate: a head measure I stopped after 30 minutes and re-ran lighter, and a queue restart that briefly
+  started one run beside another, stopped at once.
+
+## Hours (date -u)
+- 17:31 start; 18:11-18:59 the roads (tip, line, master, the state the site would meet); 19:06-19:08 typechecks;
+  19:09-19:37 my 20 mutants; 19:37-19:44 tests/security; 19:44-20:02 tests/lint; 20:34-20:40 CL-3 per head;
+  20:41-20:53 CL-2's cases, the corpus, parity, AR-1, the builder's tests, the CL-3 rehearsal; about 20:56, 20:58 and
+  21:02 the delta verdicts, AR-1 and the five limits sent by message; 20:54-21:21 one queue, one run at a time (the
+  per-head measure, the claim, AR-1's category on the wire, my mutants at 899ce2795); 21:21:53-21:22:07 the rename
+  statement rehearsed at head 214; about 21:30 this record pushed and the last answers and the final sent.
