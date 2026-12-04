@@ -419,3 +419,16 @@ figures that wait for the signed refresh (`REDS-60.md` on the close's branch). C
 are cured at cead7ba52 by the builder's account (lint whole); the next whole-suite run confirms it.
 The four shard seats pushed nothing and are finished. This run does NOT cover any cure since
 9ef2cdc3a: the release's last close runs the four shards again on its own tip, 0 red required.
+
+### AR-16 — the PDF's institutions strip always reads 0 / 0 / 0 (18:28 UTC on 2026-12-04)
+
+ACCEPT A STOP-12, from the whole-PDF read (S1, CONFIRMED; PRE-EXISTING, production the same; 10 of
+10 PDFs). "Palaiopetra": the 06 Institutions strip prints "Impaired 0 · Degraded 0 · Vulnerable 0"
+while the same PDF lists six chains Impaired and the owner's tab marks twelve houses Vulnerable.
+Cause: `src/pdf/lib/viewModelBodySlices.js :: servicesSlice` counts `inst.status`, a field no
+birth writes; the tab derives the tag from the services' chains. Ruling: cure though production has
+it (false in every PDF, the true reader exists): the strip reads the tab's own reader, lifted
+unchanged if it lives in the component; fallback, the three counts are withheld. To FAITH-CURE
+after AR-14.
+
+FAITH-CURE's order: AR-8, AR-10, AR-13, AR-14, AR-16, AR-15.
