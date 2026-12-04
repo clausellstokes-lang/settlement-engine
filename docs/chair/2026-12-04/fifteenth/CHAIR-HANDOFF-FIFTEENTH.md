@@ -349,3 +349,14 @@ machine only; long lists past their first screen; no browser, phone, hosted data
 Asked back of it (it is holding for the cure tips): whether the title's form on players' cards is on
 production too and whether one page says both forms (if so, a stop); the three magic-adjacent lines
 verbatim (a configured setting broken on the page is a stop); one veil question, by message.
+
+### AR-10a — one atom for the heresy stance (18:21 UTC on 2026-12-04)
+
+FAITH-CURE stopped on AR-10 with its measure (CONFIRMED by birth, base cead7ba52): the pair is 0 of
+600 births at the product's defaults and 6 of 600 with religion high; the heresy fact is known when
+the headline is drawn; a refused row resolves draw-free, so no other town can move. Its stop: the
+row table excludes by ATOMS and no atom reads the heresy stance. Ruling: granted, one atom in
+`factVocabulary.js` read in `factsOf.js` through `domain/facts/heresyStance.js ::
+heresyStanceOf` only; pins it moves named first; a plain count may move by one; a shrink-only
+register may not grow and a layering breach stops the unit. The same two files are FAITH-CURE's for
+AR-15 if its presence read needs them.
