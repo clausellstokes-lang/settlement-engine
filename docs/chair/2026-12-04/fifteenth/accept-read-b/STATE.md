@@ -19,7 +19,18 @@
 full configuration and seed. The render outputs sit in the seat's scratchpad and are not committed; they regenerate byte for byte from
 `plan.json`.
 
-**Holding** for the FAITH-CURE and PAGE-CURE tips, to re-read W3-4, W3-5 and W3-2. A re-read is
-`sh tools/run.sh line <out> <owner|player|pdf> ../plan.json <ids>` on the cured tree, then `node tools/analyze.mjs`.
+**Holding** for the cure tips:
+
+| Cure | Town(s) | What to re-read |
+|---|---|---|
+| FAITH-CURE | W3-4, W3-5 | AR-8, AR-10; and AR-8b, the latent DS-FTH-4 magic lines |
+| PAGE-CURE | W3-2 | AR-11 |
+| PAGE-CURE | W4-4 Al-mahal | AR-17: the players' card in the man's form; both pages |
+| PDF-CURE (`lane/pdf-cure-2026-12-04`) | — | AR-18, AR-22 |
+
+A re-read is `sh tools/run.sh line <out> <owner|player|pdf> ../plan.json <ids>` on the cured tree, then `node tools/analyze.mjs`.
+
+**Not on GitHub yet:** 47746de99 and the commit after it exist only locally. The push at 18:40 UTC was refused by this seat's
+permission check, and was reported to the chair.
 
 **If this seat's context restarts:** re-read the chair's start message and this file.

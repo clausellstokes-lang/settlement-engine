@@ -72,8 +72,16 @@ This is S1, not S2.
 | AR-11 | W4-1 | The same pair; there the murder line is section 02's WHAT IS URGENT. |
 | AR-12 | W3-3 | Section 07's headline "Its people make their living from hardwood beams." beside an income list with no timber (Smuggling Network Revenue first, at 25%). |
 | AR-12 | W4-1 | Section 07's headline "Most of what it sells is raw wool." beside "No one trade earns half of what Athenaarion makes" and Wool & Textile Trade at 5%. |
+| AR-16 | W3-3 | Section 06's strip "Impaired 0 · Degraded 0 · Vulnerable 0", while section 05 marks 3 chains Impaired and 6 Vulnerable. |
+| AR-16 | W4-1 | The same strip, against 4 chains Impaired and 9 Vulnerable. |
+| AR-20 | W3-3 | Section 08: "It sends out bread and animal feed." Neither is in section 07's exports; both are only its EXPORT POTENTIAL. |
 
 The AR-11 partner here is not a crisis hook. If the cure reads only hooks, it will not catch these two.
+
+**How the chair ruled (messages of 18:35 and 18:37 UTC):**
+- STOP 5 is AR-18 and STOP 6 is AR-22, both cured by PDF-CURE. W4-1 carries both, so each counts there as "again".
+- AR-16 and AR-20 come from ACCEPT A's whole-PDF read. I had passed over both strips and the "sends out" line as not stops. Under the
+  chair's list they are the ruled pairs found again.
 
 ## Sections read
 
