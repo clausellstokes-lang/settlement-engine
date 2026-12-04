@@ -692,3 +692,24 @@ right heads, `tests/security` whole running), PAGE-CURE (AR-1's births proof gre
 running), FAITH-CURE (after AR-8), PDF-CURE (after AR-14), HEADLINES (setting up its measure),
 READER CLOSE (its remaining questions and the owner's deploy order; CL-2's delta queued).
 Built so far: CL-2 f2a243c71, AR-14 ac50831f5, AR-8 6c83c5c29. Nothing joined yet.
+
+### READER CLOSE FINDING 3: the order of the owner's steps is part of the release's safety (19:01 UTC on 2026-12-04)
+
+Security; CONFIRMED by execution; its account held BY MESSAGE ONLY (rule 13). Ruling: no code
+change. It is an ORDER, and the build guard enforces it by default
+(`scripts/vercel-ignore-build.mjs` refuses a site build while `supabase/applied-head.json` is
+behind the repository's migration head):
+
+1. read the public query (c) of 2026-12-02;
+2. push migrations 205..214 at a quiet hour; re-run at once on a stop;
+3. commit the applied head (204 → 214): this is what lets the site build;
+4. the site;
+5. the edge functions.
+
+**The guard's override (given to the owner for 204 on 2026-12-02) is NOT used for this release.**
+Said to the owner in chat. The opposite state (the old site on the new database functions) is
+measured safe by the reader: that is what makes the order possible.
+
+Asked of READER CLOSE for its FINAL: after CL-3, is there any state on that road, a stop at any
+step included, in which a reader who is not the owner is served something production does not
+serve today.
