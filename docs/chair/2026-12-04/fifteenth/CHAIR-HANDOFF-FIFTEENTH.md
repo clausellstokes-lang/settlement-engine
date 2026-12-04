@@ -656,3 +656,30 @@ that boundary for this.
 **Veto list so far (wordings the owner may refuse):** PDF Services pill "Name (mark)" form and the
 buyable figure less abandoned rows (AR-14); the institutions strip losing "Impaired · Degraded ·
 Vulnerable" (AR-16).
+
+### FAITHCURE AR-8 built at 6c83c5c29 (18:54 UTC on 2026-12-04)
+
+On `lane/faith-cure-2026-12-04`, pushed; its record `docs/chair/2026-12-04/fifteenth/faithcure/STATE.md`
+there (the old → new wording table for the veto list is in it). By the builder's account: 8 of
+DS-FTH-4's 26 variants and one heading carried church / pulpit / crusader; cured by neutral wording
+for EVERY town through the content document and its door (point 127's own mechanism is a neutral
+word in a culture-blind fallback, and this pool has no culture row, so the two are one here). The
+heading becomes "The faith and the town's other powers". Arm B red on the base (3), green after
+(owner 28 of 28, players 28 of 28), mutants red; over 600 + 600 births in 11 cultures the tabled
+words in the line go 51 and 128 → 0 and 0; births moved 0; no allowance row added.
+
+Rulings on its report:
+- **AR-8c**: "…no parish books…" (DS-WAR-3, the War tab) is display prose in the same document:
+  every pool of the war-and-faith document is walked and cured the same way.
+- Three lines it found in generators (`conflictIssues.js` "from the pulpit", `historyData.js` "a
+  cathedral raised", `governanceNarrative.js` "the church court") are written into the STORED town:
+  127c's named residue (ruling 127-2 Q2), not cured.
+- **AR-10c**: a second headline row of the same class (an occupation called past in a town occupied
+  now) gets its exclusion if the atom exists and it is one declared line.
+- **For the join (CLOSE 2's hand):** `tests/lint/presumedThings.widened.register.json` needs a 10 →
+  10 re-key for AR-8's wording (row shape unchanged, as CL-1); the table is in FAITH-CURE's STATE.
+  Until then `presumedThings.walker` reds 2 tests on that branch.
+- The bar3CorpusGuards pin that quotes the old line is updated to the new words by the builder (a
+  quotation of a ruled wording, not a stored figure).
+- Named, not moved: the prose byte baseline, warFaith −10 B raw.
+- AR-10's grant (18:23 UTC) had crossed its report; sent again.
