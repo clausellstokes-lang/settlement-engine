@@ -85,7 +85,7 @@ export function SystemStateSnapshot({ settlement, narrativeMode, vm, causalDetai
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: space.sm }}>
         {DIM_ORDER.map(key => (
-          <DimensionCard key={key} dimKey={key} dim={state[key]} settlement={settlement} />
+          <DimensionCard key={key} dimKey={key} dim={state[key]} settlement={vm?.active || settlement} />
         ))}
       </View>
 
@@ -161,23 +161,7 @@ function CausalSubstrate({ settlement, vm }) {
   );
 }
 
-/**
- * PDF-CURE AR-25b (the fifteenth chair's ruling, 2026-12-04): THE THREAT LINE NAMES A CRISIS BY ITS LABEL. The risk
- * "Active threat: <names>" is composed by `domain/state/deriveSystemState.js` from `t.name || t.type`; a stored stressor
- * carries its reader's word as `label`, so the line printed the raw key ("under_siege", "plague_onset"). Each name that
- * is exactly a stressor's type prints as the page's stress line prints it (`OverviewTab.jsx`: `v.label || v.type`); any
- * other risk, and any name no stressor of the record holds, prints as it stands.
- * @param {unknown} risk @param {any} settlement @returns {unknown}
- */
-function riskShown(risk, settlement) {
-  const m = typeof risk === 'string' ? /^Active threat: (.+)$/.exec(risk) : null;
-  if (!m) return risk;
-  const stressors = [settlement?.stressors ?? settlement?.stress ?? []].flat().filter((x) => x && typeof x === 'object');
-  const byType = new Map(stressors.map((st) => [String(st.type || ''), st]));
-  return `Active threat: ${m[1].split(', ').map((name) => { const st = byType.get(name); return st ? String(st.label || st.type) : name; }).join(', ')}`;
-}
-
-function DimensionCard({ dimKey, dim, settlement = null }) {
+function DimensionCard({ dimKey, dim, settlement }) {
   const meta = DIM_META[dimKey];
   if (!dim || !meta) return null;
   const color = BAND_COLOR[dim.band] || palette.muted;
@@ -246,3 +230,19 @@ function DimensionCard({ dimKey, dim, settlement = null }) {
 }
 
 export default SystemStateSnapshot;
+
+/**
+ * PDF-CURE AR-25b (the fifteenth chair's ruling, 2026-12-04): THE THREAT LINE NAMES A CRISIS BY ITS LABEL. The risk
+ * "Active threat: <names>" is composed by `domain/state/deriveSystemState.js` from `t.name || t.type`; a stored stressor
+ * carries its reader's word as `label`, so the line printed the raw key ("under_siege", "plague_onset"). Each name that
+ * is exactly a stressor's type prints as the page's stress line prints it (`OverviewTab.jsx`: `v.label || v.type`); any
+ * other risk, and any name no stressor of the record holds, prints as it stands.
+ * @param {unknown} risk @param {any} settlement @returns {unknown}
+ */
+function riskShown(risk, settlement) {
+  const m = typeof risk === 'string' ? /^Active threat: (.+)$/.exec(risk) : null;
+  if (!m) return risk;
+  const stressors = [settlement?.stressors ?? settlement?.stress ?? []].flat().filter((x) => x && typeof x === 'object');
+  const byType = new Map(stressors.map((st) => [String(st.type || ''), st]));
+  return `Active threat: ${m[1].split(', ').map((name) => { const st = byType.get(name); return st ? String(st.label || st.type) : name; }).join(', ')}`;
+}
