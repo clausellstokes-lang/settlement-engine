@@ -203,3 +203,71 @@ cannot reach a generated pool without new machinery, the culture-neutral wording
 through the content document and its projection door; arm B widened, red first; the two seeds and
 the 600 births; every wording named old → new for the veto list; stored figures named, not moved.
 Report `CLOSE2 AR-8 <sha>`. ACCEPT B re-reads the two towns at the cure tip.
+
+### AR-9, AR-10, AR-11, PAGE-CURE's two asks, the third builder (18:09 UTC on 2026-12-04)
+
+**AR-8 re-cut.** Withdrawn from CLOSE 2 and given, with AR-10, to a third builder, FAITH-CURE
+(session_01FE9mEseXjXgsHLK7pWNkqu, Opus at high, `lane/faith-cure-2026-12-04` cut on
+`lane/close-2026-12-02` at cead7ba52; start text `prompts/START-FAITH-CURE.txt`). Why a third
+builder: CLOSE 2's queue was eight units deep behind a security cure. The shard lane is closing as
+this one opens (shard 2 done; 1, 3, 4 in their last minutes), so the count of live lanes stays five.
+
+**AR-9 (ACCEPT A STOP-6, S1, CONFIRMED, new on the release).** "Amarpeth" (w1-town-2, Create
+defaults): the PDF prints the volatility driver "Crime well-suppressed" and "Amarpeth is run by
+criminals in all but name". Cause: `deriveSystemState.js` gives the driver whenever
+blackMarketCapture is in (0, 5], no read of a criminal governing power. Ruling: the driver is
+withheld when the governing power is of the criminal category or the Criminal-opportunity grade is
+Elevated or higher, each read through the reader that already prints it. To CLOSE 2 after AR-7.
+
+**AR-10 (ACCEPT B STOP 3, S1, CONFIRMED).** "Becanha": the landing headline says the Heresy Trials'
+"habit of caution has outlived the danger that taught it"; the Faith tab says heresy is hunted
+openly now. Ruling: `src/generators/narrativeText.js`'s religious row is not drawn when the present
+faith read is a heresy hunt; words unchanged; every other town byte-identical or the builder stops.
+To FAITH-CURE.
+
+**AR-11 (ACCEPT A STOP-7, S1, CONFIRMED, new against production, 4 of 10 towns incl. Create
+defaults).** The PDF's overview says the town "has no crisis on its hands this season" and its hooks
+hand the GM "Survival Crisis — High". Cause: `src/pdf/lib/headlines.js` reads the active-stress
+list alone. Ruling: cure at the headline (the clause prints only with no crisis-category hook and
+no active stress); the hook category, production's word, stays. To PAGE-CURE after AR-4.
+
+**PAGE-CURE's asks on AR-1.** (1) Granted: it edits `src/domain/display/publicSafe.js ::
+publicVeiledRecordOf` and nothing else in that file (a veiled face's memberships follow the
+projection's own card rule); CLOSE 2 keeps `toPublicSafe` and was told. Its measure: 0 of 700 at
+the Create defaults, 12 of 70 on a criminal-weighted corpus. (2) Granted with a condition: the pin
+of VEIL-FIX R2 (2026-11-10) in `tests/components/publicProseVeilInvariance.test.js` ("the second
+path": the veiled face's name reaches the paragraph) becomes "the name is not told as the seat's
+holder"; because that line was the test's anchor against a vacuous pass, a positive control on the
+same record with the veil bit off is added.
+
+Queues now. CLOSE 2: CL-2, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11, AR-3's
+proposal. FAITH-CURE: AR-8, AR-10.
+
+### AR-12, AR-13, ACCEPT B STOP 4, shard 1 (18:10 UTC on 2026-12-04)
+
+**SHARD LANDCLOSE 1/4** (on 9ef2cdc3a): 13 failing of 10,536. By name: the line's 13 of that shard,
+less `tests/generators/powerStructure.test.js` F31 (cured by JB-8), plus
+`tests/lint/factLayers.walker.test.js` READERS (one of CL-1's three arms, expected red at 9ef2cdc3a,
+cured at cead7ba52). Nothing new. Shards 3 and 4 still out.
+
+**AR-12 (ACCEPT A STOP-8, S1, CONFIRMED; 4 or 5 of 10 towns; partly pre-existing).** The PDF's
+economics page says "Its income rests on healing waters" over an income list of "Harvest 89% · Iron
+& Metalwork 11%". Cause: `src/pdf/lib/headlines.js :: ECONOMICS_HEADLINES` 'official' and 'local'
+call the top export the income. Ruling: no variant of that table claims an income or a living from
+the top export; the offending variants take an export claim like the table's true ones; wordings
+named old → new for the veto list. To PAGE-CURE after AR-11.
+
+**AR-13 (ACCEPT A STOP-9, S1, CONFIRMED; "Novoichi", Create defaults).** The Power tab says Arcane
+Orders holds the governing seat, and that power's own card says "Magical practitioners outside the
+seat hold no office of their own". Cause: `claimStanding.js ::
+ARCANE_ADVISORY_UNDER_ARCANE_SEAT` (the ruled twin of TAIL-POWERS-B-2) printed where its premise is
+false. Ruling: neither the twin nor the base advisory line prints on the card of the power that
+holds the seat; no new sentence; the twin stands as ruled everywhere else. The reader's second note
+(the council's first seat is not a member of the holding power) is measured and reported only. To
+FAITH-CURE after AR-10.
+
+**ACCEPT B STOP 4** ("Kulubatl", seed accb-1204-w3-2): the same pair as ACCEPT A STOP-7; covered by
+AR-11, the seed added to its proof.
+
+Queues now. CLOSE 2: CL-2, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11, AR-12,
+AR-3's proposal. FAITH-CURE: AR-8, AR-10, AR-13.
