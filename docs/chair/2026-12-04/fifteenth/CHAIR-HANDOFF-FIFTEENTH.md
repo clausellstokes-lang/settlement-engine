@@ -151,3 +151,11 @@ cures, expected red at 9ef2cdc3a.
   before and after; the owner's page byte-equal; no heading or count giving the same away by its arithmetic. WHY IN THIS
   RELEASE although CUT-1 put the veil's list after the deploy: it is one print-side rule, it shows on most shared pages,
   and it is the veil's plainest promise (the owner's V-BAR words: "the veil remains functional and coherent").
+- 17:59 UTC on 2026-12-04: **ACCEPT READ A's STOP 3 (17:58; S1; CONFIRMED by its re-render; plan row w2-thorp-2, a thorp at defaults); NEW ON
+  THE RELEASE (production has neither line); RULING AR-5, to PAGE-CURE.** Systems › Defense, owner's and players' page
+  alike: "The walls keep most trouble outside." beside "<town> has a wall but no proper gate in it: people come and go by
+  gaps everyone knows". `safetyProfile.js`'s Safe band adds the wall note for any wall; the Very-safe band was cured for
+  this (COHERENCE-AGREE-3 F5) and the Safe band was not. **AR-5: the Safe band's wall note follows the same fact F5's cure
+  reads** (F5's own reader, no second test); 600 births before and after; every other sentence about the walls' effect
+  swept; it moves births (a stored sentence): the count and every stored figure it will move NAMED, none moved.
+  PAGE-CURE's order: AR-1, AR-4, AR-2, AR-5, then AR-3's proposal.
