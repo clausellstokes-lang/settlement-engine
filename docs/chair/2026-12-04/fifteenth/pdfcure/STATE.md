@@ -200,6 +200,31 @@ people's lines of AR-14b are a NAMED LIMIT, NL-4 (after deploy).
 - ALSO PRINTS IT (not cured here, named): the owner's page, `src/components/settlement/SystemStateBar.jsx` (its risks
   list, line ~177), from the same derived line.
 
+AR-25b pushed at 46a043cbf6, hook green.
+
+## AR-25a — a raw resource key inside a person's stored goal (CONFIRMED)
+
+- MEASURED: the stored goal "Win those who govern here over to bringing mountain_timber in for the work at the docks."
+  (Palaiopetra's wharfinger, written at birth by `generators/people/goals.js :: resourceFill`) prints on the PDF's 09
+  MOTIVATION row; 0 of the 600 births carry such a key. Other surfaces: the owner's page and the players' page (ACCEPT B's
+  owner and player renders on this tree) do NOT print that line (the players' payload carries it as data, unprinted); the
+  Foundry journal prints its three first people's wants ("## Wants") through the same view-model string. Production
+  813e14228: the same seed births ANOTHER Palaiopetra (population 815, another cast), so the line is NOT CONFIRMED there;
+  production's PDF of it prints `mountain_timber` raw twice elsewhere ("Military focus highlights gap: mountain_timber
+  processing is incomplete", "Charcoal burner exists but lacks access to mountain_timber"), lines the release no longer
+  prints.
+- CURE (display only; no birth moves): a new leaf `src/domain/display/resourceKeysInLine.js` (a token EXACTLY a key of
+  `resourceDisplayName.js :: RESOURCE_DISPLAY_LABELS` prints as its label in lower case, the goal's own case for goods;
+  any other token untouched), applied at `src/pdf/sections/NotableNPCs.jsx` (the major card's MOTIVATION row and the
+  compact card's "Motive:") and `src/foundry/journalPages.js` ("## Wants"; no other builder's file).
+- FOR THE VETO LIST, inside a stored goal, key → printed: fishing_grounds → "fishing grounds"; salt_flats → "salt flats"; deep_harbour → "deep natural harbour"; shipbuilding_timber → "coastal timber"; river_mills → "mill sites"; river_clay → "clay deposits"; fertile_floodplain → "fertile floodplain"; river_fish → "river fisheries"; hunting_grounds → "hunting grounds"; managed_forest → "managed woodland"; foraging_areas → "wild foraging areas"; ancient_grove → "ancient grove"; grain_fields → "extensive grain fields"; grazing_land → "open grazing land"; crossroads_position → "strategic crossroads"; iron_deposits → "iron ore deposits"; stone_quarry → "stone quarry"; precious_metals → "precious metal veins"; gemstone_deposits → "gemstone deposits"; coal_deposits → "coal or peat deposits"; ancient_ruins → "ancient ruins"; hot_springs → "hot springs / healing waters"; magical_node → "magical ley line node"; defended_pass → "mountain pass"; marshlands → "marshlands"; oasis_water → "oasis and water rights"; date_palms → "date palms and orchards"; glass_sand → "fine glass sand"; desert_salt → "salt pans"; camel_herds → "camel herds"; alpine_pasture → "alpine pastures"; mountain_timber → "mountain timber"; hot_springs_mineral → "mineral hot springs".
+- RED FIRST: `tests/pdf/pdfCureGoalResourceKeys.test.jsx`: the reader over every key of the table and over unknown tokens;
+  Palaiopetra's PDF and journal (the journal's arm reads the town with the wharfinger first): the Palaiopetra arm red
+  with the reader unapplied, green after; mutants: the major card reverted (red), the journal reverted (red), the reader
+  passing keys through (2 red). The compact card's site has no born case (its person is a major card in Palaiopetra).
+- 59 neighbouring files by name green but for `tests/ui/safetyReaderBytes.test.jsx`, already red on the base; its
+  foundry list is the base's own (300 of 300 at the base), unmoved.
+
 ## NEXT
 
-AR-25a, then AR-14b (its condition first).
+AR-14b (its condition first).
