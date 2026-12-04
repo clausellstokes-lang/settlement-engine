@@ -15,7 +15,8 @@
  */
 import { institutionHouseLabel } from './institutionDisplayName.js';
 import { resourceDisplayName } from './resourceDisplayName.js';
-import { idOfHouse, sourceStoryOf } from '../facts/supplyStory.js';
+import { idOfHouse, sourceStoryOf, ventureMarkText } from '../facts/supplyStory.js';
+import { ventureHouseOf } from '../facts/houseInputAtHand.js'; // PDF-CURE AR-14b: the failed venture, as the page reads it
 import { SOURCE_GROUNDS } from '../facts/houseKinds.js';
 import { resourceShortageImport } from '../resourceSemantics.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
@@ -55,6 +56,8 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  */
 export function chainHousesOf(patterns, instNames, onCard = null) {
   const atWorkElsewhere = workersOfAnotherGround(onCard);
+  const abandoned = abandonedVentureOf(onCard); // AR-14b: the town's abandoned venture leaves the card's houses
+  let abandonedHere = false;
   const rawNames = (Array.isArray(instNames) ? instNames : []).map((n) => String(n || '')).filter(Boolean);
   /** @type {Array<{ name: string, present: boolean }>} */
   const out = [];
@@ -76,13 +79,48 @@ export function chainHousesOf(patterns, instNames, onCard = null) {
     }
     for (const house of houses) {
       if (atWorkElsewhere(house)) continue;
+      if (abandoned && house === abandoned.name) { abandonedHere = true; continue; }
       const name = institutionHouseLabel(house);
       if (seen.has(name)) continue;
       seen.add(name);
       out.push({ name, present: true });
     }
   }
+  // AR-14b: a chain left with no house but the abandoned venture names that house with the venture's mark, the page's words
+  if (abandonedHere && out.length === 0 && abandoned) out.push({ name: `${institutionHouseLabel(abandoned.name)} (${abandoned.mark})`, present: true });
   return out;
+}
+
+/**
+ * PDF-CURE AR-14b (the fifteenth chair's ruling, 2026-12-04; ACCEPT A STOP-16; vetoable by the owner): THE TOWN'S ABANDONED
+ * VENTURE, read on a card (`houseInputAtHand.js :: ventureHouseOf`): the house and its mark (`supplyStory.js ::
+ * ventureMarkText`); null where the card has no town, the town no venture, or the venture is only FAILING (a failing house
+ * still trades, and stays a chain's house). A chain lists every roster house its patterns match (`computeActiveChains`),
+ * whatever that house's own input, so an abandoned house stood on a card as a working link; it leaves the card's houses.
+ * @param {{ chain?: unknown, town?: unknown } | null | undefined} onCard
+ * @returns {{ name: string, mark: string } | null}
+ */
+function abandonedVentureOf(onCard) {
+  const town = onCard && onCard.town && typeof onCard.town === 'object' ? onCard.town : null;
+  const v = town ? ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (town)) : null;
+  const mark = v ? ventureMarkText(v) : null;
+  return v && mark && mark === ventureMarkText(/** @type {Parameters<typeof ventureMarkText>[0]} */ ({ ...v, venture: 'abandoned' })) ? { name: String(v.name), mark } : null;
+}
+
+/**
+ * AR-14b: whether a chain's only houses here are the town's abandoned venture (the card then prints no state, no outputs and
+ * no export: `chainStateShown.js :: chainAsShown`). False where the venture is not on the card or another house works it.
+ * @param {unknown} chain one of `economicState.activeChains` @param {unknown} town the settlement record
+ * @returns {boolean}
+ */
+export function chainRunsOnlyThroughAbandoned(chain, town) {
+  const abandoned = abandonedVentureOf({ town });
+  if (!abandoned || !chain || typeof chain !== 'object') return false;
+  const names = (Array.isArray(/** @type {{ institutions?: unknown }} */ (town)?.institutions) ? /** @type {Array<{ name?: unknown }>} */ (/** @type {{ institutions: unknown[] }} */ (town).institutions) : [])
+    .map((i) => (i && typeof i === 'object' ? String(i.name ?? '') : '')).filter(Boolean);
+  const patterns = /** @type {{ processingInstitutions?: unknown }} */ (chain).processingInstitutions;
+  const all = chainHousesOf(Array.isArray(patterns) ? patterns : [], names, null);
+  return all.length > 0 && all.every((h) => h.name === institutionHouseLabel(abandoned.name));
 }
 
 /**

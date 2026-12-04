@@ -225,6 +225,47 @@ AR-25b pushed at 46a043cbf6, hook green.
 - 59 neighbouring files by name green but for `tests/ui/safetyReaderBytes.test.jsx`, already red on the base; its
   foundry list is the base's own (300 of 300 at the base), unmoved.
 
+AR-25a pushed at f07ded8fd9, hook green; AR-25b and AR-25a reported.
+
+## AR-14b BUILT — a chain does not run through an abandoned house (CONFIRMED)
+
+- GRANT CHECKED: no commit of lane/page-cure-2026-12-04, lane/faith-cure-2026-12-04, lane/headlines-2026-12-04 or
+  lane/close-2026-12-02 since the base touches `chainStateShown.js` or `chainHouses.js`.
+- THE CONDITION, MEASURED FIRST (Novoichi, pdfcure-village-21, pdfcure-city-16): the silenced chains' goods ("Quarried
+  stone", "Building materials"; Brewing & Malting prints none; "Preserved foods") are in NO stored export list
+  (`economicState.primaryExports` / `exports` of each town: 0 matches), not in the economics headline ("Top export:
+  Sacred wood / Draft camels / Game meat"), not in the Foundry journal's exports. They print only on the chain cards
+  (the owner's Economics tab, the players' page, the PDF's Services and SupplyChainFlow), all through the one chain
+  reader the cure changes. So: built.
+- CURE: `src/domain/display/chainHouses.js :: chainHousesOf` drops the town's ABANDONED venture house from a card's houses;
+  where it was the card's only house, the card names it with the venture's mark ("Brickmaker (Abandoned: a failed
+  venture.)", AR-14's pill form; the mark's words `ventureMarkText`'s): that is where the mark prints. New
+  `chainRunsOnlyThroughAbandoned`; `chainStateShown.js :: chainAsShown` gives such a chain no state, no outputs, no export.
+  `src/pdf/sections/Services.jsx`'s card reads EXPORT off the card's chain (it read the stored one). A FAILING venture
+  is untouched. Display only: 600 births' born record, public prose and stamped record unmoved (0 of 600 each).
+- FOR THE VETO LIST (each card that changes; both PDF variants, the owner's and the players' pages alike):
+  Novoichi "Stone & Construction": OLD no word · "EXPORT yes" · "Stone quarry » Brickmaker » Quarried stone, Building
+  materials" (tab: Via "Brickmaker", Outputs "Quarried stone · Building materials") → NEW no word · no EXPORT · "Stone
+  quarry » Brickmaker (Abandoned: a failed venture.)" (tab: Via "Brickmaker (Abandoned: a failed venture.)", no Outputs).
+  pdfcure-village-21 "Brewing & Malting": OLD "Running" · "EXPORT yes" · "Grain fields » Cooper" → NEW no state · no EXPORT ·
+  "Grain fields » Cooper (Abandoned: a failed venture.)". Its "Livestock & Dairy": houses OLD "Cooper + Stable master +
+  Common grazing land" → NEW "Stable master + Common grazing land" (state "Vulnerable" kept). Tab header OLD "Economic Flows
+  (8 active)" / "Productive (4)" → NEW "(7 active)" / "Productive (3)".
+  pdfcure-city-16 "Salt & Preservation": OLD "Entrepôt" · "EXPORT yes" · "Salt works » Preserved foods" → NEW no state · no
+  EXPORT · "Salt works (Abandoned: a failed venture.)". Tab header OLD "42 active" → NEW "41 active" (players' "41" → "40").
+  The Foundry journal prints none of these chains, before or after (unchanged).
+- CORPUS (600 + ACCEPT A's ten): exactly the four abandoned-venture cards above change; the failing venture's card
+  (pdfcure-town-40 "Livestock & Dairy", Cooper, Running) is unchanged.
+- RED FIRST: `tests/pdf/pdfCureChainVenture.test.jsx` (the three towns on the one reading, the PDF's Services card and
+  SupplyChainFlow, the journal; Ögedeikhurel's Livestock; the failing keep case): 4/5 red on base, green after; mutant (the
+  abandoned house back in the chain): 4/5 red.
+- WALKER: `tests/lint/chainPrintSites.walker.test.js` red once on a first form (a `{ chain, town }` literal made the file
+  "touch chains"); the literal dropped (the chain was not needed), green. 127 neighbouring files by name: green but
+  `tests/ui/safetyReaderBytes.test.jsx` (red on the base, its list unmoved); the page census walker and the raw-key census
+  green.
+- NL-4 (after deploy, the owner's known limits): a keeper of an abandoned house in a relationship or hook line that
+  presumes a live trade (2 clear of 610 births: Novoichi, pdfcure-city-20); the cure is at birth.
+
 ## NEXT
 
-AR-14b (its condition first).
+Waiting on the chair.

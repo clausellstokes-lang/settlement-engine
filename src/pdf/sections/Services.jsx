@@ -270,7 +270,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
 
   const meta = [
     chain.needLabel ? { label: 'NEED', value: chain.needLabel } : null,
-    chain.exportable ? { label: 'EXPORT', value: 'yes' } : null,
+    onCard.exportable ? { label: 'EXPORT', value: 'yes' } : null, // PDF-CURE AR-14b: the card's chain (`chainAsShown`), not the stored one
     // "BY local resource" left (B4, 2026-11-09): the engine's activation flag; the flow line names the resource.
   ].filter(Boolean);
 
