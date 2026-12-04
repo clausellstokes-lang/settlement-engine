@@ -114,10 +114,36 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   line) and kill the palisade variants: it needs a declared line for gateless walls, i.e. words: the chair's call.
   UNSAFE_WALLS's "The walls keep out what comes from beyond…" is reachable gateless (0 drawn in either corpus).
 
+## AR-6 — the Internal Security row's lead-in names the measure it prints — DONE
+- MEASURED: 600 births at defaults: all 600 print "Internal security: <the SAFETY label>." under the readiness row
+  "Internal Security <band>" (two measures; e.g. Strong beside "Internal security: Dangerous" 6, Critical beside
+  "…: Moderate" 146).
+- CURE (src/domain/display/threatAssessment.js), FOR THE OWNER'S VETO LIST: the lead-in "Internal security: " ->
+  "Safety: " (the product's word: the PDF's Overview and Defense rows print "Safety"); the rest unchanged. Its pin
+  (tailDisplayCivic2Batch1, r2s-plague_onset-thorp-0) moves with the declared wording; DefenseTab's comment follows.
+- Test threatSafetyLeadIn red at 01f3a4c76 (2/2). Births unmoved (display). STORED FIGURE NAMED: safetyReaderBytes
+  3,173 -> 3,212 surfaces moved (+39; not re-recorded). The 40 threat-reading files: reds only of the 60.
+
+## AR-7 — the Economic Survival line never calls money short where the page says well off — DONE ((B) + fallback)
+- MEASURED (1,200 births: 600 defaults, 600 soak): "Money is already short" beside the desk's reader
+  atomHolds('prosperity: ≥ prosperous', factsOf) in 34 (defaults 16: thorp 5, hamlet 10, village 1; soak 18: thorp 6,
+  hamlet 8, village 4). In all 34 the defense desk draws its own Economic Survival row sentence and the print's section
+  10 carries it (checked in buildPrintProse, DM and players' print: ar-thorp-24, ar-thorp-29), so condition (2) gives
+  every one the ruled FALLBACK; the pool row is not imported (condition (1) moot).
+- CURE, FOR THE OWNER'S VETO LIST: in those towns "Money is already short; a long crisis would empty the reserves." ->
+  "A long crisis would empty the reserves." After: 0 of 1,200; 34 rows moved, all to that line.
+- Test threatEconomicProsperity red at e7ed18bf1 (2/3); the reader negated reds 3/3. threatAssessmentTwoSurfaces'
+  anchor re-keyed by identity r2r-thorp-0 -> r2r-thorp-3 (r2r-thorp-0 now reads well off). Bundles (built both
+  trees): coherence-lazy and pdfRender.worker +81 B each; first paint, the engine chunk, the worker byte-identical.
+  safetyReaderBytes unchanged by AR-7 (3,212). Births unmoved (display).
+- NAMED, NOT CURED (sent): in towns the desk reads well off, "The defenders are already paid late; …" 5 and "There is
+  no money to meet a crisis; …" 1 (of 1,200).
+- Gates at the AR-7 tip: typechecks 167/1113; tests/lint = the line's four + the lighting census (3992 -> 3994, LAST).
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
 ## U2 — door notes gathered (three read-only readers); dry run not started.
 
 ## NEXT
-- AR-6, AR-7 (wording question sent), AR-9; then U2 (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
+- AR-9, AR-2b; then U2; then the join (AR-25c inside it) (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
