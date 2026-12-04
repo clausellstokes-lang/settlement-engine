@@ -1114,3 +1114,12 @@ Also recorded: one function the tenth chair's grants record already names is clo
 | READER CLOSE | none pushed | DELTA CL-1, CL-2, CL-3, AR-1: all STAND; the five older limits | the owner's order; the site-and-functions question; the rename statement; agree or dissent on the wire item; the delta at the joined tip; the final |
 
 READER CLOSE's context was summarized; the whole list of what its final owes was sent again in one message. ACCEPT A and B hold. No seat idle without work.
+
+### 21:33 UTC on 2026-12-04 — CLOSE 2: AR-6 and AR-7 built; AR-7b opened
+
+- **AR-6 + AR-7 BUILT 6053bce1a** (`lane/close-2026-12-02`).
+  - **AR-6**: all 600 default PDFs printed "Internal security: <the SAFETY label>." under the readiness row (for example Strong beside "…: Dangerous" in 6). **For the veto list:** the lead-in "Internal security: " → "Safety: ". Births unmoved.
+  - **AR-7 (B)**: "Money is already short" beside a prosperity of prosperous or better: 34 of 1,200 (defaults 16, soak 18) → 0. In all 34 the desk's own sentence already prints in the same section, so each takes the fallback. **For the veto list:** "Money is already short; …" → "A long crisis would empty the reserves." in those 34 rows. First paint, the engine chunk and the worker byte-identical; two lazy chunks +81 bytes each.
+  - Stored figure named: `tests/ui/safetyReaderBytes` 3,173 → 3,212 rows moved.
+- **AR-7b (opened by the builder's own find, ruled in):** in well-off towns the same row prints "The defenders are already paid late; …" (5 of 1,200) and "There is no money to meet a crisis; …" (1 of 1,200). Same stop, same condition, same reader, same fallback; no new sentence.
+- CLOSE 2's order: NL-6's pair in STATE, AR-7b, AR-9, AR-2b, U2, the join.
