@@ -1492,3 +1492,18 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   600 towns change their sentence. Our messages crossed (mine of 23:55 said the same less firmly);
   this one governs.
 - NL-5 then keeps only its first half (the resilience band).
+
+### 23:55 UTC on 2026-12-04 — the join's order changed on CLOSE 2's question: JOIN-1 now, JOIN-2 after CL-5
+
+- CLOSE 2 asked: a dry run of the doors on its pre-join tip would measure the wrong tree and be redone;
+  may it join now? **Yes.** This supersedes my word of 23:31 that the join waits for CL-5's branch.
+- Order ruled: (1) AR-2b on its tip; (2) **JOIN-1**: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a,
+  PAGE-CURE d4380d2d2, PDF-CURE 737f630642 last, then the widened-register re-key and AR-25c; the sha
+  comes to me at once and the two acceptance readers start on it; (3) a PROVISIONAL size measure at
+  JOIN-1 (early stop at more than 1,024 raw bytes over; I brief the owner early); (4) U2's dry run on
+  JOIN-1; (5) **JOIN-2** when CL-5's branch is in: it descends from d4380d2d2 and 8c207b559 and merges
+  on top; CL-4 on the final 214; the FINAL size measure, the one the owner signs; the doors CL-5 moves
+  named. The security reader confirms JOIN-2. U3 waits for the owner's signature and my word.
+- Why two steps: CL-5 touches two files (migration 214 and the client's twin) and the players'
+  relationship lines; everything else the acceptance readers re-read is final at JOIN-1, so their
+  wall-clock is not spent waiting on it. They look at CL-5's delta afterwards.
