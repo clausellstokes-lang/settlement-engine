@@ -333,7 +333,10 @@ export function buildThreatAssessment(r) {
 
   const intColor = bandBarColor(scoreBand(scores.internal || 0)); // C-L7 (UPKEEP-9): the band its row prints
   const sl = safetyShownOf(r).label || 'Moderate';
-  let intA = 'Internal security: ' + sl + '. ';
+  // AR-6 (the chair's ruling of 2026-12-04; the lead-in for the owner's veto list, "Internal security: " -> "Safety: "): the
+  // line prints the SAFETY label, so its lead-in names that measure in the product's own word for it (the Overview's and the
+  // Defense section's "Safety" row), never the readiness row's name it sits under.
+  let intA = 'Safety: ' + sl + '. ';
   // TAIL-DISPLAY-CIVIC-2 (READ-ALL-3 29824): a plain "Dangerous" is the crime ratio's own band and names its danger; a
   // label that names its cause after a dash ("Dangerous — Monster Threat", "— Plague Conditions") has named it, and
   // "organised crime" beside it named another (the governance account's law, `governanceAccount.js :: adverseSafetyWord`).

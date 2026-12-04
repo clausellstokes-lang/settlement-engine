@@ -35,7 +35,8 @@ const CURED = [
   // r2s-famine-town-2's Legal row reads "None" (its town hall holds no court), so the court-without-gaol claim stands on
   // r2s-famine-town-0 ("Court only"), the same shape and crisis
   ['r2s-famine-town-0', 'Internal Security', 'There is a court', 'Cases are heard here, but there is almost nowhere to hold anyone.'],
-  ['r2s-plague_onset-thorp-0', 'Internal Security', 'organised crime', 'Internal security: Dangerous — Plague Unrest — Plague Conditions. No court and no gaol'],
+  // AR-6 (2026-12-04): the line's lead-in moves with its declared wording, "Internal security: " -> "Safety: "
+  ['r2s-plague_onset-thorp-0', 'Internal Security', 'organised crime', 'Safety: Dangerous — Plague Unrest — Plague Conditions. No court and no gaol'],
   ['r2s-occupied-thorp-1', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country; the danger here now is not from beasts.'],
   ['r2s-under_siege-town-0', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country; the danger here now is not from beasts.'],
   ['r2s-under_siege-town-2', 'Beasts & Monsters', 'The primary threats here are internal.', 'Few creatures trouble this country; the danger here now is not from beasts.'],
