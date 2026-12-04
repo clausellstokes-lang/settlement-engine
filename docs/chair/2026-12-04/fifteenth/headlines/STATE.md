@@ -80,5 +80,20 @@ passed by the call, not the section's list) is no longer read.
   (and magicDependency); otherwise absent. No new words.
 - Red first: AR-23 arms 2 of 2 red on the base; the mutant restoring the old read reds 2.
 
+## AFTER (CONFIRMED, executed 19:17–19:21 UTC on the five cures, the same 616 births and the same harness)
+AR-11 0 · AR-12 0 (no share word at all: 0) · AR-19 0 · AR-20 0 (and 0 goods named outside EXPORT POTENTIAL) · AR-23 0.
+The twenty named seeds: 0 of every unit. Novoichi: "Poor. Novoichi, a town of 757." / "Poor. Its top export is sacred
+wood." / "Export potential: pig iron and iron bars." / "Viable: Novoichi gets through the year." Kashikund "Poor. Kashikund,
+a hamlet of 93."; Quirigtlan "Prosperous. Its top export is healing waters; it grows more food than it eats."; Palaiopetra
+"Lightly defended: town walls, held by the town watch."; Uaxachuitz "Export potential: bread and animal feed. …";
+Kulubatl and Athenaarion print no calm clause.
+
+## STORED FIGURES THESE MOVE (named, NOT refreshed)
+- `tests/lint/stablePickIds.baseline.json` `pdf.headlines.economics`: four ids re-worded (AR-12; see above).
+- `scripts/census/sameness-census.register.json` rows "Viable: it feeds itself and needs no outside trade to survive."
+  (lines 2068, 12033) and "#, a thorpe of 0, has no crisis on its hands this season." (4870, 14835), and
+  `scripts/census/sameness-census.classes.json` lines 147–152 (the six tier forms of the calm clause): sentences that no
+  longer print.
+
 ## NEXT
-The census after (all five); the named seeds re-rendered; the stored figures read; then AR-21.
+The gate shard over the tests that read these heads; then AR-21.
