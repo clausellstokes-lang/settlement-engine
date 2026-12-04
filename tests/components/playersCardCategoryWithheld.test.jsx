@@ -156,6 +156,22 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
       expect(tabText(owner, {}), 'the owner\'s page').toContain(`Ruler${ruler.faction}Criminal`);
     }, 60_000);
   }
+  for (const [seed, dials] of CRIM.slice(0, 2)) {
+    it(`${seed} (${dials.settType}): on the players' page and the owner's preview a veiled row prints its name and nothing that classes it; the owner's page as before`, () => {
+      const owner = bornAt(seed, dials);
+      const ruler = (owner.powerStructure?.factions || []).find((f) => f.isGoverning);
+      expect(ruler && isVeiledPower(ruler) && ruler.modifier, 'anchored: a veiled ruler that carries a modifier').toBeTruthy();
+      const modifierOf = (record, props) => {
+        const { container } = render(<PowerTab powerStructure={record.powerStructure} settlement={record} narrativeNote={null} {...props} />);
+        const chip = container.querySelector('[data-testid="ruling-chain-modifier"]')?.textContent ?? null;
+        cleanup();
+        return chip;
+      };
+      expect(modifierOf(owner, {}), 'the owner\'s page').toBeTruthy();
+      expect(modifierOf(owner, { playerView: true }), 'the owner\'s preview').toBeNull();
+      expect(modifierOf(partyPageOf(owner), { publicDossier: true }), 'the players\' page').toBeNull();
+    }, 60_000);
+  }
   it('(i) one printed name, one chip: veiled rows read their name, every other row its own archetype', () => {
     const chips = new Map();
     const broken = [];

@@ -82,6 +82,28 @@ The Black Circle 9 / 20). Thieves' Guild keeps Criminal (its name reads so).
 OWNER'S PAGE: Power tab and People tab rendered (innerHTML) byte-equal, base vs cure, 210 of 210 births (slider raised).
 Red first / mutants: the ruler's chip arms red with the category read put back for a veiled row (6 red); (A'') red with
 the index's category word put back.
+AR-4 PUSHED: 08786afa49 (21:42 UTC), accepted.
+
+## AR-4m (the chair's ruling: on the players' page a veiled row prints its name and nothing that classes it)
+- `PowerTab.jsx :: RulingChainBlock`: on a reader's page (the players' page, the owner's preview) a ruler the veil classes
+  as veiled (`cardVeil.js :: isVeiledPower`, read) prints no modifier chip; every other ruler, and the owner's page, as before.
+| measure (700 births each) | Create page dials | slider raised |
+|---|---|---|
+| veiled rows carrying a modifier in the served row | 12 (all "corruption-riddled", all rulers) | 46 (same) |
+| the players' page printing it, before → after | 0 → 0 (the crime family's words need the hall-capture state, which the page strips) | 0 → 0 |
+| the owner's preview printing it ("criminal sway"), before → after | 12 → 0 | 46 → 0 |
+OWNER'S PAGE: Power and People tabs byte-equal, base vs cure, 210 of 210 births. Mutant (the condition removed): 2 red.
+THE SWEEP of a veiled row's other attributes on the players' page at rest (rendered by ACCEPT B's own player tool, three
+towns, and read from `PowerStrata.jsx`): chip — withheld to the printed name's (AR-4); modifier — withheld (above);
+description and crisis note — do not print (not in the served row); colour — does not print a class (by roster index);
+sort order and group — do not (by power, the record's order); section heading — the ruler sits under "The Seat and Its
+Contenders" as every ruler does; a veiled row that is not the ruler is never a contender (the coup model leaves criminal
+powers out): NAMED for a ruling, not cured; aria-labels — the name, the power figure, holds/contests: no class; tooltip —
+none; member line — none for a veiled row (the served memberships): the served side, not this unit; search index — the
+category word withheld (A''), no other word of the row (description, crisis note) is in the payload.
+OBSERVED, NOT A ROW ATTRIBUTE: the town's stability label ("Unstable (pervasive organized crime)") prints on the players'
+page; it is the town's grade, the class of AR-3, named there.
+
 `tests/lint` whole at AR-1 + AR-4 people (20:15 UTC): 8 files red; 7 of their reds are the base's own (run on
 9ef2cdc3a: factLayers, presumedThings, proseComposed, proseCorpusBytes, siteCoherenceRatchet, the others' rows). NEW,
 each a stored figure with its own door, NAMED and NOT moved:

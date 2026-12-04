@@ -11,7 +11,7 @@ import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
 import { PowerStrata } from './power/PowerStrata.jsx'; // X-50: one line, so no cited line moves
 import { rulingChainOf } from '../../../domain/dossier/powerStrata.js';
-import { governingModifierWordsOf } from '../../../domain/display/governingModifierWords.js';
+import { governingModifierWordsOf } from '../../../domain/display/governingModifierWords.js'; import { isVeiledPower } from '../../../domain/people/cardVeil.js'; import { governingFactionOf } from '../../../domain/rulingPower.js'; // AR-4m
 // THE POWER DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns the desk, the ladder rung and the governance paragraph.
 import { powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf, governanceAccountRead } from '../powerDeskRead.js';
@@ -88,7 +88,7 @@ function ChainRow({ label, children }) {
 
 /** §815 — the full RULING CHAIN: power → faction → named NPC, three legible
  *  rows of one answer ("Who runs this place?"), honest absence at each link. */
-function RulingChainBlock({ settlement }) {
+function RulingChainBlock({ settlement, reader = false }) {
   const mobile = useIsMobile();
   const chain = rulingChainOf(settlement);
   if (!chain.power && !chain.faction) return null;
@@ -104,7 +104,7 @@ function RulingChainBlock({ settlement }) {
   // "Governing authority" box is this chip on the power line. POWERS-13 (the bar's #272): never the
   // stored key ('mage-advised'); its plain words, and only where the town's record bears it out
   // (display/governingModifierWords.js), else no chip.
-  const governingModifier = chain.power ? governingModifierWordsOf(settlement) : '';
+  const governingModifier = chain.power && !(reader && veiledRulerOf(settlement)) ? governingModifierWordsOf(settlement) : ''; // AR-4m: on a reader's page a veiled ruler prints its name and nothing that classes it
   return (
     <div data-testid="ruling-chain" style={{
       background: swatch['#FAF8F4'], border: `1px solid ${swatch['#E0D0B0']}`,
@@ -279,7 +279,7 @@ export function PowerTab({ powerStructure:r, settlement:s, narrativeNote, public
       <NarrativeNote note={narrativeNote} />
 
       {/* ── §815 — THE RULING CHAIN (the one answer, first) ──────────────── */}
-      <RulingChainBlock settlement={s} />
+      <RulingChainBlock settlement={s} reader={publicDossier || playerView} />
 
       {/* ── PUBLIC LEGITIMACY BANNER ──────────────────────────────────────── */}
       {leg && (
@@ -534,3 +534,9 @@ export function PowerTab({ powerStructure:r, settlement:s, narrativeNote, public
 }
 
 export default React.memo(PowerTab);
+
+/** AR-4m: the governing row is one the veil classes as veiled (`cardVeil.js :: isVeiledPower`, read). @param {unknown} settlement @returns {boolean} */
+function veiledRulerOf(settlement) {
+  const ruler = governingFactionOf(/** @type {any} */ (settlement));
+  return !!ruler && isVeiledPower(ruler);
+}
