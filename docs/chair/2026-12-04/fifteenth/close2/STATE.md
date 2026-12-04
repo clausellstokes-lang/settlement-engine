@@ -150,10 +150,28 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   nearest "cannot be closed": ar-thorp-22 41 50 58 70 93 96, ar-hamlet-70 78 85, ar-village-1 12 55; e.g. ar-hamlet-70:
   "The walls see to what comes from outside; what trouble there is starts at home." beside it). No page says "stands open".
 
+## AR-9 — "Crime well-suppressed" prints only where the town's criminal reads agree — DONE
+- MEASURED: printed in 310 of 600 default births; beside a contrary read 57 (all a Criminal-opportunity grade Elevated or
+  worse; thorp 21, hamlet 22, village 4, town 9, city 1; 0 criminal seats); soak: 130 of 148 (2 with a criminal seat).
+- CURE (display only; AR-2's one reader of both print sites, src/domain/display/systemStateLinesShown.js): the volatility
+  driver is WITHHELD (absent) where seatLensOf (the power desk's seat read, DS-POW-5's input) answers `criminal` or the
+  Foundations' grade (deriveCausalState through foundationBandShown) is Elevated / Acute / Rampant. After: 0 beside a
+  contrary read; withheld 57 + 130; no other line moves.
+- deriveSystemState.js returned to its bytes before AR-2 (899ce2795): the reader spells the model's three lines, held equal
+  by the two readers' tests (the eager module stays untouched, as AR-25c asks).
+- Test systemStateCrimeDriverShown red at 6053bce1a (2/4); mutant (grade inverted, seat read dropped) 2/4. A criminal
+  seat lifts the causal grade on a real record, so the seat branch cannot be isolated on a birth (said in the test).
+  The 52 files reading the model or its print sites: green. Typechecks 167/1113. tests/lint: the line's four + the
+  tuning inventory (QUADRANT_TUNING's dependents gain the reader; by its door, no value moved) + the census (LAST).
+- NOT DONE: Amarpeth (w1-town-2) not re-rendered: its seed is not in the records I can reach (asked of the chair).
+- SIZES (sent to the chair 21:4xZ): over the owner's signed figures: first paint raw 1,215,874 (+92), gzip 388,722 (+60)
+  — the new shared lazy chunk's name in the entry's preload maps (index.js 486,804 -> 486,896), from AR-2 on; engine
+  chunk 938,488 (+12) and generation worker 2,761,302 (+12) — AR-5's gate read in generation code. Brotli 326,109 (under).
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
 ## U2 — door notes gathered (three read-only readers); dry run not started.
 
 ## NEXT
-- AR-9, AR-2b; then U2; then the join (AR-25c inside it) (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
+- AR-2b; then U2; then the join (AR-25c inside it). Sizes: the chair's call (a) buy back the +92 or (b) to the owner. (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
