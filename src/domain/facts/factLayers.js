@@ -110,8 +110,8 @@ export const LEAVES = Object.freeze({
   courtOrGaol: home('courtOrGaol', 2, ['availableServices', 'institutions', 'economicState'], { // FAULTS-DESKS (13d, FR6): `court sits` or the defence home's `prison`
     note: 'it reads the live roster\'s drawn services (layer 2) and a defence-home atom, which bundles the economy as every defence atom does',
   }),
-  sickCare: home('sickCare', 2, ['availableServices', 'institutions', 'economicState'], { // R24-A1 (CLOSE-7): a sick house by name or a resident service that tends the sick (`sickCare.js`)
-    note: 'it reads the live roster\'s drawn services (layer 2) and the defence home\'s `hospital` and `healer`, which bundle the economy as every defence atom does',
+  sickCare: home('sickCare', 4, ['availableServices', 'config', 'economicState', 'institutions', 'npcs', 'powerStructure', 'stress'], { // R24-A1 (CLOSE-7): a sick house by name or a resident service that tends the sick (`sickCare.js`); FAITH-CURE AR-15: and clergy who live here, the Medical Readiness row's "Clergy care"
+    note: 'it reads the live roster\'s drawn services and the defence home\'s `hospital` and `healer` (which bundle the economy as every defence atom does), and, since FAITH-CURE AR-15, the faith reading\'s house of worship and senior cleric and the ruler\'s kind (`clergyCareOf`): the cast, so layer 4',
   }),
   heresy: home('heresy', 4, ['economicState.safetyProfile']), // FAITH-CURE AR-10: the faith's stance on magic as the heresy flag gives it (`heresyStance.js`); the safety profile is a layer-3 stratum (its crime lines settle at assembly), so 4
   foodProduction: home('foodProduction', 5, [], { // CLOSE-7 THE MIRROR (R24d): the food capacity's band, read off the capacity profile a caller hands (`foodProduction.js`)

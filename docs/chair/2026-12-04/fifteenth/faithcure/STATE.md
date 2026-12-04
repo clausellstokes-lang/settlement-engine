@@ -122,6 +122,40 @@ variant in every grid culture; the faith views judged with the frozen list plus 
 - NOTE for the list: the drawn row's "The Heresy Trials is the explanation" reads a plural event name with "is" (a
   number-agreement line of the existing row, not touched).
 
+## AR-10c: NOT BUILT (measured; reported)
+
+- The occupation branch "The {event} ended, but the habits of occupation never fully left…" is one of THREE branches of the
+  closure POLITICAL_FLAVOR.catastrophic[0] (disaster / occupation / else), not one declared line. `crisis: occupied` exists,
+  but a declaration on the row refuses all three branches under an occupation.
+- Measured (1,200 births: ACCEPT A's Create config across six tiers, and the same with `occupied` forced): the occupation
+  branch beside a live occupation 0 and 0; the row's OTHER branches under an occupation 1 and 32, the towns a row-level
+  exclusion would move without carrying the pair. Needed to cure it narrowly: a per-branch declaration channel (CENSUS-2g's
+  "wave 2"), or splitting the row (CENSUS-2g measured a split as moving 166 of 1,000 births by the modulus: refused then).
+
+## AR-15: no "no healer" line where the Defense tab prints care (built; its own commit)
+
+- Measure (CONFIRMED, 600 births, ACCEPT A's Create config across six tiers): H2/H3/H7/H8/H9 beside a Medical Readiness
+  other than None: 6, all "Clergy care" (H2 2, H3 1, H7 1, H8 2). Why the exclusion missed: `sick care` read a sick house by
+  name or a resident service flagged tendsSick; the readiness row's "Clergy care" read `defenseDisplay.js :: clergyHere`
+  (a house of worship or senior cleric by the faith reading, or a priest ruler). (2) Readiness None beside a healing seller
+  and an H line: 0.
+- Built (granted 20:13 UTC): `clergyHere` moved UNCHANGED to `sickCare.js :: clergyCareOf`; `sickCareOf` reads it;
+  defenseDisplay.js's clergyHere delegates to it (its body and its import only). factLayers.js LEAVES `sickCare` 2 -> 4,
+  strata widened to config, npcs, powerStructure, stress (the faith reading and the ruler). The walker: "Tests 15 passed
+  (15)"; factLayers.register.json UNCHANGED. Readers of `sick care`: the five H lines (daily life, display) and the
+  coherence finder NOHEAL (`pageCensusFindings.js`, which fires where an H line prints beside sick care: 0 before, since the
+  fact was false in the six, and 0 after, since the lines are withheld; its detail names "a sick house by name" where the
+  care is clergy, a label of the finder's own, not touched). No leaf and no corpus pool reads it: no reader stranded below
+  layer 4.
+- Proof (CONFIRMED, against the AR-10 tip): the pairs 6 -> 0; printed outsider lines changed in exactly those 6 towns (each
+  now H4, H5 or H6, true where care is basic and short); the fact flips true in 85 towns, and only those 6 print
+  differently; births moved 0; the Medical Readiness bytes moved in 0 of 600; the fact and the readiness row now agree in
+  600 of 600 (85 disagreed before). Lipotsy re-rendered (ACCEPT A's tools): "A visitor who falls sick here will find no
+  healer to call on." 1 -> 0 on the owner's page, the players' page, the draft PDF and the canon PDF (one line each, now
+  "Care for the sick is short here, and people know better than to fall ill."); "Clergy care" unchanged; the session 0.
+- Guard: tests/domain/dailyLifeSickCareClergy.test.js: red on the AR-10 tip (2 of 4), green after; the mutant (the
+  clergy arm dropped from sickCareOf) reds 2.
+
 ## AR-13: the power that holds the seat is not told it stands outside it (built; its own commit)
 
 - Measure (CONFIRMED, before the cure): an advisory line on the card of the power the "Seat held by" row names: arcane pair
