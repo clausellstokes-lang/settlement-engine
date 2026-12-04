@@ -787,3 +787,18 @@ wording added). AR-16b: `tests/pdf/labelLadderParity.test.jsx` rung 2 pins Total
 the absence of the three status words at the strip; its title now reads "…at two registers, each
 correct, and not at the strip"; it reds on the old strip and when a count is put back. AR-22 next:
 the Defense row's stat will be ABSENT (the chapter already states the fact in words).
+
+### CL-3 built: `CLOSE2 CL-2+CL-3` at 899ce2795 (19:24 UTC on 2026-12-04)
+
+On `lane/close-2026-12-02` (CL-2 alone f2a243c71). By the builder's account (UNVERIFIED by the
+chair until READER CLOSE's delta): every head of the pending chain now holds the public sanitizer's
+guarantee. Standing test `pendingChainHeads`: red on cead7ba52's files 18 of 23, green 23 of 23;
+its mutants each red naming their head. The two roads' catalogues equal (415 functions, 56 rules,
+104 tables, 29 triggers); the owner's four queries read 0; the migration head is 214 with 10
+pending; `supabase/applied-head.json` untouched. `tests/security` 0 red; typechecks hold; lint
+the line's four; the lighting census 3990, moved last. Migration 214 is kept as the last re-lay.
+Two older tests touched without an assertion changed, by its account (closeHead214's controls
+re-keyed; gallerySanitizer R10/R11 loading 204's helpers first): given to the reader to judge.
+
+Sent to READER CLOSE: one verdict each, `DELTA CL-2`, `DELTA CL-3`, by its own harness, one head
+at a time. CLOSE 2 goes on to AR-2.
