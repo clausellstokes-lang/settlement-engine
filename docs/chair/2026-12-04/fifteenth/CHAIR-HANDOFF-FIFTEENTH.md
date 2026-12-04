@@ -987,3 +987,7 @@ PDF-CURE's report called itself done; the rulings on AR-25a, AR-25b and AR-14b h
 **Stored figures named for the last close:** `stablePickIds.baseline.json` (pdf.headlines.economics, 4 ids); sameness-census register rows 2068, 12033, 4870, 14835 and classes lines 147 to 152.
 
 **Next task given to the seat (docs only, no product code):** (A) `VETO-LIST-54-130.md` in the form of `docs/chair/2026-11-18/close/VETO-LIST-33-53.md`, every quoted sentence found by grep at the line's tip; (B) `PR-75-DESCRIPTION-DRAFT.md`, the description of 2026-11-18 brought up to today, with three marked gaps for the chair. Both under `docs/chair/2026-12-04/fifteenth/pr75/` on its branch; the chair takes them by path. Rule 13 restated to it.
+
+### 20:31 UTC on 2026-12-04 — AR-7's reading ruled: (B)
+
+CLOSE 2 asked which reading of "the PDF says what the Defense tab says" holds for the Economic Survival row. **Ruled (B), the smaller:** the PDF's own sentence stays; only where the desk's prosperity reader holds (prosperous or better) and money is late with no force does the row take the tab's words (the desk pool's prosperity-aware sentence, read from the pool, not copied), and never "Money is already short" there. Fallback if the import would pull the pool into a chunk it is not in today, or if the sentence would print twice in the PDF: the clause withheld and the rest printed. The builder measures the pair before and after on the 600 and names any other band whose words deny the printed prosperity.
