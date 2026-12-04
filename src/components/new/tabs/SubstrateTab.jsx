@@ -19,7 +19,7 @@ import InfoPill from '../../primitives/InfoPill.jsx';
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { statusCase, tokenCase } from '../labelLadder.js';
 import { useMemo } from 'react';
-import { causalBandWord, deriveCausalState, variablePolarity } from '../../../domain/causalState.js';
+import { causalBandWord, deriveCausalState, variablePolarity } from '../../../domain/causalState.js'; import { foundationRowsWithheld } from '../../../domain/display/foundationInputShown.js'; // AR-3
 import { activeConditionWords, conditionsSentence } from '../../../domain/display/conditionWords.js';
 import { humanizeToken } from '../../../domain/display/humanizeEngineTokens.js';
 import { deriveMagicRelianceView, magicRowsGated } from '../../../domain/display/dossierViewModel.js';
@@ -147,7 +147,7 @@ function siegeCrisisWord(settlement) {
 /**
  * @param {{ settlement: any }} props
  */
-export default function SubstrateTab({ settlement }) {
+export default function SubstrateTab({ settlement, reader = false }) {
   // THE PHONE PROSE FLOOR — the framing paragraph, the pressures callout and the
   // unassessed note. Bound above the early return so the hook order is stable;
   // the variable labels and their band pills keep their own steps.
@@ -159,7 +159,7 @@ export default function SubstrateTab({ settlement }) {
     // ONE PREDICATE, ASKED ONCE (lane MAGIC, chair ruling 1, 2026-11-03): the variable list
     // passes the shared magic gate, so "Magical stability" steps aside where magic does not
     // work instead of grading "Adequate" off a base of 50 that never read the switch.
-    return magicRowsGated(settlement, Object.entries(model.variables), ([key]) => key)
+    return magicRowsGated(settlement, Object.entries(model.variables).filter(([key]) => !foundationRowsWithheld(settlement, reader).has(key)), ([key]) => key) // AR-3: a row prints only where the page's record carries its input
       .map(([key, v]) => ({
         key,
         label: VAR_LABEL[key] || humanizeToken(key) || 'Recorded condition',
@@ -182,7 +182,7 @@ export default function SubstrateTab({ settlement }) {
         (BAND_RANK[a.band] ?? 5) - (BAND_RANK[b.band] ?? 5)
         || healthOrientedScore(a) - healthOrientedScore(b)
         || a.label.localeCompare(b.label));
-  }, [model, settlement]);
+  }, [model, settlement, reader]);
   // THE ONE RELIANCE READING (lane MAGIC, chair ruling 2): the same word the Overview and the
   // Magic tab print, from the one derivation; absent where magic does not work.
   const magicReliance = useMemo(() => deriveMagicRelianceView(settlement), [settlement]);

@@ -157,6 +157,26 @@ nothing a default share does not already say); (c) U2's shape reduces to today's
 (d) shipping the owner's grade at the save would tell what the veil withholds: rejected. Owner-side, not this unit: the
 owner's page itself prints such a pair in 6 + 2 of 700 (production 11 + 15).
 
+AR-3 RULED (22:22 UTC): BUILD (b). BUILT:
+- `display/foundationInputShown.js :: foundationRowsWithheld(record, reader)` — the ONE reader: on a reader's page whose
+  record lacks the input both rows read, the two rows (Criminal opportunity, Law & order) are withheld; none otherwise.
+- `SubstrateTab.jsx` asks it (`reader` from `OutputContainer.jsx`: `publicDossier || playerView`). The row count, the
+  columns and the order are read from the rows that print, so nothing is left empty or counted.
+| 700 births, Create page dials | before | after |
+|---|---|---|
+| players' rows whose grade differs from the owner's | 308 (Criminal opportunity 266, Law & order 42) | 1 (the one "Strength of the powers" row, seen before the cure too; not these two rows) |
+| players' rows contradicting the page's printed safety label | 17 towns | 0 |
+| owner's Foundations rows | — | identical on 700 of 700 |
+| other players' rows moved | — | 0 |
+| players' pages withholding the two rows | — | 700 of 700 (every default party-link page) |
+SWEEP: the Foundations tab is the one print of either row on a reader's page; the PDF's System State chapter is the
+owner's only; the search index, Table View and the Foundry export carry neither row. NAMED, NOT CHANGED (bound 3): the
+Viability Outlook's "keeps order" fact reads the law row's band (`dossierViewModel.js :: outlookFactsOf`).
+VETO LIST (wording): "Criminal opportunity" and "Law & order" are withheld on every default party-link page (700 of 700).
+Red first and mutant: `tests/components/bandPolarityDisplay.test.jsx` AR-3 arms, 5 red with the reader removed.
+ONE MEASURE ASKED: "Unstable (pervasive organized crime)" (the Power tab's stability label) prints on 35 of the 700
+players' pages (27 alone, 8 with "monsters on the roads"); production prints it on 32 of 700, all 32 on the same seeds.
+
 ## THE VETO LIST (the owner's), from this seat
 - AR-4 chips (players' page and the owner's preview), old → new, Create dials / slider raised: Criminal → Government
   25 / 124 (Council of Notables 11 / 64, Council of Syndics 9 / 29, Senate 5 / 31); Criminal → Other 34 / 43 (The Hidden
