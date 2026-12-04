@@ -514,3 +514,24 @@ predecessor's account ran out.
 Queues now. CLOSE 2: CL-2 + CL-3, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11,
 AR-12, AR-19, AR-20, AR-21, AR-17, AR-3's proposal. FAITH-CURE: AR-8 (+8b), AR-10, AR-13 (+13b
 proposal), AR-15. PDF-CURE: AR-14, AR-16, AR-18, AR-22, AR-14b's proposal.
+
+### AR-15b, NL-2, and the chair's rule for pre-existing stops (18:39 UTC on 2026-12-04)
+
+**AR-15b (ACCEPT A STOP-18, S1, CONFIRMED; NEW).** "Kitatang": Daily Life says "Those who work
+magic here have more asked of them than they can give"; the Defense chapter says "Arcane Support
+None — No arcane practitioners on the rolls". Cause: `src/data/dailyLife/outsiderImpressions.js`
+'services.magical' G0 needs only the `magic` atom. Ruling: the line declares its need of a
+practitioner through the reader that prints Arcane Support. To FAITH-CURE inside AR-15.
+
+**NL-2 (ACCEPT A STOP-19, S1 by plausibility, CONFIRMED; PRE-EXISTING in kind).** Mentor lines whose
+mentor is decades younger than the one mentored, by the same document's ages ("Il Huang", early
+twenties, "vouched for" the watch captain, late forties, whose "first post came from that word").
+Production has no age check either. NAMED LIMIT for this release: the cure is in how relationships
+are generated and would move every new town. First on the list after deploy.
+
+**The rule I am applying, said once.** A stop that is NEW on the release or worse than production
+is cured before release, or its premise is measured and I rule. A stop that production ALSO prints
+is cured now only when the cure is one reader or one line in display code (AR-6, AR-16, AR-18,
+AR-22); when its cure is in generation or across catalogues it is a NAMED LIMIT, listed for the
+owner with the reader's examples, and heads the list after deploy (NL-1, NL-2). The owner's bar is
+his; this cut is the chair's and his to veto.
