@@ -51,5 +51,18 @@ is not keyed into, so no share read is in hand.
   (`node scripts/stable-pick-ids-door.mjs --write`) re-banks them.
 - Red first: AR-12 arms 2 of 2 red on the base; green after; the mutant restoring 'official' reds 2.
 
+### AR-19 — the viability head takes the band of the verdict printed under it (CONFIRMED red first, cure, two mutants)
+The band is read from the token of the slice's `summary` (deriveViability's, the line the chapter prints under the head,
+token stripped by `viabilityFilter.js`). The old last line is WITHHELD: "feeds itself and needs no outside trade" may print
+only where the verdict's reader says the town buys in nothing, and that fact (`outlookFactsOf(...).buysIn`, read off the
+record) is NOT in the viability slice. So in the self-sufficient band, in a band the head's table lacks, or where the band's
+own figure is absent here, the head is the verdict line's own first clause.
+- OLD: `Viable: it feeds itself and needs no outside trade to survive.`
+- NEW: `Viable: <the verdict line's first clause>.` e.g. Novoichi `Viable: Novoichi gets through the year.`;
+  `Viable: Caercombe feeds itself and pays its own way.`; no verdict line at all: `Viable.`
+- The strained and dependent lines are unchanged where the verdict's band is theirs and their own figure stands (census:
+  bands agree in every such town).
+- Red first: AR-19 arms 3 of 3 red on the base. Mutant A (the old last line) reds 3; mutant B (the band ignored) reds 1.
+
 ## NEXT
-AR-19, AR-20, AR-23; then the census after; then AR-21.
+AR-20, AR-23; then the census after; then AR-21.

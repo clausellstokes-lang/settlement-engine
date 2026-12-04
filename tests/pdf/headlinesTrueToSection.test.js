@@ -68,3 +68,54 @@ describe('AR-12: the top export named as the cover names it, no share', () => {
     }
   });
 });
+
+// ── AR-19: the viability head against its own verdict ───────────────────────────────────────────────────────────────
+// The head takes its band from the reader that writes the verdict line under it (the slice's `summary`, deriveViability's,
+// whose token the chapter strips: viabilityFilter.js). "It feeds itself and needs no outside trade" may print only where
+// that reader says the town buys in nothing; the slice carries no such fact (the Outlook's `buysIn` reads the record), so
+// in the self-sufficient band, and in any band the head's table lacks, the head is the verdict's own first clause.
+import { viabilityHeadline } from '../../src/pdf/lib/headlines.js';
+
+describe('AR-19: the viability head reads the band of the verdict printed under it', () => {
+  const NOVOICHI = 'VIABLE: Novoichi gets through the year, buying in some of what its own land and trades do not provide.';
+  it('Novoichi (ACCEPT A w1-town-1): no "needs no outside trade" over a verdict that buys in', () => {
+    const h = viabilityHeadline({ viable: true, verdict: 'viable', summary: NOVOICHI, metrics: { foodBalance: {}, dependencyCount: 0 } });
+    expect(h).toBe('Viable: Novoichi gets through the year.');
+  });
+  it('every self-sufficient verdict line: the head is its first clause, never the old line', () => {
+    const lines = [
+      ['Caercombe feeds itself and pays its own way.', 'Caercombe feeds itself and pays its own way'],
+      ['Kell grows what it eats and makes what it needs, and owes no one for either.', 'Kell grows what it eats and makes what it needs'],
+      ['Nothing Kell needs to get through the year has to come from outside.', 'Nothing Kell needs to get through the year has to come from outside'],
+      ['Kell feeds itself and pays its way, and buys in some of what it cannot make for itself.', 'Kell feeds itself and pays its way'],
+      ['What Kell eats it grows, and what it spends it earns; some of what it uses is bought in.', 'What Kell eats it grows'],
+      ['Kell gets through the year on its own land and trades, and goes without what they do not provide.', 'Kell gets through the year on its own land and trades'],
+    ];
+    for (const [line, clause] of lines) {
+      const h = viabilityHeadline({ viable: true, verdict: 'viable', summary: `VIABLE: ${line}`, metrics: {} });
+      expect(h).toBe(`Viable: ${clause}.`);
+    }
+  });
+  it('the strained and dependent bands keep their lines where the head\'s own figure stands; a band the table lacks prints its first clause', () => {
+    expect(viabilityHeadline({ viable: true, summary: 'VIABLE BUT STRAINED: Kell grows less than it eats, and part of the difference arrives by road.',
+      metrics: { foodBalance: { deficit: 4, importCoverage: 9, rawDeficit: 13, importChannel: 'road trade' } } }))
+      .toBe('Viable, but it cannot feed itself: most of the food it lacks comes in by road trade.');
+    expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Kell can stand, but only while grain keeps arriving and the routes that bring it stay open.',
+      metrics: { dependencyCount: 2 } })).toBe('Viable, as long as the two trade routes it depends on stay open.');
+    // the verdict says dependent, the head's own count is absent: the verdict's first clause, never "feeds itself"
+    expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Kell can stand, but only while grain keeps arriving.', metrics: {} }))
+      .toBe('Viable: Kell can stand.');
+    expect(viabilityHeadline({ viable: true, summary: '△ VIABLE WITH PROVISIONING STRAIN: Kell eats into its stores each winter.', metrics: {} }))
+      .toBe('Viable: Kell eats into its stores each winter.');
+    // the head's own figures say another band than the verdict printed under it: the verdict's band wins
+    expect(viabilityHeadline({ viable: true, summary: 'VIABLE: Kell feeds itself and pays its own way.', metrics: { dependencyCount: 3, foodBalance: { deficit: 2, importCoverage: 2, rawDeficit: 2 } } }))
+      .toBe('Viable: Kell feeds itself and pays its own way.');
+    expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Kell can stand, but only while grain keeps arriving.', metrics: { dependencyCount: 1, foodBalance: { deficit: 2, importCoverage: 2, rawDeficit: 2 } } }))
+      .toBe('Viable, as long as the one trade route it depends on stays open.');
+    // no verdict line at all: nothing the head could claim beyond the band word
+    expect(viabilityHeadline({ viable: true, metrics: {} })).toBe('Viable.');
+    for (const v of [{ viable: true, summary: NOVOICHI, metrics: {} }, { viable: true, metrics: {} }, { viable: true, summary: 'VIABLE: Kell feeds itself and pays its own way.', metrics: { dependencyCount: 0 } }]) {
+      expect(String(viabilityHeadline(v))).not.toMatch(/needs no outside trade/); // anchored: the exact forms are asserted above
+    }
+  });
+});

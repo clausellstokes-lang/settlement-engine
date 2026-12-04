@@ -11,6 +11,7 @@
  */
 import { cap, humanize, label as labelOf } from './format.js';
 import { coverageRatioPct } from './foodCoverage.js';
+import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js'; // AR-19: the verdict line as the chapter prints it
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
 import { withPowerSentenceNames, powerSentenceName } from '../../domain/display/powerSentenceName.js';
@@ -373,32 +374,45 @@ export function resourcesHeadline(resources) {
 }
 
 // ── Viability ──────────────────────────────────────────────────────────────
+/** The band token the verdict line opens with ("VIABLE BUT STRAINED: …"), which the chapter strips before printing it. */
+const VERDICT_BAND = /^\s*[✗✓△]?\s*(NOT VIABLE|VIABLE(?: [A-Z][A-Z ]*)?)\s*:/;
+
 export function viabilityHeadline(viability) {
   if (!viability) return null;
   // THE VERDICT FIRST ("Viable,"), then the ONE reason in plain words, from the record's own
   // food balance, dependency count and first critical issue. The lowercase enum ("viable.") and
   // the verdict printed twice were machinery (STYLE-AUDIT §2a #4); the chapter keeps the summary.
-  const notViable = viability.viable === false || viability.verdict === 'notViable';
+  // AR-19 (the fifteenth chair's acceptance read, 2026-12-04): THE BAND IS THE VERDICT LINE'S. The chapter prints the
+  // slice's `summary` (deriveViability's, its token stripped) under this head, so the head reads that line's band and
+  // never a band of its own; "it feeds itself and needs no outside trade" (old last line) is WITHHELD: it may print only
+  // where the verdict's reader says the town buys in nothing, and that fact (`buysIn`) is not in the slice. In the
+  // self-sufficient band, in a band the head's table lacks, or where the band's own figure is absent here, the head is the
+  // verdict line's own first clause.
+  const summary = String(viability.summary || '');
+  const band = VERDICT_BAND.exec(summary)?.[1]?.trim() ?? null;
+  const verdictLine = trimViabilitySummary(stripViabilityToken(summary));
+  const firstClause = verdictLine.split(/[,;:]\s/)[0].trim().replace(/\.$/, '');
+  const notViable = band ? band === 'NOT VIABLE' : (viability.viable === false || viability.verdict === 'notViable');
   if (notViable) {
     const issues = viability.criticalIssues || [];
     const first = String(issues[0]?.description || issues[0]?.message || '').trim().replace(/\.$/, '');
     const more = issues.length > 1 ? ` ${capFirst(countWord(issues.length - 1))} more problem${issues.length - 1 === 1 ? '' : 's'} as grave stand${issues.length - 1 === 1 ? 's' : ''} behind it.` : '';
     return first ? `Not viable. ${capFirst(first)}.${more}` : 'Not viable: it cannot last as it stands.';
   }
-  if (viability.viable !== true && !viability.verdict) return null;
+  if (!band && viability.viable !== true && !viability.verdict) return null;
   const fb = viability.metrics?.foodBalance || {};
   const deps = viability.metrics?.dependencyCount || 0;
-  if (fb.deficit > 0) {
+  if ((band ? band === 'VIABLE BUT STRAINED' : true) && fb.deficit > 0) {
     const shareWords = coverageWords(coverageRatioPct(fb.importCoverage, fb.rawDeficit) ?? 0);
     const channel = fb.importChannel ? plainName(fb.importChannel) : 'trade';
     return shareWords
       ? `Viable, but it cannot feed itself: ${shareWords} of the food it lacks comes in by ${channel}.`
       : 'Viable, but it cannot feed itself, and nothing comes in to close the gap; it lives on its stores.';
   }
-  if (deps > 0) {
+  if ((band ? band === 'VIABLE WITH CRITICAL DEPENDENCIES' : true) && deps > 0) {
     return `Viable, as long as the ${countWord(deps)} trade ${deps === 1 ? 'route it depends on stays' : 'routes it depends on stay'} open.`;
   }
-  return 'Viable: it feeds itself and needs no outside trade to survive.';
+  return firstClause ? `Viable: ${firstClause}.` : 'Viable.';
 }
 
 export function viabilityTone(viability) {
