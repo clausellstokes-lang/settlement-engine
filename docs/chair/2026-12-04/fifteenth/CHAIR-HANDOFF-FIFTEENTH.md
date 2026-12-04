@@ -1080,3 +1080,11 @@ Judged at 899ce2795, by execution or by reading as the reader marks each (detail
 **The owner's order gains a step.** The fourteenth chair made "the owner's first rename statement" (the stored old default realm names) a RELEASE STEP, after the deploy; its text went to that chair by message and is in no repository. This chair does not hold it. READER CLOSE is asked to rebuild it from the code's own shape, rehearse it over the whole chain at head 214, and put it in its final as a numbered step with what it prints, what it misses by design, and where it sits. It is SQL on the hosted database: the owner's hand alone.
 
 Also recorded: one function the tenth chair's grants record already names is closed at the push by 212 and 213; one more reason the chain 205 to 214 goes in one push.
+
+### 21:09 UTC on 2026-12-04 — AR-4's powers half: the chair's ruling (A) WITHDRAWN; (A′) ruled
+
+**The chair's error, said out loud:** (A) as ruled at 19:39 UTC ("every players' chip reads the printed name") was ruled before the measure. PAGE-CURE measured it: it moves 500 rows in 345 of 700 towns and makes ordinary powers wrong (Craft Guilds Merchant → Craft 147; Royal Authority Government → Noble 45; The Order of the Watch Military → Religious 13; and so on), worse than production for no reason. The builder stopped and asked. Withdrawn.
+
+**Ruled (A′) with (A″) and one tightening:** the name-only chip applies only to rows the page's own veil rule classes as veiled (read from `cardVeil.js`, not restated); every other row keeps its chip byte for byte; for those rows the players' search index carries no category word; and a veiled row's chip must equal the chip an unveiled power printing the same name would show (the civic names take their civic chip, read from the rename's own table), proved both on the corpus and by construction. Stop if a name cannot be made to hold without a new table.
+
+**Accepted from the builder:** the owner's page keeps its line on a card with an empty role (arm added; no editor path saves an empty role; 0 of 128 fixtures); a town saved before the AR-1 cure keeps its stored players' paragraph until it is saved again (no stamp exists on production today).
