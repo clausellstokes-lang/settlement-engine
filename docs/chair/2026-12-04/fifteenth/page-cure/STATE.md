@@ -35,3 +35,35 @@ generation figure: owner records are byte-equal.
 
 NOT CHECKED: the server's SQL sanitizer (not touched; the page record is byte-equal); the census doors themselves
 (the release's last close runs them).
+
+AR-1 PUSHED: bc449d37b (19:37 UTC), reported.
+
+## AR-4 (the chair's ruling: on a players' page no printed label tells the category of a person or a power whose role,
+house or nature the same page's veil withholds; the veil's floor unchanged; the cure at the print)
+
+PEOPLE (built): `src/domain/display/cardCategoryShown.js :: cardCategoryShownOf` is the print's one reader: a card that
+carries no role prints no category. Asked by the People card (`npcComponents.jsx :: NPCInlineCard`: the archetype line
+is never inferred from a withheld category; the card's category colour) and the Summary's Key Figures stripe
+(`SummaryTab.jsx`). Imports ride an existing line, so no line a ratchet cites moves.
+| measure (700 births each) | before | after |
+|---|---|---|
+| Create page dials: towns / cards printing "<Category> archetype" for a person with no role | 279 / 1,071 (all "Criminal") | 0 |
+| criminal slider raised | 341 / 1,514 | 0 |
+| a person shown with a role printing an archetype line | 0 | 0 |
+| owner's cards with no role (where the reader could move the owner's page) | 0 of every card in 1,400 births | — |
+Red first: `tests/components/playersCardCategoryWithheld.test.jsx` 5 of 5 red with the base's card, 7 of 7 green.
+The card's colour is asserted through the reader only (not by a rendered style).
+SWEEP (people): the dossier search indexes no person's category; the relationship cards print roles, not
+categories; the group headings of the People tab are powers, not categories; the PDF is the owner's only.
+
+POWERS: a question to the chair (19:4x UTC): the Power tab's chip and the dossier search's index read a power's
+category (`dossierSearch.js` indexes `faction.category`, so a search for the word finds the row). Two print shapes put
+to the chair; HOLDING for the word.
+
+`tests/lint` whole at AR-1 + AR-4 people (20:15 UTC): 8 files red; 7 of their reds are the base's own (run on
+9ef2cdc3a: factLayers, presumedThings, proseComposed, proseCorpusBytes, siteCoherenceRatchet, the others' rows). NEW,
+each a stored figure with its own door, NAMED and NOT moved:
+- `tests/lint/sovereigntyLightingContract.walker.test.js` CENSUS.files 3,988 → 3,990 (the two new test files of AR-1
+  and AR-4; the lighting census moves LAST, at the close).
+- `docs/content/wiring-census.json` (`scripts/wiring-census.mjs --dry`): the STAMP alone; 0 rows, 0 bytes of rows.
+The seed-loop walker's one new row (this unit's test) is cured in the test (collected), not recorded.

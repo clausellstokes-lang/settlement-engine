@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
 import { FS, swatch, MUTED, EMPTY_VALUE, ANCHOR_OFFSET } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { TIER_LABELS, catColor } from './design';
@@ -289,7 +289,7 @@ function SummaryTab({ settlement:r }) {
             {topNPCs.map((v,i)=>{
               const traits=normalizeNpcTraits(v);
               const visibleTraits=traits.filter(t=>t.visibility!=='gm').slice(0,5);
-              const catCol=catColor(v.category)||gold;
+              const catCol=catColor(cardCategoryShownOf(v))||gold; // AR-4: no category colour for a card that withholds its role
               return <div id={entityAnchor('npc', v)} key={i} style={{display:'flex',gap:8,alignItems:'flex-start',padding:'6px 0',borderBottom:i<topNPCs.length-2||isMobile?'1px solid #f0ead8':'none',scrollMarginTop:ANCHOR_OFFSET}}>
                 <div style={{width:3,background:catCol,alignSelf:'stretch',flexShrink:0,minHeight:32}}/>
                 <div style={{flex:1,minWidth:0}}>
