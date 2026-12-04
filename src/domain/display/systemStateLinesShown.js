@@ -16,7 +16,36 @@
  */
 import { exportsAsPrinted } from './tradeListDisplay.js';
 import { deriveExportPosture } from './exportPosture.js';
-import { SINGLE_EXPORT_RISK, diversifiedExportsLine } from '../state/deriveSystemState.js';
+// THE STATE MODEL'S OWN WORDS (state/deriveSystemState.js writes these three lines). They are spelled here, not imported
+// from that module: it is EAGER (first paint), and an export added there costs first-paint bytes over the owner's signed
+// figure (measured at AR-2: +89 B raw). tests/domain/systemStateExportLinesShown.test.js and
+// tests/domain/systemStateCrimeDriverShown.test.js hold them equal to what the model writes on real births.
+const SINGLE_EXPORT_RISK = 'Single-export dependency';
+/** @param {number} n @returns {string} */
+const diversifiedExportsLine = (n) => `Diversified exports (${n})`;
+const CRIME_SUPPRESSED_DRIVER = 'Crime well-suppressed';
+import { seatLensOf } from '../spatial/cohesionWeave.js';
+import { deriveCausalState } from '../causalState.js';
+import { foundationBandShown } from './foundationBandShown.js';
+
+/** The Criminal-opportunity bands the Foundations print as Elevated or worse (Elevated, Acute, Rampant). */
+const CRIME_ELEVATED = new Set(['strained', 'critical', 'collapsed']);
+
+/**
+ * AR-9 (the chair's ruling of 2026-12-04; vetoable by the owner): "Crime well-suppressed" prints only where the town's
+ * own criminal reads agree. It is WITHHELD (absent, not reworded) where the governing power is of the criminal kind, as
+ * the power desk reads the seat (`spatial/cohesionWeave.js :: seatLensOf`, DS-POW-5's ruling-power input), and where the
+ * Foundations print the Criminal-opportunity grade Elevated or worse (`causalState.js :: deriveCausalState` through
+ * `foundationBandShown.js`, the PDF's and the page's one reading). No second derivation, no new threshold.
+ * @param {object} settlement @returns {boolean}
+ */
+function crimeReadsContrary(settlement) {
+  const s = /** @type {Parameters<typeof seatLensOf>[0]} */ (settlement);
+  if (seatLensOf(s)?.rulingPower === 'criminal') return true;
+  const causal = deriveCausalState(/** @type {Parameters<typeof deriveCausalState>[0]} */ (settlement));
+  const band = causal?.variables?.criminal_opportunity?.band || 'adequate';
+  return CRIME_ELEVATED.has(foundationBandShown(/** @type {Parameters<typeof foundationBandShown>[0]} */ (settlement), 'criminal_opportunity', band));
+}
 
 const DIVERSIFIED = /^Diversified exports \(\d+\)$/;
 
@@ -29,7 +58,12 @@ const DIVERSIFIED = /^Diversified exports \(\d+\)$/;
 export function dimensionLinesShown(key, dim, settlement) {
   const drivers = (Array.isArray(dim?.drivers) ? dim.drivers : []).map(String);
   const risks = (Array.isArray(dim?.risks) ? dim.risks : []).map(String);
-  if (key !== 'resilience' || !settlement || typeof settlement !== 'object') return { drivers, risks };
+  if (!settlement || typeof settlement !== 'object') return { drivers, risks };
+  if (key === 'volatility') {
+    return drivers.includes(CRIME_SUPPRESSED_DRIVER) && crimeReadsContrary(settlement)
+      ? { drivers: drivers.filter((d) => d !== CRIME_SUPPRESSED_DRIVER), risks } : { drivers, risks };
+  }
+  if (key !== 'resilience') return { drivers, risks };
   const s = /** @type {Parameters<typeof exportsAsPrinted>[0]} */ (settlement);
   if (deriveExportPosture(/** @type {Parameters<typeof deriveExportPosture>[0]} */ (settlement)).count === 0) return { drivers, risks };
   const shown = exportsAsPrinted(s).length;
