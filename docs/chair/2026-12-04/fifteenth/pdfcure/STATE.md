@@ -27,8 +27,29 @@ through `printRecordOf(normalizeSettlement(town), owner)` and `buildViewModel`, 
 - Neighbouring tests run by name, green: 12 files, 153 tests (the Services readers in tests/pdf and the lint walkers).
 - Stored figures moved: none found (no view-model slice touched; `goldenViewModel` unread by the change).
 
-## AR-16, AR-18 — not started.
+AR-14 pushed at ac50831f5f, hook green; reported to the chair.
+
+## AR-16 — the institutions health strip always reads 0 / 0 / 0 (CONFIRMED; THE FALLBACK)
+
+- WHY THE FALLBACK: the tab's tag is `InstitutionsTab.jsx :: houseStatus` + `statusOf` over
+  `setsWithMarkedHousesWorse(computeChainSets(...))`, where `computeChainSets` lives in `src/components/new/tabHelpers.js`
+  (the print may not import src/components: tests/architecture/layerBoundaries.test.js), plus the tab's per-house join
+  (`institutionsWithServices`): more than one function and its helper.
+- MEASURED (base): 600 of 600 PDFs print 0 / 0 / 0; in 323 of them the tab tags at least one house.
+- CURE: `src/pdf/sections/Institutions.jsx`: the strip prints "Total N · Categories N"; the three counts are withheld.
+  `servicesSlice` is untouched (its `totals` three counts now have no reader: the chair may rule them out; doing so moves
+  the view-model golden).
+- RED FIRST: `tests/pdf/pdfCureInstitutionsStrip.test.jsx` (Palaiopetra, Novoichi; each asserts the tab tags houses there):
+  2/2 red on base, green after; mutant (one count put back): 2/2 red.
+- RE-RENDERED (both variants, same fingerprints): Palaiopetra (w1-town-5, ebf2fab1e2a606d9) "Total 35 · Categories 8 ·
+  Impaired 0 · Degraded 0 · Vulnerable 0" → "Total 35 · Categories 8"; Novoichi "Total 24 · Categories 6 · 0 · 0 · 0" →
+  "Total 24 · Categories 6".
+- AFTER (600): the three counts absent in all 600.
+- RED ONLY BECAUSE OF THIS NAMED CHANGE (not weakened, not edited; the chair's to rule):
+  `tests/pdf/labelLadderParity.test.jsx` › "the institutions chapter says IMPAIRED, REDUCED and VULNERABLE at three
+  registers, each correct": its rung-2 arm pins the strip's Impaired / Degraded / Vulnerable columns, on a hand-built slice.
+- Neighbouring tests by name (the 13 files that read sections/Institutions, and layerBoundaries): 181 passed, that 1 red.
 
 ## NEXT
 
-AR-16 (the fallback, see below), then AR-18.
+AR-18.
