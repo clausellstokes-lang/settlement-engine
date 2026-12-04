@@ -159,3 +159,10 @@ cures, expected red at 9ef2cdc3a.
   reads** (F5's own reader, no second test); 600 births before and after; every other sentence about the walls' effect
   swept; it moves births (a stored sentence): the count and every stored figure it will move NAMED, none moved.
   PAGE-CURE's order: AR-1, AR-4, AR-2, AR-5, then AR-3's proposal.
+- 18:00 UTC on 2026-12-04: **ACCEPT READ A's STOP 4 (18:00; S1 by the letter; CONFIRMED by re-render; PRE-EXISTING: production prints it too;
+  all 10 of its towns); RULING AR-6, to PAGE-CURE after AR-5.** The PDF's THREAT ASSESSMENT prints "Internal Security
+  Weak" and, on the next line, "Internal security: Safe. No court and no gaol; ..." (`threatAssessment.js :: intA`
+  prints the SAFETY label under the internal-readiness band's name). Two measures, one name: neither grade is wrong, the
+  second line is misnamed. **AR-6: the second line's lead-in names the measure it prints, in the word the product
+  already uses for that grade** (no new vocabulary); its pin moves with the declared wording; the changed lead-in is
+  NAMED FOR THE OWNER'S VETO LIST; every other caller swept; births proven unmoved.
