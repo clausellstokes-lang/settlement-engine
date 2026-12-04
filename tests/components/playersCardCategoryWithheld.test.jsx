@@ -87,7 +87,7 @@ describe('2. the reader', () => {
     cleanup();
     const reader = render(<NPCInlineCard npc={card} settlement={{ npcs: [card] }} pinnedIds={new Set()} reader />).container.textContent || '';
     expect(reader, 'anchored: the card renders').toContain('Ada Vey');
-    expect(reader).not.toContain('archetype');
+    expect(reader).not.toContain('archetype'); // anchored: the same render prints the card's name (the line above)
   });
   it('every card the owner holds shows its own category (the owner\'s page unmoved)', () => {
     const failures = collectSeedFailures(NAMED, ([seed, tier]) => {
@@ -112,7 +112,7 @@ describe('AR-17 · a players\' card with no sex in hand', () => {
     const { container } = render(<NPCInlineCard npc={card} settlement={place} pinnedIds={new Set()} />);
     const text = container.textContent || '';
     expect(text, 'anchored: the card is rendered').toContain('Asha Rao');
-    expect(text).not.toMatch(/Maharaja|Maharani/);
+    expect(text).not.toMatch(/Maharaja|Maharani/); // anchored: the same render prints the card's name (the line above)
     expect(container.querySelector('[data-testid="npc-role"]')?.textContent).toBe('the monarch');
   });
   it('the owner\'s card, with the sex in hand, keeps her form', () => {
@@ -151,7 +151,7 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
       expect(chip, 'anchored').toBe('Government');
       const players = tabText(page, { publicDossier: true });
       expect(players).toContain(`Ruler${ruler.faction}${chip}`);
-      expect(players).not.toContain(`Ruler${ruler.faction}Criminal`);
+      expect(players).not.toContain(`Ruler${ruler.faction}Criminal`); // anchored: the same text holds the ruler's row with its printed name's chip (the line above)
       expect(tabText(owner, { playerView: true }), 'the owner\'s preview').toContain(`Ruler${ruler.faction}${chip}`);
       expect(tabText(owner, {}), 'the owner\'s page').toContain(`Ruler${ruler.faction}Criminal`);
     }, 60_000);
@@ -214,7 +214,7 @@ describe('AR-4 · the players\' chip of a veiled power reads its printed name', 
     for (const o of players) {
       const f = rows.get(o.raw?.faction);
       if (!f) continue;
-      if (isVeiledPower(f)) { veiled += 1; expect(textOf(o), f.faction).not.toContain('criminal'); }
+      if (isVeiledPower(f)) { veiled += 1; expect(textOf(o), f.faction).not.toContain('criminal'); } // anchored: the owner's index of the same rows holds the word (asserted below)
       else if (f.category) expect(textOf(o), f.faction).toContain(String(f.category).toLowerCase());
     }
     expect(veiled, 'anchored').toBeGreaterThan(0);
