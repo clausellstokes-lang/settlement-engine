@@ -14,9 +14,22 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   (proseComposed, proseCorpusBytes x2, siteCoherenceRatchet); the lighting census walker green (did not move);
   typecheck:ratchet 0 (167/167), typecheck:domain:strict 0 (1113/1113).
 
-## CL-2 — the security cure (the chair's ruling, before U2): NOT STARTED at this push.
+## CL-2 — the security cure (the chair's ruling, before U2) — IN PROGRESS
+- MEASURED (executed): reproduced on PGlite (whole chain, anon) and the client: 6 of 6 constructed cases.
+- The carries of 204 enumerated: LL-5 (second home, by name), LL-10 roster (reads the retired top-level grouping; no
+  served record carries it), LL-10 tie roles (by id), the crisis copy (by type), LL-9 (b) tension (by the root
+  ledger's original). Only LL-9 (b) compared a served leaf with a raw one.
+- SHAPE CHOSEN, by measurement: the carries run on the projection BEFORE the root pass; the pass runs over the result.
+  Shape B (mask both sides, carry after) also cures the tension but drops a house's current desc when two hidden
+  names mask to one house name (measured on the client); A carries it exactly. A moves one call on each side.
+- commits: 5cc8428be (the test, RED at 9ef2cdc3a: 12 of 15) · 1bed2c687 (214 + publicSafe.js). Green: the test,
+  closeHead214, ledgerLeak, ledgerLeakSql 62/62. Mutants killed: order put back (server 6, client 12); mask kept off
+  the carried tie (server 3, client 5).
+- RUNNING: tests/security whole. NEXT: the 77 projection-reading files outside tests/security; the rehearsal; the 60
+  births vs f4d5d3e1f; typechecks; mutation manifest row (+ the closeHead214 rationale's EQUIVALENT corrected);
+  lighting census LAST.
 
 ## U2 — door notes gathered (three read-only readers); dry run not started.
 
 ## NEXT
-- push U1; `CLOSE2 U1 <sha>`; then CL-2 (measure, red first on PGlite and the client, the cure in 214 and toPublicSafe).
+- finish CL-2's gates, ONE push, `CLOSE2 CL-2 <sha>`; then U2.
