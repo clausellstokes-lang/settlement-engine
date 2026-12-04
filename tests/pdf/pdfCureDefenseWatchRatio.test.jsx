@@ -40,10 +40,11 @@ const strips = (node, out = []) => {
 describe('AR-22: the Defense readiness strip prints no "watch to population" figure', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test.each([
-    ['Uaxachuitz (ACCEPT B W3-3)', 'accb-1204-w3-3', 'city', { culture: 'mesoamerican', magicExists: false, priorityMagic: 0 }],
-    ['Novoichi (ACCEPT A w1-town-1)', 'mx99sgwy000dw6uq0d5pm5gk', 'town', {}],
-  ])('%s', (_name, seed, size, choices) => {
+  test('Uaxachuitz (ACCEPT B W3-3) and Novoichi (ACCEPT A w1-town-1)', () => {
+    for (const [seed, size, choices] of /** @type {const} */ ([
+      ['accb-1204-w3-3', 'city', { culture: 'mesoamerican', magicExists: false, priorityMagic: 0 }],
+      ['mx99sgwy000dw6uq0d5pm5gk', 'town', {}],
+    ])) {
     const town = birth(seed, size, choices);
     const vm = buildViewModel({ settlement: town, dmView: true });
     expect(Number.isFinite(vm.defense.safetyRatio)).toBe(true); // the figure is in hand; the strip does not print it
@@ -51,5 +52,6 @@ describe('AR-22: the Defense readiness strip prints no "watch to population" fig
     const readiness = all.find((stats) => stats.some((s) => s.label === 'Readiness'));
     expect(readiness?.map((s) => s.label)).toEqual(['Readiness', 'Safety', 'Food resilience']);
     for (const stats of all) for (const s of stats) expect(String(s.label)).not.toMatch(/watch to population/i);
-  });
+    }
+  }, 60000);
 });

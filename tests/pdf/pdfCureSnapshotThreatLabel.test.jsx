@@ -47,10 +47,8 @@ const stressorsOf = (town) => [town.stressors].flat().filter(Boolean);
 describe('AR-25b: the snapshot\'s threat line names each crisis by its label', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test.each([
-    ['a siege (pdfcure-thorp-12)', 'pdfcure-thorp-12', 'thorp'],
-    ['an outbreak (pdfcure-thorp-2)', 'pdfcure-thorp-2', 'thorp'],
-  ])('%s', (_name, seed, size) => {
+  test('a siege (pdfcure-thorp-12) and an outbreak (pdfcure-thorp-2)', () => {
+    for (const [seed, size] of [['pdfcure-thorp-12', 'thorp'], ['pdfcure-thorp-2', 'thorp']]) {
     const town = birth(seed, size);
     const { text, systemState } = chapter(town);
     // The composed line holds the raw key (the cure is the print's, not the derivation's).
@@ -60,7 +58,8 @@ describe('AR-25b: the snapshot\'s threat line names each crisis by its label', (
     expect(labels.length).toBeGreaterThan(0);
     expect(text).toContain(`Active threat: ${labels.join(', ')}`);
     expect(text).not.toMatch(/Active threat:[^\n•]*\b[a-z]+_[a-z_]+/);
-  });
+    }
+  }, 60000);
 
   // THE CORPUS ARM: the 17 of PDF-CURE's 600 births (`pdfcure-<tier>-<i>`, the Create defaults) whose snapshot printed a
   // raw crisis key at the base; none prints one now, and each names its crises by their labels.

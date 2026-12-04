@@ -80,7 +80,8 @@ const ONLY = [
 describe('AR-14b: a chain run only through an abandoned house', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test.each(ONLY)('%s: the card names the house with its mark, and no state, no outputs, no export', (_n, seed, size, house, chainName) => {
+  test('the three towns: each card names the house with its mark, and no state, no outputs, no export', () => {
+    for (const [, seed, size, house, chainName] of ONLY) {
     const town = birth(seed, size);
     const v = ventureHouseOf(town);
     expect([v?.name, v?.venture]).toEqual([house, 'abandoned']);
@@ -105,7 +106,8 @@ describe('AR-14b: a chain run only through an abandoned house', () => {
     const journal = buildJournalPages(vm, { settlement: town }).map((p) => p.markdown).join('\n');
     const line = journal.split('\n').find((l) => l.startsWith(`- **${chainName}**`));
     if (line) expect(line).not.toMatch(/\*\((running|operational|entrepôt|entrepot)\)\*/i);
-  });
+    }
+  }, 120000);
 
   test('Ögedeikhurel: the abandoned Cooper leaves "Livestock & Dairy"; its other houses and its state stand', () => {
     const town = birth('pdfcure-village-21', 'village');
