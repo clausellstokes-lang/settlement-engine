@@ -730,3 +730,21 @@ figure moves for them in this release.
 
 **After deploy:** the strip's true counts need the chain-set reader (`computeChainSets`, in
 src/components) lifted below the components layer; then the label ladder's rung 2 returns.
+
+### FAITHCURE AR-8b built at 7e3ed3dd9 (19:03 UTC on 2026-12-04)
+
+On `lane/faith-cure-2026-12-04`, pushed. Every DS-FTH-4 variant classed: 8 state that magic is
+worked (hunted v2, v4; preached v1–v4; mageTheocracy v1, v2) and now carry the `magic` atom on the
+line, so they are not drawn with magic off; 4 speak of suspicion only and stay; 14 neither. Proof
+on Becanha's record, 400 draws a band: magic off, lines stating magic worked 154 → 0 (hunted) and
+328 → 0 (preached), the changed draws exactly those; magic on, 400 of 400 identical. Guard
+`tests/domain/faithGroundMagicGate.test.js`, red first, mutant red. No band is mute. Named, not
+moved: warFaith raw bytes 181,986 → 182,088.
+
+Ruled: under magic off the 'preached' band has ONE line left (v5, "A newcomer … soon hears that the
+faithful count magic a heresy…"); acceptable for this release; a second suspicion-only line there
+is for the list after deploy.
+
+FAITH-CURE's order: AR-10 (+10c), AR-8c, AR-13 (+13b proposal), AR-15 (+15b).
+Built so far: CL-2 f2a243c71; AR-14 ac50831f5, AR-16 ad376b2b3 (PDF-CURE); AR-8 6c83c5c29, AR-8b
+7e3ed3dd9 (FAITH-CURE).
