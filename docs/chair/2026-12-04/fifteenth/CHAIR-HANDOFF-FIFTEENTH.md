@@ -601,3 +601,38 @@ on 60 births byte-identical to the line's f4d5d3e1f; typechecks 167 / 1113; lint
 Registers moved by their doors: one mutation-manifest row; the lighting census 3988 → 3989.
 CL-3 next, its own sha. READER CLOSE reads the delta by its own harness; verdict
 `DELTA CL-2: STANDS / DOES NOT STAND`.
+
+### ACCEPT A PDF FINAL: nine stops in three default towns' PDFs; NL-2 reopened (18:50 UTC on 2026-12-04)
+
+Record: `lane/accept-read-a-2026-12-04` at 2c0265a2d (`FINAL-ACCEPT-A-PDF.md`). The draft PDF
+read WHOLE, every section, in Novoichi, Kitatang and Palaiopetra (Create-page defaults). Stops 12
+to 20, each CONFIRMED by re-render, each ruled above (AR-16, AR-19, AR-20, AR-13b, AR-14b, NL-1,
+AR-15b, NL-2, AR-23). The reader judges none of the rulings wrong. Owner's pages checked for the
+facts cited: power shares, seats and relationship counts agree. Not read: the canon PDF (the same
+text), other variants, any device.
+
+**NL-2 reopened as AR-24 (a correction of my ruling).** The reader's figure: across its ten towns
+the release prints 30 mentor-kind lines and in 11 the elder's part is played by someone ten or more
+years younger; production, 3 of 14. Pre-existing in kind, but WORSE by count on the release. By the
+rule I set, that is not a named limit without a measure. AR-24, measure and propose, to PDF-CURE:
+which mentor-kind templates are new on the release; orientation by age (the elder mentors) if it
+moves no draw; else an age order declared on the template; if neither can be done without moving
+other towns' random stream, it stays NL-2 and the owner is told the count.
+
+**AR-25 (cure).** One raw key in the PDF: Palaiopetra p.29 "bringing mountain_timber in". The good
+prints by its label through the existing label reader; a corpus test that no known key of that
+shape prints. To PDF-CURE.
+
+**NL-3 (named limit).** Cards at the foot of a PDF page are overprinted; Palaiopetra p.16's charter
+hall card cannot be read (also Novoichi p.10–11, Kitatang p.10–12). Production the same or worse;
+the cure is the PDF's page layout. For the owner's known-limits list.
+
+Judged by the reader and not sent, recorded for the list after deploy: Novoichi's "It gets all its
+work could yield" (the figure measures drags, not missing inputs); Palaiopetra's "Care for the sick
+is short" (R24-A1 lets it stand).
+
+**Planned at the cure tip:** ACCEPT A re-reads its stops' towns and reads ONE CITY's draft PDF whole
+(ACCEPT B's row W3-3), because ACCEPT B passed over two pairs there.
+
+Both acceptance readers now hold, quiet. Working seats: five builders and READER CLOSE.
+PDF-CURE's order: AR-14, AR-16, AR-18, AR-22, AR-25, AR-14b's proposal, AR-24's proposal.
