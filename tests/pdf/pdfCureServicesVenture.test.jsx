@@ -1,0 +1,115 @@
+/** @vitest-environment jsdom */
+/**
+ * pdfCureServicesVenture.test.jsx — PDF-CURE AR-14 (the fifteenth chair's ruling, 2026-12-04; ACCEPT A STOP-10):
+ * THE PDF SELLS NOTHING ITS OWN PAGE SAYS IS ABANDONED. The owner's Services tab marks every row of the failed venture's
+ * house with the venture's mark (`crisisStoppedRow.js :: rowShortOf`, which gives `supplyStory.js :: ventureMarkText`'s
+ * words); the PDF's 05 Services chapter printed those rows as plain buyable pills and counted them in its "N buyable"
+ * figure (Novoichi, mx99sgwy000dw6uq0d5pm5gk: "34 buyable across 8 categories", "Fired brick" and "Roof tiles" unmarked,
+ * beside its own 06 Institutions chapter's "Fired brick: Abandoned: a failed venture.").
+ *
+ * The ruling: the pill carries the page's mark, in the page's words; a service whose mark says it cannot be bought
+ * ("Abandoned") is not counted in the buyable figure, and a category left with nothing buyable leaves the category count;
+ * a mark that does not say so ("Failing": the venture still trades) is carried and the service stays counted.
+ */
+import { beforeAll, describe, expect, test, vi } from 'vitest';
+
+vi.mock('../../src/store/index.js', () => {
+  const data = { campaigns: [] };
+  function useStore(selector) { return selector(data); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => data;
+  return { useStore, default: useStore };
+});
+
+import { Services } from '../../src/pdf/sections/Services.jsx';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { rowShortOf, isVentureMark } from '../../src/domain/display/crisisStoppedRow.js';
+import { ventureMarkText } from '../../src/domain/facts/supplyStory.js';
+import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { humanize } from '../../src/pdf/lib/format.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+
+/** The Create page's untouched hero at a size, with the generate lane's riders (ACCEPT A's plan rows). */
+const CREATE = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
+/** @param {string} seed @param {string} size */
+const birth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...CREATE, settType: size }), null, { seed, customContent: {} });
+
+/** @param {any} node @param {string[]} acc @returns {string[]} */
+const leaves = (node, acc = []) => {
+  if (node == null || typeof node === 'boolean') return acc;
+  if (typeof node === 'string' || typeof node === 'number') { acc.push(String(node)); return acc; }
+  if (Array.isArray(node)) { for (const n of node) leaves(n, acc); return acc; }
+  if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
+  return leaves(node.props?.children, acc);
+};
+
+const ORDER = ['lodging', 'food', 'equipment', 'magic', 'healing', 'information', 'transport', 'legal', 'employment', 'entertainment', 'criminal'];
+/** The page's rows, category by category, as the chapter lists them, each with the page's venture mark (or null). */
+function pageRows(town) {
+  const out = [];
+  for (const key of ORDER) {
+    const list = Array.isArray(town.availableServices?.[key]) ? town.availableServices[key].filter(Boolean) : [];
+    for (const svc of list) {
+      const short = typeof svc === 'object' ? rowShortOf(town, 'service', svc) : null;
+      out.push({ key, svc, mark: isVentureMark(short) ? short : null });
+    }
+  }
+  return out;
+}
+const ABANDONED = ventureMarkText(/** @type {any} */ ({ venture: 'abandoned' }));
+const FAILING = ventureMarkText(/** @type {any} */ ({ venture: 'failing' }));
+const label = (svc) => humanize(institutionHouseLabel(svc));
+
+/** The chapter's text and the figures the page's rows say it should print. @param {any} town */
+function read(town) {
+  const vm = buildViewModel({ settlement: town });
+  const text = leaves(Services({ settlement: town, narrativeMode: false, vm, stateProse: null })).join('\n');
+  const rows = pageRows(town);
+  const buyable = rows.filter((r) => r.mark !== ABANDONED);
+  const cats = new Set(buyable.map((r) => r.key));
+  return { text, rows, buyable: buyable.length, cats: cats.size };
+}
+
+describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks', () => {
+  beforeAll(async () => { await loadGenerationLawPayloads(); });
+
+  test('Novoichi (ACCEPT A w1-town-1): the abandoned rows carry the page\'s mark and leave the buyable figure', () => {
+    const town = birth('mx99sgwy000dw6uq0d5pm5gk', 'town');
+    const { text, rows, buyable, cats } = read(town);
+    const marked = rows.filter((r) => r.mark);
+    expect(marked.map((r) => [label(r.svc), r.mark])).toEqual([['Fired brick', ABANDONED], ['Roof tiles', ABANDONED]]);
+    expect(rows.length).toBe(34); // the figure the acceptance read saw printed
+    for (const r of marked) expect(text).toContain(`${label(r.svc)} (${r.mark})`);
+    expect(text).toContain(`${buyable} buyable across ${cats} categories`);
+    expect(buyable).toBe(32);
+    expect(text).not.toContain('34 buyable');
+  });
+
+  test('a failing venture still trades: its rows carry the page\'s mark and stay counted', () => {
+    const town = birth('pdfcure-town-29', 'town');
+    const { text, rows, buyable, cats } = read(town);
+    const marked = rows.filter((r) => r.mark);
+    expect(marked.length).toBeGreaterThan(0);
+    for (const r of marked) {
+      expect(r.mark).toBe(FAILING);
+      expect(text).toContain(`${label(r.svc)} (${r.mark})`);
+    }
+    expect(buyable).toBe(rows.length);
+    expect(text).toContain(`${rows.length} buyable across ${cats} categories`);
+  });
+
+  test('a category left with nothing buyable leaves the category count (its card and marked pills still print)', () => {
+    const born = birth('mx99sgwy000dw6uq0d5pm5gk', 'town');
+    const abandoned = pageRows(born).filter((r) => r.mark === ABANDONED);
+    const key = abandoned[0].key;
+    // The same town, its category holding only the abandoned rows.
+    const town = { ...born, availableServices: { ...born.availableServices, [key]: abandoned.filter((r) => r.key === key).map((r) => r.svc) } };
+    const { text, rows, buyable, cats } = read(town);
+    const allCats = new Set(rows.map((r) => r.key)).size;
+    expect(cats).toBe(allCats - 1);
+    expect(text).toContain(`${buyable} buyable across ${cats} categories`);
+    for (const r of abandoned.filter((x) => x.key === key)) expect(text).toContain(`${label(r.svc)} (${ABANDONED})`);
+  });
+});
