@@ -30,6 +30,10 @@
 -- ONE block in the root pass, before the hidden-power pass. Pinned field for field to the client
 -- (publicSafe.js :: publicVeilPass) by tests/security/allegianceVeil.pglite.test.js and the gallery
 -- sanitizer suites. APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy (operating standard rule 17).
+-- CLOSE 2 (the chair's rulings CL-2 and CL-3, 2026-12-04): every head of the pending chain holds
+--   204's guarantee. This re-creation runs 204's carries (_gallery_carry_canonical_words) on the
+--   projection BEFORE its root pass, which runs over their result, and ends its ROOT in
+--   _gallery_bare_user_edits(.., true). Depends on 204 (both helpers) as well.
 -- Depends on: 207 (the net-current body), 093 (_gallery_apply_member_overrides, which calls this by
 -- name). Re-runnable (`create or replace`, no signature change, no re-grant).
 -- @rollback: recreate 207's body verbatim — i.e. this same function without the hall-capture block.
@@ -186,6 +190,12 @@ begin
         out := out || jsonb_build_object(key, sanitized);
       end if;
     end loop;
+    -- CLOSE 2 (CL-2, CL-3): every head of the pending chain holds 204's guarantee. 204's carries run
+    -- HERE, on the projection BEFORE the root pass, so each compares like with like; the root pass
+    -- below runs over their RESULT, and every edit ledger is the bare fact LAST (the root return).
+    if is_toplevel then
+      out := public._gallery_carry_canonical_words(out, value);
+    end if;
     -- 207 (second seat): THE ROOT PASS. The hidden powers' names (each row's own stamped
     -- `hidden`) and the veiled faces' ids (each card's own bit, by the house-record test
     -- above, stamped true or absent), from the ORIGINAL record.
@@ -318,6 +328,9 @@ begin
           end if;
         end loop;
       end if;
+    end if;
+    if is_toplevel then
+      return public._gallery_bare_user_edits(out, true);
     end if;
     return out;
   end if;

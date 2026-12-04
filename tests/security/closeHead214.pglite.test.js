@@ -7,8 +7,12 @@
  * last wins. 214 re-lays the cure over the line's body (after its root pass) and re-states 204's
  * _gallery_carry_tie_role to read a directed tie's ends (`from`/`to`, PEOPLE-4 TIES).
  *
- * Each arm is shown twice: on the chain cut at 213 (the CONTROL: the leak and the lost tie roles are
- * there) and on the whole chain (cured), so no arm can pass vacuously.
+ * Each arm is shown twice: on the chain cut at 213 and on the whole chain, so no arm can pass vacuously.
+ * CLOSE 2 (the chair's ruling CL-3, 2026-12-04): every head of the pending chain now holds 204's
+ * guarantee (tests/security/pendingChainHeads.pglite.test.js), so the chain cut at 213 no longer serves
+ * the replaced words: that arm's liveness anchor is the stored record (re-keyed by identity; the old
+ * control read the leak at 213). The tie-role arm's control stays the chain cut at 213, where 204's
+ * carry, reading npc1Id/npc2Id, withholds the directed tie's roles that 214 carries from the parties.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -16,6 +20,7 @@ import { join } from 'node:path';
 import { chainDb, MIGRATIONS_DIR } from './migrationChainPglite.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -80,16 +85,13 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
   beforeAll(async () => { cut = await bootWithTown(213); }, PGLITE_BOOT_TIMEOUT_MS);
   beforeAll(async () => { whole = await bootWithTown(Infinity); }, PGLITE_BOOT_TIMEOUT_MS);
 
-  it("204's cure: the replaced words and the edit's time are not served (at 213 they are)", async () => {
-    const before = JSON.stringify(await cut.dossier('close-ford'));
-    const after = await whole.dossier('close-ford');
-    expect(before).toContain('THE ENGINE WORDS');
-    // anchored: the line above shows the replaced words served on the chain without 214
-    expect(JSON.stringify(after)).not.toContain('THE ENGINE WORDS');
-    expect(before).toContain('2026-11-30T00:00:00.000Z');
-    // anchored: the line above shows the edit's time served on the chain without 214
-    expect(JSON.stringify(after)).not.toContain('2026-11-30T00:00:00.000Z');
-    expect(after.institutions[0]._userEdits).toEqual({ desc: {} });
+  it("204's cure: the replaced words and the edit's time are not served (on the chain cut at 213 either: CL-3)", async () => {
+    const stored = JSON.stringify(TOWN);
+    for (const [served, at] of [[await cut.dossier('close-ford'), 'cut at 213'], [await whole.dossier('close-ford'), 'whole']]) {
+      expectPresentThenAbsent(stored, JSON.stringify(served), 'THE ENGINE WORDS', `the replaced words, ${at}`);
+      expectPresentThenAbsent(stored, JSON.stringify(served), '2026-11-30T00:00:00.000Z', `the edit's time, ${at}`);
+      expect(served.institutions[0]._userEdits).toEqual({ desc: {} });
+    }
   });
 
   it("the line's root pass still acts in the same document: the hidden power is masked and leaves the roster", async () => {
@@ -98,10 +100,12 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     expect(after.powerStructure.factions.map((f) => f.faction)).toEqual(['Elder Council']);
   });
 
-  it("the directed tie's roles come from its parties (at 213, unchanged); a veiled face's role stays withheld", async () => {
+  it("the directed tie's roles come from its parties (at 213, withheld by 204's carry); a veiled face's role stays withheld", async () => {
     const before = await cut.dossier('close-ford');
     const after = await whole.dossier('close-ford');
-    expect(before.relationships[0].npc1Role).toBe('OLD warden');
+    // CL-3: at 213 the cure stands with 204's tie carry, which reads npc1Id/npc2Id and so withholds a
+    // directed tie's roles (re-keyed by identity: the old control read the stale 'OLD warden' served).
+    expect(Object.keys(before.relationships[0]).filter((k) => /^npc[12]Role$/.test(k))).toEqual([]);
     expect(after.relationships[0].npc1Role).toBe('Ferry warden');
     expect(after.relationships[0].npc2Role).toBe('Toll keeper');
     expect('npc1Role' in after.relationships[1]).toBe(false); // the veiled face (the line's pass), not restored by the carry

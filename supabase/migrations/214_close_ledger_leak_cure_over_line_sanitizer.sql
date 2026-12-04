@@ -24,6 +24,10 @@
 --   (2) public._gallery_carry_tie_role: 204's body but for the end it reads: `from` (npc1's) or
 --       `to` (npc2's) when the tie carries it as a non-empty string, else 204's npc1Id/npc2Id
 --       (a legacy tie). The client twin: publicSafe.js :: carryCanonicalWords (THE CLOSE).
+-- CLOSE 2 (the chair's ruling CL-3, 2026-12-04): every head of the pending chain now holds 204's
+--   guarantee: 206, 207, 208 and 211 each carry the cure in their own re-creation (CL-2's order from
+--   207 on), so (1) above repeats 211's code (its comments aside) and is KEPT as the last re-lay, its
+--   number in the plan the owner runs; (2) is unchanged and still needed (no earlier head re-states it).
 -- NOTHING ELSE: no table, column, policy, row or stored data; no other function. 204's other
 -- eight functions and its grants stand as 204 wrote them.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..213).
