@@ -178,6 +178,28 @@ AR-14b's STATE pushed at 4e51fa9535; the proposal sent.
   `rareSecrets.js :: superiorOf` reads a mentor tie's `from` as the superior, so it must read the written order too.
   Not this seat's files (generation; the goldens move for 372 of 600).
 
+AR-24's STATE pushed at 69f7f109d1; the proposal sent.
+
+## THE CHAIR'S RULINGS OF 19:52 AND 19:56 UTC
+
+AR-25 is cured at the read, both halves (no birth moves): AR-25b, then AR-25a. AR-14b is granted to this seat
+(`chainStateShown.js :: chainAsShown`, `chainHouses.js :: chainHousesOf`), its condition measured before building. The
+people's lines of AR-14b are a NAMED LIMIT, NL-4 (after deploy).
+
+## AR-25b — "Active threat: under_siege" on the State snapshot (CONFIRMED)
+
+- MEASURED: 17 of 600 snapshots printed a raw crisis key (under_siege 8, plague_onset 9). The line is composed by
+  `deriveSystemState.js` (CLOSE 2's, untouched) from `t.name || t.type`; a stored stressor carries its word as `label`.
+- CURE: `src/pdf/sections/SystemStateSnapshot.jsx :: riskShown`: each name on the "Active threat:" line that is exactly a
+  stressor's type prints as the page's stress line prints it (`OverviewTab.jsx`: `v.label || v.type`); no new table.
+- FOR THE VETO LIST, the names the threat filter can reach: under_siege → "Under Siege", plague_onset → "Disease
+  Outbreak", occupied → "Under Occupation", wartime → "Wartime" (the stressors' own labels).
+- RED FIRST: `tests/pdf/pdfCureSnapshotThreatLabel.test.jsx`: a siege, an outbreak, and the corpus arm over the 17
+  measured towns: 3/3 red on base, green after; mutant (the raw line back): 3/3 red. AFTER (600, whole PDF tree): 0
+  underscore tokens anywhere in any PDF.
+- ALSO PRINTS IT (not cured here, named): the owner's page, `src/components/settlement/SystemStateBar.jsx` (its risks
+  list, line ~177), from the same derived line.
+
 ## NEXT
 
-All units sent. Waiting on the chair.
+AR-25a, then AR-14b (its condition first).
