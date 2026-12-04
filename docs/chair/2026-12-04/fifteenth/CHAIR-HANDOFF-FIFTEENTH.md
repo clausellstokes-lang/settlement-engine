@@ -865,3 +865,12 @@ category tells the players. Asked of PAGE-CURE for AR-4: what the veil is meant 
 power's category, before it cures anything at the print; and whether old saved towns are re-stamped.
 Built so far: 15 units (CL-2, CL-3; AR-1; AR-8, AR-8b; AR-11, AR-12, AR-19, AR-20, AR-23; AR-14,
 AR-14c, AR-16, AR-16b, AR-18).
+
+### AR-4, the powers half (19:39 UTC on 2026-12-04)
+
+PAGE-CURE asked before building. Ruling: the players' chip beside a power reads the power's NAME as
+the players' page prints it and nothing else (the existing name rules), by one name-only export
+beside `factionArchetype` in `factionArchetypes.js` (granted, that one export). Withholding the
+chip was refused: an absence would mark the same rows. Proof asked: the chip invariant under the
+hidden category; the owner's page byte-equal; red first, mutant; the changed chips counted old →
+new for the veto list. The mechanism stays out of pushed text (rule 13).
