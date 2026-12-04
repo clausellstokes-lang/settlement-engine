@@ -480,3 +480,37 @@ owner; said to him in chat, his to cut.
 Queues now. CLOSE 2: CL-2 + CL-3, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11,
 AR-12, AR-17, AR-3's proposal. FAITH-CURE: AR-8 (+8b), AR-10, AR-13, AR-15. PDF-CURE: AR-14,
 AR-16, AR-18.
+
+### AR-19..AR-22, AR-13b, AR-14b, the first named limit (18:37 UTC on 2026-12-04)
+
+Six more stops of the whole-PDF reads (Novoichi's PDF, the first-run town; one from Uaxachuitz).
+All CONFIRMED by re-render.
+
+| stop | what the PDF says | new? | ruling | builder |
+|---|---|---|---|---|
+| A-13 | chapter 11's head "Viable: it feeds itself and needs no outside trade" over its own verdict "buying in some of what its own land … do not provide" (1307 produced, 1514 needed) | new, worse than production | **AR-19** cure: the head takes its band from the reader that writes the verdict (`src/pdf/lib/headlines.js :: viabilityHeadline`) | PAGE-CURE |
+| A-14 | chapter 08's head "It sends out pig iron and iron bars"; neither is an export, both are "export potential" | new | **AR-20** cure: potential is not printed as fact (`headlines.js :: resourcesHeadline`) | PAGE-CURE |
+| A-15 | "Mages govern…" / "They are the ones who sit in the Arcane Council" over a council of one wizard and ten tradesmen | new | **AR-13b** measure and propose; leaning: the sentences print only when the printed roster bears them out; the filling of councils untouched in this release | FAITH-CURE |
+| A-16 | the brickworks "Abandoned: a failed venture" and also a link of a running export chain, with hooks about its keeper's clients | new | **AR-14b** measure and propose; leaning: the chain row carries the mark and is no running export; the people's lines a named limit | PDF-CURE |
+| A-17 | one magical service buyable; the scribe "Sells spell scrolls"; chains and exports list spellcasting and enchanting | pre-existing, production the same | **NAMED LIMIT NL-1**, not cured in this release | none |
+| B-6 | Defense row "Watch to population 0.4" beside "about one for every hundred people" (the owner's style law of 2026-11-07 already cured it in the Overview) | pre-existing, 10 of 10 | **AR-22** cure: the row takes the Overview's cure (`src/pdf/sections/DefenseSecurity.jsx`, one row entry) | PDF-CURE |
+
+**AR-21 — the class.** Stops A-7, A-8, A-13 and A-14 are one file's pattern: a headline of
+`src/pdf/lib/headlines.js` reads one narrow input and states a broad claim the section under it
+denies. AR-21: every headline function and variant listed with its claim, its input and the reader
+of the body under it, and a STANDING property test over 600 births that holds each head to its
+section; the table and the denials per head come to the chair before anything beyond the four ruled
+units is cured. To PAGE-CURE after AR-20.
+
+**NL-1 (the first named limit of this release).** What can be bought under "Magical services" and
+what the houses' descriptions, chains and exports say is sold come from two catalogues and do not
+agree. Production the same. For the owner's known-limits list in pull request #75's description.
+
+**Held decision.** The headline units (AR-11, AR-12, AR-19, AR-20, AR-21) may move from PAGE-CURE
+to a fifth builder WHEN the two acceptance readers finish their PDF reads and go quiet, so the
+count of working seats does not rise. Not before: the account's usage is the owner's, and a
+predecessor's account ran out.
+
+Queues now. CLOSE 2: CL-2 + CL-3, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11,
+AR-12, AR-19, AR-20, AR-21, AR-17, AR-3's proposal. FAITH-CURE: AR-8 (+8b), AR-10, AR-13 (+13b
+proposal), AR-15. PDF-CURE: AR-14, AR-16, AR-18, AR-22, AR-14b's proposal.
