@@ -535,3 +535,27 @@ is cured now only when the cure is one reader or one line in display code (AR-6,
 AR-22); when its cure is in generation or across catalogues it is a NAMED LIMIT, listed for the
 owner with the reader's examples, and heads the list after deploy (NL-1, NL-2). The owner's bar is
 his; this cut is the chair's and his to veto.
+
+### ACCEPT B PDF FINAL; AR-11 and AR-12 amended (18:41 UTC on 2026-12-04)
+
+ACCEPT B read the draft PDF WHOLE, every section, in one city (W3-3 Uaxachuitz) and one metropolis
+(W4-1 Athenaarion): 2 new stops (5 = AR-18, 6 = AR-22), both pre-existing in production. Every
+count it checked matches. Two caveats of its own: hook cards and the quick-reference columns
+interleave in extracted text (names and counts checked, not which number belongs to which card);
+neither draft has a section 16 (the contents skip from 15 to 17: queued, cosmetic).
+
+Its "again" notes changed two rulings:
+- **AR-11 amended.** "No crisis on its hands this season" also stands beside "Several merchants
+  have been found murdered this season…" (chapter 09, and Tonight's "what is urgent"), which is no
+  hook. The clause now prints only with no active stress, no crisis-category hook AND an empty
+  urgent list, each through its own reader; if the urgent list cannot be read there without new
+  plumbing, the clause is withheld in every town.
+- **AR-12 amended; a correction of mine.** I had called the variant "Most of what it sells is X"
+  true. It is not: Athenaarion prints it for raw wool at 5% of income beside "No one trade earns
+  half". No variant now states a share of sales, income or living on the top export alone; the head
+  names the top export in the cover's own words, with no quantity.
+
+Its push of its last docs commit (47746de99, local) was REFUSED by its own permission check; the
+refusal stands; its finals are in this record by message. Its branch on the remote stays at
+114b7d655. ACCEPT B now holds, quiet, for cure shas (Becanha, Uaymhuacan, Kulubatl, Uaxachuitz,
+Al-mahal).
