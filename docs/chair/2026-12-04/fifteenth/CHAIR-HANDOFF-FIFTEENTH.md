@@ -110,3 +110,16 @@ cures, expected red at 9ef2cdc3a.
   whole, the rehearsal again, 60 births against the line, registers by doors. Then `CLOSE2 CL-2 <sha>` and the reader's
   delta. **SO THE CLOSE AT 9ef2cdc3a DOES NOT STAND AS IT IS; the reader goes on with its ten questions and was asked to
   look for the same class across all ten functions.**
+- 17:53 UTC on 2026-12-04: **ACCEPT READ A's STOP 1 (17:52; S1; CONFIRMED by its re-render on 9ef2cdc3a; the part that concerns what the page
+  hides came by message only); RULING AR-1; A SECOND BUILDER SEATED.** On a players' page of a town at the Create page's
+  defaults (plan row w1-town-2), Systems › Power: the seat row says no named seat-holder stands in the record, the
+  governance paragraph beside it names one, and the people list of the same page files that person under no power. A page
+  that contradicts itself: a STOP. **AR-1:** on a players' page every sentence that names who holds a seat, an office or a
+  membership agrees with the seat row and the people list of that page and tells no holder the page hides; the paragraph
+  asks the ONE reader the seat row uses; the same class swept over the page, the stored public prose and the PDF; 600
+  births before and after; the owner's page unmoved (200 births byte-equal). Also to MEASURE, not cure: a power's
+  category on the players' page against the owner's (the reader's second, PLAUSIBLE, observation).
+  **PAGE-CURE (builder; Opus, high) is session_01FE9mEvScx3tEdYSeCxqMkP, `lane/page-cure-2026-12-04` from 9ef2cdc3a**; it
+  owns nothing under `supabase/` nor the veil files CLOSE 2 holds for CL-2; its branch is joined into the close after its
+  reader. FIVE LANES NOW (READER CLOSE, CLOSE 2, ACCEPT A, ACCEPT B, PAGE-CURE), one over the standard's four, by the
+  chair's judgement: both cures are on the release's critical path and their files are disjoint.
