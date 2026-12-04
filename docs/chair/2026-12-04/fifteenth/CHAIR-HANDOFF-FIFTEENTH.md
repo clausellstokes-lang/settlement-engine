@@ -1158,3 +1158,17 @@ The security reader's final on the close (9ef2cdc3a; its record on `lane/reader-
 - **AR-4 BUILT 08786afa4** (`lane/page-cure-2026-12-04`; the people half was 1a314176d). Powers, (A′) with (A″): chips change only on rows the page's veil rule classes as veiled: 59 chips in 53 of 700 towns (Create dials), 167 in 156 of 700 (slider raised); 0 chips change on any other row; no printed name shows two chips in 1,400 births; the invariance by construction holds for all three civic names through the generator's own name law, with no new table. The owner's Power and People tabs byte-equal in 210 of 210 births; the owner's preview shows the players' chip. Mutants red. **For the veto list (chips, old → new; Create dials / slider raised):** Criminal → Government 25 / 124 (Council of Notables 11/64, Council of Syndics 9/29, Senate 5/31); Criminal → Other 34 / 43 (The Hidden Hand 13/12, The Underground 12/11, The Black Circle 9/20); Thieves' Guild stays Criminal.
 - **AR-4m (one more unit, from the security reader's widening):** on the players' page a veiled row prints no modifier either, and the builder sweeps the row's other printed attributes. Sent at 21:40 UTC ("next") and, the seat's transcript showing it unread, again at the turn's end ("now").
 - Still owed by PAGE-CURE: AR-4m, the AR-3 proposal, DONE.
+
+### 21:50 UTC on 2026-12-04 — the sizes move over the owner's signed figures (small); ruled: measured once at the joined tip, then to the owner
+
+CLOSE 2, by builds at each tip (`VERIFY_DIST=1`). **Signed by the owner:** first paint raw 1,215,782 / gzip 388,662 / Brotli 326,136; the engine chunk 938,476; the generation worker 2,761,290.
+
+| tip | first paint raw | gzip | Brotli | engine chunk | worker | cause |
+|---|---|---|---|---|---|---|
+| AR-2 (691ea8fdf) | 1,215,871 (+89) | 388,720 (+58) | 326,095 (under) | — | — | not code in the entry: the new shared lazy chunk's file name in the entry's preload maps |
+| AR-5 (01f3a4c76) | — | — | — | 938,488 (+12) | 2,761,302 (+12) | one gate read in `safetyProfile.js` (generation code) |
+| AR-9's working tree | 1,215,874 (+92) | 388,722 (+60) | 326,109 | +12 | +12 | as above |
+
+**Ruled:** no buy-back trial now (a chunk-graph change for 92 bytes on the release's last day is the worse trade), and the other three cure branches will move the figures again. The size measure is a named step of the join: five figures against the signed ones, the cause of each delta by unit, taken to the owner in one piece for his signature; the size register is re-recorded by its door only after he signs. Threshold for an early stop: more than 1,024 raw bytes over on first paint, the engine chunk or the worker at the joined tip.
+
+**For the owner (said in the chat):** his signed sizes will be exceeded by a small amount; he will be asked to sign the final figures once.
