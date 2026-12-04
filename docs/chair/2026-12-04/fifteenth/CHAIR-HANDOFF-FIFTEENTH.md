@@ -1225,3 +1225,16 @@ Seats done: HEADLINES, FAITH-CURE. Still building: PAGE-CURE (AR-4m, the AR-3 pr
 - For the veto list: nothing reworded; one line withheld in those towns.
 - The acceptance reader's own town (Amarpeth) is re-rendered by that reader at the joined tip, not by the builder.
 - CLOSE 2's order: AR-7b, AR-5b, AR-2b, U2, the join.
+
+### 22:15 UTC on 2026-12-04 — the chair's check-in
+
+| seat | branch tip on the remote | state | still owed |
+|---|---|---|---|
+| CLOSE 2 | `lane/close-2026-12-02` 8c207b559 | working (AR-7b) | AR-7b, AR-5b, AR-2b, U2; the join (re-key, AR-25c, CL-4, the size measure) |
+| PAGE-CURE | `lane/page-cure-2026-12-04` bb38210e4 | working (the AR-3 proposal) | the AR-3 proposal, DONE |
+| FAITH-CURE | `lane/faith-cure-2026-12-04` 18d7cac1a | DONE | nothing |
+| PDF-CURE | `lane/pdf-cure-2026-12-04` 1ccfa9986 | working (AR-24) | AR-24, DONE |
+| HEADLINES | the join takes 3032ef30c | DONE | nothing |
+| READER CLOSE | `lane/reader-close-2026-12-04` b5fe4c67e | final given; holding | the delta at the joined sha |
+
+ACCEPT A and B hold for the joined sha. No seat waits on the chair.
