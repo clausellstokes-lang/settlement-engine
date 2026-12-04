@@ -106,9 +106,9 @@ ruling. Production prints neither line for this configuration.
 1. **Culture words in no 127 row** (worship-adjacent; for the owner's veto list):
    - "druids" (Elder Grove Council) in 4 towns, 2 of them Mesoamerican (W3-1, W3-4), e.g. "A council of senior druids who govern their
      circle's relationship with the settlement";
-   - "sacramental services" in the Temple Tithes line, 10 of 10.
-2. **Culture foodways and livestock in the Mesoamerican cities**, 3 of 5: ale and beer brewing, horseshoes and hooves, "Camel Herds"
-   (W3-5). Not worship or titles.
+   - "sacramental services" in the Temple Tithes line, 5 of 10 (corrected at 18:2x UTC from "10 of 10").
+2. **Culture foodways and livestock in the Mesoamerican cities**, 5 of 5 (corrected from "3 of 5"): ale, beer and wine (all 5),
+   horseshoes and hooves, "Camel Herds" (W3-5). Not worship or titles.
 3. **The players' card gives a woman the man's form** (a players' card carries no gender; FINAL-READER-127 F2 names the class as older
    than 127), 7 of 10. E.g. W4-4: the owner's page has "Connection: Queen Fatima al-Umayyad", the players' page "Connection: King Fatima
    al-Umayyad"; Landlady→Landlord, Merchant Princess→Prince.
@@ -128,7 +128,7 @@ ruling. Production prints neither line for this configuration.
    - W4-2: a debt "more than the settlement collects in two years of taxes";
    - W4-4: the same rivalry cause for two pairs;
    - W3-5: a black market listed with no service row.
-7. **Magic-adjacent lines with magic off**, 2 of 5:
+7. **Magic-adjacent lines with magic off**, 3 of 5 (corrected from "2 of 5"; W3-2, W3-4, W3-5):
    - W3-5: "A healing they performed was successful in a way they cannot explain";
    - "suspected of working magic" faith lines (suspicion only);
    - W3-2: "Needs: Alchemist shop";
