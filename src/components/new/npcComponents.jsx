@@ -81,7 +81,7 @@ export function NPCCategoryGroup({
   pinnedIds,
   onTogglePin,
   canAuthorNpc = false,
-  settlement = null, // MERGE-CAR: the tab's own settlement, for the place-guarded honorific (A-11)
+  settlement = null, reader = false, // MERGE-CAR: the tab's own settlement, for the place-guarded honorific (A-11); AR-4: a reader's page
 }) {
   const [open, setOpen] = useState(true);
   const mobile = useIsMobile();
@@ -121,7 +121,7 @@ export function NPCCategoryGroup({
           pinnedIds={pinnedIds}
           onTogglePin={onTogglePin}
           canAuthorNpc={canAuthorNpc}
-          settlement={settlement}
+          settlement={settlement} reader={reader}
         />
       ))}
     </div>
@@ -241,7 +241,7 @@ export function NPCInlineCard({
   pinnedIds,
   onTogglePin,
   canAuthorNpc = false,
-  settlement: placeSettlement = null, // MERGE-CAR: the settlement the card is shown in (the tab's); the store's when absent
+  settlement: placeSettlement = null, reader = false, // MERGE-CAR: the settlement the card is shown in (the tab's); the store's when absent; AR-4: a reader's page (the players' page or the owner's preview of it)
 }) {
   // Tier 5.4 — manual prose editing. The save/revert handlers resolve only a
   // unique durable id at edit time, so duplicate legacy names and roster
@@ -292,7 +292,7 @@ export function NPCInlineCard({
   // ⛔ NO INFLUENCE DOTS (PAGE-1 CARD, F4, 2026-11-20): the header's ●/●●/●●● read the stored `influence`, a keyword
   // misread at birth (88.6% of the chair's 300 towns' cards one dot). The Standing row below says the record's fact.
   const mobile = useIsMobile();
-  const shownCategory = cardCategoryShownOf(npc), color = catColor(shownCategory); // AR-4: the category as the page may print it (none where the card withholds its role)
+  const shownCategory = cardCategoryShownOf(npc, reader), color = catColor(shownCategory); // AR-4: the category as the page may print it (none where the card withholds its role)
   const traits = normalizeNpcTraits(npc);
   // Bank edits declare a role archetype and goal facet. Preserve the NPC's richer
   // authored office/title while making the declared archetype visible, and only

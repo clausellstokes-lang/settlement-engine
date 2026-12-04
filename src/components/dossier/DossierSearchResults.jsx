@@ -74,7 +74,7 @@ function renderContext(settlement) {
 const RENDERERS = Object.freeze({
   npc: {
     Component: NPCInlineCard,
-    props: (o, ctx) => ({ npc: o.raw, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc }),
+    props: (o, ctx) => ({ npc: o.raw, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc, reader: !!ctx.reader }), // AR-4: a reader's search
   },
   institution: {
     Component: InstitutionCard,
@@ -205,7 +205,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
     [enumeration, query, tabSignature],
   );
   const baseCtx = useMemo(() => renderContext(enumeration.settlement), [enumeration.settlement]);
-  const ctx = { ...baseCtx, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner' }; // SURVEY S-A-4: one source, the page's publicDossier
+  const ctx = { ...baseCtx, npc: npcProps, navigateToEntity, audience: publicDossier ? 'reader' : 'owner', reader: publicDossier || playerView }; // SURVEY S-A-4: one source, the page's publicDossier
   const labelOf = (tabId) => (tabs || []).find((t) => t.id === tabId)?.label || tabId;
   const q = String(query || '').trim();
   if (!isSearchActive(query)) return children;

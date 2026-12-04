@@ -56,10 +56,32 @@ The card's colour is asserted through the reader only (not by a rendered style).
 SWEEP (people): the dossier search indexes no person's category; the relationship cards print roles, not
 categories; the group headings of the People tab are powers, not categories; the PDF is the owner's only.
 
-POWERS: a question to the chair (19:4x UTC): the Power tab's chip and the dossier search's index read a power's
-category (`dossierSearch.js` indexes `faction.category`, so a search for the word finds the row). Two print shapes put
-to the chair; HOLDING for the word.
+PEOPLE, AMENDED (the chair's word of 20:5x UTC): the line is withheld only on a READER's page (the players' page, the
+owner's preview of it, a reader's search): `cardCategoryShownOf(card, reader)`; on the owner's page a card whose role is
+merely empty keeps its line (arm: "the owner's page: a card whose role is merely empty keeps its category and its archetype
+line"). No editor path saves an empty role (instant NPCs always carry one); 0 of 128 JSON fixtures hold a named card
+without one. `SummaryTab.jsx` is dead code (no importer since X-5): its AR-4 edit is reverted to the base.
 
+POWERS (the chair's rulings (A') and (A'') of 21:0x UTC, after (A) literal was measured and withdrawn: it moved 500 chips
+in 345 of 700 towns, most of them ordinary powers made wrong):
+- `factionArchetypes.js :: printedNameArchetypeOf` (the one export granted): the archetype of a printed name; a name the
+  bought hall's table holds (`boughtHallNames.js :: boughtHallOldName`, read) reads as an unveiled power of that name and its
+  civic category reads (government: the generator's own name law on the name's words); every other name by the name rules.
+- `PowerStrata.jsx :: readerChipOf`: on a reader's page (`PowerTab` passes `publicDossier || playerView`) a row the veil
+  classes as veiled (`cardVeil.js :: isVeiledPower`, read) prints that chip; every other row, and the owner's page, its own.
+- `dossierSearch.js` (A''): a reader's index carries no category word for such a row.
+| measure (700 births each) | Create page dials | criminal slider raised |
+|---|---|---|
+| players' chips that change (all on rows the veil classes as veiled) | 59 in 53 towns | 167 in 156 towns |
+| chips that change on any other row | 0 | 0 |
+| one printed name showing two chips, over all 1,400 births | 0 | |
+THE CHIPS THAT CHANGE, for the owner's veto list, by old → new (players' page and the owner's preview only):
+Criminal → Government: 25 (Create dials) / 124 (raised) — the bought hall's three names (Council of Notables 11 / 64,
+Council of Syndics 9 / 29, Senate 5 / 31); Criminal → Other: 34 / 43 (The Hidden Hand 13 / 12, The Underground 12 / 11,
+The Black Circle 9 / 20). Thieves' Guild keeps Criminal (its name reads so).
+OWNER'S PAGE: Power tab and People tab rendered (innerHTML) byte-equal, base vs cure, 210 of 210 births (slider raised).
+Red first / mutants: the ruler's chip arms red with the category read put back for a veiled row (6 red); (A'') red with
+the index's category word put back.
 `tests/lint` whole at AR-1 + AR-4 people (20:15 UTC): 8 files red; 7 of their reds are the base's own (run on
 9ef2cdc3a: factLayers, presumedThings, proseComposed, proseCorpusBytes, siteCoherenceRatchet, the others' rows). NEW,
 each a stored figure with its own door, NAMED and NOT moved:
