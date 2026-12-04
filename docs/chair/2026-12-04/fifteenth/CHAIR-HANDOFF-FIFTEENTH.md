@@ -778,3 +778,12 @@ shrink-only register does not move); one line of the declarations ledger
 `tests/domain/facts/census2fColour.test.js`'s colour list losing that row (precedent: BAR5-THINGS,
 TAIL-HISTORY). Its scratch proof: the pair 6 → 0 with religion high, 0 → 0 at defaults; exactly the
 6 pair births moved, no other.
+
+### PDFCURE AR-14c 89b205508, AR-16b 304d1be7f (19:21 UTC on 2026-12-04)
+
+Both as ruled, pushed. AR-14c: each Services category card's "N options" counts only buyable rows
+(a card left with none prints "0 options" over its marked rows, the section's own empty count; no
+wording added). AR-16b: `tests/pdf/labelLadderParity.test.jsx` rung 2 pins Total and Categories and
+the absence of the three status words at the strip; its title now reads "…at two registers, each
+correct, and not at the strip"; it reds on the old strip and when a count is put back. AR-22 next:
+the Defense row's stat will be ABSENT (the chapter already states the fact in words).
