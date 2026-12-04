@@ -1265,3 +1265,29 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   NL-7 (the fault is in the score, after release).
 - Sent to PAGE-CURE with priority "now" (its turn had ended on the proposal); to CLOSE 2 with "next"
   (it is working on AR-5b and is not waiting). To check at the next check-in that CLOSE 2 read it.
+
+### 22:22 UTC on 2026-12-04 — PDF-CURE reports DONE at c67a0f4544; AR-24 accepted; one pin re-key ruled (AR-24k)
+
+- **AR-24 BUILT 3079fdeecc and ACCEPTED.** Its proof, as the seat measured it on 600 births: no draw
+  moves (the same seed twice is byte-identical, 600/600); teacher younger than pupil 1310 → 0 (the seat
+  corrects its earlier 1323, which counted drawn order; 24 ties were already written reversed); 0 of the
+  other 1444 mentor lines change; 369 records move, 0 in towns without such a line; sweep: superiorOf
+  changed, the re-render and the temper already read the stored variant, pages/PDF/cards/journal print
+  stored text under an undirected header; old saves print as stored, no migration. NOT re-measured by me.
+  **NL-2 is struck.**
+- PDF-CURE's units for the join (tip c67a0f4544, to move by one commit): AR-14 ac50831f5f, AR-14c
+  89b2055083, AR-16 ad376b2b31, AR-16b 304d1be7fb, AR-18 e37594de32, AR-22 18ac36918f, AR-25b 46a043cbf6
+  (+join form 1ccfa9986a), AR-25a f07ded8fd9, AR-14b 348755deda, AR-24 3079fdeecc, test form c67a0f4544.
+- Veto-list rows new in this report: AR-14 "34 buyable" → "32", "Fired brick (Abandoned: a failed
+  venture.)", the card's "N options" leaves out abandoned rows; AR-16 strip → "Total N · Categories N";
+  AR-18 "feeds itself" → "What is grown here and brought in meets…"; AR-24 inverted mentor lines written
+  elder first (369 records of 600).
+- **One red by AR-24 alone:** tests/domain/bar4PeopleKinds.test.js › KEEP r2r-village-16. I read the pin
+  (CONFIRMED at c67a0f4544): KEEP is a positive guard that a true successor line still prints. In that
+  town the namer was the younger of the pair, the class AR-24 cures, so the witness moves with the ruled
+  birth. Ruled AR-24k: replace the row with another census town where, at the tip, the successor line
+  prints, is true by the pin's condition, and the namer is the elder; two witnesses kept; before/after
+  count of successor lines over 600 reported; STOP if after is under half of before.
+- Stored figures named by the seat for the last close: safetyReaderBytes.base.json (all 300 pdf.defense
+  rows), generation goldens and edge-bundle tests (369 records), lighting census file count 3988 → 3996
+  (eight new test files; each-family ceiling held at 106 after the seat's test-form commit).
