@@ -198,5 +198,31 @@ variant in every grid culture; the faith views judged with the frozen list plus 
   removed) reds 4.
 - Stored figures: births move (10 / 48 of 600); the golden master is already red on the line (525 of 525).
 
+## AR-13b: the holder is said to sit in the form only where one of its members does (built; its own commit)
+
+- Proposal accepted (the chair, 19:56 UTC): S1 "Mages govern…" stays (its head is of its kind in 97 of 97 arcane seats); S2
+  cured; councils not refilled. Checked before the edit: factionDynamics.js, factionStanding.js, seatHolderLines.js and
+  membership.js untouched on lane/page-cure-2026-12-04 (bc449d37b7), lane/pdf-cure-2026-12-04 (f07ded8fd9) and
+  lane/headlines-2026-12-04 (3032ef30c8).
+- Built: `seatHolderLines.js :: standingSaysSeated` (a predicate, not a list: the sameness walker reads an exported list
+  of lines as a second pool) classes v2 "They sit in the {form} themselves…", v4 "They hold the {form}, and nothing it
+  decides is decided without them." (a voice in every decision: the SITTING side) and v5 "They are the ones who sit in the
+  {form}…". `factionDynamics.js :: seatHolderLineOf` takes `{ seated }`: the full pool is drawn by the same key as before;
+  only a pick that claims sitting, where `seated` is false, re-resolves through the same key among v1 and v3.
+  `factionStanding.js :: settleSeatHolderToRecord` (the final record) reads `seated`: one of the holder's members on the
+  form's roster (`membersByRank`, the ruling three's reader). The vacant pools are untouched.
+- Proof (CONFIRMED, against the AR-15b tip, 600 + 600 as AR-13): the towns that move are EXACTLY the "apart, not sitting,
+  v2/v4/v5 drawn" set: create 24 (v2 7, v4 12, v5 5), arcane 19 (v2 8, v4 6, v5 5); every town where the holder sits keeps
+  its byte (0 others). Moves: create v4->v1 5, v4->v3 7, v2->v3 4, v2->v1 3, v5->v1 2, v5->v3 3; arcane v2->v3 4, v2->v1 4,
+  v4->v3 4, v4->v1 2, v5->v1 3, v5->v3 2. Novoichi re-rendered: "They are the ones who sit in the Arcane Council, and its
+  word is theirs." -> "They govern through the Arcane Council, and what it orders is their order." on the owner's and the
+  players' page (one line each); the session 0.
+- FOR THE VETO LIST (no new words; pairs that can now differ per town): standing v2, v4 or v5 -> v1 "They hold the {form's}
+  seat, and answer for what it does." or v3 "They govern through the {form}, and what it orders is their order."
+- Guard: tests/generators/seat/standingSaysSeated.test.js: red on the base (3 of 3), green after; the mutant (the final
+  pass always `seated: true`) reds 1 (Novoichi). seatHolderLines.test.js green.
+- ALSO (a fault of mine, cured in its own commit 6cbac3590): AR-15's note on the sickCare row named the faith's houses in a
+  string literal; factLayers.js is an admitted instrument of the presumed-things walker (exact count 3), and it read 5.
+
 ## Next
 AR-10: waiting on the chair's word on its three pins (factLayers.js row, the census ledger line, the colour list). AR-13b: the measure and the proposal. Then AR-15 and AR-15b.

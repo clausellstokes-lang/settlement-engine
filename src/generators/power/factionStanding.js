@@ -12,7 +12,7 @@ import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
-import { seatsByHolder } from '../../domain/seat/seatLaw.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law
+import { seatsByHolder } from '../../domain/seat/seatLaw.js'; import { membersByRank } from '../../domain/people/membership.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law; FAITH-CURE AR-13b: and the form's roster (one line, so no cited line moves)
 
 // BAR8-K-POWERS (rule 13g, the audit's C21547; BRIEF-BAR8 K-POWERS 1): THE GUARD AND THE GUILD'S NOTE READS THEIR TIE. Where
 // the governing seat is itself a criminal power (a purchased council: "Shadow Senate", "Corrupt Council"), the hall-capture
@@ -421,7 +421,10 @@ export function settleSeatHolderToRecord(record) {
   for (const row of Array.isArray(ps.factionRelationships) ? ps.factionRelationships : []) {
     if (row && Array.isArray(row.pair) && row.pair.includes(apart.form.faction) && row.pair.includes(apart.holder.faction)) row.narrative = relation;
   }
-  const own = seatHolderLineOf('standing', apart, seed);
+  // FAITH-CURE AR-13b: does any of the holder's members sit on the form's roster (`membersByRank`, the ruling three's reader)
+  const council = new Set(membersByRank(record.npcs, apart.form.faction));
+  const seated = membersByRank(record.npcs, apart.holder.faction).some((card) => council.has(card));
+  const own = seatHolderLineOf('standing', apart, seed, { seated });
   const desc = withoutSeatAccess(String(apart.holder.desc || ''));
   // one row a seat: the power step's W3 or W3v (drawn off the step's stream seed) gives way to the record's, else the rank line, else appended
   const written = [...seatHolderLinesOf('standing', apart), ...seatHolderLinesOf('standingVacant', apart)].find((line) => desc.includes(line));
