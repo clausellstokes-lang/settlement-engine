@@ -589,3 +589,15 @@ CLOSE, ACCEPT A on its last PDF.
 Queues now. CLOSE 2: CL-2 + CL-3, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-17,
 AR-3's proposal. FAITH-CURE: AR-8 (+8b), AR-10, AR-13 (+13b proposal), AR-15 (+15b). PDF-CURE:
 AR-14, AR-16, AR-18, AR-22, AR-14b's proposal. HEADLINES: AR-11, AR-12, AR-19, AR-20, AR-23, AR-21.
+
+### CL-2 built at f2a243c71; sent to READER CLOSE for the delta read (18:47 UTC on 2026-12-04)
+
+`CLOSE2 CL-2` = f2a243c713ecb588f515398fee833814e686d22a on `lane/close-2026-12-02`. By the
+builder's account (UNVERIFIED by the chair until the reader's delta): every carry of 204 now
+compares like with like, on both the server's and the client's side; new test red 12 of 15 at
+9ef2cdc3a, green 15 of 15; four mutants killed; `tests/security` whole 0 red (178 files);
+rehearsal equal on both roads (415 functions, 56 rules, 104 tables, 29 triggers); `toPublicSafe`
+on 60 births byte-identical to the line's f4d5d3e1f; typechecks 167 / 1113; lint the line's four.
+Registers moved by their doors: one mutation-manifest row; the lighting census 3988 → 3989.
+CL-3 next, its own sha. READER CLOSE reads the delta by its own harness; verdict
+`DELTA CL-2: STANDS / DOES NOT STAND`.
