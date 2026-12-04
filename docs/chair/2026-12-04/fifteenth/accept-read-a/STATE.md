@@ -83,3 +83,41 @@ Written 17:46:58 UTC 2026-12-04 (from `date -u`). Updated as the read goes.
 - 18:15 reading complete at the brief's depth (see FINAL-ACCEPT-A.md §4 for what was not read). 11 stops sent (STOP-1..11);
   2 veil-sensitive finds held to messages only. FINAL-ACCEPT-A.md written.
 - Next: commit these files by explicit paths on lane/accept-read-a-2026-12-04; ls-remote check; one push; the final message.
+- 18:20 pushed ae922fb39 on lane/accept-read-a-2026-12-04 (pre-push lane gates green: type ratchet, strict domain, lint 0
+  errors). The remote equals HEAD. 18:21 FINAL sent to the chair. The chair has ruled STOP-6..11 as cures (AR-9, AR-11..15).
+  HOLDING for the cure shas: re-read w1-town-2, w2-hamlet-2, w1-town-3, w1-town-4, w2-hamlet-1 (and the rows of AR-12..15).
+- 18:25:53 (first clock read after it) context compacted (summary); re-read the brief's rules and this file. Task B (the chair): the draft PDF whole in
+  w1-town-1 Novoichi, w1-town-3 Kitatang, w1-town-5 Palaiopetra; stops numbered from 12.
+- STOP-12 CONFIRMED (re-rendered 18:26:58, text identical, fingerprint ebf2fab1e2a606d9) and SENT before 18:28:02, PRE-EXISTING: the PDF's
+  06 Institutions health strip "Impaired 0 · Degraded 0 · Vulnerable 0" (servicesSlice counts inst.status, which no birth
+  writes; 0/0/0 in 10/10) against the same PDF's chain statuses (Palaiopetra p.10 six chains Impaired) and the owner's
+  Institutions tab tags (Palaiopetra Carpenters Impaired + 12 Vulnerable; Novoichi 7). Production: the same, 10/10.
+- Novoichi (w1-town-1) PDF read whole (p.1-29). Re-rendered 18:33:28 (text identical, fingerprint 7db629931ea65ff3).
+  STOP-13..17 CONFIRMED and SENT before 18:35:10:
+  13 p.21 "Viable: it feeds itself and needs no outside trade" vs 1307/1514, grain imports, its own verdict (new; prod said
+     it depends on trade). 14 p.16 "It sends out pig iron and iron bars" vs p.14 EXPORTS (new; prod "Exports ."). 15 p.17
+     "Mages govern" vs the ruling three (wizard, granary keeper, master butcher) and the roster (new). 16 the brickworks
+     abandoned (p.11, p.16) and working (p.13, p.9/p.15 chain no status, p.6, p.26) (new; widens AR-14). 17 PRE-EXISTING:
+     one magical service buyable vs scrolls, potions, enchanting sold/exported.
+  Not stops (judged): "It gets all its work could yield" beside the idle workshop (the dial measures drags, not inputs);
+  "stone houses" vs "timber compounds" (queue class); Healing (N) and other queue classes already counted.
+- Kitatang (w1-town-3) PDF read whole (p.1-31). Re-rendered 18:38:40 (text identical, fingerprint 4bb1a32842aa2045).
+  STOP-18 (new) and STOP-19 (pre-existing in kind) CONFIRMED and SENT before 18:39:10: 18 p.29 "Those who work magic here have more
+  asked of them" vs p.21 "No arcane practitioners on the rolls" (outsiderImpressions G0 needs only the magic atom). 19 mentor
+  pairs decades younger than their successors (Kitatang p.26, p.27; Novoichi p.25) against chapter 12's ages.
+  Not new: Kitatang "Crime well-suppressed" vs "The criminals outmatch those who keep order" = AR-9 (covered by its cure).
+  Not stops (judged): forest town imports timber; origin road vs sacred grove (reconcilable); ruling three not the top PWR.
+- Palaiopetra (w1-town-5) PDF read whole (p.1-36; p.6 blank, a queue class). The 18:26:58 re-render (text identical,
+  fingerprint ebf2fab1e2a606d9) confirms its lines. STOP-20 (pre-existing in kind) CONFIRMED and SENT before 18:45:09: p.24 head
+  "It leans on magic to hold" vs p.24 "who would answer a threat worked by magic ... nobody would" and p.25 "No arcane
+  practitioner stands with the defence" (headlines.js:297 reads the town's magic dependency, here its healing).
+  STOP-19 also in Palaiopetra (p.31-32: Irene Kamytzes, late forties, vouched for the seventies-aged governor's first post;
+  Michail Kyriadotes, the late-twenties collier, "taught Georgia Akropolites everything").
+  Covered, no new number: p.23 Merchant Guilds "They hold the Guild Council's seat" (and the owner's "Ruler: Merchant
+  Guilds") vs "Ekaterini Choniates ... holds the seat of the Guild Council" = AR-13's council's-first-seat observation.
+  Not stops (judged): H4 "Care for the sick is short here" (R24-A1 lets H4 stand where care exists and is short).
+  Broken, pre-existing (one end line): cards at a page's foot overprinted (p.16 the charter hall card unreadable; production
+  p.16 worse); one raw key "mountain_timber" (p.29; production printed raw keys in 9 of 10 PDFs).
+  Cross-checks against the owner's pages: power shares, seat holder, relationship counts (18/21/27) agree.
+- Task B reading complete: the three draft PDFs whole, every section. Next: the addendum FINAL-ACCEPT-A-PDF.md, this
+  STATE, tools/overlap.py; one commit by explicit paths; one push; then ACCEPT A PDF FINAL to the chair.
