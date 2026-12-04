@@ -382,7 +382,7 @@ export function buildThreatAssessment(r) {
     // prosperity reader holds (its row's mark "prosperity: ≥ prosperous", read through factsOf) the page calls the town well
     // off, and the desk's drawn row sentence already says so in the print's section 10, so the clause that calls money short
     // is withheld and the rest of the line printed: "A long crisis would empty the reserves."
-    econA = atomHolds('prosperity: ≥ prosperous', factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))
+    econA = atomHolds('prosperity: ≥ prosperous', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
       ? 'A long crisis would empty the reserves.'
       : 'Money is already short; a long crisis would empty the reserves.';
   } else if (money === 'late') {
