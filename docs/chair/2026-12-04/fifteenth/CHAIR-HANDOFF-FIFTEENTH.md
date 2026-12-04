@@ -1064,3 +1064,19 @@ By the reader's own harness, by execution (detail by message only, rule 13):
 - **DELTA AR-1: STANDS** (bc449d37b), by the reader's own harness: the players' governance paragraph names only the holder the page's own seat row names (its detector: 0 of 40 at fixed sliders before and after; 4 of 40 → 0 at the Create dials; 12 of 40 → 0 with the criminal slider raised; "anyone but the seat row's holder" 16 → 0); owner records unmoved 120 of 120; the merge with 899ce2795 is clean; no served twin of the fault found.
 - **Old saved towns (the reader's answer to the chair's question):** the players' prose is stamped only at a cloud save and is not re-stamped on load. Production stores no such stamp today, so none is stale if AR-1 ships in this release. For the owner's notes: a town saved by the new site before a LATER prose cure keeps its stored paragraph until it is saved again.
 - **One item from the reader's third answer** is ruled by the chair to the share veil's list (after the deploy, where the record already places that list), the print side being AR-4's powers half, in work. It is not worse than production by the reader's measure. Detail by message only; the owner is told in the chat. The reader's agreement or dissent is asked for its final.
+
+### 21:03 UTC on 2026-12-04 — READER CLOSE: the five older limits judged at the close's tip; one more step for the owner's order
+
+Judged at 899ce2795, by execution or by reading as the reader marks each (detail by message only):
+
+| # | the older record | verdict | the chair's ruling |
+|---|---|---|---|
+| 1 | a card's power line (point 86) | NOT OPEN at the tip (executed: 0 of 6,806 players' cards in 180 births); one case named unverified | none needed |
+| 2 | a house renamed and then hidden (the ledger-leak rulings) | OPEN in part; no worse than production; outside what 204 to 214 guarantee | to the share veil's list, after the deploy |
+| 3 | the seed-cut's one exception on a visitor's page | OPEN until the owner's first rename statement runs | **a step of the owner's order** (below) |
+| 4 | a shared hook that needs a veiled house (point 96) | OPEN by design: only by the owner's own reveal; pinned by a test | none needed |
+| 5 | ruling 122-B-4's hook leg | CLOSED by 122-B-5 | none needed |
+
+**The owner's order gains a step.** The fourteenth chair made "the owner's first rename statement" (the stored old default realm names) a RELEASE STEP, after the deploy; its text went to that chair by message and is in no repository. This chair does not hold it. READER CLOSE is asked to rebuild it from the code's own shape, rehearse it over the whole chain at head 214, and put it in its final as a numbered step with what it prints, what it misses by design, and where it sits. It is SQL on the hosted database: the owner's hand alone.
+
+Also recorded: one function the tenth chair's grants record already names is closed at the push by 212 and 213; one more reason the chain 205 to 214 goes in one push.
