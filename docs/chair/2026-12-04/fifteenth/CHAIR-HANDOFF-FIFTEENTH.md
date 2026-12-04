@@ -1357,3 +1357,23 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   VETO-LIST-CLOSE-ADDENDUM.md (every changed wording of the close's units, old → new, CONFIRMED or
   PLAUSIBLE by grep at each seat's final sha) and SECTION-4.3-AND-9.md (replacement text), under
   rule 13 (guarantees only; anything else by message).
+
+### 23:11 UTC on 2026-12-04 — HEADLINES' close addendum in (688bdfe652); READER CLOSE started early on the final branches
+
+- HEADLINES compiled VETO-LIST-CLOSE-ADDENDUM.md (75 KB) and SECTION-4.3-AND-9.md at 688bdfe652 on
+  lane/headlines-2026-12-04; both copied here. Rows by its own count: CLOSE 2 10 CONFIRMED; FAITH-CURE
+  48 CONFIRMED; PAGE-CURE 15 CONFIRMED, 1 PLAUSIBLE (AR-1 row 2); PDF-CURE 23 CONFIRMED; 0 NOT FOUND.
+  18 lines are written "guarantee only: see the chair" under rule 13; their detail came to me by
+  message and is in no pushed file.
+- I folded its sections 4.3 and 9 into PR-75-DESCRIPTION-DRAFT.md (now 33,555 characters) and reworded
+  one bullet that claimed more than the security reader's verdict bears ("everything the product hides
+  stays hidden" → the three guarantees, and "stands, with named limits").
+- Flags from the compiler, to settle when the draft is closed: AR-5's count (one source says 2 of 600,
+  CLOSE 2's STATE says 0, both gated); AR-25a's key list is 33 rows, not the 37 I recorded; AR-6 and
+  AR-7 also print on the Defense tab; AR-3's "differ" figure reads 308 → 1 in one place and 308 → 0 in
+  PAGE-CURE's report (the one is likely the stray "Strength of the powers" row the seat named).
+- **A question the compiler raised and no seat checked:** FAITH-CURE's units on the players' page
+  (AR-13, 13b, 13c, 15, 15b) add or withhold lines by facts a players' page may hide. Sent to READER
+  CLOSE as item 2 of its last delta, which I asked it to START NOW on the four final branches (they will
+  not move), with AR-3, AR-4 powers, AR-4m and AR-24. At the joined sha it then owes only: the join
+  carried the files unchanged, CL-4 and AR-25c, and the migrations byte-equal.
