@@ -1435,3 +1435,29 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - READER CLOSE on CL-5's scope (16 births at 9ef2cdc3a, every served string of the page at rest
   scanned): what CL-5 cures sits only in the two fields CL-5 covers; no other home seen. Scans of 120
   births follow with its delta. Its births carry no owner edits, so that half is PAGE-CURE's sweep.
+
+### 23:41 UTC on 2026-12-04 — READER CLOSE's last delta on the final branches: three items STAND, one is CL-5
+
+- Read by the reader: PAGE-CURE d4380d2d2, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642, HEADLINES
+  3032ef30c, CLOSE 2 8c207b559, and its own local trial join of the five (textually clean). Detail BY
+  MESSAGE ONLY (rule 13); here only the words.
+- **1 PAGE-CURE: STANDS, CONFIRMED** (200 births per tree). AR-3: the two rows are withheld on 200 of
+  200 default pages, print on 200 of 200 where the DM opened the block, never withheld from the owner;
+  their presence tells only the share's own veil setting. AR-4 powers: CONFIRMED on 1,018 rows. AR-4m:
+  PLAUSIBLE (read; its births held no case to exercise the gate). AR-4 people, AR-17: read; they
+  withhold more, print nothing new.
+- **2 FAITH-CURE: STANDS, CONFIRMED.** The question the compiler raised is answered: AR-13, 13b, 13c,
+  15 and 15b tell a reader nothing the page withholds (1,000, 400 and 200 births by unit). AR-13b also
+  removes a false claim that stood 22 times in 400 at the base. AR-10: PLAUSIBLE, read only.
+- **3 PDF-CURE AR-24: the STOP already ruled as CL-5.** The class is older than AR-24; AR-24 moves
+  which rows carry it. The reader's widened scan (120 births) found NO other home outside the two
+  fields CL-5 covers. PDF-CURE's other units and HEADLINES print in the PDF and Foundry only; no shared
+  page offers the PDF.
+- **4 Nothing else unread: STANDS, CONFIRMED** (git diff and import graph): the join's publicSafe.js is
+  899ce2795's plus AR-1's hunk byte for byte; its migrations are 899ce2795's; CLOSE 2's AR-2, 5, 6, 7,
+  9 print on the owner's page and in the PDF only.
+- NOT CHECKED by the reader: owner-edited text (PAGE-CURE's CL-5 sweep covers it); rendered DOM; the
+  SQL twin per tip (parity held at 899ce2795); a criminal or hidden seat holder apart from the form
+  (none arose in its births).
+- Still owed by the reader: the re-read of CL-5; at the joined sha, that the join carried the files
+  unchanged, CL-4, AR-25c, and the migrations.
