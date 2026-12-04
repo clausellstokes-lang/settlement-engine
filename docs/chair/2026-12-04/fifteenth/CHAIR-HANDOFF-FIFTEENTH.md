@@ -123,3 +123,11 @@ cures, expected red at 9ef2cdc3a.
   owns nothing under `supabase/` nor the veil files CLOSE 2 holds for CL-2; its branch is joined into the close after its
   reader. FIVE LANES NOW (READER CLOSE, CLOSE 2, ACCEPT A, ACCEPT B, PAGE-CURE), one over the standard's four, by the
   chair's judgement: both cures are on the release's critical path and their files are disjoint.
+- 17:56 UTC on 2026-12-04: PAGE-CURE ACK (17:53). **ACCEPT READ A's STOP 2 (17:56; S1; CONFIRMED by its re-render; plan row w2-thorp-1, a
+  thorp at defaults); RULING AR-2, to PAGE-CURE after AR-1.** The PDF prints the risk "Single-export dependency" and, four
+  pages on, "EXPORTS None significant" (the owner's Economics tab: "No significant exports."). The record's only export
+  is "Transit trade"; the page drops transit by a decided rule (`economicsCrisisMarks.js :: exportsEmptyLineShown`) and
+  `deriveSystemState.js` (`deriveExportPosture`) still counts it. **AR-2: the risk counts exports as the page prints
+  them**, on the owner's page, the players' page and the PDF (the one unit allowed to move the owner's page: that line
+  only); no new risk invented in its place; 600 births before and after; the same class swept in `deriveSystemState.js`
+  and its siblings (a derived grade, risk or count that counts what the page's own display rule drops).
