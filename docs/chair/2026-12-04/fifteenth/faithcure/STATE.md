@@ -156,6 +156,22 @@ variant in every grid culture; the faith views judged with the frozen list plus 
 - Guard: tests/domain/dailyLifeSickCareClergy.test.js: red on the AR-10 tip (2 of 4), green after; the mutant (the
   clergy arm dropped from sickCareOf) reds 2.
 
+## AR-15b: no line of people who work magic HERE where Arcane Support finds none (built; its own commit)
+
+- Measure (CONFIRMED, the same 600): G0 "Those who work magic here have more asked of them than they can give." beside
+  "Arcane Support · None": 22. `magic reliance ≥ present` is not that reader (it holds in 71 towns with no practitioner).
+- Built (granted 20:13 UTC): one atom `magic practitioner` (factVocabulary.js), home `factsOf.magicPractitioner` =
+  `magicReliance.js :: magicPractitioners(record).length > 0` (the Arcane Support row's census); G0 `needs: ['magic',
+  'magic practitioner']` (words unchanged); G1 kept (it presumes no one here). factLayers.js LEAVES
+  `magicPractitioner: home('magicPractitioner', 4, ['institutions', 'npcs'])`; the register unchanged; the walker green.
+- Proof (CONFIRMED, against the AR-15 tip): 22 -> 0; in all 22 G1 prints instead ("Magical help is hard to come by here,
+  however much it is wanted.", true where magic works and no one here works it); printed lines changed in exactly those
+  22; births moved 0. G0 still prints in 4 towns where a practitioner stands and the Arcane Support row is withdrawn (the
+  defence's own tradition absent): its premise holds there. Kitatang re-rendered: G0 1 -> 0 on the owner's page, the
+  players' page and both PDFs (now G1); "No arcane practitioners on the rolls" unchanged; the session 0.
+- Guard: tests/domain/dailyLifeMagicPractitioner.test.js: red on the AR-15 tip (2 of 3), green after; the mutant (G0's
+  need dropped) reds 2.
+
 ## AR-13: the power that holds the seat is not told it stands outside it (built; its own commit)
 
 - Measure (CONFIRMED, before the cure): an advisory line on the card of the power the "Seat held by" row names: arcane pair

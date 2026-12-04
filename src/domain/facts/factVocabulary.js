@@ -266,6 +266,7 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {string} [prosperity]
  * @property {Readonly<Record<string, boolean>>} [office] DAILY-3 B3 L8: `officeForms.js :: officesOf`, office key -> holds
  * @property {'hunted'|'preached'|null} [heresy] FAITH-CURE AR-10: `heresyStance.js :: heresyStanceOf`
+ * @property {boolean} [magicPractitioner] FAITH-CURE AR-15b: `magicReliance.js :: magicPractitioners`
  */
 /**
  * @typedef {object} Dimension
@@ -317,6 +318,10 @@ export const FACT_DIMENSIONS = Object.freeze({
   // (its house on the live roster, never an "Access to" row) whose catalogue row tends the sick (`facts/sickCare.js ::
   // sickCareOf`). A line that says no healer stands here excludes it.
   'sick care': dim({ shape: 'presence', home: 'sickCare', reader: (f) => bool(f.sickCare) }),
+  // FAITH-CURE AR-15b (the fifteenth chair's grant of 2026-12-04, on ACCEPT A STOP-18): someone here works magic, by the
+  // Defense tab's Arcane Support row's own census (`magicReliance.js :: magicPractitioners`: "No arcane practitioners on the
+  // rolls" where it holds none). A line that speaks of people who work magic HERE needs it.
+  'magic practitioner': dim({ shape: 'presence', home: 'magicPractitioner', reader: (f) => bool(f.magicPractitioner) }),
   // COHERENCE-AGREE-4 (2026-11-12, the chair's ruling on STOP 3): a court sits, and somewhere holds the guilty —
   // two facts, each the defence home's own atom (`defence.js :: court`, `prison`), so a line naming one
   // and not the other declares both.
