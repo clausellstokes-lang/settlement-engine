@@ -180,3 +180,9 @@ cures, expected red at 9ef2cdc3a.
 - 18:02 UTC on 2026-12-04: **SHARD LANDCLOSE 2/4 on 9ef2cdc3a (18:01; by message, not pushed): 4 failing of 11,181 (997 files, 30 minutes) =
   THE LINE'S 4 FOR THAT SHARD BY NAME (compared with LANDJB2's list less JB-8's two: 0 only in either), the two messages
   checked equal** (`hookThemeDraws` 2144 against 2145; `nameHeldThroughAssembly` 41 rows). Three shards out.
+- 18:02 UTC on 2026-12-04: **`CLOSE2 U1 cead7ba52` (18:02): CL-1 IS DONE.** Five commits on `lane/close-2026-12-02` (81fe21134 main register 1
+  row; b19ee5956 widened 3 rows; 87285597c factLayers 3 lines; 02f1eef4b and e38b53f9e withdraw the fifth tuple element
+  CL-1a refused, by new commits, no history rewritten). Its account: before, 3 arms red, fresh = stale = exactly the
+  seven; after, both walker files 58 of 58, `tests/lint` whole = the line's four exactly, the lighting census unmoved,
+  typechecks 167 / 1,113. The chair's own read of the remote tip: the diff 9ef2cdc3a..cead7ba52 touches only the three
+  register files and the seat's STATE. CL-2 started; then AR-2, AR-5, AR-6, AR-7; then U2.
