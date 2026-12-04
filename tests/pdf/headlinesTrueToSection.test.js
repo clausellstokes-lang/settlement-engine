@@ -168,3 +168,15 @@ describe('AR-23: the magic clause reads the chapter\'s Arcane Support row', () =
       .toBe('Lightly defended: town walls, held by the town watch.');
   });
 });
+
+// ── AR-21a: the food share words band the per cent the FOOD SECURITY row prints ────────────────────────────────────
+describe('AR-21a: the economics food words read the printed per cent', () => {
+  it('Wadifort (hl-1204-city-arabic-4): a printed 90% is "nearly all", never "most"', () => {
+    const fb = { deficit: 4, importCoverage: 8.96, rawDeficit: 10, coveragePct: 90 };
+    expect(economicsHeadline({ prosperity: 'Comfortable', exportsShown: ['mineral salts'], foodBalance: fb }))
+      .toBe('Comfortable. Its top export is mineral salts; it grows less food than it eats, and imports make up nearly all of the gap.');
+    // no printed figure handed: the row's own rounding
+    expect(economicsHeadline({ prosperity: 'Comfortable', foodBalance: { deficit: 4, importCoverage: 8.96, rawDeficit: 10 } }))
+      .toBe('Comfortable. It grows less food than it eats, and imports make up nearly all of the gap.');
+  });
+});
