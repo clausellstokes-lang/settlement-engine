@@ -166,3 +166,14 @@ cures, expected red at 9ef2cdc3a.
   second line is misnamed. **AR-6: the second line's lead-in names the measure it prints, in the word the product
   already uses for that grade** (no new vocabulary); its pin moves with the declared wording; the changed lead-in is
   NAMED FOR THE OWNER'S VETO LIST; every other caller swept; births proven unmoved.
+- 18:01 UTC on 2026-12-04: **ACCEPT READ A's STOP 5 (18:00; S1 AND S2; CONFIRMED by re-render; plan rows w2-thorp-2, w2-hamlet-3,
+  w2-hamlet-1); RULING AR-7.** The PDF's Defense chapter tells a Prosperous thorp "Money is already short; a long crisis
+  would empty the reserves." a page after "The thorp is well off, but little of its wealth is set aside for its defence"
+  (`threatAssessment.js`, Economic Survival: `money === 'late' && !force` reads no prosperity); production prints a line
+  there that does not contradict. **AR-7: the PDF's Economic Survival line asks the ONE reader the owner's Defense tab's
+  prosperity-aware line uses;** the assessment's other bands swept for the same class.
+- 18:01 UTC on 2026-12-04: **THE CURES RE-CUT ACROSS THE TWO BUILDERS (the chair's; five lanes kept).** PAGE-CURE keeps the players'-page side:
+  AR-1, AR-4, then AR-3's proposal. CLOSE 2 takes, after CL-2 and BEFORE its U2 (the dry run is worth more once the
+  cures have moved the births): AR-2, AR-5, AR-6, AR-7 (`deriveSystemState.js`, `safetyProfile.js`, `threatAssessment.js`,
+  the PDF's threat assessment, the wall sentences). Each unit: 600 births before and after, a pin searched first, red
+  first, a mutant, its own commit, every stored figure it will move named and not moved.
