@@ -344,7 +344,16 @@ export const createTieProseDraw = (force, facts = null) => {
     // round, is written in the first tie's order (the pair's direction has one home); its index and draw are untouched.
     const pairKey = `${archetypeKey ?? archetype?.label}::${[from, to].sort().join('\u0000')}`;
     if (!firstOfPair.has(pairKey)) firstOfPair.set(pairKey, `${from}>${to}`);
-    const reversed = from !== to && firstOfPair.get(pairKey) === `${to}>${from}`;
+    const pairReversed = from !== to && firstOfPair.get(pairKey) === `${to}>${from}`;
+    // PDF-CURE AR-24 (the fifteenth chair's ruling (a′), 2026-12-04; ACCEPT A STOP-19; vetoable by the owner): A MENTOR TIE IS
+    // WRITTEN ELDER FIRST. Every mentor line casts its first card as the teacher, and the age is never drawn on: a mentor
+    // younger than the pupil they made (36% of mentor lines at 10+ years). Where the card the line would name first is
+    // younger AT ALL than the other (each card's own age words in years, `data/rareSecrets.js :: RARE_SECRET_AGE_YEARS`),
+    // the line is written the other way round by the product's own REVERSED_TIE: no draw, no index and no key moves, and
+    // equal or unknown ages keep the drawn order.
+    const [firstWritten, secondWritten] = pairReversed ? [partner, npc] : [npc, partner];
+    const elderLast = archetype?.type === 'mentor_student' && ageYearsOf(firstWritten) < ageYearsOf(secondWritten);
+    const reversed = pairReversed !== elderLast;
     const proseVariant = reversed ? REVERSED_TIE + index : index;
     return {
       archetypeKey,
@@ -376,3 +385,9 @@ function tieKeyName(card) {
 }
 import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js';
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (U3 (ii)): the tie draw's key reads the face; 127-35: the qualifier as printed
+import { RARE_SECRET_AGE_YEARS } from '../../data/rareSecrets.js'; // PDF-CURE AR-24: a card's age words in years
+/** A card's age in years by its age words; NaN where it has none the table knows (the drawn order stands). @param {unknown} card */
+const ageYearsOf = (card) => {
+  const words = String(/** @type {{ physical?: { age?: unknown } } | null} */ (card)?.physical?.age ?? '').trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(RARE_SECRET_AGE_YEARS, words) ? RARE_SECRET_AGE_YEARS[/** @type {keyof typeof RARE_SECRET_AGE_YEARS} */ (words)] : Number.NaN;
+};

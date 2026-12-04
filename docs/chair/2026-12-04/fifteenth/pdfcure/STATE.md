@@ -266,6 +266,67 @@ AR-25a pushed at f07ded8fd9, hook green; AR-25b and AR-25a reported.
 - NL-4 (after deploy, the owner's known limits): a keeper of an abandoned house in a relationship or hook line that
   presumes a live trade (2 clear of 610 births: Novoichi, pdfcure-city-20); the cure is at birth.
 
+AR-14b pushed at 348755deda, hook green; accepted by the chair (the header counts join the veto list).
+
+## AR-25b (join) — 1ccfa9986a
+
+CLOSE 2's e37429213 (AR-2, `dimensionLinesShown`) changed the same `DimensionCard` call, signature and risk rows of the
+snapshot, and a trial merge of lane/close-2026-12-02 conflicted. The call site and the signature now read exactly as
+CLOSE 2's, and `riskShown` moved to the end of the file: a trial merge in a scratch worktree is clean and the AR-25b test is
+green on the merged tree. No behaviour change.
+
+## AR-24 — mentors younger than the people they made (CONFIRMED; the one cure of the round that changes what a birth writes)
+
+- RULED (a′), granted: `src/generators/power/relationshipArchetypes.js` (the tie's written order) and
+  `src/generators/people/rareSecrets.js :: superiorOf` (reads the written order).
+- CURE: in `createTieProseDraw`, where the card a mentor line would name first is younger AT ALL than the other (each
+  card's age words in years, `RARE_SECRET_AGE_YEARS`), the line is written the other way round by the product's own
+  `REVERSED_TIE`; the age test is made on the order the line would be written in (a pair's second tie written in its first
+  tie's order is judged as written; the trial judged the drawn order). Equal or unknown ages keep it. `superiorOf` takes a
+  mentor tie's mentor as the card its line names first.
+- PROOF, measured on this branch over the 600 (every mentor tie, in the order WRITTEN):
+  (1) no draw: the change reads two cards' ages and sets a flag; the same seed twice gives byte-identical records (600 of
+  600; and in the test);
+  (2) mentor lines whose teacher is younger: 1310 -> 0 (973 of them by 10+ years); the drawn-order count reported before,
+  1323, counted 24 ties the base already wrote reversed (TAIL-TIES-2 T6); every one of the 1310 changes (desc and tension
+  together), 0 of the 1444 other mentor lines change, 369 records move, 0 records of towns without such a line move; one
+  town's secret moves (its `superior` now the written mentor);
+  (3) THE SWEEP of the readers of a mentor tie's direction: `rareSecrets.js :: superiorOf` CHANGED (read `from`); the tie's
+  re-render (`generateSettlementPipeline.js :: refreshRelationshipProjections`) and its temper (`ties.js ::
+  temperOfTie`) read the stored variant through `tieIndexOf` and already follow the written order; the relationship rows
+  on the owner's page and the players' page (`RelationshipsTab.jsx`), the PDF's Relationships chapter and person cards,
+  and the Foundry journal print the stored line and an undirected pair header ("A and B · Mentor and Successor"): they
+  read the written text; NOT direction readers: `goalFamilies.js` (the mentor goal cell is written true from either end),
+  `settlementPolitics.js` (warm tie kinds, unordered), `settlementNarrative.js` ("are teacher and heir", both),
+  `hookThemes.js` (the kind's theme), `publicSafe.js` (PAGE-CURE's: it reads `from` / `to` only to strip a veiled end's
+  role, and the ends do not move), `factionDynamics.js` / `factionStanding.js` / `factionArchetypes.js` / `cardDoor.js`
+  (no tie reads). The AI grounding bundle carries the kind's theme only. NAMED: `supabase/functions/_shared/engineBundle.js`
+  bundles this generation code; it is not rebuilt here (no edge bundle is), so the server engine writes the old order
+  until the deploy rebuilds it;
+  (4) OLD SAVED TOWNS print as stored: their lines are stored text; a re-render keeps the stored variant (no flag, the old
+  order); `superiorOf` runs at birth only. No migration and no re-stamp is implied.
+- RED FIRST: `tests/generators/pdfCureMentorElderFirst.test.js`: the corpus arm (10 births, 2 a tier, each writing a
+  younger teacher at the base; 21 such lines) and the `superiorOf` arm red on the base, green after; the same-seed arm;
+  mutants: the reversal off (corpus red), `superiorOf` reading `from` (its arm red).
+
+- STORED FIGURES (named, NOT refreshed). 402 test files that read generation goldens, the edge bundles or ties, run by
+  name: 26 red with AR-24, 25 of them ALREADY RED ON THE BASE (the lane's unsigned goldens: generatorGoldenMaster,
+  generatorGoldenMasterLit, engineBundleReplay, engineServiceStoreParity, engineServiceCore, edgeSharedBundleReproducibility,
+  dossierProseManifest, editCorpusRatchet, dmLayerGoldenIsolation, heraldKnowledgeDeskGolden, pipelinePinnedMode / Choosers,
+  generationForkCensus, mergeLadderHeldKeys, and the rest); AR-24 moves rows within them for the 369 records that carry an
+  inverted mentor line. ONE red ONLY because of AR-24: `tests/domain/bar4PeopleKinds.test.js` › KEEP r2r-village-16
+  ("Hildegard Maier named Zita Lange as successor in front of witnesses."): Zita Lange is the elder of the pair, so she is
+  now the teacher, and as she heads no power Hildegard Maier sits in, the product's own successor rule gives the line's
+  twin ("Zita Lange once told a full room that Hildegard Maier was the best pupil they had taught."). The pin is not
+  edited (yours to rule). The edge bundle `supabase/functions/_shared/engineBundle.js` is stale until the deploy rebuilds
+  it.
+- THE LIGHTING CENSUS (its door, LAST; not refreshed here): `tests/lint/sovereigntyLightingContract.walker.test.js`'s
+  file count 3988 -> 3996, the eight new test files of this seat (pdfCureServicesVenture, pdfCureInstitutionsStrip,
+  pdfCureFoodBalanceImports, pdfCureDefenseWatchRatio, pdfCureSnapshotThreatLabel, pdfCureGoalResourceKeys,
+  pdfCureChainVenture, pdfCureMentorElderFirst), with their titles. Its each-family park ceiling (106) was exceeded by four
+  of them (110): those four now take the walker's own form, one plain test looping over its rows (no assertion changed),
+  in their own commit; the ceiling holds at 106.
+
 ## NEXT
 
-Waiting on the chair.
+`PDFCURE DONE`.

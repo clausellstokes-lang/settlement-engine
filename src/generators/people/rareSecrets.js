@@ -41,7 +41,7 @@
  */
 
 import { HOLDER_KEYS, RARE_SECRET_FAMILIES, RARE_SECRET_AGE_YEARS, RARE_SECRET_GENERATION_YEARS, RARE_SECRET_ODDS, RARE_SECRET_ROWS } from '../../data/rareSecrets.js';
-import { NPC_AGE_DATA, NPC_PRESENTATION_MODES } from '../../data/npcData.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a stored row read as drawn
+import { NPC_AGE_DATA, NPC_PRESENTATION_MODES, tieIndexOf } from '../../data/npcData.js'; import { heldCardLine } from '../../data/people/personMention.js'; // E8b: a stored row read as drawn
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
 import { filterDeclared } from '../../domain/facts/drawDeclared.js';
 import { factsOf } from '../../domain/facts/factsOf.js';
@@ -218,8 +218,11 @@ export function superiorOf(card, cards, place) {
   const id = String(card.id);
   for (const t of place.relationships) {
     const r = rec(t);
-    if (str(r.type) !== 'mentor_student' || String(r.to) !== id) continue;
-    const mentor = cards.find((c) => String(c.id) === String(r.from));
+    // PDF-CURE AR-24: the mentor is the card the tie's line names first, in the order it is WRITTEN (a variant of
+    // `REVERSED_TIE` or more is written with its two cards exchanged: npcData.js :: tieIndexOf)
+    const written = typeof r.proseVariant === 'number' && tieIndexOf(r.proseVariant) !== r.proseVariant ? [String(r.to), String(r.from)] : [String(r.from), String(r.to)];
+    if (str(r.type) !== 'mentor_student' || written[1] !== id) continue;
+    const mentor = cards.find((c) => String(c.id) === written[0]);
     if (mentor && mentor !== card && str(mentor.name)) return mentor;
   }
   return null;
