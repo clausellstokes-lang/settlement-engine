@@ -197,3 +197,13 @@ describe('AR-21b: the only-force clause reads the chapter\'s printed forces', ()
       .toBe('Lightly defended: no walls.');
   });
 });
+
+// ── AR-21c: no trade routes depended on in an isolated town ─────────────────────────────────────────────────────────
+describe('AR-21c: the dependent line never over an isolated town', () => {
+  it('Skaldhammer (hl-1204-village-norse-12): the verdict\'s first clause', () => {
+    expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Skaldhammer can stand, but only while the goods it buys in keep arriving and the routes that bring them stay open.',
+      metrics: { dependencyCount: 1, tradeAccess: 'isolated' } })).toBe('Viable: Skaldhammer can stand.');
+    expect(viabilityHeadline({ viable: true, summary: 'VIABLE WITH CRITICAL DEPENDENCIES: Kell can stand, but only while grain keeps arriving.',
+      metrics: { dependencyCount: 2, tradeAccess: 'road' } })).toBe('Viable, as long as the two trade routes it depends on stay open.');
+  });
+});

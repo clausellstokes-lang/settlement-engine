@@ -430,7 +430,11 @@ export function viabilityHeadline(viability) {
       ? `Viable, but it cannot feed itself: ${shareWords} of the food it lacks comes in by ${channel}.`
       : 'Viable, but it cannot feed itself, and nothing comes in to close the gap; it lives on its stores.';
   }
-  if ((band ? band === 'VIABLE WITH CRITICAL DEPENDENCIES' : true) && deps > 0) {
+  // AR-21c (the fifteenth chair's ruling, 2026-12-04): "as long as the N trade routes … stay open" never over a town whose
+  // Trade tile reads isolated (the slice's `metrics.tradeAccess`, the economic record's own word, which the tile prints);
+  // there the head is the verdict's first clause.
+  const isolated = /isolated/i.test(String(viability.metrics?.tradeAccess || ''));
+  if ((band ? band === 'VIABLE WITH CRITICAL DEPENDENCIES' : true) && deps > 0 && !isolated) {
     return `Viable, as long as the ${countWord(deps)} trade ${deps === 1 ? 'route it depends on stays' : 'routes it depends on stay'} open.`;
   }
   return firstClause ? `Viable: ${firstClause}.` : 'Viable.';
