@@ -315,7 +315,16 @@ export function defenseHeadline(def, _identity) {
       .flatMap((k) => (af[k] || []).map((f) => plainName(institutionDisplayName(f?.name || '') || f?.name || ''))).filter(Boolean)) : null;
     what = printed && printed.size === 1 ? `no walls; ${force} is all that stands guard` : 'no walls';
   }
-  else what = 'no walls and no organized force'; // TAIL-EXPORTS-PDF batch 1: the Defense tab's words (noForceLine.js), beside its "armed citizens"
+  else {
+    // TAIL-EXPORTS-PDF batch 1: the Defense tab's words (noForceLine.js), beside its "armed citizens". AR-21d (the fifteenth
+    // chair's ruling, 2026-12-04): "and no organized force" only on the chapter's own condition for its no-force line, no
+    // group of `def.armedForces` holding a row (DefenseSecurity.jsx's FORCE_GROUPS: fortifications, standing, contracted,
+    // charter, arcane; restated here by the ruling, held to the chapter by the standing test's equivalence arm). Where any
+    // group prints (a hedge wizard under Arcane Defense), or none is handed, the head says "no walls" alone.
+    const af = def.armedForces;
+    const noGroup = !!af && !['fortifications', 'standing', 'contracted', 'charter', 'arcane'].some((k) => (af[k] || []).length > 0);
+    what = noGroup ? 'no walls and no organized force' : 'no walls';
+  }
   // The readiness label carries the grade; the 0-100 mean stays in the section's bars (a digit
   // in prose is the machinery the owner struck).
   const head = readiness ? sentenceCase(readiness) : 'Defences';

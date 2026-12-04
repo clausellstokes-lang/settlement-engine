@@ -34,6 +34,17 @@ import { plotHookPrintGroups } from '../../src/pdf/lib/plotHookIndex.js';
 import { plotHookSourcePage } from '../../src/domain/dossier/plotHooks.js';
 import { powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
 import { label as labelOf } from '../../src/pdf/lib/format.js';
+import { DefenseSecurity } from '../../src/pdf/sections/DefenseSecurity.jsx';
+import { NO_FORCE_LEAD } from '../../src/domain/display/noForceLine.js'; // AR-21d: the chapter's own no-force line, found in its element tree
+
+/** Does the element tree hold a string containing `text`? (the chapter called as a function: its own JSX, unrendered) @param {unknown} node @param {string} text @returns {boolean} */
+function treeHolds(node, text) {
+  if (node == null || typeof node === 'boolean') return false;
+  if (typeof node === 'string' || typeof node === 'number') return String(node).includes(text);
+  if (Array.isArray(node)) return node.some((n) => treeHolds(n, text));
+  const el = /** @type {{ props?: { children?: unknown } }} */ (node);
+  return treeHolds(el.props?.children, text);
+}
 
 const CULTURES = ['germanic', 'latin', 'celtic', 'arabic', 'norse', 'slavic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'greek'];
 const TIERS = ['hamlet', 'village', 'town', 'city'];
@@ -146,6 +157,10 @@ const ARMS = [
     if (/is all that stands guard/.test(h) && forces.length > 1) return `"the ${m[1]} is all" beside [${forces.join(', ')}]`;
     return null;
   }, /held by|stands guard|no organized force|no one trained/],
+  ['defense', '"and no organized force" ⇔ the chapter prints its own no-force line (AR-21d, both ways)', 'DefenseSecurity.jsx element tree, NO_FORCE_LEAD (noForceLine.js)', (t) => {
+    const head = /no organized force/.test(t.heads.defense || '');
+    return head !== t.noForceLine ? `head ${head ? 'says' : 'does not say'} "no organized force"; the chapter ${t.noForceLine ? 'prints' : 'does not print'} "${NO_FORCE_LEAD}"` : null;
+  }, /no organized force/],
   ['defense', '"It leans on magic to hold." ⇒ Arcane Support Present (AR-23)', 'DefenseSecurity.jsx SUPPORTING CAPABILITIES (deriveSupportingCapabilities)', (t) => {
     if (!/leans on magic/.test(t.heads.defense || '')) return null;
     const arc = (t.vm.defense.supportingCapabilities || []).find((/** @type {any} */ c) => c.label === 'Arcane Support');
@@ -258,7 +273,8 @@ beforeAll(async () => {
       hooks: H.hooksHeadline(vm.hooks),
       relationships: H.relationshipsHeadline({ all: vm.relationships?.neighbours || [] }),
     };
-    const t = { vm, heads, trade: tradeListsAsPrinted(s), food: vm.economics.foodBalance ? foodBlockShown(s, vm.economics.foodBalance) : null };
+    const noForceLine = treeHolds(DefenseSecurity({ settlement: s, narrativeMode: false, vm, stateProse: null }), NO_FORCE_LEAD);
+    const t = { vm, heads, trade: tradeListsAsPrinted(s), food: vm.economics.foodBalance ? foodBlockShown(s, vm.economics.foodBalance) : null, noForceLine };
     for (const [head, claim, , check, words] of ARMS) {
       const said = heads[/** @type {keyof typeof heads} */ (head)];
       if (words && said && words.test(said)) made.set(`${head} · ${claim}`, (made.get(`${head} · ${claim}`) || 0) + 1);

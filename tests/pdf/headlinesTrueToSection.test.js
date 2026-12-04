@@ -207,3 +207,17 @@ describe('AR-21c: the dependent line never over an isolated town', () => {
       metrics: { dependencyCount: 2, tradeAccess: 'road' } })).toBe('Viable, as long as the two trade routes it depends on stay open.');
   });
 });
+
+// ── AR-21d: "and no organized force" on the chapter's own no-force condition ───────────────────────────────────────
+describe('AR-21d: the no-force clause only where no ARMED FORCES group prints', () => {
+  const none = { walls: [], garrison: [], watch: [], militia: [], mercenary: [], charter: [] };
+  const empty = { fortifications: [], standing: [], contracted: [], charter: [], arcane: [] };
+  it('Prabhagarh (hl-1204-village-south_asian-3): a hedge wizard under Arcane Defense: "no walls" alone', () => {
+    expect(defenseHeadline({ readiness: { label: 'Vulnerable' }, institutions: none, armedForces: { ...empty, arcane: [{ name: 'Hedge wizard' }] } }))
+      .toBe('Vulnerable: no walls.');
+  });
+  it('no group prints: the clause stands; no groups handed: withheld', () => {
+    expect(defenseHeadline({ readiness: { label: 'Vulnerable' }, institutions: none, armedForces: empty })).toBe('Vulnerable: no walls and no organized force.');
+    expect(defenseHeadline({ readiness: { label: 'Vulnerable' }, institutions: none })).toBe('Vulnerable: no walls.');
+  });
+});
