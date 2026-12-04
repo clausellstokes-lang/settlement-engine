@@ -1291,3 +1291,13 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - Stored figures named by the seat for the last close: safetyReaderBytes.base.json (all 300 pdf.defense
   rows), generation goldens and edge-bundle tests (369 records), lighting census file count 3988 → 3996
   (eight new test files; each-family ceiling held at 106 after the seat's test-form commit).
+
+### 22:28 UTC on 2026-12-04 — PDF-CURE DONE at 737f630642 (AR-24k built)
+
+- AR-24k pushed: the KEEP witness r2r-village-16 replaced by r2r-village-41 ("Wen Tang named Haruka Wang
+  as successor in front of witnesses."; namer the elder and head of the Elder Council the named sits in).
+  Successor lines over the seat's 600 births: 28 before AR-24, 32 after, so the line is not leaving the
+  product. r2r-hamlet-18 untouched; the file green 16/16 (the seat's run).
+- **The join takes PDF-CURE at 737f630642, LAST.** The seat holds.
+- Done for the join: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642. Still to come:
+  PAGE-CURE (AR-3 in build), and CLOSE 2's own AR-7b (ruled on the badge), AR-5b, AR-2b, U2.
