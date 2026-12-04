@@ -75,15 +75,15 @@ import { isCovertOnlyImpairment } from '../entities/status.js';
  * @property {unknown} [stresses]
  */
 
-/**
- * @param {SystemStateSource | null | undefined} settlement — the engine's settlement object
- * @returns {SystemState}
- */
 /** The resilience risk of a one-export town (AR-2: the page prints it by `display/systemStateLinesShown.js`). */
 export const SINGLE_EXPORT_RISK = 'Single-export dependency';
 /** The resilience driver of a town of five exports or more. @param {number} n @returns {string} */
 export const diversifiedExportsLine = (n) => `Diversified exports (${n})`;
 
+/**
+ * @param {SystemStateSource | null | undefined} settlement — the engine's settlement object
+ * @returns {SystemState}
+ */
 export function deriveSystemState(settlement) {
   const s = settlement || {};
   return {
