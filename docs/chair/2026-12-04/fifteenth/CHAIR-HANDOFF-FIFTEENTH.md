@@ -802,3 +802,45 @@ re-keyed; gallerySanitizer R10/R11 loading 204's helpers first): given to the re
 
 Sent to READER CLOSE: one verdict each, `DELTA CL-2`, `DELTA CL-3`, by its own harness, one head
 at a time. CLOSE 2 goes on to AR-2.
+
+### HEADLINES: five units built (19:31 UTC on 2026-12-04)
+
+On `lane/headlines-2026-12-04` (base cead7ba52), pushed; STATE at 836496b6d. Measured on 616
+births (4 tiers × 11 cultures × 14, the store's defaults), each head beside its own section's
+reader. By the builder's account (the readers' re-read at the cure tip confirms):
+
+| unit | sha | PDFs whose head its section denied, of 616 | after |
+|---|---|---|---|
+| AR-11 "no crisis on its hands" beside a crisis hook or an urgent line | b19ab42f2 | 411 | 0 |
+| AR-12 a share claimed from the top export | 95a237b7d | 553 | 0 |
+| AR-19 "feeds itself, needs no outside trade" over a buying-in verdict | 8f9723517 | 206 | 0 |
+| AR-20 "It sends out X", X not an export | 22983e98a | 207 | 0 |
+| AR-23 "leans on magic" with no practitioner at the defence | 4723032c3 | 150 | 0 |
+
+So the acceptance read's ten-town counts understated it: two of every three PDFs carried the
+"no crisis" contradiction, nine of ten the export-share one. Each unit red first, mutants red, both
+readers' twenty towns re-born: 0 of each.
+
+**For the owner's veto list (the forms as built):**
+- AR-11: the clause is WITHHELD in every town (neither the hooks nor Tonight's urgent line is in
+  the head's hand). OLD "Poor. Kashikund, a hamlet of 93, has no crisis on its hands this season."
+  → NEW "Poor. Kashikund, a hamlet of 93."
+- AR-12: all four rows of ECONOMICS_HEADLINES (ids kept). OLD "Most of what it sells is X" / "Its
+  people make their living from X" / "Its income rests on X" / "What goes out of here is mostly X"
+  → NEW, each, "Its top export is X". (The older veto-list row 1324, the income claim false under a
+  famine: the income claim is gone.)
+- AR-19: OLD "Viable: it feeds itself and needs no outside trade to survive." → NEW the verdict's
+  own first clause: "Viable: Novoichi gets through the year." / "Viable: Caercombe feeds itself and
+  pays its own way." / with no verdict line, "Viable."
+- AR-20: OLD "It sends out pig iron and iron bars." → NEW "Export potential: pig iron and iron
+  bars."
+- AR-23: no new words; the clause prints only with Arcane Support Present.
+
+**Stored figures this branch moves, for the last close (named, not moved):**
+`stablePickIds.baseline.json` (pdf.headlines.economics, 4 ids re-worded; it reds
+`tests/lint/stablePickIds.walker.test.js` "NOTHING RE-WORDED UNBANKED" on those 4); the
+sameness-census register rows 4870 and 14835 and classes 147–152 (the calm clause's sentences gone).
+
+**After deploy:** the four economics rows want their separate voices back once the head can read
+the section's shares. AR-21 (the standing test for every head) is next; its table of denials comes
+to the chair first.
