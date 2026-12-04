@@ -1301,3 +1301,29 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - **The join takes PDF-CURE at 737f630642, LAST.** The seat holds.
 - Done for the join: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642. Still to come:
   PAGE-CURE (AR-3 in build), and CLOSE 2's own AR-7b (ruled on the badge), AR-5b, AR-2b, U2.
+
+### 22:47 UTC on 2026-12-04 — PAGE-CURE reports DONE at 6adc491fd; AR-3 accepted; AR-3b ruled conditionally; trial join clean
+
+- **AR-3 (b) BUILT 6adc491fd** (+ STATE ba0194157, anchors ce073bf3d): the two rows withheld on 700/700
+  default party pages; rows differing from the owner's 308 → 0, towns contradicting the page's own
+  safety label 17 → 0; owner's rows identical 700/700; W3-1 and W3-3 re-rendered, no grade beside
+  "Unsafe". The seat's figures, not re-measured by me.
+- PAGE-CURE's units: AR-1 bc449d37b, AR-4 people 1a314176d, AR-17 80362c3fb, AR-4 powers 08786afa4,
+  AR-4m bb38210e4, AR-3 6adc491fd.
+- Measure asked for: "Unstable (pervasive organized crime)" prints on 35 of 700 players' pages;
+  production 32 of 700, all on the same seeds. NAMED for after deploy, no build.
+- The seat stopped, as bound 3 asked, at one figure that reads the law row's band: the Viability
+  Outlook's "keeps order" fact (dossierViewModel.js :: outlookFactsOf). **Ruled AR-3b, conditional:**
+  measure how often the fact differs from the owner's page on the 700; if it differs and the cure is
+  the same reader at that one place, build it in one commit; if it needs anything more, name it with
+  counts (a named limit); if it differs on 0, nothing.
+- Named, not built: the owner's own page contradicting its safety label, 6+2 of 700 (production 11+15).
+- Stored figures the seat names for the last close: lighting census files 3,988 → 3,990, the
+  wiring-census stamp, sameness-census rows power:governance.text and defense:criminal.ringNote, and
+  page-census rows of its towns.
+- **Trial join (mine, git merge-tree, local, never pushed)** onto close 8c207b559: HEADLINES 3032ef30c,
+  FAITH-CURE 18d7cac1a, PAGE-CURE 6adc491fd, PDF-CURE 737f630642: textually clean at every step. It
+  says nothing of gates or doors.
+- CLOSE 2 (read by its transcript at 22:46 UTC): AR-5b is built and being committed (24 of 525 golden
+  rows and 14 of 360 fence rows named, not refreshed). It has NOT yet shown that it read my AR-7b ruling
+  of 22:22 (sent "next"); to be checked at its turn's end and resent with "now" if unread.
