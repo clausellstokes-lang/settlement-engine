@@ -140,6 +140,16 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   no money to meet a crisis; …" 1 (of 1,200).
 - Gates at the AR-7 tip: typechecks 167/1113; tests/lint = the line's four + the lighting census (3992 -> 3994, LAST).
 
+### NL-6 (ruled a named limit, 20:49Z) — the pair for the owner's list
+- One default town of the 41 (ar-thorp-1, Ononabad), the same page: the safety paragraph's "Behind the palisade, what
+  trouble there is comes from within." beside the defense desk's "Ononabad has a wall but no proper gate in it: people
+  come and go by gaps everyone knows, and the wall slows trouble more than it stops it."
+- Every one of the 41 prints a no-gate sentence: "…has a wall but no proper gate in it…" 17; "The wall around <town>
+  turns back a wandering beast and slows a raid; nobody counts who comes in, because there is no gate to count them at."
+  11; "Nothing closes the few ways through <town>'s wall, because it has no gate." 13 (sent to the chair as the subset
+  nearest "cannot be closed": ar-thorp-22 41 50 58 70 93 96, ar-hamlet-70 78 85, ar-village-1 12 55; e.g. ar-hamlet-70:
+  "The walls see to what comes from outside; what trouble there is starts at home." beside it). No page says "stands open".
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
