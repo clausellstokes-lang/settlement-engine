@@ -177,3 +177,6 @@ cures, expected red at 9ef2cdc3a.
   cures have moved the births): AR-2, AR-5, AR-6, AR-7 (`deriveSystemState.js`, `safetyProfile.js`, `threatAssessment.js`,
   the PDF's threat assessment, the wall sentences). Each unit: 600 births before and after, a pin searched first, red
   first, a mutant, its own commit, every stored figure it will move named and not moved.
+- 18:02 UTC on 2026-12-04: **SHARD LANDCLOSE 2/4 on 9ef2cdc3a (18:01; by message, not pushed): 4 failing of 11,181 (997 files, 30 minutes) =
+  THE LINE'S 4 FOR THAT SHARD BY NAME (compared with LANDJB2's list less JB-8's two: 0 only in either), the two messages
+  checked equal** (`hookThemeDraws` 2144 against 2145; `nameHeldThroughAssembly` 41 rows). Three shards out.
