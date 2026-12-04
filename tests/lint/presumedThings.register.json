@@ -674,7 +674,7 @@
    ["walls", "after-release", "a custom older than the walls", "a202b89961d875ce"]
   ],
   "src/domain/criminalIncome.js": [
-   ["market", "after-release", "Guild-run fencing, extortion and black-market trade", "1bb7184098f9240d", "moved with its code at the close, CL-1"]
+   ["market", "after-release", "Guild-run fencing, extortion and black-market trade", "1bb7184098f9240d"]
   ],
   "src/domain/display/guardLineUnderTheLaw.js": [
    ["prison", "after-release", " A functioning court and prison mean crimes carry real consequences.", "269d54d08e6175bc"]
