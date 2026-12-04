@@ -111,5 +111,31 @@ variant in every grid culture; the faith views judged with the frozen list plus 
   .catastrophic row 0, occupation branch: "The {event} ended, but the habits of occupation never fully left…" carries no
   `crisis: occupied` exclusion.
 
+## AR-13: the power that holds the seat is not told it stands outside it (built; its own commit)
+
+- Measure (CONFIRMED, before the cure): an advisory line on the card of the power the "Seat held by" row names: arcane pair
+  10 of 600 (ACCEPT A's w1-town-1 config, Create defaults, across the six tiers) and 48 of 600 (magic 75-95, others random).
+  Other categories carry a "marginal" line on the holder's card too (create 42, arcane 36: noble "at the margins" / "limited
+  political reach", merchant "other powers set the course" / "little say", craft "carry little weight", clergy "at the
+  margins"): those come from CLAIM_RUNGS (the label ladder) and rulingStructure's base lines, not the one condition: sent to
+  the chair as a list, NOT cured.
+- The cure: `claimStanding.js :: settleArcaneToPractitioners` (the final-record pass) first withholds both advisory lines
+  and both practitioner-free twins on the card of the holder, read by the Power tab's own reader and condition
+  (`powerStrata.js :: rulingChainOf`, owner: the faction whose name is not the governing power's). Read on the FINAL record,
+  because the power step's holder (`seatHolderApartOf` on the roster alone) is not always the page's (measured:
+  r2r-city-160, where the power step named Arcane Orders and the page names the Council; a first, power-step build stripped
+  that NON-holder's twin and was replaced). No new sentence: the card opens on its seat-holder line.
+- Proof (CONFIRMED): pairs 10 -> 0 and 48 -> 0; births moved exactly 10 and 48 (the pair births), 0 others. The twin
+  stays on every non-holder: the r2r census (town/city/metropolis 0-199) prints it on 8 non-holders before and after, and
+  on 10 holders before, 0 after. Novoichi re-rendered with ACCEPT A's own tools (owner, players, session): one line differs
+  on each page (the holder's card), the session 0.
+- Guard: `tests/generators/arcaneAdvisoryNotOnHolder.test.js` (Novoichi, both audiences name the same holder) and
+  `tests/generators/arcaneAdvisoryReadsTheSeat.test.js` RE-PICKED BY MEANING: its three towns (r2r-town-1,
+  r2s-under_siege-city-3, r2s-occupied-city-71) were towns where the twin sat on the HOLDER's card, now ruled out; they move
+  to a HOLDER_SEAT arm held to "neither line", and the twin's pin moves to three towns where a NON-holder takes it
+  (r2r-city-160, r2r-city-176, r2r-metropolis-103). Red on the base: 4; green after; the mutant (the withholding call
+  removed) reds 4.
+- Stored figures: births move (10 / 48 of 600); the golden master is already red on the line (525 of 525).
+
 ## Next
-Commit AR-8 by explicit paths; push (ls-remote check first); report `FAITHCURE AR-8 <sha>`; await the chair's AR-10 ruling.
+AR-10: waiting on the chair's word on its three pins (factLayers.js row, the census ledger line, the colour list). AR-13b: the measure and the proposal. Then AR-15 and AR-15b.

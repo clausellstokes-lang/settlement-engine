@@ -18,6 +18,7 @@ import { DEFENSE_BUCKET_KEYWORDS } from '../../domain/institutions/defenseInstit
 import { INSTITUTION_FAMILIES, catalogIdForName, familyNamesByTier } from '../../data/institutionalCatalog.js';
 import { TAG } from '../../data/entityTags.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
+import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
 
 const SMALL_TIERS = Object.freeze(['thorp', 'hamlet', 'village']);
 // POWERS-11 (REVIEW-POWERS-3 L2): a rung names no council, no merchant capital and no leading merchant its own roster
@@ -222,6 +223,29 @@ export function settleClergyToFinalRoster(factions) {
 }
 
 /**
+ * FAITH-CURE AR-13 (the fifteenth chair's ruling on ACCEPT A STOP-9, 2026-12-04): the power that HOLDS the governing seat is
+ * not told it stands outside it. The holder is the one the Power tab's "Seat held by" row names, read by that row's own
+ * reader and condition on the final record (`domain/dossier/powerStrata.js :: rulingChainOf`, the owner's: the faction
+ * whose name is not the governing power's; over `seat/holderOfSeat.js :: holderOf`). Neither advisory line, nor either
+ * practitioner-free twin, is printed on that card. This module has no line for a seat-holding power, so the sentence is
+ * withheld and the card opens on the rest of its description (the seat-holder's own lines, `data/seatHolderLines.js`).
+ * TAIL-POWERS-B-2's twin stands for every power that does not hold the seat. Read on the final record because the power
+ * step's holder (the roster alone, before anyone is cast) is not always the page's (r2r-city-160). Draw-free; in place.
+ * @param {Array<Record<string, any>>} factions
+ * @param {unknown} record the final settlement record
+ */
+function withholdAdvisoryFromHolder(factions, record) {
+  const chain = rulingChainOf(/** @type {any} */ (record), { audience: 'owner' });
+  const holder = chain.faction && chain.faction.name !== chain.power?.name ? chain.faction.name : null;
+  if (holder === null) return;
+  const lines = [ARCANE_ADVISORY, ARCANE_ADVISORY_UNDER_ARCANE_SEAT, ...ARCANE_WITHOUT_PRACTITIONERS.map(([, twin]) => twin)];
+  for (const f of factions) {
+    if (!f || f.faction !== holder || typeof f.desc !== 'string') continue;
+    f.desc = lines.reduce((d, line) => d.replace(`${line} `, '').replace(line, ''), f.desc).trim();
+  }
+}
+
+/**
  * THE ARCANE ADVISORY LINES ON THE FINAL RECORD (TAIL-CONTENT-CLOSE-1, 2026-11-15): the lines are written at the power step,
  * before the town's people and houses are final; read once on the final record (beside settleClergyToFinalRoster), a town
  * where no one works magic (`magicPractitioners` empty) takes each line's twin (ARCANE_WITHOUT_PRACTITIONERS). Draw-free;
@@ -230,6 +254,7 @@ export function settleClergyToFinalRoster(factions) {
  * @param {import('../../domain/magicReliance.js').MagicRelianceSource | null | undefined} record the final settlement record
  */
 export function settleArcaneToPractitioners(factions, record) {
+  if (Array.isArray(factions) && record) withholdAdvisoryFromHolder(factions, record);
   if (!Array.isArray(factions) || !record || magicPractitioners(record).length > 0) return;
   for (const f of factions) {
     if (!f || typeof f.desc !== 'string') continue;
