@@ -1183,3 +1183,31 @@ At guarantee level (the detail, every query and the statement's text are by mess
 - **THE OWNER'S ORDER, eight steps** (each with before / run / after / if it stops; it supersedes the six-step form and the draft description's section 2): (1) read: the two Vercel values, and the four read-only counts of 2026-12-02 written down; (2) the push of 205 to 214 in ONE push at a quiet hour, from a fresh clone at the joined sha with the pinned CLI: the history must read 204 before, a dry run must list exactly the ten files, and after it the history reads 204 to 214 and three read-only checks pass; on a stop, the same push again at once (209's lock wait the likely stop; a stop at any head is safe to leave while re-running); (3) the stamp: ONE commit on the release branch, `supabase/applied-head.json` to 214 AND the head sentence of `docs/CURRENT_STATE.md` (else `tests/docs/architectureFreshness.test.js` reds); (4) the merge, a merge commit, the pull request's head being that stamp commit with nothing else since; (5) the site (if it stops, the old site stays, which is safe; never undo migrations); (6) the edge functions (if the flag were true, the engine pair would go before the merge: one more reason it stays off); (7) the rename statement, after the site, safe twice, counted again a day later; (8) the post-deploy proof, read-only: the four counts equal step 1's, the history 204 to 214, the checks of step 2 again, the rename count at zero, the override still absent. **The build guard's override is used at no step.**
 - **The standing question, answered at 899ce2795 with AR-1:** on every non-owner road, stops at any head included, no state serves a non-owner anything production does not serve today in any class the cure or the veil withholds, with the one exception of that copy home. The reader re-checks all of it on the joined sha, and holds for it.
 - **NOT examined, in the reader's words:** the old site against the new AI functions beyond the database side (only browser tabs left open across the deploy meet them; a reload cures a failing old tab; the owner watches the AI functions' errors for the first hour).
+
+### 21:57 UTC on 2026-12-04 — FAITH-CURE DONE at 18d7cac1a; the chair's trial join of the four branches is textually clean
+
+**FAITH-CURE, all on `lane/faith-cure-2026-12-04` (the join takes 18d7cac1a); its record is `docs/chair/2026-12-04/fifteenth/faithcure/STATE.md` on that branch:**
+
+| unit | sha | result |
+|---|---|---|
+| AR-8 | 6c83c5c29 | eight lines and the heading neutral; 51 / 128 → 0; births 0 |
+| AR-8b | 7e3ed3dd9 | lines that state magic is worked are gated; 154 / 328 → 0 |
+| AR-8c | df5fd348d | the whole document walked: one more line ("parish books") |
+| the bar-3 quotation | 41c0074f1 | as ruled |
+| AR-10 | 106d7078f | 6 → 0; exactly those births moved |
+| AR-10c | not built | pair 0 of 1,200; accepted |
+| AR-15 | 99b9a2927, 6cbac3590 | 6 → 0; births 0 |
+| AR-15b | c2b62c0b9 | 22 → 0 |
+| AR-13 | f9d4f55c9 | 10 / 48 → 0 |
+| AR-13b | 44ae1dda5 | moved exactly 24 / 19 |
+| AR-13c | 4b8e6bb0c, 18d7cac1a | 42 / 36 → 0; ruling (c) applied |
+
+**For the veto list:** AR-8's eight faith lines (table in its STATE) and the PDF heading "The church and the town's other powers" → "The faith and the town's other powers"; AR-8c "no parish books" → "no rolls of the faithful"; AR-13b's standing line variants. Every other unit withholds or gates a line; none adds words.
+
+**Stored figures named:** the war-and-faith prose's byte baseline (180,478 committed → 182,097); births moved: AR-10 6, AR-13 10 / 48, AR-13b 24 / 19, AR-13c 78. The 10 → 10 re-key of the presumed-things widened register is a table in its STATE for CLOSE 2.
+
+**Its notes, for the after-deploy list:** the noble rank note stands on 22 and 18 holder cards with nothing withheld before it (stays); a test arm that had been vacuous since the seat law was re-picked to a town where it reds on its fault; AR-10c needs a per-branch declaration channel; a number-agreement fault in an existing line ("The Heresy Trials is the explanation").
+
+**The chair's trial join (local, never pushed; `git merge-tree`):** into `lane/close-2026-12-02` at 6053bce1a, in order: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PAGE-CURE 08786afa4, PDF-CURE 1ccfa9986: every one merges with no textual conflict. That says nothing of the gates: the registers and censuses are re-taken by their doors at the join.
+
+Seats done: HEADLINES, FAITH-CURE. Still building: PAGE-CURE (AR-4m, the AR-3 proposal), PDF-CURE (AR-24), CLOSE 2 (AR-7b, AR-9, AR-5b, AR-2b, U2, then the join with CL-4, AR-25c, the re-key and the size measure).
