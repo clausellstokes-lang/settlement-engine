@@ -111,7 +111,7 @@ export const LEAVES = Object.freeze({
     note: 'it reads the live roster\'s drawn services (layer 2) and a defence-home atom, which bundles the economy as every defence atom does',
   }),
   sickCare: home('sickCare', 4, ['availableServices', 'config', 'economicState', 'institutions', 'npcs', 'powerStructure', 'stress'], { // R24-A1 (CLOSE-7): a sick house by name or a resident service that tends the sick (`sickCare.js`); FAITH-CURE AR-15: and clergy who live here, the Medical Readiness row's "Clergy care"
-    note: 'it reads the live roster\'s drawn services and the defence home\'s `hospital` and `healer` (which bundle the economy as every defence atom does), and, since FAITH-CURE AR-15, the faith reading\'s house of worship and senior cleric and the ruler\'s kind (`clergyCareOf`): the cast, so layer 4',
+    note: 'it reads the live roster\'s drawn services and the defence home\'s `hospital` and `healer` (which bundle the economy as every defence atom does), and, since FAITH-CURE AR-15, `sickCare.js :: clergyCareOf` over the faith reading and the ruler\'s kind: the cast, so layer 4',
   }),
   magicPractitioner: home('magicPractitioner', 4, ['institutions', 'npcs']), // FAITH-CURE AR-15b: the Arcane Support row's census (`magicReliance.js :: magicPractitioners`)
   heresy: home('heresy', 4, ['economicState.safetyProfile']), // FAITH-CURE AR-10: the faith's stance on magic as the heresy flag gives it (`heresyStance.js`); the safety profile is a layer-3 stratum (its crime lines settle at assembly), so 4
