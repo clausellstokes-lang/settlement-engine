@@ -370,6 +370,13 @@ export function buildThreatAssessment(r) {
   // the crisis named by the two-label sentence's own home (COHERENCE-UPKEEP-7, the third read's 1b-M3).
   const laid = laidByBeforeCrisis(r);
   const laidClause = laid ? `, ${laid}` : '';
+  // AR-7 / AR-7b (the chair's rulings of 2026-12-04; for the owner's veto list): the defense desk's own prosperity reader (its
+  // row's mark "prosperity: ≥ prosperous", read through factsOf). Where it holds, the page calls the town well off and the
+  // desk's drawn row sentence already says so in the print's section 10, so no lead that denies the money prints here: the
+  // denying clause is withheld and the rest of the line printed (the fallback where nothing else is left).
+  const wellOff = money === 'late' || money === 'none'
+    ? atomHolds('prosperity: ≥ prosperous', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
+    : false;
   if (money === 'long') {
     econA = `Money enough to ride out a long crisis${laidClause}: emergency measures can be paid for, and `
       + (hasGarrison ? 'the garrison kept paid' : force ? 'the defenders kept paid' : 'the place kept going')
@@ -378,18 +385,13 @@ export function buildThreatAssessment(r) {
     econA = `Money enough for a short crisis${laidClause}; a long one would start eating the reserves within months.`;
   } else if (money === 'late' && !force) {
     // EXPORTS-B1 (the chair's ruling C): where no force stands there are no defenders to pay late (new words: the owner's veto).
-    // AR-7 (the chair's ruling of 2026-12-04, (B) with its fallback; for the owner's veto list): where the defense desk's own
-    // prosperity reader holds (its row's mark "prosperity: ≥ prosperous", read through factsOf) the page calls the town well
-    // off, and the desk's drawn row sentence already says so in the print's section 10, so the clause that calls money short
-    // is withheld and the rest of the line printed: "A long crisis would empty the reserves."
-    econA = atomHolds('prosperity: ≥ prosperous', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
-      ? 'A long crisis would empty the reserves.'
-      : 'Money is already short; a long crisis would empty the reserves.';
+    econA = wellOff ? 'A long crisis would empty the reserves.' : 'Money is already short; a long crisis would empty the reserves.'; // AR-7
   } else if (money === 'late') {
-    econA = 'The defenders are already paid late; a long crisis would empty the reserves and '
+    const longCrisis = 'a long crisis would empty the reserves and '
       + (hasGarrison ? 'wear out the garrison\'s patience.' : 'wear down the people who defend the place.');
+    econA = wellOff ? `A ${longCrisis.slice(2)}` : `The defenders are already paid late; ${longCrisis}`; // AR-7b: the late pay withheld
   } else {
-    econA = 'There is no money to meet a crisis; any lasting trouble would find nothing to spend.';
+    econA = wellOff ? 'A long crisis would empty the reserves.' : 'There is no money to meet a crisis; any lasting trouble would find nothing to spend.'; // AR-7b: the fallback
   }
   result.push({
     label: 'Economic Survival',

@@ -5,6 +5,9 @@
  * prosperity reader calls well off (its row's mark "prosperity: ≥ prosperous", read through factsOf). There, with money
  * late and no force standing, the clause is withheld and the rest of the line printed ("A long crisis would empty the
  * reserves."); everywhere else the line is as it was.
+ * AR-7b (the chair's ruling of 2026-12-04): the same reader, the same condition, for the two other leads that deny a
+ * well-off town's money: "The defenders are already paid late; …" loses its lead and keeps the rest, and "There is no
+ * money to meet a crisis; …" takes the fallback.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -30,6 +33,8 @@ beforeAll(async () => {
   }
 }, 600_000);
 
+const DENYING = /Money is already short|The defenders are already paid late|There is no money to meet a crisis/;
+
 describe('the Economic Survival line agrees with the prosperity the page prints (AR-7)', () => {
   it('the corpus holds late-money towns both well off and not (non-vacuity)', () => {
     expect(rows.filter((r) => r.prosperous && r.line === WITHHELD).length).toBeGreaterThan(0);
@@ -40,5 +45,20 @@ describe('the Economic Survival line agrees with the prosperity the page prints 
   });
   it('the withheld line stands only in a well-off town', () => {
     expect(rows.filter((r) => !r.prosperous && r.line === WITHHELD).map((r) => r.seed)).toEqual([]);
+  });
+});
+
+describe('no lead that denies the money prints in a well-off town, whatever its force (AR-7b)', () => {
+  // the corpus's well-off towns whose band is late with a force, or none (ar-hamlet-13, -30, -72 at 899ce2795)
+  const named = () => rows.filter((r) => ['ar-hamlet-13', 'ar-hamlet-30', 'ar-hamlet-72'].includes(r.seed));
+  it('the named towns read well off (non-vacuity)', () => {
+    expect(named().map((r) => r.prosperous)).toEqual([true, true, true]);
+  });
+  it('no well-off town prints a denying lead', () => {
+    expect(rows.filter((r) => r.prosperous && DENYING.test(r.line)).map((r) => `${r.seed}: ${r.line}`)).toEqual([]);
+  });
+  it('the late-paid line keeps the rest of its words, without the lead', () => {
+    expect(named().find((r) => r.seed === 'ar-hamlet-30')?.line).toBe('A long crisis would empty the reserves and wear down the people who defend the place.');
+    expect(named().find((r) => r.seed === 'ar-hamlet-13')?.line).toBe(WITHHELD);
   });
 });

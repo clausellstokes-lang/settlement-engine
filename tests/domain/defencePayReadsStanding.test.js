@@ -29,13 +29,36 @@ describe('one label speaks for pay (ruling 1(b))', () => {
   // Re-keyed at COHERENCE-UPKEEP-6's cure of 0c0e8f99f (the thirty-town read of ruling 1(c)): keyed to the
   // standing label, the money line disagreed with its own row's badge and with the screen's row. It reads its
   // row's OWN score, which is itself paid at the standing label (keepOfRecord): one label speaks through it.
-  test('the money line speaks for the same number as its row\'s badge, in every record shape', () => {
+  // RULING 1(b) AMENDED by the fifteenth chair (CLOSE 2, AR-7b, 2026-12-04 22:22 UTC; the pin's last form at 0c0e8f99f):
+  // "the money line never speaks for a different number than its row's badge; in a town the desk reads as well off, the
+  // line's lead is withheld and the badge is unchanged." The well-off shape ({ prosperity: 'Wealthy' }: the defense desk's
+  // reader, `prosperity: ≥ prosperous` through factsOf) leaves this arm for the one below; every other shape keeps it.
+  test('the money line speaks for the same number as its row\'s badge, in every record shape not read as well off', () => {
     const rowOf = (r) => buildThreatAssessment(r).find((row) => row.label === 'Economic Survival');
     for (const [economic, words] of [[90, 'Money enough to ride out a long crisis'], [50, 'Money enough for a short crisis'], [30, 'The defenders are already paid late'], [10, 'There is no money']]) {
-      for (const es of [{ prosperity: 'Struggling', prosperityStanding: 'Prosperous' }, { prosperity: 'Poor', prosperityStanding: 'Poor' }, { prosperity: 'Wealthy' }]) {
+      for (const es of [{ prosperity: 'Struggling', prosperityStanding: 'Prosperous' }, { prosperity: 'Poor', prosperityStanding: 'Poor' }]) {
         const row = rowOf(record(economic, es));
         expect(row.assess.startsWith(words), `${economic} ${JSON.stringify(es)}`).toBe(true);
         expect(row.color, 'anchored: one number, one colour').toBe(rowOf(record(economic, { prosperity: 'Moderate' })).color);
+      }
+    }
+  });
+
+  test('in a town read as well off the lead that denies the money is withheld, the badge unchanged, force or none (AR-7b)', () => {
+    const rowOf = (r) => buildThreatAssessment(r).find((row) => row.label === 'Economic Survival');
+    const noForce = (economic, es) => ({ ...record(economic, es), institutions: [{ name: 'Town walls', category: 'Defense' }] });
+    for (const es of [{ prosperity: 'Wealthy' }, { prosperity: 'Prosperous' }]) {
+      for (const [economic, force, want] of [
+        [30, record, 'A long crisis would empty the reserves and wear out the garrison\'s patience.'],
+        [10, record, 'A long crisis would empty the reserves.'],
+        [30, noForce, 'A long crisis would empty the reserves.'],
+        [10, noForce, 'A long crisis would empty the reserves.'],
+        [90, record, 'Money enough to ride out a long crisis'],
+        [50, record, 'Money enough for a short crisis'],
+      ]) {
+        const row = rowOf(force(economic, es));
+        expect(row.assess.startsWith(want), `${economic} ${force === record ? 'force' : 'no force'} ${JSON.stringify(es)}: ${row.assess}`).toBe(true);
+        expect(row.color, 'the badge unchanged: one number, one colour').toBe(rowOf(record(economic, { prosperity: 'Moderate' })).color);
       }
     }
   });
