@@ -1475,3 +1475,20 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   owner save, so a cure changes future stamps only. It measures both directions before building. My
   word sent: reaching future stamps only is acceptable if said in STATE and the veto row; a re-stamp of
   stored records is not this release (STOP).
+
+### 23:55 UTC on 2026-12-04 — AR-2b: CLOSE 2 stopped on my condition; RULED: build, future stamps only
+
+- CLOSE 2's measure (600 default births, nothing built): the economy desk's posture sentence stands
+  against the exports the page prints in 2 of 600 towns, one in each direction (ar-village-6: a
+  one-export sentence where the page prints none; ar-thorp-67: a several-trades sentence where the
+  page prints one). The cure is one reader (economyDeskRead takes the posture status from
+  exportsAsPrinted's count). The sentence is stamped into the stored public prose at every owner save,
+  so a saved town keeps its old sentence on the shared page until its owner next saves it.
+- The seat read my stop condition as firing and proposed a named limit. **Ruled: build it, before the
+  dry run.** The condition was against re-stamping stored records, and nothing is re-stamped; the
+  product's own stamp at the next save is enough. It is an acceptance reader's stop and a one-reader
+  display cure, which the triage rule cures now. Bounds: no new words, both directions 0 of 600 on a
+  fresh birth, the limit on saved towns said plainly in STATE and the veto row; STOP if more than 10 of
+  600 towns change their sentence. Our messages crossed (mine of 23:55 said the same less firmly);
+  this one governs.
+- NL-5 then keeps only its first half (the resilience band).
