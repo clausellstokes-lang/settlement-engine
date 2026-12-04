@@ -95,6 +95,36 @@ AR-18 pushed at e37594de32, hook green; reported to the chair.
   category header count tags, read `inst.status`, which no birth writes: unread or never printed. The strip's true counts
   need the chain-set reader (`tabHelpers.js :: computeChainSets` and the tab's `houseStatus`) lifted below src/components.
 
+AR-14c and AR-16b pushed at 304d1be7fb, hook green; reported.
+
+## AR-22 — "Watch to population 0.4" beside "about one for every hundred people" (CONFIRMED)
+
+- MEASURED over the whole PDF element tree (canon_dossier, phase draft, ACCEPT A's props; 600 births): the label printed in
+  600 of 600 Defense strips. After: 0 of 600.
+- CURE: `src/pdf/sections/DefenseSecurity.jsx`, that one row entry only: the stat is ABSENT (the Overview's cure). The
+  chapter states the fact in words in its Safety tile and guard assessment, and the Overview prints the worded reading
+  (`Overview.jsx :: enforcementWords`); a sentence in a stat cell was the only other form.
+- FOR THE VETO LIST: the readiness strip OLD "Readiness · Safety · Watch to population N · Food resilience N" → NEW
+  "Readiness · Safety · Food resilience N".
+- RED FIRST: `tests/pdf/pdfCureDefenseWatchRatio.test.jsx` (Uaxachuitz, Novoichi; the figure is in hand in both): 2/2
+  red on base, green after; mutant (the figure back under another label): 2/2 red.
+- UAXACHUITZ (fingerprint f1fcb26986f58f14, both variants): "Fortress · Unsafe · 0.4 · 63" → "Fortress · Unsafe · 63",
+  the only lines that moved.
+- STORED FIGURE MOVED, NAMED, NOT REFRESHED: `tests/ui/safetyReaderBytes.base.json` (read by
+  `tests/ui/safetyReaderBytes.test.jsx`): every one of its 300 towns' `pdf.defense` hash moves. The test is ALREADY RED on
+  the base cead7ba525 (3173 surfaces listed, 261 of them pdf.defense: the pin predates this base); with AR-22, pdf.defense
+  lists all 300. The other 19 files that read sections/DefenseSecurity: green.
+
+## AR-25 — raw keys in the PDF (MEASURED; nothing in this seat's files)
+
+- MEASURED over the whole PDF element tree, every lower_case_with_underscore token, by section: 600 births: NO
+  resource/good key (RESOURCE_DISPLAY_LABELS or the goods catalogue) prints anywhere. ACCEPT A's ten: one,
+  Palaiopetra's `NotableNPCs` motivation "Win those who govern here over to bringing mountain_timber in for the work at
+  the docks.", a person's goal written at birth by `src/generators/people/goals.js` (`resourceFill`, the `want` cell
+  over `goodsNeededNotBroughtIn`): not this seat's file, sent to the chair.
+- ALSO FOUND (not goods): `SystemStateSnapshot` "Active threat: under_siege" (8) / "plague_onset" (9) in 17 of 600: not
+  this seat's file, sent to the chair.
+
 ## NEXT
 
-AR-22, AR-25, then AR-14b's and AR-24's proposals (measure and propose only).
+AR-14b's proposal, then AR-24's (measure and propose only).
