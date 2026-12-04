@@ -95,5 +95,21 @@ Kulubatl and Athenaarion print no calm clause.
   `scripts/census/sameness-census.classes.json` lines 147–152 (the six tier forms of the calm clause): sentences that no
   longer print.
 
+## THE GATE SHARD (CONFIRMED, 19:27–19:31 UTC at 836496b6d3): 102 files that read these heads or render the PDF
+(`tests/pdf`, pageFramesRanked, renameKeepsThePage, nameHoldsItsRole, powerProseNameInSentences, stablePickIds walker,
+proseNumerics, economyReadModelCoverage walker, layerBoundaries, defenceMeanAsShown, samenessCensus walker and eight
+component/lint files): 921 pass, 1 red: `tests/lint/stablePickIds.walker.test.js` "NOTHING RE-WORDED UNBANKED", the four
+re-worded economics ids named above (red only because of AR-12).
+
+## AR-21 — THE CLASS (test written, RED on the unruled denials; NOTHING CURED beyond the five)
+- The table: `docs/chair/2026-12-04/fifteenth/headlines/AR-21-TABLE.md` (every head, every variant line: claim, input, the
+  body's reader, the arm, the denials).
+- The standing test: `tests/pdf/headlinesStanding.walker.test.js`, 616 births (about three minutes), 21 arms and two
+  guards (every birth read; every arm's claim printed at least once, the relationships head excepted: a fresh birth has no
+  neighbouring place). CONFIRMED at the five cures: 20 pass, 3 RED, the unruled denials: economics food share words 1,
+  defense "the F is all that stands guard" beside more forces 20, viability's dependent line in an isolated town 6.
+- Mutant (CONFIRMED): the old AR-20 and AR-23 reads restored → those arms red at 207 and 150, the census's figures.
+- Sent to the chair for ruling; not to be weakened to green.
+
 ## NEXT
-The gate shard over the tests that read these heads; then AR-21.
+The chair's rulings on the three red arms.
