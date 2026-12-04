@@ -874,3 +874,20 @@ beside `factionArchetype` in `factionArchetypes.js` (granted, that one export). 
 chip was refused: an absence would mark the same rows. Proof asked: the chip invariant under the
 hidden category; the owner's page byte-equal; red first, mutant; the changed chips counted old →
 new for the veto list. The mechanism stays out of pushed text (rule 13).
+
+### HEADLINES AR-21 at 32993b1e4: the standing test, three more denials ruled (19:47 UTC on 2026-12-04)
+
+`tests/pdf/headlinesStanding.walker.test.js`: 616 births, 21 arms (every head and variant of
+`src/pdf/lib/headlines.js` held to the reader of its own section) and two guards (every birth
+read; every arm's claim printed at least once). Its mutant (the old AR-20 and AR-23 reads put back)
+reds those arms at 207 and 150, the census figures. The whole table is on its branch,
+`docs/chair/2026-12-04/fifteenth/headlines/AR-21-TABLE.md`. 18 arms read 0 denials. Three red,
+ruled:
+
+| unit | head | denials of 616 | ruling |
+|---|---|---|---|
+| AR-21a | economics food-share words over a FOOD SECURITY row that prints another band | 1 | the head bands the row's own printed percentage |
+| AR-21b | defense "no walls; the F is all that stands guard" beside two or three printed forces | 20 | the clause prints only where exactly one force prints; else withheld; no new sentence |
+| AR-21c | viability "as long as N trade routes" in an isolated town | 6 | the verdict's first clause where the Trade tile reads isolated |
+
+Then the test green on every arm, `HEADLINES DONE`, and the seat holds.
