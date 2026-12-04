@@ -748,3 +748,22 @@ is for the list after deploy.
 FAITH-CURE's order: AR-10 (+10c), AR-8c, AR-13 (+13b proposal), AR-15 (+15b).
 Built so far: CL-2 f2a243c71; AR-14 ac50831f5, AR-16 ad376b2b3 (PDF-CURE); AR-8 6c83c5c29, AR-8b
 7e3ed3dd9 (FAITH-CURE).
+
+### PDFCURE AR-18 built at e37594de3 (19:14 UTC on 2026-12-04)
+
+On `lane/pdf-cure-2026-12-04`, pushed. Measured over 600 births: the balanced branch prints in
+218; 200 of those import (0.2% to 53.6% of need), 18 import nothing. After: "feeds itself" while
+importing 0; kept in the 18. Uaxachuitz's PDF: sections 01, 07 and 15 now agree; the one line is
+the only text that moved. Test red on the base, two keep cases, two mutants red. No stored
+view-model figure, snapshot or manifest moved by its three units, by its account.
+
+**For the owner's veto list (AR-18), the one new sentence:**
+OLD "Production and need are in balance. The settlement feeds itself, with nothing spare against a
+bad year."
+NEW "What is grown here and brought in meets what people eat each day, with nothing spare against a
+bad year." (only when the town imports; a town that imports nothing keeps OLD)
+
+PDF-CURE had not yet read the chair's four messages when it reported; they were restated to it:
+AR-14c, AR-16b, then AR-22, AR-25, AR-14b's proposal, AR-24's proposal.
+Built so far: CL-2 f2a243c71; AR-14 ac50831f5, AR-16 ad376b2b3, AR-18 e37594de3 (PDF-CURE); AR-8
+6c83c5c29, AR-8b 7e3ed3dd9 (FAITH-CURE).
