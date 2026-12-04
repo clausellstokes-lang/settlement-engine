@@ -353,7 +353,11 @@ export function resourcesHeadline(resources) {
   // The resources slice exposes exportPotential ({ product, chain, value }) + nearbyDepleted
   // (resource keys). The old read took `labelOf` of the export row, which has no label, and
   // printed "Exports , ;" (STYLE-AUDIT §2b-6).
-  const exports = resources.exportPotential || resources.primaryExports || [];
+  // AR-20 (the fifteenth chair's acceptance read, 2026-12-04): POTENTIAL IS NOT FACT. "It sends out X" may print only for
+  // goods in the town's EXPORTS as chapter 07 reads them, and this head is handed the potential and the depleted grounds
+  // alone (ResourcesProduction.jsx), so the goods it names are named as the section labels them: "Export potential". The
+  // `primaryExports` fallback (a list the call never passes, and not the section's) is no longer read.
+  const exports = resources.exportPotential || [];
   const depleted = resources.nearbyDepleted || [];
   const goods = [...new Set(exports.slice(0, 2)
     .map((e) => (typeof e === 'string' ? e : e?.product || labelOf(e)))
@@ -362,7 +366,7 @@ export function resourcesHeadline(resources) {
     .filter(Boolean))].slice(0, 4);
   const spent = depleted.map((k) => humanize(String(k)).toLowerCase()).filter(Boolean);
   const bits = [];
-  if (goods.length) bits.push(`It sends out ${listOf(goods)}`);
+  if (goods.length) bits.push(`Export potential: ${listOf(goods)}`);
   if (spent.length) {
     const plural = spent.length > 1 || /s$/.test(spent[0]);
     bits.push(spent.length > 2

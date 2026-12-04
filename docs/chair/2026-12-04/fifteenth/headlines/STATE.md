@@ -64,5 +64,14 @@ own figure is absent here, the head is the verdict line's own first clause.
   bands agree in every such town).
 - Red first: AR-19 arms 3 of 3 red on the base. Mutant A (the old last line) reds 3; mutant B (the band ignored) reds 1.
 
+### AR-20 — export potential named as potential (CONFIRMED red first, cure, mutant)
+"It sends out X" may print only for goods in chapter 07's EXPORTS; the Resources head is handed `exportPotential` and
+`nearbyDepleted` alone (`ResourcesProduction.jsx`), so chapter 07's list is NOT in its hand: the goods are named in the
+section's own label words, from the list the section prints under EXPORT POTENTIAL. The `primaryExports` fallback (never
+passed by the call, not the section's list) is no longer read.
+- OLD: `It sends out X and Y.` → NEW: `Export potential: X and Y.` (the depleted clause unchanged)
+- `tests/pdf/headlines.test.js` "resources: …": its exact expectation moves to the new wording (same exactness).
+- Red first: AR-20 arms 3 of 3 red on the base; the mutant restoring "It sends out" reds 3.
+
 ## NEXT
-AR-20, AR-23; then the census after; then AR-21.
+AR-23; then the census after; then AR-21.

@@ -123,7 +123,8 @@ describe('the chrome headlines — plain, label first, no machinery', () => {
 
   it('resources: the export rows print their goods (the old read printed "Exports , ;")', () => {
     const h = resourcesHeadline({ exportPotential: [{ product: 'bread, beer, animal feed' }], nearbyDepleted: ['stone_quarry'] });
-    expect(h).toBe('It sends out bread, beer and animal feed. The nearby stone quarry is used up.');
+    // AR-20 (2026-12-04): the potential is named as the section labels it, never as goods sent out
+    expect(h).toBe('Export potential: bread, beer and animal feed. The nearby stone quarry is used up.');
   });
 
   it('history: the historical character is not repeated in the headline', () => {

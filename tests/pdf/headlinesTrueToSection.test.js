@@ -119,3 +119,27 @@ describe('AR-19: the viability head reads the band of the verdict printed under 
     }
   });
 });
+
+// ── AR-20: potential printed as fact ───────────────────────────────────────────────────────────────────────────────
+// "It sends out X" may print only for goods in the town's EXPORTS as chapter 07 reads them; the Resources head is handed
+// the export POTENTIAL and the depleted grounds alone (ResourcesProduction.jsx), so the goods it names are named in the
+// section's own label words ("Export potential"), read from the list the section prints under that label.
+import { resourcesHeadline } from '../../src/pdf/lib/headlines.js';
+
+describe('AR-20: the Resources head names export potential as potential', () => {
+  it('Novoichi (ACCEPT A w1-town-1): "Export potential: pig iron and iron bars", never "It sends out"', () => {
+    expect(resourcesHeadline({ exportPotential: [{ product: 'pig iron, iron bars', value: 'medium' }], nearbyDepleted: [] }))
+      .toBe('Export potential: pig iron and iron bars.');
+  });
+  it('Uaxachuitz (ACCEPT B W3-3): the goods and the depleted grounds, in the section\'s words', () => {
+    expect(resourcesHeadline({ exportPotential: [{ product: 'bread, animal feed' }], nearbyDepleted: ['ancient_grove', 'marshlands', 'precious_metals'] }))
+      .toBe('Export potential: bread and animal feed. Three nearby resources are used up: ancient grove, marshlands and precious metals.');
+  });
+  it('no shape of input prints "It sends out"; a list the head is not handed names nothing', () => {
+    for (const r of [{ exportPotential: [{ product: 'bread, beer, animal feed' }], nearbyDepleted: ['stone_quarry'] },
+      { exportPotential: ['salt'] }, { primaryExports: ['grain'] }]) {
+      expect(String(resourcesHeadline(/** @type {any} */ (r)))).not.toMatch(/sends out/); // anchored: the exact forms are asserted above and below
+    }
+    expect(resourcesHeadline(/** @type {any} */ ({ primaryExports: ['grain'] }))).toBe(null);
+  });
+});
