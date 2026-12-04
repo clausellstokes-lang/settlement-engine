@@ -899,3 +899,10 @@ Then the test green on every arm, `HEADLINES DONE`, and the seat holds.
 - **Ruled AR-25a**: cured at the read, not at birth (a birth's bytes do not move in this release): one reader that swaps a token that is exactly a known key for its label, applied where `NotableNPCs.jsx` prints the motivation; builder measures production and every other surface that prints the goal line first.
 - **Ruled AR-25b**: the snapshot row prints through the product's existing label for a stress type; no second label table; stop if `deriveSystemState.js` (CLOSE 2's) would need a change.
 - PDF-CURE's order: AR-25b, AR-25a, AR-14b proposal, AR-24 proposal.
+
+### 19:56 UTC on 2026-12-04 — AR-14b ruled (abandoned venture house still a running chain link); NL-4 named
+
+- **Measured by PDF-CURE** (600 births + ACCEPT A's ten): 11 venture towns (4 Abandoned, 7 Failing); a chain prints through a marked house in 4; in 3 the abandoned house is the chain's ONLY house and the chain prints as live and exporting (Novoichi "Stone & Construction"; pdfcure-village-21 "Brewing & Malting"; pdfcure-city-16 "Salt & Preservation"). The mark is true in all; the chain is what is wrong.
+- **Ruled AR-14b**: cured in the one shared chain reader (`chainStateShown.js :: chainAsShown`, `chainHouses.js :: chainHousesOf`), granted to PDF-CURE for this unit: an abandoned venture house leaves a chain's houses; a chain left with no house prints the venture's mark, no running state, no export, no outputs; a Failing venture untouched. Display-only. **Condition, measured before the build:** if the chain's output still prints elsewhere from a figure the cure does not reach (an export the birth wrote), it is NOT built and comes back to the chair as a named limit.
+- **NL-4 (named limit)**: the keeper of an abandoned house in a relationship or hook line that presumes live trade (2 clear of 610); its cure is at birth; for the owner's known-limits list and the after-deploy list.
+- PDF-CURE's order: AR-25b, AR-25a, AR-14b, AR-24 proposal.
