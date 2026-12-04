@@ -387,9 +387,10 @@ export function buildThreatAssessment(r) {
     // EXPORTS-B1 (the chair's ruling C): where no force stands there are no defenders to pay late (new words: the owner's veto).
     econA = wellOff ? 'A long crisis would empty the reserves.' : 'Money is already short; a long crisis would empty the reserves.'; // AR-7
   } else if (money === 'late') {
-    const longCrisis = 'a long crisis would empty the reserves and '
+    const lateLine = 'The defenders are already paid late; a long crisis would empty the reserves and '
       + (hasGarrison ? 'wear out the garrison\'s patience.' : 'wear down the people who defend the place.');
-    econA = wellOff ? `A ${longCrisis.slice(2)}` : `The defenders are already paid late; ${longCrisis}`; // AR-7b: the late pay withheld
+    const rest = lateLine.slice(lateLine.indexOf('; ') + 2); // AR-7b: the late pay withheld, the rest of the line kept
+    econA = wellOff ? `${rest.charAt(0).toUpperCase()}${rest.slice(1)}` : lateLine;
   } else {
     econA = wellOff ? 'A long crisis would empty the reserves.' : 'There is no money to meet a crisis; any lasting trouble would find nothing to spend.'; // AR-7b: the fallback
   }
