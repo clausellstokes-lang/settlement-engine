@@ -199,6 +199,14 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
 - SIDE OBSERVATION sent: on those five the PDF's badge reads Critical where the tab's reads Weak (same score).
 - Gates at the tip: typechecks 167/1113; tests/lint = the line's four + the census (titles 33084 -> 33090, LAST).
 
+## AR-2b — STOPPED by the ruling's own condition (measure sent, nothing built)
+- The economy desk's posture is stamped into saved records: every owner save composes the desk into publicProse
+  (src/components/new/publicProseCompose.js 'economy:economics'); a cure would change future stamps only.
+- 600 default births: "limited" (one export, as a count) drawn where the page prints != 1: 1 (ar-village-6, page 0;
+  "Ask what this village sells and you get one answer, given without hesitation and without a second item."); where the
+  page prints 2+: 0. A pool stating several where the page prints exactly 1: 1 (ar-thorp-67, established; "Temüriin had
+  several trades selling outward before the siege, and none of them can reach a buyer now."). Awaiting the chair's NL.
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
