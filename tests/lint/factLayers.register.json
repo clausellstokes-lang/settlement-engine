@@ -218,6 +218,26 @@
     }
    ]
   },
+  "src/domain/criminalIncome.js": {
+   "crime": [
+    {
+     "line": "hasGuild: labels.some((inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
+    }
+   ],
+   "guild": [
+    {
+     "line": "hasGuild: labels.some((inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
+    }
+   ],
+   "market": [
+    {
+     "line": "hasMarket: labels.some((inst) => inst.toLowerCase().includes('black market') || inst.toLowerCase().includes('underground')),",
+     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
+    }
+   ]
+  },
   "src/domain/criminalOpRole.js": {
    "market": [
     {
@@ -903,10 +923,6 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
     {
-     "line": "(inst) => inst.toLowerCase().includes('black market') || inst.toLowerCase().includes('underground')",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
      "line": "const isSlaveMarket = economyOut > 55 && hasInstKeyword('market'),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
@@ -983,10 +999,6 @@
    ],
    "guild": [
     {
-     "line": "(inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    },
-    {
      "line": "hasInst('market', 'trading', 'merchant', 'guild'),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     },
@@ -996,12 +1008,6 @@
     },
     {
      "line": "} else if (!trulyIsolated && hasInst('guild')) {",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "crime": [
-    {
-     "line": "(inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     }
    ],
