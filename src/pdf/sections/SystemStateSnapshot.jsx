@@ -26,8 +26,7 @@ import { causalBandWord, deriveCausalState, SYSTEM_VARIABLES } from '../../domai
 import { activeConditionWords, conditionsSentence } from '../../domain/display/conditionWords.js';
 import { foundationBandShown } from '../../domain/display/foundationBandShown.js';
 import { humanize } from '../lib/format.js';
-import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
-import { dimensionLinesShown } from '../../domain/display/systemStateLinesShown.js';
+import { statusCase, tokenCase } from '../../domain/display/labelCase.js'; import { dimensionLinesShown } from '../../domain/display/systemStateLinesShown.js'; // AR-2: the lines as the page prints them
 
 // Substrate band → tone color. Mirrors the screen's causal band coloring
 // (surplus/adequate green-ish, strained/critical/collapsed warm→red) so the

@@ -31,7 +31,7 @@ export function dimensionLinesShown(key, dim, settlement) {
   const risks = (Array.isArray(dim?.risks) ? dim.risks : []).map(String);
   if (key !== 'resilience' || !settlement || typeof settlement !== 'object') return { drivers, risks };
   const s = /** @type {Parameters<typeof exportsAsPrinted>[0]} */ (settlement);
-  if (deriveExportPosture(/** @type {any} */ (s)).count === 0) return { drivers, risks };
+  if (deriveExportPosture(/** @type {Parameters<typeof deriveExportPosture>[0]} */ (settlement)).count === 0) return { drivers, risks };
   const shown = exportsAsPrinted(s).length;
   const outDrivers = drivers.flatMap((d) => (DIVERSIFIED.test(d) ? (shown >= 5 ? [diversifiedExportsLine(shown)] : []) : [d]));
   const outRisks = risks.filter((r) => r !== SINGLE_EXPORT_RISK);
