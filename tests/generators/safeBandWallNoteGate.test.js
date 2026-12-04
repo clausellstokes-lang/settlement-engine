@@ -4,6 +4,9 @@
  * THE GUARANTEE: the Safe band's walls sentence ("The walls keep most trouble outside.") is said only of walls that have
  * a gate of record, the fact the Very-safe band's cure (COHERENCE-AGREE-3 F5) reads (`domain/facts/defence.js`: the gate
  * home). A walled town with no gate prints none of it beside its own "…has a wall but no proper gate in it…".
+ * AR-5b (the chair's ruling of 2026-12-04): in every band, a walled town with no gate of record takes the band's no-walls
+ * branch for its walls sentence — the Moderate and Unsafe pools (src/data/safetyDescLines.js) are drawn only where the
+ * gate stands, so no walls'-effect line prints beside the page's no-gate sentence. No new words.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -11,6 +14,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { defenceOf } from '../../src/domain/facts/defence.js';
 import { configForIndex } from '../../scripts/audit/generation-certification-soak.mjs';
+import { MODERATE_WALLS, UNSAFE_WALLS } from '../../src/data/safetyDescLines.js';
 
 const LINE = 'The walls keep most trouble outside.';
 /** @type {Array<{ seed: string, label: string, walls: boolean, gate: boolean, desc: string }>} */
@@ -40,5 +44,17 @@ describe("the Safe band's walls sentence follows the gate of record (AR-5)", () 
 
   it('a Safe walled town with no gate never says it', () => {
     expect(safeWalled().filter((b) => !b.gate && b.desc.includes(LINE)).map((b) => b.seed)).toEqual([]);
+  });
+});
+
+describe("every band's walls sentence follows the gate of record (AR-5b)", () => {
+  const WALL_LINES = [...MODERATE_WALLS, ...UNSAFE_WALLS].filter((l) => !(l.needs || []).includes('gate')).map((l) => l.text.trim());
+  const band = (b) => b.label.split(' — ')[0];
+  it('the corpus holds gateless walled Moderate towns, and gated ones that draw a walls line (non-vacuity)', () => {
+    expect(births.filter((b) => b.walls && !b.gate && band(b) === 'Moderate').length).toBeGreaterThan(0);
+    expect(births.filter((b) => b.walls && b.gate && WALL_LINES.some((t) => b.desc.includes(t))).length).toBeGreaterThan(0);
+  });
+  it('no walled town without a gate prints a line of the walls pools', () => {
+    expect(births.filter((b) => b.walls && !b.gate && WALL_LINES.some((t) => b.desc.includes(t))).map((b) => `${b.seed} ${band(b)}`)).toEqual([]);
   });
 });
