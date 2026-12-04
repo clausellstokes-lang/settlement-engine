@@ -940,3 +940,11 @@ Seats, by `list_sessions` and by each branch's tip on the remote:
 | READER CLOSE | none pushed (one push at its final) | nothing final | DELTA CL-2, CL-3, AR-1 verdicts; the owner's order; it is on its merged queue, `tests/lint` whole running |
 
 ACCEPT A and B hold for the joined tip. The four shard seats are finished. Every builder is working; none idle without a report.
+
+### 20:01 UTC on 2026-12-04 — NL-5(ii) reopened as AR-2b
+
+CLOSE 2 quoted the nine towns. Eight are entrepôt lines (goods passing through beside "No significant exports."): no stop. One states a count: ar-village-6 (Create defaults) prints "No significant exports." while the economy desk says "Ask what this village sells and you get one answer, given without hesitation and without a second item." **Ruled AR-2b** (CLOSE 2): the desk's "limited" posture pool is drawn only where the page prints exactly one export, read from AR-2's own count; where the page prints none the desk falls to its existing nothing-sold status or the line is withheld; display-only; both directions measured; back to a named limit if the cure is more than the one reader. NL-5 now holds only (i) the resilience band.
+
+### 20:02 UTC on 2026-12-04 — AR-21d: the condition restated, held by an equivalence arm
+
+HEADLINES stopped: the chapter's no-force condition is inline in `DefenseSecurity.jsx` (PDF-CURE's file for one row) and `noForceLine.js` exports only the words. **Ruled (1):** the head restates the condition in `headlines.js` over the same slice field, touching neither file; the chair's "read it, do not restate it" is withdrawn for this unit and replaced by an equivalence arm in the standing test (616 births, both ways: the head says "and no organized force" if and only if the rendered chapter prints its own no-force line), with a mutant on each side. The builder also reports how "no walls" relates to the chapter's fortifications group.
