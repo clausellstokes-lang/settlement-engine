@@ -40,7 +40,7 @@ import { laidByBeforeCrisis } from './prosperityInCrisis.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
 import { clergyHouseStands } from './clergyHouse.js';
 import { crisisOf } from '../facts/crisisKind.js';
-import { safetyShownOf } from './safetyShown.js'; // PAGE-1 SAFETY: the label's one reader (a reader's read: the label alone)
+import { safetyShownOf } from './safetyShown.js'; import { factsOf } from '../facts/factsOf.js'; import { atomHolds } from '../facts/factVocabulary.js'; // PAGE-1 SAFETY: the label's one reader (a reader's read: the label alone); AR-7: the desk's prosperity reader
 
 /**
  * A HOUSE WITH CLERGY STANDS (EXPORTS-B1, the chair's ruling C on EXPORTS-MEASURE-1 B1): its one home is
@@ -378,7 +378,13 @@ export function buildThreatAssessment(r) {
     econA = `Money enough for a short crisis${laidClause}; a long one would start eating the reserves within months.`;
   } else if (money === 'late' && !force) {
     // EXPORTS-B1 (the chair's ruling C): where no force stands there are no defenders to pay late (new words: the owner's veto).
-    econA = 'Money is already short; a long crisis would empty the reserves.';
+    // AR-7 (the chair's ruling of 2026-12-04, (B) with its fallback; for the owner's veto list): where the defense desk's own
+    // prosperity reader holds (its row's mark "prosperity: ≥ prosperous", read through factsOf) the page calls the town well
+    // off, and the desk's drawn row sentence already says so in the print's section 10, so the clause that calls money short
+    // is withheld and the rest of the line printed: "A long crisis would empty the reserves."
+    econA = atomHolds('prosperity: ≥ prosperous', factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r)))
+      ? 'A long crisis would empty the reserves.'
+      : 'Money is already short; a long crisis would empty the reserves.';
   } else if (money === 'late') {
     econA = 'The defenders are already paid late; a long crisis would empty the reserves and '
       + (hasGarrison ? 'wear out the garrison\'s patience.' : 'wear down the people who defend the place.');
