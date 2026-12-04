@@ -1040,3 +1040,13 @@ All on `lane/faith-cure-2026-12-04`, pushed:
 - **The chair's read:** (B) read whole; (A) scanned by term for rule 13 (nothing found that says how a hidden thing could be read; security work is worded as guarantees). Both are copied into the chair's record by path; they do not ride the join.
 - **Remaining limits met in the older records** (five, security-adjacent): sent to READER CLOSE by message for a verdict at the close's tip, open or closed, before the known-limits section is closed. They are in no pushed file.
 - (B) has not been put on pull request #75. That happens when its gaps are filled.
+
+### 20:56 UTC on 2026-12-04 — READER CLOSE: the delta read of CL-1, CL-2 and CL-3: all three STAND
+
+By the reader's own harness, by execution (detail by message only, rule 13):
+
+- **DELTA CL-2: STANDS** (f2a243c71; its code unchanged at 899ce2795). On the finding's own six towns and on constructed cases, a shared page serves what the owner wrote and no hidden name, on the server's copy and the client's twin alike; 132 towns (edited, born, infiltrated) byte-equal to the base where the cure does not apply; server and client agree 132 of 132. The builder's test: 3 of 15 green on the base, 15 of 15 at the cure. Old-order mutants were still running at the report.
+- **DELTA CL-3: STANDS** (899ce2795). Production's road walked one head at a time, 204 to 214: no head serves more than 204 in any withheld class (one added field is of a class 204 already serves, and is born text). The rehearsal: six roads equal in all ten classes. The builder's test: 5 of 23 green on the base, 23 of 23 at the cure.
+- **CL-1: STANDS.** Exactly the seven register rows moved, same literals and tests; walkers green.
+- **A correction by the reader to its own FINDING 3**, narrowing it; it does not change the owner's order (database first, the whole chain 205 to 214 in one push, then the stamp, then the site). The reader's final states the order step by step.
+- Still owed by READER CLOSE: DELTA AR-1; the five older limits' verdicts; the site-and-edge-functions question; the final.
