@@ -1421,3 +1421,17 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   (the PDF takes the tab's grade reader), build; if the right grade is unclear or a threshold must
   move, name it with the table. PDF-CURE's join sha stays 737f630642 until it says otherwise.
 - CLOSE 2 next: lint, push, AR-2b, U2, the join (which now waits for CL-5's branch).
+
+### 23:40 UTC on 2026-12-04 — AR-26 NOT REPRODUCED (closed); READER CLOSE on CL-5's scope; check-in
+
+- **AR-26 closed, nothing built.** PDF-CURE measured every threat-readiness row, the tab's badge
+  against the PDF's: 0 words and 0 scores differ in 3,000 rows on its tip (600 births), 0 in 3,000 on
+  production 813e14228 (its own 600), 0 in 3,000 on the close tip 8c207b559 (the same 600), and 0 in 15
+  on CLOSE 2's three ar- towns. One grader serves both surfaces (defenseScoreBands.js :: scoreBand,
+  cuts 20/40/65), so a score of 34 to 38 can only read "Weak". The seat rendered ar-hamlet-30 whole:
+  both surfaces print "Economic Survival · Weak". CLOSE 2's observation is taken as a misread of
+  another badge unless it names the exact command; the two soak towns were not run by PDF-CURE.
+  PDF-CURE's join sha stays 737f630642.
+- READER CLOSE on CL-5's scope (16 births at 9ef2cdc3a, every served string of the page at rest
+  scanned): what CL-5 cures sits only in the two fields CL-5 covers; no other home seen. Scans of 120
+  births follow with its delta. Its births carry no owner edits, so that half is PAGE-CURE's sweep.
