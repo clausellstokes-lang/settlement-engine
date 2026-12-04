@@ -1101,3 +1101,16 @@ Also recorded: one function the tenth chair's grants record already names is clo
 - **AR-13b BUILT 44ae1dda5** (`lane/faith-cure-2026-12-04`): where none of the holder's members sits on the form's roster, the standing line keeps only the variants that claim no sitting. Moved: 24 of 600 (Create defaults) and 19 of 600 (arcane), exactly the set; every seated town keeps its byte; Novoichi now reads the "govern through" variant. A note in `factLayers.js` reworded at 6cbac3590 (no code moved).
 - **AR-13c measured and stopped as ruled:** withholding the nine "little say" lines on the holder's own card moves exactly 78 births (42 + 36), no card empty; in 2 of the 78 the next sentence ("Still ahead of merchant interests in real influence, for now.") would dangle. **Ruled (c):** that rank sentence is withheld with the line it leaned on, on the holder's card only. No new words.
 - Still owed by FAITH-CURE: AR-13c, AR-8c, DONE.
+
+### 21:29 UTC on 2026-12-04 — the chair's check-in
+
+| seat | branch tip on the remote | built and in hand | still owed |
+|---|---|---|---|
+| CLOSE 2 | `lane/close-2026-12-02` 01f3a4c76 | CL-1, CL-2, CL-3, AR-2, AR-5 | AR-6 and AR-7 (committing, by its status), AR-9, AR-2b, U2; the join (register re-key and AR-25c inside it) |
+| PAGE-CURE | `lane/page-cure-2026-12-04` 80362c3fb | AR-1, AR-4 people, AR-17 | AR-4 powers (A′) (arms green, proof running), AR-3 proposal, DONE |
+| FAITH-CURE | `lane/faith-cure-2026-12-04` 44ae1dda5 | AR-8, AR-8b, AR-10, AR-13, AR-13b, AR-15, AR-15b | AR-13c (c), AR-8c, DONE |
+| PDF-CURE | `lane/pdf-cure-2026-12-04` 1ccfa9986 | AR-14, AR-14b, AR-14c, AR-16, AR-16b, AR-18, AR-22, AR-25a, AR-25b (and a join-form commit for the snapshot's hunk) | AR-24 (sweep and measure running), DONE |
+| HEADLINES | `lane/headlines-2026-12-04` c61fe54e9 (the join takes 3032ef30c) | all ten units; the veto list and the description's draft | nothing; holding |
+| READER CLOSE | none pushed | DELTA CL-1, CL-2, CL-3, AR-1: all STAND; the five older limits | the owner's order; the site-and-functions question; the rename statement; agree or dissent on the wire item; the delta at the joined tip; the final |
+
+READER CLOSE's context was summarized; the whole list of what its final owes was sent again in one message. ACCEPT A and B hold. No seat idle without work.
