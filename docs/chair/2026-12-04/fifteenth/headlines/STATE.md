@@ -34,5 +34,22 @@ sentence (`o.pressureSentence` is the AI edition's only). So the clause is withh
 - Red first: `tests/pdf/headlinesTrueToSection.test.js` AR-11, 2 of 3 red on the base; green after; the mutant restoring the
   old clause reds 2 of 3.
 
+### AR-12 — the top export, in the cover's words, no share (CONFIRMED red first, cure, mutant)
+Every row of `ECONOMICS_HEADLINES` (ids kept, no pick moves) says `Its top export is X` (the cover prints "Top export: X",
+read from the same `exportsShown[0]`). No quantity word: the chapter's printed shares are INCOME SOURCES, a list the export
+is not keyed into, so no share read is in hand.
+- OLD trade: `Most of what it sells is X` → NEW `Its top export is X`
+- OLD local: `Its people make their living from X` → NEW `Its top export is X`
+- OLD official: `Its income rests on X` → NEW `Its top export is X`
+- OLD traveller: `What goes out of here is mostly X` → NEW `Its top export is X`
+- The veto-list row (VETO-LIST.md #1324: "Its income rests on milled flour / salted fish … false under a famine of that
+  food"): the income claim is gone; the head now says only what the chapter's EXPORTS list prints first. Whether that list
+  itself should print a failed food under a famine is the list's question (not widened).
+- STORED FIGURE MOVED (named, NOT refreshed): `tests/lint/stablePickIds.baseline.json` scope `pdf.headlines.economics`,
+  the four ids re-worded in place (trade 48f73d0e9372, local 307360116bf0, official 111445d652d0, traveller d2108c3fc583);
+  `tests/lint/stablePickIds.walker.test.js` "NOTHING RE-WORDED UNBANKED" reds on these four only, until the door
+  (`node scripts/stable-pick-ids-door.mjs --write`) re-banks them.
+- Red first: AR-12 arms 2 of 2 red on the base; green after; the mutant restoring 'official' reds 2.
+
 ## NEXT
-AR-12, AR-19, AR-20, AR-23; then the census after; then AR-21.
+AR-19, AR-20, AR-23; then the census after; then AR-21.

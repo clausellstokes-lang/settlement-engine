@@ -74,17 +74,23 @@ export const OVERVIEW_HEADLINES = Object.freeze([
 /**
  * THE ECONOMICS HEAD'S ROWS (pdf.headlines.economics), by id, append-only. Keyed on the top export and the prosperity: NO
  * TOWN in the key (named for RENAME-REDEALS, not changed).
+ * AR-12 (the fifteenth chair's acceptance read, 2026-12-04): NO ROW STATES A SHARE of sales, income or living from the top
+ * export alone ("Its income rests on healing waters" over INCOME SOURCES of Harvest 89% · Iron & Metalwork 11%). Every row
+ * names it in the cover's own words (Cover.jsx: "Top export: X"), with no quantity: the share the chapter prints is of its
+ * INCOME SOURCES, a list the export is not keyed into, so no quantity word is read. The four ids stay (no pick moves).
+ * Old words, for the owner's veto list: trade "Most of what it sells is X"; local "Its people make their living from X";
+ * official "Its income rests on X"; traveller "What goes out of here is mostly X".
  * @type {ReadonlyArray<{ id: string, say: (s: { topExport: string }) => string }>}
  */
 export const ECONOMICS_HEADLINES = Object.freeze([
   // [trade · S] what it sells
-  Object.freeze({ id: 'trade', say: (/** @type {{ topExport: string }} */ s) => `Most of what it sells is ${s.topExport}` }),
+  Object.freeze({ id: 'trade', say: (/** @type {{ topExport: string }} */ s) => `Its top export is ${s.topExport}` }),
   // [local · S] what households live on
-  Object.freeze({ id: 'local', say: (/** @type {{ topExport: string }} */ s) => `Its people make their living from ${s.topExport}` }),
+  Object.freeze({ id: 'local', say: (/** @type {{ topExport: string }} */ s) => `Its top export is ${s.topExport}` }),
   // [official · S] what the purse rests on
-  Object.freeze({ id: 'official', say: (/** @type {{ topExport: string }} */ s) => `Its income rests on ${s.topExport}` }),
+  Object.freeze({ id: 'official', say: (/** @type {{ topExport: string }} */ s) => `Its top export is ${s.topExport}` }),
   // [traveller · S] what you see going out
-  Object.freeze({ id: 'traveller', say: (/** @type {{ topExport: string }} */ s) => `What goes out of here is mostly ${s.topExport}` }),
+  Object.freeze({ id: 'traveller', say: (/** @type {{ topExport: string }} */ s) => `Its top export is ${s.topExport}` }),
 ]);
 
 /** @typedef {{ count: string, total: number, named: string }} NpcsHeadlineSlots */

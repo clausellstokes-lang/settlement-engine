@@ -41,3 +41,30 @@ describe('AR-11: the calm clause is withheld (hooks and Tonight are not in the h
     expect(h).toMatch(/^Poor\. .*Kashikund, a hamlet of 93,.*famine.*\.$/);
   });
 });
+
+// ── AR-12: the economics head's claim about the top export ──────────────────────────────────────────────────────────
+// No variant states a share of sales, income or living from the top export alone. The head names it in the cover's own
+// words ("Top export: X"; the head's form "its top export is X"), with no quantity: the share the section prints is of
+// INCOME SOURCES, a list the export is not keyed into, so no quantity word is read here.
+import { economicsHeadline, ECONOMICS_HEADLINES } from '../../src/pdf/lib/headlines.js';
+
+describe('AR-12: the top export named as the cover names it, no share', () => {
+  it('Quirigtlan (ACCEPT A w2-hamlet-3): "its top export is healing waters", never "income rests on"', () => {
+    const h = economicsHeadline({ prosperity: 'Prosperous', exportsShown: ['Healing waters (bottled)'], tradeStopped: false,
+      incomeSources: [{ name: 'Harvest', percentage: 89 }, { name: 'Iron & Metalwork', percentage: 11 }], foodBalance: { surplus: 5 } });
+    expect(h).toBe('Prosperous. Its top export is healing waters; it grows more food than it eats.');
+  });
+  it('every row of the table, on every good, states no share of sales, income or living', () => {
+    for (const good of ['milled flour', 'hardwood beams', 'raw wool', 'sacred wood', 'salted fish', 'iron ore']) {
+      for (const row of ECONOMICS_HEADLINES) {
+        const said = row.say({ topExport: good });
+        expect(said).toBe(`Its top export is ${good}`);
+      }
+      for (const prosperity of ['Poor', 'Moderate', 'Comfortable', 'Prosperous', 'Wealthy', 'Struggling']) {
+        const h = String(economicsHeadline({ prosperity, exportsShown: [good] }));
+        expect(h).toBe(`${prosperity}. Its top export is ${good}.`);
+        expect(h).not.toMatch(/most of|mostly|rests on|living from|income/i); // anchored: h is asserted byte-equal one line above
+      }
+    }
+  });
+});
