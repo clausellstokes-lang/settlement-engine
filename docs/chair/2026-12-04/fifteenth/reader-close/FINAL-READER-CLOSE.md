@@ -15,6 +15,9 @@ two exceptions that the three findings name. The merge keeps both sides' intents
 - Finding 3: an order of the release's steps, which the repository's build guard keeps and the chair's order states.
 - One copy home of born text that only the line has, of the class master's own record names as a limit.
 - The five older limits the chair asked me to judge (by message).
+- Finding 4 (found in the last delta, sent by message): a case of the line's card veil, on this tip and on the trial
+  join of the five cure tips, in served born text. Not more than production (production prints every card's role);
+  its cure and its timing are the chair's.
 The release candidate I would put forward is 899ce2795, with AR-1 (DELTA AR-1: STANDS) joined to it.
 
 ## Findings
@@ -28,6 +31,10 @@ not written in any file I push. Below, each is named only by what it decides.
 - FINDING 2 (sent by message): a window while the release's migrations are applied. It decides the owner's order in (9).
 - FINDING 3 (sent by message): an in-between state of the release. It decides the owner's order in (9); the repository's
   own Vercel gate already holds it by default.
+
+- FINDING 4 (sent by message, during the last delta): a case of the line's card veil (what the players' page withholds
+  about a person), on 9ef2cdc3a and on the trial join alike, in served born text that no sanitizer pass reads. Its
+  steps are not written here; the chair holds the smallest cure I proposed.
 
 Notes (not findings; nothing here opens anything):
 - N1, the renumbering, comments only: five half-bumped number pairs ("207/207" for 207/208 in the sanitizer-body comments
@@ -181,6 +188,35 @@ deltas (below). Rulings I met:
   On 120 births of my own seeds, the players' page's governance paragraph names a holder the page's own seat row does
   not name in 16 at 9ef2cdc3a and in 0 with AR-1; owner records unmoved 120 of 120. The chair's three further
   questions on it are answered by message.
+
+## The last delta: the cure branches read on their own branches (the chair's list of 23:14 UTC)
+
+Read at PAGE-CURE d4380d2d2, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642, HEADLINES 3032ef30c (its remote tip 688bdfe65
+adds three commits of documents only) and CLOSE 2 8c207b559, each on its own tree, and on a trial join of the five that
+I made locally as unreferenced objects (textually clean). Same seeded births on every tree; the page measured is the
+players' page at rest (the default veil over the public payload); the server equals the client by parity.
+
+- **PAGE-CURE: STANDS** (CONFIRMED, 200 births per tree). AR-3: the two Foundations rows are withheld on every reader's
+  page at rest (200 of 200), print where the owner opened the block that holds their input (200 of 200), and never leave
+  the owner's page; their presence follows the share's own setting only. AR-4: on a reader's page a veiled power's chip
+  reads from its printed name, one chip per printed name over 1,018 rows, and a reader's search index carries no
+  category word for a veiled row (0 of 87). AR-4m (read): one gate before the ruling chain's modifier; not exercised by
+  my births. AR-4 people and AR-17 (read): they withhold more and print nothing new.
+- **FAITH-CURE: STANDS** (CONFIRMED). AR-13, AR-13c: in 1,000 births every power that holds the seat apart from its form
+  is one a reader's seat row names (553 of 553), so the lines they take off its card tell nothing the page hides.
+  AR-13b: every "sits in the form" line on a reader's page (132 in 400 births) rests on a membership the page itself
+  shows. AR-15, AR-15b: the lines are chosen at print time from the page's own record, and the facts they read come out
+  the same with and without the cards whose role the page withholds (0 differences in 200 births per tree). AR-10
+  (read): PLAUSIBLE, nothing told.
+- **PDF-CURE AR-24:** it touches the class of Finding 4 (sent by message); the chair has ruled its cure before the
+  release (CL-5, built on its own branch), and I re-read CL-5 when it reports. PDF-CURE's other units and HEADLINES
+  print in the owner's PDF and the Foundry export only; no shared page offers the PDF.
+- **Nothing else unread: STANDS** (CONFIRMED by git diff and the import graph). The trial join's `publicSafe.js` is
+  899ce2795's plus AR-1's hunk, byte for byte; its migrations are 899ce2795's; CLOSE 2's units since 899ce2795 (AR-2,
+  AR-5, AR-6, AR-7, AR-9) print on the owner's page and in the PDF only.
+- Not checked in this delta: DM-edited text (my births are born; CL-5's sweep covers it), the rendered page (I measured
+  the page's own functions over its record), the SQL twin on each tip (parity proven at 899ce2795; `publicSafe.js`
+  unchanged since but for AR-1).
 
 ## (9) For the owner: the release in eight steps
 

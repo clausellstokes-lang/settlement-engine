@@ -9,7 +9,11 @@ and about 21:24 UTC), and each time the brief and this file were re-read.
 - 9ef2cdc3a: STANDS WITH NAMED LIMITS.
 - DELTA CL-2: STANDS. DELTA CL-3: STANDS. DELTA AR-1: STANDS. CL-1: right.
 - The one mutant that survives at 899ce2795 (K4) is EQUIVALENT, by reading and by execution (byte-identical on 132 towns).
-- Still to come: one delta over the joined tip (the four cure branches joined into lane/close-2026-12-02).
+- The last delta (the chair's list of 23:14 UTC): the four cure tips and CLOSE 2 read on their own branches (PAGE-CURE
+  d4380d2d2, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642, HEADLINES 3032ef30c, CLOSE 2 8c207b559), and a trial join of
+  the five made locally as unreferenced objects (textually clean). Finding 4 was sent by message during it.
+- Still to come: the joined tip itself (the chair's three checks: the files carried unchanged, the join's own units,
+  migrations 205..214 byte-equal).
 - Three findings were sent to the chair BY MESSAGE (rule 13), and later the answers the chair asked for by message only
   (the delta reads' particulars, the five older limits, the engine-service order, the wire's governing-power category,
   the owner's rename statement for stored default realm names); nothing of them is written here beyond what
@@ -51,3 +55,7 @@ and about 21:24 UTC), and each time the brief and this file were re-read.
   surviving mutant K4 against 899ce2795 over my 132 towns (byte-identical: equivalent); 21:50-21:52 the committed
   bundle's towns against the app's (counts sent by message); about 21:53 the answers sent by message. The report's
   (9) now has the chair's eight steps, and its engine paragraph corrects my 21:31 sentence on version pins.
+  23:12 the last delta begun: the five tips fetched by name and extracted to scratch; 23:19-23:29 the seat-holder
+  measure on the trial join (1,400 births); about 23:27 Finding 4 sent by message; then one queue, one run at a time:
+  the seat-holder measure on the base, the page measure on five trees, the veil scan on two (23:28 to 23:41);
+  about 23:43 the delta's answer sent by message; then this record pushed. Holding for CL-5 and the joined tip.
