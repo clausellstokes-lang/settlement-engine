@@ -95,21 +95,32 @@ variant in every grid culture; the faith views judged with the frozen list plus 
 - Guard: `tests/domain/faithGroundMagicGate.test.js`: red on the AR-8 leaf (3 of 6), green on the cure (6 of 6); mutant
   (hunted v4's `magic` mark removed) reds 2.
 - Siblings DS-FTH-1/2/3: no line states magic; nothing to list.
+- RULED (the chair, 19:03 UTC): the single voice at 'preached' under magic off (v5) is acceptable for this release; a
+  second suspicion-only line there goes to THE LIST AFTER DEPLOY.
 - Stored figures: warFaith.generated.js raw 181,986 -> 182,088 (+102 B; against the committed baseline 180,478, as named
   above); the presumed-things door's move is unchanged from AR-8 (10 / 10); the projection contract's two reds identical to
   the base; bar3CorpusGuards the same one pin as AR-8.
 
-## AR-10: STOPPED at the build (the chair told by message, before 18:22 UTC)
-- Measure (CONFIRMED): pairs (the religious row's "wariness … outlived the danger" headline beside a 'hunted' faith line):
-  0 of 600 at defaults (hunted 20, row printed 5); 6 of 600 with religion up (hunted 176, row printed 10).
-- Order of birth: the headline is drawn in generateCoherence (`historical-character` substream) with factsOf(settlement);
-  the heresy flag is set at the economy step, earlier, never rewritten after. Known at the draw. A refused row resolves
-  draw-free inside the substream, so non-pair births cannot move.
-- THE STOP: the row table's exclusion reads atoms (`factVocabulary.js`, via `factsOf.js`); no atom reads the heresy stance.
-  The cure needs one atom (reader `heresyStanceOf`) in two files outside this seat's manifest. Waiting on the chair's ruling.
-- Step 4 (other rows that call a danger past while a present read says it stands), for the chair, not cured: POLITICAL_FLAVOR
-  .catastrophic row 0, occupation branch: "The {event} ended, but the habits of occupation never fully left…" carries no
-  `crisis: occupied` exclusion.
+## AR-10: the headline no longer calls the heresy danger past where the faith hunts it now (built; its own commit)
+
+- Measure (CONFIRMED): pairs 0 of 600 at the product's defaults (random sliders, 4 tiers x 11 cultures), 6 of 600 with
+  religion 70-95 / magic 5-35. Order of birth: the headline is drawn in generateCoherence (substream
+  'historical-character') with factsOf(settlement); the heresy flag is set at the economy step, earlier, and never rewritten.
+- Built, as granted (the chair's 18:23, 19:20 and 20:13 UTC rulings): the atom `heresy: hunted` (factVocabulary.js, keyed,
+  the hunted band only), its home `factsOf.heresy` (only `heresyStance.js :: heresyStanceOf`), the row
+  POLITICAL_FLAVOR.religious_heavy[6] `colour: true` -> `excludes: ['heresy: hunted']` (words unchanged), and its three
+  followers: factLayers.js LEAVES `heresy: home('heresy', 4, ['economicState.safetyProfile'])` (layer 4: the safety profile
+  is a layer-3 stratum), the census ledger docs/census/declarations/POLITICAL_FLAVOR.json religious_heavy[6] (excludes
+  ['heresy: hunted'], colour false), census2fColour.test.js FLAVOR_COLOUR religious_heavy [1,3,4,5,6] -> [1,3,4,5] (the
+  BAR5-THINGS / TAIL-HISTORY precedent). factLayers.register.json UNCHANGED; the walker 15/15 green.
+- Proof (CONFIRMED, against the committed AR-13 tip): pairs 6 -> 0 and 0 -> 0; births moved exactly the 6 pair births,
+  0 others (1,200). Becanha re-rendered with ACCEPT A's tools (Create config at city, mesoamerican, magic off): the
+  wariness headline 2 -> 0 on the owner's page and 2 -> 0 on the players' page (Summary and History), 4 lines each, its
+  place taken by the religious row "Visitors sometimes ask why…"; the Faith line unchanged.
+- Guard: tests/generators/politicalFlavorHeresyHunted.test.js: red on the AR-13 tip (3 of 4), green after; the mutant
+  (the exclusion back to colour) reds 2.
+- NOTE for the list: the drawn row's "The Heresy Trials is the explanation" reads a plural event name with "is" (a
+  number-agreement line of the existing row, not touched).
 
 ## AR-13: the power that holds the seat is not told it stands outside it (built; its own commit)
 

@@ -25,6 +25,7 @@ import { waterOf, waterOfKind } from './water.js';
 import { marketOf } from './market.js';
 import { famineOf } from './famine.js';
 import { magicOf } from './magic.js';
+import { heresyStanceOf } from './heresyStance.js'; // FAITH-CURE AR-10
 import { magicSupplyOf } from './magicSupply.js'; // BAR4-CORPUS-DEF (D2)
 import { relianceShownOf } from '../display/magicProvisionShown.js'; // BAR5-MAGIC (rule 1a): the reliance word the page prints
 import { rulerKindOf } from './rulerKind.js';
@@ -135,6 +136,8 @@ export function factsOf(record, options = {}) {
     get famine() { return famineOf(record); },
     /** fact 7: magic functions; its level */
     get magic() { return magicOf(record); },
+    /** FAITH-CURE AR-10: the faith's stance on magic as the heresy flag gives it, 'hunted' | 'preached' | null (`heresyStance.js`) */
+    get heresy() { return heresyStanceOf(record); },
     /** BAR4-CORPUS-DEF (D2): goods the town lives on arrive by magic, an isolated route's needs met (`magicSupply.js`) */
     get magicSupply() { return magicSupplyOf(record); },
     /** BAR5-MAGIC (rule 1a): the reliance reading the page prints, one of none · present · relied-upon · integral */
