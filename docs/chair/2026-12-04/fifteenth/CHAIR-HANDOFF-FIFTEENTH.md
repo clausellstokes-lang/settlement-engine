@@ -1018,3 +1018,8 @@ CLOSE 2 asked which reading of "the PDF says what the Defense tab says" holds fo
 | READER CLOSE | none pushed | nothing final | DELTA CL-2, CL-3, AR-1; the owner's order, with the site-and-functions question |
 
 ACCEPT A and B hold. No seat is idle without work.
+
+### 20:49 UTC on 2026-12-04 — CLOSE 2: AR-5 built; NL-6 named
+
+- **AR-5 BUILT 01f3a4c76** (`lane/close-2026-12-02`). "The walls keep most trouble outside." printed in walled towns without a gate: 2 of 600 at defaults, 16 of 600 over the soak configurations → 0. Cure: `safetyProfile.js`, the Safe band's wall note reads the gate beside the walls. Births: 16 of 600 soak, 0 of 600 defaults, one leaf each (the sentence gone). Stored figures: golden 0 of 525 moved, fence 0 of 360, prose manifest 0.
+- **NL-6 (named limit)**: the moderate band's pool still draws a walls'-effect line in gateless walled towns (soak 46, defaults 41 of 600: "see to the approaches", "Behind the palisade", "see to what comes from outside", "palisade keeps out", "keep the trouble inside"). Gating them leaves no eligible line; the cure needs new words for a wall without a gate (catalogue work, a wording for the owner). After the deploy. CLOSE 2 owes one town's pair of lines in STATE; the chair reopens the subset, if any, where the page says in so many words that the town stands open.
