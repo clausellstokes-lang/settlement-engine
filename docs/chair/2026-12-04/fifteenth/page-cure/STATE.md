@@ -67,3 +67,32 @@ each a stored figure with its own door, NAMED and NOT moved:
   and AR-4; the lighting census moves LAST, at the close).
 - `docs/content/wiring-census.json` (`scripts/wiring-census.mjs --dry`): the STAMP alone; 0 rows, 0 bytes of rows.
 The seed-loop walker's one new row (this unit's test) is cured in the test (collected), not recorded.
+
+## AR-17 (the chair's ruling: where the card in hand carries no sex, the players' print never defaults to the man's half)
+It ends 127-15 (3)'s deferral for the PLAYERS' PRINT only. No field added to the players' payload; `toPublicSafe` and
+`supabase/` untouched.
+- `src/data/faceHonorifics.js :: honorificOfTitle`: with no sex in hand (`gender` undefined: a players' card) a gendered
+  pick prints `sexlessHonorificOf` — the pool's own sex-neutral form (a plain word, or a pair whose halves are one word),
+  by the same seed among those forms; with none, '' (withheld). The owner's print always holds the sex (0 owner cards
+  without one in 1,400 births) and the table's own null keeps the first half, as before.
+- `npcComponents.jsx`: where the honorific is so withheld, the card's role row prints the card's own role word, as
+  production's players' card printed it; the Institutions "Connection:" row prints the name alone (`faceNameOf`).
+| measure | before | after |
+|---|---|---|
+| 700 births (Create dials): players' cards printing a woman in the man's form | 217 towns, 277 cards (Landlord 131, Merchant Prince 109, Dairyman 26, King 9, Maharaja 1, Cunning-Man 1) | 0 |
+| the woman's form for a man | 0 | 0 |
+| 280 births, base vs cure: owner's printed honorific and Connection name | — | identical on 7,960 cards |
+| 280 births: players' cards whose print moves | — | 198 cards, 110 towns (women and men alike, each to a neutral form) |
+ACCEPT B's W4-4 "Al-mahal" re-rendered by its own birth tool (fingerprint 21c0e65ececd63b3 on both trees): owner's page
+identical ("Queen Fatima al-Umayyad"); players' "King Fatima al-Umayyad" → "Sovereign Fatima al-Umayyad", "Landlord" →
+"Host", "Merchant Prince" → "Merchant".
+CHANGED PRINTED FORMS, old → new, for the owner's veto list (players' print, no sex in hand; by the table, every title):
+Landlord / Landlady → Innkeeper or Host (the innkeeper, the coaching-inn keeper), Taverner or Host (the tavern keeper);
+Merchant Prince / Princess → Merchant; Dairyman → Dairy Farmer; King / Queen → Sovereign; Cunning-Man / -Woman →
+Hedge Wizard; Tollman → Toll-Keeper; Birth-Attendant / Midwife → Birth-Attendant; Maharaja / Maharani, Raja / Rani,
+Lord / Lady (the circle's first) → withheld (the card's role word; the name alone in the Connection row).
+`NAMED_GENDERED_FACES` (`cultureTrueGrid.sex.test.js`): no row is made stale — the list is the set of gendered pools whose
+title holds no sex, a property of the tables, which this cure does not change; its arm compares the two pages, which
+still differ for those faces (the owner's page holds the sex). Nothing removed, nothing added.
+Red first / mutant: `tests/data/faceHonorificsGender.test.js` AR-17 arms, 3 red on the base's rule;
+`tests/components/playersCardCategoryWithheld.test.jsx` AR-17 arm, red with the card's fallback removed.

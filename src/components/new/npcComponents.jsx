@@ -24,7 +24,7 @@ import { institutionHouseLabel } from '../../domain/display/institutionDisplayNa
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
 import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
-import { cardInstitutionDoorOf } from '../../domain/people/cardDoor.js';
+import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
 import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf } from '../../domain/people/allegiance.js';
@@ -312,7 +312,7 @@ export function NPCInlineCard({
   // `role`/`title` (the title itself, M-1b) is not printed beside it; a DM's person keeps both.
   // MERGE-CAR: the place's coast picks the pool (A-11) — read from the settlement the card is SHOWN in (the tab's), the
   // store's when absent; the edit layer above keeps the live store record (its roster order resolves the edit's index).
-  const honorific = shownHonorificOf(npc, settlement, placeSettlement || settlement); // COHERENCE-POWERS-3 (F7): an empty seat's keeper
+  const honorific = shownHonorificOf(npc, settlement, placeSettlement || settlement) || cardRoleWordWithheldOf(npc, placeSettlement || settlement); // COHERENCE-POWERS-3 (F7): an empty seat's keeper; AR-17: a gendered honorific withheld (no sex in hand) leaves the card's own role word, as production's players' card printed it
   const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role)
     ? humanizeNpcFacet(npc.role)
     : (officeAsHeld(npc) || ''); // 127-33: printed through the door
