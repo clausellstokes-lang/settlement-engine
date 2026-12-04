@@ -11343,22 +11343,19 @@
     "house: thieves' guild",
     "family",
     "Thieves' Guild Revenue",
-    "35523d9626bd7c73",
-    "moved with its code at the close, CL-1"
+    "35523d9626bd7c73"
    ],
    [
     "house: smuggling",
     "family",
     "Smuggling Network Revenue",
-    "1c6e6eb0b5a49f7e",
-    "moved with its code at the close, CL-1"
+    "1c6e6eb0b5a49f7e"
    ],
    [
     "house: smuggling",
     "family",
     "Smuggling, contraband and protection rackets",
-    "211c6d1af7975a2e",
-    "moved with its code at the close, CL-1"
+    "211c6d1af7975a2e"
    ]
   ],
   "src/domain/criminalOpRole.js": [
