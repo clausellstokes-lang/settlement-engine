@@ -140,3 +140,37 @@ title holds no sex, a property of the tables, which this cure does not change; i
 still differ for those faces (the owner's page holds the sex). Nothing removed, nothing added.
 Red first / mutant: `tests/data/faceHonorificsGender.test.js` AR-17 arms, 3 red on the base's rule;
 `tests/components/playersCardCategoryWithheld.test.jsx` AR-17 arm, red with the card's fallback removed.
+
+AR-4m PUSHED: bb38210e46 (22:05 UTC).
+
+## AR-3 (measure and propose; NOTHING BUILT) — sent as `PAGECURE AR-3 PROPOSAL` at about 22:2x UTC
+The Foundations grades re-derive at view from the page's record. The players' page's veil removes one input of two rows
+(Criminal opportunity, Law & order) on every page it serves; without it both read toward the calm end.
+| set (700 births) | players' grade differs from the owner's (rows) | of those, beside a printed safety label it contradicts (towns) |
+|---|---|---|
+| this line, Create page dials | Criminal opportunity 266 (Elevated → Contained 262), Law & order 42 | 17 |
+| this line, criminal slider raised | 442 / 80 | 35 |
+| production 813e14228, Create page dials (its own births) | 342 / 62 | 29 (the class predates the release) |
+Shapes put to the chair: (a) the grade follows the printed safety label (needs a new table); (b) RECOMMENDED: withhold
+the two rows on a reader's page whose record lacks the input (uniform on every default share, so the absence marks
+nothing a default share does not already say); (c) U2's shape reduces to today's fault (the page shows no stand-in);
+(d) shipping the owner's grade at the save would tell what the veil withholds: rejected. Owner-side, not this unit: the
+owner's page itself prints such a pair in 6 + 2 of 700 (production 11 + 15).
+
+## THE VETO LIST (the owner's), from this seat
+- AR-4 chips (players' page and the owner's preview), old → new, Create dials / slider raised: Criminal → Government
+  25 / 124 (Council of Notables 11 / 64, Council of Syndics 9 / 29, Senate 5 / 31); Criminal → Other 34 / 43 (The Hidden
+  Hand 13 / 12, The Underground 12 / 11, The Black Circle 9 / 20).
+- AR-17 forms (players' print, no sex in hand), old → new, with counts over 280 births (women and men): Landlord → Host or
+  Innkeeper 92; Merchant Prince → Merchant 81; Dairyman → Dairy Farmer 18; King → Sovereign 5; Cunning-Man → Hedge Wizard
+  2; withheld (the card's role word, the name alone in the Connection row): Maharaja / Maharani, Raja / Rani, Lord / Lady
+  (the circle's first). The full table rule is in the AR-17 section above.
+- AR-1: the players' paragraph's seat sentence becomes "No one is named to its seat." where the page names no holder; the
+  ring note's general form where the guild's head is not shown.
+
+## STORED FIGURES NAMED, NOT MOVED (the release's last close refreshes them, under the owner's signature)
+- `tests/lint/sovereigntyLightingContract.walker.test.js` CENSUS.files 3,988 → 3,990 (two new test files).
+- `docs/content/wiring-census.json`: the stamp alone (0 rows).
+- `scripts/census/sameness-census.register.json`: rows `publicProse.blocks.power:governance.text` and
+  `publicProse.blocks.defense:criminal.ringNote`; `scripts/census/page-census.register.json` where its towns carry either
+  line, a players' chip, a players' honorific or an archetype line.
