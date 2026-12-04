@@ -80,6 +80,25 @@ variant in every grid culture; the faith views judged with the frozen list plus 
   rows; DS-FTH-4 fires on no town of that corpus).
 - The generator's golden capture, the lit manifest: no birth moves (0 of 1,200), so nothing there moves from AR-8.
 
+## AR-8b: DS-FTH-4 states no worked magic in a town without magic (built; its own commit)
+
+- Classing (CONFIRMED, every DS-FTH-4 variant): STATES MAGIC WORKED, gated with the `magic` atom on the line: hunted v2
+  ("…a spell worked behind a shutter…"), hunted v4 ("A charm worked in the open…"), preached v1 ("…a newcomer seen working
+  a spell…"), preached v2 ("…who know a charm or two…"), preached v3 ("…a neighbour who works it…"), preached v4 ("…look away
+  from anyone who does it"), mageTheocracy v1 ("…blesses the mages' work…"), mageTheocracy v2 ("…rites use spellcraft…").
+  SUSPICION ONLY, kept: hunted v1, v3, v5; preached v5. NEITHER: the other 14. No band is left empty; 'preached' under
+  magic off keeps ONE line (v5, "A newcomer … soon hears that the faithful count magic a heresy…"): 400 of 400 draws are it.
+  mageTheocracy's flag already needs a magic priority of 68+, so its gate moves no town.
+- Words unchanged; marks only (`colour` replaced by `magic` on the three colour lines that state it). No register row.
+- Proof (400 draws per band, Becanha's record): magic off, worked lines 154 -> 0 (hunted), 328 -> 0 (preached); the draws
+  that changed are exactly those (246 and 72 of 400 identical); magic on, 400 / 400 identical at both bands.
+- Guard: `tests/domain/faithGroundMagicGate.test.js`: red on the AR-8 leaf (3 of 6), green on the cure (6 of 6); mutant
+  (hunted v4's `magic` mark removed) reds 2.
+- Siblings DS-FTH-1/2/3: no line states magic; nothing to list.
+- Stored figures: warFaith.generated.js raw 181,986 -> 182,088 (+102 B; against the committed baseline 180,478, as named
+  above); the presumed-things door's move is unchanged from AR-8 (10 / 10); the projection contract's two reds identical to
+  the base; bar3CorpusGuards the same one pin as AR-8.
+
 ## AR-10: STOPPED at the build (the chair told by message, before 18:22 UTC)
 - Measure (CONFIRMED): pairs (the religious row's "wariness … outlived the danger" headline beside a 'hunted' faith line):
   0 of 600 at defaults (hunted 20, row printed 5); 6 of 600 with religion up (hunted 176, row printed 10).

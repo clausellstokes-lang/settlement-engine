@@ -7616,16 +7616,16 @@ no compass word, no real-world place, no named analogy.*
 
 **`FLAG: heresySuppression: hunted`**
 1. `[local · institution: temple]` The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the rites and handed to the authorities.
-2. `[watch · institution: temple]` The temple in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring armed men to the door in the faith's name.
+2. `[watch · institution: temple · magic]` The temple in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring armed men to the door in the faith's name.
 3. `[newcomer · colour]` Anyone at {settlement} suspected of working magic against the faith is named aloud and shunned.
-4. `[watch · colour]` A charm worked in the open at {settlement} is reported before nightfall, and whoever worked it is shunned by the faithful.
+4. `[watch · magic]` A charm worked in the open at {settlement} is reported before nightfall, and whoever worked it is shunned by the faithful.
 5. `[local · colour]` The faithful of {settlement} treat magic as heresy and hunt it as such: a suspicion is enough to bring the neighbours to the door.
 
 **`FLAG: heresySuppression: preached`**
-1. `[newcomer · institution: temple]` The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be reported to the priests.
-2. `[local · institution: temple]` Magic is called heresy at {settlement}'s rites, and folk of the faith who know a charm or two keep it to themselves.
-3. `[local · colour]` The faithful at {settlement} hold that magic offends their faith, and a neighbour who works it is talked about, though not yet turned in.
-4. `[street · colour]` Children at {settlement} are taught that spellwork is heresy, and they learn to look away from anyone who does it.
+1. `[newcomer · institution: temple · magic]` The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be reported to the priests.
+2. `[local · institution: temple · magic]` Magic is called heresy at {settlement}'s rites, and folk of the faith who know a charm or two keep it to themselves.
+3. `[local · magic]` The faithful at {settlement} hold that magic offends their faith, and a neighbour who works it is talked about, though not yet turned in.
+4. `[street · magic]` Children at {settlement} are taught that spellwork is heresy, and they learn to look away from anyone who does it.
 5. `[newcomer · colour]` A newcomer at {settlement} soon hears that the faithful count magic a heresy, and is watched until the neighbours are sure of them.
 
 **`FLAG: religiousFraud`**
@@ -7633,8 +7633,8 @@ no compass word, no real-world place, no named analogy.*
 2. `[local · institution: temple]` Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The temple and the town's thieves share what their faith pays.
 
 **`FLAG: mageTheocracy`**
-1. `[official · institution: temple]` Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves the faith.
-2. `[local · institution: temple]` In {settlement} the priests and the mages are hard to tell apart: the faith's rites use spellcraft, and the mages keep the feast days.
+1. `[official · institution: temple · magic]` Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves the faith.
+2. `[local · institution: temple · magic]` In {settlement} the priests and the mages are hard to tell apart: the faith's rites use spellcraft, and the mages keep the feast days.
 
 ---
 
