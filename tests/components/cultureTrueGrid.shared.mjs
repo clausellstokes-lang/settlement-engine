@@ -41,8 +41,9 @@ export const GRID = Object.freeze([
  *   (2) THE PRINT SIDE: every row's draft-PDF state prose (`printLinesOf`), the chapter kickers and paragraphs as
  *       `pdf/primitives/StateProse.jsx` lays them, on the owner's page (the PDF is the owner's document).
  *   The faith views are judged with the two words below; see `isFaithView` for what else is judged and why.
- *   (3) THE POOL ITSELF: every variant of DS-FTH-4 (`templeGroundVariants`), in every culture of the grid, because one
- *       rendered town draws one variant of each pool and the pool prints in every culture alike.
+ *   (3) THE POOL ITSELF: every variant of DS-FTH-4, and since AR-8c of every DS-WAR-* and DS-FTH-* pool
+ *       (`warFaithDeskVariants`), in every culture of the grid, because one rendered town draws one variant of each pool and
+ *       the pool prints in every culture alike.
  * And two words the table did not list, named with "church" by the acceptance read in the same pool: pulpit and crusade
  * (crusader). They are judged in arm B (`ARM_B_WORD_RE`), not added to the frozen list of arm A.
  */
@@ -70,7 +71,7 @@ export const rowConfig = (row) => ({ settType: row.size, ...(row.config || {}) }
  * church court." (power/governanceNarrative.js, Uaymhuacan).
  * @param {string} view @returns {boolean}
  */
-export const isFaithView = (view) => /\/Faith$/.test(view) || view === 'print:faith';
+export const isFaithView = (view) => /\/(?:Faith|War)$/.test(view) || view === 'print:faith' || view === 'print:war'; // AR-8c: the War tab and the PDF's war chapter too
 
 /** One page's views split into its faith views and the rest. @param {Record<string, string[]>} views */
 export const splitFaithViews = (views) => {
@@ -103,10 +104,13 @@ export function printLinesOf(stateProse, StateProse) {
   return out;
 }
 
-/** Every variant DS-FTH-4 holds, by pool (the faith desk's temple ground, `faith.templeGround`). @returns {Record<string, string[]>} */
-export function templeGroundVariants() {
-  const pools = DOSSIER_STATE_PROSE_WAR_FAITH['DS-FTH-4'].pools;
-  return Object.fromEntries(Object.entries(pools).map(([k, vs]) => [`DS-FTH-4 ${k}`, vs.map((v) => v.text)]));
+/**
+ * Every variant of the war-and-faith desk, by block and pool (DS-WAR-*, DS-FTH-*; FAITH-CURE AR-8c, the fifteenth chair's
+ * ruling of 2026-12-04, 18:54 UTC: the whole document walked, not only the temple ground). @returns {Record<string, string[]>}
+ */
+export function warFaithDeskVariants() {
+  return Object.fromEntries(Object.entries(DOSSIER_STATE_PROSE_WAR_FAITH).flatMap(([id, block]) =>
+    Object.entries(block.pools).map(([k, vs]) => [`${id} ${k}`, vs.map((v) => v.text)])));
 }
 
 /**

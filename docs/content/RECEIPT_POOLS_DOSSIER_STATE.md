@@ -4546,7 +4546,7 @@ existence of content elsewhere.
 all it renders this).
 
 1. `[street · war: peace]` This settlement is at peace and keeps no named faith.
-2. `[ledger · war: peace]` {settlement} keeps no muster lists and no parish books: it is fighting no one, and faith is a private matter here.
+2. `[ledger · war: peace]` {settlement} keeps no muster lists and no rolls of the faithful: it is fighting no one, and faith is a private matter here.
 3. `[visitor · war: peace]` You will find nothing military and no temple worth remarking on at {settlement}, and nobody there misses either.
 4. `[elder · war: peace]` {settlement} has had no war and no creed for so long that nobody thinks about either.
 5. `[counterforce · war: peace]` There are quarrels {settlement} could be part of and observances it could keep, and it is part of none and keeps none.

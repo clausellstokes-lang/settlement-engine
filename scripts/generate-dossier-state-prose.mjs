@@ -669,6 +669,9 @@ const WORD_CORRECTIONS = Object.freeze([
   { pool: 'DS-FTH-4 :: FLAG: heresySuppression: preached', vid: 2, from: '6aebfed5bea976cc0fcd596ac499f94597cbd06345b101548a05bc8e59db040f', to: '25efc0689d57b8fcc622284d8ce4c22ed66f4e5b898437cfdea35bd739062aba', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
   { pool: 'DS-FTH-4 :: FLAG: religiousFraud', vid: 2, from: '9622b65942cafccbff94d123f2dac3e699634ef23b73f6f45c16957d9b610670', to: '731d4c6cd7457ca2b6f1306a7e4e74c03dead709971ffb81ba558c1dba047534', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
   { pool: 'DS-FTH-4 :: FLAG: mageTheocracy', vid: 1, from: 'd11364183b4138859e5839cc38a2ba9cf2455c9f9d3ff06d738ee71e8e15cd03', to: '9d2f957cbc75434f23dd06f71e832e441d702c9021a76c2e34d8e01ae7ebe314', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  // FAITHCURE AR-8c (the fifteenth chair's ruling of 2026-12-04, 18:54 UTC: every pool of the war-and-faith document walked):
+  // DS-WAR-3 v2's "no parish books" (one faith's word, in every culture) re-worded in place to "no rolls of the faithful"
+  { pool: 'DS-WAR-3 :: *', vid: 2, from: 'be4dd6c0b90651ef8e29fee8f45a653efd5e5740d3ebf716ef0509359f17e5f9', to: 'c7cf5c9624f5f9a45a310af1db396b0f4c700d02c122eec2aa5d3b770bd4e8e6', ruling: 'FAITHCURE-AR8c, the fifteenth chair, 2026-12-04' },
 ]);
 
 async function readNumberingBaseline() {

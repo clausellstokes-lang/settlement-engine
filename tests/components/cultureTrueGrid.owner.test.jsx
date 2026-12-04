@@ -9,7 +9,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { storeFor, walkDossier } from './pageCensusWalk.shared.mjs';
-import { ALLOWANCES, ALLOWANCE_CEILING, ARM_B_ROWS as ROWS, ARM_B_WORD_RE, GRID, judgePage, printLinesOf, rowConfig, splitFaithViews, templeGroundVariants } from './cultureTrueGrid.shared.mjs';
+import { ALLOWANCES, ALLOWANCE_CEILING, ARM_B_ROWS as ROWS, ARM_B_WORD_RE, GRID, judgePage, printLinesOf, rowConfig, splitFaithViews, warFaithDeskVariants } from './cultureTrueGrid.shared.mjs';
 import { FROZEN_WORD_RE } from '../helpers/cultureTrueWords.js';
 
 const mocks = vi.hoisted(() => ({ store: {} }));
@@ -68,10 +68,12 @@ describe('127 arm B, the owner\'s page: no frozen word prints in the grid (a cul
       expect(violations.length, `the frozen words this page prints:\n${violations.join('\n')}`).toBe(0);
     }, 300000);
   }
-  // FAITH-CURE AR-8 (3): the faith desk's temple-ground pool, every variant, in every culture of the grid (it prints alike in all)
-  test('DS-FTH-4, every variant, judged in every culture', () => {
-    const pool = templeGroundVariants();
-    expect(Object.values(pool).flat().length, 'anti-vacuity: the pool holds its variants').toBeGreaterThanOrEqual(20);
+  // FAITH-CURE AR-8 (3) and AR-8c: the war-and-faith desk's pools (DS-WAR-*, DS-FTH-*), every variant, in every culture of the
+  // grid (they print alike in all)
+  test('the war-and-faith desk (DS-WAR-*, DS-FTH-*), every variant, judged in every culture', () => {
+    const pool = warFaithDeskVariants();
+    expect(Object.keys(pool).some((k) => k.startsWith('DS-WAR-')) && Object.keys(pool).some((k) => k.startsWith('DS-FTH-4 ')), 'anti-vacuity: both desks').toBe(true);
+    expect(Object.values(pool).flat().length, 'anti-vacuity: the pools hold their variants').toBeGreaterThanOrEqual(400);
     const found = [];
     for (const culture of new Set(GRID.map((r) => r.culture))) found.push(...judgePage(pool, culture, ARM_B_WORD_RE).violations.map((v) => `${culture}: ${v}`));
     expect(found.length, `the frozen words the pool prints:\n${found.join('\n')}`).toBe(0);

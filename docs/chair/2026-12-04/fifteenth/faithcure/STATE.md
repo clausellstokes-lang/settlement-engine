@@ -80,6 +80,47 @@ variant in every grid culture; the faith views judged with the frozen list plus 
   rows; DS-FTH-4 fires on no town of that corpus).
 - The generator's golden capture, the lit manifest: no birth moves (0 of 1,200), so nothing there moves from AR-8.
 
+## AR-8c: every pool of the war-and-faith document walked (built; its own commit)
+
+- Measure (CONFIRMED): all 9 blocks, 455 variants (DS-WAR-1..5, DS-FTH-1..4), for the frozen list plus pulpit, crusade /
+  crusader, parish, church, cathedral: ONE line, DS-WAR-3 v2 (the War tab's dormant note).
+- Changed wording (for the owner's veto list): DS-WAR-3 v2 "{settlement} keeps no muster lists and no parish books: it is
+  fighting no one, and faith is a private matter here." -> "{settlement} keeps no muster lists and no rolls of the
+  faithful: it is fighting no one, and faith is a private matter here." Through the door (one WORD_CORRECTIONS row,
+  'FAITHCURE-AR8c'); no number moved; the presumed-things door unchanged (the old line was never banked; the new presumes
+  nothing).
+- Guard: arm B's pool arm now judges every DS-WAR-* and DS-FTH-* variant in every grid culture
+  (`cultureTrueGrid.shared.mjs :: warFaithDeskVariants`), and the faith views widen to the War tab (`World/War`, walked) and
+  the PDF's war chapter. Red on the AR-8b leaf (the line, in all 11 cultures), green after: owner 28/28, players 28/28.
+- Stored figures: warFaith.generated.js raw 182,088 -> 182,097 (+9 B); the projection contract's reds identical to the base.
+- The three generator lines outside the document (conflictIssues.js "…from the pulpit…", historyData.js "…a cathedral
+  raised…", governanceNarrative.js "…before the church court.") are 127c's named residue, by the chair's ruling of 18:54 UTC:
+  NOT cured.
+
+## THE BAR3 QUOTATION (its own commit; the chair's ruling D (ii), 18:54 UTC)
+
+tests/domain/bar3CorpusGuards.test.js, batch 2 · DS-FTH-4 crusaderSynthesis v1: the quoted words `now: /the church has the
+garrison at its side/` follow the line as AR-8 re-worded it: `/the temple has the garrison at its side/`. The test's logic
+untouched; green.
+
+## THE 10 -> 10 RE-KEY FOR CLOSE 2 (tests/lint/presumedThings.widened.register.json; to apply at the join)
+
+Each stale row (old key) is replaced by one row with the SAME file, thing and reason, its literal and key the new line's
+(`node scripts/presumed-things-door.mjs --check` at this tip prints exactly these 10 fresh and 10 stale, nothing else).
+
+| file | thing | reason (unchanged) | old key | new key | new text (the walker's 120-character literal, as the door prints it) |
+|---|---|---|---|---|---|
+| src/data/dossierStateProse/warFaith.generated.js | temple | after-base: close-true | dac7d42ed1149cee | bbacb40112e0a509 | In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and |
+| src/data/dossierStateProse/warFaith.generated.js | clergy | after-base: close-true | dac7d42ed1149cee | bbacb40112e0a509 | In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and |
+| src/data/dossierStateProse/warFaith.generated.js | clergy | family | 514c8db34d435d7a | e7f65489b189c832 | Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the priests' word carries the weight of  |
+| src/data/dossierStateProse/warFaith.generated.js | temple | after-base: close-true | 248f68a589794067 | 0660a634f443974c | The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the  |
+| src/data/dossierStateProse/warFaith.generated.js | temple | implied | 009f169bc17f7ef9 | f9cb8e0301c8bc62 | The temple in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring a |
+| src/data/dossierStateProse/warFaith.generated.js | temple | implied | 3d28361f7d0de22b | a8304ef3e8fbf8cd | The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be  |
+| src/data/dossierStateProse/warFaith.generated.js | clergy | family | 3d28361f7d0de22b | a8304ef3e8fbf8cd | The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be  |
+| src/data/dossierStateProse/warFaith.generated.js | temple | implied | 9622b65942cafccb | 731d4c6cd7457ca2 | Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The temple and the town's thieves share |
+| src/data/dossierStateProse/warFaith.generated.js | temple | implied | d11364183b413885 | 9d2f957cbc75434f | Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves th |
+| src/data/dossierStateProse/warFaith.generated.js | clergy | family | d11364183b413885 | 9d2f957cbc75434f | Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves th |
+
 ## AR-8b: DS-FTH-4 states no worked magic in a town without magic (built; its own commit)
 
 - Classing (CONFIRMED, every DS-FTH-4 variant): STATES MAGIC WORKED, gated with the `magic` atom on the line: hunted v2

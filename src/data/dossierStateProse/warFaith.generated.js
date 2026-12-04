@@ -2441,7 +2441,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "war: peace"
           ],
-          "text": "{settlement} keeps no muster lists and no parish books: it is fighting no one, and faith is a private matter here.",
+          "text": "{settlement} keeps no muster lists and no rolls of the faithful: it is fighting no one, and faith is a private matter here.",
           "slots": [
             "settlement"
           ],
