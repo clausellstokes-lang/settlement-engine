@@ -1327,3 +1327,18 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - CLOSE 2 (read by its transcript at 22:46 UTC): AR-5b is built and being committed (24 of 525 golden
   rows and 14 of 360 fence rows named, not refreshed). It has NOT yet shown that it read my AR-7b ruling
   of 22:22 (sent "next"); to be checked at its turn's end and resent with "now" if unread.
+
+### 22:57 UTC on 2026-12-04 — PAGE-CURE DONE at d4380d2d2; all four cure branches done; final shas sent to CLOSE 2
+
+- AR-3b: nothing built. The players' Outlook is the text shipped at the owner's save, so "keeps order"
+  differs on 0 of 700 pages (prints on the same 13 owner and players' pages; beside a printed "Unsafe"
+  on 1, identical on both: an owner-side named limit). Production prints it on 0 of 700.
+- **Final shas for the join, in order:** HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PAGE-CURE d4380d2d2
+  (= 6adc491fd + one STATE commit), PDF-CURE 737f630642 LAST. Sent to CLOSE 2 ("next"; it is mid-turn).
+- CLOSE 2 still owes before the join: AR-7b (my 22:22 ruling, not yet acknowledged), AR-2b, U2. At the
+  join: the widened-register re-key, AR-25c, CL-4, then the size measure, which comes to me for the
+  owner's signature before U3.
+- Named limits as they stand: NL-1, NL-3, NL-4, NL-5(i), the "copy home" line, the three church words
+  in stored prose, the owner's page against its own safety label (8 of 700; production 26), the
+  "keeps order" fact beside "Unsafe" (1 of 700, both pages), and NL-7 only if AR-7b drops. NL-2 and
+  NL-6 are struck (AR-24 built; AR-5b built, pending its report).
