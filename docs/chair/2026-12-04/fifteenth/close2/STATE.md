@@ -75,6 +75,24 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   posture (DS-ECO-10's status, economy desk) counts the record: 9 of 600 towns whose record holds an export print none.
   The players' page: no print site of these lines found (ReadSystemStateBar has no importer).
 
+### AR-2 for the owner's veto list and known limits (the chair's ruling of 19:59Z)
+- CHANGED FIGURE (veto list): the Resilience driver "Diversified exports (N)" now prints N = the exports the page prints
+  (old: the record's count, transit and revenues included), and only where that is 5 or more (old: the record's >= 5).
+  E.g. a record of 7 with 2 revenues the page drops: "Diversified exports (7)" -> "Diversified exports (5)".
+- NL-5 (ruled named limits): (i) the resilience value/band counts the record (-5 / +5); (ii) the export posture (the
+  economy desk, DS-ECO-10) counts the record. The desk's sentence in the 9 of 600 towns whose record holds an export and
+  whose page prints none (DM and player alike; the one with a COUNT, ar-village-6, sent to the chair to reopen):
+  - ar-thorp-8 (entrepot; record ["Transit trade"]): "Khānqila sells on goods it never made: some of what leaves the thorp entered it as imports the same season."
+  - ar-thorp-19 (entrepot; record ["Transit trade"]): "Goods come and go through the thorp, and the thorp takes its part of both."
+  - ar-thorp-26 (entrepot; record ["Transit trade"]): "Goods come and go through the thorp, and the thorp takes its part of both."
+  - ar-thorp-50 (entrepot; record ["Transit trade"]): "Goods come and go through the thorp, and the thorp takes its part of both."
+  - ar-village-6 (limited; record ["Cargo barges"]): "Ask what this village sells and you get one answer, given without hesitation and without a second item."
+  - ar-village-7 (entrepot; record ["Transit trade"]): "The trade here is in the moving of things, and the village's yards are as busy as its workshops."
+  - ar-village-25 (entrepot; record ["Transit trade"]): "Goods come and go through the village, and the village takes its part of both."
+  - ar-village-92 (entrepot; record ["Transit trade"]): "Goods come and go through the village, and the village takes its part of both."
+  - ar-town-14 (entrepot; record ["Transit trade"]): "The trade here is in the moving of things, and the town's yards are as busy as its workshops."
+
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
