@@ -135,10 +135,10 @@ const ARMS = [
     if (!m) return null;
     return forts.some((f) => f === m[1]) ? null : `"${m[1]}" not among [${forts.join(', ')}]`;
   }, /./],
-  ['defense', 'the force named is among the forces printed; "all that stands guard" is the only one; "no one trained" / "no organized force" has none', 'DefenseSecurity.jsx standing / contracted / charter groups', (t) => {
+  ['defense', 'the force named is among the forces printed; "all that stands guard" is the only one; "no one trained" / "no organized force" has none', 'DefenseSecurity.jsx standing / contracted / charter / arcane groups', (t) => {
     const h = t.heads.defense || '';
     const af = t.vm.defense.armedForces || {};
-    const forces = [...new Set([...(af.standing || []), ...(af.contracted || []), ...(af.charter || [])].map((/** @type {any} */ f) => bare(institutionDisplayName(f.name) || f.name)))];
+    const forces = [...new Set([...(af.standing || []), ...(af.contracted || []), ...(af.charter || []), ...(af.arcane || [])].map((/** @type {any} */ f) => bare(institutionDisplayName(f.name) || f.name)))];
     if (/no one trained to hold it|no organized force/.test(h)) return forces.length ? `none claimed beside ${forces.join(', ')}` : null;
     const m = /(?:held by|; ) ?the ([^.]+?)(?: is all that stands guard)?\./.exec(h);
     if (!m) return null;

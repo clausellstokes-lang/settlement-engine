@@ -306,7 +306,15 @@ export function defenseHeadline(def, _identity) {
   let what;
   if (wall && force) what = `${wall}, held by ${force}`;
   else if (wall) what = `${wall}, and no one trained to hold it`;
-  else if (force) what = `no walls; ${force} is all that stands guard`;
+  else if (force) {
+    // AR-21b (the fifteenth chair's ruling, 2026-12-04): "is all that stands guard" claims the force is the only one, so it
+    // prints only where exactly one force prints in the chapter (its ARMED FORCES groups beside the fortifications, as
+    // deriveArmedForces gives them to the slice); where more print, or none is handed, the clause is WITHHELD.
+    const af = def.armedForces;
+    const printed = af ? new Set(['standing', 'contracted', 'charter', 'arcane']
+      .flatMap((k) => (af[k] || []).map((f) => plainName(institutionDisplayName(f?.name || '') || f?.name || ''))).filter(Boolean)) : null;
+    what = printed && printed.size === 1 ? `no walls; ${force} is all that stands guard` : 'no walls';
+  }
   else what = 'no walls and no organized force'; // TAIL-EXPORTS-PDF batch 1: the Defense tab's words (noForceLine.js), beside its "armed citizens"
   // The readiness label carries the grade; the 0-100 mean stays in the section's bars (a digit
   // in prose is the machinery the owner struck).

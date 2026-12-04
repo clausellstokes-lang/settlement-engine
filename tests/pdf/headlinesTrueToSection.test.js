@@ -180,3 +180,20 @@ describe('AR-21a: the economics food words read the printed per cent', () => {
       .toBe('Comfortable. It grows less food than it eats, and imports make up nearly all of the gap.');
   });
 });
+
+// ── AR-21b: "the F is all that stands guard" only where one force prints ───────────────────────────────────────────
+describe('AR-21b: the only-force clause reads the chapter\'s printed forces', () => {
+  const inst = { walls: [], garrison: [{ name: 'Barracks' }], watch: [{ name: 'Town watch' }], militia: [], mercenary: [], charter: [] };
+  it('Silberthal (hl-1204-town-germanic-13): barracks, town watch and a charter hall print: the clause is withheld', () => {
+    expect(defenseHeadline({ readiness: { label: 'Well-Defended' }, institutions: inst,
+      armedForces: { fortifications: [], standing: [{ name: 'Barracks' }, { name: 'Town watch' }], contracted: [], charter: [{ name: "Adventurers' charter hall" }], arcane: [] } }))
+      .toBe('Well-defended: no walls.');
+  });
+  it('one force printed keeps the clause; no forces handed withholds it', () => {
+    expect(defenseHeadline({ readiness: { label: 'Lightly Defended' }, institutions: { ...inst, garrison: [] },
+      armedForces: { fortifications: [], standing: [{ name: 'Town watch' }], contracted: [], charter: [], arcane: [] } }))
+      .toBe('Lightly defended: no walls; the town watch is all that stands guard.');
+    expect(defenseHeadline({ readiness: { label: 'Lightly Defended' }, institutions: { ...inst, garrison: [] } }))
+      .toBe('Lightly defended: no walls.');
+  });
+});
