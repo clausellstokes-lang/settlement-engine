@@ -307,3 +307,15 @@ a short lock timeout and is the likely place for a stop.
 READER CLOSE's delta read will also cover PAGE-CURE's one function of `publicSafe.js`.
 
 CLOSE 2's order: CL-2 + CL-3, AR-2, AR-5, AR-6, AR-7, AR-9, U2.
+
+### AR-15 (18:14 UTC on 2026-12-04)
+
+**AR-15 (ACCEPT A STOP-11, S1, CONFIRMED; "Lipotsy", Create defaults; new on the release).** Daily
+Life says "A visitor who falls sick here will find no healer to call on"; the Defense tab says
+"Medical Readiness: Clergy care". Cause: `src/data/dailyLife/outsiderImpressions.js :: H8` (and H2,
+H3, H7, H9) excludes 'sick care', and the exclusion did not fire for clergy care. Ruling: 'sick
+care' is present whenever the Medical Readiness read prints any care; one reader; words unchanged;
+no register row; every other town byte-identical or the builder stops. The alchemist-only case is
+measured and reported only. To FAITH-CURE after AR-14.
+
+FAITH-CURE's order: AR-8, AR-10, AR-13, AR-14, AR-15.
