@@ -37,7 +37,26 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   1113/1113. tests/lint whole at ba92a5ca7: the line's four + negativeAssertionAnchor (my file, cured at 2736ec4cd)
   + the lighting census (refrozen at 20c28b87d); those three files re-run green at the tip (53/53).
 
+## CL-3 — every head of the pending chain holds the public sanitizer's guarantee — at its tip (push pending the lint run)
+- The chain grepped: of 204's ten functions only _gallery_sanitize_public_json is re-created in 205..213 (206, 207,
+  208, 211); _gallery_carry_tie_role only by 214.
+- commits: 1ee8f3b34 (pendingChainHeads test, RED on cead7ba52's files 18 of 23) · ed69c381e (206 root ends in 204's
+  cure as 204 wrote it; 207/208/211 carries before the root pass, bare ledgers last; 214 header note: its sanitizer
+  now repeats 211's code, kept as the last re-lay; closeHead214's two controls re-keyed by identity) · gallerySanitizer
+  R10/R11 load 204's helpers before each body · the mutation manifest row.
+- CONFIRMED (executed): pendingChainHeads 23/23; mutants (each re-creation's cure taken out): 206 -> head 206; 207 ->
+  207; 208 -> 208..210; 211 -> 211..213. The ten-row table (production's road, one head at a time; tools in scratch):
+  every head 204..214: 0 statement failures, 0 replaced words, 0 edit times, 0 generated tie roles, the CL-2 tension
+  the DM's current words; the hidden name is served at 204..206 (no mask exists before 207: production's state
+  today) and masked from 207. Rehearsal: no failure at 205+ either road, catalogues equal (415/56/104/29), owner
+  queries 0x4. validate:migration-head: 214, 10 pending; applied-head.json untouched. tests/security whole: 179
+  passed, 1 skipped (pre-existing), 0 red. Typechecks 0/0. tests/ops/migrationRehearsal 15/15.
+- NEXT: tests/lint whole (running); the lighting census LAST; push; `CLOSE2 CL-2+CL-3` table by message.
+
+## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
+it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
+
 ## U2 — door notes gathered (three read-only readers); dry run not started.
 
 ## NEXT
-- U2: class the 60, the order, the dry run in scratch (worktrees under the scratchpad), DOORS-PLAN.md and tools/doors.sh.
+- CL-3's push and report; then AR-2, AR-5, AR-6, AR-7, AR-9; then U2 (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
