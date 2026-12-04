@@ -2,7 +2,9 @@
 
 Cut at `cead7ba52565ca7926de1a5db6048ce2598b109e` (lane/close-2026-12-02's tip when the container started).
 Files: `src/pdf/lib/headlines.js`, its tests (`tests/pdf/headlines.test.js`, `tests/pdf/headlinesTrueToSection.test.js`), and
-the AR-21 property test (not yet written). Hours from `date -u`.
+the AR-21 standing test (`tests/pdf/headlinesStanding.walker.test.js`). Hours from `date -u`.
+
+**DONE at the tip named in the last commit of this file's history (AR-21d 7ed8b6e116 + this STATE); held, quiet.**
 
 ## THE MEASURE (CONFIRMED, executed 18:51–18:54 UTC on cead7ba52, before any cure)
 
@@ -88,28 +90,81 @@ a hamlet of 93."; Quirigtlan "Prosperous. Its top export is healing waters; it g
 "Lightly defended: town walls, held by the town watch."; Uaxachuitz "Export potential: bread and animal feed. …";
 Kulubatl and Athenaarion print no calm clause.
 
-## STORED FIGURES THESE MOVE (named, NOT refreshed)
-- `tests/lint/stablePickIds.baseline.json` `pdf.headlines.economics`: four ids re-worded (AR-12; see above).
-- `scripts/census/sameness-census.register.json` rows "Viable: it feeds itself and needs no outside trade to survive."
-  (lines 2068, 12033) and "#, a thorpe of 0, has no crisis on its hands this season." (4870, 14835), and
-  `scripts/census/sameness-census.classes.json` lines 147–152 (the six tier forms of the calm clause): sentences that no
-  longer print.
-
 ## THE GATE SHARD (CONFIRMED, 19:27–19:31 UTC at 836496b6d3): 102 files that read these heads or render the PDF
 (`tests/pdf`, pageFramesRanked, renameKeepsThePage, nameHoldsItsRole, powerProseNameInSentences, stablePickIds walker,
 proseNumerics, economyReadModelCoverage walker, layerBoundaries, defenceMeanAsShown, samenessCensus walker and eight
 component/lint files): 921 pass, 1 red: `tests/lint/stablePickIds.walker.test.js` "NOTHING RE-WORDED UNBANKED", the four
 re-worded economics ids named above (red only because of AR-12).
 
-## AR-21 — THE CLASS (test written, RED on the unruled denials; NOTHING CURED beyond the five)
+## AR-21 — THE CLASS (CONFIRMED)
 - The table: `docs/chair/2026-12-04/fifteenth/headlines/AR-21-TABLE.md` (every head, every variant line: claim, input, the
-  body's reader, the arm, the denials).
-- The standing test: `tests/pdf/headlinesStanding.walker.test.js`, 616 births (about three minutes), 21 arms and two
+  body's reader, the arm, the denials at 32993b1e45).
+- The standing test: `tests/pdf/headlinesStanding.walker.test.js`, 616 births (about three minutes), 22 arms and two
   guards (every birth read; every arm's claim printed at least once, the relationships head excepted: a fresh birth has no
-  neighbouring place). CONFIRMED at the five cures: 20 pass, 3 RED, the unruled denials: economics food share words 1,
-  defense "the F is all that stands guard" beside more forces 20, viability's dependent line in an isolated town 6.
-- Mutant (CONFIRMED): the old AR-20 and AR-23 reads restored → those arms red at 207 and 150, the census's figures.
-- Sent to the chair for ruling; not to be weakened to green.
+  neighbouring place). At 32993b1e45: 3 RED (the unruled denials 1, 20, 6), sent and ruled.
+- AR-21a (9137a54f47): the food words band the per cent the FOOD SECURITY row prints (the slice's `coveragePct`, equal to
+  `foodBlockShown`'s in 616 of 616); Wadifort 1 → 0. Mutant (the raw ratio) reds.
+- AR-21b (e2312b34d6): "the F is all that stands guard" only where exactly one force prints in the chapter's ARMED FORCES
+  groups (standing, contracted, charter, arcane); 20 → 0. The arm now counts the arcane group too. Mutant reds.
+- AR-21c (821c252401): the dependent line never where `metrics.tradeAccess` reads isolated (equal to the Trade tile in 616
+  of 616; the arm reads the tile itself); 6 → 0. Mutant reds.
+- AR-21d (7ed8b6e116): the arcane group in the arm found 3 more ("no walls and no organized force" beside a hedge wizard
+  under Arcane Defense: Prabhagarh, Navabari, Ulaanbuurt). Ruled: the head says "and no organized force" only where no
+  group of `def.armedForces` holds a row (the chapter's own no-force condition, restated by ruling). The standing test's
+  EQUIVALENCE arm, both ways: the head says it ⇔ the chapter's element tree (DefenseSecurity called as a function) holds
+  NO_FORCE_LEAD. Red first 3; after 0. Mutants: the head's condition loosened → red; the arcane group dropped from the
+  head's list → red.
+  The walls half: the head's "no walls" reads `institutions.walls[0]`, the chapter's fortifications group is
+  `deriveArmedForces` (`standing(inst.walls)`, a ruined house dropped). In 616: a head naming a wall where no fortification
+  prints, 0; a town whose only printed group is a fortification, 9, and the head prints "<wall>, and no one trained to hold
+  it." — true by the chapter (no force group prints; no no-force line either, as the chapter's line needs no group at all).
+- FINAL (CONFIRMED, 20:12–20:15 UTC at 7ed8b6e116): the standing test 24 of 24 green.
+
+## THE GATE SHARD, LAST RUN (CONFIRMED, 20:15–20:21 UTC at 7ed8b6e116): the same 102 files by name plus the standing walker
+(103): 951 pass, 1 red: `tests/lint/stablePickIds.walker.test.js` "NOTHING RE-WORDED UNBANKED", the four re-worded
+economics ids (AR-12's, named below), red only because of that named change.
+
+## THE VETO-LIST TABLE (every head form changed, old → new)
+
+| unit | head | old | new | towns (of 616) |
+|---|---|---|---|---|
+| AR-11 | Overview | `<Label>. <Town>, a <tier> of <n>, has no crisis on its hands this season.` | `<Label>. <Town>, a <tier> of <n>.` (no place: `<Label>.`) | 411 denied; every calm town changes |
+| AR-12 | Economics `trade` | `Most of what it sells is X` | `Its top export is X` | 553 denied of 557 |
+| AR-12 | Economics `local` | `Its people make their living from X` | `Its top export is X` | (in the 557) |
+| AR-12 | Economics `official` | `Its income rests on X` | `Its top export is X` | (in the 557) |
+| AR-12 | Economics `traveller` | `What goes out of here is mostly X` | `Its top export is X` | (in the 557) |
+| AR-19 | Viability | `Viable: it feeds itself and needs no outside trade to survive.` | `Viable: <the verdict line's first clause>.` (none: `Viable.`) | 206 denied of 209 |
+| AR-20 | Resources | `It sends out X and Y.` | `Export potential: X and Y.` | 207 denied |
+| AR-23 | Defense | `… It leans on magic to hold.` (wherever magicDependency) | the same clause only where Arcane Support is Present | 150 |
+| AR-21a | Economics food | `imports make up <band> of the gap` banded on the raw ratio | the same words banded on the printed per cent | 1 |
+| AR-21b | Defense | `<Label>: no walls; the F is all that stands guard.` (more than one force printed) | `<Label>: no walls.` | 20 |
+| AR-21c | Viability | `Viable, as long as the N trade route(s) it depends on stay(s) open.` (isolated town) | `Viable: <the verdict line's first clause>.` | 6 |
+| AR-21d | Defense | `<Label>: no walls and no organized force.` (a group prints, e.g. Arcane Defense) | `<Label>: no walls.` | 3 |
+
+## STORED FIGURES THIS BRANCH MOVES (named, NOT refreshed: the release's last close)
+
+| what | where | figure | reds |
+|---|---|---|---|
+| stable pick ids | `tests/lint/stablePickIds.baseline.json`, scope `pdf.headlines.economics` | 4 ids re-worded in place: trade 48f73d0e9372, local 307360116bf0, official 111445d652d0, traveller d2108c3fc583 | `tests/lint/stablePickIds.walker.test.js` "NOTHING RE-WORDED UNBANKED" until `node scripts/stable-pick-ids-door.mjs --write` re-banks them |
+| sameness census register | `scripts/census/sameness-census.register.json` | rows 2068, 12033 ("Viable: it feeds itself and needs no outside trade to survive.") and 4870, 14835 ("#, a thorpe of 0, has no crisis on its hands this season."): sentences that no longer print | none (no test reads them against the tree) |
+| sameness census classes | `scripts/census/sameness-census.classes.json` | lines 147–152, the six tier forms of the calm clause | none |
+| (NOT a stored figure) | `tests/pdf/headlines.test.js` "resources: …" | its exact expectation moved to AR-20's ruled wording: a quotation of a ruled form, not a figure | — |
+
+## AFTER DEPLOY
+- AR-12: the four economics rows print one sentence (a true line four times beats four false ones, the chair 19:31). They
+  want their voices back once the head can read the section's shares (an export keyed into the INCOME SOURCES list); keep
+  the four ids.
+- AR-11, AR-19, AR-20: each withholding is for want of a field in the head's hand (the hooks and Tonight's pressure line in
+  the overview slice; `buysIn` in the viability slice; chapter 07's EXPORTS in the Resources call). With that plumbing, the
+  ruled true forms can return ("no crisis this season" on the three conditions; "needs no outside trade" where nothing is
+  bought in; "It sends out X" for goods in EXPORTS).
+- AR-21a/c read the slice's `coveragePct` and `metrics.tradeAccess`, equal to the chapter's own figures in 616 of 616; the
+  standing test reads the chapter's figures, so a drift reds there. AR-21d restates the chapter's no-force condition; the
+  equivalence arm holds it.
+
+## SHAS (all on `lane/headlines-2026-12-04`)
+AR-11 b19ab42f2f · AR-12 95a237b7d8 · AR-19 8f97235174 · AR-20 22983e98a2 · AR-23 4723032c3a · STATE 836496b6d3 ·
+AR-21 32993b1e45 · AR-21a 9137a54f47 · AR-21b e2312b34d6 · AR-21c 821c252401 · AR-21d 7ed8b6e116 · this STATE.
 
 ## NEXT
-The chair's rulings on the three red arms.
+Held, quiet. The chair has one more task (a reading-and-compiling one) after DONE.
