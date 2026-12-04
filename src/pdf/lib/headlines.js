@@ -169,9 +169,14 @@ export function overviewHeadline(o, identity) {
     const after = seen ? (crises.length === 1 ? `: ${seen}` : `. ${capFirst(seen)}`) : '';
     body = seedPick(pickKeyOf(identity, name || tierWord || ''), OVERVIEW_HEADLINES).say({ where, what, after, seen, single: crises.length === 1 });
   } else {
-    body = `${capFirst(where)} has no crisis on its hands this season`;
+    // AR-11 (the fifteenth chair's acceptance read, 2026-12-04): "has no crisis on its hands this season" is WITHHELD.
+    // The clause may print only where the same document has no stress in force, no hook of a crisis category (the Plot
+    // Hooks chapter's list) and nothing in Tonight's "What is urgent" line; this head is handed the overview slice and the
+    // identity alone, which carry neither the hooks nor the record's pressure sentence. The place stands without it.
+    body = place ? capFirst(place.replace(/,$/, '')) : null;
   }
   const tail = o.viability === false ? ' It may not survive as it stands.' : '';
+  if (!body) return `${lead.trim()}${tail}`;
   return `${lead}${body}.${tail}`;
 }
 
