@@ -186,3 +186,20 @@ cures, expected red at 9ef2cdc3a.
   seven; after, both walker files 58 of 58, `tests/lint` whole = the line's four exactly, the lighting census unmoved,
   typechecks 167 / 1,113. The chair's own read of the remote tip: the diff 9ef2cdc3a..cead7ba52 touches only the three
   register files and the seat's STATE. CL-2 started; then AR-2, AR-5, AR-6, AR-7; then U2.
+
+### AR-8 — worship words of another culture printed as the town's own (18:06 UTC on 2026-12-04)
+
+ACCEPT B STOP 2 (S1, CONFIRMED by re-render on 9ef2cdc3a). Seeds accb-1204-w3-4 and accb-1204-w3-5
+(city, culture mesoamerican, magic off): the owner's Faith page and the draft PDF print "The church in
+Becanha hunts heresy openly … denounced from the pulpit …", and the PDF heads the section "The church
+and the town's other powers" (`src/pdf/primitives/StateProse.jsx`, key `faith.templeGround`). The
+reader counts 8 of 182 variants of pool DS-FTH-4 (`src/data/dossierStateProse/warFaith.generated.js`)
+with church / pulpit / crusaders; neither is in TABLE-127 nor in arm B's allowances
+(`tests/components/cultureTrueGrid.shared.mjs`).
+
+Ruling: CURE. To CLOSE 2 after AR-7, before U2. Measure first (stop and send the list if more than
+about 20 lines outside the pool and the heading); cure by point 127's own mechanism, or, if that
+cannot reach a generated pool without new machinery, the culture-neutral wording for every town
+through the content document and its projection door; arm B widened, red first; the two seeds and
+the 600 births; every wording named old → new for the veto list; stored figures named, not moved.
+Report `CLOSE2 AR-8 <sha>`. ACCEPT B re-reads the two towns at the cure tip.
