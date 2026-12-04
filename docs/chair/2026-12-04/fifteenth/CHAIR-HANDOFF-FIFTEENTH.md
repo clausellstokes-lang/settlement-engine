@@ -568,3 +568,24 @@ read, but not to the same standard. What covers the gap: AR-21's standing test o
 every headline; the re-reads at the cure tips; and the chair should have one of the three default
 towns' readers (ACCEPT A) read one city PDF at the cures' tip before acceptance. Two docs commits
 of ACCEPT B (47746de99, 7d5fbccab) are local and unpushed; the refusal stands.
+
+### AR-23, and the fifth builder: HEADLINES (18:45 UTC on 2026-12-04)
+
+**AR-23 (ACCEPT A STOP-20, S1, CONFIRMED; pre-existing in kind).** "Palaiopetra", head of chapter
+10: "Lightly defended: town walls, held by the town watch. It leans on magic to hold." over "Arcane
+Support None". Cause: `src/pdf/lib/headlines.js` (about line 297) appends the clause whenever the
+town's magic dependency is set; that flag is the town's (its healing), not its defence's. Ruling:
+the clause prints only when the chapter's Arcane Support reader says a practitioner stands with the
+defence. One read in display code, so cured though production has its like.
+
+**HEADLINES, a fifth builder** (session_01FE9mEtgiirWZP7LV26T7x1, Opus at high,
+`lane/headlines-2026-12-04` cut on `lane/close-2026-12-02`; start text
+`prompts/START-HEADLINES.txt`, the units there in their amended form). It owns
+`src/pdf/lib/headlines.js`: AR-11, AR-12, AR-19, AR-20, AR-23, then AR-21 (the standing test for
+every headline). All withdrawn from PAGE-CURE, which had not reached them. Started when ACCEPT B
+went quiet, so the count of working seats is what the owner was told (seven): five builders, READER
+CLOSE, ACCEPT A on its last PDF.
+
+Queues now. CLOSE 2: CL-2 + CL-3, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-17,
+AR-3's proposal. FAITH-CURE: AR-8 (+8b), AR-10, AR-13 (+13b proposal), AR-15 (+15b). PDF-CURE:
+AR-14, AR-16, AR-18, AR-22, AR-14b's proposal. HEADLINES: AR-11, AR-12, AR-19, AR-20, AR-23, AR-21.
