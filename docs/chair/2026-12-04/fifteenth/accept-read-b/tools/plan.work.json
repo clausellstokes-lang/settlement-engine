@@ -1,0 +1,12 @@
+[
+  { "id": "W3-1", "seed": "accb-1204-w3-1", "label": "W3: city, Mesoamerican, no magic, every other control at its default", "size": "city", "choices": { "culture": "mesoamerican", "magicExists": false, "priorityMagic": 0 }, "randomSliderMode": true },
+  { "id": "W3-2", "seed": "accb-1204-w3-2", "label": "W3: city, Mesoamerican, no magic, every other control at its default", "size": "city", "choices": { "culture": "mesoamerican", "magicExists": false, "priorityMagic": 0 }, "randomSliderMode": true },
+  { "id": "W3-3", "seed": "accb-1204-w3-3", "label": "W3: city, Mesoamerican, no magic, every other control at its default", "size": "city", "choices": { "culture": "mesoamerican", "magicExists": false, "priorityMagic": 0 }, "randomSliderMode": true },
+  { "id": "W3-4", "seed": "accb-1204-w3-4", "label": "W3: city, Mesoamerican, no magic, every other control at its default", "size": "city", "choices": { "culture": "mesoamerican", "magicExists": false, "priorityMagic": 0 }, "randomSliderMode": true },
+  { "id": "W3-5", "seed": "accb-1204-w3-5", "label": "W3: city, Mesoamerican, no magic, every other control at its default", "size": "city", "choices": { "culture": "mesoamerican", "magicExists": false, "priorityMagic": 0 }, "randomSliderMode": true },
+  { "id": "W4-1", "seed": "accb-1204-w4-1", "label": "W4: metropolis, every control at its default", "size": "metropolis", "choices": {}, "randomSliderMode": true },
+  { "id": "W4-2", "seed": "accb-1204-w4-2", "label": "W4: metropolis, every control at its default", "size": "metropolis", "choices": {}, "randomSliderMode": true },
+  { "id": "W4-3", "seed": "accb-1204-w4-3", "label": "W4: metropolis, every control at its default", "size": "metropolis", "choices": {}, "randomSliderMode": true },
+  { "id": "W4-4", "seed": "accb-1204-w4-4", "label": "W4: metropolis, every control at its default", "size": "metropolis", "choices": {}, "randomSliderMode": true },
+  { "id": "W4-5", "seed": "accb-1204-w4-5", "label": "W4: metropolis, every control at its default", "size": "metropolis", "choices": {}, "randomSliderMode": true }
+]
