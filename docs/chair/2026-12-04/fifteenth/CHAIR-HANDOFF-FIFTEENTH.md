@@ -360,3 +360,41 @@ row table excludes by ATOMS and no atom reads the heresy stance. Ruling: granted
 heresyStanceOf` only; pins it moves named first; a plain count may move by one; a shrink-only
 register may not grow and a layering breach stops the unit. The same two files are FAITH-CURE's for
 AR-15 if its presence read needs them.
+
+### ACCEPT A FINAL: 11 stops in 10 towns; the PDF read extended (18:22 UTC on 2026-12-04)
+
+Record: `lane/accept-read-a-2026-12-04` at ae922fb39 (docs only). Read on 9ef2cdc3a: five towns at
+the Create page's defaults, two thorps, three hamlets. Every stop CONFIRMED by re-render.
+
+| stop | what | towns of 10 | ruling | builder |
+|---|---|---|---|---|
+| 1 | players' Power tab: the seat row has no holder, the paragraph names one | 1 | AR-1 | PAGE-CURE |
+| 2 | PDF "Single-export dependency" beside "EXPORTS None significant" | 1 | AR-2 | CLOSE 2 |
+| 3 | Defense: walls keep trouble outside / slow it more than stop it (new) | 1 | AR-5 | CLOSE 2 |
+| 4 | PDF "Internal Security <band>" over "Internal security: <label>" (production too) | 10 | AR-6 | CLOSE 2 |
+| 5 | PDF "Money is already short" in well-off towns (worse than production) | 3 | AR-7 | CLOSE 2 |
+| 6 | PDF "Crime well-suppressed" beside a criminal seat | 1 (+3 beside an Elevated grade) | AR-9 | CLOSE 2 |
+| 7 | PDF "no crisis on its hands" beside "Survival Crisis — High" | 4 | AR-11 | PAGE-CURE |
+| 8 | PDF "Its income rests on X" over an income list without X | 4 or 5 | AR-12 | PAGE-CURE |
+| 9 | the seat's holder told it stands outside the seat | 1 | AR-13 | FAITH-CURE |
+| 10 | PDF sells what it says is abandoned | 1 | AR-14 | FAITH-CURE |
+| 11 | "no healer to call on" beside clergy care | 1 | AR-15 | FAITH-CURE |
+
+S2: nothing missing, empty, raw or crashed against production; only stop 5 reads worse.
+
+Its queue, NOT stops (counts of 10): DM text on the players' page 10 (asked back: does it tell the
+players anything?); "Healing (N)" over burial and rites 10; culture-foreign titles 6; council of one
+4; history hooks in the present about 6; grammar 8; Thorpe/thorp 2; duplicate items 4; founding
+fragment 3, "Exile Return" 2, blended disasters grade 3 (all three production too); charter-hall
+genre 2; small implausibilities about 6; players' honorific loses gender 1; sameness 307 and 99
+sentences in two or more towns. Veil note: by message only (AR-4 covers its print half).
+
+**What its coverage table showed.** Seven of the eleven stops are the PDF against itself (2, 4, 5,
+6, 7, 8, 10), and PDF sections 06, 08, 09, 11, 12, 13, 14, 15 and 17 were read whole only in the
+two thorps. Not read, by its own account: owner tabs of the five towns past their first screen (but
+Summary, session, crisis, Power and flagged lines); players' pages beyond the diff, Summary and
+flags; canon-only PDF variants; no device.
+
+**Ruling: the acceptance read is extended to the PDF, whole**, while both readers hold for the cure
+tips. ACCEPT A: the draft PDF whole in three Create-default towns (Kitatang, Palaiopetra, Novoichi).
+ACCEPT B: the draft PDF whole in one city (Uaxachuitz) and one metropolis (Athenaarion). Stops only.
