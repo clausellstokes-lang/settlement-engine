@@ -767,3 +767,14 @@ PDF-CURE had not yet read the chair's four messages when it reported; they were 
 AR-14c, AR-16b, then AR-22, AR-25, AR-14b's proposal, AR-24's proposal.
 Built so far: CL-2 f2a243c71; AR-14 ac50831f5, AR-16 ad376b2b3, AR-18 e37594de3 (PDF-CURE); AR-8
 6c83c5c29, AR-8b 7e3ed3dd9 (FAITH-CURE).
+
+### AR-10's three pins granted (19:20 UTC on 2026-12-04)
+
+FAITH-CURE measured in a scratch tree, touching nothing in the lane: the heresy atom moves three
+pins, none a plain count. Granted, all three following the code: one row in
+`src/domain/facts/factLayers.js :: LEAVES` (the layer table in src, at `sickCare`'s layer; the
+shrink-only register does not move); one line of the declarations ledger
+`docs/census/declarations/POLITICAL_FLAVOR.json` (religious_heavy[6] now declares its exclusion);
+`tests/domain/facts/census2fColour.test.js`'s colour list losing that row (precedent: BAR5-THINGS,
+TAIL-HISTORY). Its scratch proof: the pair 6 → 0 with religion high, 0 → 0 at defaults; exactly the
+6 pair births moved, no other.
