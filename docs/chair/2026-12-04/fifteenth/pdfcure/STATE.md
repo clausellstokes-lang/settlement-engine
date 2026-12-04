@@ -125,6 +125,34 @@ AR-14c and AR-16b pushed at 304d1be7fb, hook green; reported.
 - ALSO FOUND (not goods): `SystemStateSnapshot` "Active threat: under_siege" (8) / "plague_onset" (9) in 17 of 600: not
   this seat's file, sent to the chair.
 
+AR-22 pushed at 18ac36918f, hook green; AR-22 and AR-25 reported.
+
+## AR-14b — the abandoned house that is also working (MEASURED; PROPOSED; nothing built)
+
+- MEASURED (600 births + ACCEPT A's ten; whole PDF tree): 11 venture towns (4 Abandoned, 7 Failing). The mark comes from
+  the birth's pick (`supplyStory.js :: ventureAtBirth`: the only house using a material the town never had and does not
+  buy; read back by `houseInputAtHand.js :: ventureHouseOf`). A chain "runs" by `computeActiveChains`: its resource on the
+  land list (or bought, or a substitute) and ANY roster house its keyword patterns match (`matchedInsts`), whatever that
+  house's own input.
+- (1) A chain prints through a marked house in 4 towns: Abandoned 3 (Novoichi "Stone & Construction" running, no word,
+  EXPORT, its ONLY house the Brickmaker; pdfcure-village-21 "Brewing & Malting" Running, EXPORT, only house the Cooper, and
+  "Livestock & Dairy" Vulnerable with two other houses; pdfcure-city-16 "Salt & Preservation" Entrepôt, EXPORT, only house
+  the Salt works), Failing 1 (pdfcure-town-40 "Livestock & Dairy" Running, with the Stable district). In the three
+  abandoned cases the CHAIN is wrong, not the mark: the mark's material (clay, timber, salt) is absent by the same reader
+  (`inputAtHandCore`), and the chain's own input is worked by no house (the page itself says "No one here works the stone
+  near Novoichi").
+- (2) The marked house's keeper appears in relationship or hook lines in all 4 abandoned towns; lines presuming a live
+  trade in 2 clearly (Novoichi: clients, position, the hook's buy-out offer; pdfcure-city-20: "holds the licence ... the
+  profit is split") and 1 weakly (city-16: "controls a supply he needs"). A failing house still trades, so its lines stand.
+- (3) "A visitor ... may find a workshop ready to work and waiting on goods ..." prints in 1 of the 11 (Novoichi). It is
+  DS-GEN-18's STALLED pool (`generalStateProse.js :: craftReasonPoolKey`) on a chain with `upstreamMissing`: Novoichi's
+  `weapons_armor` (Blacksmiths, missing smelting). It is true of its own chain and reads no venture.
+- PROPOSAL (sent to the chair): the cure is the chain card's one reading, shared by the owner's Economics tab, the PDF's
+  Services and SupplyChainFlow chapters and the Foundry journal (`chainStateShown.js :: chainAsShown`, with
+  `chainHouses.js :: chainHousesOf`): an ABANDONED venture house leaves a chain's houses; a chain left with no house
+  prints the venture's mark (`ventureMarkText`), no running state, no export. A failing venture is untouched. Not this
+  seat's files. The people's lines: a NAMED LIMIT.
+
 ## NEXT
 
-AR-14b's proposal, then AR-24's (measure and propose only).
+AR-24's proposal (measure and propose only).
