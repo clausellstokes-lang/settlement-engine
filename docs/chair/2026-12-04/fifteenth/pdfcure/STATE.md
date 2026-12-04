@@ -73,7 +73,28 @@ AR-16 pushed at ad376b2b31, hook green; reported to the chair.
 - Neighbouring tests by name (the 15 files that read sections/IdentityDailyLife, the presumedThings walker and its
   sibling): green but for AR-16's named labelLadderParity arm.
 
+AR-18 pushed at e37594de32, hook green; reported to the chair.
+
+## THE CHAIR'S RULINGS ON THE QUESTIONS (2026-12-04)
+
+- AR-14 accepted as built, the classing too. AR-14c (89b2055083): each category card's "N options" follows the same
+  rule; a card left with none prints the section's own empty count ("0 options", as the chapter's figure prints 0) over
+  its marked rows. Red first (Novoichi's card and an emptied card red on AR-14's file; the failing case green on both);
+  mutant (failing rows dropped too) reds the failing case. 11 neighbouring Services files green (143 tests).
+- AR-16 accepted by the fallback. FOR THE VETO LIST, the strip: OLD "Total N · Categories N · Impaired 0 · Degraded 0 ·
+  Vulnerable 0" → NEW "Total N · Categories N".
+- AR-16b: `tests/pdf/labelLadderParity.test.jsx`, the institutions arm, amended by the ruling: rung 2 now pins the
+  strip's Total and Categories (once each, not shouted) and the three status words ABSENT there; pass B pins each status
+  word ONCE (the pill) instead of twice; the card pill and category tag registers untouched; no arm dropped. The title
+  said "at three registers", now false, so it reads "at two registers, each correct, and not at the strip". Reds on the
+  pre-AR-16 strip and on a count put back.
+
+## AFTER DEPLOY (named, left by ruling)
+
+- `servicesSlice`'s `totals.impaired / degraded / vulnerable` and its `categoryHealth`, and the Institutions chapter's
+  category header count tags, read `inst.status`, which no birth writes: unread or never printed. The strip's true counts
+  need the chain-set reader (`tabHelpers.js :: computeChainSets` and the tab's `houseStatus`) lifted below src/components.
+
 ## NEXT
 
-All three units done. Waiting on the chair's rulings: AR-14's per-card "N options" count; AR-16's labelLadderParity arm
-and the slice's unread `totals` counts.
+AR-22, AR-25, then AR-14b's and AR-24's proposals (measure and propose only).
