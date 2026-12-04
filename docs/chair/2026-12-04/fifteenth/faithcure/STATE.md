@@ -80,6 +80,35 @@ variant in every grid culture; the faith views judged with the frozen list plus 
   rows; DS-FTH-4 fires on no town of that corpus).
 - The generator's golden capture, the lit manifest: no birth moves (0 of 1,200), so nothing there moves from AR-8.
 
+## AR-13c: the seat's holder is not told on its own card that it has little say (built; its own commit)
+
+- Ruled 19:57 UTC; my STOP (the "Still ahead of…" opener) ruled (c) at 21:22 UTC.
+- Built (claimStanding.js's final-record pass, the AR-13 holder by `rulingChainOf`'s own condition): nine whole "little
+  say" lines by their own constants (LEADING_LOCAL_MERCHANTS, MERCHANTS_AT_MARGINS, militaryForceLine's
+  MERCHANTS_OF_LITTLE_WEIGHT_LARGE, CRAFT_AT_MARGINS, LESSER_LANDED, the feudal rung's Minor and Suppressed lines hoisted to
+  NOBLE_AT_MARGINS / NOBLE_RESIDUAL with the words unchanged, CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT's "holds no office in
+  the hall", and powerSiblings' market-day traders) are withheld on the holder's own card; (c): the noble rank note
+  `NOBLE_STILL_AHEAD` ("Still ahead of merchant interests in real influence, for now. They know the gap is narrowing and are
+  arranging marriages accordingly.", one unit of two sentences, moved unchanged from factionStanding.js, which now reads the
+  constant) goes with the line it directly follows. CLAIM_RUNGS and rulingStructure's base lines: what a birth draws is
+  untouched.
+- Proof (CONFIRMED, against 44ae1dda5): holder cards with a little-say line 42 -> 0 (create) and 36 -> 0 (arcane); births
+  moved exactly those 78, 0 others; in the 78 every byte outside the holder's card is unchanged (so every non-holder keeps
+  both lines); no card empty; all 78 keep their seat-holder standing line; none opens on a connective. The rank note stands
+  on a holder card WITHOUT a withheld line before it in 22 (create) and 18 (arcane) towns, and stays there, as ruled (the
+  chair expected 0: the figure is not 0).
+- The two cards, final text: create-287 (Royal Authority's noble holder): "They govern through the Royal Authority, and what
+  it orders is their order." arcane-417 (Feudal Appointee's noble holder): "The steward runs things day to day; the
+  household gives the steward the right to. When a petitioner finds one of them more willing than the other, the line
+  between them blurs. They govern through the Feudal Appointee, and what it orders is their order."
+- Pins RE-PICKED BY MEANING: claimRungReadsRoster.test.js (r2r-town-9's Merchant Guilds hold the seat -> r2r-town-25, the
+  first town of the same census whose leading merchants do not); standingAgainstFigure.test.js (b) (rw3-metropolis-calm-9's
+  rival holds the seat and its anchor is a withheld line; measured: with its fault planted, `const host = null;` in
+  rosterText.js, that arm stayed GREEN at 44ae1dda5 -> rw3-city-calm-11's The Merchant Bloc, a non-holder rival of Craft
+  Guilds, where the same fault reds it).
+- Guard: tests/generators/littleSayNotOnHolder.test.js: red on 44ae1dda5 (2 of 2), green after; the mutant (the little-say
+  lines dropped from the withholding) reds 2.
+
 ## AR-8c: every pool of the war-and-faith document walked (built; its own commit)
 
 - Measure (CONFIRMED): all 9 blocks, 455 variants (DS-WAR-1..5, DS-FTH-1..4), for the frozen list plus pulpit, crusade /

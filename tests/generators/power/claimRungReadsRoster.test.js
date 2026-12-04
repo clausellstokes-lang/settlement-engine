@@ -81,10 +81,15 @@ describe('POWERS-11 · the guard towns (the census\'s 720 shape)', () => {
     selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
   /** @param {string} tier @param {string} seed */
   const born = (tier, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: tier }), null, { seed, customContent: {} });
-  it('r2r-town-40 (no council sits): its Thieves\' Guild reads the lower rung; r2r-town-9: its leading merchants read the new rung', () => {
+  // RE-PICKED 2026-12-04 (FAITH-CURE AR-13c, the fifteenth chair's rulings of 19:57 and 21:22 UTC): r2r-town-9's Merchant Guilds
+  // HOLD the Guild Council's seat, and the power that holds the seat is not told on its own card that "other powers set the
+  // course here" (claimStanding.js :: settleArcaneToPractitioners); the rung's pin moves, by its meaning (a town's leading
+  // merchant power that does not hold the seat), to the first such town of the same census, r2r-town-25 (r2r-town-0..199:
+  // r2r-town-25 under a Military Council, r2r-town-141 under a Feudal Appointee)
+  it('r2r-town-40 (no council sits): its Thieves\' Guild reads the lower rung; r2r-town-25: its leading merchants read the new rung', () => {
     const t40 = born('town', 'r2r-town-40').powerStructure.factions;
     expect(String(t40.find((f) => f.faction === "Thieves' Guild")?.desc)).toMatch(/^Criminal network operating in shadows/);
-    const t9 = born('town', 'r2r-town-9').powerStructure.factions;
-    expect(String(t9.find((f) => f.faction === 'Merchant Guilds')?.desc)).toMatch(/^Merchants with local reach; a consistent civic presence, though other powers set the course here\./);
+    const t25 = born('town', 'r2r-town-25').powerStructure.factions;
+    expect(String(t25.find((f) => f.faction === 'Merchant Guilds')?.desc)).toMatch(/^Merchants with local reach; a consistent civic presence, though other powers set the course here\./);
   }, 120_000);
 });

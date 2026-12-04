@@ -7,7 +7,7 @@
 import { powerNameWithArticle, powerSentenceName } from '../../domain/display/powerSentenceName.js'; // NAMES-1 (CN1): a power named in a standing sentence takes its article
 import { pluralPowerName } from '../../domain/display/governanceAccount.js';
 import { powerLabelOf, seatHolderApartOf, seatHolderLineOf, seatHolderLinesOf, seatHolderRelationLineOf, tieReadsBought } from '../factionDynamics.js'; // SEAT-10 U6 (CS12, W3): the holder apart, and its line; 13G (N97): the relation rows read bought, their one definition beside the rows' builders
-import { seatIsCouncil, withoutSeatAccess } from './claimStanding.js';
+import { NOBLE_STILL_AHEAD, seatIsCouncil, withoutSeatAccess } from './claimStanding.js'; // FAITH-CURE AR-13c: the noble rank note, one home
 import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
@@ -294,7 +294,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
                 ? (merchantRivalForNoble.faction === 'Merchant Guilds' ? 'The merchant guilds now have more say' : merchantAheadSaid(merchantRivalForNoble) + ' more say now') + ': the noble families keep their titles, their land and their precedence, but the money has moved.' // BAR6-POWERS (10f-weight, C110252): it names the power it weighed (the old words, byte for byte, where that is the Merchant Guilds)
                 : merchantRivalForNoble.power > power
                   ? 'The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down.'
-                  : 'Still ahead of merchant interests in real influence, for now. They know the gap is narrowing and are arranging marriages accordingly.';
+                  : NOBLE_STILL_AHEAD;
             standing = standing ? standing + ' ' + nobleMerchantNote : nobleMerchantNote;
           }
         }
