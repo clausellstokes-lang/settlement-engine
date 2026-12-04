@@ -108,6 +108,9 @@ variant in every grid culture; the faith views judged with the frozen list plus 
   Guilds, where the same fault reds it).
 - Guard: tests/generators/littleSayNotOnHolder.test.js: red on 44ae1dda5 (2 of 2), green after; the mutant (the little-say
   lines dropped from the withholding) reds 2.
+- FOLLOW-UP (its own commit): 4b8e6bb0c selected the market-day line by `/come on market days/`, which the fact-layers
+  walker's READERS arm reads as a matcher on `market` (a shrink-only register row it may not grow); it now selects the
+  siblings' one little-say line by its own clause ('carry little weight'): the same line, behaviour and figures unchanged.
 
 ## AR-8c: every pool of the war-and-faith document walked (built; its own commit)
 
@@ -294,5 +297,11 @@ Each stale row (old key) is replaced by one row with the SAME file, thing and re
 - ALSO (a fault of mine, cured in its own commit 6cbac3590): AR-15's note on the sickCare row named the faith's houses in a
   string literal; factLayers.js is an admitted instrument of the presumed-things walker (exact count 3), and it read 5.
 
+## THE LAST RUN (21:5x UTC, at the tip)
+
+The 17 files of every unit's guard, the re-pointed pins, the two census tests, the three walkers and the layer map: green
+but for the presumed-things walker's two arms, which are AR-8's named 10 -> 10 re-key (CLOSE 2 applies it at the join;
+the table above).
+
 ## Next
-AR-10: waiting on the chair's word on its three pins (factLayers.js row, the census ledger line, the colour list). AR-13b: the measure and the proposal. Then AR-15 and AR-15b.
+Every unit ruled is built and pushed; `FAITHCURE DONE` sent to the chair. Nothing pending on this seat.

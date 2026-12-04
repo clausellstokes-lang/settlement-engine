@@ -244,7 +244,7 @@ export const NOBLE_STILL_AHEAD = 'Still ahead of merchant interests in real infl
 const LITTLE_SAY_LINES = Object.freeze([
   LEADING_LOCAL_MERCHANTS, MERCHANTS_AT_MARGINS, MERCHANTS_OF_LITTLE_WEIGHT_LARGE, CRAFT_AT_MARGINS, LESSER_LANDED, NOBLE_AT_MARGINS,
   NOBLE_RESIDUAL, CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT,
-  ...Object.keys(FACTION_DESC_SIBLINGS).filter((line) => /come on market days/.test(line)),
+  ...Object.keys(FACTION_DESC_SIBLINGS).filter((line) => line.includes('carry little weight')), // the siblings' one little-say line (the market-day traders), by its own clause
 ]);
 
 /**
