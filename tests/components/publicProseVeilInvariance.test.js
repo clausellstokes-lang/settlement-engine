@@ -103,9 +103,20 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
     expect(face, 'anchored: the DM paragraph opens on the seat-holder').toBeTruthy();
     const role = face.role;
     expect(dmBefore).toContain(`${face.name}, ${role}`);
+    // THE POSITIVE CONTROL (AR-1, the chair's condition): the SAME crafted record with the veil bit off — the name and the
+    // role both reach the shipped paragraph, so the detector below is proven to see them
+    const open = structuredClone(owner);
+    const openFace = open.npcs.find((n) => n.name === face.name);
+    openFace.institution = { ...(openFace.institution || {}), kind: 'power', key: openFace.institution?.key || governing, veiled: false };
+    openFace.memberships = (openFace.memberships || []).map((m) => ({ ...m, veiled: false }));
+    const openShipped = composePublicProse(open).blocks['power:governance'].text;
+    expect(openShipped, 'control: an open face is named').toContain(face.name);
+    expect(openShipped, 'control: an open face keeps its role').toContain(role);
     face.institution = { ...(face.institution || {}), kind: 'power', key: face.institution?.key || governing, veiled: true };
     const shipped = composePublicProse(owner).blocks['power:governance'].text;
-    expect(shipped).toContain(face.name);
+    // AR-1 (the fifteenth chair's ruling, 2026-12-04; it changes VEIL-FIX R2's pin of 2026-11-10): the players' page shows
+    // this face in no power, so its paragraph does not tell the name as the seat's holder
+    expect(shipped.includes(face.name), shipped).toBe(false);
     expect(shipped.includes(role)).toBe(false);
     expect(governanceAccountRead(owner, {}).text).toContain(`${face.name}, ${role}`);
   });

@@ -461,6 +461,18 @@ export function publicVeiledRecordOf(settlement) {
       return bare;
     });
   }
+  // AR-1 (the fifteenth chair's ruling, 2026-12-04): a card's `memberships` as the projection's card rule publishes them
+  // (publicCard: the key only where the card's house is public, and then only the entries the veil bit lets out), so a
+  // reader of this record finds in the powers exactly the people the players' page shows there.
+  if (Array.isArray(out.npcs)) {
+    out.npcs = out.npcs.map((card) => {
+      if (!card || typeof card !== 'object' || Array.isArray(card) || !Object.hasOwn(card, 'memberships')) return card;
+      const c = /** @type {Record<string, unknown>} */ (card);
+      const { memberships, ...rest } = c;
+      const shown = isNpcKeyPublic(c, 'memberships') ? publicMembershipsOf(memberships) : undefined;
+      return shown === undefined ? rest : { ...rest, memberships: shown };
+    });
+  }
   return out;
 }
 

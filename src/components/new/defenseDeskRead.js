@@ -24,6 +24,7 @@ import {
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { publicProseOf } from '../../domain/display/publicProse.js';
 import { publicVeiledRecordOf } from '../../domain/display/publicSafe.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
+import { deriveCriminalStructure } from '../../domain/display/defenseDisplay.js'; // AR-1: the player view's ring note
 
 /**
  * THE SILENT LENSES, written out (the gate never depends on a desk staying silent over garbage).
@@ -101,11 +102,14 @@ export function defenseDeskRead(settlement, options = {}) {
  * The owner's view reads its own classification.
  * @param {any} settlement @param {{note?: unknown}|null|undefined} csd the card's classification
  *   (`deskHostArgs.js :: criminalStructureOf`)
- * @param {{publicDossier?: boolean}} [options]
+ * @param {{publicDossier?: boolean, playerView?: boolean}} [options]
  * @returns {string|null}
  */
 export function criminalRingNoteRead(settlement, csd, options = {}) {
-  const local = typeof csd?.note === 'string' ? csd.note : null;
+  // AR-1 (the fifteenth chair's ruling, 2026-12-04): the owner's PLAYER view reads the note off the record after the strip
+  // (publicSafe.js :: publicVeiledRecordOf, its seed kept), as the save's projection does, so the two print one line
+  const read = csd && options.playerView && !options.publicDossier ? deriveCriminalStructure(publicVeiledRecordOf(settlement)) : csd;
+  const local = typeof read?.note === 'string' ? read.note : null;
   const shipped = options.publicDossier ? /** @type {any} */ (publicProseOf(settlement, 'defense:criminal'))?.ringNote : null;
   return typeof shipped === 'string' && shipped ? shipped : local;
 }

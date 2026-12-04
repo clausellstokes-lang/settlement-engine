@@ -214,7 +214,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const csd = criminalStructureOf(r, crimeVeiled);
   const crimStructure = csd?.key || null;
   // The organized-ring note as the owner's seed drew it (VEIL-FIX R3): projected on a shared page.
-  const csdNote = criminalRingNoteRead(r, csd, { publicDossier });
+  const csdNote = criminalRingNoteRead(r, csd, { publicDossier, playerView });
   // THE DEFENSE DESK, its eight lenses read ONCE through the one caller. THE PUBLIC BRANCH
   // (STYLE-RULINGS-2 B10(a), SW-B7b): a shared page prints the lenses the owner's player view
   // drew here, shipped at the owner's save (`defense:<lens>`); an unstamped record is SILENT at
