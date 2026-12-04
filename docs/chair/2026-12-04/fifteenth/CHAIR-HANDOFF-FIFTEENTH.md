@@ -925,3 +925,18 @@ Then the test green on every arm, `HEADLINES DONE`, and the seat holds.
 - **AR-2 BUILT 691ea8fdf** (`lane/close-2026-12-02`). Measured on 600 births: "Single-export dependency" where the page prints other than one export, 9; missing where it prints exactly one, 8; and, same class, "Diversified exports (N)" with N unlike the printed count, 287 of 408. Cure, display only: one new reader `display/systemStateLinesShown.js :: dimensionLinesShown` used by both print sites (the owner's page bar and the PDF snapshot); the export lines follow the printed count; the model's output unchanged. After: 0 wrong. No stored figure moves; wiring census 1501 → 1502 by its door; lighting census last. For the veto list: the "Diversified exports (N)" figure recounted in 264 towns.
 - **NL-5 (named limit)**: (i) the resilience value/band still counts the record (−5/+5 of 600; its cure would pull the printed list into first paint); (ii) the economy desk's export posture counts the record in 9 of 600. CLOSE 2 owes the exact sentences of (ii) in its STATE; the chair reopens it if one states a count beside a page that prints none.
 - CLOSE 2's order: AR-5, AR-6, AR-7, AR-9, then U2.
+
+### 20:01 UTC on 2026-12-04 — the chair's check-in
+
+Seats, by `list_sessions` and by each branch's tip on the remote:
+
+| seat | branch tip | built and in hand | still owed |
+|---|---|---|---|
+| CLOSE 2 | `lane/close-2026-12-02` 691ea8fdf | CL-1, CL-2, CL-3, AR-2 | AR-5, AR-6, AR-7, AR-9, U2; the join of the four cure branches |
+| PAGE-CURE | `lane/page-cure-2026-12-04` bc449d37b | AR-1 | AR-4 (in work), AR-17, AR-3 proposal |
+| FAITH-CURE | `lane/faith-cure-2026-12-04` f9d4f55c9 | AR-8, AR-8b, AR-13 | AR-13b(2), AR-13c, AR-10 (+10c), AR-8c, AR-15 (+15b) |
+| PDF-CURE | `lane/pdf-cure-2026-12-04` 4e51fa953 | AR-14, AR-14c, AR-16, AR-16b, AR-18, AR-22 | AR-25b, AR-25a, AR-14b, AR-24 proposal |
+| HEADLINES | `lane/headlines-2026-12-04` 32993b1e4 (AR-21a/b/c built, their push in flight) | AR-11, AR-12, AR-19, AR-20, AR-23, AR-21 | AR-21d, DONE; then the veto-list compile |
+| READER CLOSE | none pushed (one push at its final) | nothing final | DELTA CL-2, CL-3, AR-1 verdicts; the owner's order; it is on its merged queue, `tests/lint` whole running |
+
+ACCEPT A and B hold for the joined tip. The four shard seats are finished. Every builder is working; none idle without a report.
