@@ -1032,3 +1032,11 @@ All on `lane/faith-cure-2026-12-04`, pushed:
 - **AR-15b BUILT c2b62c0b9**: magic for hire beside "Arcane Support None", 22 → 0 (each now prints the "hard to come by" line); births moved 0.
 - **AR-10c CLOSED, not built (accepted by the chair)**: the occupation text is one of three branches of one closure; its pair occurs in 0 of 1,200 births, and a row-level exclusion would move 33 towns that do not carry it. Measured, no stop.
 - Still owed: AR-13b(2), AR-13c, AR-8c, then DONE.
+
+### 20:52 UTC on 2026-12-04 — the pull request's description: the veto list of points 54 to 130 and the draft, taken into the record
+
+- **(A) `docs/chair/2026-12-04/fifteenth/pr75/VETO-LIST-54-130.md`** (from `lane/headlines-2026-12-04` 29c23f64e): 4,634 lines; points 54 to 130 and the close's units; by the compiler's count about 1,760 rows CONFIRMED by grep at the line's tip 691ea8fdf and about 30 PLAUSIBLE; its own audit, 114 quotes re-grepped at random, 0 true misses. NOT FOUND AT THE TIP, each with its reason in the file: 25 rows (reworded later, cut by CUT-1, ruled and never landed, or in the code and printing nowhere). The compiler's honest limit: the seventh, ninth and fourteenth handoffs were searched around each landing, not read whole.
+- **(B) `docs/chair/2026-12-04/fifteenth/pr75/PR-75-DESCRIPTION-DRAFT.md`** (c61fe54e9): 24,116 characters; the line measured against `origin/master` 813e14228 at 10,309 commits and 7,452 files; migrations 205 to 214 by file name; the 26 edge-function files; the owner's order; three gaps left for the chair (the close's account of each stored figure; the whole-suite figure; the cures still in work).
+- **The chair's read:** (B) read whole; (A) scanned by term for rule 13 (nothing found that says how a hidden thing could be read; security work is worded as guarantees). Both are copied into the chair's record by path; they do not ride the join.
+- **Remaining limits met in the older records** (five, security-adjacent): sent to READER CLOSE by message for a verdict at the close's tip, open or closed, before the known-limits section is closed. They are in no pushed file.
+- (B) has not been put on pull request #75. That happens when its gaps are filled.
