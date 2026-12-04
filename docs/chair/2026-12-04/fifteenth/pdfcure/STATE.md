@@ -327,6 +327,18 @@ green on the merged tree. No behaviour change.
   of them (110): those four now take the walker's own form, one plain test looping over its rows (no assertion changed),
   in their own commit; the ceiling holds at 106.
 
+AR-24 accepted by the chair (NL-2 struck). `PDFCURE DONE c67a0f4544` sent.
+
+## AR-24k — the KEEP witness moves with the ruled birth
+
+- MEASURED over the 600: successor lines ("… named … as successor in front of witnesses.") 28 before AR-24, 32 after (not
+  under half: the line stays in the product).
+- `tests/domain/bar4PeopleKinds.test.js`, the KEEP row r2r-village-16 (its namer the younger of the pair, the class AR-24
+  cures) → r2r-village-41 "Wen Tang named Haruka Wang as successor in front of witnesses." (the namer late sixties, the
+  named late thirties; the namer heads the Elder Council the named sits in), the test's own `born()`, found among 240
+  census towns (r2r-hamlet/village/town/city 0–59: 13 such lines, all true by the pin's condition). Two witnesses kept,
+  the assertion untouched, r2r-hamlet-18 untouched; the whole file green (16 tests).
+
 ## NEXT
 
-`PDFCURE DONE`.
+Done; CLOSE 2 takes this tip last at the join.

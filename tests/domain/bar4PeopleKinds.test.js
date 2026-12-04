@@ -93,7 +93,11 @@ const HONORIFICS = /** @type {Array<[string, string, string, string, string]>} *
 /** KEEP: a successor's line that is true (the namer heads a power the named sits in: the place is the head's seat) still prints */
 const KEEP = /** @type {Array<[string, string]>} */ ([
   ['r2r-hamlet-18', 'Rian Fitzgerald named Sadhbh Doherty as successor in front of witnesses.'],
-  ['r2r-village-16', 'Hildegard Maier named Zita Lange as successor in front of witnesses.'],
+  // PDF-CURE AR-24k (the chair's ruling, 2026-12-04): r2r-village-16's namer was the YOUNGER of the pair, the class AR-24
+  // (3079fdeecc) cures: its mentor line is now written elder first, so its successor line gives its twin. The witness moved
+  // to r2r-village-41, where the namer is the elder (late sixties, the named late thirties) and heads the Elder Council the
+  // named sits in.
+  ['r2r-village-41', 'Wen Tang named Haruka Wang as successor in front of witnesses.'],
 ]);
 
 /** @type {Record<string, any>} */
