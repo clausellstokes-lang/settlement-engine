@@ -559,3 +559,12 @@ Its push of its last docs commit (47746de99, local) was REFUSED by its own permi
 refusal stands; its finals are in this record by message. Its branch on the remote stays at
 114b7d655. ACCEPT B now holds, quiet, for cure shas (Becanha, Uaymhuacan, Kulubatl, Uaxachuitz,
 Al-mahal).
+
+ACCEPT B's addendum (18:41 UTC on 2026-12-04): in its two whole PDFs it had PASSED OVER two pairs that ACCEPT A sent as
+stops and I ruled (the institutions strip 0/0/0 beside marked chains, AR-16; "It sends out bread
+and animal feed" where both are only export potential, AR-20). So its whole-PDF read of the city
+and the metropolis was less sharp than ACCEPT A's of the default towns: the larger tiers' PDFs are
+read, but not to the same standard. What covers the gap: AR-21's standing test over 600 births for
+every headline; the re-reads at the cure tips; and the chair should have one of the three default
+towns' readers (ACCEPT A) read one city PDF at the cures' tip before acceptance. Two docs commits
+of ACCEPT B (47746de99, 7d5fbccab) are local and unpushed; the refusal stands.
