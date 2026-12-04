@@ -131,3 +131,14 @@ cures, expected red at 9ef2cdc3a.
   them**, on the owner's page, the players' page and the PDF (the one unit allowed to move the owner's page: that line
   only); no new risk invented in its place; 600 births before and after; the same class swept in `deriveSystemState.js`
   and its siblings (a derived grade, risk or count that counts what the page's own display rule drops).
+- 17:58 UTC on 2026-12-04: **ACCEPT READ B's STOP 1 (17:57; S1; CONFIRMED by re-render; plan row W3-1, a city, culture mesoamerican, magic
+  off; also W3-3); IT PREDATES THE RELEASE (production 813e14228 prints the same pair); RULING AR-3: MEASURE AND PROPOSE
+  FIRST.** The players' page grades "Criminal opportunity — Contained" under Summary › Foundations while its own Defense
+  tab and landing say "Unsafe" and "Crime here is common, and nobody pretends otherwise." (the owner's page: "Elevated").
+  The pilot of 2026-11-30 named this residue and left it open; point 128's U2 cured the players' TRUST grade only.
+  The acceptance's S1 is met (a page that contradicts itself), S2 is not (no worse than production). **AR-3, to PAGE-CURE
+  after AR-1 and AR-2:** every Foundations row measured over 600 births (players' grade against the owner's; against the
+  same page's lines); a proposal between at least three shapes (the grade follows what the players' page prints; the row
+  withheld; U2's shape), each with what a careful reader could infer from it; nothing built before the chair's ruling.
+  THE CHAIR'S OPEN CHOICE, to be made on those counts: cure it in this release, or carry it as a NAMED LIMIT that
+  production already has (said to the owner in the chat).
