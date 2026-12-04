@@ -94,3 +94,19 @@ cures, expected red at 9ef2cdc3a.
 3. Pull request #74 (superseded by #78): his to close. The repository's visibility (public): unanswered since 2026-11-30.
 
 ## 5. SINCE THIS FILE WAS WRITTEN (newest last; each hour from `date -u`)
+- 17:44 UTC on 2026-12-04: CLOSE 2 ACK (17:33). **CL-1a (its U1 surprise, 17:37):** three of the four presumedThings rows live in
+  `presumedThings.widened.register.json`, and a row's reason is a KEY into the register's `reasons` map: so THREE register
+  commits (main 1 row, widened 3 rows, factLayers 3 lines), each row's SHAPE and reason key unchanged, only the file moved;
+  the words "moved with its code at the close, CL-1" in the commit messages and in factLayers' free-text reasons. The
+  builder's proposed fifth tuple element REFUSED (a relocation does not change a register's row form).
+- 17:44 UTC on 2026-12-04: **READER CLOSE's FINDING 1 (17:43; rule 13: by message only; CONFIRMED by its execution on 9ef2cdc3a, client and
+  server agreeing); RULING CL-2.** The close's order of two passes over one served leaf lets a guarantee of master's cure
+  lapse in a constructed case (0 of 24 unprompted births; master itself is not affected by the reader's reading, its
+  execution following). The builder's mutant called "equivalent by reading" is NOT equivalent (executed by the reader).
+  **CL-2, to CLOSE 2 before its U2:** on the server (214, edited in place: it is applied nowhere) and the client twin
+  alike, BOTH hold: every comparison the cure makes against a ledger's original compares like with like, for EVERY carry
+  and every later pass of the line that rewrites a compared leaf (enumerated, pair by pair); and what the line hides
+  stays hidden in whatever is served, the DM's own words included. Red first on both sides, two mutants, `tests/security`
+  whole, the rehearsal again, 60 births against the line, registers by doors. Then `CLOSE2 CL-2 <sha>` and the reader's
+  delta. **SO THE CLOSE AT 9ef2cdc3a DOES NOT STAND AS IT IS; the reader goes on with its ten questions and was asked to
+  look for the same class across all ten functions.**
