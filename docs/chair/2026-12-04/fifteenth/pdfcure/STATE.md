@@ -153,6 +153,31 @@ AR-22 pushed at 18ac36918f, hook green; AR-22 and AR-25 reported.
   prints the venture's mark (`ventureMarkText`), no running state, no export. A failing venture is untouched. Not this
   seat's files. The people's lines: a NAMED LIMIT.
 
+AR-14b's STATE pushed at 4e51fa9535; the proposal sent.
+
+## AR-24 — mentors younger than the people they made (MEASURED; PROPOSED; nothing built)
+
+- WHERE: the kind is drawn in the draft pass of `src/generators/people/ties.js :: drawTies` (on the stream) by
+  `src/generators/power/relationshipArchetypes.js :: computeRelTension` (mentor_legacy where the two powers differ by 4+,
+  or by weight); the line is chosen draw-free, hash-keyed on the drawn order, by `relationshipArchetypes.js ::
+  createTieProseDraw`, from `src/data/npcData.js :: STRESS_ECONOMIC_EFFECTS.mentor_legacy` (desc 8 + 2 reserve, tension
+  8 + 2 reserve; every one casts the first card as the teacher). Ages are known at the draw (each card's `physical.age`;
+  0 of 2754 ties without both; the years table `data/rareSecrets.js :: RARE_SECRET_AGE_YEARS`).
+- NEW ON THE RELEASE against production 813e14228: the four twins ("took ... under their wing early", "spent seven years
+  at ...'s side", "still keeps ...'s hours", "once told a full room ... best pupil"), the two reserve desc lines
+  ("still gives ... advice", "taught ... patience") and two reserve tension lines; three desc lines reworded.
+- COUNTS, 600 births (100 a tier, the Create defaults), mentor tie lines whose teacher's part is played by someone younger
+  / by 10+ years: RELEASE 1323 / 982 of 2754 (341 towns at 10+); PRODUCTION 789 / 593 of 1630 (317 towns). The same rate
+  on both (about 36% at 10+, every template alike): the age is never read; the release prints 69% more such lines.
+- (b) a declared age order fails: every line of the pool casts the first card as teacher, so an inverted pair has no
+  admitted line and the pick resolves as drawn.
+- (a') ORIENTATION, BUILT IN SCRATCH AND MEASURED (not on this branch): in `createTieProseDraw`, a mentor tie whose drawn
+  teacher is younger is WRITTEN the other way round by the product's own `REVERSED_TIE` (the draw, the index and the key
+  untouched). Over the 600: the 1323 inverted ties' lines change (the elder teaches), 0 of the 1431 other mentor ties in
+  those towns change, 0 towns without an inverted tie move; 372 of 600 records move. Also needed:
+  `rareSecrets.js :: superiorOf` reads a mentor tie's `from` as the superior, so it must read the written order too.
+  Not this seat's files (generation; the goldens move for 372 of 600).
+
 ## NEXT
 
-AR-24's proposal (measure and propose only).
+All units sent. Waiting on the chair.
