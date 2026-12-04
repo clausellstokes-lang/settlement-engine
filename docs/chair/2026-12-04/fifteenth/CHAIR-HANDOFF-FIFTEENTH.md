@@ -1023,3 +1023,12 @@ ACCEPT A and B hold. No seat is idle without work.
 
 - **AR-5 BUILT 01f3a4c76** (`lane/close-2026-12-02`). "The walls keep most trouble outside." printed in walled towns without a gate: 2 of 600 at defaults, 16 of 600 over the soak configurations → 0. Cure: `safetyProfile.js`, the Safe band's wall note reads the gate beside the walls. Births: 16 of 600 soak, 0 of 600 defaults, one leaf each (the sentence gone). Stored figures: golden 0 of 525 moved, fence 0 of 360, prose manifest 0.
 - **NL-6 (named limit)**: the moderate band's pool still draws a walls'-effect line in gateless walled towns (soak 46, defaults 41 of 600: "see to the approaches", "Behind the palisade", "see to what comes from outside", "palisade keeps out", "keep the trouble inside"). Gating them leaves no eligible line; the cure needs new words for a wall without a gate (catalogue work, a wording for the owner). After the deploy. CLOSE 2 owes one town's pair of lines in STATE; the chair reopens the subset, if any, where the page says in so many words that the town stands open.
+
+### 20:50 UTC on 2026-12-04 — FAITH-CURE: AR-10, AR-15, AR-15b built; AR-10c closed unbuilt
+
+All on `lane/faith-cure-2026-12-04`, pushed:
+- **AR-10 BUILT 106d7078f**: the headline that calls a present heresy hunt past, 6 → 0; exactly those 6 births moved.
+- **AR-15 BUILT 99b9a2927**: "no healer" beside clergy care, 6 → 0; births moved 0.
+- **AR-15b BUILT c2b62c0b9**: magic for hire beside "Arcane Support None", 22 → 0 (each now prints the "hard to come by" line); births moved 0.
+- **AR-10c CLOSED, not built (accepted by the chair)**: the occupation text is one of three branches of one closure; its pair occurs in 0 of 1,200 births, and a row-level exclusion would move 33 towns that do not carry it. Measured, no stop.
+- Still owed: AR-13b(2), AR-13c, AR-8c, then DONE.
