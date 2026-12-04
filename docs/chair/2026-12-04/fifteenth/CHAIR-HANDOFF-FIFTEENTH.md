@@ -965,3 +965,25 @@ PDF-CURE's report called itself done; the rulings on AR-25a, AR-25b and AR-14b h
 - **AR-15b measured**: the magic-for-hire impression prints beside "Arcane Support None" in 22 of 600. **Cure granted:** one atom `magic practitioner` (the Arcane Support row's own census); the line needs it.
 - **Pins granted** in `src/domain/facts/factLayers.js :: LEAVES`: `heresy` at layer 4 (the builder's correction of the layer 2 it first sent), `magicPractitioner` at layer 4, `sickCare` raised 2 → 4. Walker green, `factLayers.register.json` unchanged, by the builder's account. AR-10's two census pins granted as sent.
 - FAITH-CURE's order: AR-10 (+10c), AR-15, AR-15b, AR-13b(2), AR-13c, AR-8c, then DONE.
+
+### 20:26 UTC on 2026-12-04 — HEADLINES DONE at 3032ef30c; its next task: the pull request's description
+
+**Built, all on `lane/headlines-2026-12-04` (the join takes 3032ef30c):** AR-11 b19ab42f2 · AR-12 95a237b7d · AR-19 8f9723517 · AR-20 22983e98a · AR-23 4723032c3 · AR-21 32993b1e4 · AR-21a 9137a54f4 · AR-21b e2312b34d · AR-21c 821c25240 · AR-21d 7ed8b6e11 · STATE 3032ef30c. Standing test 24 of 24 green. Its one red outside the known list is `tests/lint/stablePickIds.walker` (AR-12's four ids, a stored figure for the last close).
+
+**For the owner's veto list (old → new; towns of 616):**
+
+| unit | old → new | towns |
+|---|---|---|
+| AR-11 | "…, a <tier> of <n>, has no crisis on its hands this season." → "…, a <tier> of <n>." | 411 |
+| AR-12 | "Most of what it sells is X" / "Its people make their living from X" / "Its income rests on X" / "What goes out of here is mostly X" → "Its top export is X" | 553 |
+| AR-19 | "Viable: it feeds itself and needs no outside trade to survive." → "Viable: <the verdict's first clause>." | 206 |
+| AR-20 | "It sends out X and Y." → "Export potential: X and Y." | 207 |
+| AR-23 | "It leans on magic to hold." only where Arcane Support is Present | 150 |
+| AR-21a | the food band taken from the printed percentage (same words) | 1 |
+| AR-21b | "no walls; the F is all that stands guard." (more than one force) → "no walls." | 20 |
+| AR-21c | "Viable, as long as the N trade routes…" (isolated) → "Viable: <first clause>." | 6 |
+| AR-21d | "no walls and no organized force." (a group prints) → "no walls." | 3 |
+
+**Stored figures named for the last close:** `stablePickIds.baseline.json` (pdf.headlines.economics, 4 ids); sameness-census register rows 2068, 12033, 4870, 14835 and classes lines 147 to 152.
+
+**Next task given to the seat (docs only, no product code):** (A) `VETO-LIST-54-130.md` in the form of `docs/chair/2026-11-18/close/VETO-LIST-33-53.md`, every quoted sentence found by grep at the line's tip; (B) `PR-75-DESCRIPTION-DRAFT.md`, the description of 2026-11-18 brought up to today, with three marked gaps for the chair. Both under `docs/chair/2026-12-04/fifteenth/pr75/` on its branch; the chair takes them by path. Rule 13 restated to it.
