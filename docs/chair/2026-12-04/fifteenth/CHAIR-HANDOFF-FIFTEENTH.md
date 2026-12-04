@@ -319,3 +319,33 @@ no register row; every other town byte-identical or the builder stops. The alche
 measured and reported only. To FAITH-CURE after AR-14.
 
 FAITH-CURE's order: AR-8, AR-10, AR-13, AR-14, AR-15.
+
+### ACCEPT B FINAL: 4 stops in 10 towns (18:19 UTC on 2026-12-04)
+
+Record: `lane/accept-read-b-2026-12-04` at 114b7d655 (`FINAL-ACCEPT-B.md`, `plan.json`, `tools/`).
+Read on 9ef2cdc3a: five cities (culture mesoamerican, magic off) and five metropolises.
+
+| stop | towns | ruling | builder |
+|---|---|---|---|
+| 1 "Criminal opportunity — Contained" beside "Crime here is common" (production prints it too) | W3-1 | AR-3, measure and propose | PAGE-CURE |
+| 2 church / pulpit as a Mesoamerican town's faith | W3-4, W3-5 | AR-8 | FAITH-CURE |
+| 3 a headline calling a present heresy hunt past | W3-4 | AR-10 | FAITH-CURE |
+| 4 "no crisis on its hands" beside "Survival Crisis — High" | W3-2 | AR-11 | PAGE-CURE |
+
+The five metropolises: 0 stops. No page worse than production's (S2): no view empty, absent or
+halved; 0 raw keys and 0 console errors on the line (production's PDFs carry raw keys in 9 of 10).
+
+Its queue, NOT stops, for the list after deploy unless a question below turns one: named residues of
+point 127 (church / parish in stored prose 10 of 10; Lord Burgomaster 2 of 5; the Overview's
+cathedral 4 of 5; a city called a village 1); culture words in no 127 row (druids 4; "sacramental
+services" 5 of 10; Old-World food and animals 5 of 5 Mesoamerican); players' cards giving a woman
+the man's form of a title, 7 of 10; genre words (adventurers' guilds 8 of 10); past tense in the
+Tensions panel 5 of 10; magic-adjacent lines with magic off 3 of 5; nine single-town nits; sameness
+figures. Veil notes: received by message only (rule 13), held for the share veil's list.
+
+Not read, by its own account: owner's pages past 20 lines a tab; players' pages and canon PDFs by
+machine only; long lists past their first screen; no browser, phone, hosted data, AI.
+
+Asked back of it (it is holding for the cure tips): whether the title's form on players' cards is on
+production too and whether one page says both forms (if so, a stop); the three magic-adjacent lines
+verbatim (a configured setting broken on the page is a stop); one veil question, by message.
