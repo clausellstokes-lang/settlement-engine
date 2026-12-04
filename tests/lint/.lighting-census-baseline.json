@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "56fed78e3037faf17791fdefe30a34a46da4466e",
-  "measuredBy": "close2 (AR-6, AR-7)",
+  "measuredAtSha": "8031d0dff0bacc46837ae555778888332fb66203",
+  "measuredBy": "close2 (AR-9)",
   "date": "2026-12-04",
-  "note": "CLOSE 2, the chair rulings AR-6 and AR-7: tests/domain/threatSafetyLeadIn.test.js and tests/domain/threatEconomicProsperity.test.js (two new test files)",
-  "files": 3994,
+  "note": "CLOSE 2, the chair ruling AR-9: tests/domain/systemStateCrimeDriverShown.test.js (one new test file)",
+  "files": 3995,
   "parked": 541,
-  "credited": 3453,
-  "titles": 33080,
-  "suiteTitles": 9322
+  "credited": 3454,
+  "titles": 33084,
+  "suiteTitles": 9323
 }
