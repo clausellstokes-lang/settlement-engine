@@ -1,0 +1,177 @@
+# CLOSE 2 (builder) — state
+
+seat: CLOSE 2 of the fifteenth chair (session_01FE9mEv3RC6AWnTvt7pqn3C) · branch lane/close-2026-12-02
+base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · predecessor's record: docs/chair/2026-12-01/fourteenth/close/
+
+## U1 — CL-1, the seven register rows move with their code (economicState.js -> src/domain/criminalIncome.js) — DONE
+- BEFORE (CONFIRMED, executed 17:35Z): 3 arms red; fresh = stale = exactly the 7 (presumedThings 4, factLayers 3);
+  literal hashes equal. SURPRISE sent: 3 of the 4 presumedThings rows live in presumedThings.widened.register.json;
+  arm1's reason column is a key. The chair's CL-1a: three register commits; NO fifth tuple element; reason keys unchanged.
+- commits: 81fe21134 (register, market) · b19ee5956 (widened, 3 house rows) · 87285597c (factLayers, 3 lines, words in
+  the free-text reasons) · 02f1eef4b + e38b53f9e (CL-1a: the fifth element I had added withdrawn; no history rewritten).
+- AFTER (CONFIRMED): both walker files 58/58 at e38b53f9e; tests/lint whole (at 87285597c, the only later change the
+  withdrawn element, re-proved by the two walkers) = 4 failed tests in 3 files, the line's four exactly
+  (proseComposed, proseCorpusBytes x2, siteCoherenceRatchet); the lighting census walker green (did not move);
+  typecheck:ratchet 0 (167/167), typecheck:domain:strict 0 (1113/1113).
+
+## CL-2 — the security cure (the chair's ruling, before U2) — DONE at the CL-2 tip
+- MEASURED (executed): reproduced on PGlite (the whole chain, as anon) and on the client: 6 of 6 constructed cases.
+- The carries of 204 enumerated: LL-5 (second home, by name), LL-10 roster (reads the retired top-level grouping; no
+  served record carries it), LL-10 tie roles (by id), the crisis copy (by type), LL-9 (b) tension (by the root
+  ledger's original). Only LL-9 (b) compared a served leaf with a raw one. The line's later passes over leaves a carry
+  compares or copies: the name mask, the veil bit (tie roles, card title/role), the hall-capture strip, the hidden
+  powers' rows, the conflicts and stakes drops; with the carries BEFORE the pass, none of them can stand between a
+  carry and its comparison, and each runs over what the carry wrote.
+- SHAPE CHOSEN, by measurement: the carries run on the projection BEFORE the root pass; the pass runs over the result.
+  Shape B (mask both sides, carry after) also cures the tension but drops a house's current desc when two hidden
+  names mask to one house name (measured on the client); A carries it exactly, and moves one call on each side.
+- commits: 5cc8428be (the test, RED at 9ef2cdc3a: 12 of 15) · 1bed2c687 (214 + publicSafe.js) · ba92a5ca7 (mutation
+  manifest: the new row; closeHead214's EQUIVALENT sentence marked SUPERSEDED) · 2736ec4cd (negatives anchored) ·
+  20c28b87d (lighting census 3988 -> 3989 files, parked 539 -> 540, LAST).
+- CONFIRMED (executed): the test 15/15; base red 12 of 15; mutants killed: order put back (server 6, client 12),
+  mask kept off the carried tie (server 3, client 5). tests/security whole at 1bed2c687: 178 files passed, 1 skipped
+  (pre-existing; +15 tests = this file), 0 red. The 77 test files outside tests/security that read the projection:
+  77/77 (1780). Rehearsal (tools/rehearse.mjs): head 214, no statement at 205+ failed on either road, catalogues
+  equal (415 functions, 56 policies, 104 tables, 29 triggers), the owner's four queries 0,0,0,0 on both.
+  toPublicSafe on the 60 births: byte-identical to the line f4d5d3e1f. typecheck:ratchet 167/167, domain:strict
+  1113/1113. tests/lint whole at ba92a5ca7: the line's four + negativeAssertionAnchor (my file, cured at 2736ec4cd)
+  + the lighting census (refrozen at 20c28b87d); those three files re-run green at the tip (53/53).
+
+## CL-3 — every head of the pending chain holds the public sanitizer's guarantee — DONE
+- The chain grepped: of 204's ten functions only _gallery_sanitize_public_json is re-created in 205..213 (206, 207,
+  208, 211); _gallery_carry_tie_role only by 214.
+- commits: 1ee8f3b34 (pendingChainHeads test, RED on cead7ba52's files 18 of 23) · ed69c381e (206 root ends in 204's
+  cure as 204 wrote it; 207/208/211 carries before the root pass, bare ledgers last; 214 header note: its sanitizer
+  now repeats 211's code, kept as the last re-lay; closeHead214's two controls re-keyed by identity) · gallerySanitizer
+  R10/R11 load 204's helpers before each body · the mutation manifest row.
+- CONFIRMED (executed): pendingChainHeads 23/23; mutants (each re-creation's cure taken out): 206 -> head 206; 207 ->
+  207; 208 -> 208..210; 211 -> 211..213. The ten-row table (production's road, one head at a time; tools in scratch):
+  every head 204..214: 0 statement failures, 0 replaced words, 0 edit times, 0 generated tie roles, the CL-2 tension
+  the DM's current words; the hidden name is served at 204..206 (no mask exists before 207: production's state
+  today) and masked from 207. Rehearsal: no failure at 205+ either road, catalogues equal (415/56/104/29), owner
+  queries 0x4. validate:migration-head: 214, 10 pending; applied-head.json untouched. tests/security whole: 179
+  passed, 1 skipped (pre-existing), 0 red. Typechecks 0/0. tests/ops/migrationRehearsal 15/15.
+- tests/lint whole at 7f9769664: the line's four + the lighting census (one new file), refrozen by its door LAST (3989 -> 3990 files, parked 540 -> 541); the walker green after.
+
+## AR-2 — the Resilience export risk and driver count the exports as the page prints them — DONE
+- MEASURED (600 births, 100 a tier, seeds ar-<tier>-<i>, birthConfig at defaults): "Single-export dependency" printed
+  where the page prints != 1 export: 9 (thorp 4, village 4, town 1; e.g. ar-thorp-8: record [Transit trade], page
+  none); absent where the page prints exactly one: 8; "Diversified exports (N)" with N != the printed count: 287 of 408
+  (23 where the page prints < 5); "No exports" wrong: 0. The page drops more than transit (tourism, tolls, revenues):
+  only tradeListDisplay.js :: exportsAsPrinted gives the count; it is a heavy display module, the state model is eager.
+- CURE (display only): src/domain/display/systemStateLinesShown.js :: dimensionLinesShown, the one reader of both print
+  sites (SystemStateBar.jsx, the owner's page; pdf/sections/SystemStateSnapshot.jsx): only the resilience export lines
+  follow exportsAsPrinted (the single risk in the model's own slot; the diversified driver with the printed count).
+  deriveSystemState's output unchanged (two line constants exported). After, on the 600: single risk leaves 9, joins 8;
+  diversified leaves 23, recounted 264; no other line moves; 0 wrong.
+- commits: d38da3c14 (test, red at 899ce2795: reader absent) · e37429213 (cure) · JSDoc fix · cast/import fix · the
+  wiring census by its door (producerIndexFiles 1501 -> 1502) · the lighting census LAST (3990 -> 3991 files).
+- CONFIRMED: own test 6/6; mutant (reader prints the lines as held) 2 arms red; the 51 test files reading the model or
+  the print sites 51 (50 passed, 1 skipped); typechecks 167/1113; tests/lint whole at e37429213 = the line's four +
+  four of mine (domainAnyCast, proseNumerics, the wiring census, the lighting census), each cured and re-run green.
+- STORED FIGURES: none moved (display only; births and the stored state unchanged). safetyReaderBytes: 3,173 of 3,300
+  moved, the base count unchanged. NAMED, NOT CURED (the sweep): the resilience VALUE and band still count the record's
+  list (the model's -5 / +5; curing it needs the printed list in the eager graph = first-paint bytes); the export
+  posture (DS-ECO-10's status, economy desk) counts the record: 9 of 600 towns whose record holds an export print none.
+  The players' page: no print site of these lines found (ReadSystemStateBar has no importer).
+
+### AR-2 for the owner's veto list and known limits (the chair's ruling of 19:59Z)
+- CHANGED FIGURE (veto list): the Resilience driver "Diversified exports (N)" now prints N = the exports the page prints
+  (old: the record's count, transit and revenues included), and only where that is 5 or more (old: the record's >= 5).
+  E.g. a record of 7 with 2 revenues the page drops: "Diversified exports (7)" -> "Diversified exports (5)".
+- NL-5 (ruled named limits): (i) the resilience value/band counts the record (-5 / +5); (ii) the export posture (the
+  economy desk, DS-ECO-10) counts the record. The desk's sentence in the 9 of 600 towns whose record holds an export and
+  whose page prints none (DM and player alike; the one with a COUNT, ar-village-6, sent to the chair to reopen):
+  - ar-thorp-8 (entrepot; record ["Transit trade"]): "Khānqila sells on goods it never made: some of what leaves the thorp entered it as imports the same season."
+  - ar-thorp-19 (entrepot; record ["Transit trade"]): "Goods come and go through the thorp, and the thorp takes its part of both."
+  - ar-thorp-26 (entrepot; record ["Transit trade"]): "Goods come and go through the thorp, and the thorp takes its part of both."
+  - ar-thorp-50 (entrepot; record ["Transit trade"]): "Goods come and go through the thorp, and the thorp takes its part of both."
+  - ar-village-6 (limited; record ["Cargo barges"]): "Ask what this village sells and you get one answer, given without hesitation and without a second item."
+  - ar-village-7 (entrepot; record ["Transit trade"]): "The trade here is in the moving of things, and the village's yards are as busy as its workshops."
+  - ar-village-25 (entrepot; record ["Transit trade"]): "Goods come and go through the village, and the village takes its part of both."
+  - ar-village-92 (entrepot; record ["Transit trade"]): "Goods come and go through the village, and the village takes its part of both."
+  - ar-town-14 (entrepot; record ["Transit trade"]): "The trade here is in the moving of things, and the town's yards are as busy as its workshops."
+
+
+## AR-5 — the Safe band's walls sentence follows F5's gate of record — DONE
+- MEASURED: 600 births at defaults: the Safe band is rare (2, both gated): 0 faults. 600 soak configs
+  (configForIndex(k), seeds soak-<k>): "The walls keep most trouble outside." in 16 gateless walled towns (thorp 5,
+  hamlet 5, village 6: soak-91 97 116 122 218 224 271 282 288 344 360 396 421 456 458 511). No pin decided it (only the
+  presumed-things register's banked literal, unchanged, and a wiring note).
+- CURE: src/generators/safetyProfile.js, the Safe band's wallNote reads inst.hasGates (defence.gate, F5's fact) beside
+  inst.hasWalls. Test tests/generators/safeBandWallNoteGate.test.js red at 899ce2795; mutant (wrong side of the fact) 2/3.
+- BIRTHS (born on both trees, one process): 16 of 600 soak, 0 of 600 defaults; ONE leaf each:
+  economicState.safetyProfile.safetyDesc loses " The walls keep most trouble outside." (16 stored sentences).
+- STORED FIGURES NAMED, NOT MOVED: the generator golden master 0 of 525 moved by AR-5; the fence 0 of 360 (refence.mjs,
+  both trees); the prose manifest (same 525 configs): 0; institutionBudgetPromise: its red diff identical on base and
+  tip. Gates: the 134 files reading the safety profile: 6 red, all of the known 60 (no new); typechecks 0/0;
+  tests/lint = the line's four + the mutation manifest row and the lighting census (both by their doors).
+- SWEEP, NAMED NOT CURED (a different mechanism: declared pool draws, not the one-line note): the Moderate band's walls
+  pool (src/data/safetyDescLines.js :: MODERATE_WALLS) draws a walls'-effect line in gateless walled towns: soak 46
+  ("The walls see to the approaches…" 12, "Behind the palisade…" 12, "The walls see to what comes from outside…" 10,
+  "The palisade keeps out what comes from beyond…" 8, "The walls keep the trouble inside, off the roads beyond." 4);
+  defaults 41. Gating them would leave a gateless walled town no eligible line (the slot falls back to the pool's first
+  line) and kill the palisade variants: it needs a declared line for gateless walls, i.e. words: the chair's call.
+  UNSAFE_WALLS's "The walls keep out what comes from beyond…" is reachable gateless (0 drawn in either corpus).
+
+## AR-6 — the Internal Security row's lead-in names the measure it prints — DONE
+- MEASURED: 600 births at defaults: all 600 print "Internal security: <the SAFETY label>." under the readiness row
+  "Internal Security <band>" (two measures; e.g. Strong beside "Internal security: Dangerous" 6, Critical beside
+  "…: Moderate" 146).
+- CURE (src/domain/display/threatAssessment.js), FOR THE OWNER'S VETO LIST: the lead-in "Internal security: " ->
+  "Safety: " (the product's word: the PDF's Overview and Defense rows print "Safety"); the rest unchanged. Its pin
+  (tailDisplayCivic2Batch1, r2s-plague_onset-thorp-0) moves with the declared wording; DefenseTab's comment follows.
+- Test threatSafetyLeadIn red at 01f3a4c76 (2/2). Births unmoved (display). STORED FIGURE NAMED: safetyReaderBytes
+  3,173 -> 3,212 surfaces moved (+39; not re-recorded). The 40 threat-reading files: reds only of the 60.
+
+## AR-7 — the Economic Survival line never calls money short where the page says well off — DONE ((B) + fallback)
+- MEASURED (1,200 births: 600 defaults, 600 soak): "Money is already short" beside the desk's reader
+  atomHolds('prosperity: ≥ prosperous', factsOf) in 34 (defaults 16: thorp 5, hamlet 10, village 1; soak 18: thorp 6,
+  hamlet 8, village 4). In all 34 the defense desk draws its own Economic Survival row sentence and the print's section
+  10 carries it (checked in buildPrintProse, DM and players' print: ar-thorp-24, ar-thorp-29), so condition (2) gives
+  every one the ruled FALLBACK; the pool row is not imported (condition (1) moot).
+- CURE, FOR THE OWNER'S VETO LIST: in those towns "Money is already short; a long crisis would empty the reserves." ->
+  "A long crisis would empty the reserves." After: 0 of 1,200; 34 rows moved, all to that line.
+- Test threatEconomicProsperity red at e7ed18bf1 (2/3); the reader negated reds 3/3. threatAssessmentTwoSurfaces'
+  anchor re-keyed by identity r2r-thorp-0 -> r2r-thorp-3 (r2r-thorp-0 now reads well off). Bundles (built both
+  trees): coherence-lazy and pdfRender.worker +81 B each; first paint, the engine chunk, the worker byte-identical.
+  safetyReaderBytes unchanged by AR-7 (3,212). Births unmoved (display).
+- NAMED, NOT CURED (sent): in towns the desk reads well off, "The defenders are already paid late; …" 5 and "There is
+  no money to meet a crisis; …" 1 (of 1,200).
+- Gates at the AR-7 tip: typechecks 167/1113; tests/lint = the line's four + the lighting census (3992 -> 3994, LAST).
+
+### NL-6 (ruled a named limit, 20:49Z) — the pair for the owner's list
+- One default town of the 41 (ar-thorp-1, Ononabad), the same page: the safety paragraph's "Behind the palisade, what
+  trouble there is comes from within." beside the defense desk's "Ononabad has a wall but no proper gate in it: people
+  come and go by gaps everyone knows, and the wall slows trouble more than it stops it."
+- Every one of the 41 prints a no-gate sentence: "…has a wall but no proper gate in it…" 17; "The wall around <town>
+  turns back a wandering beast and slows a raid; nobody counts who comes in, because there is no gate to count them at."
+  11; "Nothing closes the few ways through <town>'s wall, because it has no gate." 13 (sent to the chair as the subset
+  nearest "cannot be closed": ar-thorp-22 41 50 58 70 93 96, ar-hamlet-70 78 85, ar-village-1 12 55; e.g. ar-hamlet-70:
+  "The walls see to what comes from outside; what trouble there is starts at home." beside it). No page says "stands open".
+
+## AR-9 — "Crime well-suppressed" prints only where the town's criminal reads agree — DONE
+- MEASURED: printed in 310 of 600 default births; beside a contrary read 57 (all a Criminal-opportunity grade Elevated or
+  worse; thorp 21, hamlet 22, village 4, town 9, city 1; 0 criminal seats); soak: 130 of 148 (2 with a criminal seat).
+- CURE (display only; AR-2's one reader of both print sites, src/domain/display/systemStateLinesShown.js): the volatility
+  driver is WITHHELD (absent) where seatLensOf (the power desk's seat read, DS-POW-5's input) answers `criminal` or the
+  Foundations' grade (deriveCausalState through foundationBandShown) is Elevated / Acute / Rampant. After: 0 beside a
+  contrary read; withheld 57 + 130; no other line moves.
+- deriveSystemState.js returned to its bytes before AR-2 (899ce2795): the reader spells the model's three lines, held equal
+  by the two readers' tests (the eager module stays untouched, as AR-25c asks).
+- Test systemStateCrimeDriverShown red at 6053bce1a (2/4); mutant (grade inverted, seat read dropped) 2/4. A criminal
+  seat lifts the causal grade on a real record, so the seat branch cannot be isolated on a birth (said in the test).
+  The 52 files reading the model or its print sites: green. Typechecks 167/1113. tests/lint: the line's four + the
+  tuning inventory (QUADRANT_TUNING's dependents gain the reader; by its door, no value moved) + the census (LAST).
+- NOT DONE: Amarpeth (w1-town-2) not re-rendered: its seed is not in the records I can reach (asked of the chair).
+- SIZES (sent to the chair 21:4xZ): over the owner's signed figures: first paint raw 1,215,874 (+92), gzip 388,722 (+60)
+  — the new shared lazy chunk's name in the entry's preload maps (index.js 486,804 -> 486,896), from AR-2 on; engine
+  chunk 938,488 (+12) and generation worker 2,761,302 (+12) — AR-5's gate read in generation code. Brotli 326,109 (under).
+
+## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
+it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
+
+## U2 — door notes gathered (three read-only readers); dry run not started.
+
+## NEXT
+- AR-2b; then U2; then the join (AR-25c inside it). Sizes: the chair's call (a) buy back the +92 or (b) to the owner. (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).

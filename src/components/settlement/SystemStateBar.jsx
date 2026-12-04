@@ -14,6 +14,7 @@ import { BAND_COLOR, BAND_HINT, dimensionScaleNote } from '../../domain/state/ba
 import { INK, MUTED, BORDER, CARD, sans, FS, SP, swatch } from '../theme.js';
 import { statusCase } from '../new/labelLadder.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { dimensionLinesShown } from '../../domain/display/systemStateLinesShown.js';
 
 // Labels + one-line descriptions only. Polarity is NOT re-declared here — it is
 // read from bands.js (DIM_POLARITY), the single source the band itself is
@@ -29,8 +30,9 @@ const DIM_ORDER = ['resilience', 'volatility', 'externalThreat', 'resourcePressu
 
 export default function SystemStateBar() {
   const systemState = useStore(s => s.systemState);
+  const settlement = useStore(s => s.settlement);
   if (!systemState) return null;
-  return <SystemStateGrid systemState={systemState} />;
+  return <SystemStateGrid systemState={systemState} settlement={settlement} />;
 }
 
 /**
@@ -39,9 +41,11 @@ export default function SystemStateBar() {
  * ReadSystemStateBar.jsx — NOT below in this one) both render through this, so
  * the read-view strip in the dossier Summary and the edit-mode bar share ONE
  * visual. Pure — takes the already-derived systemState; no store read.
- * @param {{ systemState: any, title?: string }} props
+ * AR-2: the drivers and risks print as the page prints the record they were derived from
+ * (`domain/display/systemStateLinesShown.js`); with no record, as the state holds them.
+ * @param {{ systemState: any, settlement?: unknown, title?: string }} props
  */
-export function SystemStateGrid({ systemState, title = 'Settlement State' }) {
+export function SystemStateGrid({ systemState, settlement = null, title = 'Settlement State' }) {
   const mobile = useIsMobile();
   const [openKey, setOpenKey] = useState(null);
   // The four dimension tiles sit two-up on desktop. At mobile width that pair of
@@ -74,6 +78,7 @@ export function SystemStateGrid({ systemState, title = 'Settlement State' }) {
               key={key}
               dimKey={key}
               dim={dim}
+              settlement={settlement}
               isOpen={openKey === key}
               onToggle={() => setOpenKey(openKey === key ? null : key)}
             />
@@ -84,8 +89,9 @@ export function SystemStateGrid({ systemState, title = 'Settlement State' }) {
   );
 }
 
-function DimensionRow({ dimKey, dim, isOpen, onToggle }) {
+function DimensionRow({ dimKey, dim, settlement, isOpen, onToggle }) {
   const mobile = useIsMobile();
+  const { drivers, risks } = dimensionLinesShown(dimKey, dim, settlement);
   const meta = DIM_META[dimKey];
   const color = BAND_COLOR[dim.band] || MUTED;
   // ⭐ THE BAR DRAWS THE NUMBER IT PRINTS (bands.js dimensionScaleNote, the §934.20
@@ -162,19 +168,19 @@ function DimensionRow({ dimKey, dim, isOpen, onToggle }) {
           <div style={{ fontStyle: 'italic', color: MUTED, marginBottom: 4 }}>
             {meta.desc} {BAND_HINT[dim.band]}
           </div>
-          {dim.drivers?.length > 0 && (
+          {drivers.length > 0 && (
             <div>
               <strong>Drivers:</strong>
               <ul style={{ margin: '2px 0 4px', paddingLeft: 16 }}>
-                {dim.drivers.map((d, i) => <li key={i}>{d}</li>)}
+                {drivers.map((d, i) => <li key={i}>{d}</li>)}
               </ul>
             </div>
           )}
-          {dim.risks?.length > 0 && (
+          {risks.length > 0 && (
             <div>
               <strong>Risks:</strong>
               <ul style={{ margin: '2px 0 0', paddingLeft: 16 }}>
-                {dim.risks.map((r, i) => <li key={i}>{r}</li>)}
+                {risks.map((r, i) => <li key={i}>{r}</li>)}
               </ul>
             </div>
           )}

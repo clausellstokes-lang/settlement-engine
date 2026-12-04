@@ -50,6 +50,10 @@
 -- ⚠️ WRITTEN, NOT APPLIED: committed for the owner to deploy (`supabase db push` plus the
 -- applied-head bump in that SAME act). Until then the change is inert in production.
 --
+-- CLOSE 2 (the chair's ruling CL-3, 2026-12-04): every head of the pending chain holds 204's
+--   guarantee (production applied master's 204 before this file). The ROOT of this re-creation
+--   ends in 204's cure as 204 wrote it: _gallery_carry_canonical_words, then
+--   _gallery_bare_user_edits(.., true). Depends on 204 (both helpers) as well.
 -- Depends on: 189 (the net-current body), 093 (_gallery_apply_member_overrides, which
 -- calls this by name). Re-runnable (`create or replace`, no signature change, no
 -- re-grant).
@@ -159,6 +163,12 @@ begin
         out := out || jsonb_build_object(key, sanitized);
       end if;
     end loop;
+    -- CLOSE 2 (CL-3): every head of the pending chain holds 204's guarantee. The ROOT ends in
+    -- 204's cure, as 204 wrote it (no root pass exists at this head): the second homes take their
+    -- canonical entity's current words, then every edit ledger is the bare fact.
+    if is_toplevel then
+      return public._gallery_bare_user_edits(public._gallery_carry_canonical_words(out, value), true);
+    end if;
     return out;
   end if;
 

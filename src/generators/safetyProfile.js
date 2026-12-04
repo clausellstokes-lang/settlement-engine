@@ -321,7 +321,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     // enforcement is "present": the neighbours keep order (the tab's own "Nobody here is paid to keep order").
     const lawLine = inst.hasGarrison ? 'The garrison is present and responsive.' : inst.hasWatch ? 'The watch is present and responsive.'
       : inst.hasMilitia ? 'The militia is present and responsive.' : 'Neighbours notice trouble and deal with it themselves.';
-    const wallNote = inst.hasWalls ? ' The walls keep most trouble outside.' : '';
+    const wallNote = inst.hasWalls && inst.hasGates ? ' The walls keep most trouble outside.' : ''; // AR-5: F5's gate home (defence.gate), as the Very-safe band reads it
     const courtNote = inst.hasCourtSystem && courthouse ? ' With a working court, organised crime treads carefully.' : ''; // UPKEEP-8: a court named only where a courthouse stands
     safetyDesc = `Crime exists but is well-managed. ${lawLine} Petty theft is the primary risk; ` +
       `organized crime has ${footholdWord(hasCriminalOrg || flags.inst.hasCriminalInst || institutions.some((i) => /gambl/i.test(String(i?.name ?? ''))))}.${courtNote}${wallNote}`; // TAIL-DISPLAY-CIVIC-4 (V10): safetyLineTruth.js
