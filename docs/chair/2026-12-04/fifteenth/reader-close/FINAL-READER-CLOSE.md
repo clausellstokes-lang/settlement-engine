@@ -170,78 +170,108 @@ deltas (below). Rulings I met:
 - My own mutants at 899ce2795 (on a scratch copy; baselines 119 and 219 tests, 0 red): 7, of which 6 killed. Killed:
   the server's carry put back after the root pass (by 8 tests), the client's put back after the veil pass and the
   reveals (12), the mask kept off the carried tension (3), the cure taken out of 206 (2) and out of 207 (2), and 211
-  with the old order (6). Survives: the server's ledgers bared before the root pass as well as the carries, which by my
-  reading gives the same output (the root pass drops whole rows with their own ledgers, and a bare entry carries no
-  text to mask); UNVERIFIED as equivalent.
+  with the old order (6). Survives (K4): the server's ledgers bared before the root pass as well as last
+  (`214 :: _gallery_sanitize_public_json`, the top-level carry line wrapped in `_gallery_bare_user_edits(.., true)`).
+  EQUIVALENT, by reading and by execution: the root pass decides from the original record only, changes the output
+  only by removing keys and rows and masking strings, never adds a path and never reads `_userEdits` or `_authored`,
+  and the bare prune keeps an entry only while its path resolves; on my 132 towns and the constructed cases its
+  output is byte-identical to 899ce2795's (CONFIRMED 21:48 to 21:50 UTC). A test cannot kill it; the chair has the
+  equivalence pin I proposed for CLOSE 2.
 - **DELTA AR-1: STANDS** (bc449d37b, on its own branch; it merges with 899ce2795 with no hand in `publicSafe.js`).
   On 120 births of my own seeds, the players' page's governance paragraph names a holder the page's own seat row does
   not name in 16 at 9ef2cdc3a and in 0 with AR-1; owner records unmoved 120 of 120. The chair's three further
   questions on it are answered by message.
 
-## (9) For the owner: the release in six steps
+## (9) For the owner: the release in eight steps
 
 The chair's order (its first line: the build guard's override VERCEL_ALLOW_MIGRATION_DRIFT is NOT used for this
-release). Every check below only reads.
+release). Every check below only reads. Each step names what the owner checks BEFORE it and AFTER it, and what to do
+if it stops. The migrations are pushed BEFORE the merge, from the release branch's own tip.
 
-1. **Read query (c).** In the Supabase SQL editor run the cure's query (c) (OWNER-REQUEST.md step 2):
+1. **Read.** BEFORE: in Vercel, Settings, Environment Variables (Production and Preview): VERCEL_ALLOW_MIGRATION_DRIFT
+   is absent, and the exact value of VITE_ENGINE_REMOTE (below). RUN, in the Supabase SQL editor, the cure's four
+   read-only queries (OWNER-REQUEST.md step 2), (c) among them:
    `select count(*) from public.settlements where is_public and jsonb_path_exists(data, 'strict $.**._userEdits.*.originalValue');`
-   You should see one number (it read 0 on 2026-12-02). Write it down. In Vercel, Settings, Environment Variables:
-   VERCEL_ALLOW_MIGRATION_DRIFT is not set. Window: none. If it stops: nothing to undo.
-2. **Push 205..214 at a quiet hour.** From a fresh clone of the merged master, with the CLI pinned as for 204:
-   `npx -y supabase@2.122.0 db push --dry-run`, then `npx -y supabase@2.122.0 db push`.
-   You should see: the dry run lists exactly ten files, `205_…` to `214_…`, in that order; the push applies the same ten
-   and ends `Finished supabase db push.` Then, read-only:
+   AFTER: four numbers, written down ((c) read 0 on 2026-12-02). Window: none.
+2. **Push 205..214 in ONE push, at a quiet hour.** BEFORE: a fresh clone at the joined tip the readers judged, the CLI
+   pinned as for 204; `select max(version) from supabase_migrations.schema_migrations;` reads 204 (anything else: stop).
+   RUN: `npx -y supabase@2.122.0 db push --dry-run` (exactly ten files, `205_…` to `214_…`, in order), then
+   `npx -y supabase@2.122.0 db push`. AFTER:
    `select version from supabase_migrations.schema_migrations where version >= '204' order by 1;` gives 204 to 214
    (11 rows); `select proname, md5(prosrc) from pg_proc where pronamespace = 'public'::regnamespace and proname in
-   ('_gallery_sanitize_public_json', '_gallery_carry_tie_role');` gives, for 899ce2795's 214, `1b7bf55c6a997047fc22a08ecfb7696b`
-   and `380c4460cd4815f24c832f015e2fc5d3` (at 9ef2cdc3a the first was `f59289413a3c18806412af7865667988`; recompute from
-   the merged 214 if it changes again); `select has_function_privilege('anon', 'public._gallery_carry_tie_role(jsonb,jsonb,text)', 'execute');`
-   gives false; query (c) again gives the same number (the push rewrites no stored row).
+   ('_gallery_sanitize_public_json', '_gallery_carry_tie_role');` gives the joined tip's 214 (for 899ce2795's 214:
+   `1b7bf55c6a997047fc22a08ecfb7696b` and `380c4460cd4815f24c832f015e2fc5d3`; at 9ef2cdc3a the first was
+   `f59289413a3c18806412af7865667988`); `select has_function_privilege('anon', 'public._gallery_carry_tie_role(jsonb,jsonb,text)', 'execute');`
+   gives false; query (c) gives the same number (the push rewrites no stored row).
    While it runs the OLD site is on the database, which is safe: measured, none of the old site's 77 browser RPCs is
    among the 245 functions 212 closes, its direct profile writes are all on columns 212 still allows, and it writes no
    server-owned column. At 9ef2cdc3a the push had a window (Finding 2); at 899ce2795 (CL-3) I measured production's road
    one head at a time, 204 to 214: no head serves more than 204 in any class the cure or the veil withholds (worded
    ledgers, edit times, stale tie roles, capture state, hidden names), except that from 207 on the line's card projection
-   adds one copy home of the named class (its particulars by message). A stop at any head is therefore safe to leave
-   while the re-run is made.
-   If it stops (the likeliest place is 209, which gives up after a 5-second lock wait on a busy table): run the same
-   push again at once; it starts at the first file the history lacks. Do not go to step 3 until the history shows 214.
-3. **Record the applied head:** one commit setting `appliedHead` to 214 in `supabase/applied-head.json` and the head
-   sentence of `docs/CURRENT_STATE.md`, as for 204. This is what lets Vercel build the site. You should see CI green and
-   a Vercel build for that commit. If it stops: the old site stays up on the new database (safe); fix and commit again.
-4. **The site.** Vercel deploys that build. You should see the deployment Ready, and a public gallery page and a party
-   link open. Window: none while the order is kept (the reverse, the new site before the push, is the state the build
-   guard refuses). If it stops, the old site stays (safe). To undo the site later, redeploy the previous build; never
-   undo the migrations.
-5. **The edge functions.** Deploy them as usual. You should see the new versions in the dashboard's function list and
-   one AI generation complete. Between steps 4 and 5 the old functions serve the new site against the new database: the
-   AI claim the old generate-narrative makes, with two named arguments, resolves on the new database to 213's function
-   with its defaults (executed on PGlite: the first call answers not-a-duplicate and a repeat answers duplicate, as
-   today; PostgREST's own resolution is not modelled). The new functions never meet the old database in this order (on
-   it the new four-argument call errors). If it stops: the old functions keep working; deploy again.
-6. **The owner's rename statement for stored default realm names** (the seed-cut's release step, TIP-129 129-S6 (2)):
-   a read-only count, a read-only pre-check, then one all-or-nothing UPDATE, run in the SQL editor AFTER step 4 (the
-   old site still writes the old default name, so run earlier and new rows of the old shape follow it); safe to run
-   twice and again later. I rebuilt it from `src/domain/display/realmName.js`'s shape and rehearsed it on the whole
-   chain at head 214 (CONFIRMED on my plant: only rows of the shape move, on both name homes; a second run moves
-   none; one row a table guard rejects stops the whole UPDATE with no row changed, and the pre-check names such rows
-   first). Its text and figures went to the chair by message. Until it runs, a map or campaign shared to the gallery
-   under the old default name keeps that name on its gallery tile and page, which print the stored name as it is
-   (`GalleryMaps.jsx`, `GalleryCampaigns.jsx`); the owner's own pages already print it plain.
+   adds one copy home of the named class (the record's named limit of born text in a generated copy with no editor;
+   its particulars by message). A stop at any head is therefore safe to leave
+   while the re-run is made. IF IT STOPS (the likeliest place is 209, which gives up after a 5-second lock wait on a
+   busy table): run the same push again at once; it starts at the first file the history lacks. No step 3 until the
+   history shows 214.
+3. **The applied-head stamp, 204 to 214.** BEFORE: the history shows 214. RUN: one commit on the release branch
+   setting `appliedHead` to 214 in `supabase/applied-head.json` AND the head sentence of `docs/CURRENT_STATE.md`
+   (both in one commit, as for 204). AFTER: CI green, and the build guard lets a build of that commit through. IF IT
+   STOPS: the old site stays up on the new database (safe); fix and commit again.
+4. **The merge, as a merge commit.** BEFORE: the pull request's head is that stamp commit, its parent the joined tip,
+   nothing else since; CI green. RUN: "Create a merge commit" (not squash, not rebase). AFTER: master's head is a merge
+   commit whose second parent is the stamp commit; master's `supabase/applied-head.json` reads 214; Vercel starts a
+   Production build of it that the guard does not skip. IF IT STOPS: nothing a visitor reads changes.
+5. **The site.** BEFORE: that build is Ready. RUN: Vercel promotes it. AFTER: the deployment Ready; signed out, a
+   public gallery page, a party link and the campaign map open. Window: none while the order is kept (the reverse, the
+   new site before the push, is the state the build guard refuses). IF IT STOPS: the old site stays (safe). To undo
+   the site later, redeploy the previous build; never undo the migrations.
+6. **The edge functions.** BEFORE: the merged master green (and, if VITE_ENGINE_REMOTE is `true`, see below: the
+   engine pair goes before step 4). RUN: deploy as usual. AFTER: the new versions in the dashboard's function list and
+   one AI generation complete. Between steps 5 and 6 the old functions serve the new site against the new database:
+   the AI claim the old generate-narrative makes, with two named arguments, resolves on the new database to 213's
+   function with its defaults (executed on PGlite: the first call answers not-a-duplicate and a repeat answers
+   duplicate, as today; PostgREST's own resolution is not modelled). The new functions never meet the old database
+   in this order (on it the new four-argument call errors). The old site meets the new AI functions only in a tab left
+   open across the deploy (unexamined; a reload cures it). IF IT STOPS: the old functions keep working; deploy again.
+7. **The owner's rename statement for stored default realm names** (the seed-cut's release step, TIP-129 129-S6 (2)):
+   a read-only trigger list, a read-only count, a read-only pre-check, then one all-or-nothing UPDATE (or the same
+   UPDATE leaving out the rows the pre-check names), run in the SQL editor AFTER step 5 (the old site still writes the
+   old default name, and a tab holding an older copy can write it back, so run earlier and new rows of the old shape
+   follow it); before or after step 6; safe to run twice, and the count again a day later. I rebuilt it from
+   `src/domain/display/realmName.js`'s shape and rehearsed it on the whole chain at head 214 (CONFIRMED on my plant:
+   only rows of the shape move, on both name homes; a second run moves none; a row any of the table's guards rejects
+   stops the whole UPDATE with no row changed, and the pre-check names such rows first). Its text and figures went
+   to the chair by message. Until it runs, a map or campaign shared to the gallery under the old default name keeps
+   that name on its gallery tile and page, which print the stored name as it is (`GalleryMaps.jsx`,
+   `GalleryCampaigns.jsx`); the owner's own pages already print it plain.
+8. **The post-deploy proof, read-only.** The four queries of step 1 give step 1's numbers (205..214 rewrite no stored
+   row; a row shared in between can move them); the history reads 204 to 214; the two md5 values and the anon check
+   are as in step 2; the rename count shows nothing left to change (or only the rows left out); signed out, one
+   gallery page and one party link show the town; VERCEL_ALLOW_MIGRATION_DRIFT is still absent.
 
 **Before step 1, read one more value in Vercel: `VITE_ENGINE_REMOTE`** (Production and Preview). By reading
-(`src/lib/engineRemote.js`, `src/lib/generationClient.js`, `docs/DEPLOY.md`): only the exact string `true` routes the
-site's generation to the engine-generate function, and a build with it on carries no local generator, so a failure is a
-refusal, never a local fallback. A fresh town sends no version pin: whatever engine the deployed function runs makes it,
-and the town is stamped with that version and kept; a re-derivation pins the record's version and is refused (409) on a
-mismatch. The old site (e3d8482d4) has no engine client at all, so the new functions never meet it on that road.
+(`src/lib/engineRemote.js`, `src/lib/generationClient.js`, `src/store/settlementRederiveAction.js`,
+`src/store/settlementRegenAction.js`, `docs/DEPLOY.md`): only the exact string `true` routes the site's generation to
+the engine-generate function, and a build with it on carries no local generator, so a failure is a refusal, never a
+local fallback. No shipped request pins an engine version (generation passes only its abort signal; re-derivation,
+step meta and section regeneration pass only test seams), so the client never meets the version refusal (409) and
+never calls engine-version: it accepts whatever engine the deployed function runs, and stamps each town with the
+version the service answered. (This corrects my record of 21:31 UTC, which said a re-derivation pins the record's
+version.) Production's tree, master 813e14228, has no engine-generate, no engine-version and no engine bundle (by git;
+the hosted project is UNVERIFIED). The old site (e3d8482d4) has no engine client at all, so the new functions never
+meet it on that road. The engine the pair would run is the committed bundle, and it does not replay the app's
+pipeline: `tests/build/engineBundleReplay.test.js` at 9ef2cdc3a, 3 of 7 red, 525 of 525 golden rows, 360 of 360 fence
+settlements and 3 of 3 service births differ (CONFIRMED 21:43 to 21:47 UTC; the record calls the bundle stale by design
+until the last close).
 - If the value is absent or anything but `true`: the engine function is not on any site's road; the order above stands.
-- If it is `true`: deploy the functions (engine-generate and engine-version, from the release whose engine bundle the
-  close has proven matches the source) BEFORE the site, and check `GET <project>/functions/v1/engine-version` answers the
-  `engineVersion` of `supabase/functions/_shared/engineBundle.meta.json` at the commit Vercel builds (the repository's own
-  DEPLOY.md order). The other way round, the new site makes its towns with production's old engine (or is refused) until
-  step 5. Nothing a visitor reads changes with it: every public read goes through the database's functions, which by then
-  are 214's, whatever engine made the town.
+  This is my advice for this release (particulars by message).
+- If it is `true`: deploy engine-generate and engine-version BEFORE the site, from the stamp commit after step 3 and
+  before step 4 (Vercel builds at the merge), and check `GET <project>/functions/v1/engine-version` answers the
+  `engineVersion` of `supabase/functions/_shared/engineBundle.meta.json` at the commit Vercel builds (`a78ff216b7d31df1`
+  at 9ef2cdc3a and 899ce2795; the repository's own DEPLOY.md order). The other way round, every generation on the new
+  site is refused until the pair lands (against production's tree), or is made by whatever older engine the hosted
+  project runs (UNVERIFIED). Every public read still goes through the database's functions, which by then are 214's,
+  whatever engine made the town.
 
 ## What I did NOT check
 

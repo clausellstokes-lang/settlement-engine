@@ -8,6 +8,8 @@ and about 21:24 UTC), and each time the brief and this file were re-read.
 ## The word (see FINAL-READER-CLOSE.md)
 - 9ef2cdc3a: STANDS WITH NAMED LIMITS.
 - DELTA CL-2: STANDS. DELTA CL-3: STANDS. DELTA AR-1: STANDS. CL-1: right.
+- The one mutant that survives at 899ce2795 (K4) is EQUIVALENT, by reading and by execution (byte-identical on 132 towns).
+- Still to come: one delta over the joined tip (the four cure branches joined into lane/close-2026-12-02).
 - Three findings were sent to the chair BY MESSAGE (rule 13), and later the answers the chair asked for by message only
   (the delta reads' particulars, the five older limits, the engine-service order, the wire's governing-power category,
   the owner's rename statement for stored default realm names); nothing of them is written here beyond what
@@ -43,4 +45,9 @@ and about 21:24 UTC), and each time the brief and this file were re-read.
   20:41-20:53 CL-2's cases, the corpus, parity, AR-1, the builder's tests, the CL-3 rehearsal; about 20:56, 20:58 and
   21:02 the delta verdicts, AR-1 and the five limits sent by message; 20:54-21:21 one queue, one run at a time (the
   per-head measure, the claim, AR-1's category on the wire, my mutants at 899ce2795); 21:21:53-21:22:07 the rename
-  statement rehearsed at head 214; about 21:30 this record pushed and the last answers and the final sent.
+  statement rehearsed at head 214; 21:31 this record pushed (b5fe4c67e); 21:39 and 21:40 the last answers and the
+  final sent by message. After the final, at the chair's asks: 21:43-21:47 `tests/build/engineBundleReplay.test.js`
+  at 9ef2cdc3a (3 of 7 red: the committed engine bundle does not replay the app's pipeline); 21:48-21:50 the
+  surviving mutant K4 against 899ce2795 over my 132 towns (byte-identical: equivalent); 21:50-21:52 the committed
+  bundle's towns against the app's (counts sent by message); about 21:53 the answers sent by message. The report's
+  (9) now has the chair's eight steps, and its engine paragraph corrects my 21:31 sentence on version pins.
