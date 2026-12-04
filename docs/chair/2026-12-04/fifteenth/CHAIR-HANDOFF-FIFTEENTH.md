@@ -636,3 +636,23 @@ is short" (R24-A1 lets it stand).
 
 Both acceptance readers now hold, quiet. Working seats: five builders and READER CLOSE.
 PDF-CURE's order: AR-14, AR-16, AR-18, AR-22, AR-25, AR-14b's proposal, AR-24's proposal.
+
+### PDFCURE AR-14 built at ac50831f5f (18:53 UTC on 2026-12-04)
+
+On `lane/pdf-cure-2026-12-04`, base cead7ba52, pushed. By the builder's account (the reader's
+re-read at the cure tip confirms): the PDF's Services pills carry the mark the owner's Services tab
+gives, as "Name (mark)"; an abandoned row leaves the "N buyable" figure. Measured over 600 births:
+10 PDFs listed a marked row as plain buyable; two marks exist ("Abandoned: a failed venture." = not
+buyable, 4 rows in 3 towns; "Failing: a failed venture." = still trading, marked and counted, 9
+rows in 7 towns). Novoichi: "34 buyable across 8 categories" → "32 buyable across 8 categories",
+"Fired brick (Abandoned: a failed venture.)". Test red 3 of 3 on the base, green after; mutants
+red. No stored figure moved.
+
+Rulings on its report: **AR-14c** — each category card's own "N options" follows the same rule.
+**AR-16 goes by the fallback** (the three counts absent): the tab's reader lives in src/components,
+which the PDF may not import (`layerBoundaries.test.js`), and I do not have code lifted across
+that boundary for this.
+
+**Veto list so far (wordings the owner may refuse):** PDF Services pill "Name (mark)" form and the
+buyable figure less abandoned rows (AR-14); the institutions strip losing "Impaired · Degraded ·
+Vulnerable" (AR-16).
