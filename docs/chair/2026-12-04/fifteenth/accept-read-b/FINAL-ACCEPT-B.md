@@ -112,6 +112,15 @@ ruling. Production prints neither line for this configuration.
 3. **The players' card gives a woman the man's form** (a players' card carries no gender; FINAL-READER-127 F2 names the class as older
    than 127), 7 of 10. E.g. W4-4: the owner's page has "Connection: Queen Fatima al-Umayyad", the players' page "Connection: King Fatima
    al-Umayyad"; Landlady→Landlord, Merchant Princess→Prince.
+
+   Measured for the chair's Q1 (18:29 UTC):
+   - **Production** prints none of these forms on either page, in 0 of 10 towns.
+   - **The pair of pages** says both for one person; neither page alone does.
+   - **The cause:** the honorific door is `src/domain/people/cardDoor.js :: cardHonorificOf`. Its sex comes from
+     `src/data/holderTitleForms.js :: honorificSexOf`, which returns `card.gender` for a face outside `HOLDER_TITLE_FORMS`. The players'
+     card has no gender, so `src/data/faceHonorifics.js :: honorificOfTitle` takes the man's half.
+   - **The pin:** every swapped face is on 127-15 (3)'s named, shrink-only list, `tests/components/cultureTrueGrid.sex.test.js ::
+     NAMED_GENDERED_FACES`.
 4. **Genre and system assumptions:**
    - "Multiple adventurers' guilds" in 8 of 10 (3 of the 5 magic-off cities);
    - "Job board for torchbearers and porters, hired by the session" in 3;
@@ -128,11 +137,18 @@ ruling. Production prints neither line for this configuration.
    - W4-2: a debt "more than the settlement collects in two years of taxes";
    - W4-4: the same rivalry cause for two pairs;
    - W3-5: a black market listed with no service row.
-7. **Magic-adjacent lines with magic off**, 3 of 5 (corrected from "2 of 5"; W3-2, W3-4, W3-5):
-   - W3-5: "A healing they performed was successful in a way they cannot explain";
+7. **Magic-adjacent lines with magic off**, 4 of 5 (corrected at 18:29 UTC from "3 of 5"; W3-2, W3-3, W3-4, W3-5):
+   - W3-5: "A healing they performed was successful in a way they cannot explain" (a cleric's secret; TE-CH-6, FAITH IS NOT MAGIC);
    - "suspected of working magic" faith lines (suspicion only);
-   - W3-2: "Needs: Alchemist shop";
-   - latent: DS-FTH-4 holds variants that print a spell worked. Not drawn in my ten.
+   - W3-2: "Needs: Alchemist shop". W3-3: exports "Herbal remedies, Potions and elixirs" (the machine missed it, because the walk joins
+     chips with no space). Both fall under "ALCHEMY IS A TRADE (TE-CH-5 / ODQ §541): licensed `none`".
+   - Latent, and CONFIRMED at the composer: `warFaithStateProse.js :: heresyPoolKey` reads only the heresy flag, with no magic gate. On
+     Becanha's own magic-off record, varying only the draw seed:
+     - 173 of 400 draws at its band print a charm or a spell worked ("A charm worked in the open at Becanha is reported before
+       nightfall…");
+     - at the "preached" band, 4 of the 5 variants presume it.
+
+     No such line is drawn in my ten towns.
 8. **DM-facing text on the players' page**: 1 town (W3-4). Production prints the same, in worse words. The detail by message.
 9. **Players' page typographic residue**: 2 classes, the detail by message.
 10. **Sameness** (the named limit): owner's-page sentences of 6+ words in 2+ / 3+ / all 5 towns of a window:
@@ -166,7 +182,10 @@ Two were sent to the chair by message. By the start message's rule, no step of e
 
 - **Owner's pages, whole:** I read about 520–660 of 1,287–3,292 lines per town, as counted in the table.
 - **Players' pages:** read through the machine's diff and targeted searches, not line by line.
-- **PDFs:** the canon dossier by machine only; the draft PDF by machine, plus its first 40 lines and every flagged line.
+- **PDFs:**
+  - The canon dossier: by machine only.
+  - The draft PDF: by machine, plus its first 40 lines and every flagged line.
+  - After the final, at the chair's request, the draft PDFs of W3-3 and W4-1 were read whole. See `PDF-READ-B.md`: STOPS 5 and 6.
 - **Lists beyond their first screen:** Services, Economics flows, history events and Institutions. The houses got only the
   "Short of" check against the resources.
 - **Production's pages:** compared by machine and by targeted reading.
