@@ -1238,3 +1238,30 @@ Seats done: HEADLINES, FAITH-CURE. Still building: PAGE-CURE (AR-4m, the AR-3 pr
 | READER CLOSE | `lane/reader-close-2026-12-04` b5fe4c67e | final given; holding | the delta at the joined sha |
 
 ACCEPT A and B hold for the joined sha. No seat waits on the chair.
+
+### 22:21 UTC on 2026-12-04 — two rulings: AR-3 (PAGE-CURE) and AR-7b (CLOSE 2); record push landed
+
+- The record's push landed: remote lane/chair-2026-11-08 = 79d179da5 (CONFIRMED by ls-remote).
+- **AR-3 RULED: build (b).** PAGE-CURE's measure (700 births, nothing built): the Foundations grades are
+  re-derived at view from the page's record; the default veil removes one input of exactly two rows
+  (Criminal opportunity, Law & order) on every party-link page, so both drift toward the calm end.
+  Line, Create dials: 266 + 42 rows differ from the owner's grade, 17 towns contradict the page's own
+  printed safety label. Production, its own births: 342 + 62, 29 towns. It predates the release, so by
+  the triage rule it is cured only as one reader in display code: the two rows are withheld on a page
+  whose record lacks their input. Rejected: (a) a label-to-grade table (a second derivation), (c) reduces
+  to today's fault, (d) would tell what the page hides. Bounds sent: one reader; owner's page byte-equal;
+  nothing orphaned; every surface that prints the rows swept; rule 13 on every pushed word; red first,
+  mutant, 700 births 0/0. Veto-list row: "two rows withheld on every default party-link page".
+- Named, not built: the owner's own page contradicts its safety label in 6+2 of 700 (production 11+15),
+  better than production. "Unstable (pervasive organized crime)" on the players' page: one measure asked
+  for in PAGE-CURE's DONE report, no build.
+- **AR-7b: CLOSE 2 STOPPED at a decided pin** (tests/domain/defencePayReadsStanding.test.js,
+  COHERENCE-UPKEEP-6 ruling 1(b), "one label speaks for pay", re-keyed at 0c0e8f99f). AR-7b is built
+  and measured (6 of 1,200 → 0) and NOT committed. Ruled conditionally on one measure, the badge's words
+  on the six rows: (a) badge neutral → I amend ruling 1(b) out loud (the line never speaks for a
+  different number than the badge; in a well-off town the lead is withheld, badge unchanged; AR-7 already
+  took that road for 34 rows), the pin keeps its arms for every other record and gains an arm, two
+  mutants; (b) badge itself says late pay or no money → AR-7b drops, pin untouched, the six become
+  NL-7 (the fault is in the score, after release).
+- Sent to PAGE-CURE with priority "now" (its turn had ended on the proposal); to CLOSE 2 with "next"
+  (it is working on AR-5b and is not waiting). To check at the next check-in that CLOSE 2 read it.
