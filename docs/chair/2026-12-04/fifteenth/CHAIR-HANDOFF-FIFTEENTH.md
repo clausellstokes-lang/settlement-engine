@@ -713,3 +713,20 @@ measured safe by the reader: that is what makes the order possible.
 Asked of READER CLOSE for its FINAL: after CL-3, is there any state on that road, a stop at any
 step included, in which a reader who is not the owner is served something production does not
 serve today.
+
+### PDFCURE AR-16 built at ad376b2b3, by the fallback (19:02 UTC on 2026-12-04)
+
+On `lane/pdf-cure-2026-12-04`, pushed. Measured over 600 births: 600 of 600 PDFs print 0/0/0, and
+in 323 of them the owner's tab tags at least one house. After: the strip prints "Total N ·
+Categories N" in 600 of 600 (Palaiopetra "Total 35 · Categories 8"; Novoichi "Total 24 · Categories
+6"). Test red 2 of 2 on the base, green after; mutant red.
+
+Rulings on its report: **AR-16b** — `tests/pdf/labelLadderParity.test.jsx`'s rung-2 arm pinned the
+very columns withdrawn; it is amended to assert what the strip truthfully prints and that the three
+status words are absent at that rung, the other two registers untouched (a pin changed by ruling,
+said in the commit). The dead fields of `servicesSlice` (totals.impaired / degraded / vulnerable,
+and the category header tags that read the same unwritten field) are LEFT: no stored view-model
+figure moves for them in this release.
+
+**After deploy:** the strip's true counts need the chain-set reader (`computeChainSets`, in
+src/components) lifted below the components layer; then the label ladder's rung 2 returns.
