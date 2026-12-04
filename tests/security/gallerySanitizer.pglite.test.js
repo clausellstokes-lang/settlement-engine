@@ -666,6 +666,7 @@ describe('R10 — the corrected mask in every restatement (207, 208 and 211, eac
       if (!body || body.length !== 1) throw new Error(`${file}: expected exactly one sanitizer body`);
       dbs[file] = new PGlite();
       await dbs[file].exec('create schema if not exists public;');
+      await dbs[file].exec(netCurrentFunctionsSql()); // CLOSE 2 (CL-3): 204's helpers, which each restatement's root now ends in
       await dbs[file].exec(body[0]);
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
@@ -716,6 +717,7 @@ describe('R11 — the mask skips ids and the prose format tag; one blank test on
     for (const file of BODIES) {
       dbs[file] = new PGlite();
       await dbs[file].exec('create schema if not exists public;');
+      await dbs[file].exec(netCurrentFunctionsSql()); // CLOSE 2 (CL-3): 204's helpers, which each restatement's root now ends in
       await dbs[file].exec(readFileSync(resolve(MIGRATIONS_DIR, file), 'utf-8').match(re)[0]);
     }
   }, PGLITE_BOOT_TIMEOUT_MS);
