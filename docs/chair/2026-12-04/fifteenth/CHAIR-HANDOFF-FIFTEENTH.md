@@ -398,3 +398,8 @@ flags; canon-only PDF variants; no device.
 **Ruling: the acceptance read is extended to the PDF, whole**, while both readers hold for the cure
 tips. ACCEPT A: the draft PDF whole in three Create-default towns (Kitatang, Palaiopetra, Novoichi).
 ACCEPT B: the draft PDF whole in one city (Uaxachuitz) and one metropolis (Athenaarion). Stops only.
+
+ACCEPT A's answer on "DM text on the players' page" (18:23 UTC on 2026-12-04, CONFIRMED on Lipotsy's players' page):
+VOICE ONLY, no fact the owner's page keeps. Four captions and the War line address the DM ("From
+here you raise Lipotsy's troops…", "…re-judged as your campaign goes on"), and the players' "How
+this was simulated" link has no trace behind it. Queued for the list after deploy, not a stop.
