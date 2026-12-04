@@ -93,10 +93,31 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   - ar-town-14 (entrepot; record ["Transit trade"]): "The trade here is in the moving of things, and the town's yards are as busy as its workshops."
 
 
+## AR-5 — the Safe band's walls sentence follows F5's gate of record — DONE
+- MEASURED: 600 births at defaults: the Safe band is rare (2, both gated): 0 faults. 600 soak configs
+  (configForIndex(k), seeds soak-<k>): "The walls keep most trouble outside." in 16 gateless walled towns (thorp 5,
+  hamlet 5, village 6: soak-91 97 116 122 218 224 271 282 288 344 360 396 421 456 458 511). No pin decided it (only the
+  presumed-things register's banked literal, unchanged, and a wiring note).
+- CURE: src/generators/safetyProfile.js, the Safe band's wallNote reads inst.hasGates (defence.gate, F5's fact) beside
+  inst.hasWalls. Test tests/generators/safeBandWallNoteGate.test.js red at 899ce2795; mutant (wrong side of the fact) 2/3.
+- BIRTHS (born on both trees, one process): 16 of 600 soak, 0 of 600 defaults; ONE leaf each:
+  economicState.safetyProfile.safetyDesc loses " The walls keep most trouble outside." (16 stored sentences).
+- STORED FIGURES NAMED, NOT MOVED: the generator golden master 0 of 525 moved by AR-5; the fence 0 of 360 (refence.mjs,
+  both trees); the prose manifest (same 525 configs): 0; institutionBudgetPromise: its red diff identical on base and
+  tip. Gates: the 134 files reading the safety profile: 6 red, all of the known 60 (no new); typechecks 0/0;
+  tests/lint = the line's four + the mutation manifest row and the lighting census (both by their doors).
+- SWEEP, NAMED NOT CURED (a different mechanism: declared pool draws, not the one-line note): the Moderate band's walls
+  pool (src/data/safetyDescLines.js :: MODERATE_WALLS) draws a walls'-effect line in gateless walled towns: soak 46
+  ("The walls see to the approaches…" 12, "Behind the palisade…" 12, "The walls see to what comes from outside…" 10,
+  "The palisade keeps out what comes from beyond…" 8, "The walls keep the trouble inside, off the roads beyond." 4);
+  defaults 41. Gating them would leave a gateless walled town no eligible line (the slot falls back to the pool's first
+  line) and kill the palisade variants: it needs a declared line for gateless walls, i.e. words: the chair's call.
+  UNSAFE_WALLS's "The walls keep out what comes from beyond…" is reachable gateless (0 drawn in either corpus).
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
 ## U2 — door notes gathered (three read-only readers); dry run not started.
 
 ## NEXT
-- AR-5, AR-6, AR-7, AR-9; then U2 (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
+- AR-6, AR-7 (wording question sent), AR-9; then U2 (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
