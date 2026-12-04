@@ -891,3 +891,11 @@ ruled:
 | AR-21c | viability "as long as N trade routes" in an isolated town | 6 | the verdict's first clause where the Trade tile reads isolated |
 
 Then the test green on every arm, `HEADLINES DONE`, and the seat holds.
+
+### 19:52 UTC on 2026-12-04 — PDF-CURE: AR-22 built, AR-25 measured and ruled
+
+- **AR-22 BUILT 18ac36918f** (`lane/pdf-cure-2026-12-04`). The Defense readiness strip no longer prints the "Watch to population" figure (600/600 → 0/600). Veto list: OLD "Readiness · Safety · Watch to population N · Food resilience N" → NEW "Readiness · Safety · Food resilience N". Stored figure named for the last close: `tests/ui/safetyReaderBytes.base.json` (every pdf.defense hash; that test is already red on the base).
+- **AR-25 MEASURED**: no good/resource key printed raw in 600 births; one in ACCEPT A's ten towns (Palaiopetra, a person's goal: "…bringing mountain_timber in…"), written at birth by `src/generators/people/goals.js :: resourceFill`. Second find: `SystemStateSnapshot` prints "Active threat: under_siege" / "plague_onset" raw, 17 of 600.
+- **Ruled AR-25a**: cured at the read, not at birth (a birth's bytes do not move in this release): one reader that swaps a token that is exactly a known key for its label, applied where `NotableNPCs.jsx` prints the motivation; builder measures production and every other surface that prints the goal line first.
+- **Ruled AR-25b**: the snapshot row prints through the product's existing label for a stress type; no second label table; stop if `deriveSystemState.js` (CLOSE 2's) would need a change.
+- PDF-CURE's order: AR-25b, AR-25a, AR-14b proposal, AR-24 proposal.
