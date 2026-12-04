@@ -1342,3 +1342,18 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   in stored prose, the owner's page against its own safety label (8 of 700; production 26), the
   "keeps order" fact beside "Unsafe" (1 of 700, both pages), and NL-7 only if AR-7b drops. NL-2 and
   NL-6 are struck (AR-24 built; AR-5b built, pending its report).
+
+### 23:01 UTC on 2026-12-04 — check-in; PR #75 draft rewritten where settled; HEADLINES seated again as compiler
+
+- The record's push landed: remote = 93592a24a (CONFIRMED by ls-remote at 22:59 UTC).
+- PR-75-DESCRIPTION-DRAFT.md: I rewrote section 2 (the eight-step order, without any query or
+  statement text: those go to the owner in the chat), section 6 (questions: AR-24's generation change,
+  AR-3's two withheld rows, the sizes, the amended pin, the engine flag, migration 210, the triage
+  rule) and section 10 (known limits as they stand: NL-2 and NL-6 struck, three new owner-side lines).
+  Marked gaps left for: the size table, AR-7b's outcome, AR-2b, AR-5b's report, AR-25c, sections 7, 8.
+  Kept OUT of the public file under rule 13: the "copy home" line, the stability label's cause on the
+  players' page, the served data of a disguised power, the rename statement's text.
+- HEADLINES (done and holding) asked for one docs-only compile on its own branch: two new files,
+  VETO-LIST-CLOSE-ADDENDUM.md (every changed wording of the close's units, old → new, CONFIRMED or
+  PLAUSIBLE by grep at each seat's final sha) and SECTION-4.3-AND-9.md (replacement text), under
+  rule 13 (guarantees only; anything else by message).

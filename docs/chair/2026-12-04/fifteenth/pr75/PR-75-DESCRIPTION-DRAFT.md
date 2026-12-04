@@ -43,18 +43,18 @@ Where the record is:
 
 ## 2. What you do, in order
 
-Nothing below happens by itself. Each step is yours; the chair can walk you through any of them in the chat. **The order is part of the release's safety** (the security reader's finding of 2026-12-04, ruled at 19:01 UTC): the old site on the new database functions was measured safe, which is what makes this order possible.
+Nothing below happens by itself. Each step is yours; the chair walks you through each one in the chat, with the exact commands and the read-only checks, when you are ready. **The order is part of the release's safety.** The security reader's final of 2026-12-04 (its record: `lane/reader-close-2026-12-04`) held that the old site on the new database functions serves a reader nothing production does not serve today; that is what lets the database go first.
 
-1. **Read the veto list** (section 4) and the questions (section 6). Anything you veto is undone before the merge.
-2. **Read the public query (c) of 2026-12-02** once more (the read-only check you ran before the 204 push).
-3. **The database.** Push migrations **205 to 214** (section 3), at a quiet hour, from a clean checkout of this pull request's final tip: `npx -y supabase@2.122.0 db push` (always with the version number; `docs/DEPLOY.md`, "Database migrations (Supabase) — manual"). Rehearse first if you wish: `npm run ops:migrations:rehearse` and `docs/ops/MIGRATION_REHEARSAL_RUNBOOK.md`. On a stop, re-run at once; 209 sets a short lock timeout and is the likeliest place for one. Paste what your terminal printed to the chair.
-4. **The stamp.** `supabase/applied-head.json` goes from 204 to 214, with what your terminal printed. This is what lets the site build: the build guard refuses a site build while the stamp is behind the repository's migration head. **The guard's override (given to you for 204 on 2026-12-02) is NOT used for this release.**
-5. **Merge**: a merge commit, never a squash (the record cites commits by their hash; a squash would erase them). The record places the merge in the order the security reader's ninth question establishes; its final word is still owed (below).
-6. **The site** deploys once the required checks are green on the merged commit.
-7. **The edge functions**, by hand, from a clean checkout of the merged commit: `bash scripts/deploy.sh` (`docs/DEPLOY.md`, "Edge function — manual"). Section 3.1 lists the ones that change.
-8. **The proof**: `npm run ops:post-deploy` (`docs/ops/POST_DEPLOY_VERIFICATION_RUNBOOK.md`).
+Before you start: read the veto list (section 4) and the questions (section 6). Anything you veto is undone before the merge.
 
-**Still owed before you start** (the chair's record, 2026-12-04): the security reader's final answer to one question: after the close's last cure, is there any state on this road, a stop at any step included, in which a reader who is not you is served something production does not serve today. The chair tells you its answer before step 3.
+1. **Read, change nothing.** In Vercel: the exact value of `VITE_ENGINE_REMOTE` (the chair's advice for this release: it is not `true`; see question 9), and that `VERCEL_ALLOW_MIGRATION_DRIFT` is absent. In the database: the four read-only counts of 2026-12-02, written down.
+2. **The database.** Push migrations **205 to 214** (section 3) in ONE push, at a quiet hour, from a fresh clone of this pull request's final tip: `npx -y supabase@2.122.0 db push` (always with the version number; `docs/DEPLOY.md`, "Database migrations (Supabase) — manual"). Before: the history reads 204 and a dry run lists exactly ten files. After: the history reads 204 to 214, and the checks the chair gives you in the chat agree. On a stop, re-run at once; 209 sets a short lock timeout and is the likeliest place for one. Rehearsal, if you wish: `npm run ops:migrations:rehearse`. Paste what your terminal printed to the chair.
+3. **The stamp.** ONE commit on this branch: `supabase/applied-head.json` goes from 204 to 214, with the head sentence of `docs/CURRENT_STATE.md`. The chair prepares it from what your terminal printed. This is what lets the site build: the build guard refuses a site build while the stamp is behind the repository's migration head. **The guard's override (given to you for 204 on 2026-12-02) is NOT used at any step of this release.**
+4. **Merge**: a merge commit, never a squash (the record cites commits by their hash; a squash would erase them). The head is the stamp commit, with the required checks green on it.
+5. **The site** deploys from the merged commit. If the build fails, the old site stays up; the migrations are never undone.
+6. **The edge functions**, by hand, from a clean checkout of the merged commit: `bash scripts/deploy.sh` (`docs/DEPLOY.md`, "Edge function — manual"). Section 3.1 lists the ones that change.
+7. **One data statement**, given to you by the chair in the chat, run after the site is live. It is safe to run twice; you count once more a day later.
+8. **The proof**, read-only: `npm run ops:post-deploy` (`docs/ops/POST_DEPLOY_VERIFICATION_RUNBOOK.md`).
 
 No session touches a hosted database or a production credential.
 
@@ -137,13 +137,16 @@ How counts are given: "the 720", "the 900", "616" or "600" name the test populat
 None of these blocks the merge unless it says so. Each says what the pages do today.
 
 1. **Your five notes on the interface of 2026-12-02** (the launch pill on hover; the Create page's header; the three first-dossier callouts removed; the texts between cards; where the connections to institutions are): in this release or after it? No builder is seated until you say.
-2. **AR-3**: cure it in this release or carry it as a named limit (the chair's choice, said to you in the chat).
-3. **NL-2** (mentors younger than their pupils): if AR-24 cannot be cured without moving other towns, you are told the count.
-4. **The sizes**: if the final build measures above the figures you signed (first paint about 40 KB raw over its ceiling, the generation worker about 181 KB, the engine chunk about 29 KB), it comes back to you.
-5. **Pull request #74** (superseded by #78): yours to close.
-6. **The repository's visibility** (public): unanswered since 2026-11-30.
-7. **The number of working seats** was above the standard's four lanes and above the five you were told; said to you in the chat as yours to cut.
-8. **Your veto**, as always: the chair's decisions of 2026-12-04 (FF-1 to FF-6, CL-1), the chair's rule for stops that production also prints, and every wording in section 4.
+2. **A cure that changes what a new town writes** (AR-24): where a mentor would have been younger than the pupil by the document's own ages, the line is now written elder first. Measured by its builder on 600 towns: 1,310 such lines before, 0 after; 369 towns carry at least one changed line; no other line and no draw moves; a saved town prints as it was stored. It is in this release unless you veto it; vetoed, it returns to the known limits.
+3. **Two rows leave every default shared page** (AR-3): "Criminal opportunity" and "Law & order" print on a shared page only where the page's record carries what they are graded from. Your own page is unchanged. Before, 17 of 700 shared pages printed a grade against their own safety label (production: 29 of 700).
+4. **The sizes**: measured once on the joined tip; the table comes to you to sign. [CHAIR: the five figures against the signed ones, with the cause by unit.]
+5. **An earlier chair's pin amended** (the pay line and its badge). [CHAIR: AR-7b's outcome: amended, or dropped and named.]
+6. **Pull request #74** (superseded by #78): yours to close.
+7. **The repository's visibility** (public): unanswered since 2026-11-30.
+8. **The number of working seats** was above the standard's four lanes and above the five you were told; said to you in the chat as yours to cut.
+9. **`VITE_ENGINE_REMOTE`**: the chair's advice is that it stays off for this release, so towns are generated in the browser as today. The engine the edge function carries is rebuilt in the last close and proven equal to the source by its own test.
+10. **Migration 210** takes effect the moment it is applied (section 3), before the site changes.
+11. **Your veto**, as always: the chair's decisions of 2026-12-04 (FF-1 to FF-6, CL-1), the chair's rule for stops that production also prints (cured before release when new on this line or worse than production; otherwise cured now only when the cure is one reader in display code; otherwise a known limit), and every wording in section 4.
 
 ## 7. The closes: what is re-taken
 
@@ -169,25 +172,27 @@ Named by the seats of this close as moved by their own work, not refreshed by th
 Each is true at the line's tip and is not cured in this release.
 
 1. **NL-1 · Magical services.** What can be bought under "Magical services" and what the houses' descriptions, chains and exports say is sold come from two catalogues and do not agree. Production is the same.
-2. **NL-2 · Mentors.** Some mentor lines name a mentor decades younger than the one mentored, by the same document's ages. Production has no age check either. Reopened as AR-24; it stays a limit only if AR-24 cannot be cured without moving other towns.
-3. **NL-3 · The PDF's foot of page.** Cards at the foot of a PDF page can be overprinted and unreadable. Production is the same or worse; the cure is the PDF's page layout.
-4. **NL-4 · An abandoned house's keeper** still appears in a relationship or hook line that presumes live trade (2 clear cases of 610). The cure is at birth.
-5. **NL-5 · Two readings of the export list.** The resilience value and its band still count the record's export list (5 towns either way of 600), and the economy desk's export posture counts the record in 9 of 600.
-6. **The PDF's chapter heads** withhold three claims they cannot yet check (no crisis this season; needs no outside trade; goods sent out): see section 11.
-7. **The three church words written into a stored town at birth** ("from the pulpit", "a cathedral raised", "the church court"): point 127's named residue.
-8. **The owner's page prints a raw "Active threat:" key** in one place (the PDF seat's record, AR-25b).
+2. **NL-3 · The PDF's foot of page.** Cards at the foot of a PDF page can be overprinted and unreadable. Production is the same or worse; the cure is the PDF's page layout.
+3. **NL-4 · An abandoned house's keeper** still appears in a relationship or hook line that presumes live trade (2 clear cases of 610). The cure is at birth.
+4. **NL-5 · The resilience band** still counts the record's export list where the page prints a recounted one (5 towns either way of 600). [CHAIR: the economy desk's half is AR-2b; strike or restore on its report.]
+5. **The PDF's chapter heads** withhold three claims they cannot yet check (no crisis this season; needs no outside trade; goods sent out): see section 11.
+6. **The three church words written into a stored town at birth** ("from the pulpit", "a cathedral raised", "the church court"): point 127's named residue.
+7. **Your own page's Foundations grades** for "Criminal opportunity" and "Law & order" stand against the page's own safety label in 8 of 700 towns (production: 26 of 700).
+8. **The Viability Outlook's "keeps order"** prints beside a printed "Unsafe" in 1 of 700 towns, the same on your page and the shared one. Production prints the fact in none.
 9. **The PDF's contents skip from section 15 to 17** where section 16 does not print (cosmetic).
+10. [CHAIR: NL-7, a low pay score in a town the page calls well off (6 of 1,200), only if AR-7b is dropped.]
+11. [CHAIR: the owner's page's raw "Active threat:" key is cured at the join (AR-25c); restore this line only if it is not.]
 
-[CHAIR: the remaining limits the compilers met in the sources were sent to you by message, one line each with its source, to check against the security reader's final before this list is closed.]
+Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b). [CHAIR: confirm AR-5b on its report.]
 
 ## 11. What lands after the deploy
 
 - **Point 125** (range: new lines for the most-printed slots), the IDs, the share veil's in-bar list, the prerelease list, points 48 to 52 (the release order, FF-6).
-- **The named limits** NL-1, NL-2 and NL-4 head the list.
+- **The named limits** NL-1, NL-3 and NL-4 head the list.
 - **The PDF's heads get their voices back** once each is handed the field it needs: the four economics forms (once the head can read the section's shares); "no crisis this season" (with the plot hooks and Tonight's urgent line); "needs no outside trade" (with what the town buys in); "It sends out X" (with the chapter's export list).
 - **The Institutions strip's true counts** (AR-16), a second suspicion-only line for "preached" under magic off (AR-8b), the sex field in the players' data (AR-17), the filling of councils (AR-13b).
 - **The acceptance reads' queues** (not stops): church and parish words in stored prose, "Lord Burgomaster", the Overview's cathedral, a city called a village, druids, "sacramental services", Old-World food and animals in Mesoamerican towns, adventurers' guilds, past tense in the Tensions panel, magic-adjacent lines with magic off, "Healing (N)" over burial and rites, culture-foreign titles, a council of one, history hooks in the present, grammar, "Thorpe" and "thorp", duplicate items, a founding fragment, "Exile Return", a blended disasters grade, charter-hall genre, small implausibilities, a players' honorific that loses its gender, and sameness (sentences that print in two or more towns); single-town notes: Novoichi's "It gets all its work could yield", Palaiopetra's "Care for the sick is short".
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-https://claude.ai/code/session_01FE9mEtgiirWZP7LV26T7x1
+https://claude.ai/code/session_01FE9mEv3RC6AWnTvt7pqn3C
