@@ -403,3 +403,19 @@ ACCEPT A's answer on "DM text on the players' page" (18:23 UTC on 2026-12-04, CO
 VOICE ONLY, no fact the owner's page keeps. Four captions and the War line address the DM ("From
 here you raise Lipotsy's troops…", "…re-judged as your campaign goes on"), and the players' "How
 this was simulated" link has no trace behind it. Queued for the list after deploy, not a stop.
+
+### The close's whole suite on 9ef2cdc3a, four shards read by name (18:24 UTC on 2026-12-04)
+
+| shard | tests | failing | by name |
+|---|---|---|---|
+| 1/4 | 10,536 | 13 | the line's 12 + CL-1's fact-layers arm |
+| 2/4 | 11,181 | 4 | the line's 4 |
+| 3/4 | 11,243 | 28 | the line's 26 + CL-1's two presumed-things arms |
+| 4/4 | 12,355 | 18 | the line's 18 |
+| whole | 45,315 | 63 | the line's 60, byte for byte by file and title, + CL-1's three arms |
+
+CONFIRMED: the merge of master and the chain's renumbering added no red test. The 60 are the stored
+figures that wait for the signed refresh (`REDS-60.md` on the close's branch). CL-1's three arms
+are cured at cead7ba52 by the builder's account (lint whole); the next whole-suite run confirms it.
+The four shard seats pushed nothing and are finished. This run does NOT cover any cure since
+9ef2cdc3a: the release's last close runs the four shards again on its own tip, 0 red required.
