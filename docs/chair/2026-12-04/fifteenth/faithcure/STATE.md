@@ -1,0 +1,96 @@
+# FAITH-CURE: STATE (the fifteenth chair's builder seat; branch `lane/faith-cure-2026-12-04`)
+
+**Base:** `cead7ba52565ca7926de1a5db6048ce2598b109e` (`lane/close-2026-12-02`). Hours from `date -u`.
+**Started:** 2026-12-04 18:09 UTC. **This state:** 2026-12-04 18:50 UTC.
+
+## AR-8: another culture's worship words printed as the town's own (built; commit named in the report `FAITHCURE AR-8 <sha>`)
+
+### Measure (CONFIRMED, before any edit)
+- DS-FTH-4: 26 variants, **8** carry a tabled or named worship word (church 6, pulpit 2, crusaders 2; some lines carry two).
+- The faith.* headings and labels the PDF and the Faith tab print: **1** (`StateProse.jsx :: PRINT_KICKER['faith.templeGround']`,
+  "The church and the town's other powers"). The Faith tab prints no heading for this position (SCREEN_KICKER has none).
+  DS-FTH-1/2/3: 0. The Faith panel (`FaithSection.jsx`, `faithReading.js`): 0 beyond 127's own ruled words ("chapel" is a
+  DM's own house name, 127's ruling).
+- Outside the faith walk, not cured, named: DS-WAR-3 v2 (War tab, `war.dormantNote`) "…no muster lists and no parish books…".
+- TABLE-127 does not table "pulpit" or "crusade/crusader"; they are cured here because the ruling names them.
+
+### Mechanism (one line)
+The culture-neutral wording for every town, in the content document, projected through its door: 127's own mechanism IS a
+neutral word in a culture-blind fallback (cultures' own rows keep their words), and DS-FTH-4 is a culture-blind pool with no
+culture row, so the two are the same thing here; no new machinery.
+
+### Every changed wording, old -> new (for the owner's veto)
+| where | old | new |
+|---|---|---|
+| DS-FTH-4 crusaderSynthesis v1 | In {settlement} the church has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men who call themselves crusaders. | In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men sworn to defend it. |
+| DS-FTH-4 crusaderSynthesis v2 | Soldiers in {settlement} keep the faith's feast days like crusaders, and the priests' word carries the weight of the garrison behind it. | Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the priests' word carries the weight of the garrison behind it. |
+| DS-FTH-4 heresySuppression: hunted v1 | The church in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced from the pulpit and handed to the authorities. | The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the rites and handed to the authorities. |
+| DS-FTH-4 heresySuppression: hunted v2 | The church in {settlement} watches for heresy: … | The temple in {settlement} watches for heresy: … (rest unchanged) |
+| DS-FTH-4 heresySuppression: preached v1 | The church in {settlement} preaches that magic is heresy … | The temple in {settlement} preaches that magic is heresy … (rest unchanged) |
+| DS-FTH-4 heresySuppression: preached v2 | Magic is called heresy from {settlement}'s pulpit, and … | Magic is called heresy at {settlement}'s rites, and … (rest unchanged) |
+| DS-FTH-4 religiousFraud v2 | … The church and the town's thieves share what their faith pays. | … The temple and the town's thieves share what their faith pays. |
+| DS-FTH-4 mageTheocracy v1 | … the church blesses the mages' work, … | … the temple blesses the mages' work, … |
+| PDF kicker `faith.templeGround` | The church and the town's other powers | The faith and the town's other powers |
+
+Each line presumes exactly what it presumed before (the presumed-things walker: same thing, same variant, 10 rows out, 10 in).
+The eight in-place corrections pass the projection's numbering guard through eight `WORD_CORRECTIONS` rows (ruling
+'FAITHCURE-AR8, the fifteenth chair, 2026-12-04'); no number moved.
+
+### Guard (CONFIRMED by run)
+`tests/components/cultureTrueGrid.shared.mjs` + its owner and players tests: arm B widened by (1) the acceptance read's two
+towns (accb-1204-w3-4 Becanha, accb-1204-w3-5 Uaymhuacan; city, mesoamerican, magicExists false, the store's random sliders),
+(2) the draft PDF's state-prose chapters (kickers and paragraphs, `printLinesOf` over `StateProse`), (3) every DS-FTH-4
+variant in every grid culture; the faith views judged with the frozen list plus pulpit and crusade. No allowance row added
+(ceiling 17 unchanged).
+- RED on the base wording: owner 3 failed / 25 passed (Becanha's Faith line; the PDF heading and line on both towns; the pool
+  8 lines × 11 cultures = 88). Players: green on base and tip (the players' page prints no DS-FTH-4 line for these towns).
+- GREEN after: owner 28/28, players 28/28, sex arm green.
+- MUTANTS: the old hunted v1 restored in the leaf and the old heading restored: owner reds 3 (pool in all 11 cultures,
+  Becanha's Faith line, the heading on both towns); restored, green.
+- THE SCOPE CUT, measured: a whole-page judge on the two new towns and pulpit on the whole census grid red three lines in
+  files outside this cure (sent to the chair by name): power/conflictIssues.js "A preacher has named three traders from the
+  pulpit…" (dp-town-0); data/historyData.js "…or a cathedral raised from local quarry stone." (Becanha); power/
+  governanceNarrative.js "The priest has summoned someone before the church court." (Uaymhuacan). So the new rows are judged
+  on their faith views only, and the census rows' other views by the frozen list as before.
+
+### Proof (CONFIRMED by run)
+- Becanha: before "The church in Becanha hunts heresy openly: … denounced from the pulpit …" under "The church and the town's
+  other powers"; after "The temple in Becanha hunts heresy openly: … denounced at the rites …" under "The faith and the
+  town's other powers" (Faith tab and PDF, the owner grid's render). Uaymhuacan: its line ("Anyone at Uaymhuacan suspected …
+  named aloud and shunned.") was already neutral; its PDF heading moves the same.
+- 600 births at product defaults (village to metropolis × 11 cultures, random sliders) + 600 with religion 70–95 / magic
+  5–35: the temple-ground line prints in 73 and 229 towns, all 11 cultures; a tabled or named worship word in it: base 51 and
+  128, tip **0** and **0**; births moved **0** of 1,200 (record hashes byte-equal).
+
+### Stored figures and tests this moves (NAMED, NOT refreshed)
+- `tests/lint/presumedThings.widened.register.json` (a register with its own door; I believe CLOSE 2's file): 10 stale, 10
+  fresh, one to one, same thing, same variant: crus v1 temple+clergy dac7d42ed1149cee -> bbacb40112e0a509; crus v2 clergy
+  514c8db34d435d7a -> e7f65489b189c832; hunted v1 temple 248f68a589794067 -> 0660a634f443974c; hunted v2 temple
+  009f169bc17f7ef9 -> f9cb8e0301c8bc62; preached v1 temple+clergy 3d28361f7d0de22b -> a8304ef3e8fbf8cd; fraud v2 temple
+  9622b65942cafccb -> 731d4c6cd7457ca2; mage v1 temple+clergy d11364183b413885 -> 9d2f957cbc75434f. Reds
+  `tests/lint/presumedThings.walker.test.js` (2 tests) until re-keyed by its door.
+- `tests/domain/bar3CorpusGuards.test.js`: 1 test ("batch 2 · DS-FTH-4::FLAG: crusaderSynthesis v1") pins the old words
+  `now: /the church has the garrison at its side/`; its meaning ("the garrison at its side", not "act as one") holds. Listed,
+  not edited.
+- `scripts/.prose-byte-baseline.json`: warFaith.generated.js raw 181,996 -> 181,986 (−10 B); gzip inside its band. The test
+  `tests/lint/proseCorpusBytes.test.js` is red on the base already (6 raw rows, 4 gzip rows), and identically at the tip
+  save warFaith's figure.
+- Red on the base and unchanged at the tip (not mine): `tests/data/dossierStateProseProjection.contract.test.js` (2: variant
+  count 3182 vs 3192, identical messages), `tests/property/dossierProseManifest.test.js` (3: the drift corpus, identical 1,050
+  rows; DS-FTH-4 fires on no town of that corpus).
+- The generator's golden capture, the lit manifest: no birth moves (0 of 1,200), so nothing there moves from AR-8.
+
+## AR-10: STOPPED at the build (the chair told by message, before 18:22 UTC)
+- Measure (CONFIRMED): pairs (the religious row's "wariness … outlived the danger" headline beside a 'hunted' faith line):
+  0 of 600 at defaults (hunted 20, row printed 5); 6 of 600 with religion up (hunted 176, row printed 10).
+- Order of birth: the headline is drawn in generateCoherence (`historical-character` substream) with factsOf(settlement);
+  the heresy flag is set at the economy step, earlier, never rewritten after. Known at the draw. A refused row resolves
+  draw-free inside the substream, so non-pair births cannot move.
+- THE STOP: the row table's exclusion reads atoms (`factVocabulary.js`, via `factsOf.js`); no atom reads the heresy stance.
+  The cure needs one atom (reader `heresyStanceOf`) in two files outside this seat's manifest. Waiting on the chair's ruling.
+- Step 4 (other rows that call a danger past while a present read says it stands), for the chair, not cured: POLITICAL_FLAVOR
+  .catastrophic row 0, occupation branch: "The {event} ended, but the habits of occupation never fully left…" carries no
+  `crisis: occupied` exclusion.
+
+## Next
+Commit AR-8 by explicit paths; push (ls-remote check first); report `FAITHCURE AR-8 <sha>`; await the chair's AR-10 ruling.

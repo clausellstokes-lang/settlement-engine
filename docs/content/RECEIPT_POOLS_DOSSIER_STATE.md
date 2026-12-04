@@ -7611,29 +7611,29 @@ no compass word, no real-world place, no named analogy.*
 ⭐ **THE GENERATION LENS — THE CHURCH'S STANDING WITH THE TOWN'S OTHER POWERS (W4 PEOPLE, 2026-11-07; the wiring inventory's C1–C4, WAVE-RULINGS item 10: the block MOUNTED at `faith.templeGround` in the same commit).** Four pools keyed on the birth-time stress flags `safetyProfile.flags.{crusaderSynthesis, heresySuppression, heresyIntensity, religiousFraud, mageTheocracy}` (`priorityHelpers.js`), each drawn ONLY WHEN its flag is true and silent otherwise. These are GENERATION facts and hold on every settlement, deity or none, so they speak where `CONTESTED`/`ROOTED`/`ENDOWED`/`THIN` cannot (those four stay dark until the religion state and `templeWealth` reach the record). `heresyIntensity` bands the heresy pool: at or above one half the church hunts, below it the church preaches. Each flag already requires a church on the roster (and a garrison, a criminal house or a magic house as its own antecedent names), and each variant declares the house it presumes. Description position: plain lines, two vantages each (the projection's floor refuses a single-voiced pool). No variant names a creed or a god.
 
 **`FLAG: crusaderSynthesis`**
-1. `[watch · garrison · institution: temple]` In {settlement} the church has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men who call themselves crusaders.
-2. `[local · garrison · institution: temple]` Soldiers in {settlement} keep the faith's feast days like crusaders, and the priests' word carries the weight of the garrison behind it.
+1. `[watch · garrison · institution: temple]` In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men sworn to defend it.
+2. `[local · garrison · institution: temple]` Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the priests' word carries the weight of the garrison behind it.
 
 **`FLAG: heresySuppression: hunted`**
-1. `[local · institution: temple]` The church in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced from the pulpit and handed to the authorities.
-2. `[watch · institution: temple]` The church in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring armed men to the door in the faith's name.
+1. `[local · institution: temple]` The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the rites and handed to the authorities.
+2. `[watch · institution: temple]` The temple in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring armed men to the door in the faith's name.
 3. `[newcomer · colour]` Anyone at {settlement} suspected of working magic against the faith is named aloud and shunned.
 4. `[watch · colour]` A charm worked in the open at {settlement} is reported before nightfall, and whoever worked it is shunned by the faithful.
 5. `[local · colour]` The faithful of {settlement} treat magic as heresy and hunt it as such: a suspicion is enough to bring the neighbours to the door.
 
 **`FLAG: heresySuppression: preached`**
-1. `[newcomer · institution: temple]` The church in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be reported to the priests.
-2. `[local · institution: temple]` Magic is called heresy from {settlement}'s pulpit, and folk of the faith who know a charm or two keep it to themselves.
+1. `[newcomer · institution: temple]` The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be reported to the priests.
+2. `[local · institution: temple]` Magic is called heresy at {settlement}'s rites, and folk of the faith who know a charm or two keep it to themselves.
 3. `[local · colour]` The faithful at {settlement} hold that magic offends their faith, and a neighbour who works it is talked about, though not yet turned in.
 4. `[street · colour]` Children at {settlement} are taught that spellwork is heresy, and they learn to look away from anyone who does it.
 5. `[newcomer · colour]` A newcomer at {settlement} soon hears that the faithful count magic a heresy, and is watched until the neighbours are sure of them.
 
 **`FLAG: religiousFraud`**
 1. `[watch · institution: temple]` Some of {settlement}'s clergy work with its thieves: relics are sold twice, alms go missing, and no one in office asks where the money went. The fraud trades on the faith of ordinary folk.
-2. `[local · institution: temple]` Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The church and the town's thieves share what their faith pays.
+2. `[local · institution: temple]` Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The temple and the town's thieves share what their faith pays.
 
 **`FLAG: mageTheocracy`**
-1. `[official · institution: temple]` Priests and mages in {settlement} share authority: the church blesses the mages' work, and the mages' learning serves the faith.
+1. `[official · institution: temple]` Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves the faith.
 2. `[local · institution: temple]` In {settlement} the priests and the mages are hard to tell apart: the faith's rites use spellcraft, and the mages keep the feast days.
 
 ---

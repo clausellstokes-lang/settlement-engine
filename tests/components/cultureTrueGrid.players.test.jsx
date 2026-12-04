@@ -9,7 +9,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { storeFor, walkDossier } from './pageCensusWalk.shared.mjs';
-import { ALLOWANCES, ALLOWANCE_CEILING, GRID, judgePage } from './cultureTrueGrid.shared.mjs';
+import { ALLOWANCES, ALLOWANCE_CEILING, ARM_B_ROWS as ROWS, ARM_B_WORD_RE, GRID, judgePage, rowConfig, splitFaithViews } from './cultureTrueGrid.shared.mjs';
 import { FROZEN_WORD_RE } from '../helpers/cultureTrueWords.js';
 
 const mocks = vi.hoisted(() => ({ store: {}, unlisted: null }));
@@ -64,10 +64,10 @@ test('warm-up (discarded)', async () => {
   await walkDossier(container, { fireEvent, waitFor, expect }).catch(() => null);
 }, 300000);
 describe('127 arm B, the players\' page: no frozen word prints in the grid (a culture\'s own word and the shrink-only allowances excepted)', () => {
-  for (const row of GRID) {
+  for (const row of ROWS) {
     test(`${row.seed} (${row.culture})`, async () => {
       await loadGenerationLawPayloads();
-      const born = generateSettlementPipeline(birthConfig({ settType: row.size }), null, { seed: row.seed, customContent: {} });
+      const born = generateSettlementPipeline(birthConfig(rowConfig(row)), null, { seed: row.seed, customContent: {} });
       expect(resolveSettlementCulture(born), 'the grid row\'s culture is pinned').toBe(row.culture);
       const town = withPublicProse(born, composePublicProse(born));
       mocks.unlisted = { id: 'save-1', name: town.name, tier: town.tier, slug: SLUG, unlisted: true, author_name: '', dossier: town, gallery_share_dm: false, gallery_member_overrides: null, is_owner: false };
@@ -77,8 +77,12 @@ describe('127 arm B, the players\' page: no frozen word prints in the grid (a cu
       const { container } = render(<PartyLinkView dossier={d} auth={{ tier: 'anon' }} onReport={vi.fn()} reportBusy={false} />);
       const views = await walkDossier(container, { fireEvent, waitFor, expect });
       expect(Object.keys(views).length, 'anti-vacuity: the walk reached the tabs').toBeGreaterThanOrEqual(10);
-      const { violations, used: u } = judgePage(views, row.culture, FROZEN_WORD_RE);
-      for (const id of u) used.add(id);
+      // FAITH-CURE AR-8: the faith views on every row with arm B's words; the rest of a census row's page as before
+      // (cultureTrueGrid.shared.mjs :: isFaithView says why)
+      const { faith, rest } = splitFaithViews(views);
+      const judged = [judgePage(faith, row.culture, ARM_B_WORD_RE), ...(GRID.includes(row) ? [judgePage(rest, row.culture, FROZEN_WORD_RE)] : [])];
+      const violations = judged.flatMap((j) => j.violations);
+      for (const j of judged) for (const id of j.used) used.add(id);
       expect(violations.length, `the frozen words this page prints:\n${violations.join('\n')}`).toBe(0);
     }, 300000);
   }
