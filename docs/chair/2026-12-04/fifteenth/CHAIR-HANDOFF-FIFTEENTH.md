@@ -844,3 +844,24 @@ sameness-census register rows 4870 and 14835 and classes 147–152 (the calm cla
 **After deploy:** the four economics rows want their separate voices back once the head can read
 the section's shares. AR-21 (the standing test for every head) is next; its table of denials comes
 to the chair first.
+
+### PAGECURE AR-1 built at bc449d37b (19:38 UTC on 2026-12-04)
+
+On `lane/page-cure-2026-12-04`, pushed. By the builder's account (READER CLOSE's delta confirms or
+not): the players' page no longer names, in a paragraph, a holder its own seat row hides; cured in
+the one function granted (`src/domain/display/publicSafe.js :: publicVeiledRecordOf`) by the
+projection's own card rule; `toPublicSafe` untouched. One sibling of the same fault cured in the
+unit (the organized-ring note, in `publicProseCompose.js` and `defenseDeskRead.js ::
+criminalRingNoteRead`); a vacant seat whose hidden keeper suppressed "governs without a head" now
+agrees with the seat row. Over 700 births a set: 24 → 0 at the Create page's dials, 0 → 0 with fixed
+sliders, 119 → 0 with the criminal slider raised; owner records byte-equal 700 of 700 in each.
+Red 5 of 5 on 9ef2cdc3a; mutant red; `tests/security` 2,291 pass. The pin of VEIL-FIX R2 changed by
+ruling, with the positive control. Named, not moved: sameness-census and page-census register rows
+for the two stored lines. NOT checked by the builder: the census doors; the SQL sanitizer.
+
+Sent to READER CLOSE as the third piece of its delta (`DELTA AR-1`): is there a served twin on the
+wire; do towns saved before the cure keep the old stored paragraph; what the governing power's
+category tells the players. Asked of PAGE-CURE for AR-4: what the veil is meant to keep about a
+power's category, before it cures anything at the print; and whether old saved towns are re-stamped.
+Built so far: 15 units (CL-2, CL-3; AR-1; AR-8, AR-8b; AR-11, AR-12, AR-19, AR-20, AR-23; AR-14,
+AR-14c, AR-16, AR-16b, AR-18).
