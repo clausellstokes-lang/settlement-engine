@@ -1218,3 +1218,10 @@ Seats done: HEADLINES, FAITH-CURE. Still building: PAGE-CURE (AR-4m, the AR-3 pr
 - **The sweep of a veiled row on the players' page at rest** (a reader's own tool on 3 towns, base against tip, and the source): the chip withheld (AR-4); the modifier withheld; description and crisis note do not print; colour, sort and group carry no class; aria-labels carry name, figure and "holds" only; no tooltip; the search index carries no category word and no other row word.
 - **Two things the builder named, ruled to the share veil's list (after the deploy), by message in their detail:** one tell by absence on the players' page for a veiled row that does not rule; and what the served data still carries (the security reader's measure was of the served data, as the builder shows).
 - Still owed by PAGE-CURE: the AR-3 proposal, DONE.
+
+### 22:10 UTC on 2026-12-04 — CLOSE 2: AR-9 built
+
+- **AR-9 BUILT 8c207b559** (`lane/close-2026-12-02`). "Crime well-suppressed" printed in 310 of 600 default births; beside a contrary reading in 57 (every one with the Criminal-opportunity grade at Elevated or worse; thorp 21, hamlet 22, village 4, town 9, city 1), and in 130 of 148 over the soak configurations → 0. Cure, display only, in AR-2's one reader (both print sites): the line is withheld where the seat is held by a criminal power or the Foundations' Criminal-opportunity grade is Elevated, Acute or Rampant. No other line moves. `deriveSystemState` is back to its bytes of before AR-2; the reader spells the three lines itself, held equal by `tests/domain/systemStateExportLinesShown.test.js` and `tests/domain/systemStateCrimeDriverShown.test.js`. Red on base 2 of 4; mutant 2 of 4.
+- For the veto list: nothing reworded; one line withheld in those towns.
+- The acceptance reader's own town (Amarpeth) is re-rendered by that reader at the joined tip, not by the builder.
+- CLOSE 2's order: AR-7b, AR-5b, AR-2b, U2, the join.
