@@ -290,3 +290,20 @@ are the PDF against itself).
 
 Queues now. CLOSE 2: CL-2, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11, AR-12,
 AR-3's proposal. FAITH-CURE: AR-8, AR-10, AR-13, AR-14.
+
+### CL-3 — every head of the pending chain holds the public sanitizer's guarantee (18:13 UTC on 2026-12-04)
+
+READER CLOSE FINDING 2 (security; CONFIRMED by execution; its account is held BY MESSAGE ONLY, rule
+13). Ruling CL-3, joined to CL-2, to CLOSE 2 before any AR: the guarantee migration 204 gave
+production holds at EVERY head of the unapplied chain 205..214, not only at the last one; the
+unapplied files are edited in place; proof is the rehearsal run one head at a time along
+production's road, a standing test in `tests/security`, and the two-road catalogue equality again.
+READER CLOSE reads the delta by its own harness when the sha comes.
+
+For the owner's push instruction (to be written with READER CLOSE's question 9): read the public
+query (c) of 2026-12-02 first, push at a quiet hour, re-run at once on any stop; migration 209 sets
+a short lock timeout and is the likely place for a stop.
+
+READER CLOSE's delta read will also cover PAGE-CURE's one function of `publicSafe.js`.
+
+CLOSE 2's order: CL-2 + CL-3, AR-2, AR-5, AR-6, AR-7, AR-9, U2.
