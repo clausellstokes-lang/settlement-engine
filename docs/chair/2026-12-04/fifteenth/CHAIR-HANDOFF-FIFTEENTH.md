@@ -432,3 +432,28 @@ unchanged if it lives in the component; fallback, the three counts are withheld.
 after AR-14.
 
 FAITH-CURE's order: AR-8, AR-10, AR-13, AR-14, AR-16, AR-15.
+
+### AR-17, AR-8b — ACCEPT B's answers (18:29 UTC on 2026-12-04)
+
+**AR-17 (a stop; NEW on the release: production 0 of 10, the release 7 of 10 towns, at least 10
+women; CONFIRMED).** The players' page gives a woman the man's form of her title: "Al-mahal", the
+owner's page "Connection: Queen Fatima al-Umayyad", the players' page "Connection: King Fatima
+al-Umayyad". Mechanism: `src/data/holderTitleForms.js :: honorificSexOf` reads `card.gender`,
+the players' card carries none, `src/data/faceHonorifics.js :: honorificOfTitle` takes the man's
+half. The deferral was ruling 127-15 (3) (`tests/components/cultureTrueGrid.sex.test.js ::
+NAMED_GENDERED_FACES`, "for a later point"). **I overrule that deferral for the players' print
+only**: a page worse than production is a stop by the owner's bar. With no sex in hand the print
+never defaults to the man's half: the title's sex-neutral form, or the name alone. No field added
+to the players' payload (that stays the later point). To PAGE-CURE after AR-12.
+
+**AR-8b (a stop; CONFIRMED at the composer, drawn in none of the ten towns).** On a magic-off
+record, 173 of 400 draws of DS-FTH-4's 'hunted' band print a line stating magic is worked ("A charm
+worked in the open…"); `warFaithStateProse.js :: heresyPoolKey` has no magic gate. Ruling: a
+variant that states magic is worked is not drawn with magic off, by the pool's own eligibility
+mechanism; suspicion-only lines stay (ruled plausible). To FAITH-CURE inside AR-8.
+
+Not stops, agreeing with the reader: a cleric's unexplained healing (faith is not magic, TE-CH-6);
+"suspected of working magic" lines; alchemist and apothecary, potions as exports (alchemy is a
+trade, TE-CH-5). The reader's veil question (c): closed, no hidden person is named.
+
+PAGE-CURE's order: AR-1, AR-4, AR-11, AR-12, AR-17, AR-3's proposal.
