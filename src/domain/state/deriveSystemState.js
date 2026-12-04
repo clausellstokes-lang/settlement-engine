@@ -79,6 +79,11 @@ import { isCovertOnlyImpairment } from '../entities/status.js';
  * @param {SystemStateSource | null | undefined} settlement — the engine's settlement object
  * @returns {SystemState}
  */
+/** The resilience risk of a one-export town (AR-2: the page prints it by `display/systemStateLinesShown.js`). */
+export const SINGLE_EXPORT_RISK = 'Single-export dependency';
+/** The resilience driver of a town of five exports or more. @param {number} n @returns {string} */
+export const diversifiedExportsLine = (n) => `Diversified exports (${n})`;
+
 export function deriveSystemState(settlement) {
   const s = settlement || {};
   return {
@@ -157,10 +162,10 @@ function deriveResilience(s) {
     risks.push('No exports: economic isolation');
   } else if (exportCount >= 5) {
     value += 5;
-    drivers.push(`Diversified exports (${exportCount})`);
+    drivers.push(diversifiedExportsLine(exportCount));
   } else if (exportCount === 1) {
     value -= 5;
-    risks.push('Single-export dependency');
+    risks.push(SINGLE_EXPORT_RISK);
   }
 
   // Impaired/degraded institutions. A COVERT mark (an institution-scope Impose
