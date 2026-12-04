@@ -50,6 +50,30 @@ AR-14 pushed at ac50831f5f, hook green; reported to the chair.
   registers, each correct": its rung-2 arm pins the strip's Impaired / Degraded / Vulnerable columns, on a hand-built slice.
 - Neighbouring tests by name (the 13 files that read sections/Institutions, and layerBoundaries): 181 passed, that 1 red.
 
+AR-16 pushed at ad376b2b31, hook green; reported to the chair.
+
+## AR-18 — "The settlement feeds itself" in a town that imports a third of its food (CONFIRMED)
+
+- MEASURED (base): the level branch prints in 218 of 600; 200 of them import (import share of need 0.2%–53.6%; thorp 4,
+  hamlet 1, village 13, town 52, city 60, metropolis 70); 18 level towns import nothing.
+- WORDING (VETOABLE, for the owner's veto list), the level branch where the balance's `importCoverage` > 0:
+  OLD "Production and need are in balance. The settlement feeds itself, with nothing spare against a bad year."
+  NEW "What is grown here and brought in meets what people eat each day, with nothing spare against a bad year."
+  (its siblings' "What is grown here and brought in" / "what people eat each day", and the old sentence's tail). A level
+  town that imports nothing keeps the old sentence.
+- CURE: `src/pdf/sections/IdentityDailyLife.jsx`, the one branch.
+- RED FIRST: `tests/pdf/pdfCureFoodBalanceImports.test.jsx`, 3 tests (Uaxachuitz red on base; two keep cases green on
+  both); mutants `importCoverage < 0` and `>= 0`: 1 red each.
+- UAXACHUITZ (ACCEPT B W3-3, fingerprint f1fcb26986f58f14, both variants; ACCEPT B's own tool, imports pointed at this
+  tree): 01 "FOOD BALANCE Produced 6710 · Needed 9582", "What the city consumes, it cannot fully produce."; 07 "The city
+  grows only part of what it eats; the rest comes in from the farms around it and from trade."; 15 before "Production and
+  need are in balance. The settlement feeds itself, ..." → after "What is grown here and brought in meets what people eat
+  each day, with nothing spare against a bad year." The only line of either PDF's text that moved.
+- AFTER (600): "feeds itself" while importing in 0; printed with no imports in 18 (unchanged).
+- Neighbouring tests by name (the 15 files that read sections/IdentityDailyLife, the presumedThings walker and its
+  sibling): green but for AR-16's named labelLadderParity arm.
+
 ## NEXT
 
-AR-18.
+All three units done. Waiting on the chair's rulings: AR-14's per-card "N options" count; AR-16's labelLadderParity arm
+and the slice's unread `totals` counts.
