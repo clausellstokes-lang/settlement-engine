@@ -177,6 +177,12 @@ Red first and mutant: `tests/components/bandPolarityDisplay.test.jsx` AR-3 arms,
 ONE MEASURE ASKED: "Unstable (pervasive organized crime)" (the Power tab's stability label) prints on 35 of the 700
 players' pages (27 alone, 8 with "monsters on the roads"); production prints it on 32 of 700, all 32 on the same seeds.
 
+AR-3b (the chair's conditional ruling of 22:49 UTC; MEASURED, NOTHING TO BUILD): the Viability Outlook a players' page
+prints is the text shipped at the owner's save (`viewModel:viability`, composed from the owner's record), so its
+"keeps order" fact never differs from the owner's page: 700 births (Create page dials), the Outlook differs on 0 pages;
+the fact prints on 13 owner pages and the same 13 players' pages; it stands beside a printed "Unsafe" label on 1 page,
+the same on both pages (an owner-side limit, named). Production 813e14228: differs 0, prints the fact on 0 of 700.
+
 ## THE VETO LIST (the owner's), from this seat
 - AR-4 chips (players' page and the owner's preview), old → new, Create dials / slider raised: Criminal → Government
   25 / 124 (Council of Notables 11 / 64, Council of Syndics 9 / 29, Senate 5 / 31); Criminal → Other 34 / 43 (The Hidden
