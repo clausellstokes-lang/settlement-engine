@@ -1005,3 +1005,16 @@ CLOSE 2 asked which reading of "the PDF says what the Defense tab says" holds fo
 - **AR-25a BUILT f07ded8fd**: a new leaf `src/domain/display/resourceKeysInLine.js` prints a token that is exactly a known goods key as its lower-cased label, applied where the PDF's people cards and the Foundry journal's "Wants" print a stored goal. No birth moves. For the veto list: each key → its label (37 rows, in the builder's STATE), e.g. mountain_timber → "mountain timber". After both: no underscore token anywhere in the 600 PDFs.
 - Production, by the builder: NOT CONFIRMED for the goal line (the same seed births another town there); production prints the raw key twice elsewhere in that PDF. The owner's page and the players' page do not print the goal line.
 - **AR-25c (opened)**: the owner's page prints the same raw threat line in `src/components/settlement/SystemStateBar.jsx`. To CLOSE 2, at the join of PDF-CURE's branch: both print sites take the label from one reader.
+
+### 20:42 UTC on 2026-12-04 — the chair's check-in
+
+| seat | branch tip on the remote | built and in hand | still owed |
+|---|---|---|---|
+| CLOSE 2 | `lane/close-2026-12-02` 691ea8fdf | CL-1, CL-2, CL-3, AR-2 | AR-5, AR-6, AR-7 (B), AR-9, AR-2b, U2; the join (with the register re-key and AR-25c) |
+| PAGE-CURE | `lane/page-cure-2026-12-04` bc449d37b (no push since 19:33 UTC) | AR-1 | AR-4 (built locally by its status, not pushed; ruling (A) restated), AR-17 (measuring), AR-3 proposal |
+| FAITH-CURE | `lane/faith-cure-2026-12-04` 99b9a2927 | AR-8, AR-8b, AR-13, and on the branch, not yet reported: AR-10 106d7078f, AR-15 99b9a2927 | AR-15b, AR-13b(2), AR-13c, AR-8c, DONE |
+| PDF-CURE | `lane/pdf-cure-2026-12-04` f07ded8fd | AR-14, AR-14c, AR-16, AR-16b, AR-18, AR-22, AR-25b, AR-25a | AR-14b (condition first), AR-24, DONE |
+| HEADLINES | `lane/headlines-2026-12-04` 3032ef30c (the join's point) | all ten units, DONE | the description's compile: (A) at half, (B) |
+| READER CLOSE | none pushed | nothing final | DELTA CL-2, CL-3, AR-1; the owner's order, with the site-and-functions question |
+
+ACCEPT A and B hold. No seat is idle without work.
