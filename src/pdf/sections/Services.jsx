@@ -187,9 +187,13 @@ function CategoryCard({ cat, town }) {
         <Text style={{ ...type.label_em, color: palette.ink, fontSize: pt['9'] }}>
           {tokenCase(stripZwnj(serviceLabel(cat.key)))}
         </Text>
-        <Text style={{ ...type.caption, color: palette.muted, marginLeft: 5, fontSize: pt['7.5'] }}>
-          {cat.items.length} option{cat.items.length === 1 ? '' : 's'}
-        </Text>
+        {/* AR-14c (the chair's ruling, 2026-12-04): the card's count follows the buyable figure; a card left with none
+            prints the section's own empty count ("0 options") over its marked rows */}
+        {((n) => (
+          <Text style={{ ...type.caption, color: palette.muted, marginLeft: 5, fontSize: pt['7.5'] }}>
+            {n} option{n === 1 ? '' : 's'}
+          </Text>
+        ))(cat.items.filter((svc) => buyableOnPage(town, svc)).length)}
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
         {cat.items.map((svc, i) => {

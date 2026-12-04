@@ -113,3 +113,50 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     for (const r of abandoned.filter((x) => x.key === key)) expect(text).toContain(`${label(r.svc)} (${ABANDONED})`);
   });
 });
+
+/** Each category card's own text, joined as it reads, by the card's category key. @param {any} node */
+function cardTexts(node, out = new Map()) {
+  if (node == null || typeof node !== 'object') return out;
+  if (Array.isArray(node)) { for (const n of node) cardTexts(n, out); return out; }
+  if (typeof node.type === 'function' && node.type.name === 'CategoryCard') { out.set(node.props.cat.key, leaves(node).join('')); return out; }
+  if (typeof node.type === 'function') return cardTexts(node.type(node.props), out);
+  return cardTexts(node.props?.children, out);
+}
+/** The "N option(s)" count each card should print: the page's rows of the category less the abandoned. @param {any} town */
+function expectCardCounts(town) {
+  const vm = buildViewModel({ settlement: town });
+  const cards = cardTexts(Services({ settlement: town, narrativeMode: false, vm, stateProse: null }));
+  const rows = pageRows(town);
+  expect(cards.size).toBe(new Set(rows.map((r) => r.key)).size);
+  for (const [key, text] of cards) {
+    const n = rows.filter((r) => r.key === key && r.mark !== ABANDONED).length;
+    expect(text, key).toMatch(new RegExp(`(?<!\\d)${n} option${n === 1 ? '' : 's'}(?!s)`));
+  }
+  return { cards, rows };
+}
+
+describe('AR-14c (the chair\'s ruling, 2026-12-04): each category card\'s "N options" follows the same rule', () => {
+  beforeAll(async () => { await loadGenerationLawPayloads(); });
+
+  test('Novoichi: the card holding the abandoned rows counts them out; every other card unchanged', () => {
+    const town = birth('mx99sgwy000dw6uq0d5pm5gk', 'town');
+    const { rows } = expectCardCounts(town);
+    expect(rows.some((r) => r.mark === ABANDONED)).toBe(true);
+  });
+
+  test('a failing venture\'s rows stay counted on their card', () => {
+    const town = birth('pdfcure-town-29', 'town');
+    const { rows } = expectCardCounts(town);
+    expect(rows.some((r) => r.mark === FAILING)).toBe(true);
+  });
+
+  test('a card left with nothing buyable prints "0 options" (the section\'s own empty count) and keeps its marked rows', () => {
+    const born = birth('mx99sgwy000dw6uq0d5pm5gk', 'town');
+    const abandoned = pageRows(born).filter((r) => r.mark === ABANDONED);
+    const key = abandoned[0].key;
+    const town = { ...born, availableServices: { ...born.availableServices, [key]: abandoned.filter((r) => r.key === key).map((r) => r.svc) } };
+    const { cards } = expectCardCounts(town);
+    expect(cards.get(key)).toContain('0 options');
+    for (const r of abandoned.filter((x) => x.key === key)) expect(cards.get(key)).toContain(`${label(r.svc)} (${ABANDONED})`);
+  });
+});
