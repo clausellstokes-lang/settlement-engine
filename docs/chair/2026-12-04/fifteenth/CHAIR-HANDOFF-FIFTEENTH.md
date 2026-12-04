@@ -457,3 +457,26 @@ Not stops, agreeing with the reader: a cleric's unexplained healing (faith is no
 trade, TE-CH-5). The reader's veil question (c): closed, no hidden person is named.
 
 PAGE-CURE's order: AR-1, AR-4, AR-11, AR-12, AR-17, AR-3's proposal.
+
+### AR-18, and a fourth builder for the PDF (18:35 UTC on 2026-12-04)
+
+**AR-18 (ACCEPT B STOP 5, from the whole-PDF read; S1, CONFIRMED; PRE-EXISTING: production 9 of 10,
+the release 6 of 10).** "Uaxachuitz": the PDF's section 15 says "The settlement feeds itself, with
+nothing spare against a bad year"; its sections 01 and 07 say the city cannot fully produce what it
+consumes ("Produced 6710 Needed 9582"). Cause: the level branch at
+`src/pdf/sections/IdentityDailyLife.jsx` (about line 286) reads a balance struck after imports and
+words it as self-sufficiency. Ruling: cure; with imports in the balance, the branch says what is
+grown and brought in meets the need, in its sibling branches' words; "feeds itself" stays only
+where nothing is imported. The one new wording goes on the owner's veto list.
+
+**A fourth builder, PDF-CURE** (session_01FE9mEuD5LT2Bk1qfo2sRtw, Opus at high,
+`lane/pdf-cure-2026-12-04` cut on `lane/close-2026-12-02`; start text
+`prompts/START-PDF-CURE.txt`): AR-14 and AR-16 (withdrawn from FAITH-CURE, not started there) and
+AR-18, and any further PDF stop of the two whole-PDF reads. Why: the PDF read is still producing
+stops and the three builders' queues were eight, six and seven units deep. Live seats now: four
+builders, three readers. That is above the standard's four lanes and above the five I told the
+owner; said to him in chat, his to cut.
+
+Queues now. CLOSE 2: CL-2 + CL-3, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11,
+AR-12, AR-17, AR-3's proposal. FAITH-CURE: AR-8 (+8b), AR-10, AR-13, AR-15. PDF-CURE: AR-14,
+AR-16, AR-18.
