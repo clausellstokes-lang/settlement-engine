@@ -271,3 +271,22 @@ AR-11, the seed added to its proof.
 
 Queues now. CLOSE 2: CL-2, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11, AR-12,
 AR-3's proposal. FAITH-CURE: AR-8, AR-10, AR-13.
+
+### AR-14, shard 3 (18:11 UTC on 2026-12-04)
+
+**SHARD LANDCLOSE 3/4** (on 9ef2cdc3a): 28 failing of 11,243. Byte for byte by name: the line's 26
+of that shard plus `tests/lint/presumedThings.walker.test.js` ARM 1's two tests (CL-1's arms,
+expected red at 9ef2cdc3a, cured at cead7ba52). Nothing new. Shard 4 still out.
+
+**AR-14 (ACCEPT A STOP-10, S1, CONFIRMED; "Novoichi"; new on the release).** The PDF's Services
+section says "34 buyable" and lists "Fired brick" and "Roof tiles" unmarked; its Institutions
+section says both are "Abandoned: a failed venture". Cause: `src/pdf/sections/Services.jsx` counts
+and prints every service with no read of `supplyStory.js :: ventureMarkText`. Ruling: the PDF
+follows the owner's page: the page's mark on the pill, through that reader, and a service that
+cannot be bought is not counted. To FAITH-CURE after AR-13.
+
+Asked of ACCEPT A for its FINAL: which PDF sections it read in all ten towns (five of its ten stops
+are the PDF against itself).
+
+Queues now. CLOSE 2: CL-2, AR-2, AR-5, AR-6, AR-7, AR-9, U2. PAGE-CURE: AR-1, AR-4, AR-11, AR-12,
+AR-3's proposal. FAITH-CURE: AR-8, AR-10, AR-13, AR-14.
