@@ -238,7 +238,11 @@ describe('K12-S32: THE TEXT ARM SKIPS THE HOMES THAT SAY BY ID THEY MEAN HIM (a 
     const mine = (/** @type {any} */ r) => (r.relationships || []).filter((/** @type {any} */ e) => [e.npc1Id, e.npc2Id].includes(factor.id) && ![e.npc1Id, e.npc2Id].includes(brewer.id));
     expect(mine(rec).some((/** @type {any} */ e) => e.description.includes(FACTOR)), 'the premise: his own edges name him in full').toBe(true);
     const out = clone(rec); applyNpcRenameToSettlement(out, FACTOR, 'Masao Deng');
-    expect(mine(out).map((/** @type {any} */ e) => e.description), 'his keyed edges follow him').toEqual(mine(rec).map((/** @type {any} */ e) => e.description.split(FACTOR).join('Masao Deng')));
+    // each form of his name follows him: the full bracketed name, and (since FAITH-CURE D-4 re-dealt this town's ties: Saburo
+    // Lin's edge) the bracket's later possessive, "Masao Deng the warehouse factor's", which K12-S3 reads as his
+    const POSSESSIVE = "Masao Deng the warehouse factor's";
+    expect(mine(rec).some((/** @type {any} */ e) => e.description.includes(POSSESSIVE)), 'the premise: an edge of his holds the possessive form').toBe(true);
+    expect(mine(out).map((/** @type {any} */ e) => e.description), 'his keyed edges follow him').toEqual(mine(rec).map((/** @type {any} */ e) => e.description.split(FACTOR).join('Masao Deng').split(POSSESSIVE).join("Masao Deng's")));
   });
   it('a hit OUTSIDE his keyed homes still refuses: the same town with his old name in a sentence that names him by no id', () => {
     const rec = clone(born.town2); const P = rec.npcs[0].name;

@@ -15,7 +15,10 @@
  *
  * SAVED TOWNS (FAITH-CURE D-2, the birth root cured: allegiance.js :: assignHandlers deals no such handler to a new town).
  * This reader is the belt for a town saved before D-2, so each fixture is the D-2 birth with its handlers restored as its
- * record held them when it was saved (BEFORE_D2: the birth at 05013bf60c, agent -> handler, by name).
+ * record held them when it was saved (BEFORE_D2: the birth at 05013bf60c, agent -> handler, by name). Where a later birth change
+ * moved a governing seat the test reads (FAITH-CURE D-4, the council's rolled seats of its claimed kind: Vedavaram's third), the
+ * saved seats are restored too (SEATS_BEFORE_D2: the same birth's rank, importance and structural rank, by name), as a save
+ * of that day holds them.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -54,11 +57,25 @@ const BEFORE_D2 = Object.freeze({
   Breitenholz: { 'Liutgar Gärtner': 'Herbert Schwarz', 'Aleidis Lenz': 'Adela Gärtner' },
   Vedavaram: { 'Daksha Nair': 'Mohini Desai', 'Ganga Shah': 'Leela Shastri', 'Mohini Dubey': 'Dhara Reddy', 'Saraswati Gupta': 'Omkara Trivedi', 'Dayaram Ghosh': 'Omkara Trivedi', 'Aditya Iyer': 'Dhara Reddy', 'Dhruv Jha': 'Chhaya Nair' },
 });
-/** The town as saved before D-2: the D-2 birth with BEFORE_D2's handlers restored. @param {any} t @returns {any} */
+/** Each fixture's governing seats as its record held them before D-2 (the birth at 05013bf60c), where a later birth moved them. */
+const SEATS_BEFORE_D2 = Object.freeze({
+  Vedavaram: { 'Daksha Nair': { rank: 3, importance: 'notable', structuralRank: 'inner_circle' }, 'Mohan Desai': { rank: null, importance: 'minor', structuralRank: 'member' } },
+});
+/** The town as saved before D-2: the D-2 birth with BEFORE_D2's handlers and SEATS_BEFORE_D2's seats restored. @param {any} t @returns {any} */
 function savedBeforeD2(t) {
   const map = /** @type {Record<string, string>} */ (/** @type {any} */ (BEFORE_D2)[t.name]);
   const idOf = new Map(t.npcs.map((/** @type {any} */ c) => [c.name, String(c.id)]));
   for (const c of t.npcs) if (c.allegiance && map[c.name]) c.allegiance.handler = idOf.get(map[c.name]);
+  const seats = /** @type {Record<string, any>} */ (/** @type {any} */ (SEATS_BEFORE_D2)[t.name] || {});
+  const gov = (t.powerStructure?.factions || []).find((/** @type {any} */ f) => f.isGoverning)?.faction;
+  for (const c of t.npcs) {
+    const was = seats[c.name];
+    if (!was) continue;
+    const m = (c.memberships || []).find((/** @type {any} */ x) => x.power === gov);
+    if (m) m.rank = was.rank;
+    c.importance = was.importance;
+    c.structuralRank = was.structuralRank;
+  }
   return t;
 }
 

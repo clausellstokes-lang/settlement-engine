@@ -31,6 +31,26 @@ const HEAVY = 120_000;
 const NEW = 'Odalric Venn';
 const V_CONFIG = Object.freeze({ settType: 'city', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
 /** @type {Record<string, any>} */ const born = {};
+/**
+ * K12-S3's V dp-city-78 AS SAVED BEFORE FAITH-CURE D-4 (the fifteenth chair's ruling "K12 AND STRUCTURE RULED" (1), 2026-12-05;
+ * the saved-town form of tests/components/handlerNotCrossed.test.jsx). D-4 re-dealt Uxmalucan's council, and its tie 5 (Dzuna
+ * Moo, mentor of Chac Chel Koh (the senior guild master); the same ids, archetype and type) now draws another pair of lines. A
+ * town saved before D-4 holds the pair below (the birth at f4a1ca6d2b), so tie 5's description, tension and prose variant are
+ * restored as that record held them. NO BORN CARRIER of the case exists at the tip over the populations searched (a bracketed
+ * card whose surname's possessive prints later in a line that names it): dp-city 0-599, dp-town 0-199 and dp-metropolis 0-199
+ * at V_CONFIG; r2r-city 0-299, r2r-town 0-299 and r2r-metropolis 0-149 at the reader's dials (five hits, each another person
+ * of the same surname). Before D-4 dp-city 0-149 held only dp-city-78.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeD4V78(t) {
+  const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_power_noble_families' && r.from === 'npc_power_noble_families' && r.to === 'npc_merchant_guilds_15_40');
+  Object.assign(tie, {
+    description: 'Dzuna Moo once told a full room that Chac Chel Koh (the senior guild master) was the best pupil they had taught. Dzuna Moo has not said it since.',
+    tension: "Chac Chel Koh (the senior guild master) has begun teaching Dzuna Moo's methods as Koh's own.",
+    proseVariant: 7,
+  });
+  return t;
+}
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
@@ -39,7 +59,7 @@ beforeAll(async () => {
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
   born.C109 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-109', customContent: {} }); // K12-S3 (READER 124d's F2)
   born.C87 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-87', customContent: {} }); // K12-S3
-  born.V78 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} }); // K12-S3 (a bracketed later possessive)
+  born.V78 = savedBeforeD4V78(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} })); // K12-S3 (a bracketed later possessive), as saved before D-4
   born.C_M98 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} }); // K12-S3 (a first mention in the stripped possessive)
 }, HEAVY);
 
