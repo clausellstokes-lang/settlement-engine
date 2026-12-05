@@ -2949,3 +2949,11 @@ Tree, from 449d54a17e: tie-veil ca043cc390, live 6967dfa2d0, buy-hire b2a66fd42e
 - So SV-0a would have cost a game master who opens those groupings their sentences and gained nothing. STOPPED; `lane/stamp-veil-2026-12-05` is not joined and nothing is pushed on it. The stored sentences are named in the after-deploy work's list instead, where the server knows the share's veil and a lifted page loses nothing.
 - The owner was told of SV-0a in chat at 10:14 and is told of the reversal at this time.
 - HEADLINES: the floor's debt commit is 4c2eb50970 (test-only, on 246ef68188; branch `lane/culture-floor-2026-12-05`); the list 8b27fac4c4, 636ad85a4d, 246ef68188, 4c2eb50970 picks clean onto 449d54a17e; its lint run and the base's follow one after the other. Measured for CL-3b: 29 of 250 non-European towns print a tithe line (18 and 11); no other variant line carries a church word. So CL-3a's figure, restated: 161 towns before, 29 still printing a church word after it, 0 after CL-3b.
+
+### 10:31 UTC on 2026-12-05: CLOSE 2's addendum: sizes by unit; CL-3a on the rehearsal
+
+- Sizes without CL-3a (rehearsal 2, not final), against JOIN-2 and against the signed figures: first paint raw 1,217,305 (+743; +1,523), gzip 389,264 (+379; +602), Brotli 326,469 (+47; +333); engine 939,837 (0; +1,361); worker 2,763,806 (+305; +2,516).
+- First paint by unit (each seat built alone on 449d54a17e): tie-veil +529, all D-10c ca043cc390 (index.js +535, engine-core −6; D-10a, its amends and D-12 add 0); faith +138 (D-1 to D-3b and the shape debts, without D-4; its worker +202 is D-2's); pdf-cure +76 (D-7/D-8, engine-core); live 0; HEADLINES' four picks 0; buy-hire's own first paint 0 (its lazy chunk townOffers is 2,250).
+- CL-3a 807f514fd7 on the rehearsal (not the plan of record): picks clean; `tests/security` whole exits 0 (2,378 passed); `tests/lint` +3 reds, all in its own new file (the three walkers its builder named); sizes raw +0, gzip +30, Brotli +108; births unchanged.
+- PAGE-CURE confirmed SV-0a stopped with nothing pushed or committed. Its amended list for the after-deploy work is held by message; that work's first part moves from about 10 to 13 hours to about 11 to 15, about a day and a half elapsed with the reader's read, risk unchanged.
+- CLOSE 2 holds for: "BH BUILT", pdf-cure's final, faith's final, HEADLINES' floor sha.
