@@ -200,3 +200,29 @@ the same on both pages (an owner-side limit, named). Production 813e14228: diffe
 - `scripts/census/sameness-census.register.json`: rows `publicProse.blocks.power:governance.text` and
   `publicProse.blocks.defense:criminal.ringNote`; `scripts/census/page-census.register.json` where its towns carry either
   line, a players' chip, a players' honorific or an archetype line.
+
+## CL-5 (the chair's ruling of 23:31 UTC; branch `lane/tie-veil-2026-12-04`, from d4380d2d2 with the close at 8c207b559 merged)
+THE GUARANTEE: a tie with a withheld end is served without its description and its tension.
+- `supabase/migrations/214_close_ledger_leak_cure_over_line_sanitizer.sql` (unapplied anywhere, edited in place, no new
+  head): the root pass's tie block, where a veiled end already loses its role, also takes `description` and `tension` off
+  a tie with a withheld end.
+- `src/domain/display/publicSafe.js :: publicVeilPass` (the client twin, one line, row for row).
+- `src/components/new/npcComponents.jsx :: NPCRelCard2`: a tie with neither sentence prints its header and offers nothing
+  to open (no empty body, no chevron); a tie with them, as before.
+| measure, 700 births, default party link | figure |
+|---|---|
+| ties with a withheld end (m1) | 1,908 in 284 towns; of 19,364 tie lines the players' pages print, 9.9% lose their sentences |
+| of those, sentences holding the withheld role (m2), before → after | 394 in 188 towns (description 252, tension 142) → 0 |
+| a tie with neither sentence on the players' page (m3) | header and role line only; nothing opens (arm in `tests/ui/dossierEntityLink.test.jsx`) |
+OLD CLIENT ON THE NEW SQL: the deployed card prints the tie's header and, when opened, an empty paragraph (no error).
+Red first and mutants: `tests/security/closeHead214.pglite.test.js` CL-5 arm (the chain cut at 213 serves both fields;
+214 and the client do not); the SQL line removed reds 2 (the arm and server == client), the client line removed reds 2.
+The card arm reds on the base's card.
+VETO LIST: "a relationship line whose other party's role the page withholds prints without its sentence(s)": 1,908 tie
+lines in 284 of 700 towns.
+PROOF, 700 births, base (the merge 287be76eb) vs cure: owner records byte-equal 700/700; the owner's Relationships tab
+rendered byte-equal 700/700; the stored players' prose: 0 leaves moved; m2 after 0.
+STORED FIGURES NAMED, NOT REFRESHED: 214's two function fingerprints, md5 of the net-current bodies on the whole chain:
+`_gallery_sanitize_public_json` 1b7bf55c6a997047fc22a08ecfb7696b (the merge) → 25bce40044cc66bbb2533f6d5405ca66 (this tip);
+`_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3 (unchanged); any register or census row hashing 214 or
+`publicSafe.js`. The m4 sweep's findings went to the chair by message.

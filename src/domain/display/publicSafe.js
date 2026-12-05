@@ -393,7 +393,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
       if (!tie || typeof tie !== 'object' || Array.isArray(tie)) return tie;
       const out = { ...tie };
       if (veiled.has(String(out.from))) delete out.npc1Role;
-      if (veiled.has(String(out.to))) delete out.npc2Role;
+      if (veiled.has(String(out.to))) delete out.npc2Role; if (veiled.has(String(out.from)) || veiled.has(String(out.to))) { delete out.description; delete out.tension; } // CL-5: a tie with a withheld end is served without its description and its tension (214's twin, row for row)
       return out;
     });
   }

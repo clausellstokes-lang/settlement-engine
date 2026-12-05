@@ -45,8 +45,10 @@ const TOWN = {
     { id: 'n3', name: 'Cass', role: 'Fence', institution: { kind: 'house', key: 'den', name: 'Den', veiled: true } },
   ],
   relationships: [
-    { id: 'tie_n1', from: 'n1', to: 'n2', type: 'rivals', npc1Role: 'OLD warden', npc2Role: 'OLD keeper' },
-    { id: 'tie_n3', from: 'n3', to: 'n1', type: 'kin', npc1Role: 'Fence', npc2Role: 'Ferry warden' },
+    { id: 'tie_n1', from: 'n1', to: 'n2', type: 'rivals', npc1Role: 'OLD warden', npc2Role: 'OLD keeper',
+      description: 'Ana and the toll keeper argue over the crossing.', tension: 'Each wants the fees.' },
+    { id: 'tie_n3', from: 'n3', to: 'n1', type: 'kin', npc1Role: 'Fence', npc2Role: 'Ferry warden',
+      description: 'Cass and the ferry warden are cousins; the fence asks favours.', tension: 'The fence owes her.' },
   ],
   institutions: [{ name: 'Ferry', desc: 'The DM words.', _userEdits: { desc: { value: 'The DM words.', originalValue: 'THE ENGINE WORDS', editedAt: '2026-11-30T00:00:00.000Z' } } }],
 };
@@ -110,6 +112,21 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     expect(after.relationships[0].npc2Role).toBe('Toll keeper');
     expect('npc1Role' in after.relationships[1]).toBe(false); // the veiled face (the line's pass), not restored by the carry
     expect(after.relationships[1].npc2Role).toBe('Ferry warden');
+  });
+
+  it('CL-5: a tie with a withheld end is served without its description and its tension; an open tie keeps both (server and client)', async () => {
+    const before = await cut.dossier('close-ford');
+    const after = await whole.dossier('close-ford');
+    const client = JSON.parse(JSON.stringify(toPublicSafe(TOWN)));
+    // the control: the chain cut at 213 serves the withheld end's tie with both fields
+    expect(before.relationships[1].description, 'anchored: served at 213').toBe(TOWN.relationships[1].description);
+    expect(before.relationships[1].tension, 'anchored: served at 213').toBe(TOWN.relationships[1].tension);
+    for (const [served, side] of [[after, 'server'], [client, 'client']]) {
+      expect(served.relationships[1].id, side).toBe('tie_n3');
+      expect(Object.keys(served.relationships[1]).filter((k) => k === 'description' || k === 'tension'), side).toEqual([]);
+      expect(served.relationships[0].description, side).toBe(TOWN.relationships[0].description);
+      expect(served.relationships[0].tension, side).toBe(TOWN.relationships[0].tension);
+    }
   });
 
   it('server == client (toPublicSafe) on the town and on born towns of the line', async () => {

@@ -219,13 +219,16 @@ begin
          and (n -> 'institution' ->> 'kind') in ('house', 'power')
          and coalesce(nullif(n -> 'institution' ->> 'key', ''), nullif(n -> 'institution' ->> 'name', '')) is not null
          and not coalesce((n -> 'institution' -> 'veiled') = 'false'::jsonb, false);
-      -- a veiled face's title by its ties: the `from` end's npc1Role, the `to` end's npc2Role
+      -- a veiled face's title by its ties: the `from` end's npc1Role, the `to` end's npc2Role; and a tie with a
+      -- withheld end is served without its description and its tension (CL-5, the fifteenth chair's ruling of 2026-12-04)
       if coalesce(array_length(veiled_ids, 1), 0) > 0 and jsonb_typeof(out -> 'relationships') = 'array' then
         out := jsonb_set(out, '{relationships}', (
           select coalesce(jsonb_agg(
                    case when jsonb_typeof(r) = 'object' then
                      (case when coalesce((r ->> 'from') = any(veiled_ids), false) then r - 'npc1Role' else r end)
                      - (case when coalesce((r ->> 'to') = any(veiled_ids), false) then 'npc2Role' else '' end)
+                     - (case when coalesce((r ->> 'from') = any(veiled_ids), false) or coalesce((r ->> 'to') = any(veiled_ids), false)
+                             then array['description', 'tension'] else '{}'::text[] end)
                    else r end
                    order by ord), '[]'::jsonb)
             from jsonb_array_elements(out -> 'relationships') with ordinality as t(r, ord)));
