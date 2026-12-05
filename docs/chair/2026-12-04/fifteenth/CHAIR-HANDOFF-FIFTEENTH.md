@@ -3256,3 +3256,13 @@ NAMED, not built: the price catalogue resolves "Ritual components" to the good "
 Rows sent to CLOSE 2: `linereds-ties` = d5c9343d23, 1b662c5083 (right after the faith merge); `linereds` = FAITH's seven, still local until the FAITHTIP list.
 
 **Culture claim restated** (`lane/headlines-2026-12-04` = 25c595fed2, M1-CULTURE-LEAKS.md, one word list on both sides, tithe(s) counted): non-European towns printing a church word in a description 114 → 0 on both pages (38 → 0 by a tithe); any foreign word 421 → 405 (this replaces 420 → 404, which was taken on the old list); births 550/550; the same 161 towns on both pages, none European; PDF prose unchanged. HEADLINES is on stand-by.
+
+### 13:14 UTC on 2026-12-05: the security reader on BH-5 (62aacc767): STANDS; the delta to the lane's final asked
+
+READER CLOSE read BH-5 at 62aacc767 on both real routes as an anonymous visitor: 16 towns in eight veil states each (rest, the lifts, the services switch, per-house hides, unmarked), 312 pages, 1,768 derived rows. Every bearer is a printed house with a row of its own; a criminal row prints only beside its own criminal row; no withheld name; 0 exceptions on each; the two roads agree. Thief hire printed 9 times, each beside its printed house and a criminal row of its own, none at rest. The conditions a row reads are all printed for players. Rows moved only where the game master hid another bearer's services (the row passed to the next bearer, or land sales stood in for tenancy, 8 pages); nothing hidden named. No store read; every public route renders `PublicDossierView`, which refuses a dossier without its record. The default audience is 'player' in all three exports; the PDF ('owner') is built from the owner's record only. BH-5e: `viewModelBodySlices.js` byte-equal.
+
+The reader's note: on the owner's own player-view screen the Services tab answers 'player' and the Institutions tab answers 'owner'. No player is served by that screen. Asked for the two sites; leaning named limit plus a cure by the magic-shop lane while it threads the audience.
+
+Asked next: the delta 62aacc767..1c1efc497 (BH-6, BH-7) on the same chain for the two land rows, then ROUTES 4, the tail, the guard-line, the rule, the joined tree.
+
+**FAITHTIP so far (shard 2 of 4, 9 red of 11,284 on d52c329a79):** three names not on the line's lists: K12-S13 (cured at 74cb201c54), `tests/lint/mutationCoverageManifest.test.js` TOTALITY, `tests/lint/seedLoopTotality.walker.test.js` (3 loops). FAITH took both; its first reading of the manifest red is two other lanes' rows (a base-age difference), to be confirmed by name. CLOSE 2 wrote the ties and line-reds rows at 7d901b76d0; the line-reds row holds `join3.sh` shut until "LINE-REDS PUSHED".
