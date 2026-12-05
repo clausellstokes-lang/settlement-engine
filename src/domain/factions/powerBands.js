@@ -28,6 +28,17 @@ export function keepOneDominant(factions) {
 }
 
 /**
+ * THE OLD SAVE SHAPE OF THE POWERS (an open item, not a design): a roster in which every row's `power` is a word. It carries
+ * no figure at all, so there is no share to take and no band to read off one; it passes as stored until that shape is
+ * migrated. A roster with one number among the words is not this shape.
+ * @param {unknown} list the roster @returns {boolean}
+ */
+export function isOldPowerShape(list) {
+  return Array.isArray(list) && list.length > 0
+    && list.every((row) => !!row && typeof row === 'object' && typeof /** @type {{ power?: unknown }} */ (row).power === 'string');
+}
+
+/**
  * POWER WORDS (the fifteenth chair's ruling P1 of 2026-12-05): THE WORD OF EVERY POWER IS THE LADDER OF ITS STORED SHARE, then
  * one Dominant (`keepOneDominant`). The one function every writer of the word calls once the shares are final: a birth after its
  * last power write (`steps/assembleSettlement.js`, after `conserveSeatPower`), every load (`domain/normalizeSettlement.js`), and
@@ -37,7 +48,7 @@ export function keepOneDominant(factions) {
  * @template {Array<{ power?: unknown, powerLabel?: string }> | null | undefined} T @param {T} factions @returns {T}
  */
 export function powerWordsOfShares(factions) {
-  if (!Array.isArray(factions) || !factions.every((f) => f && typeof f.power === 'number' && Number.isFinite(f.power))) return factions; // PW-PREDICATE-PENDING
+  if (!Array.isArray(factions) || !factions.every((f) => f && typeof f.power === 'number' && Number.isFinite(f.power))) return factions; // the old save shape (isOldPowerShape) and a mixed family pass untouched
   for (const f of factions) f.powerLabel = powerLabelOf(f.power);
   keepOneDominant(/** @type {Array<{ power?: number, powerLabel?: string }>} */ (factions));
   return factions;
