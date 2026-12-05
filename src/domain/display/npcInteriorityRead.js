@@ -313,8 +313,8 @@ export function npcInteriority({
  * handler leads or sits in another independent criminal power (allegiance.js :: handlerNameableOf, the belt's own test,
  * read here: no second copy of the rule). The ALLEGIANCE goal lines of that pair restate the handling as a network claim
  * ("Keep Daksha Nair paid well enough to stay loyal to the Thieves' Guild.", said by the Black Circle's leader), so each
- * half (short or long) whose intent is the pair's ALLEGIANCE line is withheld: on the agent's card where the line names the
- * crossed handler, and on the handler's card where the line's target is the agent. The other half stands; the tie is left; no prose
+ * half (short or long) of the pair's own lines is withheld: on the agent's card the line that names the crossed handler,
+ * and on the handler's card the line that names that agent (read by the names the lines print). The other half stands; the tie is left; no prose
  * is rewritten; the record is untouched. A town born after D-2 holds no such pair, so the reader hands every card back
  * as it is (the same object). Every print site of a person's goal reads the person through this one function.
  * @template T
@@ -324,7 +324,7 @@ export function npcInteriority({
 export function npcGoalShownOf(settlement, npc) {
   const card = /** @type {Record<string, any> | null} */ (npc && typeof npc === 'object' ? npc : null);
   const goal = card && card.goal && typeof card.goal === 'object' ? card.goal : null;
-  if (!goal || !goal.intent || typeof goal.intent !== 'object') return npc;
+  if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
   if (!withheld || !withheld.size) return npc;
   const shown = { ...goal };
@@ -354,11 +354,11 @@ function crossedGoalHalvesOf(settlement) {
     if (!a || !handler || nameable(a.power || a.house, handler)) continue;
     const agentId = String(agent.id), handlerId = String(handler.id);
     for (const k of /** @type {const} */ (['short', 'long'])) {
-      // the agent's own line goes only where it names the crossed handler (its serve/escape lines that name only its
-      // power or its front are true of its allegiance and stand)
-      if (agent.goal?.intent?.[k]?.family === 'ALLEGIANCE' && String(agent.goal?.[k] || '').includes(String(handler.name || '\u0000'))) mark(agentId, k);
-      const hi = handler.goal?.intent?.[k];
-      if (hi?.family === 'ALLEGIANCE' && hi.target?.kind === 'npc' && String(hi.target.id) === agentId) mark(handlerId, k);
+      // the agent's line that names its crossed handler, and the handler's line that names that agent: the pair's own
+      // ALLEGIANCE lines (the serve/escape lines that name only the agent's power or front are true of its allegiance and
+      // stand). Read by the names the lines print, so no field of the goal's intent is read here.
+      if (String(agent.goal?.[k] || '').includes(String(handler.name || '\u0000'))) mark(agentId, k);
+      if (String(handler.goal?.[k] || '').includes(String(agent.name || '\u0000'))) mark(handlerId, k);
     }
   }
   CROSSED_GOALS.set(settlement, out);

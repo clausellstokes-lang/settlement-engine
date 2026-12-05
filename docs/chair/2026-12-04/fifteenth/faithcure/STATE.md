@@ -685,5 +685,23 @@ to the chair.
     with the same classes moving inside them;
   - (c) leave D-4 a named limit.
 
+## THE SHAPE DEBTS (the chair, 2026-12-05: the join's rehearsal, tests/lint/observedShapeReaders' shrink-only arm)
+
+- How to compare this arm: BY IDENTITY, never by the failing test's name. My earlier "same reds as base" compared names,
+  and this arm was red at base already, so it hid my lane's new rows.
+- At 63cd7ae2c (before D-1) the arm reads 2 violations, both another seat's:
+  - src/components/new/tabs/power/PowerStrata.jsx, "name on factions": readerChipOf (commit 08786afa49, AR-4);
+  - src/pdf/lib/headlines.js, "coveragePct on foodBalance" (the headlines lane).
+- At ef37f7d7d8 it reads 3: those two and mine, src/domain/display/npcInteriorityRead.js, "family / target on intent"
+  (D-3b).
+- CURED here, with no register row added:
+  - D-3b's door now finds the pair's lines by the names they print: the agent's line that names its crossed handler, and
+    the handler's line that names that agent. No field of the goal's `intent` is read. Counts unchanged: pre-D-2 records
+    6 lines in 5 towns and 46 in 29, all short halves; births 0.
+  - D-1's powerStrata.js :: powerDescShownOf reads the power's name through rulingPower.js :: nameOf, the module's
+    sanctioned reader, not `faction.faction || faction.name`. Its JSDoc no longer declares a `name` key.
+- After this commit the arm reads exactly the 2 of 63cd7ae2c. The chair has ruled the PowerStrata.jsx row cured in its
+  own commit; the headlines row is sent to its lane.
+
 ## Next
-Holding for the chair's ruling on D-4 (a / b / c).
+D-1, D-2, D-3, D-3b and D-4 (b) built; the branch's tip goes to the chair for the join.

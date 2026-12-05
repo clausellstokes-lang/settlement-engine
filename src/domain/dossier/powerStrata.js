@@ -614,7 +614,7 @@ export const KIND_CLAIM_LINES = Object.freeze(/** @type {Readonly<Record<string,
 /**
  * A power's description as the dossier prints it (D-1): its one-kind claim withheld where the governing power's ranked three
  * seat nobody of that kind; every other description, and every other power's, as written.
- * @param {unknown} settlement @param {{ faction?: unknown, name?: unknown, isGoverning?: unknown } | null | undefined} faction
+ * @param {unknown} settlement @param {{ isGoverning?: unknown } | null | undefined} faction
  * @param {unknown} text the description as the caller reads it (the card's `desc`, the slice's `description || desc`)
  * @returns {string}
  */
@@ -624,7 +624,7 @@ export function powerDescShownOf(settlement, faction, text) {
   const line = Object.keys(KIND_CLAIM_LINES).find((l) => desc.startsWith(l));
   if (!line) return desc;
   const kinds = KIND_CLAIM_LINES[line];
-  const name = String(faction.faction || faction.name || '');
+  const name = nameOf(/** @type {import('../rulingPower.js').RulingFaction} */ (/** @type {unknown} */ (faction))); // the one reader of a power's name (rulingPower.js :: nameOf)
   const npcs = /** @type {{ npcs?: unknown }} */ (settlement || {}).npcs;
   const three = membersByRank(Array.isArray(npcs) ? npcs : [], name).filter((c) => [1, 2, 3].includes(Number(rankIn(c, name)))).slice(0, 3);
   if (!three.length || three.some((c) => kinds.includes(String(/** @type {{ category?: unknown }} */ (c).category)))) return desc;
