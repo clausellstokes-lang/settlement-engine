@@ -13,7 +13,7 @@ const town = (houses, services = {}, extra = {}) => {
   for (const h of houses) (/Thieves|Underground/.test(h) ? own.criminal : own.other).push(row(`${h} business`, h));
   const merged = { ...own };
   for (const [k, v] of Object.entries(services)) merged[k] = [...(merged[k] || []), ...v];
-  return { tier: 'city', config: { priorityMagic: 60 }, institutions: houses.map(house), availableServices: merged, ...extra };
+  return { tier: 'city', config: { priorityMagic: 60, tradeRouteAccess: 'road' }, institutions: houses.map(house), availableServices: merged, ...extra };
 };
 const HIRE_CATEGORIES = ['employment', 'criminal'];
 const hires = (rec) => townOffersOf(rec).filter((r) => r.derived && HIRE_CATEGORIES.includes(r.category)).map((r) => `${r.name} @ ${r.institution}`);
@@ -75,8 +75,15 @@ describe('the HIRE rows', () => {
     expect(offerFamiliesOfService('Burglary')).toEqual(['thief_hire']);
   });
 
+  it('an isolated town: no pilgrim escort and no grove guide (no travellers come); the caravans\' guide still hires', () => {
+    const houses = ['Major monasteries (5-10)', 'Elder Grove Council', "Caravan masters' exchange"];
+    expect(hires(town(houses))).toEqual(['Grove guide hire @ Elder Grove Council', "Route guide hire @ Caravan masters' exchange", 'Pilgrim escort @ Major monasteries (5-10)']);
+    const isolated = town(houses, {}, { config: { priorityMagic: 60, tradeRouteAccess: 'isolated' } });
+    expect(hires(isolated)).toEqual(["Route guide hire @ Caravan masters' exchange"]);
+  });
+
   it('no mage for hire where magic does not work; the rest still hire', () => {
-    const rec = town(["Mages' guild", 'Bardic college'], {}, { config: { priorityMagic: 60, magicExists: false } });
+    const rec = town(["Mages' guild", 'Bardic college'], {}, { config: { priorityMagic: 60, magicExists: false, tradeRouteAccess: 'road' } });
     expect(hires(rec)).toEqual(['Performer hire @ Bardic college']);
   });
 

@@ -134,7 +134,8 @@ const holds = (...names) => Object.freeze(names);
  *   soldAs     — stored menu rows that already sell the same family (the row yields beside them, rule (a))
  *   notWhere   — the town's conditions that hold it back (`OfferHold`)
  *   yieldsTo   — another derived row's key: where that row prints in the town, this one does not
- *   needs      — the facts its line names (`domain/facts/factVocabulary.js` atoms), admitted through
+ *   needs      — the facts its line names (`domain/facts/factVocabulary.js` atoms: travellers on an open route, the
+ *                caravans' house, a lord above the land, a church), admitted through
  *                `domain/facts/drawDeclared.js :: filterDeclared` on the town's own facts
  * House and row names are held as keys (`namesOf`): they are names to look up, never a line the page prints.
  * @type {ReadonlyArray<DerivedOffer>}
@@ -163,13 +164,14 @@ export const DERIVED_OFFERS = Object.freeze([
   }),
   Object.freeze({
     key: 'priest_hire', name: 'Priest hire', desc: 'A priest to travel with a company. Others keep the rites.',
-    category: 'employment', family: 'priest_hire', needs: Object.freeze(['church']), notWhere: holds('faithContested'),
+    category: 'employment', family: 'priest_hire', needs: ['church'], notWhere: holds('faithContested'),
     bearers: namesOf({ 'Great cathedral': 1, 'Cathedral (10,000+ only)': 1, 'Parish churches (50-100+)': 1, 'Parish churches (10-30)': 1, 'Parish churches (2-5)': 1 }),
     needsMagic: false,
   }),
   Object.freeze({
     key: 'grove_guide_hire', name: 'Grove guide hire', desc: 'A keeper of the grove to lead travellers through wild country.',
     category: 'employment', family: 'grove_guide_hire', bearers: namesOf({ 'Elder Grove Council': 1 }), needsMagic: false,
+    needs: ['route open'],
   }),
   Object.freeze({
     key: 'thief_hire', name: 'Thief hire', desc: 'Locks, ledgers, and quiet entries. For a fee or a share.',
@@ -184,6 +186,7 @@ export const DERIVED_OFFERS = Object.freeze([
   Object.freeze({
     key: 'route_guide_hire', name: 'Route guide hire', desc: 'An experienced guide for a party or caravan.',
     category: 'employment', family: 'route_guide_hire', bearers: namesOf({ "Caravan masters' exchange": 1 }), needsMagic: false,
+    needs: ['house: caravans'],
   }),
   Object.freeze({
     key: 'performer_hire', name: 'Performer hire', desc: "A singer or player for the road or a patron's hall.",
@@ -192,6 +195,7 @@ export const DERIVED_OFFERS = Object.freeze([
   Object.freeze({
     key: 'pilgrim_escort', name: 'Pilgrim escort', desc: 'A brother or sister to travel with pilgrims.',
     category: 'employment', family: 'pilgrim_escort', bearers: namesOf({ 'Major monasteries (5-10)': 1, 'Multiple monasteries': 1 }), needsMagic: false,
+    needs: ['route open'],
   }),
   Object.freeze({
     key: 'artisan_hire', name: 'Artisan hire', desc: 'A maker to brew and mend on the road.',
@@ -204,7 +208,7 @@ export const DERIVED_OFFERS = Object.freeze([
     key: 'land_tenancy', name: 'Land tenancy', desc: 'Hold fields or a plot from the lord, for rent or service.',
     category: 'legal', family: 'land_tenancy',
     bearers: namesOf({ "Lord's steward": 1, "Lord's reeve": 1, "Lord's appointee": 1, 'Noble governor': 1, 'Royal seat': 1 }),
-    needsMagic: false, notWhere: holds('seatVacant', 'occupied'),
+    needsMagic: false, notWhere: holds('seatVacant', 'occupied'), needs: ['sovereign'],
   }),
   Object.freeze({
     key: 'land_claims', name: 'Land claims', desc: 'Claim unworked ground by clearing it. First to work it holds it.',
