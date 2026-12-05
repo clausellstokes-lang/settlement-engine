@@ -17,6 +17,9 @@ faith d52c329a79
 # cures: faithObservationFloorWf0, hookThemeDraws, K12-S1 and whatever the pre-join shards find): PICKED after the faith
 # merge, in order; one `pick <sha>` line per commit replaces this TBD when the chair sends them.
 pick TBD
+# linereds-ties: HEADLINES' judgement of AR-24's three tie reds (bar3PeopleTies 2, tailTies2Batch1 T6): a test-only re-key
+# on lane/line-reds-ties-2026-12-05 (from 449d54a17e) if stale anchors, picked here; if a defect, PDF-CURE's own debt instead.
+pick TBD
 # GUARD-LINE (PAGE-CURE, lane/guard-line-2026-12-05 from 449d54a17e; display only): joins when built and read.
 guardline TBD
 # HEADLINES' FLOOR (final): D-9a, D-9b, CL-2, CL-2's test debt. CL-3a 807f514fd7 is OUT. A TAIL (CL-3a re-keyed, CL-3b)
