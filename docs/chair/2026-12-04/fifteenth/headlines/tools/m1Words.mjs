@@ -10,7 +10,7 @@ const own = Object.fromEntries(CULTURES.map((c) => [c, new Set([...words(CULTURE
 const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const rx = (list, flags = 'i') => new RegExp(`\\b(?:${list.join('|')})\\b`, flags);
 // 1 WORSHIP: the 127 frozen words plus the church words (setting-agnostic law: foreign in every culture); druids outside celtic
-const CHURCH = String.raw`church(?:es|yard|yards|man|men)?|parish(?:es|ioners?)?|chapels?|cathedrals?|pulpits?|crusad(?:e|es|er|ers|ing)|sacraments?|sacramental|confessions?|confessed|confessor|saints?|baptism|baptized|baptised|communion|catechism|tithe-?barn`;
+const CHURCH = String.raw`church(?:es|yard|yards|man|men)?|parish(?:es|ioners?)?|chapels?|cathedrals?|pulpits?|crusad(?:e|es|er|ers|ing)|sacraments?|sacramental|confessions?|confessed|confessor|saints?|baptism|baptized|baptised|communion|catechism|tithe-?barns?|tithes?`;
 const WORSHIP_ALL = new RegExp(`${FROZEN_WORD_RE.source}|\\b(?:${CHURCH})\\b`, 'i');
 // 2 FOOD: Old-World domesticates and drinks in a Mesoamerican town; New-World crops outside it
 const OLD_WORLD = String.raw`wheat|barley|rye|oats|cattle|cows?|oxen|sheep|wool(?:len)?|goats?|pigs?|swine|pork|bacon|ham|horses?|cavalry|mules?|donkeys?|chickens?|hens?|ale|beer|mead|wine|vineyards?|grapes?|olives?|cheeses?|butter|dairy|milk|apples?|cabbages?|hops|mutton|lamb|beef|veal|stables?|horsemen|plough(?:s|men|man)?|plow`;
