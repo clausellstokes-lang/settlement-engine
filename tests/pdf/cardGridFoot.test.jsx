@@ -113,23 +113,34 @@ async function layOut(Chapter, { settlement, vm, voices }) {
   return layout;
 }
 
+/** One grid's arm: every town's chapter laid out, every unbreakable card's texts judged. */
+async function armOf(exportName) {
+  const mod = await import(`../../src/pdf/sections/${exportName}.jsx`);
+  const faults = [];
+  let cards = 0;
+  let texts = 0;
+  for (const [settType, seed] of TOWNS) {
+    const town = await townOf(settType, seed);
+    const seen = squeezedTexts(await layOut(mod[exportName], town));
+    cards += seen.cards;
+    texts += seen.texts;
+    faults.push(...seen.out.map((f) => `${seed} ${f}`));
+  }
+  return { faults, cards, texts };
+}
+
+// Two plain tests, not a table: tests/lint/sovereigntyLightingContract.walker.test.js freezes the files that park on `each`.
 describe('PDF-FOOT: no card in a two-card grid is squeezed at a page foot', () => {
-  test.each([
-    ['Institutions', 'Institutions'],
-    ['Notable NPCs', 'NotableNPCs'],
-  ])('%s: every card keeps the height its lines need, over seven towns', async (_label, exportName) => {
-    const mod = await import(`../../src/pdf/sections/${exportName}.jsx`);
-    const faults = [];
-    let cards = 0;
-    let texts = 0;
-    for (const [settType, seed] of TOWNS) {
-      const town = await townOf(settType, seed);
-      const seen = squeezedTexts(await layOut(mod[exportName], town));
-      cards += seen.cards;
-      texts += seen.texts;
-      faults.push(...seen.out.map((f) => `${seed} ${f}`));
-    }
+  test('Institutions: every card keeps the height its lines need, over seven towns', async () => {
+    const { faults, cards, texts } = await armOf('Institutions');
     // The walk saw the cards it judges: a chapter that stopped printing them cannot pass by having nothing to read.
+    expect(cards).toBeGreaterThan(TOWNS.length);
+    expect(texts).toBeGreaterThan(cards);
+    expect(faults).toEqual([]);
+  }, 300_000);
+
+  test('Notable NPCs: every card keeps the height its lines need, over seven towns', async () => {
+    const { faults, cards, texts } = await armOf('NotableNPCs');
     expect(cards).toBeGreaterThan(TOWNS.length);
     expect(texts).toBeGreaterThan(cards);
     expect(faults).toEqual([]);
