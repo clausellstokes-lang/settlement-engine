@@ -37,7 +37,7 @@ clean() { [ -z "$(git status --porcelain)" ] || { log "dirty tree"; exit 3; }; }
 [ "$(git rev-parse --abbrev-ref HEAD)" = "lane/close-2026-12-02" ] || { log "not on lane/close-2026-12-02"; exit 2; }
 [ -L node_modules ] && { log "node_modules is a symlink"; exit 4; }
 case "$SCRATCH" in "$ROOT"*) log "JOIN_SCRATCH is inside the repository"; exit 2;; esac
-grep -q TBD "$SHAS" && { log "the shas file still holds TBD"; exit 2; }
+grep -v "^#" "$SHAS" | grep -q TBD && { log "the shas file still holds TBD"; exit 2; }
 
 # ONE TREE AT A TIME (the chair's ruling of 2026-12-05, FAITH-CURE's experiment): the executed-corpus walkers
 # (writerReach, observedShapeReaders, the news / prose contracts) interfere when two trees run them at once on one machine.
@@ -71,7 +71,7 @@ clean
 step 1 line-lint lint_names "$ROOT" "$SCRATCH/lint-line.txt" || true
 i=1
 while read -r name sha; do
-  [ -z "$name" ] && continue; i=$((i + 1))
+  case "$name" in ""|\#*) continue;; esac; i=$((i + 1))
   if [ "$name" = "pick" ]; then
     [ "$i" -lt "$FROM" ] && continue
     step "$i" "pick $sha" git cherry-pick -x "$sha" || { log "STOP: the pick $sha does not apply"; exit 1; }

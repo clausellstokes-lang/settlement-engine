@@ -1,0 +1,19 @@
+# THE THIRD JOIN'S PLAN OF RECORD (the chair, 2026-12-05): merges in this order, then picks in this order. A seat whose
+# final sha has not been sent stays TBD, and join3.sh refuses to run while any line holds it.
+# tie-veil FINAL (the security reader: D-10c STANDS; 214's md5 sanitizer 359dc047, carry-tie-role 380c4460,
+# apply-member-overrides 3d3152f7).
+tieveil ca043cc39043517b47de80f3c31eca72988680a4
+# LIVE: migration 215; pendingChainHeads; its proofs re-run on the joined 214.
+live 6967dfa2d0
+# buy-hire is merged BEFORE pdf-cure (pdf-cure merges buy-hire's BH-1): its "BH BUILT" sha.
+buyhire TBD
+# the magic-shop lane's final (D-13b, ROUTES 4, MS-1's rule, the Novoichi cure).
+pdf TBD
+# FAITH's final (D-4 FLOOR 0c4a1e1c46 + the two lint debts + the fixtures).
+faith TBD
+# HEADLINES' FLOOR (final): D-9a, D-9b, CL-2, CL-2's test debt. CL-3a 807f514fd7 is OUT. A TAIL (CL-3a re-keyed, CL-3b)
+# is added only if the chair sends it before the join's instruction.
+pick 8b27fac4c4
+pick 636ad85a4d
+pick 246ef68188
+pick 4c2eb50970
