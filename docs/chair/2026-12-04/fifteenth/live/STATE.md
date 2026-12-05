@@ -14,7 +14,8 @@ The guarantees only. The receipts: `LIVE-REPORT.md` beside this file.
 - 215's answer minus `live`, `$veil.at` and `$veil.mode` is byte-equal to 214's, for a visitor, a signed-in user
   and the owner; `live` is false on every row until a game master turns it on. The link's page, on the new client
   and on production's, renders the same with `$veil.at` and `$veil.mode` absent.
-- A save is never failed by the comparison. Above 1,000,000 bytes (the row's town or narration as text) the
-  comparison is skipped and the stamp stays: an open page then takes that save at a later change it prints, or at
+- A town whose switch is off runs no comparison on any save. On a live town, an error the comparison raises
+  that can be caught leaves the stamp as it was and the save goes on; above 1,000,000 bytes (the row's town or
+  narration as text) the comparison is skipped and the stamp stays: an open page then takes that save at a later change it prints, or at
   a reload.
 - The private stamp table has row level security on and no policy; no client role reads or writes it.

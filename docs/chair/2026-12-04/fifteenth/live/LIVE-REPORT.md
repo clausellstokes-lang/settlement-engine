@@ -41,8 +41,8 @@ Built on `lane/live-page-2026-12-05` from `fa91ca02`. Three units, one commit ea
 - `_party_live_stamp()`: AFTER INSERT/UPDATE, SECURITY DEFINER, `search_path = public, pg_temp`. A new stamp
   when the switch turns on, the link, name, tier or owner change, or what the row function serves differs
   between OLD and NEW (both by the chain as it stands, in the same statement; skipped when no column it reads
-  changed). Nothing is stored to compare against. A failure inside the comparison leaves the stamp and never
-  fails the save. Above 1,000,000 bytes (the row's town or narration as text, OLD or NEW) the comparison is
+  changed). Nothing is stored to compare against. An error the comparison raises that can be caught
+  leaves the stamp and the save goes on. Above 1,000,000 bytes (the row's town or narration as text, OLD or NEW) the comparison is
   skipped and the stamp stays. Switched off or unlinked: the private row is deleted (a later on draws a fresh
   stamp).
 
@@ -127,8 +127,8 @@ unverified: the owner's read below should show at least 8 s (twice the bound's P
   p.pronamespace where n.nspname = 'public' and p.proname in ('get_unlisted_dossier',
   'get_unlisted_dossier_version', '_party_live_stamp', '_party_link_served');`):
   `get_unlisted_dossier(text)` 574418e3a6e6a39e392da3729b67ad6b · `get_unlisted_dossier_version(text)`
-  fb011e770598dd4ed78ecdb437137648 · `_party_live_stamp()` 463562f8b05578f6fd06a0d8cfa9ea18 ·
-  `_party_link_served(settlements)` d42176e0eca74e18809fac80771b9222.
+  fb011e770598dd4ed78ecdb437137648 · `_party_live_stamp()` 13d9d860e925837a1c55eced584b21fd ·
+  `_party_link_served(settlements)` d42176e0eca74e18809fac80771b9222 (the FINAL values follow the third join).
 - `select has_function_privilege('anon', 'public.get_unlisted_dossier_version(text)', 'execute');` → true;
   the same for `public._party_link_served(public.settlements)` → false.
 - `select count(*) from public.settlements where party_live;` → 0.

@@ -32,7 +32,8 @@
 --       statement; skipped when no column it reads changed). Nothing is stored to compare against,
 --       so a later change to the chain cannot make a save that serves nothing new move the stamp.
 --       Switched off or unlinked: the private row is deleted, so the next on draws a fresh stamp.
---       A failure inside the comparison leaves the stamp as it was and never fails the save. Above
+--       An error the comparison raises that PL/pgSQL can catch leaves the stamp as it was and the save
+--       goes on (it is not failed by that error). Above
 --       PARTY_LIVE_COMPARE_MAX_BYTES (1,000,000 bytes of the row's town or narration, as text: about
 --       twice the largest town the generator makes at its largest tier, 474,766 bytes measured on
 --       2026-12-05) the comparison is skipped and the stamp stays: an open page then takes that save
@@ -191,7 +192,7 @@ begin
         -- both by the chain as it stands, in this statement: nothing stored to go stale
         v_move := public._party_link_served(old) is distinct from public._party_link_served(new);
       exception when others then
-        v_move := false; -- the stamp stays; the save is never failed by its stamp
+        v_move := false; -- a caught error leaves the stamp; the save goes on
       end;
     end if;
   end if;
