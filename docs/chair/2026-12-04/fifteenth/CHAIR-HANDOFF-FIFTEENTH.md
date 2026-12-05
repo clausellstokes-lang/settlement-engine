@@ -3443,3 +3443,14 @@ PAGE-CURE's answer to the chair's question of 14:02 UTC: its two display sites s
 **Decided, by the owner's bar (good enough; a force may quietly break some things):**
 - IN THIS RELEASE if built by 17:00 UTC, display only, no birth moved (unit FORCED-A, HEADLINES, `lane/forced-2026-12-05` from the tail's tip): family (2); one quiet line on the owner's Institutions tab for each force the world refused, read from the judgment the history page already holds; one line of help text beside the control where a house is forced.
 - NOT in this release: families (1), (3) and (4) live in generator or chain files and move births or labels of ordinary towns; (5) and (6) are named limits. FAITH is measuring how often (1), (3) and (4) occur in NATURAL towns; above 5 of 600 it is a defect of ordinary towns and is ruled separately.
+
+### 14:17 UTC on 2026-12-05: FORCED: the generator-side contradictions do NOT occur in ordinary towns (FAITH, all CONFIRMED); one CORRECTION to the scope of FORCED-A
+
+**Natural births** (600 Create births at 449d54a17e, ACCEPT A's config, plan row w1-town-1, tier by i % 6, seeds ar28-create-0..599, no toggle):
+- (a) the town or city watch sentence with no watch house on the roster: **0 of 600** (towns 0 of 100, cities 0 of 100, metropolises 0 of 100).
+- (b) "No watch or patrol stands here; …" beside a garrison, militia, watch or mercenary house: **0 of 600**.
+- (c) the chain labelled "Black market (operational)" with no house named exactly "Black market": 140 of 600, and in all 140 a house of the chain's own ladder prints on the same page (Front businesses, a fence or a thieves' guild in 131; a Black market bazaar in 9). The label is the trade's name; no defect in ordinary towns.
+- (d) the thorp "No clergy" lines beside a natural staffed house of worship: 0 (28 natural thorps print such a line; the only worship rows beside them are an unstaffed Wayside shrine and "Access to parish church", where the line is true).
+So families (1), (3) and (4) are defects of forced towns only. Nothing more of them in this release; after the deploy with the other forced-town work.
+
+**CORRECTION:** the 14:15 entry called family (2) (the thorp burial ground's lines) display only. HEADLINES found the lines are drawn AT BIRTH (`generators/steps/institutionDescDraw.js`; `assembleSettlement.js :: readHouseDescsLate`). Ruled measure first: the excludes on a scratch tree, births byte-compared on the natural 600, the golden's 525, the fence's 360 and the hooks' 60; 0 moved in all four → built into FORCED-A as a generation-file change that moves no stored figure; any natural birth moved → not in this release. FAITH's (d) makes 0 likely for the natural 600 if the atom does not count a shrine. Pieces (2) and (3) of FORCED-A (the refused-force line on the owner's Institutions tab; the help text) are built first, by 17:00 UTC.
