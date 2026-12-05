@@ -160,3 +160,13 @@ were re-read.
   by execution on the line's tip 1665d9ed6d (one run at a time; a first run stopped by me as too slow and replaced by a
   faster copy of the same measure), by message only (nothing of it is written here). Its second part waits for
   HEADLINES' tail.
+  About 11:46 the chair's D-13b (lane/pdf-cure-2026-12-04 at 78793d9b90) and BH-5 (lane/buy-hire-2026-12-05 at 62aacc767)
+  acknowledged by message. 11:46-12:14 D-13b read on its own tree, one run at a time: the stamp's income-mix sentence
+  against the same desk drawn on the page's record at rest (600 births, before and after), the lens's wording, the three
+  defence units' wording whole, the amended equality test (its own expression on constructed lines, both test files at the
+  tip, one mutant of my own in scratch, restored byte-equal), the shadow-economy line on 60 rendered players' tabs. A
+  finding was sent to the chair by message during it (nothing of it is written here). About 12:14 the word sent by
+  message.
+  12:17-13:12 BH-5 read on its own tree, one run at a time: the reader and its table, every caller and the audience
+  default, the two real routes as anon on my PGlite chain of that tree (16 towns, 312 pages; a first, heavier run stopped
+  by me as too slow and replaced by a lighter one). About 13:14 the word sent by message: STANDS, with one note.
