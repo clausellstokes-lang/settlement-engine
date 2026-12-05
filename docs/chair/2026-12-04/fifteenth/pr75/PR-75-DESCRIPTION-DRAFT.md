@@ -303,7 +303,7 @@ Each is true at the line's tip and is not cured in this release.
 7. **Your own page's Foundations grades** for "Criminal opportunity" and "Law & order" stand against the page's own safety label in 8 of 700 towns (production: 26 of 700).
 8. **The Viability Outlook's "keeps order"** prints beside a printed "Unsafe" in 1 of 700 towns, the same on your page and the shared one. Production prints the fact in none.
 9. **The PDF's contents skip from section 15 to 17** where section 16 does not print (cosmetic).
-10. **A line saying one kind governs** ("Mages govern…", "A senate of senior mages…", "Wealthy merchants hold exclusive power…", and the military, clergy and guild lines) prints beside a "who runs this town" three that seats nobody of that kind in 11 of 600 towns (15 with the kind dials high). New on this line: production has no ruling three. In a further 100 towns the three is a mix of that kind and others. The cure is a table of line to kind; after the deploy.
+10. [CHAIR: struck: the "one kind governs" limit is cured as D-1 (655ed72a5d); renumber and move to section 4.3 at the third join.]
 
 Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b), and the raw "Active threat:" key on your own page (cured as AR-25c). NL-7 was never opened (AR-7b built).
 

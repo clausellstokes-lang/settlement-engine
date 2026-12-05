@@ -2252,3 +2252,19 @@ The reader read shape A on 3f263f5d4's chain in its own harness (detail by messa
 - **Opened as D-13 (PDF-CURE):** AR-2b's own aim fails on the players' page in 1 of 400 births: the public economy stamp is composed from the full record, so its export posture counts what the owner's page prints. Not worse than production; nothing beyond the wire today. Cure named by the reader: the public composition counts off the veiled record, as AR-1's defense desk does. Sent with D-8's reader in the same unit.
 - **Caution, made a condition of D-10b(i) and D-10a:** once served data is cut to what the page prints, a stamp composed from the full record becomes the only home of what it counts; PAGE-CURE sweeps every stamped site against each cut and reports the count.
 - NOT CHECKED by the reader: tests/lint and the typechecks on the join; edited text beyond these births; anything hosted.
+
+## 03:40 UTC on 2026-12-05: D-1 BUILT 655ed72a5d (FAITH-CURE)
+
+One table and one reader in `powerStrata.js`: `KIND_CLAIM_LINES`, keyed by the generator's own 12 claim sentences, and `powerDescShownOf`. The governing card's claim sentence is withheld where the ranked members the card prints (its first, second and third) hold no card of the claimed kind; a mix keeps its line; the rest of the description stands; no word added. Withholding, not a variant: these lines are not drawn from a pool. All figures the seat's run.
+
+| | defaults | kind dials |
+|---|---|---|
+| flat cases | 11 → 0 | 15 → 0 |
+| mixes moved | 0 of 100 | 0 of 122 |
+| other powers' descriptions moved | 0 | 0 |
+| governing card left with no description | 3 | 8 |
+
+Print sites: the Power tab card (owner's page and players' page) and the PDF / Foundry power slice. Named, not routed: ChroniclePanel's "Powers" list (the AI chronicle; no ranked three). Red at 05013bf60c (4 of 5); four mutants red; Huajin, Khānoasis and Ripavetum re-rendered, Novoichi (a mix) kept. Stored figure named, not refreshed: safetyReaderBytes (3233 surfaces moved; the same count at 05013bf60c).
+- Asked: what the card prints where it is left with no description (3 / 8): it must read whole; a hole is cured in the same reader as a follow-up.
+- A note for D-4 from the seat: the generator reads "of the kind" by HOUSE kind (a librarian's or a sage's house counts as arcane); D-1 reads the card's category (where they are "other"). D-1 errs to withhold.
+- The named limit "a one-kind-governs line beside a ruling three with nobody of that kind" is CURED; strike it from the PR draft's section 10.
