@@ -402,7 +402,7 @@ describe('GUARD-LINE CENSUS: the whole players\' page at rest', () => {
     expect(hits).toEqual([]);
   }, 600000);
 
-  test('the shadow-economy block, whose lines the owner opens, does not render on a players\' page at rest', () => {
+  test('the shadow-economy block does not render on a players\' page at rest', () => {
     const SHADOW_HEAD = 'Shadow Economy:';
     const shownToPlayers = [];
     let ownerShows = 0;
