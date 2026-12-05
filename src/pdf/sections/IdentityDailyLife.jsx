@@ -283,7 +283,12 @@ export function IdentityDailyLife({ settlement, narrativeMode, vm, stateProse })
                     ? 'What is grown here and brought in falls short of what people eat each day, so some households eat less than they need.'
                     : d.foodBalance.surplus > 0
                       ? 'More is grown and brought in than people eat each day. The local food supply is reliable.'
-                      : 'Production and need are in balance. The settlement feeds itself, with nothing spare against a bad year.'}
+                      // PDF-CURE AR-18 (the fifteenth chair's ruling, 2026-12-04; ACCEPT B STOP 5; VETOABLE wording): the
+                      // balance is struck after imports, so a town that buys food in is level by what it brings in, not
+                      // self-fed; it says so in its siblings' words. A town that imports nothing keeps "feeds itself".
+                      : d.foodBalance.importCoverage > 0
+                        ? 'What is grown here and brought in meets what people eat each day, with nothing spare against a bad year.'
+                        : 'Production and need are in balance. The settlement feeds itself, with nothing spare against a bad year.'}
                 </Text>
               </Callout>
             )

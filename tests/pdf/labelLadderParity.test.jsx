@@ -792,10 +792,14 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     );
   });
 
-  test('the institutions chapter says IMPAIRED, REDUCED and VULNERABLE at three registers, each correct', () => {
-    // ⛔ THE SAME CLASS, ONE CHAPTER WIDE. `Institutions` prints these words three ways:
-    //   RUNG 2  the StatStrip COUNT COLUMNS — 'Impaired' / 'Degraded' / 'Vulnerable' are
-    //           the NAMES of the figures beneath them, sentence case on `type.label_plain`.
+  test('the institutions chapter says IMPAIRED, REDUCED and VULNERABLE at two registers, each correct, and not at the strip', () => {
+    // ⛔ THE SAME CLASS, ONE CHAPTER WIDE. `Institutions` prints these words two ways, and RUNG 2 names its figures:
+    //   RUNG 2  the StatStrip's COLUMN NAMES — 'Total' / 'Categories', sentence case on `type.label_plain`.
+    //           PDF-CURE AR-16 (the fifteenth chair's ruling, 2026-12-04): the strip's 'Impaired' / 'Degraded' /
+    //           'Vulnerable' count columns are WITHHELD. They counted `inst.status`, a field no birth writes, so they
+    //           printed 0 / 0 / 0 beside a tab that tags houses (323 of 600 births). The three words are pinned ABSENT
+    //           at this rung; the rung's three columns return when a truthful reader of the tab's house tag exists
+    //           below src/components.
     //   RUNG 3  the card's STATUS PILL (Institutions.jsx:~213) — `cap(status)` on
     //           `type.pill`, which declares no transform.
     //   COUNT   the category header's tags — "1 impaired", "1 reduced", "1 vulnerable",
@@ -839,14 +843,20 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
 
     expect(apartWords.length, 'the institutions chapter rendered no text at all')
       .toBeGreaterThan(20);
-    // RUNG 2, alone: the count columns, once each, as words.
+    // RUNG 2, alone: the strip's columns, once each, as words; the three status columns ABSENT (AR-16).
+    for (const column of ['Total', 'Categories']) {
+      expect(
+        countOf(apartWords, column),
+        `the StatStrip column "${column}" is not printing exactly once as a field name`,
+      ).toBe(1);
+      const leaf = apart.find((l) => rendered(l) === column);
+      expect(leaf.transform, `the strip column "${column}" is shouting again`).not.toBe('uppercase');
+    }
     for (const column of ['Impaired', 'Degraded', 'Vulnerable']) {
       expect(
         countOf(apartWords, column),
-        `the StatStrip count column "${column}" is not printing exactly once as a field name`,
-      ).toBe(1);
-      const leaf = apart.find((l) => rendered(l) === column);
-      expect(leaf.transform, `the count column "${column}" is shouting again`).not.toBe('uppercase');
+        `the StatStrip printed "${column}" as a count column again: it reads a field no birth writes (AR-16)`,
+      ).toBe(0);
     }
     // RUNG 3, alone: the status pill, once per non-healthy card, through `cap`.
     for (const pill of ['Critical', 'Productive', 'Stable']) {
@@ -867,10 +877,10 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     for (const word of ['Impaired', 'Degraded', 'Vulnerable']) {
       expect(
         countOf(bothWords, word),
-        `"${word}" should reach this page TWICE — once as a StatStrip count column (rung 2)`
-        + ' and once as a card status pill (rung 3). A by-word walker sees one string and'
-        + ' cannot tell which is which, which is why both are pinned by site here.',
-      ).toBe(2);
+        `"${word}" should reach this page ONCE — as a card status pill (rung 3), and NOT as a`
+        + ' StatStrip count column (rung 2, withheld by AR-16). A by-word walker sees one string and'
+        + ' cannot tell which is which, which is why the sites are pinned here.',
+      ).toBe(1);
     }
     // THE COUNT REGISTER, and REDUCED's only home. 'Degraded' names the column; the tag
     // beside it renames the same number 'reduced' for a reader, in lower case inside a

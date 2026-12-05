@@ -1,0 +1,344 @@
+# PDF-CURE — STATE (the fifteenth chair's builder seat; branch `lane/pdf-cure-2026-12-04`)
+
+Base: `cead7ba52565ca7926de1a5db6048ce2598b109e` (lane/close-2026-12-02's tip where the container started). Started 18:35 UTC 2026-12-04.
+
+Measurement: 600 births, 100 each of thorp, hamlet, village, town, city, metropolis, seeds `pdfcure-<tier>-<i>`, the Create
+page's defaults born as ACCEPT B's tools birth them (DEFAULT_CONFIG, the generate lane's riders, `_randomizePriorities`), read
+through `printRecordOf(normalizeSettlement(town), owner)` and `buildViewModel`, the three chapters rendered to their text
+(scratch tools, outside the repository). Re-renders: ACCEPT A's own `tools/pdf.render.jsx` (draft_brief and canon_dossier).
+
+## AR-14 — the PDF sells what it says is abandoned (CONFIRMED)
+
+- MEASURED (base): 10 of 600 PDFs list a venture-marked service as plain buyable (hamlet 1, village 3, town 4, city 2).
+  Marks met: "Abandoned: a failed venture." 4 rows in 3 towns; "Failing: a failed venture." 9 rows in 7 towns. The PDF's
+  print record and the owner's page give every row the same mark (0 differences).
+- CLASSED: "Abandoned" = cannot be bought (not counted); "Failing" = the venture still trades (mark carried, counted).
+  These are the only two marks `supplyStory.js :: ventureMarkText` gives.
+- CURE: `src/pdf/sections/Services.jsx`: each pill carries the mark the page's gate gives the row
+  (`shortOnPage` → `crisisStoppedRow.js :: rowShortOf`, i.e. `ventureMarkText`'s words) as `Name (mark)`, after any door
+  word; the "N buyable" figure leaves out the "Abandoned" rows; the category figure counts only categories with something
+  buyable. No new wording. Each category card's own "N options" count is unchanged (not in the ruling: asked of the chair).
+- RED FIRST: `tests/pdf/pdfCureServicesVenture.test.jsx`, 3 tests, all 3 red on the base file, green after; mutants
+  (the unbuyable set emptied: 2 red; the mark dropped from the pill: 3 red).
+- NOVOICHI (w1-town-1, fingerprint 7db629931ea65ff3, both variants): before "34 buyable across 8 categories", "Fired brick",
+  "Roof tiles" bare; after "32 buyable across 8 categories", "Fired brick (Abandoned: a failed venture.)",
+  "Roof tiles (Abandoned: a failed venture.)".
+- AFTER (600): the PDF's figure equals the rows less the abandoned in all 600; the category figure moved in none.
+- Neighbouring tests run by name, green: 12 files, 153 tests (the Services readers in tests/pdf and the lint walkers).
+- Stored figures moved: none found (no view-model slice touched; `goldenViewModel` unread by the change).
+
+AR-14 pushed at ac50831f5f, hook green; reported to the chair.
+
+## AR-16 — the institutions health strip always reads 0 / 0 / 0 (CONFIRMED; THE FALLBACK)
+
+- WHY THE FALLBACK: the tab's tag is `InstitutionsTab.jsx :: houseStatus` + `statusOf` over
+  `setsWithMarkedHousesWorse(computeChainSets(...))`, where `computeChainSets` lives in `src/components/new/tabHelpers.js`
+  (the print may not import src/components: tests/architecture/layerBoundaries.test.js), plus the tab's per-house join
+  (`institutionsWithServices`): more than one function and its helper.
+- MEASURED (base): 600 of 600 PDFs print 0 / 0 / 0; in 323 of them the tab tags at least one house.
+- CURE: `src/pdf/sections/Institutions.jsx`: the strip prints "Total N · Categories N"; the three counts are withheld.
+  `servicesSlice` is untouched (its `totals` three counts now have no reader: the chair may rule them out; doing so moves
+  the view-model golden).
+- RED FIRST: `tests/pdf/pdfCureInstitutionsStrip.test.jsx` (Palaiopetra, Novoichi; each asserts the tab tags houses there):
+  2/2 red on base, green after; mutant (one count put back): 2/2 red.
+- RE-RENDERED (both variants, same fingerprints): Palaiopetra (w1-town-5, ebf2fab1e2a606d9) "Total 35 · Categories 8 ·
+  Impaired 0 · Degraded 0 · Vulnerable 0" → "Total 35 · Categories 8"; Novoichi "Total 24 · Categories 6 · 0 · 0 · 0" →
+  "Total 24 · Categories 6".
+- AFTER (600): the three counts absent in all 600.
+- RED ONLY BECAUSE OF THIS NAMED CHANGE (not weakened, not edited; the chair's to rule):
+  `tests/pdf/labelLadderParity.test.jsx` › "the institutions chapter says IMPAIRED, REDUCED and VULNERABLE at three
+  registers, each correct": its rung-2 arm pins the strip's Impaired / Degraded / Vulnerable columns, on a hand-built slice.
+- Neighbouring tests by name (the 13 files that read sections/Institutions, and layerBoundaries): 181 passed, that 1 red.
+
+AR-16 pushed at ad376b2b31, hook green; reported to the chair.
+
+## AR-18 — "The settlement feeds itself" in a town that imports a third of its food (CONFIRMED)
+
+- MEASURED (base): the level branch prints in 218 of 600; 200 of them import (import share of need 0.2%–53.6%; thorp 4,
+  hamlet 1, village 13, town 52, city 60, metropolis 70); 18 level towns import nothing.
+- WORDING (VETOABLE, for the owner's veto list), the level branch where the balance's `importCoverage` > 0:
+  OLD "Production and need are in balance. The settlement feeds itself, with nothing spare against a bad year."
+  NEW "What is grown here and brought in meets what people eat each day, with nothing spare against a bad year."
+  (its siblings' "What is grown here and brought in" / "what people eat each day", and the old sentence's tail). A level
+  town that imports nothing keeps the old sentence.
+- CURE: `src/pdf/sections/IdentityDailyLife.jsx`, the one branch.
+- RED FIRST: `tests/pdf/pdfCureFoodBalanceImports.test.jsx`, 3 tests (Uaxachuitz red on base; two keep cases green on
+  both); mutants `importCoverage < 0` and `>= 0`: 1 red each.
+- UAXACHUITZ (ACCEPT B W3-3, fingerprint f1fcb26986f58f14, both variants; ACCEPT B's own tool, imports pointed at this
+  tree): 01 "FOOD BALANCE Produced 6710 · Needed 9582", "What the city consumes, it cannot fully produce."; 07 "The city
+  grows only part of what it eats; the rest comes in from the farms around it and from trade."; 15 before "Production and
+  need are in balance. The settlement feeds itself, ..." → after "What is grown here and brought in meets what people eat
+  each day, with nothing spare against a bad year." The only line of either PDF's text that moved.
+- AFTER (600): "feeds itself" while importing in 0; printed with no imports in 18 (unchanged).
+- Neighbouring tests by name (the 15 files that read sections/IdentityDailyLife, the presumedThings walker and its
+  sibling): green but for AR-16's named labelLadderParity arm.
+
+AR-18 pushed at e37594de32, hook green; reported to the chair.
+
+## THE CHAIR'S RULINGS ON THE QUESTIONS (2026-12-04)
+
+- AR-14 accepted as built, the classing too. AR-14c (89b2055083): each category card's "N options" follows the same
+  rule; a card left with none prints the section's own empty count ("0 options", as the chapter's figure prints 0) over
+  its marked rows. Red first (Novoichi's card and an emptied card red on AR-14's file; the failing case green on both);
+  mutant (failing rows dropped too) reds the failing case. 11 neighbouring Services files green (143 tests).
+- AR-16 accepted by the fallback. FOR THE VETO LIST, the strip: OLD "Total N · Categories N · Impaired 0 · Degraded 0 ·
+  Vulnerable 0" → NEW "Total N · Categories N".
+- AR-16b: `tests/pdf/labelLadderParity.test.jsx`, the institutions arm, amended by the ruling: rung 2 now pins the
+  strip's Total and Categories (once each, not shouted) and the three status words ABSENT there; pass B pins each status
+  word ONCE (the pill) instead of twice; the card pill and category tag registers untouched; no arm dropped. The title
+  said "at three registers", now false, so it reads "at two registers, each correct, and not at the strip". Reds on the
+  pre-AR-16 strip and on a count put back.
+
+## AFTER DEPLOY (named, left by ruling)
+
+- `servicesSlice`'s `totals.impaired / degraded / vulnerable` and its `categoryHealth`, and the Institutions chapter's
+  category header count tags, read `inst.status`, which no birth writes: unread or never printed. The strip's true counts
+  need the chain-set reader (`tabHelpers.js :: computeChainSets` and the tab's `houseStatus`) lifted below src/components.
+
+AR-14c and AR-16b pushed at 304d1be7fb, hook green; reported.
+
+## AR-22 — "Watch to population 0.4" beside "about one for every hundred people" (CONFIRMED)
+
+- MEASURED over the whole PDF element tree (canon_dossier, phase draft, ACCEPT A's props; 600 births): the label printed in
+  600 of 600 Defense strips. After: 0 of 600.
+- CURE: `src/pdf/sections/DefenseSecurity.jsx`, that one row entry only: the stat is ABSENT (the Overview's cure). The
+  chapter states the fact in words in its Safety tile and guard assessment, and the Overview prints the worded reading
+  (`Overview.jsx :: enforcementWords`); a sentence in a stat cell was the only other form.
+- FOR THE VETO LIST: the readiness strip OLD "Readiness · Safety · Watch to population N · Food resilience N" → NEW
+  "Readiness · Safety · Food resilience N".
+- RED FIRST: `tests/pdf/pdfCureDefenseWatchRatio.test.jsx` (Uaxachuitz, Novoichi; the figure is in hand in both): 2/2
+  red on base, green after; mutant (the figure back under another label): 2/2 red.
+- UAXACHUITZ (fingerprint f1fcb26986f58f14, both variants): "Fortress · Unsafe · 0.4 · 63" → "Fortress · Unsafe · 63",
+  the only lines that moved.
+- STORED FIGURE MOVED, NAMED, NOT REFRESHED: `tests/ui/safetyReaderBytes.base.json` (read by
+  `tests/ui/safetyReaderBytes.test.jsx`): every one of its 300 towns' `pdf.defense` hash moves. The test is ALREADY RED on
+  the base cead7ba525 (3173 surfaces listed, 261 of them pdf.defense: the pin predates this base); with AR-22, pdf.defense
+  lists all 300. The other 19 files that read sections/DefenseSecurity: green.
+
+## AR-25 — raw keys in the PDF (MEASURED; nothing in this seat's files)
+
+- MEASURED over the whole PDF element tree, every lower_case_with_underscore token, by section: 600 births: NO
+  resource/good key (RESOURCE_DISPLAY_LABELS or the goods catalogue) prints anywhere. ACCEPT A's ten: one,
+  Palaiopetra's `NotableNPCs` motivation "Win those who govern here over to bringing mountain_timber in for the work at
+  the docks.", a person's goal written at birth by `src/generators/people/goals.js` (`resourceFill`, the `want` cell
+  over `goodsNeededNotBroughtIn`): not this seat's file, sent to the chair.
+- ALSO FOUND (not goods): `SystemStateSnapshot` "Active threat: under_siege" (8) / "plague_onset" (9) in 17 of 600: not
+  this seat's file, sent to the chair.
+
+AR-22 pushed at 18ac36918f, hook green; AR-22 and AR-25 reported.
+
+## AR-14b — the abandoned house that is also working (MEASURED; PROPOSED; nothing built)
+
+- MEASURED (600 births + ACCEPT A's ten; whole PDF tree): 11 venture towns (4 Abandoned, 7 Failing). The mark comes from
+  the birth's pick (`supplyStory.js :: ventureAtBirth`: the only house using a material the town never had and does not
+  buy; read back by `houseInputAtHand.js :: ventureHouseOf`). A chain "runs" by `computeActiveChains`: its resource on the
+  land list (or bought, or a substitute) and ANY roster house its keyword patterns match (`matchedInsts`), whatever that
+  house's own input.
+- (1) A chain prints through a marked house in 4 towns: Abandoned 3 (Novoichi "Stone & Construction" running, no word,
+  EXPORT, its ONLY house the Brickmaker; pdfcure-village-21 "Brewing & Malting" Running, EXPORT, only house the Cooper, and
+  "Livestock & Dairy" Vulnerable with two other houses; pdfcure-city-16 "Salt & Preservation" Entrepôt, EXPORT, only house
+  the Salt works), Failing 1 (pdfcure-town-40 "Livestock & Dairy" Running, with the Stable district). In the three
+  abandoned cases the CHAIN is wrong, not the mark: the mark's material (clay, timber, salt) is absent by the same reader
+  (`inputAtHandCore`), and the chain's own input is worked by no house (the page itself says "No one here works the stone
+  near Novoichi").
+- (2) The marked house's keeper appears in relationship or hook lines in all 4 abandoned towns; lines presuming a live
+  trade in 2 clearly (Novoichi: clients, position, the hook's buy-out offer; pdfcure-city-20: "holds the licence ... the
+  profit is split") and 1 weakly (city-16: "controls a supply he needs"). A failing house still trades, so its lines stand.
+- (3) "A visitor ... may find a workshop ready to work and waiting on goods ..." prints in 1 of the 11 (Novoichi). It is
+  DS-GEN-18's STALLED pool (`generalStateProse.js :: craftReasonPoolKey`) on a chain with `upstreamMissing`: Novoichi's
+  `weapons_armor` (Blacksmiths, missing smelting). It is true of its own chain and reads no venture.
+- PROPOSAL (sent to the chair): the cure is the chain card's one reading, shared by the owner's Economics tab, the PDF's
+  Services and SupplyChainFlow chapters and the Foundry journal (`chainStateShown.js :: chainAsShown`, with
+  `chainHouses.js :: chainHousesOf`): an ABANDONED venture house leaves a chain's houses; a chain left with no house
+  prints the venture's mark (`ventureMarkText`), no running state, no export. A failing venture is untouched. Not this
+  seat's files. The people's lines: a NAMED LIMIT.
+
+AR-14b's STATE pushed at 4e51fa9535; the proposal sent.
+
+## AR-24 — mentors younger than the people they made (MEASURED; PROPOSED; nothing built)
+
+- WHERE: the kind is drawn in the draft pass of `src/generators/people/ties.js :: drawTies` (on the stream) by
+  `src/generators/power/relationshipArchetypes.js :: computeRelTension` (mentor_legacy where the two powers differ by 4+,
+  or by weight); the line is chosen draw-free, hash-keyed on the drawn order, by `relationshipArchetypes.js ::
+  createTieProseDraw`, from `src/data/npcData.js :: STRESS_ECONOMIC_EFFECTS.mentor_legacy` (desc 8 + 2 reserve, tension
+  8 + 2 reserve; every one casts the first card as the teacher). Ages are known at the draw (each card's `physical.age`;
+  0 of 2754 ties without both; the years table `data/rareSecrets.js :: RARE_SECRET_AGE_YEARS`).
+- NEW ON THE RELEASE against production 813e14228: the four twins ("took ... under their wing early", "spent seven years
+  at ...'s side", "still keeps ...'s hours", "once told a full room ... best pupil"), the two reserve desc lines
+  ("still gives ... advice", "taught ... patience") and two reserve tension lines; three desc lines reworded.
+- COUNTS, 600 births (100 a tier, the Create defaults), mentor tie lines whose teacher's part is played by someone younger
+  / by 10+ years: RELEASE 1323 / 982 of 2754 (341 towns at 10+); PRODUCTION 789 / 593 of 1630 (317 towns). The same rate
+  on both (about 36% at 10+, every template alike): the age is never read; the release prints 69% more such lines.
+- (b) a declared age order fails: every line of the pool casts the first card as teacher, so an inverted pair has no
+  admitted line and the pick resolves as drawn.
+- (a') ORIENTATION, BUILT IN SCRATCH AND MEASURED (not on this branch): in `createTieProseDraw`, a mentor tie whose drawn
+  teacher is younger is WRITTEN the other way round by the product's own `REVERSED_TIE` (the draw, the index and the key
+  untouched). Over the 600: the 1323 inverted ties' lines change (the elder teaches), 0 of the 1431 other mentor ties in
+  those towns change, 0 towns without an inverted tie move; 372 of 600 records move. Also needed:
+  `rareSecrets.js :: superiorOf` reads a mentor tie's `from` as the superior, so it must read the written order too.
+  Not this seat's files (generation; the goldens move for 372 of 600).
+
+AR-24's STATE pushed at 69f7f109d1; the proposal sent.
+
+## THE CHAIR'S RULINGS OF 19:52 AND 19:56 UTC
+
+AR-25 is cured at the read, both halves (no birth moves): AR-25b, then AR-25a. AR-14b is granted to this seat
+(`chainStateShown.js :: chainAsShown`, `chainHouses.js :: chainHousesOf`), its condition measured before building. The
+people's lines of AR-14b are a NAMED LIMIT, NL-4 (after deploy).
+
+## AR-25b — "Active threat: under_siege" on the State snapshot (CONFIRMED)
+
+- MEASURED: 17 of 600 snapshots printed a raw crisis key (under_siege 8, plague_onset 9). The line is composed by
+  `deriveSystemState.js` (CLOSE 2's, untouched) from `t.name || t.type`; a stored stressor carries its word as `label`.
+- CURE: `src/pdf/sections/SystemStateSnapshot.jsx :: riskShown`: each name on the "Active threat:" line that is exactly a
+  stressor's type prints as the page's stress line prints it (`OverviewTab.jsx`: `v.label || v.type`); no new table.
+- FOR THE VETO LIST, the names the threat filter can reach: under_siege → "Under Siege", plague_onset → "Disease
+  Outbreak", occupied → "Under Occupation", wartime → "Wartime" (the stressors' own labels).
+- RED FIRST: `tests/pdf/pdfCureSnapshotThreatLabel.test.jsx`: a siege, an outbreak, and the corpus arm over the 17
+  measured towns: 3/3 red on base, green after; mutant (the raw line back): 3/3 red. AFTER (600, whole PDF tree): 0
+  underscore tokens anywhere in any PDF.
+- ALSO PRINTS IT (not cured here, named): the owner's page, `src/components/settlement/SystemStateBar.jsx` (its risks
+  list, line ~177), from the same derived line.
+
+AR-25b pushed at 46a043cbf6, hook green.
+
+## AR-25a — a raw resource key inside a person's stored goal (CONFIRMED)
+
+- MEASURED: the stored goal "Win those who govern here over to bringing mountain_timber in for the work at the docks."
+  (Palaiopetra's wharfinger, written at birth by `generators/people/goals.js :: resourceFill`) prints on the PDF's 09
+  MOTIVATION row; 0 of the 600 births carry such a key. Other surfaces: the owner's page and the players' page (ACCEPT B's
+  owner and player renders on this tree) do NOT print that line (the players' payload carries it as data, unprinted); the
+  Foundry journal prints its three first people's wants ("## Wants") through the same view-model string. Production
+  813e14228: the same seed births ANOTHER Palaiopetra (population 815, another cast), so the line is NOT CONFIRMED there;
+  production's PDF of it prints `mountain_timber` raw twice elsewhere ("Military focus highlights gap: mountain_timber
+  processing is incomplete", "Charcoal burner exists but lacks access to mountain_timber"), lines the release no longer
+  prints.
+- CURE (display only; no birth moves): a new leaf `src/domain/display/resourceKeysInLine.js` (a token EXACTLY a key of
+  `resourceDisplayName.js :: RESOURCE_DISPLAY_LABELS` prints as its label in lower case, the goal's own case for goods;
+  any other token untouched), applied at `src/pdf/sections/NotableNPCs.jsx` (the major card's MOTIVATION row and the
+  compact card's "Motive:") and `src/foundry/journalPages.js` ("## Wants"; no other builder's file).
+- FOR THE VETO LIST, inside a stored goal, key → printed: fishing_grounds → "fishing grounds"; salt_flats → "salt flats"; deep_harbour → "deep natural harbour"; shipbuilding_timber → "coastal timber"; river_mills → "mill sites"; river_clay → "clay deposits"; fertile_floodplain → "fertile floodplain"; river_fish → "river fisheries"; hunting_grounds → "hunting grounds"; managed_forest → "managed woodland"; foraging_areas → "wild foraging areas"; ancient_grove → "ancient grove"; grain_fields → "extensive grain fields"; grazing_land → "open grazing land"; crossroads_position → "strategic crossroads"; iron_deposits → "iron ore deposits"; stone_quarry → "stone quarry"; precious_metals → "precious metal veins"; gemstone_deposits → "gemstone deposits"; coal_deposits → "coal or peat deposits"; ancient_ruins → "ancient ruins"; hot_springs → "hot springs / healing waters"; magical_node → "magical ley line node"; defended_pass → "mountain pass"; marshlands → "marshlands"; oasis_water → "oasis and water rights"; date_palms → "date palms and orchards"; glass_sand → "fine glass sand"; desert_salt → "salt pans"; camel_herds → "camel herds"; alpine_pasture → "alpine pastures"; mountain_timber → "mountain timber"; hot_springs_mineral → "mineral hot springs".
+- RED FIRST: `tests/pdf/pdfCureGoalResourceKeys.test.jsx`: the reader over every key of the table and over unknown tokens;
+  Palaiopetra's PDF and journal (the journal's arm reads the town with the wharfinger first): the Palaiopetra arm red
+  with the reader unapplied, green after; mutants: the major card reverted (red), the journal reverted (red), the reader
+  passing keys through (2 red). The compact card's site has no born case (its person is a major card in Palaiopetra).
+- 59 neighbouring files by name green but for `tests/ui/safetyReaderBytes.test.jsx`, already red on the base; its
+  foundry list is the base's own (300 of 300 at the base), unmoved.
+
+AR-25a pushed at f07ded8fd9, hook green; AR-25b and AR-25a reported.
+
+## AR-14b BUILT — a chain does not run through an abandoned house (CONFIRMED)
+
+- GRANT CHECKED: no commit of lane/page-cure-2026-12-04, lane/faith-cure-2026-12-04, lane/headlines-2026-12-04 or
+  lane/close-2026-12-02 since the base touches `chainStateShown.js` or `chainHouses.js`.
+- THE CONDITION, MEASURED FIRST (Novoichi, pdfcure-village-21, pdfcure-city-16): the silenced chains' goods ("Quarried
+  stone", "Building materials"; Brewing & Malting prints none; "Preserved foods") are in NO stored export list
+  (`economicState.primaryExports` / `exports` of each town: 0 matches), not in the economics headline ("Top export:
+  Sacred wood / Draft camels / Game meat"), not in the Foundry journal's exports. They print only on the chain cards
+  (the owner's Economics tab, the players' page, the PDF's Services and SupplyChainFlow), all through the one chain
+  reader the cure changes. So: built.
+- CURE: `src/domain/display/chainHouses.js :: chainHousesOf` drops the town's ABANDONED venture house from a card's houses;
+  where it was the card's only house, the card names it with the venture's mark ("Brickmaker (Abandoned: a failed
+  venture.)", AR-14's pill form; the mark's words `ventureMarkText`'s): that is where the mark prints. New
+  `chainRunsOnlyThroughAbandoned`; `chainStateShown.js :: chainAsShown` gives such a chain no state, no outputs, no export.
+  `src/pdf/sections/Services.jsx`'s card reads EXPORT off the card's chain (it read the stored one). A FAILING venture
+  is untouched. Display only: 600 births' born record, public prose and stamped record unmoved (0 of 600 each).
+- FOR THE VETO LIST (each card that changes; both PDF variants, the owner's and the players' pages alike):
+  Novoichi "Stone & Construction": OLD no word · "EXPORT yes" · "Stone quarry » Brickmaker » Quarried stone, Building
+  materials" (tab: Via "Brickmaker", Outputs "Quarried stone · Building materials") → NEW no word · no EXPORT · "Stone
+  quarry » Brickmaker (Abandoned: a failed venture.)" (tab: Via "Brickmaker (Abandoned: a failed venture.)", no Outputs).
+  pdfcure-village-21 "Brewing & Malting": OLD "Running" · "EXPORT yes" · "Grain fields » Cooper" → NEW no state · no EXPORT ·
+  "Grain fields » Cooper (Abandoned: a failed venture.)". Its "Livestock & Dairy": houses OLD "Cooper + Stable master +
+  Common grazing land" → NEW "Stable master + Common grazing land" (state "Vulnerable" kept). Tab header OLD "Economic Flows
+  (8 active)" / "Productive (4)" → NEW "(7 active)" / "Productive (3)".
+  pdfcure-city-16 "Salt & Preservation": OLD "Entrepôt" · "EXPORT yes" · "Salt works » Preserved foods" → NEW no state · no
+  EXPORT · "Salt works (Abandoned: a failed venture.)". Tab header OLD "42 active" → NEW "41 active" (players' "41" → "40").
+  The Foundry journal prints none of these chains, before or after (unchanged).
+- CORPUS (600 + ACCEPT A's ten): exactly the four abandoned-venture cards above change; the failing venture's card
+  (pdfcure-town-40 "Livestock & Dairy", Cooper, Running) is unchanged.
+- RED FIRST: `tests/pdf/pdfCureChainVenture.test.jsx` (the three towns on the one reading, the PDF's Services card and
+  SupplyChainFlow, the journal; Ögedeikhurel's Livestock; the failing keep case): 4/5 red on base, green after; mutant (the
+  abandoned house back in the chain): 4/5 red.
+- WALKER: `tests/lint/chainPrintSites.walker.test.js` red once on a first form (a `{ chain, town }` literal made the file
+  "touch chains"); the literal dropped (the chain was not needed), green. 127 neighbouring files by name: green but
+  `tests/ui/safetyReaderBytes.test.jsx` (red on the base, its list unmoved); the page census walker and the raw-key census
+  green.
+- NL-4 (after deploy, the owner's known limits): a keeper of an abandoned house in a relationship or hook line that
+  presumes a live trade (2 clear of 610 births: Novoichi, pdfcure-city-20); the cure is at birth.
+
+AR-14b pushed at 348755deda, hook green; accepted by the chair (the header counts join the veto list).
+
+## AR-25b (join) — 1ccfa9986a
+
+CLOSE 2's e37429213 (AR-2, `dimensionLinesShown`) changed the same `DimensionCard` call, signature and risk rows of the
+snapshot, and a trial merge of lane/close-2026-12-02 conflicted. The call site and the signature now read exactly as
+CLOSE 2's, and `riskShown` moved to the end of the file: a trial merge in a scratch worktree is clean and the AR-25b test is
+green on the merged tree. No behaviour change.
+
+## AR-24 — mentors younger than the people they made (CONFIRMED; the one cure of the round that changes what a birth writes)
+
+- RULED (a′), granted: `src/generators/power/relationshipArchetypes.js` (the tie's written order) and
+  `src/generators/people/rareSecrets.js :: superiorOf` (reads the written order).
+- CURE: in `createTieProseDraw`, where the card a mentor line would name first is younger AT ALL than the other (each
+  card's age words in years, `RARE_SECRET_AGE_YEARS`), the line is written the other way round by the product's own
+  `REVERSED_TIE`; the age test is made on the order the line would be written in (a pair's second tie written in its first
+  tie's order is judged as written; the trial judged the drawn order). Equal or unknown ages keep it. `superiorOf` takes a
+  mentor tie's mentor as the card its line names first.
+- PROOF, measured on this branch over the 600 (every mentor tie, in the order WRITTEN):
+  (1) no draw: the change reads two cards' ages and sets a flag; the same seed twice gives byte-identical records (600 of
+  600; and in the test);
+  (2) mentor lines whose teacher is younger: 1310 -> 0 (973 of them by 10+ years); the drawn-order count reported before,
+  1323, counted 24 ties the base already wrote reversed (TAIL-TIES-2 T6); every one of the 1310 changes (desc and tension
+  together), 0 of the 1444 other mentor lines change, 369 records move, 0 records of towns without such a line move; one
+  town's secret moves (its `superior` now the written mentor);
+  (3) THE SWEEP of the readers of a mentor tie's direction: `rareSecrets.js :: superiorOf` CHANGED (read `from`); the tie's
+  re-render (`generateSettlementPipeline.js :: refreshRelationshipProjections`) and its temper (`ties.js ::
+  temperOfTie`) read the stored variant through `tieIndexOf` and already follow the written order; the relationship rows
+  on the owner's page and the players' page (`RelationshipsTab.jsx`), the PDF's Relationships chapter and person cards,
+  and the Foundry journal print the stored line and an undirected pair header ("A and B · Mentor and Successor"): they
+  read the written text; NOT direction readers: `goalFamilies.js` (the mentor goal cell is written true from either end),
+  `settlementPolitics.js` (warm tie kinds, unordered), `settlementNarrative.js` ("are teacher and heir", both),
+  `hookThemes.js` (the kind's theme), `publicSafe.js` (PAGE-CURE's: it reads `from` / `to` only to strip a veiled end's
+  role, and the ends do not move), `factionDynamics.js` / `factionStanding.js` / `factionArchetypes.js` / `cardDoor.js`
+  (no tie reads). The AI grounding bundle carries the kind's theme only. NAMED: `supabase/functions/_shared/engineBundle.js`
+  bundles this generation code; it is not rebuilt here (no edge bundle is), so the server engine writes the old order
+  until the deploy rebuilds it;
+  (4) OLD SAVED TOWNS print as stored: their lines are stored text; a re-render keeps the stored variant (no flag, the old
+  order); `superiorOf` runs at birth only. No migration and no re-stamp is implied.
+- RED FIRST: `tests/generators/pdfCureMentorElderFirst.test.js`: the corpus arm (10 births, 2 a tier, each writing a
+  younger teacher at the base; 21 such lines) and the `superiorOf` arm red on the base, green after; the same-seed arm;
+  mutants: the reversal off (corpus red), `superiorOf` reading `from` (its arm red).
+
+- STORED FIGURES (named, NOT refreshed). 402 test files that read generation goldens, the edge bundles or ties, run by
+  name: 26 red with AR-24, 25 of them ALREADY RED ON THE BASE (the lane's unsigned goldens: generatorGoldenMaster,
+  generatorGoldenMasterLit, engineBundleReplay, engineServiceStoreParity, engineServiceCore, edgeSharedBundleReproducibility,
+  dossierProseManifest, editCorpusRatchet, dmLayerGoldenIsolation, heraldKnowledgeDeskGolden, pipelinePinnedMode / Choosers,
+  generationForkCensus, mergeLadderHeldKeys, and the rest); AR-24 moves rows within them for the 369 records that carry an
+  inverted mentor line. ONE red ONLY because of AR-24: `tests/domain/bar4PeopleKinds.test.js` › KEEP r2r-village-16
+  ("Hildegard Maier named Zita Lange as successor in front of witnesses."): Zita Lange is the elder of the pair, so she is
+  now the teacher, and as she heads no power Hildegard Maier sits in, the product's own successor rule gives the line's
+  twin ("Zita Lange once told a full room that Hildegard Maier was the best pupil they had taught."). The pin is not
+  edited (yours to rule). The edge bundle `supabase/functions/_shared/engineBundle.js` is stale until the deploy rebuilds
+  it.
+- THE LIGHTING CENSUS (its door, LAST; not refreshed here): `tests/lint/sovereigntyLightingContract.walker.test.js`'s
+  file count 3988 -> 3996, the eight new test files of this seat (pdfCureServicesVenture, pdfCureInstitutionsStrip,
+  pdfCureFoodBalanceImports, pdfCureDefenseWatchRatio, pdfCureSnapshotThreatLabel, pdfCureGoalResourceKeys,
+  pdfCureChainVenture, pdfCureMentorElderFirst), with their titles. Its each-family park ceiling (106) was exceeded by four
+  of them (110): those four now take the walker's own form, one plain test looping over its rows (no assertion changed),
+  in their own commit; the ceiling holds at 106.
+
+AR-24 accepted by the chair (NL-2 struck). `PDFCURE DONE c67a0f4544` sent.
+
+## AR-24k — the KEEP witness moves with the ruled birth
+
+- MEASURED over the 600: successor lines ("… named … as successor in front of witnesses.") 28 before AR-24, 32 after (not
+  under half: the line stays in the product).
+- `tests/domain/bar4PeopleKinds.test.js`, the KEEP row r2r-village-16 (its namer the younger of the pair, the class AR-24
+  cures) → r2r-village-41 "Wen Tang named Haruka Wang as successor in front of witnesses." (the namer late sixties, the
+  named late thirties; the namer heads the Elder Council the named sits in), the test's own `born()`, found among 240
+  census towns (r2r-hamlet/village/town/city 0–59: 13 such lines, all true by the pin's condition). Two witnesses kept,
+  the assertion untouched, r2r-hamlet-18 untouched; the whole file green (16 tests).
+
+## NEXT
+
+Done; CLOSE 2 takes this tip last at the join.
