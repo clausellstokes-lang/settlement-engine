@@ -8,8 +8,9 @@ live 6967dfa2d0
 # buy-hire is merged BEFORE pdf-cure (pdf-cure merges buy-hire's BH-1). BUILT at 62aacc767 (BH-1..BH-5f, the chair verified
 # it on origin); LAST: 1c1efc497 (BH-7; the chair, "BH LAST 1c1efc497").
 buyhire 1c1efc497
-# the magic-shop lane's final (D-13b, ROUTES 4, MS-1's rule, the Novoichi cure).
-pdf TBD
+# the magic-shop lane's FINAL e32398b093 (D-13b, ROUTES 4, MS-1's rule, the Novoichi cure, BARDS; it contains BH LAST 1c1efc497a
+# merged at ec74e0dec9, so buy-hire merges first and this merge brings only its own). Joined only on the chair's final word.
+pdf e32398b093
 # FAITH FINAL (verified on origin by the chair): the WHOLE lane, D-1..D-4 FLOOR, its lint debts, fixtures, STATE. D-4 MOVES
 # births in the towns its pass re-deals: the births moved are counted against the pass's own count (fam-d4 in scratch).
 # (A), the joiner's choice (the chair, "LINE-REDS PUSHED"): the faith merge takes FAITH-CURE's lane/line-reds-2026-12-05 at
