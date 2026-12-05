@@ -221,3 +221,5 @@ this file were re-read.
   read it right); about 18:01 my word on the limit sent by message only (nothing of it is written here).
   About 18:05 the chair's notice ahead of a build; about 18:06 one correction to it sent by message only (nothing of it is
   written here). Owed when it lands: that build, by execution.
+  About 18:20 the chair's ruling on a new fact under that build; about 18:20 one objection sent by message only (nothing of
+  it is written here).
