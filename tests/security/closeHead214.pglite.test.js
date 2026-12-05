@@ -64,6 +64,8 @@ const VEILED_ROW_TOWN = {
     { faction: 'Temple Council', power: 30, category: 'religious', modifier: 'theocratic-aligned' },
     { faction: 'The Hidden Hand', power: 12, category: 'criminal', contestsNiche: "Thieves' Guild" },
     { faction: 'Lantern Guild', power: 10, category: 'economic', contestsNiche: 'Temple Council' },
+    // a category with a non-ASCII capital (U+0130): the twins fold case alike (ASCII only), so they agree on this row too
+    { faction: 'The Quiet Circle', power: 5, category: 'CR\u0130M\u0130NAL', modifier: 'shadow-run' },
   ] },
   npcs: [],
 };

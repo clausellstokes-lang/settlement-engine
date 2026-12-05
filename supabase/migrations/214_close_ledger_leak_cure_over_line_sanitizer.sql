@@ -281,7 +281,7 @@ begin
             -- and with the presence of its contested niche alone (`contestsNiche` true, never the niche's name)
             select coalesce(jsonb_agg(case when jsonb_typeof(f) <> 'object' then f
                      when coalesce((f -> 'hidden') = 'true'::jsonb, false)
-                          or (jsonb_typeof(f -> 'category') = 'string' and lower(f ->> 'category') = 'criminal') then
+                          or (jsonb_typeof(f -> 'category') = 'string' and lower((f ->> 'category') collate "C") = 'criminal') then -- ASCII folding only, as the client's toLowerCase answers
                        (case when jsonb_typeof(f -> 'contestsNiche') = 'string' and (f ->> 'contestsNiche') <> ''
                              then jsonb_set(f, '{contestsNiche}', 'true'::jsonb) else f end) - array['captureState', 'modifier']
                      else f - 'captureState' end order by ord), '[]'::jsonb)

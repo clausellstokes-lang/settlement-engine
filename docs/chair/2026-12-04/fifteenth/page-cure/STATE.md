@@ -337,3 +337,18 @@ NAMED, NOT REACHED: the generated sentences that name the person by the born rol
 GATES: `tests/security` and 150 neighbour files 4,936 passed, 2 red, both red at dfdb3eceda (personRenameReachesSentences
 K12-S1; safetyReaderBytes, the close's known red); `tests/lint` 231 green, the base's 7 red files only, after one cure of
 mine (the domain any-cast ratchet: a typed cast in place of `any`).
+
+D-10a PUSHED: 64636211c.
+
+## D-10b(i) amend (READER CLOSE's, ruled BUILD): the twins fold a category's case alike
+THE GUARANTEE: the server's test of a veiled row folds case on ASCII letters only (`lower(... collate "C")`), as the
+client's `toLowerCase` answers, so the twins agree on a category written with a non-ASCII capital. Red first: a U+0130
+row in `closeHead214`'s constructed town (server == client red); the mutant (collate removed) is that red. The other
+case-folding comparison in 214's functions is the sanitizer's key denylist (`key ~* '(secret|…)'`), not this unit's: named
+to the reader, unchanged.
+STORED FIGURES NAMED, NOT REFRESHED (final, after D-10b(i), D-10a and this amend): `_gallery_sanitize_public_json`
+2c19b94ab082b77d0a9af0792600c5ce (the join) -> 7934c69469043364c271ba97fa8ed4a4; `_gallery_carry_tie_role`
+380c4460cd4815f24c832f015e2fc5d3 (unchanged). SIGNATURES UNCHANGED: `_gallery_sanitize_public_json(value jsonb, path
+text[] DEFAULT '{}'::text[]) -> jsonb`; `_gallery_apply_member_overrides(base jsonb, dm_full jsonb, overrides jsonb,
+settlement_share_dm boolean, settlement_importable boolean, for_import boolean) -> jsonb` (md5 3d3152f71cc1272eae281fd8fdf21099,
+unchanged). GATE: `tests/security` 2,338 passed, 1 skipped.
