@@ -1035,7 +1035,7 @@ export function leadingGoodNoun(exports_) {
  * @param {EconomyDeskSettlement|null|undefined} settlement
  * @param {{foodBalance?: FoodBalanceView|null, granaryOutlook?: GranaryOutlookView|null,
  *   flowDrift?: {band?: unknown, tradeDependent?: unknown}|null,
- *   exportPosture?: {status?: unknown}|null,
+ *   exportPosture?: {status?: unknown}|null, exportsFrom?: object|null,
  *   notableAbsences?: ReadonlyArray<{key?: string}>|null,
  *   impairedInstitution?: string|null}} [readings] the canonical
  *   derived readings, as their own owners return them — this desk derives none of them.
@@ -1265,7 +1265,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
     // THE EXPORT POSTURE (DS-ECO-10). A paragraph inside the Trade Profile section, which
     // already prints the export chips and the entrepôt legend, so the rung has no glance
     // and no detail of its own — the `commercialRung` shape, for the same reason.
-    exportPosture: commercialRung(line('DS-ECO-10', exportKey, { good: exportGoodAsPrinted(settlement) })), // PDF-CURE D-8
+    exportPosture: commercialRung(line('DS-ECO-10', exportKey, { good: exportGoodAsPrinted(readings.exportsFrom ?? settlement) })), // PDF-CURE D-8; D-13: the served projection on the public road
     // THE GROUND AND ITS WORKINGS (DS-ECO-11), four lenses over one record at ONE position:
     // what the country is, what the town is good at, what the ground is worth to somebody
     // else, and the one resource line the reader's eye reaches first. The DS-ECO-12 shape.

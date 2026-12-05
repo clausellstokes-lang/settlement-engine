@@ -52,10 +52,10 @@ import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js';
  * Display only: nothing stored is re-stamped (a saved page's stamped prose keeps its words until its owner saves again).
  * @param {object} settlement @returns {ReturnType<typeof deriveExportPosture>}
  */
-function exportPostureShown(settlement) {
+function exportPostureShown(settlement, exportsFrom = settlement) {
   const posture = deriveExportPosture(settlement);
   if (posture.status !== 'limited' && posture.status !== 'established') return posture;
-  const shown = exportsAsPrinted(/** @type {Parameters<typeof exportsAsPrinted>[0]} */ (settlement)).length;
+  const shown = exportsAsPrinted(/** @type {Parameters<typeof exportsAsPrinted>[0]} */ (exportsFrom)).length;
   const status = shown === 0 ? 'none' : shown === 1 ? 'limited' : 'established';
   return status === posture.status ? posture : { ...posture, status };
 }
@@ -129,7 +129,13 @@ function publicEconomyDesk(settlement, site) {
  * @param {object|null|undefined} settlement
  * @param {{tierNoun?: string|null, tier?: unknown, publicDossier?: boolean, playerView?: boolean,
  *   publicSite?: string, foodBalance?: object|null, granaryOutlook?: object|null, flowDrift?: object|null,
- *   impairedInstitution?: string|null}} [options]
+ *   impairedInstitution?: string|null, exportsFrom?: object|null}} [options]
+ *   `exportsFrom` (PDF-CURE D-13, the fifteenth chair's ruling (A), 2026-12-05): the record whose printed exports the
+ *   export posture counts and its {good} names. The public composition hands it the SERVED page's record
+ *   (the public projection under the party link's resting share veil, the record the players' page is built from), so the
+ *   stamp's posture and the players' column count one list: the served page drops what the owner's page prints (a
+ *   contraband transit, borne out by a house the resting veil hides), and a stamp counted off the owner's record said "you get one answer" over an empty column (2 of 2,100
+ *   births). Absent, the settlement's own (the owner's page, the DM desk, the owner's player-view screen: unchanged).
  *   `impairedInstitution` is ONE house out of the impairment sets ServicesTab already builds
  *   with `computeChainSets`; it is passed in rather than re-derived here because that
  *   derivation is the services surface's and a second copy of it would drift from the chips.
@@ -151,7 +157,8 @@ export function economyDeskRead(settlement, options = {}) {
       foodBalance: options.foodBalance ?? null,
       granaryOutlook: options.granaryOutlook ?? null,
       flowDrift: options.flowDrift ?? null,
-      exportPosture: exportPostureShown(settlement),
+      exportPosture: exportPostureShown(settlement, options.exportsFrom ?? settlement),
+      exportsFrom: options.exportsFrom ?? null,
       notableAbsences: deriveNotableAbsences(settlement.tier, settlement.availableServices),
       impairedInstitution: options.impairedInstitution ?? null,
     },

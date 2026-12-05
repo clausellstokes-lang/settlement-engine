@@ -38,11 +38,12 @@ import { POWER_BLOC_RUNGS, governanceAccountRead, powerDeskRead, powerDeskReadin
 import { populationTrendBand } from '../../domain/display/trendLens.js';
 import { computeChainSets } from './tabHelpers.js';
 import { isPhantomRecord } from '../../domain/edit/phantoms.js';
-import { publicVeiledRecordOf } from '../../domain/display/publicSafe.js';
+import { publicVeiledRecordOf, toPublicSafe } from '../../domain/display/publicSafe.js';
+import { projectShareVeil, writeShareVeil } from '../../domain/display/galleryVeil.js'; // D-13: the party link's resting veil
 import { sharedTraditionRowsOf } from '../../domain/traditions/shownTraditions.js';
 
 
-/** @typedef {readonly [string, (settlement: any, publicDossier: boolean, ctx: {veiledRecord: any}) => any]} PublicProseSite */
+/** @typedef {readonly [string, (settlement: any, publicDossier: boolean, ctx: {veiledRecord: any, servedRecord?: any}) => any]} PublicProseSite */
 
 /**
  * THE SITES: one entry per desk call site whose public branch reads `publicProseOf(r, site)`.
@@ -54,13 +55,16 @@ import { sharedTraditionRowsOf } from '../../domain/traditions/shownTraditions.j
  */
 export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */ ([
   // THE ECONOMY DESK, one site per host (economyDeskRead.js is its one caller).
-  ['economy:economics', (s, publicDossier) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, ...economicsDeskArgs(s) })],
-  ['economy:services', (s, publicDossier) => economyDeskRead(s, {
-    publicDossier, playerView: true, tier: s?.tier,
+  // D-13 (the fifteenth chair's ruling (A), 2026-12-05): every economy site counts the exports of the SERVED page's record
+  // (`ctx.servedRecord`, the record the players' page is built from), so the posture the stamp ships and the column the
+  // page prints are one list; the owner's page draws on its own record, as before.
+  ['economy:economics', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, ...economicsDeskArgs(s), exportsFrom: ctx?.servedRecord })],
+  ['economy:services', (s, publicDossier, ctx) => economyDeskRead(s, {
+    publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord,
     impairedInstitution: impairedInstitutionOf(s?.availableServices, computeChainSets(s).impaired),
   })],
-  ['economy:resources', (s, publicDossier) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier })],
-  ['economy:daily_life', (s, publicDossier) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier })],
+  ['economy:resources', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord })],
+  ['economy:daily_life', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord })],
   // THE GENERAL DESK, one site per host group (generalDeskRead.js is its one caller). The
   // Overview states no tier, exactly as OverviewTab's call does.
   ['general:overview', (s, publicDossier) => generalDeskLines(s, {
@@ -157,8 +161,16 @@ export function composePublicProse(settlement, { publicDossier = false } = {}) {
   // R12 (VEIL-FIX, 2026-11-10): the record after the public strip, built ONCE per compose and handed
   // to the three audience-gated readers (the governance account, the criminal lens, the power desk).
   // Not built for a caller that says publicDossier: every site then prints what the save shipped.
-  /** @type {{veiledRecord: any}} */
-  const ctx = { veiledRecord: publicDossier ? null : publicVeiledRecordOf(settlement) };
+  // D-13 (the fifteenth chair's ruling (A), 2026-12-05): and the SERVED page's record, built as the party link builds it
+  // (`lib/gallery.js`: the public projection under the RESTING share veil, `writeShareVeil({}, [])`), once per compose: the
+  // economy sites count the exports that page prints. The resting veil hides a criminal house, and the export it bears out
+  // (a contraband transit) leaves the printed column with it; neither `toPublicSafe` nor the veiled record drops it. A share
+  // whose veil the owner moves after the save prints by its own veil until the next save composes the stamp again.
+  /** @type {{veiledRecord: any, servedRecord: any}} */
+  const ctx = {
+    veiledRecord: publicDossier ? null : publicVeiledRecordOf(settlement),
+    servedRecord: publicDossier ? null : projectShareVeil(toPublicSafe(settlement), writeShareVeil({}, [])),
+  };
   for (const [site, draw] of PUBLIC_PROSE_SITES) {
     try {
       const shipped = shippedProseOf(draw(settlement, publicDossier, ctx));

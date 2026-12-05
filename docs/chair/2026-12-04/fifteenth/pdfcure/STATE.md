@@ -498,3 +498,33 @@ Done; CLOSE 2 takes this tip last at the join.
   tailDefeconSafetyLines #15308 (r2r-village-53: the vacuum line still absent, the anchor now a crime line the town
   prints); pdfCureCrimeIsGovtBorne (the waypoint arm reads a saved town carrying the old flag). Red at the base, not this
   unit: generationForkCensus A1 (the control row's hash).
+- D-13 BUILT (the chair's ruling (A), amended to the RESTING VEIL): the public economy stamp's export posture counts, and
+  its {good} names, the exports of the page the party link builds (`publicProseCompose.js :: ctx.servedRecord`:
+  projectShareVeil(toPublicSafe(the owner's record), writeShareVeil({}, [])), built once per save; `economyDeskRead.js`
+  takes it as `exportsFrom`; the owner's page, the DM desk and the owner's player-view screen draw on the record, as
+  before). THE DROPPER, measured: not `toPublicSafe` and not the veiled record (both keep "Contraband goods (transit)"),
+  but the resting share veil, which hides the criminal house; the export that house bears out leaves the printed column.
+  MEASURED (2,100 births: 700 fixed dials, 700 Create's dials, 700 criminal dial; the page built as the party link builds
+  it): before, 2 stamps disagreed with their players' column; after, 0 (the 2 moved, each to its column's class; the
+  other 2,098 stamps byte-equal; the DM desk, the owner's player-view draw and both columns byte-equal, 2,100 of 2,100).
+  FOR THE VETO LIST (existing pools, no new words): Nektarrema (d13-create-438, a thorp): "Ask what this thorp sells and
+  you get one answer, given without hesitation and without a second item." -> "There is no trade out. Whatever surplus
+  there is stays, and is eaten or worn here."; Knockwell (d13-create-330): "A merchant who comes to Knockwell for one thing
+  usually leaves with two or three." -> "Ask what this thorp sells and you get one answer, given without hesitation and
+  without a second item." THE NAMED LIMIT (pinned as the known shape): the stamp is composed at the save under the
+  resting veil; a share whose veil the owner lifts on that house prints the export while the stamp counted it out, until
+  the next save (the stamp says less than that page, never more). KNOWN-LIMITS SENTENCE (the guarantee side): "The
+  players' page's trade sentence is counted from the export column the page shows at its resting veil, recounted at
+  every save." COST AND REACH: the served record on the largest of 20 metropolises (Nahrganj, 478 KB) ~112 ms median per
+  save, inside a compose of ~337 ms; chunks: galleryVeil.js was already in the composer's static graph (via
+  shownTraditions.js -> traditionDescription.js; 610 modules either way), so no module moved; one chunk grew,
+  `economyDeskRead` (+68 B raw, +17 B gzip), which is not among the 8 first-paint files and is referenced by no worker; first
+  paint +0. No cycle (galleryVeil.js's 224-module graph never reaches the composer). OTHER COUNTS OFF THE OWNER's RECORD
+  in the public economy composition, listed and not widened: `entrepotUnderNoImport` (the posture's entrepôt arm counts
+  the printed imports and exports off the record; 414 entrepôt stamps over the 2,100), `partialUnderNoExport` (DS-ECO-11,
+  the resources lens), the trade-profile key (the record's raw list), the shared {good} slot of the other blocks. Future
+  stamps only: a saved town keeps its stamp until its next save. Test `tests/components/pdfCureStampServedExports.test.js`
+  (red on the base 3 of 3; the standing arm over 50 births of the Create corpus through the party link's chain; the
+  known-limit pin); mutants: the count off the owner's record (3 red), off the veiled record (3 red). Stored figures
+  NAMED, not refreshed: the wiring census's stamp of `economyStateProse.js` (as D-8) and its count "held facts with no
+  pool keyed on them" 33 -> 34. Red at the base, not this unit: dossierProseManifest (3 arms).
