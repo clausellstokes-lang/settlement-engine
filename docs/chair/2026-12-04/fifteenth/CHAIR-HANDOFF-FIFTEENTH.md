@@ -2146,3 +2146,18 @@ HEADLINES, read-only (nothing committed), helper against the fact's home on birt
 - `systemStateLinesShown.js :: crimeReadsContrary`'s seat limb vs `crimeSignal.js :: criminalSeatGoverns`: 0 of 600 (both true in 24); 0 of 600 (both true in 127).
 Every limb fired on real towns, so the zeros are not vacuous. The seat corrected its own first criminal arm (the birth config re-rolled the dial; re-run with randomizing off).
 **Ruled:** the three stay registered debts, no unit. NOT measured (the seat's named limit): custom content, where a house's category and tags can disagree. The veil's three rows are D-11, PAGE-CURE's.
+
+## 03:11 UTC on 2026-12-05: JOIN-2 dfdb3eceda (CONFIRMED by ls-remote): not the final tip; sent to the readers and to the seats that build on it
+
+**CLOSE 2's report (its run; the line's tip CONFIRMED by me on the remote):**
+- Merges, one commit each, each checked against git merge-tree as a pure merge: tie-veil 3f263f5d4 (b4fe990b4; it sat on 8c207b559 + d4380d2d2, not on JOIN-1, and brought exactly its 5 commits); faith-cure 05013bf60c (ee21bc2f4; the writer-reach baseline conflicted: the line's side taken, then re-frozen by its door); pdf-cure 2dfac1f63c (7f757caa7) then 87914ae586 (d18b851d0); HEADLINES' five picked in order, each patch-id equal to its original.
+- Doors: observed-shape --write (1553 identities / 2199 findings, unchanged); writer reach --write (1365 → 1365).
+- **CL-4:** `closeBareOrderEquivalence.pglite` 4/4: 214's body and the same body that also bares the ledgers before the root pass agree byte for byte on 48-seed births with edits on rows the pass removes; one mutant killed. md5(prosrc) on PGlite: 2c19b94ab082b77d0a9af0792600c5ce / 380c4460cd4815f24c832f015e2fc5d3, as expected. pendingChainHeads green at every head 204..214.
+- Gates: tests/security whole 2,334 passed, 1 skipped, 0 red; typechecks 167/167 and 1113/1113.
+- tests/lint reds at the tip, 9: stored figures for U3 (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, proseWiringCensus 2, the lighting census 3996 → 4020, LAST); PDF-CURE's debt from AR-14e (tuningRegister 2: one unregistered constant, 541 → 542; proseDrawnAnchors 1), which that seat is already curing.
+
+**Sizes AT JOIN-2 (not final; signed / JOIN-2 / over):** first paint raw 1,215,782 / 1,216,562 / +780; gzip 388,662 / 388,885 / +223; Brotli 326,136 / 326,422 / +286; engine 938,476 / 939,837 / +1,361; worker 2,761,290 / 2,763,501 / +2,211. Since JOIN-1 by unit: faith-cure +157 raw; tie-veil +173 engine and +175 worker; PDF-CURE, HEADLINES, AR-14e, CL-4: 0. Nothing over JOIN-1 unaccounted. The shift register 3182 → 3192 and the six byte rows: unchanged since JOIN-1.
+
+**Sent the sha:** HEADLINES (merge, apply D-9a and D-9b); LIVE (merge; 215 built against this 214); READER CLOSE (first confirm, after its LIVE design read); ACCEPT A (its stops 5, 16, 21, 22 and the relationship lines; stop 15 is D-1, not in this join); ACCEPT B (the relationship lines and the rest). Each reader was told the list is reopened and that a third join follows, so this look makes the last a delta.
+
+Open: CLOSE 2's answer on proseComposed's under-claim limb (2,326 vs 2,103). Its table lists proseComposed as one stored, ruled red; the question was sent before its report.
