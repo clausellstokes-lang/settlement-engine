@@ -2371,3 +2371,10 @@ The seat confirms my 02:49 ruling reached it only this hour through its notifica
 - **Asked of LIVE (05:07 UTC):** whether a save of a town that is not live runs the comparison at all (it must pay nothing; build the early return if it does); what the game master sees during the added cost; hold for the third join.
 - **Asked of READER CLOSE (05:07 UTC):** the delta, with six points of the chair's (the skip path; the switch off; a slow shape under the bound; amendment I by execution; the mode field on production's client; what the poll sends and when it stops).
 - PLAUSIBLE until the reader answers.
+
+### 05:11 UTC on 2026-12-05: LIVE's answers (bc77b805, records only); one test ordered
+
+- 215's header now says what is true: an error the comparison raises that the trigger can catch leaves the stamp and the save goes on; above the bound it is skipped; nothing is said of timeouts. `_party_live_stamp` md5 moves with its comment to 13d9d860e925837a1c55eced584b21fd (no behaviour change, its run: the 215 suite and the rehearsal 40 of 40).
+- **A town that is not live pays nothing on a save** (its measure by a counting wrapper, not yet committed): switch off 0 comparisons; turning on 0; live and a served save 2; turning off 0 more. The triggers fire only when the old or the new row is live. RULED: commit the counting arm as a pin, red first by dropping the condition; 215 untouched. "LIVE BUILT 3" follows.
+- **What the game master sees** during the added cost: nothing new; the existing "Saving n change(s)…" chip stays a little longer (CONFIRMED by its reading of the banner; the outbox path for every settlement write PLAUSIBLE, not traced end to end).
+- **PGlite as an upper bound for the hosted database:** its JUDGEMENT only: yes on a dedicated core, not signed for a small shared plan under load. An optional timing read for the owner after the push goes into his order by chat.
