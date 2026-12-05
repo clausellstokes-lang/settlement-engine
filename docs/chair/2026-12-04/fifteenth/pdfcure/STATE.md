@@ -342,3 +342,23 @@ AR-24 accepted by the chair (NL-2 struck). `PDFCURE DONE c67a0f4544` sent.
 ## NEXT
 
 Done; CLOSE 2 takes this tip last at the join.
+
+## AFTER THE JOIN (2026-12-05) — on lane/pdf-cure-2026-12-04, fast-forwarded to JOIN-1 240f365c6 (it held this tip)
+
+- AR-26 (tab vs PDF threat badge): NOT REPRODUCED on 600 births (this tip, production, the close tip: 0 of 3000 rows),
+  nor on CLOSE 2's named towns; closed by the chair.
+- JOIN DEBTS: 51c8fbe907 (negativeAssertionAnchor: this seat's 6 negatives anchored), 1c4668022b (seedLoopTotality: 4
+  loops collected), 0ee69aec9d (the mutation manifest's row for pdfCureMentorElderFirst, its two mutants run again on the
+  joined tree, each killed). Left, not this seat's: FAITH-CURE's dailyLifeMagicPractitioner and politicalFlavorHeresyHunted
+  (anchors), five other seats' manifest rows, the lighting census's file count (its door, LAST).
+- AR-27 (the chair's ruling (b)): the Resource Pressure risk "N vulnerable supply chains" counts the chains with a depleted
+  resource or a substitute in use, where the cards mark Vulnerable by the chain's state: the line printed in 426 of 600, N
+  other than the cards' in 290 (production 289 of 402), N equal to the chains it counts in 426 of 426. Shown at the one
+  reader both print sites use (`systemStateLinesShown.js :: dimensionLinesShown`, matched by its exact form,
+  `SHORT_CHAINS_RISK`) as the chair's words. FOR THE VETO LIST: OLD "N vulnerable supply chain(s)" -> NEW "N supply
+  chain(s) short of a resource" (426 of 600 births). After: the PDF prints "vulnerable supply chains" in 0 of 600; 426
+  relabelled; no other driver or risk of any dimension moved; `deriveSystemState.js` byte-equal. Test
+  `tests/pdf/pdfCureShortChainsShown.test.jsx` (W3-3 Uaxachuitz and Palaiopetra: the drift arm holding the model's written
+  line to the reader's pattern, the reader arm, the PDF snapshot and the owner's bar opened): red on the base, green after;
+  mutants: the relabel off (2 of 3 red), the pattern drifted (3 of 3 red). Stored figures: none found (the page census
+  green; safetyReaderBytes, red on the base, hashes no snapshot); the lighting census's file count +1 (this file).
