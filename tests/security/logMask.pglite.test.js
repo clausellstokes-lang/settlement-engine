@@ -30,6 +30,7 @@ import { applyEvent } from '../../src/domain/events/applyEvent.js';
 import { buildTargetOptions } from '../../src/domain/events/targetRosters.js';
 import * as publicSafe from '../../src/domain/display/publicSafe.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
+import { writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -253,6 +254,39 @@ describe('216 on the whole chain', () => {
       expect(own.campaign_state).toEqual(clone({ eventLog: HID_LOG }));
       expect(JSON.stringify(own.campaign_state)).toContain(`${HIDDEN[0]} lost standing.`);
     }
+  });
+
+  describe("the door's own defence (src/lib/gallery.js :: sanitizeDossier)", () => {
+    /** The page the door makes of one row, served as get_gallery_dossier's answer. */
+    const pageOf = async (row) => {
+      const served = H.rpc;
+      H.rpc = async (fn) => (fn === 'get_gallery_dossier' ? { data: [row], error: null } : { data: null, error: null });
+      try { return await fetchPublicDossier(row.public_slug); } finally { H.rpc = served; }
+    };
+    // the door's own key order (gallery.js :: sanitizeChronicle re-states each entry in its allowlist's order)
+    const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+    const doorShape = (list) => list.map((e) => ({ ...pick(e, ['id', 'appliedAt', 'timestamp', 'narrativeSummary', 'cause', 'partyCaused']),
+      ...(e.event ? { event: pick(e.event, ['id', 'type', 'cause', 'partyCaused']) } : {}) }));
+    const frozen = (row) => ({ ...row, gallery_member_overrides: writeShareVeil({}, [], { mode: 'snapshot', at: '2026-12-31T00:00:00.000Z', snapshot: row.data }) });
+
+    it('a served row (with and without a hidden power, live and frozen) comes out with the chronicle it was served', async () => {
+      for (const slug of ['lm-hidden', 'lm-plain', 'lm-blank']) {
+        const row = await head.dossier(slug);
+        expect(row.chronicle.length, `anchored: ${slug} serves lines`).toBeGreaterThan(0);
+        sameBytes((await pageOf(row)).chronicle, doorShape(row.chronicle), `${slug} live`);
+        sameBytes((await pageOf(frozen(row))).chronicle, doorShape(row.chronicle), `${slug} frozen`);
+      }
+    });
+
+    it("a row holding an owner's record is masked there; under \"Reveal DM\" it is served as the record is", async () => {
+      const row = { ...(await base.dossier('lm-hidden')), data: clone(HID_BIRTH) };
+      expect(JSON.stringify(row.chronicle), "anchored: the row's lines name the power").toContain(HIDDEN[0]);
+      const page = await pageOf(row);
+      expectPresentThenAbsent(JSON.stringify(row.chronicle), JSON.stringify(page.chronicle), HIDDEN[0]);
+      sameBytes(page.chronicle, doorShape(masked(row.chronicle, HIDDEN)), 'masked');
+      const revealed = await pageOf({ ...row, gallery_share_dm: true });
+      sameBytes(revealed.chronicle, doorShape(row.chronicle), 'Reveal DM');
+    });
   });
 
   describe('the JavaScript twin and the SQL agree', () => {
