@@ -5,6 +5,7 @@
  * through `domain/display/playersFeedAtRest.js`. Constructed campaigns over born towns; every expectation is computed in the
  * same run. Every loop collects its cases and asserts once.
  */
+import { rmSync } from 'node:fs';
 import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -16,6 +17,11 @@ import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
 import { institutionDisplayName, institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
 import { realmFactionPulseId } from '../../src/domain/dossier/realmEntityWeb.js';
+import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
+import { advanceCampaignWorld } from '../../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { paintedText } from '../helpers/jsPdfPaintedText.js';
+import { loadBookFace as loadFace } from '../helpers/bookFaceLoader.js';
 
 const LEAF = '../../src/domain/display/playersFeedAtRest.js';
 const BOOK = '../../src/utils/generateWorldBook.js';
@@ -36,6 +42,7 @@ beforeAll(async () => {
   gang.name = CUSTOM;
   T.power = born('pf-crim-53', 'metropolis', 62);
   T.plain = born('pf-thorp-0', 'thorp');
+  T.powers = [['pf-metropolis-70', 50], ['pf-crim-53', 62], ['pf-crim-137', 76]].map(([seed, c]) => born(seed, 'metropolis', c));
 }, 600000);
 
 const entry = (tick, headline, extra = {}) => ({ id: `wn.${tick}`, tick, headline, summary: '', significance: 'major', score: 80, settlementIds: ['p'], tags: [], ...extra });
@@ -92,6 +99,78 @@ describe('a file made for players is made from the same record as the players\' 
     const line = `The Hidden Hand is pushing for black market tolerance in ${T.display.name}.`;
     expect(printed(await book([['a', T.display]], [entry(1, line)], 'player')).chronicle).toEqual([]);
   });
+
+  test('every string an entry carries, at any depth', async () => {
+    const { playersFeedAtRest } = await import(LEAF);
+    const name = T.power.powerStructure.factions.find((f) => f.hidden === true).faction;
+    const e = entry(1, `${name} moves`, { summary: `${name} again`, reasons: [`${name}'s hold grows`], source: name, extra: { deep: [`by ${name}`] } });
+    const [out] = playersFeedAtRest([e], [{ id: 'c', settlement: printRecordOf(T.power, { audience: 'owner' }) }]);
+    expect(JSON.stringify(out).includes(name)).toBe(false);
+    expect(out.reasons).toEqual([`${HIDDEN_POWER_MASK}'s hold grows`]);
+  });
+
+  test('the printed book: no hidden power by name or by its stable part, in either place', async () => {
+    const { generateWorldBook } = await import(BOOK);
+    const FILE = 'world-book-realm-player.pdf';
+    const found = [];
+    let masks = 0;
+    try {
+      for (const s of T.powers) { // seed-loop: collected
+        const index = s.powerStructure.factions.findIndex((f) => f.hidden === true);
+        const name = s.powerStructure.factions[index].faction;
+        const id = realmFactionPulseId('c', s.powerStructure.factions[index], index);
+        const members = [['p', T.plain], ['c', s]];
+        const entries = [
+          entry(1, `${name} buys favour.`, { id: `wizard_news.1.applied.${id}`, factionIds: [id], sourceEventId: id, reasons: [`${name} grows.`] }),
+          entry(2, `${name} moves on the fairs.`, { settlementIds: ['c'] }),
+        ];
+        await generateWorldBook(campaignOf(members, entries), savesOf(members), { mode: 'player', faithUnlocked: true, now: '1/1/2026', loadFace });
+        const text = paintedText(FILE);
+        if (text.includes(name)) found.push(`${s.name}: name`);
+        if (text.includes(stablePart(name))) found.push(`${s.name}: stable part`);
+        masks += text.split(HIDDEN_POWER_MASK).length - 1;
+      }
+    } finally {
+      rmSync(FILE, { force: true });
+    }
+    expect(found).toEqual([]);
+    // Both places print the masked lines: two lines in the chronicle and two in the realm chapter, for each town.
+    expect(masks).toBeGreaterThanOrEqual(T.powers.length * 4);
+  }, 600000);
+
+  test('real campaigns: the lines a players\' book drops are the accepted ones', async () => {
+    const { playersFeedAtRest } = await import(LEAF);
+    const TOPO = [
+      ['trade', [['trade_dependency', 'a', 'b'], ['trade_route', 'b', 'c'], ['trade_route', 'c', 'd'], ['trade_dependency', 'd', 'e']], [{ id: 'ws.route.a', type: 'trade_disruption', severity: 0.7, affectedSettlementIds: ['a', 'b'] }]],
+      ['political', [['political_authority', 'a', 'b'], ['political_authority', 'a', 'c'], ['military_protection', 'a', 'd'], ['military_protection', 'b', 'e']], [{ id: 'ws.auth.a', type: 'succession_crisis', severity: 0.75, affectedSettlementIds: ['a'] }]],
+      ['resource', [['trade_route', 'a', 'b'], ['resource_competition', 'b', 'c'], ['trade_route', 'c', 'd'], ['resource_competition', 'd', 'e']], []],
+      ['underworld', [['trade_dependency', 'a', 'b'], ['trade_route', 'b', 'c'], ['political_authority', 'c', 'd'], ['military_protection', 'd', 'e']], [{ id: 'ws.crime.c', type: 'racket', severity: 0.6, affectedSettlementIds: ['c'] }]],
+      ['conflict', [['war_front', 'a', 'b'], ['military_protection', 'b', 'c'], ['trade_route', 'c', 'd'], ['political_authority', 'd', 'e']], [{ id: 'ws.war.a', type: 'war', severity: 0.8, affectedSettlementIds: ['a', 'b'] }]],
+    ];
+    const IDS = ['a', 'b', 'c', 'd', 'e'];
+    const TIERS = ['village', 'town', 'city', 'town', 'hamlet'];
+    const dropped = [];
+    let lines = 0;
+    for (let rep = 0; rep < 2; rep++) for (const crim of [50, 85]) for (const [tid, channels, stressors] of TOPO) { // seed-loop: collected
+      const cid = `${tid}-${crim}-r${rep}`;
+      let saves = IDS.map((id, i) => ({ id, name: `${cid}-${id}`, phase: 'canon', campaignState: { phase: 'canon', eventLog: [], locks: {} }, settlement: born(`ch-${cid}-${id}`, TIERS[i], crim) }));
+      let campaign = { id: cid, name: cid, settlementIds: IDS, worldState: { rngSeed: `${cid}-seed`, tick: 0, stressors },
+        regionalGraph: ensureRegionalGraph({ channels: channels.map(([type, from, to]) => ({ type, from, to, status: 'confirmed' })) }), wizardNews: { currentTick: 0, entries: [] } };
+      for (let i = 0; i < 24; i++) {
+        const r = advanceCampaignWorld({ campaign, saves, interval: 'one_month', now: `2026-03-01T00:${String(i).padStart(2, '0')}:00.000Z` });
+        if (!r) break;
+        campaign = { ...campaign, worldState: r.worldState, regionalGraph: r.regionalGraph, wizardNews: r.wizardNews };
+        saves = saves.map((x) => { const u = r.settlementUpdates.find((y) => String(y.saveId) === String(x.id)); return u ? { ...x, settlement: u.settlement } : x; });
+      }
+      const entries = campaign.wizardNews.entries;
+      lines += entries.length;
+      const kept = new Set(playersFeedAtRest(entries, saves.map((s) => ({ id: s.id, settlement: printRecordOf(s.settlement, { audience: 'owner' }) }))).map((e) => e.id));
+      for (const e of entries) if (!kept.has(e.id)) dropped.push(`${e.headline} — ${e.summary}`);
+    }
+    expect(lines).toBeGreaterThan(3000);
+    expect(dropped.filter((l) => !/black market tolerance/.test(l))).toEqual([]);
+    expect(dropped.length).toBe(5);
+  }, 600000);
 
   test('a campaign with nothing hidden prints its feed as before', async () => {
     const members = [['p', T.plain]];
