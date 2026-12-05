@@ -3321,3 +3321,30 @@ The security reader takes the one bearer with its read of the rule. This amends 
 - advance 5: "Cnocby's trade routes break down" → "Crime takes hold of Cnocby"; "Caravans are passing Cnocby by, and its traders have little to sell." → "Thieves and racketeers are working Cnocby's streets in the open."
 - chronicle 2: "Week 10" → "Week 12".
 This is the faith lane's part alone; the door re-derives once at the join and the final diff is re-taken there (other lanes may move the same town). Two lines read thin against the house's bar and go to the owner with the rest: "Elder Council contests a rival's power" with no article, and "shields their people" twice over in headline and text.
+
+### 13:33 UTC on 2026-12-05: THE WHOLE SUITE ON THE FAITH LANE'S TIP, read by name: nothing to build; a SECOND stored artefact with no door (the soak prior)
+
+Four Sonnet shards on d52c329a79 (lists: `shards/FAITHTIP/{1..4}-of-4-names.tsv`; the difference: `shards/FAITHTIP/not-on-the-line.tsv`).
+
+| shard | tests | red |
+|---|---|---|
+| 1 of 4 | 10,584 | 28, and 1 suite error |
+| 2 of 4 | 11,284 | 9 |
+| 3 of 4 | 11,326 | 29 |
+| 4 of 4 | 12,354 | 31 |
+| all | 45,548 | 97, and 1 suite error: 98 names |
+
+67 of the 98 are on the line's own lists. **The 31 that are not, each with its class:**
+
+| class | count | names |
+|---|---|---|
+| the lane's stored figures, for the join's doors (all on the seat's list) | 17 | observedShapeReaders 4; writerReach 9; newsHeadlineContract (its guard, 424 → 421); proseFamilyContract A1; poolDominance; stablePickIds (class asked) |
+| base-age: the line holds the cure and the lane never touched the file | 10 | mutationCoverageManifest; seedLoopTotality; domainAnyCastBaseline 4; factLayers; negativeAssertionAnchor; proseNumerics; ruinFilterRoster |
+| the lane's, cured in line-reds | 1 | K12-S13 (74cb201c54) |
+| **the lane's, a stored artefact with NO DOOR in the join's plan** | 3 | landingFixtureFreshness 2; **intentAtlasSoakDistiller 1** |
+
+**The soak prior** (`src/domain/data/intentAtlas.distillate.json`, made by `scripts/distill-intent-atlas.mjs`; the AI clerk's prior, an input of the intent atlas bundle and the engine bundle). CONFIRMED on the graph: neither the line nor the lane has touched the file or its script since the fork, so the lane's births move it. Precedent for its door: e7ffd352e and 4569e73aa. Ruled: the documented default run, once at the join, beside the landing door and before the edge bundles and the sizes. Asked of FAITH: the first mover, the cells that move by family, and whether any band a clerk reads flips. Asked of CLOSE 2: the row and a rehearsal.
+
+**What the run was for, and what it gave.** It was seated after a neighbour list missed K12-S13. It found no further test red of D-4's, and two stored artefacts that the join's rehearsals (which ran `tests/lint` and named sets) could not have seen. The same run is planned on the magic-shop lane's final tip.
+
+**FAITH is told to push** `lane/line-reds-2026-12-05` (b75a4fbc93, the seven). CLOSE 2 added the landing door first in `doors.sh` (38e7280d2a) and named two things the door carries: the module's one authored sentence (re-grounded by hand if a receipt it cites moves; the seat measured the receipts unmoved) and the realm photograph under `public/landing-maps/`, which no test checks against the fixture. CLOSE 2 also counted 46 registered golden surfaces with no row in its plan; none is red on the faith tip; its `tests/property` run on the faith-merged tree stands.

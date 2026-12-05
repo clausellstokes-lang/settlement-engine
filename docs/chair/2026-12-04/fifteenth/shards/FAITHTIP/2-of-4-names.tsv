@@ -1,0 +1,9 @@
+tests/edgeFunctions/aiGroundingBundle.freshness.test.js	Tier 6.8 — aiGrounding bundle is fresh > the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)
+tests/edgeFunctions/aiGroundingBundle.freshness.test.js	Tier 6.8 — runtime smoke: the bundle is loadable and behaves like the source > buildAiGroundingPayload from the bundle agrees with the source for a fixture
+tests/generators/hookThemeDraws.test.js	HK-3 draws — the corpus, through the real pipeline > pin:no-hook-is-lost — the count the DM sees is byte-for-byte what it was
+tests/generators/nameHeldThroughAssembly.test.js	EM-R4 — the settlement name is held through assembly > A1 — EM-R4: inert with no pins: the golden corpus and an empty bag leave every byte where it was
+tests/lint/mutationCoverageManifest.test.js	mutation-coverage manifest — the totality contract (E-A) > TOTALITY: every enumerated invariant file has a manifest entry
+tests/lint/proseWiringCensus.walker.test.js	SEAM car 5b — THE HOLDER CENSUS: the source of each construction (SITTING §Q) > ⭐ THE DRY READ: both modes, and the one that writes is not among them
+tests/lint/proseWiringCensus.walker.test.js	car 0 — the committed JSON and its interlock > the committed census is byte-identical to a fresh build, and the stamp is live
+tests/lint/seedLoopTotality.walker.test.js	seed-loop totality walker (habitat removal) > no NEW bare seed loop anywhere in the test corpus
+tests/store/personRenameAiCopyBar.test.js	K12-S13: THE BAR. On the bracketed people of the born corpora, after each act, the AI copy equals the record leaf for leaf > the rows of both corpora: 263 people; probe 21: the 158 goals keyed by id to the person follow in the copy as in the record, none left under the bare base

@@ -1,0 +1,31 @@
+tests/build/landingFixtureFreshness.test.js	the landing fixture is the engine at the committed seed > a fresh derivation reproduces the committed module BYTE FOR BYTE
+tests/build/landingFixtureFreshness.test.js	the landing fixture is the engine at the committed seed > the script's own --check arm agrees, and is wired to say how to fix it
+tests/domain/intentAtlasSoakDistiller.test.js	intent atlas soak prior — the committed artifact is reproducible > the documented default run reproduces the committed distillate byte for byte
+tests/lint/domainAnyCastBaseline.test.js	domain any-cast ratchet — `--update` refuses to bank a declared overrun > ⛔ every LIVE declared row is refused against the LIVE register
+tests/lint/domainAnyCastBaseline.test.js	domain any-cast ratchet — frozen baseline governance > baseline exactly matches the tree (airtight against any drift mode)
+tests/lint/domainAnyCastBaseline.test.js	domain any-cast ratchet — frozen baseline governance > no file exceeds its baseline (new files get 0) — fix the types, do not widen
+tests/lint/domainAnyCastBaseline.test.js	domain any-cast ratchet — the declared-overrun ledger is honest > ⛔ no UNDECLARED file exceeds its baseline (the ledger is the only widening path)
+tests/lint/factLayers.walker.test.js	nothing reads at or above its own layer (shrink-only) > READERS: every file reads exactly its banked LINES (by content, each with its reason), and no file reads outside the register
+tests/lint/mutationCoverageManifest.test.js	mutation-coverage manifest — the totality contract (E-A) > TOTALITY: every enumerated invariant file has a manifest entry
+tests/lint/negativeAssertionAnchor.walker.test.js	negative-assertion anchor walker (habitat removal) > no NEW un-anchored negative assertion anywhere in the test corpus
+tests/lint/newsHeadlineContract.walker.test.js	(SUITE ERROR)
+tests/lint/observedShapeReaders.walker.test.js	reader-with-no-writer ratchet: the EXECUTED corpus > the producers ran and the corpus is not empty
+tests/lint/observedShapeReaders.walker.test.js	reader-with-no-writer ratchet: the live scan > A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live
+tests/lint/observedShapeReaders.walker.test.js	reader-with-no-writer ratchet: the live scan > SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished
+tests/lint/observedShapeReaders.walker.test.js	reader-with-no-writer ratchet: the live scan > the provenance drift classifier separates a detector change from an input change > THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all
+tests/lint/poolDominance.walker.test.js	no drawn pool prints more of one line than its register allows > every drawn pool has a row, and every row is a drawn pool
+tests/lint/proseFamilyContract.walker.test.js	four durable prose-family exact-totality contract > A1 reconstructs the exact four-family AO-0 corpus twice from one build
+tests/lint/proseNumerics.test.js	prose numerics live-tree ratchet (exact legacy identity, shrink-only) > path + line + category + snippet debt exactly matches the committed baseline
+tests/lint/ruinFilterRoster.walker.test.js	ruin-filter roster ratchet (structural-prevention Pattern 2) > the scan reads CODE — a `.institutions` in a comment or a quoted string never enrols
+tests/lint/seedLoopTotality.walker.test.js	seed-loop totality walker (habitat removal) > no NEW bare seed loop anywhere in the test corpus
+tests/lint/stablePickIds.walker.test.js	the id guard of point 120: the tree against its baseline > NOTHING RE-WORDED UNBANKED: every present id holds the words banked for it (the door re-banks a re-wording)
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the EXECUTED corpus and the closures > the producers ran and the write population is not empty
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the MUTANTS > THE GROWTH LAW IS EXECUTED: a live-derived register is green and ONE planted dark identity reds
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the MUTANTS > THE MUTANT REDS: a synthetic written key on a judged shape with no reader is DARK, unregistered, ceiling 0
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the MUTANTS > THE SWAP MUTANT: a new dark identity at constant count reds with its identity named
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the frozen register > the frozen shapesDigest EQUALS the in-process digest of corpus.shapes — two executions of one builder are one corpus by bit, not by count
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the frozen register > the surfaceReach grammar round-trips: parse(format(reach)) equals reach for every LIT identity
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the lit-dial arm > the lit arm changes no draw: the walker corpus is byte-identical beside the lit one, and the dials are passed on the arm’s own configs
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the live judgment > every DARK identity is REGISTERED or BANKED — the shrink-only comparison is clean
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the live judgment > the banked cohort is exact — a member now LIT or no longer written is stale, never silently spent
+tests/store/personRenameAiCopyBar.test.js	K12-S13: THE BAR. On the bracketed people of the born corpora, after each act, the AI copy equals the record leaf for leaf > the rows of both corpora: 263 people; probe 21: the 158 goals keyed by id to the person follow in the copy as in the record, none left under the bare base

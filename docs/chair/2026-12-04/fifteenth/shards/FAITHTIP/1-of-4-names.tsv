@@ -1,0 +1,29 @@
+tests/build/engineBundleReplay.test.js	engine bundle replay — the bundle generates what the app generates > every golden-corpus config: the committed bundle's settlement JSON equals the in-process pipeline's, byte for byte
+tests/build/engineBundleReplay.test.js	engine bundle replay — the bundle generates what the app generates > the espionage fence's 360-settlement driven corpus: bundle equals in-process byte for byte, and its hash meets the fence constant (known-stale rule)
+tests/build/engineBundleReplay.test.js	engine bundle replay — the bundle generates what the app generates > the engine-generate birth: for the three service cases, the bundle's stamped birth equals the in-process birth under the STORE's runtime
+tests/build/landingFixtureFreshness.test.js	the landing fixture is the engine at the committed seed > a fresh derivation reproduces the committed module BYTE FOR BYTE
+tests/build/landingFixtureFreshness.test.js	the landing fixture is the engine at the committed seed > the script's own --check arm agrees, and is wired to say how to fix it
+tests/generators/bar3PeopleTies.test.js	BAR3-PEOPLE · a vote from a seat, a trade taught shared, the tie's one state (P1, P5) > r2r-hamlet-14: not "Muluc Balam took Chan Chan in as an apprentice a…"; what prints instead
+tests/generators/bar3PeopleTies.test.js	BAR3-PEOPLE · a vote from a seat, a trade taught shared, the tie's one state (P1, P5) > KEEP r2r-town-34: "Norbert Meyer took Hildegard Goldstein in as an …" still prints
+tests/generators/powerStructure.test.js	F31: powerGenerator split structure > no power/ module packs more statements onto shared lines than its ceiling (shrink-only)
+tests/lint/domainAnyCastBaseline.test.js	domain any-cast ratchet — frozen baseline governance > no file exceeds its baseline (new files get 0) — fix the types, do not widen
+tests/lint/domainAnyCastBaseline.test.js	domain any-cast ratchet — frozen baseline governance > baseline exactly matches the tree (airtight against any drift mode)
+tests/lint/domainAnyCastBaseline.test.js	domain any-cast ratchet — the declared-overrun ledger is honest > ⛔ no UNDECLARED file exceeds its baseline (the ledger is the only widening path)
+tests/lint/domainAnyCastBaseline.test.js	domain any-cast ratchet — `--update` refuses to bank a declared overrun > ⛔ every LIVE declared row is refused against the LIVE register
+tests/lint/factLayers.walker.test.js	nothing reads at or above its own layer (shrink-only) > READERS: every file reads exactly its banked LINES (by content, each with its reason), and no file reads outside the register
+tests/lint/newsHeadlineContract.walker.test.js	(SUITE ERROR)
+tests/lint/observedShapeReaders.walker.test.js	reader-with-no-writer ratchet: the EXECUTED corpus > the producers ran and the corpus is not empty
+tests/lint/observedShapeReaders.walker.test.js	reader-with-no-writer ratchet: the live scan > SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished
+tests/lint/observedShapeReaders.walker.test.js	reader-with-no-writer ratchet: the live scan > the provenance drift classifier separates a detector change from an input change > THE LIVE ESTATE INSTANCE: a freshly re-minted baseline has NO drift at all
+tests/lint/observedShapeReaders.walker.test.js	reader-with-no-writer ratchet: the live scan > A1/A7: schema-7 filters narrow ordinary noise while explained writers stay banked live
+tests/lint/siteCoherenceRatchet.test.js	site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen baseline in both directions
+tests/lint/sovereigntyLightingContract.walker.test.js	the sovereignty lighting condition — a marker is EVIDENCE only in a live title > THE CENSUS IS AN ASSERTION, NOT A SENTENCE — every stated figure is executed
+tests/property/editCorpusRatchet.test.js	the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A3 no merged object mixes a taken leaf with a settled leaf outside a declared consistency group
+tests/property/editCorpusRatchet.test.js	the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A4 the town keeps its invariants, the layer channel escalates nothing, and the config channel is named
+tests/property/editCorpusRatchet.test.js	the edit corpus ratchet: the re-entry seam and the merge over the 63-row corpus > A7 the honesty figures are re-measured and the ride-along has its first population in the chain
+tests/property/generatorGoldenMasterLit.test.js	generator golden master, lit (the 525 configurations born through birthConfig) > manifest exists (the owner's signed capture through the door records it)
+tests/property/generatorGoldenMasterLit.test.js	generator golden master, lit (the 525 configurations born through birthConfig) > covers the full corpus (no keys added/removed without a manifest update)
+tests/property/generatorGoldenMasterLit.test.js	generator golden master, lit (the 525 configurations born through birthConfig) > every config, born through birthConfig, produces byte-identical output to the lit golden master
+tests/domain/personRenameReachesSentences.test.js	K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old name ONCE (the thirteenth chair's ruling of 09:53 UTC on 2026-11-30; READER 124d's stopper) > READER 124d's four renames on V dp-village-98, through the writer: each new name written once
+tests/domain/townCartographyCalibration.test.js	W2 the frozen measurement is re-measured live > every sampled row reproduces its manifest record exactly
+tests/domain/worldFactRederive.test.js	EM-B2b — world facts by consequence: the route, the refusals and the stated radius > A7 — THE GOLDENS CANNOT SEE ANY OF IT: both fixtures are byte-identical and a no-layer re-derivation is still the committed golden

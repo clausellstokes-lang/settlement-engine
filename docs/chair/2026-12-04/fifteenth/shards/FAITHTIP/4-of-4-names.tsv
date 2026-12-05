@@ -1,0 +1,31 @@
+tests/build/engineServiceStoreParity.test.js	the engine service answers the store's own requests with the store's own records > generate: the bundle's birth for the wire body equals the local core on the store's request, stamp included
+tests/build/engineServiceStoreParity.test.js	the engine service answers the store's own requests with the store's own records > generate: an account that may customize, with custom content turned off — neither side stamps
+tests/build/engineServiceStoreParity.test.js	the engine service answers the store's own requests with the store's own records > derive: the remote re-derivation of a store-born world equals the local one
+tests/build/engineServiceStoreParity.test.js	the engine service answers the store's own requests with the store's own records > regenSection: the bundle's passes over the wire body equal the local passes over the store-born world
+tests/edgeFunctions/aiCharterBundle.freshness.test.js	aiCharter bundle is fresh > the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)
+tests/edgeFunctions/intentAtlasBundle.freshness.test.js	intentAtlas bundle is fresh > the current source tree matches the recorded hash (regenerate via npm run build:edge-shared)
+tests/generators/generationForkCensus.test.js	EM-P2 — generation census by execution: the instrument, the classification, both channels > A1 — the instrument reaches the generator graph: mints split 4 direct / 106 via fork, no golden moves, 493 draws unpinned and 0 pinned
+tests/generators/pipelinePinnedChoosers.test.js	EM-B2a3 — the institution and power choosers consult the pin seam > A1 — the null change: an unpinned run and pins {} leave the golden corpus byte-identical
+tests/generators/pipelinePinnedChoosers.test.js	EM-B2a3 — the institution and power choosers consult the pin seam > A6 — the pin bag is never written through, and the uncloned control keeps that honest
+tests/generators/powerEconomyFreshness.test.js	EM-R3 — the power structure is final under a held pin > A4 — the golden is unmoved by construction, and a held bag does move it
+tests/lint/poolDominance.walker.test.js	no drawn pool prints more of one line than its register allows > every drawn pool has a row, and every row is a drawn pool
+tests/lint/proseComposed.walker.test.js	A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY
+tests/lint/proseFamilyContract.walker.test.js	four durable prose-family exact-totality contract > A1 reconstructs the exact four-family AO-0 corpus twice from one build
+tests/lint/stablePickIds.walker.test.js	the id guard of point 120: the tree against its baseline > NOTHING RE-WORDED UNBANKED: every present id holds the words banked for it (the door re-banks a re-wording)
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the frozen register > the frozen shapesDigest EQUALS the in-process digest of corpus.shapes — two executions of one builder are one corpus by bit, not by count
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the frozen register > the surfaceReach grammar round-trips: parse(format(reach)) equals reach for every LIT identity
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the EXECUTED corpus and the closures > the producers ran and the write population is not empty
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the live judgment > every DARK identity is REGISTERED or BANKED — the shrink-only comparison is clean
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the live judgment > the banked cohort is exact — a member now LIT or no longer written is stale, never silently spent
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the MUTANTS > THE MUTANT REDS: a synthetic written key on a judged shape with no reader is DARK, unregistered, ceiling 0
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the MUTANTS > THE SWAP MUTANT: a new dark identity at constant count reds with its identity named
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the MUTANTS > THE GROWTH LAW IS EXECUTED: a live-derived register is green and ONE planted dark identity reds
+tests/lint/writerReach.walker.test.js	writer-with-no-reader ratchet: the lit-dial arm > the lit arm changes no draw: the walker corpus is byte-identical beside the lit one, and the dials are passed on the arm’s own configs
+tests/domain/intentAtlasSoakDistiller.test.js	intent atlas soak prior — the committed artifact is reproducible > the documented default run reproduces the committed distillate byte for byte
+tests/property/dmLayerGoldenIsolation.test.js	EM-B2a4 — the DM layer, its pin bag and the golden isolation property > A7 — THE ISOLATION PROPERTY: a dormant layer is the committed golden on EVERY corpus row, and a one-root layer moves that root
+tests/property/dossierProseManifest.test.js	the composed-prose manifest — the DRIFT corpus, both audiences > ⭐⭐ THE DRIFT CORPUS CARRIES FOUR SEEDS, and the tally is derived rather than described
+tests/property/dossierProseManifest.test.js	the composed-prose manifest — the DRIFT corpus, both audiences > ⭐ THE DRIFT ARM: no row added, no row removed, no row moved
+tests/property/dossierProseManifest.test.js	the two controls no one-audience manifest can see > ⭐ THE MIXED-POOL AUDIENCE ARM: the two faces differ only where a pool is mixed
+tests/property/generatorGoldenMaster.test.js	generator golden master (cross-build output stability) > every config produces byte-identical output to the golden master
+tests/property/heraldKnowledgeDeskGolden.test.js	the knowledge desk — the non-omniscient Herald golden (captured first, byte-stable after) > THE REFILE MOVES NO CONTENT BYTE, AND EXACTLY THE DECLARED ITEMS CHANGE DESK
+tests/ui/safetyReaderBytes.test.jsx	every reader, shared and public path prints the bytes it printed before the owner's line > each town's every reader surface hashes as pinned
