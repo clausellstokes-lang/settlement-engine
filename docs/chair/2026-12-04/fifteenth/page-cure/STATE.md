@@ -266,3 +266,16 @@ golden master's 525, the driven corpus 2d9a48fb..., the prose-wiring census's tw
 register, whose frozen surface map gains reach on three rows of the lead (`npc1`, `npc2`, `phrasing` on
 `prominentRelationship`: the twin's new read). Re-frozen by its own door (`--write`, shrink-only: cohort 1365 -> 1365,
 0 folded), its own commit; the walker green (52 passed).
+
+CL-5b/CL-5c/register PUSHED: 0a47aa8e6 (01:40 UTC on 2026-12-05).
+
+## AR-4r (the chair's ruling of 01:05 UTC on 2026-12-05): the chip's row read by the key its producer writes
+THE GUARANTEE: `PowerStrata.jsx :: readerChipOf` finds a power's row by `faction`, the key the producer writes; the
+dead arm is gone (no exemption, no list widened; the observed-shape walker red first, then green, 47 passed).
+| measure | figure |
+|---|---|
+| power rows over 700 births, owner's record / players' page (default) | 2,706 / 2,705: `faction` a non-empty string on every one; `name` on 330, always equal to `faction` |
+| the same, Create page dials | 2,484 / 2,475; `name` on 344 / 343, always equal |
+| the arm `|| f.name` taken | 0: it was never reached, so AR-4's guarantee held by the `faction` road |
+| chips, this tree vs the CL-5 tip, 1,400 births (create, criminal dial) | byte-identical: 59 and 167 veiled chips, 0 names with two chips |
+The owner's page is unmoved by construction (the chip returns its own archetype before any row is read).
