@@ -1865,3 +1865,18 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - The seat's DONE did not mention AR-7c and AR-14d (sent 01:17 with "next"); asked with "now" whether
   that message reached it. The lesson of this session again: a ruling to a seat mid-turn is confirmed,
   not assumed.
+
+### 01:24 UTC on 2026-12-05 — AR-28: the seat narrows my test, and I agree
+
+- FAITH-CURE found that my words "another criminal power of the town", read literally, also catch the
+  GOVERNING power where it is criminal: a handler who belongs to the power he handles for and also sits
+  in a criminal governing body (Nandahalli: "Thieves' Guild · handled by Dharmaraj Devdas", who is in
+  the Guild and sits in a criminal Senate): 4 lines in 4 towns at the defaults, 13 in 12 at the criminal
+  dial. Those lines are true; withholding them would only lose information.
+- **Agreed:** the test is "the handler leads or sits in another INDEPENDENT criminal power of the
+  town", the governing power excluded. The populations are then exactly the ruled ones: 9 towns at the
+  defaults, 46 at the criminal dial.
+- Its sweep: four print sites go through the reader (the DM tree, the fronts, the ruling three, the
+  person card's DM line). NAMED, not withheld: the agent's handler tie in the relationships (14 / 111
+  lines; names no network) and goal lines that name the handler (2 / 24 lines; written at birth). No
+  players' surface prints a handler.
