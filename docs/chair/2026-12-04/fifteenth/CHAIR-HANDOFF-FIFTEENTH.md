@@ -2555,3 +2555,9 @@ The seat confirms my 02:49 ruling reached it only this hour through its notifica
 - **Its reds by name on its tip** (targeted runs, not the whole suite): stored figures for U3: dossierStateProseProjection, proseWiringCensus (7 arms), sovereigntyLightingContract; not its own (red on its base): the shift register, factLayers, mutationCoverageManifest, negativeAssertionAnchor, proseComposed, ruinFilterRoster, safetyReaderBytes, generationForkCensus A1, dossierProseManifest; its own: none.
 - **THE FOURTH TIME:** its report called the branch final and carried none of the three acknowledgements asked for, so the chair's "next" messages of 06:04, 06:16 and 06:27 UTC (MS-1, MS-2, the amend) had not arrived. Re-sent as ONE message with priority "now" at 06:34 UTC. **Rule for the rest of this close: every message to a seat goes "now".** ("next" reached HEADLINES and LIVE; it did not reach PDF-CURE three times, nor LIVE and PDF-CURE earlier.)
 - PDF-CURE's branch is NOT final: MS-1 (the lists' rule, measure first) and MS-2 (a measure only) are its work now; BH is cut from its tip after MS-1.
+
+### 06:34 UTC on 2026-12-05: a correction: the three "next" messages to PDF-CURE were queued, not lost
+
+- PDF-CURE acknowledged all three ("MS-1 read. MS-2 read. MS amend read.") at 06:33 to 06:34 UTC: they reached it through its notifications the moment its D-13 turn ended, a minute before the chair's re-send. So a "next" message is read when the seat's turn ends, which can be an hour or more into a long build; it is not dropped. The earlier entries that say such messages "did not arrive" should read "arrived only after the seat's turn ended". Corrected with the owner in chat.
+- The working rule is unchanged: anything a seat needs before its current turn ends goes "now".
+- PDF-CURE is on MS-1 step 1 (the inventory of every reader of exports and chain outputs) and MS-2's measure; next report "MS-1 MEASURED".
