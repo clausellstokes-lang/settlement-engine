@@ -662,6 +662,38 @@ adventurers' guild's name by culture (the culture unit's CL-1: about 85 places i
 and the remainder of the worship words (the rest of its CL-3). The adventurers' guild and the druids stay in every
 culture as the genre's own. Section 10, items 23 and 24; section 11.
 
+### 4.7 New at your asking: houses you require or exclude against the world
+
+You asked whether the town's text notices a house forced into another tier or into an implausible place, and then
+"And what about combinations of forces and exclude?", with the bar "a good enough scenario rather than perfect".
+Two measures, nothing built for them: 1,400 births with one house forced, and 384 births with forces and excludes
+combined (the FAITH seat; seeds forced2-<set>-<i>).
+
+- **Nothing breaks.** No birth fails and no card comes out empty in either measure (0 of 1,400; 0 of 384). The
+  slowest combined birth took 742 ms.
+- **A required house is placed and marked.** It carries the "YOU" badge on your Institutions tab. The town's other
+  text mostly does not mention it.
+- **The world's rules can refuse it, and until now refused in silence.** With magic off a required magic house is
+  not placed (18 of 18); a Shipyard is not placed without sea access. New in this release, on your Institutions tab
+  only, never on a players' page: "Not placed: Wizard's tower. This world has no working magic." / "Not placed:
+  Shipyard. This settlement has no sea access." / "Not placed: <house>. The world's rules do not allow it here." /
+  "Not placed: <house>." [CHAIR: commit, pins and the reader's word owed with FORCED-A BUILT.]
+- **A required house beats an exclude of the same house** (88 of 90), and beats its whole category switched off
+  (87 of 90; the other 3 are a Shipyard the world refused). New in this release, same place: "Kept although
+  excluded: <house>." [CHAIR: owed with FORCED-A BUILT; strike this bullet's second sentence if it stays out.]
+- **A new help line where you choose houses**: "A house you require is placed as asked, unless the world's rules
+  refuse it (the Institutions tab then says so). The town's other text may not mention it, a house forced below its
+  usual size keeps its own description, and two houses that normally exclude each other both stay." [CHAIR: final
+  wording owed with FORCED-A BUILT.]
+- **A forced house with its neighbours excluded** (a Cathedral with every parish church excluded): both hold, and
+  the viability card says so ("missing: Parish churches").
+- **What stays wrong, by name**: section 10, items 31 to 36. None occurs in a town born at the defaults with no
+  house forced or excluded (0 of 600 on each of the four families measured).
+[CHAIR: the thorp burial-ground line beside a forced church: cured in this release only if its measure moves 0
+births; otherwise it joins item 32.]
+[CHAIR: the services switch: FAITH's trace owed; if a switched-off service prints on an unforced house, a question
+to the owner and a line here.]
+
 ## 5. Earlier decisions overturned or retired on this line
 
 - **The chair's closed list** (01:17 UTC on 2026-12-05: no further cure before the release): overridden by you the same day ("fix those 10 before the release"); question 11.
@@ -1003,6 +1035,12 @@ Named on 2026-12-05:
 28. **"Land claims" in a thorp, on your page only** (BH-7). In 40 thorps of 100 the row stands under Subsistence farming, which prints no row of its own, so the row shows on your page and not on the players' page. In a hamlet or a village the two pages agree (86 and 73 of 100).
 29. **A renamed person's possessive in a sentence with no id** (the rename work's ruled limit K12-S7, met on a possessive since AR-24). After a person's bracketed role is dropped, a sentence the record stores with no id moves whole or stays as born. One stays as born with the role still in a possessive: "Saburo Lin and Masao Deng (the warehouse factor) are teacher and heir. Saburo Lin has begun teaching Masao Deng the warehouse factor's methods as the tavern keeper's own." (section 8).
 30. **"Arcane reagents" on the price list** (the chair's ruling of 2026-12-05, yours to overrule). In 277 of 600 towns at the defaults the Economics tab's price list quotes "Arcane reagents" where no house in the town offers reagents, the same on your page and the players' page. A price list says what a good costs here, not who sells it; the PDF prints no price list. After the deploy: price rows keyed to a seller. [CHAIR: one town and its printed line, verbatim, owed with PDF-CURE's final.]
+31. **A house forced below its usual size keeps its own description** (the forced-house measure of 2026-12-05). A catalogue description names its own scale ("the city's…") whatever the settlement. Two houses that normally exclude each other both stay when one is required (26 of 26). The help line says both.
+32. **Sentences that do not notice a forced or excluded house.** With a Garrison required, the Military power can still print "No watch or patrol stands here". With every watch excluded, a town can still print "Town watch; it enforces ordinances, manages disorder, and reports to the council." (4 of 9 such towns). With every house of worship excluded, a village can still speak of a church and a resident priest (4 of 9). With the Black market excluded, the trade chain's label "Black market (operational)" can remain. Curing the watch sentence changes how towns are born, so it lands after the deploy.
+33. **A required house stands even if its whole category is switched off** (87 of 90), and the page does not say the category switch lost.
+34. **Many required houses in a tiny settlement can name more people than its population** (3 of 27: a thorp of 6 with 10 named people and 17 houses; 0 of 12 unforced thorps and hamlets).
+35. **A requirement keyed for another tier still places the house**, and the receipt does not record it (read in the code, not measured).
+36. **A save written without its stamp** (the players' page defence card): [CHAIR: the unstamped-save limit's public wording, owed with GUARD-LINE BUILT: "a save written without its stamp prints the two defence descriptions as stored, answered only for the four clauses; the later view-time re-reads do not run on it."]
 
 Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b), the raw "Active threat:" key on your own page (cured as AR-25c), and the line saying one kind governs beside a ruling three that seats nobody of that kind (new on this line; cured as D-1, with D-4). NL-7 was never opened (AR-7b built).
 
