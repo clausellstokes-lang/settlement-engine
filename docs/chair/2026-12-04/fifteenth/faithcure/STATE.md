@@ -893,5 +893,30 @@ band, standing, coup and strata readers); a town saved under law 1 keeps law 1 o
 reads no seat law, so it acts under law 1, and a user's "Regenerate a section" for people (generateSettlementPipeline.js ::
 regenNPCsPipeline -> enrichNpcCoherence -> rankPowers) re-deals a saved law-1 town's council through it.
 
+## THE STRUCTURE LINES OF A SEATED COUNCILLOR (the chair's "K12 AND STRUCTURE RULED" (3)): MEASURED, NOT BUILT, A NAMED LIMIT
+
+Cards that hold a seat (rank 1-3) on the governing power AND print an NPC_STRUCTURE position or constraint line drawn only
+under a `subordinate` rank key, over 600 Create births and 600 at the kind dials, at f4a1ca6d2b (before D-4) -> the tip
+(cards, defaults / dials; probe: the npcStructure T table read in a sandbox as scripts/census/census4-extract-pools.mjs reads it,
+each card's line matched to the keys that print it):
+
+| key | before D-4 | tip |
+|---|---|---|
+| government__stable__subordinate | 39 / 50 | 39 / 47 |
+| economy (crafts) __stable__subordinate | 11 / 13 | 18 / 20 |
+| government__economic_stress__subordinate | 9 / 27 | 10 / 25 |
+| military__stable__subordinate | 12 / 8 | 12 / 7 |
+| other__*__subordinate | 6 / 8 | 6 / 8 |
+| military__governance_fractured__subordinate | 7 / 5 | 7 / 5 |
+| government__corruption__subordinate | 10 / 0 | 10 / 0 |
+| government__governance_fractured__subordinate | 4 / 5 | 4 / 5 |
+| the 14 rarer keys (military, economy, magic, religious, other) | 17 / 13 | 19 / 18 |
+| all (distinct cards) | 116 / 129 | 126 / 135 |
+
+The class stands at the base (D-4 adds 10 / 6 cards, the claim towns' new seats). By the ruling, nothing is built: a NAMED
+LIMIT, worded by the chair. For the record: the people card (src/components/new/npcComponents.jsx) prints
+`structuralPosition` and `activeConstraint` from the card's own fields through no shared reader; the PDF prints neither line;
+SettlementWorkbench.jsx reads `structuralPosition` as a summary fallback.
+
 ## Next
 D-1, D-2, D-3, D-3b and D-4 (b) built; the branch's tip goes to the chair for the join.
