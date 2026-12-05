@@ -699,3 +699,24 @@ Done; CLOSE 2 takes this tip last at the join.
   arms of dossierStateProseProjection (4, D-13b's stored figure, for the join's door), dossierProseManifest (3) and
   safetyReaderBytes (1). `tests/lint` whole: 34 arms in 19 files, the base's set arm for arm (the lighting count moves by
   the one new test file, stored for the door). tsc and eslint clean on the changed files.
+- MS-1 ROUTES 4 ACCEPTED (to reader close). MS-1, THE RULE (the chair's words "TWO-FAMILY ANY" and "LOCAL"; counts AT
+  BH-1 16c824e2b8, re-taken at BH LAST after its merge): a magical good is named for export, as a chain's output or as
+  made here only where the town offers it. In the trade lists' one home (`tradeListDisplay.js`): `magicalGoodOfferedHere`
+  (a label `townOffers.js :: offerFamiliesOfLabel` names prints where the record HANDED IN offers its one family, or ANY
+  of its two: a class of trade) and `withMagicRule`, applied in `exportsAsPrinted`, `chainOutputsShown` and
+  `localProductionAsPrinted`; the card's own reader holds ruling 4 at its line (`economicsCrisisMarks.js ::
+  chainOutputsOnCard`: a card the rule would empty prints as it did; the card narrows its list further, so 36 cards
+  would otherwise empty). The owner's page hands the owner's record, the players' page the record it shows. MEASURED (600
+  births, base 3bdd8d50e3; the owner's record and the served page at rest move alike): 238 towns; Exports 140 towns, 194
+  entries; cards 390, 519 outputs; price lists 101 (7 the same goods reordered); LOCAL PRODUCTION 109 towns, 123
+  entries; the leading export's homes 0 in the corpus (a built arm: Silbersteig with the potion first, every home names
+  "Medicinal herbs"). RULING 4, A NAMED LIMIT: 0 cards or lists emptied; 62 cards in 58 towns print as they did (Qingyuan
+  pdfcure-village-48 herbalism "Potions and elixirs"; Collecastra -town-7 alchemy; Weiba -town-72 magical goods); no
+  export or local list would empty. Two families, ANY: [potions, not reagents] Fjordnes keeps "Alchemical trade (potions,
+  reagents)", [not potions, reagents] Krasnosk keeps it, [neither] Rundbrücke loses "Arcane services (identification,
+  enchanting)". The players' page: 0 towns in 600 at the criminal dial offer a family only through a hidden house, so it is
+  built (Caerby rc-d13-10, a potion row borne by its hidden house: the owner's card "Herbal remedies, Potions and
+  elixirs", the players' "Herbal remedies"). Tests: `tests/components/pdfCureMagicRule.test.jsx` (6 arms). Mutants (each
+  red): EVERY; never withhold; the list guard removed; the card guard removed; the Exports, the chain outputs, the local
+  list each left on the raw list. FOUND, not the rule's (the chair: a named limit and a line for after the deploy): the
+  price catalogue reads "Ritual components" as the good "Arcane reagents".

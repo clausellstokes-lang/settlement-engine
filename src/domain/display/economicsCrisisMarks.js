@@ -373,7 +373,20 @@ import { chainsWorking, WORKING_CHAIN_STATUSES } from '../facts/chainWorking.js'
  * @returns {string[]}
  */
 export function chainOutputsOnCard(chain, town) {
-  const outs = chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town));
+  const card = cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town)));
+  // PDF-CURE MS-1, RULING 4 (a named limit): the magic rule never empties a card that prints something; that card prints
+  // as it did (the rule's own guard sits in `tradeListDisplay.js :: withMagicRule`; this is the same guard at the card's line)
+  if (card.length > 0 || !town) return card;
+  return cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { magicRule: false }));
+}
+
+/**
+ * The card's line from the outputs it is handed: on a refused yield, less an output naming a service on offer.
+ * @param {Parameters<typeof chainOutputsShown>[0] & { status?: unknown }} chain @param {object | null | undefined} town
+ * @param {string[]} outs
+ * @returns {string[]}
+ */
+function cardLineOf(chain, town, outs) {
   if (!town || !chainYieldRefused(chain)) return outs;
   const onOffer = serviceRowsOf(/** @type {{ availableServices?: unknown } | null | undefined} */ (town)?.availableServices).map(({ svc }) => svc)
     .filter((row) => rowMarkText(town, 'service', row) === null);
