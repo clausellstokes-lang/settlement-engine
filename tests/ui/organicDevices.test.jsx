@@ -10,10 +10,11 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   SheetHead, SectionHead, InfoPill, GroupLabel, Entry, ClerksWord, FieldList, Account, Schedule, Roll, CommaLine, MarkKey,
-  DeviceRule, IndexTabs, Rating, SituationRegister, Quotation, FeintField, Fold, Verb, Timeline,
+  DeviceRule, IndexTabs, Rating, SituationRegister, Quotation, FeintField, Fold, Verb, Timeline, SectionFold,
 } from '../../src/components/organic/Devices.jsx';
 import {
   DEVICE_CHOICES, ACCENTS, MEASURES, HEAD_CASES, HEAD_ORDERS, TOTALS, TOTAL_WORD, sentenceCase, orderParticulars, accentOf,
+  TRANSIT_FORMS, TRANSIT_KEYS,
 } from '../../src/design/organic/deviceChoices.js';
 
 const html = (el) => renderToStaticMarkup(el);
@@ -22,7 +23,10 @@ const CSS = readFileSync(resolve(process.cwd(), 'src/styles/organicDevices.css')
 
 describe('the owner’s choices: one place, today’s forms by default', () => {
   it('each default is one of its choice’s forms, and the defaults are the samples’ main-page forms', () => {
-    expect(DEVICE_CHOICES).toEqual({ accent: 'a', measure: 'none', headCase: 'today', headOrder: 'today', total: 'figure' });
+    expect(DEVICE_CHOICES).toEqual({ accent: 'a', measure: 'none', headCase: 'today', headOrder: 'today', total: 'figure', transitKey: 'blue' });
+    expect(TRANSIT_FORMS).toContain(DEVICE_CHOICES.transitKey);
+    expect(TRANSIT_KEYS.blue).toEqual({ mark: null, words: 'Blue = re-exported transit goods' });
+    expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 're-exported transit goods' });
     expect(ACCENTS).toContain(DEVICE_CHOICES.accent);
     expect(MEASURES).toContain(DEVICE_CHOICES.measure);
     expect(HEAD_CASES).toContain(DEVICE_CHOICES.headCase);
@@ -113,6 +117,9 @@ describe('5 · the account', () => {
     expect(text(<Account rows={rows} total="100" />)).not.toContain(TOTAL_WORD);
     expect(text(<Account rows={rows} total="100" totalForm="word" />)).toContain(`${TOTAL_WORD} 100`);
     expect(html(<Account rows={rows} />)).not.toContain('tfoot');
+    // 'none' (F2: today's live Economics tab prints no total): no total, whatever the account is handed.
+    expect(TOTALS).toContain('none');
+    expect(html(<Account rows={rows} total="100" totalForm="none" />)).not.toContain('tfoot');
   });
 });
 
@@ -178,6 +185,22 @@ describe('the quotation, the feint field, the fold and the verb', () => {
   it('the fold is a details whose summary is the entry’s line; the verb is a quiet link, the launch skin on request', () => {
     expect(html(<Fold summary="Name, role">body</Fold>)).toBe('<details class="lk-fold"><summary class="lk-fold__summary">Name, role</summary><div class="lk-fold__body">body</div></details>');
     expect(html(<Verb launch>Export PDF</Verb>)).toBe('<a class="lk-verb lk-verb--launch" href="#"><span class="lk-verb__text">Export PDF</span></a>');
+  });
+});
+
+describe('the section fold (F2)', () => {
+  it('a details whose summary is the section head, the pill beside it, open unless told otherwise; no marker printed', () => {
+    expect(html(<SectionFold head="Income Sources">rows</SectionFold>)).toBe('<details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary">'
+      + '<h2 class="lk-sechead__text">Income Sources</h2></summary><div class="lk-secfold__body">rows</div></details>');
+    expect(html(<SectionFold head="Flows" open={false}>x</SectionFold>)).toContain('<details class="lk-secfold">');
+    const pilled = html(<SectionFold head="Flows" pill="How the goods move.">x</SectionFold>);
+    expect(pilled).toContain('class="lk-pill__q"');
+    expect(text(<SectionFold head="Systems Health" headCase="sentence">x</SectionFold>)).toBe('Systems health x');
+    expect(text(<SectionFold head="Flows">x</SectionFold>)).not.toMatch(/[▲▼▴▾]/);
+    // Its marker is drawn by its first adopter's sheet (src/styles/organicEconomicsLedger.css), not this kit's sheet: the
+    // look pages inline organicDevices.css whole and are held byte-identical, so the kit's sheet takes no new rule until
+    // they are re-minted on purpose.
+    expect(CSS).not.toContain('lk-secfold');
   });
 });
 

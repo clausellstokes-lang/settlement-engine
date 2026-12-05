@@ -9,7 +9,10 @@
  *   measure     'none' the rating word alone · 'boxes' with a short track of five boxes · 'rule' with a graduated rule
  *   headCase    'today' the heads as the live page spells them · 'sentence' sentence case
  *   headOrder   'today' kind, population, the rest · 'book' kind and size, government, population (the game books')
- *   total       'figure' the sum alone under the double rule · 'word' the sum under the label TOTAL_WORD
+ *   total       'figure' the sum alone under the double rule · 'word' the sum under the label TOTAL_WORD · 'none' no total
+ *               (today's live Economics tab prints none; the proving ledger passes it, PENDING the owner)
+ *   transitKey  'blue' re-exported transit goods told apart as today, keyed TRANSIT_KEYS.blue · 'dagger' a "†" mark keyed
+ *               TRANSIT_KEYS.dagger (F2, PENDING the owner: today's words by default)
  * Lazy like the rest of design/organic: nothing in the eager first-paint graph imports it.
  */
 export const DEVICE_CHOICES = Object.freeze({
@@ -18,13 +21,25 @@ export const DEVICE_CHOICES = Object.freeze({
   headCase: 'today',
   headOrder: 'today',
   total: 'figure',
+  transitKey: 'blue',
 });
 
 export const ACCENTS = Object.freeze(['a', 'b', 'c']);
 export const MEASURES = Object.freeze(['none', 'boxes', 'rule']);
 export const HEAD_CASES = Object.freeze(['today', 'sentence']);
 export const HEAD_ORDERS = Object.freeze(['today', 'book']);
-export const TOTALS = Object.freeze(['figure', 'word']);
+export const TOTALS = Object.freeze(['figure', 'word', 'none']);
+export const TRANSIT_FORMS = Object.freeze(['blue', 'dagger']);
+
+/**
+ * The key to re-exported transit goods in each form: its mark (none for 'blue', where the goods are told apart by their
+ * ink) and its words. 'blue' is today's key, word for word (EconomicsTab.jsx, the Exports column); 'dagger' is the
+ * sample's form (look-economics-*: the dagger as a mark with its key). The owner's to rule.
+ */
+export const TRANSIT_KEYS = Object.freeze({
+  blue: Object.freeze({ mark: null, words: 'Blue = re-exported transit goods' }),
+  dagger: Object.freeze({ mark: '†', words: 're-exported transit goods' }),
+});
 
 /** The one new word the account may print, vetoable by the owner (roadmap 6.4). */
 export const TOTAL_WORD = 'Total';

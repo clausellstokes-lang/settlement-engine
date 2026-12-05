@@ -131,11 +131,13 @@ export function FieldList({ rows }) {
 /**
  * 5 · THE ACCOUNT. For sums only: items with their figures at the line's end and a leader between, the unit once in the
  * head, the total under a double rule as wide as the figures, a closing sentence in words. `total == null` prints no total
- * (a players' page). `totalForm` ('figure' | 'word', deviceChoices) sets the label; an explicit `totalLabel` wins.
+ * (a players' page). `totalForm` ('figure' | 'word' | 'none', deviceChoices) sets the label ('none' prints no total);
+ * an explicit `totalLabel` wins.
  */
 export function Account({ unit = null, rows, total = null, totalForm = DEVICE_CHOICES.total, totalLabel: given, closing = null,
   caption }) {
   const totalLabel = given !== undefined ? given : totalForm === 'word' ? TOTAL_WORD : null;
+  const shownTotal = totalForm === 'none' ? null : total; // the owner's 'none': no total, whatever the account is handed
   return (
     <div className="lk-account">
       <table className="lk-account__table">
@@ -157,11 +159,11 @@ export function Account({ unit = null, rows, total = null, totalForm = DEVICE_CH
             </tr>
           ))}
         </tbody>
-        {total != null && (
+        {shownTotal != null && (
           <tfoot>
             <tr className="lk-account__total">
               <th scope="row" className="lk-account__item">{totalLabel && <span className="lk-account__name">{totalLabel}</span>}</th>
-              <td className="lk-account__fig lk-account__fig--total">{total}</td>
+              <td className="lk-account__fig lk-account__fig--total">{shownTotal}</td>
             </tr>
           </tfoot>
         )}
@@ -345,6 +347,26 @@ export function Fold({ summary, children, open = false }) {
     <details className="lk-fold" open={open}>
       <summary className="lk-fold__summary">{summary}</summary>
       <div className="lk-fold__body">{children}</div>
+    </details>
+  );
+}
+
+/**
+ * A SECTION FOLD (F2, the proving Economics tab, 2026-12-05): a section whose head is its own control, kept where the live
+ * page folds a section (its "▲/▼" header button). A <details> whose summary is the section head at the head size, the
+ * "?" pill beside it when the live page prints one; `open` is the live section's first-paint state (the live
+ * `defaultOpen`), open unless told otherwise. The marker is drawn by a sheet, never printed: by its first adopter's sheet
+ * (src/styles/organicEconomicsLedger.css) until organicDevices.css is re-minted, since the look pages inline that sheet
+ * whole and are held byte-identical.
+ */
+export function SectionFold({ head, pill = null, open = true, id, headCase = DEVICE_CHOICES.headCase, children }) {
+  return (
+    <details className="lk-secfold" open={open}>
+      <summary className="lk-sechead lk-secfold__summary">
+        <h2 className="lk-sechead__text" id={id}>{typeof head === 'string' ? headIn(head, headCase) : head}</h2>
+        {pill && <InfoPill text={pill} />}
+      </summary>
+      <div className="lk-secfold__body">{children}</div>
     </details>
   );
 }
