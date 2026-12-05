@@ -564,7 +564,10 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // THE CLOSE (2026-12-02, master's ledger-leak cure merged into the line): master's one new reader
     // (src/domain/display/publicSafe.js :: carryCanonicalWords, LL-5, EXEMPT above as a name-lookup; master
     // counted it 99 -> 100) joins the line's 117, measured by this file's own scan on the merged tree.
-    expect(readers.length).toBe(118);
+    // CLOSE 2's JOIN-1 (2026-12-05, the fifteenth chair's four cure branches merged): 118 -> 119, PDF-CURE AR-14b's
+    // src/domain/display/chainHouses.js (a chain does not run through an abandoned house), COMPLIANT (liveInstitutions),
+    // measured by this file's own scan on the joined tree (the 118 at 1c6a7ec6f plus that one, no other).
+    expect(readers.length).toBe(119);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {
