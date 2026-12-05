@@ -4560,3 +4560,41 @@ showed, after a live update: STANDS, by rendering. 24 births on the tab and 6 on
 states (first read, after the live update, the same printed copy); a control shows the harness sees the class.
 Not covered, as named by the reader: the chronicle on the party link's road (that road carries none) and the
 poll's timing. The reader's context: about 45 per cent by its own estimate.
+
+## STOPPED BY THE OWNER (21:23 UTC on 2026-12-05): "Stop everything and save. I'll pick it up in another account."
+
+The order came about 21:10 UTC. Rule 41: answered first, then acted on. At 21:11 every working seat was told at
+priority "now" to stop its runs, commit what it had (unfinished work as a commit marked "WIP, not gated"), write
+a `HANDOFF.md` on its branch, and push once, plain, hooks on. The check-in was deleted; my dev server stopped.
+Nothing was merged, deployed or migrated. `lane/close-2026-12-02` and `lane/join-2026-11-14` were not moved.
+
+**The pick-up file is `docs/chair/2026-12-04/fifteenth/PICK-UP-HERE.md` on this branch.** It lists every branch
+with its saved tip (each read back from the remote by me), its last gated commit, what is open, the owner's two
+unanswered questions, and what is in force.
+
+Saved tips: third join 149fd6dd7250 (new branch `lane/third-join-2026-12-05`); figures ecd1c64994d7; veil guard
+36a565a12f06; screen feed d138b6bcf615; log mask e9f44b3bf3e3; PDF foot 22a928ca02de; scrub f57f9be64b79; the
+look's F2 c0dc748a5d73 (new branch `lane/dossier-look-f2-2026-12-05`); standing words 66388e72d073 (its pre-push
+hook refused once on a type error of the lane's own; the seat fixed the line and pushed again, nothing bypassed).
+Already on the remote before the order: players' files cc0d8157b199, price names 41ae15cb18d8, the look's
+foundation 38a5a6a41317.
+
+What arrived with the stop and is not yet judged:
+- The third join's builder reported the three md5 VALUES on the joined chain (in the pick-up file) and a clean
+  tree at c78a67ade1; its whole lint, generators and security runs on the final tip, and the D-4 recount, were
+  not finished.
+- The scrub's candidate L did not meet its rule (58 of 60); a new blank at 25 Mbps is PLAUSIBLE; the phone runs
+  at 8 s and the CPU re-run were not finished.
+- The second copy point the figures builder read is NOT REAL by the guard seat's execution; the figures
+  builder's own test of it is committed as WIP and was not run.
+- The feed census has two rows not yet through the end. Detail by private file only.
+- The price names seat's last word: its recipes and its list of moved figures (not re-taken) are in the lane's
+  test and in its final message, which is copied into the private file's companion notes.
+
+The private hand-over (what rule 13 keeps out of this repository) was given to the owner as a file in chat, for
+him to hand to the next chair. The seats of this account are FINAL; a new account seats fresh sessions from the
+branches.
+
+Faults of mine in this last stretch, for the next chair to avoid: three time labels written without a clock
+read (20:51 to 20:53); I told the owner at 21:02 of a possible older fault before any execution, and it was
+refuted twenty minutes later; I described the players' files wrongly in the record (corrected at 21:05).

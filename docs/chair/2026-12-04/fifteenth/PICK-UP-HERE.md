@@ -43,7 +43,7 @@ line there was already on the remote at the tip shown here.
 | `lane/veil-guard-2026-12-05` (from 6761973cb9) | WIP, tests only: the standing guard for that guarantee | finish red, merge the figures lane's cured tip, green, mutants; fourth join |
 | `lane/price-names-2026-12-05` 41ae15cb18d8 | BUILT, pushed; `tests/domain` no new red; the reader's arm e NOT finished | reader; merge the third join; fourth join |
 | `lane/log-mask-2026-12-05` | BUILT before the join (cb8f40a7), migration 216; NOT read by the reader; NOT merged with the third join | merge the third join, re-run, ONE read by the reader, fourth join; the deploy order then has twelve migration files and the stamp is 216 |
-| PDF foot lane (name in its handoff) | BUILT 8f2156c1, accepted; NOT merged with the third join | merge, re-run `tests/pdf`, fourth join |
+| `lane/pdf-foot-2026-12-05` | BUILT 8f2156c1, accepted; NOT merged with the third join | merge, re-run `tests/pdf`, fourth join |
 | `lane/scrub-2026-12-05` | A'' and P built (the blank on a slow line traced and cured for the usual case); measuring unfinished; candidate L (a soft first still) just started | finish the measures; adopt L only on its rule; fourth join |
 | `lane/power-words-2026-12-05` | the cure built; THE OWNER HAS NOT APPROVED IT; gates not run; more stored figures move than he was told | restate the question to the owner with the full list; nothing merges before he approves |
 | `lane/dossier-look-2026-12-05` 38a5a6a41317 | FOUNDATION F1 accepted and pushed (devices, choices, counter; nothing routed) | safe to join as it routes nothing |
@@ -97,4 +97,35 @@ He was told at 21:05: one producer of a players' feed is older than the release 
 
 ## Saved tips (filled in as each seat reported)
 
-EOF_MARKER_SAVED_TIPS
+Each was read back from the remote by the chair (`git ls-remote`) at 21:17 to 21:22 UTC on 2026-12-05.
+
+| Branch | Saved tip | Last gated commit | Its hand-over file |
+|---|---|---|---|
+| `lane/third-join-2026-12-05` | 149fd6dd7250 | 0af9a29e45 whole-gated (security whole three times green, 2,393; both typechecks; build; lint and sweep classed); nine hand acts after it, each green by its own walker, to c78a67ade1; tree clean | `close2/HANDOFF.md`, `close2/STATE.md` |
+| `lane/figures-2026-12-05` | ecd1c64994d7 | none on this tip (whole-lane gates not run); 20cb20f058 the cure, a02bfc4f8b R1 to R4, ea9c433ed1 WIP | `figures/HANDOFF.md` |
+| `lane/veil-guard-2026-12-05` | 36a565a12f06 | WIP, tests only; 20 intended reds until the figures lane's cure is merged | `veil-guard/HANDOFF.md` |
+| `lane/screen-feed-2026-12-05` | d138b6bcf615 | WIP; b48e0c4 red first; the first cure green on its own arms; one test file red until its cure is built; the feed census has one row not yet through the end | `screen-feed/HANDOFF.md` |
+| `lane/log-mask-2026-12-05` | e9f44b3bf3e3 | cb8f40a7 (built before the join; gates by name against 6967dfa2) | `log-mask/HANDOFF.md` |
+| `lane/pdf-foot-2026-12-05` | 22a928ca02de | 8f2156c1 (accepted) | `pdf-foot/HANDOFF.md` |
+| `lane/scrub-2026-12-05` | f57f9be64b79 | 5b8e1eb3 (P); 3e42d628 is WIP (candidate L: 58 of 60, its rule of 60 of 60 NOT met) | `scrub/HANDOFF.md` and the harness |
+| `lane/dossier-look-f2-2026-12-05` | c0dc748a5d73 | none (nothing of F2 run, gated or looked at); the foundation below it is 38a5a6a41 | `dossier-look/HANDOFF.md`, `tools/look-capture.mjs` |
+| `lane/power-words-2026-12-05` | 66388e72d073 | none (gates not run; the owner has NOT approved) | `power-words/HANDOFF.md` |
+
+All paths are under `docs/chair/2026-12-04/fifteenth/` on the branch named.
+
+The third join's values, measured on the joined chain 205 to 215 at 0af9a29e45:
+`_gallery_sanitize_public_json` 359dc047d706cbcc610b43432be09e93, `_gallery_carry_tie_role`
+380c4460cd4815f24c832f015e2fc5d3, `_gallery_apply_member_overrides` 3d3152f71cc1272eae281fd8fdf21099; 214's blob
+d97759bf22d5 (tie-veil's body); the stamp at 204. The sanitizer's md5 differs on a tree without that 214 body:
+re-measure on the joined chain with 216 before any deploy order is written.
+
+New at the stop, for the next chair's first hour:
+- The scrub: a blank sample after the first picture in 24 of 30 runs at 25 Mbps (PLAUSIBLE; likely the overlay
+  painting the instant the video frames). The realm video's facts for the owner's decision are in the private
+  file (a re-encode trades the third party's signed credential for a plain credit; the provenance test reds
+  unless its register row changes).
+- The feeds: two rows of the feed census are not yet through the end; one of them is the first thing to test.
+  Detail by private file only.
+- The security reader read by RENDERING from 20:53 on; its verdicts, open findings, limits, what it did NOT read
+  (the price names rendered, the event log's 216, the figures lane's cured tip, the screen feed, the guard, the
+  look's players' pages, the third join's confirm) and its recipes are in the private file.
