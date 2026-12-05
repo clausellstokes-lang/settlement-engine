@@ -16,8 +16,8 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
 - The last delta (the chair's list of 23:14 UTC): the four cure tips and CLOSE 2 read on their own branches (PAGE-CURE
   d4380d2d2, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642, HEADLINES 3032ef30c, CLOSE 2 8c207b559), and a trial join of
   the five made locally as unreferenced objects (textually clean). Finding 4 was sent by message during it.
-- Still to come: the joined tip itself (the chair's three checks: the files carried unchanged, the join's own units,
-  migrations 205..214 byte-equal). The owner reopened the list (the chair, 02:48 UTC 2026-12-05): a third join will
+- THE SECOND JOIN (lane/close-2026-12-02 at dfdb3eceda), the first confirm: STANDS, with one named limit (AR-2b,
+  particulars by message); see FINAL-READER-CLOSE.md. The owner reopened the list (the chair, 02:48 UTC 2026-12-05): a third join will
   follow, and the final confirm moves to it; PAGE-CURE's D-5, D-10a and D-10b, a new seat LIVE (the players' page
   following the game master's saves) and FAITH-CURE's D-2 and D-4 come to this desk first.
 - LIVE at design stage (the chair's ruling of shape A and its amendment, 02:53 UTC): read on 3f263f5d4's chain by the
@@ -77,4 +77,8 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   chair's ruling on the two lines (NOT BUILT, final) agreed by message and recorded. 02:48 the reopened list
   acknowledged by message; 02:53 LIVE's design and the chair's ruling received; 03:01-03:15 LIVE's design read (one
   probe, one run at a time, then a small check of what the party link serves of a share's settings); about 03:16 the
-  answer sent by message. Holding for the second join's tip.
+  answer sent by message. 03:17 the chair's LIVE addendum (queued 02:57) and the second join's sha (dfdb3eceda)
+  read; about 03:19 the addendum answered by message; 03:20-03:36 the second join: git carriage, the diffs new to me,
+  one queue, one run at a time (CL-4's test and my own mutant of it, pendingChainHeads, the save-time prose scan on
+  two trees, the page measure, the veil scan, AR-2b's count on 400 births); about 03:36 the confirm sent by message.
+  Holding for the third join's units (PAGE-CURE's D units, LIVE's build, FAITH-CURE's D-2 and D-4).

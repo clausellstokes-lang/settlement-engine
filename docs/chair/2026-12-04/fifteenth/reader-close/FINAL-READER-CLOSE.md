@@ -258,6 +258,41 @@ finds its row by the key the producer writes (AR-4r). Measured on my own harness
   agree: the line names no person, the same fact is printed openly elsewhere, and the condition I first suggested
   would itself have marked the towns it was meant to protect; I withdrew it.
 
+## THE SECOND JOIN (lane/close-2026-12-02 at dfdb3eceda): STANDS, with one named limit
+
+This is the first confirm; a third join follows (the owner reopened the list on 2026-12-05) and becomes a delta on this
+one. Read and measured 03:20 to 03:36 UTC 2026-12-05; the answer was sent by message.
+- **The branches carried.** CONFIRMED by git:
+  - Every merge commit of the join equals git's own automatic merge of its two parents (tie-veil, FAITH-CURE, PDF-CURE
+    twice). The one difference is FAITH-CURE's single conflict, a register baseline, re-frozen by its own door.
+  - The tie-veil branch brought exactly its five commits, all read above (CL-5, CL-5b, CL-5c, its register commit, AR-4r).
+  - The five HEADLINES commits taken by cherry-pick are the same patches as their originals.
+  - The files that serve a reader are byte-equal to 3f263f5d4's: publicSafe.js, galleryVeil.js, gallery.js,
+    galleryUnlisted.js, publicProseCompose.js and importScrub.js.
+  - The commits new to me were read: FAITH-CURE past 18d7cac1a, PDF-CURE past 737f630642, CLOSE 2 past 8c207b559. Each
+    withholds or re-words.
+- **CL-4: STANDS, and it is the right equivalence.**
+  - Its pinned variant is the mutant I judged equivalent (K4: the ledgers bared before the root pass as well as last). It
+    passes 4 of 4 on the join.
+  - A mutant of my own that bares them before the pass only is killed by its equivalence assertion. So the test pins both
+    directions.
+- **AR-25c: STANDS.** One reader names a threat by its printed label on the owner's page and in the PDF. By the import
+  graph, neither the players' page nor the save-time prose composer imports it.
+- **Migrations: STANDS.** 001..214 are the same blobs as 3f263f5d4's; the fingerprints are as in DELTA CL-5b.
+  pendingChainHeads passes 23 of 23 on the join.
+- **Measured on the join** (the same seeded births as the last delta):
+  - The players' page at rest: AR-3 and AR-4 exactly as before.
+  - Ties whose words tell a withheld end's role: 0 of 974 (JOIN-1: 145).
+  - Veiled faces told anywhere on the served page: 0 of 317.
+  - The save-time prose, composed as a save does (120 births, 60 with a DM's hide):
+    - no hidden power's name;
+    - no veiled face's role;
+    - one line of the class the chair ruled, whose words the page's own record already carries.
+- **Named limit, AR-2b (particulars by message).** One save-time sentence counts what the owner's page prints. It
+  disagrees with the players' page in 1 of 400 births. Nothing in it goes beyond what is served today, and it is no more
+  than production prints. A caution on it was sent for D-10b.
+- **The owner's order:** unchanged (ten files, step 2's fingerprints as in DELTA CL-5b). LIVE's 215 would make eleven.
+
 ## (9) For the owner: the release in eight steps
 
 The chair's order (its first line: the build guard's override VERCEL_ALLOW_MIGRATION_DRIFT is NOT used for this
