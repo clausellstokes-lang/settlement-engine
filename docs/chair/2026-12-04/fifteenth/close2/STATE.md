@@ -268,6 +268,30 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
 - NEXT: the third join (the owner reopened the list: D-1..D-10b and LIVE); U3 waits for it and the chair's go; the laying of
   golden/fence rows to their landings in the background.
 
+## THE THIRD JOIN'S REHEARSAL (the chair's order of 05:2xZ; scratch worktree from 9d8a1b64a; nothing pushed) — RULED
+- Merged in order: PAGE tie-veil 1ac1b3d4c5, LIVE 281ca8675f, FAITH 504461b360, PDF bf13bec787 (D-6 over D-7, 5951a1ca9,
+  D-8), picks D-9a 8b27fac4c4 and D-9b 636ad85a4d. No textual conflict. The mutation manifest is touched by LIVE, FAITH and
+  HEADLINES and auto-merges into valid JSON (its lint green).
+- pendingChainHeads walks 215 (it lists the directory); CL-4 4/4; partyLiveVersion and closeHead214 green. PAGE's 214 keeps
+  `_gallery_sanitize_public_json(value jsonb, path text[] default '{}')`. Typechecks 167/167 and 1113/1113.
+- tests/security: 2,365 passed, 0 red, but exit 1 on 8 unhandled rejections in finalGatesHeld.test.jsx (CardVoice's
+  unawaited voices import landing after teardown). Clean at the line tip, in each seat alone, and without PAGE+HEADLINES or
+  without LIVE: the CLASH is PAGE x LIVE. RULED: cured in the TEST at the join, as its own commit
+  (`afterAll(() => loadVoices())`). Rehearsed: the file 7/7; mutant (SessionMode's Tonight sheet from the stored record)
+  reds F11; tests/security whole 3 of 3 exit 0.
+- tests/lint 15 red in 6 files:
+  - U3 stored, as at JOIN-2: proseComposed (under-claim 2,326; the over-claim is back to 19 by D-9a), proseCorpusBytes 2,
+    siteCoherence C1, the lighting census (4,020 -> 4,034 files).
+  - proseWiringCensus 8 (PDF-CURE's D-7/D-8 stamps and counts): RULED, a doors.sh step at the real join.
+  - observedShapeReaders 2: FAITH-CURE's own debt (D-1 reads `faction.name`, which has no writer), sent to its lane.
+  - Cured since JOIN-2: tuningRegister and proseDrawnAnchors (5951a1ca9).
+- REDS-60's 34 files and tests/pdf: the same 62 red on both trees. D-2 moves golden 0/525, fence 0/360 (c7902da3), hooks 0/60.
+- Sizes (not final): raw 1,216,684 / gzip 388,957 / Brotli 326,321 / engine 939,837 / worker 2,763,703. First paint +122 =
+  engine-core (PDF +76, FAITH +46). LIVE's chunks are lazy (GalleryPage +2,094, ShareToGallery +1,227, gallery +739).
+- The grown list (the chair, 07:0xZ): tie-veil adds D-12, D-10a AMEND 2 (214 again: CL-4 and the md5 pair re-taken), D-10c;
+  FAITH adds D-4; PDF adds MS-1 ROUTES (captures, U3 last); LIVE 6967dfa2; buy-hire (captures); HEADLINES' CL shas
+  (cherry-picked). A fourth step follows: CL-1.
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
