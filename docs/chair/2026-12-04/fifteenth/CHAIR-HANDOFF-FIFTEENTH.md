@@ -1880,3 +1880,23 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   person card's DM line). NAMED, not withheld: the agent's handler tie in the relationships (14 / 111
   lines; names no network) and goal lines that name the handler (2 / 24 lines; written at birth). No
   players' surface prints a handler.
+
+### 01:25 UTC on 2026-12-05 — HEADLINES' join debts: the food read was LIVE (case ii); one reader left, ruled (a)
+
+- Four commits built on 240f365c6, one per lint: ce5b75317f, b3806ca812, 43e1859e22, f7292bac00. The
+  seat may push only its designated branch, so they are merged into lane/headlines-2026-12-04 at
+  e83cbacdd2 (which also carries its docs commits). **CLOSE 2 cherry-picks the code commits; the docs
+  commits stay off the line.**
+- **The `coveragePct` read: case (ii), not dead.** Defined on 616 of 616 births (a number in 171 of the
+  202 deficit towns, null in 31 where nothing comes in) and equal to the printed row on 616 of 616.
+  So AR-21's "0 after" for the food words was proven by a live read. Cured for the walker by computing
+  it as the producer does; heads byte-equal 6,776 of 6,776. The walker's findings 2,201 → 2,200.
+- stablePickIds: its door re-banked FOUR declared re-wordings (trade, local, official and traveller),
+  not the three I had recorded; the walker 37 of 37. Mutation manifest: a row from a mutant run on the
+  joined tree (the old AR-20 read → 207 of 616 red), plus the recorded AR-23 and AR-21d mutants.
+- Fact-layers readers: one line routed through an existing form, byte-equal. One line left: the AR-23
+  test reads the label 'Arcane Support' and no declared reader carries it; the door refuses a new row.
+  The seat wrote no evasion and asked. **Ruled (a):** a shared export in
+  src/domain/display/defenseDisplay.js that both its own existing line and the head call: one reader
+  of the label, the total unchanged, nothing banked; byte-equal on 616 for the heads and the Defense
+  tab; a mutant.
