@@ -303,3 +303,37 @@ GATES: `tests/security` 2,336 passed, 1 skipped (CL-4 and the pending heads amon
 7 red, each red at dfdb3eceda with the same tests (proseComposed, proseCorpusBytes, proseDrawnAnchors, proseWiringCensus
 x2, siteCoherenceRatchet, sovereigntyLightingContract, tuningRegister x2); factLayers, observedShapeReaders and
 writerReach green on the cure.
+STAMP SWEEP (READER CLOSE's condition, 900 births): stamped public prose saying a veiled row's character word, or naming
+its contested niche beside it: 0 (29 rows with the word, 46 with a niche).
+
+D-10b(i) PUSHED: c8d4e105f + 1ac1b3d4c (accepted; read by READER CLOSE: stands).
+
+## D-10a (the chair's ruling of 2026-12-05, with READER CLOSE's order condition): a card's two title homes and a role rewrite
+THE GUARANTEE: where a DM rewrote a card's role and the card's title or its house's title held the replaced words, the
+players' page serves both title homes in the role's current words; a born dual-hat holder (its titles are its house's
+own), a title the DM edited, an unedited card and a veiled face are served as before. Rule R runs BEFORE the carries
+(so before any ledger is bared), reading the role's ledger from the card's own record by id (204's `_gallery_only_match`,
+`publicSafe.js :: onlyMatch`). Three roads: 214's sanitizer, `publicSafe.js :: toPublicSafe` (the client twin) and
+`publicVeiledRecordOf` (the record the public prose is stamped from); the owner's preview of the players' page reads
+the same record (`OutputContainer.jsx`, `recordWithRoleTitlesFollowed`), so the preview prints what is served.
+| proof (300 births: 100 each at defaults, Create dials, criminal dial; every role rewritten; born words planted) | figure |
+|---|---|
+| (a) server == client, whole record (PGlite) | 300 of 300 |
+| (b) only the two title homes move, only where the replaced role was the title or the house's title | 7,974 cards follow; 234 born dual-hats and 548 cards with no served role byte-equal; 0 otherwise |
+| (c) planted born words in a title home, by road (server, client, preview, stamp record) | 0 |
+| (d) a veiled face: role, title, house or ledger served | 0 of 548 |
+| (f) the preview's title homes against the players' page | equal on 8,208 of 8,208 cards |
+| the stamps: a card named by the honorific its born title gave, where R serves the current words (900 births) | 0 |
+Arms in `closeHead214`: the constructed town (a copy, a gendered house title, a born dual-hat, a DM-edited title, a veiled
+face, an unedited card; the chain cut at 213 as the control) and two born towns with every role rewritten.
+MUTANTS (each red): R removed on the server, on the client, in the preview; R reading bared ledgers (server); the dual-hat
+guard removed (server, client); a DM's title overwritten; R taking the role from the owner's record (before the root
+pass, and after it). EQUIVALENT, NAMED: the client's `typeof card.title` guard alone (R already returns on a card with no
+served role). CL-4: 4 of 4 with R in place, and its bare-only-before mutant still red.
+VETO ROW (the players' card of an edited card): its honorific prints the DM's words (it printed the house's), and a card
+the owner's page reads as two hats (the DM's role beside the house's title) reads as one: 7,974 cards of 8,208 in the
+proof corpus. Examples by message.
+NAMED, NOT REACHED: the generated sentences that name the person by the born role (ties, house descriptions, traditions).
+GATES: `tests/security` and 150 neighbour files 4,936 passed, 2 red, both red at dfdb3eceda (personRenameReachesSentences
+K12-S1; safetyReaderBytes, the close's known red); `tests/lint` 231 green, the base's 7 red files only, after one cure of
+mine (the domain any-cast ratchet: a typed cast in place of `any`).

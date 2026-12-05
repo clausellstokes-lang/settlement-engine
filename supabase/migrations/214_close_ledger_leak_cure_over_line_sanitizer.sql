@@ -195,6 +195,32 @@ begin
     -- below then runs over their RESULT: what a carry wrote is masked, withheld or dropped as any
     -- other leaf is. The client twin: publicSafe.js :: toPublicSafe (carryCanonicalWords, then
     -- publicVeilPass).
+    -- D-10a (the fifteenth chair's ruling, 2026-12-05): A CARD'S TWO TITLE HOMES FOLLOW A ROLE REWRITE, before the carries
+    -- (so before any ledger is bared): where the card's own record (by id, as the carries match) holds a role rewrite whose
+    -- replaced words are its `title` or its house's title, both homes read the role's current words; a dual-hat holder's
+    -- titles (neither is the replaced role) and a title the DM edited are untouched. The client twin: publicSafe.js ::
+    -- roleTitlesFollowed.
+    if is_toplevel and jsonb_typeof(out -> 'npcs') = 'array' then
+      out := jsonb_set(out, '{npcs}', (
+        select coalesce(jsonb_agg(
+                 case when jsonb_typeof(n) = 'object' and jsonb_typeof(n -> 'role') = 'string'
+                           and jsonb_typeof(m.r #> '{_userEdits,role,originalValue}') = 'string'
+                           and ((m.r -> 'title') = (m.r #> '{_userEdits,role,originalValue}')
+                                or (jsonb_typeof(m.r -> 'institution') = 'object' and (m.r #> '{institution,title}') = (m.r #> '{_userEdits,role,originalValue}')))
+                      then (case when jsonb_typeof(n -> 'institution') = 'object' and jsonb_typeof(n #> '{institution,title}') = 'string'
+                                      and not (jsonb_typeof(m.r -> '_userEdits') = 'object' and (m.r -> '_userEdits') ? 'institution.title')
+                                 then jsonb_set(case when jsonb_typeof(n -> 'title') = 'string'
+                                                          and not (jsonb_typeof(m.r -> '_userEdits') = 'object' and (m.r -> '_userEdits') ? 'title')
+                                                     then jsonb_set(n, '{title}', n -> 'role') else n end,
+                                                '{institution,title}', n -> 'role')
+                                 else (case when jsonb_typeof(n -> 'title') = 'string'
+                                                 and not (jsonb_typeof(m.r -> '_userEdits') = 'object' and (m.r -> '_userEdits') ? 'title')
+                                            then jsonb_set(n, '{title}', n -> 'role') else n end) end)
+                      else n end
+                 order by ord), '[]'::jsonb)
+          from jsonb_array_elements(out -> 'npcs') with ordinality as t(n, ord)
+          cross join lateral (select public._gallery_only_match(value -> 'npcs', 'id', n -> 'id') as r) as m));
+    end if;
     if is_toplevel then
       out := public._gallery_carry_canonical_words(out, value);
     end if;

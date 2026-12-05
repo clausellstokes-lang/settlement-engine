@@ -31,7 +31,7 @@ import { useCrossSettlementFocus } from './dossier/useCrossSettlementFocus.js';
 import { RealmEntityContext } from './map/RealmEntityContext.jsx';
 import { useRealmEntityNav } from './map/useRealmEntityNav.js';
 import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
-import { viewerCanAuthor } from '../lib/viewerAuthority.js';
+import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; // D-10a: the preview's title homes
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
 const WelcomeCreditCard = lazy(() => import('./dossier/WelcomeCreditCard.jsx'));
@@ -361,7 +361,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // unaffected.
   const aiIsFullSettlement = !!(aiSettlement && (aiSettlement.name || aiSettlement.npcs || aiSettlement.institutions));
   const showNarrative = storeShowNarrative && aiIsFullSettlement;
-  const activeSettlement = showNarrative ? aiSettlement : rawSettlement;
+  const activeSettlementShown = showNarrative ? aiSettlement : rawSettlement; const activeSettlement = React.useMemo(() => (playerView ? recordWithRoleTitlesFollowed(activeSettlementShown) : activeSettlementShown), [playerView, activeSettlementShown]); // D-10a: the owner's preview of the players' page reads its cards' title homes as the projection serves them
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(

@@ -18,7 +18,8 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chainDb, MIGRATIONS_DIR } from './migrationChainPglite.js';
-import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { toPublicSafe, publicVeiledRecordOf, recordWithRoleTitlesFollowed } from '../../src/domain/display/publicSafe.js';
+import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
@@ -67,11 +68,40 @@ const VEILED_ROW_TOWN = {
   npcs: [],
 };
 
+// D-10a: a card's two title homes and a role rewrite. Planted born words (PLANTROLE) in every title home a rewrite replaces.
+const EDITED_AT = { editedAt: '2026-12-05T00:00:00.000Z' };
+const house = (key, title, veiled = false) => ({ kind: 'house', key, name: key, title, veiled });
+const EDIT_TOWN = (() => {
+  const t = { name: 'Close Weir', tier: 'town', npcs: [
+    { id: 'e1', name: 'Ada', role: 'PLANTROLE-1', title: 'PLANTROLE-1', institution: house('Mill', 'PLANTROLE-1') },
+    { id: 'e2', name: 'Bea', role: 'PLANTROLE-2', title: 'PLANTROLE-2ess', institution: house('Weir', 'PLANTROLE-2') },
+    { id: 'e3', name: 'Col', role: 'Alderman', title: 'the senior guild master', institution: house('Guild', 'the senior guild master') },
+    { id: 'e4', name: 'Dov', role: 'PLANTROLE-4', title: 'PLANTROLE-4', institution: house('Gate', 'PLANTROLE-4') },
+    { id: 'e5', name: 'Eli', role: 'PLANTROLE-5', title: 'PLANTROLE-5', institution: house('Den', 'PLANTROLE-5', true) },
+    { id: 'e6', name: 'Fen', role: 'the tanner', title: 'the tanner', institution: house('Tannery', 'the tanner') },
+  ] };
+  const [e1, e2, e3, e4, e5] = t.npcs;
+  applyUserEdit(e1, 'role', 'the bone-collector', EDITED_AT);
+  applyUserEdit(e2, 'role', 'the weir-wife', EDITED_AT);
+  applyUserEdit(e3, 'role', 'Lord Mayor', EDITED_AT); // a born dual-hat holder: its titles are its house's own
+  applyUserEdit(e4, 'title', 'The Warden of the Gate', EDITED_AT); // the DM's own title, never overwritten
+  applyUserEdit(e4, 'role', 'the warden', EDITED_AT);
+  applyUserEdit(e5, 'role', 'the unseen broker', EDITED_AT); // a veiled face
+  return t;
+})();
+/** a born town with every card's role rewritten @param {any} town */
+const withRolesRewritten = (town) => {
+  const t = JSON.parse(JSON.stringify(town));
+  (t.npcs || []).forEach((c, i) => { if (c && typeof c.role === 'string' && c.role) applyUserEdit(c, 'role', `the dm role ${i}`, EDITED_AT); });
+  return t;
+};
+
 async function bootWithTown(through) {
   const { db } = await chainDb({ through });
   const q = async (sql, args = []) => (await db.query(sql, args)).rows;
   const born = ['town', 'city'].map((settType, i) => JSON.parse(JSON.stringify(generateSettlementPipeline({ settType }, null, { seed: `close-214-${i}`, customContent: {} }))));
-  const rows = [['close-ford', TOWN], ['close-born-0', born[0]], ['close-born-1', born[1]], ['close-mere', VEILED_ROW_TOWN]];
+  const rows = [['close-ford', TOWN], ['close-born-0', born[0]], ['close-born-1', born[1]], ['close-mere', VEILED_ROW_TOWN],
+    ['close-weir', EDIT_TOWN], ['close-edit-0', withRolesRewritten(born[0])], ['close-edit-1', withRolesRewritten(born[1])]];
   for (const [i, [slug, data]] of rows.entries()) {
     // one owner per row (the free tier's save limit is a trigger of the real chain)
     const owner = `00000000-0000-0000-0000-00000000021${i}`;
@@ -173,6 +203,61 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
       expect(served.powerStructure.factions[2].contestsNiche, side).toBe(true);
       expect(served.powerStructure.factions[3].contestsNiche, side).toBe('Temple Council');
     }
+  });
+
+  it('D-10a: a card whose role the DM rewrote serves its title and its house\'s title in the role\'s current words; a dual-hat holder, a DM\'s own title and a veiled face as before (server, client, the preview, the stamp\'s record)', async () => {
+    const stored = JSON.stringify(EDIT_TOWN);
+    const before = await cut.dossier('close-weir');
+    expect(before.npcs[0].title, 'anchored: served at 213').toBe('PLANTROLE-1');
+    const server = await whole.dossier('close-weir');
+    const client = JSON.parse(JSON.stringify(toPublicSafe(EDIT_TOWN)));
+    const preview = recordWithRoleTitlesFollowed(EDIT_TOWN);
+    const stampRecord = publicVeiledRecordOf(EDIT_TOWN);
+    for (const [served, side] of [[server, 'server'], [client, 'client']]) {
+      expectPresentThenAbsent(stored, JSON.stringify(served), 'PLANTROLE', `the replaced role, ${side}`);
+      const card = (id) => served.npcs.find((c) => c.id === id);
+      expect([card('e1').title, card('e1').institution.title], side).toEqual(['the bone-collector', 'the bone-collector']);
+      expect([card('e2').title, card('e2').institution.title], side).toEqual(['the weir-wife', 'the weir-wife']);
+      expect([card('e3').role, card('e3').title, card('e3').institution.title], side).toEqual(['Lord Mayor', 'the senior guild master', 'the senior guild master']);
+      expect([card('e4').title, card('e4').institution.title], side).toEqual(['The Warden of the Gate', 'the warden']);
+      expect(Object.keys(card('e5')).filter((k) => ['role', 'title', 'institution', '_userEdits'].includes(k)), side).toEqual([]);
+      expectPresentThenAbsent(stored, JSON.stringify(served), 'the unseen broker', `a veiled face's rewritten role, ${side}`);
+      expect(card('e6'), side).toEqual(served === server ? card('e6') : client.npcs.find((c) => c.id === 'e6'));
+      // the preview prints what the projection serves, card for card
+      for (const c of served.npcs) {
+        const own = preview.npcs.find((p) => p.id === c.id);
+        if (typeof c.title === 'string') expect(own.title, `${side} ${c.id}`).toBe(c.title);
+        if (c.institution && typeof c.institution.title === 'string') expect(own.institution.title, `${side} ${c.id}`).toBe(c.institution.title);
+      }
+    }
+    expect(client.npcs.find((c) => c.id === 'e6')).toEqual(toPublicSafe({ ...EDIT_TOWN, npcs: [EDIT_TOWN.npcs[5]] }).npcs[0]);
+    // the record the public prose is stamped from: every card the page serves reads its title homes as served
+    for (const c of server.npcs.filter((x) => typeof x.role === 'string')) {
+      const own = stampRecord.npcs.find((p) => p.id === c.id);
+      expect([own.title, own.institution?.title].some((x) => typeof x === 'string' && x.includes('PLANTROLE')), `the stamp's record ${c.id}`).toBe(false);
+    }
+  });
+
+  it('D-10a: on born towns with every role rewritten, only the two title homes move, only on a card whose title or house title held the replaced role (server == client)', async () => {
+    let followed = 0;
+    for (const i of [0, 1]) {
+      const edited = withRolesRewritten(whole.born[i]);
+      const plain = JSON.parse(JSON.stringify(toPublicSafe(whole.born[i])));
+      const served = await whole.dossier(`close-edit-${i}`);
+      expect(sorted(served), `born ${i}`).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(edited)))));
+      for (const c of served.npcs) {
+        const was = plain.npcs.find((p) => p.id === c.id);
+        const own = whole.born[i].npcs.find((p) => p.id === c.id);
+        if (!was || typeof was.role !== 'string') { expect(c, `${i} ${c.id}`).toEqual(was); continue; }
+        const copy = own.title === own.role || own.institution?.title === own.role;
+        const expected = { ...was, role: c.role };
+        if (copy && typeof was.title === 'string') expected.title = c.role;
+        if (copy && was.institution && typeof was.institution.title === 'string') expected.institution = { ...was.institution, title: c.role };
+        expect(sorted(c), `${i} ${c.id}`).toBe(sorted(expected));
+        if (copy) followed += 1;
+      }
+    }
+    expect(followed, 'anchored: cards that follow').toBeGreaterThan(10);
   });
 
   it('server == client (toPublicSafe) on the town and on born towns of the line', async () => {

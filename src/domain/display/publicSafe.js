@@ -473,7 +473,7 @@ export function publicVeiledRecordOf(settlement) {
       return shown === undefined ? rest : { ...rest, memberships: shown };
     });
   }
-  return out;
+  followRoleEditTitles(out, src); return out; // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does
 }
 
 /**
@@ -643,7 +643,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
   // on the projection BEFORE the root pass (CLOSE 2, CL-2): each carry compares like with like (a served copy
   // with the record's own unmasked words), and the root pass below runs over its RESULT, so what a carry wrote
   // is masked, withheld or dropped as any other leaf is. 214's sanitizer twin places it alike.
-  carryCanonicalWords(/** @type {PlainRecord} */ (clean), settlement);
+  followRoleEditTitles(/** @type {PlainRecord} */ (clean), settlement); carryCanonicalWords(/** @type {PlainRecord} */ (clean), settlement); // D-10a: the card's two title homes follow a role rewrite, before the carries and the root pass (214's twin)
   result = publicVeilPass(clean, hiddenPowerNamesOf(src), veiledCardIdsOf(src));
   }
 
@@ -936,4 +936,46 @@ export function carryCanonicalWords(served, source) {
       break;
     }
   }
+}
+
+/**
+ * D-10a (the fifteenth chair's ruling, 2026-12-05): A CARD'S TWO TITLE HOMES FOLLOW A ROLE REWRITE. Where a card's `role`
+ * carries a DM rewrite (its ledger holds the words it replaced) and the card's `title` or its house's title holds those
+ * replaced words, both homes read the role's current words. A card whose replaced role is neither title (a dual-hat
+ * holder: its titles are its house's own) is untouched, and a title the DM edited is never overwritten. The ledger is
+ * read from `ledgerCard`, the owner's own card (the served card carries none). 214's sanitizer twin runs before the
+ * carries, matching the card by id as the carries do.
+ * @param {unknown} card @param {unknown} [ledgerCard] @returns {unknown}
+ */
+export function roleTitlesFollowed(card, ledgerCard = card) {
+  if (!isPlainRecord(card) || !isPlainRecord(ledgerCard) || typeof card.role !== 'string') return card;
+  const was = /** @type {{ originalValue?: unknown } | null} */ (getEditRecord(/** @type {import('../userEdits.js').EditableEntity} */ (ledgerCard), 'role'))?.originalValue;
+  const house = isPlainRecord(ledgerCard.institution) ? ledgerCard.institution : null;
+  if (typeof was !== 'string' || (ledgerCard.title !== was && house?.title !== was)) return card;
+  const edited = (/** @type {string} */ path) => getEditRecord(/** @type {import('../userEdits.js').EditableEntity} */ (ledgerCard), path) !== null;
+  const followTitle = typeof card.title === 'string' && !edited('title');
+  const followHouse = isPlainRecord(card.institution) && typeof card.institution.title === 'string' && !edited('institution.title');
+  if (!followTitle && !followHouse) return card;
+  return { ...card, ...(followTitle ? { title: card.role } : {}), ...(followHouse ? { institution: { .../** @type {PlainRecord} */ (card.institution), title: card.role } } : {}) };
+}
+
+/**
+ * D-10a: every card of `record` through `roleTitlesFollowed`, each against its own card in `source` (by id, as the
+ * carries match: none or several, untouched). Mutates `record.npcs`; returns nothing.
+ * @param {PlainRecord} record @param {unknown} source
+ */
+function followRoleEditTitles(record, source) {
+  if (!Array.isArray(record.npcs) || !isPlainRecord(source)) return;
+  record.npcs = record.npcs.map((card) => (isPlainRecord(card) ? roleTitlesFollowed(card, onlyMatch(source.npcs, 'id', card.id)) : card));
+}
+
+/**
+ * D-10a, THE OWNER'S PREVIEW of the players' page: the record whose cards' title homes follow their role rewrites, so
+ * the preview prints what the projection serves. The same record where nothing moves.
+ * @template T @param {T} record @returns {T}
+ */
+export function recordWithRoleTitlesFollowed(record) {
+  if (!isPlainRecord(record) || !Array.isArray(record.npcs)) return record;
+  const npcs = record.npcs.map((card) => roleTitlesFollowed(card, card));
+  return npcs.some((c, i) => c !== /** @type {unknown[]} */ (record.npcs)[i]) ? /** @type {T} */ ({ ...record, npcs }) : record;
 }
