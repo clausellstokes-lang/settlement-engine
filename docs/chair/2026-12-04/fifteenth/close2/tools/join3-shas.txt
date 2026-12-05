@@ -13,12 +13,22 @@ pdf TBD
 # FAITH FINAL (verified on origin by the chair): the WHOLE lane, D-1..D-4 FLOOR, its lint debts, fixtures, STATE. D-4 MOVES
 # births in the towns its pass re-deals: the births moved are counted against the pass's own count (fam-d4 in scratch).
 faith d52c329a79
-# FAITH-CURE's lane/line-reds-2026-12-05 (test-only, cut from d52c329a79; the line's own reds that no door and no seat
-# cures: faithObservationFloorWf0, hookThemeDraws, K12-S1 and whatever the pre-join shards find): PICKED after the faith
-# merge, in order; one `pick <sha>` line per commit replaces this TBD when the chair sends them.
-pick TBD
-# linereds-ties: HEADLINES' judgement of AR-24's three tie reds (bar3PeopleTies 2, tailTies2Batch1 T6): a test-only re-key
-# on lane/line-reds-ties-2026-12-05 (from 449d54a17e) if stale anchors, picked here; if a defect, PDF-CURE's own debt instead.
+# linereds-ties (HEADLINES; lane/line-reds-ties-2026-12-05, tip 1b662c5083, cut from 449d54a17e; the chair verified it on
+# origin): AR-24's three tie reds re-keyed, test-only (bar3PeopleTies, tailTies2Batch1). 17/17 green on the line's tip and on
+# faith's tip with both picked; placed right after the faith merge.
+pick d5c9343d23
+pick 1b662c5083
+# linereds (FAITH-CURE's seven; lane/line-reds-2026-12-05): STILL LOCAL. Uncomment the seven, in this order, ONLY on the
+# chair's "LINE-REDS PUSHED", and delete the TBD line below. Six are test / instrument / docs; c428b1205e is SOURCE (F31:
+# two imports re-broken onto their own lines in src/generators/power/factionStanding.js and claimStanding.js; births
+# byte-equal).
+#pick 046987a8e7
+#pick 14d67c44ae
+#pick 74cb201c54
+#pick e685060380
+#pick c428b1205e
+#pick 34bee9c2d9
+#pick b75a4fbc93
 pick TBD
 # GUARD-LINE (PAGE-CURE, lane/guard-line-2026-12-05 from 449d54a17e; display only): joins when built and read.
 guardline TBD
