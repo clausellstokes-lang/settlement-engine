@@ -1969,3 +1969,9 @@ FAITH-CURE's branch `lane/faith-cure-2026-12-04` is final at 05013bf60c (on JOIN
   No players' surface prints a handler, so the withholding cannot be read there (the seat's statement).
 - **AR-13d STOPPED, NOT BUILT (STATE only at 05013bf60c).** A line claiming one kind governs ("Mages govern…", "Wealthy merchants hold exclusive power…", military, clergy, guilds) beside a ruling three that seats someone outside that kind: 111 of 600 at the defaults, 137 of 600 with the kind dials high (82 and 107 without the guild lines). "Mages govern" is contradicted in 14 of 14 and 36 of 36. The three nearly always seats a civic officer. A cure needs a new line-to-kind table. Past my stop condition (60 of 600): **a NAMED LIMIT.** Asked the seat one read-only question: does production print the same (does the ruling three exist there)?
 - Lint family: the seat reports the same reds as at 63cd7ae2c, none new; the general negativeAssertionAnchor arm is red only on PDF-CURE's four files (PDF-CURE's debt 51c8fbe907.. covers them: to confirm at the join).
+
+## 01:57 UTC on 2026-12-05: AR-13d's limit is NEW ON THIS LINE
+
+FAITH-CURE read production 813e14228 (read-only): the ruling three does not exist there (no `src/domain/people/`, no `patronage.js`, no WhoRunsThisTown panel or PDF section). The claim lines exist in `rulingStructure.js` (the Arcane Council's reads "Magical practitioners govern; arcane power legitimises political authority." there) but no page sets them beside a seated group. So the limit "a one-kind-governs line beside a ruling three seating someone outside the kind, 111 of 600" is new on this line, not shared with production.
+
+Ruling stands: a NAMED LIMIT (the cure is a new line-to-kind table, not one reader), told to the owner as new on the line and his to veto. Asked the seat for the split of the 111: the three seating NOBODY of the claimed kind (the flat contradiction) against a mix.
