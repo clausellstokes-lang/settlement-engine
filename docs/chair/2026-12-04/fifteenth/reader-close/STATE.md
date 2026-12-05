@@ -81,4 +81,7 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   read; about 03:19 the addendum answered by message; 03:20-03:36 the second join: git carriage, the diffs new to me,
   one queue, one run at a time (CL-4's test and my own mutant of it, pendingChainHeads, the save-time prose scan on
   two trees, the page measure, the veil scan, AR-2b's count on 400 births); about 03:36 the confirm sent by message.
-  Holding for the third join's units (PAGE-CURE's D units, LIVE's build, FAITH-CURE's D-2 and D-4).
+  03:38 PAGE-CURE's proposal on D-5, D-10a and D-10b with the chair's rulings read (queued 03:21); 03:40-03:46 what
+  a disguised power row carries on the players' page and on production's sanitizer, and whether any served string
+  carries a veiled ruler's modifier (one run at a time); about 03:47 the reading sent by message. Holding for the third
+  join's units (PAGE-CURE's build, LIVE's build, FAITH-CURE's D-2 and D-4).
