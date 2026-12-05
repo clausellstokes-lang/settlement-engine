@@ -1616,3 +1616,21 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - NOT read into it, and said to him: it covers sizes only. The merge of PR #75, the migrations, the
   deploys and the data statement stay his hand; his veto on the wordings and rulings stays open.
 - Sent to CLOSE 2.
+
+### 00:55 UTC on 2026-12-05 — JOIN-1 is pushed: lane/close-2026-12-02 at 240f365c6; the acceptance readers start
+
+- **JOIN-1 = 240f365c617db3409f5f9410dc96c403e3d43db4** (CONFIRMED by ls-remote at 00:54 UTC). Merged on
+  AR-2b's 1c6a7ec6f, textually clean at each step: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PAGE-CURE
+  d4380d2d2, PDF-CURE 737f630642 last. Then the widened-register re-key f14667734 (its door: 10 of 10
+  → 0, exactly FAITH-CURE's table) and **AR-25c BUILT 240f365c6**: PDF-CURE's label reader lifted into
+  systemStateLinesShown, both print sites through it; the owner's bar printed a raw crisis key in 47
+  of 600 towns (wartime 21, under_siege 15, plague_onset 10, occupied 1) → 0; red at base, mutant
+  killed (the seat's run). The known limit "a raw Active threat key on the owner's page" is struck.
+- CLOSE 2 next, by their doors: 16 lint files red on the joined tree beyond the line's four, where the
+  branches' registers met (a fresh row that is a NEW debt comes to me, not banked); then the
+  provisional sizes; then U2's dry run on the joined tip.
+- **ACCEPT A and ACCEPT B sent the sha ("now").** A: every town it stopped in (Amarpeth w1-town-2
+  included) and W3-3 Uaxachuitz's PDF whole. B: Becanha, Uaymhuacan, Kulubatl, Uaxachuitz, Al-mahal.
+  Answer form: one row per earlier stop (CURED / NOT CURED / CHANGED BUT STILL WRONG), any new S1 or
+  S2 with production's line beside it, a new stop at once. Both were given the intended changes and
+  the named limits, and told that the relationship lines' cure arrives as JOIN-2 for a short look.
