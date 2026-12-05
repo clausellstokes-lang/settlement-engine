@@ -133,3 +133,4 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   column; the price list by catalog id through its own resolver; the PDF's chain cells against the card's own reader.
   About 08:36 the word sent by message: AMEND, one small (the PDF chain cell reads a different reader than the card),
   the rest stands; one reader not yet routed named for the next routes unit.
+  08:38-08:47 a question of the chair's answered by execution, by message only (nothing of it is written here).
