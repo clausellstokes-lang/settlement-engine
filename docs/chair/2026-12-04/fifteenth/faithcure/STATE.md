@@ -499,6 +499,11 @@ butcher.
 - Proof (CONFIRMED by run):
   - tests/generators/people/handlerPoolAdmits.test.js: red at 655ed72a5d, 3 of 3.
   - THE MUTANT RUN, each red: the deal passing no `admits` (2); the pool ignoring it (3).
+  - The neighbours: 328 test files that read allegiances, handlers, ties or goals. The same 32 tests fail at 655ed72a5d and
+    at the tip; none is new.
+- STORED FIGURES, NAMED and not refreshed (each already red at 655ed72a5d; D-2 moves births only in the 9 and 46 crossed
+  towns): generatorGoldenMaster, pipelinePinnedMode, pipelinePinnedChoosers, editCorpusRatchet,
+  heraldKnowledgeDeskGolden, dossierProseManifest, x46NpcBand.
 
 ## D-3: AR-28's two residues (births: 0 / 0, its own commit with the test; saved towns: measured, recommended)
 
@@ -525,5 +530,64 @@ butcher.
     ChroniclePanel.jsx, tonightSheet.js, tonightAtTheTable.js, and viewModel.js's NPC slice for the PDF and the Foundry
     journal), so the reader would be one function read at each.
 
+## D-4: the filling of councils (design X-45): MEASURED AND PROPOSED, NOT BUILT
+
+### How a council's seats are filled today
+
+castPowers.js :: rankPowers, per power, on its own keyed fork (`people-powers::ranks::<slug>`):
+- FLOOR 1: the governing power's first is the seat's face (or the dual-hat leader, who joins at share 0).
+- FLOOR 2, THE RULER'S KIND: where the first is not of the ruler's kind, the heaviest member house OF THAT KIND is seated
+  second. "Kind" here is the HOUSE's kind (representatives.js :: houseKindOf).
+- Otherwise the power's landmark house is seated second.
+- The rest is a weighted roll without replacement over the power's members: landed share × house weight × the guild's
+  push.
+- No one is borrowed or minted for a rank.
+
+The ruler's kind thus seats at most ONE of its kind, and only from the power's own members.
+
+### The measure
+
+The 119 and 143 claim towns of D-1's 600 + 600. "Mostly of the kind" means 2 of the 3, with the first, the seat, kept.
+
+| reading of "of the kind" | set | already | ranks 2-3 re-dealt among members | + join existing cards | + new people | flat today |
+|---|---|---|---|---|---|---|
+| card category (D-1's reading) | defaults | 45 | 59 | 4 | 11 | 11 |
+| card category | kind dials | 48 | 67 | 17 | 11 | 15 |
+| house kind (the generator's FLOOR 2) | defaults | 57 | 52 | 0 | 10 | 0 |
+| house kind | kind dials | 48 | 75 | 12 | 8 | 0 |
+
+The two readings disagree on the scholars: the librarian's and the sage's houses are arcane by the house table, but the
+cards' category is `other`. Every D-1 flat Arcane Senate seated the librarian as "of the kind" by the house table.
+
+### The two sizes
+
+- SIZE A, SEAT ASSIGNMENT ONLY: in a power whose governing line claims one kind (D-1's table), ranks 2 and 3 are dealt
+  first from the power's own members of that kind, then the roll as now. No card is made and no membership is added.
+  - Moves 59 / 67 towns (category) or 52 / 75 (house kind).
+  - In each, what moves: the `rank` of the re-seated members and the importance band read from it; the goals' RANK
+    lines and every importance-weighted goal draw; patronage (the boost the ruling three's other memberships lend);
+    hallCapture (the hall's rung reads the three's agents); and the DM view's ruling three.
+  - Unmoved: "Seat held by" (holderOfSeat reads rank 1, which is kept), every membership, the cast itself, and AR-13b's
+    reader (standingSaysSeated reads the holder's MEMBERSHIP on the form's roster, not its rank). So AR-13b's "sit in
+    the council" variants do not return.
+  - Left not "mostly": 15 / 28 (category) or 10 / 20 (house). D-1's withholding still covers any of them that is flat.
+- SIZE B, CAST CHANGE: also (i) cards of the kind outside the power JOIN it at share 0 (the dual hat's precedent), +4 /
+  +17 towns (category), and (ii) a face of the kind is MADE where the cast has none, +11 / +11 towns.
+  - (i) adds memberships to the governing power. Where a joiner is a member of the seat's holder, AR-13b's reader turns
+    `seated` true and its "sit in the council" lines can print again; those lines would then be true.
+  - (ii) adds people: names, ties, goals and hooks, every draw downstream of the cast in those towns.
+- Downstream readers of the roster's ranks: 31 src files. Among them: membership.js, patronage.js, hallCapture.js,
+  holderOfSeat.js, seatHolder.js, seatKeeper.js, cardPowers.js, goals.js, ties.js, rareSecrets.js, factionStanding.js,
+  conflicts.js, npcLadderState.js, crisisCast.js, factsOf.js, seatMembers.js, PowerStrata.jsx, WhoRunsThisTownPanel.jsx
+  and WhoRunsThisTown.jsx.
+
+### Recommendation
+
+SIZE A, reading "of the kind" by the card's category (what the page names: a librarian is not a mage), limited to the
+governing powers whose line is in D-1's table, with the first kept. It moves seat assignments only (about 60 / 70 of 600)
+and makes no one.
+- I would not take SIZE B (ii), new people, for a line of prose: D-1 already withholds the line in the flat towns.
+- B (i), joining, is a small addition (+4 / +17) if the owner wants "mostly" wherever the cast can give it.
+
 ## Next
-D-4's measure and proposal (no build).
+D-4 proposed to the chair; nothing pending on this seat until its ruling.
