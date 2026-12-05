@@ -27,6 +27,7 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.town297 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} }); // K12-S2's first case, re-keyed (FAITH-CURE D-4)
+  born.city15 = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} }); // K12-S5's exemption's witness (LINE-REDS)
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
   born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.hamlet8 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-8', customContent: {} });
@@ -145,8 +146,32 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
     const bornLeaves = new Set(notKeys(pre, FACTOR));
     expect(notKeys(after, FACTOR).filter((t) => !bornLeaves.has(t)), 'the old bracketed name, outside a leaf left as born').toEqual([]);
     expect(notKeys(after, FACTOR).length, 'fewer than at birth: the keyed homes moved').toBeLessThan(bornLeaves.size);
-    expect(strings(after).filter((t) => t.includes('Masao Deng the warehouse factor\'s')), 'its stripped possessive').toEqual([]);
+    // its stripped possessive, outside a leaf left as born: the same exemption as the full name's, no wider (LINE-REDS, the fifteenth
+    // chair's K12-S5 (a), 2026-12-05). Since pdfcure AR-24 (3079fdeecc, a mentor tie written elder first) a no-id leaf can hold the
+    // name in full AND its stripped possessive in one sentence, and K12-S7 leaves that leaf whole, as born; the witness arm below.
+    expect(strings(after).filter((t) => t.includes('Masao Deng the warehouse factor\'s') && !bornLeaves.has(t)), 'its stripped possessive, outside a leaf left as born').toEqual([]);
     expect(brewerPrint(after, brewer.id), 'the brewer\'s forms and goals').toBe(brewerPrint(pre, brewer.id));
+  });
+  // THE EXEMPTION'S WITNESS (LINE-REDS, the fifteenth chair's K12-S5 (a), 2026-12-05). At the line's tip 449d54a17e dp-town-2's
+  // pressure sentence ("Saburo Lin and Masao Deng (the warehouse factor) are teacher and heir. Saburo Lin has begun teaching Masao
+  // Deng the warehouse factor's methods as the tavern keeper's own.") was such a leaf; FAITH-CURE D-4 re-deals that town's ties,
+  // so on the joined tree the case stands here: C dp-city-15 (Makrokastro), found by a search of the 600 plan C towns dp-<tier>-0
+  // to 99 at the line-reds tip (AR-24 and D-4 both in), the only one of 25 bracket drops onto a namesake's base whose no-id leaf
+  // holds the dropped name's stripped possessive.
+  it('the exemption\'s witness, C dp-city-15: a no-id leaf left AS BORN keeps the dropped name in full and its stripped possessive; every leaf with an id follows', async () => {
+    const DROPPED = 'Panteleimon Nikerites (the college master)'; const BASE = 'Panteleimon Nikerites'; const POSS = 'Panteleimon Nikerites the college master\'s';
+    open(born.city15); const pre = live();
+    expect(pre.name).toBe('Makrokastro');
+    expect(pre.npcs.some((/** @type {any} */ n) => n.name !== DROPPED && String(n.name).startsWith(`${BASE} (`)), 'the premise: a namesake holds the base').toBe(true);
+    const leaf = pre.prominentRelationship.full;
+    expect([leaf.includes(DROPPED), leaf.includes(POSS)], 'the premise: the no-id leaf holds the name in full and its stripped possessive').toEqual([true, true]);
+    expect(strings(pre.relationships).some((t) => t.includes(POSS)), 'the premise: a leaf with an id holds the possessive too').toBe(true);
+    const bornLeaves = new Set(strings(pre).filter((t) => t.includes(POSS)));
+    await refusedThenAsTheLine(useStore, idx(pre, DROPPED), BASE);
+    const after = live();
+    expect(after.prominentRelationship.full, 'the no-id leaf, left exactly as born (K12-S7)').toBe(leaf);
+    expect(strings(after.relationships).filter((t) => t.includes(POSS) || t.includes(DROPPED)), 'every leaf with an id follows').toEqual([]);
+    expect(strings(after).filter((t) => t.includes(POSS) && !bornLeaves.has(t)), 'the stripped possessive, outside a leaf left as born').toEqual([]);
   });
   it('step 2, THE PUT-BACK: the brewer\'s forms and keyed goals moved 0; the factor\'s keyed goals come back byte for byte', async () => {
     open(born.town2); const pre = live(); const brewer = pre.npcs.find((/** @type {any} */ n) => n.name === BREWER); const factor = pre.npcs.find((/** @type {any} */ n) => n.name === FACTOR);
