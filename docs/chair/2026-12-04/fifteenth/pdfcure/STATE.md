@@ -362,3 +362,21 @@ Done; CLOSE 2 takes this tip last at the join.
   line to the reader's pattern, the reader arm, the PDF snapshot and the owner's bar opened): red on the base, green after;
   mutants: the relabel off (2 of 3 red), the pattern drifted (3 of 3 red). Stored figures: none found (the page census
   green; safetyReaderBytes, red on the base, hashes no snapshot); the lighting census's file count +1 (this file).
+- AR-7c (d0c22376be; the chair's ruling, 2026-12-05): the threat assessment's well-off reader widened by one tier (prosperity
+  >= comfortable), the same words. MEASURED on 1,200 (this seat's 600 + 600 of CLOSE 2's `ar-` shape): a denying lead in a
+  Comfortable town 123 (short 94, late 25, none 4), every one beside its snapshot's "Comfortable prosperity cushions shocks";
+  production words the row otherwise ("Chronic underfunding limits emergency response..." in 53 Comfortable towns, "Economic
+  base cannot support crisis response." in 7). FOR THE VETO LIST: "Money is already short; a long crisis would empty the
+  reserves." -> "A long crisis would empty the reserves." 94; "The defenders are already paid late; a long crisis would empty
+  the reserves and wear down the people who defend the place." -> "A long crisis would empty the reserves and wear down the
+  people who defend the place." 25; "There is no money to meet a crisis; ..." -> "A long crisis would empty the reserves." 4;
+  0 rows outside the Comfortable tier. Pins: defencePayReadsStanding (the Comfortable shape joins the well-off arm),
+  threatEconomicProsperity (the flag moved to the widened reader, a Comfortable arm gained), threatAssessmentTwoSurfaces
+  (witnesses re-keyed by identity, r2r-thorp-3/-14 -> r2r-thorp-9/-31; assertions unchanged); red on base 5 of 11; mutants
+  >= prosperous (5 red) and >= moderate (1 red). Yekebalik (w2-hamlet-1) re-rendered: the PDF's one line moved; the owner's
+  page byte-equal (the tab prints no money line on that row).
+- AR-14d NAMED, not built: the "workshop ready to work and waiting on goods" sentence (DS-GEN-18, STALLED, new on the
+  release, production 0) prints in 33 of 600 and reads the first stalled chain whose house can be named
+  (generalStateProse.js :: stalledChain); in 0 of 33 is that chain's house an abandoned venture (no venture town among
+  them); in Novoichi it is the garrison chain (Town watch), not the brickworks. Seen, not ruled: 14 of the 33 are garrison,
+  fortification or caravan chains a reader would not call a workshop.
