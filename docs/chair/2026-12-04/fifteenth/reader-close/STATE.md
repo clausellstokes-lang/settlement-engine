@@ -95,5 +95,7 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   client, CL-4, pendingChainHeads and closeHead214 on its tree; about 05:13 the word sent by message (STANDS, one
   small amend). 05:14-05:29 LIVE BUILT 2 (bc77b805) read: the merge, the chain, the stamp, a save's cost with the
   switch off, the skip above the bound, the cost of shapes under it, the printed-page rule, the poll; about 05:29
-  the word sent by message (STANDS on four points, two amends; one finding among it, sent by message). Holding for
-  the third join (PAGE-CURE's D-10a and D-11, D-13, FAITH-CURE's D-2 and D-4, LIVE's next pass).
+  the word sent by message (STANDS on four points, two amends; one finding among it, sent by message). 06:02-06:04
+  LIVE BUILT 4 (6967dfa2, both amends built) read: the new functions' rights, the narration case, what the bounds
+  count, shapes inside all of them, the wire on a skip; about 06:05 the word sent by message (STANDS; the residual
+  named, by message). Holding for the third join (PAGE-CURE's D-10a and D-11, D-13, FAITH-CURE's D-2 and D-4).
