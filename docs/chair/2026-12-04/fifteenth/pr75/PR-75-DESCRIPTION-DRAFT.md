@@ -673,18 +673,20 @@ combined (the FAITH seat; seeds forced2-<set>-<i>).
   slowest combined birth took 742 ms.
 - **A required house is placed and marked.** It carries the "YOU" badge on your Institutions tab. The town's other
   text mostly does not mention it.
-- **The world's rules can refuse it, and until now refused in silence.** With magic off a required magic house is
-  not placed (18 of 18); a Shipyard is not placed without sea access. New in this release, on your Institutions tab
-  only, never on a players' page: "Not placed: Wizard's tower. This world has no working magic." / "Not placed:
-  Shipyard. This settlement has no sea access." / "Not placed: <house>. The world's rules do not allow it here." /
-  "Not placed: <house>." [CHAIR: commit, pins and the reader's word owed with FORCED-A BUILT.]
+- **The world's rules can refuse it.** With magic off a required magic house is not placed (18 of 18); a Shipyard
+  is not placed without sea access.
 - **A required house beats an exclude of the same house** (88 of 90), and beats its whole category switched off
-  (87 of 90; the other 3 are a Shipyard the world refused). New in this release, same place: "Kept although
-  excluded: <house>." [CHAIR: owed with FORCED-A BUILT; strike this bullet's second sentence if it stays out.]
-- **A new help line where you choose houses**: "A house you require is placed as asked, unless the world's rules
-  refuse it (the Institutions tab then says so). The town's other text may not mention it, a house forced below its
-  usual size keeps its own description, and two houses that normally exclude each other both stay." [CHAIR: final
-  wording owed with FORCED-A BUILT.]
+  (87 of 90; the other 3 are a Shipyard the world refused).
+- **Where you are told, by your ruling of 2026-12-05** ("It's appropriate in the configuration but not the actual
+  dossier"): in the panel where you require and exclude houses, before you generate, and nowhere on the dossier.
+  Beside a house both required and excluded: "Required and excluded: it will be placed." Beside a required house
+  the configuration already knows the world refuses: "This world has no working magic: it will not be placed."
+  Where only the birth can know (sea access left to chance) nothing is printed in advance. The dossier keeps only
+  the "YOU" badge. [CHAIR: commits, final wordings and pins owed with FORCED-A BUILT; if it misses its box the note
+  lands after the deploy and this bullet says so.]
+- **A new help line in that panel**: "A house you require is placed as asked, unless the world's rules refuse it.
+  The town's other text may not mention it, a house forced below its usual size keeps its own description, and two
+  houses that normally exclude each other both stay." [CHAIR: final wording owed with FORCED-A BUILT.]
 - **A forced house with its neighbours excluded** (a Cathedral with every parish church excluded): both hold, and
   the viability card says so ("missing: Parish churches").
 - **What stays wrong, by name**: section 10, items 31 to 37. None occurs in a town born at the defaults with no
