@@ -310,5 +310,4 @@ LIMITS (named for the PR):
   stamp, an edit that kept the generator's exact clause word for word is answered too.
 - A save written without its stamp prints the two descriptions as stored, answered only for the four clauses; the later
   view-time re-reads do not run on it.
-- Opening the criminal-structure block or the hooks tab shows crime types and hooks that can imply a house the page still
-  hides.
+- The guarantee covers the two descriptions of the defence card; other lines of the players' page are outside this unit (named to the chair).
