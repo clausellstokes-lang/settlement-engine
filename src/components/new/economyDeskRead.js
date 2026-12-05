@@ -40,6 +40,25 @@
  */
 import { economyStateProse } from '../../domain/display/stateProse/economyStateProse.js';
 import { deriveExportPosture } from '../../domain/display/exportPosture.js';
+import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js';
+
+/**
+ * THE POSTURE AS THE PAGE PRINTS THE EXPORTS (AR-2b, the chair's ruling of 2026-12-04; vetoable by the owner). DS-ECO-10's
+ * "limited" pool states ONE export as a count and its "established" pool states several; the posture's status counts the
+ * record's list (`exportPosture.js :: deriveExportPosture`), which holds what the page does not print as an export
+ * (revenues, services). Where the status is one of those two, it follows the count of exports the page prints
+ * (`tradeListDisplay.js :: exportsAsPrinted`, AR-2's source): none -> the pool of a town that sells nothing out, one ->
+ * "limited", two or more -> "established". Every other status (entrepot, vulnerable, none) is the record's, as before.
+ * Display only: nothing stored is re-stamped (a saved page's stamped prose keeps its words until its owner saves again).
+ * @param {object} settlement @returns {ReturnType<typeof deriveExportPosture>}
+ */
+function exportPostureShown(settlement) {
+  const posture = deriveExportPosture(settlement);
+  if (posture.status !== 'limited' && posture.status !== 'established') return posture;
+  const shown = exportsAsPrinted(/** @type {Parameters<typeof exportsAsPrinted>[0]} */ (settlement)).length;
+  const status = shown === 0 ? 'none' : shown === 1 ? 'limited' : 'established';
+  return status === posture.status ? posture : { ...posture, status };
+}
 import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { publicProseOf } from '../../domain/display/publicProse.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
@@ -132,7 +151,7 @@ export function economyDeskRead(settlement, options = {}) {
       foodBalance: options.foodBalance ?? null,
       granaryOutlook: options.granaryOutlook ?? null,
       flowDrift: options.flowDrift ?? null,
-      exportPosture: deriveExportPosture(settlement),
+      exportPosture: exportPostureShown(settlement),
       notableAbsences: deriveNotableAbsences(settlement.tier, settlement.availableServices),
       impairedInstitution: options.impairedInstitution ?? null,
     },
