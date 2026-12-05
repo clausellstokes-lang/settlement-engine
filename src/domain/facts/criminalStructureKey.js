@@ -157,3 +157,21 @@ export function ringHousesOf(settlement) {
     under: houses.some((n) => /underground city/i.test(n)),
   });
 }
+
+/**
+ * GUARD-LINE (the fifteenth chair's ruling A of 2026-12-05, its clause 3): does a roster hold what the Safe safety line's foothold
+ * clause reads at birth (`generators/safetyProfile.js`: a house named for thieves, criminals, a gang, smugglers or a fence; a
+ * criminal house of the priority flags' list, `priorityHelpers.js :: hasCriminalInst`; a gambling house). A players' page asks it
+ * of the roster the page shows (`display/hiddenHouseClauses.js`); its agreement with the birth is held on a corpus by
+ * `tests/security/houseChosenClausesOnPlayersPage.test.jsx`.
+ * @param {unknown} institutions a roster @returns {boolean}
+ */
+export function footholdHouseOn(institutions) {
+  const list = /** @type {Array<{ name?: unknown, catalogId?: string }>} */ (Array.isArray(institutions) ? institutions : []);
+  const names = nativeSemanticNames(list).map((n) => n.toLowerCase());
+  return list.some((i) => institutionMatchesRegex(/** @type {never} */ (i), /thieves|criminal|gang|smuggler|fence/i))
+    || ["thieves' guild", 'black market', 'smuggling', 'assassins', 'street gang', 'front business', 'gambling den', 'underground city', 'multiple criminal']
+      .some((k) => names.some((n) => n.includes(k)))
+    || list.some((i) => /gambl/i.test(String(i?.name ?? '')));
+}
+import { institutionMatchesRegex } from '../institutionClassify.js'; import { nativeSemanticNames } from '../content/customContentSemanticAuthority.js'; // GUARD-LINE: at the end, so no cited line moves

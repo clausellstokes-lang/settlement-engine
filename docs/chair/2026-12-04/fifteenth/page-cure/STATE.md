@@ -279,3 +279,36 @@ dead arm is gone (no exemption, no list widened; the observed-shape walker red f
 | the arm `|| f.name` taken | 0: it was never reached, so AR-4's guarantee held by the `faction` road |
 | chips, this tree vs the CL-5 tip, 1,400 births (create, criminal dial) | byte-identical: 59 and 167 veiled chips, 0 names with two chips |
 The owner's page is unmoved by construction (the chip returns its own archetype before any row is read).
+
+## GUARD-LINE (the fifteenth chair's ruling A of 2026-12-05): the defence card's lines on a players' page
+Branch `lane/guard-line-2026-12-05`, cut from the line's code tip 449d54a17e.
+THE GUARANTEE: on a players' page, the sentences of the defence card that are written for the game master are answered on
+the houses the page itself shows; the owner's page and the owner's PDF print them as stored; births are byte-equal.
+- Every wording branch of the two descriptions was read; four are chosen by a house a page may withhold and all four are
+  answered on the page's own houses. Three are newly answered there (the guard line's gate clause, the Very Safe line's gate
+  clause, the criminal-governance subject); the fourth (the Safe line's foothold clause) was already answered on a stamped
+  page by the page's crime key, and is now housed with them and answered on a page saved without its stamp too.
+- ONE HOME for the four wordings: `src/domain/facts/beneathTheWalls.js` (moved from `generators/safetyLineTruth.js`, which
+  re-exports it; the birth calls the same functions; no new domain → generators edge). The page's answer:
+  `src/domain/display/hiddenHouseClauses.js`, called by `defenseDisplay.js :: guardLineAsPrinted` and `deriveSafetyLine`.
+  The foothold clause read on a roster: `src/domain/facts/criminalStructureKey.js :: footholdHouseOn`.
+- THE THREE STATES OF A READER'S PAGE: a stamp marking the field the game master's own: printed as written; a stamp that
+  does not: the view-time re-reads, then the leaf; no stamp: the stored line with the leaf only. The leaf only ever
+  replaces a clause the generator wrote, exactly, by its twin, so it can only make a page say less (a property arm holds it).
+- Test: `tests/security/houseChosenClausesOnPlayersPage.test.jsx` (the four clauses, lift and hide again, the owner's page and
+  PDF, the census of every players' tab stamped and unstamped, the shadow-economy block at rest, the leaf's property).
+
+| measure (600 births: 200 default, 200 randomised dials, 200 criminal dial) | figure |
+|---|---|
+| births, base vs this tree | byte-equal 600 of 600 |
+| owner's Defense and Overview tabs, the owner's PDF guard line | byte-equal 600 of 600 |
+| players' page at rest, a clause printed that the page's houses do not choose (stamped / unstamped) | 0 / 0 |
+| the players' Defense tab, base vs this tree | changed only in the answered clauses |
+
+LIMITS (named for the PR):
+- A game master's own edited line prints as written on every page (his words, his choice). On a page saved without its
+  stamp, an edit that kept the generator's exact clause word for word is answered too.
+- A save written without its stamp prints the two descriptions as stored, answered only for the four clauses; the later
+  view-time re-reads do not run on it.
+- Opening the criminal-structure block or the hooks tab shows crime types and hooks that can imply a house the page still
+  hides.
