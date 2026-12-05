@@ -1825,3 +1825,29 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - Veil, by message only: noted by the reader; what remains on its page is JOIN-2's.
 - NOT CHECKED by ACCEPT A: pages beyond their changed lines, stop lines and cited facts; the city's
   players' page; ACCEPT B's other towns; canon-only PDF variants; any device; any gate.
+
+### 01:18 UTC on 2026-12-05 — FAITH-CURE: join debts done at 63cd7ae2c; AR-28 measured and stopped on my condition; ruled, build
+
+- Join debts on lane/faith-cure-2026-12-04 at 63cd7ae2c (fast-forwarded to 240f365c6, commits on top;
+  the seat's runs): its negatives anchored (4236ed9c4), four manifest rows (b9b4abf9a),
+  wiringCensusDeclared 9 of 9 (7628159147), writerReach 52 of 52 (63cd7ae2c). Nothing banked.
+- **AR-28's measure (600 at the defaults / 600 with the criminal dial high):** the tree prints in 185 /
+  261 towns, with two or more powers in 58 / 82. A handler who leads or sits in another power of the
+  tree: 8 towns (4%) / 39 towns (15%). A second class the seat found: the handler leads another
+  criminal power that has no agents and so is not in the tree: 1 / 7 towns; that crossed my stop line
+  (more than 5 of 600). The same crossed handler is also printed outside the tree: the fronts'
+  "handled by" in 7 / 21 towns and the ruling three's "through" in 1 / 0.
+- **Root: the record is crossed at birth** (allegiance.js :: handlerPoolOf takes the faces of every
+  criminal house, another criminal power's leader or members included; assignHandlers deals them); the
+  tree prints the stored handler faithfully. Production prints the crossed handler's house as backing
+  the other power in 6 of 9 lines at the defaults and 51 of 86 at the criminal dial.
+- **Ruled, build:** the reader's test is "the handler leads or sits in another criminal power of the
+  town", in the tree or not; the same reader also withholds the handler at the fronts' line and the
+  ruling three's line, so a page cannot withhold it in one section and state it in another (my bound
+  "byte-equal outside the tree" is amended to "outside the lines that print a handler"); nothing
+  dangling; no new words; generation untouched, the birth root named for after the deploy. Veto row:
+  "a handler is not named where that person leads or sits in another criminal power of the town".
+- CLOSE 2, at JOIN-1's register tip: DS-ECO-10's {good} names an unprinted good in 0 of 600 (the
+  variant is never drawn; a latent limit only); no test or register pins 214's old fingerprints; its
+  side observation of a tab/PDF badge disagreement is WITHDRAWN (a scratch call with a wrong
+  signature), which agrees with PDF-CURE's 0 of 3,000.
