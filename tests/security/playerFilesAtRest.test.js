@@ -196,8 +196,8 @@ describe('a file made for players is made from the same record as the players\' 
   });
 
   test('(d) every producer of a file made for players passes through the one end', () => {
-    /** The producers of a file that leaves the app: the bound books, the exports and the Foundry builders. */
-    const PRODUCER = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*)\.jsx?$/;
+    /** The producers: the bound books, the exports, the Foundry builders, the screen's faces and the briefs. */
+    const PRODUCER = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*)\.jsx?$/;
     const walk = (dir) => readdirSync(dir).flatMap((n) => {
       const p = join(dir, n);
       return statSync(p).isDirectory() ? walk(p) : [p];
@@ -215,6 +215,6 @@ describe('a file made for players is made from the same record as the players\' 
     }
     expect(files.length).toBeGreaterThan(3);
     expect(bare).toEqual([]);
-    expect(through.sort()).toEqual(['src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
+    expect(through.sort()).toEqual(['src/domain/briefs/composers.js', 'src/domain/display/dmScreen.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
   });
 });
