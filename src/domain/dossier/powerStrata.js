@@ -621,12 +621,35 @@ export const KIND_CLAIM_LINES = Object.freeze(/** @type {Readonly<Record<string,
 export function powerDescShownOf(settlement, faction, text) {
   const desc = typeof text === 'string' ? text : '';
   if (!desc || faction?.isGoverning !== true) return desc;
-  const line = Object.keys(KIND_CLAIM_LINES).find((l) => desc.startsWith(l));
+  const line = kindClaimLineOf(desc);
   if (!line) return desc;
   const kinds = KIND_CLAIM_LINES[line];
   const name = nameOf(/** @type {import('../rulingPower.js').RulingFaction} */ (/** @type {unknown} */ (faction))); // the one reader of a power's name (rulingPower.js :: nameOf)
   const npcs = /** @type {{ npcs?: unknown }} */ (settlement || {}).npcs;
   const three = membersByRank(Array.isArray(npcs) ? npcs : [], name).filter((c) => [1, 2, 3].includes(Number(rankIn(c, name)))).slice(0, 3);
-  if (!three.length || three.some((c) => kinds.includes(String(/** @type {{ category?: unknown }} */ (c).category)))) return desc;
+  if (!three.length || three.some((c) => ofClaimedKind(c, kinds))) return desc;
   return desc.slice(line.length).trim();
+}
+
+/**
+ * D-1's table read for a description: the claim sentence it opens with, or null. ONE reading of the claim, shared by D-1's
+ * withholding (powerDescShownOf) and D-4's rank deal (castPowers.js :: rankPowers), so the two can never disagree on which
+ * line claims which kind.
+ * @param {unknown} desc @returns {string | null}
+ */
+export function kindClaimLineOf(desc) {
+  const text = typeof desc === 'string' ? desc : '';
+  return Object.keys(KIND_CLAIM_LINES).find((l) => text.startsWith(l)) || null;
+}
+/** The kinds a description's claim names (D-1's table), or null. @param {unknown} desc @returns {readonly string[] | null} */
+export function claimedKindsOf(desc) {
+  const line = kindClaimLineOf(desc);
+  return line ? KIND_CLAIM_LINES[line] : null;
+}
+/**
+ * A card OF the claimed kind, read by its own `category` (D-1's reading: a librarian, whose house reads arcane by the house
+ * table, is not a mage). @param {unknown} card @param {readonly string[] | null} kinds @returns {boolean}
+ */
+export function ofClaimedKind(card, kinds) {
+  return !!kinds && kinds.includes(String(/** @type {{ category?: unknown }} */ (card || {}).category));
 }

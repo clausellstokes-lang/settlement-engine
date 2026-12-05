@@ -7,11 +7,14 @@
  * (PowerStrata.jsx) and the PDF's and the Foundry journal's power slice (viewModel.js :: powerSlice). A mix keeps its line;
  * the rest of the description stands as written; no word is added.
  *
- * The towns are the measure's (ACCEPT A's Create config, seeds ar28-create-<i>):
- * - Huajin (232): Arcane Council, its three the sage, the chief magistrate and the watch commander.
- * - Khānoasis (227): Arcane Senate, its three the librarian, the master of granaries and the harbour master.
- * - Ripavetum (231): Merchant oligarchy, its three the wharfinger, the granary keeper and the fuller; the line was its whole
- *   description.
+ * The towns are the measure's (ACCEPT A's Create config, seeds ar28-create-<i>; the kind dials' set, ar13d-kinds-<i>), each
+ * still flat after D-4 (b), whose pass seats the kind where the power's own members allow (re-keyed by identity at D-4: its
+ * first fixtures, Huajin and Khānoasis, now seat a mage and print their line):
+ * - Ripavetum (create 231): Merchant oligarchy, its three the wharfinger, the granary keeper and the fuller; the line was its
+ *   whole description.
+ * - Tarkhanköl (kinds 177): Merchant oligarchy, its three the wharfinger, the granary keeper and the watch captain.
+ * - Katolimani (kinds 65): Arcane Senate, its three the librarian, the master of granaries and the workhouse master; the line
+ *   was its whole description.
  * - Kept as a mix: ACCEPT A's Novoichi (the wizard beside the granary keeper and the master butcher).
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -43,7 +46,7 @@ const CREATE = Object.freeze({
 const MAGES = 'Mages govern, and their magic is their claim to rule.';
 const SENATE = 'A senate of senior mages governs; the stronger the mage, the louder the voice.';
 const MERCHANTS = 'Wealthy merchants hold exclusive power; political office is effectively purchased through commercial success.';
-const STANDING = 'Ahead of the religious authorities in current influence';
+const OUTPACED = 'The craft guilds are present but outpaced';
 
 /** @param {any} t */
 const gov = (t) => t.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning);
@@ -62,24 +65,25 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
-    town.huajin = born(232, 'city');
-    town.khanoasis = born(227, 'metropolis');
     town.ripavetum = born(231, 'town');
+    // the kind dials' set: each seed's dials as the measure's sha256 of "kinds-<i>" set them
+    town.tarkhankol = generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'town', _randomizePriorities: false, priorityMagic: 33, priorityReligion: 85, priorityMilitary: 38, priorityEconomy: 48, priorityCriminal: 50 }), null, { seed: 'ar13d-kinds-177', customContent: {} });
+    town.katolimani = generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'metropolis', _randomizePriorities: false, priorityMagic: 86, priorityReligion: 6, priorityMilitary: 15, priorityEconomy: 26, priorityCriminal: 34 }), null, { seed: 'ar13d-kinds-65', customContent: {} });
     town.novoichi = generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'town', population: 1500 }), null, { seed: 'mx99sgwy000dw6uq0d5pm5gk', customContent: {} });
   }, 180000);
 
   it('the fixtures: each governing line claims a kind its three do not hold (Novoichi: the wizard among them)', () => {
-    expect([town.huajin.name, town.khanoasis.name, town.ripavetum.name, town.novoichi.name]).toEqual(['Huajin', 'Khānoasis', 'Ripavetum', 'Novoichi']);
-    expect(gov(town.huajin).desc.startsWith(MAGES)).toBe(true);
-    expect(gov(town.khanoasis).desc.startsWith(SENATE)).toBe(true);
+    expect([town.ripavetum.name, town.tarkhankol.name, town.katolimani.name, town.novoichi.name]).toEqual(['Ripavetum', 'Tarkhanköl', 'Katolimani', 'Novoichi']);
     expect(gov(town.ripavetum).desc).toBe(MERCHANTS);
+    expect(gov(town.tarkhankol).desc.startsWith(MERCHANTS)).toBe(true);
+    expect(gov(town.katolimani).desc).toBe(SENATE);
     expect(gov(town.novoichi).desc.startsWith(MAGES)).toBe(true);
   });
 
   it('the owner\'s card: the claim is withheld and the rest stands; a mix keeps its line', () => {
-    expectAbsentWithAnchor(card(town.huajin), MAGES, STANDING, 'Huajin: no mage among the three');
+    expectAbsentWithAnchor(card(town.tarkhankol), MERCHANTS, OUTPACED, 'Tarkhanköl: no merchant among the three');
     cleanup();
-    expectAbsentWithAnchor(card(town.khanoasis), SENATE, STANDING, 'Khānoasis: no mage among the three');
+    expectAbsentWithAnchor(card(town.katolimani), SENATE, 'Arcane Senate', 'Katolimani: no mage among the three; the card stands without its line');
     cleanup();
     expectAbsentWithAnchor(card(town.ripavetum), MERCHANTS, 'Merchant oligarchy', 'Ripavetum: no merchant among the three; the card stands without its line');
     cleanup();
@@ -87,8 +91,8 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
   });
 
   it('the PDF (and the Foundry journal, which reads the same slice): the same', () => {
-    expect(pdfDesc(town.huajin)).toBe(gov(town.huajin).desc.slice(MAGES.length).trim());
-    expect(pdfDesc(town.khanoasis)).toBe(gov(town.khanoasis).desc.slice(SENATE.length).trim());
+    expect(pdfDesc(town.tarkhankol)).toBe(gov(town.tarkhankol).desc.slice(MERCHANTS.length).trim());
+    expect(pdfDesc(town.katolimani)).toBe('');
     expect(pdfDesc(town.ripavetum)).toBe('');
     expect(pdfDesc(town.novoichi)).toBe(gov(town.novoichi).desc);
   });
@@ -97,7 +101,7 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
     for (const t of Object.values(town)) {
       for (const f of t.powerStructure.factions.filter((/** @type {any} */ x) => !x.isGoverning)) expect(powerDescShownOf(t, f, f.desc)).toBe(String(f.desc || ''));
     }
-    expect(gov(town.huajin).desc.startsWith(MAGES)).toBe(true);
+    expect(gov(town.tarkhankol).desc.startsWith(MERCHANTS)).toBe(true);
   });
 
   it('the table: every row is a line the generator writes, whole', async () => {

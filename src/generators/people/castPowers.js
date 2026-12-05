@@ -468,6 +468,25 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
       const pick = fork ? fork.weightedPick(remaining, weights) : remaining[0];
       take(pick);
     }
+    // FAITH-CURE D-4 (b) (the owner's word of 2026-12-05, "fix those 10 before the release"; the chair's ruling (b); vetoable
+    // by the owner): a governing power whose line claims ONE kind (D-1's table, powerStrata.js :: claimedKindsOf) and whose
+    // three, dealt as above, hold fewer than two of that kind (by the card's category, ofClaimedKind: D-1's own reading)
+    // takes its own members of the kind (heaviest house first) into its non-kind seats, from the third upward, as far as its
+    // members allow. The first is kept; a three already mostly of the kind is untouched (no draw above moves). Here, before a
+    // rank is written and before the importance band below reads it, so every later draw is made from these seats.
+    const claimed = isGoverning && rulerRow ? claimedKindsOf(rulerRow.desc) : null;
+    if (claimed && chosen.length > 1 && chosen.filter((m) => ofClaimedKind(m.card, claimed)).length < 2) {
+      const kin = remaining.filter((m) => ofClaimedKind(m.card, claimed) && !m.card.institution?.veiled)
+        .sort((x, y) => ((y.weight ?? 0) - (x.weight ?? 0)) || (y.share - x.share) || (x.at - y.at));
+      let need = 2 - chosen.filter((m) => ofClaimedKind(m.card, claimed)).length;
+      for (let seat = chosen.length - 1; seat >= 1 && need > 0 && kin.length; seat--) {
+        if (ofClaimedKind(chosen[seat].card, claimed)) continue;
+        const into = /** @type {Member} */ (kin.shift());
+        remaining.splice(remaining.indexOf(into), 1, chosen[seat]);
+        chosen[seat] = into;
+        need--;
+      }
+    }
     chosen.forEach((m, i) => {
       const membership = m.card.memberships.find((x) => x.power === power);
       if (membership) membership.rank = /** @type {1 | 2 | 3} */ (i + 1);
@@ -744,3 +763,4 @@ function memberOrJoin(houseKey, power, pool, remaining, all) {
   remaining.push(member);
   return member;
 }
+import { claimedKindsOf, ofClaimedKind } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE D-4: D-1's one reading of the claim; at the end, so no cited line moves

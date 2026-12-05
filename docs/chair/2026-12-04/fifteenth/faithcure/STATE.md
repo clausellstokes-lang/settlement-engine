@@ -703,5 +703,81 @@ to the chair.
 - After this commit the arm reads exactly the 2 of 63cd7ae2c. The chair has ruled the PowerStrata.jsx row cured in its
   own commit; the headlines row is sent to its lane.
 
+## D-4 (b): a one-kind governing power seats its own members of the kind where its three hold fewer than two (built; its own commit)
+
+The chair's ruling (b), after Size A's STOP. Size A's held patch (D4-sizeA-held.patch) is superseded and removed in this
+commit.
+- Built: castPowers.js :: rankPowers. The pass runs after the deal of the three (floors and roll as today) and BEFORE a
+  rank is written. Where a governing power's line is in D-1's table (powerStrata.js :: claimedKindsOf) and its three hold
+  fewer than two of the kind (ofClaimedKind: the card's category, D-1's own reading, so the two can never disagree), the
+  power's own unranked members of the kind (veiled houses aside; heaviest house, then share, then roster order) take its
+  non-kind seats, from the third upward, as far as its members allow.
+  - The first is kept, and a three already mostly of the kind is untouched (no draw above moves).
+  - No person is made, no membership added, no share changed.
+  - The importance band and everything after read the new seats, so the town is dealt once.
+- PROOF (2), the order of generation (narrativeGenerator.js :: enrichNpcCoherence). When the pass runs, these are written:
+  - every card's name, role, title, category, house, personality, presentation, secret (settleMisfitSecrets) and
+    political narrative (buildPoliticalNarrative);
+  - every membership, with rank null (landMemberships);
+  - the hidden allegiances, with no handler yet (dealAllegiances);
+  - inside rankPowers, the first seat's office title (FLOOR 1, kept).
+  None of these reads a rank or an importance: importance is first written by rankPowers itself, after the deal, from
+  the best rank, and the handlers, the hall capture, the structural pass, the ties and the goals all come after it.
+- The measure: 600 Create births and 600 at the kind dials, against ef37f7d7d8.
+
+| | defaults | kind dials |
+|---|---|---|
+| towns moved | 61 | 69 |
+| moved outside the scope / already mostly of the kind | 0 / 0 | 0 / 0 |
+| outside the scope, byte-equal | 481 | 457 |
+| claim towns mostly of the kind | 45 -> 104 | 48 -> 115 |
+| D-1's flat three (D-1 withholds the line) | 11 -> 1 | 15 -> 5 |
+| D-1's line printed | 108 -> 118 | 128 -> 138 |
+| AR-13b's "sit in the council" lines (in the moved towns) | 61 -> 61, the same towns | (in the 61) |
+
+- Classes moved, all on the chair's accepted list, counted by card id over every moved town (defaults / dials):
+  - ranks, importance and structuralRank: 61 / 69;
+  - goals: 61 / 69 towns (1055 / 1179 cards);
+  - ties: 61 / 69;
+  - conflicts: 27 / 27, with pressureSentence 15 / 32 and prominentRelationship 27 / 25;
+  - factionRelationships: 11 / 3;
+  - hall capture and the factions row: 3 / 1;
+  - handlers: 5 / 0;
+  - structuralPosition, activeConstraint and settlementCondition: 14 / 15;
+  - a secret: 0 / 1;
+  - the cast order and the simulation trace;
+  - generationCoherenceReceipt (accepted by the chair for this field only): judgments[4].evidence, one row per conflict.
+    In all 130 moved towns every other part of the receipt is byte-equal, and the rows equal the conflicts before and
+    after.
+- SELF-CONSISTENCY (all 130 moved towns; the first 10 also read whole by hand):
+  - coherenceBattery's findings over the Foundry journal's text and the record are the same as at base (0 new);
+  - AR-28's belt prints 0 crossed handlers; D-2's stored crossed handlers 0; D-3's crossed ties and goal lines 0 / 0;
+  - every card's importance is its best rank's band (0 off);
+  - the DM view's ruling three are the seats (130 / 130).
+- RE-RENDERED, old -> new: Cnocham (ar28-create-16, Merchant oligarchy).
+  - The owner's page and the players' page: "first Líadan O'Mahony · second Scáthach Tobin · third Tailte Farrell" ->
+    "… third Blathnaid MacCulloch".
+  - The DM panel and the PDF's DM chapter: "Third · Tailte Farrell, the chief magistrate" -> "Third · Blathnaid
+    MacCulloch, the banker".
+  - The RANK goal ("Give Scáthach Tobin one task this season that will show whether they can be trusted.") reads whole.
+  - The conflicts read whole (the third now "Merchant oligarchy vs Military/Guard … the cost of keeping the guard"), and
+    so does the pressure sentence.
+  - A prominent relationship from another moved town (ar28-create-33) reads whole: "Khurelbaatar Jalayir holds the debts
+    Nergüi Suldus has run up…" -> "Borte Suldus and Nergüi Suldus have each watched the other do good work…".
+- D-1's test fixtures re-keyed BY IDENTITY: tests/components/kindClaimNotFlat.test.jsx's Huajin and Khānoasis now seat a
+  mage (no longer flat). They are replaced by Tarkhanköl (kinds 177, Merchant oligarchy) and Katolimani (kinds 65, Arcane
+  Senate), which stay flat. Every assertion is unchanged in kind; D-1's mutants (the owner's card bypassing the reader; a
+  mix withheld) re-run red on them.
+- Proof (CONFIRMED by run):
+  - tests/generators/people/councilSeatsOfTheKind.test.js (Taidao, the scholar town; Cnocham; Aryahalli, untouched): red
+    at ef37f7d7d8, 3 of 4.
+  - THE MUTANT RUN, each red: the pass ignoring the kind (2); the pass reading HOUSE kind (the scholar town: the
+    librarian counts, one seat changes; 1); the pass run AFTER the importance band was taken (a patch on the ranks: the
+    self-consistency check reds, Taidao with 4 cards' importance off; 3).
+- No wordings change (who is named changes, not the words).
+- STORED FIGURES for U3, named and not refreshed: the generation goldens and pins that hold births (generatorGoldenMaster,
+  pipelinePinnedMode / Choosers, editCorpusRatchet, heraldKnowledgeDeskGolden, dossierProseManifest, x46NpcBand) were
+  already red at base, and move further in these 61 / 69 towns.
+
 ## Next
 D-1, D-2, D-3, D-3b and D-4 (b) built; the branch's tip goes to the chair for the join.
