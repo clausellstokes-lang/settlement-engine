@@ -1602,3 +1602,17 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   chunk and worker 12 over, before tonight's later units.
 - Sent to CLOSE 2. U3 still waits for the chair's go (the security reader's confirmation of JOIN-2 and
   the acceptance readers' stops come first).
+
+### 00:38 UTC on 2026-12-05 — THE OWNER: "Pre approve" (his words, after the chair set out two readings)
+
+- I had told him my reading of "I reapprove all size signatures" (covered within 1,024 raw bytes of the
+  signed figures; beyond that back to him) and offered a narrower and a wider one. **His answer,
+  verbatim: "Pre approve".**
+- The chair's reading, said to him at once: the final size measure is pre-approved whatever it reads.
+  The size register is re-recorded at the figures measured at JOIN-2; the five figures and the cause of
+  each difference are reported to him. The 1,024-byte line stays as the CHAIR's own check (a larger
+  jump means something unexpected is in the build, and its cause is found before U3), not as a gate on
+  him.
+- NOT read into it, and said to him: it covers sizes only. The merge of PR #75, the migrations, the
+  deploys and the data statement stay his hand; his veto on the wordings and rulings stays open.
+- Sent to CLOSE 2.
