@@ -1757,3 +1757,17 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   another class appears in more than 5 of 600, new words are needed, or withholding would leave the
   tree false.
 - ACCEPT A told; it goes on reading.
+
+### 01:09 UTC on 2026-12-05 — AR-27: PDF-CURE stopped at my condition (the risk carries no key); RULED (b), build
+
+- The measure (600 births, nothing built): the "N vulnerable supply chain(s)" risk prints in 426 PDFs;
+  N differs from the chains the same PDF marks "Vulnerable" in 290 (238 under, 52 over); N equals the
+  chains with a depleted resource or a substitute in use in 426 of 426. Production 813e14228: prints in
+  402, differs in 289. So the count is right for what it counts and the word is wrong, as ruled.
+- The product has no phrase for that union, so the chair's words stand: **"N supply chains short of a
+  resource"** (singular "1 supply chain short of a resource"). A veto-list row: 426 of 600.
+- The seat stopped because deriveSystemState.js writes a bare composed string with no key. Three ways
+  offered; **ruled (b):** the display reader matches the line's exact form, as it already matches two
+  others; deriveSystemState.js stays byte-equal and CLOSE 2 stays off it. Against silent drift: a test
+  arm asserts that the line that file actually writes still matches the reader's pattern. I also told
+  the seat to run the tests/lint family over its new test file before reporting (tonight's lesson).
