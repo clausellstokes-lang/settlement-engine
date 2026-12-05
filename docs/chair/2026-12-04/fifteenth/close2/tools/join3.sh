@@ -129,6 +129,9 @@ if [ -f "${GUARDLINE_ORIGINAL_SENTENCE:-/nonexistent}" ] || { log "STOP: GUARDLI
   log "   $(tail -1 "$LOG")"
 fi
 
+# PARTS (the chair, 2026-12-05): JOIN_STOP_AFTER_PICKS=1 holds here, after the merges, the picks and the GUARD-LINE door,
+# before any door: Part 2 resumes with --from <the next step number> once the remaining picks are in the shas file.
+if [ -n "${JOIN_STOP_AFTER_PICKS:-}" ]; then log "== HOLD after the picks ($(git rev-parse --short HEAD)); resume Part 2 with --from"; exit 0; fi
 # ── the join doors, AFTER ALL MERGES, each its own commit ─────────────────────────────────────────────────────────
 # ORDER (rehearsal 3, proven): the observed-shape door FIRST (it re-derives the one corpus's meta that writer reach's
 # register is compared against), then writer reach. Writer reach is shrink-only (--write) unless the chair has chartered a
