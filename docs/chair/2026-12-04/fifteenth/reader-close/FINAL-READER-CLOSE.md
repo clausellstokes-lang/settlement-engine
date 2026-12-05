@@ -231,8 +231,13 @@ its description and its tension, in 214's tie block and in its client twin. Read
   reading).
 - The limit (correctness, not a leak): an imported public town holds those ties without prose, and the generator's
   rumour shapes still read a tie's description unguarded; over such ties alone they fail in 113 of 780 draws and write
-  "undefined" in 243, while the whole coherence pass ran clean on 39 of 39 such records. Whether an owner road
-  re-runs it over an imported town is UNVERIFIED; the smallest cure is a guard in the generator.
+  "undefined" in 243, while the whole coherence pass ran clean on 39 of 39 such records. TRACED at the chair's request
+  (00:27 to 00:31 UTC): on production's site e3d8482d4 and on the new tip alike, no user road feeds an imported or
+  copied town's ties into that reader (it runs only in the pipeline's assemble step, over the ties the same run has
+  just generated; a re-derive pins no ties; NPC regeneration makes fresh ones; every other reader guards both
+  fields); and in the window between the owner's steps 2 and 5, CL-5 strips no tie from the old site's own towns
+  (their cards carry no veil object: 0 of 1,580 ties on 60 old-site births). The guard the chair has ordered anyway
+  (CL-5c) is a belt, not a must.
 - The owner's road: no state serves a reader more than production serves today.
 - CL-5b (the same rule for the page's lead relationship, and one stamped sentence): I agree with both cures (by
   message); its delta is still to come.
