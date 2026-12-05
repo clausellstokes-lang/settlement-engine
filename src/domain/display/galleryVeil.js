@@ -1319,6 +1319,7 @@ export function curateModelFor(publicSettlement, deltas) {
  */
 export function projectShareVeil(publicSettlement, memberOverrides) {
   const { marked, deltas } = readShareVeil(memberOverrides);
-  if (!marked) return publicSettlement;
-  return applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas));
+  if (!marked) return withPrintedFigures(publicSettlement); // FIGURES: every share a players' page prints is a share of its rows
+  return withPrintedFigures(applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas)));
 }
+import { withPrintedFigures } from './printedFigures.js'; // FIGURES: the players' projection's end; at the end, so no cited line moves

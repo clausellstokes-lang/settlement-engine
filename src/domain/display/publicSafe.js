@@ -473,7 +473,7 @@ export function publicVeiledRecordOf(settlement) {
       return shown === undefined ? rest : { ...rest, memberships: shown };
     });
   }
-  return out;
+  return withPrintedFigures(out); // FIGURES: every share a players' page prints is a share of its rows
 }
 
 /**
@@ -937,3 +937,4 @@ export function carryCanonicalWords(served, source) {
     }
   }
 }
+import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end, so no cited line moves

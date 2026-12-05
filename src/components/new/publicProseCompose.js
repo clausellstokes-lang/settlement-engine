@@ -23,7 +23,7 @@
  * Each desk family registers its sites below in its own cause, with its public branch lit in
  * the same commit.
  */
-import { PUBLIC_PROSE_VERSION, aliasRepeatedRungs, shippedProseOf } from '../../domain/display/publicProse.js';
+import { PUBLIC_PROSE_LAW, PUBLIC_PROSE_VERSION, aliasRepeatedRungs, shippedProseOf } from '../../domain/display/publicProse.js';
 import { economyDeskRead } from './economyDeskRead.js';
 import { criminalStructureOf, economicsDeskArgs, impairedInstitutionOf, overviewStressesOf } from './deskHostArgs.js';
 import { overviewIdentityOf } from './overviewIdentity.js';
@@ -100,7 +100,7 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // THE POWER DESK (powerDeskRead.js is its one caller). The blocs (DS-POW-7) read the played
   // world's politics ledger: campaign-only, so their rungs are never shipped (owner-only).
   ['power:desk', (s, publicDossier, ctx) => withoutRungs(powerDeskRead(s, {
-    publicDossier, playerView: true, readings: powerDeskReadings(s, { playerView: true }), veiledRecord: ctx?.veiledRecord,
+    publicDossier, playerView: true, readings: powerDeskReadings(ctx?.servedRecord ?? s, { playerView: true }), veiledRecord: ctx?.veiledRecord, /* FIGURES: the powers the page prints */
   }), POWER_BLOC_RUNGS)],
   // The governance account paragraph (OWNER-WORDS-DOSSIER item 3), as text: the player view,
   // drawn from the record after the public strip (VEIL-FIX R2).
@@ -150,7 +150,7 @@ function withoutRungs(desk, keys) {
  * @param {any} settlement the OWNER's record (seed and all)
  * @param {{publicDossier?: boolean}} [gate] the save boundary passes none: the owner draws. A
  *   caller that says `publicDossier: true` gets every site SILENT, as the readers' gate rules.
- * @returns {{v: string, blocks: Record<string, unknown>, ownWords?: Record<string, true>}|null} null with no record, or for a
+ * @returns {{v: string, law: number, blocks: Record<string, unknown>, ownWords?: Record<string, true>}|null} null with no record, or for a
  *   phantom stub
  */
 export function composePublicProse(settlement, { publicDossier = false } = {}) {
@@ -183,6 +183,6 @@ export function composePublicProse(settlement, { publicDossier = false } = {}) {
   }
   // S-D-Y1-e: the DM's own words, as fixed keys (`display/ownWords.js`), read from the owner's ledger (the save boundary is the
   // one caller: `lib/saves.js`; no caller composes on a reader's record, so the reader's-compose arm was dead and is gone)
-  return { v: PUBLIC_PROSE_VERSION, blocks: aliasRepeatedRungs(blocks), ownWords: ownWordsStampOf(settlement) };
+  return { v: PUBLIC_PROSE_VERSION, law: PUBLIC_PROSE_LAW, blocks: aliasRepeatedRungs(blocks), ownWords: ownWordsStampOf(settlement) }; // FIGURES: the stamp's law
 }
 import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e: the stamp's ownWords; at the END, so no cited line moves
