@@ -9,6 +9,7 @@
  * cultures, and a record that names no culture, print it as stored. Nothing stored moves.
  */
 import { describe, expect, it } from 'vitest';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { chainNeedLine, chainServiceShown } from '../../../src/domain/display/chainNeedShown.js';
 import { generateSettlementPipeline, carryLockedRosterThroughGenerate } from '../../../src/generators/generateSettlementPipeline.js';
 import { withPublicProse } from '../../../src/domain/display/publicProse.js';
@@ -50,11 +51,15 @@ describe('CL-2: the chain-need label follows the town\'s culture', () => {
 
   it('real births (M1\'s seeds): a Mesoamerican and an Arabic metropolis print "Temple repairs"; a Germanic one "Cathedral repairs"', async () => {
     await loadGenerationLawPayloads();
-    for (const [culture, seed] of [['mesoamerican', 'm1-mesoamerican-0'], ['arabic', 'm1-arabic-9']]) {
-      const lines = needLines(await born(culture, seed));
+    // the births first (async), then EVERY town judged and the failures collected (seedLoopTotality: the true count)
+    /** @type {Array<[string, any]>} */ const towns = [];
+    for (const [culture, seed] of [['mesoamerican', 'm1-mesoamerican-0'], ['arabic', 'm1-arabic-9']]) towns.push([seed, await born(culture, seed)]);
+    const failures = collectSeedFailures(towns, ([seed, town]) => {
+      const lines = needLines(town);
       expect(lines.some((l) => /^Temple repairs here depend on stone/.test(l)), `${seed}: ${lines.join(' | ')}`).toBe(true);
       expect(lines.some((l) => /cathedral/i.test(l)), seed).toBe(false);
-    }
+    });
+    expectNoSeedFailures(failures, 'each non-European town prints "Temple repairs" and no cathedral');
     const eu = needLines(await born('germanic', 'm1-germanic-3'));
     expect(eu.some((l) => /^Cathedral repairs here depend on stone/.test(l)), eu.join(' | ')).toBe(true);
   }, 120000);
