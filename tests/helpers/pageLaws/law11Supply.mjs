@@ -34,7 +34,7 @@
 // `readTown` (pageB.mjs) and the earlier H reader's `cardMark` (law8H.mjs), unchanged, and the src leaves (read-only).
 import { lineMarked, cardAt, MARK_LEAD, CHIP_MARK } from './pageB.mjs';
 import { cardMark, readPersons } from './law8H.mjs';
-import { ventureOnPage, impliedGroundsOf, idOfHouse } from '../../../src/domain/facts/supplyStory.js';
+import { ventureOnPage, impliedGroundsOf, idOfHouse, VENTURE_MARKS } from '../../../src/domain/facts/supplyStory.js';
 import { MATERIAL_OF, ALSO_USES } from '../../../src/domain/facts/houseKinds.js';
 import { warIronHookOutsideWar } from '../../../src/domain/facts/houseInputAtHand.js';
 import { GOAL_FAMILY_LINES } from '../../../src/data/people/goalFamilies.js';
@@ -219,7 +219,7 @@ export function law11(T, town) {
   const push = (x) => out.push({ law: LAW, town, ...x, rowLines: x.rowLines || [x.line] });
   const bare = (n) => String(n || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
   const cardOfHouse = (name) => T.cards.find((c) => c.name === name) || T.cards.find((c) => bare(c.name) === bare(name)) || null;
-  const VENTURE_MARK = /^(Abandoned|Failing): a failed venture\./;
+  const VENTURE_MARK = { test: (/** @type {string} */ t) => Object.values(VENTURE_MARKS).some((m) => String(t).startsWith(m)) }; // PDF-CURE D-6: the marks' one home
   const houseMarked = (c) => { if (!c) return false; const m = cardMark(c); return m.any || m.impaired || c.marked || c.lines.some((l) => VENTURE_MARK.test(l.text)); };
   // a person's card that carries the house's mark as a line of its own covers every line of the person (by design)
   const personCovered = new Set();

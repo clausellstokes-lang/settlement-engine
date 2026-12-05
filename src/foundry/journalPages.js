@@ -345,7 +345,7 @@ function institutionsPage(vm, settlement = vm.raw) {
 /**
  * LEFT-PDF L1: the words after an income share's name, the tab's mark said as the Institutions tab's doors say a mark
  * ("stopped", "curtailed, short"; `crisisMarksOnPage.js :: stoppedWordOnPage`); a share whose only mark is a failed
- * venture's ("Failing: a failed venture.") takes that mark's own first word ("failing"). Null where the tab prints none.
+ * venture's ("Failing: a venture going under.", `supplyStory.js :: VENTURE_MARKS`) takes that mark's own first word ("failing"). Null where the tab prints none.
  * @param {object | null | undefined} settlement @param {Record<string, unknown>} src @returns {string | null}
  */
 function incomeWordOnPage(settlement, src) {

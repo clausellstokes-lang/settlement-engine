@@ -1648,8 +1648,12 @@ describe('WIRING W3 — the structure flags and the GM advisory speak', () => {
       { crimeIsGovt: true }, { merchantArmy: true }, { merchantCriminalBlur: true }, { secularBrutalism: true },
     ];
     for (const flags of states) {
+      // PDF-CURE D-7 (the fifteenth chair's ruling, 2026-12-05): crime-as-government is held only where a criminal power
+      // stands (`structureFlagPoolKey`, handed the town's powers), so that state carries one; the others are unchanged
+      const town = flagged(flags);
+      if (flags.crimeIsGovt) Object.assign(town.powerStructure, { factions: [{ faction: "Thieves' Guild", category: 'criminal' }] });
       for (let i = 0; i < 6; i += 1) {
-        const line = powerStateProse(flagged(flags), {}, { seed: `w3-${i}`, audience: 'dm' }).structureFlag;
+        const line = powerStateProse(town, {}, { seed: `w3-${i}`, audience: 'dm' }).structureFlag;
         if (line?.sentence) {
           reached.add(line.provenance.poolKey);
           // anchored: `reached` is pinned at all six pools below

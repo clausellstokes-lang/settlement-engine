@@ -16,8 +16,8 @@
 
 /** The need families of a craft chain, in the chain model's own `needLabel` words. */
 export const CRAFT_NEED_LABELS = Object.freeze(['Manufacturing & Crafts', 'Raw Materials & Fuel']);
-/** The STALLED pool's workshop line, by its stable vid. */
-export const WORKSHOP_VID = 5;
+/** The STALLED pool's workshop line, by its block, pool and stable vid (the annex row; a vid is never renumbered). */
+export const WORKSHOP_LINE = Object.freeze({ blockId: 'DS-GEN-18', poolKey: 'STALLED', vid: 5 });
 
 /** @type {WeakMap<object, object>} */
 const WITHOUT_WORKSHOP = new WeakMap();
@@ -32,13 +32,13 @@ const WITHOUT_WORKSHOP = new WeakMap();
  */
 export function craftReasonCorpus(corpus, stalledRow) {
   if (!stalledRow || CRAFT_NEED_LABELS.includes(String(stalledRow.needLabel ?? ''))) return corpus;
-  const block = corpus?.['DS-GEN-18'];
-  const pool = block?.pools?.STALLED;
+  const block = corpus?.[WORKSHOP_LINE.blockId];
+  const pool = block?.pools?.[WORKSHOP_LINE.poolKey];
   if (!Array.isArray(pool)) return corpus;
   let cut = WITHOUT_WORKSHOP.get(corpus);
   if (!cut) {
-    const pools = { ...block.pools, STALLED: Object.freeze(pool.filter((v) => v?.vid !== WORKSHOP_VID)) };
-    cut = Object.freeze({ ...corpus, 'DS-GEN-18': Object.freeze({ ...block, pools: Object.freeze(pools) }) });
+    const pools = { ...block.pools, [WORKSHOP_LINE.poolKey]: Object.freeze(pool.filter((v) => v?.vid !== WORKSHOP_LINE.vid)) };
+    cut = Object.freeze({ ...corpus, [WORKSHOP_LINE.blockId]: Object.freeze({ ...block, pools: Object.freeze(pools) }) });
     WITHOUT_WORKSHOP.set(corpus, cut);
   }
   return /** @type {C} */ (cut);

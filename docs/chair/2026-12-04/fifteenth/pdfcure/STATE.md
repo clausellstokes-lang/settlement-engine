@@ -405,3 +405,126 @@ Done; CLOSE 2 takes this tip last at the join.
   `dossierStateProseProjection.contract`: +2 red, "census STALE", the base already 2 red on the shift register); the
   lighting census's file count (3996 stored; 4018 measured, this file 1 of the 22). The file's max-lines ceiling (800)
   held, not raised.
+
+## THE OWNER REOPENED THE LIST (2026-12-05: "fix those 10 before the release"): D-6, D-7, D-8 to this seat
+
+- D-6 PROPOSED, nothing built (to the chair 02:3x UTC): "(Failing: a failed venture.)" is a display fill
+  (`supplyStory.js :: ventureMarkText`), not stored; the birth stores only the kind, in the house's gap row line ("The
+  pottery is failing: no clay lies near and none is brought in."). A cure there reaches saved towns too. Readers keyed on
+  the words: `crisisStoppedRow.js` VENTURE_MARK, `journalPages.js` (the word before ":"); pins leftMarks, law8. Proposed:
+  "Failing: a venture going under." (recommended) / "... short of what it works." / "... still trading, not for long."
+- D-8 BUILT: DS-ECO-10's {good} reads the exports the page prints (`economyStateProse.js :: exportGoodAsPrinted`, the
+  posture call's own slot; every other {good} as it was). MEASURED over the 600: the two fills equal in 600 of 600, the
+  posture line on the tab desk and in print byte-equal in 600 of 600 (no birth's export passes the fill's lower-case shape
+  `bareCommonFill`, so the {good} lines are drawn in none today: the slot is latent). Test
+  `tests/domain/pdfCureExportGoodAsPrinted.test.js` on a constructed record (pdfcure-thorp-5 with exports "toll revenue",
+  "salt": the page prints "salt" alone, the posture reads limited): red on the base (the line named the toll revenue), green
+  after; mutants: the record's list read again (red), the slot not passed (red). No wording changed. Stored figure NAMED,
+  not refreshed: the wiring census's stamp of `economyStateProse.js` (census 2914d7d5a7c2). The walkers red at this tip are
+  the same 14 with and without D-8 (diffed).
+- AR-14e DEBTS (this seat's own, found running the wider walker set over D-8): `proseDrawnAnchors` (the AR-14e test's 3
+  literal state-prose anchors) and `tuningRegister` (`craftWorkshopLine.js`'s WORKSHOP_VID, one unregistered named
+  constant, 541 -> 542). Cured: the anchors computed through `tests/helpers/drawnProse.js :: variantByVid` (the workshop
+  member vid 5, the members taken vid 8); the vid carried as an id record, `WORKSHOP_LINE = { blockId, poolKey, vid }`
+  (no ceiling raised). Both walkers green; the test green, the inverted-craft mutant red (3 of 4); behaviour byte-equal.
+  Red before AR-14e (measured at 2dfac1f63c), not this seat's: proseComposed, proseWiringCensus (2), ruinFilterRoster,
+  the projection's shift register.
+- D-7 BUILT: THE ROOT is the flag's house test. `priorityHelpers.js :: crimeIsGovt` is raised before the roster of
+  powers exists, on `hasCriminalInst` (a house by name: "smuggling" among the words), so a lone "Smuggling waypoint"
+  raises it in a town whose powers hold no criminal faction; DS-POW-5 then said the gang bosses rule. MEASURED (this
+  tip; production 813e14228 the same flag figures, and production draws no structure line at all: the line is new on
+  the release): criminal dial (criminal 100, dials randomised) 700: flag 2, no criminal power 1; criminal 100 fixed 700:
+  0; defaults 600: flag 6, no criminal power 2. All three are a waypoint's town. PAGE-CURE's crim-22 / crim-436 did not
+  reproduce under the recipes tried (their recipe is not on their branch); the class did. THE CURE at the desk (the flag
+  cannot be cured where it is raised in one condition: no roster exists there): `powerStateProse.js :: flagsBorne`
+  hands `structureFlagPoolKey` the flag only where a criminal power holds a seat (`crimeSignal.js :: crimeSignalOf`,
+  `seated`, the crime signal's one home); otherwise the next flag speaks, or none. No birth moves; the record, the flag
+  and the label are untouched. FOR THE VETO LIST (3 of 1,300; each line -> no structure line): Kilfield (d7-127) "There
+  is no law at Kilfield but what the gang bosses enforce. They keep a kind of order and charge for it, and whoever
+  cannot pay goes unprotected."; Vatansaray (pdfcure-hamlet-1) "Newcomers at Vatansaray learn quickly that a grievance
+  goes to whoever runs their part of the place, not to the Feudal Stewardship, and that the hearing has a price.";
+  Drumshaw (pdfcure-village-53) "The Elder Council at Drumshaw holds the title and little else. The gang bosses settle
+  disputes, collect debts and hand out punishments, and the village pays them as it would pay a tax." Every other field
+  of the 2,000 births byte-equal. NAMED, NOT BUILT: Vatansaray's label "Unstable — criminal governance" stands over no
+  criminal power (the baseline label reads the same flag, `governanceNarrative.js`); a generation cure (the waypoint not
+  a criminal house for this flag) would move labels, services and safety text, and is the owner's to call.
+  Test `tests/domain/pdfCureCrimeIsGovtBorne.test.js` (Vatansaray and Drumshaw red on the base, green after; Ventoplenum
+  and Bhagaagam keep the line; the reader's arm); mutants: the powers not handed (1 red), the test inverted (3 red).
+  PIN AMENDED: `powerStateProseDesk.test.js` ALIVENESS: the crime-as-government state now carries a criminal power (the
+  ruling's definition of holding it); every other state as it was. Stored figures NAMED, not refreshed: the wiring
+  census's stamp of `powerStateProse.js` (census 23a1d992dc07) and its counts (7 arms of proseWiringCensus beyond the
+  base's 2: rows by source standing LICENSED 131 -> 125, relation rows, the alias draft, the synonym table).
+- D-6 BUILT (the chair's ruling: wording 1; the owner holds all three): the failing venture's mark "Failing: a failed
+  venture." -> "Failing: a venture going under." ("Abandoned: a failed venture." unchanged). A display fill, so saved
+  towns read it too (nothing stored moves). ONE STRING: `supplyStory.js :: VENTURE_MARKS` is the marks' one home, and
+  every reader of their words reads it there (`crisisStoppedRow.js :: isVentureMark` and its gate, the page laws law8
+  and law11Supply, supplyStoryLaw, leftMarks); a swap is that one line and one re-run. MEASURED over the 600 (before /
+  after): 7 towns; the owner's readers 16 rows old -> new (9 services, 7 houses), the 7 abandoned rows unchanged; the PDF
+  25 prints old -> new (Services 9, Institutions 16), nothing else in any section; the Foundry journal prints only the
+  mark's first word ("failing"), unchanged; the chain cards name only an abandoned venture, unchanged. FOR THE VETO LIST:
+  "Failing: a failed venture." -> "Failing: a venture going under." (16 rows on the owner's tabs, 25 PDF prints, 7 of
+  600 towns), e.g. "Charcoal supply (Failing: a venture going under.)". Test `tests/pdf/pdfCureFailingMark.test.jsx`
+  (pdfcure-town-29, pdfcure-hamlet-3; Novoichi's abandoned mark kept; it pins the defect, not the words): red on the
+  base (2 of 3), green after; mutants: the old words (2 red), the gate blind to the failing mark (1 red). PIN AMENDED,
+  VETOABLE: supplyStoryLaw's E held the marks at exactly four words; it holds them at most five (the ruled words are
+  five). Stored figure NAMED: the lighting census's file count (3996 stored; 4021 measured, this file 1 of them).
+  Unchanged by D-6 (red on the base with the same count): safetyReaderBytes (3,233 rows).
+- D-7b BUILT, candidate (ii) at the source (the chair's ruling: build the one that moves only the no-power towns).
+  EVERY HOME OF THE FLAG writes at birth (stored): `servicesGenerator.js` (the gang's court: "Dispute resolution
+  (criminal)" and its siblings), `safetyProfile.js` (the safety label "Dangerous — Criminal Governance" and its
+  description; the crime type "Criminal governance"; a plot hook), `governanceNarrative.js` (the baseline stability label
+  "Unstable — criminal governance"; a recent-conflict line), `ties.js` (anyActive); only the power desk's structure line
+  (D-7) is read at display. CURE (ii): `priorityHelpers.js :: getStressFlags` reads the estate without its smuggling
+  waypoints before it calls crime the government (`crimeSignal.js :: isSmugglingWaypoint`, the crime home; the waypoint
+  stays a criminal house for every other reading). MEASURED, whole records fingerprinted field by field (two levels), 2,000
+  births (700 criminal dial, 700 criminal fixed, 600 defaults): 3 moved, all no-power waypoint towns; 1,997 byte-equal.
+  Kilfield (d7-127): 2 fields (the court, the safety profile's crime type and hook). Vatansaray (pdfcure-hamlet-1): 8 fields;
+  "Unstable — criminal governance" -> "Vulnerable (decisions shaped from outside)", "Dangerous — Criminal Governance" ->
+  "Moderate", "The criminals are the government here. ..." -> "People here watch over one another's doors, and word of any
+  trouble travels fast.", the recent conflict "Two of the stronger families have been resolving disputes ..." -> "A dispute
+  over water access has run for two seasons, ..."; the court, crime type and hook gone (its people and the trace follow).
+  Drumshaw (pdfcure-village-53): 2 fields; the crime type "Criminal governance" -> "Background crime"; the court and hook
+  gone. Each reads WHOLE: no criminal-governance word left anywhere in the three records. CANDIDATE (i) (the roster's
+  consumers read the flag only where a criminal power is seated) was not built: the safety profile is written in the
+  economy step, before any roster exists (steps: economy -> power -> reconcile -> population -> narratives -> assemble),
+  so (i) would leave "Dangerous — Criminal Governance" and its crime type beside a cured stability label unless the
+  profile were rebuilt after the roster; (ii) reaches every home at once. Witness towns beyond the 2,000 (the census
+  corpora): r2r-village-53 and bar0-hamlet-under_siege-rand-7, both waypoint-only with no criminal power, lose the court
+  too; r2s-wartime-town-3 (a Thieves' Guild) keeps it. A SAVED town keeps what it stored until its next save (the D-7
+  desk guard still covers its structure line). Test `tests/generators/pdfCureCrimeGovtWaypoint.test.js` (red on the base,
+  green after; mutants: the filter removed, the home reading another house, both killed; manifest row
+  pdfcure-d7b-crime-govt-waypoint-mutants-executed-2026-12-05). PINS AMENDED: bar3ServicesRows REWORDED (the court's two
+  rows proven in r2s-wartime-town-3; a new arm: the waypoint-only towns print the court in neither words; red on the base);
+  tailDefeconSafetyLines #15308 (r2r-village-53: the vacuum line still absent, the anchor now a crime line the town
+  prints); pdfCureCrimeIsGovtBorne (the waypoint arm reads a saved town carrying the old flag). Red at the base, not this
+  unit: generationForkCensus A1 (the control row's hash).
+- D-13 BUILT (the chair's ruling (A), amended to the RESTING VEIL): the public economy stamp's export posture counts, and
+  its {good} names, the exports of the page the party link builds (`publicProseCompose.js :: ctx.servedRecord`:
+  projectShareVeil(toPublicSafe(the owner's record), writeShareVeil({}, [])), built once per save; `economyDeskRead.js`
+  takes it as `exportsFrom`; the owner's page, the DM desk and the owner's player-view screen draw on the record, as
+  before). THE DROPPER, measured: not `toPublicSafe` and not the veiled record (both keep "Contraband goods (transit)"),
+  but the resting share veil, which hides the criminal house; the export that house bears out leaves the printed column.
+  MEASURED (2,100 births: 700 fixed dials, 700 Create's dials, 700 criminal dial; the page built as the party link builds
+  it): before, 2 stamps disagreed with their players' column; after, 0 (the 2 moved, each to its column's class; the
+  other 2,098 stamps byte-equal; the DM desk, the owner's player-view draw and both columns byte-equal, 2,100 of 2,100).
+  FOR THE VETO LIST (existing pools, no new words): Nektarrema (d13-create-438, a thorp): "Ask what this thorp sells and
+  you get one answer, given without hesitation and without a second item." -> "There is no trade out. Whatever surplus
+  there is stays, and is eaten or worn here."; Knockwell (d13-create-330): "A merchant who comes to Knockwell for one thing
+  usually leaves with two or three." -> "Ask what this thorp sells and you get one answer, given without hesitation and
+  without a second item." THE NAMED LIMIT (pinned as the known shape): the stamp is composed at the save under the
+  resting veil; a share whose veil the owner lifts on that house prints the export while the stamp counted it out, until
+  the next save (the stamp says less than that page, never more). KNOWN-LIMITS SENTENCE (the guarantee side): "The
+  players' page's trade sentence is counted from the export column the page shows at its resting veil, recounted at
+  every save." COST AND REACH: the served record on the largest of 20 metropolises (Nahrganj, 478 KB) ~112 ms median per
+  save, inside a compose of ~337 ms; chunks: galleryVeil.js was already in the composer's static graph (via
+  shownTraditions.js -> traditionDescription.js; 610 modules either way), so no module moved; one chunk grew,
+  `economyDeskRead` (+68 B raw, +17 B gzip), which is not among the 8 first-paint files and is referenced by no worker; first
+  paint +0. No cycle (galleryVeil.js's 224-module graph never reaches the composer). OTHER COUNTS OFF THE OWNER's RECORD
+  in the public economy composition, listed and not widened: `entrepotUnderNoImport` (the posture's entrepôt arm counts
+  the printed imports and exports off the record; 414 entrepôt stamps over the 2,100), `partialUnderNoExport` (DS-ECO-11,
+  the resources lens), the trade-profile key (the record's raw list), the shared {good} slot of the other blocks. Future
+  stamps only: a saved town keeps its stamp until its next save. Test `tests/components/pdfCureStampServedExports.test.js`
+  (red on the base 3 of 3; the standing arm over 50 births of the Create corpus through the party link's chain; the
+  known-limit pin); mutants: the count off the owner's record (3 red), off the veiled record (3 red). Stored figures
+  NAMED, not refreshed: the wiring census's stamp of `economyStateProse.js` (as D-8) and its count "held facts with no
+  pool keyed on them" 33 -> 34. Red at the base, not this unit: dossierProseManifest (3 arms).

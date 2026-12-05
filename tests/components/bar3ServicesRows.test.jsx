@@ -94,12 +94,15 @@ const KEEP = [
 ];
 /** (seed, old words that must not print, the words that print instead). */
 const REWORDED = [
-  ['r2r-village-53', 'The guild adjudicates conflicts.', 'Quarrels are settled by those who run the crime here.'], // C14655's class (a smuggling waypoint only)
-  ['r2r-village-53', 'The organization decides what flows through here.', 'Those who run the crime here decide what moves through.'], // C14652's class
-  ['bar0-hamlet-under_siege-rand-7', 'The guild adjudicates conflicts.', 'Quarrels are settled by those who run the crime here.'], // C14655 where read
-  ['r2s-wartime-town-3', 'The organization decides what flows through here.', 'Those who run the crime here decide what moves through.'], // the same row where a Thieves' Guild stands: true there too
+  // PDF-CURE D-7b (the fifteenth chair's ruling, 2026-12-05): a lone smuggling waypoint no longer makes crime the government,
+  // so the waypoint-only towns that proved these two rows (r2r-village-53, bar0-hamlet-under_siege-rand-7) hold no crime
+  // court now (WAYPOINT_ONLY below); the rows are proven where a Thieves' Guild stands and the court stands with it
+  ['r2s-wartime-town-3', 'The guild adjudicates conflicts.', 'Quarrels are settled by those who run the crime here.'], // C14655's class
+  ['r2s-wartime-town-3', 'The organization decides what flows through here.', 'Those who run the crime here decide what moves through.'], // C14652's class: true where a Thieves' Guild stands
   ['bar0-hamlet-under_siege-rand-7', 'delivered by clergy with flexible interpretations of canon', "Absolution on paper, sealed in a distant authority's name and sold to whoever will pay."], // C14664
 ];
+/** PDF-CURE D-7b: the towns whose only criminal house is a smuggling waypoint (no criminal power): no crime court at all. */
+const WAYPOINT_ONLY = ['r2r-village-53', 'bar0-hamlet-under_siege-rand-7'];
 /** (seed, words that must still print: a town with the body the line names). */
 const KEEP_WORDS = [
   ['r2r-town-8', 'Formal church forgiveness, delivered by clergy with flexible interpretations of canon.'], // a church of the town's own stands
@@ -153,6 +156,12 @@ describe('BAR3-SERVICES batch 1: a row carries the mark its state makes true; a 
       if (!text.includes(now)) failures.push(`${seed}: does not print "${now}"`);
     }
     for (const [seed, words] of KEEP_WORDS) if (!(await servicesText(seed)).includes(words)) failures.push(`${seed}: does not print "${words}"`);
+    // D-7b: a waypoint-only town prints the court in neither words, and still prints its services (the anchor: the town's own rows)
+    for (const seed of WAYPOINT_ONLY) {
+      const text = await servicesText(seed);
+      if (text.length === 0) failures.push(`${seed}: prints no services at all`);
+      for (const [s2, old, now] of REWORDED) if (s2 === 'r2s-wartime-town-3') for (const w of [old, now]) if (text.includes(w)) failures.push(`${seed}: prints "${w}"`); // the court's rows
+    }
     expect(failures).toEqual([]);
   }, 600_000);
 });

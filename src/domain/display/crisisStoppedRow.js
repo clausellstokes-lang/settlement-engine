@@ -69,7 +69,7 @@
  */
 import { resourceGapLines } from './validationOnPage.js';
 import { housesOnSpentGround, housesShortOf, housesWantingTradeInput, impliedGroundsOnPage, ventureHouseOf } from '../facts/houseInputAtHand.js'; // BAR4-SCENES-2 (HW1): the spent-ground reading's one home; BIRTH-2: the failed venture
-import { FAMILY_NOUN, GROUND_YIELD, STORY_OF_RECORD, sourceStoryOf, ventureMarkText } from '../facts/supplyStory.js';
+import { FAMILY_NOUN, GROUND_YIELD, STORY_OF_RECORD, sourceStoryOf, ventureMarkText, VENTURE_MARKS } from '../facts/supplyStory.js';
 import { MATERIAL_OF } from '../facts/houseKinds.js'; // LEFT-MARKS M7: a house's material, by family // BIRTH-2: the failed venture's mark; BIRTH-3: the whole record's story
 import { resourceShortageImport } from '../resourceSemantics.js'; // BIRTH-3: the spent ground's word, handed to the source story
 import { crisisOf } from '../facts/crisisKind.js';
@@ -748,7 +748,7 @@ export function rowShortOf(settlement, kind, row) {
   // the row (a peat cutter is `NONE` there): a source house its story leaves idle on a spent ground, and the failed venture
   if (!deps.includes(INPUT) && !supplyToldShort(/** @type {object} */ (settlement), house)) return null;
   // BIRTH-3 (BR6; the second reader's H2): THE FAILED VENTURE PASSES THE SAME GATE AS THE SHORT MARK, its own mark in place of
-  // "Short of ..." ("Abandoned: a failed venture." / "Failing: a failed venture."), so every caller that asks this reading
+  // "Short of ..." ("Abandoned: a failed venture." / "Failing: a venture going under."), so every caller that asks this reading
   // before the mark (the tabs, the person's card, the PDF) prints it where the short mark would
   const venture = ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (settlement));
   if (venture && venture.name === house) return ventureMarkText(venture);
@@ -767,10 +767,10 @@ function supplyToldShort(settlement, house) {
   return story?.story === 'idle' && !!story.ground;
 }
 
-/** The failed venture's two marks (`supplyStory.js :: ventureMarkText`), which `shortMarkText` prints as they are. */
-const VENTURE_MARK = /^(?:Abandoned|Failing): a failed venture\.$/;
+/** The failed venture's two marks (`supplyStory.js :: VENTURE_MARKS`, their one home), which `shortMarkText` prints as they are. */
+const VENTURE_MARK_TEXTS = /** @type {Set<string>} */ (new Set(Object.values(VENTURE_MARKS)));
 /** BIRTH-3: whether a gate's answer is the failed venture's own mark (no door word "short" beside it). @param {unknown} x */
-export const isVentureMark = (x) => typeof x === 'string' && VENTURE_MARK.test(x);
+export const isVentureMark = (x) => typeof x === 'string' && VENTURE_MARK_TEXTS.has(x);
 
 /**
  * The mark for a row short of its input. Four words at most (a mark repeats on a house's rows: X-50 counts a sentence
@@ -780,7 +780,7 @@ export const isVentureMark = (x) => typeof x === 'string' && VENTURE_MARK.test(x
  */
 export function shortMarkText(input) {
   if (!input) return null;
-  if (VENTURE_MARK.test(input)) return input; // BIRTH-3: the failed venture's own mark, through the same gate (`rowShortOf`)
+  if (isVentureMark(input)) return input; // BIRTH-3: the failed venture's own mark, through the same gate (`rowShortOf`)
   return input.split(/\s+/).length <= 2 ? `Short of ${input}.` : 'Short of its materials.';
 }
 

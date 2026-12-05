@@ -58,7 +58,9 @@ const GONE = [
   ['09714', 'r2r-village-55', 'the stalls that pay their fees', 'With the siege closed round the place, what goods are left change hands in back rooms and after dark'],
   ['09714', 'r2r-thorp-10', 'the stalls that pay their fees', 'Goods change hands here in back rooms and after dark, and nobody accounts for them.'],
   ['18208', 'r2s-infiltrated-thorp-3', 'Some goods change hands here without a licence', 'A little changes hands here quietly, between neighbours, and no one reckons it up.'],
-  ['15308', 'r2r-village-53', 'has filled the power vacuum', "keeps its own order where the civil authority's reach fails, and extracts a price for it."],
+  // PDF-CURE D-7b (2026-12-05): r2r-village-53's one criminal house is a smuggling waypoint, which no longer makes crime the
+  // government, so neither the vacuum line nor its reworded twin prints; the anchor is a crime line the town still prints
+  ['15308', 'r2r-village-53', 'has filled the power vacuum', 'Some goods change hands here without a licence or a duty paid.'],
   ['14654', 'r2s-plague_onset-village-3', 'No single dominant organisation', 'Petty theft, minor fraud, and opportunistic violence are persistent, driven by too many people with too little'],
 ];
 /** The liveness anchor of each SILENT pair: a sibling crime line the same profile really prints. */
