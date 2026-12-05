@@ -13,6 +13,7 @@ import { cap, humanize, label as labelOf } from './format.js';
 import { coverageRatioPct } from './foodCoverage.js';
 import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js'; // AR-19: the verdict line as the chapter prints it
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { isArcaneSupportRow } from '../../domain/display/defenseDisplay.js'; // AR-23: the Arcane Support row's one reader
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
 import { withPowerSentenceNames, powerSentenceName } from '../../domain/display/powerSentenceName.js';
 import { nameHoldsRole } from '../../domain/people/nameHoldsRole.js'; // point 124c K10: a name that already holds its role
@@ -335,7 +336,7 @@ export function defenseHeadline(def, _identity) {
   // AR-23 (the fifteenth chair's acceptance read, 2026-12-04): `magicDependency` is the TOWN's dependency on magic (its
   // healing, its food), not its defence's. The clause prints only where the chapter's own Arcane Support row (the slice's
   // `supportingCapabilities`, defenseDisplay.js :: deriveSupportingCapabilities) says a practitioner stands with the defence.
-  const arcane = (def.supportingCapabilities || []).find((c) => c?.label === 'Arcane Support');
+  const arcane = (def.supportingCapabilities || []).find(isArcaneSupportRow); // the row's one reader (JOIN-1)
   const magic = def.magicDependency && arcane?.status === 'Present' ? ' It leans on magic to hold.' : '';
   return `${head}: ${what}.${magic}`;
 }
