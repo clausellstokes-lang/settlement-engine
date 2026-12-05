@@ -52,10 +52,15 @@ pick fd72f29de2
 pick 67f28665bd
 pick 547b9f8a15
 pick b0f503f0d6
+# the AMEND (READER CLOSE: STANDS, CONFIRMED; joins now, not at the fourth join), then DESC-DRAW (test-only, the institutionDescDraw cure)
+pick 9c6cf06c2a
+pick 5cf3a7e8cd
 # TOGGLES (FAITH-CURE, lane/toggles-2026-12-05, FINAL tip 82caecd145): TWO picks after FORCED-A's five: (a) dab8cf5687 (services),
 # (b) 82caecd145 (goods exports; computeActiveChains.js sits at its 800-line sizeBaseline ceiling: any other unit touching it reds). Birth code gated on 0 births moved without a switch: the landing town and the distillate must come out
 # byte-equal across it; if either moves because of TOGGLES, STOP to the chair.
 pick dab8cf5687
 pick 82caecd145
+# TOGGLES B2: (b)'s two debts (a sweep plant + a manifest row for goodsExcludeHolds; economicState.js under 900 by a comment fold)
+pick aa9edfc7a8
 # the two docs commits after the tail (86eea5407d CL-WORDINGS.md, 25c595fed2 M1-CULTURE-LEAKS.md) stay OFF the line (the chair,
 # 14:03Z: working papers with unpicked parents; the PR points the owner at them on lane/headlines-2026-12-04).

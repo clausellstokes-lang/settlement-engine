@@ -30,9 +30,11 @@ SCRATCH="${JOIN_SCRATCH:?JOIN_SCRATCH: a scratch directory OUTSIDE the repositor
 LOG="$SCRATCH/join3-$(date -u +%Y%m%dT%H%M%SZ).log"
 TRAILER='Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
 log() { echo "$*" | tee -a "$LOG"; }
-step() { n="$1"; name="$2"; shift 2; [ "$n" -lt "$FROM" ] && { log "skip $n $name"; return 0; }
-  t0=$(date -u +%s); log "== $n $name ($(date -u +%H:%M:%SZ))"; "$@" < /dev/null >> "$LOG" 2>&1; c=$?
-  log "== $n $name exit $c in $(( $(date -u +%s) - t0 ))s"; return $c; }
+# (its locals are _sn/_sl: a variable named `name` here once overwrote the merge loop's seat name, mis-titling three local
+# merge commits and the per-seat lint comparison of Part 1 at 2026-12-05 18:56Z; caught before any push)
+step() { _sn="$1"; _sl="$2"; shift 2; [ "$_sn" -lt "$FROM" ] && { log "skip $_sn $_sl"; return 0; }
+  _t0=$(date -u +%s); log "== $_sn $_sl ($(date -u +%H:%M:%SZ))"; "$@" < /dev/null >> "$LOG" 2>&1; _c=$?
+  log "== $_sn $_sl exit $_c in $(( $(date -u +%s) - _t0 ))s"; return $_c; }
 clean() { [ -z "$(git status --porcelain)" ] || { log "dirty tree"; exit 3; }; }
 [ "$(git rev-parse --abbrev-ref HEAD)" = "lane/close-2026-12-02" ] || { log "not on lane/close-2026-12-02"; exit 2; }
 [ -L node_modules ] && { log "node_modules is a symlink"; exit 4; }
@@ -83,7 +85,8 @@ resolve_or_stop() { # after a conflicted merge: the ruled set only
 # ── 1. the line's own lint reds (the standing check's base) ──────────────────────────────────────────────────────
 clean
 JOIN_BASE=$(git rev-parse HEAD)
-step 1 line-lint lint_names "$ROOT" "$SCRATCH/lint-line.txt" || true
+if [ -n "${JOIN_REUSE_SEAT_LINT:-}" ] && [ -s "$SCRATCH/lint-line.txt" ]; then log "   reusing the finished line lint ($SCRATCH/lint-line.txt)"
+else step 1 line-lint lint_names "$ROOT" "$SCRATCH/lint-line.txt" || true; fi
 i=1
 while read -r name sha; do
   case "$name" in ""|\#*) continue;; esac; i=$((i + 1))
@@ -108,7 +111,8 @@ while read -r name sha; do
   # ── each seat: the standing check on its tip, then its merge ──────────────────────────────────────────────────
   if [ "$i" -ge "$FROM" ]; then
     wt="$SCRATCH/seat-$name"; rm -rf "$wt"; git worktree add -q --detach "$wt" "$sha" < /dev/null && ln -s "$ROOT/node_modules" "$wt/node_modules"
-    step "$i" "lint on $name's tip $sha" lint_names "$wt" "$SCRATCH/lint-$name.txt" || true
+    if [ -n "${JOIN_REUSE_SEAT_LINT:-}" ] && [ -s "$SCRATCH/lint-$name.txt" ]; then log "   reusing the finished standing lint of $name ($SCRATCH/lint-$name.txt)"
+    else step "$i" "lint on $name's tip $sha" lint_names "$wt" "$SCRATCH/lint-$name.txt" || true; fi
     comm -13 "$SCRATCH/lint-line.txt" "$SCRATCH/lint-$name.txt" > "$SCRATCH/lint-$name-own.txt"
     log "   $name's own reds (not on the line): $(wc -l < "$SCRATCH/lint-$name-own.txt") (list: $SCRATCH/lint-$name-own.txt)"
     git worktree remove --force "$wt"
