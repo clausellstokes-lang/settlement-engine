@@ -23,6 +23,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size @param {object} [choices] */
@@ -51,7 +52,8 @@ describe('AR-22: the Defense readiness strip prints no "watch to population" fig
     const all = strips(DefenseSecurity({ settlement: town, narrativeMode: false, vm, stateProse: null }));
     const readiness = all.find((stats) => stats.some((s) => s.label === 'Readiness'));
     expect(readiness?.map((s) => s.label)).toEqual(['Readiness', 'Safety', 'Food resilience']);
-    for (const stats of all) for (const s of stats) expect(String(s.label)).not.toMatch(/watch to population/i);
+    // anchored: every strip's labels, lower-cased, with the Readiness strip's own first label as the live sibling
+    expectAbsentWithAnchor(all.flat().map((s) => String(s.label)).join('\n').toLowerCase(), 'watch to population', 'readiness', `${seed}: the Defense strips' labels`);
     }
   }, 60000);
 });

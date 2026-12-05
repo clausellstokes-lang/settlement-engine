@@ -23,6 +23,7 @@ import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size */
@@ -43,6 +44,15 @@ function chapter(town) {
   return { text: leaves(SystemStateSnapshot({ settlement: town, narrativeMode: false, vm, causalDetail: false })).join(''), systemState };
 }
 const stressorsOf = (town) => [town.stressors].flat().filter(Boolean);
+/**
+ * The composed line and each raw key on it are absent from the chapter, anchored by the labelled line the chapter prints
+ * in its place (the same row, the same reader). @param {string} text @param {string} raw @param {string[]} labels @param {string} seed
+ */
+function expectNoRawThreat(text, raw, labels, seed) {
+  const shown = `Active threat: ${labels.join(', ')}`;
+  expectAbsentWithAnchor(text, raw, shown, `${seed}: the composed line`);
+  for (const key of raw.match(/\b[a-z]+_[a-z_]+/g) || []) expectAbsentWithAnchor(text, key, shown, `${seed}: ${key}`);
+}
 
 describe('AR-25b: the snapshot\'s threat line names each crisis by its label', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
@@ -57,7 +67,7 @@ describe('AR-25b: the snapshot\'s threat line names each crisis by its label', (
     const labels = stressorsOf(town).map((s) => s.label);
     expect(labels.length).toBeGreaterThan(0);
     expect(text).toContain(`Active threat: ${labels.join(', ')}`);
-    expect(text).not.toMatch(/Active threat:[^\n•]*\b[a-z]+_[a-z_]+/);
+    expectNoRawThreat(text, /** @type {string} */ (raw), labels, seed);
     }
   }, 60000);
 
@@ -69,9 +79,11 @@ describe('AR-25b: the snapshot\'s threat line names each crisis by its label', (
     let lines = 0;
     for (const s of SEEDS) {
       const town = birth(`pdfcure-${s}`, s.split('-')[0]);
-      const { text } = chapter(town);
+      const { text, systemState } = chapter(town);
       if (/Active threat: /.test(text)) lines++;
-      expect(text, s).not.toMatch(/Active threat:[^\n•]*\b[a-z]+_[a-z_]+/);
+      const raw = (systemState.dimensions?.externalThreat?.risks || systemState.externalThreat?.risks || []).find((r) => /^Active threat: /.test(r));
+      expect(raw, s).toMatch(/Active threat: [a-z]+_[a-z_]+/);
+      expectNoRawThreat(text, /** @type {string} */ (raw), stressorsOf(town).map((st) => st.label), s);
     }
     expect(lines).toBe(SEEDS.length);
   }, 120000);
