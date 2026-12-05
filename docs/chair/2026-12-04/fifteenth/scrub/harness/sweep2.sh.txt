@@ -1,0 +1,12 @@
+set -u
+cd "$(dirname "$0")"
+node run.js A-warm 30
+node run.js A-cold 30 cold=1
+node run.js A-cpu4 30 cpu=4
+node run.js A-cpu6 30 cpu=6
+node run.js A-fast3g 30 net=fast3g cold=1
+node run.js A-1.5mbps 30 net=1.5mbps cold=1
+node run.js A-10mbps 15 net=10mbps cold=1
+node run.js A-25mbps 15 net=25mbps cold=1
+node run.js A-phone390 30 phone=1
+echo SWEEP2-DONE

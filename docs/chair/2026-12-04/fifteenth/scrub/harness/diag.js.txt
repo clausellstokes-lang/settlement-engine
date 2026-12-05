@@ -1,0 +1,15 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const c = await b.newContext({ viewport: { width: 1280, height: 800 } });
+  const p = await c.newPage(); const t0 = { v: 0 }; const log = [];
+  p.on('requestfinished', async (rq) => { const s = await rq.sizes().catch(() => ({})); log.push([Date.now() - t0.v, 'done', rq.url().replace('http://localhost:4173', ''), s.responseBodySize]); });
+  p.on('request', (rq) => log.push([Date.now() - t0.v, 'req', rq.url().replace('http://localhost:4173', '')]));
+  p.on('requestfailed', (rq) => log.push([Date.now() - t0.v, 'FAIL', rq.url().replace('http://localhost:4173', ''), rq.failure()?.errorText]));
+  await p.goto('http://localhost:4173/create', { waitUntil: 'load' });
+  const cta = p.getByRole('button', { name: /Forge a \w+ →|Begin a settlement/ }).first(); await cta.waitFor();
+  const cdp = await c.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 562.5, downloadThroughput: 180000, uploadThroughput: 84375 });
+  log.length = 0; t0.v = Date.now(); await cta.click();
+  await p.waitForTimeout(14000);
+  for (const l of log) console.log(l.join(' ').slice(0, 160));
+  await b.close();
+})();

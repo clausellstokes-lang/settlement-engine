@@ -1,0 +1,8 @@
+cd "$(dirname "$0")"
+node run.js S-1.5mbps-at0 30 net=1.5mbps cold=1 throttleload=1
+node run.js S-1.5mbps-think8 30 net=1.5mbps cold=1 throttleload=1 think=8000
+node run.js S-25mbps-at0 30 net=25mbps cold=1 throttleload=1
+node run.js S-25mbps-think8 30 net=25mbps cold=1 throttleload=1 think=8000
+node run.js S-phone390-at0 30 phone=1
+node run.js S-phone390-think8 30 phone=1 think=8000
+echo SLOWB-DONE

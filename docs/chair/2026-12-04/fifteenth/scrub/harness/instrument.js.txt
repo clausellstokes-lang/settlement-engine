@@ -1,0 +1,42 @@
+(() => {
+  const J = window.__J = { ev: [], samples: [] };
+  const now = () => performance.now();
+  const log = (type, o) => J.ev.push(Object.assign({ type, t: now() }, o || {}));
+  const d = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
+  Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', {
+    configurable: true,
+    get() { return d.get.call(this); },
+    set(v) { log('seekIssued', { id: this.__id, v, busy: this.seeking }); d.set.call(this, v); },
+  });
+  const seen = new WeakSet();
+  let vid = 0;
+  function attach(v) {
+    if (seen.has(v)) return; seen.add(v); v.__id = ++vid;
+    log('videoMount', { id: v.__id, src: v.getAttribute('src'), tiny: v.style.width === '1px' });
+    ['loadstart','loadedmetadata','loadeddata','canplay','canplaythrough','seeking','seeked','playing','pause','waiting','stalled','error','emptied'].forEach((e) =>
+      v.addEventListener(e, () => log('ev', { id: v.__id, e, rs: v.readyState, ct: v.currentTime, err: v.error && v.error.code })));
+    const cb = (n, m) => { log('frame', { id: v.__id, mt: m.mediaTime, pf: m.presentedFrames, op: +getComputedStyle(v).opacity }); v.requestVideoFrameCallback(cb); };
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(cb);
+  }
+  const findReveal = () => [...document.querySelectorAll('[role=status]')].find((e) => /Forging/.test(e.textContent || ''));
+  let revealOn = false;
+  const scan = () => {
+    document.querySelectorAll('video').forEach(attach);
+    if (!J.softSeen && document.querySelector('img[data-journey-soft]')) { J.softSeen = true; log('softMount'); }
+    const r = findReveal();
+    if (!!r !== revealOn) { revealOn = !!r; log(revealOn ? 'revealMount' : 'revealUnmount', r ? { steps: r.querySelectorAll('div[style] > div[style] > div').length } : {}); }
+  };
+  new MutationObserver(scan).observe(document, { subtree: true, childList: true });
+  document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && /Begin a settlement|Forge a \w+ →/.test(b.textContent)) log('click'); }, true);
+  setInterval(() => {
+    if (!revealOn) return;
+    J.samples.push({ t: now(),
+      pj: !!document.querySelector('[data-progress-journey]'),
+      film: !!document.querySelector('[data-journey-film]'),
+      img: !!document.querySelector('[data-journey-film] img'),
+      imgOk: [...document.querySelectorAll('[data-journey-film] img')].some((i) => !i.hasAttribute('data-journey-soft') && i.complete && i.naturalWidth > 0 && +getComputedStyle(i).opacity > 0.5),
+      soft: [...document.querySelectorAll('[data-journey-film] img[data-journey-soft]')].some((i) => i.complete && i.naturalWidth > 0),
+      pjBg: (() => { const e = document.querySelector('[data-progress-journey]'); return e ? getComputedStyle(e).backgroundColor : null; })(),
+      v: [...document.querySelectorAll('video')].map((v) => ({ id: v.__id, rs: v.readyState, ct: +v.currentTime.toFixed(3), w: v.videoWidth, op: +getComputedStyle(v).opacity, p: v.paused, r: v.playbackRate, s: v.seeking })) });
+  }, 50);
+})();

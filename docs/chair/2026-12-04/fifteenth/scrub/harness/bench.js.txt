@@ -1,0 +1,56 @@
+// node bench.js <mode:A|A2|B> <video file name in dist/videos> <runs> [cpu]
+const { chromium } = require('playwright');
+const fs = require('fs');
+const [mode, vid, runsS, cpuS] = process.argv.slice(2);
+const chase = fs.readFileSync('../../../../../../src/components/loadingJourney/progressChase.js', 'utf8').replace(/export /g, '');
+const html = `<!doctype html><body style="margin:0;background:#111"><video id=v muted playsinline preload=auto style="width:1280px;height:720px;object-fit:cover"></video><script>
+${chase}
+const MODE=${JSON.stringify(mode)}, STEPS=21, STEP_MS=280;
+window.R={frames:[],seeks:0,busy:0,seeked:0};
+const v=document.getElementById('v');
+v.addEventListener('seeked',()=>R.seeked++);
+const cb=(n,m)=>{R.frames.push([performance.now(),m.mediaTime]);v.requestVideoFrameCallback(cb)};v.requestVideoFrameCallback(cb);
+const seek=(t)=>{R.seeks++; if(v.seeking)R.busy++; v.currentTime=t;};
+v.addEventListener('loadeddata',()=>{
+  const t0=performance.now(); R.t0=t0;
+  const stepP=()=>Math.min(1,Math.floor((performance.now()-t0)/STEP_MS)/STEPS);           // as shipped: step function
+  const easedP=()=>Math.min(1,(performance.now()-t0)/(STEP_MS*STEPS));                    // continuous
+  let prevT=null,prevTs=null,pending=null;
+  if(MODE==='B'){ v.addEventListener('seeked',()=>{ if(pending!=null){const t=pending;pending=null;seek(t);} }); }
+  const loop=(ts)=>{
+    const d=v.duration, p=(MODE==='A'?stepP():easedP());
+    if(MODE==='B'){ const t=Math.min(p*d,d-0.05); if(Math.abs(t-v.currentTime)>0.02){ if(v.seeking) pending=t; else seek(t);} }
+    else{
+      const target=Math.max(0,Math.min(p*d,d-CHASE.EPS)); let tv=0;
+      if(prevT!=null&&ts>prevTs) tv=(target-prevT)/((ts-prevTs)/1000); prevT=target; prevTs=ts;
+      const s=computeChaseStep({progress:p,duration:d,currentTime:v.currentTime,targetVel:tv});
+      if(s.seekTo!=null) seek(s.seekTo);
+      if(s.play){ if(v.paused) v.play().catch(()=>{}); v.playbackRate=s.playbackRate; } else if(!v.paused) v.pause();
+    }
+    if(performance.now()-t0<STEP_MS*STEPS+1500) requestAnimationFrame(loop); else { if(!v.paused) v.pause(); R.done=performance.now(); }
+  };
+  requestAnimationFrame(loop);
+},{once:true});
+v.src='/videos/${vid}';
+</script>`;
+(async () => {
+  const b = await chromium.launch(); const res = [];
+  for (let i = 0; i < +runsS; i++) {
+    const c = await b.newContext({ viewport: { width: 1280, height: 720 } });
+    await c.route('**/__bench.html', (r) => r.fulfill({ body: html, contentType: 'text/html' }));
+    const p = await c.newPage();
+    if (+cpuS > 1) { const s = await c.newCDPSession(p); await s.send('Emulation.setCPUThrottlingRate', { rate: +cpuS }); }
+    await p.goto('http://localhost:4173/__bench.html');
+    await p.waitForFunction(() => window.R && window.R.done, null, { timeout: 60000 });
+    const R = await p.evaluate(() => window.R);
+    // scrub window: t0 .. t0 + 21*280 + 1000 (catch-up)
+    const end = R.t0 + 21 * 280 + 1000; let last = null, lastT = null, gap = 0, n = 0, f0 = null, f1 = null;
+    for (const [t, mt] of R.frames) { if (t < R.t0 || t > end) continue; if (mt !== last) { if (lastT != null) gap = Math.max(gap, t - lastT); last = mt; lastT = t; n++; f0 ??= t; f1 = t; } }
+    res.push({ n, fps: n / ((f1 - f0) / 1000), gap, seeks: R.seeks, busy: R.busy, seeked: R.seeked, lastMt: last });
+    await c.close();
+  }
+  const med = (k) => { const a = res.map((r) => r[k]).sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
+  const mx = (k) => Math.max(...res.map((r) => r[k]));
+  console.log(`${mode} ${vid} cpu${cpuS || 1} runs=${res.length}: distinct med ${med('n')} fps med ${med('fps').toFixed(1)} stall med ${med('gap').toFixed(0)} max ${mx('gap').toFixed(0)}ms seeks med ${med('seeks')} busy sum ${res.reduce((a, r) => a + r.busy, 0)} seeked sum ${res.reduce((a, r) => a + r.seeked, 0)} endMt med ${med('lastMt').toFixed(2)}`);
+  await b.close();
+})();

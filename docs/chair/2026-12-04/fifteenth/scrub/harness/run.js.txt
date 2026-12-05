@@ -1,0 +1,63 @@
+// usage: node run.js <name> <runs> [cpu=1] [net=none|fast3g|1.5mbps] [cold=0|1] [phone=0|1] [swap=<file>] [prewarm=0|1]
+const { chromium, devices } = require('playwright');
+const sharp = require('../../../../../../node_modules/sharp');
+const fs = require('fs');
+const [name, runsS, ...kv] = process.argv.slice(2);
+const o = Object.fromEntries(kv.map((s) => s.split('=')));
+const RUNS = +runsS, CPU = +(o.cpu || 1), NET = o.net || 'none', COLD = o.cold === '1', PHONE = o.phone === '1';
+const BASE = o.base || 'http://localhost:4173';
+const NETS = { '10mbps': { latency: 20, downloadThroughput: 1250000, uploadThroughput: 625000 }, '25mbps': { latency: 20, downloadThroughput: 3125000, uploadThroughput: 1250000 }, fast3g: { latency: 562.5, downloadThroughput: 180000, uploadThroughput: 84375 }, '1.5mbps': { latency: 40, downloadThroughput: 187500, uploadThroughput: 96000 } };
+const INSTR = fs.readFileSync(__dirname + '/instrument.js', 'utf8');
+const out = fs.createWriteStream(`${__dirname}/../res-${name}.jsonl`);
+const ctxOpts = () => ({ ...(PHONE ? { ...devices['iPhone 13'], deviceScaleFactor: 1 } : { viewport: { width: 1280, height: 800 } }), ...(o.rm === '1' ? { reducedMotion: 'reduce' } : {}) });
+async function newCtx(b) {
+  const c = await b.newContext(ctxOpts());
+  await c.addInitScript(() => { try { localStorage.clear(); sessionStorage.clear(); } catch {} });
+  await c.addInitScript(INSTR);
+  if (o.blocklegs === '1') await c.route('**/journey-legs/**/*.mp4', (r) => r.abort());
+  if (o.swap) await c.route('**/videos/realm-journey.mp4', (r) => r.continue({ url: BASE + '/videos/' + o.swap.split('/').pop() }));
+  return c;
+}
+async function stat(buf) { const s = await sharp(buf).stats(); return +(s.channels.slice(0, 3).reduce((a, c) => a + c.stdev, 0) / 3).toFixed(1); }
+async function oneGen(c, i) {
+  const page = await c.newPage();
+  const net = []; page.on('response', (r) => { if (/\.mp4/.test(r.url())) net.push({ u: r.url().split('/').pop(), s: r.status(), range: r.request().headers().range || '', t: Date.now() }); });
+  let cdp0 = null;
+  if (o.throttleload === '1' && NET !== 'none') { cdp0 = await c.newCDPSession(page); await cdp0.send('Network.enable'); await cdp0.send('Network.emulateNetworkConditions', { offline: false, ...NETS[NET] }); }
+  await page.goto(BASE + '/create', { waitUntil: 'load', timeout: 120000 });
+  const cta = page.getByRole('button', { name: /Forge a \w+ →|Begin a settlement/ }).first();
+  await cta.waitFor({ timeout: 120000 });
+  if (o.think) await page.waitForTimeout(+o.think);
+  const cdp = await c.newCDPSession(page);
+  if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
+  if (NET !== 'none' && !cdp0) { await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, ...NETS[NET] }); }
+  if (o.prewarm === '1') await page.evaluate(async () => { const r = await fetch('/videos/realm-journey.mp4'); await r.arrayBuffer(); });
+  await cta.click();
+  const shots = [];
+  try {
+    await page.locator('[role=status]', { hasText: 'Forging' }).waitFor({ timeout: 60000 });
+    const t0 = Date.now();
+    const clip = PHONE ? { x: 0, y: 360, width: 18, height: 200 } : { x: 10, y: 300, width: 240, height: 200 };
+    for (const at of [1500, 3000, 5000]) {
+      const w = at - (Date.now() - t0); if (w > 0) await page.waitForTimeout(w);
+      try { shots.push({ at, sd: await stat(await page.screenshot({ clip, timeout: 4000 })) }); } catch (e) { shots.push({ at, err: String(e).slice(0, 60) }); }
+    }
+    await page.locator('[role=status]', { hasText: 'Forging' }).waitFor({ state: 'detached', timeout: 90000 });
+  } catch (e) { shots.push({ fail: String(e).slice(0, 120) }); }
+  const J = await page.evaluate(() => window.__J);
+  out.write(JSON.stringify({ name, i, CPU, NET, COLD, PHONE, net, shots, J }) + '\n');
+  if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }).catch(() => {});
+  await page.close();
+}
+(async () => {
+  const b = await chromium.launch();
+  let c = COLD ? null : await newCtx(b);
+  if (!COLD && !o.noprime) { await oneGen(c, -1); } // prime the warm cache (row i=-1, discarded)
+  for (let i = 0; i < RUNS; i++) {
+    if (COLD) c = await newCtx(b);
+    try { await oneGen(c, i); } catch (e) { out.write(JSON.stringify({ name, i, error: String(e).slice(0, 300) }) + '\n'); }
+    if (COLD) await c.close();
+    process.stdout.write('.');
+  }
+  out.end(); await b.close(); console.log(' done', name);
+})();

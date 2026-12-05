@@ -1,0 +1,22 @@
+const { chromium, devices } = require('playwright');
+const NET = { latency: 40, downloadThroughput: 187500, uploadThroughput: 96000 };
+(async () => {
+  const b = await chromium.launch();
+  for (const [tag, base] of [['before-P', 'http://localhost:4173'], ['with-L', 'http://localhost:4175']]) {
+    for (const [vw, opts] of [['1440', { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }], ['390', { ...devices['iPhone 13'] }]]) {
+      const c = await b.newContext(opts);
+      await c.addInitScript(() => { try { localStorage.clear(); } catch {} });
+      const p = await c.newPage();
+      const cdp = await c.newCDPSession(p); await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, ...NET });
+      await p.goto(base + '/create', { waitUntil: 'load', timeout: 120000 });
+      const cta = p.getByRole('button', { name: /Forge a \w+ →|Begin a settlement/ }).first(); await cta.waitFor({ timeout: 120000 });
+      await cta.click();
+      await p.locator('[role=status]', { hasText: 'Forging' }).waitFor({ timeout: 60000 });
+      await p.screenshot({ path: `../screen-${tag}-${vw}.png` });
+      const soft = await p.evaluate(() => !!document.querySelector('img[data-journey-soft]'));
+      console.log(tag, vw, 'soft present at shot:', soft);
+      await c.close();
+    }
+  }
+  await b.close();
+})();

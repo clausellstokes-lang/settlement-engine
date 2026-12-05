@@ -1,0 +1,6 @@
+cd "$(dirname "$0")"
+node run.js S-fast3g-at0 30 net=fast3g cold=1 throttleload=1
+node run.js S-fast3g-think8 30 net=fast3g cold=1 throttleload=1 think=8000
+node run.js S-10mbps-at0 30 net=10mbps cold=1 throttleload=1
+node run.js S-10mbps-think8 30 net=10mbps cold=1 throttleload=1 think=8000
+echo SLOWA-DONE
