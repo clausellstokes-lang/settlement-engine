@@ -18,8 +18,13 @@
  *     the owner's own read and the owner's "Reveal DM" share are unchanged;
  *   - the JavaScript twin and the SQL agree on a shared set of cases;
  *   - one mutant per road (the mask removed there) reds that road;
- *   - 216 re-creates each reader from its latest body with one line changed, adds only its helpers, and the
- *     three functions 214 pinned keep their bodies.
+ *   - every name is masked in two forms: the name, and the form a writer prints (events/registry.js :: labelOf);
+ *   - a line of a power event whose raw target is no power the public record shows is masked by that target, so a
+ *     hidden power's FORMER name is masked too (the store's own path: canon, uncanonize, rename, canonize);
+ *   - the power events are pinned to the registry, and no other event writer names a power (a census);
+ *   - a shared map serves a member's log only when the member is canon by 105's own condition;
+ *   - 216 re-creates each reader from its latest body with the lines it names changed, adds only its helpers, and
+ *     the three functions 214 pinned keep their bodies.
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -31,6 +36,11 @@ import { buildTargetOptions } from '../../src/domain/events/targetRosters.js';
 import * as publicSafe from '../../src/domain/display/publicSafe.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { EVENT_REGISTRY, EVENT_TYPES } from '../../src/domain/events/registry.js';
+import { AFFORDANCE_MANIFEST, buildTargetOptions as composerTargets } from '../../src/domain/events/affordanceManifest.js';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+import { execFileSync } from 'node:child_process';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -40,7 +50,10 @@ vi.mock('../../src/lib/supabase.js', () => ({
   isConfigured: true,
   supabase: { from: () => { throw new Error('rpc only'); }, rpc: (fn, args) => H.rpc(fn, args) },
 }));
+// the store's persistence seam stays quiet (as tests/store/uncanonizeTombstone.test.js)
+vi.mock('../../src/lib/saves.js', () => ({ saves: { update: vi.fn(() => Promise.resolve()), save: vi.fn(() => Promise.resolve('x')), isConfigured: false } }));
 import { fetchPublicDossier, fetchGalleryMap, atRestDossier } from '../../src/lib/gallery.js';
+import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 
 const MASK = publicSafe.HIDDEN_POWER_MASK;
 const files = readdirSync(MIGRATIONS_DIR).filter((f) => /^\d+.*\.sql$/.test(f)).sort();
@@ -119,14 +132,21 @@ const BLANK_LOG = [
 ];
 
 const OWNER = '00000000-0000-0000-0000-000000002160';
+const CANON = (eventLog) => ({ phase: 'canon', canonizedAt: '2026-11-30T00:00:00.000Z', eventLog });
 const ROWS = [
-  // [id, public slug, data, log, share_dm, unlisted slug]
-  ['00000000-0000-0000-0000-0000000216a1', 'lm-hidden', HID_BIRTH, HID_LOG, false, 'lm-hidden-link'],
-  ['00000000-0000-0000-0000-0000000216a2', 'lm-hidden-dm', HID_BIRTH, HID_LOG, true, null],
-  ['00000000-0000-0000-0000-0000000216a3', 'lm-plain', PLAIN_BIRTH, PLAIN_LOG, false, 'lm-plain-link'],
-  ['00000000-0000-0000-0000-0000000216a4', 'lm-blank', BLANK_TOWN, BLANK_LOG, false, null],
+  // [id, public slug, data, campaign_state, share_dm, unlisted slug]
+  ['00000000-0000-0000-0000-0000000216a1', 'lm-hidden', HID_BIRTH, CANON(HID_LOG), false, 'lm-hidden-link'],
+  ['00000000-0000-0000-0000-0000000216a2', 'lm-hidden-dm', HID_BIRTH, CANON(HID_LOG), true, null],
+  ['00000000-0000-0000-0000-0000000216a3', 'lm-plain', PLAIN_BIRTH, CANON(PLAIN_LOG), false, 'lm-plain-link'],
+  ['00000000-0000-0000-0000-0000000216a4', 'lm-blank', BLANK_TOWN, CANON(BLANK_LOG), false, null],
+  // map members only (not on the gallery): each way 105 calls a town canon, a plain draft, and no state at all
+  ['00000000-0000-0000-0000-0000000216b1', null, HID_BIRTH, { phase: 'draft', eventLog: HID_LOG }, false, null],
+  ['00000000-0000-0000-0000-0000000216b2', null, HID_BIRTH, { canonizedAt: '2026-11-30T00:00:00.000Z', eventLog: HID_LOG }, false, null],
+  ['00000000-0000-0000-0000-0000000216b3', null, HID_BIRTH, { worldState: { canonizedAt: '2026-11-30T00:00:00.000Z' }, eventLog: HID_LOG }, false, null],
+  ['00000000-0000-0000-0000-0000000216b4', null, HID_BIRTH, null, false, null],
 ];
-const MEMBERS = [ROWS[0][0], ROWS[2][0], ROWS[3][0]];
+const [DRAFT_M, STATE_CANON_M, WORLD_CANON_M, NULL_M] = ROWS.slice(4).map((r) => r[0]);
+const MEMBERS = [ROWS[0][0], ROWS[2][0], ROWS[3][0], DRAFT_M, STATE_CANON_M, WORLD_CANON_M, NULL_M];
 
 async function boot(through) {
   const { db } = await chainDb({ through });
@@ -136,10 +156,10 @@ async function boot(through) {
   await q("update public.profiles set tier = 'premium' where id = $1", [OWNER]); // four saves and a map
   // the hosted default privileges grant a signed-in user the table; row level security decides the rows (the replay grants none)
   await q('grant select on public.settlements to authenticated');
-  for (const [id, slug, data, log, shareDm, link] of ROWS) {
+  for (const [id, slug, data, state, shareDm, link] of ROWS) {
     await q(`insert into public.settlements(id, user_id, name, tier, data, campaign_state, is_public, public_slug, gallery_share_dm, unlisted_slug, visibility)
-      values ($1, $2, $3, 'town', $4::jsonb, $5::jsonb, true, $6, $7, $8, case when $8::text is null then 'public' else 'unlisted' end)`,
-    [id, OWNER, data.name || 'T', JSON.stringify(data), JSON.stringify({ eventLog: log }), slug, shareDm, link]);
+      values ($1, $2, $3, 'town', $4::jsonb, $5::jsonb, $6::text is not null, $6, $7, $8, case when $8::text is null then 'public' else 'unlisted' end)`,
+    [id, OWNER, data.name || 'T', JSON.stringify(data), state === null ? null : JSON.stringify(state), slug, shareDm, link]);
   }
   await q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug)
     values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, 'lm-map')`, [OWNER, JSON.stringify({ campaign: { settlementIds: MEMBERS } })]);
@@ -251,7 +271,7 @@ describe('216 on the whole chain', () => {
   it("the owner's own read of the row is unchanged (the raw log, the name in it)", async () => {
     for (const w of [base, head]) {
       const own = await w.as('authenticated', OWNER, async () => (await w.q('select campaign_state from public.settlements where id = $1', [ROWS[0][0]]))[0]);
-      expect(own.campaign_state).toEqual(clone({ eventLog: HID_LOG }));
+      expect(own.campaign_state).toEqual(clone(CANON(HID_LOG)));
       expect(JSON.stringify(own.campaign_state)).toContain(`${HIDDEN[0]} lost standing.`);
     }
   });
@@ -306,13 +326,23 @@ describe('216 on the whole chain', () => {
       ['more than fifty lines', rec(f('Shade')), Array.from({ length: 60 }, (_, i) => line(`s${i}`, `Shade ${i}`))],
       ['entries not an array', rec(f('Shade')), { not: 'an array' }],
       ['non-object entries', rec(f('Shade')), ['Shade', 7, null, line('k1', 'Shade')]],
+      ['printed forms', rec(f('st. Clair'), f('grey_hand'), f('Ring.x'), f('Ends with.')), [line('f1', 'Clair and Grey hand and X; st. Clair, grey_hand, Ring.x, Ends with.')]],
+      ['a power event naming a former or a public power, and the rest', rec(f('Now Hidden'), f('Open Hall', false)), [
+        { ...line('t1', 'Old Name lost standing.'), event: { id: 't1', type: 'IMPAIR_FACTION', targetId: 'Old Name' } },
+        { ...line('t2', 'Open Hall lost standing.'), event: { id: 't2', type: 'IMPAIR_FACTION', targetId: 'Open Hall' } },
+        { ...line('t3', 'old.name_x recovered.'), event: { id: 't3', type: 'RESTORE_FACTION', targetId: 'old.name_x' } },
+        { ...line('t4', 'A new power, Fresh Ones, has formed.'), event: { id: 't4', type: 'ADD_FACTION', targetId: 'Fresh Ones' } },
+        { ...line('t5', 'Old Name met Now Hidden.'), event: { id: 't5', type: 'ADD_NPC', targetId: 'Old Name' } },
+        { ...line('t6', 'Old Name took power.'), event: { id: 't6', type: 'CHANGE_RULING_POWER', targetId: 42 } },
+        { ...line('t7', 'Old Name took power.'), event: 'CHANGE_RULING_POWER' },
+      ]],
     ];
     for (const [label, record, entries] of CASES) {
       it(label, async () => {
         const [{ sql, projected }] = await head.q(`select public._gallery_public_chronicle_json($1::jsonb, $2::jsonb) as sql,
           public._gallery_chronicle_json($1::jsonb) as projected`, [JSON.stringify(entries), record === null ? null : JSON.stringify(record)]);
         expect(typeof publicSafe.maskChronicleHiddenNames, 'the twin is exported').toBe('function');
-        expect(publicSafe.maskChronicleHiddenNames(projected, record)).toEqual(sql);
+        expect(publicSafe.maskChronicleHiddenNames(projected, record, entries)).toEqual(sql);
       });
     }
     it('the names are the root branch\'s list (the record masks exactly these)', async () => {
@@ -322,6 +352,128 @@ describe('216 on the whole chain', () => {
         const expected = [...new Set((record.powerStructure?.factions || []).filter((r) => r.hidden === true && typeof r.faction === 'string' && /\S/.test(r.faction)).map((r) => r.faction))];
         expect([...names].sort()).toEqual(expected.sort());
       }
+    });
+  });
+
+
+  describe('F1: every name in two forms (the name, and the form a writer prints)', () => {
+    const AWKWARD = ['st. Clair', 'St. Clair', 'grey_hand', 'lowercase start', 'Ring.x', 'Ends with.', 'a.b_c.d_e', '_', 'The Independent Bloc'];
+    const writerForm = (n) => EVENT_REGISTRY.RESTORE_FACTION.narrate({ type: 'RESTORE_FACTION', targetId: n }).replace(/ recovered\.$/, '');
+    it("the SQL's printed form is the registry's labelOf, the awkward names included", async () => {
+      for (const n of AWKWARD) {
+        const [{ label }] = await head.q('select public._gallery_power_label($1) as label', [n]);
+        expect(label, n).toBe(writerForm(n));
+      }
+      expect(writerForm('Ring.x'), 'anchored: a one-letter last segment').toBe('X');
+      expect(writerForm('Ends with.'), 'anchored: a name ending in "." prints nothing').toBe('');
+    });
+    it('a hidden power under an awkward name: every form its writer prints is masked (the one-letter case included)', async () => {
+      for (const n of ['st. Clair', 'grey_hand', 'Ring.x', 'Ends with.', 'lowercase start']) {
+        const town = { name: 'Awkford', tier: 'village', powerStructure: { factions: [{ faction: n, power: 5, hidden: true }, { faction: 'Open Hall', power: 6 }] }, npcs: [], institutions: [] };
+        const r = applyEvent({ settlement: town, systemState: null, event: { id: 'aw1', type: 'IMPAIR_FACTION', targetId: n, payload: { dimension: 'standing' } }, now: AT(1) });
+        const printed = writerForm(n);
+        expect(r.logEntry.narrativeSummary, `anchored: the writer prints ${n}`).toBe(`${printed} lost standing.`);
+        const [{ out }] = await head.q('select public._gallery_public_chronicle_json($1::jsonb, $2::jsonb) as out', [JSON.stringify([r.logEntry]), JSON.stringify(town)]);
+        const said = out[0].narrativeSummary;
+        if (/\S/.test(printed)) expect(said, n).toBe(`${MASK} lost standing.`);
+        else expect(said, `${n}: a blank form, nothing printed and nothing to mask`).toBe(' lost standing.');
+      }
+    });
+  });
+
+  describe("F2: a hidden power's former name, by the store's own path", () => {
+    let tomb;
+    beforeAll(async () => {
+      const stub = () => ({ auth: { user: null, tier: 'free', loading: false }, config: { settType: 'city' }, institutionToggles: {}, categoryToggles: {}, goodsToggles: {},
+        servicesToggles: {}, customContent: {}, importedNeighbour: null, campaigns: [], campaignsLoaded: true, isTierAllowed: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {} });
+      const st = create(immer((...a) => ({ ...stub(), ...createSettlementSlice(...a) })));
+      st.setState((x) => { x.settlement = clone(HID_BIRTH); x.activeSaveId = 'save-1'; x.phase = 'draft'; x.eventLog = []; x.lastSeed = 'logmask-city-17';
+        x.savedSettlements = [{ id: 'save-1', name: HID_BIRTH.name, tier: HID_BIRTH.tier, settlement: clone(HID_BIRTH), campaignState: { phase: 'draft', eventLog: [] } }]; });
+      st.getState().canonize();
+      st.getState().applyEvent({ id: 'tomb-1', type: 'IMPAIR_FACTION', targetId: HID_TARGET.id, payload: { dimension: 'standing', severity: 0.5 } });
+      st.getState().uncanonize();
+      const i = st.getState().settlement.powerStructure.factions.findIndex((x) => x.faction === HIDDEN[0]);
+      await st.getState().renameFaction(i, 'The Quiet Hand');
+      await new Promise((r) => setTimeout(r, 300));
+      st.getState().canonize();
+      tomb = { record: clone(st.getState().settlement), log: clone(st.getState().eventLog) };
+    }, 120_000);
+    it('the restored line keeps the former name, and the served line masks it in both forms', async () => {
+      expect(tomb.record.powerStructure.factions.filter((x) => x.hidden === true).map((x) => x.faction), 'anchored: renamed').toEqual(['The Quiet Hand']);
+      expect(tomb.log.map((e) => e.narrativeSummary), 'anchored: the tombstone restored the line').toEqual([`${HIDDEN[0]} lost standing.`]);
+      const [{ out }] = await head.q('select public._gallery_public_chronicle_json($1::jsonb, $2::jsonb) as out', [JSON.stringify(tomb.log), JSON.stringify(tomb.record)]);
+      expectPresentThenAbsent(JSON.stringify(tomb.log), JSON.stringify(out), HIDDEN[0]);
+      expect(out[0].narrativeSummary).toBe(`${MASK} lost standing.`);
+      const projected = (await head.q('select public._gallery_chronicle_json($1::jsonb) as p', [JSON.stringify(tomb.log)]))[0].p;
+      expect(publicSafe.maskChronicleHiddenNames(projected, tomb.record, tomb.log)).toEqual(out);
+    });
+    it("a public power's own lines are served whole (the ordinary case)", async () => {
+      const [{ out }] = await head.q('select public._gallery_public_chronicle_json($1::jsonb, $2::jsonb) as out', [JSON.stringify(PLAIN_LOG), JSON.stringify(PLAIN_BIRTH)]);
+      const [{ p }] = await head.q('select public._gallery_chronicle_json($1::jsonb) as p', [JSON.stringify(PLAIN_LOG)]);
+      expect(JSON.stringify(out), 'anchored: the public power is named').toContain(PLAIN_TARGET.name);
+      sameBytes(out, p, 'a public power');
+    });
+  });
+
+  it('F4: the power events are the registry\'s power-roster events and ADD_FACTION, in the SQL and in the twin', async () => {
+    const roster = EVENT_TYPES.filter((t) => AFFORDANCE_MANIFEST[t]?.targetsFrom === 'factions');
+    expect(roster.length, 'anchored: the registry has power-roster events').toBeGreaterThan(0);
+    const expected = [...new Set([...roster, 'ADD_FACTION'])].sort();
+    const [{ types }] = await head.q('select public._gallery_power_event_types() as types');
+    expect([...types].sort()).toEqual(expected);
+    expect([...publicSafe.POWER_EVENT_TYPES].sort()).toEqual(expected);
+  });
+
+  it('F5: no event writer outside the power events names a power (a census by execution, and the writer files pinned)', () => {
+    const births = [HID_BIRTH, PLAIN_BIRTH, generateSettlementPipeline({ settType: 'metropolis' }, null, { seed: 'logmask-metropolis-11', customContent: {} })];
+    const naming = new Set();
+    for (const s0 of births) {
+      // a wounded and a corrupt power first, so RESTORE_FACTION and EXPOSE_CORRUPTION have targets
+      let s = s0;
+      for (const type of ['IMPAIR_FACTION']) for (const o of composerTargets(s, 'factions')) {
+        const r = applyEvent({ settlement: s, systemState: null, event: { id: `w-${o.id}`, type, targetId: o.id, payload: { dimension: 'standing' } }, now: AT(1) });
+        if (!r.veto) s = r.nextSettlement;
+      }
+      const powers = (s.powerStructure?.factions || []).map((f) => f.faction).filter((x) => typeof x === 'string' && x);
+      for (const type of EVENT_TYPES) {
+        const m = AFFORDANCE_MANIFEST[type];
+        const opts = m?.targetOptions ? m.targetOptions(s) : m?.targetsFrom ? composerTargets(s, m.targetsFrom) : [{ id: 'Census Target', name: 'Census Target' }];
+        const payload = Object.fromEntries((m?.dials || []).filter((d) => d.default !== undefined).map((d) => [d.key, d.default]));
+        for (const o of opts.slice(0, 8)) {
+          let r; try { r = applyEvent({ settlement: s, systemState: null, event: { id: 'c', type, targetId: o.id, payload }, now: AT(2) }); } catch { continue; }
+          if (r.veto) continue;
+          const text = JSON.stringify([r.logEntry.narrativeSummary, r.logEntry.cause ?? null, r.logEntry.event?.cause ?? null]);
+          if (powers.some((p) => text.includes(p))) naming.add(type);
+        }
+      }
+    }
+    expect(naming.has('IMPAIR_FACTION'), 'anchored: the census sees a power-naming writer').toBe(true);
+    expect([...naming].filter((t) => !publicSafe.POWER_EVENT_TYPES.includes(t))).toEqual([]);
+    // the files that append to a settlement's log (each read: a power event through the registry, or a line of the town's own)
+    const writers = execFileSync('git', ['grep', '-l', '-E', String.raw`eventLog\.push\(|eventLog: \[\.\.\.|eventLog = \[\.\.\.|eventLog\.concat|eventLog\.unshift`, '--', 'src'], { encoding: 'utf8' }).trim().split('\n').sort();
+    expect(writers).toEqual(['src/domain/events/drainQueuedEvents.js', 'src/domain/region/graph.js', 'src/store/settlementRenameHelpers.js', 'src/store/settlementSlice.js']);
+  }, 300_000);
+
+  describe("the map road serves a member's log only when the member is canon (105's own condition)", () => {
+    const canonCond = (text, open, close) => { const i = text.indexOf(open); const j = text.indexOf(close, i + open.length); return text.slice(i + open.length, j).split('\n').map((l) => l.trim()).join('\n'); };
+    it("216 carries 105's condition character for character (each line's indentation aside)", () => {
+      const pub = statementOf('publish_settlement');
+      const cure = M216 && statementOf('get_gallery_map', { file: M216 });
+      expect(cure, '216 re-creates get_gallery_map').toBeTruthy();
+      const at105 = canonCond(pub, '\n  if state is not null', '\n  then');
+      expect(at105, 'anchored: the gate reads the three ways').toMatch(/phase[\s\S]*canonizedAt[\s\S]*worldState/);
+      expect(canonCond(cure, "case when not (state is not null", ')\n')).toBe(at105);
+    });
+    it('each way 105 calls a town canon serves the log masked; a draft serves none; a NULL state has none', async () => {
+      const gallery = (await head.dossier('lm-hidden')).chronicle;
+      sameBytes((await head.member(ROWS[0][0])).chronicle, gallery, 'phase canon = the gallery road');
+      for (const id of [STATE_CANON_M, WORLD_CANON_M]) sameBytes((await head.member(id)).chronicle, gallery, id);
+      const [was, now] = [await base.member(DRAFT_M), await head.member(DRAFT_M)];
+      expect(JSON.stringify(was.chronicle), 'anchored: 215 served the draft log').toContain(HIDDEN[0]);
+      expect(now.chronicle).toEqual([]);
+      sameBytes({ ...now, chronicle: null }, { ...was, chronicle: null }, 'the draft member less its log');
+      expect((await head.member(NULL_M)).chronicle).toBeNull();
+      expect((await base.member(NULL_M)).chronicle).toBeNull();
     });
   });
 
@@ -342,23 +494,69 @@ describe('216 on the whole chain', () => {
         expect(await leaks()).toContain(MASK);
       });
     }
+    /** re-create `fn` with `edit` applied, run `check`, then restore the cure */
+    const mutate = async (fn, edit, check) => {
+      const cure = M216 && statementOf(fn, { file: M216 });
+      expect(cure, `216 creates ${fn}`).toBeTruthy();
+      const mutant = edit(cure);
+      expect(mutant, `${fn}: the mutant differs`).not.toBe(cure);
+      await head.db.exec(mutant);
+      try { await check(); } finally { await head.db.exec(cure); }
+    };
+    const chron = async (entries, record) => (await head.q('select public._gallery_public_chronicle_json($1::jsonb, $2::jsonb) as out', [JSON.stringify(entries), JSON.stringify(record)]))[0].out;
+    it('F1: the printed form removed reds the one-letter case', async () => {
+      const town = { name: 'Awk', powerStructure: { factions: [{ faction: 'Ring.x', power: 5, hidden: true }] } };
+      const log = [{ id: 'm1', narrativeSummary: 'X lost standing.', event: { id: 'm1', type: 'ADD_NPC' } }];
+      expect((await chron(log, town))[0].narrativeSummary).toBe(`${MASK} lost standing.`);
+      await mutate('_gallery_mask_forms', (t) => t.replace('(public._gallery_power_label(n.nm))', '(n.nm)'),
+        async () => expect((await chron(log, town))[0].narrativeSummary).toBe('X lost standing.'));
+    });
+    it('F2: the raw target ignored reds the former name', async () => {
+      const town = { name: 'Awk', powerStructure: { factions: [{ faction: 'Now Hidden', power: 5, hidden: true }] } };
+      const log = [{ id: 'm2', narrativeSummary: 'Old Name lost standing.', event: { id: 'm2', type: 'IMPAIR_FACTION', targetId: 'Old Name' } }];
+      expect((await chron(log, town))[0].narrativeSummary).toBe(`${MASK} lost standing.`);
+      await mutate('_gallery_public_chronicle_json', (t) => t.replace("= any(power_types)", "= any('{}'::text[])"),
+        async () => expect((await chron(log, town))[0].narrativeSummary).toBe('Old Name lost standing.'));
+    });
+    it('F4: a power event dropped from the SQL list reds the pin', async () => {
+      await mutate('_gallery_power_event_types', (t) => t.replace("'IMPAIR_FACTION', ", ''),
+        async () => expect((await head.q('select public._gallery_power_event_types() as t'))[0].t).not.toEqual([...publicSafe.POWER_EVENT_TYPES]));
+    });
+    it("the map's canon gate removed reds the draft member", async () => {
+      await mutate('get_gallery_map', (t) => t.replace('case when not (state is not null', 'case when true or not (state is not null'),
+        async () => expect(JSON.stringify((await head.member(DRAFT_M)).chronicle)).toContain(MASK));
+    });
   });
 
   it('216 re-creates each reader from its latest body with one line changed, and adds only its helpers', async () => {
-    for (const fn of ['get_gallery_dossier', 'get_gallery_map']) {
-      const prior = statementOf(fn, { before: 216 }).split('\n');
-      const cure = (M216 && statementOf(fn, { file: M216 }) || '').split('\n');
-      expect(cure.length, fn).toBe(prior.length);
-      const moved = prior.map((l, i) => [l, cure[i]]).filter(([a, b]) => a !== b);
-      expect(moved.length, `${fn}: exactly one line moves`).toBe(1);
-      expect(moved[0][0]).toMatch(/public\._gallery_chronicle_json\(s\.campaign_state -> 'eventLog'\)/);
-      expect(moved[0][1]).toMatch(/public\._gallery_public_chronicle_json\(s\.campaign_state -> 'eventLog', /);
-    }
+    /** the lines removed from `a` and added in `b` by a longest-common-subsequence diff */
+    const lineDiff = (a, b) => {
+      const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+      for (let i = a.length - 1; i >= 0; i -= 1) for (let j = b.length - 1; j >= 0; j -= 1) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      const removed = []; const added = []; let i = 0; let j = 0;
+      while (i < a.length && j < b.length) { if (a[i] === b[j]) { i += 1; j += 1; } else if (L[i + 1][j] >= L[i][j + 1]) removed.push(a[i++]); else added.push(b[j++]); }
+      return { removed: [...removed, ...a.slice(i)], added: [...added, ...b.slice(j)] };
+    };
+    const diffOf = (fn) => lineDiff(statementOf(fn, { before: 216 }).split('\n'), (M216 && statementOf(fn, { file: M216 }) || '').split('\n'));
+    const dossier = diffOf('get_gallery_dossier');
+    expect(dossier.removed).toEqual(["    public._gallery_chronicle_json(s.campaign_state -> 'eventLog') as chronicle,"]);
+    expect(dossier.added).toEqual(["    public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end) as chronicle,"]);
+    const map = diffOf('get_gallery_map');
+    expect(map.removed).toEqual(["      'chronicle',   public._gallery_chronicle_json(s.campaign_state -> 'eventLog')"]);
+    expect(map.added).toEqual([
+      "      'chronicle',   case when not (state is not null",
+      "     and coalesce(state->>'phase', '') <> 'canon'",
+      "     and coalesce(state->>'canonizedAt', '') = ''",
+      "     and coalesce(state->'worldState'->>'canonizedAt', '') = '')",
+      "                     then public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data) else '[]'::jsonb end",
+      '    cross join lateral (select s.campaign_state as state) as member_state',
+    ]);
     const defs = async (w) => new Map((await w.q(`select p.oid::regprocedure::text as sig, md5(pg_get_functiondef(p.oid)) as h, md5(p.prosrc) as src,
         p.proacl::text as acl, p.prosecdef, p.provolatile, p.proconfig::text as cfg
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prokind = 'f'`)).map((r) => [r.sig, r]));
     const [was, now] = [await defs(base), await defs(head)];
-    expect([...now.keys()].filter((k) => !was.has(k)).sort()).toEqual(['_gallery_hidden_power_names(jsonb)', '_gallery_public_chronicle_json(jsonb,jsonb)']);
+    const HELPERS = ['_gallery_hidden_power_names(jsonb)', '_gallery_mask_forms(text[])', '_gallery_mask_strings(jsonb,text[])', '_gallery_power_event_types()', '_gallery_power_label(text)', '_gallery_public_chronicle_json(jsonb,jsonb)'];
+    expect([...now.keys()].filter((k) => !was.has(k)).sort()).toEqual(HELPERS);
     expect([...was.keys()].filter((k) => !now.has(k))).toEqual([]);
     expect([...was.keys()].filter((k) => was.get(k).h !== now.get(k).h).sort()).toEqual(['get_gallery_dossier(text)', 'get_gallery_map(text)']);
     for (const reader of ['get_gallery_dossier(text)', 'get_gallery_map(text)']) {
@@ -371,7 +569,7 @@ describe('216 on the whole chain', () => {
       expect(src(was, name), `${name} at 215`).toEqual([md5]);
       expect(src(now, name), `${name} at the head`).toEqual([md5]);
     }
-    for (const helper of ['_gallery_hidden_power_names(jsonb)', '_gallery_public_chronicle_json(jsonb,jsonb)']) {
+    for (const helper of HELPERS) {
       expect(now.get(helper).acl, `${helper}: no client role executes it`).not.toMatch(/(^|[{,])(anon|authenticated)?=X/);
     }
   });
