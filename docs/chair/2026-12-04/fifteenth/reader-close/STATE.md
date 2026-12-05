@@ -99,3 +99,15 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   LIVE BUILT 4 (6967dfa2, both amends built) read: the new functions' rights, the narration case, what the bounds
   count, shapes inside all of them, the wire on a skip; about 06:05 the word sent by message (STANDS; the residual
   named, by message). Holding for the third join (PAGE-CURE's D-10a and D-11, D-13, FAITH-CURE's D-2 and D-4).
+  06:20 the push window; 06:22:24-06:25:50 this record pushed (85b9419b94, hooks on, exit 0; remote == HEAD checked).
+  The chair's ask (queued about 06:25): PAGE-CURE's D-10a and this desk's collation amend, landed on
+  lane/tie-veil-2026-12-04 at 34d91d5014 (64636211c, 34d91d501, on 1ac1b3d4c). 06:25-07:06 read, one run at a time:
+  the constructed shapes and the births (240 births, 10,758 cards, every role rewritten; the five roads; R's place
+  against the carries, the root pass and the baring, by scratch variants), the stamp on 120 births, the shape matrix of
+  the category test, a cost measure of R and of a grouped form of its match (scratch), and 215 on this 214 in a trial
+  merge made locally as unreferenced objects (6967dfa2 + 34d91d5014, clean: fingerprints, the reader on 40 births, the
+  stamp under R, six test files, my CL-4 mutant). About 06:56 a finding sent to the chair by message (seated by the
+  chair as unit D-10c); about 06:58 the chair's queue acknowledged; about 07:06 the word sent by message: AMEND (one,
+  the cost of R's match on large towns, with a measured shape), all else stands, three limits named (particulars by
+  message). Next in the chair's order: D-13 (lane/pdf-cure-2026-12-04 at 263d1572be), then D-10c, MS-1, the buy/hire
+  players'-page commit, unit CL, the final confirm.
