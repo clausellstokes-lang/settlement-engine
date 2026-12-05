@@ -322,8 +322,8 @@ export function npcInteriority({
  * @returns {T} the card itself, or a copy whose crossed goal halves read ''
  */
 export function npcGoalShownOf(settlement, npc) {
-  const card = /** @type {Record<string, any> | null} */ (npc && typeof npc === 'object' ? npc : null);
-  const goal = card && card.goal && typeof card.goal === 'object' ? card.goal : null;
+  const card = /** @type {Record<string, unknown> | null} */ (npc && typeof npc === 'object' ? npc : null);
+  const goal = card && card.goal && typeof card.goal === 'object' ? /** @type {Record<string, unknown>} */ (card.goal) : null;
   if (!goal) return npc;
   const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
   if (!withheld || !withheld.size) return npc;
@@ -334,6 +334,7 @@ export function npcGoalShownOf(settlement, npc) {
 
 /** @type {WeakMap<object, Map<string, Set<'short' | 'long'>>>} */
 const CROSSED_GOALS = new WeakMap();
+/** A card as the crossed-pair read sees it: its id, its name and its goal's two printed halves. @typedef {{ id?: unknown, name?: unknown, goal?: Record<string, unknown> | null }} GoalCard */
 /**
  * Per card id, the goal halves of a crossed pair (D-3b), computed once per settlement object.
  * @param {unknown} settlement @returns {Map<string, Set<'short' | 'long'>>}
@@ -344,7 +345,8 @@ function crossedGoalHalvesOf(settlement) {
   if (memo) return memo;
   /** @type {Map<string, Set<'short' | 'long'>>} */
   const out = new Map();
-  const npcs = /** @type {Array<Record<string, any>>} */ (Array.isArray(/** @type {any} */ (settlement).npcs) ? /** @type {any} */ (settlement).npcs : []);
+  const listed = /** @type {{ npcs?: unknown }} */ (settlement).npcs;
+  const npcs = /** @type {GoalCard[]} */ (Array.isArray(listed) ? listed : []);
   const byId = new Map(npcs.filter((c) => c && c.id != null).map((c) => [String(c.id), c]));
   const nameable = handlerNameableOf(settlement);
   const mark = (/** @type {string} */ id, /** @type {'short' | 'long'} */ k) => { if (!out.has(id)) out.set(id, new Set()); /** @type {Set<'short' | 'long'>} */ (out.get(id)).add(k); };
