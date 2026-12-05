@@ -1,0 +1,122 @@
+#!/bin/sh
+# docs/chair/2026-12-04/fifteenth/close2/tools/join3.sh — THE THIRD JOIN, as rehearsed twice (2026-12-05) and ruled.
+#
+# Run ONLY on the chair's final shas, in the builder's own checkout on lane/close-2026-12-02, from a CLEAN tree whose
+# node_modules is a real directory. It pushes NOTHING (the push is the builder's, after the report). It stops at the first
+# failure or at any conflict outside the ruled set, and logs each step's exit and seconds.
+#
+# THE RULED RESOLUTIONS (REHEARSAL 2 RULED, the chair's ruling 1):
+#   - src/domain/summary/settlementQuickGuide.js and src/pdf/lib/viewModel.js: two seats each append ONE end-of-file import
+#     (PDF-CURE MS-1 ROUTES 2's exportsAsPrinted; FAITH-CURE D-3b's npcGoalShownOf). Both lines kept, ours first. The
+#     script keeps both ONLY where every conflicting line on both sides is an `import` line; anything else stops it.
+#   - scripts/.writer-reach-baseline.json and scripts/.observed-shape-readers-baseline.json: the line's side, then each
+#     register by its own door (--write) on the clean tree after the merges, in its own commit.
+#   - Any other conflict: STOP, report, resolve by the chair's word.
+# THE STANDING CHECK (ruling 6): tests/lint whole on each seat's tip BEFORE its merge, in a scratch worktree, its reds
+# compared by name with the line's own, so a seat's own debt is named against that seat before it is joined.
+# THE CURE (REHEARSAL RULED, ruling 1): tests/security/finalGatesHeld.test.jsx flushes CardVoice's voices import before
+# the file ends (finalGatesHeld-cure.patch beside this script), its own commit; CardVoice.jsx is not edited.
+#
+# Usage: sh join3.sh <shas file> [--from <step>]
+#   the shas file holds one `name sha` per line, in join order: merges first (tieveil, live, buyhire, pdf, faith), then
+#   `pick <sha>` lines (HEADLINES' picks in order, and any seat's single-commit picks the chair names).
+set -u
+SHAS="${1:?the final shas file (name sha per line; pick lines last)}"
+FROM=1
+[ "${2:-}" = "--from" ] && FROM="${3:?--from needs a step number}"
+ROOT="$(git rev-parse --show-toplevel)"; cd "$ROOT" || exit 2
+HERE="docs/chair/2026-12-04/fifteenth/close2/tools"
+SCRATCH="${JOIN_SCRATCH:?JOIN_SCRATCH: a scratch directory OUTSIDE the repository}"
+LOG="$SCRATCH/join3-$(date -u +%Y%m%dT%H%M%SZ).log"
+TRAILER='Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+log() { echo "$*" | tee -a "$LOG"; }
+step() { n="$1"; name="$2"; shift 2; [ "$n" -lt "$FROM" ] && { log "skip $n $name"; return 0; }
+  t0=$(date -u +%s); log "== $n $name ($(date -u +%H:%M:%SZ))"; "$@" < /dev/null >> "$LOG" 2>&1; c=$?
+  log "== $n $name exit $c in $(( $(date -u +%s) - t0 ))s"; return $c; }
+clean() { [ -z "$(git status --porcelain)" ] || { log "dirty tree"; exit 3; }; }
+[ "$(git rev-parse --abbrev-ref HEAD)" = "lane/close-2026-12-02" ] || { log "not on lane/close-2026-12-02"; exit 2; }
+[ -L node_modules ] && { log "node_modules is a symlink"; exit 4; }
+case "$SCRATCH" in "$ROOT"*) log "JOIN_SCRATCH is inside the repository"; exit 2;; esac
+grep -q TBD "$SHAS" && { log "the shas file still holds TBD"; exit 2; }
+
+# lint reds by name, for the standing check (a tree's tests/lint whole; names only)
+lint_names() { # lint_names <tree> <out>
+  (cd "$1" && sh scripts/gate-tail.sh npx vitest run tests/lint > "$2.log" 2>&1)
+  full=$(sed 's/\x1b\[[0-9;]*m//g' "$2.log" | grep -o 'full log: [^ ]*' | awk '{print $3}')
+  sed 's/\x1b\[[0-9;]*m//g' "$full" | grep -E '^ FAIL ' | sed 's/^ FAIL  //' | sort -u > "$2"; }
+
+# the ruled resolution of an end-of-file import conflict: keep both sides when every conflicting line is an import
+keep_both_imports() { # keep_both_imports <file>
+  awk '/^<<<<<<< /{c=1;next} /^=======$/&&c{next} /^>>>>>>> /&&c{c=0;next} c&&!/^import /{bad=1} {print} END{exit bad}' "$1" > "$1.join3" \
+    && mv "$1.join3" "$1" || { rm -f "$1.join3"; return 1; }; }
+
+resolve_or_stop() { # after a conflicted merge: the ruled set only
+  for f in $(git diff --name-only --diff-filter=U); do
+    case "$f" in
+      src/domain/summary/settlementQuickGuide.js|src/pdf/lib/viewModel.js)
+        keep_both_imports "$f" || { log "STOP: $f conflicts beyond end-of-file imports"; return 1; }; git add "$f"; log "   resolved $f (both imports)";;
+      scripts/.writer-reach-baseline.json|scripts/.observed-shape-readers-baseline.json)
+        git checkout --ours -- "$f" && git add "$f"; log "   resolved $f (the line's side; its door follows)";;
+      *) log "STOP: conflict outside the ruled set: $f"; return 1;;
+    esac
+  done; }
+
+# ── 1. the line's own lint reds (the standing check's base) ──────────────────────────────────────────────────────
+clean
+step 1 line-lint lint_names "$ROOT" "$SCRATCH/lint-line.txt" || true
+i=1
+while read -r name sha; do
+  [ -z "$name" ] && continue; i=$((i + 1))
+  if [ "$name" = "pick" ]; then
+    [ "$i" -lt "$FROM" ] && continue
+    step "$i" "pick $sha" git cherry-pick -x "$sha" || { log "STOP: the pick $sha does not apply"; exit 1; }
+    continue
+  fi
+  # ── each seat: the standing check on its tip, then its merge ──────────────────────────────────────────────────
+  if [ "$i" -ge "$FROM" ]; then
+    wt="$SCRATCH/seat-$name"; rm -rf "$wt"; git worktree add -q --detach "$wt" "$sha" < /dev/null && ln -s "$ROOT/node_modules" "$wt/node_modules"
+    step "$i" "lint on $name's tip $sha" lint_names "$wt" "$SCRATCH/lint-$name.txt" || true
+    comm -13 "$SCRATCH/lint-line.txt" "$SCRATCH/lint-$name.txt" > "$SCRATCH/lint-$name-own.txt"
+    log "   $name's own reds (not on the line): $(wc -l < "$SCRATCH/lint-$name-own.txt") (list: $SCRATCH/lint-$name-own.txt)"
+    git worktree remove --force "$wt"
+    clean
+    if ! step "$i" "merge $name $sha" git merge --no-ff --no-edit -m "merge(close2 third join): $name ($sha)
+
+$TRAILER" "$sha"; then
+      resolve_or_stop || exit 1
+      git -c core.editor=true commit --no-edit >> "$LOG" 2>&1 || { log "STOP: the merge of $name does not conclude"; exit 1; }
+      log "   merge $name concluded with the ruled resolutions"
+    fi
+  fi
+done < "$SHAS"
+
+# ── the join doors, each its own commit (shrink-only; a door that would add an identity is a STOP) ─────────────────
+D=100
+clean
+step $D writer-reach node scripts/check-writer-reach.mjs --write || exit 1
+[ -n "$(git status --porcelain)" ] && git commit -q -m "chore(registers): writer reach by its own door at the third join
+
+$TRAILER" -- scripts/.writer-reach-baseline.json
+step $((D + 1)) observed-shape-readers node scripts/check-observed-shape-readers.mjs --write || exit 1
+[ -n "$(git status --porcelain)" ] && git commit -q -m "chore(registers): observed-shape readers by their own door at the third join
+
+$TRAILER" -- scripts/.observed-shape-readers-baseline.json
+clean
+# ── the cure, its own commit ──────────────────────────────────────────────────────────────────────────────────────
+step $((D + 2)) finalGatesHeld-cure git apply "$HERE/finalGatesHeld-cure.patch" || exit 1
+git commit -q -m "fix(close2, the third join): finalGatesHeld flushes CardVoice's voices import before the file ends (the PAGE x LIVE clash, test-only)
+
+$TRAILER" -- tests/security/finalGatesHeld.test.jsx
+# ── the proofs ────────────────────────────────────────────────────────────────────────────────────────────────────
+step $((D + 3)) md5-214 node "$HERE/md5-214.mjs"
+step $((D + 4)) chain-cl4-live npx vitest run tests/security/pendingChainHeads.pglite.test.js tests/security/closeBareOrderEquivalence.pglite.test.js tests/security/partyLiveVersion.pglite.test.js tests/security/closeHead214.pglite.test.js || exit 1
+for r in 1 2 3; do step $((D + 5)) "security whole, run $r of 3" sh scripts/gate-tail.sh npx vitest run tests/security || exit 1; done
+step $((D + 6)) finalGatesHeld-alone npx vitest run tests/security/finalGatesHeld.test.jsx || exit 1
+step $((D + 7)) typecheck-ratchet npm run -s typecheck:ratchet || exit 1
+step $((D + 8)) typecheck-domain-strict npm run -s typecheck:domain:strict || exit 1
+step $((D + 9)) lint-joined lint_names "$ROOT" "$SCRATCH/lint-joined.txt" || true
+comm -13 "$SCRATCH/lint-line.txt" "$SCRATCH/lint-joined.txt" > "$SCRATCH/lint-joined-new.txt"
+log "   joined-tree reds not on the line: $(wc -l < "$SCRATCH/lint-joined-new.txt") (each to be classed: U3 stored / a seat's debt / a clash)"
+step $((D + 10)) build npm run build || exit 1
+step $((D + 11)) sizes env VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js tests/build/generationWorkerLazy.test.js || true
+log "== join3 done ($(date -u +%H:%M:%SZ)); log $LOG; push NOTHING before the report"
