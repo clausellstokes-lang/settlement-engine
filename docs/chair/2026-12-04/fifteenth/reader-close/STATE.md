@@ -83,5 +83,9 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   two trees, the page measure, the veil scan, AR-2b's count on 400 births); about 03:36 the confirm sent by message.
   03:38 PAGE-CURE's proposal on D-5, D-10a and D-10b with the chair's rulings read (queued 03:21); 03:40-03:46 what
   a disguised power row carries on the players' page and on production's sanitizer, and whether any served string
-  carries a veiled ruler's modifier (one run at a time); about 03:47 the reading sent by message. Holding for the third
-  join's units (PAGE-CURE's build, LIVE's build, FAITH-CURE's D-2 and D-4).
+  carries a veiled ruler's modifier (one run at a time); about 03:47 the reading sent by message. 03:53 the chair's
+  record of the owner's word ("Do what you recommend"): D-5, D-10b(ii) and `category` stay NAMED LIMITS for this
+  release (their proper fixes first after the deploy); PAGE-CURE builds D-10b(i) with this desk's addition and rule R
+  with its order condition; D-13 (PDF-CURE: the public economy line counts the exports off the veiled record) opened
+  from the second join's named limit. Holding for the third join's units (PAGE-CURE's build, D-13, LIVE's build,
+  FAITH-CURE's D-2 and D-4).
