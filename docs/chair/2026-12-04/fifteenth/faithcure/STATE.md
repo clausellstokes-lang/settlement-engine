@@ -500,5 +500,30 @@ butcher.
   - tests/generators/people/handlerPoolAdmits.test.js: red at 655ed72a5d, 3 of 3.
   - THE MUTANT RUN, each red: the deal passing no `admits` (2); the pool ignoring it (3).
 
+## D-3: AR-28's two residues (births: 0 / 0, its own commit with the test; saved towns: measured, recommended)
+
+- Births, after D-2: a crossed handler's covert tie, and an ALLEGIANCE goal line of a crossed pair (the agent's serve or
+  escape line, and the handler's keep-in-line line whose target is the agent), are 0 and 0 in both 600s. Before:
+  - defaults: 10 ties and 6 goal lines (2 on agents' cards, 4 on handlers');
+  - criminal dial: 98 ties and 46 goal lines (20 and 26).
+  tests/generators/people/noCrossedTieOrGoal.test.js covers the nine Create towns that held them: red without D-2.
+- SAVED towns (stored before D-2): one reader CAN find both residues from the record alone, matching no text:
+  - the tie: `relationships[]` with `handler: true`, from an agent to its stored handler, where the pair fails
+    handlerNameableOf;
+  - the goal line: `goal.intent[short|long].family === 'ALLEGIANCE'`, on the agent's card (target: a power) or on the
+    handler's card (target: the agent's npc id), for the same pair.
+- Which is honest (the recommendation; not built):
+  - THE TIE: leave it. Its line names two people and a private arrangement and no network ("Adela Gärtner's silver
+    bought the friends who raised Aleidis Lenz…"). It is the record's true relation in that saved world; withholding it
+    would drop a person's covert relation without anything false having been said.
+  - THE GOAL LINE: withhold it where the town's belt withholds the pair. These lines restate the handling as a network
+    claim: "Do what Fastrada Schmidt asks this season, and collect the payment from the Underground.", or, said by a
+    rival network's leader, "Keep Daksha Nair paid well enough to stay loyal to the Thieves' Guild." Leaving them would
+    state on the card what the tree withholds. Only the one half (short or long) goes; the other half stands; no stored
+    prose is rewritten.
+  - The goal's print sites are 8 (npcComponents.jsx, SummaryTab.jsx, EngineSections.jsx, SessionMode.jsx,
+    ChroniclePanel.jsx, tonightSheet.js, tonightAtTheTable.js, and viewModel.js's NPC slice for the PDF and the Foundry
+    journal), so the reader would be one function read at each.
+
 ## Next
-D-3, then D-4's measure and proposal (no build).
+D-4's measure and proposal (no build).
