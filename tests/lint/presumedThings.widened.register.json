@@ -21230,6 +21230,26 @@
     "80c1d724586bc2a7"
    ]
   ],
+  "src/domain/facts/beneathTheWalls.js": [
+   [
+    "armedForce",
+    "after-base: close-true",
+    " The guard keeps the gates, but smugglers have ways in beneath the walls.",
+    "79d8a0b0977f7820"
+   ],
+   [
+    "armedForce",
+    "family",
+    " Everyone comes in by the gates, where the guard sees them.",
+    "06c648d629e2fe91"
+   ],
+   [
+    "house: thieves' guild",
+    "family",
+    "The thieves' guild",
+    "d0ebf62f3ffff1f3"
+   ]
+  ],
   "src/domain/facts/houseInputAtHand.js": [
    [
     "resource: hot_springs_mineral",
@@ -27608,14 +27628,6 @@
     "family",
     "elder grove council",
     "3aa0ee6c9ef99e5a"
-   ]
-  ],
-  "src/generators/safetyLineTruth.js": [
-   [
-    "armedForce",
-    "after-base: close-true",
-    " The guard keeps the gates, but smugglers have ways in beneath the walls.",
-    "79d8a0b0977f7820"
    ]
   ],
   "src/generators/safetyProfile.js": [
