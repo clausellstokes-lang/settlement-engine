@@ -4279,3 +4279,40 @@ The detail is by message.
 
 **SCRUB** committed A′ as 3f4da28c (not pushed): the film is asked for only once the first still has loaded, and the still
 before is held until the next has decoded. Its nine-condition table is owed with "SCRUB BUILT".
+
+## Five rulings in a quarter of an hour: the seam, the events, the silent family, the old save shape, the scrub's re-run (20:16 UTC on 2026-12-05)
+
+**The standing words, measures M1 to M3 (the builder, by execution on 600 births at 6761973cb9).** M2 holds: the last
+`normalizeSettlement` call of a birth sees the final stored shares on 600 of 600, and nothing renormalises after it.
+M1: the readers of the word between the resize and the conserve write a different stored output on the final word in 23
+of 600 births (the NPC constraint line in 20; the noble face's band in 5, cascading into that card's goal in 2 and a tie
+in 1; the crime key and the theocratic flag in none). **Ruled:** those readers read the final word; that is the ruling's
+P3 class, not a limit, and `tests/generators/people/npcConstraintPools` holds after the cure without loosening. Preferred
+mechanism, to be measured first: the last power write and the relabel run ahead of the first reader, provided every stored
+share stays byte-equal on the 600; if a share moves, the builder stops and reports. M3: an event that moves a share leaves
+the word stale (313 to 330 of 405 births that have a target), and a transfer or a capture leaves the roster summing to 105
+or 106 in 405 of 405. **Ruled:** the word after an event is in this unit (the one function after every event's write);
+the sums are a fault of their own, measured as a scratch before anything is built, and put to the owner with the numbers.
+The builder counts 262 stale towns on its recipe against the measuring seat's 319; both are to be reported under their
+recipes.
+
+**FIGURES, the silent form (R1).** "Print no figure" cannot be done in the projection alone: a missing figure is read by
+the render as 0, NaN or a bare "%". **Ruled F1:** a players' page prints a share only when it can compute it from the rows
+it prints; where it cannot, it prints neither the rows nor the share. Conditions: red-first on the three stored forms; a
+render test that a page with a silent family stands; and the reach measured on every saved town the tree carries.
+
+**The reach found the old save shape.** 70 records in the tree carry a family; 4 (the April save and two museum saves)
+store each power's standing as a WORD in the share's own field. No migration gives numbers; both pages show such a town's
+powers by name with the figure 0 and no standing word, at the release's base as now. **Ruled:** the old shape is a record
+not yet migrated, not an unreadable figure. It passes exactly as today, pinned on the four fixtures; the silence applies
+to empty, to zero, and to a family that holds at least one number and is not whole. One predicate for it, exported from
+`src/domain/factions/powerBands.js`, is shared by message with the standing-word builder, whose relabel would otherwise
+have written "Suppressed" on every row of an old town: its relabel leaves an old-shape family byte-equal, red-first on the
+same four. **Queued for after the deploy:** an old town's honest standing words and no invented share.
+
+**SCRUB.** A′ read possibly worse on two throttled medians, inside a noise the seat measured by splitting each set of
+runs in two. **Ruled:** a re-run of both throttled conditions, 60 runs each, interleaved, against a rule stated before the
+numbers (median frame rate within 2; median longest stall and its 90th percentile within the spread measured in the same
+run). If A′ fails it, the seat reports and does not tune.
+
+**FIGURES BUILT** moves to about 22:50, with every gate whole on the tree after the four orders; the box is extended to it.
