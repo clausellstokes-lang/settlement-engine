@@ -19,6 +19,8 @@ import { OFFER_FAMILIES, OFFER_FAMILY_KEYS, DERIVED_OFFERS } from '../../data/to
 import { magicOf } from '../facts/magic.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { ventureHouseOf } from '../facts/houseInputAtHand.js';
+import { filterDeclared } from '../facts/drawDeclared.js';
+import { factsOf } from '../facts/factsOf.js';
 
 /**
  * @typedef {{ name: string, desc: string, institution: string, category: string,
@@ -37,7 +39,7 @@ const SERVICE_INDEX = (() => {
   /** @type {Record<string, ReadonlyArray<string>>} */
   const index = {};
   for (const family of OFFER_FAMILY_KEYS) for (const name of OFFER_FAMILIES[family].services) addTo(index, name, family);
-  for (const def of DERIVED_OFFERS) addTo(index, def.name, def.family);
+  for (const def of DERIVED_OFFERS) for (const name of [def.name, ...(def.soldAs || [])]) addTo(index, name, def.family);
   return Object.freeze(index);
 })();
 
@@ -157,7 +159,12 @@ function derivedOffersOf(record, stored) {
   const venture = ventureNameOf(record);
   /** @type {TownOffer[]} */
   const out = [];
+  // A row whose line names a fact (the priest's church) prints only where the town's own facts hold it.
+  const admitted = new Set(filterDeclared(DERIVED_OFFERS, {
+    facts: () => factsOf(/** @type {any} */ (record)), poolId: 'townOffers:derived', surface: 'services', drawKind: 'A',
+  }));
   for (const def of DERIVED_OFFERS) {
+    if (!admitted.has(def)) continue;
     if (def.needsMagic && !magic) continue;
     if (names.has(def.name.toLowerCase())) continue;
     const bearer = def.bearers.find((b) => houses.has(b) && b !== venture

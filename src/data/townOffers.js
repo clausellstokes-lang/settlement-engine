@@ -105,7 +105,8 @@ export const OFFER_FAMILIES = Object.freeze({
 
 /**
  * @typedef {{ key: string, name: string, desc: string, category: string, family: string,
- *   bearers: ReadonlyArray<string>, needsMagic: boolean }} DerivedOffer
+ *   bearers: ReadonlyArray<string>, needsMagic: boolean, soldAs?: ReadonlyArray<string>,
+ *   needs?: ReadonlyArray<string> }} DerivedOffer
  */
 
 /**
@@ -118,24 +119,69 @@ export const OFFER_FAMILIES = Object.freeze({
  *   bearers    — the houses that sell it, by catalogue name, IN ORDER: a town prints the row once,
  *                under the first of these it holds whose own menu sells nothing of that family
  *   needsMagic — printed only where magic works (`domain/facts/magic.js :: magicOf`)
+ *   soldAs     — stored menu rows that already sell the same family (the row yields beside them, rule (a))
+ *   needs      — the facts its line names (`domain/facts/factVocabulary.js` atoms), admitted through
+ *                `domain/facts/drawDeclared.js :: filterDeclared` on the town's own facts
+ * House and row names are held as keys (`namesOf`): they are names to look up, never a line the page prints.
  * @type {ReadonlyArray<DerivedOffer>}
  */
 export const DERIVED_OFFERS = Object.freeze([
   Object.freeze({
     key: 'spell_scrolls', name: 'Spell scrolls', desc: 'Written spells, from minor charms to greater workings.',
-    category: 'magic', family: 'scrolls', bearers: Object.freeze(['Scroll scribe']), needsMagic: true,
+    category: 'magic', family: 'scrolls', bearers: namesOf({ 'Scroll scribe': 1 }), needsMagic: true,
   }),
   Object.freeze({
     key: 'magic_items', name: 'Magic items', desc: 'Finished pieces, and work to order.',
-    category: 'magic', family: 'magic_items', bearers: Object.freeze(["Enchanter's shop"]), needsMagic: true,
+    category: 'magic', family: 'magic_items', bearers: namesOf({ "Enchanter's shop": 1 }), needsMagic: true,
   }),
   Object.freeze({
     key: 'spellcasting', name: 'Spellcasting', desc: 'Spells cast for a fee.',
-    category: 'magic', family: 'spellcasting', bearers: Object.freeze(["Wizard's tower"]), needsMagic: true,
+    category: 'magic', family: 'spellcasting', bearers: namesOf({ "Wizard's tower": 1 }), needsMagic: true,
   }),
   Object.freeze({
     key: 'illusion_shows', name: 'Illusion shows', desc: 'Performances with illusion and conjured light.',
-    category: 'entertainment', family: 'magical_entertainment', bearers: Object.freeze(['Multiple theaters', 'Theaters']), needsMagic: true,
+    category: 'entertainment', family: 'magical_entertainment', bearers: namesOf({ 'Multiple theaters': 1, 'Theaters': 1 }), needsMagic: true,
+  }),
+  // HIRE: a person the house can spare, at a house that is itself many (the catalogue's own scale names).
+  Object.freeze({
+    key: 'mage_hire', name: 'Mage hire', desc: 'Contract a mage for a journey or a season. One can be spared.',
+    category: 'employment', family: 'mage_hire', bearers: namesOf({ "Mages' guild": 1, "Mages' district": 1, 'Academy of magic': 1 }), needsMagic: true,
+  }),
+  Object.freeze({
+    key: 'priest_hire', name: 'Priest hire', desc: 'A priest to travel with a company. Others keep the rites.',
+    category: 'employment', family: 'priest_hire', needs: Object.freeze(['church']),
+    bearers: namesOf({ 'Great cathedral': 1, 'Cathedral (10,000+ only)': 1, 'Parish churches (50-100+)': 1, 'Parish churches (10-30)': 1, 'Parish churches (2-5)': 1 }),
+    needsMagic: false,
+  }),
+  Object.freeze({
+    key: 'grove_guide_hire', name: 'Grove guide hire', desc: 'A keeper of the grove to lead travellers through wild country.',
+    category: 'employment', family: 'grove_guide_hire', bearers: namesOf({ 'Elder Grove Council': 1 }), needsMagic: false,
+  }),
+  Object.freeze({
+    key: 'thief_hire', name: 'Thief hire', desc: 'Locks, ledgers, and quiet entries. For a fee or a share.',
+    category: 'criminal', family: 'thief_hire', bearers: namesOf({ "Thieves' guild (powerful)": 1, "Thieves' guild chapter": 1, 'Underground city': 1 }),
+    needsMagic: false, soldAs: namesOf({ 'Burglary': 1 }),
+  }),
+  Object.freeze({
+    key: 'pit_fighter_hire', name: 'Pit-fighter hire', desc: 'A trained fighter as guard or champion.',
+    category: 'employment', family: 'pit_fighter_hire', bearers: namesOf({ 'Gladiatorial school': 1, 'Colosseum/arena': 1, 'Fighting pits': 1 }),
+    needsMagic: false, soldAs: namesOf({ 'Gladiator hire': 1 }),
+  }),
+  Object.freeze({
+    key: 'route_guide_hire', name: 'Route guide hire', desc: 'An experienced guide for a party or caravan.',
+    category: 'employment', family: 'route_guide_hire', bearers: namesOf({ "Caravan masters' exchange": 1 }), needsMagic: false,
+  }),
+  Object.freeze({
+    key: 'performer_hire', name: 'Performer hire', desc: "A singer or player for the road or a patron's hall.",
+    category: 'employment', family: 'performer_hire', bearers: namesOf({ 'Bardic college': 1, 'Multiple theaters': 1 }), needsMagic: false,
+  }),
+  Object.freeze({
+    key: 'pilgrim_escort', name: 'Pilgrim escort', desc: 'A brother or sister to travel with pilgrims.',
+    category: 'employment', family: 'pilgrim_escort', bearers: namesOf({ 'Major monasteries (5-10)': 1, 'Multiple monasteries': 1 }), needsMagic: false,
+  }),
+  Object.freeze({
+    key: 'artisan_hire', name: 'Artisan hire', desc: 'A maker to brew and mend on the road.',
+    category: 'employment', family: 'artisan_hire', bearers: namesOf({ 'Alchemist quarter': 1, "Enchanter's shop": 1 }), needsMagic: false,
   }),
 ]);
 

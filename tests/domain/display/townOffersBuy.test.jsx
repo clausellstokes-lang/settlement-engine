@@ -40,7 +40,8 @@ function city(extra = {}) {
   };
 }
 
-const derivedNames = (rec) => townOffersOf(rec).filter((r) => r.derived).map((r) => `${r.name} @ ${r.institution}`);
+const BUY_CATEGORIES = ['magic', 'entertainment'];
+const derivedNames = (rec) => townOffersOf(rec).filter((r) => r.derived && BUY_CATEGORIES.includes(r.category)).map((r) => `${r.name} @ ${r.institution}`);
 
 describe('the BUY rows', () => {
   it('a city holding the sellers offers scrolls, items, spellcasting and illusion shows, each under one house', () => {
@@ -111,6 +112,7 @@ describe('the BUY rows', () => {
     expect(shown.magic.slice(0, 2)).toEqual(rec.availableServices.magic);
     expect(shown.magic.slice(2).map((r) => r.name)).toEqual(['Spell scrolls', 'Magic items', 'Spellcasting']);
     expect(shown.entertainment.map((r) => r.name)).toEqual(['Performances', 'Regular performances', 'Illusion shows']);
+    expect(shown.employment.map((r) => r.name)).toEqual(['Performer hire', 'Artisan hire']);
   });
 
   it('the players\' page is handed the stored rows only (its guard is a later unit)', () => {
