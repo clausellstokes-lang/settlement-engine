@@ -34,25 +34,22 @@ import { minorRoutesReach } from '../facts/tradeReach.js'; // BAR6-MARKS (CN1): 
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { defenceKeepsService } from '../facts/defence.js';
-import { resolveSettlementCulture } from '../resolveCulture.js';
+import { churchWordsHeld } from './churchWordCultures.js';
 
 /**
  * CL-2 (the chair's ruling of 2026-12-05 on the owner's word; M1-CULTURE-LEAKS.md S2): A NEED'S SERVICE LABEL FOLLOWS THE TOWN'S
- * CULTURE. The six European cultures keep their words; in a town of the five others a church word in the stored label prints
- * the house-name seam's own word for that house (`institutionDisplayName.js`: "Cathedral (10,000+ only)" -> "Great temple").
- * A record that names no culture prints the label as stored. Read at print; nothing stored moves.
+ * CULTURE. The six European cultures keep their words (`churchWordCultures.js`); in a town of the five others a church word in
+ * the stored label prints the house-name seam's own word for that house (`institutionDisplayName.js`: "Cathedral (10,000+
+ * only)" -> "Great temple"). A record that names no culture prints the label as stored. Read at print; nothing stored moves.
  */
-export const CHURCH_WORD_CULTURES = Object.freeze(['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek']);
 /** @type {Readonly<Record<string, string>>} the stored label (lower case) -> its word outside the six */
 const SERVICE_WORD_ELSEWHERE = Object.freeze({ 'cathedral repairs': 'temple repairs' });
 /**
  * A chain need's service label as this town prints it. @param {string} service the stored label
- * @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string}
+ * @param {Parameters<typeof churchWordsHeld>[0]} record @returns {string}
  */
 export function chainServiceShown(service, record) {
-  const culture = resolveSettlementCulture(record);
-  if (culture == null || CHURCH_WORD_CULTURES.includes(culture)) return service;
-  return SERVICE_WORD_ELSEWHERE[service.toLowerCase()] ?? service;
+  return churchWordsHeld(record) ? service : SERVICE_WORD_ELSEWHERE[service.toLowerCase()] ?? service;
 }
 
 /** The parts of a need label that are no good a cart or a ship brings in. */

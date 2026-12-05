@@ -31,6 +31,15 @@ import { walkUserEdits } from '../userEdits.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { tierNounFor } from './stateProse/weaveBlock.js';
 import { traditionFloorOf } from '../traditions/traditionFloor.js';
+import { churchWordsHeld } from './churchWordCultures.js';
+import { DESC_CHURCH_TWINS } from './institutionDescChurchTwins.js';
+
+/**
+ * CL-3a (unit CL, the chair's ruling of 2026-12-05 on the owner's word): in a town of the five cultures outside the six
+ * (`churchWordCultures.js`), a line of `institutionDescChurchTwins.js` prints its twin, after every rule above has chosen
+ * the line. The six, and a record with no culture, print it as chosen. @param {string} line @param {object} settlement
+ */
+const cultureWordsOf = (line, settlement) => (churchWordsHeld(/** @type {never} */ (settlement)) ? line : DESC_CHURCH_TWINS[line] ?? line);
 
 /**
  * The fact dimensions no veil address reaches (the config's terrain, the stress record's crisis). Since S-E-2 no rule of this
@@ -55,12 +64,12 @@ export function institutionDescShown(inst, settlement, options = {}) {
   if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
   const set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(own);
-  if (!set) return own;
+  if (!set) return cultureWordsOf(own, settlement);
   // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
   // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
   const shown = lineOnFinal(own, { siblings: { [own]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
     () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
-  return typeof shown === 'string' ? shown.trim() : own;
+  return cultureWordsOf(typeof shown === 'string' ? shown.trim() : own, settlement);
 }
 
 /** @typedef {{ houses: Set<object>, byIdentity: Map<string, string>, byName: Map<string, string> }} EditedDescs */
