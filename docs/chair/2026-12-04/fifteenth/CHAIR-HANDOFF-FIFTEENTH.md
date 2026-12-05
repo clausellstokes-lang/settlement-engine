@@ -1771,3 +1771,26 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   others; deriveSystemState.js stays byte-equal and CLOSE 2 stays off it. Against silent drift: a test
   arm asserts that the line that file actually writes still matches the reader's pattern. I also told
   the seat to run the tests/lint family over its new test file before reporting (tonight's lesson).
+
+### 01:10 UTC on 2026-12-05 — the PROVISIONAL sizes at JOIN-1; my 1,024-byte check crossed and answered; no buy-back
+
+- Measured by CLOSE 2 at JOIN-1's register tip c5470f1e7 (VERIFY_DIST=1 builds; not re-measured by me):
+
+  | figure | signed | at JOIN-1 | over |
+  |---|---|---|---|
+  | first paint, raw | 1,215,782 | 1,216,405 | +623 |
+  | first paint, gzip | 388,662 | 388,807 | +145 |
+  | first paint, Brotli | 326,136 | 326,256 | +120 |
+  | engine chunk | 938,476 | 939,664 | +1,188 |
+  | generation worker | 2,761,290 | 2,763,326 | +2,036 |
+
+- By unit (raw / engine / worker): CLOSE 2's own +92 / +36 / +36 (AR-2's chunk name; AR-5 and AR-5b's
+  gate reads); HEADLINES 0 / 0 / 0; FAITH-CURE +473 / +836 / +1,501 (its atoms and marks in
+  generation code); PAGE-CURE +95 / 0 / +171; PDF-CURE −37 / +316 / +328 (AR-24's mentor order); the
+  join commits 0 / 0 / 0. gzip and Brotli move by about ±150 between steps by compression alone.
+- The engine chunk and the worker cross the chair's own 1,024-byte line. **Ruled: no buy-back.** The
+  line exists to catch something unexpected in the build; the by-unit table shows every byte over is
+  a named cure's code. The owner pre-approved the final measure ("I reapprove all size signatures",
+  then "Pre approve"); the FINAL figures are taken at JOIN-2 with the later units added to the table,
+  reported to him, and the size register re-recorded at them by its own door.
+- ACCEPT B pushed its record (lane/accept-read-b-2026-12-04 at 3d24b1752) and holds for JOIN-2.
