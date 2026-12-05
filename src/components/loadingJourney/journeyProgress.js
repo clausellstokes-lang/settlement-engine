@@ -37,3 +37,22 @@ export function pipelineStepFraction(playedSteps, totalSteps) {
   if (!(totalSteps > 0)) return 0;
   return clamp01(playedSteps / totalSteps);
 }
+
+/**
+ * easedStepProgress(elapsedMs, playedSteps, totalSteps, stepMs) — the SAME step
+ * progress, read continuously for the video scrub (the owner, 2026-12-05: "it isn't as
+ * smooth"). The reveal advances one step every `stepMs`; fed to the chase as a
+ * staircase, every step is a jump the chase answers with a hard seek. This reads the
+ * reveal's own clock (elapsed / (stepMs·total)) and BOUNDS it by the steps actually
+ * played: never below the last finished step, never more than one step ahead of it,
+ * and 1 only once every step is played — the film still ends when the pipeline ends.
+ * A lagging step clock simply waits at the next step's edge.
+ */
+export function easedStepProgress(elapsedMs, playedSteps, totalSteps, stepMs) {
+  if (!(totalSteps > 0)) return 0;
+  const floor = pipelineStepFraction(playedSteps, totalSteps);
+  if (floor >= 1) return 1;
+  const ceiling = clamp01((playedSteps + 1) / totalSteps);
+  const clock = stepMs > 0 && elapsedMs > 0 ? elapsedMs / (stepMs * totalSteps) : 0;
+  return Math.min(ceiling, Math.max(floor, clock));
+}

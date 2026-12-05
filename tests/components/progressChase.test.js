@@ -11,6 +11,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import { computeChaseStep, CHASE } from '../../src/components/loadingJourney/progressChase.js';
+import { pipelineStepFraction, easedStepProgress } from '../../src/components/loadingJourney/journeyProgress.js';
 
 const REAL_DURATION = 15.042;
 
@@ -114,5 +115,80 @@ describe('scrub SIMULATION against the real 15.042 s master (no decode)', () => 
     expect(Math.abs(atStallEnd - atStallStart)).toBeLessThan(0.2);
     monotone(trail);
     expect(trail[trail.length - 1]).toBeGreaterThan(REAL_DURATION - 0.6);
+  });
+});
+
+// ── THE EASED REVEAL (the owner, 2026-12-05: "it isn't as smooth") ────────────────
+// PipelineReveal reports progress as a 21-step staircase (one step per 280 ms). Fed
+// straight to the chase, each step is a jump the feedback cannot follow, so the chase
+// hard-SEEKS again and again (measured: 7 per generation, a quarter of them issued
+// while the previous seek was still running). The cure feeds a continuous, time-based
+// progress that never leads the last finished step by more than one step.
+describe('the eased reveal — continuous progress, no seek storm', () => {
+  const STEPS = 21;
+  const STEP_MS = 280;
+  const played = (ms) => Math.min(STEPS, Math.floor(ms / STEP_MS));
+
+  // Integrates the chase like the rAF shell does; a seek takes `seekMs` to complete.
+  function run(progressAt, { frames = 600, dtMs = 16, seekMs = 300 } = {}) {
+    let cur = 0;
+    let prevTarget = null;
+    let seekingUntil = -1;
+    let seeks = 0;
+    let seeksWhileSeeking = 0;
+    const trail = [];
+    for (let i = 0; i < frames; i++) {
+      const ms = i * dtMs;
+      const p = progressAt(ms);
+      const target = Math.max(0, Math.min(p * REAL_DURATION, REAL_DURATION - CHASE.EPS));
+      const vel = prevTarget == null ? 0 : (target - prevTarget) / (dtMs / 1000);
+      prevTarget = target;
+      const seeking = ms < seekingUntil;
+      const step = computeChaseStep({ progress: p, duration: REAL_DURATION, currentTime: cur, targetVel: vel, seeking });
+      if (step.seekTo != null) {
+        seeks += 1;
+        if (seeking) seeksWhileSeeking += 1;
+        cur = step.seekTo;
+        seekingUntil = ms + seekMs;
+      }
+      if (step.play) cur += step.playbackRate * (dtMs / 1000);
+      trail.push(cur);
+    }
+    return { trail, seeks, seeksWhileSeeking };
+  }
+
+  it('the staircase as shipped: the chase snaps again and again (the measured stutter)', () => {
+    const { seeks } = run((ms) => pipelineStepFraction(played(ms), STEPS));
+    expect(seeks).toBeGreaterThanOrEqual(3);
+  });
+
+  it('easedStepProgress stays within one step of the pipeline and ends only when it ends', () => {
+    for (let ms = 0; ms <= STEPS * STEP_MS + 2000; ms += 7) {
+      const k = played(ms);
+      const p = easedStepProgress(ms, k, STEPS, STEP_MS);
+      expect(p).toBeGreaterThanOrEqual(k / STEPS - 1e-12);
+      expect(p).toBeLessThanOrEqual(Math.min(1, (k + 1) / STEPS) + 1e-12);
+      if (k >= STEPS) expect(p).toBe(1);
+    }
+    // A lagging step clock (a throttled CPU): time runs on, the step does not —
+    // the eased value waits at the next step's edge instead of running ahead.
+    expect(easedStepProgress(10_000, 3, STEPS, STEP_MS)).toBeCloseTo(4 / STEPS, 12);
+    // Bounded and NaN-free on degenerate input.
+    expect(easedStepProgress(500, 0, 0, STEP_MS)).toBe(0);
+    expect(easedStepProgress(-50, 0, STEPS, STEP_MS)).toBe(0);
+  });
+
+  it('eased: the same reveal issues no seek at all, never rewinds, and lands near the end', () => {
+    const { trail, seeks } = run((ms) => easedStepProgress(ms, played(ms), STEPS, STEP_MS));
+    expect(seeks).toBe(0);
+    for (let i = 1; i < trail.length; i++) expect(trail[i]).toBeGreaterThanOrEqual(trail[i - 1] - 1e-9);
+    expect(trail[trail.length - 1]).toBeGreaterThan(REAL_DURATION - 0.5);
+  });
+
+  it('a seek in flight is never stacked: a late mount snaps once, then waits for it to land', () => {
+    expect(computeChaseStep({ progress: 0.6, duration: REAL_DURATION, currentTime: 0, seeking: true }).seekTo).toBeNull();
+    const { seeks, seeksWhileSeeking } = run((ms) => pipelineStepFraction(played(ms), STEPS), { seekMs: 700 });
+    expect(seeksWhileSeeking).toBe(0);
+    expect(seeks).toBeGreaterThanOrEqual(1);
   });
 });

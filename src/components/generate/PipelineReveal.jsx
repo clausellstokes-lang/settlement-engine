@@ -35,7 +35,7 @@
  * Flag: `pipelineReveal` (default on in prod).
  */
 
-import { useEffect, useState, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useState, useMemo, useRef } from 'react';
 import { useStore } from '../../store/index.js';
 import { tx } from '../../copy/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
@@ -44,7 +44,7 @@ import { flag } from '../../lib/flags.js';
 import { legsForTier } from '../loadingJourney/journeyManifest.js';
 import JourneyFilm from '../loadingJourney/JourneyFilm.jsx';
 import ProgressJourneyOverlay from '../loadingJourney/ProgressJourneyOverlay.jsx';
-import { pipelineStepFraction } from '../loadingJourney/journeyProgress.js';
+import { pipelineStepFraction, easedStepProgress } from '../loadingJourney/journeyProgress.js';
 
 // Mono font for the step list. theme.js doesn't export one, so we
 // declare it locally — kept tight (single value, used once).
@@ -147,6 +147,16 @@ export default function PipelineReveal({ onComplete }) {
     return () => { clearInterval(id); if (dwellTimer) clearTimeout(dwellTimer); };
   }, [steps.length, onComplete, tier]);
 
+  // The scrub reads the same step progress CONTINUOUSLY (the reveal's own clock,
+  // bounded to within one step of the steps played), so the film glides instead of
+  // jumping once per step. Called per animation frame by the overlay, never in render.
+  const stepCount = steps.length;
+  const scrubProgressAt = useCallback((nowMs) => (
+    startedAtRef.current == null
+      ? pipelineStepFraction(activeIndex, stepCount)
+      : easedStepProgress(nowMs - startedAtRef.current, activeIndex, stepCount, STEP_INTERVAL_MS)
+  ), [activeIndex, stepCount]);
+
   // No skip / Esc fast-path: the reveal plays to completion so the first dossier
   // view is the finished settlement, not a half-played pipeline. It auto-dismisses
   // when playback finishes (the interval effect above calls onComplete).
@@ -177,6 +187,7 @@ export default function PipelineReveal({ onComplete }) {
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
         <ProgressJourneyOverlay
           progress={pipelineStepFraction(activeIndex, steps.length)}
+          progressAt={scrubProgressAt}
           zIndex={0}
           holdAtEnd
           fallback={showFilm && filmClock ? (

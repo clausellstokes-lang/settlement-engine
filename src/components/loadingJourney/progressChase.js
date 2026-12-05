@@ -54,11 +54,13 @@ export const CHASE = Object.freeze({
  * @param duration    video duration (s); ≤0 / NaN ⇒ metadata not ready yet
  * @param currentTime the video element's current time (s)
  * @param targetVel   feedforward: video-seconds the target advances per real-second
+ * @param seeking     true while the element is still completing an earlier seek —
+ *                    no seek is stacked on it (the next frame re-reads the newest target)
  * @returns { target, seekTo, play, playbackRate }
  *   seekTo: number ⇒ perform a hard seek to it; null ⇒ no seek.
  *   play:   true ⇒ ensure playing at playbackRate; false ⇒ pause/hold.
  */
-export function computeChaseStep({ progress, duration, currentTime, targetVel = 0 }, cfg = CHASE) {
+export function computeChaseStep({ progress, duration, currentTime, targetVel = 0, seeking = false }, cfg = CHASE) {
   // No usable duration yet (metadata not loaded / the 20 MB file still arriving):
   // HOLD. The overlay shows its opaque floor and the chase begins the instant
   // duration lands — starting from WHEREVER the load has reached by then (the first
@@ -73,7 +75,9 @@ export function computeChaseStep({ progress, duration, currentTime, targetVel = 
   const gap = target - cur;
 
   if (gap > cfg.SNAP) {
-    return { target, seekTo: target, play: false, playbackRate: 1 };
+    // One seek in flight at a time: a seek stacked on a running one is dropped work
+    // (the decoder restarts) — hold, and the next frame snaps to the NEWEST target.
+    return { target, seekTo: seeking ? null : target, play: false, playbackRate: 1 };
   }
   if (gap <= cfg.BACK_DEAD) {
     // Caught up, stalled, or a would-be-backward request — hold. Never rewind.

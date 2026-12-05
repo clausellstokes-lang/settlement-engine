@@ -93,10 +93,13 @@ function useMotionOk() {
  * so its hooks (and the 20 MB fetch) never run when the asset is absent, on
  * reduced-motion, or on a coarse pointer. Tears the decode down on unmount.
  */
-function VideoScrubLayer({ videoSrc, progress, onError, onFirstFrame }) {
+function VideoScrubLayer({ videoSrc, progress, progressAt, onError, onFirstFrame }) {
   const videoRef = useRef(null);
   const progressRef = useRef(progress);
   progressRef.current = progress;
+  // The continuous reading (when the surface supplies one), read per animation frame.
+  const progressAtRef = useRef(progressAt);
+  useEffect(() => { progressAtRef.current = progressAt; }, [progressAt]);
   // videoReady: the header is in (duration known) — the chase may start seeking.
   // framed: a frame is DECODED (`loadeddata`) — only now is the video shown.
   const [videoReady, setVideoReady] = useState(false);
@@ -116,7 +119,8 @@ function VideoScrubLayer({ videoSrc, progress, onError, onFirstFrame }) {
     let prevTs = null;
     const loop = (ts) => {
       const d = v.duration;
-      const p = progressRef.current;
+      const read = progressAtRef.current;
+      const p = typeof read === 'function' ? read(Date.now()) : progressRef.current;
       const target = (d > 0 && !Number.isNaN(d)) ? Math.max(0, Math.min(p * d, d - CHASE.EPS)) : 0;
       let targetVel = 0;
       if (prevTarget != null && prevTs != null && ts > prevTs) {
@@ -124,7 +128,7 @@ function VideoScrubLayer({ videoSrc, progress, onError, onFirstFrame }) {
       }
       prevTarget = target;
       prevTs = ts;
-      const step = computeChaseStep({ progress: p, duration: d, currentTime: v.currentTime, targetVel });
+      const step = computeChaseStep({ progress: p, duration: d, currentTime: v.currentTime, targetVel, seeking: v.seeking });
       if (step.seekTo != null) {
         try { v.currentTime = step.seekTo; } catch { /* seek into an unbuffered range — the floor covers it */ }
       }
@@ -172,6 +176,9 @@ function VideoScrubLayer({ videoSrc, progress, onError, onFirstFrame }) {
 /**
  * ProgressJourneyOverlay
  * @param progress   real load progress 0..1 (monotone — the surface's own mapping)
+ * @param progressAt optional (nowMs) => 0..1 — the same progress read continuously, per
+ *                   frame, for the scrub (a stepped surface eases through it); the
+ *                   completion fade still keys on `progress`
  * @param videoSrc   asset URL (default the contract path)
  * @param probe      injectable asset probe (tests)
  * @param fallback   the CURRENT loading presentation, rendered when absent / reduced-motion
@@ -181,6 +188,7 @@ function VideoScrubLayer({ videoSrc, progress, onError, onFirstFrame }) {
  */
 export default function ProgressJourneyOverlay({
   progress = 0,
+  progressAt,
   videoSrc = JOURNEY_VIDEO_SRC,
   probe = probeJourneyVideo,
   fallback = null,
@@ -262,6 +270,7 @@ export default function ProgressJourneyOverlay({
         <VideoScrubLayer
           videoSrc={videoSrc}
           progress={progress}
+          progressAt={progressAt}
           onError={() => setVideoFailed(true)}
           onFirstFrame={() => setFramed(true)}
         />
