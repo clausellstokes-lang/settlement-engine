@@ -211,3 +211,7 @@ this file were re-read.
   message: STANDS on both picks, with one AMEND on (b) (a correctness note on the owner's own switch, not the veil).
   About 17:11 a further question of the chair's queued; 17:34-17:36 answered by execution, by message only (nothing of it
   is written here). Owed next: FAITH-CURE's D-2 and D-4, the third join's confirm, and the fourth join's read.
+  About 17:36 the chair: FORCED-A's amend (lane/forced-2026-12-05 at 9c6cf06c2a), TOGGLES (b)'s amend ruled to a unit, and
+  how my twin is built; about 17:37 the twin's recipe sent by message only. 17:37-17:39 the amend read, one run at a time:
+  the walker at the tip, my own scan of every pool's rows, and two constructed rows in my scratch copy (restored
+  byte-equal); about 17:39 the word sent by message: STANDS.
