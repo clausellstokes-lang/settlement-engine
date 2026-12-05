@@ -3689,3 +3689,17 @@ Seats. DOSSIER-LOOK (session_01FE9mEuaBMMRT3UEkp77zEK, branch lane/dossier-look-
 The chair's own browser look (worktree /home/user/wt/look at e32398b093, 22 tabs at 1440 and 390) found: coloured-left-edge tinted boxes on nearly every tab; chips and badges in excess, with a level shown twice; meters for judgements and gradient income bars; stat tiles holding one word; small uppercase labels; one repeated cadence (the Institutions tab repeats one four-row block for about 5,400 px); padding slips on Economics; copy slips ("armour" beside "armor", Title Case chips, one dash in a services line).
 
 PAGE-CURE acknowledged "WORDING TAKEN" at 16:52 UTC and is building the one-commit correction of GUARD-LINE's limit 3.
+
+## The owner widens the look to the whole redesign, this release (16:57 UTC on 2026-12-05)
+
+The owner, verbatim, after the chair's plan of "styling this release, restructures after the deploy": "Do it all before this release".
+
+Read as: the full register redesign on every dossier tab (owner page and players' page) and the scrub cure, both in this release. Told to the owner before any tool call: the current cures join now and do not wait; a foundation of shared register pieces is built first and proves itself on Economics; he sees Economics at 1440 and 390 beside the present one before the other tabs are judged (work is not held for his answer); the other tabs are built in parallel by group (Summary 3, Systems 8, World 8, Notes 3); the security reader re-reads the players' page and the acceptance readers look at the new pages before the stored figures are re-taken; the sheet header's new words go on his veto list; the chair's estimate is one to two days added, to be firmed once the foundation is in.
+
+The order of the close is now: THIRD JOIN (the cures) → the look's foundation and tab lanes and the scrub cure, joined as a FOURTH JOIN → the readers → sizes → the stored figures (last) → the whole suite in four shards → the fast-forward → CI → the description → the owner's order.
+
+Hard lines given to DOSSIER-LOOK for its build plan: layout only, no change to what is shown to which audience; pinned bytes listed and re-taken through their doors at the close by CLOSE 2, never by a builder; printed words unchanged except the sheet header, de-duplicated levels and the copy slips, each string listed for the veto; ceilings and register rows that move with markup named; the PDF out of scope unless a shared module forces it; contrast, focus, tab semantics and 390 px held.
+
+Sent at priority "now" and delivered: DOSSIER-LOOK (ack "SCOPE TAKEN" owed; reports in order "LOOK AUDITED + BUILD PLAN", "FOUNDATION PUSHED <sha>", "ECONOMICS BUILT <sha>"); SCRUB (ack "SCOPE TAKEN" owed).
+
+Also open: PDF-CURE was asked to reconcile two of its price-list figures for the description ("37 towns print the section" against "0 of 600 with no campaign"); reply headed "PRICE SECTION RECONCILED".
