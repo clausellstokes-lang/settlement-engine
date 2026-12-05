@@ -22,7 +22,9 @@ export default function usePartyLiveSwitch(saveId, linked) {
   useEffect(() => {
     if (!saveId || !linked) return undefined;
     let cancelled = false;
-    fetchPartyLiveUpdates(saveId).then((value) => { if (!cancelled) setLive(value === true); });
+    // a read that fails in any way reads as off
+    Promise.resolve().then(() => fetchPartyLiveUpdates(saveId))
+      .then((value) => { if (!cancelled) setLive(value === true); }, () => {});
     return () => { cancelled = true; };
   }, [saveId, linked]);
   const toggle = useCallback(async (next) => {
