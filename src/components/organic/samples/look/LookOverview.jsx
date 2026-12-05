@@ -144,7 +144,7 @@ export function LookFrame({ town, o, children, tab = 'overview', group = 'summar
     .map(([id, label, crisis]) => ({ id, label: town.frame.labels[id] || label, crisis }));
   return (
     <div className="lk-frame">
-      <div className="lk-bar">
+      <div className={f1 ? "lk-bar lk-bar--f1" : "lk-bar"}>
         <Verb>Back</Verb>
         <div className="lk-bar__id"><span className="lk-bar__name">{o.name}</span><span className="lk-bar__sub">{o.kind} · pop. {o.facts[0].replace(/ pop\.$/, '')}</span></div>
         {f1 ? (
