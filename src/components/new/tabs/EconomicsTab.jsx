@@ -104,7 +104,7 @@ const TRADE_OUT_COLOR = swatch['#1A5A28'];  // → exported to a neighbour
  * Props are the slices of eco that the section actually consumes — keeps
  * the prop surface narrow and the component cheap to memoize.
  */
-function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = [], incomeSources = [], instNames = [], town = null }) {
+function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = [], incomeSources = [], instNames = [], town = null, offerAudience = 'player' }) {
   const [flowFilter, setFlowFilter] = useState('all');
   // THE TWO PHONE FLOORS — a chain's impairment line, its entrepot note and its magic
   // substitution note take the PROSE floor. Its `Via` institution LIST and its income
@@ -166,7 +166,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
           // T2-6: the facts the retired Supply Chains diagram alone carried (resource node,
           // missing houses, upstream imports, the upstream note) — one derivation, shared
           // with the Compendium's ChainRow.
-          const shown = chainPrintName(chain, town), facts = chainFlowFacts(chain, instNames, shown, town), /* LEFT-CHAIN L18 (BR10 (3)): the card's houses read the town */ outs = chainOutputsOnCard(chain, town); /* BAR7-ECON item 4 (CY1): a refused yield names no service on offer */ // COHERENCE-AGREE-6 (F1): what a chain prints reads the town's access (its source through chainSourceOf with it: R2-CODE-B-7); the income keyword above stays on the record's label (logic)
+          const shown = chainPrintName(chain, town), facts = chainFlowFacts(chain, instNames, shown, town), /* LEFT-CHAIN L18 (BR10 (3)): the card's houses read the town */ outs = chainOutputsOnCard(chain, town, { audience: offerAudience }); /* BAR7-ECON item 4 (CY1): a refused yield names no service on offer */ // COHERENCE-AGREE-6 (F1): what a chain prints reads the town's access (its source through chainSourceOf with it: R2-CODE-B-7); the income keyword above stays on the record's label (logic)
           // X-50 (BOILERPLATE ONCE): generation gives every chain of a settlement the same impact
           // sentence, so it prints on the first card that carries it; each card keeps its need.
           const needFirst = !filtered.slice(0, i).some(prev => chainNeedLine(prev, town)); // the shared clause on the first card only
@@ -283,7 +283,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
 }
 
 export function EconomicsTab({economicState, settlement, narrativeNote, saveId = null, publicDossier = false, playerView = false}) {
-  const s = settlement;
+  const s = settlement; const offerAudience = publicDossier || playerView ? 'player' : 'owner'; // PDF-CURE MS-1: the magic rule reads the surface's audience, as ServicesTab does
   // ⭐ THE FOUR TRADE CHIPS TAKE THE CHROME FLOOR, NOT THE PROSE ONE, AND THE REASON IS THE
   // PAIR RATHER THAN THE CHIP. A goods name can run long — this generator ships "Scholarly
   // services (research access, rare texts)", 47 characters — so the whole-dossier floor test
@@ -319,9 +319,9 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
       : null;
     // PDF-CURE MS-1 ROUTES (ruling (A)) and ROUTES 3: the prices quote the exports and the imports the page prints (the
     // trade list's one composition)
-    const lists = tradeListsAsPrinted({ ...s, economicState: eco });
+    const lists = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience });
     return deriveMarketPrices({ economicState: eco, worldState: campaign?.worldState || null, settlementId: sid, flowDrift, exportsShown: lists.exports, importsShown: lists.imports });
-  }, [saveId, s, campaigns, eco, flowDrift]);
+  }, [saveId, s, campaigns, eco, flowDrift, offerAudience]);
   const via = s?.economicViability;
   // DS-GEN-18 (`economics.craftReason`) — the general desk's ONE caller with that reader's own
   // gate, memoised (ARCH §4.1, X-F9) ABOVE the early return (rules-of-hooks). FOUR LINES, as
@@ -354,7 +354,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
   // CENSUS-3b unit 3: the lists AS PRINTED — the category errors out, the export wins over the
   // import, every item filtered by its declaration (the luxury class: `tier: ≥ village`). The
   // record's lists are untouched; the legend reads the marks actually on the page.
-  const trade = tradeListsAsPrinted({ ...s, economicState: eco }); const shownExports = trade.exports; // W2-C-LEAVES-7 item 8: the trade lists' one composition, the PDF's and the journal's too (each export borne out, pillBorneOut)
+  const trade = tradeListsAsPrinted({ ...s, economicState: eco }, { audience: offerAudience }); const shownExports = trade.exports; // W2-C-LEAVES-7 item 8: the trade lists' one composition, the PDF's and the journal's too (each export borne out, pillBorneOut)
   // W2-C-LEAVES item 4(b): the Imports are what trade brings (`importsAsPrinted`, the leaf the gap reader reads); a
   // need no import meets, under any name, prints apart as a need not met (`NeedsNotMet`, at the end of the file).
   const { arriving: shownImports, needed: unmetNeeds, local: shownLocal } = trade; // W2-C-LEAVES 4(c): what is made here (localProductionAsPrinted)
@@ -611,7 +611,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
           chains={eco.activeChains}
           institutionalServices={eco.institutionalServices || []}
           incomeSources={eco.incomeSources || []}
-          instNames={(s?.institutions || []).map(i => i?.name || '')} town={s}
+          instNames={(s?.institutions || []).map(i => i?.name || '')} town={s} offerAudience={offerAudience}
         />
       )}
       {/* W1 ECO (2026-11-07): DS-SUP-2 at economics.upstreamSupply — an upstream chain the

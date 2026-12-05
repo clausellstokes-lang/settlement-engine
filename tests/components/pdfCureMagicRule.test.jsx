@@ -117,6 +117,15 @@ describe('MS-1, the rule: a magical good is named only where the town offers it'
     expect(localProductionAsPrinted(chrissopolis)).toContain('Potions and elixirs');
   }, 120000);
 
+  test('THE AUDIENCE: the owner\'s page reads the owner\'s offers; any other reads the players\' (a silent Bardic college)', () => {
+    // a college that prints no row of its own bears "Illusion shows" for the owner alone (BH's players' guard)
+    const silent = { name: 'Testford', tier: 'city', config: {}, institutions: [{ name: 'Bardic college' }], availableServices: {} };
+    expect(magicalGoodOfferedHere('Magical entertainment', silent, { audience: 'owner' })).toBe(true);
+    expect(magicalGoodOfferedHere('Magical entertainment', silent, { audience: 'player' })).toBe(false);
+    expect(magicalGoodOfferedHere('Magical entertainment', silent), 'the default is the players\'').toBe(false);
+    expect(magicalGoodOfferedHere('Magical entertainment', silent, /** @type {any} */ ({ audience: 'anything else' })), 'never the owner\'s by mistake').toBe(false);
+  });
+
   test('TWO FAMILIES, ANY: [potions, not reagents] and [not potions, reagents] keep the class; [neither] loses it', () => {
     const cases = /** @type {Array<[string, string, string, boolean]>} */ ([
       ['pdfcure-town-12', 'town', 'Alchemical trade (potions, reagents)', true],

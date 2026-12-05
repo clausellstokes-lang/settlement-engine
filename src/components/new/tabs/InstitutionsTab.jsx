@@ -369,9 +369,11 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
   );
 }
 
-export default function InstitutionsTab({ settlement, canAuthor = false, publicDossier = false }) {
+export default function InstitutionsTab({ settlement, canAuthor = false, publicDossier = false, playerView = false }) {
   const mobile = useIsMobile(); // bound above the early return: the ordinary-times line is prose, and keeps its phone floor
-  const entries = useMemo(() => institutionsWithServices(settlement, { audience: publicDossier ? 'player' : 'owner' }), [settlement, publicDossier]);
+  // PDF-CURE PREVIEW-AUDIENCE (the fifteenth chair, 2026-12-05): the owner's "view as player" screen answers the players'
+  // audience, as ServicesTab does, so the preview never shows a row the players' page does not print
+  const entries = useMemo(() => institutionsWithServices(settlement, { audience: publicDossier || playerView ? 'player' : 'owner' }), [settlement, publicDossier, playerView]);
   const houses = useMemo(() => entries.filter((entry) => !entry.fabric), [entries]);
   const fabric = useMemo(() => entries.filter((entry) => entry.fabric), [entries]);
   // BAR6-MARKS (8a.mild): the card's state word prints the leaf's worse state

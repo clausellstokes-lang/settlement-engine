@@ -370,14 +370,15 @@ import { chainsWorking, WORKING_CHAIN_STATUSES } from '../facts/chainWorking.js'
  * `validationOnPage.js`, the shrink-only cycle guard), so the leaf is read one layer up. Display only.
  * @param {Parameters<typeof chainOutputsShown>[0] & { status?: unknown }} chain the chain as its card prints it
  * @param {object | null | undefined} town
+ * @param {{ audience?: 'owner' | 'player' }} [options] MS-1: the surface's audience for the magic rule (default 'player')
  * @returns {string[]}
  */
-export function chainOutputsOnCard(chain, town) {
-  const card = cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town)));
+export function chainOutputsOnCard(chain, town, options = {}) {
+  const card = cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), options));
   // PDF-CURE MS-1, RULING 4 (a named limit): the magic rule never empties a card that prints something; that card prints
   // as it did (the rule's own guard sits in `tradeListDisplay.js :: withMagicRule`; this is the same guard at the card's line)
   if (card.length > 0 || !town) return card;
-  return cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { magicRule: false }));
+  return cardLineOf(chain, town, chainOutputsShown(chain, /** @type {Parameters<typeof chainOutputsShown>[1]} */ (town), { ...options, magicRule: false }));
 }
 
 /**

@@ -720,3 +720,32 @@ Done; CLOSE 2 takes this tip last at the join.
   red): EVERY; never withhold; the list guard removed; the card guard removed; the Exports, the chain outputs, the local
   list each left on the raw list. FOUND, not the rule's (the chair: a named limit and a line for after the deploy): the
   price catalogue reads "Ritual components" as the good "Arcane reagents".
+- PDF-CURE FINAL (2026-12-05). BH LAST 1c1efc497a merged (ec74e0dec9; READER CLOSE: BH FINAL STANDS). The Services
+  venture pins read the rows the page lists (`servicesShownOf`, the owner's document): Novoichi re-taken, 39 rows (the
+  acceptance read saw 34; 5 derived rows), 37 buyable (88b8dd649c). BH-8 (BARDS, b291c54b9e): the Bardic college is the
+  last bearer of "Illusion shows"; 17 of 600 towns gain the row at the college (a college, magic, no theatre), on both
+  pages; no theatre town moves; births byte-equal; "Magical entertainment" prints in 129 towns before the release, 112
+  under the rule alone, 129 with BARDS. The maker law (MADE_GOOD_ROWS) and the seller law (the rule) stand side by side:
+  a theatre sells "Illusion shows" and makes no magic (r2's arms stand in principle; arm 2 gains its Services half;
+  ruled "(i)"). PREVIEW-AUDIENCE: the Institutions tab answers the players' audience on the owner's "view as player"
+  screen as the Services tab does (`InstitutionsTab` takes `playerView`, its one caller hands it). AUDIENCE: the rule takes
+  the surface's audience (default 'player', never 'owner' by mistake); the Economics tab passes the owner's on the owner's
+  page; over 600 births no decision differs between the two audiences today, so it moves nothing. THE RULE'S COUNTS AT
+  BH LAST WITH BARDS (the PR's; 600 births at the defaults, base the merge without the rule; the owner's record and the
+  served page at rest move alike): 155 towns; Exports 86 towns, 121 entries; cards 174, 238 outputs; price lists 65 (7 the
+  same goods reordered); LOCAL PRODUCTION 89 towns, 101 entries; 0 lists or cards emptied; the NAMED LIMIT (ruling 4):
+  62 cards in 58 towns print as they did. NAMED LIMITS for after the deploy: a price list quotes "Arcane reagents" where
+  no house offers reagents (the catalogue reads "Ritual components" as that good): 277 of 600 towns at the function
+  level, on both pages alike (e.g. pdfcure-thorp-2 Erdenüüd: "Fuel and charcoal, Arcane reagents"); with no campaign the
+  tab prints the price section only where a quote moves, 0 of 600 there; the PDF prints none. The "Spellcasting
+  Services" income row (`generators/economy/economicState.js`, the income build; the Economics tab's Income Sources, with
+  its percentage): 150 of 600 towns on both pages, and at BH LAST 0 of them lack a spellcasting row (the derived rows
+  closed the 28 measured at BH-1), so it contradicts no line.
+  Gates at the FINAL tree: the 352 test files importing the changed modules: 349 green, 1 skipped; red, each red on the
+  base: dossierProseManifest (3) and safetyReaderBytes (1). `tests/lint` whole: 35 arms; against the base set, two new and
+  one gone. NEW, both the rule's reach into BH LAST's reader (`tradeListDisplay.js` -> `townOffers.js`, which reads the
+  town's conditions and imports `seat/seatCircumstances.js`), both stored registers NAMED for the join's door, not
+  refreshed: factLayers (the leaf `importsAsPrinted` now touches history, npcs, powerStructure, undeclared) and
+  tuningRegister (`seatCircumstances.js#SEAT_CIRCUMSTANCE_TUNING`: dependents moved). GONE: presumedThings ARM 1 (cured by
+  the buy/hire merge). Tests: `tests/components/pdfCurePreviewAudience.test.jsx` (mutant: the old expression reds it);
+  `tests/components/pdfCureMagicRule.test.jsx` gains THE AUDIENCE arm (mutant: the rule ignoring the audience reds it).
