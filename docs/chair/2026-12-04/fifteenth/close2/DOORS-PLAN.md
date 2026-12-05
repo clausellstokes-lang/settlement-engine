@@ -99,5 +99,37 @@ the chair's four shards.
 Golden 525/525 (generatorVersion in all 525; arrivalScene 517, the crisis hook 516, safetyDesc 489, pressureSentence 487,
 conflicts 443, faction ties' narrative 441, ties' tension 422 / description 418, recentConflict 368, titles 357, the tensions'
 and events' hooks 350/344, goals 345/333, ...). Fence 360/360 (arrivalScene 340, ties' narrative 312, positions 294, ...).
-By landing: the stepping over 92 first-parent landing commits is cut (scripts in scratch; 1.5 min a commit) and runs after
-JOIN-2a; its table goes into the record's familyCheck before the real run.
+By landing (CONFIRMED, 2026-12-05, 92 first-parent landing commits from 13e1cf034 to JOIN-1's 23585f5b2, each hashed whole
+and per leaf family over the golden 525, the fence 360 and the hook corpus 60): every net-moved row is laid to a landing;
+no net-moved row is left without one, and no row moves and returns. Golden 525/525, fence 360/360 (9829e655 -> c7902da3),
+hooks 2/60. JOIN-2 (9d8a1b64a against 23585f5b2) moves 0 / 0 / 0, and so does the third join's rehearsal (D-2 included).
+Two landings that bundle several units are refined to the one that moves: the stack of points 106-112 moves only at
+point 109 (4fa51f422, the pronoun leaf: 106, 107, 108, 110, 111 and 112 move 0); PDF-CURE's JOIN-1 merge moves only at
+AR-24 (3079fdeec, a mentor tie written elder first: 329 / 222 alone, equal to the merge's own figures).
+
+| step | commit | landing | golden | fence | hooks | the families it moves (top three, golden; fence where golden is 0) |
+|---|---|---|---|---|---|---|
+| 1 | 60075eaf5 | point 77 (NAMES: a power takes its article) | 521 | 325 | 0 | pressureSentence 487, conflicts' desc 443 (twice: powerStructure and root); fence: faction ties' narrative 312 |
+| 3 | 313e3a6ee | point 79 (NAMES-2) | 0 | 2 | 0 | npc secret what/stakes 1, pressureSentence 1 |
+| 6 | ed9e140a8 | point 82 (names-4) | 242 | 186 | 0 | npc goal.long 242, goal.short 103, tie tension 5 |
+| 8 | 31a053445 | point 84 (goals-3) | 325 | 218 | 0 | npc goal.short 288, goal.long 286, tie description 168 |
+| 9 | c7687030b | point 85 (page-6) | 519 | 345 | 0 | arrivalScene 517, npc secret what/stakes 167 |
+| 12 | e7096fe96 | point 89 (prose-3, BUILD-1) | 252 | 88 | 0 | the coherence receipt's findings path/detail/evidence 252 |
+| 14 | 822d514b6 | point 91 (place-3, the safety line) | 489 | 253 | 0 | safetyDesc 489 |
+| 15 | bd7933433 | point 93 (people-3) | 273 | 316 | 0 | npc activeConstraint 259, structuralPosition 201 |
+| 18 | c35847792 | point 96 (page-12) | 422 | 290 | 0 | the tensions' hooks 350, the events' hooks 188, tensions' description 74 |
+| 22 | 4eca0afb6 | point 109 (inside 106-112) | 238 | 166 | 0 | tie tension 224, tie description 142, the prominent tie's phrasing 41 |
+| 27 | c3cf5f65d | point 117 (the close's first hand-in) | 525 | 360 | 2 | generatorVersion 525, institutions 24 (the whole row) |
+| 34 | 072e6da09 | point 118 (the second hand-in) | 398 | 284 | 0 | npc impression 252, goal.short 214, personality.tell 203 |
+| 36 | 75f1f4742 | point 118 (its cures) | 101 | 39 | 0 | tie description 53, npc goal.short 48, tie tension 15 |
+| 38 | 7d8b79401 | point 119 (B1(i)c-2, the Furrier's district) | 24 | 0 | 1 | institutions 24 (the hook STOP's row) |
+| 52 | 97c9223a2 | point 123 (R-BIRTH C1, C2) | 203 | 125 | 0 | tie description 123, tie tension 107, the receipt's evidence 40 |
+| 53 | 6db89ad83 | point 123 (B4, C3) | 0 | 3 | 0 | institutions' desc 3 |
+| 69 | 6c99329d2 | point 128 (page-truth) | 520 | 106 | 0 | the crisis hook 516 (stress and stressors), the events' hooks 159 |
+| 71 | 7d3b36824 | point 127 (culture titles) | 357 | 223 | 0 | npc title 357, goal.short 72, tie description 68 |
+| 85 | cc4b8d40c | CLOSE 2 AR-5b (the walls sentence by the gate of record) | 24 | 14 | 0 | safetyDesc 24 |
+| 90 | 6f82ab869 | PDF-CURE AR-24 (3079fdeec, inside the JOIN-1 merge) | 329 | 222 | 0 | tie description/tension/proseVariant 329, the prominent tie 25 |
+
+Rows move at more than one landing (the sum of a column exceeds its net); the record lays each row to every landing that
+moved it. Scripts and per-commit hashes stay in scratch (fam.mjs, lay.mjs); the third join's landings are stepped the same
+way on the final shas (D-4, MS-1 ROUTES and buy-hire may move births or captures).
