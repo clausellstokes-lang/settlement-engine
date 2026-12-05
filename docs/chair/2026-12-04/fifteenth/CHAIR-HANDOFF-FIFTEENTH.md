@@ -3348,3 +3348,19 @@ Four Sonnet shards on d52c329a79 (lists: `shards/FAITHTIP/{1..4}-of-4-names.tsv`
 **What the run was for, and what it gave.** It was seated after a neighbour list missed K12-S13. It found no further test red of D-4's, and two stored artefacts that the join's rehearsals (which ran `tests/lint` and named sets) could not have seen. The same run is planned on the magic-shop lane's final tip.
 
 **FAITH is told to push** `lane/line-reds-2026-12-05` (b75a4fbc93, the seven). CLOSE 2 added the landing door first in `doors.sh` (38e7280d2a) and named two things the door carries: the module's one authored sentence (re-grounded by hand if a receipt it cites moves; the seat measured the receipts unmoved) and the realm photograph under `public/landing-maps/`, which no test checks against the fixture. CLOSE 2 also counted 46 registered golden surfaces with no row in its plan; none is red on the faith tip; its `tests/property` run on the faith-merged tree stands.
+
+### 13:35 UTC on 2026-12-05: PDF-CURE takes BARDS; its counts at the buy/hire lane's last commit; two rulings; a delivery rule
+
+**A rule for the next chair:** a message sent to PDF-CURE at priority "next" has twice not reached its turn (11:41 and 13:21). Everything to that seat goes at priority "now". PREVIEW-AUDIENCE was re-sent so at this entry's time.
+
+**PDF-CURE, local, nothing pushed since 3bdd8d50e3:** "BARDS TAKEN", building BH-8 as ruled. FINAL about 17:00 UTC (the Novoichi cure commit, BH-8, PREVIEW-AUDIENCE, the audience option, gates and `tests/lint` at the final tip, one push, the report).
+
+**The rule's counts re-taken at the buy/hire lane's last commit, WITHOUT BARDS** (600 births at the defaults; the owner's record and the served page at rest move alike). These replace the earlier 238-town figures, which were taken before the buy/hire lane's derived rows stood:
+- the rule moves 158 towns: Exports 86 towns and 121 entries; cards 191 and 255 outputs; price lists 65 (7 of them reordered, same goods); LOCAL PRODUCTION 89 towns and 101 entries;
+- ruling 4: 0 lists or cards emptied; 62 cards in 58 towns print as they did;
+- owner against player: 0 different decisions over every magical label of the 600.
+The lane's FINAL counts, with BARDS, are the PR's.
+
+**Ruled:** (1) the audience is threaded as an option in the final commit (owner surfaces pass 'owner'; the default stays 'player'); the measure above is its proof that it moves nothing today. (2) **"Arcane reagents" on the price list: a NAMED LIMIT, not built.** 277 of 600 towns quote the good on the Economics tab's price list where no house offers reagents, the same on both pages; a price list says what a good costs here, not who sells it; the PDF prints none. After the deploy: price rows keyed to a seller. The "Spellcasting services" income row the same, unless the final measure shows it contradicting a line on the same page.
+
+**PAGE-CURE's sweep of the two defence descriptions** (every wording branch read): four clauses are chosen by a house a page may withhold and all four are answered on the page's own houses; no fifth. One candidate was named and ruled out of the unit: it prints on no players' surface at rest (0 of 600 link pages) and falls under the standing ruling on blocks the owner opens; the standing test gains one assertion that the block it lives in does not render at rest. The builder found no witness of its own for the fourth clause in 1,200 births; the security reader's one town is asked for.
