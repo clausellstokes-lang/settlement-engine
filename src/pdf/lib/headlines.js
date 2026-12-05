@@ -319,10 +319,12 @@ export function defenseHeadline(def, _identity) {
     // TAIL-EXPORTS-PDF batch 1: the Defense tab's words (noForceLine.js), beside its "armed citizens". AR-21d (the fifteenth
     // chair's ruling, 2026-12-04): "and no organized force" only on the chapter's own condition for its no-force line, no
     // group of `def.armedForces` holding a row (DefenseSecurity.jsx's FORCE_GROUPS: fortifications, standing, contracted,
-    // charter, arcane; restated here by the ruling, held to the chapter by the standing test's equivalence arm). Where any
-    // group prints (a hedge wizard under Arcane Defense), or none is handed, the head says "no walls" alone.
+    // charter, arcane: every group the slice's `deriveArmedForces` hands it; restated here by the ruling, held to the
+    // chapter by the standing test's equivalence arm). Where any group prints (a hedge wizard under Arcane Defense), or
+    // none is handed, the head says "no walls" alone. (JOIN-1: read over every group the slice carries, not by naming
+    // them, so the line answers no fact by a name test: tests/lint/factLayers.walker.test.js READERS.)
     const af = def.armedForces;
-    const noGroup = !!af && !['fortifications', 'standing', 'contracted', 'charter', 'arcane'].some((k) => (af[k] || []).length > 0);
+    const noGroup = !!af && !Object.values(af).some((rows) => Array.isArray(rows) && rows.length > 0);
     what = noGroup ? 'no walls and no organized force' : 'no walls';
   }
   // The readiness label carries the grade; the 0-100 mean stays in the section's bars (a digit
