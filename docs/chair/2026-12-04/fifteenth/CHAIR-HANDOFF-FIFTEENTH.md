@@ -2230,3 +2230,12 @@ The reader read shape A on 3f263f5d4's chain in its own harness (detail by messa
   - NOT CHECKED (its list): lines unchanged since each town's last render; the canon PDFs beyond their diff counts; the session cards beyond their diff; the live-follow feature (not in this sha); browser, phone, hosted data, AI; the gates.
 - **D-5:** PAGE-CURE confirms that the elimination which defeats the narrow cure defeats the wide one too (the four "Unstable" labels share the head word). The only cure that marks nothing withholds the stability label itself on every players' page (700 of 700). Put to the owner as: leave it, or remove the label everywhere; my recommendation: leave it.
 - Both acceptance readers hold for the third join. Put to the owner and awaiting his word: D-5; D-10b(ii).
+
+## 03:28 UTC on 2026-12-05: D-9 BUILT 636ad85a4d (HEADLINES); CLOSE 2's docs at 9d8a1b64ac
+
+- **D-9a 8b27fac4c4, D-9b 636ad85a4d** on `lane/headlines-2026-12-04`, both on the merge c10ba92208 (dfdb3eceda merged in, clean); CLOSE 2 cherry-picks the two at the third join. All figures the seat's run.
+  - D-9a: over-claims 20 → 19 (the ceiling) on the joined tree; implicit negations 13 → 13; under-claims 2,326 → 2,326. Red first; the mutant red.
+  - D-9b: the register's readers rise **452 → 462 on the joined tree, a rise by sight, not by code** (my 455 and the later 453 both superseded by the measure). The ten rows pinned in REBASED_D9B (ceiling ten); both mutants red; an eleventh marked row red; the door refused a planted helper (1 rise, exit 1, register byte-unchanged). Dispositions 4 LAWFUL, 6 VIOLATION, as recorded.
+  - Lint family whole on its tip: 239 files, 8 red: the known stored figures on the line (proseComposed's under-claim limb, proseCorpusBytes ×2, proseWiringCensus ×2, siteCoherenceRatchet, the lighting contract); PDF-CURE's named debt (proseDrawnAnchors; tuningRegister ×2); and ledgerCitationIntegrity, which is the checkout's environment and not code (it reads a local ref the checkout lacks; with the remote ref named it is 10/10 green).
+  - A process slip the seat named: its pre-push hook ran alongside the lint run; both completed.
+- CLOSE 2 at 9d8a1b64ac: docs only over JOIN-2 (DOORS-PLAN row 2h carries both limbs of REDS-60 #43, the ruling and the corrected landings). Holding; the family stepping runs in the background.
