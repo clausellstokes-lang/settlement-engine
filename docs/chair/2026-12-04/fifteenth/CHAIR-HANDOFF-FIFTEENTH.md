@@ -4234,3 +4234,48 @@ side only. Detail by message only. Built before the join about 20:45 UTC; final 
 "Precious metal veins" as the imports pill's wording; what a shared map shows of a member town that is
 still a draft; twelve migration files if 216 lands.
 - **Check-ins:** the next fires at 19:56 UTC (`trig_01VK9phmzuowNERfz8xNYuWB`).
+
+## The look's samples arrived and went to the owner; a fresh builder for the standing words; the reader's early read of FIGURES (20:10 UTC on 2026-12-05)
+
+**LOOK SAMPLES, `lane/dossier-look-2026-12-05` at 80226a91c (four commits on c53ad6815, pushed by the seat).** Eighteen
+sample pages under `docs/samples/organic-craft/look-*.html` on the two fixture towns: the frame with Overview, Institutions
+in the three forms of the accents, Economics on the owner's page and on the players' page, History, People, Notes. The seat
+reports the five approved pages sha256-identical, a fresh build byte-identical to the base (first paint moves by 0 B),
+`tests/design` green (24 files, 392 tests), `tests/lint` at the base's 19 red files and no other.
+
+**The chair's look.** All eighteen captured at 1440 and at 390, composed into fourteen before/after sheets against the live
+tabs of the same towns (today's pages retaken with the floating bars hidden, since a whole-page capture paints them across
+the page and that was unfair to today's look), every sheet looked at, and sent to the owner. His choices, as the roadmap's
+section 6 lists them: the look itself; the accents (A every stripe kept, B the kind as a margin word, C a stripe only for a
+status with its key); the rating's measure (the word alone, a track of boxes, a graduated rule); the head's order; sentence
+case; "Total"; the dagger key.
+
+**What the look found, ordered for the devices (the eighteen pages stay as he was shown them).** The Economics head sets
+three unlabelled lines beside an empty label column: set flush left. Imports the terrain cannot produce are marked on the
+live tab and unmarked in the sample: they get a mark of their own with the page's existing words as its key. History's
+timeline was dropped with its words: it is kept, as one ruled line with a tick and an age at each event (its legend waits
+for the owner). The phone's header keeps its "…" button. The terrain word standing alone under the quotation waits for the
+owner. Verbs the samples do not draw stay on the live tabs. Measured length against today's page, desktop: Overview 1.63,
+Institutions 1.12, History 1.11, People 0.91 with five folds opened; phone: 1.08 to 1.16. Economics is not comparable
+as captured, because the sample opens the list of flows that today's page keeps folded.
+
+**F1, the foundation, ordered to the samples' author if its context allows, else to a fresh builder:** the devices promoted
+into the organic kit with a test each; the owner's choices as props; the counter of the roadmap's section 2.6 as a guard
+whose ceilings only fall; no live tab touched. The proving tab waits for the owner's word on the look.
+
+**The standing words.** The measuring seat judged its context too far gone for a six-hour build; a fresh builder
+(POWER-WORDS BUILD) was seated on `lane/power-words-2026-12-05`, cut from the figures lane at 6761973cb9, with the ruling
+P1 to P4, three measures to send before it builds on them (the readers of the word between the resize and the conserve;
+the birth's pass through the normaliser, by execution; the events), and the measuring seat's report and scripts handed over
+by message. The measured size of what a town saved before this release keeps under the ruling: 43 of 600 (a stored
+sentence that no longer agrees with the word). That is a named limit, to be pinned by a test. Nothing of this lands without
+the owner's word, asked at 19:45.
+
+**The reader's early read of FIGURES (6761973cb9, before its gates).** It STANDS on the law marker and on the silent form,
+on 60 births and 6,303 players' records: both families sum to 100, the order is kept, every word is the ladder of the
+printed share. Four orders followed to the builder: an unreadable family prints no figure; two tests widened; one statement
+of the lane restated or cured, with counts; one case that no born town reaches is named as a limit and pinned by a guard.
+The detail is by message.
+
+**SCRUB** committed A′ as 3f4da28c (not pushed): the film is asked for only once the first still has loaded, and the still
+before is held until the next has decoded. Its nine-condition table is owed with "SCRUB BUILT".
