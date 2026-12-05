@@ -4396,3 +4396,71 @@ estimated labels were told to read the clock; three corrected out loud.
 
 **Queued for after the deploy (added).** The old save shape's honest display. The two duplicated literals
 (`safetyProfile.js` reading from `beneathTheWalls.js`), so the register returns to 4,623. The PDF's foot list above.
+
+## Record at 21:00 UTC on 2026-12-05: the proving twin as a law, a guard seat for the veil, the price-list table, the standing words after an event
+
+**The proving tab met a law, and the law is amended, not dodged (ruled 20:57).** The economics desk sentences
+print only through `drawnAtMount(<mount id>, rung)`, and `tests/lint/dossierMountRegistry.walker.test.js`
+(REACHABILITY) wants each mount id as a string literal in exactly one file under `src/components`. A proving tab
+beside the live tab is a second site. The builder stopped and refused the dodge (looking ids up so no literal is
+spelled). I read the walker and ruled against a shared home for the ids: the FIRST-PAINT arm follows an id
+"spelled literally or through a module-scope const" in the same file, so imported ids would blind it on the live
+tab, and two live files would be edited while other lanes are in flight. Ruled instead:
+- the live tab stays untouched and is the ORACLE: on the joined tree, new words equal old words, in both page
+  states, by execution;
+- a declared proving directory; REACHABILITY keeps "exactly one site" over everything else under `src/components`;
+- a new two-sided arm, THE PROVING TWIN: nothing routed imports from the directory; a proving file declares its
+  live twin, and spells exactly the ids its twin spells, each once; a proving file whose twin is gone convicts, so
+  the directory empties at the switch;
+- `Fold` joins the first-paint law's host tags, so a desk sentence behind a shut fold is convicted now, not at
+  the switch;
+- the six census walkers that name the Economics tab get rows for the twin, each with the live tab's own
+  classification; no walker gets an exemption;
+- the eight inline derivations are mirrored for the twin only ("exists until the switch"); the words pin is the
+  equality proof and is widened: two fixture towns plus 60 births, both page states, as two pins (the visible
+  first-paint words; all words with every fold open).
+Box for F2: four and a half hours from 20:57. The seat's context: 55 per cent.
+
+**A guard seat for the veil.** The standing guard for the guarantee "a players' page at rest prints no block the
+veil hid, whichever path made its record" is seated on its own: VEIL-GUARD, session_01FE9mEuSm7MWteezdBtgHSC, a
+fresh builder, TESTS ONLY, lane `lane/veil-guard-2026-12-05` from 6761973cb9, where its arms must be red (its red
+first). It counts and pins every place a tab asks the veil whether a block is hidden, and every producer of a
+players' record, with a render arm per place that is not vacuous (the owner's page of the same town prints the
+block). It merges the
+figures lane's BUILT tip to turn green, and shows by mutant that each cure is needed. The figures lane's BUILT
+moves to about 01:00 UTC: the whole comparison of 600 players' pages over every tab is the lane's proof and takes
+two hours. Queued for after the deploy: a second, independent hold on the same guarantee (detail by message
+only). The security reader's context: 38 per cent; it reads the players' files
+first, rendered pages and files before records.
+
+**The price list: the owner's veto table (received 20:52, measured on 600 towns, the owner's page).**
+
+| The town's trade list prints | Price list before | Price list now | Rows |
+|---|---|---|---|
+| Sacred wood | Fuel and charcoal | Sacred wood | 215 |
+| Ritual components (kept, for contrast) | Arcane reagents | Arcane reagents | 214 |
+| Paper materials | Dressed stone | Paper materials | 128 |
+| Precious metals (as an import the pill reads "Precious metal veins", 83 of these) | Iron | Precious metals | 123 |
+| Smoked seafood | Salt | Fish | 96 |
+| Magical identification | Arcane reagents | no row | 85 |
+| Luxury materials | Dressed stone | Luxury materials | 74 |
+| Fish oil | Fish | Fish oil | 69 |
+| Ship passage | Timber | no row | 36 |
+| Weapon enchantment | Weapons and armour | no row | 36 |
+| Mineral salts | Fish | Salt | 30 |
+| Raw gemstones | Textiles | Luxury goods | 18 |
+
+It goes to the owner in the next report. `tests/domain` whole is still running on the lane's tip; the push
+follows a clean by-name diff.
+
+**The standing words after a campaign event (the owner has not approved the cure; MEASURE ONLY).** The builder's
+tests are committed red first (cfe798b0, on a1ccc48e). By execution, one town after a transfer of power: the
+owner's Power tab prints 30, 26, 17, 14, 9, 10, which add to 106; the bar's segments still fill the bar, but
+their spoken labels say "30 percent ... 10 percent"; the Summary tab prints the same numbers with a percent
+sign. So after a transfer or a capture the owner's page says "percent" of numbers that add to 105 or 106. This
+is older than the release. It goes to the owner with the red-by-name cost of a cure. Re-picks found for the two
+pinned rows: r2r-city-29 to r2r-city-139, r2s-insurgency-metropolis-1 to r2s-insurgency-metropolis-3; their
+mutants are owed.
+
+**Seats.** CLOSE 2 was asked at 20:59 for its time for the third join's report. My dev server for the sample
+pages stopped at its time limit; it is restarted when the look lane is pushed.
