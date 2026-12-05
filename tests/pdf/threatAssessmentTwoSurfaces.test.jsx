@@ -113,8 +113,11 @@ describe('the threat assessment speaks of clergy and defenders only where they s
   // RE-KEYED BY IDENTITY 2026-12-04 (CLOSE 2, the chair's AR-7): r2r-thorp-0 reads well off by the defense desk's prosperity
   // reader, so its late-money line now withholds the "Money is already short" clause (tests/domain/threatEconomicProsperity);
   // the claim stands on r2r-thorp-3, the next thorp of the same shape (no force, money late, not well off).
-  test('no defenders paid late where no force stands: the twin prints (r2r-thorp-3, r2r-thorp-14)', () => {
-    const failures = collectSeedFailures(['r2r-thorp-3', 'r2r-thorp-14'], (seed) => {
+  // RE-KEYED BY IDENTITY 2026-12-05 (PDF-CURE, the chair's AR-7c): the well-off reader widened by one tier (Comfortable or
+  // better), and r2r-thorp-3 and -14 read Comfortable, so their clause is now withheld too; the claim stands on r2r-thorp-9
+  // (Poor) and r2r-thorp-31 (Moderate, the tier just below the new edge), the same shape. The assertions are unchanged.
+  test('no defenders paid late where no force stands: the twin prints (r2r-thorp-9, r2r-thorp-31)', () => {
+    const failures = collectSeedFailures(['r2r-thorp-9', 'r2r-thorp-31'], (seed) => {
       const { town, tab, pdf } = surfaces(seed);
       expect(forceStands(town), `${seed} anchored: no force stands`).toBe(false);
       for (const [side, rows] of [['tab', tab], ['pdf', pdf]]) {
