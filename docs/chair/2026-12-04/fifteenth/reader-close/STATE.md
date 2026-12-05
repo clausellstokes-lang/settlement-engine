@@ -223,3 +223,7 @@ this file were re-read.
   written here). Owed when it lands: that build, by execution.
   About 18:20 the chair's ruling on a new fact under that build; about 18:20 one objection sent by message only (nothing of
   it is written here).
+  About 18:56 the chair: TOGGLES B2 (lane/toggles-2026-12-05 at aa9edfc7a8) and a question on the coming build; about 18:57
+  the question answered by message only. 18:57-18:59 B2 read, one run at a time: its source change against 82caecd145,
+  its sweep plant executed in my scratch copy (restored byte-equal), 300 births against 82caecd145; about 18:59 the word
+  sent by message: STANDS.
