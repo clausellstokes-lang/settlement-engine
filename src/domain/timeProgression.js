@@ -28,7 +28,7 @@
  */
 
 import { recalculateFactionRelationships, summarizeByFaction } from './factionRelationshipUpdate.js';
-import { deriveEscalationClocks } from './hookEscalation.js';
+import { deriveEscalationClocks } from './hookEscalation.js'; import { withPowerWordsOfShares } from './factions/powerBands.js'; // POWER WORDS (M3 (a))
 import {
   activeArchetypes,
   withTickedConditionDurations,
@@ -324,7 +324,7 @@ function applyFactionDeltasToSettlement(settlement, allDeltas) {
     if (touchedPressure) faction._timePressure = nextPressure;
   }
 
-  return cloned;
+  if (cloned.powerStructure) cloned.powerStructure = withPowerWordsOfShares(cloned.powerStructure); return cloned; // POWER WORDS (M3 (a)): the words of the shares the deltas wrote
 }
 
 // ── Composer: single tick ───────────────────────────────────────────────

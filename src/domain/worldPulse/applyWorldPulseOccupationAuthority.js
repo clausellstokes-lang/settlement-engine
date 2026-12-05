@@ -51,7 +51,7 @@ const OCCUPATION_DISARM = 0.3;
 const OCCUPATION_GOVERNING_CUT = 0.6;
 const OCCUPATION_CIVIC_CUT = 0.82;
 
-import { clamp01 } from '../../kernel/math.js';
+import { clamp01 } from '../../kernel/math.js'; import { withPowerWordsOfShares } from '../factions/powerBands.js'; // POWER WORDS (M3 (a))
 
 /**
  * The roster shapes SEAT-5 handles, spelled as REAL TYPES. ⚠ The escape-hatch cast idiom
@@ -174,7 +174,7 @@ export function installOccupationAuthority(/** @type {any} */ settlement, /** @t
   };
   return {
     ...settlement,
-    powerStructure: { ...ps, factions: [...disarmedFactions, occupier] },
+    powerStructure: withPowerWordsOfShares({ ...ps, factions: [...disarmedFactions, occupier] }), // POWER WORDS (M3 (a))
   };
 }
 
@@ -306,5 +306,5 @@ export function liftOccupationAuthority(settlement, powerTransfer) {
     });
   }
   if (!moved) return settlement;
-  return /** @type {T} */ ({ ...shaped, powerStructure: { ...ps, factions: restored } });
+  return /** @type {T} */ ({ ...shaped, powerStructure: withPowerWordsOfShares({ ...ps, factions: restored }) }); // POWER WORDS (M3 (a))
 }

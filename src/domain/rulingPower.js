@@ -35,7 +35,7 @@
 
 import { factionArchetype, FACTION_ARCHETYPES } from './factionArchetypes.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
-import { FACES_127 } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35): a 127 face's role is its face word (the zero-import leaf: first paint holds no forms table)
+import { FACES_127 } from '../data/officeHolderForms.js'; import { withPowerWordsOfShares } from './factions/powerBands.js'; // POWER WORDS (M3 (a)); CULTURE-TRUE 127 (127-35): a 127 face's role is its face word (the zero-import leaf: first paint holds no forms table)
 // ⚠ THE DENSITY LAW'S OWN GATE, NOT A SECOND DIAL. `rollsRegisterVii` reads the version
 // a world was BORN under, so a save, a load, a same-seed regen and an undo all replay the
 // law the world was born under (densityLaw.js property 3). It costs this module nothing at
@@ -749,7 +749,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
       ...(npcs ? { npcs } : {}),
       powerStructure: {
         ...ps,
-        factions: rosterFactions,
+        factions: withPowerWordsOfShares({ factions: rosterFactions }).factions, // POWER WORDS (M3 (a)): the words of the shares this act writes
         governingName: toGovernment,
         government: toGovernment,
         // the kept form (U5): nothing was renamed, so no government is "previous" (the record's own rows stay as they were)

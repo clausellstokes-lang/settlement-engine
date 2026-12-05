@@ -15,7 +15,7 @@
  * The owner's record never passes here. Pure: the record handed in is not mutated; each family read is a copy.
  * @enforced-by tests/security/printedFiguresOnPlayersPage.test.js
  */
-import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
+import { powerWordsOfShares } from '../factions/powerBands.js';
 
 /** The share every printed family sums to. */
 const WHOLE = 100;
@@ -66,9 +66,7 @@ function rowsWithShares(list, key) {
 function powersWithShares(list) {
   const rows = rowsWithShares(list, 'power');
   if (!rows) return null;
-  for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
-  keepOneDominant(/** @type {never} */ (rows));
-  return rows;
+  return powerWordsOfShares(rows); // POWER WORDS (P1): the one function a birth and every load call
 }
 
 /**

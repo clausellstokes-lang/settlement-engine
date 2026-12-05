@@ -42,6 +42,11 @@
  *      consumers are ready in a future iteration. Today the adapter is
  *      purely additive — every legacy field stays where it is.
  *
+ *   6. Gives every power the word its stored share reads (POWER WORDS P2:
+ *      `factions/powerBands.js :: withPowerWordsOfShares`), copied on write; a
+ *      family not wholly of numeric shares (the old save shape) is untouched.
+ *      The word only: no stored sentence is rewritten at load.
+ *
  * Future behavior (deferred):
  *   - Lift name/tier/culture/genre into `identity` substructure.
  *   - Promote `spatialLayout.terrain`, `resourceAnalysis.terrain`, and
@@ -57,6 +62,7 @@ import {
 } from './settlement.schema.js';
 import { migrateSettlementToLatest } from './settlementMigrations.js';
 import { contentId, derivedSettlementIdOf } from './settlementId.js';
+import { withPowerWordsOfShares } from './factions/powerBands.js';
 
 // THE ID's DERIVATION LIVES IN ITS OWN LEAF (point 124c K6): `./settlementId.js`, read here, by the persisted draft's
 // adoption (`store/persistMerge.js`) and by the town's rename (`townRename.js`), so the three stamp one id by one rule.
@@ -145,7 +151,13 @@ export function normalizeSettlement(settlement) {
   // current SCHEMA_VERSION constant. Walk the migration chain so the
   // returned object matches the current shape regardless of when it
   // was generated.
-  return /** @type {Record<string, unknown>} */ (migrateSettlementToLatest(out));
+  // ── 6. The powers' words (POWER WORDS, the fifteenth chair's ruling P2 of 2026-12-05) ──────────────
+  // Every power's word is the ladder of its stored share, then one Dominant (`factions/powerBands.js ::
+  // powerWordsOfShares`), on every load and on every birth (assembleSettlement's return). The word only: a stored
+  // sentence written from an earlier word is NOT rewritten here (the named limit, tests/domain/powerWordsAtLoad.test.js).
+  const migrated = /** @type {Record<string, unknown>} */ (migrateSettlementToLatest(out));
+  const powerStructure = withPowerWordsOfShares(migrated.powerStructure);
+  return powerStructure === migrated.powerStructure ? migrated : { ...migrated, powerStructure };
 }
 
 /**

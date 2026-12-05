@@ -8,7 +8,7 @@ import { stablePart } from '../region/index.js';
 import { INSTITUTION_SUPPRESSION_SEVERITY } from './factionCompetition.js';
 import { transferRulingPower } from '../rulingPower.js';
 import { withImpairment } from '../entities/status.js';
-import { seatCircumstancesOf } from '../seat/seatCircumstances.js';
+import { seatCircumstancesOf } from '../seat/seatCircumstances.js'; import { withPowerWordsOfShares } from '../factions/powerBands.js'; // POWER WORDS (M3 (a))
 // THE TYPE SURFACE IS PART OF THE PUBLIC SURFACE (R-BLD-9 / the file-2 lesson):
 // these aliases are re-declared in every member of the family that names them, so a
 // split never silently drops a typedef and lands strict errors on a consumer.
@@ -63,10 +63,10 @@ function bumpRosterFactionPower(settlement, name, amount) {
   if (!ps || !fac) return settlement;
   return {
     ...settlement,
-    powerStructure: {
+    powerStructure: withPowerWordsOfShares({ // POWER WORDS (M3 (a)): the words of the shares this act writes
       ...ps,
       factions: factions.map((f) => (f === fac ? { ...f, power: Math.round(rosterNum(f.power) + amount) } : f)),
-    },
+    }),
   };
 }
 
@@ -83,14 +83,14 @@ function shiftRosterFactionPower(settlement, gainName, loseName, amount) {
   if (moved <= 0) return settlement;
   return {
     ...settlement,
-    powerStructure: {
+    powerStructure: withPowerWordsOfShares({ // POWER WORDS (M3 (a)): the words of the shares this act writes
       ...ps,
       factions: factions.map((f) => {
         if (f === gain) return { ...f, power: Math.round(rosterNum(f.power) + moved) };
         if (f === lose) return { ...f, power: Math.round(rosterNum(f.power) - moved) };
         return f;
       }),
-    },
+    }),
   };
 }
 

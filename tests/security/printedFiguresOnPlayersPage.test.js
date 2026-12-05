@@ -240,7 +240,12 @@ describe('every players\' record of the corpus', () => {
   test('one law: the standing word is the same function of the printed share on a page that withholds a power and on one that withholds none', () => {
     const kinds = { withholds: 0, withholdsNoneAndStoredDiffers: 0 };
     const bad = [];
-    for (const { seed, s } of TOWNS) { // seed-loop: collected
+    for (const { seed, s: born } of TOWNS) { // seed-loop: collected
+      // THE PLANT (POWER WORDS, the chair's ruling 3 (a) of 2026-12-05 20:35 UTC): a published record is served as stored and passes
+      // no normaliser, so a stale stored word stays real on the players' path; it is planted (every power's word off its share),
+      // and the page must print the ladder's word of the share it prints, never the stored one. Non-vacuous on any tree.
+      const s = structuredClone(born);
+      for (const f of powersOf(s)) f.powerLabel = f.powerLabel === 'Suppressed' ? 'Dominant' : 'Suppressed';
       const page = atRestDossier(row(seed, s, s)).settlement;
       const ladder = powersOf(page).map((f) => ({ power: f.power, powerLabel: powerLabelOf(f.power) }));
       keepOneDominant(ladder);
@@ -347,12 +352,9 @@ describe('the guards', () => {
   test('nothing on the players\' path writes a share or a band word outside the helper', () => {
     const PATH = ['src/domain/display/galleryVeil.js', 'src/domain/display/veilWithheld.js', 'src/domain/display/publicSafe.js', 'src/lib/gallery.js',
       'src/domain/display/printedFigures.js', 'src/domain/factions/powerBands.js'];
-    /** The writes allowed: the helper's own, and the band ladder's one-Dominant pass it calls. */
+    /** The writes allowed: the band ladder's one function the helper calls (POWER WORDS P1: `powerWordsOfShares`), and its one-Dominant pass. */
     const ALLOWED = Object.freeze({
-      'src/domain/display/printedFigures.js': [
-        'for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));',
-      ],
-      'src/domain/factions/powerBands.js': ["ranked.forEach((f, i) => { if (i > 0 || tie) f.powerLabel = 'Strong'; });"],
+      'src/domain/factions/powerBands.js': ["ranked.forEach((f, i) => { if (i > 0 || tie) f.powerLabel = 'Strong'; });", 'for (const f of factions) f.powerLabel = powerLabelOf(f.power);'],
     });
     const WRITE = /\.(?:percentage|power|powerLabel)\s*=(?!=)|(?<![\w'":.-])(?:percentage|power|powerLabel)\s*:\s*(?![\s/]*\*)/;
     const found = [];

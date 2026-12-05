@@ -316,9 +316,9 @@ registerStep('assembleSettlement', {
     rng,
   });
   const rosterResized = resized.powerStructure !== settlement.powerStructure; // COHERENCE-POWERS-3 (F2), read below
-  if (rosterResized) {
-    settlement.powerStructure = resized.powerStructure;
-  }
+  if (rosterResized) settlement.powerStructure = resized.powerStructure;
+  // POWER WORDS (the chair's M1 ruling): the shares conserved and the words read off them BEFORE the first reader of the word
+  conserveAheadOfReaders(pins, settlement); // (the crime lines, the coherence seam's constraint line and noble face band); at the END
 
   // ── THE CRIME LINES READ THE FINAL CRIME SIGNAL (lane RUNG1B-F4 unit 4, 2026-11-04). The safety
   // profile was written at the economy step, before the power roster existed; this is the first
@@ -353,7 +353,7 @@ registerStep('assembleSettlement', {
     const conserved = conserveSeatPower({
       config: settlement.config, powerStructure: settlement.powerStructure,
     });
-    if (conserved !== settlement.powerStructure) settlement.powerStructure = conserved;
+    if (conserved !== settlement.powerStructure) settlement.powerStructure = conserved; settlePowerWordsAtBirth(settlement); // POWER WORDS (P1, P3): after the last power write, the words true still (at the END)
     // COHERENCE-POWERS-3 (F2): every text that names a power reads the final roster (power/rosterText.js). Only where
     // the density law moved the roster; the power's last write is the conservation just above.
     if (rosterResized) {
@@ -596,3 +596,36 @@ function settleCrisisBodyLines(pins, settlement) {
   return settlement;
 }
 import { CRISIS_BODY_SIBLINGS } from '../../data/powerSiblings.js'; // BIRTH-1 D7: at the END, as above (this file's writes are cited by LINE)
+/**
+ * THE POWERS' WORDS AT BIRTH, AHEAD OF THEIR READERS (POWER WORDS, the fifteenth chair's rulings P1, P3 and M1 of 2026-12-05).
+ * The words are written from the shares at the power step, and the shares are written again after them (the density law's
+ * resize, then `conserveSeatPower`). Here, straight after the resize and before the first reader of a word (the crime lines,
+ * the coherence seam's constraint line and noble face band, the hooks' check, the late re-reads, the clergy's margins at the
+ * pipeline tail), the shares are conserved and the words read off them (`settlePowerWordsAtBirth`). Measured on 600 births:
+ * every stored share is byte-equal to the conserve's later place, so the conserve after the seam leaves the roster by
+ * reference. A HELD powerStructure is the DM's and is not rewritten. Draw-free. At the END of the file so no cited line moves.
+ * @param {any} pins the step's pins @param {any} settlement
+ */
+function conserveAheadOfReaders(pins, settlement) {
+  if (chooseOrPin(pins, 'powerStructure', () => UNPINNED) !== UNPINNED) return;
+  const conserved = conserveSeatPower({ config: settlement.config, powerStructure: settlement.powerStructure });
+  if (conserved !== settlement.powerStructure) settlement.powerStructure = conserved;
+  settlePowerWordsAtBirth(settlement);
+}
+/**
+ * Every power takes the word its stored share reads (`domain/factions/powerBands.js :: withPowerWordsOfShares`), and where a
+ * word moved, the claim descriptions are settled again on the new words (`power/claimStanding.js :: settleClaimsToLabel`, the
+ * power step's own pass, read on the roster and houses as they stand). Called ahead of the readers and again after the last
+ * power write (where it finds every word true and leaves the roster by reference). Draw-free.
+ * @param {any} settlement
+ */
+function settlePowerWordsAtBirth(settlement) {
+  const before = settlement.powerStructure;
+  const worded = withPowerWordsOfShares(before);
+  if (worded === before) return;
+  const factions = worded.factions.map((/** @type {any} */ f) => (f && typeof f === 'object' ? { ...f } : f));
+  const names = nativeSemanticNames((settlement.institutions || []).filter((/** @type {any} */ i) => !isMaterializedCustomContent(i))).map((n) => n.toLowerCase());
+  settleClaimsToLabel(factions, settlement.tier, names, worded.publicLegitimacy ?? null, seatHolderApartOf(factions, settlement.config)?.holder.faction ?? null);
+  settlement.powerStructure = { ...worded, factions };
+}
+import { withPowerWordsOfShares } from '../../domain/factions/powerBands.js'; import { settleClaimsToLabel } from '../power/claimStanding.js'; import { seatHolderApartOf } from '../factionDynamics.js'; import { isMaterializedCustomContent, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js'; // POWER WORDS: at the END, as above (this file's writes are cited by LINE)
