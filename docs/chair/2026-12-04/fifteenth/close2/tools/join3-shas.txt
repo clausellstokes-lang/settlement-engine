@@ -38,7 +38,5 @@ pick 0b652d881b
 pick 237c63f9fc
 pick 9914b0a4a6
 pick 9e99ec447a
-# then the two docs-only commits the PR points the owner at, LAST, only if they apply cleanly (if either conflicts: leave it and
-# tell the chair): 86eea5407d CL-WORDINGS.md (+ its tools/m1Words.mjs), 25c595fed2 the restated M1-CULTURE-LEAKS.md.
-pick 86eea5407d
-pick 25c595fed2
+# the two docs commits after the tail (86eea5407d CL-WORDINGS.md, 25c595fed2 M1-CULTURE-LEAKS.md) stay OFF the line (the chair,
+# 14:03Z: working papers with unpicked parents; the PR points the owner at them on lane/headlines-2026-12-04).
