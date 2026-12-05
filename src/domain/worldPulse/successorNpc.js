@@ -38,7 +38,7 @@ export function successorNpc(ousted = {}, rng) {
     // `memberships` and `institution`, the current vocabulary); it copied the retired `factionAffiliation`, so on a
     // current card the successor stood in no power and no house — the seat it was minted to fill was lost.
     memberships: Array.isArray(ousted.memberships) ? ousted.memberships.map((m) => ({ ...m })) : [],
-    institution: ousted.institution ?? null,
+    institution: /** @type {{ institution?: unknown }} */ (roleTitlesFollowed(ousted, ousted)).institution ?? null, // D-10c: the house title as the ousted card's page served it (a role rewrite followed), so the successor needs no ledger
     factionLink: ousted.factionLink,
     institutionId: ousted.institutionId,
     importance: ousted.importance,
@@ -100,3 +100,4 @@ export function replaceOustedNpcs(settlement, oustedNames, rng) {
   return changed ? { ...settlement, npcs } : settlement;
 }
 import { heldCardLine } from '../../data/people/personMention.js'; // E8b (G30): the successor copies a bound line in its held form (here, below the cited lines)
+import { roleTitlesFollowed } from '../people/roleTitlesFollowed.js'; // D-10c: the page's rule at the copy (here, below the cited lines)

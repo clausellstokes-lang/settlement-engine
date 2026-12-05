@@ -388,3 +388,22 @@ STORED FIGURES NAMED, NOT REFRESHED: `_gallery_sanitize_public_json` 7934c694690
 359dc047d706cbcc610b43432be09e93; `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3 (unchanged);
 `_gallery_apply_member_overrides` 3d3152f71cc1272eae281fd8fdf21099 (unchanged); no function added; signatures unchanged.
 GATE: `tests/security` whole plus observedShapeReaders, writerReach, factLayers, domainAnyCastBaseline, proseNumerics, the negative-assertion and seed-loop walkers: 2,518 passed, 1 skipped, exit 0.
+
+D-10a AMEND 2 PUSHED: b22475e24.
+
+## D-10c (the chair's ruling of 2026-12-05): a successor seated in an ousted card's place
+THE GUARANTEE: a successor is stored with its house title as the ousted card's page served it: where the ousted card's
+role carried a DM rewrite whose replaced words were its title or its house's title, the successor's house title is the
+role's current words; a DM-edited house title, and every card with no rewrite, pass on as before. The successor carries
+no ledger. One rule, one core: `domain/people/roleTitlesFollowed.js` (moved from `publicSafe.js`, which now imports it),
+called at the copy by `worldPulse/successorNpc.js :: successorNpc` (the only writer that copies a card's house; reached by
+`successorNpc.js :: replaceOustedNpcs` and the DM's expose event, `events/mutateEntities.js`). 214 does not move.
+| proof | figure |
+|---|---|
+| red first, then green: `closeHead214` D-10c arms (the reader's case at the server through the chain, the client, the preview and the party link at the resting veil; a card with no rewrite passes its house on as the same object; a DM-edited house title passes unchanged) | 2 red before, 12/12 after |
+| mutant: the house copied raw | red (it is the state the arms were red on) |
+| draws: every card of 300 births ousted with a seeded generator (100 each at defaults, Create dials, criminal dial), base dfdb3eceda against this tree | successor rosters byte-equal 300/300; the generator's next draw equal 300/300 |
+NAMED: the successor's other copied lines (its goal's long line, a generated sentence) keep the engine's words, as D-10a's
+limit names; a town already stored with such a successor keeps its stored house title (no ledger is left to read).
+GATES: `tests/security` and the 13 files touching successors 2,409 passed, 1 skipped; `tests/lint` the base's 7 red files
+only after one cure of mine (the domain any-cast ratchet: the new core's guard typed without `any`); the type check clean.

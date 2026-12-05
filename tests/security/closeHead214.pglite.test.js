@@ -20,6 +20,8 @@ import { join } from 'node:path';
 import { chainDb, MIGRATIONS_DIR } from './migrationChainPglite.js';
 import { toPublicSafe, publicVeiledRecordOf, recordWithRoleTitlesFollowed } from '../../src/domain/display/publicSafe.js';
 import { applyUserEdit } from '../../src/domain/userEdits.js';
+import { replaceOustedNpcs } from '../../src/domain/worldPulse/successorNpc.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
@@ -102,12 +104,28 @@ const withRolesRewritten = (town) => {
   return t;
 };
 
+// D-10c: a card ousted and replaced (the pulse's out-and-replace; the DM's expose event writes through the same successor):
+// the successor is stored with its house title in the words the ousted card's page served
+const SUCC_TOWN = (() => {
+  const t = { name: 'Close Reach', tier: 'town', npcs: [
+    { id: 's1', name: 'Ivo', role: 'Spy', title: 'Spy', institution: house('Watch', 'Spy') },
+    { id: 's2', name: 'Jon', role: 'the miller', title: 'the miller', institution: house('Mill', 'the miller') },
+    { id: 's3', name: 'Kai', role: 'the reeve', title: 'the reeve', institution: house('Hall', 'the reeve') },
+  ] };
+  applyUserEdit(t.npcs[0], 'role', 'Smith', EDITED_AT);
+  applyUserEdit(t.npcs[2], 'institution.title', 'The Reeve of the Marches', EDITED_AT);
+  t.npcs[2].institution = { ...t.npcs[2].institution, title: 'The Reeve of the Marches' };
+  applyUserEdit(t.npcs[2], 'role', 'the bailiff', EDITED_AT);
+  return { before: t, after: replaceOustedNpcs(t, ['Ivo', 'Jon', 'Kai'], null) };
+})();
+
 async function bootWithTown(through) {
   const { db } = await chainDb({ through });
   const q = async (sql, args = []) => (await db.query(sql, args)).rows;
   const born = ['town', 'city'].map((settType, i) => JSON.parse(JSON.stringify(generateSettlementPipeline({ settType }, null, { seed: `close-214-${i}`, customContent: {} }))));
   const rows = [['close-ford', TOWN], ['close-born-0', born[0]], ['close-born-1', born[1]], ['close-mere', VEILED_ROW_TOWN],
-    ['close-weir', EDIT_TOWN], ['close-edit-0', withRolesRewritten(born[0])], ['close-edit-1', withRolesRewritten(born[1])]];
+    ['close-weir', EDIT_TOWN], ['close-edit-0', withRolesRewritten(born[0])], ['close-edit-1', withRolesRewritten(born[1])],
+    ['close-reach', SUCC_TOWN.after]];
   for (const [i, [slug, data]] of rows.entries()) {
     // one owner per row (the free tier's save limit is a trigger of the real chain)
     const owner = `00000000-0000-0000-0000-00000000021${i}`;
@@ -265,6 +283,31 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
       }
     }
     expect(followed, 'anchored: cards that follow').toBeGreaterThan(10);
+  });
+
+  it('D-10c: a successor seated in place of a card whose role the DM rewrote serves its house title in the role\'s current words (server, client, the preview, the party link); a card with no rewrite and a DM-edited house title pass on as stored', () => {
+    const [ivo, jon, kai] = SUCC_TOWN.before.npcs;
+    const [s1, s2, s3] = SUCC_TOWN.after.npcs;
+    expect([s1.role, s2.role, s3.role]).toEqual(['Smith', 'the miller', 'the bailiff']);
+    expect(s1.institution.title).toBe('Smith');
+    expect(s2.institution, 'a card with no rewrite: its house passes on as it was').toBe(jon.institution);
+    expect(s3.institution.title, 'a DM-edited house title passes on unchanged').toBe('The Reeve of the Marches');
+    expect(ivo.institution.title, 'the ousted card itself is not rewritten').toBe('Spy');
+    expect(Object.keys(s1).filter((k) => k === '_userEdits'), 'the successor carries no ledger').toEqual([]);
+  });
+
+  it('D-10c: the successor\'s replaced role is served on no surface', async () => {
+    const stored = JSON.stringify(SUCC_TOWN.before);
+    const server = await whole.dossier('close-reach');
+    const client = JSON.parse(JSON.stringify(toPublicSafe(SUCC_TOWN.after)));
+    const party = projectShareVeil(toPublicSafe(SUCC_TOWN.after), writeShareVeil({}, []));
+    const preview = recordWithRoleTitlesFollowed(SUCC_TOWN.after);
+    for (const [rec, side] of [[server, 'server'], [client, 'client'], [party, 'party link'], [preview, 'preview']]) {
+      const card = rec.npcs.find((c) => c.role === 'Smith');
+      expect(card.institution.title, side).toBe('Smith');
+      expectPresentThenAbsent(stored, JSON.stringify(rec.npcs), '"Spy"', `the replaced role in a title home, ${side}`);
+    }
+    expect(sorted(server)).toBe(sorted(client));
   });
 
   it('server == client (toPublicSafe) on the town and on born towns of the line', async () => {
