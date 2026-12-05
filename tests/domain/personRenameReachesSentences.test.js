@@ -352,17 +352,26 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
   it('READER 124d\'s four renames on V dp-village-98, through the writer: each new name written once', () => {
     const s = born.V98;
     expect(leafWith(s, 'how much is owed to Minghao Ma.').length, 'the premise: a keyed goal names Minghao Ma').toBe(1);
-    expect(leafWith(s, 'Daiyu Li\'s first post').length, 'the premise: a sentence holds Daiyu Li\'s possessive').toBe(1);
+    // RE-KEYED BY IDENTITY (LINE-REDS, the fifteenth chair's seat, 2026-12-05): THE CAUSE, pdfcure AR-24 (3079fdeecc: a mentor tie is
+    // written elder first), bisected 9ef2cdc3a (green) -> 9d8a1b64ac (red). Daiyu Li's two mentor ties in this town now print the elder
+    // first, so the line that held her possessive ("Gwon Wei vouched for Daiyu Li when nobody else would. Daiyu Li's first post came
+    // from that word.") reads the other way round, and her possessive now prints in the Minghao Ma tie (tie_npc_parish_church, the
+    // same ids): "Minghao Ma spent seven years at Daiyu Li's side. … through Daiyu Li's door." The same town, the same person, the
+    // same form (her plain possessive, twice in one sentence), so the arm reads that line; every assertion is unchanged in kind. The
+    // tie is also the town's prominent relationship, so the sentence is stored twice (the tie's description, prominentRelationship.full).
+    expect(leafWith(s, 'at Daiyu Li\'s side').length, 'the premise: a sentence holds Daiyu Li\'s possessive (the tie and the prominent tie)').toBe(2);
     const old = judge(s, 'Minghao Ma', 'Old Minghao Ma', 'Odalric Venn').got;
     expect(leafWith(old, 'how much is owed to'), 'Old Minghao Ma, once').toEqual(['Make sure no one else learns how much is owed to Old Minghao Ma.']);
     const second = judge(s, 'Minghao Ma', 'Minghao Ma II', 'Odalric Venn').got;
     expect(leafWith(second, 'how much is owed to'), 'Minghao Ma II, once').toEqual(['Make sure no one else learns how much is owed to Minghao Ma II.']);
-    const elder = judge(s, 'Minghao Ma', 'Minghao Ma (the elder)', 'Odalric Venn (the elder)').got;
+    // the bracket's arm reads the person whose possessive prints (re-keyed with the line above: before AR-24 it was Minghao Ma's, at
+    // the same tie read the other way round; at the tip Minghao Ma's possessive prints nowhere in this town)
+    const elder = judge(s, 'Daiyu Li', 'Daiyu Li (the elder)', 'Odalric Venn (the elder)').got;
     expect(leafWith(elder, 'the elder) the elder'), 'no possessive rewritten twice').toEqual([]);
-    expect(leafWith(elder, 'Minghao Ma the elder\'s').length, 'the possessive, written once in the generator\'s stripped form').toBeGreaterThan(0);
+    expect(leafWith(elder, 'Daiyu Li the elder\'s').length, 'the possessive, written once in the generator\'s stripped form').toBeGreaterThan(0);
     const sir = judge(s, 'Daiyu Li', 'Sir Daiyu Li (the elder)', 'Odalric Venn (the elder)').got;
-    expect(leafWith(sir, 'first post'), 'Sir Daiyu Li the elder\'s, once').toEqual([leafWith(s, 'Daiyu Li\'s first post')[0]
-      .replace('vouched for Daiyu Li when', 'vouched for Sir Daiyu Li (the elder) when').replace('Daiyu Li\'s first post', 'Sir Daiyu Li the elder\'s first post')]);
+    expect(leafWith(sir, 'spent seven years at'), 'Sir Daiyu Li the elder\'s, once').toEqual(leafWith(s, 'at Daiyu Li\'s side')
+      .map((t) => t.replace('at Daiyu Li\'s side', 'at Sir Daiyu Li the elder\'s side').replace('through Daiyu Li\'s door', 'through Sir Daiyu Li the elder\'s door')));
   });
   it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (36 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
     /** @type {string[]} */ const faults = [];
