@@ -1948,3 +1948,13 @@ PDF-CURE stopped AR-14e at its third condition: the 14 false "workshop" printing
 Ruling: the stop is NEW ON THE RELEASE (production prints the sentence in 0), so under the closed list it is cured if the cure is contained. Option (a): the STALLED pool (DS-GEN-18) in `src/domain/display/stateProse/generalStateProse.js :: stalledChain` reads only a chain whose need family is a craft family, from the field the chain already carries. Conditions: the needLabel split measured first and clean (14 out, 19 in); the need family a stable field on every chain; the paragraph reads whole with the sentence withheld (two of the 14 quoted before and after); no new words; the 19 true lines byte-equal. Any condition failing: STOP, and the 14 of 600 (2.3%) become a named limit with PDF-CURE's join sha staying 2dfac1f63c.
 
 PDF-CURE's branch `lane/pdf-cure-2026-12-04` stands at 2dfac1f63c (AR-27 6dfa77c10d, AR-7c d0c22376be, AR-14d named not built). CLOSE 2 does not merge it until PDFCURE DONE.
+
+## 01:52 UTC on 2026-12-05: AR-14e, second ruling: the craft families only; two true lines withheld and named
+
+PDF-CURE measured the split and stopped at condition 4: 14 of 14 non-workshops fall outside the craft families, but only 17 of the 19 true lines fall inside. `furs_north` (2, a furrier's district) carries "Trade & Entrepôt", the same family as `caravan_trade`. `needLabel` is present on all 8,101 chains of the 600 births, so the field is stable. Nothing built; sha still 2dfac1f63c.
+
+Its three options: (a') the families plus a named chain; (a'') a hand-kept list of non-workshop chain ids; (b) a named limit.
+
+Ruling: build (a) as first ruled, by the two craft families only (Manufacturing & Crafts, Raw Materials & Fuel), no chain list. The two errors are not the same size: a "workshop" sentence about a garrison is a false line a reader can see; a furrier's district with no workshop sentence is a true line not printed, which no reader can tell. The family test errs on the safe side and needs no second hand-kept list. The 2 of 600 withheld `furs_north` lines are NAMED (STATE and the veto list: "a stalled fur trade no longer gets the workshop sentence"). The paragraph check (step 3) is still a stop condition; if it dangles, the 14 of 600 are a named limit.
+
+Correction of my own label: my first AR-14e message to the seat was stamped 01:52 UTC; the clock read 01:49.
