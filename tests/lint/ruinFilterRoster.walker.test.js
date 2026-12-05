@@ -83,6 +83,7 @@ const COMPLIANT_RE = /institutionRoster|_worldPulseInactive/;
 const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // SURVEY S-A-2 (2026-11-28): a COPY of every house, ruins included, each carrying the description its page prints; aggregates nothing
   'src/domain/display/printRecord.js': 'display — the print copy of the roster (every house as stored, its description re-answered); no count, no provider read',
+  'src/domain/display/playersFeedAtRest.js': 'name-lookup (PLAYER-FILES, 2026-12-05; for the chair to rule) — a file made for players is made from the same record as the players\' page at rest: it compares the house names of the owner\'s record with those of the record at rest, to know which a line may not name; it sums nothing and credits no capacity, and a ruined house hidden at rest is hidden all the same, so a live filter would let a ruined one through',
   'src/domain/display/institutionDescShown.js': 'name-lookup (RULED EXEMPT BY THE CHAIR, 2026-11-28, the category of impairedListShown.js and edit/pools.js) — S-A-5: finds the roster rows of the houses whose DM-edited description it reads (by catalogue id + name), so a copy of a house prints the DM\'s words; it sums nothing and credits no capacity; it counts a ruined house\'s identity too, which keeps the fail-closed rule (an identity two houses share, ruined or live, answers neither)',
   // ── delegates: routes the roster through a helper that already filters ──────────
   'src/domain/worldPulse/navalStrength.js': 'delegates — navalLayer.isStanding filters _worldPulseInactive/status',
