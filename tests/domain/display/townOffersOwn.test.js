@@ -3,6 +3,7 @@
 // lets open ground go to whoever works it. Each condition is pinned both ways.
 import { describe, expect, it } from 'vitest';
 import { townOffersOf } from '../../../src/domain/display/townOffers.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 import { seatVacantOf } from '../../../src/domain/seat/seatCircumstances.js';
 import { SIEGE_ARCHETYPE } from '../../../src/domain/facts/siegeMotion.js';
 
@@ -49,9 +50,12 @@ describe('the OWN rows', () => {
 
   it('no line prints a price; the lord\'s row never says buy, the claim names no seller', () => {
     const rows = townOffersOf(town('city', ['City hall', "Lord's steward", 'Village headman'])).filter((r) => r.derived);
+    expect(rows.map((r) => r.name)).toEqual(['Land tenancy', 'Land claims', 'Property sales', 'Building permits']);
+    // anchored: the exact four rows are asserted on the line above, so the loop below reads every line they print
     for (const r of rows) expect(r.desc, r.name).not.toMatch(/\d|coin|gold|silver|price/i);
     const tenancy = rows.find((r) => r.name === 'Land tenancy');
-    expect(tenancy?.desc).toBeTruthy();
+    expect(tenancy?.desc).toContain('from the lord');
+    // anchored: the line above asserts the tenancy's own wording is the one read here
     expect(tenancy?.desc).not.toMatch(/\bbuy\b/i);
   });
 });

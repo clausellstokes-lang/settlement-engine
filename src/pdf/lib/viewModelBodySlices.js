@@ -298,7 +298,7 @@ export function servicesSlice(active) {
     totals,
     // Computed (expected-for-tier minus available) — the engine doesn't emit
     // this; the web ServicesTab derives it the same way.
-    notableAbsences: deriveNotableAbsences(s?.tier, servicesShownOf(s, { audience: 'owner' })),
+    notableAbsences: deriveNotableAbsences(s?.tier, /** @type {Record<string, unknown>} */ (servicesShownOf(s, { audience: 'owner' }) || {})),
   };
 }
 

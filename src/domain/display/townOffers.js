@@ -93,9 +93,9 @@ function storedOffersOf(services) {
   for (const [category, list] of lists) {
     if (!Array.isArray(list)) continue;
     for (const row of list) {
-      const name = typeof row === 'string' ? row : row && typeof row === 'object' ? str(/** @type {any} */ (row).name) : '';
+      const r = row && typeof row === 'object' ? /** @type {Record<string, unknown>} */ (row) : {};
+      const name = typeof row === 'string' ? row : str(r.name);
       if (!name) continue;
-      const r = typeof row === 'object' ? /** @type {any} */ (row) : {};
       out.push(Object.freeze({
         name,
         desc: str(r.desc),
@@ -123,8 +123,8 @@ function housesOf(record) {
   /** @type {Map<string, Record<string, unknown>>} */
   const out = new Map();
   if (!record || typeof record !== 'object') return out;
-  for (const inst of liveInstitutions(/** @type {any} */ (record))) {
-    const name = str(/** @type {any} */ (inst).name);
+  for (const inst of liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (record))) {
+    const name = str(/** @type {Record<string, unknown>} */ (inst).name);
     if (name && !out.has(name)) out.set(name, /** @type {Record<string, unknown>} */ (inst));
   }
   return out;
@@ -133,7 +133,7 @@ function housesOf(record) {
 /** @param {unknown} record @returns {string} the venture house's name, or '' */
 function ventureNameOf(record) {
   try {
-    const venture = ventureHouseOf(/** @type {any} */ (record));
+    const venture = ventureHouseOf(/** @type {Parameters<typeof ventureHouseOf>[0]} */ (record));
     return venture && typeof venture.name === 'string' ? venture.name : '';
   } catch {
     return '';
@@ -149,18 +149,17 @@ function holdsOf(record) {
   const out = new Set();
   /** @param {string} name @param {() => unknown} read */
   const check = (name, read) => { try { if (read()) out.add(name); } catch { /* a reader that cannot read holds nothing */ } };
-  const r = /** @type {any} */ (record);
-  check('seatVacant', () => seatVacantOf(r));
-  check('occupied', () => seatCircumstancesOf(r).includes('occupation'));
-  check('underSiege', () => siegeMotionOf(r));
-  check('faithContested', () => stressTypesOf(r).has('religious_conversion'));
+  check('seatVacant', () => seatVacantOf(/** @type {Parameters<typeof seatVacantOf>[0]} */ (record)));
+  check('occupied', () => seatCircumstancesOf(/** @type {Parameters<typeof seatCircumstancesOf>[0]} */ (record)).includes('occupation'));
+  check('underSiege', () => siegeMotionOf(/** @type {Parameters<typeof siegeMotionOf>[0]} */ (record)));
+  check('faithContested', () => stressTypesOf(record).has('religious_conversion'));
   return out;
 }
 
 /** @param {unknown} record @returns {boolean} */
 function magicWorks(record) {
   try {
-    return magicOf(/** @type {any} */ (record)).functions !== false;
+    return magicOf(/** @type {Parameters<typeof magicOf>[0]} */ (record)).functions !== false;
   } catch {
     return false;
   }
@@ -182,7 +181,7 @@ function magicWorks(record) {
 function mayBear(audience, stored, house, inst, category) {
   const own = stored.filter((r) => r.institution === house);
   const criminalOwn = own.some((r) => r.category === 'criminal');
-  if (audience === 'owner') return category !== 'criminal' || criminalOwn || (!!inst && isCriminalInstitution(/** @type {any} */ (inst)));
+  if (audience === 'owner') return category !== 'criminal' || criminalOwn || (!!inst && isCriminalInstitution(/** @type {Parameters<typeof isCriminalInstitution>[0]} */ (inst)));
   return own.length > 0 && (category !== 'criminal' || criminalOwn);
 }
 
@@ -208,7 +207,7 @@ function derivedOffersOf(record, stored, audience) {
   const out = [];
   // A row whose line names a fact (the priest's church) prints only where the town's own facts hold it.
   const admitted = new Set(filterDeclared(DERIVED_OFFERS, {
-    facts: () => factsOf(/** @type {any} */ (record)), poolId: 'townOffers:derived', surface: 'services', drawKind: 'A',
+    facts: () => factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (record)), poolId: 'townOffers:derived', surface: 'services', drawKind: 'A',
   }));
   const holds = holdsOf(record);
   /** @type {Set<string>} */
@@ -271,7 +270,7 @@ export function townOffersFamily(record, family, { audience = 'player' } = {}) {
  * ('player', and any call that names no page).
  * @param {unknown} record
  * @param {{ audience?: 'owner' | 'player' }} [options]
- * @returns {any}
+ * @returns {unknown} the category map, or what the record holds where nothing is derived
  */
 export function servicesShownOf(record, { audience = 'player' } = {}) {
   const services = servicesOfRecord(record);

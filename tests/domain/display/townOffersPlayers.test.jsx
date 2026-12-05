@@ -9,6 +9,7 @@ import { projectShareVeil, writeShareVeil } from '../../../src/domain/display/ga
 import { entityIdFor } from '../../../src/domain/dossier/entityLinks.js';
 import { servicesShownOf, townOffersOf } from '../../../src/domain/display/townOffers.js';
 import { ServicesTab } from '../../../src/components/new/tabs/ServicesTab.jsx';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 afterEach(cleanup);
 
@@ -47,7 +48,7 @@ describe('the players\' page', () => {
     const names = shownNames(pageOf());
     expect(names).toContain('Spell scrolls');
     expect(names).toContain('Performer hire');
-    expect(names).not.toContain('Thief hire');
+    expectAbsentWithAnchor(names, 'Thief hire', 'Performer hire');
     // the same rule on the owner's own record prints the thief
     expect(shownNames(owner())).toContain('Thief hire');
   });
@@ -56,15 +57,15 @@ describe('the players\' page', () => {
     const page = pageOf([{ address: `field:institution:${idOf(COLLEGE)}:services`, hidden: true }]);
     const names = shownNames(page);
     expect(names).toContain('Spell scrolls');
-    expect(names).not.toContain('Performer hire');
-    expect(townOffersOf(page).map((r) => r.name)).not.toContain('Performer hire');
+    expectAbsentWithAnchor(names, 'Performer hire', 'Spell scrolls');
+    expectAbsentWithAnchor(townOffersOf(page).map((r) => r.name), 'Performer hire', 'Spell scrolls');
   });
 
   it('a criminal house shown with the criminal services category still hidden gets no criminal row', () => {
     const page = pageOf(SHOW_CHAPTER);
     expect(page.institutions.map((i) => i.name)).toContain(CHAPTER.name);
     expect(shownNames(page)).toContain('Rumour trading');
-    expect(shownNames(page)).not.toContain('Thief hire');
+    expectAbsentWithAnchor(shownNames(page), 'Thief hire', 'Rumour trading');
   });
 
   it('a criminal house and the criminal services category both shown: the thief prints', () => {
@@ -76,7 +77,7 @@ describe('the players\' page', () => {
     const { container } = render(<ServicesTab services={page.availableServices} settlement={page} playerView publicDossier />);
     const text = container.textContent || '';
     expect(text).toContain('Spell scrolls');
-    expect(text).not.toContain('Performer hire');
-    expect(text).not.toContain('Thief hire');
+    expectAbsentWithAnchor(text, 'Performer hire', 'Spell scrolls');
+    expectAbsentWithAnchor(text, 'Thief hire', 'Spell scrolls');
   });
 });

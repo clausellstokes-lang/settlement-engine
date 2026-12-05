@@ -18,6 +18,7 @@ import { DERIVED_OFFERS } from '../../../src/data/townOffers.js';
 import {
   townOffersOf, townOffersFamily, servicesShownOf, offerFamiliesOfService,
 } from '../../../src/domain/display/townOffers.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 afterEach(() => { cleanup(); venture.name = null; });
 
@@ -65,7 +66,7 @@ describe('the BUY rows', () => {
   it('no row beside a stored row of its own family under the same house', () => {
     const rec = city();
     rec.availableServices.magic.push(row('Scrying (limited)', "Wizard's tower"));
-    expect(derivedNames(rec)).not.toContain("Spellcasting @ Wizard's tower");
+    expectAbsentWithAnchor(derivedNames(rec), "Spellcasting @ Wizard's tower", 'Spell scrolls @ Scroll scribe');
     expect(townOffersFamily(rec, 'spellcasting')).toBe(true);
   });
 
@@ -137,16 +138,14 @@ describe('the surfaces', () => {
     expect(owner).toContain('Spell scrolls');
     cleanup();
     const player = render(<ServicesTab services={rec.availableServices} settlement={rec} playerView />).container.textContent || '';
-    expect(player).toContain('Arcane identification');
-    expect(player).not.toContain('Spell scrolls');
+    expectAbsentWithAnchor(player, 'Spell scrolls', 'Arcane identification');
   });
 
   it('a page handed a record whose scribe prints no row of its own prints no scrolls', () => {
     const rec = city();
     rec.availableServices = { ...rec.availableServices, information: [] };
     const { container } = render(<ServicesTab services={rec.availableServices} settlement={rec} playerView />);
-    expect(container.textContent).toContain('Arcane identification');
-    expect(container.textContent).not.toContain('Spell scrolls');
+    expectAbsentWithAnchor(container.textContent || '', 'Spell scrolls', 'Arcane identification');
   });
 
   it('the house cards carry the row under its house', () => {
