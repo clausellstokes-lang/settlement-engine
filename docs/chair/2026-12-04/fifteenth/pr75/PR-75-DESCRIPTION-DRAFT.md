@@ -356,7 +356,7 @@ otherwise; the readers' confirmation is at the third join):
 **One more players'-page unit, from the security reader's read of D-13b** (GUARD-LINE; PAGE-CURE, on
 `lane/guard-line-2026-12-05`; the guarantee only)
 
-- **The guarantee:** on a players' page, three sentences of the defence card that are written for the game master
+- **The guarantee:** on a players' page, the sentences of the defence card that are written for the game master
   are answered on the houses the page itself shows; two towns whose pages show the same houses print the same
   sentences; where you show a house the sentence follows; where you hide it again the sentence goes. A line you
   edited yourself prints as you wrote it.
