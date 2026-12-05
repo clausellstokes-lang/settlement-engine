@@ -430,7 +430,9 @@ makes. Each count is its builder's, on 600 births at the defaults.
   the exports column the page prints. 334 of 600 towns change, that line only; 90 items take the column's own
   "(transit)" mark. "Exports: Medicinal herbs, Wild honey, Transit trade, Coal." → "Exports: Medicinal herbs, Wild
   honey, Coal."; "Exports: Furs and pelts." → "Exports: Furs and pelts (transit)." The price list reads the same list
-  (0 printed lines move; 37 towns print the section). The PDF at the defaults is byte-equal in 600 of 600. The PDF's
+  (0 printed lines move: at the defaults, with no campaign, the price section shows on no page, 0 of 600, and it
+  appears only on your page where a campaign moves a price; the PDF has no price list). The PDF at the defaults is
+  byte-equal in 600 of 600. The PDF's
   fallback chain table (the "killswitch" table: it prints only if the PDF's drawn chains are switched off, and they
   are on by default) drops an output the page does not print: "Grain & Bread · Running · OUT Baked goods" → "Grain &
   Bread · Running" (with the drawn chains switched off: 540 of 600 PDFs change, and 347 rows have no OUT cell).
@@ -478,8 +480,9 @@ makes. Each count is its builder's, on 600 births at the defaults.
   - **As built** (the rule is commit 0248f966a3; the lane's final is e32398b093), counted on 600 births at the
     defaults with the buy/hire lane's last commit and the Bardic college's row (question 21) merged in, against the
     same merge without the rule; your page and the shared page at rest move alike. 155 of 600 towns change: the
-    Exports column in 86 towns (121 entries); 174 chain cards (238 outputs); the price list in 65 towns (in 7 of
-    them the same goods in another order); "Local production" in 89 towns (101 entries). In the measure before the
+    Exports column in 86 towns (121 entries); 174 chain cards (238 outputs); the price list's quotes in 65 towns (in 7 of
+    them the same goods in another order; a count of what the list would quote, not of printed lines, since the
+    section shows on no page at the defaults); "Local production" in 89 towns (101 entries). In the measure before the
     final the leading export changed in no town of the 600; it is held by a built case (Silbersteig with the potion
     put first: the guide, the dossier, the PDF's summary and the cover all name "Medicinal herbs"). The earlier
     measure, before the build and before "ANY" (242 towns; 619 chain outputs and 172 exports), by the family
