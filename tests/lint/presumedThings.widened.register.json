@@ -3680,14 +3680,14 @@
    [
     "clergy",
     "family",
-    "Soldiers in {settlement} keep the faith's feast days like crusaders, and the priests' word carries the weight of the gar",
-    "514c8db34d435d7a"
+    "Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the priests' word carries the weight of ",
+    "e7f65489b189c832"
    ],
    [
     "clergy",
     "family",
-    "The church in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be ",
-    "3d28361f7d0de22b"
+    "The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be ",
+    "a8304ef3e8fbf8cd"
    ],
    [
     "clergy",
@@ -3698,8 +3698,8 @@
    [
     "clergy",
     "family",
-    "Priests and mages in {settlement} share authority: the church blesses the mages' work, and the mages' learning serves th",
-    "d11364183b413885"
+    "Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves th",
+    "9d2f957cbc75434f"
    ],
    [
     "clergy",
@@ -3722,44 +3722,44 @@
    [
     "temple",
     "implied",
-    "The church in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring a",
-    "009f169bc17f7ef9"
+    "The temple in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring a",
+    "f9cb8e0301c8bc62"
    ],
    [
     "temple",
     "implied",
-    "The church in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be ",
-    "3d28361f7d0de22b"
+    "The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be ",
+    "a8304ef3e8fbf8cd"
    ],
    [
     "temple",
     "implied",
-    "Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The church and the town's thieves share",
-    "9622b65942cafccb"
+    "Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The temple and the town's thieves share",
+    "731d4c6cd7457ca2"
    ],
    [
     "temple",
     "implied",
-    "Priests and mages in {settlement} share authority: the church blesses the mages' work, and the mages' learning serves th",
-    "d11364183b413885"
+    "Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves th",
+    "9d2f957cbc75434f"
    ],
    [
     "temple",
     "after-base: close-true",
-    "The church in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced from th",
-    "248f68a589794067"
+    "The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the ",
+    "0660a634f443974c"
    ],
    [
     "temple",
     "after-base: close-true",
-    "In {settlement} the church has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and",
-    "dac7d42ed1149cee"
+    "In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and",
+    "bbacb40112e0a509"
    ],
    [
     "clergy",
     "after-base: close-true",
-    "In {settlement} the church has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and",
-    "dac7d42ed1149cee"
+    "In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and",
+    "bbacb40112e0a509"
    ]
   ],
   "src/data/economicData.js": [
