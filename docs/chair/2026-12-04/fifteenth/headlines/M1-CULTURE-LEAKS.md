@@ -159,3 +159,29 @@ M1 is the natural next unit (the table already exists; only its cells are empty)
 5. **Composed paragraphs** (the arrival scene, the public prose blocks) are written whole at birth. A line seam cannot
    key them, so they need the birth pass (M2) or a sentence-level rewrite.
 6. **50 per culture, not 100:** the rates' error is about ±7 points a cell.
+
+## After unit CL (the floor and the tail): the claim of record, restated
+
+The same 550 births and the same harness, with one word list on both sides: `tools/m1Words.mjs` as it now stands, where
+"tithe(s)" is a church word. The BEFORE is the base 263d1572be; the AFTER is the CL tail's tip 9e99ec447a (CL-2,
+CL-3a declared, CL-3b), measured 2026-12-05. This restatement replaces the earlier "420 → 404", which was taken with the
+old list on both sides. On the new list, the base reads 421: it counts one more town, whose only foreign word is a tithe.
+
+| measure | before | after |
+|---|---|---|
+| births byte-equal | | 550 of 550 |
+| towns whose owner's page changed (and whose players' page changed) | | 161 (the same 161), no European town |
+| towns whose PDF state prose changed | | 0 |
+| non-European towns printing a church word in a house's description, owner's page | 114 | **0** |
+| the same, players' page | 114 | **0** |
+| of which a tithe (owner's page) | 38 | **0** |
+| towns with any foreign word of classes 1 to 4 | 421 | **405** |
+| worship class, towns (owner / players) | 407 / 403 | 376 / 364 |
+
+Not in CL's scope, and left for after the deploy: the tithe outside a description (the Economics tab's "Temple Tithes"
+row and the faith's state line "Tithes are collected"), the druids and the reeve in a description, and every class
+other than worship.
+
+The owner's page and the players' page now differ in **146 of the 550 towns (282 shown houses)**. Every one is a line of
+the CL table, and no European town is among them. The game master's page reads the declared "temple" line; the
+players' page reads the neutral twin, which reads no fact. Three examples are in `CL-WORDINGS.md`.
