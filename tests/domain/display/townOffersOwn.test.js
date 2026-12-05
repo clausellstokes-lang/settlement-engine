@@ -64,6 +64,46 @@ describe('the OWN rows', () => {
   });
 });
 
+describe('the land claim\'s fallback (BH-7): a rural place with no governing house claims its open ground by custom', () => {
+  /** A place whose houses print no row of their own (a farm with no menu). @param {string} tier @param {string[]} houses @param {object} [extra] */
+  const bare = (tier, houses, extra = {}) => ({ tier, config: { priorityMagic: 60 }, institutions: houses.map(house), availableServices: {}, ...extra });
+  const playersOwn = (rec) => townOffersOf(rec, { audience: 'player' }).filter((r) => r.derived && OWN.includes(r.name)).map((r) => `${r.name} @ ${r.institution}`);
+  const ownersOwn = (rec) => townOffersOf(rec, { audience: 'owner' }).filter((r) => r.derived && OWN.includes(r.name)).map((r) => `${r.name} @ ${r.institution}`);
+
+  it('the claim falls back to the common, then the farmland, then the subsistence farm', () => {
+    expect(owns(town('hamlet', ['Subsistence farming', 'Common grazing land']))).toEqual(['Land claims @ Common grazing land']);
+    expect(owns(town('village', ['Farmland', 'Subsistence farming']))).toEqual(['Land claims @ Farmland']);
+    expect(owns(town('thorp', ['Subsistence farming']))).toEqual(['Land claims @ Subsistence farming']);
+  });
+
+  it('a place whose governing house speaks for its land gains no second land row from the fallback', () => {
+    expect(owns(town('village', ['Village headman', 'Common grazing land']))).toEqual(['Land claims @ Village headman']);
+    expect(owns(town('village', ["Lord's steward", 'Common grazing land']))).toEqual(["Land tenancy @ Lord's steward"]);
+    expect(owns(town('village', ['Village reeve', 'Farmland']))).toEqual(['Land tenancy @ Village reeve']);
+    // a governing house held back by a condition still speaks for the land: nothing falls back
+    expect(owns(town('village', ["Lord's steward", 'Farmland'], { stress: [{ type: 'succession_void' }] }))).toEqual([]);
+  });
+
+  it('land tenancy never falls back, and nothing falls back above a village', () => {
+    expect(owns(town('town', ['Farmland', 'Common grazing land']))).toEqual([]);
+    const rows = townOffersOf(town('thorp', ['Subsistence farming'])).filter((r) => r.derived).map((r) => r.name);
+    expect(rows).toEqual(['Land claims']);
+  });
+
+  it('no claim under siege or in an occupied place', () => {
+    expect(owns(town('hamlet', ['Common grazing land'], { stress: [{ type: 'occupied' }] }))).toEqual([]);
+    expect(owns(town('hamlet', ['Common grazing land'], SIEGE))).toEqual([]);
+  });
+
+  it('the players\' page prints the claim only under a land house that shows a row of its own', () => {
+    const farm = bare('thorp', ['Subsistence farming']);
+    expect(ownersOwn(farm)).toEqual(['Land claims @ Subsistence farming']);
+    expect(playersOwn(farm)).toEqual([]);
+    const common = { ...bare('hamlet', ['Common grazing land']), availableServices: { food: [{ name: 'Pasturage', institution: 'Common grazing land' }] } };
+    expect(playersOwn(common)).toEqual(['Land claims @ Common grazing land']);
+  });
+});
+
 describe('the conditions, each both ways', () => {
   it('an empty seat: no land or property row from the seat, and the read is the narrow one', () => {
     const base = town('city', ['City hall', "Lord's steward"]);

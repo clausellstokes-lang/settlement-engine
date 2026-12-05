@@ -185,6 +185,15 @@ function mayBear(audience, stored, house, inst, category) {
   return own.length > 0 && (category !== 'criminal' || criminalOwn);
 }
 
+/** The sizes a land row may fall back in (BH-7): a thorp, a hamlet, a village. */
+const RURAL = new Set(['thorp', 'hamlet', 'village']);
+
+/**
+ * THE HOUSES THAT GOVERN LAND: every bearer of a land row from a governing house (tenancy and claims). Where any of them
+ * stands live, the place's land is spoken for by it, and no row falls back to a land house (BH-7).
+ */
+const LAND_GOVERNORS = Object.freeze(DERIVED_OFFERS.filter((d) => d.key === 'land_tenancy' || d.key === 'land_claims').flatMap((d) => d.bearers));
+
 /**
  * The rows DERIVED at print (`data/townOffers.js :: DERIVED_OFFERS`). A row never comes from a ruined house or from
  * the house the page names a failed or failing venture. Three rules hold for every row:
@@ -210,6 +219,7 @@ function derivedOffersOf(record, stored, audience) {
     facts: () => factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (record)), poolId: 'townOffers:derived', surface: 'services', drawKind: 'A',
   }));
   const holds = holdsOf(record);
+  const rural = RURAL.has(str(/** @type {{ tier?: unknown }} */ (record).tier));
   /** @type {Set<string>} */
   const printed = new Set();
   for (const def of DERIVED_OFFERS) {
@@ -218,8 +228,11 @@ function derivedOffersOf(record, stored, audience) {
     if ((def.notWhere || []).some((h) => holds.has(h))) continue;
     if (def.yieldsTo && printed.has(def.yieldsTo)) continue;
     if (names.has(def.name.toLowerCase())) continue;
-    const bearer = def.bearers.find((b) => houses.has(b) && b !== venture && mayBear(audience, stored, b, houses.get(b), def.category)
-      && !stored.some((r) => r.institution === b && r.families.includes(def.family)));
+    /** @param {string} b */
+    const may = (b) => houses.has(b) && b !== venture && mayBear(audience, stored, b, houses.get(b), def.category)
+      && !stored.some((r) => r.institution === b && r.families.includes(def.family));
+    const bearer = def.bearers.find(may)
+      ?? (def.fallback && rural && !LAND_GOVERNORS.some((g) => houses.has(g)) ? def.fallback.find(may) : undefined);
     if (!bearer) continue;
     names.add(def.name.toLowerCase());
     printed.add(def.key);

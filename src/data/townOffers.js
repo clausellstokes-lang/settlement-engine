@@ -106,7 +106,8 @@ export const OFFER_FAMILIES = Object.freeze({
 /**
  * @typedef {{ key: string, name: string, desc: string, category: string, family: string,
  *   bearers: ReadonlyArray<string>, needsMagic: boolean, soldAs?: ReadonlyArray<string>,
- *   needs?: ReadonlyArray<string>, notWhere?: ReadonlyArray<OfferHold>, yieldsTo?: string }} DerivedOffer
+ *   needs?: ReadonlyArray<string>, notWhere?: ReadonlyArray<OfferHold>, yieldsTo?: string,
+ *   fallback?: ReadonlyArray<string> }} DerivedOffer
  */
 
 /**
@@ -134,6 +135,8 @@ const holds = (...names) => Object.freeze(names);
  *   soldAs     — stored menu rows that already sell the same family (the row yields beside them, rule (a))
  *   notWhere   — the town's conditions that hold it back (`OfferHold`)
  *   yieldsTo   — another derived row's key: where that row prints in the town, this one does not
+ *   fallback   — houses that bear the row, in order, only in a thorp, hamlet or village where no house of the land rows'
+ *                own bearers stands (`LAND_GOVERNORS` in the reader)
  *   needs      — the facts its line names (`domain/facts/factVocabulary.js` atoms: travellers on an open route, the
  *                caravans' house, a lord above the land, a church), admitted through
  *                `domain/facts/drawDeclared.js :: filterDeclared` on the town's own facts
@@ -216,6 +219,9 @@ export const DERIVED_OFFERS = Object.freeze([
     category: 'legal', family: 'land_claims',
     bearers: namesOf({ 'Village headman': 1, 'Village elder': 1, 'Informal elder consensus': 1, 'Household elder': 1, 'Head-of-household consensus': 1 }),
     needsMagic: false, notWhere: holds('underSiege', 'occupied'),
+    // A rural place with no governing house that bears a land row lets its open ground go by custom all the same: the
+    // claim prints under the place's own land house, in this order (BH-7).
+    fallback: namesOf({ 'Common grazing land': 1, 'Farmland': 1, 'Subsistence farming': 1 }),
   }),
   Object.freeze({
     key: 'property_sales', name: 'Property sales', desc: 'Buy or lease a house or shop.',
