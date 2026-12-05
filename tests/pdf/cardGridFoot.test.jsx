@@ -56,6 +56,13 @@ const TOWNS = [
   ['metropolis', 'pdffoot-metropolis-4'],
   ['town', 'house-look-1'],
 ];
+// The Power Structure arm adds the three census towns whose "Who really runs this" callout sank at the foot.
+const POWER_TOWNS = [
+  ...TOWNS,
+  ['city', 'pdffoot-city-5'],
+  ['metropolis', 'pdffoot-metropolis-1'],
+  ['metropolis', 'pdffoot-metropolis-5'],
+];
 
 const SLACK = 0.5; // points: a rounding margin, far below one line (~10pt)
 const lineText = (n) => (n.lines || []).map((l) => l.string).join(' ');
@@ -91,35 +98,46 @@ async function townOf(settType, seed) {
   const { printRecordOf } = await import('../../src/domain/display/printRecord.js');
   const { printedQuotesOf } = await import('../../src/domain/voices/voicePlan.js');
   const { buildViewModel } = await import('../../src/pdf/lib/viewModel.js');
+  const { buildPrintProse } = await import('../../src/domain/display/stateProse/printProse.js');
+  const { governanceStressTypesOf } = await import('../../src/domain/display/governanceAccount.js');
+  const { resolvePrimaryStress } = await import('../../src/generators/stressPriority.js');
   // As utils/generateSettlementPDF.js hands SettlementPDF the owner's record, and SettlementPDF builds its view model.
   const settlement = printRecordOf(
     normalizeSettlement(generateSettlementPipeline({ ...DEFAULT_CONFIG, settType }, null, { seed, customContent: {} })),
     { audience: 'owner' },
   );
   const vm = buildViewModel({ settlement, phase: 'draft', dmView: true });
-  const town = { settlement, vm, voices: printedQuotesOf(settlement, { customTraditions: null }) };
+  const town = {
+    settlement,
+    vm,
+    voices: printedQuotesOf(settlement, { customTraditions: null }),
+    // The Power Structure chapter's two caller-built props, built as utils/generateSettlementPDF.js builds them: its
+    // prose changes the chapter's height, and so where the DM's callout meets the foot.
+    stateProse: buildPrintProse(settlement, { worldState: null, faithUnlocked: false }),
+    primaryStress: resolvePrimaryStress(governanceStressTypesOf(settlement)),
+  };
   towns.set(seed, town);
   return town;
 }
 
-async function layOut(Chapter, { settlement, vm, voices }) {
+async function layOut(Chapter, { settlement, vm, voices, stateProse, primaryStress }) {
   let layout = null;
   const doc = React.createElement(
     Document,
     { onRender: (p) => { layout = p._INTERNAL__LAYOUT__DATA_; } },
-    React.createElement(Chapter, { settlement, narrativeMode: vm.narrativeMode, vm, voices }),
+    React.createElement(Chapter, { settlement, narrativeMode: vm.narrativeMode, vm, voices, stateProse, primaryStress }),
   );
   await renderToBuffer(doc);
   return layout;
 }
 
-/** One grid's arm: every town's chapter laid out, every unbreakable card's texts judged. */
-async function armOf(exportName) {
+/** One arm: every town's chapter laid out, every unbreakable view's texts judged. */
+async function armOf(exportName, towns = TOWNS) {
   const mod = await import(`../../src/pdf/sections/${exportName}.jsx`);
   const faults = [];
   let cards = 0;
   let texts = 0;
-  for (const [settType, seed] of TOWNS) {
+  for (const [settType, seed] of towns) {
     const town = await townOf(settType, seed);
     const seen = squeezedTexts(await layOut(mod[exportName], town));
     cards += seen.cards;
@@ -130,7 +148,7 @@ async function armOf(exportName) {
 }
 
 // Two plain tests, not a table: tests/lint/sovereigntyLightingContract.walker.test.js freezes the files that park on `each`.
-describe('PDF-FOOT: no card in a two-card grid is squeezed at a page foot', () => {
+describe('PDF-FOOT: no card or callout row is squeezed at a page foot', () => {
   test('Institutions: every card keeps the height its lines need, over seven towns', async () => {
     const { faults, cards, texts } = await armOf('Institutions');
     // The walk saw the cards it judges: a chapter that stopped printing them cannot pass by having nothing to read.
@@ -142,6 +160,17 @@ describe('PDF-FOOT: no card in a two-card grid is squeezed at a page foot', () =
   test('Notable NPCs: every card keeps the height its lines need, over seven towns', async () => {
     const { faults, cards, texts } = await armOf('NotableNPCs');
     expect(cards).toBeGreaterThan(TOWNS.length);
+    expect(texts).toBeGreaterThan(cards);
+    expect(faults).toEqual([]);
+  }, 300_000);
+
+  // THE DM'S CALLOUT (src/pdf/sections/WhoRunsThisTown.jsx): its breakable Callout sat alone inside one extra View. When
+  // that View began so near the foot that none of the Callout's children fit, the same library branch kept the WHOLE
+  // Callout on the page inside a View cut to the space left: its unbreakable rows (Head / Second / Third, the boosts)
+  // were laid out at no height and printed over each other, past the page's edge (city-5).
+  test('Power Structure: the DM\'s callout rows keep the height their lines need, over ten towns', async () => {
+    const { faults, cards, texts } = await armOf('PowerStructure', POWER_TOWNS);
+    expect(cards).toBeGreaterThan(POWER_TOWNS.length);
     expect(texts).toBeGreaterThan(cards);
     expect(faults).toEqual([]);
   }, 300_000);
