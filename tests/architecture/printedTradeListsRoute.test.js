@@ -41,7 +41,7 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   // ROUTES 3 (the import side, scanned from here on)
   ['src/pdf/lib/viewModel.js', 'primaryImports:     ec?.primaryImports || []', 'a CARRIER, not a print: the view model carries the record (the PDF\'s Imports print tradeListsAsPrinted)'],
   ['src/pdf/sections/ResourcesProduction.jsx', '`primaryImports` key was never consulted, so the depleted-resources', 'a comment inside a JSX block, not a read'],
-  ['src/components/new/generalDeskRead.js', 'primaryImports: eco.primaryImports,', 'DS-GEN-18\'s bought-in reading (generalStateProse.js :: boughtGood): found by ROUTES 3, reported to the chair, not in its routes'],
+  ['src/components/new/generalDeskRead.js', 'primaryImports: tradeListsAsPrinted(', 'DS-GEN-18\'s reading BY ITS NAME: its value is the page\'s printed import list (ROUTES 4)'],
 ]);
 
 /** @param {string} dir @returns {string[]} */

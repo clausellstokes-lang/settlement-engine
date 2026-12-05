@@ -676,3 +676,26 @@ Done; CLOSE 2 takes this tip last at the join.
   files); the one the tip added (proseDrawnAnchors: this unit's literal anchors) is cured (anchors by `variantByVid`).
   Stored for the join's door, not refreshed: the lighting file count (one more test file), the census stamp above, and
   proseNumerics' EconomicsTab.jsx 436 -> 437 (ruled the door's at U3).
+- D-13b BUILT 78793d9b90. MS-1 ROUTES 4 (the chair's word "B", with its four conditions): DS-GEN-18's bought-in line
+  ("{settlement} brings in {good} from outside."; its siege form "... bought its {good} from outside, and since the siege
+  nothing has come in ...") keys on and names the page's import list, `tradeListsAsPrinted(...).arriving` (the list
+  before a siege's cut, which is what the siege form speaks of; the Imports column prints it where trade runs), on the
+  owner's page from the owner's record (`generalDeskRead.js` hands it under the reading's name) and on the players' page
+  from the SERVED record (`publicProseCompose.js :: general:economics` hands `importsFrom: ctx.servedRecord`; the print
+  prose reads the owner's). Reading (A), the list after the cut, was measured and ruled out: it traded 9 besieged towns'
+  true siege line for an unrelated one, or for none. MEASURED (base 78793d9b90; 600 at the defaults, 600 at the criminal
+  dial; the owner's page DM and player view, the party link at rest): 0 of 1,200 moved on any surface; the whole PDF 0 of
+  600. Every besieged town's siege line (8 + 8 besieged; 300 more built with a siege at the criminal dial, 167 of them
+  with a hidden house) names a good on the SERVED record's list: 5 + 1 + 80 named, 0 off it, on each surface; in no
+  besieged town does the served list differ from the owner's, so one was built (rc-r4s-21 Khānkot, a siege applied, an
+  import naming its hidden house put first): the served column withholds it, and the players' line names "grain", not
+  the house (on the base it named the house). Where the page's list is empty: no line outside an entrepôt; an
+  entrepôt's line reads whole and names no good (pdfcure-hamlet-0 Ringworth: "Some of what changes hands at Ringworth
+  came from somewhere else first."). Tests: `tests/components/pdfCureBoughtInRoutes.test.js` (5 arms; red on the base in
+  2: the players' page and the built siege); the standing source test's allowance for the reading's name. Mutants (each
+  red): the desk ignoring importsFrom; the public site handing the owner's record; the site handing nothing; reading A;
+  the desk back on the raw list.
+  Gates: the 197 test files importing the changed modules: 194 green; red, each red before this unit: the census stamp
+  arms of dossierStateProseProjection (4, D-13b's stored figure, for the join's door), dossierProseManifest (3) and
+  safetyReaderBytes (1). `tests/lint` whole: 34 arms in 19 files, the base's set arm for arm (the lighting count moves by
+  the one new test file, stored for the door). tsc and eslint clean on the changed files.

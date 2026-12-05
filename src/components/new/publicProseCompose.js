@@ -74,7 +74,8 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   }).overview],
   ['general:history', (s, publicDossier) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier }).history],
   ['general:viability', (s, publicDossier) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier }).viability],
-  ['general:economics', (s, publicDossier) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier }).economics],
+  // ROUTES 4: DS-GEN-18's bought-in line keys on and names the imports the SERVED page prints (D-13's rule)
+  ['general:economics', (s, publicDossier, ctx) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier, importsFrom: ctx?.servedRecord }).economics],
   // The Overview's identity line (the culture scope and "Governed by"): composed owner-side, since
   // the culture phrase reads fields the projection strips (overviewIdentity.js).
   ['overview:identity', (s, publicDossier) => {
