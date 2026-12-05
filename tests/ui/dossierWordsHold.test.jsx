@@ -3,9 +3,11 @@
  *
  * dossierWordsHold.test.jsx — THE DOSSIER LOOK'S BUILD GUARD (the fifteenth chair's R1, 2026-12-05). The register redesign
  * changes how every dossier tab is laid out and must not change WHAT any tab prints to any audience. For a fixed set of
- * towns this renders every content tab for three audiences — the owner's page; the players' page of a share carrying the
- * veil's mark (`lib/gallery.js :: atRestDossier`); the players' page of a share with no mark (the public projection
- * alone) — with PublicDossierView's props, opens every fold and every pill (each control whose `aria-expanded` is
+ * towns this renders every content tab for four page states — the owner's page; the players' page at rest of a row saved
+ * WITH its public-prose stamp (`publicProse.js :: withPublicProse` over `publicProseCompose.js :: composePublicProse`, then
+ * `toPublicSafe` and the default share veil); the same page of a row saved WITHOUT its stamp (`lib/saves.js`'s
+ * failed-compose path); and the gallery's page of an unmarked row (the public projection alone) — with
+ * PublicDossierView's props, opens every fold and every pill (each control whose `aria-expanded` is
  * false, clicked until none is left: Section and Collapsible bodies, InfoPill bodies, card drawers), and holds, per
  * (town, tab, audience), the multiset of the characters other than white space that the tab prints in text AND in the
  * attributes a reader is given (title, aria-label, aria-description, alt, placeholder). A re-layout, a re-nesting or a
@@ -31,8 +33,10 @@ import { cleanup, fireEvent, render } from '@testing-library/react';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { atRestDossier } from '../../src/lib/gallery.js';
 import { toPublicSafe, veilPublicPayload } from '../../src/domain/display/publicSafe.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import OverviewTab from '../../src/components/new/tabs/OverviewTab.jsx';
 import CrisisTab from '../../src/components/new/tabs/CrisisTab.jsx';
@@ -87,8 +91,18 @@ const TABS = {
 /** The owner's page and the players' pages (PublicDossierView: readOnly with no save → publicDossier; playerView). */
 const AUDIENCES = {
   owner: { props: { publicDossier: false, playerView: false }, voices: 'owner' },
-  players: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
-  playersUnmarked: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
+  playersStamped: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
+  playersUnstamped: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
+  galleryUnmarked: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
+};
+
+/** The page states' records (the security reader's recipe: tests/security/houseChosenClausesOnPlayersPage.test.jsx). */
+const saved = (s) => withPublicProse(s, composePublicProse(s));
+const RECORDS = {
+  owner: (s) => s,
+  playersStamped: (s) => projectShareVeil(toPublicSafe(saved(s)), writeShareVeil({}, [])),
+  playersUnstamped: (s) => projectShareVeil(toPublicSafe(s), writeShareVeil({}, [])),
+  galleryUnmarked: (s) => veilPublicPayload({ settlement: toPublicSafe(s, { full: false, memberOverrides: null }) }).settlement,
 };
 const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
 
@@ -117,11 +131,11 @@ function printed(container) {
   return { sha: createHash('sha256').update(key).digest('hex').slice(0, 16), words: (text.match(/\S+/g) || []).length };
 }
 
-async function cellsOf(settlement, players, playersUnmarked) {
+async function cellsOf(settlement) {
   /** @type {Record<string, [string, number, number]>} */
   const out = {};
   for (const [who, { props, voices }] of Object.entries(AUDIENCES)) {
-    const s = who === 'players' ? players : who === 'playersUnmarked' ? playersUnmarked : settlement;
+    const s = RECORDS[who](settlement);
     for (const [tab, mount] of Object.entries(TABS)) {
       const el = mount(s, props);
       if (!el) continue;
@@ -150,9 +164,7 @@ beforeAll(async () => {
   for (const size of SIZES) for (let i = 0; i < PER_SIZE; i++) {
     const seed = `look-words-${size}-${i}`;
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size }), null, { seed, customContent: {} });
-    const players = atRestDossier({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data: s, chronicle: [] }).settlement;
-    const playersUnmarked = veilPublicPayload({ settlement: toPublicSafe(s, { full: false, memberOverrides: null }) }).settlement;
-    now[seed] = await cellsOf(s, players, playersUnmarked);
+    now[seed] = await cellsOf(s);
     cells += Object.keys(now[seed]).length;
   }
   if (RECORD) writeFileSync(PINNED, `${JSON.stringify(now, null, 1)}\n`);
