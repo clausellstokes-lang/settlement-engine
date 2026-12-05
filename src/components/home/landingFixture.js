@@ -118,9 +118,9 @@ export const fixture = {
       {
         "axis": "Trade connectivity",
         "from": "adequate",
-        "to": "critical",
-        "tone": "danger",
-        "reason": "Wartime pressure disrupts trade flows. Trade route strain disrupts trade flows."
+        "to": "strained",
+        "tone": "warning",
+        "reason": "Wartime pressure disrupts trade flows. Criminal pressure disrupts trade flows."
       },
       {
         "axis": "Religious authority",
@@ -134,7 +134,7 @@ export const fixture = {
         "from": "adequate",
         "to": "strained",
         "tone": "warning",
-        "reason": "Criminal pressure erodes communal trust. Public legitimacy 33 colors trust."
+        "reason": "Criminal pressure erodes communal trust. Public legitimacy 35 colors trust."
       }
     ],
     "advance": [
@@ -157,22 +157,22 @@ export const fixture = {
         "text": "Religious conversion fracture is over, but it leaves sectarian memory, temple debt, ritual disputes behind."
       },
       {
-        "week": "Week 10",
+        "week": "Week 6",
         "season": "the spring of year 1",
-        "headline": "Uathach O'Neill shields their people",
-        "text": "Uathach O'Neill means to come through the crisis, and shielding their people is the road they have taken."
+        "headline": "Elder Council contests a rival's power",
+        "text": "In Cnocby, Elder Council and Religious Authorities are fighting for the same supporters."
       },
       {
-        "week": "Week 10",
+        "week": "Week 11",
         "season": "the spring of year 1",
-        "headline": "Crime takes hold of Cnocby",
-        "text": "Thieves and racketeers are working Cnocby's streets in the open."
+        "headline": "Étaín Sullivan shields their people",
+        "text": "Étaín Sullivan is shielding their people in a bid to protect their followers."
       },
       {
         "week": "Week 12",
         "season": "the spring of year 1",
-        "headline": "Cnocby's trade routes break down",
-        "text": "Caravans are passing Cnocby by, and its traders have little to sell."
+        "headline": "Crime takes hold of Cnocby",
+        "text": "Thieves and racketeers are working Cnocby's streets in the open."
       }
     ],
     "chronicle": [
@@ -191,7 +191,7 @@ export const fixture = {
       {
         "kind": "crime",
         "tone": "danger",
-        "week": "Week 10",
+        "week": "Week 12",
         "text": "Thieves and racketeers are working Cnocby's streets in the open."
       }
     ],
