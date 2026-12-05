@@ -3,10 +3,14 @@
  *
  * dossierWordsHold.test.jsx — THE DOSSIER LOOK'S BUILD GUARD (the fifteenth chair's R1, 2026-12-05). The register redesign
  * changes how every dossier tab is laid out and must not change WHAT any tab prints to any audience. For a fixed set of
- * towns this renders every content tab for the owner's page and for the players' page (the party link's projection,
- * `lib/gallery.js :: atRestDossier`, with PublicDossierView's props) and holds, per (town, tab, audience), the multiset of
- * the printed characters other than white space. A re-layout, a re-nesting or a moved paragraph leaves it equal; a word
- * added, removed or changed moves it.
+ * towns this renders every content tab for three audiences — the owner's page; the players' page of a share carrying the
+ * veil's mark (`lib/gallery.js :: atRestDossier`); the players' page of a share with no mark (the public projection
+ * alone) — with PublicDossierView's props, opens every fold and every pill (each control whose `aria-expanded` is
+ * false, clicked until none is left: Section and Collapsible bodies, InfoPill bodies, card drawers), and holds, per
+ * (town, tab, audience), the multiset of the characters other than white space that the tab prints in text AND in the
+ * attributes a reader is given (title, aria-label, aria-description, alt, placeholder). A re-layout, a re-nesting or a
+ * moved paragraph leaves it equal; a word added, removed or changed moves it. The record also lists, per cell, how many
+ * controls were opened, so a mount that appears or disappears is named.
  *
  * A word change the redesign is ALLOWED to make (the owner's veto list) is re-taken through the door with the change
  * named in the commit; nothing else moves it.
@@ -23,11 +27,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { act } from 'react';
 import { beforeAll, describe, expect, test } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render } from '@testing-library/react';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { atRestDossier } from '../../src/lib/gallery.js';
+import { toPublicSafe, veilPublicPayload } from '../../src/domain/display/publicSafe.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import OverviewTab from '../../src/components/new/tabs/OverviewTab.jsx';
 import CrisisTab from '../../src/components/new/tabs/CrisisTab.jsx';
@@ -79,26 +84,44 @@ const TABS = {
   faith: (s, a) => <FaithTab settlement={s} saveId={null} {...a} />,
 };
 
-/** The owner's page and the players' page (PublicDossierView: readOnly with no save → publicDossier; playerView). */
+/** The owner's page and the players' pages (PublicDossierView: readOnly with no save → publicDossier; playerView). */
 const AUDIENCES = {
   owner: { props: { publicDossier: false, playerView: false }, voices: 'owner' },
   players: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
+  playersUnmarked: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
 };
+const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
 
-/** The printed characters other than white space, as a sorted multiset; and the printed word count, for a reader. */
+/** Opens every control whose aria-expanded is false, each once, until none is left; returns how many it opened. */
+async function openEverything(container) {
+  const opened = new Set();
+  for (let round = 0; round < 12; round++) {
+    const closed = [...container.querySelectorAll('[aria-expanded="false"]')].filter((el) => !opened.has(el));
+    if (closed.length === 0) break;
+    for (const el of closed) {
+      opened.add(el);
+      await act(async () => { fireEvent.click(el); });
+    }
+  }
+  for (const d of container.querySelectorAll('details')) d.open = true;
+  return opened.size;
+}
+
+/** The printed characters other than white space (text and reader attributes), as a sorted multiset; and the word count. */
 function printed(container) {
-  const text = container.textContent || '';
+  const attrs = [...container.querySelectorAll('*')].flatMap((el) => READER_ATTRS.map((a) => el.getAttribute(a) || ''));
+  const text = `${container.textContent || ''} ${attrs.join(' ')}`;
   const counts = new Map();
   for (const ch of text.replace(/\s+/g, '')) counts.set(ch, (counts.get(ch) || 0) + 1);
   const key = [...counts.entries()].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([c, n]) => `${c}${n}`).join('\u0001');
   return { sha: createHash('sha256').update(key).digest('hex').slice(0, 16), words: (text.match(/\S+/g) || []).length };
 }
 
-async function cellsOf(settlement, players) {
-  /** @type {Record<string, [string, number]>} */
+async function cellsOf(settlement, players, playersUnmarked) {
+  /** @type {Record<string, [string, number, number]>} */
   const out = {};
   for (const [who, { props, voices }] of Object.entries(AUDIENCES)) {
-    const s = who === 'players' ? players : settlement;
+    const s = who === 'players' ? players : who === 'playersUnmarked' ? playersUnmarked : settlement;
     for (const [tab, mount] of Object.entries(TABS)) {
       const el = mount(s, props);
       if (!el) continue;
@@ -106,15 +129,16 @@ async function cellsOf(settlement, players) {
       await act(async () => {
         view = render(<VoicesAudience value={{ audience: voices, settlement: s, customTraditions: [] }}>{el}</VoicesAudience>);
       });
+      const mounts = await openEverything(view.container);
       const { sha, words } = printed(view.container);
-      out[`${tab}.${who}`] = [sha, words];
+      out[`${tab}.${who}`] = [sha, words, mounts];
       cleanup();
     }
   }
   return out;
 }
 
-/** @type {Record<string, Record<string, [string, number]>>} */
+/** @type {Record<string, Record<string, [string, number, number]>>} */
 const now = {};
 let cells = 0;
 beforeAll(async () => {
@@ -127,7 +151,8 @@ beforeAll(async () => {
     const seed = `look-words-${size}-${i}`;
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size }), null, { seed, customContent: {} });
     const players = atRestDossier({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data: s, chronicle: [] }).settlement;
-    now[seed] = await cellsOf(s, players);
+    const playersUnmarked = veilPublicPayload({ settlement: toPublicSafe(s, { full: false, memberOverrides: null }) }).settlement;
+    now[seed] = await cellsOf(s, players, playersUnmarked);
     cells += Object.keys(now[seed]).length;
   }
   if (RECORD) writeFileSync(PINNED, `${JSON.stringify(now, null, 1)}\n`);
@@ -144,7 +169,9 @@ describe('the dossier look changes the layout of every tab and no word any audie
     for (const [seed, row] of Object.entries(now)) {
       const was = pinned[seed] || {};
       for (const key of new Set([...Object.keys(row), ...Object.keys(was)])) {
-        if (was[key]?.[0] !== row[key]?.[0]) moved.push(`${seed} ${key} words ${was[key]?.[1] ?? '-'} -> ${row[key]?.[1] ?? '-'}`);
+        if (was[key]?.[0] !== row[key]?.[0] || was[key]?.[2] !== row[key]?.[2]) {
+          moved.push(`${seed} ${key} words ${was[key]?.[1] ?? '-'} -> ${row[key]?.[1] ?? '-'} opened ${was[key]?.[2] ?? '-'} -> ${row[key]?.[2] ?? '-'}`);
+        }
       }
     }
     console.log(`DOSSIER WORDS: ${Object.keys(now).length} towns, ${cells} cells, ${moved.length} moved`);
