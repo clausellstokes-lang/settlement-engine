@@ -143,6 +143,25 @@ export function resolveServiceCatalogKey(instName) {
   return resolvedKey;
 }
 
+/**
+ * THE ONE READING of a service row's toggle, shared by the roll loop and the empty-results fallback below (TOGGLES (a),
+ * 2026-12-05: the fallback had its own reading, `override ?? def.on`, which took the panel's exclude object
+ * `{ allow: false, … }` for "on" and gave an excluded row back to any house left with no row). The by-name key wins over
+ * the resolved catalogue key; with no override the row's authored `on` stands. `false` and `{ allow: false }` are off;
+ * `force` keeps a row whatever `allow` says.
+ * @param {Record<string, any>} overrides @param {string} instName @param {string} resolvedKey
+ * @param {string} svcName @param {{ on?: any }} def
+ * @returns {{ allow: any, force: any }}
+ */
+const serviceToggleOf = (overrides, instName, resolvedKey, svcName, def) => {
+  const override = overrides[`${instName}_service_${svcName}`] ?? overrides[`${resolvedKey}_service_${svcName}`],
+    toggle = override !== undefined ? override : def.on;
+  return {
+    allow: typeof toggle == 'object' ? (toggle.allow ?? true) : toggle,
+    force: typeof toggle == 'object' ? (toggle.force ?? false) : false,
+  };
+};
+
 // getServicesForInstitution
 // Key resolution precedence: a dedicated INSTITUTION_SERVICES entry (exact
 // name, case-insensitive) always wins; LOCALE_SERVICE_OVERRIDES only redirects
@@ -181,12 +200,7 @@ export const getServicesForInstitution = (
     sortedServices = Object.entries(serviceDefs).sort((a, b) => b[1].p - a[1].p);
   if (
     (sortedServices.forEach(([svcName, def]) => {
-      const overrideKeyByName = `${instName}_service_${svcName}`,
-        overrideKeyByResolved = `${resolvedKey}_service_${svcName}`,
-        override = overrides[overrideKeyByName] ?? overrides[overrideKeyByResolved],
-        toggle = override !== undefined ? override : def.on,
-        allow = typeof toggle == 'object' ? (toggle.allow ?? true) : toggle,
-        force = typeof toggle == 'object' ? (toggle.force ?? false) : false;
+      const { allow, force } = serviceToggleOf(overrides, instName, resolvedKey, svcName, def);
       if (!allow && !force) return;
       const rollThreshold = def.p * tierChance;
       // A-11 (soak 1000 row 7): a row that speaks of a catch names its pool's inland
@@ -213,10 +227,11 @@ export const getServicesForInstitution = (
     }),
     results.length === 0)
   ) {
+    // The fallback offers only a row the roll loop's own reading leaves on: an excluded row stays out, and a house whose
+    // every row is excluded keeps no row (TOGGLES (a)).
     const fallbackEntry = sortedServices.find(([svcName, def]) => {
-      const overrideKeyByName = `${instName}_service_${svcName}`,
-        overrideKeyByResolved = `${resolvedKey}_service_${svcName}`;
-      return overrides[overrideKeyByName] ?? overrides[overrideKeyByResolved] ?? def.on;
+      const { allow, force } = serviceToggleOf(overrides, instName, resolvedKey, svcName, def);
+      return allow || force;
     });
     fallbackEntry &&
       results.push({
