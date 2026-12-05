@@ -4095,3 +4095,51 @@ at about 18:28 UTC. The label was estimated instead of read from the clock, agai
   in it. Three-hour box. Detail by message only.
 - **Seats now:** CLOSE 2 (third join, Part 1 running), READER CLOSE, ACCEPT A and B (waiting), PAGE-CURE
   (FIGURES), SCRUB, PLAYER-FILES, POWER-WORDS (measure), PDF-FOOT, LOOK-SAMPLES, PRICE-NAMES, LOG-MASK.
+
+## Two corrections to this record, and the measures behind them (19:29 UTC on 2026-12-05)
+
+**Correction 1: where the standing word goes stale.** This record said the word stored at birth goes stale
+because `src/generators/power/normalizeAndAnnotateFactions.js` moves the shares after the word is written.
+That was wrong. POWER-WORDS measured it by execution with a snapshot at every step of 600 births (100 per
+size): `normalizeAndAnnotateFactions` runs BEFORE the labels are written. Every stale town first goes
+stale in `assembleSettlement`: `applyDensityLaw.js :: resizePoliticalRoster` (a trim, and a minted
+power that copies its host's word; folded kin, through `rulerKin.js :: settleHouselessPowers`, add their
+share to the ruler), then `:: conserveSeatPower`, the last power write of a birth. None of them rewrites
+the word; `keepOneDominant` runs once at the pipeline's tail and touches labels only.
+
+What the measure found (CONFIRMED, first part; the full measure is due):
+- the stored word differs from the ladder read off the stored share in 319 of 600 towns and 604 of 2,118
+  rows (366 rows read lower than the ladder, 238 higher);
+- in 86 towns, all cities and metropolises, a power with a smaller share carries a higher word than one
+  with a larger share; in 101 towns a single leading power at 35 or more is not called Dominant;
+- all 600 rosters sum to exactly 100;
+- a cure at birth in a scratch copy (the word rewritten at the tail) moves exactly those 319 towns: the
+  word in 604 rows, and one description sentence in 9 towns. On the owner's page the Power tab changes in
+  266 towns, Faith in 2, Defense in 2; the PDF's view model in all 319;
+- for saved towns, `src/domain/normalizeSettlement.js :: normalizeSettlement` covers the owner's load,
+  the PDF and the Foundry export (PLAUSIBLE, by reading); the players' page does not pass it and is
+  covered by its own rule (one function on every players' page).
+The chair's lean, not yet a ruling: both cures, at birth straight after the last power write and at load
+for saved towns, by the one ladder. A cure at birth moves 319 of 600 births and the words on the owner's
+own page, so it needs the owner's word; it rides the release's single refresh of stored figures.
+
+**Correction 2: a function hash this record carries is not the joined tree's.** This record lists
+`_gallery_sanitize_public_json` at md5 359dc047d706cbcc610b43432be09e93. LOG-MASK measured
+2c19b94ab082b77d0a9af0792600c5ce on the live-page lane's chain. The cause, checked by the chair: migration
+214 is not applied anywhere yet and exists in three different bodies on three lanes (blob 2d1fb2eb6 on the
+line's tip and the live-page lane; d97759bf2 on the tie-veil lane; f96d32cfb on the pdf, buy-hire and
+faith-side lanes). The third join merges them. **The three hashes in the owner's deploy order must be
+measured on the joined tree's chain**; the joiner has that as an addition to its third-join report, with
+the list of the eleven files 205 to 215 and what `supabase/applied-head.json` says. Until then the hashes
+in this record are not to be used. The other two hashes LOG-MASK measured match this record.
+
+- **PRICE-NAMES stopped once, rightly:** one imported good is re-spelled by the imports pill
+  ("Precious metal veins"), so a price row reading "Precious metals" did not match it word for word (83 of
+  600 towns). Ruled: the row keeps the record's own word; the guarantee tested is that every price-list row
+  is made by an entry the same page's trade list prints; the one re-spelled entry is named in the test with
+  its count. The pill's wording ("an import of veins") goes to the owner as a wording question; that seam
+  was his decision. The seat's own corpus found nine more guessed labels; classed by the same rules
+  ("Quality horses" re-pointed to livestock by the chair).
+- **PLAYER FILES, the realm's news: the form is settled.** A targeted measure on the births that carry the
+  one rare kind of hidden power found the condition the reader and the chair had agreed on, so the news is
+  printed in a players' file under the players' record's own rules, in both places. Building.
