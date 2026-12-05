@@ -1975,3 +1975,9 @@ FAITH-CURE's branch `lane/faith-cure-2026-12-04` is final at 05013bf60c (on JOIN
 FAITH-CURE read production 813e14228 (read-only): the ruling three does not exist there (no `src/domain/people/`, no `patronage.js`, no WhoRunsThisTown panel or PDF section). The claim lines exist in `rulingStructure.js` (the Arcane Council's reads "Magical practitioners govern; arcane power legitimises political authority." there) but no page sets them beside a seated group. So the limit "a one-kind-governs line beside a ruling three seating someone outside the kind, 111 of 600" is new on this line, not shared with production.
 
 Ruling stands: a NAMED LIMIT (the cure is a new line-to-kind table, not one reader), told to the owner as new on the line and his to veto. Asked the seat for the split of the 111: the three seating NOBODY of the claimed kind (the flat contradiction) against a mix.
+
+## 01:57 UTC on 2026-12-05: AR-13d's limit, worded by its split
+
+FAITH-CURE's split of the same sweep (read-only): the flat contradiction (the ruling three seats NOBODY of the claimed kind) is 11 of 600 at the defaults and 15 of 600 with the dials high; the other 100 and 122 are a mix (some of the kind, a civic officer or another kind beside them), which is ordinary and not a stop. The flat cases cluster on "A senate of senior mages" (5 of 9; 9 of 12). Novoichi (ACCEPT A's stop 15) is a mix: the archmage beside the granary keeper and the master butcher. "Of the kind" is read by the card's own category.
+
+The named limit reads: "A line saying one kind governs prints beside a ruling three that seats nobody of that kind in 11 of 600 towns (15 with the dials high); new on this line, since production has no ruling three. In a further 100 the three is a mix."
