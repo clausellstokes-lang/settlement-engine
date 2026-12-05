@@ -21,6 +21,9 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { ventureHouseOf } from '../facts/houseInputAtHand.js';
 import { filterDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
+import { seatVacantOf, seatCircumstancesOf } from '../seat/seatCircumstances.js';
+import { siegeMotionOf } from '../facts/siegeMotion.js';
+import { stressTypesOf } from '../people/stressPowerFaces.js';
 
 /**
  * @typedef {{ name: string, desc: string, institution: string, category: string,
@@ -131,6 +134,23 @@ function ventureNameOf(record) {
   }
 }
 
+/**
+ * The town's conditions that hold a row back (`data/townOffers.js :: OfferHold`), each by its existing reader. A reader
+ * that throws holds nothing back.
+ * @param {unknown} record @returns {Set<string>}
+ */
+function holdsOf(record) {
+  const out = new Set();
+  /** @param {string} name @param {() => unknown} read */
+  const check = (name, read) => { try { if (read()) out.add(name); } catch { /* a reader that cannot read holds nothing */ } };
+  const r = /** @type {any} */ (record);
+  check('seatVacant', () => seatVacantOf(r));
+  check('occupied', () => seatCircumstancesOf(r).includes('occupation'));
+  check('underSiege', () => siegeMotionOf(r));
+  check('faithContested', () => stressTypesOf(r).has('religious_conversion'));
+  return out;
+}
+
 /** @param {unknown} record @returns {boolean} */
 function magicWorks(record) {
   try {
@@ -163,14 +183,20 @@ function derivedOffersOf(record, stored) {
   const admitted = new Set(filterDeclared(DERIVED_OFFERS, {
     facts: () => factsOf(/** @type {any} */ (record)), poolId: 'townOffers:derived', surface: 'services', drawKind: 'A',
   }));
+  const holds = holdsOf(record);
+  /** @type {Set<string>} */
+  const printed = new Set();
   for (const def of DERIVED_OFFERS) {
     if (!admitted.has(def)) continue;
     if (def.needsMagic && !magic) continue;
+    if ((def.notWhere || []).some((h) => holds.has(h))) continue;
+    if (def.yieldsTo && printed.has(def.yieldsTo)) continue;
     if (names.has(def.name.toLowerCase())) continue;
     const bearer = def.bearers.find((b) => houses.has(b) && b !== venture
       && !stored.some((r) => r.institution === b && r.families.includes(def.family)));
     if (!bearer) continue;
     names.add(def.name.toLowerCase());
+    printed.add(def.key);
     out.push(Object.freeze({
       name: def.name,
       desc: def.desc,
