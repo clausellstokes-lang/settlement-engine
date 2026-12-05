@@ -9,7 +9,6 @@ import { selectTierForGrid, selectCurrentCatalog, selectTierInstitutionNames, se
 // component's synchronous import graph.
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../generators/lookups.js';
 import { truncateAtWord } from '../lib/text.js';
-import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2): the configuration's notes on a required house
 
 // Category accent colours route through the exact-value swatch escape hatch.
 // The handful with no exact swatch key map to the nearest existing entry
@@ -523,3 +522,4 @@ export default function InstitutionalGrid() {
     </div>
   );
 }
+import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2), at the foot so no line above moves (proseNumerics' exact identity): the configuration's notes on a required house
