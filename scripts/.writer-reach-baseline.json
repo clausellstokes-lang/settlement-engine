@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "a6922c75353846c56aaf8e4237e01286b08a78d5",
+ "frozenAtSha": "d18b851d087e4e31c5b4352edcd5eaafaec03838",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -24,7 +24,7 @@
  },
  "shapesDigest": "76c3328f29b5839fe75ce216097da837ec7fc19a477210d6826a37ed0c525173",
  "detectorDigest": "3feed7263d20cff358cecf3a146dc8f7f5c29669abdb9874bf00884eba267cf3",
- "verdictDigest": "0c572d04c824dcdbff82baaa04c9b65b8bbca90a2eec7b6725cb14ca0678f869",
+ "verdictDigest": "61557858dbf4d442031400bd66fd07a162264bcfced042ac859611664ca5e8bd",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -72,34 +72,34 @@
   "json-export"
  ],
  "closureSizes": {
-  "web-display": 821,
+  "web-display": 823,
   "web-transitive": 1140,
-  "dossier-pdf": 699,
-  "campaign-pdf": 241,
-  "world-book": 256,
-  "foundry": 549,
+  "dossier-pdf": 702,
+  "campaign-pdf": 242,
+  "world-book": 257,
+  "foundry": 552,
   "json-export": 16,
   "news": 29
  },
  "population": {
   "judged": 12726,
-  "lit": 708,
-  "litName": 10613,
+  "lit": 710,
+  "litName": 10611,
   "dark": 1405,
   "thinKeys": 16769,
   "thinShapes": 1203,
   "knownShapes": 545
  },
  "scanStats": {
-  "files": 1962,
-  "sites": 46885,
-  "propRead": 44537,
+  "files": 1964,
+  "sites": 46914,
+  "propRead": 44566,
   "elemRead": 2,
   "destructure": 2315,
   "inOp": 31,
-  "rGrades": 8439,
-  "nGrades": 2248762,
-  "resolvedReceivers": 9338
+  "rGrades": 8451,
+  "nGrades": 2251019,
+  "resolvedReceivers": 9348
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
@@ -9312,8 +9312,8 @@
   "arcaneBlackMarket on flags": "dossier-pdf=R web-display=R",
   "crimeIsGovt on flags": "dossier-pdf=R web-display=R",
   "crusaderSynthesis on flags": "dossier-pdf=N web-display=N",
-  "heresyIntensity on flags": "dossier-pdf=N web-display=N web-transitive=R",
-  "heresySuppression on flags": "dossier-pdf=N web-display=N web-transitive=R",
+  "heresyIntensity on flags": "campaign-pdf=R dossier-pdf=R foundry=R web-display=N web-transitive=R world-book=R",
+  "heresySuppression on flags": "campaign-pdf=R dossier-pdf=R foundry=R web-display=N web-transitive=R world-book=R",
   "mageTheocracy on flags": "dossier-pdf=N web-display=N",
   "magicFillsVoid on flags": "dossier-pdf=R web-display=R",
   "magicMilitarized on flags": "dossier-pdf=R web-display=R",
@@ -20442,7 +20442,7 @@
   "crimeTypes on safetyProfile": "dossier-pdf=R foundry=R web-display=R",
   "criminalInstitutions on safetyProfile": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "economicDragDesc on safetyProfile": "web-display=R",
-  "flags on safetyProfile": "campaign-pdf=N dossier-pdf=R foundry=N web-display=R web-transitive=R world-book=N",
+  "flags on safetyProfile": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "guardEffectivenessDesc on safetyProfile": "dossier-pdf=R foundry=R web-display=R",
   "plotHooks on safetyProfile": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "safetyDesc on safetyProfile": "dossier-pdf=R foundry=R web-display=R",
