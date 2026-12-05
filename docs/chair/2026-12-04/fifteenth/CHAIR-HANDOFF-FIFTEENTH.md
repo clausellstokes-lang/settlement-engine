@@ -2701,3 +2701,19 @@ Owed at this hour: BH-1's sha (the buy/hire seat; its gate was re-running at 06:
 **Two finds outside the ruled routes, RULED IN as "MS-1 ROUTES 2" (before D-13b):** the quick guide's "Its leading export is …" reads the raw first export (30 of 600 differ from the printed first, e.g. "Transit trade") → the printed list's first; `SupplyChainFlow`'s export mark reads raw exports → the printed exports. The allowance list of the source test then holds only the custom-chain readers and the compendium's chain manager.
 
 **For the join's door:** the stored register row "`src/pdf/sections/EconomicsTrade.jsx` / outputs on chains" (the erasure guard) moves; no print golden moved.
+
+### 07:45 UTC on 2026-12-05 — BH-1 pushed (buy-hire 16c824e2b8); its reader handed to the magic-shop builder
+
+**BH-1 16c824e2b8d9d82340c4d3c189c1f792bbc07d6e** on `lane/buy-hire-2026-12-05` (cut at 263d1572be), pushed 07:45 through the lane gates, all green; config clean after. "BEARERS RULED" acknowledged. WHY IT SAT: the seat ran the whole `npm run check` on a lane branch (52 minutes in the suite) before pushing; the hook's own note says the whole check cannot pass on a lane branch; it stopped that run (killed, not red) and pushed through the lane gates. New test file 11/11.
+
+**The reader MS-1 consumes:** `src/domain/display/townOffers.js :: townOffersFamily(record, family)`, `:: offerFamiliesOfLabel(label)`, `:: townOffersOf(record)`, `:: offerFamiliesOfService(name)`; the table `src/data/townOffers.js :: OFFER_FAMILIES, OFFER_FAMILY_KEYS, NOT_A_GOOD`. Ten families: scrolls, spellcasting, identification, enchanting, magic_items, potions, reagents, teleportation, planar, magical_entertainment. Census: every menu row, chain output and export label naming a magical good is in a family or in NOT_A_GOOD; mutants red.
+
+**Measure at BH-1 (600 default births, chains and exports as printed):** 216 towns name a magical good no row offers (village 3, town 37, city 80, metropolis 96); by family: potions 167, magical_entertainment 132, spellcasting 126, identification 125, enchanting 70, reagents 15, magic_items 14. Commits 2 to 4 add derived sellers, so the final withheld counts are retaken at the last sha.
+
+**Sent to PDF-CURE "now" ("BH-1 MERGED"):** merge BH-1; order ROUTES 2 → D-13b → the rule; single-family labels built now; a TWO-FAMILY label offered in one family only is decided by measure (any / every), counts and examples to the chair.
+
+### 07:51 UTC on 2026-12-05 — D-4 BUILT (faith-cure 12e8507275); the lane's shape debts closed; tip 693bcfabc9
+
+**FAITH-CURE, all pushed, tip 693bcfabc9** (final unless its last run finds something): 817d2371b1 (the lane's own shape debts: D-3b's door reads no goal-intent field; D-1 reads a power's name through `rulingPower.js :: nameOf`); **12e8507275 D-4 (b)** (proofs 2 to 6; "sit in the council" lines 61 → 61 in the same towns; D-1's fixtures re-keyed by identity, Tarkhanköl and Katolimani replacing Huajin and Khānoasis, mutants red; Size A's held patch removed); 693bcfabc9 (shape #1: `readerChipOf` reads `f.faction === name`, taken byte for byte from the line, which already carried that cure at 9d8a1b64ac, so no conflict at the join; no printed byte moves: 4,170 power rows in 1,200 births all carry `faction`). Overlap named: `lane/pdf-cure-2026-12-04` still holds the old line because its base predates the cure. observedShapeReaders by identity on the tip: exactly ONE violation, `src/pdf/lib/headlines.js` "coveragePct on foodBalance" (SHAPE-3, with HEADLINES). The lane's units since JOIN-2: D-1 655ed72a5d, D-2 fdbed29f93, D-3 774485f03c, ef37f7d7d8 (the D-4 stop record), D-3b f4a1ca6d2b, 817d2371b1, D-4 12e8507275, 693bcfabc9. Its last neighbour comparison and lint reds by name follow.
+
+**PDF-CURE:** "BH-1 MERGED" (merge c095777edd, local, clean; rides its next push).
