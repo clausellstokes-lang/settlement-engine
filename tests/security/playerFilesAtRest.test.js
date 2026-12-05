@@ -4,7 +4,7 @@
  * The files: the Player Book (`utils/generateWorldBook.js`, mode 'player') and the world export's 'player' variant
  * (`lib/worldExport.js`). The page: `lib/gallery.js :: atRestDossier`, computed in the same run as each file. The end:
  * `domain/display/playersRecordAtRest.js`. (a) the Player Book; (b) the player export; (c) the owner's files; (d) every
- * producer; and a share's own deltas. Every loop collects its cases and asserts once.
+ * producer; (e) the screen's player face and the player-safe brief; and a share's own deltas. Every loop collects its cases and asserts once.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
@@ -20,6 +20,8 @@ import { defaultVeilFor, projectShareVeil, writeShareVeil } from '../../src/doma
 import { deriveDefenseVulnerabilities } from '../../src/domain/display/defenseDisplay.js';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { atRestDossier } from '../../src/lib/gallery.js';
+import { toScreenView } from '../../src/domain/display/dmScreen.js';
+import { playerSafeBrief } from '../../src/domain/briefs/composers.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LEAF = '../../src/domain/display/playersRecordAtRest.js';
@@ -179,6 +181,18 @@ describe('a file made for players is made from the same record as the players\' 
     expect(BORN.filter((_, i) => before[i].player === after[i].player).map((t) => t.seed)).toEqual([]);
     // … and no owner's file.
     expect(BORN.filter((_, i) => before[i].owner !== after[i].owner).map((t) => t.seed)).toEqual([]);
+  });
+
+  test('(e) the screen\'s player face and the player-safe brief', () => {
+    const apart = [];
+    for (const t of BORN) { // seed-loop: collected
+      const shown = JSON.stringify(CLASSES.institutions(t.page));
+      const screen = toScreenView(t.sv, 'player');
+      const brief = playerSafeBrief({ settlement: t.sv }).sections.find((s) => s.id === 'settlement')?.items[0]?.public;
+      if (JSON.stringify(CLASSES.institutions(screen)) !== shown) apart.push(`${t.seed} screen`);
+      if (JSON.stringify(CLASSES.institutions(brief || {})) !== shown) apart.push(`${t.seed} brief`);
+    }
+    expect(apart).toEqual([]);
   });
 
   test('(d) every producer of a file made for players passes through the one end', () => {
