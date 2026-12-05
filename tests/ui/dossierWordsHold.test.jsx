@@ -91,18 +91,18 @@ const TABS = {
 /** The owner's page and the players' pages (PublicDossierView: readOnly with no save → publicDossier; playerView). */
 const AUDIENCES = {
   owner: { props: { publicDossier: false, playerView: false }, voices: 'owner' },
-  playersStamped: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
-  playersUnstamped: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
-  galleryUnmarked: { props: { publicDossier: true, playerView: true }, voices: 'reader' },
+  'players stamped at rest': { props: { publicDossier: true, playerView: true }, voices: 'reader' },
+  'players unstamped at rest': { props: { publicDossier: true, playerView: true }, voices: 'reader' },
+  'gallery, unmarked': { props: { publicDossier: true, playerView: true }, voices: 'reader' },
 };
 
 /** The page states' records (the security reader's recipe: tests/security/houseChosenClausesOnPlayersPage.test.jsx). */
 const saved = (s) => withPublicProse(s, composePublicProse(s));
 const RECORDS = {
   owner: (s) => s,
-  playersStamped: (s) => projectShareVeil(toPublicSafe(saved(s)), writeShareVeil({}, [])),
-  playersUnstamped: (s) => projectShareVeil(toPublicSafe(s), writeShareVeil({}, [])),
-  galleryUnmarked: (s) => veilPublicPayload({ settlement: toPublicSafe(s, { full: false, memberOverrides: null }) }).settlement,
+  'players stamped at rest': (s) => projectShareVeil(toPublicSafe(saved(s)), writeShareVeil({}, [])),
+  'players unstamped at rest': (s) => projectShareVeil(toPublicSafe(s), writeShareVeil({}, [])),
+  'gallery, unmarked': (s) => veilPublicPayload({ settlement: toPublicSafe(s, { full: false, memberOverrides: null }) }).settlement,
 };
 const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
 
@@ -170,7 +170,7 @@ beforeAll(async () => {
   if (RECORD) writeFileSync(PINNED, `${JSON.stringify(now, null, 1)}\n`);
 }, 1800000);
 
-describe('the dossier look changes the layout of every tab and no word any audience reads', () => {
+describe('the dossier look changes the layout of every tab and no word on the owner\'s page, the players\' page stamped at rest, the players\' page unstamped at rest or the gallery\'s unmarked page', () => {
   test('the record exists and covers every town', () => {
     expect(existsSync(PINNED)).toBe(true);
     expect(Object.keys(JSON.parse(readFileSync(PINNED, 'utf8'))).length).toBe(SIZES.length * PER_SIZE);
