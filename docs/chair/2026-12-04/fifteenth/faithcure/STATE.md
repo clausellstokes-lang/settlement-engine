@@ -384,5 +384,47 @@ power of the town", in the tree or not; the same reader also governs the fronts 
 - Stored figures NAMED, not refreshed: none read red. A stored figure that hashes the DM view would move in exactly the
   9 / 46 towns above.
 
+## AR-13d: NOT BUILT (measured; the STOP fired: over 60 of 600; a NAMED LIMIT)
+
+The chair's unit of 01:17 UTC 2026-12-05 (ACCEPT A's re-read of JOIN-1, its stop 15). Novoichi's PDF p.17 prints "Mages
+govern, and their magic is their claim to rule." over p.18's ruling three: the wizard, the granary keeper, the master
+butcher.
+- The line is the governing row's `desc`: rulingStructure.js's govDescByFaction or govDescByLabel, written at birth. The
+  ruling group is patronage.js :: dmPowerViewOf's rulingThree.
+- The measure: 600 Create births (ar28-create-<i>), and 600 with one of magic, religion, military or economy at 85-95 and
+  the rest 5-50 (ar13d-kinds-<i>). "Outside the kind" is read by the card's own `category` (economy, magic, military,
+  religious, government, other …).
+- A line claims ONE kind governs:
+  - mages: "Mages govern…", "A senate of senior mages governs…";
+  - merchants: "Wealthy merchants hold exclusive power…", "The richest merchant houses … sit as its senate…", "A senate
+    of the wealthiest merchant houses governs…";
+  - soldiers: "Military commanders hold direct political authority…";
+  - clergy: "Senior clergy hold civic authority…";
+  - guild masters: "A consortium of guild masters holds power…", "…most powerful guild masters holds civic
+    authority…", "The guilds govern together…".
+- Shared-authority lines are not counted: "alongside civic governance", "dominate council seats", "decisive influence",
+  "commanders and their allies".
+
+| claim (kind) | Create: printed / a member outside | kinds dial: printed / outside |
+|---|---|---|
+| Mages govern (magic) | 14 / 14 | 36 / 36 (every one at the magic dial) |
+| A senate of senior mages (magic) | 9 / 9 | 12 / 12 |
+| Wealthy merchants, exclusive (economy) | 22 / 22 | 19 / 19 |
+| The richest merchant houses sit as its senate (economy) | 18 / 15 | 14 / 12 |
+| A senate of the wealthiest merchant houses (economy) | 8 / 6 | 8 / 6 |
+| Military commanders, direct authority (military) | 11 / 11 | 11 / 11 |
+| Senior clergy hold civic authority (religious) | 5 / 5 | 11 / 11 |
+| The guild lines (economy or crafts) | 32 / 29 | 32 / 30 |
+| ALL | 119 / 111 | 143 / 137 |
+| without the guild lines | 87 / 82 | 111 / 107 |
+
+- Both counts are well over 60 of 600 (111 and 137; 82 and 107 even without the guild lines). The claim is nearly always
+  false beside the printed group: the ruling three nearly always seats a civic officer (category government), so the
+  cure is not a withholding.
+- Deciding "outside the kind" would also need a new table: one row per claim line naming its kind. Card kinds are already
+  in the record (category, and npcProfile.js's CATEGORY_TO_ARCHETYPE), but the line-to-kind rows are new.
+- NAMED LIMIT, with these counts: the governing row's kind-claim line vs the ruling three it heads. The birth root (how a
+  council is filled) is already on the after-deploy list and is NOT touched. Nothing was written to src.
+
 ## Next
-AR-13d (the chair, 01:17 UTC): measured; its section follows in its own commit.
+Join debts, AR-28 and AR-13d reported; FAITHCURE DONE sent to the chair. Nothing pending on this seat.
