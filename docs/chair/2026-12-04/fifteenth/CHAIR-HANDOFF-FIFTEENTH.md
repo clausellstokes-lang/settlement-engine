@@ -4508,3 +4508,37 @@ member's; only the log is gated by phase.
 
 **Usage.** The account's seven-day meter shows a warning on every session (no percentage is visible from a
 session). It resets on 2026-12-11 at 09:00 UTC. Told to the owner at 21:02.
+
+## Record at 21:07 UTC on 2026-12-05: the foundation on the remote and looked at; the standing words hand over; the event-log check
+
+**The look.** LOOK PUSHED 38a5a6a413170b2468935c2925013faf74e8ce36 (`lane/dossier-look-2026-12-05`, one plain
+push, 80226a91c..38a5a6a41). Before it, `tests/lint` whole on the tip: 19 red files, exactly the base's 19 by
+name. I fetched the tip, captured the six `look-f1-*` pages at 1440 and three at 390, and looked at them: L1
+(the Economics head flush left, no empty label column), L2 (the two imports marked "*" with the key "Terrain
+cannot produce"), L3 (the timeline as one ruled line, a tick and an age per event, placed by the town's age) and
+L4 (the phone header keeps its "..." button) are as ordered. Two notes sent for the Timeline device, each to
+come with a test: the end labels overhang the text edge (rule the line from the margin, labels aligned to its
+ends); two events close in age must never overprint. F2 (the proving twin) is building; "TWIN LAW TAKEN".
+
+**The standing words: a hand-over between seats (the owner has not approved the cure).** The builder is near 70
+per cent of its context. Its lane, all local: a1ccc48e and cfe798b0 (tests red first), ca85a094 (the cure),
+81446f65 (the re-records for the owner: r2r-city-29 to r2r-city-139, r2s-insurgency-metropolis-1 to -3),
+0721be4d (the figures lane's `isOldPowerShape` and its test, verbatim), b24ae3cb (the birth relabel moved to
+`generators/power/powerWordsAtBirth.js :: settlePowerWordsAtBirth`, named in `tests/lint/heldKeyWriterCensus`,
+roster 23 to 24). The two recipes agree with their own counts: the measuring seat's gives 319 towns and 604 of
+2,118 rows at the base and 0 on the cure; the builder's gives 262 and 0. MORE STORED FIGURES MOVE THAN I TOLD THE
+OWNER AT 19:45, listed and not re-taken: `tests/domain/seat/seatTransfer.test.js` (7) and (12), and
+`tests/domain/modeSpeedsWy1.test.js` WY-1 A5 (byte-identity pins recorded from the old module; a transfer's
+output now carries the ladder's words and the pulse's relabel moves the digest). The owner's question is
+restated with the full list when the gates have run. Ordered at 21:06: finish only what is running, commit a
+handoff and the scripts under `docs/chair/2026-12-04/fifteenth/power-words/`, then ONE push of the lane as a
+hand-over between seats (nothing merges it before the owner approves), then FINAL. A fresh builder takes the
+mutants, the gates, the bytes and the merge of the figures lane's BUILT tip.
+
+**The event log.** LOG-MASK's own check for the class the figures lane showed: PASS at its base 6967dfa2 and at
+its tip cb8f40a7, identical, by execution on 54 births (26 where the owner's page prints the block), with a
+control that shows the detector is live. Its mask reads the record before projection and writes only the
+chronicle. It waits for the third join's sha.
+
+**Seats.** SCREEN-FEED seated at 21:04 on cc0d8157b199. The security reader has finished the live page's read
+by execution and reports next.
