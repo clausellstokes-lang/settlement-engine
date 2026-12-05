@@ -155,3 +155,8 @@ were re-read.
   descriptions in the five cultures keep the word "tithes", from two variant lines outside the 38 twins).
   10:05-10:11 and 10:17-10:21 two questions of the chair's answered by execution, by message only (nothing of them is
   written here).
+  10:30:41-10:34:11 this record pushed (d0f5a251d8, hooks on, exit 0; remote == HEAD checked).
+  About 11:08 a further question of the chair's queued and acknowledged by message; 11:08-11:45 answered by reading and
+  by execution on the line's tip 1665d9ed6d (one run at a time; a first run stopped by me as too slow and replaced by a
+  faster copy of the same measure), by message only (nothing of it is written here). Its second part waits for
+  HEADLINES' tail.
