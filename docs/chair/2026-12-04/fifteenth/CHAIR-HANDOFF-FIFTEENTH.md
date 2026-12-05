@@ -4002,3 +4002,53 @@ at about 18:28 UTC. The label was estimated instead of read from the clock, agai
   reads those chapters. **Build ordered** on `lane/pdf-foot-2026-12-05` from e32398b093, red-first; the
   height-0 rows and a squeezed Defense heading are in scope if their cure is the same kind; text running into
   the bottom margin in two other chapters is listed and left for the PDF's later work.
+
+## The joiner restarted; a test-only pick pushed; the price-list names ruled (19:06 UTC on 2026-12-05)
+
+- **CLOSE 2 restarted Part 1 of the third join after a fault in its own script**, caught by it before any
+  push. A helper overwrote the merge loop's seat name, so three local merge commits (tie-veil, LIVE,
+  buy-hire) carried wrong titles, and its "own reds: 0" lines compared a file that did not exist and are
+  void. Re-taken from the real files: tie-veil 0 own, LIVE 0 own, buy-hire 25 not on the line (it is cut
+  from an older base; the joiner classes each by name before that merge stands). **The chair's word** for
+  the restart, under the owner's grant of the program's judgements: in the joiner's own clone only, a local
+  keep-branch at the mis-titled tip first (so nothing is lost), then a reset of its local
+  `lane/close-2026-12-02` to its own tooling commit. Nothing was pushed; origin stayed at 96d2a2c5a3. The
+  owner's main worktree is not touched. Part 1 is expected about 70 minutes after the restart.
+- **The hold between Part 1 and Part 2 is lifted.** Both inputs are on the remote, read by the chair at
+  19:00 UTC: `lane/forced-2026-12-05` = 5cf3a7e8cd and `lane/toggles-2026-12-05` = aa9edfc7a8. Part 2's
+  picks, in order: b33db5ebe5, fd72f29de2, 67f28665bd, 547b9f8a15, b0f503f0d6, 9c6cf06c2a, 5cf3a7e8cd, then
+  dab8cf5687, 82caecd145, aa9edfc7a8.
+- **DESC-DRAW pushed (5cf3a7e8cd), verdict STALE ANCHOR.** One test file,
+  `tests/generators/institutionDescDraw.test.js`, 18 lines, nothing under `src/`; it was 3 of 1,557 red,
+  is 3 of 3 green, and its mutant reds the same three. `tests/generators` whole on that lane: 16 red in 12
+  files, which is the joiner's 11 known pins plus five not of this commit: two files cured on
+  `lane/line-reds-ties-2026-12-05` (three tests), `hookThemeDraws` (2,144 against a pinned 2,145, red
+  before FORCED-A), and `powerStructure` ("claimStanding.js / factionStanding.js: 1 packed lines"). The
+  last has no home yet: HEADLINES is classing it (20-minute box, measure only), and the joiner reports
+  whether it is red on the line before the join and on the joined tree.
+- **TOGGLES B2 (aa9edfc7a8): the security reader's verdict is STANDS, CONFIRMED.** The source change is a
+  comment only; 300 births byte-equal; the sweep's plant #143 executed in the reader's scratch copy (4 of 4
+  green clean, 4 of 4 red planted, restored byte-equal).
+- **Ruling N, the price list's names.** Measured by FAITH on the Create 600: of 7,205 price-list rows, 1,523
+  (21 percent, in 466 towns, 61 distinct pairs) are named by the catalogue's loose match
+  (`src/domain/region/goodsCatalog.js :: fuzzyMatch`) and not by an exact name. Several are plainly wrong:
+  Paper materials prints as "Dressed stone", Smoked seafood as "Salt", Precious metals as "Iron", and three
+  services print as goods. In births every quote reads "its usual price", so the name is the whole content
+  of a row. **Ruled: a printed price-list row is never named by a guess.** Display only: one table in a new
+  lazy module classes each of the 61 pairs KEEP (same trade good, row unchanged), REPOINT (another catalogue
+  good is plainly right), SERVICE (no row) or OWN (the row prints the trade label the page already prints,
+  with no band); in doubt, OWN; an unlisted guessed label reads as OWN and reds a census test until
+  classed. The normalizer is not touched: the engine's readers move campaigns and are queued for after the
+  deploy, with two other display readers (`display/tradePressure.js`, the regional graph). Guarantee
+  tested on the players' page: the price list prints no label that the same page's trade list does not
+  print. Build ordered on a new `lane/price-names-2026-12-05` from e32398b093, red-first, 90-minute box, no
+  push until the chair says. The names that change go on the owner's veto list.
+- **PLAYER FILES.** Commits on its lane so far: tests red first, the cure through one named end, and a
+  third pair that brings two more producers under the same end; four producers are now under one guard.
+  Three pins were re-pointed to that end and are listed for the owner. One part is open, the Player Book's
+  chronicle: the builder stopped before building it, rightly; a measure on real campaigns is ordered before
+  any ruling, and the security reader has the question. Guarantee wording unchanged: a file made for players
+  is made from the same record as the players' page at rest.
+- **Before pictures taken.** Today's live tabs for both fixture towns, owner's and players' page, at 1440
+  and 390, are captured in the chair's scratch space for the before-and-after sheets. No image is committed.
+- **Check-ins:** the next fires at 19:30 UTC (`trig_01ARbLah6ySWx8LwphsGtkQ3`).
