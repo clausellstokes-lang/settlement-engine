@@ -29,7 +29,8 @@ The line holds **points 1 to 130** and **the close of 2026-12-04**:
 5. **Points 113 to 120**: the two generation laws switched on; the grants fix; troubles weighed by what the town holds; how a place is born and how its page words it; what the page says is true of its own place; a saved town keeps its words when a pool is edited.
 6. **Points 121 to 125**: every other pick stands on a line's own id; the whole-town cures at birth and at print; a rename keeps the page. Point 125 (new lines for the most-printed slots) is **not** in this release: it lands after the deploy.
 7. **Points 126 to 130**: the survey (a shared page speaks as the surveyor) and the voices; culture-true titles; page truth; the seed's cut (no seed is shown anywhere); the security build.
-8. **The close (2026-12-04)**: the new master merged in, the register rows moved with their code, the public read path's cure carried over the line's own migrations, two acceptance reads of twenty towns at the product's defaults, and the cures they asked for (units AR-1 to AR-25).
+8. **The close (2026-12-04)**: the new master merged in, the register rows moved with their code, the public read path's cure carried over the line's own migrations, two acceptance reads of twenty towns at the product's defaults, and the cures they asked for (units AR-1 to AR-28, CL-1 to CL-5).
+9. **Your order of 2026-12-05** ("fix those 10 before the release"): the ten items the chair had queued for after the deploy, built as units D-1 to D-13 (section 4.3), and **one new feature at your asking: a shared party link that follows the game master's saves while a player has it open** (section 4.4; migration 215).
 
 **Size** (measured at 20:27 UTC on 2026-12-04 against `origin/master` 813e14228, the line at 691ea8fdf4): **10,309 commits and 7,452 files** (1,699,118 lines added, 69,843 removed). The final tip will differ by the close's last commits.
 
@@ -47,9 +48,9 @@ Nothing below happens by itself. Each step is yours; the chair walks you through
 
 Before you start: read the veto list (section 4) and the questions (section 6). Anything you veto is undone before the merge.
 
-1. **Read, change nothing.** In Vercel: the exact value of `VITE_ENGINE_REMOTE` (the chair's advice for this release: it is not `true`; see question 9), and that `VERCEL_ALLOW_MIGRATION_DRIFT` is absent. In the database: the four read-only counts of 2026-12-02, written down.
-2. **The database.** Push migrations **205 to 214** (section 3) in ONE push, at a quiet hour, from a fresh clone of this pull request's final tip: `npx -y supabase@2.122.0 db push` (always with the version number; `docs/DEPLOY.md`, "Database migrations (Supabase) — manual"). Before: the history reads 204 and a dry run lists exactly ten files. After: the history reads 204 to 214, and the checks the chair gives you in the chat agree. On a stop, re-run at once; 209 sets a short lock timeout and is the likeliest place for one. Rehearsal, if you wish: `npm run ops:migrations:rehearse`. Paste what your terminal printed to the chair.
-3. **The stamp.** ONE commit on this branch: `supabase/applied-head.json` goes from 204 to 214, with the head sentence of `docs/CURRENT_STATE.md`. The chair prepares it from what your terminal printed. This is what lets the site build: the build guard refuses a site build while the stamp is behind the repository's migration head. **The guard's override (given to you for 204 on 2026-12-02) is NOT used at any step of this release.**
+1. **Read, change nothing.** In Vercel: the exact value of `VITE_ENGINE_REMOTE` (the chair's advice for this release: it is not `true`; see question 9), and that `VERCEL_ALLOW_MIGRATION_DRIFT` is absent. In the database: the four read-only counts of 2026-12-02, written down, and one more read for the live link (section 4.4): `set role authenticated; show statement_timeout;`. [CHAIR: the figure it should exceed, from LIVE's measure.]
+2. **The database.** Push migrations **205 to 215** (section 3) in ONE push, at a quiet hour, from a fresh clone of this pull request's final tip: `npx -y supabase@2.122.0 db push` (always with the version number; `docs/DEPLOY.md`, "Database migrations (Supabase) — manual"). Before: the history reads 204 and a dry run lists exactly eleven files. After: the history reads 204 to 215, and the checks the chair gives you in the chat agree. On a stop, re-run at once; 209 sets a short lock timeout and is the likeliest place for one. Rehearsal, if you wish: `npm run ops:migrations:rehearse`. Paste what your terminal printed to the chair.
+3. **The stamp.** ONE commit on this branch: `supabase/applied-head.json` goes from 204 to 215, with the head sentence of `docs/CURRENT_STATE.md`. The chair prepares it from what your terminal printed. This is what lets the site build: the build guard refuses a site build while the stamp is behind the repository's migration head. **The guard's override (given to you for 204 on 2026-12-02) is NOT used at any step of this release.**
 4. **Merge**: a merge commit, never a squash (the record cites commits by their hash; a squash would erase them). The head is the stamp commit, with the required checks green on it.
 5. **The site** deploys from the merged commit. If the build fails, the old site stays up; the migrations are never undone.
 6. **The edge functions**, by hand, from a clean checkout of the merged commit: `bash scripts/deploy.sh` (`docs/DEPLOY.md`, "Edge function — manual"). Section 3.1 lists the ones that change.
@@ -60,7 +61,7 @@ No session touches a hosted database or a production credential.
 
 ## 3. The database changes, one line each
 
-Production's applied head is **204** (applied by your hand on 2026-12-02). Ten changes follow, **205 to 214**, read from `supabase/migrations` at the line's tip. `db push` applies them in this order; the stamp then goes from 204 to 214.
+Production's applied head is **204** (applied by your hand on 2026-12-02). Eleven changes follow, **205 to 215**, read from `supabase/migrations` at the line's tip. `db push` applies them in this order; the stamp then goes from 204 to 215.
 
 | File | What it does | Does it touch stored data when applied? |
 |---|---|---|
@@ -74,6 +75,7 @@ Production's applied head is **204** (applied by your hand on 2026-12-02). Ten c
 | `212_close_visitor_reach.sql` | Functions meant for the server alone can be called only by the server; a visitor or a signed-in user can call only what the pages need. | No. |
 | `213_close_staff_comment_seat_bucket_paths.sql` | Only staff can feature or curate gallery work; gallery comments, votes, reactions, reports and founder seats change only through the product's own actions; each account manages only its own uploaded images (they stay public at their links); a new support ticket starts as new and only staff change its status; a repeated AI request is refused before any charge. | **One new column** (`request_fingerprint` on the AI request claims); no existing row is changed. |
 | `214_close_ledger_leak_cure_over_line_sanitizer.sql` | Production's 204 cure (a shared page shows nothing a DM hid, and nothing of the DM's editing history) carried over the line's own public-page functions, so that every public read keeps it. | No. |
+| `215_…` [CHAIR: the file's name at LIVE's final sha] | The live party link (section 4.4): a saved town gains a switch, off for every town; the link's read gains one key saying whether the switch is on; one new read tells an open link whether what it shows has changed. The link's read is otherwise what 209 and 214 made it. | **One new column** (the switch), false on every existing row. No existing link changes what it shows. [CHAIR: confirm against the final 215 and the security reader's word.] |
 
 ### 3.1 The edge functions that change
 
@@ -231,6 +233,42 @@ size). The full list, line by line: `docs/chair/2026-12-04/fifteenth/pr75/VETO-L
 - [CHAIR: HEADLINES' five follow-ups (the four re-wordings of ce5b75317f; the no-force condition; the food words), and
   CL-4's result: at the second join.]
 
+**The ten, built on your order of 2026-12-05** (each is its builder's measure on 600 generated towns unless it says
+otherwise; the readers' confirmation is at the third join):
+
+- **A governing power's description says what kind governs** (D-1): a description that claimed one kind of rule for a
+  town governed by another no longer prints (11 of 600 at the defaults → 0; 15 → 0 with the criminal dial high).
+  [CHAIR: the 3 / 8 governing cards left with no description: the builder's look.]
+- **A criminal power's handler is its own** (D-2): at birth, an agent's handler is no longer drawn from another
+  criminal power (towns holding one: 10 → 0 at the defaults; 98 → 0 with the criminal dial high). **This changes what
+  a seed generates** in 9 of 600 towns at the defaults (46 with the dial high); no other town moves; a saved town is
+  untouched.
+- **The two residues of that** (D-3): on a new town the tie and goal lines that named such a handler are gone (0 / 0).
+  On a saved town the tie between the two people stays (true of that record); the goal line that restated it is
+  withheld where the handler's name already is. [CHAIR: D-3b's sha and counts.]
+- **How councils are filled** (D-4): [CHAIR: the measure, your word on its size, and what was built.]
+- **"Failing: a venture going under."** (D-6) replaces "(Failing: a failed venture.)" (16 rows on the page, 25 prints
+  in the PDF, 7 of 600 towns). The pin on that row's length is amended to at most five words. Yours to veto.
+- **The criminal-governance flag stands on a criminal power** (D-7): the desk line no longer prints for a house that
+  only shares a word with a criminal trade (3 of 1,300 towns). [CHAIR: D-7b, the stability label over no criminal
+  power: built or tabled.]
+- **The export sentence's slot** (D-8) is filled from the export the page prints, not the record's first (latent: 600
+  of 600 towns byte-equal today).
+- **Two test tools repaired** (D-9): a matcher no longer reads "far from clean" as a claim of clean (one false
+  over-claim struck: 20 → 19); the register's walker sees helper functions (452 → 462 readers registered, once, by a
+  declared widening).
+- **Served data and the copy home** (D-10 to D-13): [CHAIR: PAGE-CURE's and PDF-CURE's final units, the guarantee side
+  only.]
+
+### 4.4 New at your asking: a party link that follows the game master's saves
+
+[CHAIR: complete at LIVE's final sha and the security reader's word.] A switch on the game master's share bar, **off by
+default**: "Update open pages live" · "Players with the link open see your changes within a few seconds." With it on,
+a player who has the party link open sees the page change after the game master saves, without reloading, and the
+page says "Updated just now." With it off, the link behaves as before. The open page asks, every few seconds while it
+is visible, only whether what it shows has changed; the town itself is read through the same guarded read as a first
+visit. The words are yours to veto, with "Live updates could not be changed. Try again later."
+
 ## 5. Earlier decisions overturned or retired on this line
 
 - **Point 125** (new lines for the most-printed slots): cut from this release by the fourteenth chair (CUT-1); after the deploy.
@@ -252,7 +290,7 @@ None of these blocks the merge unless it says so. Each says what the pages do to
 8. **The number of working seats** was above the standard's four lanes and above the five you were told; said to you in the chat as yours to cut.
 9. **`VITE_ENGINE_REMOTE`**: the chair's advice is that it stays off for this release, so towns are generated in the browser as today. The engine the edge function carries is rebuilt in the last close and proven equal to the source by its own test.
 10. **Migration 210** takes effect the moment it is applied (section 3), before the site changes.
-11. **The list of cures is closed** (the chair, 01:17 UTC on 2026-12-05): after the units named here, a further stop that production also prints becomes a known limit; only a stop new on this line, or a security stop, opens a unit.
+11. **The list of cures**: the chair closed it at 01:17 UTC on 2026-12-05 with ten items queued for after the deploy; **you reopened it the same day** ("fix those 10 before the release") and asked for the live party link. Both are in this release (sections 4.3 and 4.4). Two of the ten stay as named limits on your word ("Do what you recommend"): section 10, items 11 and 12. After these units, a further stop that production also prints becomes a known limit; only a stop new on this line, or a security stop, opens a unit.
 12. **Your veto**, as always: the chair's decisions of 2026-12-04 (FF-1 to FF-6, CL-1), the chair's rule for stops that production also prints (cured before release when new on this line or worse than production; otherwise cured now only when the cure is one reader in display code; otherwise a known limit), and every wording in section 4.
 
 ## 7. The closes: what is re-taken
@@ -316,13 +354,9 @@ Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6*
 - **The named limits** NL-1, NL-3 and NL-4 head the list.
 - **The PDF's heads get their voices back** once each is handed the field it needs: the four economics forms (once the head can read the section's shares); "no crisis this season" (with the plot hooks and Tonight's urgent line); "needs no outside trade" (with what the town buys in); "It sends out X" (with the chapter's export list).
 - **The Institutions strip's true counts** (AR-16), a second suspicion-only line for "preached" under magic off (AR-8b), the sex field in the players' data (AR-17), the filling of councils (AR-13b).
-- **Named in the last hours of this close:** the cause at birth of a handler who also sits in another criminal power
-  (the release withholds the name; 9 towns at the defaults, 46 with the criminal dial high), with two residues named
-  and not withheld (the agent's own tie to the handler, 10 / 98 lines; goal lines that name the handler, 2 / 20); the
-  table of line to kind for the "one kind governs" limit; at the criminal dial, 2 of 700 towns that raise the
-  criminal-governance flag with no criminal power in the town; an export-sentence slot filled from the record's first
-  export (0 of 600 today); and two test-tool repairs (a matcher that reads a negated "clean" as a claim; a register
-  walker that cannot see helper functions).
+- **Named on 2026-12-05, after your order:** a switch for whether players see the stability line (first; limit 11);
+  the generator's rule for who contends for the seat (limit 12); generated sentences that still name a born role after
+  a rename; the Chronicle panel's "Powers" list; custom content against the three registered test debts.
 - **The acceptance reads' queues** (not stops): church and parish words in stored prose, "Lord Burgomaster", the Overview's cathedral, a city called a village, druids, "sacramental services", Old-World food and animals in Mesoamerican towns, adventurers' guilds, past tense in the Tensions panel, magic-adjacent lines with magic off, "Healing (N)" over burial and rites, culture-foreign titles, a council of one, history hooks in the present, grammar, "Thorpe" and "thorp", duplicate items, a founding fragment, "Exile Return", a blended disasters grade, charter-hall genre, small implausibilities, a players' honorific that loses its gender, and sameness (sentences that print in two or more towns); single-town notes: Novoichi's "It gets all its work could yield", Palaiopetra's "Care for the sick is short".
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
