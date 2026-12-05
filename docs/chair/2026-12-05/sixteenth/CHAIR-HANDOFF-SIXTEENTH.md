@@ -99,3 +99,56 @@ a02bfc4f8b; one NEW red, rightly: the census of who writes the veil's marks met 
 (`galleryVeil.js :: withVeilMarksOf`, two rows). Ruled: the two rows are listed (count 4), the arm retitled; the guard
 also pins the carry's callers (`projectShareVeil`, both returns, no other), and one more mutant shows the record-level
 equality reds if the carry writes a mark the veil did not.
+
+## The owner defers the five questions; the chair's five decisions (23:56 UTC on 2026-12-05)
+
+**The owner, verbatim (about 23:47 UTC on 2026-12-05):** "I defer all of these questions to you." The five were the
+chair's of 23:45: World Anvil; whether "I like the direction of our new dossier layout" is his yes to moving the live
+dossier tabs with the fifteenth chair's picks, and whether that was the decision he deferred at 23:30; the timing of
+the site roadmap; other sites' member areas; the sample. Each decision below is the chair's and is VETOABLE by him.
+
+- **D-1 WORLD ANVIL AND OBSIDIAN PORTAL** go into the study as "not seen first-hand": named, no score, no weight in
+  any count. Nothing is fetched from a copy or an archive in their place.
+- **D-2 THE DOSSIER'S LOOK GOES AHEAD, on the fifteenth chair's picks.** The chair looked first: eleven of the look's
+  sample pages rendered at 1440 and 390 on one sheet, the three accent forms side by side at reading size, the Overview
+  and the three forms of the rating at full size. Chosen: **the accents in form B** (the kind as a word in the margin,
+  no stripe; A keeps a rule down every entry and C a coloured rule that repeats the status word printed beside it);
+  **the graduated rule** for a rating that has a bar today (a surveyor's scale; the boxes read as game pips; the word
+  alone loses the measure today's page gives); **today's order in the sheet head with the terrain word moved up**; and
+  **the five word changes** of the roadmap's section 6.4 ("Total"; "† re-exported transit goods" for "Blue =
+  re-exported transit goods"; sentence-case heads; a level stated once; one preface line for the first-visit callouts).
+  Food Security's labels and the timeline's kind words stay as today. HIS VETO ON WORDINGS IS UNTOUCHED: every changed
+  wording is listed to him old → new.
+  **How it is carried out:** DOSSIER-LOOK 3 finishes F2 (the Economics proving twin) under the fifteenth chair's rulings;
+  the switch of a live tab is on the CHAIR's word, after the chair has looked at the twin's sample pages and the security
+  reader has read it on a players' page. **THE LOOK IS ITS OWN JOIN, AFTER THE FIXES:** the fourth join carries the cures
+  and does not wait for a tab; the look joins when it is proven and read. Whether production gets the fixes first or
+  both together stays his, at the deploy.
+- **D-3 THE SITE ROADMAP IS A DOCUMENT FOR HIM;** nothing of it is built before he has read it; the release's fixes do
+  not wait for it. One exception, by the intake rule: a plain DEFECT the house inspection finds (a page broken on a
+  phone, a dead link) is slotted to a fix lane the turn it is found.
+- **D-4 MEMBER AREAS OF OTHER SITES** are seen only through public demos and public campaigns, marked so. No account is
+  created and nothing is signed in to.
+- **D-5 THE SAMPLE:** a third list of hosts approved by him (eleven sites, seven asset hosts). Of the eleven, SIX
+  REFUSE an automated browser (Kassoon, Fantasy Name Generators, Owlbear Rodeo, Notebook.ai, DriveThruRPG,
+  Pathbuilder): final, recorded in `second/refused.txt`. A sixth inspector, `second`, takes the five that answer
+  (Chartopia, Alchemy, Eigengrau's Generator, StartPlaying, the Homebrewery). First-hand in all: twenty sites and ours.
+- **D-6 THE CHAIR STOPS WAITING FOR THE PRIVATE FILE** (asked for at 23:03, 23:29, 23:31 and 23:45; not sent). The
+  public record is enough to start: SCREEN-FEED 2 resumes its lane from its hand-over file and writes the feed census
+  as a MEASUREMENT (every row not through the leaf comes to the chair by message; none is pinned as an exception
+  without a ruling); READER CLOSE 2, a fresh security reader, starts from its predecessor's public state and tools and
+  RE-EARNS every verdict by rendering. The cost, said to the owner: a finding recorded only in the private file may be
+  found late; if the file comes, it goes to both seats by message.
+
+**Seats started at 23:56 UTC (Opus; the reader at max, the builders at high):**
+
+| Seat | Session | Branch | Its work |
+|---|---|---|---|
+| DOSSIER-LOOK 3 | session_01ACmDYWWNKMiNbg5hXad6r9 | `lane/dossier-look-f2-2026-12-05` | the choices of D-2 in `DEVICE_CHOICES`; F2 to "F2 PROVEN"; then waits |
+| SCREEN-FEED 2 | session_01ACmDYYJra9TZtmWzJZMarK | `lane/screen-feed-2026-12-05` | the hand-over's open items 1 to 7, the census as a measurement |
+| READER CLOSE 2 | session_01ACmDYZzudQXPJ4vtS9xzKj | `lane/reader-close-2026-12-04` | R1 the third join's confirm; R2 the price names rendered; R3 the event log's mask |
+
+**On the count of seats.** Seven cloud seats and six inspectors are more than the standard's four lanes. The four were
+set for one machine with one test gate (rules 2.1, 20, 33); here every seat has its own container and its own gate, as
+under the twelfth to fifteenth chairs. What binds is the chair's attention: reports are at most 300 words, and a seat
+that has nothing landing without rework is not filled.
