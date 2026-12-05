@@ -316,7 +316,7 @@ const NON_BLANK_NAME = /[^ \t\n\r\f\v\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f
  * The names of the record's hidden powers (each row's `faction`), from its own stamp.
  * @param {Record<string, unknown>} settlement @returns {string[]}
  */
-function hiddenPowerNamesOf(settlement) {
+export function hiddenPowerNamesOf(settlement) {
   const ps = settlement.powerStructure;
   const rows = ps && typeof ps === 'object' ? arrayOf(/** @type {Record<string, unknown>} */ (ps).factions) : [];
   const names = new Set();
@@ -344,7 +344,7 @@ function veiledCardIdsOf(settlement) {
 }
 
 /** @param {string} text @param {string[]} names @returns {string} */
-const maskText = (text, names) => names.reduce((t, name) => t.split(name).join(HIDDEN_POWER_MASK), text);
+export const maskText = (text, names) => names.reduce((t, name) => t.split(name).join(HIDDEN_POWER_MASK), text);
 
 /**
  * Every string VALUE, at any depth, with each hidden name masked — never a key, and never the

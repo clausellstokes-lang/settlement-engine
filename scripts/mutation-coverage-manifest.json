@@ -103,6 +103,7 @@
     },
     "tests/security/closeCarryLikeWithLike.pglite.test.js": { "kind": "rationale", "ref": "close2-cl2-carry-like-with-like-mutants-executed-2026-12-04" },
     "tests/security/closeHead214.pglite.test.js": { "kind": "rationale", "ref": "close-head-214-mutants-executed-2026-12-02" },
+    "tests/security/playerBookFeedAtRest.test.js": { "kind": "mutation", "label": "player-files/the realm feed of a file made for players reads every name form of a hidden house" },
     "tests/security/playerFilesAtRest.test.js": { "kind": "mutation", "label": "player-files/a file made for players is made from the same record as the players' page at rest" },
     "tests/security/ledgerLeak.test.js": { "kind": "rationale", "ref": "ledger-leak-cure-mutants-executed-2026-11-30" },
     "tests/security/ledgerLeakChronicle.test.js": { "kind": "rationale", "ref": "ledger-leak-cure-6n-mutants-executed-2026-11-30" },

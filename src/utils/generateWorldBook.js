@@ -33,6 +33,7 @@ import { truncateAtWord } from '../lib/text.js';
 import { getAllModifiers } from '../lib/relationshipGraph.js';
 import { autoLayout } from './graphLayout.js';
 import { playersRecordAtRest } from '../domain/display/playersRecordAtRest.js';
+import { playersFeedAtRest } from '../domain/display/playersFeedAtRest.js';
 import { tickCalendarLabel } from '../domain/display/humanizeEngineTokens.js';
 import { collectRealmSummary, durationBand } from './generateCampaignPDF.js';
 import { track, EVENTS } from '../lib/analytics.js';
@@ -219,8 +220,9 @@ export function collectWorldBook(campaign, allSaves = [], opts = {}) {
   });
 
   const rawEntries = Array.isArray(campaign.wizardNews?.entries) ? campaign.wizardNews.entries : [];
-  const chronicle = rawEntries
-    .filter(e => !player || !isCovertEntry(e))
+  // A file made for players is made from the same record as the players' page at rest: its feed too.
+  const feed = player ? playersFeedAtRest(rawEntries.filter(e => !isCovertEntry(e)), members) : rawEntries;
+  const chronicle = feed
     .map(e => ({
       tick: Number(e.tick) || 0,
       headline: e.headline || '',
@@ -264,7 +266,7 @@ export function collectWorldBook(campaign, allSaves = [], opts = {}) {
     seesSecrets: !player,
   }));
   const realmCampaign = player
-    ? { ...campaign, wizardNews: { ...(campaign.wizardNews || {}), entries: rawEntries.filter(e => !isCovertEntry(e)) } }
+    ? { ...campaign, wizardNews: { ...(campaign.wizardNews || {}), entries: feed } }
     : campaign;
   const realm = collectRealmSummary(realmCampaign, members, { faithUnlocked });
 
