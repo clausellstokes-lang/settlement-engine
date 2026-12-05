@@ -31,7 +31,10 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-10', 'Antonia Nero has asked Macer Varro for a vote against', "Antonia Nero has asked Macer Varro for a favour against his own interests. It is the first payment Antonia Nero has asked for."], // NAMES-1 (CN2): the second mention a pronoun,
   ['r2r-village-0', 'Mord Bjarnarson and Dag Magnusson sit on opposite sides of most questions and vote together', 'Mord Bjarnarson and Dag Magnusson take opposite sides of most questions and stand together on the few that touch their shared interests.'],
   ['r2r-hamlet-36', 'Ghalia al-Jabbar voted against Ziyad al-Hassan on a small matter', 'Ghalia al-Jabbar spoke against Ziyad al-Hassan on a small matter last week.'],
-  ['r2r-hamlet-14', 'Muluc Balam took Chan Chan in as an apprentice and taught them the trade', 'Muluc Balam took Chan Chan under their wing early and taught them the customs, the clients, and the names worth knowing.'],
+  // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder first):
+  // Chan Chan (mid-fifties) is the elder of the pair, so both the refused trade line and its twin name Chan Chan first; the
+  // pair still shares no trade and the trade claim is still refused (was "Muluc Balam took Chan Chan …", the drawn order)
+  ['r2r-hamlet-14', 'Chan Chan took Muluc Balam in as an apprentice and taught them the trade', 'Chan Chan took Muluc Balam under their wing early and taught them the customs, the clients, and the names worth knowing.'],
   ['r2r-hamlet-3', 'Guta Müller has fallen on hard times', "Guta Müller has begun to count the debt Sabine Schröder owes among the boat-master's assets, and has had it written down before witnesses."], // NAMES-1 (CN2): two women, the role,
   ['r2r-thorp-0', 'Cuauhtli Ahau has asked Cosij Chan for a second favour before repaying the first.', 'Cuauhtli Ahau has asked Cosij Chan for a second favour before repaying the first, which would put the camp foreman two favours ahead.'], // NAMES-1 (CN2): two men, the role,
   ['r2r-hamlet-12', 'The friendship is warm and public', 'Tornikes Dalassenos and Glykeria Doukas are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
@@ -45,7 +48,9 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // draws its pool's #5 lit, so no trade line stands there; r2r-town-34 is the lowest r2r-town of 200 lit holding the case by
   // its own predicate (a mentor tie drawn at the trade line's index, #3 `sharedTrade`, on a pair whose trades are known and
   // shared: `npcData.js :: pairTradeKnown`, `pairSharesTrade`), never the line's words (was r2r-town-14, Hassan al-Basri and Badr ibn Khaldun)
-  ['r2r-town-34', 'Norbert Meyer took Hildegard Goldstein in as an apprentice and taught them the trade'], // the pair shares a trade
+  // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc): the same tie and the same trade line, written elder first
+  // (Hildegard Goldstein, late forties, taught Norbert Meyer, mid-twenties; was "Norbert Meyer took Hildegard Goldstein …")
+  ['r2r-town-34', 'Hildegard Goldstein took Norbert Meyer in as an apprentice and taught them the trade'], // the pair shares a trade
 ]);
 
 /** @type {Record<string, string>} */
