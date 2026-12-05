@@ -461,6 +461,7 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
     }
     // the roll, without replacement, on the power's own fork — each agent's weight × the guild's push in a
     // legitimate power (car 2, J-11: the floors above sorted on raw house weight and never read it)
+    const floored = chosen.length; // FAITH-CURE D-4 (b), the floor fix: the seats the floors gave, which the pass below never takes
     const fork = rankStream ? rankStream.fork(powerSlug(power)) : null;
     const pushed = !criminalPowers.has(power);
     while (chosen.length < RANKS && remaining.length) {
@@ -471,15 +472,16 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
     // FAITH-CURE D-4 (b) (the owner's word of 2026-12-05, "fix those 10 before the release"; the chair's ruling (b); vetoable
     // by the owner): a governing power whose line claims ONE kind (D-1's table, powerStrata.js :: claimedKindsOf) and whose
     // three, dealt as above, hold fewer than two of that kind (by the card's category, ofClaimedKind: D-1's own reading)
-    // takes its own members of the kind (heaviest house first) into its non-kind seats, from the third upward, as far as its
-    // members allow. The first is kept; a three already mostly of the kind is untouched (no draw above moves). Here, before a
+    // takes its own members of the kind (heaviest house first) into its non-kind ROLLED seats, from the third upward, as far
+    // as its members allow: never a seat a floor gave (the seat's first, the ruler's kind, the landmark: castPowers I-5, a
+    // law; the chair's floor ruling). A three already mostly of the kind is untouched (no draw above moves). Here, before a
     // rank is written and before the importance band below reads it, so every later draw is made from these seats.
     const claimed = isGoverning && rulerRow ? claimedKindsOf(rulerRow.desc) : null;
     if (claimed && chosen.length > 1 && chosen.filter((m) => ofClaimedKind(m.card, claimed)).length < 2) {
       const kin = remaining.filter((m) => ofClaimedKind(m.card, claimed) && !m.card.institution?.veiled)
         .sort((x, y) => ((y.weight ?? 0) - (x.weight ?? 0)) || (y.share - x.share) || (x.at - y.at));
       let need = 2 - chosen.filter((m) => ofClaimedKind(m.card, claimed)).length;
-      for (let seat = chosen.length - 1; seat >= 1 && need > 0 && kin.length; seat--) {
+      for (let seat = chosen.length - 1; seat >= Math.max(1, floored) && need > 0 && kin.length; seat--) {
         if (ofClaimedKind(chosen[seat].card, claimed)) continue;
         const into = /** @type {Member} */ (kin.shift());
         remaining.splice(remaining.indexOf(into), 1, chosen[seat]);

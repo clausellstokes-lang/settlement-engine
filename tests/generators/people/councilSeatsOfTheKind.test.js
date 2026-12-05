@@ -2,14 +2,16 @@
  * councilSeatsOfTheKind.test.js — FAITH-CURE D-4 (b) (the fifteenth chair's ruling (b) of 2026-12-05, on the owner's word "fix
  * those 10 before the release"; vetoable by the owner): a governing power whose line claims ONE kind (D-1's table,
  * powerStrata.js :: claimedKindsOf) and whose three, as dealt today, hold fewer than two of that kind, takes its own members
- * of the kind into its non-kind seats (the third, then the second; heaviest house first), read by the card's category
+ * of the kind into its non-kind ROLLED seats (the third, then the second; heaviest house first; never a seat a floor gave:
+ * castPowers I-5, a law, the chair's floor ruling), read by the card's category
  * (ofClaimedKind, D-1's own reading). The first is kept; a three already mostly of the kind is untouched; no person is made
  * and no membership added. The pass sits in castPowers.js :: rankPowers before a rank is written and before the importance
  * band reads it, so the town is dealt once, consistently.
  *
  * The towns (ACCEPT A's Create config; the kind dials' set seeds ar13d-kinds-<i>):
- * - Taidao (kinds 419, the magic dial): the scholar town. Its first, the librarian, is category `other` though its house
- *   reads arcane; the necromancer-overseer and the chancellor (category magic) now sit second and third.
+ * - Dagoy (ar28-create-527): the scholar town, an Arcane Senate. Its third seat goes to the circle-keeper (category magic);
+ *   by the house table the librarian, whose house reads arcane but whose card is category `other`, would have taken it.
+ *   (Re-keyed by identity at the floor fix: the first fixture, Taidao, is floor-limited, a named limit.)
  * - Cnocham (ar28-create-16): Merchant oligarchy; the banker takes the third seat from the chief magistrate.
  * - Aryahalli (ar28-create-9): Military Council, already two soldiers of three; untouched.
  */
@@ -51,23 +53,22 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
-    // kinds-419's dials, as the measure's sha256 of "kinds-419" set them
-    town.taidao = generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'metropolis', _randomizePriorities: false, priorityMagic: 86, priorityReligion: 27, priorityMilitary: 8, priorityEconomy: 34, priorityCriminal: 13 }), null, { seed: 'ar13d-kinds-419', customContent: {} });
+    town.dagoy = born(527, 'metropolis');
     town.cnocham = born(16, 'city');
     town.aryahalli = born(9, 'town');
   }, 180000);
 
   it('the fixtures: each governing line claims one kind', () => {
-    expect([town.taidao.name, town.cnocham.name, town.aryahalli.name]).toEqual(['Taidao', 'Cnocham', 'Aryahalli']);
+    expect([town.dagoy.name, town.cnocham.name, town.aryahalli.name]).toEqual(['Dagoy', 'Cnocham', 'Aryahalli']);
     const kinds = (/** @type {any} */ t) => claimedKindsOf(t.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning).desc);
-    expect(kinds(town.taidao)).toEqual(['magic']);
+    expect(kinds(town.dagoy)).toEqual(['magic']);
     expect(kinds(town.cnocham)).toEqual(['economy']);
     expect(kinds(town.aryahalli)).toEqual(['military']);
   });
 
-  it('the scholar town: the librarian keeps the first seat; two mages by category sit second and third', () => {
-    expect(seatsOf(town.taidao)).toEqual({ 1: 'Ruixiang Han', 2: 'Reiko Ren', 3: 'Miho Chen' });
-    const librarian = town.taidao.npcs.find((/** @type {any} */ c) => c.name === 'Ruixiang Han');
+  it('the scholar town: the third seat goes to a mage by category, not to the librarian the house table would count', () => {
+    expect(seatsOf(town.dagoy)).toEqual({ 1: 'Kolbeinn Amlethsson', 2: 'Freya Gislason', 3: 'Magnr Ubbason (the circle-keeper)' });
+    const librarian = town.dagoy.npcs.find((/** @type {any} */ c) => c.name === 'Asdis Rognvaldsson');
     expect(ofClaimedKind(librarian, ['magic'])).toBe(false); // anchored: the librarian's house reads arcane; its card is category `other`
   });
 

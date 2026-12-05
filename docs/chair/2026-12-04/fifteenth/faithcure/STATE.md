@@ -787,5 +787,53 @@ commit.
   pipelinePinnedMode / Choosers, editCorpusRatchet, heraldKnowledgeDeskGolden, dossierProseManifest, x46NpcBand) were
   already red at base, and move further in these 61 / 69 towns.
 
+## D-4 FLOOR: the pass takes only ROLLED seats, never a floor seat (built; its own commit, on D-4 (b))
+
+The chair's floor ruling ("D-4 FLOOR RULED"), after D-4 (b) redded castPowers I-5 (under a maximal push every floor
+holds; a LAW, kept green and untouched).
+- Built: castPowers.js :: rankPowers counts the seats the floors dealt (`floored`: the seat's first, the ruler's kind, the
+  landmark) before the roll, and the pass's loop stops above them. It takes only a seat the roll dealt; everything else in
+  (b) is unchanged.
+- THE RE-MEASURE (600 Create births and 600 at the kind dials, against ef37f7d7d8; (b)'s first build in brackets):
+
+| | defaults | kind dials |
+|---|---|---|
+| one-kind councils whose three hold fewer than two of the kind | 74 | 95 |
+| cured by the rolled seats only | 48 (59) | 57 (67) |
+| NOT curable: only a floor seat could give way (a NAMED LIMIT, worded by the chair) | 11 | 10 |
+| the power holds no member of the kind to seat | 15 | 28 |
+| towns moved / moved outside the scope / already mostly of the kind | 58 / 0 / 0 | 67 / 0 / 0 |
+| D-1's flat three | 11 -> 1 | 15 -> 5 |
+| D-1's line printed | 108 -> 118 | 128 -> 138 |
+| AR-13b's "sit in the council" lines (all 1200 towns) | 272 -> 272, the same towns | |
+
+- The floor-limited towns (the named limit): defaults Tarkhanshari 39, Eldaker 131, Khānoasis 227, Ormkvam 262, Megaltion
+  305, Fengwan 341, Satyaghat 371, Hongcheng 389, Naranjobalam 477, Ulankhurel 545, Nanguan 599; dials Tumeniin 99,
+  Indravaram 113, Mingfeng 239, Pianomagnum 280, Shangkou 287, Weitang 383, Flachdorf 401, Taidao 419, Lidostagnum 467,
+  Polanick 551.
+- The conditions: (a) castPowers.test.js 13 / 13 green, I-5 among them; (b) 48 of 59 and 57 of 67 cured, over half of
+  what (b)'s first build cured. Built.
+- Classes moved, by card id over the 125 moved towns (defaults / dials), all on the chair's accepted list: ranks,
+  importance and structuralRank 57 / 67 towns; goals 58 / 67 (879 / 1075 cards); ties 57 / 67; conflicts 30 / 29
+  (pressureSentence 12 / 28, prominentRelationship 24 / 22); factionRelationships 11 / 3; hall capture and the factions
+  row 2 / 0; handlers 4 / 0; structuralPosition, activeConstraint and settlementCondition 12 / 12; a secret 0 / 1; the
+  cast order; generationCoherenceReceipt's judgments[4].evidence (the conflicts' mirror).
+- SELF-CONSISTENCY (all 125 moved towns): coherenceBattery's findings as at base (0 new); crossed handlers, ties and goal
+  lines 0; importance off 0; the DM view's ruling three are the seats 125 / 125; the receipt byte-equal outside the
+  conflicts' mirror, which equals the conflicts before and after.
+- The test re-keyed BY IDENTITY: tests/generators/people/councilSeatsOfTheKind.test.js's scholar town Taidao (kinds 419)
+  is floor-limited; it is replaced by Dagoy (ar28-create-527, an Arcane Senate), whose third seat goes to the
+  circle-keeper (category magic), where the house table would have given it to the librarian (house arcane, card
+  `other`). Cnocham and Aryahalli unchanged.
+- THE MUTANT RUN, each red: the pass ignoring the kind (this test, 2); the pass reading HOUSE kind (this test, 1, Dagoy);
+  the pass taking a floor seat (castPowers I-5); the pass run after the importance band (this test, 3, Dagoy's importance off).
+- THE NEIGHBOUR COMPARISON (run before the commit; 328 files, the tip against 693bcfabc9, by failure content): one test
+  cured (castPowers I-5); none newly red; two already red at the parent move further: dossierProseManifest's drift
+  corpus cells (a stored figure, U3) and goals I-13's anti-vacuity count, 19 -> 18 compared (re-keyed in part (2)).
+  The lint family (tests/lint), its executed-corpus walkers re-run one tree at a time: the same 15 failures at the tip
+  and the parent, byte-equal by content; observedShapeReaders' shrink-only arm read BY IDENTITY is the same one row on
+  both (src/pdf/lib/headlines.js coveragePct on foodBalance: shape #3, the headlines lane's). Run in two trees AT ONCE
+  these walkers interfere (each tree's results swapped arms); the comparison is read from the one-at-a-time run.
+
 ## Next
 D-1, D-2, D-3, D-3b and D-4 (b) built; the branch's tip goes to the chair for the join.
