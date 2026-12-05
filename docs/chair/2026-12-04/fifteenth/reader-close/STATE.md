@@ -2,9 +2,9 @@ seat: READER CLOSE (independent security reader) of the fifteenth chair (session
 judged tip: lane/close-2026-12-02 at 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked: `git rev-parse HEAD`)
 deltas read at the chair's word: f2a243c71 (CL-2), 899ce2795 (CL-2 + CL-3), bc449d37b (PAGECURE AR-1)
 branch: lane/reader-close-2026-12-04 (only files under this folder)
-started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's context was summarised five times (about
-19:03 and 21:24 UTC on 2026-12-04; about 02:19, 06:22 and 10:08 UTC on 2026-12-05), and each time the brief and this file
-were re-read.
+started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's context was summarised six times (about
+19:03 and 21:24 UTC on 2026-12-04; about 02:19, 06:22, 10:08 and 15:06 UTC on 2026-12-05), and each time the brief and
+this file were re-read.
 
 ## The word (see FINAL-READER-CLOSE.md)
 - 9ef2cdc3a: STANDS WITH NAMED LIMITS.
@@ -179,7 +179,13 @@ were re-read.
   written here).
   13:25-13:41 MS-1 ROUTES 4 (lane/pdf-cure-2026-12-04 at 3bdd8d50e3, against 78793d9b90) read, one run at a time: 600
   births with sieges, a planted arm, the empty-list forms, and the builder's own test at the tip and, in scratch, against
-  its parent; about 13:42 the word sent by message: STANDS.
+  its parent; about 13:41 the word sent by message: STANDS.
   13:42-13:58 the culture tail (9e99ec447a, in lane/headlines-2026-12-04; the tail's own branch is no longer on the
   remote) read: the reader by construction, then my 88-town harness on both real routes as anon, five veil states each;
   about 13:59 the word sent by message: STANDS.
+  About 13:43 the chair's correction to one of those answers (queued); 13:59-14:01 checked by execution, one run at a
+  time; about 14:01 my answer sent by message only (nothing of it is written here).
+  About 14:55 the chair: PDF-CURE's final (lane/pdf-cure-2026-12-04 at e32398b093), four points, acknowledged by message.
+  14:55-15:05 read on its own tree, one run at a time (600 births: the players' page at the resting veil, the owner's
+  record, every default lifted and hidden again; the merge of the buy/hire final into the lane, file by file against
+  1c1efc497); about 15:05 the word sent by message: STANDS on all four points.
