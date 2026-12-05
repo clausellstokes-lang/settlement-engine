@@ -107,8 +107,8 @@ describe('bounded migration rehearsal plan', () => {
     expect(plan.appliedHead).toBe(121);
     // TIER-PARITY-FIX (2026-11-09): written for the MERGED chain — 208 (the allegiance cars) and
     // 209 (the party link) land with their lanes; this lane adds 210 (the Surveyor premium only).
-    expect(plan.repoHead).toBe(214); // STYLE-2-MERGE: 209 at SW-B7a's point, 210 at TIER-PARITY-FIX's, 211 at SW-B7b's; 212 at GRANTS-1's; 213 at SEC-BUILD's; 214 at THE CLOSE's (204's cure re-laid; 204 is master's ledger-leak cure, production's head)
-    expect(plan.pendingCount).toBe(93);
+    expect(plan.repoHead).toBe(215); // STYLE-2-MERGE: 209 at SW-B7a's point, 210 at TIER-PARITY-FIX's, 211 at SW-B7b's; 212 at GRANTS-1's; 213 at SEC-BUILD's; 214 at THE CLOSE's (204's cure re-laid; 204 is master's ledger-leak cure, production's head); 215 at LIVE's (the party link's live stamp)
+    expect(plan.pendingCount).toBe(94);
     expect(plan.waves.map(({ from, to }) => [from, to])).toEqual([
       [122, 136],
       [137, 156],
@@ -143,13 +143,14 @@ describe('bounded migration rehearsal plan', () => {
       [212, 212],
       [213, 213],
       [214, 214],
+      [215, 215],
     ]);
     expect(MIGRATION_WAVES.at(-1).to).toBe(MIGRATION_TRAIN_REPO_HEAD);
 
     const covered = plan.waves.flatMap((wave) =>
       wave.migrations.map((migration) => migration.number));
     expect(covered).toEqual(
-      Array.from({ length: 93 }, (_, index) => 122 + index),
+      Array.from({ length: 94 }, (_, index) => 122 + index),
     );
     expect(new Set(covered).size).toBe(covered.length);
 
@@ -543,6 +544,22 @@ describe('bounded migration rehearsal plan', () => {
     const cureHeadWave = plan.waves.flatMap((wave) => wave.migrations).find((migration) => migration.number === 214);
     expect(cureHeadWave.rollback).toMatchObject({ mode: 'documented-manual-reversal', source: 'migration-annotation' });
     expect(cureHeadWave.rollback.note).toMatch(/re-apply 211's body of _gallery_sanitize_public_json and 204's body of\s+_gallery_carry_tie_role verbatim/i);
+    // LIVE (2026-12-05): 215, the party link's live stamp; its own @rollback spells the reversal.
+    expect(plan.waves.find((wave) => wave.id === 'party-link-live-stamp')).toMatchObject({
+      id: 'party-link-live-stamp',
+      from: 215,
+      to: 215,
+      expectedObjects: [
+        { kind: 'table', name: 'public.settlement_party_live' },
+        { kind: 'function', name: '_party_link_served' },
+        { kind: 'function', name: '_party_live_stamp' },
+        { kind: 'function', name: 'get_unlisted_dossier_version' },
+        { kind: 'function', name: 'get_unlisted_dossier' },
+      ],
+    });
+    const liveStampWave = plan.waves.flatMap((wave) => wave.migrations).find((migration) => migration.number === 215);
+    expect(liveStampWave.rollback).toMatchObject({ mode: 'documented-manual-reversal', source: 'migration-annotation' });
+    expect(liveStampWave.rollback.note).toMatch(/re-apply 209's body of get_unlisted_dossier verbatim/i);
     // …and 199, like 197, takes its posture from its OWN annotation rather than the wave
     // policy — but for the opposite reason: 197's data half is deliberately unscripted,
     // while 199's whole reversal IS one scripted statement. Both are
@@ -684,7 +701,7 @@ describe('bounded migration rehearsal plan', () => {
       rollbackDirectory: ROLLBACK,
       appliedHead: 200,
     });
-    expect(fromWave200).toMatchObject({ appliedHead: 200, repoHead: 214, pendingCount: 14 });
+    expect(fromWave200).toMatchObject({ appliedHead: 200, repoHead: 215, pendingCount: 15 });
     expect(fromWave200.waves.map(({ id, from, to }) => [id, from, to])).toEqual([
       ['staff-unlock-surveyor-entitlement', 201, 201],
       ['edit-registry-public-denylist', 202, 202],
@@ -700,6 +717,7 @@ describe('bounded migration rehearsal plan', () => {
       ['close-visitor-reach', 212, 212],
       ['close-staff-comment-seat-bucket-paths', 213, 213],
       ['close-ledger-leak-cure-over-line-sanitizer', 214, 214],
+      ['party-link-live-stamp', 215, 215],
     ]);
     // ⭐⭐ THE LEDGER'S OWN HEAD IS ASSERTED RELATIONALLY AND MUST NEVER BE A LITERAL AGAIN.
     // `supabase/applied-head.json` is bumped in the same act as the owner's `supabase db
@@ -749,7 +767,7 @@ describe('bounded migration rehearsal plan', () => {
       migrationDirectory: MIGRATIONS,
       rollbackDirectory: ROLLBACK,
       appliedHead: 150,
-    })).toThrow(/wave boundaries are 121, 136, 156, .*200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, but the ledger says 150/);
+    })).toThrow(/wave boundaries are 121, 136, 156, .*200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, but the ledger says 150/);
   });
 
   it('stages no migration beyond the selected wave boundary', () => {
@@ -759,8 +777,8 @@ describe('bounded migration rehearsal plan', () => {
     const numbers = staged.copied.map((name) => Number(name.split('_')[0]));
 
     expect(snapshot).toMatchObject({
-      repoHead: 214,
-      migrationCount: 214,
+      repoHead: 215,
+      migrationCount: 215,
       configSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
       workspaceSourceSha256: expect.stringMatching(/^[a-f0-9]{64}$/),
     });

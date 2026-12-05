@@ -22,6 +22,10 @@
  * line, creates seven helpers and revokes each from public, anon and authenticated by name; they run only
  * inside the SECURITY DEFINER gallery reads (get_gallery_dossier, get_gallery_map, get_unlisted_dossier,
  * import_gallery_dossier), measured on the chain.
+ * LIVE (2026-12-05): + 1 ANYONE, + 1 NOBODY, + 1 TRIGGER, by hand: migration 215 creates
+ * get_unlisted_dossier_version(text) (granted to anon and authenticated by name: an open players' page reads it),
+ * _party_link_served(settlements) (revoked from public, anon and authenticated; it runs inside get_unlisted_dossier
+ * and the trigger, both SECURITY DEFINER) and the trigger function _party_live_stamp() (revoked likewise).
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
@@ -99,6 +103,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
+  "_party_link_served(settlements)": 'NOBODY',
+  "_party_live_stamp()": 'TRIGGER',
   "_payment_refund_recovery_cron_should_dispatch(jsonb)": 'SERVER',
   "_pricing_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
   "_require_operational_service_role()": 'SERVER',
@@ -240,6 +246,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_my_security_question_ids()": 'USER',
   "get_or_mint_unsubscribe_token(uuid)": 'SERVER',
   "get_unlisted_dossier(text)": 'ANYONE',
+  "get_unlisted_dossier_version(text)": 'ANYONE',
   "get_unlisted_map(text)": 'ANYONE',
   "grant_dossier_entitlement(uuid,uuid,text,text)": 'SERVER',
   "grant_referral(uuid,text,integer)": 'SERVER',
