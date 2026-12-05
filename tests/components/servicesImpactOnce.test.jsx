@@ -20,6 +20,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { serviceImpactReason } from '../../src/components/new/serviceComponents.jsx';
 import { computeChainSets } from '../../src/components/new/tabHelpers.js';
+import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 
 const TIERS = ['village', 'town', 'city', 'metropolis'];
 const CULTURES = ['germanic', 'mediterranean', 'norse', 'celtic', 'slavic'];
@@ -47,7 +48,8 @@ beforeAll(() => {
       .filter((t) => t.startsWith('Needs '));
     // the rows that carry a dependency reason, by the row's own reader: each must print its need
     const sets = computeChainSets(s);
-    const reasonRows = Object.values(s.availableServices || {}).flat()
+    // the rows the tab prints: the stored rows and those it derives at print (BH)
+    const reasonRows = Object.values(servicesShownOf(s, { audience: 'owner' }) || {}).flat()
       .filter((svc) => serviceImpactReason(svc, sets)).length;
     SERVICES.push({ seed, text: container.textContent || '', impacts, needLines, reasonRows });
     cleanup();

@@ -159,6 +159,20 @@ const READS = Object.freeze({
 });
 
 /**
+ * THE SEAT STANDS EMPTY (BH, the chair's narrow read of 2026-12-05): the governing row carries the `vacant` modifier, or
+ * the record holds the `succession_void` stress. Narrower than the `mandate` circumstance, which also answers a contested
+ * or failing legitimacy and a fractured politics: a contested seat still keeps its rolls and grants its land.
+ * @param {CircumstanceRecord | null | undefined} settlement
+ * @returns {boolean}
+ */
+export function seatVacantOf(settlement) {
+  if (!settlement || typeof settlement !== 'object') return false;
+  const s = bag(settlement);
+  const governing = bag(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (s))));
+  return modifiersOf(governing).includes('vacant') || stressTypesOf(s).has('succession_void');
+}
+
+/**
  * THE CIRCUMSTANCES A TOWN'S RECORD HOLDS: the names of `SEAT_CIRCUMSTANCES` whose read answers, in that list's order.
  * @param {CircumstanceRecord | null | undefined} settlement
  * @returns {string[]}
