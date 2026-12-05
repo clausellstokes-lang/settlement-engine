@@ -218,7 +218,18 @@ size). The full list, line by line: `docs/chair/2026-12-04/fifteenth/pr75/VETO-L
   it): the count was of chains short of a resource, and the old word read as a risk grade beside the page's own.
 - **Relationship lines on a shared page** (CL-5): a line whose other party's role the page withholds prints without its
   describing sentence(s) (1,908 lines in 284 of 700 shared pages, 9.9% of lines). Your own page is unchanged.
-- [CHAIR: CL-5b, CL-5c, AR-4r, AR-28, AR-13d, AR-14e, HEADLINES' five follow-ups, CL-4: at the second join.]
+- **The lead relationship on a shared page** (CL-5b): where one of its two parties is a person the page withholds, the
+  lead prints without its sentences and the "Notable Connection" does not print (37 of 700 shared pages). Your own page
+  is unchanged in all 700. A guard (CL-5c) keeps the relationship narrative from picking a line with no sentences.
+- **A handler's name** (AR-28): on your own page and PDF, "handled by" and "through" do not name a handler who leads or
+  sits in another independent criminal power of the town (9 towns at the defaults: 19 lines; 46 with the criminal dial
+  high: 137 lines). The governing power is not counted as "another". No new words.
+- **The "workshop" sentence** (AR-14e): "A visitor at X may find a workshop ready to work and waiting on goods that no
+  trade in the place makes." no longer prints for a stalled chain that is not a craft chain (a garrison, a
+  fortification, a caravan trade); the page prints another line of the same pool (16 of 600 towns: garrison 7,
+  fortification 4, caravan trade 3, fur trade 2). The five lines it becomes are in the veto list.
+- [CHAIR: HEADLINES' five follow-ups (the four re-wordings of ce5b75317f; the no-force condition; the food words), and
+  CL-4's result: at the second join.]
 
 ## 5. Earlier decisions overturned or retired on this line
 
@@ -293,7 +304,6 @@ Each is true at the line's tip and is not cured in this release.
 8. **The Viability Outlook's "keeps order"** prints beside a printed "Unsafe" in 1 of 700 towns, the same on your page and the shared one. Production prints the fact in none.
 9. **The PDF's contents skip from section 15 to 17** where section 16 does not print (cosmetic).
 10. **A line saying one kind governs** ("Mages govern…", "A senate of senior mages…", "Wealthy merchants hold exclusive power…", and the military, clergy and guild lines) prints beside a "who runs this town" three that seats nobody of that kind in 11 of 600 towns (15 with the kind dials high). New on this line: production has no ruling three. In a further 100 towns the three is a mix of that kind and others. The cure is a table of line to kind; after the deploy.
-11. [CHAIR: the "workshop" sentence for a stalled chain that is not a workshop (14 of 600; new on this line), only if AR-14e stops.]
 
 Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b), and the raw "Active threat:" key on your own page (cured as AR-25c). NL-7 was never opened (AR-7b built).
 
@@ -303,6 +313,13 @@ Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6*
 - **The named limits** NL-1, NL-3 and NL-4 head the list.
 - **The PDF's heads get their voices back** once each is handed the field it needs: the four economics forms (once the head can read the section's shares); "no crisis this season" (with the plot hooks and Tonight's urgent line); "needs no outside trade" (with what the town buys in); "It sends out X" (with the chapter's export list).
 - **The Institutions strip's true counts** (AR-16), a second suspicion-only line for "preached" under magic off (AR-8b), the sex field in the players' data (AR-17), the filling of councils (AR-13b).
+- **Named in the last hours of this close:** the cause at birth of a handler who also sits in another criminal power
+  (the release withholds the name; 9 towns at the defaults, 46 with the criminal dial high), with two residues named
+  and not withheld (the agent's own tie to the handler, 10 / 98 lines; goal lines that name the handler, 2 / 20); the
+  table of line to kind for the "one kind governs" limit; at the criminal dial, 2 of 700 towns that raise the
+  criminal-governance flag with no criminal power in the town; an export-sentence slot filled from the record's first
+  export (0 of 600 today); and two test-tool repairs (a matcher that reads a negated "clean" as a claim; a register
+  walker that cannot see helper functions).
 - **The acceptance reads' queues** (not stops): church and parish words in stored prose, "Lord Burgomaster", the Overview's cathedral, a city called a village, druids, "sacramental services", Old-World food and animals in Mesoamerican towns, adventurers' guilds, past tense in the Tensions panel, magic-adjacent lines with magic off, "Healing (N)" over burial and rites, culture-foreign titles, a council of one, history hooks in the present, grammar, "Thorpe" and "thorp", duplicate items, a founding fragment, "Exile Return", a blended disasters grade, charter-hall genre, small implausibilities, a players' honorific that loses its gender, and sameness (sentences that print in two or more towns); single-town notes: Novoichi's "It gets all its work could yield", Palaiopetra's "Care for the sick is short".
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
