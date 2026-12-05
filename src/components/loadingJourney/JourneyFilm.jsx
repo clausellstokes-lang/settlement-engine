@@ -31,6 +31,16 @@ import { useEffect, useRef, useState } from 'react';
 import { INK_DEEP } from '../theme.js';
 import { legVideoUrl, stopStillUrl, JOURNEY_FILM_FINGERPRINT } from './journeyManifest.js';
 import { useJourneyConductor } from './useJourneyConductor.js';
+import { SOFT_FIRST_STILL, SOFT_FIRST_STILL_STYLE } from './softFirstStill.js';
+
+// Is this still already decoded in the page's memory (the warm line)? Then it is
+// shown at the first frame and the soft still never paints.
+function stillInCache(url) {
+  if (typeof Image !== 'function') return false;
+  const img = new Image();
+  img.src = url;
+  return !!(img.complete && img.naturalWidth > 0);
+}
 
 // The window at each leg's mouth/end (as a fraction of the leg) over which the
 // film fades to the stop still. Matches the microsite conductor's 0.08 edge.
@@ -65,12 +75,21 @@ export function JourneyFilmView({
   // slow line, cancelling at every half-leg meant no still ever landed); until the
   // first lands the display is pinned to the first one asked for, and when one lands
   // the newest stop is requested next.
+  // THE SOFT FIRST STILL: until the first sharp still has DECODED, the first stop is
+  // painted from a tiny copy carried in this chunk (no request, no race), softened.
   const [pinnedStill] = useState(floorStill);
-  const [shownStill, setShownStill] = useState(null);
+  const [shownStill, setShownStill] = useState(() => (stillInCache(stopStillUrl(floorStill)) ? floorStill : null));
+  const [softUsed] = useState(() => shownStill == null && floorStill === 0);
   const onFirstStillRef = useRef(onFirstStill);
   useEffect(() => { onFirstStillRef.current = onFirstStill; }, [onFirstStill]);
   const firstStillToldRef = useRef(false);
+  useEffect(() => {
+    if (shownStill == null || firstStillToldRef.current) return;
+    firstStillToldRef.current = true;
+    onFirstStillRef.current?.();
+  }, [shownStill]);
   const inFlightRef = useRef(null);
+  const unmountedRef = useRef(false);
   useEffect(() => {
     if (inFlightRef.current || typeof Image !== 'function') return;
     const want = shownStill == null ? pinnedStill : floorStill;
@@ -78,23 +97,24 @@ export function JourneyFilmView({
     const img = new Image();
     inFlightRef.current = img;
     const up = () => {
+      if (unmountedRef.current) return;
       inFlightRef.current = null;
       setShownStill(want);
-      if (!firstStillToldRef.current) {
-        firstStillToldRef.current = true;
-        onFirstStillRef.current?.();
-      }
     };
-    img.onload = up;
-    img.onerror = up;
     img.src = stopStillUrl(want);
+    // Shown only once DECODED where the engine can say so; else once loaded.
+    if (typeof img.decode === 'function') img.decode().then(up, up);
+    else { img.onload = up; img.onerror = up; }
   }, [floorStill, shownStill, pinnedStill]);
-  // Unmount: drop the in-flight handlers (no state write after unmount).
+  // Unmount: no state write after unmount.
   useEffect(() => () => {
+    unmountedRef.current = true;
     const img = inFlightRef.current;
     if (img) { img.onload = null; img.onerror = null; }
   }, []);
   const displayStill = shownStill ?? pinnedStill;
+  const sharpUp = shownStill != null;
+  const showSoft = !sharpUp && softUsed;
 
   // ── Law #4: desktop fine-pointer + motion-allowed gate ──────────────────────
   // Default false (SSR, touch, reduced-motion) → the stills floor alone renders,
@@ -158,8 +178,17 @@ export function JourneyFilmView({
         key={`still-${displayStill}`}
         src={floorUrl}
         alt=""
-        style={{ ...fill, animation: 'sf-fadeIn 0.4s ease-out' }}
+        style={{
+          ...fill,
+          // Held back until decoded; the first still replacing the soft one swaps in
+          // place (no fade through the ink), later stills keep their fade-in.
+          opacity: sharpUp ? 1 : 0,
+          animation: sharpUp && !(softUsed && displayStill === pinnedStill) ? 'sf-fadeIn 0.4s ease-out' : 'none',
+        }}
       />
+      {showSoft && (
+        <img data-journey-soft="" src={SOFT_FIRST_STILL} alt="" style={{ ...fill, ...SOFT_FIRST_STILL_STYLE }} />
+      )}
 
       {/* z1 — THE FILM: current leg, scrubbed. Fades in only when bytes are ready,
               and fades at the leg's mouth/end so the still is the stop frame. */}
