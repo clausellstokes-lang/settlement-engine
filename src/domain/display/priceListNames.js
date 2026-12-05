@@ -71,6 +71,7 @@ export const PRICE_LIST_NAMES = Object.freeze({
   'silk from eastern routes': keep('textiles'), // as Imported silk
   'pig iron': keep('iron'),
   'dyed cloth': keep('textiles'), // as Dyed cloth and quality textiles
+  'grain and produce': keep('grain'), // the earlier seat's Create 600 (1 row)
   // REPOINT — another catalogue good is plainly right.
   'smoked seafood': repoint('fish'), // 69 +1 (guessed: Salt)
   'mineral salts': repoint('salt'), // 26 (guessed: Fish)
@@ -85,6 +86,8 @@ export const PRICE_LIST_NAMES = Object.freeze({
   // PRICE-NAMES' own measure: an output of the maritime chain beside its revenue and its upkeep (`supplyChainData.js`),
   // building to order; a service, not a good cried at a market.
   'ship construction': NO_ROW,
+  // The earlier seat's Create 600 (in the record 27 times; the printed lists carry it 0 times): access to a trade, a service.
+  'planar trade access': NO_ROW,
   // OWN — no catalogue good is plainly right: the label's own words.
   'sacred wood': OWN, // 202 +1
   'paper materials': OWN, // 79

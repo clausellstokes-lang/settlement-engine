@@ -54,10 +54,10 @@ const KEEP = {
   'camel leather': 'leather', 'wool dairy and livestock': 'livestock', 'quality wool cloth': 'textiles', 'cotton cloth': 'textiles',
   'dried and salted provisions': 'provisions', 'cotton cloth in bulk': 'textiles', 'refined iron ingots': 'iron',
   'imported silk': 'textiles', 'steel and iron': 'iron', 'salted provisions and hardtack': 'provisions',
-  'advanced weapons and armor': 'arms', 'flour and meal': 'flour', 'silk from eastern routes': 'textiles', 'pig iron': 'iron', 'dyed cloth': 'textiles',
+  'advanced weapons and armor': 'arms', 'flour and meal': 'flour', 'silk from eastern routes': 'textiles', 'pig iron': 'iron', 'dyed cloth': 'textiles', 'grain and produce': 'grain',
 };
 const REPOINT = { 'smoked seafood': 'fish', 'mineral salts': 'salt', 'raw gemstones': 'luxury_goods', 'processed textiles': 'textiles', 'quality horses': 'livestock' };
-const NO_ROW = ['magical identification', 'weapon enchantment', 'ship passage', 'contraband goods', 'ship construction'];
+const NO_ROW = ['magical identification', 'weapon enchantment', 'ship passage', 'contraband goods', 'ship construction', 'planar trade access'];
 const OWN = ['sacred wood', 'paper materials', 'precious metals', 'herbs and forage', 'game meat', 'game and hides', 'luxury materials',
   'alchemical reagents and scribal supplies', 'extraplanar goods', 'caravan trade goods', 'exotic imports', 'river craft', 'river barges',
   'rare texts', 'felt and leather goods', 'herbs', 'raw sand', 'baked goods', 'grain and salted fish', 'cordage and leather',
