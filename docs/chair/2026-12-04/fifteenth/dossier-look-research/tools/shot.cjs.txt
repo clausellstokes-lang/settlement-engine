@@ -1,0 +1,28 @@
+// Screenshot a public reference page for layout inspection, as an ordinary automated browser.
+// No disguise: the browser's own user agent is sent. If the site refuses (HTTP 4xx/5xx), the tool
+// reports REFUSED and stops; a refused site is not retried or worked around.
+// usage: node shot.cjs <url> <outfile.png> <width> [maxHeight=5000] [waitMs=2000]
+const { chromium } = require('playwright');
+(async () => {
+  const [url, out, w, maxH = '5000', wait = '2000'] = process.argv.slice(2);
+  const px = process.env.HTTPS_PROXY || process.env.https_proxy;
+  const b = await chromium.launch(px ? { proxy: { server: px } } : {});
+  const ctx = await b.newContext({ viewport: { width: +w, height: +w < 600 ? 844 : 900 }, deviceScaleFactor: 1, locale: 'en-GB' });
+  const p = await ctx.newPage();
+  let status = 0;
+  try {
+    const r = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    status = r ? r.status() : 0;
+    if (status >= 400) { console.log('REFUSED', status, url); await b.close(); return; }
+    await p.waitForTimeout(+wait);
+    // decline a consent banner the way a visitor would, so the page itself is what is inspected
+    for (const re of [/^reject (all|non-essential)/i, /^(decline|deny)/i, /^(dismiss|close)$/i]) {
+      const btn = p.getByRole('button', { name: re }).first();
+      try { if (await btn.isVisible({ timeout: 300 })) { await btn.click({ timeout: 1500 }); await p.waitForTimeout(400); } } catch (_) {}
+    }
+    const h = await p.evaluate((m) => Math.max(600, Math.min(document.documentElement.scrollHeight, m)), +maxH);
+    await p.screenshot({ path: out, clip: { x: 0, y: 0, width: +w, height: h }, fullPage: true });
+    console.log('OK', status, out, h);
+  } catch (e) { console.log('FAIL', status, String(e).slice(0, 240)); }
+  await b.close();
+})();
