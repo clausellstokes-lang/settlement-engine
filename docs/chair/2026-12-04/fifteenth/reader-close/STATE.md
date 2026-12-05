@@ -142,3 +142,8 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   08:56-08:59 MS-1 ROUTES 2 (lane/pdf-cure-2026-12-04 at 0264b4c88c, against e378e5d71c) read on the party link's page
   record at the resting veil (601 births): the summary's top export and the players' guide's leading export against
   the page's Exports column, under a siege too. About 08:59 the word sent by message: STANDS.
+  About 09:26 the chair: MS-1 ROUTES 3 (lane/pdf-cure-2026-12-04 at d4115c37f5), acknowledged by message. 09:27-09:35
+  read on the party link's page record at the resting veil (1,000 births): the public band's rail row by row against
+  what the resting veil withholds, the price list's imports by catalog id, the guide, the chain cells; one town before
+  and after. About 09:36 the word sent by message: STANDS. BH-5 (lane/buy-hire-2026-12-05) queued at the chair's word,
+  not to start before "BH BUILT".
