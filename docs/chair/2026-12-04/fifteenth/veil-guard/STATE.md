@@ -3,9 +3,9 @@
 **The guarantee:** a players' page at rest prints no block the veil hid, whichever path made its record.
 Brief: `HANDOFF.md` beside this file. Hours below are from `date -u`.
 
-## Where it stands (2026-12-05 23:32 UTC)
-- Start tip 36a565a12f06. Merge of the figures lane's cure commit a02bfc4f8b: b278248a90.
-- Next: list the carry in the C1 census as the chair ruled (below); then step 2, the mutants.
+## Where it stands (2026-12-05 23:46 UTC)
+- Start tip 36a565a12f06. Merge of the figures lane's cure commit a02bfc4f8b: b278248a90. Pushed through 5609e1d11b.
+- Steps 0, 1 and 2 done. Next: step 3, `tests/security` whole, then `tests/lint` whole, reds by name.
 
 ## Proven (CONFIRMED = executed)
 - **Step 0, CONFIRMED** (the start tip, 23:30 UTC): both guard files, 20 red and 26 green. The reds are exactly the
@@ -30,9 +30,26 @@ STOPPED there and sent to the chair (23:31 UTC).
    it does not, that is a finding.
 3. Push the merge with this record, then go on with steps 2 to 4.
 
+- **The ruling carried out, CONFIRMED** (23:37 UTC): the two carry rows listed, the writers pinned at 4, the arm
+  retitled, and a new arm pins the carry's call sites to projectShareVeil's two returns and no other. Both guard files
+  green on the merge: 47 of 47 (28 of 28 in the producer file).
+- **Step 2, the mutants, CONFIRMED** (23:39–23:45 UTC), each red, each restored byte for byte (`cmp` equal to a backup
+  of galleryVeil.js, `git status` clean of src):
+
+| mutant (in `galleryVeil.js :: withVeilMarksOf`) | red |
+|---|---|
+| the groupings carry removed | 17: the 6 DefenseTab `isVeiled` render arms, all 10 C2, the writer census |
+| the houses carry removed | 15: the 4 `veilChronicle` render arms, all 10 C2, the writer census |
+| the carry writes a mark the veil did not write (the page's first printed house added to the houses mark) | 12: all 10 C2 (so C2 does red on it: NO finding), and 2 chronicle arms whose control line is then withheld |
+| a third call of the carry planted in `markVeiled` | 1: the call-site arm |
+
+- The manifest rationale `veil-guard-red-first-2026-12-05` now records all of it, with what the guard does not catch.
+- A manifest red NOT mine: `tests/lint/mutationCoverageManifest.test.js` TOTALITY names five test files of other lanes
+  with no entry (arcaneAdvisoryNotOnHolder, littleSayNotOnHolder, politicalFlavorHeresyHunted, seat/standingSaysSeated,
+  pdf/headlinesStanding.walker). All five are present at the lane root e32398b093 and at the start tip, so the red is on
+  the base; step 3 states it by name.
+
 ## Open, in order
-1. The census change of the ruling (1, 2a).
-2. The mutants: remove each carry in turn (groupings, houses), and the ruling's added mutant (2b); restore byte for
-   byte; update the manifest rationale `veil-guard-red-first-2026-12-05`.
-3. `tests/security`, then `tests/lint`, each whole; reds by name against the tip without this lane's commits.
-4. Report VEIL-GUARD READY; wait for FIGURES BUILT.
+1. `tests/security`, then `tests/lint`, each whole; reds by name against the tip without this lane's commits.
+2. Report VEIL-GUARD READY; wait for FIGURES BUILT, then merge it, re-run both files and the mutants once, and report
+   VEIL-GUARD BUILT.

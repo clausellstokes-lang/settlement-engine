@@ -92,6 +92,25 @@ function callCensus(names) {
   return [...new Set(out)].sort();
 }
 
+/**
+ * Every call site in src code of one function (its declaration aside), one entry per call, NOT de-duplicated, as
+ * `path :: symbol → callee`, or `path :: symbol → return callee` where the call is what its line returns.
+ */
+function callSites(name) {
+  /** @type {string[]} */
+  const out = [];
+  for (const file of srcFiles()) {
+    const code = codeOnly(readFileSync(join(ROOT, file), 'utf8'));
+    for (const m of code.matchAll(new RegExp(`(?<![\\w$.])${name}\\s*\\(`, 'g'))) {
+      const before = code.slice(0, m.index);
+      if (/function\s*$/.test(before)) continue;
+      const returned = /\breturn\s+$/.test(before.slice(before.lastIndexOf('\n') + 1));
+      out.push(`${file} :: ${symbolAt(code, m.index)} → ${returned ? 'return ' : ''}${name}`);
+    }
+  }
+  return out.sort();
+}
+
 /** Every write of a mark map in src code (`<MAP>.set(`), as `path :: symbol`. */
 function markWriters() {
   /** @type {string[]} */
@@ -173,12 +192,22 @@ describe('C1. every producer of a players\' record under src is listed with its 
     expect(Object.values(SITES).filter((arm) => !Object.hasOwn(PRODUCERS, arm))).toEqual([]);
     expect(Object.keys(PRODUCERS)).toHaveLength(5);
   });
-  it('the marks are written in one place: applyVeil (and the exported installer it calls)', () => {
-    expect(markWriters()).toEqual([
+  it('the marks are written by applyVeil (and the exported installer it calls), and carried only by projectShareVeil\'s withVeilMarksOf (count pinned)', () => {
+    const writers = markWriters();
+    expect(writers).toEqual([
       'src/domain/display/galleryVeil.js :: applyVeil → VEILED_HOUSES',
       'src/domain/display/galleryVeil.js :: markVeiled → VEILED_GROUPINGS',
+      'src/domain/display/galleryVeil.js :: withVeilMarksOf → VEILED_GROUPINGS',
+      'src/domain/display/galleryVeil.js :: withVeilMarksOf → VEILED_HOUSES',
     ]);
+    expect(writers).toHaveLength(4);
     expect(callCensus(['markVeiled'])).toEqual(['src/domain/display/galleryVeil.js :: applyVeil → markVeiled']);
+  });
+  it('the carry is called at projectShareVeil\'s two returns and nowhere else (each call site, in code)', () => {
+    expect(callSites('withVeilMarksOf')).toEqual([
+      'src/domain/display/galleryVeil.js :: projectShareVeil → return withVeilMarksOf',
+      'src/domain/display/galleryVeil.js :: projectShareVeil → return withVeilMarksOf',
+    ]);
   });
 });
 
