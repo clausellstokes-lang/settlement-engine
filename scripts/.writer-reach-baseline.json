@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "dfdb3eceda32148071068ffc47ec1fe13ea739d2",
+ "frozenAtSha": "96a8664b8bbafbec3497948ea375f11d10d52f36",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -18,13 +18,13 @@
   "pulseIntervals": 12,
   "simulationFlagsLit": 92,
   "steadingsMinted": 12,
-  "shapeCount": 1748,
-  "originCount": 15106,
-  "transitionCount": 23097
+  "shapeCount": 1746,
+  "originCount": 15117,
+  "transitionCount": 23114
  },
- "shapesDigest": "76c3328f29b5839fe75ce216097da837ec7fc19a477210d6826a37ed0c525173",
+ "shapesDigest": "e5a7c99d4477d89fe2c9bc136237078a8f3469a85ddc3de156cd066580948b77",
  "detectorDigest": "3feed7263d20cff358cecf3a146dc8f7f5c29669abdb9874bf00884eba267cf3",
- "verdictDigest": "bf2de26e34c54755217eda8ad79c4f1a88420f118741861a528e580bd76415e2",
+ "verdictDigest": "d6e9e06913fdd94c17aa59eae09457d7ce68bc50e111a655b228c7da982c6156",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -72,34 +72,34 @@
   "json-export"
  ],
  "closureSizes": {
-  "web-display": 823,
-  "web-transitive": 1140,
-  "dossier-pdf": 702,
+  "web-display": 828,
+  "web-transitive": 1146,
+  "dossier-pdf": 710,
   "campaign-pdf": 242,
-  "world-book": 261,
-  "foundry": 552,
-  "json-export": 39,
+  "world-book": 262,
+  "foundry": 557,
+  "json-export": 40,
   "news": 29
  },
  "population": {
-  "judged": 12726,
+  "judged": 12771,
   "lit": 710,
-  "litName": 10611,
-  "dark": 1405,
-  "thinKeys": 16769,
-  "thinShapes": 1203,
-  "knownShapes": 545
+  "litName": 10655,
+  "dark": 1406,
+  "thinKeys": 16714,
+  "thinShapes": 1199,
+  "knownShapes": 547
  },
  "scanStats": {
-  "files": 1964,
-  "sites": 46913,
-  "propRead": 44566,
+  "files": 1975,
+  "sites": 47015,
+  "propRead": 44665,
   "elemRead": 2,
-  "destructure": 2314,
+  "destructure": 2317,
   "inOp": 31,
-  "rGrades": 8451,
-  "nGrades": 2251016,
-  "resolvedReceivers": 9348
+  "rGrades": 8479,
+  "nGrades": 2270073,
+  "resolvedReceivers": 9373
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
@@ -1573,7 +1573,7 @@
    "identity": "exposedTick on npcs",
    "key": "exposedTick",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "exposedTick on osr002:npc_weavers_textile_workers",
@@ -2083,7 +2083,7 @@
    "identity": "historicizedTick on npcs",
    "key": "historicizedTick",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "historyColour on stress",
@@ -2305,7 +2305,7 @@
    "identity": "knownToBoth on contests",
    "key": "knownToBoth",
    "shape": "contests",
-   "rows": 1581
+   "rows": 1586
   },
   {
    "identity": "landed_gentry on leaderNpcIds",
@@ -2977,7 +2977,7 @@
    "identity": "originTick on npcs",
    "key": "originTick",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "originTick on osr002:npc_ropemaker",
@@ -4111,31 +4111,31 @@
    "identity": "osr008:npc_hunter_s_lodge on npcs",
    "key": "osr008:npc_hunter_s_lodge",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr008:npc_lord_s_steward on npcs",
    "key": "osr008:npc_lord_s_steward",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr008:npc_mill on npcs",
    "key": "osr008:npc_mill",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr008:npc_parish_church on npcs",
    "key": "osr008:npc_parish_church",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr008:npc_wildfowler on npcs",
    "key": "osr008:npc_wildfowler",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr009 on distanceMatrix",
@@ -4243,25 +4243,25 @@
    "identity": "osr009:npc_ale_house on npcs",
    "key": "osr009:npc_ale_house",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr009:npc_bowyer_fletcher on npcs",
    "key": "osr009:npc_bowyer_fletcher",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr009:npc_parish_church on npcs",
    "key": "osr009:npc_parish_church",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr009:npc_woodcutter_s_camp on npcs",
    "key": "osr009:npc_woodcutter_s_camp",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr010 on distanceMatrix",
@@ -4369,25 +4369,25 @@
    "identity": "osr010:npc.military_guard_watch_captain_0 on npcs",
    "key": "osr010:npc.military_guard_watch_captain_0",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr010:npc_mill on npcs",
    "key": "osr010:npc_mill",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr010:npc_parish_church on npcs",
    "key": "osr010:npc_parish_church",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr010:npc_woodcutter_s_camp on npcs",
    "key": "osr010:npc_woodcutter_s_camp",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr011 on distanceMatrix",
@@ -4495,25 +4495,25 @@
    "identity": "osr011:npc_bowyer_fletcher on npcs",
    "key": "osr011:npc_bowyer_fletcher",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr011:npc_mill on npcs",
    "key": "osr011:npc_mill",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr011:npc_parish_church on npcs",
    "key": "osr011:npc_parish_church",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr011:npc_woodcutter_s_camp on npcs",
    "key": "osr011:npc_woodcutter_s_camp",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "osr012 on distanceMatrix",
@@ -4963,7 +4963,7 @@
    "identity": "placeId on npcs",
    "key": "placeId",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "placeId on whereabouts",
@@ -5551,7 +5551,7 @@
    "identity": "purposeKind on npcs",
    "key": "purposeKind",
    "shape": "npcs",
-   "rows": 26828
+   "rows": 26878
   },
   {
    "identity": "purposeKind on whereabouts",
@@ -7060,6 +7060,12 @@
    "rows": 87
   },
   {
+   "identity": "weakness on osr001:npc_stone_quarry",
+   "key": "weakness",
+   "shape": "osr001:npc_stone_quarry",
+   "rows": 87
+  },
+  {
    "identity": "weakness on osr001:npc_tanners",
    "key": "weakness",
    "shape": "osr001:npc_tanners",
@@ -7264,6 +7270,12 @@
    "rows": 107
   },
   {
+   "identity": "weakness on osr004:npc_banking_houses",
+   "key": "weakness",
+   "shape": "osr004:npc_banking_houses",
+   "rows": 87
+  },
+  {
    "identity": "weakness on osr004:npc_bardic_college",
    "key": "weakness",
    "shape": "osr004:npc_bardic_college",
@@ -7369,12 +7381,6 @@
    "identity": "weakness on osr004:npc_tanner_established",
    "key": "weakness",
    "shape": "osr004:npc_tanner_established",
-   "rows": 87
-  },
-  {
-   "identity": "weakness on osr004:npc_town_crier",
-   "key": "weakness",
-   "shape": "osr004:npc_town_crier",
    "rows": 87
   },
   {
@@ -8831,6 +8837,14 @@
   "kind on contest.osr000.economic_capacity.24": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "openedWeek on contest.osr000.economic_capacity.24": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "signalVar on contest.osr000.economic_capacity.24": "dossier-pdf=N foundry=N web-transitive=N",
+  "a on contest.osr001.defense_readiness.24": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "b on contest.osr001.defense_readiness.24": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "id on contest.osr001.defense_readiness.24": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
+  "kind on contest.osr001.defense_readiness.24": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
+  "openedWeek on contest.osr001.defense_readiness.24": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "outcome on contest.osr001.defense_readiness.24": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
+  "resolvedWeek on contest.osr001.defense_readiness.24": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "signalVar on contest.osr001.defense_readiness.24": "dossier-pdf=N foundry=N web-transitive=N",
   "a on contest.osr001.law_order.24": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
   "b on contest.osr001.law_order.24": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
   "id on contest.osr001.law_order.24": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
@@ -11111,6 +11125,43 @@
   "timesExposed on osr001:npc_power_landed_gentry": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
   "weakness on osr001:npc_power_landed_gentry": "",
   "week on osr001:npc_power_landed_gentry": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "adoptedImportance on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "alignment on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "ambition on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
+  "ambitionHeat on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "bond on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "contextSignature on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "contextTier on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "corruption on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
+  "corruptionHeat on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "corruptionProfile on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "dotRank on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
+  "factionId on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
+  "factionSeat on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "flaw on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "goal on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "goalProgress on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "ideal on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
+  "influenceBasis on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "lastActedTick on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "lastAction on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "leverage on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
+  "longGoal on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "loyalty on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "momentum on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "name on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
+  "npcId on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "rivalryTargets on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "roleArchetype on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
+  "rung on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "settlementId on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "shortGoal on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "since on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "stakes on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
+  "stock on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-transitive=N",
+  "timesExposed on osr001:npc_stone_quarry": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
+  "weakness on osr001:npc_stone_quarry": "",
+  "week on osr001:npc_stone_quarry": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "adoptedImportance on osr001:npc_tanners": "dossier-pdf=N foundry=N web-transitive=N",
   "alignment on osr001:npc_tanners": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "ambition on osr001:npc_tanners": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
@@ -12681,6 +12732,43 @@
   "timesExposed on osr004:npc_alchemist_quarter": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
   "weakness on osr004:npc_alchemist_quarter": "",
   "week on osr004:npc_alchemist_quarter": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "adoptedImportance on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "alignment on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "ambition on osr004:npc_banking_houses": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
+  "ambitionHeat on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "bond on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "contextSignature on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "contextTier on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "corruption on osr004:npc_banking_houses": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
+  "corruptionHeat on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "corruptionProfile on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "dotRank on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
+  "factionId on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
+  "factionSeat on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "flaw on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "goal on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "goalProgress on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "ideal on osr004:npc_banking_houses": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
+  "influenceBasis on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "lastActedTick on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "lastAction on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "leverage on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
+  "longGoal on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "loyalty on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "momentum on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "name on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
+  "npcId on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "rivalryTargets on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "roleArchetype on osr004:npc_banking_houses": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
+  "rung on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "settlementId on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "shortGoal on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
+  "since on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
+  "stakes on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
+  "stock on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-transitive=N",
+  "timesExposed on osr004:npc_banking_houses": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
+  "weakness on osr004:npc_banking_houses": "",
+  "week on osr004:npc_banking_houses": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "adoptedImportance on osr004:npc_bardic_college": "dossier-pdf=N foundry=N web-transitive=N",
   "alignment on osr004:npc_bardic_college": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "ambition on osr004:npc_bardic_college": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
@@ -13368,43 +13456,6 @@
   "timesExposed on osr004:npc_tanner_established": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
   "weakness on osr004:npc_tanner_established": "",
   "week on osr004:npc_tanner_established": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
-  "adoptedImportance on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "alignment on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
-  "ambition on osr004:npc_town_crier": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
-  "ambitionHeat on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "bond on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "contextSignature on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "contextTier on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "corruption on osr004:npc_town_crier": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
-  "corruptionHeat on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "corruptionProfile on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "dotRank on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
-  "factionId on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
-  "factionSeat on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "flaw on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
-  "goal on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "goalProgress on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "ideal on osr004:npc_town_crier": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
-  "influenceBasis on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "lastActedTick on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "lastAction on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "leverage on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
-  "longGoal on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "loyalty on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
-  "momentum on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "name on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
-  "npcId on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
-  "rivalryTargets on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "roleArchetype on osr004:npc_town_crier": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
-  "rung on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "settlementId on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
-  "shortGoal on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
-  "since on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
-  "stakes on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
-  "stock on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-transitive=N",
-  "timesExposed on osr004:npc_town_crier": "campaign-pdf=N dossier-pdf=N foundry=N web-transitive=N world-book=N",
-  "weakness on osr004:npc_town_crier": "",
-  "week on osr004:npc_town_crier": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "adoptedImportance on osr004:npc_veiled_cb463ca1bc3eac6f": "dossier-pdf=N foundry=N web-transitive=N",
   "alignment on osr004:npc_veiled_cb463ca1bc3eac6f": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "ambition on osr004:npc_veiled_cb463ca1bc3eac6f": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
@@ -22273,6 +22324,16 @@
    ],
    "previousCohort": 1373,
    "cohort": 1387
+  },
+  {
+   "charter": "§934.106",
+   "sha": "96a8664b8bbafbec3497948ea375f11d10d52f36",
+   "admitted": [
+    "weakness on osr001:npc_stone_quarry",
+    "weakness on osr004:npc_banking_houses"
+   ],
+   "previousCohort": 1365,
+   "cohort": 1366
   }
  ]
 }
