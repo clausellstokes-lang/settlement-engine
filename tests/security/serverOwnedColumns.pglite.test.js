@@ -62,6 +62,7 @@ const COLUMN_CLASSES = Object.freeze({
     gallery_member_overrides: 'OWNER',
     gallery_title: 'OWNER',
     gallery_facet_aliveness: 'OWNER',
+    party_live: 'OWNER', // 215 (LIVE): the game master's "Update open pages live"
     is_featured: 'SERVER',
     featured_order: 'SERVER',
     visibility: 'OWNER',

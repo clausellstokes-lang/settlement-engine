@@ -86,11 +86,35 @@ export async function fetchMyUnlistedDossiers() {
  * unlisted branch reads; its `gallery_share_dm` is always false (the party link never
  * widens, VEIL-FIX R1 of 2026-11-10) and the client does not read it.
  */
-export async function fetchUnlistedDossier(slug) {
+export async function fetchUnlistedDossier(slug, { throwOnError = false } = {}) {
   if (!isConfigured || !slug || typeof slug !== 'string') return null;
   const { data, error } = await supabase.rpc('get_unlisted_dossier', { p_slug: slug });
-  if (error) { console.error('[gallery] unlisted dossier fetch failed:', error); return null; }
+  if (error) {
+    // LIVE: a live refresh tells a failed read from a missing link (it keeps the page on a failure).
+    if (throwOnError) throw new Error(error.message || 'Could not read the link');
+    console.error('[gallery] unlisted dossier fetch failed:', error);
+    return null;
+  }
   return data || null;
+}
+
+/**
+ * LIVE (migration 215): the party link's stamp — an opaque value that changes when the link's
+ * served read changes, or null (the switch off, no such link). It is never content: the page
+ * compares it and re-reads through fetchPartyLinkDossier. A failed read throws (the poll backs off);
+ * a server without the read (no function by that name) throws marked `permanent` (the poll stops).
+ * @param {string} slug
+ * @returns {Promise<string|null>}
+ */
+export async function fetchUnlistedDossierVersion(slug) {
+  if (!isConfigured || !slug || typeof slug !== 'string') return null;
+  const { data, error } = await supabase.rpc('get_unlisted_dossier_version', { p_slug: slug });
+  if (error) {
+    const status = /** @type {{ status?: number }} */ (/** @type {unknown} */ (error)).status;
+    const missing = error.code === 'PGRST202' || error.code === '42883' || status === 404;
+    throw Object.assign(new Error(error.message || 'Could not read the link\'s stamp'), { permanent: missing });
+  }
+  return typeof data === 'string' && data ? data : null;
 }
 
 // ── Map / campaign unlisted sharing (map_with_campaign = the campaign case) ───

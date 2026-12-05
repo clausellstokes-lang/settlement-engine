@@ -30,6 +30,7 @@ import {
   shareSettlementUnlisted, rotateSettlementUnlistedSlug, revokeSettlementUnlisted,
 } from '../lib/gallery.js';
 import UnlistedShareBar from './gallery/UnlistedShareBar.jsx';
+import usePartyLiveSwitch from '../hooks/usePartyLiveSwitch.js';
 import { t } from '../copy/index.js';
 import { validateDossier } from '../domain/validation/consistency.js';
 import { resolveTerrain } from '../domain/resolveTerrain.js';
@@ -144,6 +145,8 @@ export default function ShareToGallery({
   const [isUnlisted, setIsUnlisted]   = useState(Boolean(unlistedSlugProp) || visibilityProp === 'unlisted');
   const [unlistedSlug, setUnlistedSlug] = useState(unlistedSlugProp || null);
   const [unlistedCopied, setUnlistedCopied] = useState(false);
+  // LIVE (migration 215): "Update open pages live" for the party link, off by default.
+  const partyLive = usePartyLiveSwitch(saveId, isUnlisted && !!unlistedSlug);
   const [detailsOpen, setDetailsOpen] = useState(!isPublicProp);
   const [description, setDescription] = useState(galleryDescription || '');
   // Gallery display title (migration 147) — empty falls back to the settlement
@@ -597,7 +600,8 @@ export default function ShareToGallery({
   // V-20 party link, independent of the listing (SW-B7 row (g)): the link's bar (copy,
   // rotate, stop) when one exists, else the button that makes one — in BOTH states.
   const partyControl = (isUnlisted && unlistedSlug)
-    ? <UnlistedShareBar copied={unlistedCopied} busy={busy} error={error} onCopy={handleCopyUnlisted} onRotate={handleRotateUnlisted} onStop={handleStopUnlisted} />
+    ? <UnlistedShareBar copied={unlistedCopied} busy={busy} error={error} onCopy={handleCopyUnlisted} onRotate={handleRotateUnlisted} onStop={handleStopUnlisted}
+      live={partyLive.live} liveBusy={partyLive.busy} liveError={partyLive.error} onLive={partyLive.toggle} />
     : <Button variant="secondary" size="sm" onClick={handleShareUnlisted} busy={busy} title="Make a private link for your players" icon={<Link2 size={12} />}>Unlisted link</Button>;
 
   // Published state — show "Public" badge + copy link + unshare.

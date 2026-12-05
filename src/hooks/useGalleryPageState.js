@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
   fetchPublicDossier,
+  fetchPartyLinkDossier,
   fetchPublicGallery,
   fetchMyGallery,
   fetchMyUnlistedDossiers,
@@ -14,6 +15,11 @@ import {
 import { navigate } from './useRoute.js';
 import { useStore } from '../store/index.js';
 import { useEnsureSavedSettlementsLoaded } from './useOwnerScopedSaves.js';
+import usePartyLiveRefresh from './usePartyLiveRefresh.js';
+
+/** LIVE: the players' page's notice after it took the game master's change in place. */
+export const LIVE_UPDATED_NOTICE = 'Updated just now.';
+const LIVE_NOTICE_MS = 8000;
 
 export const EMPTY_GALLERY_FILTERS = Object.freeze({
   tier: [],
@@ -272,6 +278,56 @@ export function useGalleryPageState(routeSlug = null) {
     setDossierError(null);
     setUnlistedCampaign(null);
   }, [routeSlug, openDossier]);
+
+  // LIVE (migration 215): THE PLAYERS' PAGE FOLLOWS THE GAME MASTER'S SAVES, when the game master
+  // turned "Update open pages live" on. The stamp's poll (usePartyLiveRefresh) runs only for a party
+  // link whose read said `liveUpdates`; when the stamp moves, the page re-reads through the party
+  // link's own read (fetchPartyLinkDossier) and takes the new copy IN PLACE: no loading state and no
+  // remount, so the tab, an open card and the scroll stay where the player left them. A failed
+  // re-read keeps the page as it is; a link that no longer resolves shows today's "not available".
+  const dossierRef = useRef(dossier);
+  useEffect(() => { dossierRef.current = dossier; }, [dossier]);
+  const liveNoticeTimerRef = useRef(null);
+  useEffect(() => () => { if (liveNoticeTimerRef.current) clearTimeout(liveNoticeTimerRef.current); }, []);
+  const refreshDossier = useCallback(async () => {
+    const slug = openSlugRef.current;
+    if (!slug) return;
+    const requestGen = dossierRequestGenRef.current;
+    let next;
+    try {
+      next = await fetchPartyLinkDossier(slug, { throwOnError: true });
+    } catch {
+      return;
+    }
+    if (dossierRequestGenRef.current !== requestGen || openSlugRef.current !== slug) return;
+    if (!next) {
+      setDossier(null);
+      setDossierError('This settlement is not available.');
+      return;
+    }
+    if (ownsPartyLink(next, useStore.getState().auth?.user?.id, useStore.getState().savedSettlements)) {
+      setDossier(null);
+      routeOwnerToLibrary(next);
+      return;
+    }
+    // Amendment I: what a player can see keys on what the page prints, never on the stamp or the
+    // re-read. The same printed copy changes nothing visible; only the poll's own switch is taken.
+    const prev = dossierRef.current;
+    const printed = (d) => JSON.stringify({ ...d, liveUpdates: undefined });
+    if (prev && printed(prev) === printed(next)) {
+      if (prev.liveUpdates !== next.liveUpdates) setDossier({ ...prev, liveUpdates: next.liveUpdates });
+      return;
+    }
+    setDossier(next);
+    setActionNotice(LIVE_UPDATED_NOTICE);
+    if (liveNoticeTimerRef.current) clearTimeout(liveNoticeTimerRef.current);
+    liveNoticeTimerRef.current = setTimeout(() => {
+      liveNoticeTimerRef.current = null;
+      setActionNotice((n) => (n === LIVE_UPDATED_NOTICE ? null : n));
+    }, LIVE_NOTICE_MS);
+  }, []);
+  const liveSlug = dossier?.unlisted && dossier.liveUpdates === true ? activeSlug : null;
+  usePartyLiveRefresh(liveSlug, refreshDossier);
 
   // Row (f), signed out → signed in on the players' page: re-resolve the slug, so the
   // server's is_owner answers for the new viewer and the owner is routed home.
