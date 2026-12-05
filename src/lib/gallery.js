@@ -926,7 +926,7 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // settlement-level flag; the client projection mirrors the server splice. The veil: above.
     settlement,
     // Which mode the page is in, and when its frozen copy was taken (null for live).
-    galleryMode:  share.mode || 'live',
+    galleryMode:  partyLink ? 'live' : (share.mode || 'live'), // the link always serves the saved row
     snapshotAt,
     // The event chronicle (separate allowlisted column, migration 032) —
     // deliberately NOT routed through toPublicSafe; see sanitizeChronicle. LL-15 (6n): a

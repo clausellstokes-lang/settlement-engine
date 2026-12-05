@@ -310,8 +310,14 @@ export function useGalleryPageState(routeSlug = null) {
       routeOwnerToLibrary(next);
       return;
     }
+    // Amendment I: what a player can see keys on what the page prints, never on the stamp or the
+    // re-read. The same printed copy changes nothing visible; only the poll's own switch is taken.
     const prev = dossierRef.current;
-    if (prev && JSON.stringify(prev) === JSON.stringify(next)) return;
+    const printed = (d) => JSON.stringify({ ...d, liveUpdates: undefined });
+    if (prev && printed(prev) === printed(next)) {
+      if (prev.liveUpdates !== next.liveUpdates) setDossier({ ...prev, liveUpdates: next.liveUpdates });
+      return;
+    }
     setDossier(next);
     setActionNotice(LIVE_UPDATED_NOTICE);
     if (liveNoticeTimerRef.current) clearTimeout(liveNoticeTimerRef.current);
