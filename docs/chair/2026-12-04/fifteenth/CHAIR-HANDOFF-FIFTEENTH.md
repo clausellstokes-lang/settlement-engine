@@ -1994,3 +1994,11 @@ The named limit reads: "A line saying one kind governs prints beside a ruling th
 - Gates (the seat's): tests/security 2,331 passed, 1 skipped; neighbour set 142 files, 6 red, each red at a6922c753 with identical figures (stored figures for U3).
 
 **Sent:** READER CLOSE the sha (delta a6922c753..3f263f5d4 + its judgement on the 2 of 700). **CLOSE 2 the second join, part 1** (priority next; acknowledgement asked): merge tie-veil 3f263f5d4, faith-cure 05013bf60c, pdf-cure 2dfac1f63c (one more commit may follow: AR-14e), cherry-pick HEADLINES' five (ce5b75317f, b3806ca812, 43e1859e22, f7292bac00, 050fd4250b), the join doors, push, "JOIN-2a <sha>". CL-4, the final sizes and the lighting census wait for my "all in".
+
+## 02:05 UTC on 2026-12-05: AR-14e, third ruling: the filter on the sentence, not on the reading
+
+PDF-CURE built the craft-family filter locally and measured it before committing (nothing committed; sha 2dfac1f63c). The filter at the STALLED reading moves 90 births' lines, not ~16: it re-reads every STALLED line off a non-craft chain (80 true lines such as "Some of the work at X needs goods that nothing here makes."), and where no craft chain is stalled the annex falls through to its next key, BOUGHT-IN. The 90 old chains: caravan_trade 37, news_information 19, fortification 17, garrison 13, furs_north 4. Workshop sentence off a non-craft chain: 0 after. Step 3 passes (the line is its own callout under the kicker "Why the craft is here").
+
+Its options: (A) as built, 90 lines replaced by BOUGHT-IN lines, existing words; (B) strict withhold of the callout; (C) the named limit. It recommended A.
+
+Ruling: only the workshop sentence is false off a non-craft chain; the other 80 lines are true, and moving them is change without a cure. First choice (D): the filter sits on the SENTENCE: chain and pick as before; only where the pick is the workshop sentence and the chain is not a craft family does the pick move to the pool's next line by the same key. Expected 14 to 16 lines moved, nothing else. The seat builds D only if it is one condition and its measure is exactly that; otherwise it commits A as built. No further round trip; the report says which is on the branch and why.
