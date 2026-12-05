@@ -203,4 +203,11 @@ this file were re-read.
   objects, tree-equal to the tip) read, one run at a time: the Institutions tab on 32 forced births, the burial line on
   forced, added and constructed churches, 600 natural births against the base, the walker; about 17:03 the word sent by
   message: STANDS on two points, one AMEND (a register's count).
-  From 17:03 TOGGLES (lane/toggles-2026-12-05 at 82caecd145, two picks on 9e99ec447a) read, one run at a time.
+  17:03-17:34 TOGGLES (lane/toggles-2026-12-05 at 82caecd145, two picks on 9e99ec447a) read, one run at a time: 60 towns
+  with the switches set against the same seeds without them, on both trees; the switched page against my own twin; a
+  service export switched off on 40 towns; 300 births with no switch against the base. About 17:08 a status the chair
+  asked for, sent by message (GUARD-LINE's second pick b248d276ac read there: wording only, STANDS). 17:22:45-17:26:33
+  this record pushed (ce6c26af15, hooks on, exit 0; remote == HEAD checked). About 17:33 the word on TOGGLES sent by
+  message: STANDS on both picks, with one AMEND on (b) (a correctness note on the owner's own switch, not the veil).
+  About 17:11 a further question of the chair's queued; 17:34-17:36 answered by execution, by message only (nothing of it
+  is written here). Owed next: FAITH-CURE's D-2 and D-4, the third join's confirm, and the fourth join's read.
