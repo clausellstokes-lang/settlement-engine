@@ -187,7 +187,7 @@ export default function LookOverview({ townId }) {
   const heads = [o.health.head, o.tensions.head, o.origin.head];
   return (
     <SampleSheet title={`S1 ${townId}`}>
-      <SampleNote title={`S1 · The frame with Overview · ${o.name} (${townId}), the owner's page, pipeline-born seed "${town.seed}"`}>
+      <SampleNote title={`S1 · The frame with Overview · ${o.name} (${townId}), the owner's page, a pipeline-born fixture town`}>
         <p>The page's words are this town's printed Overview (the fixture's outline, every fold opened). The frame's words are read from the source at the lane's tip, not the fixture: the header bar's verbs, the search slip, the tab labels, the three first-visit notes (src/copy/en.js), and the foot's two verbs. The arrow painting above and the site's footer below are unchanged and are not drawn here.</p>
         <p>Below the page: the sheet head in two orders, the situation register's rating in three forms, and the heads in sentence case (each vetoable). The page itself uses today's order, the word alone and today's heads.</p>
       </SampleNote>

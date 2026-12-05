@@ -146,7 +146,7 @@ export default function LookHistory({ townId }) {
   const hasQuote = h.tensions?.items.some((t) => t.quote);
   return (
     <SampleSheet title={`S4 ${townId}`}>
-      <SampleNote title={`S4 · History · ${h.head.name} (${townId}), the owner's page, pipeline-born seed "${town.seed}"`}>
+      <SampleNote title={`S4 · History · ${h.head.name} (${townId}), the owner's page, a pipeline-born fixture town`}>
         <p>The page's words are this town's printed History (every fold open), in the live tab's order: the head, Current Tensions, Founding, Major Historical Events and its closing sentence. The live head is the same size as the Overview's identity band, so it is set as the sheet head.</p>
         <p>Tensions are entries: the tension's name as the lead-in, its description one size smaller, {hasQuote ? 'the quotation and its speaker beneath, ' : ''}the parties as one comma line. {ranged ? 'No severity word prints, as on the live page (each tension holds more than one). ' : ''}Founding is a field list; its labels keep the live colon. Events are annals: the date and its era in the margin (folding in above the entry on a phone), the event's name as the head, its kind as the rubric word and its scale beside it.</p>
         <p>Not drawn: the timeline strip above the events. Its words leave the page: {strip.map((w) => `“${w}”`).join(', ')}. The figures are those of the margin dates; the kind words are each event's rubric word; “Founded” and “Now” (the strip's two ends) have no place in the annals. The fold arrows (▲ ▼) are dropped, and the closed folds' lasting effects stay closed, as on the live page.</p>

@@ -1,6 +1,7 @@
 import { LookPage, SampleSheet, SampleNote, Forms, SectionHead, ClerksWord, FieldList, Account, Schedule, Roll,
   CommaLine, MarkKey, Rating, GroupLabel } from './LookPrimitives.jsx';
 import { TOWNS, hasFlag, wholeShares } from './townWords.js';
+import { slugify } from '../../../../kernel/slugify.js';
 
 /**
  * S3 · ECONOMICS (the LOOK SAMPLES seat, 2026-12-05). The live Economics tab, block by block in its order, set in the
@@ -192,7 +193,7 @@ export function economicsOf(townId, state) {
   return out;
 }
 
-const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = (s) => slugify(s);
 
 function Head({ h }) {
   const rows = [

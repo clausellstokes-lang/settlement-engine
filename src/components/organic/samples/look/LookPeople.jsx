@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { slugify } from '../../../../kernel/slugify.js';
 import { LookPage, SampleSheet, SampleNote, SectionHead, GroupLabel, Fold } from './LookPrimitives.jsx';
 import { TOWNS, nodeOf, ownRuns, runsOf, textOf, hasFlag } from './townWords.js';
 
@@ -11,7 +12,7 @@ import { TOWNS, nodeOf, ownRuns, runsOf, textOf, hasFlag } from './townWords.js'
  */
 
 const isRun = Array.isArray;
-const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = (s) => slugify(s);
 
 /** One person's node, read into its line, its quotation and its particulars (in the live order). */
 function personOf(node) {
@@ -141,7 +142,7 @@ export default function LookPeople({ townId }) {
   const persons = t.groups.reduce((a, g) => a + g.people.length, 0);
   return (
     <SampleSheet title={`S5 ${townId}`}>
-      <SampleNote title={`S5 · People · ${name} (${townId}), the owner's page, seed "${town.seed}"`}>
+      <SampleNote title={`S5 · People · ${name} (${townId}), the owner's page, a pipeline-born fixture town`}>
         <p>The page's words are this town's printed People tab (the fixture's outline: {persons} {persons === 1 ? 'person' : 'people'} in {t.groups.length} {t.groups.length === 1 ? 'group' : 'groups'}), in its order of blocks, groups and people. The live page prints every fold opened; here the first person of each group is opened and the rest are closed, their words still on the page.</p>
         <p>Each person is one entry across the full measure: the name (a link to the entry), the role, the house (a link), the standing. The live card prints house · standing, then the role beneath; the line here borrows the game books' order inside an entry ("Name, role · house · standing"). The comma after the name and the interpunct before the house are drawn by the stylesheet; the interpunct before the standing is the page's own. The quotation and its speaker stand beneath; the fold holds the particulars as run-in lines one size smaller, held to about 75 characters a line.</p>
         <p>Today's coloured left stripes are not drawn: the group label (small capitals between hairlines, the count after it in the page's own brackets) carries the grouping. The fold arrows (▲ ▼) are glyph-only controls and are dropped; the fold's own mark stands at the line's end. The filter field is a ruled slip; its words (aria-label and placeholder) are read from the source (NPCsTab.jsx), not the fixture. The live head's Reroll verb is not in the fixture and is not drawn.</p>

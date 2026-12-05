@@ -1,4 +1,5 @@
 import { LookPage, SampleSheet, SampleNote, InfoPill, GroupLabel, Entry, MarkKey } from './LookPrimitives.jsx';
+import { slugify } from '../../../../kernel/slugify.js';
 import { TOWNS, nodeOf, nodesOf, ownRuns, runsOf, textOf } from './townWords.js';
 
 /**
@@ -11,7 +12,7 @@ import { TOWNS, nodeOf, nodesOf, ownRuns, runsOf, textOf } from './townWords.js'
  *   C · a stripe kept only where the tab prints its key: the houses with a status word, one colour, the key above the roll.
  */
 
-const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = (s) => slugify(s);
 
 /** One live house card, read into its parts in the order it prints them. */
 function houseOf(card) {
