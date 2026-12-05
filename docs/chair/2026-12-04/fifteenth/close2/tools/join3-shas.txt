@@ -9,8 +9,9 @@ live 6967dfa2d0
 buyhire TBD
 # the magic-shop lane's final (D-13b, ROUTES 4, MS-1's rule, the Novoichi cure).
 pdf TBD
-# FAITH's final (D-4 FLOOR 0c4a1e1c46 + the two lint debts + the fixtures).
-faith TBD
+# FAITH FINAL (verified on origin by the chair): the WHOLE lane, D-1..D-4 FLOOR, its lint debts, fixtures, STATE. D-4 MOVES
+# births in the towns its pass re-deals: the births moved are counted against the pass's own count (fam-d4 in scratch).
+faith d52c329a79
 # HEADLINES' FLOOR (final): D-9a, D-9b, CL-2, CL-2's test debt. CL-3a 807f514fd7 is OUT. A TAIL (CL-3a re-keyed, CL-3b)
 # is added only if the chair sends it before the join's instruction.
 pick 8b27fac4c4
