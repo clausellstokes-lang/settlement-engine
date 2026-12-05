@@ -1634,3 +1634,33 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   Answer form: one row per earlier stop (CURED / NOT CURED / CHANGED BUT STILL WRONG), any new S1 or
   S2 with production's line beside it, a new stop at once. Both were given the intended changes and
   the named limits, and told that the relationship lines' cure arrives as JOIN-2 for a short look.
+
+### 00:56 UTC on 2026-12-05 — JOIN-1's registers: 16 lint files red where the branches met; routed by owner, in parallel
+
+- CLOSE 2 sorted the 16 red tests/lint files at JOIN-1 (beyond the line's four known ones) by owner
+  and asked: cure them all itself (1 to 2 hours on the critical path), or the seats on their branches
+  and a re-merge. **Ruled: the seats, each on a small branch cut FROM JOIN-1 (240f365c6), in parallel;
+  CLOSE 2 merges the three when they report** (a conflict in a shared manifest is resolved as the
+  union). CLOSE 2 keeps only its own and the join's doors, then the provisional sizes and U2's dry run,
+  without waiting for the three.
+- CLOSE 2 / join doors: domainAnyCastBaseline (AR-25c's lift carried an untyped value; it types it),
+  proseWiringCensus (two), proseNumerics (rows moved, none added: it checks before writing),
+  observedShapeReaders (its "violations 2" named to me first if they are new readers),
+  ruinFilterRoster 118 → 119, the lighting census LAST.
+- FAITH-CURE (lane/faith-join-debts-2026-12-05): un-anchored negatives in two of its tests; mutation
+  manifest rows for four of its tests; wiringCensusDeclared's DS-FTH-4 rows; writerReach for
+  heresyIntensity.
+- PDF-CURE (lane/pdf-join-debts-2026-12-05): un-anchored negatives in four places; bare seed loops in
+  four; manifest rows (pdfCureMentorElderFirst and others).
+- HEADLINES (lane/headlines-join-debts-2026-12-05): two readers in src/pdf/lib/headlines.js the
+  fact-layers lint does not know; stablePickIds for the economics head (a declared re-wording).
+- Bounds given to all three: no behaviour change, no birth moved, no wording changed, no assertion
+  weakened, a manifest row only for a mutant actually run, and nothing that BANKS a new debt (a
+  ceiling raised, an exemption added): that comes to me.
+- **LESSON for the next chair:** a cure seat's DONE must include the tests/lint family run over its
+  own new test files and readers. Tonight each seat ran its neighbour sets and its hook, not the
+  lints, so these debts surfaced only where the branches met.
+- 00:58 UTC on 2026-12-05: the record's push landed (remote = b9b81adda, CONFIRMED). CLOSE 2 adds: the quarantine arm of
+  negativeAssertionAnchor is FAITH-CURE's (the same negative, counted twice); the manifest's one more
+  missing row is tests/pdf/headlinesStanding.walker.test.js (HEADLINES); nothing is PAGE-CURE's. Both
+  seats told.
