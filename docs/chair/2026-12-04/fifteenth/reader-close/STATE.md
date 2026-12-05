@@ -236,3 +236,5 @@ this file were re-read.
   here). About 19:14 my own permission check refused one command: a shell command that wrote a scratch script through a
   heredoc and ran it on my PGlite chain (no removal in it), because the check could not be sure it read the command as
   the shell would. Per my brief it was not retried by any route; the answer was sent as read, not executed.
+  About 19:18 the chair: a builder seated on what that answer concerned, and a question on a players' file; about 19:18
+  my view sent by message only (nothing of it is written here). Owed: that builder's report, when it lands.
