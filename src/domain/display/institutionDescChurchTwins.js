@@ -196,7 +196,7 @@ export function poolLineOf(id) {
   }
   const catalog = /^catalog:([^/]+)\/([^/]+)\/(.+)$/.exec(id);
   if (catalog) {
-    const house = /** @type {any} */ (institutionalCatalog)?.[catalog[1]]?.[catalog[2]]?.[catalog[3]];
+    const house = /** @type {Record<string, Record<string, Record<string, { desc?: unknown } | undefined> | undefined> | undefined>} */ (institutionalCatalog)[catalog[1]]?.[catalog[2]]?.[catalog[3]];
     return typeof house?.desc === 'string' ? house.desc : null;
   }
   return null;
