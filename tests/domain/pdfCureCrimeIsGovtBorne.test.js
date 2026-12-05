@@ -34,9 +34,13 @@ const BORNE = /** @type {Array<[string, string]>} */ ([['pdfcure-town-66', 'town
 describe('D-7: the structure line says crime governs only where a criminal power stands', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('a town whose only criminal house is a smuggling waypoint: the flag stands, the line is not drawn', () => {
+  // D-7b (2026-12-05): a waypoint alone no longer raises the flag at birth, so the town here is the one a SAVED record holds
+  // (a town saved before D-7b keeps its stored flag until its next save): the desk still draws no gang-boss line over it
+  /** @param {any} town */
+  const savedWithOldFlag = (town) => ({ ...town, economicState: { ...town.economicState, safetyProfile: { ...town.economicState.safetyProfile, flags: { ...town.economicState.safetyProfile.flags, crimeIsGovt: true } } } });
+  test('a saved town whose only criminal house is a smuggling waypoint, carrying the old flag: the line is not drawn', () => {
     const failures = collectSeedFailures(WAYPOINT, ([seed, size]) => {
-      const town = birth(seed, size);
+      const town = savedWithOldFlag(birth(seed, size));
       const { flag, criminal, key } = readOf(town);
       expect(flag, `${town.name}: the flag (non-vacuity)`).toBe(true);
       expect(criminal, town.name).toEqual([]);

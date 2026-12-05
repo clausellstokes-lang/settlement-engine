@@ -469,3 +469,32 @@ Done; CLOSE 2 takes this tip last at the join.
   VETOABLE: supplyStoryLaw's E held the marks at exactly four words; it holds them at most five (the ruled words are
   five). Stored figure NAMED: the lighting census's file count (3996 stored; 4021 measured, this file 1 of them).
   Unchanged by D-6 (red on the base with the same count): safetyReaderBytes (3,233 rows).
+- D-7b BUILT, candidate (ii) at the source (the chair's ruling: build the one that moves only the no-power towns).
+  EVERY HOME OF THE FLAG writes at birth (stored): `servicesGenerator.js` (the gang's court: "Dispute resolution
+  (criminal)" and its siblings), `safetyProfile.js` (the safety label "Dangerous — Criminal Governance" and its
+  description; the crime type "Criminal governance"; a plot hook), `governanceNarrative.js` (the baseline stability label
+  "Unstable — criminal governance"; a recent-conflict line), `ties.js` (anyActive); only the power desk's structure line
+  (D-7) is read at display. CURE (ii): `priorityHelpers.js :: getStressFlags` reads the estate without its smuggling
+  waypoints before it calls crime the government (`crimeSignal.js :: isSmugglingWaypoint`, the crime home; the waypoint
+  stays a criminal house for every other reading). MEASURED, whole records fingerprinted field by field (two levels), 2,000
+  births (700 criminal dial, 700 criminal fixed, 600 defaults): 3 moved, all no-power waypoint towns; 1,997 byte-equal.
+  Kilfield (d7-127): 2 fields (the court, the safety profile's crime type and hook). Vatansaray (pdfcure-hamlet-1): 8 fields;
+  "Unstable — criminal governance" -> "Vulnerable (decisions shaped from outside)", "Dangerous — Criminal Governance" ->
+  "Moderate", "The criminals are the government here. ..." -> "People here watch over one another's doors, and word of any
+  trouble travels fast.", the recent conflict "Two of the stronger families have been resolving disputes ..." -> "A dispute
+  over water access has run for two seasons, ..."; the court, crime type and hook gone (its people and the trace follow).
+  Drumshaw (pdfcure-village-53): 2 fields; the crime type "Criminal governance" -> "Background crime"; the court and hook
+  gone. Each reads WHOLE: no criminal-governance word left anywhere in the three records. CANDIDATE (i) (the roster's
+  consumers read the flag only where a criminal power is seated) was not built: the safety profile is written in the
+  economy step, before any roster exists (steps: economy -> power -> reconcile -> population -> narratives -> assemble),
+  so (i) would leave "Dangerous — Criminal Governance" and its crime type beside a cured stability label unless the
+  profile were rebuilt after the roster; (ii) reaches every home at once. Witness towns beyond the 2,000 (the census
+  corpora): r2r-village-53 and bar0-hamlet-under_siege-rand-7, both waypoint-only with no criminal power, lose the court
+  too; r2s-wartime-town-3 (a Thieves' Guild) keeps it. A SAVED town keeps what it stored until its next save (the D-7
+  desk guard still covers its structure line). Test `tests/generators/pdfCureCrimeGovtWaypoint.test.js` (red on the base,
+  green after; mutants: the filter removed, the home reading another house, both killed; manifest row
+  pdfcure-d7b-crime-govt-waypoint-mutants-executed-2026-12-05). PINS AMENDED: bar3ServicesRows REWORDED (the court's two
+  rows proven in r2s-wartime-town-3; a new arm: the waypoint-only towns print the court in neither words; red on the base);
+  tailDefeconSafetyLines #15308 (r2r-village-53: the vacuum line still absent, the anchor now a crime line the town
+  prints); pdfCureCrimeIsGovtBorne (the waypoint arm reads a saved town carrying the old flag). Red at the base, not this
+  unit: generationForkCensus A1 (the control row's hash).
