@@ -4052,3 +4052,46 @@ at about 18:28 UTC. The label was estimated instead of read from the clock, agai
 - **Before pictures taken.** Today's live tabs for both fixture towns, owner's and players' page, at 1440
   and 390, are captured in the chair's scratch space for the before-and-after sheets. No image is committed.
 - **Check-ins:** the next fires at 19:30 UTC (`trig_01ARbLah6ySWx8LwphsGtkQ3`).
+
+## Two builders closed, two seated; the players' files' news ruled with the reader (19:19 UTC on 2026-12-05)
+
+- **FAITH is FINAL** (past 70 percent of its context, by its own judgement; it stopped before building, as
+  ordered). Nothing unpushed: `lane/toggles-2026-12-05` aa9edfc7a8, `lane/faith-cure-2026-12-04`
+  d52c329a79, `lane/line-reds-2026-12-05` b75a4fbc93, each read back from origin. It handed its 61-row
+  table, its measure script and the recipe for the Create 600 to the next seat.
+- **PRICE-NAMES seated** (session_01FE9mEtZuwJFvBTLWzefSBP, Opus at high) on
+  `lane/price-names-2026-12-05` from e32398b093, with ruling N and the table as the chair reviewed it. The
+  chair's three changes to the builder's classes: "Felt and leather goods" prints its own label (a compound,
+  as the other compounds do); "Contraband goods" prints no row (not cried at an open market); "River
+  barges" and "River craft" are classed by the label's own source. The classes: 24 labels KEEP, 4 REPOINT
+  (fish, salt, luxury goods, textiles), 4 no row, 20 OWN. The earlier measure read the record's own lists,
+  not the lists the page prints; the new seat re-measures on its own base. 100-minute box.
+- **HEADLINES is FINAL.** Nothing unpushed: `lane/forced-2026-12-05` 5cf3a7e8cd,
+  `lane/headlines-2026-12-04` 25c595fed2, `lane/line-reds-ties-2026-12-05` 1b662c5083.
+- **The `powerStructure` red has an owner.** It is two import lines packed on purpose by the faith cure (so
+  no cited line moved); it is red on the line's tip and green on the joiner's rehearsal of the joined tree,
+  cured by c428b1205e, which is in the third join. Nothing is built for it.
+- **The joiner's restart, as done:** keep-branch at 36d7b0dfde (local), reset to its tooling commit
+  5181ec2da8, its script fix committed as 7b5a6f0ad5 (tooling only), origin untouched. Buy-hire's 25 reds
+  are all the pdf lane's base reds by name; none is its own; its merge stands.
+- **The security reader on DESC-DRAW (5cf3a7e8cd): STANDS, CONFIRMED.** Its note: one of the three
+  no-clergy sets sits in no description pool, so that byte witness never sees it; its view-time answer was
+  read earlier.
+- **PLAYER FILES, the held figure's seam (7627798a):** the test now passes a fixed date to the PDF's cover.
+  The hash map of `tests/ui/safetyReaderBytes` is identical under two time zones and two dates on all 11
+  surfaces, 3,300 rows; and base against lane, 0 of 3,300 rows differ, so that lane moves none of them.
+- **PLAYER FILES, the realm's news in a players' file: ruled with the security reader.** Measured on 20 real
+  campaigns of five towns over 24 monthly ticks, 3,445 news lines: none named a person or a power the
+  players' record withholds, and the only two that matched a withheld house were one line twice, a false
+  match on a common phrase. The file prints that news in two places (its chronicle chapter and ten
+  headlines in the realm chapter). The guarantee: in a players' file the realm's news is held to the same
+  rules as the players' record, in both places; if those rules cannot be met in full, the news is not
+  printed in a players' file in this release. The owner's book is unchanged either way.
+- **LOG-MASK seated** (session_01FE9mEwDv1NXFZVsjsC4VRC, Opus at high) on `lane/log-mask-2026-12-05` from
+  `lane/live-page-2026-12-05` (6967dfa2d0, which carries migration 215). One guarantee: the event log is
+  served with the same mask as the record. Red first or nothing is built. It writes a migration 216; **if it
+  lands, the owner's deploy order is twelve migration files (205 to 216) and the stamp is 216.** The three
+  function hashes pinned by 214 must not move. The security reader has read the order and refuses nothing
+  in it. Three-hour box. Detail by message only.
+- **Seats now:** CLOSE 2 (third join, Part 1 running), READER CLOSE, ACCEPT A and B (waiting), PAGE-CURE
+  (FIGURES), SCRUB, PLAYER-FILES, POWER-WORDS (measure), PDF-FOOT, LOOK-SAMPLES, PRICE-NAMES, LOG-MASK.
