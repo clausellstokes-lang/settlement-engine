@@ -292,6 +292,27 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   FAITH adds D-4; PDF adds MS-1 ROUTES (captures, U3 last); LIVE 6967dfa2; buy-hire (captures); HEADLINES' CL shas
   (cherry-picked). A fourth step follows: CL-1.
 
+## THE THIRD JOIN'S SECOND REHEARSAL (08:57-10:25Z, scratch, from 449d54a17) — RULED ("REHEARSAL 2 RULED")
+- Order: tie-veil ca043cc390 (final), LIVE 6967dfa2d0, buy-hire b2a66fd42e (BEFORE pdf-cure, which merges BH-1), PDF
+  0264b4c88c, FAITH 817d2371b1 + 693bcfabc9 (D-4 (b) left out; it separates), picks D-9a, D-9b, CL-2; the cure; the two doors.
+- Conflicts (RULED, in tools/join3.sh): settlementQuickGuide.js and pdf/lib/viewModel.js keep both end-of-file imports
+  (MS-1 ROUTES 2's exportsAsPrinted, D-3b's npcGoalShownOf); writer reach takes the line's side, then its door (1365 -> 1365).
+  Observed-shape door: shrink only (1,553 -> 1,552 identities; EconomicsTrade.jsx "outputs on chains" folded).
+- 214 on the chain: md5 sanitizer 359dc047, carry-tie-role 380c4460, apply-member-overrides 3d3152f7 (the reader's
+  figures). Security whole exit 0; typechecks 167 / 1113.
+- tests/lint 23 red in 11 files. The seats' own debts were sent to their lanes: domainAnyCast (FAITH 4+1, BUY-HIRE 7);
+  goalPrintSites' manifest row (FAITH); negativeAssertionAnchor (BUY-HIRE); seedLoopTotality (HEADLINES CL-2).
+  proseNumerics 436 -> 437 is the DOOR's at U3, with the same-sentence review. Named by the builders: tradeListWriters 2
+  rows, census tiers 33 -> 34, lighting 4,045.
+- REDS-60 + tests/pdf: 66 red; the new 4 are the Novoichi pins (PDF-CURE's, at buy-hire's last sha).
+  Births 0 / 0 / 0.
+- Sizes: raw 1,217,305 / gzip 389,264 / Brotli 326,469 / engine 939,837 / worker 2,763,806. First paint since JOIN-2,
+  +743, by unit: tie-veil D-10c +529, FAITH +138, PDF +76, LIVE 0, HEADLINES 0. Lazy: townOffers (buy-hire) and
+  npcCredibility (a split) are not in first paint.
+- CL-3a (807f514fd7): +3 lint reds in its own file (HEADLINES' debt). It is NOT in the join until the floor's sha.
+- ONE TREE AT A TIME (the chair's ruling): no figure of either rehearsal came from parallel walker runs. join3.sh guards it.
+- Tooling: tools/join3.sh, tools/md5-214.mjs, tools/finalGatesHeld-cure.patch; doors.sh's third-join rows.
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
