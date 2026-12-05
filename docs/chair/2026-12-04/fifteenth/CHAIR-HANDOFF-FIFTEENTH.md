@@ -3955,3 +3955,31 @@ come first; no live tab moves before the owner has seen them.
 
 **Correction.** The chair's message to PLAYER-FILES ordering the build was labelled 18:31 UTC; it was sent
 at about 18:28 UTC. The label was estimated instead of read from the clock, against rule 29.
+
+## After the roadmap: the seats' state and four rulings (18:33 UTC on 2026-12-05)
+
+- **The record is pushed** at c961722c76 (read back from origin; `core.bare` false). It carries the decided
+  roadmap and the inspection files.
+- **DOSSIER-LOOK has its order** ("ROADMAP DECIDED", 18:30 UTC): the sample set first, six pages, both
+  fixture towns, desk and phone, new files only; F1 to F4 held; it pushes its lane once and sends "LOOK
+  SAMPLES <sha>". The chair makes the before-and-after sheets from that tip and sends them to the owner. No
+  image is committed.
+- **TOGGLES B2: a narrower gate, ruled.** The source change is a comment folded from three lines to one, with
+  a sweep plant and a manifest row. `tests/generators` whole takes more than 28 minutes in that container and
+  was killed by the timeout. Gate: the minified output of `src/generators/economy/economicState.js` byte-equal
+  before and after; every test file that names that file, the sweep script or the manifest; `tests/lint`
+  whole; the plant restated from the committed tree; births byte-equal on the four corpora already run. The
+  join runs `tests/generators` whole on the merged line.
+- **FIGURES, the reader's rule, adopted.** One function on every players' page, always: every share is a
+  share of the rows that page prints, in whole numbers summing to 100, and the standing word is read off it.
+  Where nothing differs the page equals the stored record as a consequence, never by a branch.
+- **`tests/ui/safetyReaderBytes.test.jsx` is a held stored figure, and it has a date fault.** It is red on
+  e32398b093 in the chair's container (300 towns, 3,300 surfaces, 3,233 moved) and is one of the named
+  stored figures refreshed once at the last close. PLAYER-FILES found, by execution, that the test calls the
+  PDF's cover without the `now` seam, and `src/pdf/sections/Cover.jsx` prints the day's date, so the 300
+  cover rows red on any day after the day they are recorded. A test-only commit passing a fixed `now` is
+  ordered on `lane/player-files-2026-12-05`, with a proof under two time zones and two dates. **The last
+  close must refresh that base only after this commit is on the line**, or CI reds the next day. The same
+  seat is listing the locale-dependent calls reachable from the hashed surfaces; CI takes Node from
+  `.nvmrc` (22).
+- **Check-ins:** the next fires at 18:58 UTC (`trig_01CJfwjA7usZkivJsa2pWjgH`).
