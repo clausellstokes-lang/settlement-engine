@@ -1,0 +1,133 @@
+{
+ "look-twins-hamlet-1": {
+  "name": "Makropetra",
+  "stamped": {
+   "hidden": 1,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 1,
+   "tabs": {}
+  }
+ },
+ "look-twins-village-23": {
+  "name": "Xiaxian",
+  "stamped": {
+   "hidden": 1,
+   "tabs": {
+    "economics": {
+     "gate": [],
+     "debt": [],
+     "arithmetic": [
+      "abs: income shares sum 85"
+     ]
+    }
+   }
+  },
+  "unstamped": {
+   "hidden": 1,
+   "tabs": {
+    "economics": {
+     "gate": [],
+     "debt": [],
+     "arithmetic": [
+      "abs: income shares sum 85"
+     ]
+    }
+   }
+  }
+ },
+ "look-twins-village-31": {
+  "name": "Dzibitza",
+  "stamped": {
+   "hidden": 1,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 1,
+   "tabs": {}
+  }
+ },
+ "look-twins-town-1": {
+  "name": "Umapuram",
+  "stamped": {
+   "hidden": 1,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 1,
+   "tabs": {}
+  }
+ },
+ "look-twins-town-4": {
+  "name": "Plavitsy",
+  "stamped": {
+   "hidden": 2,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 2,
+   "tabs": {}
+  }
+ },
+ "look-twins-city-0": {
+  "name": "Anhu",
+  "stamped": {
+   "hidden": 7,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 7,
+   "tabs": {}
+  }
+ },
+ "look-twins-city-1": {
+  "name": "Zuuörtöö",
+  "stamped": {
+   "hidden": 2,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 2,
+   "tabs": {}
+  }
+ },
+ "look-twins-metropolis-0": {
+  "name": "Treleigh",
+  "stamped": {
+   "hidden": 6,
+   "tabs": {
+    "economics": {
+     "gate": [],
+     "debt": [],
+     "arithmetic": [
+      "abs: income shares sum 89"
+     ]
+    }
+   }
+  },
+  "unstamped": {
+   "hidden": 6,
+   "tabs": {
+    "economics": {
+     "gate": [],
+     "debt": [],
+     "arithmetic": [
+      "abs: income shares sum 89"
+     ]
+    }
+   }
+  }
+ },
+ "look-twins-metropolis-1": {
+  "name": "Capofossae",
+  "stamped": {
+   "hidden": 5,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 5,
+   "tabs": {}
+  }
+ }
+}
