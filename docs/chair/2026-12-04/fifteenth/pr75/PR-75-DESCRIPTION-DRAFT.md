@@ -873,10 +873,14 @@ above: a red there that is not on the line's tip is D-4's, and is cured now. The
 final tip, which will hold the buy/hire lane's.
 
 - **The whole suite on the faith lane's tip d52c329a79** (four shards): 45,548 tests, 97 red and 1 suite error.
-  67 of the 98 names are on the line's own lists. Of the 31 that are not: 17 are the lane's stored figures for the
-  join's doors; 10 are differences of base age (the line holds the cure and the lane never touched the file); 1 is
+  67 of the 98 names are on the line's own lists. Of the 31 that are not: 16 are the lane's stored figures for the
+  join's doors; 11 are differences of base age (the line holds the cure and the lane never touched the file); 1 is
   K12-S13, cured above; 3 are two stored artefacts the lane moves that had no door in the join's plan: the landing
-  page's town (section 7) and the AI clerk's soak prior. Both doors were added to the join the same hour. No test
+  page's town (section 7) and the AI clerk's soak prior. Both doors were added to the join the same hour. The
+  soak prior, by the faith lane alone: 9 cells of 96 move, none changes sign or band, each by at most 0.02; "plagued
+  → high volatility" is no longer a prior and "mountain pass → high volatility" now is. The landing page's town: 13
+  lines of its why-trace and advanced weeks move; the town, its figures and its ties do not. Both are re-taken at
+  the join. No test
   red of D-4's was found beyond K12-S13.
 - [CHAIR: the whole suite on PDF-CURE's final tip (the magic-shop lane with the buy/hire lane merged): owed once
   that lane is final.]
