@@ -382,3 +382,34 @@ it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, r
 - PART 2: FORCED-A's five, the AMEND 9c6cf06c2a, DESC-DRAW 5cf3a7e8cd, TOGGLES dab8cf5687 / 82caecd145 / B2 aa9edfc7a8; then
   the generated inputs, the doors, the cure, the proofs, the hand acts. RESULTS AND WHAT IS OPEN: HANDOFF.md beside this file.
 - SAVED on the owner's order (the chair, 21:11Z): every run stopped; pushed once to lane/third-join-2026-12-05; FINAL.
+
+---
+
+# JOINER 4 (the sixteenth chair; seated 2026-12-05 23:28Z on this branch at 149fd6dd7250; the chair session_01ACmDYYQmmXkaPJsNmz7sMx)
+
+## STEP 1 — THE D-4 RECOUNT (the hand-over's "Open (2)") — RECOUNT DONE, 0 rows unaccounted, no STOP
+- Method (CONFIRMED, executed 23:31-23:43Z, one tree at a time, detached scratch worktrees): `tools/d4-measure.mjs <tree>` hashes
+  every row of the golden 525 (golden-master-stage.mjs's spelling), the fence 360 (refence.mjs's spelling) and the hook corpus 60
+  (hookThemeDraws' `hk-probe-<tier>-<i>`), and on trees that hold the pass counts the seats it moved per row through a PROBE copy
+  of `seatTheClaimedKind` in the scratch tree only (one line: it records `moved`; no draw, output unchanged). `tools/d4-compare.mjs`
+  lays each moved row to the probe. Spelling proven: 5181ec2da8 reproduces the line's own golden 1c106085 and fence c7902da3.
+- Trees: golden manifest / fence corpus / hooks-60 (sha8):
+  5181ec2da8 (the line) 1c106085 / c7902da3 / 723da62d; 6ec2229f1d (after tie-veil, live, buy-hire, pdf) 1c106085 / c7902da3 /
+  723da62d; a49a1b3af5 (the faith merge) 2add21cc / c9ed50d0 / 94b9eaa8; the tip 149fd6dd72 2add21cc / c9ed50d0 / 94b9eaa8.
+- Rows moved, by cause (golden / fence / hooks):
+  | step | moved | the pass moved a seat | moved, no seat | seat, no move | another named unit |
+  |---|---|---|---|---|---|
+  | 5181ec2da8 -> 6ec2229f1d (tie-veil, live, buy-hire, pdf) | 0 / 0 / 0 | - | 0 | - | none needed |
+  | 6ec2229f1d -> a49a1b3af5 (faith) | 14 / 18 / 7 | 14 / 18 / 7 | 0 / 0 / 0 | 0 / 0 / 0 | none |
+  | a49a1b3af5 -> tip (every pick, the doors, the hand acts) | 0 / 0 / 0 | (the same 14 / 18 / 7 rows at the tip) | 0 | - | none needed |
+  | net 5181ec2da8 -> tip | 14 / 18 / 7 | 14 / 18 / 7 | 0 / 0 / 0 | 0 / 0 / 0 | none |
+- Counter-check (CONFIRMED): a49a1b3af5 with the pass switched off in scratch reproduces the line exactly (1c106085 / c7902da3;
+  0 / 0 / 0 rows moved): the D-4 pass alone moves the 39 rows; 39 rows, 39 seat moves in total (the probe's sum).
+- Equal to rehearsal 3's figures for FAITH alone (golden 14/525, fence 18/360 c7902da3 -> c9ed50d0, hooks 7/60).
+- The rows: golden: the 12 cultures' city|forest|isolated|civilized|golden-master-v3, town|germanic|plains|port|civilized|golden-master-v3,
+  town|germanic|mountain|random_trade|civilized|gm-seed-c. Fence: town-isolated-005, town-port-000/005/009, town-crossroads-002/012,
+  city-road-000/002/012/013/014, city-isolated-005/009, city-port-004/006/009, city-crossroads-000/008. Hooks: town-2/3/8/11, city-1/3/5.
+- NOT RE-RECORDED (named only): the golden 1c106085 -> 2add21cc and the fence c7902da3 -> c9ed50d0 are the doors' at U3.
+- NOT MINE in step 1: tests/lint (the chair: exactly the fourteen declared reds), tests/generators and tests/security whole (the chair's).
+
+## NEXT: STEP 2, REHEARSAL 4A in scratch (local branch, never pushed): pdf-foot, price-names, log-mask, dossier-look.
