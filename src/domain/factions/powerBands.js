@@ -26,3 +26,14 @@ export function keepOneDominant(factions) {
   const tie = (ranked[0].power || 0) === (ranked[1].power || 0);
   ranked.forEach((f, i) => { if (i > 0 || tie) f.powerLabel = 'Strong'; });
 }
+
+/**
+ * THE OLD SAVE SHAPE OF THE POWERS (an open item, not a design): a roster in which every row's `power` is a word. It carries
+ * no figure at all, so there is no share to take and no band to read off one; it passes as stored until that shape is
+ * migrated. A roster with one number among the words is not this shape.
+ * @param {unknown} list the roster @returns {boolean}
+ */
+export function isOldPowerShape(list) {
+  return Array.isArray(list) && list.length > 0
+    && list.every((row) => !!row && typeof row === 'object' && typeof /** @type {{ power?: unknown }} */ (row).power === 'string');
+}
