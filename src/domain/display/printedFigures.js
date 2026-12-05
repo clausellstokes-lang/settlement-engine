@@ -15,7 +15,7 @@
  * The owner's record never passes here. Pure: the record handed in is not mutated; each family read is a copy.
  * @enforced-by tests/security/printedFiguresOnPlayersPage.test.js
  */
-import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
+import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 
 /** The share every printed family sums to. */
 const WHOLE = 100;
@@ -55,7 +55,8 @@ const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 function rowsWithShares(list, key) {
   if (!Array.isArray(list)) return null;
   const shares = sharesOfPrinted(list, key);
-  return shares ? list.map((row, i) => ({ .../** @type {Record<string, unknown>} */ (row), [key]: shares[i] })) : null;
+  if (!shares) return list.length ? [] : null; // a family the page cannot compute is silent: neither its rows nor its share
+  return list.map((row, i) => ({ .../** @type {Record<string, unknown>} */ (row), [key]: shares[i] }));
 }
 
 /**
@@ -64,6 +65,7 @@ function rowsWithShares(list, key) {
  * @param {unknown} list @returns {Array<Record<string, unknown>> | null} null where the list cannot be read
  */
 function powersWithShares(list) {
+  if (isOldPowerShape(list)) return null; // the old save shape passes as stored (an open item)
   const rows = rowsWithShares(list, 'power');
   if (!rows) return null;
   for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
