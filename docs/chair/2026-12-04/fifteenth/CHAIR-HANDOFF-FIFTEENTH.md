@@ -1707,3 +1707,19 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   oddly (failing beside failed); the owner's page already printed it and the PDF now matches.
 - NOT CHECKED by the reader: W3-1's owner's page and PDF; lines unchanged since 9ef2cdc3a; the
   relationship sentences (JOIN-2); towns outside its five; browser, phone, hosted data, AI; gates.
+
+### 01:06 UTC on 2026-12-05 — ACCEPT A's first stop at JOIN-1 (STOP-21), ruled AR-27 to PDF-CURE
+
+- **STOP-21, S1, pre-existing, production the same:** W3-3 Uaxachuitz's PDF p.6 prints "RISKS • 3
+  vulnerable supply chains" while the same PDF's chain cards mark six chains "Vulnerable" and chapter
+  07 counts them so. The line counts chains with a depleted resource or a substitute in use
+  (src/domain/state/deriveSystemState.js); the cards' word is the chain's status. Same pairing in
+  Lipotsy (3 over 8), Amarpeth (3 over 7), Palaiopetra (6 over 2 Vulnerable and 6 Impaired).
+  Production 813e14228, same seed: "3 vulnerable supply chains" over seven.
+- **Ruled AR-27** (the class of AR-6: one word for two measures): the number is right for what it
+  counts, the word is wrong. The line keeps its count and says what it counts: the product's own
+  phrase for that condition if it has one, else the chair's words "N supply chains short of a
+  resource". At display, through the one reader both print sites share; deriveSystemState.js is not
+  edited (CLOSE 2 holds it at fixed bytes); STOP if the wording can only change there or the risk has
+  no key to tell it by. Measure first on 600 with production beside it. A veto-list row.
+- Builder: PDF-CURE, on its join-debts branch cut from JOIN-1. ACCEPT A told; it goes on reading.
