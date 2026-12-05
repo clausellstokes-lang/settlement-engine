@@ -60,6 +60,13 @@ resolve_or_stop() { # after a conflicted merge: the ruled set only
     case "$f" in
       src/domain/summary/settlementQuickGuide.js|src/pdf/lib/viewModel.js)
         keep_both_imports "$f" || { log "STOP: $f conflicts beyond end-of-file imports"; return 1; }; git add "$f"; log "   resolved $f (both imports)";;
+      docs/chair/*/STATE.md)
+        # the chair's ruling (2026-12-05): a seat's own STATE log keeps both, ours first, ONLY IF both sides are append-only
+        # against the merge base (proven by git's own three stages, byte for byte); the result is base + ours' tail + theirs' tail.
+        git show :1:"$f" > "$SCRATCH/st.base" && git show :2:"$f" > "$SCRATCH/st.ours" && git show :3:"$f" > "$SCRATCH/st.theirs" \
+          && node "$HERE/keep-both-appended.mjs" "$f" "$SCRATCH/st.base" "$SCRATCH/st.ours" "$SCRATCH/st.theirs" >> "$LOG" 2>&1 \
+          || { log "STOP: $f is not append-only on both sides (see the log)"; return 1; }
+        git add "$f"; log "   resolved $f (append-only, both kept, ours first)";;
       scripts/mutation-coverage-manifest.json)
         # the chair's ruling (GUARD-LINE): a hot file for every lane; keep BOTH sides' rows, never drop one. A key both sides
         # give DIFFERENT values is a STOP. The lanes whose rows met are logged.
@@ -81,7 +88,11 @@ while read -r name sha; do
   case "$name" in ""|\#*) continue;; esac; i=$((i + 1))
   if [ "$name" = "pick" ]; then
     [ "$i" -lt "$FROM" ] && continue
-    step "$i" "pick $sha" git cherry-pick -x "$sha" || { log "STOP: the pick $sha does not apply"; exit 1; }
+    if ! step "$i" "pick $sha" git cherry-pick -x "$sha"; then
+      resolve_or_stop || exit 1
+      git -c core.editor=true cherry-pick --continue >> "$LOG" 2>&1 || { log "STOP: the pick $sha does not conclude"; exit 1; }
+      log "   pick $sha concluded with the ruled resolutions"
+    fi
     continue
   fi
   # ── each seat: the standing check on its tip, then its merge ──────────────────────────────────────────────────
