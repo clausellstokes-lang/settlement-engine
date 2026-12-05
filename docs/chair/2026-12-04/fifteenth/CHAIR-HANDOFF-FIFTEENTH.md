@@ -1723,3 +1723,17 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   edited (CLOSE 2 holds it at fixed bytes); STOP if the wording can only change there or the risk has
   no key to tell it by. Measure first on 600 with production beside it. A veto-list row.
 - Builder: PDF-CURE, on its join-debts branch cut from JOIN-1. ACCEPT A told; it goes on reading.
+
+### 01:06 UTC on 2026-12-05 — PDF-CURE's join debts cured at 0ee69aec9d (on its own branch, fast-forwarded to JOIN-1)
+
+- The seat may push only its own named branch, so the commits sit on lane/pdf-cure-2026-12-04,
+  fast-forwarded to 240f365c6 (no force) with three commits on top; the base is the one asked for.
+  The other seats will likely do the same; that is acceptable.
+- negativeAssertionAnchor 51c8fbe907: 6 → 0 un-anchored negatives in its files, each anchored on the
+  same path as the absent thing. **One check had never run** (a journal check behind `if (line)` where
+  the journal prints none of those chains); it is now four anchored absences. seedLoopTotality
+  1c4668022b: 4 bare loops converted, 9 of 9 green. Mutation manifest 0ee69aec9d: the
+  pdfCureMentorElderFirst row, both mutants re-run on this tree and killed. No assertion deleted or
+  weakened; the each-family ceiling still 106; no src change. (The seat's runs.)
+- Lighting census file count on the joined tree: 4,016 against 3,996 stored, for its door, LAST.
+- AR-27 (ruled at 01:08) lands on the same branch; CLOSE 2 merges the branch once, at its final sha.
