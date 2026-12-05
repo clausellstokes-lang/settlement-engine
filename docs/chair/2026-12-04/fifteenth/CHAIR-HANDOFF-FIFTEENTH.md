@@ -1534,3 +1534,26 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   0 of 700 or each remaining place named by message.
 - READER CLOSE asked ("now") to re-read CL-5 at a6922c753 and to judge the two further places.
 - CLOSE 2's line is still 8808df471 (AR-2b and JOIN-1 in work).
+
+### 00:26 UTC on 2026-12-05 — READER CLOSE on CL-5: STANDS, with one correctness limit I would not leave unverified
+
+- The record's push landed: remote = 48f5e9be0 (CONFIRMED at 00:19 UTC).
+- **CL-5 at a6922c753: STANDS** (the reader's own harness, the whole chain on PGlite): server equals
+  client on 132 of 132 towns of its corpus, before and after; from 899ce2795 to CL-5 only the two
+  fields move, on both sides; K4 is byte-identical on the corpus, still EQUIVALENT; the fingerprints
+  equal the seat's; on the owner's eight-step road no state serves a reader more than production
+  serves today (CL-5 only removes). Production's client (e3d8482d4) on the new function: read, no error.
+- **The limit, on the import road (a correctness matter, not a leak):** a public town imported after
+  the change holds relationship lines without their sentences, and one generator
+  (src/generators/power/settlementNarrative.js) still reads them unguarded. Run directly over such
+  ties by the reader, it throws in 113 of 780 draws and writes "undefined" in 243. Whether any road a
+  user can take runs it over an imported town is UNVERIFIED.
+- **Ruled:** (i) **CL-5c**, PAGE-CURE builds the guard regardless (such ties left out of the
+  generator's candidates; a sweep of every other unguarded reader; fresh births byte-identical 600 of
+  600, since a born tie always has its sentences; STOP if any birth moves). (ii) The reader traces NOW
+  whether production's site has such a road: if it does, the OLD site would misbehave between the
+  owner's step 2 and step 5, which is worse than production in that window, and I change either the
+  function (the two fields served empty, not removed) or the order. A STOP comes at once.
+- The reader agrees with both CL-5b cures and sharpens the first: the lead's three prose fields, both
+  twins, applied after the owner's carried words. Adopted and sent. On the second it notes production
+  holds no stored summaries at all, so if it ships now nothing stored ever carries the sentence.
