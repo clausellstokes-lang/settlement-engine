@@ -243,7 +243,19 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
-## U2 — door notes gathered (three read-only readers); dry run not started.
+## U2 — THE DRY RUN, DONE at JOIN-1 (DOORS-PLAN.md; tools/doors.sh re-cut) — the family check by landing still to run
+- BEFORE (CONFIRMED, 01:16-01:31Z, the 34 files at 099493047 in scratch): 556 tests, 60 red = exactly REDS-60's 60.
+- Every door run once in a throwaway clone (git clone --shared, its own objects; two DRY RUN records, no owner word): the
+  command doors 23 min of machine time. AFTER (CONFIRMED, 02:20Z): 31 of the 60 green by the command doors; 29 stay red,
+  each a hand pin (17), an owner-gated rise (4), a ruling (4), the hook STOP (1) or the dry run's symlinked node_modules (3).
+- Found: the herald record must predict 471 (475 refused); the lit manifest needs its register row by hand (enroll); the
+  cartography and herald re-records raise inline pins of their own (3, in doors.sh); the 20th over-claim is DS-GEN-11's
+  "far from clean" (point 89); the shift register's +10 = point 119 C4 +1, point 126 the survey +9; the byte rows by landing.
+- hookThemeDraws STOP placed: point 119 B1(i)c-2 (7d8b79401) withholds the desert metropolis's Furrier's district: 2 cards
+  out, 1 in, no hook lost; proposal: re-key by identity 2145 -> 2144.
+- The fence: 9829e655 -> c7902da3, 360/360; proposal: the 117th movement inside this close's window, after every other arm.
+- NEXT for U2: the stepping over 92 landing commits (fam/step.sh in scratch) for the record's familyCheck, after JOIN-2a.
 
 ## NEXT
+- JOIN-2 part 1 (the chair, 02:01Z): tie-veil 3f263f5d4bda, FAITH 05013bf60c, PDF 2dfac1f63c (+AR-14e on its sha), HEADLINES' five picks; the join doors; push; "JOIN-2a <sha>". Not yet: CL-4, the final sizes, the census.
 - AR-2b (the posture is stamped into publicProse at save: measure, then stop and tell the chair); U2; the join: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PAGE-CURE d4380d2d2, PDF-CURE 737f630642 LAST; inside it the 10->10 re-key, AR-25c, CL-4, the size measure (stop early above 1,024 B) (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).

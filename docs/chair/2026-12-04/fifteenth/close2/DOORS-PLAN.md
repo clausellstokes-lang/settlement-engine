@@ -62,12 +62,42 @@ the owner's words cited in their notes.
 ## (d) THE TWO STOP ROWS
 - hookThemeDraws `pin:no-hook-is-lost`: 2144 against the pin's 2145 (the base of the measure, 13e1cf034, reads 2147; point
   117 took it to 2145). ONE CARD LEFT, NO HOOK LOST: hk-probe-metropolis-6 75 -> 72 cards over the window (73 after point 117),
-  hookless 2 at both ends (the two crisis stand-ins), duplicates 0. The card and its landing: by the family step (below).
+  hookless 2 at both ends (the two crisis stand-ins), duplicates 0. BISECTED over the 117 first-parent src commits after
+  point 117 by this file's own genAt (hk-probe-metropolis-6 alone): 73 through 88a070e97 (point 118), 72 from 7d8b79401
+  (point 119, B1(i)c-2, "the Furrier's district lives on furs: own grounds, an entrepot route or the sea") to the tip. BY A
+  RULING, NOT BY ACCIDENT: the desert metropolis (Plavinick) has no furs, so the Furrier's district is withheld and its master
+  furrier (Darya Golubev) is not minted; the cascade's re-deal trades the Vintner (Anastasia Kozlov) for the Academy of
+  Magic's chancellor (Yaroslav Lazić): two out, one in; every card keeps its one hook; nothing after point 119 moves this
+  corpus. PROPOSAL: re-key by identity 2145 -> 2144 with that cause, in the shape of point 117's B1(i) re-key (2147 -> 2145).
 - espionageDormancyFence THE DRIVEN GOLDEN: its charter is ODQ §934.105 with the owner's own word for each close, re-taken
   only after every other arm of the fence reads green (the first close's ruling CL5 / EF1). The last close recorded one (the
   116th movement, 2026-11-19, LASTCLOSE-SIGN, `cd67a3c1… -> 9829e655…`). Since then 360 of 360 rows move (`9829e655… ->
   c7902da3…`); every other arm green at JOIN-1. PROPOSAL: the 117th movement inside this close's window, under the owner's
   word for the refresh, after every other arm reads green, with its movers by landing in the record's familyCheck.
 
-## WHAT STAYS RED AFTER THE DRY RUN, AND WHOSE HAND
-(the residual pass over the 34 files in the post-door clone; filled below)
+## WHAT STAYS RED AFTER THE DRY RUN, AND WHOSE HAND (CONFIRMED: the 34 files re-run in the post-door clone, 02:20Z)
+556 tests: 38 red. Of the 60, 31 go GREEN by the command doors alone (the golden 1, the lit 3, the fence 1, the golden's
+readers 8, the cartography W2 1, the prose manifest's drift arm 1, safetyReaderBytes 1, the edge rows 15). 29 STAY RED, each
+a hand or a word, none a fault:
+- 17 hand pins re-taken by measurement, the chair's signing: mergeLadderHeldKeys 4, editCorpusRatchet 3, editWorldFactResources
+  2, the prose manifest's two inline arms 2, herald 1, generationForkCensus 1, worldFactRederive 1, institutionBudgetPromise 1,
+  x46NpcBand 1, pipelinePinnedChoosers A6 1;
+- 4 owner-gated rises: the prose shift register 2 (+10 variants), proseCorpusBytes 2 (six rows);
+- 4 rulings: proseComposed 1 (the 20th over-claim), siteCoherenceRatchet 1 (the grown row), faithObservationFloorWf0 2 (re-seat);
+- 1 STOP: hookThemeDraws (above);
+- 3 edge reproducibility rows: red in the dry run ONLY by its symlinked node_modules (an input recorded outside the clone);
+  expected green in a real checkout, NOT proven here.
+And 9 reds the doors THEMSELVES raise, each an inline pin of its own door (in doors.sh as the manual step after it): herald
+1 (its row count), cartography 2 (W7, W8), and the 6 reproducibility arms of the same symlink.
+
+## THE REAL RUN'S MINUTES
+The command doors took 23 minutes of machine time in the dry run (1,396 s); the hand pins add their own runs (editCorpusRatchet
+~10 min twice, the 60-seed loops twice each, mergeLadderHeldKeys) and the edits: about 2 to 2.5 hours in one sitting, before
+the chair's four shards.
+
+## THE FAMILY CHECK BY LANDING (the record's familyCheck): base 13e1cf034 -> tip, by leaf family (CONFIRMED)
+Golden 525/525 (generatorVersion in all 525; arrivalScene 517, the crisis hook 516, safetyDesc 489, pressureSentence 487,
+conflicts 443, faction ties' narrative 441, ties' tension 422 / description 418, recentConflict 368, titles 357, the tensions'
+and events' hooks 350/344, goals 345/333, ...). Fence 360/360 (arrivalScene 340, ties' narrative 312, positions 294, ...).
+By landing: the stepping over 92 first-parent landing commits is cut (scripts in scratch; 1.5 min a commit) and runs after
+JOIN-2a; its table goes into the record's familyCheck before the real run.
