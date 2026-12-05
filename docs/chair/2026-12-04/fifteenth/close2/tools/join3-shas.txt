@@ -40,19 +40,18 @@ pick 0b652d881b
 pick 237c63f9fc
 pick 9914b0a4a6
 pick 9e99ec447a
-# FORCED-A: FOUR picks in order (not yet pushed: do NOT fetch until the chair sends the tip): b33db5ebe5, fd72f29de2, 67f28665bd,
-# 547b9f8a15. Uncomment them and delete the TBD below on the chair's tip.
-#pick b33db5ebe5
-#pick fd72f29de2
-#pick 67f28665bd
-#pick 547b9f8a15
-# FORCED-A (HEADLINES, by ~17:00Z): its picks AFTER the tail's five, sent with the final shas (its leaf prints "Kept although
-# excluded: <house>." and reads userIntentAssessment's structured fields: tests/lint whole on its tip before the join).
-pick TBD
-# TOGGLES (FAITH-CURE, lane/toggles-2026-12-05 on the tail's tip 9e99ec447a; one or two commits: (a) institutionServices.js, a
-# service switched off stays off; (b) economicState.js, a good switched off leaves the exports; either may stay out): picked AFTER
-# FORCED-A. Birth code gated on 0 births moved without a switch: the landing town and the distillate are re-made after it by the
-# ORDER rule and are expected BYTE-EQUAL to their FAITH-side re-derivation; if either moves because of TOGGLES, STOP to the chair.
-pick TBD
+# FORCED-A (HEADLINES; lane/forced-2026-12-05 tip b0f503f0d6): FIVE picks after the tail's five. SKIPPED by the owner's veto:
+# da4c177a34, 7cf961492e and the revert 6a46ae3fce. Verified: the five on 9e99ec447a reproduce b0f503f0d6's tree (empty diff).
+# b0f503f0d6 moves a mutation-manifest row (keep both sides) and samenessHideable 468 -> 465 by their own doors. Joined only on
+# the chair's word (READER CLOSE's delta owed).
+pick b33db5ebe5
+pick fd72f29de2
+pick 67f28665bd
+pick 547b9f8a15
+pick b0f503f0d6
+# TOGGLES (FAITH-CURE, lane/toggles-2026-12-05): (a) dab8cf5687, one pick after FORCED-A's five ((b) may follow: the chair names it
+# in the final message). Birth code gated on 0 births moved without a switch: the landing town and the distillate must come out
+# byte-equal across it; if either moves because of TOGGLES, STOP to the chair.
+pick dab8cf5687
 # the two docs commits after the tail (86eea5407d CL-WORDINGS.md, 25c595fed2 M1-CULTURE-LEAKS.md) stay OFF the line (the chair,
 # 14:03Z: working papers with unpicked parents; the PR points the owner at them on lane/headlines-2026-12-04).
