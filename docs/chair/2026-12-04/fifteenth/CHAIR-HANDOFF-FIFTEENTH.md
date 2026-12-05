@@ -2161,3 +2161,17 @@ Every limb fired on real towns, so the zeros are not vacuous. The seat corrected
 **Sent the sha:** HEADLINES (merge, apply D-9a and D-9b); LIVE (merge; 215 built against this 214); READER CLOSE (first confirm, after its LIVE design read); ACCEPT A (its stops 5, 16, 21, 22 and the relationship lines; stop 15 is D-1, not in this join); ACCEPT B (the relationship lines and the rest). Each reader was told the list is reopened and that a third join follows, so this look makes the last a delta.
 
 Open: CLOSE 2's answer on proseComposed's under-claim limb (2,326 vs 2,103). Its table lists proseComposed as one stored, ruled red; the question was sent before its report.
+
+## 03:16 UTC on 2026-12-05: ACCEPT A's look at JOIN-2 dfdb3eceda: its four open stops cured, nothing new
+
+By re-render (ten towns × owner's page, players' page and PDF, plus W3-3's PDF and owner's page; every exit 0; the reader's run):
+- **Stop 5, Yekebalik: CURED** (PDF p.18: "A long crisis would empty the reserves.").
+- **Stop 16, Novoichi p.13: CURED** ("Some of Novoichi's work is held up for want of a supply that nothing in the place provides, and it stays held up until that supply is found."; it sits well beside the abandoned brickworks on p.11 and p.16; the owner's and players' pages say the same).
+- **Stop 21 (AR-27): CURED** (W3-3 p.6 "3 supply chains short of a resource"; Palaiopetra "6 …", matching its six chains on depleted ground; the singular reads right).
+- **Stop 22 (AR-28): CURED as ruled** on both print sites: the tree prints the rival power's leader with no handler under it; the fronts line prints with no handler. The birth root still shows elsewhere, as named (the rival's leader keeps a house that "Backs" the other guild; the ties still print): that is D-2 and D-3 of the third join.
+- Stop 15 stands (D-1, the third join); not counted.
+- Relationship lines: on a players' page the six ties with a withheld party print without their sentences; two row headers keep a blank role, matching the page's own withholding; no "undefined" on any of the ten players' pages; the Notable Connection prints in the same five towns on both pages and in none where a party is withheld.
+- HEADLINES' five follow-ups moved no head in its eleven seeds.
+- **NEW: none; nothing worse than production.** It read every changed line against JOIN-1 (PDFs: 20 lines in the towns, 18 in the city; owner's pages 2 and 8; players' pages 20).
+- NOT CHECKED (the reader's list): the owner's and players' pages beyond their changed lines; the city's players' page; production's owner's page for the city; ACCEPT B's nine towns; the HEADLINES re-wordings on seeds where they move; AR-14e beyond Novoichi; canon-only PDF variants; any device; any gate.
+Holding for the third join.
