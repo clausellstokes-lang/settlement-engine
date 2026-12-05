@@ -11,6 +11,7 @@
  */
 import { cap, humanize, label as labelOf } from './format.js';
 import { coverageRatioPct } from './foodCoverage.js';
+import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js'; // AR-19: the verdict line as the chapter prints it
 import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
 import { withPowerSentenceNames, powerSentenceName } from '../../domain/display/powerSentenceName.js';
@@ -74,17 +75,23 @@ export const OVERVIEW_HEADLINES = Object.freeze([
 /**
  * THE ECONOMICS HEAD'S ROWS (pdf.headlines.economics), by id, append-only. Keyed on the top export and the prosperity: NO
  * TOWN in the key (named for RENAME-REDEALS, not changed).
+ * AR-12 (the fifteenth chair's acceptance read, 2026-12-04): NO ROW STATES A SHARE of sales, income or living from the top
+ * export alone ("Its income rests on healing waters" over INCOME SOURCES of Harvest 89% · Iron & Metalwork 11%). Every row
+ * names it in the cover's own words (Cover.jsx: "Top export: X"), with no quantity: the share the chapter prints is of its
+ * INCOME SOURCES, a list the export is not keyed into, so no quantity word is read. The four ids stay (no pick moves).
+ * Old words, for the owner's veto list: trade "Most of what it sells is X"; local "Its people make their living from X";
+ * official "Its income rests on X"; traveller "What goes out of here is mostly X".
  * @type {ReadonlyArray<{ id: string, say: (s: { topExport: string }) => string }>}
  */
 export const ECONOMICS_HEADLINES = Object.freeze([
   // [trade · S] what it sells
-  Object.freeze({ id: 'trade', say: (/** @type {{ topExport: string }} */ s) => `Most of what it sells is ${s.topExport}` }),
+  Object.freeze({ id: 'trade', say: (/** @type {{ topExport: string }} */ s) => `Its top export is ${s.topExport}` }),
   // [local · S] what households live on
-  Object.freeze({ id: 'local', say: (/** @type {{ topExport: string }} */ s) => `Its people make their living from ${s.topExport}` }),
+  Object.freeze({ id: 'local', say: (/** @type {{ topExport: string }} */ s) => `Its top export is ${s.topExport}` }),
   // [official · S] what the purse rests on
-  Object.freeze({ id: 'official', say: (/** @type {{ topExport: string }} */ s) => `Its income rests on ${s.topExport}` }),
+  Object.freeze({ id: 'official', say: (/** @type {{ topExport: string }} */ s) => `Its top export is ${s.topExport}` }),
   // [traveller · S] what you see going out
-  Object.freeze({ id: 'traveller', say: (/** @type {{ topExport: string }} */ s) => `What goes out of here is mostly ${s.topExport}` }),
+  Object.freeze({ id: 'traveller', say: (/** @type {{ topExport: string }} */ s) => `Its top export is ${s.topExport}` }),
 ]);
 
 /** @typedef {{ count: string, total: number, named: string }} NpcsHeadlineSlots */
@@ -169,9 +176,14 @@ export function overviewHeadline(o, identity) {
     const after = seen ? (crises.length === 1 ? `: ${seen}` : `. ${capFirst(seen)}`) : '';
     body = seedPick(pickKeyOf(identity, name || tierWord || ''), OVERVIEW_HEADLINES).say({ where, what, after, seen, single: crises.length === 1 });
   } else {
-    body = `${capFirst(where)} has no crisis on its hands this season`;
+    // AR-11 (the fifteenth chair's acceptance read, 2026-12-04): "has no crisis on its hands this season" is WITHHELD.
+    // The clause may print only where the same document has no stress in force, no hook of a crisis category (the Plot
+    // Hooks chapter's list) and nothing in Tonight's "What is urgent" line; this head is handed the overview slice and the
+    // identity alone, which carry neither the hooks nor the record's pressure sentence. The place stands without it.
+    body = place ? capFirst(place.replace(/,$/, '')) : null;
   }
   const tail = o.viability === false ? ' It may not survive as it stands.' : '';
+  if (!body) return `${lead.trim()}${tail}`;
   return `${lead}${body}.${tail}`;
 }
 
@@ -239,8 +251,13 @@ export function economicsHeadline(eco) {
   const fb = eco.foodBalance || {};
   let food = null;
   if (fb?.deficit > 0) {
-    // Shared coverage formula (foodCoverage), banded into words.
-    const shareWords = coverageWords(coverageRatioPct(fb.importCoverage, fb.rawDeficit) ?? 0);
+    // Shared coverage formula (foodCoverage), banded into words. AR-21a (the fifteenth chair's ruling, 2026-12-04): the band
+    // is drawn from the per cent the chapter's FOOD SECURITY row PRINTS ("imports cover N% of gap": the slice's
+    // `coveragePct`, rounded), never from the raw ratio ("most" beside a printed 90%); the same rounding where a caller
+    // hands no `coveragePct`.
+    const raw = coverageRatioPct(fb.importCoverage, fb.rawDeficit);
+    const printedPct = fb.coveragePct ?? (raw == null ? 0 : Math.round(raw));
+    const shareWords = coverageWords(printedPct);
     food = shareWords
       ? `it grows less food than it eats, and imports make up ${shareWords} of the gap`
       : 'it grows less food than it eats, and nothing comes in to make up the gap';
@@ -289,12 +306,33 @@ export function defenseHeadline(def, _identity) {
   let what;
   if (wall && force) what = `${wall}, held by ${force}`;
   else if (wall) what = `${wall}, and no one trained to hold it`;
-  else if (force) what = `no walls; ${force} is all that stands guard`;
-  else what = 'no walls and no organized force'; // TAIL-EXPORTS-PDF batch 1: the Defense tab's words (noForceLine.js), beside its "armed citizens"
+  else if (force) {
+    // AR-21b (the fifteenth chair's ruling, 2026-12-04): "is all that stands guard" claims the force is the only one, so it
+    // prints only where exactly one force prints in the chapter (its ARMED FORCES groups beside the fortifications, as
+    // deriveArmedForces gives them to the slice); where more print, or none is handed, the clause is WITHHELD.
+    const af = def.armedForces;
+    const printed = af ? new Set(['standing', 'contracted', 'charter', 'arcane']
+      .flatMap((k) => (af[k] || []).map((f) => plainName(institutionDisplayName(f?.name || '') || f?.name || ''))).filter(Boolean)) : null;
+    what = printed && printed.size === 1 ? `no walls; ${force} is all that stands guard` : 'no walls';
+  }
+  else {
+    // TAIL-EXPORTS-PDF batch 1: the Defense tab's words (noForceLine.js), beside its "armed citizens". AR-21d (the fifteenth
+    // chair's ruling, 2026-12-04): "and no organized force" only on the chapter's own condition for its no-force line, no
+    // group of `def.armedForces` holding a row (DefenseSecurity.jsx's FORCE_GROUPS: fortifications, standing, contracted,
+    // charter, arcane; restated here by the ruling, held to the chapter by the standing test's equivalence arm). Where any
+    // group prints (a hedge wizard under Arcane Defense), or none is handed, the head says "no walls" alone.
+    const af = def.armedForces;
+    const noGroup = !!af && !['fortifications', 'standing', 'contracted', 'charter', 'arcane'].some((k) => (af[k] || []).length > 0);
+    what = noGroup ? 'no walls and no organized force' : 'no walls';
+  }
   // The readiness label carries the grade; the 0-100 mean stays in the section's bars (a digit
   // in prose is the machinery the owner struck).
   const head = readiness ? sentenceCase(readiness) : 'Defences';
-  const magic = def.magicDependency ? ' It leans on magic to hold.' : '';
+  // AR-23 (the fifteenth chair's acceptance read, 2026-12-04): `magicDependency` is the TOWN's dependency on magic (its
+  // healing, its food), not its defence's. The clause prints only where the chapter's own Arcane Support row (the slice's
+  // `supportingCapabilities`, defenseDisplay.js :: deriveSupportingCapabilities) says a practitioner stands with the defence.
+  const arcane = (def.supportingCapabilities || []).find((c) => c?.label === 'Arcane Support');
+  const magic = def.magicDependency && arcane?.status === 'Present' ? ' It leans on magic to hold.' : '';
   return `${head}: ${what}.${magic}`;
 }
 
@@ -341,7 +379,11 @@ export function resourcesHeadline(resources) {
   // The resources slice exposes exportPotential ({ product, chain, value }) + nearbyDepleted
   // (resource keys). The old read took `labelOf` of the export row, which has no label, and
   // printed "Exports , ;" (STYLE-AUDIT §2b-6).
-  const exports = resources.exportPotential || resources.primaryExports || [];
+  // AR-20 (the fifteenth chair's acceptance read, 2026-12-04): POTENTIAL IS NOT FACT. "It sends out X" may print only for
+  // goods in the town's EXPORTS as chapter 07 reads them, and this head is handed the potential and the depleted grounds
+  // alone (ResourcesProduction.jsx), so the goods it names are named as the section labels them: "Export potential". The
+  // `primaryExports` fallback (a list the call never passes, and not the section's) is no longer read.
+  const exports = resources.exportPotential || [];
   const depleted = resources.nearbyDepleted || [];
   const goods = [...new Set(exports.slice(0, 2)
     .map((e) => (typeof e === 'string' ? e : e?.product || labelOf(e)))
@@ -350,7 +392,7 @@ export function resourcesHeadline(resources) {
     .filter(Boolean))].slice(0, 4);
   const spent = depleted.map((k) => humanize(String(k)).toLowerCase()).filter(Boolean);
   const bits = [];
-  if (goods.length) bits.push(`It sends out ${listOf(goods)}`);
+  if (goods.length) bits.push(`Export potential: ${listOf(goods)}`);
   if (spent.length) {
     const plural = spent.length > 1 || /s$/.test(spent[0]);
     bits.push(spent.length > 2
@@ -362,32 +404,49 @@ export function resourcesHeadline(resources) {
 }
 
 // ── Viability ──────────────────────────────────────────────────────────────
+/** The band token the verdict line opens with ("VIABLE BUT STRAINED: …"), which the chapter strips before printing it. */
+const VERDICT_BAND = /^\s*[✗✓△]?\s*(NOT VIABLE|VIABLE(?: [A-Z][A-Z ]*)?)\s*:/;
+
 export function viabilityHeadline(viability) {
   if (!viability) return null;
   // THE VERDICT FIRST ("Viable,"), then the ONE reason in plain words, from the record's own
   // food balance, dependency count and first critical issue. The lowercase enum ("viable.") and
   // the verdict printed twice were machinery (STYLE-AUDIT §2a #4); the chapter keeps the summary.
-  const notViable = viability.viable === false || viability.verdict === 'notViable';
+  // AR-19 (the fifteenth chair's acceptance read, 2026-12-04): THE BAND IS THE VERDICT LINE'S. The chapter prints the
+  // slice's `summary` (deriveViability's, its token stripped) under this head, so the head reads that line's band and
+  // never a band of its own; "it feeds itself and needs no outside trade" (old last line) is WITHHELD: it may print only
+  // where the verdict's reader says the town buys in nothing, and that fact (`buysIn`) is not in the slice. In the
+  // self-sufficient band, in a band the head's table lacks, or where the band's own figure is absent here, the head is the
+  // verdict line's own first clause.
+  const summary = String(viability.summary || '');
+  const band = VERDICT_BAND.exec(summary)?.[1]?.trim() ?? null;
+  const verdictLine = trimViabilitySummary(stripViabilityToken(summary));
+  const firstClause = verdictLine.split(/[,;:]\s/)[0].trim().replace(/\.$/, '');
+  const notViable = band ? band === 'NOT VIABLE' : (viability.viable === false || viability.verdict === 'notViable');
   if (notViable) {
     const issues = viability.criticalIssues || [];
     const first = String(issues[0]?.description || issues[0]?.message || '').trim().replace(/\.$/, '');
     const more = issues.length > 1 ? ` ${capFirst(countWord(issues.length - 1))} more problem${issues.length - 1 === 1 ? '' : 's'} as grave stand${issues.length - 1 === 1 ? 's' : ''} behind it.` : '';
     return first ? `Not viable. ${capFirst(first)}.${more}` : 'Not viable: it cannot last as it stands.';
   }
-  if (viability.viable !== true && !viability.verdict) return null;
+  if (!band && viability.viable !== true && !viability.verdict) return null;
   const fb = viability.metrics?.foodBalance || {};
   const deps = viability.metrics?.dependencyCount || 0;
-  if (fb.deficit > 0) {
+  if ((band ? band === 'VIABLE BUT STRAINED' : true) && fb.deficit > 0) {
     const shareWords = coverageWords(coverageRatioPct(fb.importCoverage, fb.rawDeficit) ?? 0);
     const channel = fb.importChannel ? plainName(fb.importChannel) : 'trade';
     return shareWords
       ? `Viable, but it cannot feed itself: ${shareWords} of the food it lacks comes in by ${channel}.`
       : 'Viable, but it cannot feed itself, and nothing comes in to close the gap; it lives on its stores.';
   }
-  if (deps > 0) {
+  // AR-21c (the fifteenth chair's ruling, 2026-12-04): "as long as the N trade routes … stay open" never over a town whose
+  // Trade tile reads isolated (the slice's `metrics.tradeAccess`, the economic record's own word, which the tile prints);
+  // there the head is the verdict's first clause.
+  const isolated = /isolated/i.test(String(viability.metrics?.tradeAccess || ''));
+  if ((band ? band === 'VIABLE WITH CRITICAL DEPENDENCIES' : true) && deps > 0 && !isolated) {
     return `Viable, as long as the ${countWord(deps)} trade ${deps === 1 ? 'route it depends on stays' : 'routes it depends on stay'} open.`;
   }
-  return 'Viable: it feeds itself and needs no outside trade to survive.';
+  return firstClause ? `Viable: ${firstClause}.` : 'Viable.';
 }
 
 export function viabilityTone(viability) {
