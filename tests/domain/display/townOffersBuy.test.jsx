@@ -130,6 +130,17 @@ describe('the surfaces', () => {
     expect(text).toContain('Written spells, from minor charms to greater workings.');
   });
 
+  it('the owner\'s page prints the scrolls under a scribe with no row of its own; the players\' page does not', () => {
+    const rec = city();
+    rec.availableServices = { ...rec.availableServices, information: [] };
+    const owner = render(<ServicesTab services={rec.availableServices} settlement={rec} />).container.textContent || '';
+    expect(owner).toContain('Spell scrolls');
+    cleanup();
+    const player = render(<ServicesTab services={rec.availableServices} settlement={rec} playerView />).container.textContent || '';
+    expect(player).toContain('Arcane identification');
+    expect(player).not.toContain('Spell scrolls');
+  });
+
   it('a page handed a record whose scribe prints no row of its own prints no scrolls', () => {
     const rec = city();
     rec.availableServices = { ...rec.availableServices, information: [] };

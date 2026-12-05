@@ -18,6 +18,7 @@
 import { OFFER_FAMILIES, OFFER_FAMILY_KEYS, DERIVED_OFFERS } from '../../data/townOffers.js';
 import { magicOf } from '../facts/magic.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { isCriminalInstitution } from '../people/cardVeil.js';
 import { ventureHouseOf } from '../facts/houseInputAtHand.js';
 import { filterDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -114,14 +115,19 @@ const servicesOfRecord = (record) => (record && typeof record === 'object'
   : null);
 
 /**
- * The names of the LIVE houses the record holds, in its order: a ruined or inactive house sells nothing
+ * The LIVE houses the record holds, by name, in its order: a ruined or inactive house sells nothing
  * (`institutions/institutionRoster.js :: liveInstitutions`).
- * @param {unknown} record @returns {string[]}
+ * @param {unknown} record @returns {Map<string, Record<string, unknown>>}
  */
 function housesOf(record) {
-  if (!record || typeof record !== 'object') return [];
-  return liveInstitutions(/** @type {any} */ (record))
-    .map((inst) => str(/** @type {any} */ (inst).name)).filter(Boolean);
+  /** @type {Map<string, Record<string, unknown>>} */
+  const out = new Map();
+  if (!record || typeof record !== 'object') return out;
+  for (const inst of liveInstitutions(/** @type {any} */ (record))) {
+    const name = str(/** @type {any} */ (inst).name);
+    if (name && !out.has(name)) out.set(name, /** @type {Record<string, unknown>} */ (inst));
+  }
+  return out;
 }
 
 /** @param {unknown} record @returns {string} the venture house's name, or '' */
@@ -161,14 +167,23 @@ function magicWorks(record) {
 }
 
 /**
- * THE HOUSE SPEAKS FOR ITSELF ON THIS PAGE: a house gives a derived row only where the record handed in prints a row
- * of its own under it, and a criminal row only beside a criminal row of its own. So a row is derived from what the page
- * itself shows: where a shared page withholds a house, its services or a category of them, nothing is derived from it.
- * @param {ReadonlyArray<TownOffer>} stored @param {string} house @param {string} category
+ * WHO MAY BEAR A DERIVED ROW, BY PAGE.
+ *   A SHARED OR PLAYERS' PAGE ('player'): a house gives a derived row only where the record the page is handed prints a
+ *   row of its own under it, and a criminal row only beside a criminal row of its own. So a row is derived from what the
+ *   page itself shows: where a shared page withholds a house, its services or a category of them, nothing is derived.
+ *   THE OWNER'S PAGE AND THE PDF ('owner'), where nothing is withheld: any live house of the table gives its row; a
+ *   criminal row still needs a house the page prints as criminal (a criminal row of its own, or a criminal house).
+ * The two pages can differ in one place only: a house that prints no row of its own shows its derived row to the game
+ * master and not to the players.
+ * @param {'owner' | 'player'} audience @param {ReadonlyArray<TownOffer>} stored
+ * @param {string} house @param {Record<string, unknown> | undefined} inst @param {string} category
  * @returns {boolean}
  */
-function printsOwnRow(stored, house, category) {
-  return stored.some((r) => r.institution === house && (category !== 'criminal' || r.category === 'criminal'));
+function mayBear(audience, stored, house, inst, category) {
+  const own = stored.filter((r) => r.institution === house);
+  const criminalOwn = own.some((r) => r.category === 'criminal');
+  if (audience === 'owner') return category !== 'criminal' || criminalOwn || (!!inst && isCriminalInstitution(/** @type {any} */ (inst)));
+  return own.length > 0 && (category !== 'criminal' || criminalOwn);
 }
 
 /**
@@ -179,10 +194,11 @@ function printsOwnRow(stored, house, category) {
  *   (c) it prints at most once in a town, under the first bearer (in the table's order) it may print under.
  * @param {unknown} record
  * @param {ReadonlyArray<TownOffer>} stored
+ * @param {'owner' | 'player'} audience the page (`mayBear`)
  * @returns {TownOffer[]}
  */
-function derivedOffersOf(record, stored) {
-  const houses = new Set(housesOf(record));
+function derivedOffersOf(record, stored, audience) {
+  const houses = housesOf(record);
   if (houses.size === 0) return [];
   const names = new Set(stored.map((r) => r.name.trim().toLowerCase()));
   const magic = magicWorks(record);
@@ -203,7 +219,7 @@ function derivedOffersOf(record, stored) {
     if ((def.notWhere || []).some((h) => holds.has(h))) continue;
     if (def.yieldsTo && printed.has(def.yieldsTo)) continue;
     if (names.has(def.name.toLowerCase())) continue;
-    const bearer = def.bearers.find((b) => houses.has(b) && b !== venture && printsOwnRow(stored, b, def.category)
+    const bearer = def.bearers.find((b) => houses.has(b) && b !== venture && mayBear(audience, stored, b, houses.get(b), def.category)
       && !stored.some((r) => r.institution === b && r.families.includes(def.family)));
     if (!bearer) continue;
     names.add(def.name.toLowerCase());
@@ -221,13 +237,15 @@ function derivedOffersOf(record, stored) {
 }
 
 /**
- * The rows this record offers: what it stores, then the rows derived from the houses it holds.
+ * The rows this record offers: what it stores, then the rows derived from the houses it holds, for the page named
+ * (`mayBear`). A call that names no page is answered as a shared page is: the stricter reading.
  * @param {unknown} record
+ * @param {{ audience?: 'owner' | 'player' }} [options]
  * @returns {ReadonlyArray<TownOffer>}
  */
-export function townOffersOf(record) {
+export function townOffersOf(record, { audience = 'player' } = {}) {
   const stored = storedOffersOf(servicesOfRecord(record));
-  return Object.freeze([...stored, ...derivedOffersOf(record, stored)]);
+  return Object.freeze([...stored, ...derivedOffersOf(record, stored, audience === 'owner' ? 'owner' : 'player')]);
 }
 
 /** Every family a row can sell: the table's, and any a derived row names of its own. */
@@ -237,26 +255,27 @@ const FAMILIES = new Set([...OFFER_FAMILY_KEYS, ...DERIVED_OFFERS.map((d) => d.f
  * Does this record offer the family? True only where a row the record holds or derives sells it.
  * @param {unknown} record
  * @param {string} family a key of `OFFER_FAMILIES`, or a derived row's family
+ * @param {{ audience?: 'owner' | 'player' }} [options] the page asking (as `townOffersOf`)
  * @returns {boolean}
  */
-export function townOffersFamily(record, family) {
+export function townOffersFamily(record, family, { audience = 'player' } = {}) {
   if (!FAMILIES.has(family)) return false;
-  return townOffersOf(record).some((row) => row.families.includes(family));
+  return townOffersOf(record, { audience }).some((row) => row.families.includes(family));
 }
 
 /**
  * THE SERVICES A PAGE PRINTS: the record's own `availableServices` (category → rows), with the
  * derived rows added under their categories after the stored rows. The record is never written.
  * Every page derives from the record it is handed and from nothing else: the owner's page and the
- * PDF from the owner's record, a shared or players' page from the record the share serves. The
- * `audience` names the page for its readers; the rule is the same on both.
+ * PDF from the owner's record ('owner'), a shared or players' page from the record the share serves
+ * ('player', and any call that names no page).
  * @param {unknown} record
- * @param {{ audience?: 'owner' | 'player' }} [_options]
+ * @param {{ audience?: 'owner' | 'player' }} [options]
  * @returns {any}
  */
-export function servicesShownOf(record, _options = {}) {
+export function servicesShownOf(record, { audience = 'player' } = {}) {
   const services = servicesOfRecord(record);
-  const derived = derivedOffersOf(record, storedOffersOf(services));
+  const derived = derivedOffersOf(record, storedOffersOf(services), audience === 'owner' ? 'owner' : 'player');
   if (derived.length === 0) return services;
   /** @type {Record<string, unknown[]>} */
   const out = {};

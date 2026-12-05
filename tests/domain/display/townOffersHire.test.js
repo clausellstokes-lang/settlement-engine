@@ -48,6 +48,19 @@ describe('the HIRE rows', () => {
     expect(hires(alone)).toEqual([]);
   });
 
+  it('THE TWO PAGES DIFFER IN ONE PLACE: a house with no row of its own gives its row to the owner, not to players', () => {
+    const silent = { tier: 'city', config: {}, institutions: [house('Bardic college')], availableServices: {} };
+    const owners = (rec) => townOffersOf(rec, { audience: 'owner' }).filter((r) => r.derived).map((r) => `${r.name} @ ${r.institution}`);
+    expect(owners(silent)).toEqual(['Performer hire @ Bardic college']);
+    expect(hires(silent)).toEqual([]);
+    // the owner's criminal row still needs a house the page prints as criminal
+    const lawfulRow = { information: [row('Rumours', "Thieves' guild chapter")] };
+    expect(owners({ tier: 'city', config: {}, institutions: [house("Thieves' guild chapter")], availableServices: lawfulRow })).toEqual([]);
+    const criminalHouse = { tier: 'city', config: {}, institutions: [{ name: "Thieves' guild chapter", category: 'Criminal' }], availableServices: lawfulRow };
+    expect(owners(criminalHouse)).toEqual(["Thief hire @ Thieves' guild chapter"]);
+    expect(hires(criminalHouse)).toEqual([]);
+  });
+
   it('a house that prints no row of its own gives no derived row; a thief needs a criminal row of its own', () => {
     const silent = { tier: 'city', config: {}, institutions: [house('Bardic college')], availableServices: {} };
     expect(hires(silent)).toEqual([]);
