@@ -1685,3 +1685,25 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   provisional sizes, U2's dry run.
 - 01:05 check-in: PAGE-CURE on CL-5b/CL-5c/AR-4r; FAITH-CURE, PDF-CURE, HEADLINES on their join debts;
   ACCEPT A and B reading JOIN-1; READER CLOSE holding for CL-5b's sha. No seat waits on me.
+
+### 01:05 UTC on 2026-12-05 — ACCEPT B's re-read of JOIN-1 (240f365c6): 8 of 8 earlier stops CURED, 0 new stops
+
+- Rendered by the reader on the joined tree (clean install, its own worktree), same seeds and dials,
+  each town against production 813e14228's renders: the owner's pages, players' pages, both PDFs and
+  session cards of W3-2, W3-3, W3-4, W3-5 and W4-4, and W3-1's players' page.
+- **Its eight earlier stops, each CURED as printed now:** AR-3 (W3-1 players' Foundations: the two rows
+  gone, no grade against the Defense line); AR-8 (W3-4 Faith tab and PDF, W3-5 PDF: "The temple in
+  Becanha hunts heresy openly …", heading "The faith and the town's other powers"); AR-10 (W3-4
+  headline); AR-11 (W3-2 PDF: the no-crisis clause withheld in all five); AR-18 (W3-3 PDF: "What is
+  grown here and brought in meets what people eat each day …"); AR-22 (W3-3 PDF Defense: "Readiness
+  Fortress · Safety Unsafe · Food resilience 63"); AR-17 (W4-4 players' page: "Sovereign", the owner's
+  keeps "Queen"; Landlord 0, Merchant Prince 0, King 0 across six players' pages); AR-8b (W3-4 with
+  magic off: 400 draws per band print only the suspicion lines).
+- **New S1 or S2 from the cures: none.** It read every changed line in place from diffs against the
+  9ef2cdc3a renders (owner's pages 39 lines; players' pages and PDFs 163 out, 119 in). All 16 flipped
+  mentor lines name the elder, pronouns and roles following the right person; each "Diversified
+  exports (N)" equals the printed list; 0 raw keys, 0 console errors.
+- Not a stop, queued for after the deploy: "Pottery and ceramics (Failing: a failed venture.)" reads
+  oddly (failing beside failed); the owner's page already printed it and the PDF now matches.
+- NOT CHECKED by the reader: W3-1's owner's page and PDF; lines unchanged since 9ef2cdc3a; the
+  relationship sentences (JOIN-2); towns outside its five; browser, phone, hosted data, AI; gates.
