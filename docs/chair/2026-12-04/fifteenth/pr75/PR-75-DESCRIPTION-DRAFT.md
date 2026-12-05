@@ -959,8 +959,19 @@ final tip, which will hold the buy/hire lane's.
   lines of its why-trace and advanced weeks move; the town, its figures and its ties do not. Both are re-taken at
   the join. No test
   red of D-4's was found beyond K12-S13.
-- [CHAIR: the whole suite on PDF-CURE's final tip (the magic-shop lane with the buy/hire lane merged): owed once
-  that lane is final.]
+- **The whole suite on the magic-shop lane's final** (e32398b093, with the buy/hire lane merged; four shards,
+  nothing pushed; 15:00 to 15:53 UTC on 2026-12-05): 99 red of 45,633 tests. 71 of them are among the line's 74;
+  the lane cures the other 3 (one anchor walker arm and two arms of the tuning register). 28 are not on the line,
+  and all 28 are lint checks: no behaviour, property, build, store or page test is red on this tip that is not red
+  on the line. The 28, classed by the lane's builder against the commit that brought each: the lane and the line
+  split at 87914ae586, and the line has since cured or re-banked, on its own side, the two unanchored negatives
+  (4236ed9c49), the roster of ruin-filtered reads (c5470f1e7d), the declared wiring rows (49e7211e51), the one
+  any-cast (23585f5b26) and the unreviewed-pages cohort, in files the lane did not touch after the split, so the
+  line's version stands at the join. What the lane itself brings is stored figures for the join's doors (section
+  7): the prose wiring census, the trade-list writers' stale rows, the tuning inventory, the prose-numerics
+  baseline (13 rows that moved line; no number added or removed), one reader-register row, the lighting count, and
+  one hand declaration (the trade lists' import leaf now reads three more parts of the town; ruled declared by the
+  chair, to be narrowed after the deploy). Names: the record's `shards/PDFTIP/`.
 - **The re-keys, built.** The three stale anchors: d5c9343d23 and 1b662c5083 on `lane/line-reds-ties-2026-12-05`
   (HEADLINES; test only; 17 of 17 green on the line's tip and on the faith lane's tip with both picked; with AR-24
   reverted all three re-keyed arms go red). The faith seat's seven on `lane/line-reds-2026-12-05`, in pick order:
