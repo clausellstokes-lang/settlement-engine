@@ -1,0 +1,51 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicEconomicsLedger.css — THE PROVING ECONOMICS TAB'S OWN CLASSES (F2, 2026-12-05):
+   src/components/organic/proving/EconomicsLedger.jsx, beside the devices' sheet
+   (organicDevices.css). New selectors only, every one under the prefix .lk-ledger-;
+   the five sizes of writing only (--lk-t1..t5). Not eager: the ledger imports it.
+   The section fold's marker is drawn here, scoped to the ledger, because the look
+   pages inline organicDevices.css whole and are held byte-identical.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The section fold: the head is the control (a tap target of 44 px), the marker after it. */
+.lk-ledger-page .lk-secfold { padding: 1.2rem 0 0.9rem; border-top: 1px solid var(--_ink-strong); }
+.lk-ledger-page .lk-secfold__summary { list-style: none; cursor: pointer; min-height: 2.75rem; margin: 0; }
+.lk-ledger-page .lk-secfold__summary::-webkit-details-marker { display: none; }
+.lk-ledger-page .lk-secfold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-ledger-page .lk-secfold[open] > .lk-secfold__summary::after { content: '▴'; }
+.lk-ledger-page .lk-secfold__body { padding-top: 0.4rem; }
+
+/* L1 · the head flush left: the rating word at the head size, its sentences beneath, the one labelled field. */
+.lk-ledger-head { padding: 0 0 1rem; }
+.lk-ledger-rating { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0 0 0.2rem !important; }
+.lk-ledger-sub { font-size: var(--lk-t4); color: var(--_ink-body); max-width: var(--lk-measure); margin: 0.1rem 0 0 !important; }
+.lk-ledger-head .lk-fields { margin-top: 0.6rem; }
+.lk-ledger-under { font-size: var(--lk-t3); color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.7rem !important; }
+.lk-ledger-cap { text-transform: capitalize; }
+
+/* Lines in a block, and the desk's paragraphs between blocks. */
+.lk-ledger-line { font-size: var(--lk-t4); color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.35rem !important; }
+.lk-ledger-desk { font-size: var(--lk-t3); font-style: italic; color: var(--_ink-body); max-width: var(--lk-measure); margin: 0 0 1rem !important; }
+
+/* Trade: the two lists side by side at desk width, stacked on a phone; the parts after them ruled off. */
+.lk-ledger-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2rem; }
+@container lkpage (min-width: 44rem) { .lk-ledger-lists { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.lk-ledger-lists .lk-roll__list { columns: 1; }
+.lk-ledger-part { margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--_hairline); }
+.lk-ledger-transit { color: var(--oc-ink-blue, #2a3a7a); }
+.lk-ledger-necessity { color: var(--_rubric); }
+
+/* Food Security: a single rule sets the need apart from what comes in. */
+.lk-ledger-page tr:has(.lk-ledger-need) > * { border-top: 1px solid var(--_ink-strong); }
+
+/* Economic Flows: the filter words as plain-word tabs (real buttons), the one shown underlined. */
+.lk-ledger-filters { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0 0 0.4rem !important; }
+.lk-ledger-filter {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; margin: 0; border: 0; border-bottom: 2px solid transparent; background: none;
+  font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-secondary); cursor: pointer;
+}
+.lk-ledger-filter[aria-pressed='true'] { color: var(--_ink); border-bottom-color: var(--_rubric); }
+.lk-ledger-flow { padding: 0.55rem 0; border-top: 1px solid var(--_hairline); }
+.lk-ledger-flow .lk-entry__parts { margin-left: 0.5em; color: var(--_ink-secondary); font-size: var(--lk-t4); }
+.lk-ledger-flow .lk-entry__desc p + p { margin-top: 0.25rem; }
+.lk-ledger-flow .lk-comma { display: inline; font-size: inherit; }

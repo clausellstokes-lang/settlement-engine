@@ -1,0 +1,457 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * economicsLedgerProves.test.jsx — THE PROVING ECONOMICS TAB AGAINST ITS LIVE TWIN (F2, 2026-12-05; the chair's order and
+ * his ruling of 20:57 UTC). The ledger (src/components/organic/proving/EconomicsLedger.jsx) is built beside the live
+ * Economics tab (src/components/new/tabs/EconomicsTab.jsx), unrouted; these guards hold it to the live tab before the
+ * owner's switch. Towns: the two fixture towns born as tests/design/organicSampleTowns.test.jsx :: snapshotOf births them
+ * (seeds look-city, look-thorp) and a corpus of sixty births (ten seeds on each of six sizes), each in two page states:
+ * the owner's page, and the players' page stamped at rest (that file's `playersAtRest`) with PublicDossierView's props.
+ *
+ * (a) THE WORDS, two pins, as tests/ui/dossierWordsHold.test.jsx counts them (the multiset of the characters other than
+ *     white space, in text and in the reader attributes title, aria-label, aria-description, alt, placeholder):
+ *     (a1) VISIBLE ON FIRST PAINT: what a reader sees with no click. An element is not visible when it, or an ancestor,
+ *          is a role="tooltip" bubble (a "?" pill's words, shown only on hover or tap), carries `hidden` or an inline
+ *          display:none, or sits inside a <details> that is not open other than in that details' own <summary>. The live
+ *          tab's shut sections emit no children at all, so the same rule reads both sides.
+ *     (a2) EVERY FOLD OPEN: each control whose aria-expanded is false clicked, every <details> opened.
+ *     Both equal the live tab's, less the PENDING list below (each item named, with what it waits on).
+ * (b) THE TWINS: tests/ui/dossierHouseTwins.test.jsx's comparison (the players' page against the town less every house its
+ *     page hides) run with the ledger in place of the live tab, on the towns that file records: no gate miss, no twin debt.
+ * (c) THE ARITHMETIC (written new; the roadmap's section 8): every count the ledger prints in a head or a filter word
+ *     equals the rows printed under it, and every printed share is the record's. The players' shares are the record's
+ *     too, and a players' page whose shares do not make a whole is the FIGURES lane's known item (its record carries
+ *     the served rows' shares; lane/figures-2026-12-05 makes it carry computed ones): asserted EQUAL TO THE RECORD here.
+ * (d) THE COUNTER: tests/design/dossierDeviceCeilings.test.jsx's structural definitions, mirrored: the ledger's boxes,
+ *     stripes, stripe colours, pills, bars and sizes of writing are each at or below the live tab's record in
+ *     dossierDeviceCeilings.base.json for the same town and state (that record is not edited here).
+ */
+import React from 'react';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { act } from 'react';
+import { beforeAll, describe, expect, test } from 'vitest';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
+import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
+import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import { economicsViewOf, isTransit } from '../../src/components/organic/proving/economicsView.js';
+import { TRANSIT_KEYS } from '../../src/design/organic/deviceChoices.js';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
+const CORPUS_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const CORPUS_PER_SIZE = 10;
+const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
+
+const saved = (s) => withPublicProse(s, composePublicProse(s));
+const playersAtRest = (s) => projectShareVeil(toPublicSafe(saved(s)), writeShareVeil({}, []));
+const STATES = {
+  owner: { project: (s) => s, props: { publicDossier: false, playerView: false }, voices: 'owner' },
+  'players stamped at rest': { project: playersAtRest, props: { publicDossier: true, playerView: true }, voices: 'reader' },
+};
+const born = (settType, seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} });
+
+/**
+ * THE PENDING LIST: every way the ledger's words may differ from the live tab's, by name. Each takes the two character
+ * multisets (Maps) and the state's record, and moves the LIVE count to what the ledger owes; nothing else may differ.
+ */
+const PENDING = [
+  {
+    what: 'the fold glyphs "▲" and "▼"',
+    why: 'the live tab prints a glyph in each fold\'s header button; a SectionFold or Fold draws its marker in the sheet (::after), never as text',
+    waits: 'the chair\'s fold device (F2); the owner sees it on the F2 sample pages',
+    apply: (live) => { live.delete('▲'); live.delete('▼'); },
+  },
+  {
+    what: 'the per-cent sign of Income Sources, set once as the account\'s unit',
+    why: 'the account device prints the unit once in its head ("%"), where the live rows print "N%" each',
+    waits: 'the chair\'s order (BRIEF-F2: "the account with its unit line"); the roadmap\'s account device',
+    apply: (live, rec) => { const n = rec?.economicState?.incomeSources?.length || 0; if (n > 1) live.set('%', live.get('%') - (n - 1)); },
+  },
+  {
+    what: 'L2\'s mark "*" on each import the terrain cannot produce, and once in its key',
+    why: 'the live tab tells those imports apart by ink alone (#7a0a0a), keyed "Terrain cannot produce"',
+    waits: 'the chair\'s L2 (FOUNDATION-NOTES, "the chair\'s look"); counted against the live tab\'s own terrain ink below',
+    apply: (live, rec, ledger) => { if (ledger.has('*')) live.set('*', (live.get('*') || 0) + ledger.get('*')); },
+  },
+];
+
+const shim = () => {
+  if (typeof window !== 'undefined' && !window.matchMedia) {
+    window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  }
+};
+
+async function openEverything(container) {
+  const opened = new Set();
+  for (let round = 0; round < 12; round++) {
+    const closed = [...container.querySelectorAll('[aria-expanded="false"]')].filter((el) => !opened.has(el));
+    if (closed.length === 0) break;
+    for (const el of closed) { opened.add(el); await act(async () => { fireEvent.click(el); }); }
+  }
+  for (const d of container.querySelectorAll('details')) d.open = true;
+}
+
+/** (a1)'s rule: is this element seen on first paint? */
+function seen(el, root) {
+  for (let a = el; a && a !== root; a = a.parentElement) {
+    if (a.getAttribute('role') === 'tooltip' || a.hasAttribute('hidden') || a.style?.display === 'none') return false;
+    const d = a.parentElement;
+    if (d && d.tagName === 'DETAILS' && !d.open && a.tagName !== 'SUMMARY') return false;
+  }
+  return true;
+}
+
+/** The character multiset: every text node and reader attribute, or only those seen on first paint. */
+function chars(container, visibleOnly) {
+  let text = '';
+  const w = container.ownerDocument.createTreeWalker(container, 4);
+  for (let n = w.nextNode(); n; n = w.nextNode()) if (!visibleOnly || seen(n.parentElement, container)) text += ` ${n.nodeValue}`;
+  for (const el of container.querySelectorAll('*')) {
+    if (visibleOnly && !seen(el, container)) continue;
+    for (const a of READER_ATTRS) text += ` ${el.getAttribute(a) || ''}`;
+  }
+  const m = new Map();
+  for (const ch of text.replace(/\s+/g, '')) m.set(ch, (m.get(ch) || 0) + 1);
+  return m;
+}
+
+/** The difference of two multisets, as readable lines (`x: live 3, ledger 2`). */
+function differ(live, ledger) {
+  const out = [];
+  for (const ch of new Set([...live.keys(), ...ledger.keys()])) {
+    const a = live.get(ch) || 0; const b = ledger.get(ch) || 0;
+    if (a !== b) out.push(`${JSON.stringify(ch)}: live ${a}, ledger ${b}`);
+  }
+  return out.sort();
+}
+
+/** The imports the live tab draws in the terrain's ink (organicSampleTowns.test.jsx :: importMarksOf). */
+const terrainInked = (container) => [...container.querySelectorAll('span')].filter((el) => el.style?.color === 'rgb(122, 10, 10)' && el.style?.backgroundColor === 'rgb(253, 240, 240)').length;
+
+async function mount(el, rec, voices) {
+  let view;
+  await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>{el}</VoicesAudience>); });
+  return view;
+}
+
+/** Both pins and the L2 count for one town in one state. */
+async function wordsOf(T, state) {
+  const { project, props, voices } = STATES[state];
+  const rec = project(T);
+  const out = {};
+  for (const [side, El] of [['live', EconomicsTab], ['ledger', EconomicsLedger]]) {
+    const view = await mount(<El settlement={rec} narrativeNote={null} saveId={null} {...props} />, rec, voices);
+    const visible = chars(view.container, true);
+    await openEverything(view.container);
+    out[side] = { visible, all: chars(view.container, false), inked: side === 'live' ? terrainInked(view.container) : null,
+      marks: [...view.container.querySelectorAll('.lk-mark')].filter((m) => m.textContent === '*').length };
+    cleanup();
+  }
+  const faults = [];
+  for (const pin of ['visible', 'all']) {
+    const live = new Map(out.live[pin]);
+    for (const p of PENDING) p.apply(live, rec, out.ledger[pin]);
+    for (const d of differ(live, out.ledger[pin])) faults.push(`${pin}: ${d}`);
+  }
+  // L2: one "*" per import the live tab inks as the terrain's, and one in the key where there is any.
+  const want = out.live.inked + (out.live.inked > 0 ? 1 : 0);
+  if (out.ledger.marks !== want) faults.push(`L2: the ledger prints ${out.ledger.marks} "*", the live tab inks ${out.live.inked} terrain import(s)`);
+  const total = (m) => [...m.values()].reduce((a, b) => a + b, 0);
+  return { faults, inked: out.live.inked, size: { visible: total(out.ledger.visible), all: total(out.ledger.all) } };
+}
+
+describe('(a) THE WORDS on the two fixture towns: visible on first paint and every fold open, equal to the live tab\'s less the PENDING list', () => {
+  const now = {};
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    for (const t of FIXTURE_TOWNS) {
+      const T = born(t.settType, t.seed);
+      for (const state of Object.keys(STATES)) now[`${t.seed} / ${state}`] = await wordsOf(T, state);
+    }
+  }, 600000);
+  test('every pending item names what, why and what it waits on', () => {
+    for (const p of PENDING) for (const k of ['what', 'why', 'waits']) expect(String(p[k]).length, `${p.what}: ${k}`).toBeGreaterThan(10);
+  });
+  test('each fixture town, each state: no difference outside the pending list', () => {
+    const faults = Object.entries(now).flatMap(([at, r]) => r.faults.map((f) => `${at}: ${f}`));
+    expect(Object.keys(now)).toHaveLength(4);
+    console.log(`F2 WORDS (fixture towns): ${Object.entries(now).map(([at, r]) => `${at} visible ${r.size.visible} all ${r.size.all} inked ${r.inked}`).join('; ')}`);
+    // NON-VACUITY: the city's owner page prints a full page, and its first paint hides a fold's worth of it.
+    expect(now['look-city / owner'].size.all).toBeGreaterThan(2000);
+    expect(now['look-city / owner'].size.visible).toBeLessThan(now['look-city / owner'].size.all);
+    expect(faults).toEqual([]);
+  });
+});
+
+describe.each(CORPUS_SIZES)('(a) THE WORDS on the corpus: ten %s births, both states', (size) => {
+  const now = {};
+  let ms = 0;
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    const t0 = Date.now();
+    for (let i = 0; i < CORPUS_PER_SIZE; i++) {
+      const seed = `f2-ledger-${size}-${i}`;
+      const T = born(size, seed);
+      for (const state of Object.keys(STATES)) now[`${seed} / ${state}`] = await wordsOf(T, state);
+    }
+    ms = Date.now() - t0;
+  }, 900000);
+  test('no difference outside the pending list', () => {
+    console.log(`F2 CORPUS ${size}: ${Object.keys(now).length} pages in ${Math.round(ms / 1000)} s; terrain-inked imports ${Object.values(now).reduce((a, r) => a + r.inked, 0)}`);
+    expect(Object.keys(now)).toHaveLength(CORPUS_PER_SIZE * 2);
+    expect(Object.entries(now).flatMap(([at, r]) => r.faults.map((f) => `${at}: ${f}`))).toEqual([]);
+  });
+});
+
+// ── (b) THE TWINS ────────────────────────────────────────────────────────────────────────────────────────────────────
+/** dossierHouseTwins.test.jsx :: twinOf, verbatim. */
+function twinOf(T, page) {
+  const kept = new Set((page.institutions || []).map((i) => i?.name));
+  const hidden = new Set((T.institutions || []).map((i) => i?.name).filter((n) => n && !kept.has(n)));
+  const t = structuredClone(T);
+  const gone = (i) => !!i && hidden.has(i.name);
+  t.institutions = (t.institutions || []).filter((i) => !gone(i));
+  const buckets = t.defenseProfile?.institutions;
+  if (buckets) for (const k of Object.keys(buckets)) if (Array.isArray(buckets[k])) buckets[k] = buckets[k].filter((i) => !gone(i));
+  const av = t.availableServices;
+  if (av) for (const k of Object.keys(av)) if (Array.isArray(av[k])) av[k] = av[k].filter((r) => !hidden.has(r?.institution));
+  const chainKey = (c) => `${c?.chainId ?? c?.id}|${c?.status}`;
+  const shown = new Set((page.economicState?.activeChains || []).map(chainKey));
+  if (Array.isArray(t.economicState?.activeChains)) t.economicState.activeChains = t.economicState.activeChains.filter((c) => shown.has(chainKey(c)));
+  return { twin: t, hidden: [...hidden] };
+}
+const TWIN_STATES = {
+  stamped: (s) => projectShareVeil(toPublicSafe(withPublicProse(s, composePublicProse(s))), writeShareVeil({}, [])),
+  unstamped: (s) => projectShareVeil(toPublicSafe(s), writeShareVeil({}, [])),
+};
+/** dossierHouseTwins.test.jsx :: entriesOf, verbatim. */
+function entriesOf(container) {
+  const out = [];
+  const w = container.ownerDocument.createTreeWalker(container, 4);
+  for (let n = w.nextNode(); n; n = w.nextNode()) { const t = (n.nodeValue || '').replace(/\s+/g, ' ').trim(); if (t) out.push(t); }
+  for (const el of container.querySelectorAll('[title], [aria-label], [alt]')) for (const a of ['title', 'aria-label', 'alt']) { const v = el.getAttribute(a); if (v) out.push(`@${v}`); }
+  return out;
+}
+const bag = (xs) => { const m = new Map(); for (const x of xs) m.set(x, (m.get(x) || 0) + 1); return m; };
+const minus = (a, b) => { const out = []; for (const [x, n] of a) { const d = n - (b.get(x) || 0); for (let k = 0; k < d; k++) out.push(x); } return out.sort(); };
+
+describe('(b) THE TWINS: the ledger\'s players\' page against the town less every house its page hides', () => {
+  const found = {};
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    const seeds = Object.keys(JSON.parse(readFileSync(join(HERE, 'dossierHouseTwins.base.json'), 'utf8')));
+    for (const seed of seeds) {
+      const size = /^look-twins-([a-z]+)-\d+$/.exec(seed)[1];
+      const T = born(size, seed);
+      for (const [state, project] of Object.entries(TWIN_STATES)) {
+        const page = project(T);
+        const { twin } = twinOf(T, page);
+        const pages = [];
+        for (const rec of [page, project(twin)]) {
+          const view = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} publicDossier playerView />, rec, 'reader');
+          await openEverything(view.container);
+          pages.push(entriesOf(view.container));
+          cleanup();
+        }
+        found[`${seed} / ${state}`] = { gate: minus(bag(pages[0]), bag(pages[1])), debt: minus(bag(pages[1]), bag(pages[0])) };
+      }
+    }
+  }, 900000);
+  test('no gate miss and no twin debt on any recorded town, in either state', () => {
+    expect(Object.keys(found).length).toBeGreaterThan(0);
+    expect(Object.entries(found).filter(([, r]) => r.gate.length || r.debt.length)).toEqual([]);
+  });
+});
+
+// ── (c) THE ARITHMETIC ───────────────────────────────────────────────────────────────────────────────────────────────
+/** How often the live tab's known Productive mismatch was met (named below, at its test). */
+const KNOWN_PRODUCTIVE = { count: 0 };
+
+/** Every count against its rows, and every printed share against the record, on one rendered ledger. */
+async function arithmeticOf(rec, props, voices) {
+  const misses = [];
+  const view = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...props} />, rec, voices);
+  await openEverything(view.container);
+  const c = view.container;
+  // The shares: Income Sources' figures, in order, are the record's.
+  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => td.closest('details')?.querySelector('summary')?.textContent === 'Income Sources').map((td) => td.textContent);
+  const record = (rec.economicState?.incomeSources || []).map((src) => String(src.percentage));
+  if (JSON.stringify(shares) !== JSON.stringify(record)) misses.push(`shares ${shares.join(',')} are not the record's ${record.join(',')}`);
+  // The flows: the head's count and every filter word against the entries it shows.
+  const flows = [...c.querySelectorAll('details')].find((d) => /^Economic Flows/.test(d.querySelector('summary')?.textContent || ''));
+  if (flows) {
+    const entries = () => [...flows.querySelectorAll('.lk-ledger-flow')];
+    const wordOf = (e) => e.querySelector('.lk-word')?.textContent || null;
+    const all = entries();
+    const impaired = all.filter((e) => wordOf(e) === 'Impaired').length;
+    const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Impaired').length;
+    const head = flows.querySelector('summary h2').textContent;
+    const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} impaired` : ''})` : impaired > 0 ? ` (${impaired} impaired)` : '';
+    if (head !== `Economic Flows${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
+    for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
+      const m = /^(.*) \((\d+)\)$/.exec(button.textContent);
+      await act(async () => { fireEvent.click(button); });
+      const shown = entries();
+      const services = shown.filter((e) => e.previousElementSibling?.classList.contains('lk-group') || e.querySelector('.lk-entry__parts')?.textContent.startsWith('Service')).length;
+      const n = /Services/.test(m[1]) ? services : /^All/.test(m[1]) ? shown.length : shown.length - (/^All/.test(m[1]) ? 0 : services);
+      if (Number(m[2]) === n) continue;
+      // KNOWN, the live tab's own (EconomicsTab :: EconomicFlowsSection): "✓ Productive (N)" counts the RUNNING cards
+      // (`runningCount`) and its filter shows the running AND the resource-activated ones (`c.activatedByResource ||
+      // c.status === 'running'`). The ledger mirrors both and computes nothing new; the cure is the chair's to order
+      // on the live tab (one rule for the word and the filter). It may only ever show MORE than it counts.
+      if (/Productive$/.test(m[1]) && n > Number(m[2])) { KNOWN_PRODUCTIVE.count += 1; continue; }
+      misses.push(`filter "${button.textContent}" shows ${n}`);
+    }
+  }
+  cleanup();
+  return misses;
+}
+
+describe('(c) THE ARITHMETIC on the two fixture towns, both states (and the corpus\'s city births)', () => {
+  const now = {};
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    for (const t of [...FIXTURE_TOWNS, ...Array.from({ length: CORPUS_PER_SIZE }, (_, i) => ({ settType: 'city', seed: `f2-ledger-city-${i}` }))]) {
+      const T = born(t.settType, t.seed);
+      for (const [state, { project, props, voices }] of Object.entries(STATES)) now[`${t.seed} / ${state}`] = await arithmeticOf(project(T), props, voices);
+    }
+  }, 900000);
+  test('every count equals the rows printed under it, and every share is the record\'s (the players\' too: the FIGURES lane\'s item)', () => {
+    expect(Object.keys(now).length).toBe((FIXTURE_TOWNS.length + CORPUS_PER_SIZE) * 2);
+    expect(Object.entries(now).filter(([, m]) => m.length)).toEqual([]);
+    // The known live mismatch is measured, not hidden: it was met on these pages (the city births all print it).
+    expect(KNOWN_PRODUCTIVE.count).toBeGreaterThan(0);
+  });
+});
+
+// ── (d) THE COUNTER (tests/design/dossierDeviceCeilings.test.jsx's definitions, mirrored) ─────────────────────────────
+const BLOCK = new Set(['DIV', 'P', 'UL', 'OL', 'LI', 'TABLE', 'TBODY', 'TR', 'SECTION', 'ARTICLE', 'HEADER', 'FOOTER', 'ASIDE',
+  'NAV', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'DL', 'DT', 'DD', 'BLOCKQUOTE', 'DETAILS', 'FIGURE', 'FORM', 'PRE', 'TEXTAREA']);
+const FORM = new Set(['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON']);
+const KEYWORD_PX = { thin: 1, medium: 3, thick: 5 };
+const LINE_STYLES = new Set(['none', 'hidden', 'solid', 'dashed', 'dotted', 'double', 'groove', 'ridge', 'inset', 'outset']);
+const lengthPx = (v) => (v in KEYWORD_PX ? KEYWORD_PX[v] : /^-?[\d.]+(px)?$/.test(v) ? parseFloat(v) : /^[\d.]+rem$/.test(v) ? parseFloat(v) * 16 : NaN);
+const borderWords = (v) => (String(v || '').match(/[a-z-]+\([^)]*\)|[^\s()]+/gi) || []);
+function side(st, which) {
+  const w = st.getPropertyValue(`border-${which}-width`);
+  const s = st.getPropertyValue(`border-${which}-style`);
+  if (w || s) return [w ? lengthPx(w) : 3, s || 'none', st.getPropertyValue(`border-${which}-color`) || 'currentcolor'];
+  const short = st.getPropertyValue(`border-${which}`) || st.getPropertyValue('border');
+  if (!short) return [0, 'none', ''];
+  let width = 3; let style = 'none'; let colour = 'currentcolor';
+  for (const word of borderWords(short)) {
+    if (LINE_STYLES.has(word)) style = word;
+    else if (!Number.isNaN(lengthPx(word))) width = lengthPx(word);
+    else colour = word;
+  }
+  return [width, style, colour];
+}
+const drawn = ([w, s]) => w > 0 && s !== 'none' && s !== 'hidden';
+const framed = (st) => ['top', 'right', 'bottom', 'left'].filter((w) => drawn(side(st, w))).length >= 3;
+function filled(st) {
+  const c = st.getPropertyValue('background-color');
+  const img = st.getPropertyValue('background-image');
+  if (c || img) return !!((c && !/^(transparent|rgba\([^)]*,\s*0\))$/.test(c)) || (img && img !== 'none'));
+  const bg = st.getPropertyValue('background');
+  return !!bg && !/^(transparent|none|initial|inherit|unset)$/.test(bg.trim());
+}
+const offPage = (el) => el.hasAttribute('hidden') || el.style?.display === 'none' || el.getAttribute('role') === 'tooltip' || el.style?.position === 'fixed';
+const textOf = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+function fontSizeOf(el, root) {
+  for (let a = el; a && a !== root.parentElement; a = a.parentElement) {
+    const v = a.style?.fontSize;
+    if (!v || v === 'inherit') continue;
+    const px = lengthPx(v);
+    return Number.isNaN(px) ? v : Math.round(px * 10) / 10;
+  }
+  return 'base';
+}
+function devicesOf(root) {
+  let boxes = 0; let stripes = 0; let pills = 0; let bars = 0;
+  const colours = new Set(); const sizes = new Set();
+  const visit = (el) => {
+    if (offPage(el) || el.tagName === 'svg' || el.tagName === 'SVG') return;
+    const st = el.style;
+    const kids = [...el.children];
+    if (st) {
+      const f = framed(st); const b = filled(st);
+      if (f || b) {
+        const text = textOf(el);
+        const blocks = kids.filter((k) => BLOCK.has(k.tagName)).length;
+        if (el.tagName === 'TEXTAREA' || (text && (text.length >= 30 || blocks >= 2))) boxes++;
+        else if (text.length >= 2 && blocks <= 1) pills++;
+      }
+      const left = side(st, 'left');
+      if (left[0] >= 2 && drawn(left)) { stripes++; colours.add(left[2]); }
+      const parent = el.parentElement;
+      if (b && /%$/.test(st.width || '') && !FORM.has(el.tagName) && textOf(el).length < 8
+        && parent?.style && (filled(parent.style) || framed(parent.style))) bars++;
+    }
+    if ([...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) sizes.add(fontSizeOf(el, root));
+    for (const k of kids) visit(k);
+  };
+  visit(root);
+  return [boxes, stripes, colours.size, pills, bars, [...sizes]];
+}
+
+describe('(d) THE COUNTER: the ledger\'s devices at or below the live Economics tab\'s record, per fixture town and state', () => {
+  const now = {};
+  const record = JSON.parse(readFileSync(join(HERE, '..', 'design', 'dossierDeviceCeilings.base.json'), 'utf8'));
+  beforeAll(async () => {
+    shim();
+    await loadGenerationLawPayloads();
+    await loadVoices();
+    for (const t of FIXTURE_TOWNS) {
+      const T = born(t.settType, t.seed);
+      for (const [state, { project, props, voices }] of Object.entries(STATES)) {
+        const rec = project(T);
+        const view = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...props} />, rec, voices);
+        await openEverything(view.container);
+        now[`${t.seed} / ${state}`] = devicesOf(view.container);
+        cleanup();
+      }
+    }
+  }, 600000);
+  test('each count at or below the live tab\'s, and no more sizes of writing', () => {
+    const rose = [];
+    for (const [at, cell] of Object.entries(now)) {
+      const [town, state] = at.split(' / ');
+      const live = record[town][state].economics;
+      ['boxes', 'stripes', 'stripe colours', 'pills', 'bars'].forEach((name, i) => { if (cell[i] > live[i]) rose.push(`${at}: ${name} ${live[i]} -> ${cell[i]}`); });
+      if (cell[5].length > live[5].length) rose.push(`${at}: sizes ${live[5].length} -> ${cell[5].length} [${cell[5]}]`);
+    }
+    console.log(`F2 COUNTER: ${JSON.stringify(now)}`);
+    expect(Object.keys(now)).toHaveLength(4);
+    expect(rose).toEqual([]);
+  });
+});
+
+// ── The transit key in both forms (neither fixture town has transit goods) ────────────────────────────────────────────
+describe('the transit key, in both of the owner\'s forms, on a hand-built view input', () => {
+  test('the transit test and both keys read as the brief orders: today\'s words, and the dagger with its key', () => {
+    expect(isTransit('Silk (transit)')).toBe(true);
+    expect(isTransit('Silk')).toBe(false);
+    expect(TRANSIT_KEYS.blue.words).toBe('Blue = re-exported transit goods');
+    expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 're-exported transit goods' });
+    const v = economicsViewOf({ settlement: { name: 'Probe', economicState: { prosperity: 'Modest', primaryExports: ['Silk (transit)'] } }, offerAudience: 'owner' });
+    expect(v).not.toBeNull();
+  });
+});
