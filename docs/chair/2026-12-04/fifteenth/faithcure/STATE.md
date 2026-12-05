@@ -469,5 +469,36 @@ butcher.
 - STORED FIGURE, NAMED and not refreshed: tests/ui/safetyReaderBytes.test.jsx (safetyReaderBytes.base.json) is red at
   05013bf60c already, with 3233 surfaces moved (the same count at the tip). Its door re-records it on purpose.
 
+## D-2: the birth root of AR-28, a power's agents dealt only to plausible handlers (built; its own commit)
+
+- Built (a generation change):
+  - allegiance.js :: handlerPoolOf takes `admits`, a filter on its free cards before the deal order is laid.
+  - allegiance.js :: assignHandlers passes AR-28's test for a power's pool (handlerNameableOf: never the leader or a member
+    of ANOTHER independent criminal power of the town; a criminal governing power set apart).
+  - The houses' pool names no power and is dealt as before.
+  - AR-28's reader stays, as the belt for a town saved before D-2.
+- What moves (600 + 600, against 655ed72a5d's generation, which equals 05013bf60c's): EXACTLY the towns whose record held
+  a crossed handler, 9 at the defaults and 46 at the criminal dial. No other town moves a byte. Inside them:
+  - handlers re-dealt: 13 and 114 agents (the crossed ones, and the round of the same pool's deal shifting behind them);
+  - the agent's covert handler tie, re-drawn to the new handler (its target is forced; its prose is drawn on the card's
+    own fork): 16 and 123 ties, and no other tie;
+  - card goals: 36 and 261. Of those, 14 and 110 are on cards whose handler changed or who handle them; 22 and 151 are on
+    other cards, because the goal deal's held-line rule (GOALS-I13: a line already held is not drawn again) carries a
+    changed line on to later cards;
+  - the simulation trace (the receipts of the same).
+- Every other card field is byte-equal in every town. Agents left unhandled: 0 before, 0 after (682 and 1483 agents).
+- Stored crossed handlers on births: 10 -> 0 and 98 -> 0.
+- Uaxachuitz re-dealt: Zac Chel (the Black Circle) -> Acamapichtli Tut, the Circle's own head (was the Thieves' Guild's
+  leader); Tecpatl Kakupacal (the Thieves' Guild) -> Owl Nauat, the Guild's second (was the Circle's leader).
+  Nandahalli kept (Rakesh Chakravarti -> Dharmaraj Devdas, of his own Guild and the criminal Senate).
+- VETO ROW: "a criminal power's agent is never dealt to a handler who leads or sits in another independent criminal power
+  of the town".
+- tests/components/handlerNotCrossed.test.jsx (AR-28's belt): its fixtures were births that carried the crossed handlers,
+  which D-2 no longer deals. They are re-keyed to SAVED towns: the D-2 birth with each fixture's pre-D-2 handlers restored
+  as its record held them (BEFORE_D2, read from the 05013bf60c birth). Every assertion is unchanged; 9 of 9 green.
+- Proof (CONFIRMED by run):
+  - tests/generators/people/handlerPoolAdmits.test.js: red at 655ed72a5d, 3 of 3.
+  - THE MUTANT RUN, each red: the deal passing no `admits` (2); the pool ignoring it (3).
+
 ## Next
-D-2, D-3, then D-4's measure.
+D-3, then D-4's measure and proposal (no build).
