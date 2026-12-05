@@ -3308,3 +3308,16 @@ PDF-CURE stopped at its merge of the buy/hire lane's last commit (local: the rul
 The security reader takes the one bearer with its read of the rule. This amends an earlier chair's pinned arm: the owner's to overrule (PR question to be added).
 
 **PAGE-CURE:** "FOUR TAKEN". The three-clause build is green on its own test (10 of 10, three mutants red); on 600 births the births, the owner's page and the PDF are byte-equal and the players' page's count goes to 0. It is curing its own lint debts (file-keyed registers that see the moved wording), then adds the fourth clause with a witness and a mutant, then sweeps for a fifth. GUARD-LINE BUILT: about 15:30 UTC.
+
+### 13:28 UTC on 2026-12-05: FAITHTIP shard 3 read; the landing page's town: what moves (FAITH's measure), for the owner's veto
+
+**Shard 3 of 4:** 29 red of 11,326 on d52c329a79. Not on the line's lists: `negativeAssertionAnchor.walker` (4), `proseNumerics`, `ruinFilterRoster.walker` (119 against 118); all three are on the seat's own list from its final and none was among rehearsal 3's twelve unnamed. Nothing new for the seat. `newsHeadlineContract.walker` (shard 1's suite error): the file loads; its `beforeAll` throws on the corpus guard "Wizard News introductions drifted: expected 424, got 421", which is the seat's stored figure for the door; the arms run once the door re-takes it.
+
+**The landing page's town** (`src/components/home/landingFixture.js`, seed lf-033, Cnocby, population 82). First commit that moves it: 12e8507275 (D-4 (b)), by bisect with the script's `--check`; the floor fix emits the same; the line-reds seven do not move it further. The town, its receipts and its relationships are unchanged; 13 leaves of the realm's why-trace and its advanced weeks move, old → new:
+- why-trace 0: "critical" → "strained"; tone "danger" → "warning"; "Wartime pressure disrupts trade flows. Trade route strain disrupts trade flows." → "Wartime pressure disrupts trade flows. Criminal pressure disrupts trade flows."
+- why-trace 2: "Criminal pressure erodes communal trust. Public legitimacy 33 colors trust." → "… Public legitimacy 35 colors trust."
+- advance 3: "Week 10" → "Week 6"; "Uathach O'Neill shields their people" → "Elder Council contests a rival's power"; "Uathach O'Neill means to come through the crisis, and shielding their people is the road they have taken." → "In Cnocby, Elder Council and Religious Authorities are fighting for the same supporters."
+- advance 4: "Week 10" → "Week 11"; "Crime takes hold of Cnocby" → "Étaín Sullivan shields their people"; "Thieves and racketeers are working Cnocby's streets in the open." → "Étaín Sullivan is shielding their people in a bid to protect their followers."
+- advance 5: "Cnocby's trade routes break down" → "Crime takes hold of Cnocby"; "Caravans are passing Cnocby by, and its traders have little to sell." → "Thieves and racketeers are working Cnocby's streets in the open."
+- chronicle 2: "Week 10" → "Week 12".
+This is the faith lane's part alone; the door re-derives once at the join and the final diff is re-taken there (other lanes may move the same town). Two lines read thin against the house's bar and go to the owner with the rest: "Elder Council contests a rival's power" with no article, and "shields their people" twice over in headline and text.
