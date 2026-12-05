@@ -769,6 +769,22 @@ const isSawmill = (i) => institutionMatchesGate(i, 'sawmill'); const CHAIN_OUTPU
 };
 
 
+/** The goods panel's toggle key, `<tier>_good_<good>` (TradeDynamicsPanel.jsx :: goodKey). */
+const GOOD_TOGGLE_KEY = /_good_(.+)$/;
+
+/**
+ * THE GOODS PANEL'S EXCLUSION as an export list reads it (TOGGLES (b), 2026-12-05): a toggle whose `allow` is false strikes
+ * every entry that carries its good's name, case aside ("Raw wool (transit)" carries "Raw wool"). Returns the list itself when
+ * the toggle excludes nothing. Lifted out of deriveExportsFromChains so generateEconomicState strikes with the same predicate
+ * after the writers that come later (the service exports, the finished-goods bonus), which never read the toggle.
+ * @param {string[]} list @param {string} key @param {{ allow?: unknown }} val
+ * @returns {string[]}
+ */
+export function strikeExcludedGood(list, key, val) {
+  const name = key.match(GOOD_TOGGLE_KEY)?.[1];
+  return name && val.allow === false ? list.filter(e => !e.toLowerCase().includes(name.toLowerCase())) : list;
+}
+
 export function deriveExportsFromChains(
   activeChains,
   nearbyResources,
@@ -876,16 +892,11 @@ export function deriveExportsFromChains(
 
   // Apply forced/excluded goods from DM toggles
   if (goodsToggles && Object.keys(goodsToggles).length > 0) {
-    const rx = /_good_(.+)$/;
     Object.entries(goodsToggles).forEach(([key, val]) => {
-      const m = key.match(rx);
-      if (!m) return;
-      const name = m[1];
-      if (val.force && !list.some(e => e.toLowerCase().includes(name.toLowerCase()))) {
-        list.push(name);
-      } else if (val.allow === false) {
-        list = list.filter(e => !e.toLowerCase().includes(name.toLowerCase()));
-      }
+      const name = key.match(GOOD_TOGGLE_KEY)?.[1];
+      if (!name) return;
+      if (val.force && !list.some(e => e.toLowerCase().includes(name.toLowerCase()))) list.push(name);
+      else list = strikeExcludedGood(list, key, val);
     });
   }
 
