@@ -2397,3 +2397,12 @@ The seat confirms my 02:49 ruling reached it only this hour through its notifica
 - **A NAMED LIMIT for the owner (new):** a town far larger than any the generator makes (by hand-written content) is saved without the live follow; an open page then follows at its next reload, and nothing tells the game master. Asked of LIVE: what it would take to tell the game master; decided after the join.
 - **NOT CHECKED by the reader:** timing on the hosted database; a real statement timeout; focus and scroll in a browser.
 - Sent to LIVE at 05:31 UTC ("now"). "LIVE BUILT 4" follows; its md5 values are named then.
+
+### 05:33 UTC on 2026-12-05: D-7b BUILT fd2ddf46f9 (PDF-CURE), at the source
+
+- The measure met the chair's condition (it moves only the towns with no criminal power), so it was built: for this one flag, `getStressFlags` reads the estate without its smuggling waypoints, through `crimeSignal.js :: isSmugglingWaypoint`. The waypoint stays a criminal house for every other reading.
+- Its run over 2,000 births, whole records fingerprinted per field: 3 births moved, all waypoint towns with no criminal power; towns with a criminal power byte-equal; the other 1,997 byte-equal. No criminal-governance word is left in the three records. Red first; two mutants killed; three pins amended (bar3ServicesRows, tailDefeconSafetyLines #15308, its own D-7 test's waypoint arm now on a saved town).
+- **Old → new for the veto list** (stored wordings that already exist; the town now draws another): Vatansaray: "Unstable — criminal governance" → "Vulnerable (decisions shaped from outside)"; "Dangerous — Criminal Governance" → "Moderate"; "The criminals are the government here. …" → "People here watch over one another's doors, and word of any trouble travels fast."; its recent-conflict line → "A dispute over water access has run for two seasons, …"; the gang's court rows, the crime type and a hook go. Kilfield and Drumshaw: the court rows, the crime type and the hook go (Drumshaw's crime type → "Background crime").
+- **A change to what a seed generates** (3 of 2,000); a saved town keeps what it stored; D-7's desk guard still covers a saved town's structure line.
+- The alternative (a cure at the label only) was not built: the safety profile is written before any roster exists, so it would have left the safety label beside a cured stability label.
+- Next from this seat: D-13.
