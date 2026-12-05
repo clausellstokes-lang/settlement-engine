@@ -90,16 +90,6 @@
     },
     {
       "surface": "construct",
-      "dimension": "monsterThreat.volatility",
-      "bucket": "plagued",
-      "coBucket": "high",
-      "n": 140,
-      "effect": 0.12,
-      "weight": 0.38,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
       "dimension": "settType.resilience",
       "bucket": "city",
       "coBucket": "high",
@@ -384,7 +374,7 @@
       "bucket": "hamlet",
       "coBucket": "moderate",
       "n": 72,
-      "effect": -0.26,
+      "effect": -0.27,
       "weight": 0.5,
       "source": "soak"
     },
@@ -434,7 +424,7 @@
       "bucket": "town",
       "coBucket": "high",
       "n": 81,
-      "effect": 0.2,
+      "effect": 0.18,
       "weight": 0.5,
       "source": "soak"
     },
@@ -454,7 +444,7 @@
       "bucket": "town",
       "coBucket": "moderate",
       "n": 81,
-      "effect": 0.22,
+      "effect": 0.23,
       "weight": 0.5,
       "source": "soak"
     },
@@ -485,7 +475,7 @@
       "coBucket": "high",
       "n": 62,
       "effect": 0.12,
-      "weight": 0.38,
+      "weight": 0.39,
       "source": "soak"
     },
     {
@@ -624,8 +614,18 @@
       "bucket": "isolated",
       "coBucket": "moderate",
       "n": 69,
-      "effect": 0.16,
+      "effect": 0.18,
       "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "tradeRoute.volatility",
+      "bucket": "mountain_pass",
+      "coBucket": "high",
+      "n": 62,
+      "effect": 0.12,
+      "weight": 0.49,
       "source": "soak"
     },
     {
@@ -635,7 +635,7 @@
       "coBucket": "low",
       "n": 75,
       "effect": 0.12,
-      "weight": 0.41,
+      "weight": 0.42,
       "source": "soak"
     },
     {
@@ -645,7 +645,7 @@
       "coBucket": "moderate",
       "n": 75,
       "effect": -0.12,
-      "weight": 0.37,
+      "weight": 0.46,
       "source": "soak"
     },
     {
