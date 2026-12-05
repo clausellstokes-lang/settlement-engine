@@ -4542,3 +4542,21 @@ chronicle. It waits for the third join's sha.
 
 **Seats.** SCREEN-FEED seated at 21:04 on cc0d8157b199. The security reader has finished the live page's read
 by execution and reports next.
+
+## Record at 21:09 UTC on 2026-12-05: the price names on the remote; the live page stands
+
+**Price names.** PRICE NAMES PUSHED 41ae15cb18d8ffaf47a49e92e7caa92927927548 (`lane/price-names-2026-12-05`, one
+plain push; the remote head checked by me). `tests/domain` whole on the tip: 11 red of 21,173, in six files
+(editWorldFactResources, faithObservationFloorWf0, mergeLadderHeldKeys, personRenameReachesSentences,
+townCartographyCalibration, worldFactRederive). The base's own whole run was cut by a time limit, so the diff
+is the tip's six red files re-run on e32398b093: the same 11 names on each. No new red. One commit past the
+accepted 46085b9a: on the faith seat's 600 the builder found two more guessed labels and classed them by the
+same rules: "Planar trade access" gives no row (a service; 27 times in the record, never on a printed list);
+"Grain and produce" keeps grain. Both go to the owner as one more line under the veto table. The security
+reader reads arm e from the remote. The lane holds for the third join's sha.
+
+**The live page.** The security reader on `lane/live-page-2026-12-05` 6967dfa2d0, the class the figures lane
+showed, after a live update: STANDS, by rendering. 24 births on the tab and 6 on the whole page, in three
+states (first read, after the live update, the same printed copy); a control shows the harness sees the class.
+Not covered, as named by the reader: the chronicle on the party link's road (that road carries none) and the
+poll's timing. The reader's context: about 45 per cent by its own estimate.
