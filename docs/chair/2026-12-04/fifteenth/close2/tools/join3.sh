@@ -133,6 +133,10 @@ else
   log "STOP: writer reach refuses growth and no chartered rebank (REBANK_CHARTER + REBANK_EXPECT) was given"; exit 1
 fi
 clean
+# THE GENERATION MOVEMENT (the chair's ruling R3 (4)): on the fully joined tree, the instrumented count of FAITH's D-4 pass
+# is re-taken in SCRATCH (fam-d4: a probe copy of seatTheClaimedKind, never committed): every golden / fence / hook row that
+# moved against the line is one where the pass moved a seat, or one another merged unit accounts for; any other row is a STOP.
+# FAITH alone (rehearsal 3): golden 14/525, fence 18/360 (c7902da3 -> c9ed50d0), hooks 7/60, each exactly the pass's.
 # ── the cure, its own commit ──────────────────────────────────────────────────────────────────────────────────────
 step $((D + 2)) finalGatesHeld-cure git apply "$HERE/finalGatesHeld-cure.patch" || exit 1
 git commit -q -m "fix(close2, the third join): finalGatesHeld flushes CardVoice's voices import before the file ends (the PAGE x LIVE clash, test-only)
