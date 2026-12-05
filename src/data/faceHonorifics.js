@@ -23,7 +23,7 @@
  */
 
 import { pickVariant } from '../kernel/proseHash.js';
-import { titleForHolder } from './holderTitleForms.js'; // TAIL-TITLES K-C: the holder's form, one leaf
+import { titleForHolder, SEX_NOT_IN_HAND } from './holderTitleForms.js'; // TAIL-TITLES K-C: the holder's form, one leaf; AR-17: no sex in hand
 
 /** @typedef {string | { male: string, female: string }} Honorific */
 
@@ -417,7 +417,7 @@ export function honorificOfTitle(title, gender, seed, place = {}) {
     || (place?.coastal === false && FACE_HONORIFICS_INLAND[t]) || FACE_HONORIFICS[t];
   if (pool) {
     const h = /** @type {Honorific} */ (pickVariant(ownOfficeForms(t, pool), seed)); // BAR6-PEOPLE (10c): never another office's name
-    return typeof h === 'string' ? h : gender === 'female' ? h.female : h.male;
+    return typeof h === 'string' ? h : ({ female: h.female, [SEX_NOT_IN_HAND]: sexlessHonorificOf(ownOfficeForms(t, pool), seed) })[String(gender)] ?? h.male; // AR-17: no sex in hand, never the man's half
   }
   const head = HEAD_OF.exec(t);
   if (head) return `Head of ${head[1]}`;
@@ -447,4 +447,16 @@ export function styledTitleOf(title, gender) {
   if (!male || male.toLowerCase() === female.toLowerCase() || last.toLowerCase() !== male.toLowerCase()) return t;
   words[words.length - 1] = female.toLowerCase();
   return words.join(' ');
+}
+
+/**
+ * AR-17 (the fifteenth chair's ruling of 2026-12-04; it ends 127-15 (3)'s deferral for the PLAYERS' PRINT): where the card in
+ * hand carries no sex (`holderTitleForms.js :: SEX_NOT_IN_HAND`: a players' card, which the projection gives no sex), a
+ * gendered form never defaults to the man's half. The pool's sex-neutral form prints (a plain word, or a pair whose two
+ * halves are one word), picked by the same seed among those forms; with none, '' (the honorific is withheld). No new word.
+ * @param {ReadonlyArray<Honorific>} pool the title's forms (its own office's) @param {string} [seed] @returns {string}
+ */
+export function sexlessHonorificOf(pool, seed) {
+  const neutral = pool.flatMap((h) => (typeof h === 'string' ? [h] : h.male === h.female ? [h.male] : []));
+  return neutral.length ? /** @type {string} */ (pickVariant(neutral, seed)) : '';
 }

@@ -1,0 +1,202 @@
+# PAGE-CURE — STATE (builder seat of the fifteenth chair; branch `lane/page-cure-2026-12-04`)
+
+Base: `lane/close-2026-12-02` at 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:53 UTC 2026-12-04).
+Order (the chair's messages of 18:07 and 18:10 UTC): AR-1, AR-4, AR-11, AR-12, AR-3's proposal. AR-2, AR-5 and AR-6 are
+withdrawn to CLOSE 2 (none was started here).
+
+## AR-1 (the chair's ruling on ACCEPT READ A's first stop)
+WHAT MUST HOLD: on the players' page, every sentence that names who holds a seat, an office or a membership agrees
+with the seat row and the people list of that same page; the owner's page is unmoved.
+
+THE CURE (the chair's word of 18:07 UTC: `publicVeiledRecordOf`, that one function only):
+- `src/domain/display/publicSafe.js :: publicVeiledRecordOf` — a card's `memberships` as the projection's card rule
+  publishes them (the key only where the card's house is public, then only the entries the veil bit lets out:
+  `isNpcKeyPublic` + `cardPowers.js :: publicMembershipsOf`). `toPublicSafe` untouched; no served twin (no SQL reads it).
+- THE SWEEP'S SIBLING (same class: a players' sentence read off memberships the page does not show), found by the
+  existing invariance pin: the organized-ring note. `publicProseCompose.js` reads it off the stripped record;
+  `defenseDeskRead.js :: criminalRingNoteRead` does the same in the owner's player view (`DefenseTab.jsx` passes
+  `playerView`), so the preview and the shared page print one line (`publicProseEquality.test.jsx`).
+- THE PIN CHANGED BY RULING AR-1: `publicProseVeilInvariance.test.js` "the second path" (VEIL-FIX R2, 2026-11-10):
+  the crafted face is no longer told by name; a positive control on the same record with the veil bit off added.
+
+| step | state (hours from `date -u`) |
+|---|---|
+| measure before | 24 of 700 births at the Create page's dials; 0 of 700 at fixed sliders; 119 of 700 with the criminal slider raised |
+| red first | `tests/components/partyPageSeatHolderAgrees.test.js` 5 of 5 red on the base (18:24) |
+| cure | green (19:12); mutant (the strip removed) reds 6; the composer line reverted reds the invariance pin |
+| births proof (2,100, base vs cure) | owner records byte-equal 2,100 of 2,100; players' page records (less the stamp) byte-equal; faults 24 → 0, 119 → 0, 0 → 0 |
+| moved stored leaves | `power:governance.text` 25 + 124 + 0 towns; `defense:criminal.ringNote` 17 + 39 + 4 towns |
+| gates | `tests/security` 2,291 passed (19:02); the neighbour set (116 files + `tests/domain/seat`, 120 files) 2,117 passed, 1 red = the close's known-red #60 `safetyReaderBytes` at 3,173 surfaces, the base's own figure (19:30); eslint clean on the changed files |
+
+STORED FIGURES THE CURE MAY MOVE (named, NOT moved): `scripts/census/sameness-census.register.json` rows
+`publicProse.blocks.power:governance.text` and `publicProse.blocks.defense:criminal.ringNote` (variant counts);
+`scripts/census/page-census.register.json` where a counted town's players' page holds either line. No golden, no
+generation figure: owner records are byte-equal.
+
+NOT CHECKED: the server's SQL sanitizer (not touched; the page record is byte-equal); the census doors themselves
+(the release's last close runs them).
+
+AR-1 PUSHED: bc449d37b (19:37 UTC), reported.
+
+## AR-4 (the chair's ruling: on a players' page no printed label tells the category of a person or a power whose role,
+house or nature the same page's veil withholds; the veil's floor unchanged; the cure at the print)
+
+PEOPLE (built): `src/domain/display/cardCategoryShown.js :: cardCategoryShownOf` is the print's one reader: a card that
+carries no role prints no category. Asked by the People card (`npcComponents.jsx :: NPCInlineCard`: the archetype line
+is never inferred from a withheld category; the card's category colour) and the Summary's Key Figures stripe
+(`SummaryTab.jsx`). Imports ride an existing line, so no line a ratchet cites moves.
+| measure (700 births each) | before | after |
+|---|---|---|
+| Create page dials: towns / cards printing "<Category> archetype" for a person with no role | 279 / 1,071 (all "Criminal") | 0 |
+| criminal slider raised | 341 / 1,514 | 0 |
+| a person shown with a role printing an archetype line | 0 | 0 |
+| owner's cards with no role (where the reader could move the owner's page) | 0 of every card in 1,400 births | — |
+Red first: `tests/components/playersCardCategoryWithheld.test.jsx` 5 of 5 red with the base's card, 7 of 7 green.
+The card's colour is asserted through the reader only (not by a rendered style).
+SWEEP (people): the dossier search indexes no person's category; the relationship cards print roles, not
+categories; the group headings of the People tab are powers, not categories; the PDF is the owner's only.
+
+PEOPLE, AMENDED (the chair's word of 20:5x UTC): the line is withheld only on a READER's page (the players' page, the
+owner's preview of it, a reader's search): `cardCategoryShownOf(card, reader)`; on the owner's page a card whose role is
+merely empty keeps its line (arm: "the owner's page: a card whose role is merely empty keeps its category and its archetype
+line"). No editor path saves an empty role (instant NPCs always carry one); 0 of 128 JSON fixtures hold a named card
+without one. `SummaryTab.jsx` is dead code (no importer since X-5): its AR-4 edit is reverted to the base.
+
+POWERS (the chair's rulings (A') and (A'') of 21:0x UTC, after (A) literal was measured and withdrawn: it moved 500 chips
+in 345 of 700 towns, most of them ordinary powers made wrong):
+- `factionArchetypes.js :: printedNameArchetypeOf` (the one export granted): the archetype of a printed name; a name the
+  bought hall's table holds (`boughtHallNames.js :: boughtHallOldName`, read) reads as an unveiled power of that name and its
+  civic category reads (government: the generator's own name law on the name's words); every other name by the name rules.
+- `PowerStrata.jsx :: readerChipOf`: on a reader's page (`PowerTab` passes `publicDossier || playerView`) a row the veil
+  classes as veiled (`cardVeil.js :: isVeiledPower`, read) prints that chip; every other row, and the owner's page, its own.
+- `dossierSearch.js` (A''): a reader's index carries no category word for such a row.
+| measure (700 births each) | Create page dials | criminal slider raised |
+|---|---|---|
+| players' chips that change (all on rows the veil classes as veiled) | 59 in 53 towns | 167 in 156 towns |
+| chips that change on any other row | 0 | 0 |
+| one printed name showing two chips, over all 1,400 births | 0 | |
+THE CHIPS THAT CHANGE, for the owner's veto list, by old → new (players' page and the owner's preview only):
+Criminal → Government: 25 (Create dials) / 124 (raised) — the bought hall's three names (Council of Notables 11 / 64,
+Council of Syndics 9 / 29, Senate 5 / 31); Criminal → Other: 34 / 43 (The Hidden Hand 13 / 12, The Underground 12 / 11,
+The Black Circle 9 / 20). Thieves' Guild keeps Criminal (its name reads so).
+OWNER'S PAGE: Power tab and People tab rendered (innerHTML) byte-equal, base vs cure, 210 of 210 births (slider raised).
+Red first / mutants: the ruler's chip arms red with the category read put back for a veiled row (6 red); (A'') red with
+the index's category word put back.
+AR-4 PUSHED: 08786afa49 (21:42 UTC), accepted.
+
+## AR-4m (the chair's ruling: on the players' page a veiled row prints its name and nothing that classes it)
+- `PowerTab.jsx :: RulingChainBlock`: on a reader's page (the players' page, the owner's preview) a ruler the veil classes
+  as veiled (`cardVeil.js :: isVeiledPower`, read) prints no modifier chip; every other ruler, and the owner's page, as before.
+| measure (700 births each) | Create page dials | slider raised |
+|---|---|---|
+| veiled rows carrying a modifier in the served row | 12 (all "corruption-riddled", all rulers) | 46 (same) |
+| the players' page printing it, before → after | 0 → 0 (the crime family's words need the hall-capture state, which the page strips) | 0 → 0 |
+| the owner's preview printing it ("criminal sway"), before → after | 12 → 0 | 46 → 0 |
+OWNER'S PAGE: Power and People tabs byte-equal, base vs cure, 210 of 210 births. Mutant (the condition removed): 2 red.
+THE SWEEP of a veiled row's other attributes on the players' page at rest (rendered by ACCEPT B's own player tool, three
+towns, and read from `PowerStrata.jsx`): chip — withheld to the printed name's (AR-4); modifier — withheld (above);
+description and crisis note — do not print (not in the served row); colour — does not print a class (by roster index);
+sort order and group — do not (by power, the record's order); section heading — the ruler sits under "The Seat and Its
+Contenders" as every ruler does; a veiled row that is not the ruler is never a contender (the coup model leaves criminal
+powers out): NAMED for a ruling, not cured; aria-labels — the name, the power figure, holds/contests: no class; tooltip —
+none; member line — none for a veiled row (the served memberships): the served side, not this unit; search index — the
+category word withheld (A''), no other word of the row (description, crisis note) is in the payload.
+OBSERVED, NOT A ROW ATTRIBUTE: the town's stability label ("Unstable (pervasive organized crime)") prints on the players'
+page; it is the town's grade, the class of AR-3, named there.
+
+`tests/lint` whole at AR-1 + AR-4 people (20:15 UTC): 8 files red; 7 of their reds are the base's own (run on
+9ef2cdc3a: factLayers, presumedThings, proseComposed, proseCorpusBytes, siteCoherenceRatchet, the others' rows). NEW,
+each a stored figure with its own door, NAMED and NOT moved:
+- `tests/lint/sovereigntyLightingContract.walker.test.js` CENSUS.files 3,988 → 3,990 (the two new test files of AR-1
+  and AR-4; the lighting census moves LAST, at the close).
+- `docs/content/wiring-census.json` (`scripts/wiring-census.mjs --dry`): the STAMP alone; 0 rows, 0 bytes of rows.
+The seed-loop walker's one new row (this unit's test) is cured in the test (collected), not recorded.
+
+## AR-17 (the chair's ruling: where the card in hand carries no sex, the players' print never defaults to the man's half)
+It ends 127-15 (3)'s deferral for the PLAYERS' PRINT only. No field added to the players' payload; `toPublicSafe` and
+`supabase/` untouched.
+- `src/data/faceHonorifics.js :: honorificOfTitle`: with no sex in hand (`gender` undefined: a players' card) a gendered
+  pick prints `sexlessHonorificOf` — the pool's own sex-neutral form (a plain word, or a pair whose halves are one word),
+  by the same seed among those forms; with none, '' (withheld). The owner's print always holds the sex (0 owner cards
+  without one in 1,400 births) and the table's own null keeps the first half, as before.
+- `npcComponents.jsx`: where the honorific is so withheld, the card's role row prints the card's own role word, as
+  production's players' card printed it; the Institutions "Connection:" row prints the name alone (`faceNameOf`).
+| measure | before | after |
+|---|---|---|
+| 700 births (Create dials): players' cards printing a woman in the man's form | 217 towns, 277 cards (Landlord 131, Merchant Prince 109, Dairyman 26, King 9, Maharaja 1, Cunning-Man 1) | 0 |
+| the woman's form for a man | 0 | 0 |
+| 280 births, base vs cure: owner's printed honorific and Connection name | — | identical on 7,960 cards |
+| 280 births: players' cards whose print moves | — | 198 cards, 110 towns (women and men alike, each to a neutral form) |
+ACCEPT B's W4-4 "Al-mahal" re-rendered by its own birth tool (fingerprint 21c0e65ececd63b3 on both trees): owner's page
+identical ("Queen Fatima al-Umayyad"); players' "King Fatima al-Umayyad" → "Sovereign Fatima al-Umayyad", "Landlord" →
+"Host", "Merchant Prince" → "Merchant".
+CHANGED PRINTED FORMS, old → new, for the owner's veto list (players' print, no sex in hand; by the table, every title):
+Landlord / Landlady → Innkeeper or Host (the innkeeper, the coaching-inn keeper), Taverner or Host (the tavern keeper);
+Merchant Prince / Princess → Merchant; Dairyman → Dairy Farmer; King / Queen → Sovereign; Cunning-Man / -Woman →
+Hedge Wizard; Tollman → Toll-Keeper; Birth-Attendant / Midwife → Birth-Attendant; Maharaja / Maharani, Raja / Rani,
+Lord / Lady (the circle's first) → withheld (the card's role word; the name alone in the Connection row).
+`NAMED_GENDERED_FACES` (`cultureTrueGrid.sex.test.js`): no row is made stale — the list is the set of gendered pools whose
+title holds no sex, a property of the tables, which this cure does not change; its arm compares the two pages, which
+still differ for those faces (the owner's page holds the sex). Nothing removed, nothing added.
+Red first / mutant: `tests/data/faceHonorificsGender.test.js` AR-17 arms, 3 red on the base's rule;
+`tests/components/playersCardCategoryWithheld.test.jsx` AR-17 arm, red with the card's fallback removed.
+
+AR-4m PUSHED: bb38210e46 (22:05 UTC).
+
+## AR-3 (measure and propose; NOTHING BUILT) — sent as `PAGECURE AR-3 PROPOSAL` at about 22:2x UTC
+The Foundations grades re-derive at view from the page's record. The players' page's veil removes one input of two rows
+(Criminal opportunity, Law & order) on every page it serves; without it both read toward the calm end.
+| set (700 births) | players' grade differs from the owner's (rows) | of those, beside a printed safety label it contradicts (towns) |
+|---|---|---|
+| this line, Create page dials | Criminal opportunity 266 (Elevated → Contained 262), Law & order 42 | 17 |
+| this line, criminal slider raised | 442 / 80 | 35 |
+| production 813e14228, Create page dials (its own births) | 342 / 62 | 29 (the class predates the release) |
+Shapes put to the chair: (a) the grade follows the printed safety label (needs a new table); (b) RECOMMENDED: withhold
+the two rows on a reader's page whose record lacks the input (uniform on every default share, so the absence marks
+nothing a default share does not already say); (c) U2's shape reduces to today's fault (the page shows no stand-in);
+(d) shipping the owner's grade at the save would tell what the veil withholds: rejected. Owner-side, not this unit: the
+owner's page itself prints such a pair in 6 + 2 of 700 (production 11 + 15).
+
+AR-3 RULED (22:22 UTC): BUILD (b). BUILT:
+- `display/foundationInputShown.js :: foundationRowsWithheld(record, reader)` — the ONE reader: on a reader's page whose
+  record lacks the input both rows read, the two rows (Criminal opportunity, Law & order) are withheld; none otherwise.
+- `SubstrateTab.jsx` asks it (`reader` from `OutputContainer.jsx`: `publicDossier || playerView`). The row count, the
+  columns and the order are read from the rows that print, so nothing is left empty or counted.
+| 700 births, Create page dials | before | after |
+|---|---|---|
+| players' rows whose grade differs from the owner's | 308 (Criminal opportunity 266, Law & order 42) | 1 (the one "Strength of the powers" row, seen before the cure too; not these two rows) |
+| players' rows contradicting the page's printed safety label | 17 towns | 0 |
+| owner's Foundations rows | — | identical on 700 of 700 |
+| other players' rows moved | — | 0 |
+| players' pages withholding the two rows | — | 700 of 700 (every default party-link page) |
+SWEEP: the Foundations tab is the one print of either row on a reader's page; the PDF's System State chapter is the
+owner's only; the search index, Table View and the Foundry export carry neither row. NAMED, NOT CHANGED (bound 3): the
+Viability Outlook's "keeps order" fact reads the law row's band (`dossierViewModel.js :: outlookFactsOf`).
+VETO LIST (wording): "Criminal opportunity" and "Law & order" are withheld on every default party-link page (700 of 700).
+Red first and mutant: `tests/components/bandPolarityDisplay.test.jsx` AR-3 arms, 5 red with the reader removed.
+ONE MEASURE ASKED: "Unstable (pervasive organized crime)" (the Power tab's stability label) prints on 35 of the 700
+players' pages (27 alone, 8 with "monsters on the roads"); production prints it on 32 of 700, all 32 on the same seeds.
+
+AR-3b (the chair's conditional ruling of 22:49 UTC; MEASURED, NOTHING TO BUILD): the Viability Outlook a players' page
+prints is the text shipped at the owner's save (`viewModel:viability`, composed from the owner's record), so its
+"keeps order" fact never differs from the owner's page: 700 births (Create page dials), the Outlook differs on 0 pages;
+the fact prints on 13 owner pages and the same 13 players' pages; it stands beside a printed "Unsafe" label on 1 page,
+the same on both pages (an owner-side limit, named). Production 813e14228: differs 0, prints the fact on 0 of 700.
+
+## THE VETO LIST (the owner's), from this seat
+- AR-4 chips (players' page and the owner's preview), old → new, Create dials / slider raised: Criminal → Government
+  25 / 124 (Council of Notables 11 / 64, Council of Syndics 9 / 29, Senate 5 / 31); Criminal → Other 34 / 43 (The Hidden
+  Hand 13 / 12, The Underground 12 / 11, The Black Circle 9 / 20).
+- AR-17 forms (players' print, no sex in hand), old → new, with counts over 280 births (women and men): Landlord → Host or
+  Innkeeper 92; Merchant Prince → Merchant 81; Dairyman → Dairy Farmer 18; King → Sovereign 5; Cunning-Man → Hedge Wizard
+  2; withheld (the card's role word, the name alone in the Connection row): Maharaja / Maharani, Raja / Rani, Lord / Lady
+  (the circle's first). The full table rule is in the AR-17 section above.
+- AR-1: the players' paragraph's seat sentence becomes "No one is named to its seat." where the page names no holder; the
+  ring note's general form where the guild's head is not shown.
+
+## STORED FIGURES NAMED, NOT MOVED (the release's last close refreshes them, under the owner's signature)
+- `tests/lint/sovereigntyLightingContract.walker.test.js` CENSUS.files 3,988 → 3,990 (two new test files).
+- `docs/content/wiring-census.json`: the stamp alone (0 rows).
+- `scripts/census/sameness-census.register.json`: rows `publicProse.blocks.power:governance.text` and
+  `publicProse.blocks.defense:criminal.ringNote`; `scripts/census/page-census.register.json` where its towns carry either
+  line, a players' chip, a players' honorific or an archetype line.

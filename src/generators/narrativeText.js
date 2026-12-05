@@ -536,7 +536,7 @@ export const POLITICAL_FLAVOR = {
     { text: (r) =>
       `The calendar here is crowded with observances an outsider cannot keep straight, and the crowding is the point: the ${pickRandom2(r.filter((s) => s.type === "religious"))?.name || "this event"} left rival claims to the same holy days, and each is kept as loudly as the other`, colour: true },
     { text: (r) =>
-      `There is a wariness in how people here speak of doctrine. The ${pickRandom2(r.filter((s) => s.type === "religious"))?.name || "this event"} made it dangerous to be too certain out loud, and the habit of caution has outlived the danger that taught it`, colour: true },
+      `There is a wariness in how people here speak of doctrine. The ${pickRandom2(r.filter((s) => s.type === "religious"))?.name || "this event"} made it dangerous to be too certain out loud, and the habit of caution has outlived the danger that taught it`, excludes: ['heresy: hunted'] }, // FAITH-CURE AR-10 (the fifteenth chair, 2026-12-04): the danger is not past where the faith hunts heresy now (DS-FTH-4's 'hunted' line)
   ],
   magical_heavy: [
     { text: (r) =>

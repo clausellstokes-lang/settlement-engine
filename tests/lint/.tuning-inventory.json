@@ -7,10 +7,10 @@
     "    npx vitest run tests/lint/tuningRegister.walker.test.js",
     "The refreeze EXITS NON-ZERO by design; the proof is a separate ordinary run."
   ],
-  "measuredAtSha": "2ab75e62e5cd4ae6fcb6f89dde3c38b5c7c50fb2",
-  "measuredBy": "VOICES-ENGINE (voices-join)",
-  "date": "2026-11-30",
-  "note": "voices-join: the voices side entries re-taken on the joined tree (VOICES_TUNING; the dependents of CRISIS_CAST_TUNING and ALLEGIANCE_TUNING gain the voices readers); no tuning value moved",
+  "measuredAtSha": "89bb03650686134be3d631c0a170e3cc48f3d598",
+  "measuredBy": "close2 (AR-9)",
+  "date": "2026-12-04",
+  "note": "CLOSE 2, the chair ruling AR-9: src/domain/display/systemStateLinesShown.js reads the power desk seat read (cohesionWeave.js :: seatLensOf), so QUADRANT_TUNING gains one dependent; no tuning value moved",
   "schemaVersion": 1,
   "trees": {
     "p1": [
@@ -867,7 +867,7 @@
       "exported": true,
       "idiom": "mixed",
       "keys": 2,
-      "line": 51,
+      "line": 53,
       "spanDigest": "6b3d0a1b34604e0b09ffa63b1642dffa44a7552fa114d2ca602253156c8db98e",
       "leaves": {
         "rates.exploiter": {
@@ -1277,7 +1277,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 999,
+      "line": 1000,
       "spanDigest": "d8ad20f683ec92a4a0b123ebd6748169b8712e96577f567cd56d3cdd08f76113",
       "leaves": {
         "value": 0.05
@@ -1292,7 +1292,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 400,
+      "line": 401,
       "spanDigest": "861a71e24fdda07cea9d8f740fbe51ca1685d27dfd0a9f822f579ea609747fe2",
       "leaves": {
         "value": 0.15
@@ -1307,7 +1307,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 635,
+      "line": 636,
       "spanDigest": "d8c363dde6af24802c24ec308fde1963fd20f88ef9f80765dbeb6bd7c6899e55",
       "leaves": {
         "value": 3
@@ -1322,7 +1322,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 637,
+      "line": 638,
       "spanDigest": "61090f7451b7f2aadae1709fa76edc9f360ae61664c9f8fd48b677a1e8ecfa07",
       "leaves": {
         "value": 0.35
@@ -1337,7 +1337,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 639,
+      "line": 640,
       "spanDigest": "0b8b01d51be797cd0143574956002d9faabb6345790cafa0a91e78f63118f528",
       "leaves": {
         "value": 0.08
@@ -1352,7 +1352,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 641,
+      "line": 642,
       "spanDigest": "013116d8a083862271257454b6e161900d075e0a05df61a52dfd7e61938389e3",
       "leaves": {
         "value": 0.15
@@ -1367,7 +1367,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 281,
+      "line": 282,
       "spanDigest": "7ba947e7a8eeeeaf7c1099788047bdabcfe31b570173434bd82b0f9d83263184",
       "leaves": {
         "value": 0.25
@@ -1649,7 +1649,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 4,
-      "line": 58,
+      "line": 59,
       "spanDigest": "9acdd8bbb6d33f13f0160b4fb859db40ed62562fc613d4cd950fa2f3358584d1",
       "leaves": {
         "byRank.1": 0.15,
@@ -1940,7 +1940,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 3,
-      "line": 56,
+      "line": 57,
       "spanDigest": "cbaa10baa9430e21bb6e367aeb21455a4b954031537e392b7e3cb82978d510e4",
       "leaves": {
         "factors.craft_led.craft": 1,
@@ -2093,6 +2093,7 @@
       "dependents": [
         "src/components/new/powerDeskRead.js",
         "src/domain/display/stateProse/printProse.js",
+        "src/domain/display/systemStateLinesShown.js",
         "src/domain/interior/interiorTemplates.js",
         "src/domain/npc/npcBank.js",
         "src/domain/people/cardVeil.js",
@@ -7196,7 +7197,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 25,
-      "line": 74,
+      "line": 76,
       "spanDigest": "c9b61c916733ee30c377b06cff151248f313a36b5923b152902ec417b7d49828",
       "leaves": {
         "LAG": 0.12,
@@ -7236,7 +7237,7 @@
       "exported": true,
       "idiom": "mixed",
       "keys": 22,
-      "line": 45,
+      "line": 48,
       "spanDigest": "8d18523edbacef6c43b6ffd4cefd0dbe48c9d14ae8edec40a638c62b1e9c6c5d",
       "leaves": {
         "SLOTS_BY_TIER": {

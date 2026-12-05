@@ -331,7 +331,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
-      text: [faction.desc, faction.crisisNote, tokenWords(faction.category)],
+      text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled
       prominence: asNumber(faction.power),
       raw: faction, meta: {},
     });
@@ -591,3 +591,4 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
   return { settlement: enumeration.settlement, ...rankDossierObjects(enumeration, query, options) };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { isVeiledPower } from '../people/cardVeil.js'; // AR-4 (A''); at the end of the file, so no cited line moves

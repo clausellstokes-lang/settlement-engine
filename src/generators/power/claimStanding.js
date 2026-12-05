@@ -18,6 +18,8 @@ import { DEFENSE_BUCKET_KEYWORDS } from '../../domain/institutions/defenseInstit
 import { INSTITUTION_FAMILIES, catalogIdForName, familyNamesByTier } from '../../data/institutionalCatalog.js';
 import { TAG } from '../../data/entityTags.js';
 import { magicPractitioners } from '../../domain/magicReliance.js';
+import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
+import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; import { FACTION_DESC_SIBLINGS } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
 
 const SMALL_TIERS = Object.freeze(['thorp', 'hamlet', 'village']);
 // POWERS-11 (REVIEW-POWERS-3 L2): a rung names no council, no merchant capital and no leading merchant its own roster
@@ -71,6 +73,9 @@ const CLERGY_AT_MARGINS = 'Clergy are present but operate at the margins of civi
  * of a faith that stands level with or above the seat on the final roster, or at Significant or above; there it takes this twin. */
 const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but its moral authority is real and its word carries political weight here.';
 const LESSER_LANDED = 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
+// the feudal claim's rungs at Minor and Suppressed (hoisted to constants by FAITH-CURE AR-13c, the words unchanged)
+const NOBLE_AT_MARGINS = 'Hereditary landowners with genuine but not dominant feudal claims; they shape decisions at the margins more than they command them.';
+const NOBLE_RESIDUAL = 'Noble families with residual feudal claims; the formal obligations are real, but other powers set the practical agenda day to day.';
 const LOCAL_MERCHANTS = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
 // the town's leading merchant power, where no merchant power governs, is not "not yet the dominant commercial voice"
 const LEADING_LOCAL_MERCHANTS = 'Merchants with local reach; a consistent civic presence, though other powers set the course here.';
@@ -190,8 +195,8 @@ const CLAIM_RUNGS = Object.freeze([
   // TAIL-POWERS-B-3 batch 7 (row 29025): the ladder's own line, drawn or settled, read at Suppressed (true at Minor, so left there)
   { claim: CRIMINAL_IN_SHADOWS, minor: () => null, suppressed: () => CRIMINAL_KEEPS_OUT_OF_SIGHT },
   { claim: 'Hereditary landowners whose land rights and military obligations are structurally embedded in governance here; the council works alongside them, not over them.',
-    minor: () => 'Hereditary landowners with genuine but not dominant feudal claims; they shape decisions at the margins more than they command them.',
-    suppressed: () => 'Noble families with residual feudal claims; the formal obligations are real, but other powers set the practical agenda day to day.' },
+    minor: () => NOBLE_AT_MARGINS,
+    suppressed: () => NOBLE_RESIDUAL },
   ...['Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the elected council cannot easily override.',
     'Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.',
   ].map((claim) => ({ claim, minor: nobleMinorRung, suppressed: () => LESSER_LANDED })),
@@ -222,6 +227,53 @@ export function settleClergyToFinalRoster(factions) {
 }
 
 /**
+ * FAITH-CURE AR-13c (the fifteenth chair's ruling of 2026-12-04, 19:57 UTC): THE LINES THAT SAY A POWER HAS LITTLE SAY, as the
+ * births write them (the label ladder's rungs here, rulingStructure's market-day traders, militaryForceLine's large-town
+ * merchants), each whole, by its own constant. The power that holds the seat is not told so on its own card; every other
+ * power keeps them. The words are unchanged and nothing a birth draws moves.
+ * @type {ReadonlyArray<string>}
+ */
+/**
+ * FAITH-CURE AR-13c (c) (the chair's ruling of 21:22 UTC): the noble house's rank note against the merchants, written by the
+ * standing pass (`factionStanding.js :: annotateFactionStanding`), one unit of two sentences ("Still ahead of … for now. They
+ * know the gap is narrowing…": the second leans on the first's gap). On the holder's card it goes with the little-say line
+ * it follows, and stays wherever no withheld line stands before it. The words are the pass's, moved here unchanged.
+ */
+export const NOBLE_STILL_AHEAD = 'Still ahead of merchant interests in real influence, for now. They know the gap is narrowing and are arranging marriages accordingly.';
+
+const LITTLE_SAY_LINES = Object.freeze([
+  LEADING_LOCAL_MERCHANTS, MERCHANTS_AT_MARGINS, MERCHANTS_OF_LITTLE_WEIGHT_LARGE, CRAFT_AT_MARGINS, LESSER_LANDED, NOBLE_AT_MARGINS,
+  NOBLE_RESIDUAL, CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT,
+  ...Object.keys(FACTION_DESC_SIBLINGS).filter((line) => line.includes('carry little weight')), // the siblings' one little-say line (the market-day traders), by its own clause
+]);
+
+/**
+ * FAITH-CURE AR-13 (the fifteenth chair's ruling on ACCEPT A STOP-9, 2026-12-04): the power that HOLDS the governing seat is
+ * not told it stands outside it. The holder is the one the Power tab's "Seat held by" row names, read by that row's own
+ * reader and condition on the final record (`domain/dossier/powerStrata.js :: rulingChainOf`, the owner's: the faction
+ * whose name is not the governing power's; over `seat/holderOfSeat.js :: holderOf`). Neither advisory line, nor either
+ * practitioner-free twin, is printed on that card. This module has no line for a seat-holding power, so the sentence is
+ * withheld and the card opens on the rest of its description (the seat-holder's own lines, `data/seatHolderLines.js`).
+ * TAIL-POWERS-B-2's twin stands for every power that does not hold the seat. Read on the final record because the power
+ * step's holder (the roster alone, before anyone is cast) is not always the page's (r2r-city-160). Draw-free; in place.
+ * @param {Array<Record<string, any>>} factions
+ * @param {unknown} record the final settlement record
+ */
+function withholdAdvisoryFromHolder(factions, record) {
+  const chain = rulingChainOf(/** @type {any} */ (record), { audience: 'owner' });
+  const holder = chain.faction && chain.faction.name !== chain.power?.name ? chain.faction.name : null;
+  if (holder === null) return;
+  const lines = [ARCANE_ADVISORY, ARCANE_ADVISORY_UNDER_ARCANE_SEAT, ...ARCANE_WITHOUT_PRACTITIONERS.map(([, twin]) => twin), ...LITTLE_SAY_LINES];
+  for (const f of factions) {
+    if (!f || f.faction !== holder || typeof f.desc !== 'string') continue;
+    // AR-13c (c): the rank note goes only where it followed a withheld line ("<line> <note>")
+    const leaning = LITTLE_SAY_LINES.find((line) => f.desc.includes(`${line} ${NOBLE_STILL_AHEAD}`));
+    const desc = leaning ? f.desc.replace(`${leaning} ${NOBLE_STILL_AHEAD}`, leaning) : f.desc;
+    f.desc = lines.reduce((d, line) => d.replace(`${line} `, '').replace(line, ''), desc).trim();
+  }
+}
+
+/**
  * THE ARCANE ADVISORY LINES ON THE FINAL RECORD (TAIL-CONTENT-CLOSE-1, 2026-11-15): the lines are written at the power step,
  * before the town's people and houses are final; read once on the final record (beside settleClergyToFinalRoster), a town
  * where no one works magic (`magicPractitioners` empty) takes each line's twin (ARCANE_WITHOUT_PRACTITIONERS). Draw-free;
@@ -230,6 +282,7 @@ export function settleClergyToFinalRoster(factions) {
  * @param {import('../../domain/magicReliance.js').MagicRelianceSource | null | undefined} record the final settlement record
  */
 export function settleArcaneToPractitioners(factions, record) {
+  if (Array.isArray(factions) && record) withholdAdvisoryFromHolder(factions, record);
   if (!Array.isArray(factions) || !record || magicPractitioners(record).length > 0) return;
   for (const f of factions) {
     if (!f || typeof f.desc !== 'string') continue;

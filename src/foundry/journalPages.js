@@ -229,7 +229,7 @@ function notableNpcPage(n) {
     kv('First of', n.firstOfLine),
     n.blurb ? md('', esc(n.blurb)) : null,
     n.personality ? md('', '## Personality', esc(n.personality)) : null,
-    n.motivation ? md('', '## Wants', esc(n.motivation)) : null,
+    n.motivation ? md('', '## Wants', esc(resourceKeysInLine(n.motivation))) : null, // PDF-CURE AR-25a: a raw resource key prints as its label
     n.secrets.length ? md('', '## Secrets (GM only)', n.secrets.map(s =>
       bullet(typeof s === 'string' ? s : (s.text || s.description || s.what || '')))) : null,
     // ⛔ An NPC's hooks print on the Plot Hooks page only, under People (the PDF's VERIFIER N6 rule
@@ -637,4 +637,5 @@ function nearbyResourceName(x) {
   return Object.hasOwn(RESOURCE_DISPLAY_LABELS, x) ? RESOURCE_DISPLAY_LABELS[x] : humanize(label(x) || x);
 }
 import { RESOURCE_DISPLAY_LABELS } from '../domain/display/resourceDisplayName.js';
+import { resourceKeysInLine } from '../domain/display/resourceKeysInLine.js'; // PDF-CURE AR-25a
 import { incomeDisplayName } from '../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays

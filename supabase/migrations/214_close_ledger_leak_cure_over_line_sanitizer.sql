@@ -16,13 +16,18 @@
 -- THE CHANGE:
 --   (1) public._gallery_sanitize_public_json: 211's body VERBATIM (the net-current body: the
 --       top-level allowlist with publicProse, the veil bit, the root pass over hidden powers and
---       veiled faces, the hall-capture strip, the walked name mask) but for its ROOT return,
---       which now ends in 204's cure: _gallery_carry_canonical_words, then
---       _gallery_bare_user_edits(.., true). Placed AFTER the root pass, as the client places it.
+--       veiled faces, the hall-capture strip, the walked name mask) but for its ROOT, which now
+--       carries 204's cure: _gallery_carry_canonical_words BEFORE the root pass (CLOSE 2, CL-2:
+--       each carry compares like with like, and the pass runs over its result), then
+--       _gallery_bare_user_edits(.., true) LAST. The client twin places them alike.
 --       Its grant posture is unchanged (create or replace keeps the ACL; the revoke re-stated).
 --   (2) public._gallery_carry_tie_role: 204's body but for the end it reads: `from` (npc1's) or
 --       `to` (npc2's) when the tie carries it as a non-empty string, else 204's npc1Id/npc2Id
 --       (a legacy tie). The client twin: publicSafe.js :: carryCanonicalWords (THE CLOSE).
+-- CLOSE 2 (the chair's ruling CL-3, 2026-12-04): every head of the pending chain now holds 204's
+--   guarantee: 206, 207, 208 and 211 each carry the cure in their own re-creation (CL-2's order from
+--   207 on), so (1) above repeats 211's code (its comments aside) and is KEPT as the last re-lay, its
+--   number in the plan the owner runs; (2) is unchanged and still needed (no earlier head re-states it).
 -- NOTHING ELSE: no table, column, policy, row or stored data; no other function. 204's other
 -- eight functions and its grants stand as 204 wrote them.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..213).
@@ -185,6 +190,14 @@ begin
         out := out || jsonb_build_object(key, sanitized);
       end if;
     end loop;
+    -- 214 (CLOSE 2, CL-2): 204's carries run HERE, on the projection BEFORE the root pass, so each
+    -- compares like with like (a served copy with the record's own unmasked words); the root pass
+    -- below then runs over their RESULT: what a carry wrote is masked, withheld or dropped as any
+    -- other leaf is. The client twin: publicSafe.js :: toPublicSafe (carryCanonicalWords, then
+    -- publicVeilPass).
+    if is_toplevel then
+      out := public._gallery_carry_canonical_words(out, value);
+    end if;
     -- 207 (second seat): THE ROOT PASS. The hidden powers' names (each row's own stamped
     -- `hidden`) and the veiled faces' ids (each card's own bit, by the house-record test
     -- above, stamped true or absent), from the ORIGINAL record.
@@ -319,12 +332,11 @@ begin
       end if;
     end if;
     -- 214: the ROOT ends in the ledger-leak cure (204's, re-laid over the working line's body):
-    -- AFTER the root pass above, the second homes take their canonical entity's current words,
-    -- then every edit ledger is the bare fact (the client's order: publicSafe.js :: toPublicSafe
-    -- runs publicVeilPass, then carryCanonicalWords, then pruneUserEdits). Carried after the pass,
-    -- a copy takes words the pass already masked or withheld, so it cannot restore them.
+    -- the carries ran before the root pass (above); every edit ledger is now the bare fact, LAST,
+    -- so a ledger entry whose field the pass removed leaves with it (the client's order:
+    -- publicSafe.js :: toPublicSafe runs carryCanonicalWords, publicVeilPass, then pruneUserEdits).
     if is_toplevel then
-      return public._gallery_bare_user_edits(public._gallery_carry_canonical_words(out, value), true);
+      return public._gallery_bare_user_edits(out, true);
     end if;
     return out;
   end if;
@@ -348,7 +360,7 @@ $$;
 revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) from public;
 
 comment on function public._gallery_sanitize_public_json(jsonb, text[]) is
-  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call ends in the ledger-leak cure (204''s, re-laid after the root pass): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words) and every edit ledger is the bare fact (_gallery_bare_user_edits).';
+  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call carries the ledger-leak cure (204''s, re-laid over the line): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words, run BEFORE the root pass so each carry compares like with like and the pass runs over its result) and every edit ledger is the bare fact, last (_gallery_bare_user_edits).';
 
 -- ── 204's tie-role carry, reading the working line's directed ends ────────────
 

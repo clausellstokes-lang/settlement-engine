@@ -700,9 +700,9 @@
           "lineId": "POLITICAL_FLAVOR.religious_heavy[6]",
           "text": "There is a wariness in how people here speak of doctrine. The ${event} made it dangerous to be too certain out loud, and the habit of caution has outlived the danger that taught it",
           "needs": [],
-          "excludes": [],
+          "excludes": ["heresy: hunted"],
           "crisis": null,
-          "colour": true,
+          "colour": false,
           "stop": []
         }
       ]

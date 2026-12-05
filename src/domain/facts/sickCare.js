@@ -23,6 +23,8 @@ import { TENDS_SICK_SERVICE_NAMES } from '../../data/institutionServices.js';
 import { defenceOf } from './defence.js';
 import { ACCESS_ONLY } from './liveInstitutionNames.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { faithReadingOf } from '../dossier/faithReading.js';
+import { rulerKindOf } from './rulerKind.js';
 
 /** @typedef {{ institutions?: unknown, availableServices?: unknown } | null | undefined} SickCareRecord */
 
@@ -49,6 +51,20 @@ export function residentSickCareOf(record) {
 }
 
 /**
+ * CLERGY WHO LIVE HERE, AND SO CLERICAL CARE (FAITH-CURE AR-15, the fifteenth chair's ruling on ACCEPT A STOP-11, 2026-12-04;
+ * moved here unchanged from `display/defenseDisplay.js :: clergyHere`, W2-C-LEAVES item 3, which now reads it): a house
+ * of worship or a senior cleric by the faith's one home (`dossier/faithReading.js :: faithReadingOf`), or a priest who
+ * rules (`facts/rulerKind.js :: rulerKindOf`). The Defense tab's Medical Readiness prints "Clergy care" on it, so the sick
+ * care fact holds on it too: one reader feeding both.
+ * @param {unknown} record @returns {boolean}
+ */
+export function clergyCareOf(record) {
+  const reading = faithReadingOf(/** @type {import('../dossier/faithReading.js').FaithReadingSettlement} */ (/** @type {unknown} */ (record)));
+  return reading.hasChurch || reading.seniorCleric !== null
+    || rulerKindOf(/** @type {Parameters<typeof rulerKindOf>[0]} */ (/** @type {unknown} */ (record))) === 'priest';
+}
+
+/**
  * SICK CARE AT HAND: a sick house by name (the defence home's `hospital` or `healer`), or a resident service that tends
  * the sick. Both arms are read every time (the layer walker traces what the leaf touches).
  * @param {SickCareRecord} record
@@ -56,6 +72,7 @@ export function residentSickCareOf(record) {
  */
 export function sickCareOf(record) {
   const services = residentSickCareOf(record).length > 0;
+  const clergy = clergyCareOf(record); // FAITH-CURE AR-15: the Medical Readiness row's "Clergy care", by its one reader
   const d = defenceOf(/** @type {Parameters<typeof defenceOf>[0]} */ (record));
-  return d.hospital === true || d.healer === true || services;
+  return d.hospital === true || d.healer === true || services || clergy;
 }

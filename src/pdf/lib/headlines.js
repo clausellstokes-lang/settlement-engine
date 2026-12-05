@@ -252,11 +252,13 @@ export function economicsHeadline(eco) {
   let food = null;
   if (fb?.deficit > 0) {
     // Shared coverage formula (foodCoverage), banded into words. AR-21a (the fifteenth chair's ruling, 2026-12-04): the band
-    // is drawn from the per cent the chapter's FOOD SECURITY row PRINTS ("imports cover N% of gap": the slice's
-    // `coveragePct`, rounded), never from the raw ratio ("most" beside a printed 90%); the same rounding where a caller
-    // hands no `coveragePct`.
+    // is drawn from the per cent the chapter's FOOD SECURITY row PRINTS ("imports cover N% of gap"), never from the raw
+    // ratio ("most" beside a printed 90%). JOIN-1: that per cent is the producer's own rounding of the same two keys the
+    // record writes (`viewModelPrimitives.js :: coveragePct`, Math.round of importCoverage over rawDeficit, read by
+    // `foodBlockShown`), so the head rounds the ratio itself and reads no key only the view model carries; the standing
+    // test's food arm holds it to the printed row.
     const raw = coverageRatioPct(fb.importCoverage, fb.rawDeficit);
-    const printedPct = fb.coveragePct ?? (raw == null ? 0 : Math.round(raw));
+    const printedPct = raw == null ? 0 : Math.round(raw);
     const shareWords = coverageWords(printedPct);
     food = shareWords
       ? `it grows less food than it eats, and imports make up ${shareWords} of the gap`
@@ -319,10 +321,12 @@ export function defenseHeadline(def, _identity) {
     // TAIL-EXPORTS-PDF batch 1: the Defense tab's words (noForceLine.js), beside its "armed citizens". AR-21d (the fifteenth
     // chair's ruling, 2026-12-04): "and no organized force" only on the chapter's own condition for its no-force line, no
     // group of `def.armedForces` holding a row (DefenseSecurity.jsx's FORCE_GROUPS: fortifications, standing, contracted,
-    // charter, arcane; restated here by the ruling, held to the chapter by the standing test's equivalence arm). Where any
-    // group prints (a hedge wizard under Arcane Defense), or none is handed, the head says "no walls" alone.
+    // charter, arcane: every group the slice's `deriveArmedForces` hands it; restated here by the ruling, held to the
+    // chapter by the standing test's equivalence arm). Where any group prints (a hedge wizard under Arcane Defense), or
+    // none is handed, the head says "no walls" alone. (JOIN-1: read over every group the slice carries, not by naming
+    // them, so the line answers no fact by a name test: tests/lint/factLayers.walker.test.js READERS.)
     const af = def.armedForces;
-    const noGroup = !!af && !['fortifications', 'standing', 'contracted', 'charter', 'arcane'].some((k) => (af[k] || []).length > 0);
+    const noGroup = !!af && !Object.values(af).some((rows) => Array.isArray(rows) && rows.length > 0);
     what = noGroup ? 'no walls and no organized force' : 'no walls';
   }
   // The readiness label carries the grade; the 0-100 mean stays in the section's bars (a digit

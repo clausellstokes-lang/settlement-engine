@@ -492,7 +492,7 @@ export const MERCHANT_CRAFT_VOTE = Object.freeze({
  * HIGH twin (withConflictRelations). */
 const ORDAINED_SEAT = /^(.+ holds the seat(?: and collects the taxes)?); (.+) (tells|tell) people that (.+) rule is right and ordained\. Each props up the other\.$/;
 
-import { SEAT_HOLDER_LINES } from '../data/seatHolderLines.js'; // SEAT-10 U6 (CS12): the holder's lines, the chair's wordings; these imports sit here, below the lines the holder census cites by number (tests/lint/proseWiringCensus.walker.test.js)
+import { SEAT_HOLDER_LINES, standingSaysSeated } from '../data/seatHolderLines.js'; // SEAT-10 U6 (CS12): the holder's lines, the chair's wordings; these imports sit here, below the lines the holder census cites by number (tests/lint/proseWiringCensus.walker.test.js)
 import { fillAgreement } from '../data/people/powerSentenceName.js';
 import { pickVariantMixed } from '../kernel/proseHash.js';
 import { getActiveRng } from '../kernel/rngContext.js';
@@ -535,12 +535,19 @@ const VACANT_TWIN = Object.freeze({ relation: 'relationVacant', standing: 'stand
  * names the base pool: only the pool handed to the pick differs.
  * @param {'relation' | 'standing'} pool @param {{ form: Record<string, any>, holder: Record<string, any>, vacant?: boolean }} apart
  * @param {unknown} [seed] the record's seed: the birth's stream seed at the power step, the record's `_seed` on the final record
+ * @param {{ seated?: boolean }} [options] `seated: false` where none of the holder's members sits on the form's roster (FAITH-CURE AR-13b)
  * @returns {string}
  */
-export function seatHolderLineOf(pool, apart, seed = getActiveRng()?.seed) {
+export function seatHolderLineOf(pool, apart, seed = getActiveRng()?.seed, { seated = true } = {}) {
   const key = seed ? `${seed}::seatHolder:${pool}:${apart.form.faction}:${apart.holder.faction}` : null;
   const lines = SEAT_HOLDER_LINES[apart.vacant ? VACANT_TWIN[pool] : pool];
-  return seatHolderFill(String(pickVariantMixed(lines, key) ?? lines[0]), apart);
+  const drawn = String(pickVariantMixed(lines, key) ?? lines[0]);
+  // FAITH-CURE AR-13b: a held standing that says the holder SITS in the form, where none of its members sits on the form's
+  // roster (`seated: false`, read by the final-record pass), resolves through the SAME key to a line that claims no
+  // sitting; a pick that claims none is kept as drawn, so no other town moves (`seatHolderLines.js :: standingSaysSeated`)
+  if (seated || pool !== 'standing' || apart.vacant || !standingSaysSeated(drawn)) return seatHolderFill(drawn, apart);
+  const unseated = lines.filter((l) => !standingSaysSeated(l));
+  return seatHolderFill(String(pickVariantMixed(unseated, key) ?? unseated[0]), apart);
 }
 
 /**

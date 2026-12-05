@@ -15,7 +15,10 @@
  * and their number may not rise (ALLOWANCE_CEILING).
  */
 
-/** @typedef {{ seed: string, size: string, culture: string }} GridRow */
+import { FROZEN_WORD_RE } from '../helpers/cultureTrueWords.js';
+import { DOSSIER_STATE_PROSE_WAR_FAITH } from '../../src/data/dossierStateProse/warFaith.generated.js';
+
+/** @typedef {{ seed: string, size: string, culture: string, config?: Record<string, unknown> }} GridRow */
 
 /** @type {ReadonlyArray<GridRow>} */
 export const GRID = Object.freeze([
@@ -26,6 +29,89 @@ export const GRID = Object.freeze([
   { seed: 'dp-city-0', size: 'city', culture: 'arabic' },
   { seed: 'dp-metropolis-0', size: 'metropolis', culture: 'arabic' },
 ]);
+
+/**
+ * FAITH-CURE AR-8 (the fifteenth chair's ruling on ACCEPT B STOP 2, 2026-12-04): ARM B WIDENED TO THE FAITH DESK'S TEMPLE
+ * GROUND (DS-FTH-4 at `faith.templeGround`) AND TO THE DRAFT PDF. The grid above draws none of DS-FTH-4's flag pools (the
+ * birth-time stress flags need sliders the census rows do not set), so "The church in Becanha hunts heresy openly…" and the
+ * PDF's heading over it printed outside the judge. Three widenings, each judged by the same `judgePage`:
+ *   (1) THE ACCEPTANCE READ'S TWO TOWNS (seeds accb-1204-w3-4 "Becanha" and accb-1204-w3-5 "Uaymhuacan"): a city, culture
+ *       mesoamerican, magic off, every other control the product's default (the store's random sliders, `randomSliderMode`
+ *       true, passed as the create action passes it). Both are born with the heresy flag at 'hunted'.
+ *   (2) THE PRINT SIDE: every row's draft-PDF state prose (`printLinesOf`), the chapter kickers and paragraphs as
+ *       `pdf/primitives/StateProse.jsx` lays them, on the owner's page (the PDF is the owner's document).
+ *   The faith views are judged with the two words below; see `isFaithView` for what else is judged and why.
+ *   (3) THE POOL ITSELF: every variant of DS-FTH-4, and since AR-8c of every DS-WAR-* and DS-FTH-* pool
+ *       (`warFaithDeskVariants`), in every culture of the grid, because one rendered town draws one variant of each pool and
+ *       the pool prints in every culture alike.
+ * And two words the table did not list, named with "church" by the acceptance read in the same pool: pulpit and crusade
+ * (crusader). They are judged in arm B (`ARM_B_WORD_RE`), not added to the frozen list of arm A.
+ */
+const ACCEPT_B_CONFIG = Object.freeze({ culture: 'mesoamerican', magicExists: false, _randomizePriorities: true });
+/** @type {ReadonlyArray<GridRow>} */
+export const FAITH_ROWS = Object.freeze([
+  { seed: 'accb-1204-w3-4', size: 'city', culture: 'mesoamerican', config: ACCEPT_B_CONFIG },
+  { seed: 'accb-1204-w3-5', size: 'city', culture: 'mesoamerican', config: ACCEPT_B_CONFIG },
+]);
+
+/** Every row arm B renders: the census grid, then the faith desk's towns. */
+export const ARM_B_ROWS = Object.freeze([...GRID, ...FAITH_ROWS]);
+
+/** The birth config of one row, as the census (a size alone) or the acceptance read (its controls) births it. @param {GridRow} row */
+export const rowConfig = (row) => ({ settType: row.size, ...(row.config || {}) });
+
+/**
+ * THE SCOPE OF THE WIDENING (measured red on the base cead7ba52 before it was cut to this): the faith views are the Faith tab
+ * (the owner's `World/Faith`, the players' page's own Faith tab: a view named `…/Faith`) and the PDF's faith chapter (`print:faith`); they are judged with `ARM_B_WORD_RE` on EVERY row. The census
+ * rows' other views stay judged as before, by the frozen list (the PDF's other chapters joining them), and the two acceptance
+ * towns are judged on their faith views only. Three lines outside the faith desk, in files outside this cure, red a wider
+ * judge and were sent to the chair by name, not allowed here: a power-conflict plot hook "A preacher has named three traders
+ * from the pulpit…" (power/conflictIssues.js, dp-town-0), a history line "…Walls, civic buildings, or a cathedral raised
+ * from local quarry stone." (data/historyData.js, Becanha) and a power line "The priest has summoned someone before the
+ * church court." (power/governanceNarrative.js, Uaymhuacan).
+ * @param {string} view @returns {boolean}
+ */
+export const isFaithView = (view) => /\/(?:Faith|War)$/.test(view) || view === 'print:faith' || view === 'print:war'; // AR-8c: the War tab and the PDF's war chapter too
+
+/** One page's views split into its faith views and the rest. @param {Record<string, string[]>} views */
+export const splitFaithViews = (views) => {
+  /** @type {Record<string, string[]>} */ const faith = {}; /** @type {Record<string, string[]>} */ const rest = {};
+  for (const [k, v] of Object.entries(views)) (isFaithView(k) ? faith : rest)[k] = v;
+  return { faith, rest };
+};
+
+/** Arm B's words: the frozen list and the two worship words of the faith desk (FAITH-CURE AR-8). */
+export const ARM_B_WORD_RE = new RegExp(`${FROZEN_WORD_RE.source}|\\b(?:pulpits?|crusad(?:e|es|er|ers|ing))\\b`, 'i');
+
+/**
+ * Every printed string of the draft PDF's state-prose chapters (`pdf/primitives/StateProse.jsx`): each Callout's kicker and
+ * paragraph, one line each, keyed by chapter. Read from the element tree the component returns (no PDF is rendered).
+ * @param {Record<string, Record<string, string>>} stateProse @param {(props: object) => any} StateProse
+ * @returns {Record<string, string[]>}
+ */
+export function printLinesOf(stateProse, StateProse) {
+  /** @type {Record<string, string[]>} */
+  const out = {};
+  const textOf = (/** @type {any} */ n) => (n == null || typeof n === 'boolean' ? ''
+    : typeof n === 'string' || typeof n === 'number' ? String(n)
+      : Array.isArray(n) ? n.map(textOf).join('') : textOf(n.props?.children));
+  for (const tab of Object.keys(stateProse || {})) {
+    const el = StateProse({ stateProse, tab });
+    if (!el) continue;
+    const callouts = [].concat(el.props.children).flat();
+    out[`print:${tab}`] = callouts.flatMap((c) => [].concat(c?.props?.children).flat().map(textOf).filter(Boolean));
+  }
+  return out;
+}
+
+/**
+ * Every variant of the war-and-faith desk, by block and pool (DS-WAR-*, DS-FTH-*; FAITH-CURE AR-8c, the fifteenth chair's
+ * ruling of 2026-12-04, 18:54 UTC: the whole document walked, not only the temple ground). @returns {Record<string, string[]>}
+ */
+export function warFaithDeskVariants() {
+  return Object.fromEntries(Object.entries(DOSSIER_STATE_PROSE_WAR_FAITH).flatMap(([id, block]) =>
+    Object.entries(block.pools).map(([k, vs]) => [`${id} ${k}`, vs.map((v) => v.text)])));
+}
 
 /**
  * A word a culture's OWN row holds prints there by right (the cultures' rows stand: the brief). Only the words the frozen

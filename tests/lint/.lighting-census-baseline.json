@@ -24,13 +24,13 @@
     "The derivation history — every prior row, its cause, and the census laws — stays in the walker",
     "beside the assertions, deliberately. Only the live tuple moved."
   ],
-  "measuredAtSha": "8225d0c1fbf4d2e5cacd40c179323185f532cc9f",
-  "measuredBy": "THE CLOSE",
-  "date": "2026-12-02",
-  "note": "THE CLOSE: master 8faa616da merged into the line (the cure and the git-fixture door test files), the head 214 test, the renamed migration213 test",
-  "files": 3988,
-  "parked": 539,
-  "credited": 3449,
-  "titles": 33066,
-  "suiteTitles": 9318
+  "measuredAtSha": "37237dbf3e93209eb6b570a8b18ed027bfc562f9",
+  "measuredBy": "close2 (AR-2b)",
+  "date": "2026-12-05",
+  "note": "CLOSE 2, the chair ruling AR-2b: tests/components/economyPostureShown.test.js (one new test file)",
+  "files": 3996,
+  "parked": 541,
+  "credited": 3455,
+  "titles": 33093,
+  "suiteTitles": 9326
 }

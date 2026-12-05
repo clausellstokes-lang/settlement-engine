@@ -108,6 +108,10 @@ export function serviceStateShown(serviceHouses, impairedHouses) {
  * @returns {C & { status?: unknown, magicNote?: unknown, outputs?: unknown }}
  */
 export function chainAsShown(chain, record) {
+  // PDF-CURE AR-14b (the fifteenth chair's ruling, 2026-12-04; vetoable by the owner): a chain whose only houses here are the
+  // town's abandoned venture is not run here: no state, no outputs, no export (its card names the house with the venture's
+  // mark: `chainHouses.js :: chainHousesOf`)
+  if (chainRunsOnlyThroughAbandoned(chain, record)) return { ...chain, status: NO_STATE_SHOWN, magicNote: magicNoteShown(chain, record), outputs: [], exportable: false };
   const status = chainStateShown(chain, record), magicNote = magicNoteShown(chain, record);
   const outputs = outputsShown(chain, record);
   if (status === chain?.status && magicNote === chain?.magicNote && outputs === null) return chain;
@@ -132,3 +136,4 @@ function outputsShown(chain, record) {
 }
 import { magicNoteShown } from './magicProvisionShown.js';
 import { halfWayGoodsDenied } from '../facts/halfWayGoods.js';
+import { chainRunsOnlyThroughAbandoned } from './chainHouses.js'; // PDF-CURE AR-14b

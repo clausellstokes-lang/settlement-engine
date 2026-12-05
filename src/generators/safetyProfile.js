@@ -321,7 +321,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     // enforcement is "present": the neighbours keep order (the tab's own "Nobody here is paid to keep order").
     const lawLine = inst.hasGarrison ? 'The garrison is present and responsive.' : inst.hasWatch ? 'The watch is present and responsive.'
       : inst.hasMilitia ? 'The militia is present and responsive.' : 'Neighbours notice trouble and deal with it themselves.';
-    const wallNote = inst.hasWalls ? ' The walls keep most trouble outside.' : '';
+    const wallNote = inst.hasWalls && inst.hasGates ? ' The walls keep most trouble outside.' : ''; // AR-5: F5's gate home (defence.gate), as the Very-safe band reads it
     const courtNote = inst.hasCourtSystem && courthouse ? ' With a working court, organised crime treads carefully.' : ''; // UPKEEP-8: a court named only where a courthouse stands
     safetyDesc = `Crime exists but is well-managed. ${lawLine} Petty theft is the primary risk; ` +
       `organized crime has ${footholdWord(hasCriminalOrg || flags.inst.hasCriminalInst || institutions.some((i) => /gambl/i.test(String(i?.name ?? ''))))}.${courtNote}${wallNote}`; // TAIL-DISPLAY-CIVIC-4 (V10): safetyLineTruth.js
@@ -329,7 +329,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     safetyLabel = 'Moderate';
     const force = inst.hasGarrison ? 'garrison' : inst.hasWatch ? 'watch' : inst.hasMilitia ? 'militia' : 'none'; // PLACE-1 (2026-11-20): each sentence slot is drawn
     const slot = (/** @type {string} */ id, /** @type {ReadonlyArray<{ text: string }>} */ pool) => safetyDescSlot(id, pool, institutions, tier, config); // from its declared pool (src/data/safetyDescLines.js)
-    const wallNote = inst.hasWalls ? slot('walls', MODERATE_WALLS) : '';
+    const wallNote = inst.hasWalls && inst.hasGates ? slot('walls', MODERATE_WALLS) : ''; // AR-5b: a wall with no gate of record (F5's defence.gate) takes the band's no-walls branch: no line
     safetyDesc = tiny ? `${slot('tiny', TINY_MODERATE)}${wallNote}` : `${slot('opening', MIXED_OPENING)} ${slot(`force.${force}`, MIXED_FORCE[force])} ` + // UPKEEP-14 (f): no areas, paths or corners in a thorp or hamlet
       `${slot('corners', MIXED_CORNERS)}${wallNote}`;
   } else if (effectiveSafety >= 0.6) {
@@ -340,7 +340,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       inst.hasMilitia    ? 'The militia cannot maintain consistent coverage. They have other jobs to do.' :
       inst.hasMercenary  ? 'The mercenary company focuses on protecting those who pay them, not the general population.' :
                            'There is no meaningful guard presence.';
-    const wallNote = inst.hasWalls ? slot('walls', UNSAFE_WALLS) : '';
+    const wallNote = inst.hasWalls && inst.hasGates ? slot('walls', UNSAFE_WALLS) : ''; // AR-5b: as the Moderate band (a wall with no gate of record takes the no-walls branch)
     safetyDesc = `${slot('opening', UNSAFE_OPENING)} ${lawRef} ${hasStress('under_siege') ? lineText({ text: 'Inside the siege lines, people are advised to move in groups and keep valuables hidden.', needs: ['crisis: siege'] }) : slot('advice', UNSAFE_ADVICE)}${wallNote}`; // BAR5-SAFETY (LAW 5): no travellers come in under a siege
   } else {
     safetyLabel = 'Dangerous';

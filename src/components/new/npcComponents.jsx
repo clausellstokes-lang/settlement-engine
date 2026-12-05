@@ -1,4 +1,4 @@
-import CardVoice from '../primitives/CardVoice.jsx';
+import CardVoice from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { Fragment, useState, useMemo } from 'react';
 import { FS, MUTED, swatch } from '../theme.js';
@@ -24,7 +24,7 @@ import { institutionHouseLabel } from '../../domain/display/institutionDisplayNa
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
 import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
-import { cardInstitutionDoorOf } from '../../domain/people/cardDoor.js';
+import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
 import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf } from '../../domain/people/allegiance.js';
@@ -81,7 +81,7 @@ export function NPCCategoryGroup({
   pinnedIds,
   onTogglePin,
   canAuthorNpc = false,
-  settlement = null, // MERGE-CAR: the tab's own settlement, for the place-guarded honorific (A-11)
+  settlement = null, reader = false, // MERGE-CAR: the tab's own settlement, for the place-guarded honorific (A-11); AR-4: a reader's page
 }) {
   const [open, setOpen] = useState(true);
   const mobile = useIsMobile();
@@ -121,7 +121,7 @@ export function NPCCategoryGroup({
           pinnedIds={pinnedIds}
           onTogglePin={onTogglePin}
           canAuthorNpc={canAuthorNpc}
-          settlement={settlement}
+          settlement={settlement} reader={reader}
         />
       ))}
     </div>
@@ -241,7 +241,7 @@ export function NPCInlineCard({
   pinnedIds,
   onTogglePin,
   canAuthorNpc = false,
-  settlement: placeSettlement = null, // MERGE-CAR: the settlement the card is shown in (the tab's); the store's when absent
+  settlement: placeSettlement = null, reader = false, // MERGE-CAR: the settlement the card is shown in (the tab's); the store's when absent; AR-4: a reader's page (the players' page or the owner's preview of it)
 }) {
   // Tier 5.4 — manual prose editing. The save/revert handlers resolve only a
   // unique durable id at edit time, so duplicate legacy names and roster
@@ -292,13 +292,13 @@ export function NPCInlineCard({
   // ⛔ NO INFLUENCE DOTS (PAGE-1 CARD, F4, 2026-11-20): the header's ●/●●/●●● read the stored `influence`, a keyword
   // misread at birth (88.6% of the chair's 300 towns' cards one dot). The Standing row below says the record's fact.
   const mobile = useIsMobile();
-  const color = catColor(npc.category);
+  const shownCategory = cardCategoryShownOf(npc, reader), color = catColor(shownCategory); // AR-4: the category as the page may print it (none where the card withholds its role)
   const traits = normalizeNpcTraits(npc);
   // Bank edits declare a role archetype and goal facet. Preserve the NPC's richer
   // authored office/title while making the declared archetype visible, and only
   // humanize values that are known engine vocabulary so free-authored prose is
   // never rewritten at the presentation boundary.
-  const roleFacet = npcFacetOf(npc, 'role');
+  const roleFacet = npcFacetOf(shownCategory === npc.category ? npc : { ...npc, category: undefined }, 'role'); // AR-4: never inferred from a withheld category
   const roleArchetype = NPC_ROLE_ARCHETYPES.includes(roleFacet)
     ? humanizeNpcFacet(roleFacet)
     : '';
@@ -312,7 +312,7 @@ export function NPCInlineCard({
   // `role`/`title` (the title itself, M-1b) is not printed beside it; a DM's person keeps both.
   // MERGE-CAR: the place's coast picks the pool (A-11) — read from the settlement the card is SHOWN in (the tab's), the
   // store's when absent; the edit layer above keeps the live store record (its roster order resolves the edit's index).
-  const honorific = shownHonorificOf(npc, settlement, placeSettlement || settlement); // COHERENCE-POWERS-3 (F7): an empty seat's keeper
+  const honorific = shownHonorificOf(npc, settlement, placeSettlement || settlement) || cardRoleWordWithheldOf(npc, placeSettlement || settlement); // COHERENCE-POWERS-3 (F7): an empty seat's keeper; AR-17: a gendered honorific withheld (no sex in hand) leaves the card's own role word, as production's players' card printed it
   const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role)
     ? humanizeNpcFacet(npc.role)
     : (officeAsHeld(npc) || ''); // 127-33: printed through the door

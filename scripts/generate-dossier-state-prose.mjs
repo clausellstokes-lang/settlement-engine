@@ -658,6 +658,20 @@ const WORD_CORRECTIONS = Object.freeze([
   // CURE-119 (the tenth chair's G72 (5), replacing G70's wording): DS-ECO-1 COMBINATION C4 v8 said "being easy to reach" beside
   // "the roads are dangerous"; the gate knows a working trade route, not a safe road: "being well placed for trade", in place
   { pool: 'DS-ECO-1 :: COMBINATION C4: a low rung on a working approach', vid: 8, from: 'f67d750251eee21153a3aef8117a04529bc3019fb68ffa7dfca93f772fd8421c', to: 'ac6b5ec285eeb33f75a7693a2f414f1f1d764eb01957c421487c31a10c37cc13', ruling: 'G72' },
+  // FAITHCURE AR-8 (the fifteenth chair's ruling on ACCEPT B STOP 2, 2026-12-04: CURE, not a named limit): DS-FTH-4's eight
+  // lines that printed one faith's words (church, pulpit, crusaders) in every culture re-worded in place to the product's own
+  // culture-neutral words (the temple, the clergy, the faith, the rites), as point 127 words its culture-blind fallbacks
+  { pool: 'DS-FTH-4 :: FLAG: crusaderSynthesis', vid: 1, from: 'dac7d42ed1149cee2edb4fb902fc6dcc499a6218b5cea9db4bf9cbf802313dd8', to: 'bbacb40112e0a50928c874fc6b0b0b0c303b833082975da06d308bd75fb2ae40', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  { pool: 'DS-FTH-4 :: FLAG: crusaderSynthesis', vid: 2, from: '514c8db34d435d7a2b478dada6797f9518038833aa3e819be056adbf49c81505', to: 'e7f65489b189c8329ccc9b0cf6223a3f8f52f4626ac8f05fa9dda9b93edbfd35', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  { pool: 'DS-FTH-4 :: FLAG: heresySuppression: hunted', vid: 1, from: '248f68a589794067cb3eb044429343a39175b55701503c785059f541a88833d4', to: '0660a634f443974c0102d4c8b7519899af5e94d42652a4795b432296559c2d4e', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  { pool: 'DS-FTH-4 :: FLAG: heresySuppression: hunted', vid: 2, from: '009f169bc17f7ef916fcfdf48b99e259b336bb2711a51428c48ff687f8ee125e', to: 'f9cb8e0301c8bc628bfdfb42387d723e81ca053b3a251e7b4fc719df1f7a281f', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  { pool: 'DS-FTH-4 :: FLAG: heresySuppression: preached', vid: 1, from: '3d28361f7d0de22b7b4813497596a48487d475933b3729b530f3bde923f58291', to: 'a8304ef3e8fbf8cd6e9836b68f8ef96fd901d8b1dfeacf326b5db8a9424250a1', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  { pool: 'DS-FTH-4 :: FLAG: heresySuppression: preached', vid: 2, from: '6aebfed5bea976cc0fcd596ac499f94597cbd06345b101548a05bc8e59db040f', to: '25efc0689d57b8fcc622284d8ce4c22ed66f4e5b898437cfdea35bd739062aba', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  { pool: 'DS-FTH-4 :: FLAG: religiousFraud', vid: 2, from: '9622b65942cafccbff94d123f2dac3e699634ef23b73f6f45c16957d9b610670', to: '731d4c6cd7457ca2b6f1306a7e4e74c03dead709971ffb81ba558c1dba047534', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  { pool: 'DS-FTH-4 :: FLAG: mageTheocracy', vid: 1, from: 'd11364183b4138859e5839cc38a2ba9cf2455c9f9d3ff06d738ee71e8e15cd03', to: '9d2f957cbc75434f23dd06f71e832e441d702c9021a76c2e34d8e01ae7ebe314', ruling: 'FAITHCURE-AR8, the fifteenth chair, 2026-12-04' },
+  // FAITHCURE AR-8c (the fifteenth chair's ruling of 2026-12-04, 18:54 UTC: every pool of the war-and-faith document walked):
+  // DS-WAR-3 v2's "no parish books" (one faith's word, in every culture) re-worded in place to "no rolls of the faithful"
+  { pool: 'DS-WAR-3 :: *', vid: 2, from: 'be4dd6c0b90651ef8e29fee8f45a653efd5e5740d3ebf716ef0509359f17e5f9', to: 'c7cf5c9624f5f9a45a310af1db396b0f4c700d02c122eec2aa5d3b770bd4e8e6', ruling: 'FAITHCURE-AR8c, the fifteenth chair, 2026-12-04' },
 ]);
 
 async function readNumberingBaseline() {

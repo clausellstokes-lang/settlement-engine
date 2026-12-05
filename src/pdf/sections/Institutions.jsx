@@ -81,25 +81,15 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
       )}
 
       {/* ── Health header ────────────────────────────────────── */}
+      {/* PDF-CURE AR-16 (the fifteenth chair's ruling, 2026-12-04; ACCEPT A STOP-12), THE FALLBACK: the strip printed
+          "Impaired 0 · Degraded 0 · Vulnerable 0" in every PDF (the slice's `totals` count `inst.status`, which no birth
+          writes) beside an Institutions tab that tags houses from their services' chains (`InstitutionsTab.jsx ::
+          houseStatus` over `tabHelpers.js :: computeChainSets`, src/components, which the print may not import). The
+          strip prints what it can read and withholds the three counts. */}
       <StatStrip
         stats={[
           { label: 'Total', value: detailed.length },
           { label: 'Categories', value: categories.length },
-          {
-            label: 'Impaired',
-            value: s.totals?.impaired ?? 0,
-            tone: (s.totals?.impaired ?? 0) > 0 ? 'bad' : 'muted',
-          },
-          {
-            label: 'Degraded',
-            value: s.totals?.degraded ?? 0,
-            tone: (s.totals?.degraded ?? 0) > 0 ? 'warn' : 'muted',
-          },
-          {
-            label: 'Vulnerable',
-            value: s.totals?.vulnerable ?? 0,
-            tone: (s.totals?.vulnerable ?? 0) > 0 ? 'warn' : 'muted',
-          },
         ]}
       />
 

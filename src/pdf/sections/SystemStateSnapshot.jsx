@@ -26,7 +26,7 @@ import { causalBandWord, deriveCausalState, SYSTEM_VARIABLES } from '../../domai
 import { activeConditionWords, conditionsSentence } from '../../domain/display/conditionWords.js';
 import { foundationBandShown } from '../../domain/display/foundationBandShown.js';
 import { humanize } from '../lib/format.js';
-import { statusCase, tokenCase } from '../../domain/display/labelCase.js';
+import { statusCase, tokenCase } from '../../domain/display/labelCase.js'; import { dimensionLinesShown } from '../../domain/display/systemStateLinesShown.js'; // AR-2: the lines as the page prints them
 
 // Substrate band → tone color. Mirrors the screen's causal band coloring
 // (surplus/adequate green-ish, strained/critical/collapsed warm→red) so the
@@ -85,7 +85,7 @@ export function SystemStateSnapshot({ settlement, narrativeMode, vm, causalDetai
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: space.sm }}>
         {DIM_ORDER.map(key => (
-          <DimensionCard key={key} dimKey={key} dim={state[key]} />
+          <DimensionCard key={key} dimKey={key} dim={state[key]} settlement={vm?.active || settlement} />
         ))}
       </View>
 
@@ -161,9 +161,11 @@ function CausalSubstrate({ settlement, vm }) {
   );
 }
 
-function DimensionCard({ dimKey, dim }) {
+function DimensionCard({ dimKey, dim, settlement }) {
   const meta = DIM_META[dimKey];
   if (!dim || !meta) return null;
+  // AR-2: the drivers and risks as the page prints the record (the screen twin reads the same leaf)
+  const { drivers, risks } = dimensionLinesShown(dimKey, dim, settlement);
   const color = BAND_COLOR[dim.band] || palette.muted;
   // THE BAR DRAWS THE NUMBER IT PRINTS (see bands.js dimensionScaleNote): the run below is
   // `dim.value`, the same expression the figure beside the label reads, and the caption
@@ -204,20 +206,20 @@ function DimensionCard({ dimKey, dim }) {
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['7.5'], fontStyle: 'italic', marginBottom: 3 }}>
           {meta.desc}{scaleNote ? ` (${scaleNote})` : ''} {BAND_HINT[dim.band]}
         </Text>
-        {dim.drivers?.length > 0 && (
+        {drivers.length > 0 && (
           <View style={{ marginBottom: 2 }}>
             <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>DRIVERS</Text>
-            {dim.drivers.slice(0, 3).map((d, i) => (
+            {drivers.slice(0, 3).map((d, i) => (
               <Text key={i} style={{ ...type.body, fontSize: pt['7.5'], color: palette.ink, lineHeight: 1.4 }}>
                 • {d}
               </Text>
             ))}
           </View>
         )}
-        {dim.risks?.length > 0 && (
+        {risks.length > 0 && (
           <View>
             <Text style={{ ...type.label, color: palette.bad, fontSize: pt['7'] }}>RISKS</Text>
-            {dim.risks.slice(0, 3).map((r, i) => (
+            {risks.slice(0, 3).map((r, i) => (
               <Text key={i} style={{ ...type.body, fontSize: pt['7.5'], color: palette.ink, lineHeight: 1.4 }}>
                 • {r}
               </Text>
@@ -230,3 +232,6 @@ function DimensionCard({ dimKey, dim }) {
 }
 
 export default SystemStateSnapshot;
+
+// PDF-CURE AR-25b's riskShown moved, at the join (AR-25c), into domain/display/systemStateLinesShown.js :: dimensionLinesShown,
+// the one reader the screen's SystemStateBar and this card both print through.

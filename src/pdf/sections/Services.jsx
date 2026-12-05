@@ -32,7 +32,12 @@ import { serviceLabel } from '../../domain/display/servicesDisplay.js';
 // tabs' one leaf (domain/display/crisisStoppedRow.js): a pill, which prints no description, takes the leaf's word after
 // its name, as the Institutions tab's doors do; a chain's card leads with the leaf's mark; the chapter says once, under
 // its band, that its rows are of ordinary times. The words are the leaf's.
-import { markedOnPage, ordinaryTimesOnPage, stoppedWordOnPage } from '../lib/crisisMarksOnPage.js';
+import { markedOnPage, ordinaryTimesOnPage, stoppedWordOnPage, shortOnPage } from '../lib/crisisMarksOnPage.js';
+// PDF-CURE AR-14 (the fifteenth chair's ruling, 2026-12-04; ACCEPT A STOP-10): a service of the failed venture's house carries
+// the mark the owner's Services tab gives its row (the leaf's gate, `crisisStoppedRow.js :: rowShortOf`, in
+// `supplyStory.js :: ventureMarkText`'s words), and a mark that says the house sells nothing leaves the buyable figure.
+import { isVentureMark } from '../../domain/display/crisisStoppedRow.js';
+import { ventureMarkText } from '../../domain/facts/supplyStory.js';
 
 const SERVICE_CATEGORY_ORDER = [
   'lodging', 'food', 'equipment', 'magic', 'healing',
@@ -53,12 +58,30 @@ const SERVICE_CAT_TONE = {
   criminal: 'bad',
 };
 
+/**
+ * The venture marks that say the house sells nothing (AR-14): "Abandoned". The other mark `ventureMarkText` gives,
+ * "Failing", is a house still trading: its rows carry the mark and stay buyable.
+ */
+const UNBUYABLE_VENTURE_MARKS = new Set([ventureMarkText(/** @type {any} */ ({ venture: 'abandoned' }))]);
+
+/** The venture's mark the page gives this row, or null. @param {unknown} town @param {unknown} svc @returns {string | null} */
+function ventureMarkOnPill(town, svc) {
+  if (!svc || typeof svc !== 'object') return null;
+  const mark = shortOnPage(/** @type {any} */ (town), 'service', /** @type {any} */ (svc));
+  return isVentureMark(mark) ? /** @type {string} */ (mark) : null;
+}
+
+/** @param {unknown} town @param {unknown} svc */
+const buyableOnPage = (town, svc) => !UNBUYABLE_VENTURE_MARKS.has(/** @type {string} */ (ventureMarkOnPill(town, svc)));
+
 export function Services({ settlement, narrativeMode, vm, stateProse }) {
   const s = vm.services || {};
   const cats = SERVICE_CATEGORY_ORDER
     .map(k => ({ key: k, items: normalizeServiceList(s.available?.[k]) }))
     .filter(c => c.items.length > 0);
-  const total = cats.reduce((n, c) => n + c.items.length, 0);
+  // AR-14: the figure counts what can be bought; a category left with nothing buyable leaves the category count.
+  const buyableCats = cats.map((c) => c.items.filter((svc) => buyableOnPage(settlement, svc)).length).filter((n) => n > 0);
+  const total = buyableCats.reduce((n, k) => n + k, 0);
   const ordinaryLine = ordinaryTimesOnPage(settlement, [
     ...cats.flatMap((c) => c.items).filter((svc) => svc && typeof svc === 'object').map((svc) => /** @type {const} */ (['service', svc])),
     ...(s.activeChains || []).map((chain) => /** @type {const} */ (['chain', chain])),
@@ -70,7 +93,7 @@ export function Services({ settlement, narrativeMode, vm, stateProse }) {
         eyebrow="05"
         title="Services"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={`${total} buyable across ${cats.length} ${plural(cats.length, 'category', 'categories')}`}
+        sub={`${total} buyable across ${buyableCats.length} ${plural(buyableCats.length, 'category', 'categories')}`}
       />
 
       {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
@@ -164,9 +187,13 @@ function CategoryCard({ cat, town }) {
         <Text style={{ ...type.label_em, color: palette.ink, fontSize: pt['9'] }}>
           {tokenCase(stripZwnj(serviceLabel(cat.key)))}
         </Text>
-        <Text style={{ ...type.caption, color: palette.muted, marginLeft: 5, fontSize: pt['7.5'] }}>
-          {cat.items.length} option{cat.items.length === 1 ? '' : 's'}
-        </Text>
+        {/* AR-14c (the chair's ruling, 2026-12-04): the card's count follows the buyable figure; a card left with none
+            prints the section's own empty count ("0 options") over its marked rows */}
+        {((n) => (
+          <Text style={{ ...type.caption, color: palette.muted, marginLeft: 5, fontSize: pt['7.5'] }}>
+            {n} option{n === 1 ? '' : 's'}
+          </Text>
+        ))(cat.items.filter((svc) => buyableOnPage(town, svc)).length)}
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
         {cat.items.map((svc, i) => {
@@ -192,7 +219,8 @@ function CategoryCard({ cat, town }) {
           }
           return (
             <Pill key={`svc-${cat.key}-${i}`} tone={tone}>
-              {((word) => (word ? `${svcLabel(svc)} (${word})` : svcLabel(svc)))(svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null)}
+              {/* AR-14: after the door word, the venture's mark the page gives the row, in its words */}
+              {((word) => (word ? `${svcLabel(svc)} (${word})` : svcLabel(svc)))([svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)].filter(Boolean).join(', ') || null)}
             </Pill>
           );
         })}
@@ -242,7 +270,7 @@ function ChainCard({ chain, town, instNames = [] }) { const shown = chainPrintNa
 
   const meta = [
     chain.needLabel ? { label: 'NEED', value: chain.needLabel } : null,
-    chain.exportable ? { label: 'EXPORT', value: 'yes' } : null,
+    onCard.exportable ? { label: 'EXPORT', value: 'yes' } : null, // PDF-CURE AR-14b: the card's chain (`chainAsShown`), not the stored one
     // "BY local resource" left (B4, 2026-11-09): the engine's activation flag; the flow line names the resource.
   ].filter(Boolean);
 

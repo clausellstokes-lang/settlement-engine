@@ -147,9 +147,12 @@ describe('(c) canonical at zero: a seedless call prints today\'s line in every c
         const p = generateSafetyProfile(config, tier, institutions); // no active stream: seedless
         const d = defenceOf({ institutions });
         const walls = d.walls;
+        // AR-5b (CLOSE 2, the chair's ruling of 2026-12-04): the walls line is drawn only where the gate stands (F5's
+        // defence.gate); a gateless wall takes the band's no-walls branch. The branch names (`+walls`) are unchanged.
+        const gatedWalls = walls && d.gate;
         let kind = null; let want = null;
         if (p.safetyLabel === 'Moderate') {
-          const wallNote = walls ? TODAY.moderateWalls : '';
+          const wallNote = gatedWalls ? TODAY.moderateWalls : '';
           if (['thorp', 'hamlet'].includes(tier)) { kind = `moderate.tiny${walls ? '+walls' : ''}`; want = `${TODAY.tiny}${wallNote}`; }
           else {
             const force = d.garrison ? 'garrison' : d.watch ? 'watch' : d.militia ? 'militia' : 'none';
@@ -157,7 +160,7 @@ describe('(c) canonical at zero: a seedless call prints today\'s line in every c
             want = `A mix of safer and more exposed areas. ${TODAY.force[force]} the main paths; quieter spots after dark carry genuine risk. Residents know which corners to avoid.${wallNote}`;
           }
         } else if (p.safetyLabel === 'Unsafe' && d.garrison) {
-          kind = `unsafe.garrison${walls ? '+walls' : ''}`; want = `${TODAY.unsafe}${walls ? TODAY.unsafeWalls : ''}`;
+          kind = `unsafe.garrison${walls ? '+walls' : ''}`; want = `${TODAY.unsafe}${gatedWalls ? TODAY.unsafeWalls : ''}`;
         }
         if (!kind) continue;
         seen.add(kind);

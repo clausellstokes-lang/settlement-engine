@@ -7,12 +7,12 @@
 import { powerNameWithArticle, powerSentenceName } from '../../domain/display/powerSentenceName.js'; // NAMES-1 (CN1): a power named in a standing sentence takes its article
 import { pluralPowerName } from '../../domain/display/governanceAccount.js';
 import { powerLabelOf, seatHolderApartOf, seatHolderLineOf, seatHolderLinesOf, seatHolderRelationLineOf, tieReadsBought } from '../factionDynamics.js'; // SEAT-10 U6 (CS12, W3): the holder apart, and its line; 13G (N97): the relation rows read bought, their one definition beside the rows' builders
-import { seatIsCouncil, withoutSeatAccess } from './claimStanding.js';
+import { NOBLE_STILL_AHEAD, seatIsCouncil, withoutSeatAccess } from './claimStanding.js'; // FAITH-CURE AR-13c: the noble rank note, one home
 import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
-import { seatsByHolder } from '../../domain/seat/seatLaw.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law
+import { seatsByHolder } from '../../domain/seat/seatLaw.js'; import { membersByRank } from '../../domain/people/membership.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law; FAITH-CURE AR-13b: and the form's roster (one line, so no cited line moves)
 
 // BAR8-K-POWERS (rule 13g, the audit's C21547; BRIEF-BAR8 K-POWERS 1): THE GUARD AND THE GUILD'S NOTE READS THEIR TIE. Where
 // the governing seat is itself a criminal power (a purchased council: "Shadow Senate", "Corrupt Council"), the hall-capture
@@ -294,7 +294,7 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
                 ? (merchantRivalForNoble.faction === 'Merchant Guilds' ? 'The merchant guilds now have more say' : merchantAheadSaid(merchantRivalForNoble) + ' more say now') + ': the noble families keep their titles, their land and their precedence, but the money has moved.' // BAR6-POWERS (10f-weight, C110252): it names the power it weighed (the old words, byte for byte, where that is the Merchant Guilds)
                 : merchantRivalForNoble.power > power
                   ? 'The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down.'
-                  : 'Still ahead of merchant interests in real influence, for now. They know the gap is narrowing and are arranging marriages accordingly.';
+                  : NOBLE_STILL_AHEAD;
             standing = standing ? standing + ' ' + nobleMerchantNote : nobleMerchantNote;
           }
         }
@@ -421,7 +421,10 @@ export function settleSeatHolderToRecord(record) {
   for (const row of Array.isArray(ps.factionRelationships) ? ps.factionRelationships : []) {
     if (row && Array.isArray(row.pair) && row.pair.includes(apart.form.faction) && row.pair.includes(apart.holder.faction)) row.narrative = relation;
   }
-  const own = seatHolderLineOf('standing', apart, seed);
+  // FAITH-CURE AR-13b: does any of the holder's members sit on the form's roster (`membersByRank`, the ruling three's reader)
+  const council = new Set(membersByRank(record.npcs, apart.form.faction));
+  const seated = membersByRank(record.npcs, apart.holder.faction).some((card) => council.has(card));
+  const own = seatHolderLineOf('standing', apart, seed, { seated });
   const desc = withoutSeatAccess(String(apart.holder.desc || ''));
   // one row a seat: the power step's W3 or W3v (drawn off the step's stream seed) gives way to the record's, else the rank line, else appended
   const written = [...seatHolderLinesOf('standing', apart), ...seatHolderLinesOf('standingVacant', apart)].find((line) => desc.includes(line));

@@ -84,7 +84,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
           { label: 'Readiness', value: statusCase(d.readiness?.label) },
           // ⛔ NO "Score avg" (COHERENCE-UPKEEP-7, the chair's ruling W4): the mean of the five scores says how the rating is worked out.
           { label: 'Safety', value: statusCase(d.safetyLabel) },
-          { label: 'Watch to population', value: smart(d.safetyRatio) },
+          // ⛔ NO "Watch to population" (PDF-CURE AR-22, the fifteenth chair's ruling, 2026-12-04): the figure is safetyProfile's order-keeping strength over criminal strength, not a head count; the Overview's cure (`Overview.jsx :: enforcementWords`), the stat absent.
           { label: 'Food resilience', value: smart(d.foodResilience) },
         ]}
       />

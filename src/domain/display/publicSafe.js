@@ -461,6 +461,18 @@ export function publicVeiledRecordOf(settlement) {
       return bare;
     });
   }
+  // AR-1 (the fifteenth chair's ruling, 2026-12-04): a card's `memberships` as the projection's card rule publishes them
+  // (publicCard: the key only where the card's house is public, and then only the entries the veil bit lets out), so a
+  // reader of this record finds in the powers exactly the people the players' page shows there.
+  if (Array.isArray(out.npcs)) {
+    out.npcs = out.npcs.map((card) => {
+      if (!card || typeof card !== 'object' || Array.isArray(card) || !Object.hasOwn(card, 'memberships')) return card;
+      const c = /** @type {Record<string, unknown>} */ (card);
+      const { memberships, ...rest } = c;
+      const shown = isNpcKeyPublic(c, 'memberships') ? publicMembershipsOf(memberships) : undefined;
+      return shown === undefined ? rest : { ...rest, memberships: shown };
+    });
+  }
   return out;
 }
 
@@ -627,6 +639,11 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
   if (Array.isArray(clean.npcs)) {
     clean.npcs = clean.npcs.map(publicCard).filter(npc => npc.name || npc.role);
   }
+  // THE LEDGER LEAK CURE's carries (LL-5, LL-9 (b), LL-10; supabase/migrations/204, re-laid by 214) run HERE,
+  // on the projection BEFORE the root pass (CLOSE 2, CL-2): each carry compares like with like (a served copy
+  // with the record's own unmasked words), and the root pass below runs over its RESULT, so what a carry wrote
+  // is masked, withheld or dropped as any other leaf is. 214's sanitizer twin places it alike.
+  carryCanonicalWords(/** @type {PlainRecord} */ (clean), settlement);
   result = publicVeilPass(clean, hiddenPowerNamesOf(src), veiledCardIdsOf(src));
   }
 
@@ -666,9 +683,9 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
   // never when. A second home of an entity (a house filed again under the defence profile,
   // a person again on a faction roster or a tie, the crisis again under `stressors`)
   // carries its canonical entity's CURRENT words, so an edit that reached one home cannot
-  // leave the generated words readable in the other. `full: true` is untouched by rule.
+  // leave the generated words readable in the other: those carries ran on the projection,
+  // before its root pass (above). `full: true` is untouched by rule.
   if (!full) {
-    carryCanonicalWords(/** @type {PlainRecord} */ (result), settlement);
     pruneUserEdits(result, { bare: true });
   }
 

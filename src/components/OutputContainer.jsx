@@ -729,7 +729,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           {!readOnly && <Suspense fallback={null}><DeityAssignmentPanel /></Suspense>}
         </>
       );
-      case 'substrate':  return <SubstrateTab settlement={s} />;
+      case 'substrate':  return <SubstrateTab settlement={s} reader={publicDossier || playerView} />;
       // STRIP-1: the `map` case is REMOVED with the tab (owner ruling, ODQ §725).
       // BUILD-T2 (T2-15): the magic-dependence block moves here from Outlook, so the audience
       // gate arrives from the router like every other desk-bearing tab's.

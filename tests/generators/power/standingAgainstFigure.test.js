@@ -70,19 +70,25 @@ describe('(b) a rival of the density law carries its own standing, never its hos
   // description is general to its kind (rivalDescOf gives it none): it is minted with its host's description AND standing, and
   // the settle must give it its own. Here the host's sentence differs from the rival's own settled one, so the host's on the rival
   // is the fault the claim forbids; the anchor is the shared description, present with the path cut or not.
-  it('rw3-metropolis-calm-9: The Commercial Circle (a rival of Merchant Guilds) does not read its host\'s standing sentence', () => {
-    const s = born('rw3-metropolis-calm-9');
-    const circle = s.powerStructure.factions.find((f) => f.faction === 'The Commercial Circle');
-    const host = s.powerStructure.factions.find((f) => f.faction === 'Merchant Guilds');
-    expect(circle?.contestsNiche, 'premise: the circle is the density law\'s rival').toBe('Merchant Guilds');
+  // RE-PICKED 2026-12-04 BY MEANING (FAITH-CURE AR-13c, the fifteenth chair's rulings of 19:57 and 21:22 UTC): in
+  // rw3-metropolis-calm-9 the rival (The Commercial Circle) HOLDS the Grand Council's seat, and the anchor, the host's general
+  // description "Merchants trade here in number but carry little weight in how the place is run", is a line the power that
+  // holds the seat is no longer told (claimStanding.js :: settleArcaneToPractitioners). Measured before the move: with the
+  // settle's host path cut (`const host = null;` in rosterText.js :: settleStandingToRoster) that town's arm stayed GREEN at
+  // 44ae1dda5 (the seat law's holder line replaces the rank line either way), so it no longer guarded its claim. The claim moves
+  // to a rival that does not hold the seat: rw3-city-calm-11, The Merchant Bloc (a rival of Craft Guilds), which keeps its
+  // host's general description and settles its own standing; with the path cut it carries its host's "worth buying" line, and
+  // this arm reds.
+  it('rw3-city-calm-11: The Merchant Bloc (a rival of Craft Guilds) does not read its host\'s standing sentence', () => {
+    const s = born('rw3-city-calm-11');
+    const circle = s.powerStructure.factions.find((f) => f.faction === 'The Merchant Bloc');
+    const host = s.powerStructure.factions.find((f) => f.faction === 'Craft Guilds');
+    expect(circle?.contestsNiche, 'premise: the bloc is the density law\'s rival').toBe('Craft Guilds');
     const HOSTS = 'Close enough to the two above that their support is worth buying';
     expect(String(host?.desc), 'premise: the host carries its own standing sentence').toContain(HOSTS);
-    expectAbsentWithAnchor(String(circle.desc), HOSTS, 'Merchants trade here in number but carry little weight in how the place is run',
+    expectAbsentWithAnchor(String(circle.desc), HOSTS, 'The trades regulate their own production and apprenticeships; a reliable secondary presence in civic life',
       'the rival keeps its host\'s general description, never its host\'s standing');
-    // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the rival holds the seat lit, and its own standing is the
-    // seat law's holder line (was "They have a say on only a few matters"); no rw3-metropolis-calm of 0..499 but this one seats a
-    // rival of Merchant Guilds with the host's general description beside the host's "worth buying" line
-    expect(String(circle.desc), 'the rival\'s own settled standing').toContain('They are the ones who sit in the Grand Council, and its word is theirs');
+    expect(String(circle.desc), 'the rival\'s own settled standing').toContain('The craft guilds currently carry more weight than they do');
   }, 60_000);
 });
 

@@ -2441,7 +2441,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "war: peace"
           ],
-          "text": "{settlement} keeps no muster lists and no parish books: it is fighting no one, and faith is a private matter here.",
+          "text": "{settlement} keeps no muster lists and no rolls of the faithful: it is fighting no one, and faith is a private matter here.",
           "slots": [
             "settlement"
           ],
@@ -6492,7 +6492,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
             "garrison",
             "institution: temple"
           ],
-          "text": "In {settlement} the church has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men who call themselves crusaders.",
+          "text": "In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men sworn to defend it.",
           "slots": [
             "settlement"
           ],
@@ -6504,7 +6504,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
             "garrison",
             "institution: temple"
           ],
-          "text": "Soldiers in {settlement} keep the faith's feast days like crusaders, and the priests' word carries the weight of the garrison behind it.",
+          "text": "Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the priests' word carries the weight of the garrison behind it.",
           "slots": [
             "settlement"
           ],
@@ -6517,7 +6517,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "The church in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced from the pulpit and handed to the authorities.",
+          "text": "The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the rites and handed to the authorities.",
           "slots": [
             "settlement"
           ],
@@ -6526,9 +6526,10 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "watch",
           "marks": [
-            "institution: temple"
+            "institution: temple",
+            "magic"
           ],
-          "text": "The church in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring armed men to the door in the faith's name.",
+          "text": "The temple in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring armed men to the door in the faith's name.",
           "slots": [
             "settlement"
           ],
@@ -6548,7 +6549,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "watch",
           "marks": [
-            "colour"
+            "magic"
           ],
           "text": "A charm worked in the open at {settlement} is reported before nightfall, and whoever worked it is shunned by the faithful.",
           "slots": [
@@ -6572,9 +6573,10 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "newcomer",
           "marks": [
-            "institution: temple"
+            "institution: temple",
+            "magic"
           ],
-          "text": "The church in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be reported to the priests.",
+          "text": "The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be reported to the priests.",
           "slots": [
             "settlement"
           ],
@@ -6583,9 +6585,10 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "local",
           "marks": [
-            "institution: temple"
+            "institution: temple",
+            "magic"
           ],
-          "text": "Magic is called heresy from {settlement}'s pulpit, and folk of the faith who know a charm or two keep it to themselves.",
+          "text": "Magic is called heresy at {settlement}'s rites, and folk of the faith who know a charm or two keep it to themselves.",
           "slots": [
             "settlement"
           ],
@@ -6594,7 +6597,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "local",
           "marks": [
-            "colour"
+            "magic"
           ],
           "text": "The faithful at {settlement} hold that magic offends their faith, and a neighbour who works it is talked about, though not yet turned in.",
           "slots": [
@@ -6605,7 +6608,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "street",
           "marks": [
-            "colour"
+            "magic"
           ],
           "text": "Children at {settlement} are taught that spellwork is heresy, and they learn to look away from anyone who does it.",
           "slots": [
@@ -6642,7 +6645,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
           "marks": [
             "institution: temple"
           ],
-          "text": "Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The church and the town's thieves share what their faith pays.",
+          "text": "Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The temple and the town's thieves share what their faith pays.",
           "slots": [
             "settlement"
           ],
@@ -6653,9 +6656,10 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "official",
           "marks": [
-            "institution: temple"
+            "institution: temple",
+            "magic"
           ],
-          "text": "Priests and mages in {settlement} share authority: the church blesses the mages' work, and the mages' learning serves the faith.",
+          "text": "Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves the faith.",
           "slots": [
             "settlement"
           ],
@@ -6664,7 +6668,8 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         {
           "angle": "local",
           "marks": [
-            "institution: temple"
+            "institution: temple",
+            "magic"
           ],
           "text": "In {settlement} the priests and the mages are hard to tell apart: the faith's rites use spellcraft, and the mages keep the feast days.",
           "slots": [

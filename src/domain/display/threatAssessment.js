@@ -40,7 +40,7 @@ import { laidByBeforeCrisis } from './prosperityInCrisis.js';
 import { standingDefenseForces } from '../institutions/defenseInstitutionBuckets.js';
 import { clergyHouseStands } from './clergyHouse.js';
 import { crisisOf } from '../facts/crisisKind.js';
-import { safetyShownOf } from './safetyShown.js'; // PAGE-1 SAFETY: the label's one reader (a reader's read: the label alone)
+import { safetyShownOf } from './safetyShown.js'; import { factsOf } from '../facts/factsOf.js'; import { atomHolds } from '../facts/factVocabulary.js'; // PAGE-1 SAFETY: the label's one reader (a reader's read: the label alone); AR-7: the desk's prosperity reader
 
 /**
  * A HOUSE WITH CLERGY STANDS (EXPORTS-B1, the chair's ruling C on EXPORTS-MEASURE-1 B1): its one home is
@@ -333,7 +333,10 @@ export function buildThreatAssessment(r) {
 
   const intColor = bandBarColor(scoreBand(scores.internal || 0)); // C-L7 (UPKEEP-9): the band its row prints
   const sl = safetyShownOf(r).label || 'Moderate';
-  let intA = 'Internal security: ' + sl + '. ';
+  // AR-6 (the chair's ruling of 2026-12-04; the lead-in for the owner's veto list, "Internal security: " -> "Safety: "): the
+  // line prints the SAFETY label, so its lead-in names that measure in the product's own word for it (the Overview's and the
+  // Defense section's "Safety" row), never the readiness row's name it sits under.
+  let intA = 'Safety: ' + sl + '. ';
   // TAIL-DISPLAY-CIVIC-2 (READ-ALL-3 29824): a plain "Dangerous" is the crime ratio's own band and names its danger; a
   // label that names its cause after a dash ("Dangerous — Monster Threat", "— Plague Conditions") has named it, and
   // "organised crime" beside it named another (the governance account's law, `governanceAccount.js :: adverseSafetyWord`).
@@ -367,6 +370,13 @@ export function buildThreatAssessment(r) {
   // the crisis named by the two-label sentence's own home (COHERENCE-UPKEEP-7, the third read's 1b-M3).
   const laid = laidByBeforeCrisis(r);
   const laidClause = laid ? `, ${laid}` : '';
+  // AR-7 / AR-7b (the chair's rulings of 2026-12-04; for the owner's veto list): the defense desk's own prosperity reader (its
+  // row's mark "prosperity: ≥ prosperous", read through factsOf). Where it holds, the page calls the town well off and the
+  // desk's drawn row sentence already says so in the print's section 10, so no lead that denies the money prints here: the
+  // denying clause is withheld and the rest of the line printed (the fallback where nothing else is left).
+  const wellOff = money === 'late' || money === 'none'
+    ? atomHolds('prosperity: ≥ prosperous', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
+    : false;
   if (money === 'long') {
     econA = `Money enough to ride out a long crisis${laidClause}: emergency measures can be paid for, and `
       + (hasGarrison ? 'the garrison kept paid' : force ? 'the defenders kept paid' : 'the place kept going')
@@ -375,12 +385,14 @@ export function buildThreatAssessment(r) {
     econA = `Money enough for a short crisis${laidClause}; a long one would start eating the reserves within months.`;
   } else if (money === 'late' && !force) {
     // EXPORTS-B1 (the chair's ruling C): where no force stands there are no defenders to pay late (new words: the owner's veto).
-    econA = 'Money is already short; a long crisis would empty the reserves.';
+    econA = wellOff ? 'A long crisis would empty the reserves.' : 'Money is already short; a long crisis would empty the reserves.'; // AR-7
   } else if (money === 'late') {
-    econA = 'The defenders are already paid late; a long crisis would empty the reserves and '
+    const lateLine = 'The defenders are already paid late; a long crisis would empty the reserves and '
       + (hasGarrison ? 'wear out the garrison\'s patience.' : 'wear down the people who defend the place.');
+    const rest = lateLine.slice(lateLine.indexOf('; ') + 2); // AR-7b: the late pay withheld, the rest of the line kept
+    econA = wellOff ? `${rest.charAt(0).toUpperCase()}${rest.slice(1)}` : lateLine;
   } else {
-    econA = 'There is no money to meet a crisis; any lasting trouble would find nothing to spend.';
+    econA = wellOff ? 'A long crisis would empty the reserves.' : 'There is no money to meet a crisis; any lasting trouble would find nothing to spend.'; // AR-7b: the fallback
   }
   result.push({
     label: 'Economic Survival',

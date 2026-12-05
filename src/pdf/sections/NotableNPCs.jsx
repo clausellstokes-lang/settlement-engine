@@ -28,6 +28,8 @@ import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
 import { ProseText } from '../primitives/ProseText.jsx';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
+// PDF-CURE AR-25a: a stored goal's raw resource key prints as its label (the read, not the birth)
+import { resourceKeysInLine } from '../../domain/display/resourceKeysInLine.js';
 
 /**
  * TextRow — Label · prose value pair, but the value is rendered as plain
@@ -229,7 +231,7 @@ function FullCard({ npc, index, voices = null }) {
       {/* Personality and motivation — labeled prose blocks. X-48: no look, voice or tell. */}
       <View style={{ marginTop: 4 }}>
         <TextRow label="PERSONALITY" value={npc.personality} multiline />
-        <TextRow label="MOTIVATION"  value={npc.motivation}  multiline index={index} />
+        <TextRow label="MOTIVATION"  value={resourceKeysInLine(npc.motivation)}  multiline index={index} />
         <TextRow label="HOW THEY DEAL" value={npc.dealing} multiline />
       </View>
 
@@ -409,7 +411,7 @@ function CompactCard({ npc, index, voices = null }) {
       {npc.motivation && (
         <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, marginTop: 2, lineHeight: 1.3 }}>
           <Text style={{ color: palette.faint }}>Motive: </Text>
-          {safe(npc.motivation)}
+          {safe(resourceKeysInLine(npc.motivation))}
         </Text>
       )}
       {/* VERIFIER N6 (X-2): the compact card's two hooks print in the Plot Hooks chapter only. */}

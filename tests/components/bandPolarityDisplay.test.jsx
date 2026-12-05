@@ -18,6 +18,13 @@ import { render, cleanup } from '@testing-library/react';
 import { SystemStateGrid } from '../../src/components/settlement/SystemStateBar.jsx';
 import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 
 afterEach(cleanup);
 
@@ -158,4 +165,43 @@ describe('SubstrateTab — the Causes tab names the problem, not its opposite', 
     // its health-oriented score is 0 and it belongs ahead of legitimacy.
     expect(crimeIndex).toBeLessThan(legitimacyIndex);
   });
+});
+
+/**
+ * AR-3 (the fifteenth chair's ruling of 2026-12-04, shape (b)): THE TWO ROWS PRINT ONLY WHERE THE PAGE'S RECORD CARRIES
+ * THEIR INPUT. On a reader's page (`reader`) the Foundations print Criminal opportunity and Law & order only where the
+ * page's own record carries the input both read (`display/foundationInputShown.js :: foundationRowsWithheld`); every
+ * other row prints as before, and the owner's page prints all of them.
+ * The births: the Create page's dials, five towns (a city, a city, a city, a thorp, a metropolis), the party link's page
+ * built as `lib/gallery.js` builds it.
+ */
+describe('AR-3 · the two rows print only where the page\'s record carries their input', () => {
+  const AR3 = Object.freeze([['pagecure-create-48', 'city'], ['pagecure-create-60', 'city'], ['pagecure-create-67', 'city'],
+    ['pagecure-create-77', 'thorp'], ['pagecure-create-124', 'metropolis']]);
+  const TWO = ['Criminal opportunity', 'Law & order'];
+  /** @returns {Record<string, string>} each row's label -> its printed word */
+  const rowsOf = (record, reader) => {
+    const { container } = render(<SubstrateTab settlement={record} reader={reader} />);
+    const rows = Object.fromEntries([...container.querySelectorAll('[data-substrate-row]')].map((r) => [r.querySelector('span')?.textContent || '', r.querySelector('[data-band]')?.textContent || '']));
+    cleanup();
+    return rows;
+  };
+  for (const [seed, tier] of AR3) {
+    it(`${seed} (${tier}): the players' page prints every other row as the owner's, and not the two`, async () => {
+      await loadGenerationLawPayloads();
+      const owner = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, _randomizePriorities: true }), null, { seed, customContent: {} });
+      const page = projectShareVeil(toPublicSafe(withPublicProse(owner, composePublicProse(owner))), writeShareVeil({}, []));
+      const own = rowsOf(owner, false);
+      for (const label of TWO) expect(own[label], `the owner's page prints ${label}`).toBeTruthy();
+      const players = rowsOf(page, true);
+      for (const label of TWO) expect(players[label], label).toBeUndefined();
+      const others = Object.keys(own).filter((label) => !TWO.includes(label));
+      expect(others.length, 'anchored: the other rows').toBeGreaterThan(10);
+      for (const label of others) expect(players[label], label).toBe(own[label]);
+      // a page whose record carries the input (a share whose owner opened that block) prints the owner's grades
+      const opened = toPublicSafe(owner);
+      const read = rowsOf(opened, true);
+      for (const label of TWO) expect(read[label], `${label} with its input`).toBe(own[label]);
+    }, 60_000);
+  }
 });

@@ -179,3 +179,18 @@ export function supportedFactionArchetypes() {
 }
 
 import { governmentMatchName } from '../data/governmentNameAliases.js';
+
+/**
+ * THE ARCHETYPE OF A PRINTED NAME (AR-4, the fifteenth chair's rulings (A') and (A'') of 2026-12-04): the chip a reader's
+ * page prints for a power the veil classes as veiled (`people/cardVeil.js :: isVeiledPower`), read from the name exactly as
+ * the page prints it, and from nothing else (no category, no stored kind). A name the bought hall's table holds
+ * (`data/boughtHallNames.js :: boughtHallOldName`, read) is a civic hall's plain name, and reads as an unveiled power of
+ * that name and its civic category reads (the government category: `CATEGORY_MAP.government`), never as its old name;
+ * every other name reads by the name rules. Every other row, and every other caller, keeps `factionArchetype`.
+ * @param {unknown} name the power's name as printed @returns {string} one of FACTION_ARCHETYPES.*
+ */
+export function printedNameArchetypeOf(name) {
+  const printed = typeof name === 'string' ? name : '';
+  if (boughtHallOldName(printed)) return CATEGORY_MAP.government;
+  return inferFromText(printed, factionCatalogArcaneTag(printed));
+}

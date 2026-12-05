@@ -116,7 +116,7 @@ export function cultureTrueFaceOfRole(card) {
 export function honorificSexOf(card) {
   const c = /** @type {Record<string, any> | null} */ (card && typeof card === 'object' ? card : null);
   const face = c?.institution?.title;
-  if (typeof face !== 'string' || !Object.hasOwn(HOLDER_TITLE_FORMS, face)) return c?.gender;
+  if (typeof face !== 'string' || !Object.hasOwn(HOLDER_TITLE_FORMS, face)) return c?.gender ?? SEX_NOT_IN_HAND; // AR-17: a card that carries no sex says so
   const forms = HOLDER_TITLE_FORMS[face]; const t = c?.title;
   if (forms.female && t === forms.female) return 'female';
   if (forms.male && t === forms.male) return 'male';
@@ -149,3 +149,11 @@ const FORM_RE = new RegExp(`\\b(${[...FORM_TO_FACE.keys()].sort((a, b) => b.leng
 export function titleWordKey(text) {
   return String(text ?? '').replace(FORM_RE, (m) => FORM_TO_FACE.get(m.toLowerCase()) ?? m);
 }
+
+/**
+ * AR-17 (the fifteenth chair's ruling of 2026-12-04; it ends 127-15 (3)'s deferral for the PLAYERS' PRINT): the answer
+ * `honorificSexOf` gives for a card outside the table that carries no sex (a players' card: the projection gives it none).
+ * The honorific's reader then prints the pool's sex-neutral form, or nothing (`faceHonorifics.js :: honorificOfTitle`),
+ * never the man's half. Every other reader of the answer treats it as it treated an absent one.
+ */
+export const SEX_NOT_IN_HAND = 'not-in-hand';

@@ -214,7 +214,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const csd = criminalStructureOf(r, crimeVeiled);
   const crimStructure = csd?.key || null;
   // The organized-ring note as the owner's seed drew it (VEIL-FIX R3): projected on a shared page.
-  const csdNote = criminalRingNoteRead(r, csd, { publicDossier });
+  const csdNote = criminalRingNoteRead(r, csd, { publicDossier, playerView });
   // THE DEFENSE DESK, its eight lenses read ONCE through the one caller. THE PUBLIC BRANCH
   // (STYLE-RULINGS-2 B10(a), SW-B7b): a shared page prints the lenses the owner's player view
   // drew here, shipped at the owner's save (`defense:<lens>`); an unstamped record is SILENT at
@@ -317,7 +317,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // safetyRatio stays a live derivation — only this display of it is retired.
   // PAGE-1 SAFETY (F3a; the chair's ruling of 11:24): the born label through its one reader, and on the OWNER'S page the
   // line beside it where the law stands two or more steps away or the record holds what the label could not see (the
-  // Threat row's "Internal security" names the same label on this tab, so this banner's line answers for the tab, and the
+  // Threat row's "Safety" line (AR-6) names the same label on this tab, so this banner's line answers for the tab, and the
   // section opens on the owner's page wherever there is a line; the qualifier is null for every reader, so theirs is as was).
   const safetyShown = safetyShownOf(r, safetyAudienceOf({ publicDossier: publicDossierPassed, playerView: playerViewPassed }));
   const safetyLabel = safetyShown.label || '';

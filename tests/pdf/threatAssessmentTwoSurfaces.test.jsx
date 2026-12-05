@@ -110,8 +110,11 @@ describe('the threat assessment speaks of clergy and defenders only where they s
     expect(pdf['Disasters & Famine']).toContain(CLERGY);
   }, 120000);
 
-  test('no defenders paid late where no force stands: the twin prints (r2r-thorp-0, r2r-thorp-14)', () => {
-    const failures = collectSeedFailures(['r2r-thorp-0', 'r2r-thorp-14'], (seed) => {
+  // RE-KEYED BY IDENTITY 2026-12-04 (CLOSE 2, the chair's AR-7): r2r-thorp-0 reads well off by the defense desk's prosperity
+  // reader, so its late-money line now withholds the "Money is already short" clause (tests/domain/threatEconomicProsperity);
+  // the claim stands on r2r-thorp-3, the next thorp of the same shape (no force, money late, not well off).
+  test('no defenders paid late where no force stands: the twin prints (r2r-thorp-3, r2r-thorp-14)', () => {
+    const failures = collectSeedFailures(['r2r-thorp-3', 'r2r-thorp-14'], (seed) => {
       const { town, tab, pdf } = surfaces(seed);
       expect(forceStands(town), `${seed} anchored: no force stands`).toBe(false);
       for (const [side, rows] of [['tab', tab], ['pdf', pdf]]) {

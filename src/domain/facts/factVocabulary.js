@@ -265,6 +265,8 @@ export const ROUTE_WORDS = Object.freeze(['road', 'river', 'port', 'crossroads',
  * @property {{ kept?: boolean, paid?: boolean, volunteers?: boolean }} [orderForce] BAR6-CRIME: `orderForce.js :: orderForceOf`
  * @property {string} [prosperity]
  * @property {Readonly<Record<string, boolean>>} [office] DAILY-3 B3 L8: `officeForms.js :: officesOf`, office key -> holds
+ * @property {'hunted'|'preached'|null} [heresy] FAITH-CURE AR-10: `heresyStance.js :: heresyStanceOf`
+ * @property {boolean} [magicPractitioner] FAITH-CURE AR-15b: `magicReliance.js :: magicPractitioners`
  */
 /**
  * @typedef {object} Dimension
@@ -316,6 +318,10 @@ export const FACT_DIMENSIONS = Object.freeze({
   // (its house on the live roster, never an "Access to" row) whose catalogue row tends the sick (`facts/sickCare.js ::
   // sickCareOf`). A line that says no healer stands here excludes it.
   'sick care': dim({ shape: 'presence', home: 'sickCare', reader: (f) => bool(f.sickCare) }),
+  // FAITH-CURE AR-15b (the fifteenth chair's grant of 2026-12-04, on ACCEPT A STOP-18): someone here works magic, by the
+  // Defense tab's Arcane Support row's own census (`magicReliance.js :: magicPractitioners`: "No arcane practitioners on the
+  // rolls" where it holds none). A line that speaks of people who work magic HERE needs it.
+  'magic practitioner': dim({ shape: 'presence', home: 'magicPractitioner', reader: (f) => bool(f.magicPractitioner) }),
   // COHERENCE-AGREE-4 (2026-11-12, the chair's ruling on STOP 3): a court sits, and somewhere holds the guilty —
   // two facts, each the defence home's own atom (`defence.js :: court`, `prison`), so a line naming one
   // and not the other declares both.
@@ -383,6 +389,11 @@ export const FACT_DIMENSIONS = Object.freeze({
   // crisis line that names such a body (the creditor's agent; a second congregation) needs one. Keyed by the crisis kind.
   'crisis body': dim({ shape: 'presence', home: 'crisisBody', keys: ['indebted', 'religious_conversion'],
     reader: (/** @type {FactsLike} */ f, /** @type {string|null} */ key) => (typeof f.crisisBody === 'function' && key ? f.crisisBody(key) : undefined) }),
+  // FAITH-CURE AR-10 (the fifteenth chair's grant of 2026-12-04, on ACCEPT B STOP 3): the town's PRESENT faith read is a heresy
+  // hunt, by the one reader DS-FTH-4's own pool key bands with (`heresyStance.js :: heresyStanceOf`; no second threshold). The
+  // hunted band only. A line calling the heresy danger past excludes it (`narrativeText.js :: POLITICAL_FLAVOR.religious_heavy`).
+  heresy: dim({ shape: 'presence', home: 'heresy', keys: ['hunted'],
+    reader: (/** @type {FactsLike} */ f, /** @type {string|null} */ key) => (f.heresy === undefined ? undefined : f.heresy === key) }),
   // BAR5-POWERS, THE CHAIR'S RULING SO1 of 2026-11-16 (the family's fourth; vetoable by the owner): some power not the governing
   // one stands ABOVE the seat by its own standing (`seatOutranked.js`, the label the Power tab prints; the settled record only,
   // K10). A line saying the seat holds because no rival outweighs it presumes none (DS-POW-4 › Holding v3, its one line).

@@ -75,6 +75,17 @@ export const SEAT_HOLDER_LINES = Object.freeze({
   ]),
 });
 
+/**
+ * THE STANDING LINES THAT SAY THE HOLDER SITS IN THE FORM (FAITH-CURE AR-13b, the fifteenth chair's ruling of 2026-12-04 on
+ * ACCEPT A STOP-15): v2 "They sit in the {form} themselves…", v4 "…nothing it decides is decided without them" (a voice in
+ * every decision), v5 "They are the ones who sit in the {form}…". Where none of the holder's members sits on the form's
+ * roster, they are not said (`factionDynamics.js :: seatHolderLineOf`, `seated: false`; a predicate, not a list: the table stays the one pool); v1 ("They hold the {form's}
+ * seat…", the claim the Power tab's "Seat held by" row itself makes) and v3 ("They govern through the {form}…") claim no
+ * sitting and stay. No line is added.
+ * @param {string} line a standing line as the table spells it @returns {boolean}
+ */
+export const standingSaysSeated = (line) => line === SEAT_HOLDER_LINES.standing[1] || line === SEAT_HOLDER_LINES.standing[3] || line === SEAT_HOLDER_LINES.standing[4];
+
 /** @param {string} t @returns {string} the text with every RegExp metacharacter escaped */
 const escapeText = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Every slot a line may carry: `{form}`, `{form's}`, `{holder}`, `{holder|one|many}`. */
