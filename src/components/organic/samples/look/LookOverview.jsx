@@ -1,5 +1,5 @@
 import { LookPage, SampleSheet, SampleNote, Forms, SheetHead, SectionHead, Entry, ClerksWord, CommaLine, FieldList,
-  Rating, IndexTabs, Verb, LookRule } from './LookPrimitives.jsx';
+  Rating, IndexTabs, Verb, LookRule , SituationRegister, Quotation} from './LookPrimitives.jsx';
 import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js';
 import { landing } from '../../../../copy/landing.js';
 
@@ -83,28 +83,11 @@ function tensionItems(body) {
   return items;
 }
 
-function SituationRegister({ rows, form }) {
-  return (
-    <table className="lk-situation">
-      <tbody>
-        {rows.map((r) => (
-          <tr key={r.label}>
-            <th scope="row">{r.label}</th>
-            <td><Rating word={r.word} level={r.level ?? null} form={form} /></td>
-            <td className="lk-situation__note">{r.note}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
 function Head({ o, order }) {
   const kind = <span className="lk-cap">{o.kind}</span>;
   const [pop, ...rest] = o.facts;
   const gov = <><span className="lk-head__label">{o.governedBy}</span>{o.government}</>;
-  const parts = order === 'book' ? [kind, gov, pop, ...rest.map((f) => <span className="lk-cap">{f}</span>)]
-    : [kind, pop, ...rest.map((f) => <span className="lk-cap">{f}</span>)];
+  const parts = { kind, population: pop, government: gov, rest: rest.map((f) => <span className="lk-cap">{f}</span>) };
   const lines = (
     <>
       <p className="lk-head__line">{o.culture}{order !== 'book' && <> {gov}</>}</p>
@@ -112,7 +95,7 @@ function Head({ o, order }) {
       {o.tags.length > 0 && <CommaLine items={o.tags} />}
     </>
   );
-  return <SheetHead name={o.name} particulars={parts} lines={lines} />;
+  return <SheetHead name={o.name} parts={parts} order={order} lines={lines} />;
 }
 
 function OverviewPage({ o }) {
@@ -132,7 +115,7 @@ function OverviewPage({ o }) {
       )}
       <section className="lk-block">
         <SectionHead pill={o.health.pill}>{o.health.head}</SectionHead>
-        <SituationRegister rows={o.health.rows} form="word" />
+        <SituationRegister rows={o.health.rows} measure="none" />
         {o.siteLines.length > 0 && <div className="lk-prose lk-detail lk-site">{o.siteLines.map((t, k) => <p key={k} className="lk-i">{t}</p>)}</div>}
       </section>
       <section className="lk-block">
@@ -143,7 +126,7 @@ function OverviewPage({ o }) {
       </section>
       <section className="lk-block">
         <SectionHead>{o.origin.head}</SectionHead>
-        <blockquote className="lk-quote">{o.origin.lines.map((t, k) => <p key={k}>{t}</p>)}</blockquote>
+        <Quotation lines={o.origin.lines} />
       </section>
     </LookPage>
   );
@@ -180,7 +163,6 @@ export function LookFrame({ town, o, children, tab = 'overview', group = 'summar
   );
 }
 
-const SENTENCE_CASE = (h) => h.replace(/(\s)([A-Z])([a-z])/g, (m, s, a, b) => `${s}${a.toLowerCase()}${b}`);
 
 export default function LookOverview({ townId }) {
   const town = TOWNS[townId];
@@ -202,15 +184,15 @@ export default function LookOverview({ townId }) {
       </div>
       <SampleNote title="The rating in three forms (roadmap 6.3): a measure only where the live page draws a bar" />
       <Forms forms={[
-        { label: 'The word alone', body: <LookPage><SituationRegister rows={o.health.rows} form="word" /></LookPage> },
-        { label: 'The word with a short track of boxes', body: <LookPage><SituationRegister rows={o.health.rows} form="track" /></LookPage> },
-        { label: 'The word with a graduated rule', body: <LookPage><SituationRegister rows={o.health.rows} form="rule" /></LookPage> },
+        { label: 'The word alone', body: <LookPage><SituationRegister rows={o.health.rows} measure="none" /></LookPage> },
+        { label: 'The word with a short track of boxes', body: <LookPage><SituationRegister rows={o.health.rows} measure="boxes" /></LookPage> },
+        { label: 'The word with a graduated rule', body: <LookPage><SituationRegister rows={o.health.rows} measure="rule" /></LookPage> },
       ]} />
       <SampleNote title="The heads in sentence case (roadmap 6.4, vetoable)" />
       <div style={{ '--lk-forms': 2 }}>
         <Forms forms={[
           { label: 'Today', body: <LookPage>{heads.map((h) => <SectionHead key={h}>{h}</SectionHead>)}</LookPage> },
-          { label: 'Sentence case', body: <LookPage>{heads.map((h) => <SectionHead key={h}>{SENTENCE_CASE(h)}</SectionHead>)}</LookPage> },
+          { label: 'Sentence case', body: <LookPage>{heads.map((h) => <SectionHead key={h} headCase="sentence">{h}</SectionHead>)}</LookPage> },
         ]} />
       </div>
     </SampleSheet>

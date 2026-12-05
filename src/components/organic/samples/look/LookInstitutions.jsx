@@ -56,14 +56,13 @@ export function institutionsOf(tree) {
 const Links = ({ names }) => names.map((n, i) => <span key={i} className="lk-inst-link"><a href={`#${slug(n)}`}>{n}</a></span>);
 
 function House({ h, form }) {
-  const stripe = form === 'a' ? h.stripe : form === 'c' && h.status ? 'var(--lk-inst-keyed)' : null;
   const lines = [];
   if (h.face) lines.push({ label: h.face.label, value: <><a href={`#${slug(h.face.person)}`}>{h.face.person}</a>{h.face.rest && ` ${h.face.rest}`}</> });
   if (h.backs) lines.push({ label: h.backs.label, value: <Links names={h.backs.names} /> });
   if (h.services) lines.push({ label: h.services.label, value: <Links names={h.services.names} /> });
   return (
     <Entry id={`dossier-institution-${slug(h.name)}`} name={h.name} href={`#dossier-institution-${slug(h.name)}`}
-      particulars={form === 'b' ? null : h.kind} margin={form === 'b' ? h.kind : null} word={h.status} stripe={stripe} lines={lines}
+      kind={h.kind} accent={form} todayStripe={h.stripe} keyed="var(--lk-inst-keyed)" word={h.status} lines={lines}
       className={form === 'b' ? 'lk-inst--b' : undefined}>
       {h.about && <p>{h.about}</p>}
       {h.voice && (

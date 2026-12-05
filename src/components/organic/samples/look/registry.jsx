@@ -8,11 +8,11 @@ import LookNotes from './LookNotes.jsx';
 /**
  * samples/look/registry.jsx — the LOOK SAMPLES' entries in the sample set (samples/registry.jsx :: SAMPLES spreads them
  * after the five approved screens). Each names its stylesheets (the shared devices, then its composition's own), inlined
- * into its own fixture only. Two towns each: the frozen city and thorp (samples/towns/), at desk and phone width by
+ * into its own fixture only: the house's devices (src/styles/organicDevices.css), the samples' apparatus, its own. Two towns each: the frozen city and thorp (samples/towns/), at desk and phone width by
  * resizing the one page.
  */
 const DIR = 'src/components/organic/samples/look';
-const sheets = (own) => Object.freeze([`${DIR}/look.css`, ...(own ? [`${DIR}/${own}`] : [])]);
+const sheets = (own) => Object.freeze(['src/styles/organicDevices.css', `${DIR}/look.css`, ...(own ? [`${DIR}/${own}`] : [])]);
 const look = (id, title, own, render) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact', stylesheet: sheets(own), render });
 const TOWN = { city: 'the city', thorp: 'the thorp' };
 const both = (fn) => ['city', 'thorp'].map(fn);

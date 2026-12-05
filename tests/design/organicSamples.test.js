@@ -118,7 +118,7 @@ describe('organic craft — the phase-2 sample set', () => {
     ]);
     expect(SAMPLES.slice(0, 5).every((s) => !s.stylesheet)).toBe(true);
     expect(SAMPLES.slice(5).map((s) => s.id)).toEqual(LOOK_IDS);
-    expect(SAMPLES.slice(5).every((s) => s.stylesheet[0] === 'src/components/organic/samples/look/look.css')).toBe(true);
+    expect(SAMPLES.slice(5).every((s) => s.stylesheet[0] === 'src/styles/organicDevices.css' && s.stylesheet[1] === 'src/components/organic/samples/look/look.css')).toBe(true);
     expect(SAMPLES.some((s) => s.field)).toBe(true); // FIELD MODE present
     expect(new Set(SAMPLES.map((s) => s.register))).toEqual(new Set(['artifact', 'instrument', 'reference']));
   });

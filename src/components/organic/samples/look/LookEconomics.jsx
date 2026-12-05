@@ -196,7 +196,7 @@ const slug = (s) => slugify(s);
 
 function Head({ h }) {
   const rows = [
-    { label: '', value: <Rating word={h.rating} form="word" />, note: h.ratingNote },
+    { label: '', value: <Rating word={h.rating} measure="none" />, note: h.ratingNote },
     ...h.rows.map((r) => ({ label: r.label, value: r.labelled ? <span className="lk-cap">{r.value}</span> : r.value })),
   ];
   return (
@@ -216,7 +216,7 @@ function IncomeAccount({ b, state, total = 'alone' }) {
   }));
   return (
     <Account unit={b.rows[0]?.unit} rows={rows} closing={b.closing}
-      total={state === 'players' ? null : String(sum)} totalLabel={total === 'word' ? 'Total' : null} />
+      total={state === 'players' ? null : String(sum)} totalForm={total} />
   );
 }
 

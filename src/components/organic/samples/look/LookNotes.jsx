@@ -1,4 +1,4 @@
-import { LookPage, SampleSheet, SampleNote, SectionHead } from './LookPrimitives.jsx';
+import { LookPage, SampleSheet, SampleNote, SectionHead , FeintField} from './LookPrimitives.jsx';
 import { TOWNS, hasFlag } from './townWords.js';
 
 /**
@@ -36,13 +36,13 @@ function NotesPage({ n, labels, name }) {
     <LookPage main label={`${name}: Notes`}>
       <section className="lk-block lk-notes-dm" aria-labelledby="lk-notes-dm">
         <SectionHead id="lk-notes-dm">{n.dm.label}</SectionHead>
-        <textarea className="lk-feint lk-notes-field" aria-labelledby="lk-notes-dm" placeholder={PLACEHOLDER.dm} rows={8} />
+        <FeintField className="lk-notes-field" labelledBy="lk-notes-dm" placeholder={PLACEHOLDER.dm} />
         {n.dm.hint && <p className="lk-notes-hint">{n.dm.hint}</p>}
       </section>
       <section className="lk-block lk-slate lk-notes-ai" aria-labelledby="lk-notes-ai">
         <SectionHead id="lk-notes-ai">{labels.ai_notes}</SectionHead>
         <p className="lk-notes-label" id="lk-notes-ai-label">{n.ai.label}</p>
-        <textarea className="lk-feint lk-notes-field" aria-labelledby="lk-notes-ai-label" placeholder={PLACEHOLDER.ai} rows={8} />
+        <FeintField className="lk-notes-field" labelledBy="lk-notes-ai-label" placeholder={PLACEHOLDER.ai} />
         <div className="lk-prose lk-detail lk-notes-text">{n.ai.words.map((t, k) => <p key={k}>{t}</p>)}</div>
         {n.ai.hint && <p className="lk-notes-hint">{n.ai.hint}</p>}
       </section>
