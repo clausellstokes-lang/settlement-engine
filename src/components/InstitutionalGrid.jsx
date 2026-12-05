@@ -379,6 +379,12 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
   );
 }
 
+/**
+ * FORCED-A (3): the one line of help beside the institution picker, where a user forces a house. A NEW WORDING under the
+ * owner's veto; the refused case is said on the owner's Institutions tab (domain/display/refusedForcesShown.js).
+ */
+export const FORCED_HOUSE_HELP = "A house you require is placed as asked, unless the world's rules refuse it (the Institutions tab then says so). The town's other text may not mention it, a house forced below its usual size keeps its own description, and two houses that normally exclude each other both stay.";
+
 export default function InstitutionalGrid() {
   const tier = useStore(selectTierForGrid);
   const catalog = useStore(selectCurrentCatalog);
@@ -464,6 +470,12 @@ export default function InstitutionalGrid() {
         setFilterMode={setFilterMode}
         tier={tier}
       />
+
+      {/* FORCED-A (3), the chair's ruling of 2026-12-05: what a force does and does not promise, beside the control that
+          forces a house (a NEW WORDING under the owner's veto) */}
+      <div data-testid="institutions-force-help" style={{ padding: '4px 12px 8px', fontSize: FS.xs, color: body, lineHeight: 1.45 }}>
+        {FORCED_HOUSE_HELP}
+      </div>
 
       {/* Category sections */}
       <div style={{ borderTop: `1px solid ${border}` }}>
