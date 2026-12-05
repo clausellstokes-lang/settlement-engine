@@ -3484,3 +3484,18 @@ The owner's second question (after FORCED): "And what about combinations of forc
 5. `militaryDesc`: births-moving, not this release, now reachable by an exclude as well as a force.
 
 Told the owner: the services switch MAY not work in ordinary use, on one control town, being traced. To correct out loud if the trace withdraws it.
+
+## CLOSE 2's REHEARSAL 6 and two rulings (14:45 UTC on 2026-12-05)
+
+- **Tree rehearsed:** the line 59fd254b0b + line-reds b75a4fbc93 (the faith side) + ties d5c9343d23, 1b662c5083 + the floor's four + the tail's five. Tooling tip 5816bb9b06 (carries 03cb487794: the two docs picks removed). Not in it: tie-veil, LIVE, buy-hire, pdf, guardline, forced-A.
+- **Doors:** observed-shape green (1553 identities / 2199 findings); writer reach refuses, the rebank proves +2 -1, all `weakness` (cohort 1365 → 1366); tests/security whole 2,335 passed, exit 0.
+- **ORDER (found by the rehearsal):** the observed-shape register records its execution inputs, and `src/domain/data/intentAtlas.distillate.json` is one. `join3.sh` now re-derives the landing town and re-makes the distillate right after every merge and pick, each its own commit, BEFORE the observed-shape and writer-reach doors; `doors.sh` step 1 only checks them. APPROVED.
+- **tests/lint:** the line's 10 still red, and 8 more names: the news family 3 + observedShapeReaders' producers arm 1 (the one-act hand re-record, precedent 3d50676bb); poolDominance 1 (ruled row); the drift classifier 1 (ORDER, cured by the tooling); presumedThings 2 (below).
+- **presumedThings re-key, MY WORD GIVEN:** `src/components/home/landingFixture.js :: war`: the re-derived line "Wartime pressure disrupts trade flows. Criminal pressure disrupts trade flows." is undeclared and the register's row db13c4c73cfa5ca3 (`tests/lint/presumedThings.widened.register.json`, reason "after-base: close-false") is stale. The module is generated. Precedent: TAIL-CONTENT-CLOSE-2 re-keyed this row on 2026-11-15. Conditions: key taken on the FULLY JOINED tree; one-row replacement, reason unchanged, own commit, row count unchanged, old and new line in the commit body; STOP to the chair if the joined tree's line no longer carries "Wartime pressure".
+- **Sweep:** tests/build 8 (all edge rows, step 14); tests/property 13 in 7 files, all in the plan; interior + goldenViewModel + routeNetworkDormancy 81/81; none of the 46 rowless surfaces red.
+
+**HEADLINES, 14:40 UTC, two facts and my rulings:**
+1. Its own (2) was RED on presumedThings ("no printing file reads a receipt finding's detail", the law of 2026-11-12). Cure APPROVED: the leaf calls `userIntentAssessment(record)` and reads only each finding's structured `evidence` (the house's name) and `path` (the toggle key); never `.detail`; classed by the final roster (absent → "Not placed", present → "Kept although excluded"). A replacement commit after da4c177a34. Asked for a measure: what prints where the owner himself removed a required house after the birth; a world-law reason may print only where the world law really refuses.
+2. (1)'s shape changed: the excludes alone did nothing (the twin needs `church access`, false beside a standing church, so both rows were refused; that was why 0 births moved). New shape APPROVED TO MEASURE: the original excludes `church access` and `church`; its twin drops its `needs`. Gate unchanged (0 births moved in four populations; printed lines moved at view on the natural 600 to be counted); not chased past 16:30 UTC.
+
+FAITH: "P3 TRACE TAKEN" 14:4x UTC. HEADLINES: "KEPT-LINE TAKEN" 14:40 UTC.
