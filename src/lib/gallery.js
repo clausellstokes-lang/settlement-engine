@@ -464,38 +464,8 @@ export async function fetchPublicDossier(slug) {
     return null;
   }
   const row = Array.isArray(data) ? data[0] : data;
-  if (!row) {
-    // V-20: a public lookup miss may be an UNLISTED party link — resolve it by
-    // its unlisted slug (the server already sanitized the dossier). No votes /
-    // reactions / view-bump for an unlisted read (those are public-gallery
-    // features an unlisted world is deliberately absent from).
-    const unlisted = await fetchUnlistedDossier(slug);
-    if (!unlisted) return null;
-    return {
-      ...sanitizeDossier({
-        id: unlisted.id,
-        name: unlisted.name,
-        tier: unlisted.tier,
-        public_slug: unlisted.slug,
-        data: unlisted.dossier,
-        author_name: unlisted.author_name,
-        // The veil reaches the players (SW-B7 row (d), migration 209): the read returns
-        // the per-member overrides (the veil's deltas ride their reserved key), so the
-        // veil hides on the link what it hides on the gallery page. THE PARTY LINK
-        // NEVER WIDENS (VEIL-FIX R1, 2026-11-10): this branch is ALWAYS the player view
-        // — no full mode by "Reveal DM content", no per-member revealDm restore — so
-        // the server's gallery_share_dm is not read here at all.
-        gallery_member_overrides: unlisted.gallery_member_overrides,
-      }, { partyLink: true }),
-      unlisted: true,
-      // The players' page names who shared the town (SW-B7 row (b)); the author's
-      // public identity leaves through the one veil seam like every public field.
-      // The owner's redirect (SW-B7 row (f)): the server says whether the viewer owns
-      // the settlement behind the link (migration 209's is_owner; false for anon).
-      isOwner: unlisted.is_owner === true,
-      authorName: veilPublicPayload({ authorName: typeof unlisted.author_name === 'string' ? unlisted.author_name : '' }).authorName || '',
-    };
-  }
+  // V-20: a public lookup miss may be an UNLISTED party link — resolve it by its unlisted slug.
+  if (!row) return fetchPartyLinkDossier(slug);
 
   // Fire-and-forget view bump. We don't want a slow counter write to
   // delay rendering; failure here just leaves the number stale.
@@ -515,6 +485,47 @@ export async function fetchPublicDossier(slug) {
     }),
     voteState,
     reactionState,
+  };
+}
+
+/**
+ * THE PARTY LINK'S READ (V-20; SW-B7 row (b)): the one road the players' page takes, on its first
+ * open (fetchPublicDossier's miss) and on every live refresh (LIVE, migration 215). The server
+ * already sanitized the dossier; sanitizeDossier's party-link road applies the projection and the
+ * veil. No votes / reactions / view-bump (public-gallery features an unlisted world is absent from).
+ * @param {string} slug the unlisted slug
+ * @param {{ throwOnError?: boolean }} [options] `throwOnError`: a failed read throws instead of
+ *   reading as a missing link (a live refresh keeps the page on a failure)
+ */
+export async function fetchPartyLinkDossier(slug, { throwOnError = false } = {}) {
+  const unlisted = await fetchUnlistedDossier(slug, { throwOnError });
+  if (!unlisted) return null;
+  return {
+    ...sanitizeDossier({
+      id: unlisted.id,
+      name: unlisted.name,
+      tier: unlisted.tier,
+      public_slug: unlisted.slug,
+      data: unlisted.dossier,
+      author_name: unlisted.author_name,
+      // The veil reaches the players (SW-B7 row (d), migration 209): the read returns
+      // the per-member overrides (the veil's deltas ride their reserved key), so the
+      // veil hides on the link what it hides on the gallery page. THE PARTY LINK
+      // NEVER WIDENS (VEIL-FIX R1, 2026-11-10): this branch is ALWAYS the player view
+      // — no full mode by "Reveal DM content", no per-member revealDm restore — so
+      // the server's gallery_share_dm is not read here at all.
+      gallery_member_overrides: unlisted.gallery_member_overrides,
+    }, { partyLink: true }),
+    unlisted: true,
+    // The players' page names who shared the town (SW-B7 row (b)); the author's
+    // public identity leaves through the one veil seam like every public field.
+    // The owner's redirect (SW-B7 row (f)): the server says whether the viewer owns
+    // the settlement behind the link (migration 209's is_owner; false for anon).
+    isOwner: unlisted.is_owner === true,
+    authorName: veilPublicPayload({ authorName: typeof unlisted.author_name === 'string' ? unlisted.author_name : '' }).authorName || '',
+    // LIVE (migration 215): the game master turned "Update open pages live" on; the page then
+    // polls the link's stamp. Absent (an older server) reads as off.
+    liveUpdates: unlisted.live === true,
   };
 }
 
