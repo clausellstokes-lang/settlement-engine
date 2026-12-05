@@ -28,10 +28,19 @@
  *
  * THE OVERLAY SERVES THE LOAD, NEVER THE REVERSE: the 20 MB file downloads WHILE the
  * map/pipeline loads; nothing awaits the video. If it is not decodable yet when
- * progress starts, the chase HOLDS on the opaque floor and begins from wherever
- * progress has reached the instant duration lands (the first step snaps forward).
+ * progress starts, the chase HOLDS and begins from wherever progress has reached the
+ * instant duration lands (the first step snaps forward).
  * On readiness the overlay fades briefly, unmounts, and tears the <video> down so no
  * decode lingers.
+ *
+ * NEVER BLANK (the owner, 2026-12-05: "the video scrub when generating a settlement
+ * sometimes doesn't show"): until the video has DECODED its first frame (`loadeddata`
+ * — `loadedmetadata` is only the header), the `fallback` stays mounted UNDER the
+ * overlay and the overlay paints no ink of its own, so a line too slow to deliver a
+ * frame inside the wait shows the fallback (the stills) from start to end. Once the
+ * first frame is up and its fade has run, the fallback is released (no decode under
+ * a covered layer). With no fallback the overlay covers with ink from the first paint,
+ * exactly as before (the realm map's cover over the booting iframe).
  *
  * a11y: decorative (aria-hidden). The a11y wait floor is the surface's own status
  * line (the map toolbar's boot status / PipelineReveal's role=status step list), left
@@ -54,6 +63,9 @@ import { computeChaseStep, CHASE } from './progressChase.js';
 export const PROGRESS_JOURNEY_FINGERPRINT = '::progress-journey:v1:';
 
 const FADE_MS = 450;
+// The video's own fade-in (its opacity transition below); the fallback under it is
+// released only after this has run, so the hand-over never flashes ink.
+const VIDEO_FADE_MS = 200;
 
 const hasRaf = () => typeof requestAnimationFrame === 'function';
 
@@ -81,11 +93,19 @@ function useMotionOk() {
  * so its hooks (and the 20 MB fetch) never run when the asset is absent, on
  * reduced-motion, or on a coarse pointer. Tears the decode down on unmount.
  */
-function VideoScrubLayer({ videoSrc, progress, onError }) {
+function VideoScrubLayer({ videoSrc, progress, onError, onFirstFrame }) {
   const videoRef = useRef(null);
   const progressRef = useRef(progress);
   progressRef.current = progress;
+  // videoReady: the header is in (duration known) — the chase may start seeking.
+  // framed: a frame is DECODED (`loadeddata`) — only now is the video shown.
   const [videoReady, setVideoReady] = useState(false);
+  const [framed, setFramed] = useState(false);
+  const showFrame = () => {
+    if (framed) return;
+    setFramed(true);
+    onFirstFrame?.();
+  };
 
   useEffect(() => {
     if (!videoReady || !hasRaf()) return undefined;
@@ -141,9 +161,10 @@ function VideoScrubLayer({ videoSrc, progress, onError }) {
       preload="auto"
       aria-hidden="true"
       onLoadedMetadata={() => setVideoReady(true)}
-      onCanPlay={() => setVideoReady(true)}
+      onLoadedData={() => { setVideoReady(true); showFrame(); }}
+      onCanPlay={() => { setVideoReady(true); showFrame(); }}
       onError={onError}
-      style={{ ...fill, opacity: videoReady ? 1 : 0, transition: 'opacity 0.2s linear' }}
+      style={{ ...fill, opacity: framed ? 1 : 0, transition: `opacity ${VIDEO_FADE_MS}ms linear` }}
     />
   );
 }
@@ -171,6 +192,15 @@ export default function ProgressJourneyOverlay({
   const motionOk = useMotionOk();
   const [videoFailed, setVideoFailed] = useState(false);
   const [phase, setPhase] = useState('scrub'); // 'scrub' | 'fading' | 'gone'
+  // NEVER BLANK: framed = the video decoded its first frame; covered = its fade-in has
+  // run, so the fallback under it can be released.
+  const [framed, setFramed] = useState(false);
+  const [covered, setCovered] = useState(false);
+  useEffect(() => {
+    if (!framed || covered) return undefined;
+    const t = setTimeout(() => setCovered(true), VIDEO_FADE_MS + 50);
+    return () => clearTimeout(t);
+  }, [framed, covered]);
   const onDismissRef = useRef(onDismiss);
   onDismissRef.current = onDismiss;
 
@@ -196,22 +226,46 @@ export default function ProgressJourneyOverlay({
   if (!scrubbing) return fallback;
   if (phase === 'gone') return null;
 
-  return (
+  // NEVER BLANK: the fallback floor sits under the overlay (same stacking level, so the
+  // overlay paints above it) until the first decoded frame has faded in.
+  const floor = fallback && !covered ? (
     <div
       aria-hidden="true"
-      data-progress-journey={PROGRESS_JOURNEY_FINGERPRINT}
       style={{
-        position: 'absolute',
-        inset: 0,
-        overflow: 'hidden',
-        pointerEvents: 'none',
-        background: INK_DEEP,
-        zIndex,
-        opacity: phase === 'fading' ? 0 : 1,
-        transition: `opacity ${FADE_MS}ms ease-out`,
+        position: 'absolute', inset: 0, pointerEvents: 'none', zIndex,
+        opacity: phase === 'fading' ? 0 : 1, transition: `opacity ${FADE_MS}ms ease-out`,
       }}
     >
-      <VideoScrubLayer videoSrc={videoSrc} progress={progress} onError={() => setVideoFailed(true)} />
+      {fallback}
     </div>
+  ) : null;
+  // Ink only once a frame exists — or from the first paint when there is no fallback to show.
+  const ink = framed || !fallback;
+
+  return (
+    <>
+      {floor}
+      <div
+        aria-hidden="true"
+        data-progress-journey={PROGRESS_JOURNEY_FINGERPRINT}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          overflow: 'hidden',
+          pointerEvents: 'none',
+          background: ink ? INK_DEEP : 'transparent',
+          zIndex,
+          opacity: phase === 'fading' ? 0 : 1,
+          transition: `opacity ${FADE_MS}ms ease-out`,
+        }}
+      >
+        <VideoScrubLayer
+          videoSrc={videoSrc}
+          progress={progress}
+          onError={() => setVideoFailed(true)}
+          onFirstFrame={() => setFramed(true)}
+        />
+      </div>
+    </>
   );
 }

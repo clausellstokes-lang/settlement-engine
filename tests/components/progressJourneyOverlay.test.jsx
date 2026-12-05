@@ -7,13 +7,17 @@
  *             fingerprint on the rendered root.
  *   REDUCED-MOTION → fallback even when present (E-I gate; also spares a 20 MB pull).
  *   TEARDOWN → the <video> is paused + its src dropped on unmount (no lingering decode).
+ *   NEVER BLANK → while present, the fallback stays UNDER the overlay and the video
+ *             stays transparent until its first decoded frame (`loadeddata`, not
+ *             `loadedmetadata`); a line too slow to deliver a frame shows the
+ *             fallback for the whole wait, never a solid ink layer.
  *
  * jsdom fires no media events, so `videoReady` stays false and the rAF chase never
  * runs — exactly the intended floor: the element mounts and covers, and the pure
  * chase law is proven decode-free in progressChase.test.js.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { render, cleanup, waitFor } from '@testing-library/react';
+import { render, cleanup, waitFor, fireEvent } from '@testing-library/react';
 import ProgressJourneyOverlay, {
   PROGRESS_JOURNEY_FINGERPRINT,
 } from '../../src/components/loadingJourney/ProgressJourneyOverlay.jsx';
@@ -63,6 +67,50 @@ describe('ProgressJourneyOverlay — dormant-safe socket', () => {
     );
     await waitFor(() => expect(container.querySelector('[data-testid="fb"]')).not.toBeNull());
     expect(container.querySelector('video')).toBeNull();
+    expect(container.querySelector('[data-progress-journey]')).toBeNull();
+  });
+
+  it('NEVER BLANK: present, no frame decoded yet → the fallback shows and the video is transparent', async () => {
+    enableMotion();
+    const { container } = render(
+      <ProgressJourneyOverlay progress={0.4} probe={present} fallback={<div data-testid="fb">still</div>} />,
+    );
+    await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+    expect(container.querySelector('[data-testid="fb"]')).not.toBeNull();
+    const v = container.querySelector('video');
+    expect(v.style.opacity).toBe('0');
+    // The overlay root must not paint opaque ink over the fallback before a frame exists.
+    expect(container.querySelector('[data-progress-journey]').style.background).toBe('transparent');
+  });
+
+  it('NEVER BLANK: metadata alone is not a frame — the video stays transparent over the fallback', async () => {
+    enableMotion();
+    const { container } = render(
+      <ProgressJourneyOverlay progress={0.4} probe={present} fallback={<div data-testid="fb">still</div>} />,
+    );
+    await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+    fireEvent(container.querySelector('video'), new Event('loadedmetadata'));
+    expect(container.querySelector('video').style.opacity).toBe('0');
+    expect(container.querySelector('[data-testid="fb"]')).not.toBeNull();
+  });
+
+  it('NEVER BLANK: the first decoded frame (loadeddata) shows the video, then the fallback is released', async () => {
+    enableMotion();
+    const { container } = render(
+      <ProgressJourneyOverlay progress={0.4} probe={present} fallback={<div data-testid="fb">still</div>} />,
+    );
+    await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+    fireEvent(container.querySelector('video'), new Event('loadeddata'));
+    await waitFor(() => expect(container.querySelector('video').style.opacity).toBe('1'));
+    await waitFor(() => expect(container.querySelector('[data-testid="fb"]')).toBeNull());
+    expect(container.querySelector('video')).not.toBeNull();
+  });
+
+  it('no fallback given → the overlay covers with ink from the first paint (the realm cover is unchanged)', async () => {
+    enableMotion();
+    const { container } = render(<ProgressJourneyOverlay progress={0.4} probe={present} />);
+    await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+    expect(container.querySelector('[data-progress-journey]').style.background).not.toBe('transparent');
   });
 
   it('tears the <video> down on unmount (no lingering decode)', async () => {
