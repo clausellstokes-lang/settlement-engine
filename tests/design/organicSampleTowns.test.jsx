@@ -13,6 +13,11 @@
  * page and the players' page (stamped, at rest) with every fold opened, keeping the PRINTED text runs in reading order (each
  * with whether it sits in a heading, in bold, in italic), so a sample typesets the words the page prints, not new ones.
  *
+ * Overview, Institutions, People and the Chronicle (the samples seat's extension, 2026-12-05) are kept as an OUTLINE of the
+ * owner's page as well: the same runs nested under the elements that carry a test id, an anchor id or a heading's tag, each
+ * marked with the left stripe's colour and a bar's filled width where the live page draws one, so a composition can find
+ * one entry's words without re-deriving them from the record. Only the owner's page of these four is kept.
+ *
  * THE GUARD (every run): each fixture exists, names its town and base, holds its fields and stays under its size bound.
  * The fixtures are frozen: a generator change does not move them, and nothing here compares them with a fresh birth.
  */
@@ -34,6 +39,10 @@ import { TAB_GROUPS } from '../../src/components/OutputContainer.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
 import HistoryTab from '../../src/components/new/tabs/HistoryTab.jsx';
 import NotesTab from '../../src/components/new/tabs/NotesTab.jsx';
+import OverviewTab from '../../src/components/new/tabs/OverviewTab.jsx';
+import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
+import ChronicleTab from '../../src/components/new/tabs/ChronicleTab.jsx';
 
 const RECORD = process.env.LOOK_SAMPLE_TOWNS === '1';
 const ROOT = process.cwd();
@@ -92,13 +101,51 @@ function runsOf(container) {
   return out;
 }
 
-async function printed(rec, el, voices) {
+async function printed(rec, el, voices, shape = runsOf) {
   let view;
   await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>{el}</VoicesAudience>); });
   await openEverything(view.container);
-  const runs = runsOf(view.container);
+  const runs = shape(view.container);
   cleanup();
   return runs;
+}
+
+const KEPT_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'SECTION', 'BUTTON', 'SUMMARY', 'P', 'LI']);
+
+/**
+ * The runs as an outline: an element is kept as a node when it carries a test id, an anchor id or one of KEPT_TAGS; every
+ * other element is flattened into its parent. A node is { k: its test id, '#' + its id, or its tag }, with `bl` (the left
+ * stripe's colour) and `w` (a width set in per cent: a bar's fill) where the live page sets them, and `c` (its children:
+ * nodes and [text, flags] runs, in reading order).
+ */
+function treeOf(container) {
+  const runs = new Map(runsOf(container).map((r, i) => [i, r]));
+  let next = 0;
+  const visit = (el) => {
+    const out = [];
+    for (const n of el.childNodes) {
+      if (n.nodeType === 3) {
+        if ((n.nodeValue || '').replace(/\s+/g, ' ').trim()) out.push(runs.get(next++));
+        continue;
+      }
+      if (n.nodeType !== 1) continue;
+      const kids = visit(n);
+      const tid = n.getAttribute('data-testid');
+      const keep = tid || n.id || KEPT_TAGS.has(n.tagName);
+      const style = n.getAttribute('style') || '';
+      const stripe = parseFloat(n.style?.borderLeftWidth || '0') >= 2 && n.style.borderLeftStyle !== 'none' ? n.style.borderLeftColor : null;
+      const width = style.match(/(?:^|;)\s*width:\s*([\d.]+)%/);
+      if (!keep && !stripe && !width) { out.push(...kids); continue; }
+      if (!kids.length && !width) continue;
+      const node = { k: tid || (n.id ? `#${n.id}` : n.tagName.toLowerCase()) };
+      if (stripe) node.bl = stripe;
+      if (width) node.w = Number(width[1]);
+      node.c = kids;
+      out.push(node);
+    }
+    return out;
+  };
+  return visit(container);
 }
 
 /** The tab labels as the dossier's router spells them (OutputContainer.jsx :: TABS), read from the source. */
@@ -113,7 +160,7 @@ async function snapshotOf({ id, settType, seed }) {
   const owner = { publicDossier: false, playerView: false };
   const reader = { publicDossier: true, playerView: true };
   return {
-    id, seed, settType, takenAt: 'e32398b0 + the look guards', record: trimmed(s),
+    id, seed, settType, takenAt: 'e32398b0 + the look guards; Overview, Institutions, People and the Chronicle at fd7d67a3', record: trimmed(s),
     frame: { groups: TAB_GROUPS, labels: tabLabels() },
     printed: {
       economics: {
@@ -127,6 +174,17 @@ async function snapshotOf({ id, settType, seed }) {
       notes: {
         dm: await printed(s, <NotesTab saveId={null} notes={null} section="dm" />, 'owner'),
         ai: await printed(s, <NotesTab saveId={null} notes={null} section="ai" />, 'owner'),
+        chronicle: await printed(s, <ChronicleTab entries={[]} />, 'owner'),
+      },
+      overview: {
+        ownerTree: await printed(s, <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={() => {}} worldState={null} {...owner} />, 'owner', treeOf),
+      },
+      institutions: {
+        ownerTree: await printed(s, <InstitutionsTab settlement={s} canAuthor={false} {...owner} />, 'owner', treeOf),
+      },
+      people: {
+        ownerTree: await printed(s, <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} onRerollNPCs={null} pinnedIds={[]}
+          onTogglePin={() => {}} canAuthorNpc={false} saveId={null} {...owner} />, 'owner', treeOf),
       },
     },
   };
@@ -158,7 +216,7 @@ describe('the sample bench holds two real towns, frozen, for the compositions th
       const snap = JSON.parse(body);
       expect(snap.seed).toBe(t.seed);
       for (const key of ['record', 'frame', 'printed']) expect(snap[key], key).toBeTruthy();
-      for (const key of ['economics', 'history', 'notes']) expect(snap.printed[key], key).toBeTruthy();
+      for (const key of ['economics', 'history', 'notes', 'overview', 'institutions', 'people']) expect(snap.printed[key], key).toBeTruthy();
       expect(dirname(file)).toBe(DIR);
     });
   }
