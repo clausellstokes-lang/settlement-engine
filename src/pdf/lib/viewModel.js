@@ -24,7 +24,7 @@
 import { flag } from '../../lib/flags.js';
 import { plotHookText } from '../../lib/proseSeams.js';
 import { collectPlotHooks } from '../../domain/dossier/plotHooks.js';
-import { crisisNoteFor } from '../../domain/dossier/powerStrata.js';
+import { crisisNoteFor, powerDescShownOf } from '../../domain/dossier/powerStrata.js';
 import { deriveFoodBalance, deriveProsperityPosture, deriveViability } from '../../domain/display/dossierViewModel.js';
 import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 // SEAM-PDF item 3 (2026-11-17; BAR6-ECON's C88465): the complexity label as the Economics tab prints it (no "Subsistence" beside a
@@ -487,7 +487,7 @@ function powerSlice(active) {
     powerLabel:  f?.powerLabel || null,
     isGoverning: !!f?.isGoverning,
     blurb:       f?.blurb || null,
-    description: f?.description || f?.desc || null,
+    description: powerDescShownOf(s, f, f?.description || f?.desc) || null, // FAITH-CURE D-1: the one-kind claim withheld where the ruling three seat none of the kind
     category:    f?.category || null,
     // The Power tab's one reading (RULERS R3): the "appears to govern" claim names
     // the outranking rival or is dropped, so the PDF never prints an unnamed claim.
@@ -732,7 +732,7 @@ function npcsSlice(active) {
       ? [p.dominant, p.flaw && `Flaw: ${p.flaw}`].filter(Boolean).join(' · ')
       : null);
     // Engine puts goals under `goal: { short, long }`, NOT `motivation`
-    const g = n?.motivation || n?.goal;
+    const g = n?.motivation || npcGoalShownOf(s, n)?.goal; // FAITH-CURE D-3b: the goal through the one goal door
     const motivationStr = typeof g === 'string' ? g : (g && typeof g === 'object'
       ? [g.short, g.long].filter(Boolean).join(' — ')
       : null);
@@ -1022,3 +1022,4 @@ export default buildViewModel;
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
+import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves

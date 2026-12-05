@@ -383,11 +383,19 @@ describe('WF-0 (d) — J1: the affordances on canon (a decree drained at the hea
 });
 
 // ═════════════════════════════════════════════════════════════════════════════════════════
+// THE CASE RE-AUTHORED (LINE-REDS, the fifteenth chair's V2b ruling of 2026-12-05, superseding the eleventh chair's K1b-4 for this
+// case). THE CAUSE: point 124 K1b (beaa3c7072, the founding draw keyed on the town's id at 0.10.0). soak-a Waldbrücke's founding
+// set was 4:fair, 4:fair, 4:fair, 4:offering, 4:fair (five grand observances that draw pilgrims) and is now 4:feast, 3:vigil,
+// 4:contest, 1:contest (none); soak-b Grünbach holds one, The Bright Fair (3:fair). The case's premise is "the patron sits where a
+// grand observance qualifies", so the CASE (scripts/audit/whole-world-soak-deity-fixture.mjs) is re-authored, never the births:
+// the two patrons swap between soak-a and soak-b (soak-b the Dawn Warden, the patron host; soak-a the Ash Tyrant, the rival),
+// soak-b's cult becomes the rival's god, soak-c untouched, so the patron, cult and both-kinds sets and the seat order stand. The
+// one literal below moves 'soak-a' -> 'soak-b'. MUTANT: the original case (the patron on soak-a) reds (e) and (f).
 describe('WF-0 (e) — WF-2\'s preconditions, on drawsPilgrims\' live bar', () => {
   test('the patron host holds a qualifying grand observance with a mapped, reachable neighbour, and the live draw is above zero', () => {
     const { saves, plan } = bearing();
     expect(plan.preconditionsMet).toBe(true);
-    expect(plan.patronHostId).toBe('soak-a');
+    expect(plan.patronHostId).toBe('soak-b');
     const digest = buildWholeWorldSoakSpatialCanon(saves).spatialDigest;
     expect(digest, 'the case is not spatially canonized').toBeTruthy();
     const host = saves.find((save) => save.id === plan.patronHostId);

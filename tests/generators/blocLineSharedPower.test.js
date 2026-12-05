@@ -9,6 +9,9 @@
  *   B2 the collected towns (each printed the line for a pair sharing no power at the base: the reader's
  *      r2r-village-31, a siege, a famine, an occupation, a thorp, a metropolis): every print is a pair sharing a power;
  *   B3 the guard towns (a true print at the base): the line still prints, for a pair that shares a power.
+ *      (Re-keyed by identity at FAITH-CURE D-4 (the fifteenth chair's floor ruling of 2026-12-05): its council's seats moved,
+ *      and Dharmagarh, rr3-town-under_siege-port-0, draws no bloc tie; the same class's Hupo, rr3-town-under_siege-port-6,
+ *      prints it for a pair that shares a power.)
  *
  * @enforced-by npx vitest run tests/generators/blocLineSharedPower.test.js
  */
@@ -63,7 +66,7 @@ describe('a line about a bloc needs the pair to share a power (s1)', () => {
   }, 120000);
 
   it('B3 (keep): the guard towns still print it, for a pair that shares a power', () => {
-    const failures = collectSeedFailures(['r2r-town-1', 'rr3-town-under_siege-port-0', 'rr3-hamlet-famine-port-0'], (seed) => {
+    const failures = collectSeedFailures(['r2r-town-1', 'rr3-town-under_siege-port-6', 'rr3-hamlet-famine-port-0'], (seed) => {
       const prints = blocPrints(born(seed));
       expect(prints.length, seed).toBeGreaterThan(0);
       expect(prints.every((p) => p.share), seed).toBe(true);

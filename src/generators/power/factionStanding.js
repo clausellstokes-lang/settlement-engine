@@ -12,7 +12,8 @@ import { STRESS_POWER_FACES } from '../../data/stressPowerFaces.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
-import { seatsByHolder } from '../../domain/seat/seatLaw.js'; import { membersByRank } from '../../domain/people/membership.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law; FAITH-CURE AR-13b: and the form's roster (one line, so no cited line moves)
+import { seatsByHolder } from '../../domain/seat/seatLaw.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law
+import { membersByRank } from '../../domain/people/membership.js'; // FAITH-CURE AR-13b: and the form's roster (its own line: F31, no packed lines)
 
 // BAR8-K-POWERS (rule 13g, the audit's C21547; BRIEF-BAR8 K-POWERS 1): THE GUARD AND THE GUILD'S NOTE READS THEIR TIE. Where
 // the governing seat is itself a criminal power (a purchased council: "Shadow Senate", "Corrupt Council"), the hall-capture

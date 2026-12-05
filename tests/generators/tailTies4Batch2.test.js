@@ -39,7 +39,10 @@ const ties = (seed) => (of(seed).relationships || []).map((/** @type {any} */ r)
 const NOT = [
   ['r2r-city-17', 'in exchange for patrol schedules and advance notice of raids', 'Mercenary quarter', "people will be, and when. Both maintain"],
   ['r2r-city-19', "arrest record looks good because", "Veteran's lodge", "crew is working, and"],
-  ['r2r-city-24', 'keeps certain doors unwatched in return', 'Citadel', "looks the other way when"],
+  // RE-PICKED BY IDENTITY (FAITH-CURE D-4, the fifteenth chair's floor ruling of 2026-12-05: the council's rolled seats re-dealt the
+  // ties): r2r-city-24's Citadel tie no longer draws the line; the lowest r2r-city whose tie draws it with its military end the
+  // Citadel is city-33.
+  ['r2r-city-33', 'keeps certain doors unwatched in return', 'Citadel', "looks the other way when"],
   ['r2r-city-14', 'are never searched on', 'Hired blades', 'are never troubled by anyone who answers to'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-45's and r2r-city-1's ties lit draw other lines; the lowest r2r-city whose tie draws each reworded
   // line is city-20 (20 23 26 59 80 87 of 200) and city-35 (35 39 40 42 64 73 of 200), the house the one its military end holds
@@ -66,8 +69,10 @@ const NOT = [
   // in order, the first place whose Garrison tie draws them is r2s-famine-city-347 (875 Garrison ties seen in 0 to 347).
   ['r2s-famine-city-347', "colours on the road", 'Garrison', "colours and take"],
   ['r2s-famine-city-347', "company was killed protecting", 'Garrison', "people was killed protecting"],
-  ['r2r-city-13', 'company has taken on a second client', 'Garrison', 'has learned who.'],
-  ['r2r-city-13', 'company guards', 'Professional city watch', "people guard"],
+  // RE-PICKED BY IDENTITY (FAITH-CURE D-4, as above): r2r-city-13's ties no longer draw these lines; searching r2r-city in order,
+  // the first place whose Garrison tie and whose city watch's tie draw them is r2r-city-585 (the pair in one town, as city-13 held it).
+  ['r2r-city-585', 'company has taken on a second client', 'Garrison', 'has learned who.'],
+  ['r2r-city-585', 'company guards', 'Professional city watch', "people guard"],
 ];
 /** [seed, a line of the same archetype, unchanged] */
 // RE-PICKED (point 117, ruling 117-1, 2026-11-25): r2r-metropolis-12 (a desert place, re-dealt under B1(i)) no longer draws

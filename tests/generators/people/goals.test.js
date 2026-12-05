@@ -202,7 +202,7 @@ describe('THE UNCANNY FAMILY (the owner\'s word: magic ON only as the gate; rare
 describe('I-13: keyed determinism', () => {
   it('removing a card leaves every card whose draw read nothing of it byte-identical', () => {
     let compared = 0;
-    for (const s of towns.filter((t) => t.npcs.length >= 20).slice(0, 3)) {
+    for (const s of towns.filter((t) => t.npcs.length >= 20).slice(0, 4)) {
       const cards = s.npcs.filter((c) => !c.temporary).map((c) => ({ ...c, goal: null }));
       const X = cards[Math.floor(cards.length / 2)];
       const full = dealGoals(s, cards, s.relationships, createPRNG(`i13::${s.name}`));

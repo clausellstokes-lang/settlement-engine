@@ -296,7 +296,22 @@ describe('HK-3 draws — the corpus, through the real pipeline', () => {
     // and the cascade's re-deal trades the Butchers (3-8) and the Veteran's lodge for a Vintner and an Enchanter's shop (two out, two in).
     // Every other town of the 60 is unmoved; no card lost a hook (HK-3's invariant holds), so the one-hook-per-card total follows the cast,
     // 2147 -> 2145, measured by this file's own corpus at 9f859467a.
-    expect(total, 'the corpus NPC-hook total moved — HK-3 must never drop a hook').toBe(2145);
+    // RE-KEYED BY IDENTITY 2026-12-05 (LINE-REDS, the fifteenth chair's seat): THE CAUSE, point 119 B1(i)c-2 (7d8b79401b: the Furrier's
+    // district lives on furs: own grounds, an entrepot route or the sea), bisected by the joiner and measured here by this file's own
+    // corpus at 156b0ce489 (its first parent, 2145) and 7d8b79401b (2144). ONE town moves, hk-probe-metropolis-6 (Plavinick, desert):
+    // the land withholds the Furrier's district, and the cascade's re-deal trades its cards: OUT Darya Golubev (Furrier's district, 1
+    // hook) and Anastasia Kozlov (Vintner, 1 hook); IN Yaroslav Lazić (Academy of magic, 1 hook). Two out, one in, so the cast and
+    // the one-hook-per-card total move by one, 2145 -> 2144; every standing card keeps its hook (HK-3's invariant holds). Every
+    // other town of the 60 is unmoved. FAITH-CURE D-4 (the council pass) moves no card of this corpus: 2144 with and without it
+    // (f4a1ca6d2b and the tip).
+    const plavinick = corpus[CORPUS_TIERS.indexOf('metropolis') * 12 + 6];
+    expect(plavinick.name, 'the moved town, by identity').toBe('Plavinick');
+    const cardNames = (plavinick.npcs || []).map((/** @type {any} */ c) => c.name);
+    expect(cardNames, 'B1(i)c-2: the Academy of magic\'s face came in').toContain('Yaroslav Lazić');
+    // anchored: Yaroslav Lazić is on the same roster, so these two absences are the withheld house's re-deal, not an empty cast
+    expect(cardNames.filter((n) => ['Darya Golubev', 'Anastasia Kozlov'].includes(n)), 'B1(i)c-2: the Furrier\'s district\'s and the Vintner\'s faces left').toEqual([]);
+    expect((plavinick.npcs || []).filter((/** @type {any} */ c) => !(c.plotHooks || []).length && !String(c.id).startsWith('npc_temp_')).map((/** @type {any} */ c) => c.name), 'every standing card of the moved town carries its hook').toEqual([]);
+    expect(total, 'the corpus NPC-hook total moved — HK-3 must never drop a hook').toBe(2144);
     expect(duplicates, 'the exact-duplicate residual is bounded pool EXHAUSTION and must not move').toBe(HOOK_DUPLICATES_AT_TIP);
 
     // A PRE-EXISTING CONDITION, pinned here so HK-3 cannot be blamed for it and so
@@ -393,11 +408,12 @@ describe('HK-3 draws — the corpus, through the real pipeline', () => {
     // 2107 -> 2149 at the close of the tail round, 2026-11-15 (TAIL-CLOSE-DOORS-4, the owner's word of 06:00 UTC: a face for every seat of power),
     // measured by this file's own corpus at the golden's tree 8c11f73ea; the hook total above reads 2147 (the hookless arm below is the law's, not re-taken).
     // 2149 -> 2147 at CLOSE-7 ANCHORS-4 (R24q, point 117), RE-KEYED BY IDENTITY: B1(i)'s desert metropolis hk-probe-metropolis-6, 75 -> 73 cards (the note above).
-    expect(npcTotal, 'the NPC denominator must be a real corpus').toBe(2147);
+    // 2147 -> 2146 at point 119 B1(i)c-2 (7d8b79401b), RE-KEYED BY IDENTITY: the same town, two cards out and one in (the note above).
+    expect(npcTotal, 'the NPC denominator must be a real corpus').toBe(2146);
     expect(hookless, 'hookless NPCs grew — a hook-bearing record is being dropped downstream').toBe(0);
     expect(hooklessAll.filter((x) => !isStandIn(x)).map((x) => x.id), 'every hookless card is a crisis stand-in').toEqual([]);
     expect([...standIns].sort(), 'the crisis stand-ins of this corpus (HK1: the exemption is not vacuous)').toEqual(['npc_temp_grain', 'npc_temp_healer']);
-    expect(npcTotal - standIns.length - hookless, 'a hook-bearing NPC was dropped (561 at every step of the rung-1 window; 2157 = the cast at the car\'s tip; 2116 at STYLE-2-MERGE point 46; 2107 at point 47; 2147 at the close of the tail round; 2145 at CLOSE-7 ANCHORS-4, B1(i)\'s desert metropolis)').toBe(2145);
+    expect(npcTotal - standIns.length - hookless, 'a hook-bearing NPC was dropped (561 at every step of the rung-1 window; 2157 = the cast at the car\'s tip; 2116 at STYLE-2-MERGE point 46; 2107 at point 47; 2147 at the close of the tail round; 2145 at CLOSE-7 ANCHORS-4, B1(i)\'s desert metropolis; 2144 at point 119 B1(i)c-2, the same town)').toBe(2144);
     expect(total, 'one plot hook per card (PEOPLE-3): the hook total is the cast').toBe(npcTotal - standIns.length);
   });
 

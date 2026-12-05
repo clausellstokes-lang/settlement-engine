@@ -194,7 +194,8 @@ export function criminalPowersOf(settlement) {
  * its "who answers to whom" tree ("handled by") and its fronts ("handled by"), and the person card's DM line ("through").
  * The test reads the record only (the handler's memberships against the town's criminal powers); no words are added.
  * Pure, draw-free. Here, beside the allegiance's other readers, so every print site (patronage.js's DM view, the person card) reads
- * it from the module it already imports; the birth deal (handlerPoolOf, assignHandlers) is not touched.
+ * it from the module it already imports. Since D-2 the birth deal (assignHandlers) admits by the same test; this reader
+ * stays the belt for a town saved before it.
  * @param {unknown} settlement
  * @returns {(guild: unknown, handler: unknown) => boolean} true where the handler may be named for an allegiance to `guild`
  */
@@ -364,10 +365,12 @@ const importanceKey = (card) => { const i = IMPORTANCE_ORDER.indexOf(str(rec(car
  * allegiance.
  * @param {Rec[]} cards @param {string | null} power @param {Map<string, Rec>} crimHouses
  * @param {number} [agentCount] the agents the pool is to handle (omitted: the boss joins only an empty pool)
+ * @param {(card: Rec) => boolean} [admits] FAITH-CURE D-2: who may handle for this pool (assignHandlers passes the
+ *   AR-28 test: never the leader or a member of ANOTHER independent criminal power of the town); omitted, everyone
  * @returns {Rec[]}
  */
-export function handlerPoolOf(cards, power, crimHouses, agentCount = 0) {
-  const free = cards.filter((c) => c && c.id != null && !allegianceOf(c));
+export function handlerPoolOf(cards, power, crimHouses, agentCount = 0, admits = () => true) {
+  const free = cards.filter((c) => c && c.id != null && !allegianceOf(c) && admits(c));
   /** @type {Rec[]} */
   const order = [];
   /** @type {Rec | null} */
@@ -425,6 +428,10 @@ export function assignHandlers(cards, settlement) {
   });
   if (!agents.length) return [];
   const crimHouses = byName(criminalHousesOf(settlement));
+  // FAITH-CURE D-2 (the owner's word of 2026-12-05, "fix those 10 before the release"; the birth root of AR-28): a power's
+  // pool admits no one who leads or sits in ANOTHER independent criminal power of the town (handlerNameableOf, the DM
+  // view's reader, which stays as the belt for saved towns). The houses' pool names no power and is dealt as before.
+  const nameable = handlerNameableOf(settlement);
   /** @type {Map<string, typeof agents>} */
   const pools = new Map();
   for (const x of agents) {
@@ -435,7 +442,8 @@ export function assignHandlers(cards, settlement) {
   /** @type {Rec[]} */
   const dealt = [];
   for (const [key, group] of pools) {
-    const handlers = handlerPoolOf(cards, key.startsWith('power:') ? key.slice(6) : null, crimHouses, group.length);
+    const power = key.startsWith('power:') ? key.slice(6) : null;
+    const handlers = handlerPoolOf(cards, power, crimHouses, group.length, power ? (c) => nameable(power, c) : undefined);
     if (!handlers.length) continue;
     group.sort((x, y) => (bestRank(x.card) - bestRank(y.card)) || (importanceKey(x.card) - importanceKey(y.card)) || (x.at - y.at));
     group.forEach((x, i) => {

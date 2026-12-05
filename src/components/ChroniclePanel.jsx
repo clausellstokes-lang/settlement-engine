@@ -249,7 +249,7 @@ function FullEntryModal({ entry, onClose }) {
             // goal.short then secret.what — the two fields the narrative pass actually
             // refines for an NPC (prompts.ts npcs apply()). Structural office-holders
             // have neither and correctly render as a bare name.
-            n?.goal?.short || n?.secret?.what || n?.desc || n?.description || '',
+            npcGoalShownOf(s, n)?.goal?.short || n?.secret?.what || n?.desc || n?.description || '', // FAITH-CURE D-3b
           ))}
           {renderList('Powers', s.powerStructure?.factions, (f) => labelled(nameOf(f) || 'Unnamed', f?.desc || f?.description || ''))}
           {/* C2 (bar 18): the last-resort tail is composed prose from the record's own
@@ -418,3 +418,4 @@ export default function ChroniclePanel({ entries }) {
   );
 }
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33, 127-34): the one print door of a person's office; at the end of the file, so no cited line moves
+import { npcGoalShownOf } from '../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves

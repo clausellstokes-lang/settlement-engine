@@ -69,6 +69,7 @@ Rule: in each series, the first seed from 0 that meets EVERY arm of the block. "
 - V2 is beyond "host choice only", so it was sent to the chair at 11:12 UTC.
 - The chair's K1b-3 then accepted V2. But V2 also turns the fixture's other consumer, statecraftExposureBand, red (scandals 95 against at most 57), so it was stopped (13:33).
 - **RULED K1b-4** (it withdraws K1b-3): the fixture and both test files stay as they are, and the two reds are TRUE and NAMED. Both patches are kept for the owner's soak redo: `tools/K1b-WF0-PATCHES.md`.
+- **SUPERSEDED on 2026-12-05 by the fifteenth chair's V2b ruling** (LINE-REDS, 34bee9c2d9 on `lane/line-reds-2026-12-05`): the case re-authored onto soak-b (the two patrons swapped, soak-b's cult the rival's god, soak-c untouched); unlike V2 it keeps statecraftExposureBand green (scandals 54 -> 52, inside 27-57), and the two reds are cured. `tools/K1b-WF0-PATCHES.md` stays as it is.
 
 ## The mutants (`/home/user/scratch/mut-k1b.sh`; each in a scratch copy of the tree, then restored)
 

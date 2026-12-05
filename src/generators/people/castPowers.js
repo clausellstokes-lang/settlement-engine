@@ -461,6 +461,7 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
     }
     // the roll, without replacement, on the power's own fork — each agent's weight × the guild's push in a
     // legitimate power (car 2, J-11: the floors above sorted on raw house weight and never read it)
+    const floored = chosen.length; // FAITH-CURE D-4 (b), the floor fix: the seats the floors gave, which the pass below never takes
     const fork = rankStream ? rankStream.fork(powerSlug(power)) : null;
     const pushed = !criminalPowers.has(power);
     while (chosen.length < RANKS && remaining.length) {
@@ -468,6 +469,13 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
       const pick = fork ? fork.weightedPick(remaining, weights) : remaining[0];
       take(pick);
     }
+    // FAITH-CURE D-4 (b) (the owner's word of 2026-12-05, "fix those 10 before the release"; the chair's ruling (b); vetoable
+    // by the owner): a governing power whose line claims ONE kind (D-1's table, powerStrata.js :: claimedKindsOf) and whose
+    // three, dealt as above, hold fewer than two of that kind takes its own members of the kind into its non-kind ROLLED seats
+    // (never a seat a floor gave: castPowers I-5, a law; the chair's floor ruling). The pass is councilOfTheKind.js ::
+    // seatTheClaimedKind (its own module, so a reader counts what it did: the chair's U-ARM ruling). Here, before a rank is
+    // written and before the importance band below reads it, so every later draw is made from these seats.
+    seatTheClaimedKind(chosen, remaining, isGoverning && rulerRow ? claimedKindsOf(rulerRow.desc) : null, floored);
     chosen.forEach((m, i) => {
       const membership = m.card.memberships.find((x) => x.power === power);
       if (membership) membership.rank = /** @type {1 | 2 | 3} */ (i + 1);
@@ -744,3 +752,5 @@ function memberOrJoin(houseKey, power, pool, remaining, all) {
   remaining.push(member);
   return member;
 }
+import { claimedKindsOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE D-4: D-1's one reading of the claim; at the end, so no cited line moves
+import { seatTheClaimedKind } from './councilOfTheKind.js'; // FAITH-CURE D-4: the pass, counted by its reader (U-ARM)

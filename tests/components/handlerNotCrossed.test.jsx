@@ -12,6 +12,13 @@
  * leader was printed as the handler of the other's agents; and "Breitenholz" (the measure's ar28-create-268: ACCEPT A's Create
  * config at city), the other class: The Underground's agent handled by the Thieves' Guild's leader, a power with no agents of
  * its own and so no group in the tree.
+ *
+ * SAVED TOWNS (FAITH-CURE D-2, the birth root cured: allegiance.js :: assignHandlers deals no such handler to a new town).
+ * This reader is the belt for a town saved before D-2, so each fixture is the D-2 birth with its handlers restored as its
+ * record held them when it was saved (BEFORE_D2: the birth at 05013bf60c, agent -> handler, by name). Where a later birth change
+ * moved a governing seat the test reads (FAITH-CURE D-4, the council's rolled seats of its claimed kind: Vedavaram's third), the
+ * saved seats are restored too (SEATS_BEFORE_D2: the same birth's rank, importance and structural rank, by name), as a save
+ * of that day holds them.
  */
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -44,6 +51,34 @@ const CREATE = Object.freeze({
   defenseScenarioConfig: null, ...RIDERS,
 });
 
+/** Each fixture's handlers as its record held them before D-2 (the birth at 05013bf60c), agent -> handler, by name. */
+const BEFORE_D2 = Object.freeze({
+  Uaxachuitz: { 'Zac Chel': 'Luchtan Coh', 'Iztli Cohuoh': 'Owl Nauat', 'Akna Tzuc': 'Ek Hau', 'Tecpatl Kakupacal': 'Acamapichtli Tut', 'Huana Coh': 'Owl Nauat', 'Atl Ox': 'Oc Ixim' },
+  Breitenholz: { 'Liutgar Gärtner': 'Herbert Schwarz', 'Aleidis Lenz': 'Adela Gärtner' },
+  Vedavaram: { 'Daksha Nair': 'Mohini Desai', 'Ganga Shah': 'Leela Shastri', 'Mohini Dubey': 'Dhara Reddy', 'Saraswati Gupta': 'Omkara Trivedi', 'Dayaram Ghosh': 'Omkara Trivedi', 'Aditya Iyer': 'Dhara Reddy', 'Dhruv Jha': 'Chhaya Nair' },
+});
+/** Each fixture's governing seats as its record held them before D-2 (the birth at 05013bf60c), where a later birth moved them. */
+const SEATS_BEFORE_D2 = Object.freeze({
+  Vedavaram: { 'Daksha Nair': { rank: 3, importance: 'notable', structuralRank: 'inner_circle' }, 'Mohan Desai': { rank: null, importance: 'minor', structuralRank: 'member' } },
+});
+/** The town as saved before D-2: the D-2 birth with BEFORE_D2's handlers and SEATS_BEFORE_D2's seats restored. @param {any} t @returns {any} */
+function savedBeforeD2(t) {
+  const map = /** @type {Record<string, string>} */ (/** @type {any} */ (BEFORE_D2)[t.name]);
+  const idOf = new Map(t.npcs.map((/** @type {any} */ c) => [c.name, String(c.id)]));
+  for (const c of t.npcs) if (c.allegiance && map[c.name]) c.allegiance.handler = idOf.get(map[c.name]);
+  const seats = /** @type {Record<string, any>} */ (/** @type {any} */ (SEATS_BEFORE_D2)[t.name] || {});
+  const gov = (t.powerStructure?.factions || []).find((/** @type {any} */ f) => f.isGoverning)?.faction;
+  for (const c of t.npcs) {
+    const was = seats[c.name];
+    if (!was) continue;
+    const m = (c.memberships || []).find((/** @type {any} */ x) => x.power === gov);
+    if (m) m.rank = was.rank;
+    c.importance = was.importance;
+    c.structuralRank = was.structuralRank;
+  }
+  return t;
+}
+
 /** Every string a react-pdf element tree prints, in order (components are not called: their children are walked). */
 const pdfText = (/** @type {any} */ node) => (node == null || typeof node === 'boolean' ? '' : typeof node === 'string' || typeof node === 'number' ? String(node)
   : Array.isArray(node) ? node.map(pdfText).join('\n') : pdfText(node.props?.children));
@@ -68,8 +103,8 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
   /** @type {any} */ let breit;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    uax = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, culture: 'mesoamerican', magicExists: false, priorityMagic: 0, settType: 'city', ...RIDERS }), null, { seed: 'accb-1204-w3-3', customContent: {} });
-    breit = generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'city' }), null, { seed: 'ar28-create-268', customContent: {} });
+    uax = savedBeforeD2(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, culture: 'mesoamerican', magicExists: false, priorityMagic: 0, settType: 'city', ...RIDERS }), null, { seed: 'accb-1204-w3-3', customContent: {} }));
+    breit = savedBeforeD2(generateSettlementPipeline(birthConfig({ ...CREATE, settType: 'city' }), null, { seed: 'ar28-create-268', customContent: {} }));
   }, 180000);
 
   it('the fixtures: each network\'s leader is the stored handler of the other\'s agents; the record keeps them', () => {
@@ -121,7 +156,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
 
   it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Nandahalli keeps a handler who sits in a criminal SEAT', () => {
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
-    const veda = born(430, 'city');
+    const veda = savedBeforeD2(born(430, 'city'));
     expect(veda.name).toBe('Vedavaram');
     const mohini = veda.npcs.find((/** @type {any} */ c) => c.name === 'Mohini Desai');
     expect(mohini.memberships.some((/** @type {any} */ m) => m.power === 'The Black Circle' && m.rank === 1)).toBe(true);
