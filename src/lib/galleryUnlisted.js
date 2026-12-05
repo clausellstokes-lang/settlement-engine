@@ -110,7 +110,8 @@ export async function fetchUnlistedDossierVersion(slug) {
   if (!isConfigured || !slug || typeof slug !== 'string') return null;
   const { data, error } = await supabase.rpc('get_unlisted_dossier_version', { p_slug: slug });
   if (error) {
-    const missing = error.code === 'PGRST202' || error.code === '42883' || error.status === 404;
+    const status = /** @type {{ status?: number }} */ (/** @type {unknown} */ (error)).status;
+    const missing = error.code === 'PGRST202' || error.code === '42883' || status === 404;
     throw Object.assign(new Error(error.message || 'Could not read the link\'s stamp'), { permanent: missing });
   }
   return typeof data === 'string' && data ? data : null;
