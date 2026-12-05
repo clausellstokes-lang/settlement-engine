@@ -93,6 +93,15 @@ while read -r name sha; do
       git -c core.editor=true cherry-pick --continue >> "$LOG" 2>&1 || { log "STOP: the pick $sha does not conclude"; exit 1; }
       log "   pick $sha concluded with the ruled resolutions"
     fi
+    # THE NAMED STEP FOR GUARD-LINE (the chair, 2026-12-05): the LOCAL, unpushed picked copy of 064657d3a6 is reworded before
+    # anything is pushed: its message's limit-3 sentence (the chair's forwarded text in GUARDLINE_ORIGINAL_SENTENCE, a file)
+    # is replaced by the ruled wording; every other byte kept; the final message printed into the log for the join report.
+    case "$sha" in 064657d3a6*)
+      [ -f "${GUARDLINE_ORIGINAL_SENTENCE:-/nonexistent}" ] || { log "STOP: GUARDLINE_ORIGINAL_SENTENCE (the chair's forwarded sentence, a file) is missing"; exit 1; }
+      node "$HERE/reword-guardline.mjs" "$GUARDLINE_ORIGINAL_SENTENCE" "$SCRATCH/guardline.msg" >> "$LOG" 2>&1 || { log "STOP: the GUARD-LINE reword refused (see the log)"; exit 1; }
+      git commit -q --amend -F "$SCRATCH/guardline.msg" || { log "STOP: the GUARD-LINE amend failed"; exit 1; }
+      log "   GUARD-LINE picked copy reworded; its final message:"; git log -1 --format=%B >> "$LOG";;
+    esac
     continue
   fi
   # ── each seat: the standing check on its tip, then its merge ──────────────────────────────────────────────────
