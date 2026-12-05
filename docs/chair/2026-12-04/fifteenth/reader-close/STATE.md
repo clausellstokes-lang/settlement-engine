@@ -118,3 +118,12 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   births, my PGlite chain of that tree). About 07:43 the word sent by message: STANDS (the one disagreeing stamp of
   that measure moves to the page's own class; the share's error is only to say less; nothing of the served record is
   stored), with one unlisted unit named for the chair's call (particulars by message).
+  About 08:13 the chair: this desk's amend BUILT as "D-10a AMEND 2" (lane/tie-veil-2026-12-04 at b22475e244, with D-12 at
+  7b85e73d21 before it), acknowledged by message. 08:14-08:25 read, one run at a time: my own chain at the tip with the
+  previous 214 loaded beside it from its own text; the fingerprints; before against after and server against client on
+  240 births and on constructed shapes; the cost of R as cards grow; four test files and my CL-4 mutant; 215 on this
+  214 in a fresh trial merge made locally as unreferenced objects (6967dfa2 + b22475e244, clean); the served ties'
+  strength for D-12. About 08:25 the word sent by message: STANDS, the three fingerprints confirmed for the owner's
+  step 2 (_gallery_sanitize_public_json 359dc047d706cbcc610b43432be09e93, _gallery_carry_tie_role
+  380c4460cd4815f24c832f015e2fc5d3, _gallery_apply_member_overrides 3d3152f71cc1272eae281fd8fdf21099). Next: MS-1 ROUTES
+  (lane/pdf-cure-2026-12-04 at e378e5d71c).
