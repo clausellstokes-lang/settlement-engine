@@ -31,8 +31,14 @@ const lineStyle = { ...type.body, fontSize: pt['9'], fontStyle: 'italic', margin
 /** @param {{ dm?: ReturnType<typeof import('../../domain/people/patronage.js').dmPowerViewOf> }} props */
 export function WhoRunsThisTown({ dm }) {
   if (!dm) return null;
+  // ⛔ NO WRAPPER AROUND THE CALLOUT (PDF-FOOT, the fifteenth chair's ruling, 2026-12-05). A View holding only this
+  // breakable Callout, begun so near the page foot that none of the Callout's children fit, made react-pdf
+  // (@react-pdf/layout :: splitNodes, "the current page is empty, include the parent") keep the WHOLE Callout on the
+  // page inside a View cut to the space left: the rows below were laid out at no height and printed over each other,
+  // past the page's edge. Set directly in the chapter's page, the Callout breaks across pages or moves on whole.
+  // The wrapper's 6pt above the callout goes with it (Callout takes no style; its own margin stays).
   return (
-    <View style={{ marginTop: space.sm }}>
+    <>
       <Callout tone="bad" kicker="FOR THE DM ONLY" title={`Who really runs this ${dm.tierNoun}`}>
         <Text style={headStyle}>{rulingHeadOf(dm.rulingThree.length, dm.ruler).toUpperCase()}</Text>
         {dm.rulingThree.map((f) => (
@@ -79,7 +85,7 @@ export function WhoRunsThisTown({ dm }) {
           </View>
         ))}
       </Callout>
-    </View>
+    </>
   );
 }
 
