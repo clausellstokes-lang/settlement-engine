@@ -4464,3 +4464,47 @@ mutants are owed.
 
 **Seats.** CLOSE 2 was asked at 20:59 for its time for the third join's report. My dev server for the sample
 pages stopped at its time limit; it is restarted when the look lane is pushed.
+
+## Record at 21:05 UTC on 2026-12-05: the reader on the players' files, one more feed brought under the end, the event-log unit built, a correction of mine
+
+**A correction of mine.** In the record above I listed the players' files as "PDF, player book, Foundry export,
+screen, briefs". That was my paraphrase of the directories the lane's guard walks, and it was wrong. There is no
+players' PDF variant and no players' Foundry file: every PDF variant and the Foundry module take the owner's
+record. The players' files are four: the Player Book, the player export's JSON, the screen's player face, the
+player-safe brief. The security reader's read exposed it.
+
+**The security reader on PLAYER FILES and BOOK FEED (cc0d8157b199): STANDS on the files, on one condition; one
+finding; one amend.**
+- By rendering, 40 births (village to metropolis): the words the owner's records hold in default-hidden blocks
+  that the page at rest does not print appear 0 times in the painted Player Book, the player export's JSON, the
+  screen's player face and the player-safe brief. The owner's files print them, so the measure is not vacuous.
+- The condition: the figures lane's cure must sit inside `projectShareVeil`, at both returns. It does (20cb20f058,
+  local to its builder); the reader confirms it at the BUILT tip.
+- The finding: one more producer of a players' feed must go through the same end as the Player Book's feed. It is
+  older than the release. A fresh builder is seated: SCREEN-FEED, session_01FE9mEvggnQRjKM3LQSDwmp, lane
+  `lane/screen-feed-2026-12-05` from cc0d8157b199, red first by rendering, the owner's face byte-equal, and the
+  producer guard gains the feed dimension with a count pin. Detail by message only.
+- The amend, in the same lane: `tests/security/playerFilesAtRest.test.js` compares each file with a page made by
+  the same projection, so it gains one absolute assertion.
+
+**The figures lane.** Two local commits, not pushed: 20cb20f058 (the cure, its own commit, first: 413 failures
+red first, green after; the mutant reds both the record arm and the render arm) and a02bfc4f8b (R1 to R4). R3 is
+RESTATED, no fault: "under any share, a page prints every income row, power, house and chain it prints at rest; a
+share that hides services removes those service rows and the exports the page reads off services; nothing else a
+share does removes a row of these families". The fault found by rendering is CONFIRMED by a second, independent
+execution (the guard seat, 12 of 12 probe towns). The classified comparison of the 600 is due about 23:15 UTC.
+
+**The event log.** LOG-MASK BUILT (before the join) cb8f40a7, not pushed: migration `216_event_log_public_mask.sql`
+(six helpers no client role may execute; `get_gallery_dossier` and `get_gallery_map` re-created from their latest
+bodies, one chronicle line each moved; the three pinned functions unchanged between 215 and 216 by md5). Gates:
+no new red against 6967dfa2 by name. It holds unpushed and is read ONCE, in its joined form, after the third
+join. One check ordered at 21:01 on its own tip, by execution, for the class the figures lane showed. Its item
+for the owner: on the map road a draft member's record is served through the same sanitizer as a canon
+member's; only the log is gated by phase.
+
+**The scrub.** Candidate L taken; SCRUB BUILT moves to about 00:15 UTC. The seat's context: 26 per cent.
+
+**The chair's record** is on the remote at fdaf4a370da2 (one push, 21:03, hook exit 0, remote equals local).
+
+**Usage.** The account's seven-day meter shows a warning on every session (no percentage is visible from a
+session). It resets on 2026-12-11 at 09:00 UTC. Told to the owner at 21:02.
