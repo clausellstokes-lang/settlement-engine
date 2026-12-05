@@ -11,7 +11,7 @@
  * a narrated save whose copy is the born record, through the REAL store, the copy equals the record leaf for leaf.
  *
  * And each item READER 124d found on 83a2faaa2, by its own case:
- *   probe 21: the goals keyed BY ID to the renamed person follow in the copy as in the record (158 of 158 after the drop and a
+ *   probe 21: the goals keyed BY ID to the renamed person follow in the copy as in the record (163 of 163 after the drop and a
  *             free name; none left under the bare base, which then names the namesake);
  *   probe 22: another entity whose NAME equals the person's old name (an institution, a service) is NOT renamed in the copy; a
  *             guard walks every list home that carries a `name`: other entities' names moved, 0.
@@ -103,11 +103,21 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
     await corpus('V');
     expect(Object.fromEntries(Object.entries(DIFF).filter(([act]) => act.startsWith('V '))), 'leaves where the copy differs from the record, by act and home').toEqual({});
   }, 1_800_000);
-  it('the rows of both corpora: 263 people; probe 21: the 158 goals keyed by id to the person follow in the copy as in the record, none left under the bare base', () => {
+  // RE-KEYED BY IDENTITY (LINE-REDS, the fifteenth chair's seat, 2026-12-05): 158 -> 163. THE CAUSE, FAITH-CURE D-4 (12e8507275 and its
+  // floor fix 0c4a1e1c46: a one-kind council seats its own kind, so the re-dealt seats re-deal ranks, ties and goals, the class the chair
+  // accepted at D-4 (b)); green at f4a1ca6d2b (before D-4), red at d52c329a79. The 263 bracketed people are the same; the goals keyed to
+  // nine of them moved (old -> new keyed goals, by the card that holds them): C dp-city-21 Pakal Dzunum (the senior craft-guild master)
+  // +1 (Yaxal Kab); V dp-city-78 Chac Chel Koh (the senior guild master) -1 (Nakul Tec's long); V dp-metropolis-72 Saida ibn Qutayba
+  // (the master carpenter) +1 (Yara al-Wahabi), (the master metalworker) 0 (Sabir ibn Rushd's short re-worded); V dp-metropolis-78
+  // Halfdan Hrafnsson (the garrison commander) +3 (Iðunn Randversson, Idun Ketilsson, Ragna Ogmundsson); V dp-town-35 Bozhena Kozlov
+  // (the pawnbroker) 0 (two out, two in); V dp-city-15 Naoise Sweetman (the college master) 0 (re-worded); V dp-metropolis-86 Hoelun
+  // Tayichi'ud (the chief priest) 0 (one out, one in); V dp-metropolis-98 Úna MacCulloch (the miller) +1 (Credhe O'Riordan). Net +5.
+  // Every keyed goal still follows in the record and in the copy, and none is left under the bare base.
+  it('the rows of both corpora: 263 people; probe 21: the 163 goals keyed by id to the person follow in the copy as in the record, none left under the bare base', () => {
     expect(ROWS.people, 'the 263 (anti-vacuity: both corpora ran)').toBe(263);
-    expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(158);
-    expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(158);
-    expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(158);
+    expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(163);
+    expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(163);
+    expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(163);
     expect(ROWS.keyedGoalsUnderTheBareBaseInTheCopy, 'the copy\'s keyed goals left under the bare base (the namesake\'s)').toBe(0);
   });
 });
