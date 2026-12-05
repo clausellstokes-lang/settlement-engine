@@ -1851,3 +1851,17 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   variant is never drawn; a latent limit only); no test or register pins 214's old fingerprints; its
   side observation of a tab/PDF badge disagreement is WITHDRAWN (a scratch call with a wrong
   signature), which agrees with PDF-CURE's 0 of 3,000.
+
+### 01:23 UTC on 2026-12-05 — AR-27 BUILT 6dfa77c10d (PDF-CURE, on its branch over JOIN-1)
+
+- lane/pdf-cure-2026-12-04: four commits on 240f365c6 (the three join debts, then AR-27).
+- **AR-27:** systemStateLinesShown.js :: dimensionLinesShown, the reader both print sites use, matches
+  the line's exact form and shows it in the chair's words. Veto row: "N vulnerable supply chain(s)" →
+  "N supply chain(s) short of a resource", 426 of 600 births. PDFs printing the old words 426 → 0; no
+  other driver or risk moved in any dimension; deriveSystemState.js byte-equal. Test
+  tests/pdf/pdfCureShortChainsShown.test.jsx on W3-3 Uaxachuitz and Palaiopetra, three arms, one of
+  them the drift arm; red on base; two mutants red. The lint family over the new file is clean. (The
+  seat's runs.) Lighting census file count +1, for its door, LAST.
+- The seat's DONE did not mention AR-7c and AR-14d (sent 01:17 with "next"); asked with "now" whether
+  that message reached it. The lesson of this session again: a ruling to a seat mid-turn is confirmed,
+  not assumed.
