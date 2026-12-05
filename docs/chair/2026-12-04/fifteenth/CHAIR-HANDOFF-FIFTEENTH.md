@@ -2813,3 +2813,18 @@ The tie-veil builder sized the cheaper part at ca043cc39 on 150 party pages (det
 ### 08:55 UTC on 2026-12-05 — HEADLINES: "CL CLOSED FOR THIS RELEASE"; its lane is final
 
 `lane/headlines-2026-12-04` at b331924291 (both docs on the remote; config clean). **Pick list and order, PROVED clean onto the line's tip 449d54a17e (14 files): 8b27fac4c4 (D-9a), 636ad85a4d (D-9b), 246ef68188 (CL-2), 807f514fd7 (CL-3a).** No pick for SHAPE-3. Players' page, by guarantee: both twins read the culture of the SERVED record and reword only a line of a house the page already prints; they show no house and no line the page would not otherwise show (`tests/security/institutionDescSharedPage.test.js`; the players' page changed in exactly the owner's page's towns, 28 and 161, no European town). Not measured: the gallery's own route (same view over the same served record). Holding for the join and its final look at the PDF headlines.
+
+### 08:56 UTC on 2026-12-05 — `lane/tie-veil-2026-12-04` is FINAL at ca043cc39043517b47de80f3c31eca72988680a4 (PAGE-CURE: DONE); D-10c STANDS
+
+**The security reader on D-10c, by execution:** STANDS. 214 did not move (its chain still reads 359dc047…); its case on every road serves the game master's words and the replaced word nowhere; the DM's expose event on 12 cards: 11 of 11 with a house title holding the born role stored and served the DM's words; no draw added (60 births, rosters and the next draw equal 60/60); the page's own path byte-equal to b22475e244 on 240/240; no second writer found (unverified beyond the patterns it names); the stored-successor limit agreed.
+
+**PAGE-CURE DONE.** On 3f263f5d4 after the fast-forward to dfdb3eceda: c8d4e105f D-10b(i); 1ac1b3d4c registers; 64636211c D-10a; 34d91d501 the collation amend; 7b85e73d2 D-12; b22475e24 D-10a AMEND 2; ca043cc39 D-10c. **FINAL MIGRATION FIGURES for the owner's step 2:** `_gallery_sanitize_public_json` 359dc047d706cbcc610b43432be09e93, signature `(value jsonb, path text[] DEFAULT '{}'::text[]) → jsonb`; `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3; `_gallery_apply_member_overrides` 3d3152f71cc1272eae281fd8fdf21099; 214 creates two functions. **D-11 (measure):** 0 of 78,795 houses and 0 of 7,866 power rows disagree between the veil's test and the crime home's over 2,100 births; no page effect; a registered debt; its cure would move births (after the deploy, with goldens).
+
+**NAMED LIMITS, the public wordings (guarantee side only):**
+- L1 (D-5): "The players' page prints the town's stability label as the owner's page prints it."
+- L2 (D-10b(ii)): "The players' page lists the seat's contenders as the owner's page does."
+- L3 (D-10b, category): "A power's served row keeps its category; the players' page prints only the chip its printed name reads."
+- L4 (D-10a): "A game master's rewrite of a person's role reaches the person's title and house title on every page; the generated sentences that name the person keep the engine's words."
+- L5 (AMEND 2): "A titled person card with no id, or one sharing its id with another card, keeps its stored titles on the players' page; a house title that contains the role's words is not rewritten."
+- L6 (D-10c): "A successor stored before this release keeps the house title it was stored with."
+Also for the PR text: the preview's honorific differs from the players' card on 3 of 8,208 edited cards ("Dairyman" vs "Dairy Farmer"), identical without any edit, not this lane's.
