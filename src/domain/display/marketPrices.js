@@ -56,7 +56,7 @@
  */
 
 import { getSpatialLedger } from '../spatial/distanceRead.js';
-import { normalizeGood } from '../region/goodsCatalog.js';
+import { priceListGood } from './priceListNames.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { drawDeclared, resolveDeclared, lineText } from '../facts/drawDeclared.js';
 
@@ -116,21 +116,22 @@ function asObject(v) {
 }
 
 /**
- * A resolved catalog good (the fields this read-model consults).
- * @typedef {{ id: string, label: string, kind: string, category: string }} ResolvedGood
+ * A resolved good (the fields this read-model consults). `banded: false` marks a row that reads no band.
+ * @typedef {{ id: string, label: string, kind: string, category: string, banded?: boolean }} ResolvedGood
  */
 
 /**
- * Resolve any trade label / good bag to a catalog GOOD (kind === 'good'), or
+ * Resolve any trade label / good bag to the GOOD its price-list row prints, or
  * null for services / empties. Services are not cried in the market, so they
- * never move.
+ * never move. PRICE-NAMES (the fifteenth chair's RULING N: a printed row is never
+ * named by a guess): an exact catalogue hit and a custom good read as before; a
+ * good the catalogue only GUESSED is named by `priceListNames.js :: PRICE_LIST_NAMES`
+ * (keep / repoint / no row / the label's own words).
  * @param {unknown} value
  * @returns {ResolvedGood | null}
  */
 export function resolveGood(value) {
-  const g = normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (value));
-  if (!g || g.kind !== 'good') return null;
-  return { id: String(g.id), label: String(g.label), kind: String(g.kind), category: String(g.category || 'other') };
+  return priceListGood(value);
 }
 
 /**
@@ -329,7 +330,8 @@ export function deriveMarketPrices({ economicState, worldState = null, settlemen
       const good = resolveGood(label);
       if (!good || seen.has(good.id)) continue;
       seen.add(good.id);
-      const band = commodityBandForGood(worldState, sid, good.id) || 'adequate';
+      // PRICE-NAMES: a row in the label's own words (OWN) reads no band: usual.
+      const band = (good.banded === false ? null : commodityBandForGood(worldState, sid, good.id)) || 'adequate';
       out.push(deriveMarketQuote({ good, settlementId: sid, band, driftBand }));
     }
     return out;
