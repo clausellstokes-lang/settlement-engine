@@ -133,7 +133,7 @@ function SummaryTab({ settlement:r }) {
   const foodCanon=deriveFoodBalance(r);
   const prosperityInCrisis=prosperityInCrisisLine(r); // ruling 1(a): the crisis-lowered label's ordinary-years sentence, or null
   const _topIssue=via?.issues?.[0];
-  const topNPCs=[...(w||[])].sort((a,b)=>(b.power||0)-(a.power||0)).slice(0,6);
+  const topNPCs=[...(w||[])].sort((a,b)=>(b.power||0)-(a.power||0)).slice(0,6).map(n=>npcGoalShownOf(r,n)); // FAITH-CURE D-3b: through the one goal door
   const dp=r.defenseProfile||{};
   const allHooks=collectPlotHooks(r);
   const hookCounts=countPlotHookCategories(allHooks);
@@ -420,3 +420,4 @@ export default React.memo(SummaryTab);
 import { crisisHookFor } from '../../domain/crisis/crisisHooks.js';
 import { prosperityInCrisisLine } from '../../domain/display/prosperityInCrisis.js';
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b-2 (G68 (P1)): the Defense tile's mean reads the scores as printed; at the end, so no line-keyed row moves
+import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves

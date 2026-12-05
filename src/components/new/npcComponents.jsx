@@ -18,7 +18,7 @@ import { isEdited, getOriginalValue } from '../../domain/userEdits.js';
 import { entityAnchor, entityIdFor, normalizeNpcTraits } from '../../domain/dossier/entityLinks.js';
 import { useEntityFocus } from '../dossier/useEntityFocus.js';
 import { describeCompromiseConjunction } from '../../domain/display/causeConjunctionContent.js';
-import { npcInteriority } from '../../domain/display/npcInteriorityRead.js';
+import { npcGoalShownOf, npcInteriority } from '../../domain/display/npcInteriorityRead.js';
 import { cardStandingLine } from '../../domain/display/cardStandingRead.js';
 import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
@@ -293,7 +293,7 @@ export function NPCInlineCard({
   // misread at birth (88.6% of the chair's 300 towns' cards one dot). The Standing row below says the record's fact.
   const mobile = useIsMobile();
   const shownCategory = cardCategoryShownOf(npc, reader), color = catColor(shownCategory); // AR-4: the category as the page may print it (none where the card withholds its role)
-  const traits = normalizeNpcTraits(npc);
+  const traits = normalizeNpcTraits(npcGoalShownOf(placeSettlement || settlement, npc)); // FAITH-CURE D-3b: the Goal trait through the one goal door
   // Bank edits declare a role archetype and goal facet. Preserve the NPC's richer
   // authored office/title while making the declared archetype visible, and only
   // humanize values that are known engine vocabulary so free-authored prose is
@@ -319,15 +319,15 @@ export function NPCInlineCard({
   const showRoleArchetype = roleArchetype
     && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(nativeRole || showRoleArchetype || cardLineTail || honorific);
-  const goalFacet = npcFacetOf(npc, 'goal');
+  const goalFacet = npcFacetOf(npcGoalShownOf(placeSettlement || settlement, npc), 'goal'); // FAITH-CURE D-3b: the goal facet through the one goal door
   const goalText = NPC_GOALS.includes(goalFacet)
     ? humanizeNpcFacet(goalFacet)
-    : (npc.goal?.short || goalFacet || '');
+    : (npcGoalShownOf(placeSettlement || settlement, npc).goal?.short || goalFacet || ''); // FAITH-CURE D-3b: through the one goal door
   // DESIGN_VISION_WAVE V-24c — INTERIORITY-LITE: the composed "disposition & wants" read-model
   // (a pure display projection over existing state; no new store, no writes). Player-safe here —
   // the DM-truth block (bonds/grudges/credibility) is gated in the leaf and left for a
   // worldState-bearing surface; this card reads the mirror-safe view (secrets seam honoured).
-  const interiority = npcInteriority({ npc });
+  const interiority = npcInteriority({ npc: npcGoalShownOf(placeSettlement || settlement, npc) }); // FAITH-CURE D-3b
   // THE GOAL IS PRINTED ONCE (2026-09-18). The expanded card used to state it three
   // times over: a `Goal:` trait chip, an arrow line of its own, and this Wants line —
   // all three reading the same `npc.goal.short`, so a reader met the same sentence

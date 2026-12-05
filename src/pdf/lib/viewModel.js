@@ -732,7 +732,7 @@ function npcsSlice(active) {
       ? [p.dominant, p.flaw && `Flaw: ${p.flaw}`].filter(Boolean).join(' · ')
       : null);
     // Engine puts goals under `goal: { short, long }`, NOT `motivation`
-    const g = n?.motivation || n?.goal;
+    const g = n?.motivation || npcGoalShownOf(s, n)?.goal; // FAITH-CURE D-3b: the goal through the one goal door
     const motivationStr = typeof g === 'string' ? g : (g && typeof g === 'object'
       ? [g.short, g.long].filter(Boolean).join(' — ')
       : null);
@@ -1021,3 +1021,4 @@ function firstSentence(s) {
 export default buildViewModel;
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
+import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves

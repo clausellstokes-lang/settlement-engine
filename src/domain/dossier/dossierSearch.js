@@ -268,14 +268,14 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const people = asList(view.npcs);
   index.npcs.forEach((/** @type {IndexEntry} */ entry, /** @type {number} */ i) => {
     const npc = asRecord(people[i]) || {};
-    const traits = asList(entry.traits).map(asRecord).filter((t) => t && (dmFieldsSearchable || t.visibility !== 'gm'));
+    const traits = asList(entry.traits).map(asRecord).filter((t) => t && (dmFieldsSearchable || t.visibility !== 'gm') && !(t.key === 'goal' && goalWithheld(view, npc).includes(String(t.value)))); // FAITH-CURE D-3b: the index's Goal trait as the door shows it
     push({
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
         npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? t.value : '')),
-        ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npc.goal)?.short, npc.goal] : []),
+        ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npcGoalShownOf(view, npc).goal)?.short, npcGoalShownOf(view, npc).goal] : []), // FAITH-CURE D-3b
       ],
       prominence: rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power),
       raw: npc, meta: {},
@@ -592,3 +592,6 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { isVeiledPower } from '../people/cardVeil.js'; // AR-4 (A''); at the end of the file, so no cited line moves
+import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+/** FAITH-CURE D-3b: the goal halves the door withholds on this card (the index's Goal trait reads the record). @param {unknown} view @param {any} npc @returns {string[]} */
+const goalWithheld = (view, npc) => { const g = asRecord(npc?.goal) || {}; const shown = asRecord(npcGoalShownOf(view, npc)?.goal) || {}; return ['short', 'long'].filter((k) => g[k] && shown[k] !== g[k]).map((k) => String(g[k])); };

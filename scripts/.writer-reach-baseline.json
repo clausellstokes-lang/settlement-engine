@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "7628159147bf986803c626fc27afac9aa4a4f1b7",
+ "frozenAtSha": "504461b360359176c0e93b3a88950f421eb6fa04",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -24,7 +24,7 @@
  },
  "shapesDigest": "76c3328f29b5839fe75ce216097da837ec7fc19a477210d6826a37ed0c525173",
  "detectorDigest": "3feed7263d20cff358cecf3a146dc8f7f5c29669abdb9874bf00884eba267cf3",
- "verdictDigest": "fc18af1456942104be19d290229d2147372cd2c340f5c4dafb462b8a5835c521",
+ "verdictDigest": "6265edd3c6bc06698ad18ac837d0f52a8169faf9184d26c3e0fe6fe46f0a7ec2",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -74,10 +74,10 @@
  "closureSizes": {
   "web-display": 822,
   "web-transitive": 1140,
-  "dossier-pdf": 701,
+  "dossier-pdf": 702,
   "campaign-pdf": 242,
   "world-book": 257,
-  "foundry": 552,
+  "foundry": 553,
   "json-export": 16,
   "news": 29
  },
@@ -92,14 +92,14 @@
  },
  "scanStats": {
   "files": 1963,
-  "sites": 46895,
-  "propRead": 44550,
+  "sites": 46934,
+  "propRead": 44589,
   "elemRead": 2,
   "destructure": 2312,
   "inOp": 31,
-  "rGrades": 8447,
-  "nGrades": 2250592,
-  "resolvedReceivers": 9345
+  "rGrades": 8465,
+  "nGrades": 2253544,
+  "resolvedReceivers": 9367
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
@@ -9449,7 +9449,7 @@
   "basis on goal": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "condition on goal": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=N world-book=N",
   "horizonWeeks on goal": "dossier-pdf=N foundry=N web-transitive=N",
-  "intent on goal": "campaign-pdf=R dossier-pdf=R foundry=N web-display=N web-transitive=R world-book=R",
+  "intent on goal": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "long on goal": "campaign-pdf=R dossier-pdf=R foundry=R web-display=R web-transitive=R world-book=R",
   "mintedRung on goal": "dossier-pdf=N foundry=N web-transitive=N",
   "mintedWeek on goal": "dossier-pdf=N foundry=N web-transitive=N",

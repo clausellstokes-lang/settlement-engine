@@ -589,5 +589,75 @@ and makes no one.
 - I would not take SIZE B (ii), new people, for a line of prose: D-1 already withholds the line in the flat towns.
 - B (i), joining, is a small addition (+4 / +17) if the owner wants "mostly" wherever the cast can give it.
 
+## D-3b: a saved town's goal line of a crossed pair is withheld where the belt withholds the pair (built; its own commit)
+
+The chair's ruling on D-3: LEAVE the tie; WITHHOLD the goal line where AR-28's belt withholds the pair, and only there.
+- THE FUNCTION: `npcInteriorityRead.js :: npcGoalShownOf(settlement, npc)`. It reads the belt's own test,
+  `allegiance.js :: handlerNameableOf` (no second copy of the rule). For a crossed pair it withholds:
+  - on the AGENT's card, the ALLEGIANCE half (intent.family) that names the crossed handler. The agent's serve or escape
+    lines that name only its power or its front are true of its allegiance and stand ("Cover for the Hidden Hand this
+    season…", "Find an honest source of money big enough to replace the money from the Thieves' Guild.");
+  - on the HANDLER's card, the ALLEGIANCE half whose target is that agent.
+  The half reads ''; the other half stands; the record is untouched (a copy is handed to the page). A card outside the
+  pairs is handed back as the same object. It is memoised per settlement object.
+- Its home: npcInteriorityRead.js already imported allegiance.js and carries no tuning row, so the new importers move no
+  tuning register's dependents.
+- THE PRINT SITES, each through the door:
+  - the person card (npcComponents.jsx: the Goal trait, the goal facet and the Wants read-model);
+  - the Summary tab's people and its copy-out text (SummaryTab.jsx);
+  - the AI chronicle snapshot (ChroniclePanel.jsx);
+  - the session page's people (SessionMode.jsx);
+  - the PDF's NPC chapters and the Foundry journal (viewModel.js :: npcsSlice);
+  - the tonight sheet (tonightSheet.js) and the table-night cards (tonightAtTheTable.js);
+  - the quick guide (settlementQuickGuide.js, voicedLineOf's caller);
+  - the DM's search over goals and over the dossier index's Goal trait (dossierSearch.js, `goalWithheld`).
+  The "8 sites" of D-3 became these 9 files once the goal-reading helpers were followed (npcFacetOf(…, 'goal'),
+  normalizeNpcTraits, npcInteriority, voicedLineOf).
+- The dossier index (entityLinks.js :: buildDossierEntityIndex) stamps a Goal trait from the record, and only
+  dossierSearch.js reads the index's traits; the search withholds it there. entityLinks.js does NOT import the door: it
+  sits in the Defense desk's closure, and pulling the door (npcInteriorityRead.js and its worldPulse readers) into that
+  closure redded proseTasteCorruption (+ src/data/npcTraitWeights.js in the desk), so it was undone. The walker pins the
+  index's traits to their one reader.
+- Not printed (named): npcProfile.js's privateAgenda and wantsFromPlayers (read by no surface: explanation.js,
+  causalState.js and aiGrounding.js read the profile, and the AI grounding feeds the model, not a page); personaSlicer.js
+  (the AI persona's input); npcOps.js (the bank's op log); EngineSections.jsx's NpcAgencySection (mounted nowhere).
+- THE PLAYERS' PAGE: every public projection strips the npcs' `goal` (publicSafe.js), so no players' surface prints a
+  goal; the door is not run there twice.
+- THE STANDING TEST: tests/lint/goalPrintSites.walker.test.js (a named list, pinned with its counts).
+  - Over the print code, the files that read a `.goal` are exactly the pinned 15: 8 THROUGH, the door, entityLinks.js (the
+    helper's home, above), and 5 NOT PRINTED with reasons.
+  - The callers of the goal-reading helpers are exactly the pinned 5: 4 through the door, and NpcTrailSection.jsx, which
+    hands a name only.
+  - The dossier index's traits are read by dossierSearch.js alone, and it withholds the Goal trait.
+  - Every THROUGH file and helper caller calls npcGoalShownOf, and the "mounted nowhere" file has no importer.
+  - Planted and run: SessionMode taken off the door (1 red); a new unpinned reader in PowerTab.jsx (1 red).
+- Proof (CONFIRMED by run):
+  - tests/components/goalNotCrossed.test.jsx, on Uaxachuitz as saved before D-2: the D-2 birth with its pre-D-2 handlers
+    and the four crossed cards' pre-D-2 goals restored (read from the 05013bf60c birth). Red at 504461b360, 4 of 4.
+  - THE MUTANT RUN, each red: the reader withholding nothing (3); the handler's side forgotten (2); the PDF slice
+    bypassing the door (2).
+- A CARD LEFT WITH NO GOAL LINE reads whole. On the saved Uaxachuitz, Zac Chel was given a second crossed line in the
+  fixture:
+  - the person card prints no "Wants" label;
+  - the PDF/Foundry motivation is empty (NotableNPCs.jsx's TextRow returns null on '', and its compact card and the
+    Foundry page test truthiness);
+  - the players' page holds no goal at all.
+  None occurs in the 1200 measured towns.
+- COUNTS on PRE-D-2 records (births at 655ed72a5d, read through the tip's door):
+  - defaults: 6 goal lines withheld in 5 towns, all short halves;
+  - criminal dial: 46 lines in 29 towns, all short halves;
+  - cards left with no goal line: 0 and 0.
+- Births after D-2 (600 + 600 at the tip): the door hands back every card as it is (0 towns, 0 cards), so every print site
+  is byte-equal.
+- No wording changes (a line is absent).
+- The viewModel.js route reads `npcGoalShownOf(s, n)?.goal` inside the NPC slice's own map. Mapping the npcs through the
+  door first made the observed-shape detector lose the slice's `npcs` shape (8 rows erased) and the writer-reach judge
+  lose its culture rows, so that form was undone.
+- The lint family over the new tests: the same reds as at 63cd7ae2c, none new. The 252 neighbouring test files (every
+  test that reads a changed print file): the same failing tests as at 504461b360, none new.
+- THE WRITER-REACH REGISTER, re-taken by its door (scripts/check-writer-reach.mjs --write): "intent on goal" is now read on
+  the Foundry journal and the web display (the door reads `goal.intent`), N -> R on both. The cohort is 1365 -> 1365, no
+  row is newly lit or folded, and the scan stamps are re-measured.
+
 ## Next
 D-4 proposed to the chair; nothing pending on this seat until its ruling.

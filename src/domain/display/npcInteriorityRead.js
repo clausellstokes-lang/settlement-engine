@@ -39,7 +39,7 @@ import { compareCodepoint } from '../deterministicSort.js';
 import { getSpatialLedger, hasSpatialLedger } from '../spatial/distanceRead.js';
 import { strongestBond, bondedPeersAbove } from '../worldPulse/npcLadderState.js';
 import { npcCredibilityScoreOf, hasNpcCredibilityLedger } from '../worldPulse/npcCredibility.js';
-import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
+import { allegianceOf, handlerNameableOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1); FAITH-CURE D-3b: AR-28's belt
 
 // ⛔ NO STANDING WORD FROM `influence` (PAGE-1 CARD, F4, 2026-11-20). "commanding", "established" and "marginal" were
 // the stored `influence` band in words, and that band is a keyword misread at birth (npcGenerator.js:59-76; 88.6% of the
@@ -305,4 +305,62 @@ export function npcInteriority({
   }
 
   return out.present ? out : null;
+}
+
+/**
+ * FAITH-CURE D-3b (the fifteenth chair's ruling of 2026-12-05 on D-3; vetoable by the owner): A SAVED TOWN'S GOAL LINE OF A
+ * CROSSED PAIR IS WITHHELD WHERE AR-28'S BELT WITHHOLDS THE PAIR. A town saved before D-2 can hold an agent whose stored
+ * handler leads or sits in another independent criminal power (allegiance.js :: handlerNameableOf, the belt's own test,
+ * read here: no second copy of the rule). The ALLEGIANCE goal lines of that pair restate the handling as a network claim
+ * ("Keep Daksha Nair paid well enough to stay loyal to the Thieves' Guild.", said by the Black Circle's leader), so each
+ * half (short or long) whose intent is the pair's ALLEGIANCE line is withheld: on the agent's card where the line names the
+ * crossed handler, and on the handler's card where the line's target is the agent. The other half stands; the tie is left; no prose
+ * is rewritten; the record is untouched. A town born after D-2 holds no such pair, so the reader hands every card back
+ * as it is (the same object). Every print site of a person's goal reads the person through this one function.
+ * @template T
+ * @param {unknown} settlement @param {T} npc
+ * @returns {T} the card itself, or a copy whose crossed goal halves read ''
+ */
+export function npcGoalShownOf(settlement, npc) {
+  const card = /** @type {Record<string, any> | null} */ (npc && typeof npc === 'object' ? npc : null);
+  const goal = card && card.goal && typeof card.goal === 'object' ? card.goal : null;
+  if (!goal || !goal.intent || typeof goal.intent !== 'object') return npc;
+  const withheld = crossedGoalHalvesOf(settlement).get(String(card?.id ?? ''));
+  if (!withheld || !withheld.size) return npc;
+  const shown = { ...goal };
+  for (const k of withheld) shown[k] = '';
+  return /** @type {T} */ ({ ...card, goal: shown });
+}
+
+/** @type {WeakMap<object, Map<string, Set<'short' | 'long'>>>} */
+const CROSSED_GOALS = new WeakMap();
+/**
+ * Per card id, the goal halves of a crossed pair (D-3b), computed once per settlement object.
+ * @param {unknown} settlement @returns {Map<string, Set<'short' | 'long'>>}
+ */
+function crossedGoalHalvesOf(settlement) {
+  if (!settlement || typeof settlement !== 'object') return new Map();
+  const memo = CROSSED_GOALS.get(settlement);
+  if (memo) return memo;
+  /** @type {Map<string, Set<'short' | 'long'>>} */
+  const out = new Map();
+  const npcs = /** @type {Array<Record<string, any>>} */ (Array.isArray(/** @type {any} */ (settlement).npcs) ? /** @type {any} */ (settlement).npcs : []);
+  const byId = new Map(npcs.filter((c) => c && c.id != null).map((c) => [String(c.id), c]));
+  const nameable = handlerNameableOf(settlement);
+  const mark = (/** @type {string} */ id, /** @type {'short' | 'long'} */ k) => { if (!out.has(id)) out.set(id, new Set()); /** @type {Set<'short' | 'long'>} */ (out.get(id)).add(k); };
+  for (const agent of npcs) {
+    const a = allegianceOf(agent);
+    const handler = a?.handler ? byId.get(a.handler) : null;
+    if (!a || !handler || nameable(a.power || a.house, handler)) continue;
+    const agentId = String(agent.id), handlerId = String(handler.id);
+    for (const k of /** @type {const} */ (['short', 'long'])) {
+      // the agent's own line goes only where it names the crossed handler (its serve/escape lines that name only its
+      // power or its front are true of its allegiance and stand)
+      if (agent.goal?.intent?.[k]?.family === 'ALLEGIANCE' && String(agent.goal?.[k] || '').includes(String(handler.name || '\u0000'))) mark(agentId, k);
+      const hi = handler.goal?.intent?.[k];
+      if (hi?.family === 'ALLEGIANCE' && hi.target?.kind === 'npc' && String(hi.target.id) === agentId) mark(handlerId, k);
+    }
+  }
+  CROSSED_GOALS.set(settlement, out);
+  return out;
 }

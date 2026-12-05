@@ -225,7 +225,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
   const npcs = useMemo(() => {
     const shown = new Set(sheet.people.map((p) => p.name));
     return (settlement?.npcs || []).filter((n) => !shown.has(n?.name))
-      .slice().sort((a, b) => (b?.power || 0) - (a?.power || 0)).slice(0, 8);
+      .slice().sort((a, b) => (b?.power || 0) - (a?.power || 0)).slice(0, 8).map((n) => npcGoalShownOf(settlement, n)); // FAITH-CURE D-3b
   }, [settlement, sheet]);
   const war = useMemo(
     () => warModel({ saveId, settlement, campaigns, savedSettlements }),
@@ -495,3 +495,4 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
 }
 import { collectPlotHooksShown } from '../../domain/dossier/storedHookShown.js'; import { printRecordOf } from '../../domain/display/printRecord.js'; // SURVEY S-A-2: at the END, so no cited line moves
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
