@@ -3454,3 +3454,33 @@ PAGE-CURE's answer to the chair's question of 14:02 UTC: its two display sites s
 So families (1), (3) and (4) are defects of forced towns only. Nothing more of them in this release; after the deploy with the other forced-town work.
 
 **CORRECTION:** the 14:15 entry called family (2) (the thorp burial ground's lines) display only. HEADLINES found the lines are drawn AT BIRTH (`generators/steps/institutionDescDraw.js`; `assembleSettlement.js :: readHouseDescsLate`). Ruled measure first: the excludes on a scratch tree, births byte-compared on the natural 600, the golden's 525, the fence's 360 and the hooks' 60; 0 moved in all four → built into FORCED-A as a generation-file change that moves no stored figure; any natural birth moved → not in this release. FAITH's (d) makes 0 likely for the natural 600 if the atom does not count a shrine. Pieces (2) and (3) of FORCED-A (the refused-force line on the owner's Institutions tab; the help text) are built first, by 17:00 UTC.
+
+## FORCED-2: forces combined with excludes (14:42 UTC on 2026-12-05)
+
+The owner's second question (after FORCED): "And what about combinations of forces and exclude?" Answered first (not measured yet; five sets named; the judging rule: a crash or an empty card is fixed before the release, a silent override gets a line on the owner's Institutions tab, the rest are named limits and help text). Seated with FAITH-CURE as a measure; its first report came at 14:38 UTC and is relayed to the owner in full.
+
+**FORCED-A progress (HEADLINES, 14:24 UTC, lane `lane/forced-2026-12-05` from 9e99ec447a, local, not pushed):**
+- (2) da4c177a34: new leaf `domain/display/refusedForcesShown.js`, reading `generationCoherenceReceipt.checks` (the `user_intent` check) and re-asking `createGenerationWorldLaw` for a reason. Owner's Institutions tab only. Wordings: "Not placed: Wizard's tower. This world has no working magic." / "Not placed: Shipyard. This settlement has no sea access." / "Not placed: <house>. The world's rules do not allow it here." / "Not placed: <house>."
+- (3) b33db5ebe5: help line in `src/components/InstitutionalGrid.jsx`.
+- (1) measuring: the atom `church` on the three burial-ground sets of `data/institutionDescVariants.js :: DESC_VARIANT_SIBLINGS`. These lines are DRAWN AT BIRTH (my "display only" was wrong, corrected to the owner), so the gate is 0 births moved on Create 600, golden 525, fence 360, hooks 60, or the piece stays out.
+- Box: BUILT and pushed by 17:00 UTC or it stays out of this release.
+
+**FORCED-2 first report (FAITH-CURE, 384 births, seeds forced2-<set>-<i>, at 449d54a17e in scratch, nothing built):**
+- Class 0: 0 of 384 (CONFIRMED). Slowest birth 742 ms.
+- P1, require + category off: the force wins 87 of 90 (3 are Shipyard refused by world law). `generators/steps/assembleInstitutions.js`: the out-of-tier pass re-adds every require without reading `_categoryToggles`. NOT on the receipt.
+- P2, tier require + `all::` exclude: the force wins 88 of 90; the receipt RECORDS it 90 of 90 (`generationReceiptJudgments.js :: userIntentAssessment`, "Explicitly excluded institution remains on the final roster.").
+- A require keyed for another tier forces the house and is unrecorded (PLAUSIBLE, read only).
+- P3, require + every service of the house excluded: the house stands 90 of 90; in 29 of 30 an excluded service still prints; ONE natural control (village svc-nat-0, Travelers' inn "Accommodation") shows the same. PLAUSIBLE that service excludes do not hold at all. Could be a probe artefact of the key form. TRACE seated (below).
+- Q, a force with its neighbours excluded: both hold; viability says "missing: Parish churches". PLAUSIBLE class 1: Merchant guilds' service "Market day stall fees…" with every market excluded.
+- R, hollowed towns: excludes hold. CONFIRMED class 1: every watch excluded, "Town watch; it enforces ordinances…" in 4 of 9 towns (+1) (`generators/power/rulingStructure.js :: militaryDesc`, tier-keyed); every house of worship excluded, 4 of 9 villages print church presences (burial-ground variants; the Religious Authorities description keyed on the dial).
+- S, many forces: CONFIRMED 3 of 27 births name more people than the population (thorp forced2-s-333, pop 6, 10 named people, 17 houses); 0 of 12 controls. `resolveConfig.js` POPULATION_RANGES against `castPowers.js`.
+- T, forces against dials: forced houses stand; the safety-label arm UNMEASURED.
+
+**RULED (14:42 UTC on 2026-12-05):**
+1. No class 0; nothing of FORCED-2 blocks the release.
+2. BUILD (HEADLINES, inside the 17:00 UTC box, sent at "now", ack phrase "KEPT-LINE TAKEN"): "Kept although excluded: <house>." in the same leaf, owner's Institutions tab only, read from the receipt's existing check; a P2 pin + mutant; STOP if the check does not carry the house's name without parsing prose. Help line extended by "A required house stands even if you also exclude it or switch its category off." if it fits at 390 px.
+3. TRACE (FAITH, one hour, read and measure only, ack "P3 TRACE TAKEN"): do `_servicesToggles` excludes hold for a natural house with the key the UI itself writes (30 births svc-nat-0..29); if not, which pass prints the row and whether it is this release's code or master's; the same for `_goodsToggles`; the smallest cure and whether it moves a birth. If the UI's key holds, P3 is withdrawn and the owner is told.
+4. NAMED LIMITS (for the PR draft's FORCED section and the help text): a required house stands even with its category off; switching off every watch or every house of worship can leave the governing powers' descriptions speaking of them; many required houses in a tiny settlement can give it more named people than its population; a require keyed for another tier still places the house (PLAUSIBLE).
+5. `militaryDesc`: births-moving, not this release, now reachable by an exclude as well as a force.
+
+Told the owner: the services switch MAY not work in ordinary use, on one control town, being traced. To correct out loud if the trace withdraws it.
