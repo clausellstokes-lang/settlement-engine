@@ -2131,3 +2131,9 @@ D-9a and D-9b are built as patches (nothing committed), applied when the second 
    - The other three: HEADLINES measures, read-only, whether the helper ever disagrees with the home on a real town (600 births; the criminal dial for the crime ones). 0 = a registered debt with no page effect; otherwise a unit.
 
 Lesson: repairing a blind check shows what it could not see. That is the repair working, and it is why the owner's item 9 was worth doing before the release, not after.
+
+## 03:08 UTC on 2026-12-05: D-8 BUILT 67e9d22737 (PDF-CURE)
+
+- **D-8:** DS-ECO-10's {good} reads the exports the page prints: `economyStateProse.js :: exportGoodAsPrinted`, the same rule as AR-2b's reader (`exportsAsPrinted`), so the line and the column cannot name two goods. 600 births: old fill equals printed fill in 600 of 600; the posture line byte-equal 600 of 600; the slot is latent (0 lines drawn today); no wording changed. Proof: `tests/domain/pdfCureExportGoodAsPrinted.test.js` on a constructed record, red on the base, two mutants red (the seat's run). Named, not refreshed: the wiring census's stamp of `economyStateProse.js`.
+- **A debt the seat found in its own AR-14e (87914ae586)** and is curing in its own commit: proseDrawnAnchors (three literal sentences used as anchors in its test) and tuningRegister (one unregistered named constant, 541 → 542; reshaped, the ceiling not raised). It had run only part of the lint family on that commit. Then D-7.
+- The seat reads as red before it and not its own: proseComposed, proseWiringCensus (2), ruinFilterRoster, the projection's shift register (stored figures; to be matched against REDS-60 by CLOSE 2's answer).
