@@ -99,25 +99,18 @@ const fineMM = () => (q) => ({
 
 // jsdom loads no images: a stub Image records each preload so a test decides when
 // (and whether) its bytes "arrive".
-function stubImages({ cached = null } = {}) {
+function stubImages() {
   const made = [];
   const Real = globalThis.Image;
   globalThis.Image = class {
-    constructor() { this.onload = null; this.onerror = null; this._src = ''; made.push(this); }
-    set src(v) { this._src = v; if (cached && cached.test(v)) { this.complete = true; this.naturalWidth = 40; } }
-    get src() { return this._src; }
+    constructor() { this.onload = null; this.onerror = null; this.src = ''; made.push(this); }
   };
   const arrive = (re, how = 'onload') => act(() => {
     made.filter((m) => re.test(m.src) && m[how]).forEach((m) => m[how]());
   });
   return { made, arrive, restore: () => { globalThis.Image = Real; } };
 }
-// The sharp stills on screen (a still held back at opacity 0 is not on screen; the
-// soft data: still is reported separately).
-const shownSrcs = (c) => [...c.querySelectorAll('img')]
-  .filter((i) => !String(i.getAttribute('src')).startsWith('data:') && i.style.opacity !== '0')
-  .map((i) => i.getAttribute('src'));
-const softStill = (c) => c.querySelector('img[data-journey-soft]');
+const shownSrcs = (c) => [...c.querySelectorAll('img')].map((i) => i.getAttribute('src'));
 
 describe('THE STILL HAND-OVER — a half-leg never swaps to an empty frame', () => {
   it('keeps the previous still on screen until the next one has loaded', () => {
@@ -144,16 +137,13 @@ describe('ONE STILL IN FLIGHT — a slow line still lands its first still', () =
       rerender(<JourneyFilmView frame={frame(1)} />);
       rerender(<JourneyFilmView frame={frame(2)} />);
       // Half-legs passed while the desk still was on the wire: it is neither cancelled
-      // nor joined by competing requests, and the screen stays on it (its soft copy
-      // until the sharp bytes are in).
-      // (distinct URLs: the first-frame cache probe asks for the same desk still)
-      expect([...new Set(imgs.made.map((m) => m.src))]).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
-      expect(shownSrcs(container)).toEqual([]);
-      expect(softStill(container)).not.toBeNull();
+      // nor joined by competing requests, and the screen stays on it.
+      expect(imgs.made.map((m) => m.src)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
+      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
       imgs.arrive(/still-0-desk\.jpg$/);
       // Landed: shown, and the next request is the NEWEST stop (2), not the stale 1.
       expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
-      expect([...new Set(imgs.made.map((m) => m.src))]).toEqual([
+      expect(imgs.made.map((m) => m.src)).toEqual([
         expect.stringMatching(/still-0-desk\.jpg$/), expect.stringMatching(/still-2-[a-z]+\.jpg$/),
       ]);
       imgs.arrive(/still-2-[a-z]+\.jpg$/);
@@ -257,39 +247,5 @@ describe('THE FIRST STILL, WARMED ON CREATE — in the cache before Generate is 
     cancel();
     w.idle();
     expect(w.made).toEqual([]);
-  });
-});
-
-describe('THE SOFT FIRST STILL — a picture at the reveal\'s first frame with no request', () => {
-  it('the first frame, sharp still held back: the soft still paints (carried in the chunk, no request), the sharp one is not shown yet', () => {
-    const imgs = stubImages();
-    try {
-      const { container } = render(<JourneyFilmView frame={{ currentLeg: 0, legT: 0, floorStill: 0 }} />);
-      const soft = softStill(container);
-      expect(soft, 'the soft first still must paint before the sharp one lands').not.toBeNull();
-      expect(soft.getAttribute('src')).toMatch(/^data:image\/jpeg;base64,/);
-      expect(soft.style.filter).toMatch(/blur/);
-      expect(shownSrcs(container)).toEqual([]);
-    } finally { imgs.restore(); }
-  });
-
-  it('the sharp still replaces the soft one only once it has decoded — no frame between without a picture', () => {
-    const imgs = stubImages();
-    try {
-      const { container } = render(<JourneyFilmView frame={{ currentLeg: 0, legT: 0, floorStill: 0 }} />);
-      expect(softStill(container)).not.toBeNull();
-      imgs.arrive(/still-0-desk\.jpg$/);
-      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
-      expect(softStill(container), 'the soft still leaves once the sharp one is up').toBeNull();
-    } finally { imgs.restore(); }
-  });
-
-  it('a sharp still already in the cache at the first frame is shown at once — the soft one never paints', () => {
-    const imgs = stubImages({ cached: /still-0-desk\.jpg$/ });
-    try {
-      const { container } = render(<JourneyFilmView frame={{ currentLeg: 0, legT: 0, floorStill: 0 }} />);
-      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
-      expect(softStill(container)).toBeNull();
-    } finally { imgs.restore(); }
   });
 });

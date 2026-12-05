@@ -1,0 +1,251 @@
+From 3e42d628aa36758512f9c791883a6b9d9c1deef2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 21:14:07 +0000
+Subject: [PATCH] =?UTF-8?q?WIP,=20not=20gated:=20the=20soft=20first=20stil?=
+ =?UTF-8?q?l=20=E2=80=94=20a=20picture=20at=20the=20reveal's=20first=20fra?=
+ =?UTF-8?q?me=20on=20a=20cold=20slow=20line,=20with=20no=20request?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A 40 x 23 px copy of the journey's first stop still (977 bytes, carrying its
+own XMP with IPTC DigitalSourceType trainedAlgorithmicMedia and the source
+credit) is carried inside the journey's lazy chunk as a data URI. Until the
+first sharp still has decoded it is painted, scaled to the still's box and
+softened in CSS; the sharp still replaces it only once decoded. A sharp still
+already in the page's memory at the first frame is shown at once and the soft
+one never paints.
+
+Not gated: tests/components/loadingJourneyFilm.test.jsx is green with it and
+reds on the mutant (soft still removed), but tests/components whole,
+tests/lint, tests/build and the interleaved CPU rerun were not run, and its
+adopt rule (a picture at the reveal's first frame in 60 of 60 pressed-at-once
+runs) was not met as measured: 1.5 Mbps 30/30 (soft), fast 3G 28/30 (sharp,
+the first-frame sample at ~40 ms missed twice). See the scrub HANDOFF.
+
+---
+ src/components/loadingJourney/JourneyFilm.jsx | 47 ++++++++++++---
+ .../loadingJourney/softFirstStill.js          | 23 ++++++++
+ tests/components/loadingJourneyFilm.test.jsx  | 58 ++++++++++++++++---
+ 3 files changed, 112 insertions(+), 16 deletions(-)
+ create mode 100644 src/components/loadingJourney/softFirstStill.js
+
+diff --git a/src/components/loadingJourney/JourneyFilm.jsx b/src/components/loadingJourney/JourneyFilm.jsx
+index e0cc540c34..5f6d4163b5 100644
+--- a/src/components/loadingJourney/JourneyFilm.jsx
++++ b/src/components/loadingJourney/JourneyFilm.jsx
+@@ -31,6 +31,16 @@ import { useEffect, useRef, useState } from 'react';
+ import { INK_DEEP } from '../theme.js';
+ import { legVideoUrl, stopStillUrl, JOURNEY_FILM_FINGERPRINT } from './journeyManifest.js';
+ import { useJourneyConductor } from './useJourneyConductor.js';
++import { SOFT_FIRST_STILL, SOFT_FIRST_STILL_STYLE } from './softFirstStill.js';
++
++// Is this still already decoded in the page's memory (the warm line)? Then it is
++// shown at the first frame and the soft still never paints.
++function stillInCache(url) {
++  if (typeof Image !== 'function') return false;
++  const img = new Image();
++  img.src = url;
++  return !!(img.complete && img.naturalWidth > 0);
++}
+ 
+ // The window at each leg's mouth/end (as a fraction of the leg) over which the
+ // film fades to the stop still. Matches the microsite conductor's 0.08 edge.
+@@ -65,12 +75,21 @@ export function JourneyFilmView({
+   // slow line, cancelling at every half-leg meant no still ever landed); until the
+   // first lands the display is pinned to the first one asked for, and when one lands
+   // the newest stop is requested next.
++  // THE SOFT FIRST STILL: until the first sharp still has DECODED, the first stop is
++  // painted from a tiny copy carried in this chunk (no request, no race), softened.
+   const [pinnedStill] = useState(floorStill);
+-  const [shownStill, setShownStill] = useState(null);
++  const [shownStill, setShownStill] = useState(() => (stillInCache(stopStillUrl(floorStill)) ? floorStill : null));
++  const [softUsed] = useState(() => shownStill == null && floorStill === 0);
+   const onFirstStillRef = useRef(onFirstStill);
+   useEffect(() => { onFirstStillRef.current = onFirstStill; }, [onFirstStill]);
+   const firstStillToldRef = useRef(false);
++  useEffect(() => {
++    if (shownStill == null || firstStillToldRef.current) return;
++    firstStillToldRef.current = true;
++    onFirstStillRef.current?.();
++  }, [shownStill]);
+   const inFlightRef = useRef(null);
++  const unmountedRef = useRef(false);
+   useEffect(() => {
+     if (inFlightRef.current || typeof Image !== 'function') return;
+     const want = shownStill == null ? pinnedStill : floorStill;
+@@ -78,23 +97,24 @@ export function JourneyFilmView({
+     const img = new Image();
+     inFlightRef.current = img;
+     const up = () => {
++      if (unmountedRef.current) return;
+       inFlightRef.current = null;
+       setShownStill(want);
+-      if (!firstStillToldRef.current) {
+-        firstStillToldRef.current = true;
+-        onFirstStillRef.current?.();
+-      }
+     };
+-    img.onload = up;
+-    img.onerror = up;
+     img.src = stopStillUrl(want);
++    // Shown only once DECODED where the engine can say so; else once loaded.
++    if (typeof img.decode === 'function') img.decode().then(up, up);
++    else { img.onload = up; img.onerror = up; }
+   }, [floorStill, shownStill, pinnedStill]);
+-  // Unmount: drop the in-flight handlers (no state write after unmount).
++  // Unmount: no state write after unmount.
+   useEffect(() => () => {
++    unmountedRef.current = true;
+     const img = inFlightRef.current;
+     if (img) { img.onload = null; img.onerror = null; }
+   }, []);
+   const displayStill = shownStill ?? pinnedStill;
++  const sharpUp = shownStill != null;
++  const showSoft = !sharpUp && softUsed;
+ 
+   // ── Law #4: desktop fine-pointer + motion-allowed gate ──────────────────────
+   // Default false (SSR, touch, reduced-motion) → the stills floor alone renders,
+@@ -158,8 +178,17 @@ export function JourneyFilmView({
+         key={`still-${displayStill}`}
+         src={floorUrl}
+         alt=""
+-        style={{ ...fill, animation: 'sf-fadeIn 0.4s ease-out' }}
++        style={{
++          ...fill,
++          // Held back until decoded; the first still replacing the soft one swaps in
++          // place (no fade through the ink), later stills keep their fade-in.
++          opacity: sharpUp ? 1 : 0,
++          animation: sharpUp && !(softUsed && displayStill === pinnedStill) ? 'sf-fadeIn 0.4s ease-out' : 'none',
++        }}
+       />
++      {showSoft && (
++        <img data-journey-soft="" src={SOFT_FIRST_STILL} alt="" style={{ ...fill, ...SOFT_FIRST_STILL_STYLE }} />
++      )}
+ 
+       {/* z1 — THE FILM: current leg, scrubbed. Fades in only when bytes are ready,
+               and fades at the leg's mouth/end so the still is the stop frame. */}
+diff --git a/src/components/loadingJourney/softFirstStill.js b/src/components/loadingJourney/softFirstStill.js
+new file mode 100644
+index 0000000000..138e1a1582
+--- /dev/null
++++ b/src/components/loadingJourney/softFirstStill.js
+@@ -0,0 +1,23 @@
++/**
++ * softFirstStill.js — THE SOFT FIRST STILL (2026-12-05: "the video scrub when
++ * generating a settlement sometimes doesn't show").
++ *
++ * A 40 × 23 px JPEG of the journey's first stop still (still-0-desk.jpg), carried
++ * INSIDE the lazy chunk that draws the journey, so the reveal's first frame has a
++ * picture on a cold slow line before any request lands. It is painted scaled to the
++ * still's box and softened in CSS (it reads as the picture out of focus), and only
++ * until the sharp still has decoded.
++ *
++ * PROVENANCE: the pixels derive from an AI-generated still (register row
++ * public/media/journey-legs/bg/still-0-desk.jpg, markers present). The small file
++ * carries its own XMP packet with the same IPTC DigitalSourceType
++ * (trainedAlgorithmicMedia) and the source credit. 977 bytes as a file.
++ * Made with: ffmpeg -i still-0-desk.jpg -vf scale=40:-1 -q:v 10 -map_metadata -1,
++ * then the XMP APP1 segment inserted after SOI.
++ */
++
++export const SOFT_FIRST_STILL = 'data:image/jpeg;base64,/9j/4QIXaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wLwA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOklwdGM0eG1wRXh0PSJodHRwOi8vaXB0Yy5vcmcvc3RkL0lwdGM0eG1wRXh0LzIwMDgtMDItMjkvIiB4bWxuczpwaG90b3Nob3A9Imh0dHA6Ly9ucy5hZG9iZS5jb20vcGhvdG9zaG9wLzEuMC8iIElwdGM0eG1wRXh0OkRpZ2l0YWxTb3VyY2VUeXBlPSJodHRwOi8vY3YuaXB0Yy5vcmcvbmV3c2NvZGVzL2RpZ2l0YWxzb3VyY2V0eXBlL3RyYWluZWRBbGdvcml0aG1pY01lZGlhIiBwaG90b3Nob3A6U291cmNlPSJkZXJpdmVkOmhpZ2dzZmllbGQ6c2VlZGFuY2VfMl8wQDIwMjYtMDctMTg7IGEgNDAgcHggc29mdCBjb3B5IG9mIHB1YmxpYy9tZWRpYS9qb3VybmV5LWxlZ3MvYmcvc3RpbGwtMC1kZXNrLmpwZyIvPjwvcmRmOlJERj48L3g6eG1wbWV0YT7/4AAQSkZJRgABAgAALgAtAAD//gAQTGF2YzYwLjMxLjEwMgD/2wBDAAgUFBcUFxsbGxsbGyAeICEhISAgICAhISEkJCQqKiokJCQhISQkKCgqKi4vLisrKisvLzIyMjw8OTlGRkhWVmf/xAB1AAEBAQEBAQEAAAAAAAAAAAAGBQQDAgEHAQACAwEAAAAAAAAAAAAAAAACAwQAAQUQAAEDAgQEAwkBAQAAAAAAAAEAAwIhEVExBBKB4XFBMzIFscGh8JETImHxUoIRAQEBAQEBAAAAAAAAAAAAAAABEVEhQf/AABEIABcAKAMBIgACEQADEQD/2gAMAwEAAhEDEQA/AIrDEIC4rK9q/OSRjStv2lKvbD+qXpp7m4nuPxPWOXwskDUpGVbrn7dTvj2NI1G22MePNZJMSJyH6w6cUmX0yHFZWPzR3TtREqyiTYwpe9agnsR3UL7I/wBJfrrWkPLeow3cxmgdnMQrN6bs4s6JyxlHEbh1HJKW3bVIuB3v7kL0fif8ySePhy6FHZ6S0uepNwFAT7EWc9VcPlAChOZKMiVTnqHXTeUiVy3SxP1WYLupGQrX/9k=';
++
++// The CSS softening that makes 40 px read as focus, not blocks; the slight scale
++// hides the blur's darkened edge.
++export const SOFT_FIRST_STILL_STYLE = Object.freeze({ filter: 'blur(14px)', transform: 'scale(1.08)' });
+diff --git a/tests/components/loadingJourneyFilm.test.jsx b/tests/components/loadingJourneyFilm.test.jsx
+index dd904689ea..19c25f50a3 100644
+--- a/tests/components/loadingJourneyFilm.test.jsx
++++ b/tests/components/loadingJourneyFilm.test.jsx
+@@ -99,18 +99,25 @@ const fineMM = () => (q) => ({
+ 
+ // jsdom loads no images: a stub Image records each preload so a test decides when
+ // (and whether) its bytes "arrive".
+-function stubImages() {
++function stubImages({ cached = null } = {}) {
+   const made = [];
+   const Real = globalThis.Image;
+   globalThis.Image = class {
+-    constructor() { this.onload = null; this.onerror = null; this.src = ''; made.push(this); }
++    constructor() { this.onload = null; this.onerror = null; this._src = ''; made.push(this); }
++    set src(v) { this._src = v; if (cached && cached.test(v)) { this.complete = true; this.naturalWidth = 40; } }
++    get src() { return this._src; }
+   };
+   const arrive = (re, how = 'onload') => act(() => {
+     made.filter((m) => re.test(m.src) && m[how]).forEach((m) => m[how]());
+   });
+   return { made, arrive, restore: () => { globalThis.Image = Real; } };
+ }
+-const shownSrcs = (c) => [...c.querySelectorAll('img')].map((i) => i.getAttribute('src'));
++// The sharp stills on screen (a still held back at opacity 0 is not on screen; the
++// soft data: still is reported separately).
++const shownSrcs = (c) => [...c.querySelectorAll('img')]
++  .filter((i) => !String(i.getAttribute('src')).startsWith('data:') && i.style.opacity !== '0')
++  .map((i) => i.getAttribute('src'));
++const softStill = (c) => c.querySelector('img[data-journey-soft]');
+ 
+ describe('THE STILL HAND-OVER — a half-leg never swaps to an empty frame', () => {
+   it('keeps the previous still on screen until the next one has loaded', () => {
+@@ -137,13 +144,16 @@ describe('ONE STILL IN FLIGHT — a slow line still lands its first still', () =
+       rerender(<JourneyFilmView frame={frame(1)} />);
+       rerender(<JourneyFilmView frame={frame(2)} />);
+       // Half-legs passed while the desk still was on the wire: it is neither cancelled
+-      // nor joined by competing requests, and the screen stays on it.
+-      expect(imgs.made.map((m) => m.src)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
+-      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
++      // nor joined by competing requests, and the screen stays on it (its soft copy
++      // until the sharp bytes are in).
++      // (distinct URLs: the first-frame cache probe asks for the same desk still)
++      expect([...new Set(imgs.made.map((m) => m.src))]).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
++      expect(shownSrcs(container)).toEqual([]);
++      expect(softStill(container)).not.toBeNull();
+       imgs.arrive(/still-0-desk\.jpg$/);
+       // Landed: shown, and the next request is the NEWEST stop (2), not the stale 1.
+       expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
+-      expect(imgs.made.map((m) => m.src)).toEqual([
++      expect([...new Set(imgs.made.map((m) => m.src))]).toEqual([
+         expect.stringMatching(/still-0-desk\.jpg$/), expect.stringMatching(/still-2-[a-z]+\.jpg$/),
+       ]);
+       imgs.arrive(/still-2-[a-z]+\.jpg$/);
+@@ -249,3 +259,37 @@ describe('THE FIRST STILL, WARMED ON CREATE — in the cache before Generate is
+     expect(w.made).toEqual([]);
+   });
+ });
++
++describe('THE SOFT FIRST STILL — a picture at the reveal\'s first frame with no request', () => {
++  it('the first frame, sharp still held back: the soft still paints (carried in the chunk, no request), the sharp one is not shown yet', () => {
++    const imgs = stubImages();
++    try {
++      const { container } = render(<JourneyFilmView frame={{ currentLeg: 0, legT: 0, floorStill: 0 }} />);
++      const soft = softStill(container);
++      expect(soft, 'the soft first still must paint before the sharp one lands').not.toBeNull();
++      expect(soft.getAttribute('src')).toMatch(/^data:image\/jpeg;base64,/);
++      expect(soft.style.filter).toMatch(/blur/);
++      expect(shownSrcs(container)).toEqual([]);
++    } finally { imgs.restore(); }
++  });
++
++  it('the sharp still replaces the soft one only once it has decoded — no frame between without a picture', () => {
++    const imgs = stubImages();
++    try {
++      const { container } = render(<JourneyFilmView frame={{ currentLeg: 0, legT: 0, floorStill: 0 }} />);
++      expect(softStill(container)).not.toBeNull();
++      imgs.arrive(/still-0-desk\.jpg$/);
++      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
++      expect(softStill(container), 'the soft still leaves once the sharp one is up').toBeNull();
++    } finally { imgs.restore(); }
++  });
++
++  it('a sharp still already in the cache at the first frame is shown at once — the soft one never paints', () => {
++    const imgs = stubImages({ cached: /still-0-desk\.jpg$/ });
++    try {
++      const { container } = render(<JourneyFilmView frame={{ currentLeg: 0, legT: 0, floorStill: 0 }} />);
++      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
++      expect(softStill(container)).toBeNull();
++    } finally { imgs.restore(); }
++  });
++});
+-- 
+2.43.0
+
