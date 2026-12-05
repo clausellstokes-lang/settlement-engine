@@ -2175,3 +2175,21 @@ By re-render (ten towns × owner's page, players' page and PDF, plus W3-3's PDF 
 - **NEW: none; nothing worse than production.** It read every changed line against JOIN-1 (PDFs: 20 lines in the towns, 18 in the city; owner's pages 2 and 8; players' pages 20).
 - NOT CHECKED (the reader's list): the owner's and players' pages beyond their changed lines; the city's players' page; production's owner's page for the city; ACCEPT B's nine towns; the HEADLINES re-wordings on seeds where they move; AR-14e beyond Novoichi; canon-only PDF variants; any device; any gate.
 Holding for the third join.
+
+## 03:16 UTC on 2026-12-05: proseComposed's under-claim limb: inside REDS-60, bisected, signed OWED +223 by landing
+
+CLOSE 2 (executed): the limb is inside REDS-60, row 43, the same test as the over-claim ("THE SHIPPED CORPUS READING"); the over-claim expect fails first so the under-claim expect never ran, and its U2 table named only one limb (the seat's omission, said by the seat). Bisected with the walker's own tally over the 43 first-parent commits that touch its inputs:
+
+| step | under-claims |
+|---|---|
+| 13e1cf034 (base) | 2,103 = the ceiling |
+| e7096fe96 point 89 (the state sentences) | +219 |
+| 4eca0afb6 points 106 to 112 | +6 |
+| f3b45352e point 115 | −1 |
+| 2a4271dac point 119 C4 | +1 |
+| fe2cf8c3c point 122 R-CURES-A | −6 (over-claims 19 → 20 here, not at point 89: a correction to U2) |
+| 2b3267b21 point 126 the survey | +2 |
+| 63b6f8a8a FAITH-CURE (AR-8/8b/8c) | +2 |
+| JOIN-1 / JOIN-2 tip | 2,326 |
+
+Sum +223, nothing unaccounted. **The chair signs OWED +223 by landing** (new lines inherit their pool's per-line debt, the ceiling's own idiom), keyed at U3 on the final tip after a re-measure; a step no landing accounts for is a STOP. Reported to the owner as a figure with its cause. With D-9a the over-claims read 19 again; if D-9a did not land, the OWED +1 row would name point 122.
