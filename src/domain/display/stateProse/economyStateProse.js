@@ -1035,7 +1035,7 @@ export function leadingGoodNoun(exports_) {
  * @param {EconomyDeskSettlement|null|undefined} settlement
  * @param {{foodBalance?: FoodBalanceView|null, granaryOutlook?: GranaryOutlookView|null,
  *   flowDrift?: {band?: unknown, tradeDependent?: unknown}|null,
- *   exportPosture?: {status?: unknown}|null, exportsFrom?: object|null,
+ *   exportPosture?: {status?: unknown}|null, exportsFrom?: object|null, incomeFrom?: EconomyDeskSettlement|null,
  *   notableAbsences?: ReadonlyArray<{key?: string}>|null,
  *   impairedInstitution?: string|null}} [readings] the canonical
  *   derived readings, as their own owners return them — this desk derives none of them.
@@ -1145,7 +1145,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
   // BAR5-FOOD (BRIEF-BAR5 fact (c); AUDIT-A 1b): the rung keys on the food word THE PAGE PRINTS (`foodWordShown.js`: the band's
   // word, "Pressured" where the stored label says "Secure" over a daily gap), never the stored label it lowers.
   const securityKey = foodSecurityPoolKey(foodWordShown(settlement)?.label ?? eco.foodSecurity?.label, eco.foodSecurity?.stockpile);
-  const mixKey = incomeMixPoolKey(eco.incomeSources);
+  const mixKey = incomeMixPoolKey((readings.incomeFrom ? readings.incomeFrom.economicState : eco)?.incomeSources); // PDF-CURE D-13b: the rows the served page shows, on the public road
   const crimeKey = criminalIncomePoolKey(eco.incomeSources);
   const tradeKey = tradeProfilePoolKey(eco);
   const shadowKey = shadowEconomyPoolKey(eco.safetyProfile);

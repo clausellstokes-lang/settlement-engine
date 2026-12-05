@@ -639,3 +639,40 @@ Done; CLOSE 2 takes this tip last at the join.
   NAMED, not refreshed, not rebuilt: the aiGrounding edge bundle's input `simulationSpine.js` moved (no payload moves: the
   grounding calls the spine with no printed list); the lighting file count 4027 -> 4028 (the new test file). The lint
   walkers' reds are ROUTES 2's set, unchanged.
+- ROUTES 3 ACCEPTED (no cap: the fallback cell prints the card's whole list; the tab card's silent first-three is for
+  after the deploy). ROUTES 4 SEATED (DS-GEN-18's bought-in line), after D-13b.
+- D-13b (the chair's ruling, measured first; "D-13b RULED"): the players' page counts its income mix from the rows it
+  shows. The public economy sites hand the desk the SERVED record's income rows (`publicProseCompose.js`: `incomeFrom:
+  ctx.servedRecord`; `economyDeskRead.js` forwards it; `economyStateProse.js`: the DS-ECO-12 income-mix lens counts
+  `readings.incomeFrom`'s rows when handed). The veil filters rows and never re-weighs them, so the lens keys on the
+  leader's share as each row prints it; no wording of the lens states a remainder. MEASURED (base d4115c37f5, two
+  corpora: 600 at the criminal dial `rc-d13-<i>` priorityCriminal 90, 600 at the defaults): the stamp moved in 104 and
+  31 towns, each the one unit `economy:economics :: incomeMix` (the other economy sites alias it), each a town whose page
+  rows give another pool than the owner's; the owner's desk (player view and DM) 0 moved; after, the stamp is the draw on
+  the page's rows. FOR THE VETO LIST, verbatim: (rc-d13-5 Cnocleigh) "Cnocleigh's biggest trade earns a real portion of
+  its living, but none of its trades could carry the place alone." -> "Cnocleigh lives on many trades, and no one of them
+  carries the metropolis."; (rc-d13-16 Yekegol) "Ask what Yekegol lives on and you will hear more than one trade named."
+  -> "Yekegol would hardly notice losing one trade, but could not stand losing several at once."; (rc-d13-35 Mahapeth)
+  "Mahapeth's biggest trade earns a real portion of its living, ..." -> "Mahapeth is not known for any one trade; it
+  lives on many small ones.". THE OTHER UNITS (every public site drawn on the projection with the veil lifted vs at
+  rest): the shadow-economy line prints nothing at rest (held by a test); the catalogue-standing line ships nothing at
+  rest; three defence sentences, by ruling, keep the owner's draw: A NAMED LIMIT, in the chair's words: "On the players'
+  page, three defence sentences (how the town would meet a raid, how its law answers offenders, and the state of public
+  order) are worded from the town's full record. In about 1 town in 100 they read harsher or calmer than the houses the
+  page shows would suggest. They name nothing the page hides." (12 of 1,200 towns; after the deploy it joins the
+  stability line's switch as one question for the owner). Its pin: the three units on the served page equal the owner's
+  draw, 3,556 of 3,556 unit instances over the two corpora, and carry 0 of the 2,362 names the page withholds (houses,
+  powers, persons, goods; 579 towns). Tests: `tests/components/pdfCureIncomeMixServed.test.jsx` (red on the base in the
+  two income arms). Mutants: the lens on the owner's rows, the desk dropping the reading, the composer handing none (each
+  2 red); the defence sites drawn on the served record (the named limit reds); the drawn unit carrying the served rows
+  (the no-record arm reds).
+  The standing law test of the shared page (`tests/components/publicProseEquality.test.jsx`: the shared page prints the
+  owner's player view, line for line) was amended by the ruling's consequence, narrowly: an owner line missing from the
+  shared page passes only where it holds the owner's income-mix sentence, the stamp's sentence differs, and the same
+  line with the stamp's sentence in its place IS on the shared page (soak1k-3, -5; every other character equal).
+  Gates: the 286 test files importing the changed modules: 283 green; red, each red on the base too or stored:
+  dossierProseManifest (3, red on base), dossierStateProseProjection (4: the census stamp of `economyStateProse.js`,
+  stored, named for the join's door). `tests/lint` whole: the tip's reds are the base's reds, arm for arm (34 arms, 19
+  files); the one the tip added (proseDrawnAnchors: this unit's literal anchors) is cured (anchors by `variantByVid`).
+  Stored for the join's door, not refreshed: the lighting file count (one more test file), the census stamp above, and
+  proseNumerics' EconomicsTab.jsx 436 -> 437 (ruled the door's at U3).

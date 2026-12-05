@@ -129,13 +129,18 @@ function publicEconomyDesk(settlement, site) {
  * @param {object|null|undefined} settlement
  * @param {{tierNoun?: string|null, tier?: unknown, publicDossier?: boolean, playerView?: boolean,
  *   publicSite?: string, foodBalance?: object|null, granaryOutlook?: object|null, flowDrift?: object|null,
- *   impairedInstitution?: string|null, exportsFrom?: object|null}} [options]
+ *   impairedInstitution?: string|null, exportsFrom?: object|null, incomeFrom?: object|null}} [options]
  *   `exportsFrom` (PDF-CURE D-13, the fifteenth chair's ruling (A), 2026-12-05): the record whose printed exports the
  *   export posture counts and its {good} names. The public composition hands it the SERVED page's record
  *   (the public projection under the party link's resting share veil, the record the players' page is built from), so the
  *   stamp's posture and the players' column count one list: the served page drops what the owner's page prints (a
  *   contraband transit, borne out by a house the resting veil hides), and a stamp counted off the owner's record said "you get one answer" over an empty column (2 of 2,100
  *   births). Absent, the settlement's own (the owner's page, the DM desk, the owner's player-view screen: unchanged).
+ *   `incomeFrom` (PDF-CURE D-13b, the fifteenth chair's ruling, 2026-12-05): the record whose income rows the income-mix
+ *   lens (DS-ECO-12) counts. The public composition hands it the same SERVED record: the resting veil drops a hidden
+ *   house's income row, and a mix counted off the owner's rows described earnings the players' page does not show (104 of
+ *   600 births at the criminal dial). The lens keys on the leader's share as each row prints it, never on a remainder.
+ *   Absent, the settlement's own.
  *   `impairedInstitution` is ONE house out of the impairment sets ServicesTab already builds
  *   with `computeChainSets`; it is passed in rather than re-derived here because that
  *   derivation is the services surface's and a second copy of it would drift from the chips.
@@ -159,6 +164,7 @@ export function economyDeskRead(settlement, options = {}) {
       flowDrift: options.flowDrift ?? null,
       exportPosture: exportPostureShown(settlement, options.exportsFrom ?? settlement),
       exportsFrom: options.exportsFrom ?? null,
+      incomeFrom: options.incomeFrom ?? null,
       notableAbsences: deriveNotableAbsences(settlement.tier, settlement.availableServices),
       impairedInstitution: options.impairedInstitution ?? null,
     },
