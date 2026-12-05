@@ -219,9 +219,9 @@
    ]
   },
   "src/domain/criminalIncome.js": {
-   "crime": [
+   "market": [
     {
-     "line": "hasGuild: labels.some((inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')),",
+     "line": "hasMarket: labels.some((inst) => inst.toLowerCase().includes('black market') || inst.toLowerCase().includes('underground')),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
     }
    ],
@@ -231,9 +231,9 @@
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
     }
    ],
-   "market": [
+   "crime": [
     {
-     "line": "hasMarket: labels.some((inst) => inst.toLowerCase().includes('black market') || inst.toLowerCase().includes('underground')),",
+     "line": "hasGuild: labels.some((inst) => inst.toLowerCase().includes('guild') || inst.toLowerCase().includes('thieves')),",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason (moved with its code at the close, CL-1)"
     }
    ]
@@ -330,12 +330,6 @@
     },
     {
      "line": "if (n.includes('smuggling'))",
-     "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
-    }
-   ],
-   "magic": [
-    {
-     "line": "return magicWorksAt({ settlement: r }) === false ? caps.filter((c) => c.label !== 'Arcane Support') : caps;",
      "reason": "banked unread at the arm's first commit (deb1544eb): a name test of this family's words outside its home; owed to the family's leaf, or to be classed here as another sense of the word with its reason"
     }
    ]
