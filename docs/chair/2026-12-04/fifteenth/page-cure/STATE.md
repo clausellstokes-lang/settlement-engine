@@ -370,3 +370,21 @@ filter taken out): `tests/ui/dossierEntityLink.test.jsx` D-12 arm. REGISTER (shr
 row `{rel.strength}` (npcComponents.jsx 167) leaves the baseline, 183 -> 182, floatInterpolation 124 -> 123.
 GATES: tests/ui, tests/components and the walkers (observedShapeReaders, writerReach, factLayers, negative-assertion,
 proseNumerics, seed-loop) green, but `safetyReaderBytes`, the close's known red.
+
+D-12 PUSHED: 7b85e73d2.
+
+## D-10a AMEND 2 (READER CLOSE's amend, ruled BUILD): the role rule's cost and one shape of the twins
+THE GUARANTEE: rule R's cost grows with the town in a straight line, and the twins agree. 214 matches the record's cards
+in ONE grouped join (the carries' exactly-one rule, by id); the client twin reads the owner's cards by id in one pass. A
+title or house-title ledger entry that is JSON null reads as unedited on both twins.
+| proof | figure |
+|---|---|
+| R after the amend against R before it, 240 births (80 each at defaults, Create dials, criminal dial; every role rewritten; the born words planted) | server output byte-equal 240/240; client output byte-equal 240/240; server == client 240/240; planted words served 0; preview == page 240/240 |
+| the sanitizer's cost against the join's body without R (PGlite, a town of N cards, median of 5) | before the amend 1.26 / 2.0 / 2.7 / 10.6x at 182 / 500 / 1,000 / 2,000 cards; after 0.91 / 1.01 / 1.03 / 1.08x |
+| the null ledger entry | `closeHead214`'s constructed card (e7) follows on both twins; the server's old key test restored reds 2 |
+| CL-4 | 4 of 4; its bare-only-before order mutant still red |
+| the collation twins | agree (the U+0130 row under server == client) |
+STORED FIGURES NAMED, NOT REFRESHED: `_gallery_sanitize_public_json` 7934c69469043364c271ba97fa8ed4a4 ->
+359dc047d706cbcc610b43432be09e93; `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3 (unchanged);
+`_gallery_apply_member_overrides` 3d3152f71cc1272eae281fd8fdf21099 (unchanged); no function added; signatures unchanged.
+GATE: `tests/security` whole plus observedShapeReaders, writerReach, factLayers, domainAnyCastBaseline, proseNumerics, the negative-assertion and seed-loop walkers: 2,518 passed, 1 skipped, exit 0.

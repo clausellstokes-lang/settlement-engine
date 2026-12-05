@@ -966,7 +966,12 @@ export function roleTitlesFollowed(card, ledgerCard = card) {
  */
 function followRoleEditTitles(record, source) {
   if (!Array.isArray(record.npcs) || !isPlainRecord(source)) return;
-  record.npcs = record.npcs.map((card) => (isPlainRecord(card) ? roleTitlesFollowed(card, onlyMatch(source.npcs, 'id', card.id)) : card));
+  // AMEND 2: the owner's cards by id in ONE pass (onlyMatch's rule: a non-empty string id held by exactly one card), so
+  // the cost grows with the town in a straight line, as the server's grouped join does
+  /** @type {Map<string, PlainRecord | null>} */
+  const byId = new Map();
+  for (const own of recordsOf(Array.isArray(source.npcs) ? source.npcs : [])) if (typeof own.id === 'string' && own.id) byId.set(own.id, byId.has(own.id) ? null : own);
+  record.npcs = record.npcs.map((card) => (isPlainRecord(card) ? roleTitlesFollowed(card, typeof card.id === 'string' ? (byId.get(card.id) ?? null) : null) : card));
 }
 
 /**

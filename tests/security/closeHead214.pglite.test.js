@@ -81,6 +81,7 @@ const EDIT_TOWN = (() => {
     { id: 'e4', name: 'Dov', role: 'PLANTROLE-4', title: 'PLANTROLE-4', institution: house('Gate', 'PLANTROLE-4') },
     { id: 'e5', name: 'Eli', role: 'PLANTROLE-5', title: 'PLANTROLE-5', institution: house('Den', 'PLANTROLE-5', true) },
     { id: 'e6', name: 'Fen', role: 'the tanner', title: 'the tanner', institution: house('Tannery', 'the tanner') },
+    { id: 'e7', name: 'Gus', role: 'PLANTROLE-7', title: 'PLANTROLE-7', institution: house('Kiln', 'PLANTROLE-7') },
   ] };
   const [e1, e2, e3, e4, e5] = t.npcs;
   applyUserEdit(e1, 'role', 'the bone-collector', EDITED_AT);
@@ -89,6 +90,9 @@ const EDIT_TOWN = (() => {
   applyUserEdit(e4, 'title', 'The Warden of the Gate', EDITED_AT); // the DM's own title, never overwritten
   applyUserEdit(e4, 'role', 'the warden', EDITED_AT);
   applyUserEdit(e5, 'role', 'the unseen broker', EDITED_AT); // a veiled face
+  const e7 = t.npcs[6];
+  applyUserEdit(e7, 'role', 'the kiln-wife', EDITED_AT);
+  Object.assign(e7._userEdits, { title: null, 'institution.title': null }); // a null ledger entry reads as unedited, on both twins
   return t;
 })();
 /** a born town with every card's role rewritten @param {any} town */
@@ -222,6 +226,7 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
       expect([card('e2').title, card('e2').institution.title], side).toEqual(['the weir-wife', 'the weir-wife']);
       expect([card('e3').role, card('e3').title, card('e3').institution.title], side).toEqual(['Lord Mayor', 'the senior guild master', 'the senior guild master']);
       expect([card('e4').title, card('e4').institution.title], side).toEqual(['The Warden of the Gate', 'the warden']);
+      expect([card('e7').title, card('e7').institution.title], side).toEqual(['the kiln-wife', 'the kiln-wife']);
       expect(Object.keys(card('e5')).filter((k) => ['role', 'title', 'institution', '_userEdits'].includes(k)), side).toEqual([]);
       expectPresentThenAbsent(stored, JSON.stringify(served), 'the unseen broker', `a veiled face's rewritten role, ${side}`);
       expect(card('e6'), side).toEqual(served === server ? card('e6') : client.npcs.find((c) => c.id === 'e6'));
@@ -265,6 +270,7 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
   it('server == client (toPublicSafe) on the town and on born towns of the line', async () => {
     expect(sorted(await whole.dossier('close-ford'))).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(TOWN)))));
     expect(sorted(await whole.dossier('close-mere'))).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(VEILED_ROW_TOWN)))));
+    expect(sorted(await whole.dossier('close-weir'))).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(EDIT_TOWN)))));
     for (const [i, born] of whole.born.entries()) {
       expect(sorted(await whole.dossier(`close-born-${i}`)), `born ${i}`).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(born)))));
     }
