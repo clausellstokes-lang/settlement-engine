@@ -692,8 +692,7 @@ function withRingVantage(row, settlement) {
 }
 
 // ─── W2-C-LEAVES item 3: CLERICAL CARE NEEDS CLERGY (at the end of the file, so no line above moves) ───
-import { faithReadingOf } from '../dossier/faithReading.js';
-import { rulerKindOf } from '../facts/rulerKind.js';
+import { clergyCareOf } from '../facts/sickCare.js'; // FAITH-CURE AR-15: clergy who live here, one reader with the sick care fact
 
 /**
  * WHETHER CLERGY LIVE HERE (W2-C-LEAVES, 2026-11-13; the cold list REVIEW-W2A-3 #56, HIGH: "Clerical care. Basic wound
@@ -707,9 +706,7 @@ import { rulerKindOf } from '../facts/rulerKind.js';
  * @returns {boolean}
  */
 function clergyHere(settlement) {
-  const reading = faithReadingOf(/** @type {import('../dossier/faithReading.js').FaithReadingSettlement} */ (/** @type {unknown} */ (settlement)));
-  return reading.hasChurch || reading.seniorCleric !== null
-    || rulerKindOf(/** @type {Parameters<typeof rulerKindOf>[0]} */ (/** @type {unknown} */ (settlement))) === 'priest';
+  return clergyCareOf(settlement); // FAITH-CURE AR-15: the predicate moved unchanged to the sick care fact's home, which reads it too
 }
 
 // ─── W2-C-LEAVES-3, round three: NO ONE RING WHERE RINGS RIVAL: `rivalRingsHere` and `oneOrganisationRules` moved verbatim

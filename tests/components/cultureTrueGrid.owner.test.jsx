@@ -9,7 +9,7 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
 import { storeFor, walkDossier } from './pageCensusWalk.shared.mjs';
-import { ALLOWANCES, ALLOWANCE_CEILING, GRID, judgePage } from './cultureTrueGrid.shared.mjs';
+import { ALLOWANCES, ALLOWANCE_CEILING, ARM_B_ROWS as ROWS, ARM_B_WORD_RE, GRID, judgePage, printLinesOf, rowConfig, splitFaithViews, warFaithDeskVariants } from './cultureTrueGrid.shared.mjs';
 import { FROZEN_WORD_RE } from '../helpers/cultureTrueWords.js';
 
 const mocks = vi.hoisted(() => ({ store: {} }));
@@ -30,6 +30,9 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 import { resolveSettlementCulture } from '../../src/domain/resolveCulture.js';
 import { printedQuotesOf } from '../../src/domain/voices/voicePlan.js';
+import { buildPrintProse } from '../../src/domain/display/stateProse/printProse.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { StateProse } from '../../src/pdf/primitives/StateProse.jsx';
 
 const viewport = { matches: false, listeners: new Set() };
 window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, get matches() { return viewport.matches; }, addEventListener: (_t, f) => viewport.listeners.add(f), removeEventListener: (_t, f) => viewport.listeners.delete(f), addListener: (f) => viewport.listeners.add(f), removeListener: (f) => viewport.listeners.delete(f) })), { SF_CONTROLLED: true });
@@ -37,10 +40,10 @@ afterEach(cleanup);
 
 const used = new Set(); let quotesSeen = 0;
 describe('127 arm B, the owner\'s page: no frozen word prints in the grid (a culture\'s own word and the shrink-only allowances excepted)', () => {
-  for (const row of GRID) {
+  for (const row of ROWS) {
     test(`${row.seed} (${row.culture})`, async () => {
       await loadGenerationLawPayloads();
-      const born = generateSettlementPipeline(birthConfig({ settType: row.size }), null, { seed: row.seed, customContent: {} });
+      const born = generateSettlementPipeline(birthConfig(rowConfig(row)), null, { seed: row.seed, customContent: {} });
       expect(resolveSettlementCulture(born), 'the grid row\'s culture is pinned').toBe(row.culture);
       const town = withPublicProse(born, composePublicProse(born));
       mocks.store = { ...storeFor(town, vi.fn), systemState: deriveSystemState(born) };
@@ -53,11 +56,28 @@ describe('127 arm B, the owner\'s page: no frozen word prints in the grid (a cul
       const quotes = Object.values(printedQuotesOf(town));
       quotesSeen += quotes.length;
       views.voices = quotes.flatMap((q) => [q.text, q.role ? `${q.name}, ${q.role}` : q.name]);
-      const { violations, used: u } = judgePage(views, row.culture, FROZEN_WORD_RE);
-      for (const id of u) used.add(id);
+      // FAITH-CURE AR-8: the draft PDF's state-prose chapters, kickers and paragraphs, as the export builds them
+      // (utils/generateSettlementPDF.js: the normalized record, the faith seam unlocked)
+      Object.assign(views, printLinesOf(buildPrintProse(normalizeSettlement(town), { faithUnlocked: true }), StateProse));
+      // the faith views on every row with arm B's words; the rest of a census row's page as before (isFaithView says why)
+      const { faith, rest } = splitFaithViews(views);
+      expect(Object.keys(faith), 'anti-vacuity: the Faith tab was walked').toContain('World/Faith');
+      const judged = [judgePage(faith, row.culture, ARM_B_WORD_RE), ...(GRID.includes(row) ? [judgePage(rest, row.culture, FROZEN_WORD_RE)] : [])];
+      const violations = judged.flatMap((j) => j.violations);
+      for (const j of judged) for (const id of j.used) used.add(id);
       expect(violations.length, `the frozen words this page prints:\n${violations.join('\n')}`).toBe(0);
     }, 300000);
   }
+  // FAITH-CURE AR-8 (3) and AR-8c: the war-and-faith desk's pools (DS-WAR-*, DS-FTH-*), every variant, in every culture of the
+  // grid (they print alike in all)
+  test('the war-and-faith desk (DS-WAR-*, DS-FTH-*), every variant, judged in every culture', () => {
+    const pool = warFaithDeskVariants();
+    expect(Object.keys(pool).some((k) => k.startsWith('DS-WAR-')) && Object.keys(pool).some((k) => k.startsWith('DS-FTH-4 ')), 'anti-vacuity: both desks').toBe(true);
+    expect(Object.values(pool).flat().length, 'anti-vacuity: the pools hold their variants').toBeGreaterThanOrEqual(400);
+    const found = [];
+    for (const culture of new Set(GRID.map((r) => r.culture))) found.push(...judgePage(pool, culture, ARM_B_WORD_RE).violations.map((v) => `${culture}: ${v}`));
+    expect(found.length, `the frozen words the pool prints:\n${found.join('\n')}`).toBe(0);
+  });
   test('the allowances are shrink-only: never above the ceiling, and every one naming this page is read here', () => {
     expect(quotesSeen, 'anti-vacuity: the grid\'s owner pages print quotes').toBeGreaterThan(0);
     expect(ALLOWANCES.length).toBeLessThanOrEqual(ALLOWANCE_CEILING);

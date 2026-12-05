@@ -207,7 +207,7 @@ export const OUTSIDER_IMPRESSIONS = Object.freeze({
   ]),
   /** the magical lens strained. */
   'services.magical': frozen([
-    { id: 'G0', text: 'Those who work magic here have more asked of them than they can give.', needs: ['magic'] },
+    { id: 'G0', text: 'Those who work magic here have more asked of them than they can give.', needs: ['magic', 'magic practitioner'] }, // FAITH-CURE AR-15b: people who work magic HERE, by the Arcane Support row's census
     { id: 'G1', text: 'Magical help is hard to come by here, however much it is wanted.', needs: ['magic'] },
   ]),
   /** one of the keyed options of the second part at a place with no real threat. */

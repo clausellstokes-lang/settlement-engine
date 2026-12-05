@@ -1,0 +1,307 @@
+# FAITH-CURE: STATE (the fifteenth chair's builder seat; branch `lane/faith-cure-2026-12-04`)
+
+**Base:** `cead7ba52565ca7926de1a5db6048ce2598b109e` (`lane/close-2026-12-02`). Hours from `date -u`.
+**Started:** 2026-12-04 18:09 UTC. **This state:** 2026-12-04 18:50 UTC.
+
+## AR-8: another culture's worship words printed as the town's own (built; commit named in the report `FAITHCURE AR-8 <sha>`)
+
+### Measure (CONFIRMED, before any edit)
+- DS-FTH-4: 26 variants, **8** carry a tabled or named worship word (church 6, pulpit 2, crusaders 2; some lines carry two).
+- The faith.* headings and labels the PDF and the Faith tab print: **1** (`StateProse.jsx :: PRINT_KICKER['faith.templeGround']`,
+  "The church and the town's other powers"). The Faith tab prints no heading for this position (SCREEN_KICKER has none).
+  DS-FTH-1/2/3: 0. The Faith panel (`FaithSection.jsx`, `faithReading.js`): 0 beyond 127's own ruled words ("chapel" is a
+  DM's own house name, 127's ruling).
+- Outside the faith walk, not cured, named: DS-WAR-3 v2 (War tab, `war.dormantNote`) "…no muster lists and no parish books…".
+- TABLE-127 does not table "pulpit" or "crusade/crusader"; they are cured here because the ruling names them.
+
+### Mechanism (one line)
+The culture-neutral wording for every town, in the content document, projected through its door: 127's own mechanism IS a
+neutral word in a culture-blind fallback (cultures' own rows keep their words), and DS-FTH-4 is a culture-blind pool with no
+culture row, so the two are the same thing here; no new machinery.
+
+### Every changed wording, old -> new (for the owner's veto)
+| where | old | new |
+|---|---|---|
+| DS-FTH-4 crusaderSynthesis v1 | In {settlement} the church has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men who call themselves crusaders. | In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and an offence against the faith is answered by armed men sworn to defend it. |
+| DS-FTH-4 crusaderSynthesis v2 | Soldiers in {settlement} keep the faith's feast days like crusaders, and the priests' word carries the weight of the garrison behind it. | Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the priests' word carries the weight of the garrison behind it. |
+| DS-FTH-4 heresySuppression: hunted v1 | The church in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced from the pulpit and handed to the authorities. | The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the rites and handed to the authorities. |
+| DS-FTH-4 heresySuppression: hunted v2 | The church in {settlement} watches for heresy: … | The temple in {settlement} watches for heresy: … (rest unchanged) |
+| DS-FTH-4 heresySuppression: preached v1 | The church in {settlement} preaches that magic is heresy … | The temple in {settlement} preaches that magic is heresy … (rest unchanged) |
+| DS-FTH-4 heresySuppression: preached v2 | Magic is called heresy from {settlement}'s pulpit, and … | Magic is called heresy at {settlement}'s rites, and … (rest unchanged) |
+| DS-FTH-4 religiousFraud v2 | … The church and the town's thieves share what their faith pays. | … The temple and the town's thieves share what their faith pays. |
+| DS-FTH-4 mageTheocracy v1 | … the church blesses the mages' work, … | … the temple blesses the mages' work, … |
+| PDF kicker `faith.templeGround` | The church and the town's other powers | The faith and the town's other powers |
+
+Each line presumes exactly what it presumed before (the presumed-things walker: same thing, same variant, 10 rows out, 10 in).
+The eight in-place corrections pass the projection's numbering guard through eight `WORD_CORRECTIONS` rows (ruling
+'FAITHCURE-AR8, the fifteenth chair, 2026-12-04'); no number moved.
+
+### Guard (CONFIRMED by run)
+`tests/components/cultureTrueGrid.shared.mjs` + its owner and players tests: arm B widened by (1) the acceptance read's two
+towns (accb-1204-w3-4 Becanha, accb-1204-w3-5 Uaymhuacan; city, mesoamerican, magicExists false, the store's random sliders),
+(2) the draft PDF's state-prose chapters (kickers and paragraphs, `printLinesOf` over `StateProse`), (3) every DS-FTH-4
+variant in every grid culture; the faith views judged with the frozen list plus pulpit and crusade. No allowance row added
+(ceiling 17 unchanged).
+- RED on the base wording: owner 3 failed / 25 passed (Becanha's Faith line; the PDF heading and line on both towns; the pool
+  8 lines × 11 cultures = 88). Players: green on base and tip (the players' page prints no DS-FTH-4 line for these towns).
+- GREEN after: owner 28/28, players 28/28, sex arm green.
+- MUTANTS: the old hunted v1 restored in the leaf and the old heading restored: owner reds 3 (pool in all 11 cultures,
+  Becanha's Faith line, the heading on both towns); restored, green.
+- THE SCOPE CUT, measured: a whole-page judge on the two new towns and pulpit on the whole census grid red three lines in
+  files outside this cure (sent to the chair by name): power/conflictIssues.js "A preacher has named three traders from the
+  pulpit…" (dp-town-0); data/historyData.js "…or a cathedral raised from local quarry stone." (Becanha); power/
+  governanceNarrative.js "The priest has summoned someone before the church court." (Uaymhuacan). So the new rows are judged
+  on their faith views only, and the census rows' other views by the frozen list as before.
+
+### Proof (CONFIRMED by run)
+- Becanha: before "The church in Becanha hunts heresy openly: … denounced from the pulpit …" under "The church and the town's
+  other powers"; after "The temple in Becanha hunts heresy openly: … denounced at the rites …" under "The faith and the
+  town's other powers" (Faith tab and PDF, the owner grid's render). Uaymhuacan: its line ("Anyone at Uaymhuacan suspected …
+  named aloud and shunned.") was already neutral; its PDF heading moves the same.
+- 600 births at product defaults (village to metropolis × 11 cultures, random sliders) + 600 with religion 70–95 / magic
+  5–35: the temple-ground line prints in 73 and 229 towns, all 11 cultures; a tabled or named worship word in it: base 51 and
+  128, tip **0** and **0**; births moved **0** of 1,200 (record hashes byte-equal).
+
+### Stored figures and tests this moves (NAMED, NOT refreshed)
+- `tests/lint/presumedThings.widened.register.json` (a register with its own door; I believe CLOSE 2's file): 10 stale, 10
+  fresh, one to one, same thing, same variant: crus v1 temple+clergy dac7d42ed1149cee -> bbacb40112e0a509; crus v2 clergy
+  514c8db34d435d7a -> e7f65489b189c832; hunted v1 temple 248f68a589794067 -> 0660a634f443974c; hunted v2 temple
+  009f169bc17f7ef9 -> f9cb8e0301c8bc62; preached v1 temple+clergy 3d28361f7d0de22b -> a8304ef3e8fbf8cd; fraud v2 temple
+  9622b65942cafccb -> 731d4c6cd7457ca2; mage v1 temple+clergy d11364183b413885 -> 9d2f957cbc75434f. Reds
+  `tests/lint/presumedThings.walker.test.js` (2 tests) until re-keyed by its door.
+- `tests/domain/bar3CorpusGuards.test.js`: 1 test ("batch 2 · DS-FTH-4::FLAG: crusaderSynthesis v1") pins the old words
+  `now: /the church has the garrison at its side/`; its meaning ("the garrison at its side", not "act as one") holds. Listed,
+  not edited.
+- `scripts/.prose-byte-baseline.json`: warFaith.generated.js raw 181,996 -> 181,986 (−10 B); gzip inside its band. The test
+  `tests/lint/proseCorpusBytes.test.js` is red on the base already (6 raw rows, 4 gzip rows), and identically at the tip
+  save warFaith's figure.
+- Red on the base and unchanged at the tip (not mine): `tests/data/dossierStateProseProjection.contract.test.js` (2: variant
+  count 3182 vs 3192, identical messages), `tests/property/dossierProseManifest.test.js` (3: the drift corpus, identical 1,050
+  rows; DS-FTH-4 fires on no town of that corpus).
+- The generator's golden capture, the lit manifest: no birth moves (0 of 1,200), so nothing there moves from AR-8.
+
+## AR-13c: the seat's holder is not told on its own card that it has little say (built; its own commit)
+
+- Ruled 19:57 UTC; my STOP (the "Still ahead of…" opener) ruled (c) at 21:22 UTC.
+- Built (claimStanding.js's final-record pass, the AR-13 holder by `rulingChainOf`'s own condition): nine whole "little
+  say" lines by their own constants (LEADING_LOCAL_MERCHANTS, MERCHANTS_AT_MARGINS, militaryForceLine's
+  MERCHANTS_OF_LITTLE_WEIGHT_LARGE, CRAFT_AT_MARGINS, LESSER_LANDED, the feudal rung's Minor and Suppressed lines hoisted to
+  NOBLE_AT_MARGINS / NOBLE_RESIDUAL with the words unchanged, CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT's "holds no office in
+  the hall", and powerSiblings' market-day traders) are withheld on the holder's own card; (c): the noble rank note
+  `NOBLE_STILL_AHEAD` ("Still ahead of merchant interests in real influence, for now. They know the gap is narrowing and are
+  arranging marriages accordingly.", one unit of two sentences, moved unchanged from factionStanding.js, which now reads the
+  constant) goes with the line it directly follows. CLAIM_RUNGS and rulingStructure's base lines: what a birth draws is
+  untouched.
+- Proof (CONFIRMED, against 44ae1dda5): holder cards with a little-say line 42 -> 0 (create) and 36 -> 0 (arcane); births
+  moved exactly those 78, 0 others; in the 78 every byte outside the holder's card is unchanged (so every non-holder keeps
+  both lines); no card empty; all 78 keep their seat-holder standing line; none opens on a connective. The rank note stands
+  on a holder card WITHOUT a withheld line before it in 22 (create) and 18 (arcane) towns, and stays there, as ruled (the
+  chair expected 0: the figure is not 0).
+- The two cards, final text: create-287 (Royal Authority's noble holder): "They govern through the Royal Authority, and what
+  it orders is their order." arcane-417 (Feudal Appointee's noble holder): "The steward runs things day to day; the
+  household gives the steward the right to. When a petitioner finds one of them more willing than the other, the line
+  between them blurs. They govern through the Feudal Appointee, and what it orders is their order."
+- Pins RE-PICKED BY MEANING: claimRungReadsRoster.test.js (r2r-town-9's Merchant Guilds hold the seat -> r2r-town-25, the
+  first town of the same census whose leading merchants do not); standingAgainstFigure.test.js (b) (rw3-metropolis-calm-9's
+  rival holds the seat and its anchor is a withheld line; measured: with its fault planted, `const host = null;` in
+  rosterText.js, that arm stayed GREEN at 44ae1dda5 -> rw3-city-calm-11's The Merchant Bloc, a non-holder rival of Craft
+  Guilds, where the same fault reds it).
+- Guard: tests/generators/littleSayNotOnHolder.test.js: red on 44ae1dda5 (2 of 2), green after; the mutant (the little-say
+  lines dropped from the withholding) reds 2.
+- FOLLOW-UP (its own commit): 4b8e6bb0c selected the market-day line by `/come on market days/`, which the fact-layers
+  walker's READERS arm reads as a matcher on `market` (a shrink-only register row it may not grow); it now selects the
+  siblings' one little-say line by its own clause ('carry little weight'): the same line, behaviour and figures unchanged.
+
+## AR-8c: every pool of the war-and-faith document walked (built; its own commit)
+
+- Measure (CONFIRMED): all 9 blocks, 455 variants (DS-WAR-1..5, DS-FTH-1..4), for the frozen list plus pulpit, crusade /
+  crusader, parish, church, cathedral: ONE line, DS-WAR-3 v2 (the War tab's dormant note).
+- Changed wording (for the owner's veto list): DS-WAR-3 v2 "{settlement} keeps no muster lists and no parish books: it is
+  fighting no one, and faith is a private matter here." -> "{settlement} keeps no muster lists and no rolls of the
+  faithful: it is fighting no one, and faith is a private matter here." Through the door (one WORD_CORRECTIONS row,
+  'FAITHCURE-AR8c'); no number moved; the presumed-things door unchanged (the old line was never banked; the new presumes
+  nothing).
+- Guard: arm B's pool arm now judges every DS-WAR-* and DS-FTH-* variant in every grid culture
+  (`cultureTrueGrid.shared.mjs :: warFaithDeskVariants`), and the faith views widen to the War tab (`World/War`, walked) and
+  the PDF's war chapter. Red on the AR-8b leaf (the line, in all 11 cultures), green after: owner 28/28, players 28/28.
+- Stored figures: warFaith.generated.js raw 182,088 -> 182,097 (+9 B); the projection contract's reds identical to the base.
+- The three generator lines outside the document (conflictIssues.js "…from the pulpit…", historyData.js "…a cathedral
+  raised…", governanceNarrative.js "…before the church court.") are 127c's named residue, by the chair's ruling of 18:54 UTC:
+  NOT cured.
+
+## THE BAR3 QUOTATION (its own commit; the chair's ruling D (ii), 18:54 UTC)
+
+tests/domain/bar3CorpusGuards.test.js, batch 2 · DS-FTH-4 crusaderSynthesis v1: the quoted words `now: /the church has the
+garrison at its side/` follow the line as AR-8 re-worded it: `/the temple has the garrison at its side/`. The test's logic
+untouched; green.
+
+## THE 10 -> 10 RE-KEY FOR CLOSE 2 (tests/lint/presumedThings.widened.register.json; to apply at the join)
+
+Each stale row (old key) is replaced by one row with the SAME file, thing and reason, its literal and key the new line's
+(`node scripts/presumed-things-door.mjs --check` at this tip prints exactly these 10 fresh and 10 stale, nothing else).
+
+| file | thing | reason (unchanged) | old key | new key | new text (the walker's 120-character literal, as the door prints it) |
+|---|---|---|---|---|---|
+| src/data/dossierStateProse/warFaith.generated.js | temple | after-base: close-true | dac7d42ed1149cee | bbacb40112e0a509 | In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and |
+| src/data/dossierStateProse/warFaith.generated.js | clergy | after-base: close-true | dac7d42ed1149cee | bbacb40112e0a509 | In {settlement} the temple has the garrison at its side: soldiers keep the feast days, priests stand at the musters, and |
+| src/data/dossierStateProse/warFaith.generated.js | clergy | family | 514c8db34d435d7a | e7f65489b189c832 | Soldiers in {settlement} keep the faith's feast days as if under holy vows, and the priests' word carries the weight of  |
+| src/data/dossierStateProse/warFaith.generated.js | temple | after-base: close-true | 248f68a589794067 | 0660a634f443974c | The temple in {settlement} hunts heresy openly: anyone suspected of working magic against the faith is denounced at the  |
+| src/data/dossierStateProse/warFaith.generated.js | temple | implied | 009f169bc17f7ef9 | f9cb8e0301c8bc62 | The temple in {settlement} watches for heresy: a charm sold in the street or a spell worked behind a shutter can bring a |
+| src/data/dossierStateProse/warFaith.generated.js | temple | implied | 3d28361f7d0de22b | a8304ef3e8fbf8cd | The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be  |
+| src/data/dossierStateProse/warFaith.generated.js | clergy | family | 3d28361f7d0de22b | a8304ef3e8fbf8cd | The temple in {settlement} preaches that magic is heresy against the faith, and a newcomer seen working a spell will be  |
+| src/data/dossierStateProse/warFaith.generated.js | temple | implied | 9622b65942cafccb | 731d4c6cd7457ca2 | Folk in {settlement} pay for blessings and relics they half suspect are a fraud. The temple and the town's thieves share |
+| src/data/dossierStateProse/warFaith.generated.js | temple | implied | d11364183b413885 | 9d2f957cbc75434f | Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves th |
+| src/data/dossierStateProse/warFaith.generated.js | clergy | family | d11364183b413885 | 9d2f957cbc75434f | Priests and mages in {settlement} share authority: the temple blesses the mages' work, and the mages' learning serves th |
+
+## AR-8b: DS-FTH-4 states no worked magic in a town without magic (built; its own commit)
+
+- Classing (CONFIRMED, every DS-FTH-4 variant): STATES MAGIC WORKED, gated with the `magic` atom on the line: hunted v2
+  ("…a spell worked behind a shutter…"), hunted v4 ("A charm worked in the open…"), preached v1 ("…a newcomer seen working
+  a spell…"), preached v2 ("…who know a charm or two…"), preached v3 ("…a neighbour who works it…"), preached v4 ("…look away
+  from anyone who does it"), mageTheocracy v1 ("…blesses the mages' work…"), mageTheocracy v2 ("…rites use spellcraft…").
+  SUSPICION ONLY, kept: hunted v1, v3, v5; preached v5. NEITHER: the other 14. No band is left empty; 'preached' under
+  magic off keeps ONE line (v5, "A newcomer … soon hears that the faithful count magic a heresy…"): 400 of 400 draws are it.
+  mageTheocracy's flag already needs a magic priority of 68+, so its gate moves no town.
+- Words unchanged; marks only (`colour` replaced by `magic` on the three colour lines that state it). No register row.
+- Proof (400 draws per band, Becanha's record): magic off, worked lines 154 -> 0 (hunted), 328 -> 0 (preached); the draws
+  that changed are exactly those (246 and 72 of 400 identical); magic on, 400 / 400 identical at both bands.
+- Guard: `tests/domain/faithGroundMagicGate.test.js`: red on the AR-8 leaf (3 of 6), green on the cure (6 of 6); mutant
+  (hunted v4's `magic` mark removed) reds 2.
+- Siblings DS-FTH-1/2/3: no line states magic; nothing to list.
+- RULED (the chair, 19:03 UTC): the single voice at 'preached' under magic off (v5) is acceptable for this release; a
+  second suspicion-only line there goes to THE LIST AFTER DEPLOY.
+- Stored figures: warFaith.generated.js raw 181,986 -> 182,088 (+102 B; against the committed baseline 180,478, as named
+  above); the presumed-things door's move is unchanged from AR-8 (10 / 10); the projection contract's two reds identical to
+  the base; bar3CorpusGuards the same one pin as AR-8.
+
+## AR-10: the headline no longer calls the heresy danger past where the faith hunts it now (built; its own commit)
+
+- Measure (CONFIRMED): pairs 0 of 600 at the product's defaults (random sliders, 4 tiers x 11 cultures), 6 of 600 with
+  religion 70-95 / magic 5-35. Order of birth: the headline is drawn in generateCoherence (substream
+  'historical-character') with factsOf(settlement); the heresy flag is set at the economy step, earlier, and never rewritten.
+- Built, as granted (the chair's 18:23, 19:20 and 20:13 UTC rulings): the atom `heresy: hunted` (factVocabulary.js, keyed,
+  the hunted band only), its home `factsOf.heresy` (only `heresyStance.js :: heresyStanceOf`), the row
+  POLITICAL_FLAVOR.religious_heavy[6] `colour: true` -> `excludes: ['heresy: hunted']` (words unchanged), and its three
+  followers: factLayers.js LEAVES `heresy: home('heresy', 4, ['economicState.safetyProfile'])` (layer 4: the safety profile
+  is a layer-3 stratum), the census ledger docs/census/declarations/POLITICAL_FLAVOR.json religious_heavy[6] (excludes
+  ['heresy: hunted'], colour false), census2fColour.test.js FLAVOR_COLOUR religious_heavy [1,3,4,5,6] -> [1,3,4,5] (the
+  BAR5-THINGS / TAIL-HISTORY precedent). factLayers.register.json UNCHANGED; the walker 15/15 green.
+- Proof (CONFIRMED, against the committed AR-13 tip): pairs 6 -> 0 and 0 -> 0; births moved exactly the 6 pair births,
+  0 others (1,200). Becanha re-rendered with ACCEPT A's tools (Create config at city, mesoamerican, magic off): the
+  wariness headline 2 -> 0 on the owner's page and 2 -> 0 on the players' page (Summary and History), 4 lines each, its
+  place taken by the religious row "Visitors sometimes ask why…"; the Faith line unchanged.
+- Guard: tests/generators/politicalFlavorHeresyHunted.test.js: red on the AR-13 tip (3 of 4), green after; the mutant
+  (the exclusion back to colour) reds 2.
+- NOTE for the list: the drawn row's "The Heresy Trials is the explanation" reads a plural event name with "is" (a
+  number-agreement line of the existing row, not touched).
+
+## AR-10c: NOT BUILT (measured; reported)
+
+- The occupation branch "The {event} ended, but the habits of occupation never fully left…" is one of THREE branches of the
+  closure POLITICAL_FLAVOR.catastrophic[0] (disaster / occupation / else), not one declared line. `crisis: occupied` exists,
+  but a declaration on the row refuses all three branches under an occupation.
+- Measured (1,200 births: ACCEPT A's Create config across six tiers, and the same with `occupied` forced): the occupation
+  branch beside a live occupation 0 and 0; the row's OTHER branches under an occupation 1 and 32, the towns a row-level
+  exclusion would move without carrying the pair. Needed to cure it narrowly: a per-branch declaration channel (CENSUS-2g's
+  "wave 2"), or splitting the row (CENSUS-2g measured a split as moving 166 of 1,000 births by the modulus: refused then).
+
+## AR-15: no "no healer" line where the Defense tab prints care (built; its own commit)
+
+- Measure (CONFIRMED, 600 births, ACCEPT A's Create config across six tiers): H2/H3/H7/H8/H9 beside a Medical Readiness
+  other than None: 6, all "Clergy care" (H2 2, H3 1, H7 1, H8 2). Why the exclusion missed: `sick care` read a sick house by
+  name or a resident service flagged tendsSick; the readiness row's "Clergy care" read `defenseDisplay.js :: clergyHere`
+  (a house of worship or senior cleric by the faith reading, or a priest ruler). (2) Readiness None beside a healing seller
+  and an H line: 0.
+- Built (granted 20:13 UTC): `clergyHere` moved UNCHANGED to `sickCare.js :: clergyCareOf`; `sickCareOf` reads it;
+  defenseDisplay.js's clergyHere delegates to it (its body and its import only). factLayers.js LEAVES `sickCare` 2 -> 4,
+  strata widened to config, npcs, powerStructure, stress (the faith reading and the ruler). The walker: "Tests 15 passed
+  (15)"; factLayers.register.json UNCHANGED. Readers of `sick care`: the five H lines (daily life, display) and the
+  coherence finder NOHEAL (`pageCensusFindings.js`, which fires where an H line prints beside sick care: 0 before, since the
+  fact was false in the six, and 0 after, since the lines are withheld; its detail names "a sick house by name" where the
+  care is clergy, a label of the finder's own, not touched). No leaf and no corpus pool reads it: no reader stranded below
+  layer 4.
+- Proof (CONFIRMED, against the AR-10 tip): the pairs 6 -> 0; printed outsider lines changed in exactly those 6 towns (each
+  now H4, H5 or H6, true where care is basic and short); the fact flips true in 85 towns, and only those 6 print
+  differently; births moved 0; the Medical Readiness bytes moved in 0 of 600; the fact and the readiness row now agree in
+  600 of 600 (85 disagreed before). Lipotsy re-rendered (ACCEPT A's tools): "A visitor who falls sick here will find no
+  healer to call on." 1 -> 0 on the owner's page, the players' page, the draft PDF and the canon PDF (one line each, now
+  "Care for the sick is short here, and people know better than to fall ill."); "Clergy care" unchanged; the session 0.
+- Guard: tests/domain/dailyLifeSickCareClergy.test.js: red on the AR-10 tip (2 of 4), green after; the mutant (the
+  clergy arm dropped from sickCareOf) reds 2.
+
+## AR-15b: no line of people who work magic HERE where Arcane Support finds none (built; its own commit)
+
+- Measure (CONFIRMED, the same 600): G0 "Those who work magic here have more asked of them than they can give." beside
+  "Arcane Support · None": 22. `magic reliance ≥ present` is not that reader (it holds in 71 towns with no practitioner).
+- Built (granted 20:13 UTC): one atom `magic practitioner` (factVocabulary.js), home `factsOf.magicPractitioner` =
+  `magicReliance.js :: magicPractitioners(record).length > 0` (the Arcane Support row's census); G0 `needs: ['magic',
+  'magic practitioner']` (words unchanged); G1 kept (it presumes no one here). factLayers.js LEAVES
+  `magicPractitioner: home('magicPractitioner', 4, ['institutions', 'npcs'])`; the register unchanged; the walker green.
+- Proof (CONFIRMED, against the AR-15 tip): 22 -> 0; in all 22 G1 prints instead ("Magical help is hard to come by here,
+  however much it is wanted.", true where magic works and no one here works it); printed lines changed in exactly those
+  22; births moved 0. G0 still prints in 4 towns where a practitioner stands and the Arcane Support row is withdrawn (the
+  defence's own tradition absent): its premise holds there. Kitatang re-rendered: G0 1 -> 0 on the owner's page, the
+  players' page and both PDFs (now G1); "No arcane practitioners on the rolls" unchanged; the session 0.
+- Guard: tests/domain/dailyLifeMagicPractitioner.test.js: red on the AR-15 tip (2 of 3), green after; the mutant (G0's
+  need dropped) reds 2.
+
+## AR-13: the power that holds the seat is not told it stands outside it (built; its own commit)
+
+- Measure (CONFIRMED, before the cure): an advisory line on the card of the power the "Seat held by" row names: arcane pair
+  10 of 600 (ACCEPT A's w1-town-1 config, Create defaults, across the six tiers) and 48 of 600 (magic 75-95, others random).
+  Other categories carry a "marginal" line on the holder's card too (create 42, arcane 36: noble "at the margins" / "limited
+  political reach", merchant "other powers set the course" / "little say", craft "carry little weight", clergy "at the
+  margins"): those come from CLAIM_RUNGS (the label ladder) and rulingStructure's base lines, not the one condition: sent to
+  the chair as a list, NOT cured.
+- The cure: `claimStanding.js :: settleArcaneToPractitioners` (the final-record pass) first withholds both advisory lines
+  and both practitioner-free twins on the card of the holder, read by the Power tab's own reader and condition
+  (`powerStrata.js :: rulingChainOf`, owner: the faction whose name is not the governing power's). Read on the FINAL record,
+  because the power step's holder (`seatHolderApartOf` on the roster alone) is not always the page's (measured:
+  r2r-city-160, where the power step named Arcane Orders and the page names the Council; a first, power-step build stripped
+  that NON-holder's twin and was replaced). No new sentence: the card opens on its seat-holder line.
+- Proof (CONFIRMED): pairs 10 -> 0 and 48 -> 0; births moved exactly 10 and 48 (the pair births), 0 others. The twin
+  stays on every non-holder: the r2r census (town/city/metropolis 0-199) prints it on 8 non-holders before and after, and
+  on 10 holders before, 0 after. Novoichi re-rendered with ACCEPT A's own tools (owner, players, session): one line differs
+  on each page (the holder's card), the session 0.
+- Guard: `tests/generators/arcaneAdvisoryNotOnHolder.test.js` (Novoichi, both audiences name the same holder) and
+  `tests/generators/arcaneAdvisoryReadsTheSeat.test.js` RE-PICKED BY MEANING: its three towns (r2r-town-1,
+  r2s-under_siege-city-3, r2s-occupied-city-71) were towns where the twin sat on the HOLDER's card, now ruled out; they move
+  to a HOLDER_SEAT arm held to "neither line", and the twin's pin moves to three towns where a NON-holder takes it
+  (r2r-city-160, r2r-city-176, r2r-metropolis-103). Red on the base: 4; green after; the mutant (the withholding call
+  removed) reds 4.
+- Stored figures: births move (10 / 48 of 600); the golden master is already red on the line (525 of 525).
+
+## AR-13b: the holder is said to sit in the form only where one of its members does (built; its own commit)
+
+- Proposal accepted (the chair, 19:56 UTC): S1 "Mages govern…" stays (its head is of its kind in 97 of 97 arcane seats); S2
+  cured; councils not refilled. Checked before the edit: factionDynamics.js, factionStanding.js, seatHolderLines.js and
+  membership.js untouched on lane/page-cure-2026-12-04 (bc449d37b7), lane/pdf-cure-2026-12-04 (f07ded8fd9) and
+  lane/headlines-2026-12-04 (3032ef30c8).
+- Built: `seatHolderLines.js :: standingSaysSeated` (a predicate, not a list: the sameness walker reads an exported list
+  of lines as a second pool) classes v2 "They sit in the {form} themselves…", v4 "They hold the {form}, and nothing it
+  decides is decided without them." (a voice in every decision: the SITTING side) and v5 "They are the ones who sit in the
+  {form}…". `factionDynamics.js :: seatHolderLineOf` takes `{ seated }`: the full pool is drawn by the same key as before;
+  only a pick that claims sitting, where `seated` is false, re-resolves through the same key among v1 and v3.
+  `factionStanding.js :: settleSeatHolderToRecord` (the final record) reads `seated`: one of the holder's members on the
+  form's roster (`membersByRank`, the ruling three's reader). The vacant pools are untouched.
+- Proof (CONFIRMED, against the AR-15b tip, 600 + 600 as AR-13): the towns that move are EXACTLY the "apart, not sitting,
+  v2/v4/v5 drawn" set: create 24 (v2 7, v4 12, v5 5), arcane 19 (v2 8, v4 6, v5 5); every town where the holder sits keeps
+  its byte (0 others). Moves: create v4->v1 5, v4->v3 7, v2->v3 4, v2->v1 3, v5->v1 2, v5->v3 3; arcane v2->v3 4, v2->v1 4,
+  v4->v3 4, v4->v1 2, v5->v1 3, v5->v3 2. Novoichi re-rendered: "They are the ones who sit in the Arcane Council, and its
+  word is theirs." -> "They govern through the Arcane Council, and what it orders is their order." on the owner's and the
+  players' page (one line each); the session 0.
+- FOR THE VETO LIST (no new words; pairs that can now differ per town): standing v2, v4 or v5 -> v1 "They hold the {form's}
+  seat, and answer for what it does." or v3 "They govern through the {form}, and what it orders is their order."
+- Guard: tests/generators/seat/standingSaysSeated.test.js: red on the base (3 of 3), green after; the mutant (the final
+  pass always `seated: true`) reds 1 (Novoichi). seatHolderLines.test.js green.
+- ALSO (a fault of mine, cured in its own commit 6cbac3590): AR-15's note on the sickCare row named the faith's houses in a
+  string literal; factLayers.js is an admitted instrument of the presumed-things walker (exact count 3), and it read 5.
+
+## THE LAST RUN (21:5x UTC, at the tip)
+
+The 17 files of every unit's guard, the re-pointed pins, the two census tests, the three walkers and the layer map: green
+but for the presumed-things walker's two arms, which are AR-8's named 10 -> 10 re-key (CLOSE 2 applies it at the join;
+the table above).
+
+## Next
+Every unit ruled is built and pushed; `FAITHCURE DONE` sent to the chair. Nothing pending on this seat.

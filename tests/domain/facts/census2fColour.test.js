@@ -48,7 +48,10 @@ describe('R-AP amended: the fish key\'s lines declare the catch and the water th
 // BAR5-THINGS (2026-11-16, LAW 5, re-keyed by identity): bread.lines[0], the fresh bread on the road in, leaves the colour mark and
 // declares `no crisis: hunger, no crisis: under_siege`; its twin joins after it, so the warm oven moves [4] → [5]: [0, 4] → [5]
 const ARRIVAL_COLOUR = { 'bread.lines': [5], 'faith.lines': [2], 'herbs.dominant': [4] }; // BAR6-SCENES (2026-11-16, LAW 6 rule 6b; re-keyed by identity): the spice sacks declare `trade at work: spice` and leave the colour mark (a fact can make them false); two twins join before the remedy line
-const FLAVOR_COLOUR = { disaster_heavy: [0, 1, 2, 3, 5], religious_heavy: [1, 3, 4, 5, 6], magical_heavy: [0, 3, 5] };
+// FAITH-CURE AR-10 (the fifteenth chair's ruling on ACCEPT B STOP 3, 2026-12-04): religious_heavy[6], the wariness row ("…the
+// habit of caution has outlived the danger that taught it"), leaves the colour mark and declares `excludes: ['heresy: hunted']`
+// (a danger called past where the faith hunts heresy now is false): [1, 3, 4, 5, 6] → [1, 3, 4, 5]
+const FLAVOR_COLOUR = { disaster_heavy: [0, 1, 2, 3, 5], religious_heavy: [1, 3, 4, 5], magical_heavy: [0, 3, 5] };
 
 describe('R-AO: the read bare lines of the mixed pools are marked colour, and declare nothing', () => {
   it('the arrival senses', () => {
