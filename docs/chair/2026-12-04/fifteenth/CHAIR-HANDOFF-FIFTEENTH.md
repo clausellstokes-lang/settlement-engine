@@ -2486,3 +2486,10 @@ The seat confirms my 02:49 ruling reached it only this hour through its notifica
 - **Left out, told to the owner:** fighter (the existing "Mercenary hire"; the garrison's only while the watch is at strength); paladin (no bearing house in the data; nothing invented); sorcerer and warlock; a second row where a lodge, circle or troupe already offers one; prices.
 - **Two choices put to the owner:** the monk (the data's monasteries are religious, so a travelling brother or sister, not a martial monk); metropolises reading alike (one line per row kept for this release).
 - Asked of LIVE for the full report: how the page prints a house's own name per culture (the cleric's row must read the printed name, never a literal); the conditions by reader. The build waits for the chair's ruling on the full design.
+
+### 06:21 UTC on 2026-12-05: the owner adds property, land and permits; BH gains a third part (OWN)
+
+- **The owner's words:** "can we offer a service in the appropriate institution where players or NPC can buy property or land or permits to develop in urban areas?"
+- **Answered first: yes, as a third part of BH, by the same mechanism.** The chair's shape, told to him: three goods (a house or shop in town to buy or lease; land outside it; a permit or charter to build or trade); offered by the house that would grant it (records and law; a guild for a licence; a bank for a loan against property), using only houses the generator already makes; by size (no market in a thorp or hamlet; land in a village; property and permits from a town up); the town's condition agrees (no permit from a vacant, contested or occupied seat; nothing "inside the walls" without walls; no market under siege); derived at print; no price; the house named as the page prints it.
+- **One limit said to him:** the row is an offer for the game master to run; recording who owns what is a feature of its own, after the deploy.
+- Sent to LIVE at this hour ("now", an acknowledgement asked): what already exists in the menus in substance, quoted; nothing invented; the readers for each condition; wordings as proposals (three to five rows expected).
