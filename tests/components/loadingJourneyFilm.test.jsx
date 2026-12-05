@@ -8,11 +8,14 @@
  *   (a) with no fine-pointer / no matchMedia (jsdom default) the film never mounts,
  *       yet a journey still still paints; and
  *   (b) even when the film IS live, a video error leaves the still floor intact.
- * Also pins the lazy-ratchet fingerprint on the rendered root.
+ * Also pins the lazy-ratchet fingerprint on the rendered root, and (2026-12-05, the
+ * owner: "the video scrub when generating a settlement sometimes doesn't show") the
+ * still HAND-OVER — a half-leg never swaps to an empty frame — and the generation
+ * surface's hold: no film byte is requested before the floor's first still is up.
  */
-import { describe, it, expect, afterEach } from 'vitest';
-import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
-import JourneyFilm from '../../src/components/loadingJourney/JourneyFilm.jsx';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, cleanup, fireEvent, waitFor, act } from '@testing-library/react';
+import JourneyFilm, { JourneyFilmView } from '../../src/components/loadingJourney/JourneyFilm.jsx';
 import { JOURNEY_FILM_FINGERPRINT } from '../../src/components/loadingJourney/journeyManifest.js';
 import RealmUnfurlLoading, { REALM_UNFURL_FINGERPRINT } from '../../src/components/loadingJourney/RealmUnfurlLoading.jsx';
 
@@ -83,5 +86,86 @@ describe('THE REALM UNFURL FLOOR — parchment renders while the FMG iframe boot
     expect(parchment, 'the parchment floor renders film-independently').toBeDefined();
     // No master exists yet → no <video> even on a fine pointer.
     expect(container.querySelector('video'), 'the unfurl video seam is empty until a master ships').toBeNull();
+  });
+});
+
+const fineMM = () => (q) => ({
+  matches: q.includes('pointer: fine') ? true : !q.includes('reduced-motion') && false,
+  media: q,
+  addEventListener() {}, removeEventListener() {},
+  addListener() {}, removeListener() {},
+  onchange: null, dispatchEvent() { return false; },
+});
+
+// jsdom loads no images: a stub Image records each preload so a test decides when
+// (and whether) its bytes "arrive".
+function stubImages() {
+  const made = [];
+  const Real = globalThis.Image;
+  globalThis.Image = class {
+    constructor() { this.onload = null; this.onerror = null; this.src = ''; made.push(this); }
+  };
+  const arrive = (re, how = 'onload') => act(() => {
+    made.filter((m) => re.test(m.src) && m[how]).forEach((m) => m[how]());
+  });
+  return { made, arrive, restore: () => { globalThis.Image = Real; } };
+}
+const shownSrcs = (c) => [...c.querySelectorAll('img')].map((i) => i.getAttribute('src'));
+
+describe('THE STILL HAND-OVER — a half-leg never swaps to an empty frame', () => {
+  it('keeps the previous still on screen until the next one has loaded', () => {
+    const imgs = stubImages();
+    try {
+      const frame = (floorStill) => ({ currentLeg: 0, legT: 0.2, floorStill });
+      const { container, rerender } = render(<JourneyFilmView frame={frame(0)} />);
+      imgs.arrive(/still-0-desk\.jpg$/);
+      rerender(<JourneyFilmView frame={frame(1)} />);
+      // The desk still stays up while the next stop's bytes are still on the wire.
+      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
+      imgs.arrive(/still-1-[a-z]+\.jpg$/);
+      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-1-[a-z]+\.jpg$/)]);
+    } finally { imgs.restore(); }
+  });
+});
+
+describe('THE GENERATION HOLD — no film byte before the floor\'s first still', () => {
+  it('filmAfterFirstStill: no <video> until the first still has loaded, then the film mounts and the surface is told once', async () => {
+    const realMM = window.matchMedia;
+    window.matchMedia = fineMM();
+    const imgs = stubImages();
+    try {
+      const onFirstStill = vi.fn();
+      const { container } = render(
+        <JourneyFilm legsToPlay={3} arrived scriptWindowMs={60_000} startedAtMs={Date.now()} filmAfterFirstStill onFirstStill={onFirstStill} />,
+      );
+      await waitFor(() => expect(container.querySelector('img')).not.toBeNull());
+      expect(container.querySelector('video'), 'no film request before the first still is up').toBeNull();
+      imgs.arrive(/still-0-desk\.jpg$/);
+      await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+      expect(onFirstStill).toHaveBeenCalledTimes(1);
+    } finally {
+      imgs.restore();
+      window.matchMedia = realMM;
+    }
+  });
+
+  it('a still that fails to load releases the hold (the film is never held forever)', async () => {
+    const realMM = window.matchMedia;
+    window.matchMedia = fineMM();
+    const imgs = stubImages();
+    try {
+      const onFirstStill = vi.fn();
+      const { container } = render(
+        <JourneyFilm legsToPlay={3} arrived scriptWindowMs={60_000} startedAtMs={Date.now()} filmAfterFirstStill onFirstStill={onFirstStill} />,
+      );
+      await waitFor(() => expect(container.querySelector('img')).not.toBeNull());
+      expect(container.querySelector('video')).toBeNull();
+      imgs.arrive(/still-0-desk\.jpg$/, 'onerror');
+      await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+      expect(onFirstStill).toHaveBeenCalledTimes(1);
+    } finally {
+      imgs.restore();
+      window.matchMedia = realMM;
+    }
   });
 });

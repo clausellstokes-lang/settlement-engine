@@ -113,6 +113,21 @@ describe('ProgressJourneyOverlay — dormant-safe socket', () => {
     expect(container.querySelector('[data-progress-journey]').style.background).not.toBe('transparent');
   });
 
+  it('HOLD: holdVideo keeps the video unrequested (no <video>) over the fallback; releasing it mounts the film', async () => {
+    enableMotion();
+    const fb = <div data-testid="fb">still</div>;
+    const { container, rerender } = render(
+      <ProgressJourneyOverlay progress={0.2} probe={present} holdVideo fallback={fb} />,
+    );
+    await waitFor(() => expect(container.querySelector('[data-progress-journey]')).not.toBeNull());
+    expect(container.querySelector('video'), 'no realm video request while held').toBeNull();
+    expect(container.querySelector('[data-testid="fb"]')).not.toBeNull();
+    expect(container.querySelector('[data-progress-journey]').style.background).toBe('transparent');
+    rerender(<ProgressJourneyOverlay progress={0.2} probe={present} holdVideo={false} fallback={fb} />);
+    await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+    expect(container.querySelector('[data-testid="fb"]')).not.toBeNull();
+  });
+
   it('tears the <video> down on unmount (no lingering decode)', async () => {
     enableMotion();
     const { container, unmount } = render(<ProgressJourneyOverlay progress={0.3} probe={present} />);

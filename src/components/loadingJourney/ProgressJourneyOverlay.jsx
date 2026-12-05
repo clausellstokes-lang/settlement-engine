@@ -176,6 +176,8 @@ function VideoScrubLayer({ videoSrc, progress, progressAt, onError, onFirstFrame
 /**
  * ProgressJourneyOverlay
  * @param progress   real load progress 0..1 (monotone — the surface's own mapping)
+ * @param holdVideo  true ⇒ do not request the video yet (the floor is still loading its
+ *                   first still on a line the 20 MB film would starve); the fallback shows
  * @param progressAt optional (nowMs) => 0..1 — the same progress read continuously, per
  *                   frame, for the scrub (a stepped surface eases through it); the
  *                   completion fade still keys on `progress`
@@ -189,6 +191,7 @@ function VideoScrubLayer({ videoSrc, progress, progressAt, onError, onFirstFrame
 export default function ProgressJourneyOverlay({
   progress = 0,
   progressAt,
+  holdVideo = false,
   videoSrc = JOURNEY_VIDEO_SRC,
   probe = probeJourneyVideo,
   fallback = null,
@@ -267,13 +270,15 @@ export default function ProgressJourneyOverlay({
           transition: `opacity ${FADE_MS}ms ease-out`,
         }}
       >
-        <VideoScrubLayer
-          videoSrc={videoSrc}
-          progress={progress}
-          progressAt={progressAt}
-          onError={() => setVideoFailed(true)}
-          onFirstFrame={() => setFramed(true)}
-        />
+        {!holdVideo && (
+          <VideoScrubLayer
+            videoSrc={videoSrc}
+            progress={progress}
+            progressAt={progressAt}
+            onError={() => setVideoFailed(true)}
+            onFirstFrame={() => setFramed(true)}
+          />
+        )}
       </div>
     </>
   );

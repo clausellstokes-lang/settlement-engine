@@ -77,6 +77,10 @@ export default function PipelineReveal({ onComplete }) {
   const hasSettlement = useStore(s => !!s.settlement);
   const showFilm = flag('loadingJourneyFilm');
   const [filmClock, setFilmClock] = useState(null);
+  // The floor's first still is up. Until then the 20 MB realm film is not requested,
+  // so on a slow line the still is not starved and the reveal is never blank.
+  const [floorReady, setFloorReady] = useState(false);
+  const markFloorReady = useCallback(() => setFloorReady(true), []);
 
   // Stable label lookup. tx() returns the whole map; we read once.
   const labelMap = useMemo(() => tx('pipelineSteps') || {}, []);
@@ -188,6 +192,7 @@ export default function PipelineReveal({ onComplete }) {
         <ProgressJourneyOverlay
           progress={pipelineStepFraction(activeIndex, steps.length)}
           progressAt={scrubProgressAt}
+          holdVideo={showFilm && !floorReady}
           zIndex={0}
           holdAtEnd
           fallback={showFilm && filmClock ? (
@@ -196,6 +201,8 @@ export default function PipelineReveal({ onComplete }) {
               arrived={hasSettlement}
               scriptWindowMs={filmClock.targetMs}
               startedAtMs={filmClock.startedAt}
+              filmAfterFirstStill
+              onFirstStill={markFloorReady}
             />
           ) : null}
         />

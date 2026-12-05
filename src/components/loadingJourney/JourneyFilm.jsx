@@ -49,8 +49,40 @@ export function JourneyFilmView({
   legsToPlay = 6,
   scrimOpacity = 0.5,
   filmEnabled = true,
+  // The generation surface's hold (2026-12-05): no film byte before the floor's first
+  // still is up, so on a slow line the still is not starved by the film. Off by default.
+  filmAfterFirstStill = false,
+  onFirstStill,
 }) {
   const { currentLeg = 0, legT = 0, floorStill = 0 } = frame || {};
+
+  // ── THE STILL HAND-OVER: a half-leg never swaps to an empty frame ───────────
+  // `shownStill` is the last stop still whose bytes are IN. The next stop is fetched
+  // off-screen (an Image preload) and replaces it only once loaded, so a slow line
+  // keeps the previous still on screen instead of flashing the ink background. A
+  // still that fails still hands over (the floor is never held forever).
+  const [shownStill, setShownStill] = useState(null);
+  const onFirstStillRef = useRef(onFirstStill);
+  useEffect(() => { onFirstStillRef.current = onFirstStill; }, [onFirstStill]);
+  const firstStillToldRef = useRef(false);
+  useEffect(() => {
+    if (shownStill === floorStill || typeof Image !== 'function') return undefined;
+    let live = true;
+    const img = new Image();
+    const up = () => {
+      if (!live) return;
+      setShownStill(floorStill);
+      if (!firstStillToldRef.current) {
+        firstStillToldRef.current = true;
+        onFirstStillRef.current?.();
+      }
+    };
+    img.onload = up;
+    img.onerror = up;
+    img.src = stopStillUrl(floorStill);
+    return () => { live = false; img.onload = null; img.onerror = null; };
+  }, [floorStill, shownStill]);
+  const displayStill = shownStill ?? floorStill;
 
   // ── Law #4: desktop fine-pointer + motion-allowed gate ──────────────────────
   // Default false (SSR, touch, reduced-motion) → the stills floor alone renders,
@@ -70,8 +102,9 @@ export function JourneyFilmView({
     };
   }, []);
 
-  // The film mounts only when the taste-gate is on AND the device qualifies.
-  const showVideo = filmEnabled && filmLive;
+  // The film mounts only when the taste-gate is on AND the device qualifies (and, on
+  // the generation surface, once the first still is up).
+  const showVideo = filmEnabled && filmLive && (!filmAfterFirstStill || shownStill != null);
 
   const currentLegN = currentLeg + 1;                                   // 1-based video number
   const nextLegN = currentLegN + 1 <= legsToPlay ? currentLegN + 1 : null;
@@ -95,7 +128,7 @@ export function JourneyFilmView({
     }
   }, [legT, videoReady]);
 
-  const floorUrl = stopStillUrl(floorStill);
+  const floorUrl = stopStillUrl(displayStill);
   const videoOpacity = showVideo && videoReady
     ? Math.max(0, Math.min(1, Math.min(legT / EDGE, (1 - legT) / EDGE, 1)))
     : 0;
@@ -110,7 +143,7 @@ export function JourneyFilmView({
     >
       {/* z0 — THE FLOOR: the crisp stop still, always rendered (film-independent). */}
       <img
-        key={`still-${floorStill}`}
+        key={`still-${displayStill}`}
         src={floorUrl}
         alt=""
         style={{ ...fill, animation: 'sf-fadeIn 0.4s ease-out' }}
@@ -172,6 +205,8 @@ export default function JourneyFilm({
   active = true,
   // Dim the film so overlaid UI stays legible. Solid token + opacity (no rgba).
   scrimOpacity = 0.5,
+  filmAfterFirstStill = false,
+  onFirstStill,
 }) {
   const frame = useJourneyConductor({
     active, legsToPlay, arrived, scriptWindowMs, startedAtMs, holdBoundary, onFinished,
@@ -181,6 +216,8 @@ export default function JourneyFilm({
       frame={frame}
       legsToPlay={legsToPlay}
       scrimOpacity={scrimOpacity}
+      filmAfterFirstStill={filmAfterFirstStill}
+      onFirstStill={onFirstStill}
     />
   );
 }
