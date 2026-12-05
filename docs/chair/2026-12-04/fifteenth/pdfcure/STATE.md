@@ -380,3 +380,28 @@ Done; CLOSE 2 takes this tip last at the join.
   (generalStateProse.js :: stalledChain); in 0 of 33 is that chain's house an abandoned venture (no venture town among
   them); in Novoichi it is the garrison chain (Town watch), not the brickworks. Seen, not ruled: 14 of the 33 are garrison,
   fortification or caravan chains a reader would not call a workshop.
+- AR-14e BUILT, (D) (the chair's third ruling, 2026-12-05; VETOABLE by the owner): the workshop sentence is said only of
+  a craft chain. The cure sits on the SENTENCE (`src/domain/display/stateProse/craftWorkshopLine.js :: craftReasonCorpus`,
+  one condition at the call in `generalStateProse.js`): the chain is chosen as before, and for a chain whose `needLabel`
+  is not Manufacturing & Crafts or Raw Materials & Fuel the composer is handed the STALLED pool without the workshop line
+  (vid 5). The draw is rendezvous over stable vids, so only the births that drew it move, each to the pool's next line.
+  Two earlier shapes measured and set aside: (a) the filter on the STALLED reading moved 90 of 600 (all to BOUGHT-IN,
+  the other 80 STALLED lines included); a strict withhold would have emptied the same 90 callouts.
+  MEASURED (the whole PDF, 600 births, before 2dfac1f63c / after): 16 moved, 584 byte-equal, nothing else in any section;
+  the sentence 33 -> 17, off a non-craft chain 0. FOR THE VETO LIST (old -> new, 16 of 600; garrison 7, fortification 4,
+  caravan_trade 3, furs_north 2), all from "A visitor at X may find a workshop ready to work and waiting on goods that no
+  trade in the place makes." to: "Some of X's work goes only as far as the goods it needs from elsewhere allow, and stops
+  where they stop." 4; "X has the hands for some of its work and not the goods that work starts from, and the hands alone
+  cannot supply them." 4; "Some of X's work is held up for want of a supply that nothing in the place provides, and it
+  stays held up until that supply is found." 3; "No trade at X makes what some of its work needs, so that much must come
+  from elsewhere or be done without." 3; "Some of the work at X needs goods that nothing here makes." 2. Named: a stalled
+  fur trade no longer gets the workshop sentence (2 of 600: Khanserai, Neadton). The owner's Economics tab reads the same
+  desk: the same line on both faces.
+  Test `tests/pdf/pdfCureCraftWorkshopLine.test.jsx` (Novoichi and Tallzamin, garrison: the tab and the PDF; Caerthorpe
+  and Bhagaagam, one craft family each, the sentence kept; the cut; the rendezvous arm, 400 seeds): red on the base
+  (Novoichi, Tallzamin), green after; mutants: the craft test inverted (3 of 4 red), the wrong vid cut (2 of 4 red).
+  Lint family over the new test: clean; the reds are the join's, named above (FAITH-CURE's two anchors, five manifest
+  rows). STORED FIGURES NAMED, NOT REFRESHED: the wiring census's stamp of `generalStateProse.js` (census 0b122d7f61c1;
+  `dossierStateProseProjection.contract`: +2 red, "census STALE", the base already 2 red on the shift register); the
+  lighting census's file count (3996 stored; 4018 measured, this file 1 of the 22). The file's max-lines ceiling (800)
+  held, not raised.
