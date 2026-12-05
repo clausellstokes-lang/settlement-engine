@@ -2828,3 +2828,9 @@ The tie-veil builder sized the cheaper part at ca043cc39 on 150 party pages (det
 - L5 (AMEND 2): "A titled person card with no id, or one sharing its id with another card, keeps its stored titles on the players' page; a house title that contains the role's words is not rewritten."
 - L6 (D-10c): "A successor stored before this release keeps the house title it was stored with."
 Also for the PR text: the preview's honorific differs from the players' card on 3 of 8,208 edited cards ("Dairyman" vs "Dairy Farmer"), identical without any edit, not this lane's.
+
+### 09:19 UTC on 2026-12-05 — the check-in; the security reader on ROUTES 2: stands
+
+READER CLOSE on MS-1 ROUTES 2 (pdf-cure 0264b4c88c), by execution on the party link's record at the resting veil, 600 births plus Kallikastro: STANDS. The summary's top export equals the first item of the page's Exports column on 601/601 (before: 42 named something off the column); the players' guide's clause equals the column's first item on 526/526, and 75 print no clause (Kallikastro among them); the "(transit)" mark is the column's own; on 4 besieged towns the summary and guide name what the column prints and the PDF cover says less. BH-1's table and reader have no importer outside their own files at that tip; read with buy/hire's players'-page commit.
+
+Seats at this hour: buy/hire RUNNING (its summary: building commit 5; 600/600 births byte-equal; NO sha reported for commits 3 and 4 yet); PDF-CURE RUNNING (ROUTES 3, the import side); FAITH-CURE idle since 09:13 with no report since 08:33, nudged "now"; CLOSE 2 idle since 08:57 with no "LIST v2 READ", nudged "now" with tie-veil and headlines final; PAGE-CURE and HEADLINES done and holding; the security reader idle, waiting on ROUTES 3, D-13b, the rule, buy/hire's commit 5. With the owner, unanswered: the server-side part before or after the deploy; the guild names moved to after the deploy (his to overrule).
