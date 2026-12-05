@@ -2923,3 +2923,8 @@ Tree, from 449d54a17e: tie-veil ca043cc390, live 6967dfa2d0, buy-hire b2a66fd42e
 - The debt commit c14042c39c (test-only; cures the seed loop in CL-2's test and its twin in CL-3a's) exists, unpushed.
 - RULED: (1) FLOOR now: a CL-2-only debt commit on 246ef68188; the pick list 8b27fac4c4, 636ad85a4d, 246ef68188, <CL-2 debt> proven clean with no lint red of the seat's; CL-2 ships whatever happens. (2) TAIL: 807f514fd7, its seed-loop debt, one compliance commit (the table keyed on the pools' own line identity; every twin declared on its line; no baseline widened, no walker edited), then CL-3b inside it. (3) CUT-OFF: the tail is taken at the third join only if pushed, clean and green when buy/hire, pdf-cure and faith are final; otherwise the join takes the floor and CL-3 whole goes after the deploy with the guild names.
 - For the owner: CL-3a (the 38 reworded house descriptions) is therefore NOT certain for this release; "temple repairs" (CL-2) is.
+
+### 10:12 UTC on 2026-12-05: the security reader's by-message note on the players' page limit; a measure asked
+
+- The security reader sent, BY MESSAGE ONLY, a note that widens the list the after-deploy work on what the players' page is served (its first part) must name. No detail is written here. The limit's public wording is unchanged: "The veil on the players' page is applied by the page, and what the page is served is not yet limited to what the page shows."
+- Asked of the reader: whether the note changes its judgement "do not hold the deploy". Asked of PAGE-CURE: a measure only (no build) of the narrowest cure of that part, with its size, risk and recommendation. Both by message; the chair rules on their answers and tells the owner in chat.
