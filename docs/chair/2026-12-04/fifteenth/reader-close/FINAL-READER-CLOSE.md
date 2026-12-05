@@ -218,6 +218,25 @@ players' page at rest (the default veil over the public payload); the server equ
   the page's own functions over its record), the SQL twin on each tip (parity proven at 899ce2795; `publicSafe.js`
   unchanged since but for AR-1).
 
+## DELTA CL-5 (lane/tie-veil-2026-12-04 at a6922c753): STANDS, with one named correctness limit
+
+The chair's cure for Finding 4 (ruled CL-5, a cure before the release): a tie with a withheld end is served without
+its description and its tension, in 214's tie block and in its client twin. Read and measured on my own harness,
+00:18 to 00:25 UTC on 2026-12-05:
+- 214's fingerprints: `_gallery_sanitize_public_json` `25bce40044cc66bbb2533f6d5405ca66` (replacing `1b7bf55c…` in the
+  owner's step 2), `_gallery_carry_tie_role` `380c4460cd4815f24c832f015e2fc5d3` (unchanged).
+- On my 132 towns the server equals the client on every town, before and after; from 899ce2795 to CL-5 only those two
+  fields move, on both sides (630 ties); nothing else moves. K4 stays equivalent on the edited 214 (byte-identical).
+- Production's site reading the new function prints the tie's header and an empty paragraph, without error (by
+  reading).
+- The limit (correctness, not a leak): an imported public town holds those ties without prose, and the generator's
+  rumour shapes still read a tie's description unguarded; over such ties alone they fail in 113 of 780 draws and write
+  "undefined" in 243, while the whole coherence pass ran clean on 39 of 39 such records. Whether an owner road
+  re-runs it over an imported town is UNVERIFIED; the smallest cure is a guard in the generator.
+- The owner's road: no state serves a reader more than production serves today.
+- CL-5b (the same rule for the page's lead relationship, and one stamped sentence): I agree with both cures (by
+  message); its delta is still to come.
+
 ## (9) For the owner: the release in eight steps
 
 The chair's order (its first line: the build guard's override VERCEL_ALLOW_MIGRATION_DRIFT is NOT used for this

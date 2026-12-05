@@ -8,7 +8,9 @@ and about 21:24 UTC), and each time the brief and this file were re-read.
 ## The word (see FINAL-READER-CLOSE.md)
 - 9ef2cdc3a: STANDS WITH NAMED LIMITS.
 - DELTA CL-2: STANDS. DELTA CL-3: STANDS. DELTA AR-1: STANDS. CL-1: right.
-- The one mutant that survives at 899ce2795 (K4) is EQUIVALENT, by reading and by execution (byte-identical on 132 towns).
+- The one mutant that survives at 899ce2795 (K4) is EQUIVALENT, by reading and by execution (byte-identical on 132 towns),
+  and stays equivalent on CL-5's edited 214.
+- DELTA CL-5 (a6922c753): STANDS, with one named correctness limit on the import road (see FINAL-READER-CLOSE.md).
 - The last delta (the chair's list of 23:14 UTC): the four cure tips and CLOSE 2 read on their own branches (PAGE-CURE
   d4380d2d2, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642, HEADLINES 3032ef30c, CLOSE 2 8c207b559), and a trial join of
   the five made locally as unreferenced objects (textually clean). Finding 4 was sent by message during it.
@@ -58,4 +60,7 @@ and about 21:24 UTC), and each time the brief and this file were re-read.
   23:12 the last delta begun: the five tips fetched by name and extracted to scratch; 23:19-23:29 the seat-holder
   measure on the trial join (1,400 births); about 23:27 Finding 4 sent by message; then one queue, one run at a time:
   the seat-holder measure on the base, the page measure on five trees, the veil scan on two (23:28 to 23:41);
-  about 23:43 the delta's answer sent by message; then this record pushed. Holding for CL-5 and the joined tip.
+  about 23:43 the delta's answer sent by message; 23:45 this record pushed (ad4461d667).
+  2026-12-05 00:18-00:25 DELTA CL-5 (a6922c753) read: fingerprints, the corpus server and client, K4 on the edited 214,
+  the old site's tie card, the import road's generator; about 00:26 the word sent by message (STANDS, one named
+  correctness limit; CL-5b's two cures agreed). Holding for CL-5b's tip and the joined tip.
