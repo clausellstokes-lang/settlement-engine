@@ -445,6 +445,37 @@ export {
 import { fetchUnlistedDossier } from './galleryUnlisted.js';
 
 /**
+ * LIVE (migration 215): whether the town's party link follows the game master's saves on pages
+ * players already have open ("Update open pages live"). The owner's own row, read on its own so the
+ * library's list read never names a column an older database lacks. A failed read reads as off.
+ * @param {string} settlementId
+ * @returns {Promise<boolean>}
+ */
+export async function fetchPartyLiveUpdates(settlementId) {
+  if (!isConfigured || !settlementId) return false;
+  try {
+    const { data, error } = await supabase.from('settlements').select('party_live').eq('id', settlementId).maybeSingle();
+    return !error && data?.party_live === true;
+  } catch { return false; }
+}
+
+/**
+ * LIVE (migration 215): turn "Update open pages live" on or off for the owner's town. Throws when the
+ * write is refused or reaches no row (an older database without the switch included), so the switch
+ * shows the failure and stays as it was.
+ * @param {string} settlementId
+ * @param {boolean} on
+ * @returns {Promise<boolean>} the stored value
+ */
+export async function setPartyLiveUpdates(settlementId, on) {
+  if (!isConfigured) throw new Error('Supabase not configured');
+  const { data, error } = await supabase.from('settlements').update({ party_live: on === true }).eq('id', settlementId).select('party_live');
+  const row = Array.isArray(data) ? data[0] : data;
+  if (error || !row) throw new Error(error?.message || 'Could not change live updates');
+  return row.party_live === true;
+}
+
+/**
  * Fetch a single public dossier by its slug. Returns the sanitized
  * settlement payload that OutputContainer can render read-only.
  *
