@@ -1319,7 +1319,21 @@ export function curateModelFor(publicSettlement, deltas) {
  */
 export function projectShareVeil(publicSettlement, memberOverrides) {
   const { marked, deltas } = readShareVeil(memberOverrides);
-  if (!marked) return withPrintedFigures(publicSettlement); // FIGURES: every share a players' page prints is a share of its rows
-  return withPrintedFigures(applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas)));
+  if (!marked) return withVeilMarksOf(publicSettlement, withPrintedFigures(publicSettlement)); // FIGURES: every share a players' page prints is a share of its rows
+  const veiled = applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas)); return withVeilMarksOf(veiled, withPrintedFigures(veiled));
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: the players' projection's end; at the end, so no cited line moves
+
+/**
+ * THE VEIL'S MARKS GO WITH THE PAGE (FIGURES): what the veil hid is recorded against the record it returned (the groupings,
+ * and the houses a chronicle withholds), so a copy made after it carries the same marks. @template T
+ * @param {unknown} from the record the veil returned @param {T} to the page's record @returns {T}
+ */
+function withVeilMarksOf(from, to) {
+  if (to === from || !isRec(from) || !isRec(to)) return to;
+  const groupings = VEILED_GROUPINGS.get(from);
+  if (groupings) VEILED_GROUPINGS.set(to, groupings);
+  const houses = VEILED_HOUSES.get(from);
+  if (houses) VEILED_HOUSES.set(to, houses);
+  return to;
+}

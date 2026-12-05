@@ -26,7 +26,7 @@ import { toPublicSafe, publicVeiledRecordOf } from '../../src/domain/display/pub
 import { PUBLIC_PROSE_LAW, publicProseOf, withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { atRestDossier } from '../../src/lib/gallery.js';
-import { defaultVeilFor, projectShareVeil, toggleVeilDelta, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { applyVeil, defaultVeilFor, isVeiled, projectShareVeil, resolveVeil, toggleVeilDelta, veilChronicle, veilGroupingsOf, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { sharesOfPrinted, withPrintedFigures } from '../../src/domain/display/printedFigures.js';
 import { keepOneDominant, powerLabelOf } from '../../src/domain/factions/powerBands.js';
 import { incomeMixPoolKey } from '../../src/domain/display/stateProse/economyStateProse.js';
@@ -98,6 +98,32 @@ describe('the helper: every share a players\' page prints is a share of the rows
     const out = withPrintedFigures({ powerStructure: { factions: [{ power: 40, powerLabel: 'Dominant' }, { power: 20, powerLabel: 'Significant' }] } });
     expect(out.powerStructure.factions.map((f) => [f.power, f.powerLabel])).toEqual([[67, 'Dominant'], [33, 'Strong']]);
   });
+});
+
+describe('the projection\'s end keeps what the veil hid', () => {
+  test('every players\' record is veiled as the veil left it: the groupings it hid, and the houses the chronicle withholds', () => {
+    const bad = [];
+    let hiddenHouses = 0;
+    for (const { seed, s } of TOWNS) { // seed-loop: collected
+      const pub = toPublicSafe(s);
+      const defaults = defaultVeilFor(pub);
+      const chronicle = (s.institutions || []).map((h) => ({ narrativeSummary: `Word came from ${h.name} at dawn.` }));
+      const shares = [[], ...defaults.slice(0, 3).map((d) => toggleVeilDelta([], d.address, defaults))];
+      for (const deltas of shares) {
+        const veiled = applyVeil(pub, resolveVeil(defaults, deltas));
+        const page = projectShareVeil(pub, writeShareVeil({}, deltas));
+        if (JSON.stringify(veilGroupingsOf(page)) !== JSON.stringify(veilGroupingsOf(veiled))) bad.push(`${seed} ${JSON.stringify(deltas)}: groupings`);
+        const kept = veilChronicle(page, chronicle).length;
+        const keptByVeil = veilChronicle(veiled, chronicle).length;
+        hiddenHouses += chronicle.length - keptByVeil;
+        if (kept !== keptByVeil) bad.push(`${seed} ${JSON.stringify(deltas)}: chronicle ${kept} vs ${keptByVeil}`);
+      }
+      const atRest = atRestDossier(row(seed, s, s)).settlement;
+      if (!isVeiled(atRest, 'block:defense.criminalStructure')) bad.push(`${seed}: the criminal structure is not veiled at rest`);
+    }
+    expect(hiddenHouses).toBeGreaterThan(0);
+    expect(bad).toEqual([]);
+  }, 600000);
 });
 
 describe('every players\' record of the corpus', () => {
