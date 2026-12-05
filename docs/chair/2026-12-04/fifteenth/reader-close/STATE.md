@@ -227,3 +227,6 @@ this file were re-read.
   the question answered by message only. 18:57-18:59 B2 read, one run at a time: its source change against 82caecd145,
   its sweep plant executed in my scratch copy (restored byte-equal), 300 births against 82caecd145; about 18:59 the word
   sent by message: STANDS.
+  About 19:02 the chair: FORCED-A DESC-DRAW (lane/forced-2026-12-05 at 5cf3a7e8cd, test-only). 19:03-19:04 read, one run at
+  a time: the test at the sha and three mutants of my own in my scratch copy (each restored byte-equal; one first landed on
+  a line outside the test's pools and was re-planted on a pool line); about 19:05 the word sent by message: STANDS.
