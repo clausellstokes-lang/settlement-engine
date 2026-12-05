@@ -51,8 +51,11 @@ describe('the HIRE rows', () => {
   it('THE TWO PAGES DIFFER IN ONE PLACE: a house with no row of its own gives its row to the owner, not to players', () => {
     const silent = { tier: 'city', config: {}, institutions: [house('Bardic college')], availableServices: {} };
     const owners = (rec) => townOffersOf(rec, { audience: 'owner' }).filter((r) => r.derived).map((r) => `${r.name} @ ${r.institution}`);
-    expect(owners(silent)).toEqual(['Performer hire @ Bardic college']);
+    // BH-8 (BARDS, the fifteenth chair, 2026-12-05): the college is the last bearer of "Illusion shows" where magic works, so
+    // the owner's page of a silent college lists it too (re-keyed by measurement); the players' page still lists no row of it
+    expect(owners(silent)).toEqual(['Illusion shows @ Bardic college', 'Performer hire @ Bardic college']);
     expect(hires(silent)).toEqual([]);
+    expect(townOffersOf(silent).filter((r) => r.derived).map((r) => r.name), 'the players\' page: no derived row at a silent college').toEqual([]);
     // the owner's criminal row still needs a house the page prints as criminal
     const lawfulRow = { information: [row('Rumours', "Thieves' guild chapter")] };
     expect(owners({ tier: 'city', config: {}, institutions: [house("Thieves' guild chapter")], availableServices: lawfulRow })).toEqual([]);

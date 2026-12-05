@@ -219,7 +219,11 @@ function recordCleanOf(r) {
  *   ancientRuin?: {name?: unknown, yearsAgo?: unknown}|null,
  *   neighbours?: ReadonlyArray<unknown>|null,
  *   crossEngagements?: ReadonlyArray<unknown>|null,
- *   populationTrend?: {band?: unknown, window?: unknown}|null}} [options]
+ *   populationTrend?: {band?: unknown, window?: unknown}|null, importsFrom?: object|null}} [options]
+ *   `importsFrom` (PDF-CURE ROUTES 4, the fifteenth chair's ruling, 2026-12-05): the record whose PRINTED imports
+ *   (`tradeListDisplay.js :: tradeListsAsPrinted(...).imports`: what trade brings, none where a siege cuts it) DS-GEN-18's
+ *   bought-in reading keys on and names. The public composition hands it the SERVED page's record (D-13's rule); absent,
+ *   the settlement's own.
  *   `stresses` is the caller's OWN normalized stress list — DS-GEN-5 suppresses itself where
  *   a primary stress resolves, and it must key on the SAME ladder the arrival scene above it
  *   keys on or the page prints an ordinary market day underneath a siege banner.
@@ -289,7 +293,7 @@ export function generalDeskLines(settlement, options = {}) {
       // different resource vocabularies and this desk keys the join on the canonical token.
       activeChains: eco.activeChains,
       exploitation: r.resourceAnalysis?.exploitation,
-      primaryImports: eco.primaryImports,
+      primaryImports: tradeListsAsPrinted(/** @type {Parameters<typeof tradeListsAsPrinted>[0]} */ (options.importsFrom ?? r)).arriving, // ROUTES 4: the printed imports
       // ⛔ DS-GEN-8's GRADE IS PASSED IN, AND THE REASON IS A MEASURED RATCHET RED RATHER
       // THAN TASTE. Spelling the read here (`r.lifecycleStatus || r.config?.lifecycleStatus`)
       // put TWO NEW identities into `check-observed-shape-readers.mjs` against this file —
@@ -415,3 +419,4 @@ export function generalDeskLines(settlement, options = {}) {
   });
 }
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
+import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // PDF-CURE ROUTES 4: the printed imports' one home; at the end of the file, so no cited line moves

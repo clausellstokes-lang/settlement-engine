@@ -446,16 +446,24 @@ function deriveExistsBecause(s) {
   return asSentence(`A ${tier} took root here for reasons no one writes down`);
 }
 
-/** @param {Record<string, any>} s @returns {string} */
-function deriveSurvivesBy(s) {
+/**
+ * PDF-CURE MS-1 ROUTES 3 (the fifteenth chair's ruling, 2026-12-05): on the OWNER's surface this reads the record's own
+ * exports (allowed, by ruling: what the town lives by, not its export list). On a PLAYERS' surface (the public dossier's
+ * drawer, PipelineRail handed the served record) the caller hands `exportsShown`, the exports that page prints
+ * (`tradeListDisplay.js :: exportsAsPrinted` of the served record), and the line names those alone: no legacy alias, no
+ * item the page withholds.
+ * @param {Record<string, any>} s @param {ReadonlyArray<unknown> | null} [exportsShown] @returns {string}
+ */
+function deriveSurvivesBy(s, exportsShown = null) {
   const eco = s.economicState || s.economy || {};
+  const served = Array.isArray(exportsShown);
   // `primaryExports` is the name the generator actually writes; topExport and
   // primaryExport are legacy aliases kept for settlements saved before it.
-  const exports_ = asList(eco.primaryExports)
+  const exports_ = asList(served ? exportsShown : eco.primaryExports)
     .map(entry => nounPhrase(entry))
     .filter(Boolean)
     .map(entry => lowerLabel(/** @type {string} */ (entry)));
-  const top = firstText(eco.topExport, eco.primaryExport);
+  const top = served ? null : firstText(eco.topExport, eco.primaryExport);
   const named = top ? [lowerLabel(top), ...exports_] : exports_;
   const unique = [...new Set(named)];
   if (unique.length) {
@@ -772,14 +780,15 @@ const PLACEHOLDER_SPINE = Object.freeze({
  * payload can never disagree about a settlement.
  *
  * @param {unknown} settlement
+ * @param {{ exportsShown?: ReadonlyArray<unknown> | null }} [options]  a players' surface hands the exports its page prints
  * @returns {SimulationSpine|null} null for nullish input
  */
-function deriveSpineAnswers(settlement) {
+function deriveSpineAnswers(settlement, options = {}) {
   if (!settlement || typeof settlement !== 'object') return null;
   const s = /** @type {Record<string, any>} */ (settlement);
   return {
     existsBecause: deriveExistsBecause(s),
-    survivesBy:    deriveSurvivesBy(s),
+    survivesBy:    deriveSurvivesBy(s, options.exportsShown ?? null),
     ruledBy:       deriveRuledBy(s),
     realPower:     deriveRealPower(s),
     strainedBy:    deriveStrainedBy(s),
@@ -821,10 +830,12 @@ export function deriveSimulationSpine(settlement) {
  * deliberately omitted when the settlement has no faction roster at all).
  *
  * @param {unknown} settlement
+ * @param {{ exportsShown?: ReadonlyArray<unknown> | null }} [options]  PDF-CURE MS-1 ROUTES 3: a players' surface (the public
+ *   dossier's rail) hands the exports its page prints, and "It survives by" names those alone
  * @returns {Array<[string, string]>}
  */
-export function simulationSpineRows(settlement) {
-  const answers = deriveSpineAnswers(settlement);
+export function simulationSpineRows(settlement, options = {}) {
+  const answers = deriveSpineAnswers(settlement, options);
   /** @type {Array<[string, string]>} */
   const rows = [];
   for (const rung of SPINE_RUNGS) {

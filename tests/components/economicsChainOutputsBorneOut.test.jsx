@@ -26,6 +26,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { liveInstitutionNames } from '../../src/domain/facts/institutions.js';
 import { expectAbsentWithAnchor, expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { chainOutputsShown, exportsAsPrinted, localProductionAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
+import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** The app's own shape (the readers' cfgFor). @param {string} seed */
@@ -138,12 +139,33 @@ describe('a chain card prints only the outputs its houses bear out (item 7)', ()
     expect(localProductionAsPrinted(held(['Merchant guilds (3-8)'])), 'never made here').toEqual([]);
     const bards = { chainId: 'performance', entrepot: false, resource: null, processingInstitutions: ['Traveling performers', 'Theater', 'Bardic college'],
       outputs: ['Performances', 'Music and song', 'Musical education', 'Magical entertainment'] };
+    // BARDS (the fifteenth chair, 2026-12-05): the college is the last bearer of "Illusion shows"; r2's arms stand in
+    // principle; arm 2 gains the Services half. Two laws side by side, neither widened: the MAKER law (MADE_GOOD_ROWS,
+    // W2-C-LEAVES-13: the bards' college makes the chain's magical entertainment where magic works) and the SELLER law (MS-1:
+    // an output prints only where a house sells a row of its family, `townOffers.js`). A theatre SELLS "Illusion shows"
+    // where magic works; it does not MAKE the chain's good.
+    // Each fixture house carries the one row of its own a real one always does (a college's "Musical training", a theatre's
+    // "Regular performances"): a house that prints no row of its own bears nothing on the players' page.
     /** @param {string[]} houses @param {object} [config] */
-    const town = (houses, config = { priorityMagic: 50 }) => ({ name: 'Testford', config, institutions: houses.map((name) => ({ name })), economicState: { activeChains: [bards] } });
+    const town = (houses, config = { priorityMagic: 50 }) => ({ name: 'Testford', tier: 'town', config, institutions: houses.map((name) => ({ name })),
+      availableServices: { entertainment: houses.map((h) => ({ name: h === 'Bardic college' ? 'Musical training' : 'Regular performances', institution: h })) },
+      economicState: { activeChains: [bards] } });
+    const illusion = (/** @type {any} */ t) => Object.values(/** @type {Record<string, any[]>} */ (servicesShownOf(t) || {})).flat().filter((r) => r?.name === 'Illusion shows').map((r) => r.institution);
+    // arm 1 (r2, as written): the bards' magic where a bardic college stands and magic works
     const college = chainOutputsShown(bards, town(['Bardic college']));
     expect(college, 'the bards\' college').toContain('Magical entertainment');
-    expectPresentThenAbsent(college, chainOutputsShown(bards, town(['Multiple theaters', 'Traveling performers'])), 'Magical entertainment', 'a theatre makes no magic');
+    expect(illusion(town(['Bardic college'])), 'its seller: the college').toEqual(['Bardic college']);
+    // arm 2 (r2: a theatre makes no magic), with its Services half: theatres where no magic works print neither the row nor
+    // the output; where magic works the page's Services list prints "Illusion shows" at the theatre, and the chain card still
+    // prints no "Magical entertainment"
+    const stage = ['Multiple theaters', 'Traveling performers'];
+    expectPresentThenAbsent(college, chainOutputsShown(bards, town(stage, { priorityMagic: 50, magicExists: false })), 'Magical entertainment', 'theatres, no magic');
+    expect(illusion(town(stage, { priorityMagic: 50, magicExists: false })), 'theatres, no magic: no row').toEqual([]);
+    expect(illusion(town(stage)), 'theatres, magic: the theatre sells illusion shows').toEqual(['Multiple theaters']);
+    expectPresentThenAbsent(college, chainOutputsShown(bards, town(stage)), 'Magical entertainment', 'theatres, magic: a theatre makes no magic');
+    // arm 3: a college alone where no magic works prints neither the row nor the output
     expectPresentThenAbsent(college, chainOutputsShown(bards, town(['Bardic college'], { priorityMagic: 50, magicExists: false })), 'Magical entertainment', 'no magic works here');
+    expect(illusion(town(['Bardic college'], { priorityMagic: 50, magicExists: false })), 'no row where no magic works').toEqual([]);
     // …and on the births: a siege, a famine and an occupation among them, the smallest and the largest towns that reach each
     expectNoSeedFailures(collectSeedFailures(['r2s-infiltrated-town-1', 'r2s-under_siege-town-0', 'rr3-city-occupied-rand-4', 'r2r-metropolis-8'], (seed) => {
       const t = /** @type {any} */ (birthAny(seed));

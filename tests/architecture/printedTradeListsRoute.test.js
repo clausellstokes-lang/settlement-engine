@@ -1,0 +1,80 @@
+/**
+ * printedTradeListsRoute.test.js — PDF-CURE MS-1 ROUTES (the fifteenth chair's ruling (A), 2026-12-05).
+ *
+ * THE STANDING SOURCE TEST: no printing surface (src/components, src/pdf) reads the raw exports
+ * (`economicState.primaryExports`) or a chain's raw outputs (`chain.outputs`) to print them, except through the trade lists'
+ * one home (`src/domain/display/tradeListDisplay.js`: `exportsAsPrinted`, `tradeListsAsPrinted`, `chainOutputsShown`). The
+ * reads that remain are each named below with the reason they may stand; a NEW raw read reds here by its file and line, and
+ * an allowed read that is gone reds too (the list only shrinks by an edit that says so).
+ *
+ * MS-1 ROUTES 2 (2026-12-05) shrank it: the PDF summary's top export and the Cover's fallback read the printed first export,
+ * and the chain flow's EXPORT mark reads the printed list alone (its raw prop is gone). What stands: the custom-chain readers
+ * and the compendium's chain manager (ruled), and, each with its sentence, the carriers that print nothing, the non-chain
+ * `.outputs` the pattern also catches, the headline's bare-slice fallback, and the chain flow's no-town outputs.
+ */
+import { describe, expect, test } from 'vitest';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const ROOT = join(__dirname, '..', '..');
+const TREES = ['src/components', 'src/pdf'];
+const RAW = /primaryExports|primaryImports|\.outputs\b/; // ROUTES 3: the import side too
+
+/** [file, a substring of the line, the reason it may stand] */
+const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
+  ['src/components/compendium/SupplyChainsManager.jsx', 'primaryExports={[]}', 'the compendium\'s chain manager (no town page; ruled allowed)'],
+  ['src/components/compendium/SupplyChainsManager.jsx', 'primaryExports={exportsOf(chain)}', 'the compendium\'s chain manager (no town page; ruled allowed)'],
+  ['src/components/new/SupplyChainsPanel.jsx', 'export function ChainRow({ chain, instNames, primaryExports, mobile })', 'the compendium manager\'s ChainRow (ruled allowed)'],
+  ['src/components/new/SupplyChainsPanel.jsx', 'const exportIds = new Set((primaryExports || [])', 'the compendium manager\'s ChainRow (ruled allowed)'],
+  ['src/components/new/SupplyChainsPanel.jsx', 'const outputs = (chain.outputs || def.outputs || [])', 'the compendium manager\'s ChainRow (ruled allowed)'],
+  ['src/components/new/SupplyChainsPanel.jsx', '(primaryExports || []).some(ex => {', 'the compendium manager\'s ChainRow (ruled allowed)'],
+  ['src/components/new/tabs/EconomicsTab.jsx', '...((c.outputs||[]).slice(0,3))', 'custom chains print as their author defined them'],
+  ['src/pdf/sections/EconomicsTrade.jsx', '...(c.outputs || [])]', 'custom chains print as their author defined them'],
+  ['src/pdf/sections/SupplyChainFlow.jsx', '(town ? chainOutputsOnCard(chain, town) : (chain.outputs', 'NO TOWN, NO PAGE: the card\'s outputs need the town; the one product caller (EconomicsTrade) always hands it, so only a bare chain fixture reaches this (and its mark prints nothing: MS-1 ROUTES 2)'],
+  ['src/pdf/lib/viewModelBodySlices.js', 'outputs: c?.outputs || [],', 'a CARRIER, not a print: the killswitch rows print the card\'s outputs (EconomicsTrade.jsx :: outsShown)'],
+  ['src/pdf/lib/viewModelBodySlices.js', 'primaryExports:     ec.primaryExports || []', 'a CARRIER, not a print: the view model carries the record (the printed list rides beside it as exportsShown, and every print reads that)'],
+  ['src/pdf/lib/viewModelBodySlices.js', 'inst?.products || inst?.outputs', 'a house\'s own products, not a chain'],
+  ['src/pdf/lib/viewModelBodySlices.js', 'item?.finalProducts || item?.outputs', 'an exploitation row\'s products, not a chain'],
+  ['src/pdf/lib/viewModel.js', 'primaryExports:     ec?.primaryExports || []', 'a CARRIER, not a print: the view model carries the record (the Cover no longer reads it: MS-1 ROUTES 2)'],
+  ['src/pdf/lib/headlines.js', 'Array.isArray(eco.exportsShown) ? eco.exportsShown : (eco.primaryExports', 'a bare economics slice with no printed list (the product\'s slice always hands exportsShown; the headline\'s own unit tests hand the bare list)'],
+  ['src/pdf/lib/customSupplyChains.js', 'outputs: chain?.outputs || []', 'custom chains print as their author defined them'],
+  // ROUTES 3 (the import side, scanned from here on)
+  ['src/pdf/lib/viewModel.js', 'primaryImports:     ec?.primaryImports || []', 'a CARRIER, not a print: the view model carries the record (the PDF\'s Imports print tradeListsAsPrinted)'],
+  ['src/pdf/sections/ResourcesProduction.jsx', '`primaryImports` key was never consulted, so the depleted-resources', 'a comment inside a JSX block, not a read'],
+  ['src/components/new/generalDeskRead.js', 'primaryImports: tradeListsAsPrinted(', 'DS-GEN-18\'s reading BY ITS NAME: its value is the page\'s printed import list (ROUTES 4)'],
+]);
+
+/** @param {string} dir @returns {string[]} */
+const walk = (dir) => readdirSync(dir).flatMap((name) => {
+  const p = join(dir, name);
+  return statSync(p).isDirectory() ? walk(p) : /\.(jsx?|mjs)$/.test(name) ? [p] : [];
+});
+/** Every code line (comments out) that reads a raw list: [file, line number, text]. */
+const rawReads = () => TREES.flatMap((tree) => walk(join(ROOT, tree)).flatMap((file) => readFileSync(file, 'utf8').split('\n')
+  .map((text, i) => /** @type {[string, number, string]} */ ([relative(ROOT, file), i + 1, text.trim()]))
+  .filter(([, , text]) => RAW.test(text) && !/^(\/\/|\*|\/\*)/.test(text))));
+
+describe('MS-1 ROUTES: no printing surface reads the raw trade lists past their one home', () => {
+  test('every raw read on a printing surface is a named allowance', () => {
+    const stray = rawReads().filter(([file, , text]) => !ALLOWED.some(([f, needle]) => f === file && text.includes(needle)));
+    expect(stray.map(([f, n, t]) => `${f}:${n} ${t.slice(0, 120)}`)).toEqual([]);
+  });
+  test('every allowance still names a live read (the list only shrinks by an edit that says so)', () => {
+    const reads = rawReads();
+    const dead = ALLOWED.filter(([f, needle]) => !reads.some(([file, , text]) => file === f && text.includes(needle)));
+    expect(dead.map(([f, needle]) => `${f} :: ${needle}`)).toEqual([]);
+  });
+  test('the three routes read the printed lists', () => {
+    expect(readFileSync(join(ROOT, 'src/components/new/SummaryTab.jsx'), 'utf8')).toMatch(/Exports: \$\{exportsAsPrinted\(r\)/);
+    // ROUTES 3: the prices quote the printed imports too, and the killswitch cell reads the CARD's reader
+    expect(readFileSync(join(ROOT, 'src/components/new/tabs/EconomicsTab.jsx'), 'utf8')).toMatch(/const lists = tradeListsAsPrinted\(\{ \.\.\.s, economicState: eco \}, \{ audience: offerAudience \}\);\n.*exportsShown: lists\.exports, importsShown: lists\.imports/);
+    expect(readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8')).toMatch(/chainOutputsOnCard\(printedChains\[i\], settlement\)/);
+  });
+  test('ROUTES 2: the leading export\'s homes read the printed first export, and the chain flow\'s mark reads no raw list', () => {
+    const src = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
+    expect(src('src/domain/summary/settlementQuickGuide.js')).toMatch(/const topExport = cleanText\(firstText\(exportsAsPrinted\(\/\*\* @type \{Parameters<typeof exportsAsPrinted>\[0\]\} \*\/ \(settlement\)\)\)\)/);
+    expect(src('src/domain/display/dossierViewModel.js')).toMatch(/const item = tradeListsAsPrinted\(settlement\)\.exports\[0\]/);
+    expect(src('src/pdf/lib/viewModel.js')).toMatch(/topExport: labelOfThing\(exportsAsPrinted\(s\)\[0\]\)/);
+    expect(src('src/pdf/sections/SupplyChainFlow.jsx')).toMatch(/isExport: isExportable && !!town && exportedAsPrinted\(o, exportsPrintedOf\(town\)\)/);
+  });
+});

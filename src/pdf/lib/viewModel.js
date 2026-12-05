@@ -251,7 +251,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       },
       economy: {
         complexity: complexityLabelShown(ec) || null,
-        topExport: labelOfThing(ec?.primaryExports?.[0]),
+        topExport: labelOfThing(exportsAsPrinted(s)[0]), // MS-1 ROUTES 2: the first export the page prints, not the record's
       },
       defense: {
         readiness: dp?.readiness?.label || null,
@@ -1021,3 +1021,4 @@ function firstSentence(s) {
 export default buildViewModel;
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
+import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves

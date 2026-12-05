@@ -57,14 +57,15 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // THE ECONOMY DESK, one site per host (economyDeskRead.js is its one caller).
   // D-13 (the fifteenth chair's ruling (A), 2026-12-05): every economy site counts the exports of the SERVED page's record
   // (`ctx.servedRecord`, the record the players' page is built from), so the posture the stamp ships and the column the
-  // page prints are one list; the owner's page draws on its own record, as before.
-  ['economy:economics', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, ...economicsDeskArgs(s), exportsFrom: ctx?.servedRecord })],
+  // page prints are one list; the owner's page draws on its own record, as before. D-13b: and the income mix (DS-ECO-12)
+  // counts the income rows of that same served record (the resting veil drops a hidden house's row).
+  ['economy:economics', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, ...economicsDeskArgs(s), exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
   ['economy:services', (s, publicDossier, ctx) => economyDeskRead(s, {
-    publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord,
+    publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord,
     impairedInstitution: impairedInstitutionOf(s?.availableServices, computeChainSets(s).impaired),
   })],
-  ['economy:resources', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord })],
-  ['economy:daily_life', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord })],
+  ['economy:resources', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
+  ['economy:daily_life', (s, publicDossier, ctx) => economyDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, exportsFrom: ctx?.servedRecord, incomeFrom: ctx?.servedRecord })],
   // THE GENERAL DESK, one site per host group (generalDeskRead.js is its one caller). The
   // Overview states no tier, exactly as OverviewTab's call does.
   ['general:overview', (s, publicDossier) => generalDeskLines(s, {
@@ -73,7 +74,8 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   }).overview],
   ['general:history', (s, publicDossier) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier }).history],
   ['general:viability', (s, publicDossier) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier }).viability],
-  ['general:economics', (s, publicDossier) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier }).economics],
+  // ROUTES 4: DS-GEN-18's bought-in line keys on and names the imports the SERVED page prints (D-13's rule)
+  ['general:economics', (s, publicDossier, ctx) => generalDeskLines(s, { publicDossier, playerView: true, tier: s?.tier, importsFrom: ctx?.servedRecord }).economics],
   // The Overview's identity line (the culture scope and "Governed by"): composed owner-side, since
   // the culture phrase reads fields the projection strips (overviewIdentity.js).
   ['overview:identity', (s, publicDossier) => {

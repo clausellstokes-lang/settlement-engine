@@ -661,16 +661,14 @@ export function deriveDefensePosture(settlement) {
 }
 
 /**
- * Top export label (§summary) — labelOfThing(primaryExports[0]); mirrors the PDF
- * labelOfThing helper exactly (the good/name/label of the first primary export).
+ * Top export label (§summary) — the first export the page prints (MS-1 ROUTES 2: `tradeListsAsPrinted`, not the record's
+ * `primaryExports[0]`); mirrors the PDF view model's labelOfThing exactly.
  * @param {any} settlement
  * @returns {{ label: string }}
  */
 export function deriveTopExport(settlement) {
-  const item = settlement?.economicState?.primaryExports?.[0];
-  if (!item) return { label: '' };
-  if (typeof item === 'string') return { label: item };
-  return { label: item.good || item.name || item.label || '' };
+  const item = tradeListsAsPrinted(settlement).exports[0];
+  return { label: item || '' };
 }
 
 /**

@@ -44,6 +44,7 @@ import { isolationDeskRead } from '../../src/components/new/viabilityDeskRead.js
 import SteadingsSection from '../../src/components/new/tabs/SteadingsSection.jsx';
 import { faithDeskReadings, warFaithDeskRungs } from '../../src/components/new/tabs/WarFaithDesk.jsx';
 import { powerDeskRead, powerDeskReadings, governanceAccountRead } from '../../src/components/new/powerDeskRead.js';
+import { economyDeskRead } from '../../src/components/new/economyDeskRead.js';
 
 afterEach(cleanup);
 
@@ -90,6 +91,19 @@ const COMPLETE = ['economics', 'services', 'resources', 'daily_life', 'history',
 const VEILED = {
   overview: (line) => line.startsWith('Hook: '),
 };
+
+/**
+ * PDF-CURE D-13b (the fifteenth chair's ruling, 2026-12-05): the income-mix line (DS-ECO-12) on the shared page is counted
+ * from the income rows THAT page shows, so where the veil leaves out a row the line is the page's own, not the owner's.
+ * The one difference allowed: a line of the owner's player view holding the owner's income-mix sentence, where the stamp's
+ * sentence differs, is on the shared page with the stamp's sentence in its place, every other character equal.
+ * @param {any} owner @param {any} shared @returns {[string, string] | null}
+ */
+function incomeMixCountedOnThePage(owner, shared) {
+  const own = /** @type {any} */ (economyDeskRead(owner, { playerView: true, tier: owner?.tier })).incomeMix?.sentence;
+  const page = /** @type {any} */ (publicProseOf(shared, 'economy:economics'))?.incomeMix?.sentence;
+  return own && page && own !== page ? [own, page] : null;
+}
 
 /**
  * THE LIT FAMILIES' SITES, by tab: every string the save shipped at these sites that the owner's
@@ -154,7 +168,8 @@ describe('the shared page prints the owner\'s player view, line for line', () =>
       const a = proseLines(TABS[tab](owner, { playerView: true })).filter((line) => !veiled(line));
       const b = new Set(proseLines(TABS[tab](shared, { publicDossier: true, playerView: true })));
       expect(a.length).toBeGreaterThan(0);
-      expect(a.filter((line) => !b.has(line))).toEqual([]);
+      const counted = incomeMixCountedOnThePage(owner, shared); // D-13b: the line counted from the page's own rows
+      expect(a.filter((line) => !b.has(line) && !(counted && line.includes(counted[0]) && b.has(line.replace(counted[0], counted[1]))))).toEqual([]);
     });
   }
 });

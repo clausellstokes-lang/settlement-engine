@@ -314,9 +314,11 @@ export function needMetBy(need, imp) {
  *   · the model's identifiers, and the category errors the trade lists already leave (`displayTradeList`), never.
  * @param {{ economicState?: { localProduction?: ReadonlyArray<unknown> | null, activeChains?: ReadonlyArray<unknown> | null } | null,
  *   institutions?: ReadonlyArray<unknown> | null } | null | undefined} settlement the record (its live roster, `liveInstitutions`)
+ * @param {{ magicRule?: boolean, audience?: 'owner' | 'player' }} [options] MS-1: `magicRule: false`, the list without the magic
+ *   rule; `audience`, the surface's (the owner's page 'owner'; the default 'player')
  * @returns {string[]} the raw items kept, in the record's order
  */
-export function localProductionAsPrinted(settlement) {
+export function localProductionAsPrinted(settlement, options = {}) {
   const eco = settlement?.economicState || {};
   const local = eco.localProduction; // a read (the trade-list writers' walker counts a name before a ternary's colon)
   const list = (Array.isArray(local) ? local : []).filter((x) => typeof x === 'string' && x.trim()).map(String);
@@ -354,7 +356,7 @@ export function localProductionAsPrinted(settlement) {
     if (bought.has(item) && !worked) return false; // (v): bought in, and the leaf does not say it is worked here
     return worked || (!!makers && ownHouses.some((n) => makers.some((w) => n.includes(w))));
   });
-  return displayTradeList(kept, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' });
+  return withMagicRule(displayTradeList(kept, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' }), settlement, options); // MS-1 (the chair's word "LOCAL")
 }
 import { RESOURCE_DATA } from '../../data/goods/identity.js';
 import { chainPrintName } from './chainPrintName.js';
@@ -749,19 +751,20 @@ const TRADE_GOOD_GROUNDS = (() => {
  * THE EXPORTS AS PRINTED (W2-C-LEAVES-4 item 2): the record's exports through the trade lists' reader, each borne out
  * by `pillBorneOut`. The record's list is untouched.
  * @param {Parameters<typeof localProductionAsPrinted>[0] & { economicState?: { primaryExports?: ReadonlyArray<unknown> | null } | null }} settlement
+ * @param {{ audience?: 'owner' | 'player' }} [options] MS-1: the surface's audience for the magic rule (default 'player')
  * @returns {string[]}
  */
-export function exportsAsPrinted(settlement) {
+export function exportsAsPrinted(settlement, options = {}) {
   const eco = settlement?.economicState || {};
   const seen = new Set();
   const scarce = harvestScarceHere(settlement); // SEAM-ECON item 1 (8c.export)
-  return displayTradeList(eco.primaryExports, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' })
+  return withMagicRule(displayTradeList(eco.primaryExports, /** @type {Parameters<typeof factsOf>[0]} */ (settlement), { side: 'exports' }) // MS-1: a magical good prints only where the record offers it
     .filter((raw) => !(scarce && HARVEST_CROP_GOOD.test(fold(tradeMarkOf(raw).label))))
     .filter((raw) => !halfWayDeniedHere(settlement, fold(tradeMarkOf(raw).label).replace(/_/g, ' '))) // SEAM-ECON item 4
     .filter((raw) => !everyMakerShortHere(settlement, fold(tradeMarkOf(raw).label).replace(/_/g, ' '))) // BAR7-ECON item 5 (8j.exports)
     .map((raw) => pillAsPrinted(raw, 'exports', settlement))
     .filter((x) => x !== null && !seen.has(fold(tradeMarkOf(x).label)) && !!seen.add(fold(tradeMarkOf(x).label)))
-    .map(String);
+    .map(String), settlement, options);
 }
 import { chainCrisisStateShown, failedGroundsOf } from './chainStateShown.js';
 import { failedFoodGoodsOf, commoditiesShown } from './commoditiesShown.js'; // BAR5-FOOD (L3.failedFood); RULING-R (R8 luxury): the place's own commodities
@@ -877,9 +880,11 @@ function chainMakesHere(c, good, settlement, roster) {
  * makes or offers it stands. The card's state chip says whether the chain works now; its "Normally yields" header stands.
  * @param {{ outputs?: unknown, processingInstitutions?: unknown, resourceInputKey?: unknown } | null | undefined} chain
  * @param {Parameters<typeof localProductionAsPrinted>[0]} settlement the record
+ * @param {{ magicRule?: boolean, audience?: 'owner' | 'player' }} [options] MS-1: `magicRule: false`, the list without the
+ *   magic rule, for the card's ruling-4 guard; `audience`, the surface's (the owner's page 'owner'; the default 'player')
  * @returns {string[]} the outputs kept, in the record's order
  */
-export function chainOutputsShown(chain, settlement) {
+export function chainOutputsShown(chain, settlement, options = {}) {
   const outputs = (Array.isArray(chain?.outputs) ? chain.outputs : []).filter((o) => typeof o === 'string' && o.trim()).map(String);
   if (!chain) return outputs;
   const roster = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement))
@@ -888,12 +893,12 @@ export function chainOutputsShown(chain, settlement) {
   // SEAM-ECON item 8 (L3.outputs), read since LEFT-CHAIN L5 (2026-11-17) as the file's two other readers read it
   // (`everyMakerShortHere`: the page's own mark): the fact's wider short set held houses the page prints bare (193 of the
   // 720), and an output left the card beside a maker printed unmarked
-  return outputs.filter((o) => {
+  return withMagicRule(outputs.filter((o) => {
     const good = fold(tradeMarkOf(o).label).replace(/_/g, ' ');
     if (!spare && (FOOD_EXPORT_OUTPUTS.has(good) || isFoodSurplusGood(good))) return false; // BAR3-LABELS-3 item 0
     return !NOT_A_GOOD_HERE.has(good) && ((chainMakesHere(chain, good, settlement, roster) && !everyMakerShortHere(settlement, good))
       || chainCarriesHere(chain, good, roster));
-  });
+  }), settlement, options); // MS-1: a magical good prints only where the record offers it
 }
 
 /**
@@ -985,12 +990,13 @@ import { crisisOf } from '../facts/crisisKind.js';
  *   · `local`: `localProductionAsPrinted`.
  * Display only: the record's lists do not change.
  * @param {Parameters<typeof exportsAsPrinted>[0] & Parameters<typeof importsAsPrinted>[0]} settlement the record
+ * @param {{ audience?: 'owner' | 'player' }} [options] MS-1: the surface's audience for the magic rule (default 'player')
  * @returns {{ exports: string[], arriving: string[], imports: string[], needed: string[], local: string[], tradeStopped: boolean }}
  */
-export function tradeListsAsPrinted(settlement) {
+export function tradeListsAsPrinted(settlement, options = {}) {
   const { arriving, needed } = importsAsPrinted(settlement);
   const tradeStopped = tradeStoppedHere(settlement);
-  return { exports: exportsAsPrinted(settlement), arriving, imports: tradeStopped ? [] : arriving, needed, local: localProductionAsPrinted(settlement), tradeStopped };
+  return { exports: exportsAsPrinted(settlement, options), arriving, imports: tradeStopped ? [] : arriving, needed, local: localProductionAsPrinted(settlement, options), tradeStopped };
 }
 import { tradeStoppedHere } from './chainStateShown.js';
 
@@ -1133,3 +1139,40 @@ export function importsEmptyLineShown(fb) {
 }
 /** VETOABLE (BAR6-ECON): the twin of "No recorded imports." where the food row brings food in. */
 export const ONLY_FOOD_IMPORTED = 'Only food is brought in.';
+
+// ─── PDF-CURE MS-1 (the owner: "Fix this release"; the fifteenth chair's rulings, 2026-12-05): A MAGICAL GOOD IS NAMED ───
+// FOR EXPORT, AS A CHAIN'S OUTPUT OR AS MADE HERE ONLY WHERE THE TOWN OFFERS IT (at the end of the file; "made here", the
+// local production list, by the chair's word "LOCAL"). A label the table of what a
+// town offers names (`data/townOffers.js :: OFFER_FAMILIES`, read through `townOffers.js`, the buy/hire seat's one reader)
+// prints only where the record HANDED IN offers that family: the owner's page hands the owner's record, the players' page
+// the record it shows, so the answer never reaches past what that page prints. A label of two families (a class of trade,
+// "Alchemical trade (potions, reagents)") stands where the town offers ANY of them (ruled "ANY"); only where it offers
+// none is it withheld. RULING 4, A NAMED LIMIT: the rule never empties a list that prints something; a list it would
+// empty prints as it did, and that is counted.
+import { offerFamiliesOfLabel, townOffersFamily } from './townOffers.js';
+
+/**
+ * Is this printed entry's good one the record offers (or not a magical good at all)? `audience` is the surface's: the
+ * owner's page passes 'owner'; anything else, a players' page above all, reads as 'player' (never 'owner' by default).
+ * @param {unknown} entry @param {unknown} record @param {{ audience?: 'owner' | 'player' }} [options]
+ * @returns {boolean}
+ */
+export function magicalGoodOfferedHere(entry, record, options = {}) {
+  const families = offerFamiliesOfLabel(tradeMarkOf(entry).label.trim());
+  const audience = options.audience === 'owner' ? 'owner' : 'player';
+  return families.length === 0 || families.some((family) => townOffersFamily(record, family, { audience }));
+}
+
+/**
+ * The list less its unoffered magical goods; the list as it was where that would leave nothing (ruling 4). A caller that
+ * prints the list further narrowed (the chain card, `economicsCrisisMarks.js :: chainOutputsOnCard`) asks for it as it was
+ * (`magicRule: false`) to hold ruling 4 at its own line.
+ * @param {ReadonlyArray<string>} list @param {unknown} record
+ * @param {{ magicRule?: boolean, audience?: 'owner' | 'player' }} [options]
+ * @returns {string[]}
+ */
+export function withMagicRule(list, record, options = {}) {
+  if (options.magicRule === false) return [...list];
+  const kept = list.filter((entry) => magicalGoodOfferedHere(entry, record, options));
+  return kept.length === 0 && list.length > 0 ? [...list] : kept;
+}

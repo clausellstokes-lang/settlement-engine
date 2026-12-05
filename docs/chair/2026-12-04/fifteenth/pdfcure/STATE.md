@@ -528,3 +528,224 @@ Done; CLOSE 2 takes this tip last at the join.
   known-limit pin); mutants: the count off the owner's record (3 red), off the veiled record (3 red). Stored figures
   NAMED, not refreshed: the wiring census's stamp of `economyStateProse.js` (as D-8) and its count "held facts with no
   pool keyed on them" 33 -> 34. Red at the base, not this unit: dossierProseManifest (3 arms).
+
+## MS-1 (the magic shop's printed lists; the owner: "Fix this release") and MS-2 (measure only)
+
+- MS-1 MEASURED (the figure of record, the chair's acceptance): the rule applied in a harness only (HEADLINES' ten families;
+  "Ritual components" not magical), 600 births at the defaults: withheld somewhere 252, exports 157, chain outputs 238 (as
+  raw outputs; WITHDRAWN as a printed-surface count by the chair: re-stated after BH-1 as the CARD prints them), cards left
+  with no output 24, Exports lists emptied 0. Readers through the printed list: the PDF headlines and cover, D-8/D-13's
+  posture and stamp, entrepotUnderNoImport, partialUnderNoExport, systemStateLinesShown, validationOnPage, the cards.
+- MS-2 MEASURED, no build (ruled): "Wizard Tower" (line 165) is reached by no house; the catalogue's "Wizard's tower"
+  resolves to its own menu (line 1622); both from the first commit e608542bd2. Whole table: 31 of 299 menus reached by no
+  catalogue house name and no birth. Draw stream: the union on the tower moves 33 of 600 towns, other houses' service rows
+  too (one shared stream). To the after-deploy list as a data clean-up.
+- MS-1 ROUTES (the chair's ruling (A), amended to routes 1-3): three readers that escaped the printed lists read them, as
+  CURES: (1) the Summary tab's copied "Exports:" line -> `exportsAsPrinted`; (2) the Economics tab's market prices -> the
+  printed list (`marketPrices.js :: deriveMarketPrices` takes `exportsShown`, handed `tradeListsAsPrinted` at the call
+  site, so no file writes a trade list); (3) the PDF chain table's OUT cells on the killswitch path (`pdfVisualChains` off)
+  -> `chainOutputsShown` (EconomicsTrade.jsx :: outsShown, over the record's chains in the slice's own order). The two
+  custom-chain readers (the owner's flow nodes, the PDF's flow line) stay raw: custom chains print as their author defined
+  them. MEASURED (600 births, base vs routes): the PDF at the defaults byte-equal 600 of 600; the Summary copy moved in 334,
+  only its "Exports:" line, a subset by item in order in 334 of 334 (90 items now carry the column's own "(transit)" mark);
+  the Economics tab (rendered, with and without a saveId) moved in 0 (37 towns print the price section; none changed); the
+  killswitch chain table moved in 540, only OUT / NORMALLY YIELDS cells, each its chain's outputs less what the card
+  withholds, 347 rows left with no OUT cell. FOR THE VETO LIST, verbatim: Summary (pdfcure-thorp-7) "Exports: Medicinal
+  herbs, Wild honey, Transit trade, Coal." -> "Exports: Medicinal herbs, Wild honey, Coal."; (pdfcure-hamlet-21) "Exports:
+  Furs and pelts." -> "Exports: Furs and pelts (transit)."; (pdfcure-town-16) "... Wild honey, Candles and wax, News and
+  information, ..." -> "... Ritual components, News and information, ..."; the killswitch row with no output (pdfcure-
+  thorp-2): "Grain & Bread · Running · OUT Baked goods" -> "Grain & Bread · Running" (the next chain's row follows);
+  (pdfcure-thorp-16) "OUT Baked goods, Grain surplus, Agricultural surplus, Bulk food exports" -> "OUT Grain surplus, Bulk
+  food exports"; (pdfcure-town-5) "OUT Flour and meal, Milled lumber, Fulled cloth" -> "OUT Flour and meal, Milled lumber".
+  FOUND, NOT IN THE RULED ROUTES (to the chair): SupplyChainFlow's export mark reads the raw exports (an output already
+  shown marked exported); the quick guide's "Its leading export is ..." reads the raw first export (30 of 600 differ from
+  the printed first export, e.g. "Transit trade"). Tests: `tests/components/pdfCureTradeListRoutes.test.jsx` (red on the
+  base 5 of 5; the players' page: Nektarrema's Summary prints "Exports: none."), `tests/architecture/printedTradeListsRoute.test.js`
+  (the standing source test: every raw read on a printing surface a named allowance, the allowances live, the routes in
+  place); mutants: each route reverted alone (Summary 5 red, prices 2 red, PDF 4 red). Stored figure NAMED, not refreshed:
+  the observed-shape register's row "src/pdf/sections/EconomicsTrade.jsx / outputs on chains" (its read routed away; the
+  erasure guard reads it as erosion because the custom chains' `c.outputs` remains in the file). No print golden moved.
+- BH-1 MERGED (2026-12-05): 16c824e2b8 (lane/buy-hire-2026-12-05; `townOffers.js`, its table and its test) by merge
+  c095777edd; a clean merge of its three files. The MS-1 rule reads it (`townOffersFamily`, `offerFamiliesOfLabel`) and
+  writes no reader and no family table of its own.
+- MS-1 ROUTES 2 (the chair's "ROUTES 2 SEATED"): the leading export's homes read the printed first export
+  (`exportsAsPrinted`): the quick guide's "Its leading export is ..." (`settlementQuickGuide.js :: composeMaterialTruth`),
+  the dossier view model's top export (`deriveTopExport`, through `tradeListsAsPrinted`), the PDF summary's
+  (`pdf/lib/viewModel.js`), and the Cover's fallback where no printed list is handed in (now the summary's, never the raw
+  first). The headline and the Cover already read the printed list. The PDF chain flow's EXPORT mark reads the printed
+  list alone: no town, no printed list, no mark (its raw `primaryExports` prop and first-word match are gone, and the
+  EconomicsTrade call hands none). MEASURED (600 births, base c095777edd vs cure): the guide line moved in 30, exactly the
+  30 whose printed first export differs from the record's (27 name another good, 3 drop the clause where the page prints
+  no export); the players' page the same 30; the dossier and PDF summaries agree with the guide in 600 of 600; the whole
+  PDF byte-equal 600 of 600 (the guide's line prints on the web Overview; the mark had the town at its one product
+  caller: 0 moved). FOR THE VETO LIST, verbatim: (pdfcure-thorp-47) "... secure. Its leading export is transit trade." ->
+  "... secure. Its leading export is coal."; (pdfcure-thorp-82, no export printed) "The economy is struggling; the food
+  supply is under pressure. Its leading export is transit trade." -> "The economy is struggling; the food supply is under
+  pressure."; (pdfcure-hamlet-21) "... Its leading export is furs and pelts." -> "... Its leading export is furs and pelts
+  (transit)."; (pdfcure-metropolis-77) "... Its leading export is toll revenue." -> "... Its leading export is healing
+  waters (bottled).". The players' page names no export the page withholds (Nektarrema). The standing source test's
+  allowances shrank by ten; what stands is each named with its sentence (the custom-chain readers and the compendium's
+  chain manager as ruled; the view models' carriers that print nothing; the non-chain `.outputs` the pattern catches;
+  the headline's bare-slice fallback; the chain flow's no-town outputs, which no product caller reaches). FOUND, NOT
+  ROUTED (a different sentence, to the chair): the simulation drawer's "It survives by ..." (`simulationSpine.js ::
+  deriveSurvivesBy`) reads the record's first two exports: 41 of 600 name "transit trade" or "toll revenue" that the
+  Exports withhold. Tests: `tests/components/pdfCureLeadingExportRoutes.test.jsx` (red on the base in 4 of 5; the fifth,
+  the mark with the town, is the standing hold) and the standing source test's ROUTES 2 arm.
+  Mutants (each red in a behavioural arm): the guide, the dossier, the PDF summary, the Cover's fallback each back on the
+  raw first export; the mark on a bare chain; the mark on every output of a town. Stored figures NAMED, not refreshed: the
+  trade-list writers' register (`tradeListWriters.walker.test.js`: the rows for EconomicsTrade.jsx and SupplyChainFlow.jsx
+  are now stale, their raw `primaryExports` hand-off gone) and the lighting file count (4026 -> 4027, the new test file).
+  The 193 test files that import the changed modules: 192 green; the one red, safetyReaderBytes, was red before.
+- MS-1 ROUTES 2 ACCEPTED (the chair, 2026-12-05). Its rulings: the allowances (a)-(d) stay, each with its sentence; "It
+  survives by" stays raw on the OWNER's surface ("what the town lives by, not its export list") and reads the served
+  page's printed exports on a players' surface (ROUTES 3); the tradeListWriters rows and the lighting count are named for
+  the join's door; the rule's tests carry one arm on a magical LEADING export.
+- MS-1 ROUTES 3 (ROUTES 2 WIDENED, after ROUTES 2 was pushed; the security reader's amend and addition):
+  (1) THE AMEND: the PDF's fallback chain table (`pdfVisualChains` off) prints its OUT / NORMALLY YIELDS cell by the
+  card's own reader (`economicsCrisisMarks.js :: chainOutputsOnCard`, ruling CY1), not `chainOutputsShown`; the row's
+  yield word reads the same chain (`printedChains[i]`, not the record's i-th: 0 moved). MEASURED (600 births, flag off,
+  base 0264b4c88c): 95 towns moved, only those cells; 7,652 cells -> 7,650 (two rows whose card prints no output keep
+  their row with no cell: pdfcure-town-57, -city-88); after, every cell is its card's list, 7,650 of 7,650. Verbatim:
+  (pdfcure-village-34) "NORMALLY YIELDS Processed textiles, Dyed cloth, Fine textiles" -> "NORMALLY YIELDS Processed
+  textiles, Fine textiles"; (pdfcure-town-4) "NORMALLY YIELDS Finished clothing, Dyed cloth, Tailored garments, Livery
+  and uniforms" -> "NORMALLY YIELDS Finished clothing, Dyed cloth, Tailored garments". THE TWINS: the default
+  SupplyChainFlow and the Services chapter read `chainOutputsOnCard` already; the cell was the one twin on the reading
+  beneath. NAMED for the chair: the card prints its first THREE outputs; the cell prints the card's whole list (3,063 of
+  8,101 chains carry more than three).
+  (2) THE ADDITION: the Economics tab's price list quotes the imports the page prints (`marketPrices.js ::
+  deriveMarketPrices` takes `importsShown`, handed `tradeListsAsPrinted(...).imports`: none where a siege cuts trade).
+  MEASURED: 63 towns' import quotes moved (3,637 -> 3,540), each a subset in order, the exports none; the tab's printed
+  text 0 of 600 (at no campaign, the price section prints only where a quote moves). Verbatim: (pdfcure-village-1
+  Aberbury) "Route maps and intelligence, Incense and votive candles, Gold and silver torcs, Timber, Fish" -> "Incense and
+  votive candles, Gold and silver torcs, Timber, Fish"; (pdfcure-thorp-59 Umaagam, besieged; its Imports print none)
+  "Grain, Salt, Iron" -> none.
+  (3) THE IMPORT SIDE of every routed reader: the Summary's copy has no import line; the headline names no import (the
+  food gap's share only); the Cover names none; the quick guide's "held by clan and caravan" read the record's trade lists
+  (factsOf) and now reads the printed ones (1 moved: pdfcure-thorp-82 "... half-settled and half-moving, held by clan and
+  caravan." -> "... held by clan."). The standing source test scans `primaryImports` too; its new allowances, each with
+  its sentence: the PDF view model's carrier, a comment, and DS-GEN-18's bought-in reading (FOUND, to the chair, not
+  routed: `generalStateProse.js :: boughtGood` names the record's first import).
+  (4) "IT SURVIVES BY" prints on a players' surface: the public dossier (PublicDossierView -> OutputContainer, publicDossier
+  -> PublicSimulationBand, the served record -> SimulationDrawer -> PipelineRail). No PDF prints it. There the rail hands
+  the spine the page's printed exports (`simulationSpineRows(settlement, { exportsShown })`), and the line names those
+  alone: 85 of 600 moved ("It survives by grain surplus and transit trade." -> "It survives by grain surplus."; "raw wool
+  and livestock, among others." -> "raw wool and livestock."); the owner's surface 0.
+  Tests: `tests/components/pdfCureRoutes3.test.jsx` (6 arms, red on the base in 6) and the standing source test (the
+  import side; the route pins). Mutants: the cell back on the reading beneath (3 red); the prices ignoring the printed
+  imports (1); the tab handing none (1, its source pin); the caravan back on the record (1); the rail handing no printed
+  exports (2); the spine ignoring them (1); the yield word on the record's i-th (1, its source pin; 0 moved in 600).
+  Gates: the 277 test files importing the changed modules: 270 green; red, each red on the base too: the four edge-bundle
+  freshness files (9 arms; the bundle stale before this unit) and dossierProseManifest (3) and safetyReaderBytes (1).
+  NAMED, not refreshed, not rebuilt: the aiGrounding edge bundle's input `simulationSpine.js` moved (no payload moves: the
+  grounding calls the spine with no printed list); the lighting file count 4027 -> 4028 (the new test file). The lint
+  walkers' reds are ROUTES 2's set, unchanged.
+- ROUTES 3 ACCEPTED (no cap: the fallback cell prints the card's whole list; the tab card's silent first-three is for
+  after the deploy). ROUTES 4 SEATED (DS-GEN-18's bought-in line), after D-13b.
+- D-13b (the chair's ruling, measured first; "D-13b RULED"): the players' page counts its income mix from the rows it
+  shows. The public economy sites hand the desk the SERVED record's income rows (`publicProseCompose.js`: `incomeFrom:
+  ctx.servedRecord`; `economyDeskRead.js` forwards it; `economyStateProse.js`: the DS-ECO-12 income-mix lens counts
+  `readings.incomeFrom`'s rows when handed). The veil filters rows and never re-weighs them, so the lens keys on the
+  leader's share as each row prints it; no wording of the lens states a remainder. MEASURED (base d4115c37f5, two
+  corpora: 600 at the criminal dial `rc-d13-<i>` priorityCriminal 90, 600 at the defaults): the stamp moved in 104 and
+  31 towns, each the one unit `economy:economics :: incomeMix` (the other economy sites alias it), each a town whose page
+  rows give another pool than the owner's; the owner's desk (player view and DM) 0 moved; after, the stamp is the draw on
+  the page's rows. FOR THE VETO LIST, verbatim: (rc-d13-5 Cnocleigh) "Cnocleigh's biggest trade earns a real portion of
+  its living, but none of its trades could carry the place alone." -> "Cnocleigh lives on many trades, and no one of them
+  carries the metropolis."; (rc-d13-16 Yekegol) "Ask what Yekegol lives on and you will hear more than one trade named."
+  -> "Yekegol would hardly notice losing one trade, but could not stand losing several at once."; (rc-d13-35 Mahapeth)
+  "Mahapeth's biggest trade earns a real portion of its living, ..." -> "Mahapeth is not known for any one trade; it
+  lives on many small ones.". THE OTHER UNITS (every public site drawn on the projection with the veil lifted vs at
+  rest): the shadow-economy line prints nothing at rest (held by a test); the catalogue-standing line ships nothing at
+  rest; three defence sentences, by ruling, keep the owner's draw: A NAMED LIMIT, in the chair's words: "On the players'
+  page, three defence sentences (how the town would meet a raid, how its law answers offenders, and the state of public
+  order) are worded from the town's full record. In about 1 town in 100 they read harsher or calmer than the houses the
+  page shows would suggest. They name nothing the page hides." (12 of 1,200 towns; after the deploy it joins the
+  stability line's switch as one question for the owner). Its pin: the three units on the served page equal the owner's
+  draw, 3,556 of 3,556 unit instances over the two corpora, and carry 0 of the 2,362 names the page withholds (houses,
+  powers, persons, goods; 579 towns). Tests: `tests/components/pdfCureIncomeMixServed.test.jsx` (red on the base in the
+  two income arms). Mutants: the lens on the owner's rows, the desk dropping the reading, the composer handing none (each
+  2 red); the defence sites drawn on the served record (the named limit reds); the drawn unit carrying the served rows
+  (the no-record arm reds).
+  The standing law test of the shared page (`tests/components/publicProseEquality.test.jsx`: the shared page prints the
+  owner's player view, line for line) was amended by the ruling's consequence, narrowly: an owner line missing from the
+  shared page passes only where it holds the owner's income-mix sentence, the stamp's sentence differs, and the same
+  line with the stamp's sentence in its place IS on the shared page (soak1k-3, -5; every other character equal).
+  Gates: the 286 test files importing the changed modules: 283 green; red, each red on the base too or stored:
+  dossierProseManifest (3, red on base), dossierStateProseProjection (4: the census stamp of `economyStateProse.js`,
+  stored, named for the join's door). `tests/lint` whole: the tip's reds are the base's reds, arm for arm (34 arms, 19
+  files); the one the tip added (proseDrawnAnchors: this unit's literal anchors) is cured (anchors by `variantByVid`).
+  Stored for the join's door, not refreshed: the lighting file count (one more test file), the census stamp above, and
+  proseNumerics' EconomicsTab.jsx 436 -> 437 (ruled the door's at U3).
+- D-13b BUILT 78793d9b90. MS-1 ROUTES 4 (the chair's word "B", with its four conditions): DS-GEN-18's bought-in line
+  ("{settlement} brings in {good} from outside."; its siege form "... bought its {good} from outside, and since the siege
+  nothing has come in ...") keys on and names the page's import list, `tradeListsAsPrinted(...).arriving` (the list
+  before a siege's cut, which is what the siege form speaks of; the Imports column prints it where trade runs), on the
+  owner's page from the owner's record (`generalDeskRead.js` hands it under the reading's name) and on the players' page
+  from the SERVED record (`publicProseCompose.js :: general:economics` hands `importsFrom: ctx.servedRecord`; the print
+  prose reads the owner's). Reading (A), the list after the cut, was measured and ruled out: it traded 9 besieged towns'
+  true siege line for an unrelated one, or for none. MEASURED (base 78793d9b90; 600 at the defaults, 600 at the criminal
+  dial; the owner's page DM and player view, the party link at rest): 0 of 1,200 moved on any surface; the whole PDF 0 of
+  600. Every besieged town's siege line (8 + 8 besieged; 300 more built with a siege at the criminal dial, 167 of them
+  with a hidden house) names a good on the SERVED record's list: 5 + 1 + 80 named, 0 off it, on each surface; in no
+  besieged town does the served list differ from the owner's, so one was built (rc-r4s-21 Khānkot, a siege applied, an
+  import naming its hidden house put first): the served column withholds it, and the players' line names "grain", not
+  the house (on the base it named the house). Where the page's list is empty: no line outside an entrepôt; an
+  entrepôt's line reads whole and names no good (pdfcure-hamlet-0 Ringworth: "Some of what changes hands at Ringworth
+  came from somewhere else first."). Tests: `tests/components/pdfCureBoughtInRoutes.test.js` (5 arms; red on the base in
+  2: the players' page and the built siege); the standing source test's allowance for the reading's name. Mutants (each
+  red): the desk ignoring importsFrom; the public site handing the owner's record; the site handing nothing; reading A;
+  the desk back on the raw list.
+  Gates: the 197 test files importing the changed modules: 194 green; red, each red before this unit: the census stamp
+  arms of dossierStateProseProjection (4, D-13b's stored figure, for the join's door), dossierProseManifest (3) and
+  safetyReaderBytes (1). `tests/lint` whole: 34 arms in 19 files, the base's set arm for arm (the lighting count moves by
+  the one new test file, stored for the door). tsc and eslint clean on the changed files.
+- MS-1 ROUTES 4 ACCEPTED (to reader close). MS-1, THE RULE (the chair's words "TWO-FAMILY ANY" and "LOCAL"; counts AT
+  BH-1 16c824e2b8, re-taken at BH LAST after its merge): a magical good is named for export, as a chain's output or as
+  made here only where the town offers it. In the trade lists' one home (`tradeListDisplay.js`): `magicalGoodOfferedHere`
+  (a label `townOffers.js :: offerFamiliesOfLabel` names prints where the record HANDED IN offers its one family, or ANY
+  of its two: a class of trade) and `withMagicRule`, applied in `exportsAsPrinted`, `chainOutputsShown` and
+  `localProductionAsPrinted`; the card's own reader holds ruling 4 at its line (`economicsCrisisMarks.js ::
+  chainOutputsOnCard`: a card the rule would empty prints as it did; the card narrows its list further, so 36 cards
+  would otherwise empty). The owner's page hands the owner's record, the players' page the record it shows. MEASURED (600
+  births, base 3bdd8d50e3; the owner's record and the served page at rest move alike): 238 towns; Exports 140 towns, 194
+  entries; cards 390, 519 outputs; price lists 101 (7 the same goods reordered); LOCAL PRODUCTION 109 towns, 123
+  entries; the leading export's homes 0 in the corpus (a built arm: Silbersteig with the potion first, every home names
+  "Medicinal herbs"). RULING 4, A NAMED LIMIT: 0 cards or lists emptied; 62 cards in 58 towns print as they did (Qingyuan
+  pdfcure-village-48 herbalism "Potions and elixirs"; Collecastra -town-7 alchemy; Weiba -town-72 magical goods); no
+  export or local list would empty. Two families, ANY: [potions, not reagents] Fjordnes keeps "Alchemical trade (potions,
+  reagents)", [not potions, reagents] Krasnosk keeps it, [neither] Rundbrücke loses "Arcane services (identification,
+  enchanting)". The players' page: 0 towns in 600 at the criminal dial offer a family only through a hidden house, so it is
+  built (Caerby rc-d13-10, a potion row borne by its hidden house: the owner's card "Herbal remedies, Potions and
+  elixirs", the players' "Herbal remedies"). Tests: `tests/components/pdfCureMagicRule.test.jsx` (6 arms). Mutants (each
+  red): EVERY; never withhold; the list guard removed; the card guard removed; the Exports, the chain outputs, the local
+  list each left on the raw list. FOUND, not the rule's (the chair: a named limit and a line for after the deploy): the
+  price catalogue reads "Ritual components" as the good "Arcane reagents".
+- PDF-CURE FINAL (2026-12-05). BH LAST 1c1efc497a merged (ec74e0dec9; READER CLOSE: BH FINAL STANDS). The Services
+  venture pins read the rows the page lists (`servicesShownOf`, the owner's document): Novoichi re-taken, 39 rows (the
+  acceptance read saw 34; 5 derived rows), 37 buyable (88b8dd649c). BH-8 (BARDS, b291c54b9e): the Bardic college is the
+  last bearer of "Illusion shows"; 17 of 600 towns gain the row at the college (a college, magic, no theatre), on both
+  pages; no theatre town moves; births byte-equal; "Magical entertainment" prints in 129 towns before the release, 112
+  under the rule alone, 129 with BARDS. The maker law (MADE_GOOD_ROWS) and the seller law (the rule) stand side by side:
+  a theatre sells "Illusion shows" and makes no magic (r2's arms stand in principle; arm 2 gains its Services half;
+  ruled "(i)"). PREVIEW-AUDIENCE: the Institutions tab answers the players' audience on the owner's "view as player"
+  screen as the Services tab does (`InstitutionsTab` takes `playerView`, its one caller hands it). AUDIENCE: the rule takes
+  the surface's audience (default 'player', never 'owner' by mistake); the Economics tab passes the owner's on the owner's
+  page; over 600 births no decision differs between the two audiences today, so it moves nothing. THE RULE'S COUNTS AT
+  BH LAST WITH BARDS (the PR's; 600 births at the defaults, base the merge without the rule; the owner's record and the
+  served page at rest move alike): 155 towns; Exports 86 towns, 121 entries; cards 174, 238 outputs; price lists 65 (7 the
+  same goods reordered); LOCAL PRODUCTION 89 towns, 101 entries; 0 lists or cards emptied; the NAMED LIMIT (ruling 4):
+  62 cards in 58 towns print as they did. NAMED LIMITS for after the deploy: a price list quotes "Arcane reagents" where
+  no house offers reagents (the catalogue reads "Ritual components" as that good): 277 of 600 towns at the function
+  level, on both pages alike (e.g. pdfcure-thorp-2 Erdenüüd: "Fuel and charcoal, Arcane reagents"); with no campaign the
+  tab prints the price section only where a quote moves, 0 of 600 there; the PDF prints none. The "Spellcasting
+  Services" income row (`generators/economy/economicState.js`, the income build; the Economics tab's Income Sources, with
+  its percentage): 150 of 600 towns on both pages, and at BH LAST 0 of them lack a spellcasting row (the derived rows
+  closed the 28 measured at BH-1), so it contradicts no line.
+  Gates at the FINAL tree: the 352 test files importing the changed modules: 349 green, 1 skipped; red, each red on the
+  base: dossierProseManifest (3) and safetyReaderBytes (1). `tests/lint` whole: 35 arms; against the base set, two new and
+  one gone. NEW, both the rule's reach into BH LAST's reader (`tradeListDisplay.js` -> `townOffers.js`, which reads the
+  town's conditions and imports `seat/seatCircumstances.js`), both stored registers NAMED for the join's door, not
+  refreshed: factLayers (the leaf `importsAsPrinted` now touches history, npcs, powerStructure, undeclared) and
+  tuningRegister (`seatCircumstances.js#SEAT_CIRCUMSTANCE_TUNING`: dependents moved). GONE: presumedThings ARM 1 (cured by
+  the buy/hire merge). Tests: `tests/components/pdfCurePreviewAudience.test.jsx` (mutant: the old expression reds it);
+  `tests/components/pdfCureMagicRule.test.jsx` gains THE AUDIENCE arm (mutant: the rule ignoring the audience reds it).
