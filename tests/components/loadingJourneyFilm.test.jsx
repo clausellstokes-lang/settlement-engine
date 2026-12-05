@@ -128,6 +128,30 @@ describe('THE STILL HAND-OVER — a half-leg never swaps to an empty frame', () 
   });
 });
 
+describe('ONE STILL IN FLIGHT — a slow line still lands its first still', () => {
+  it('never cancels an in-flight still: the first is pinned until it lands, then the NEWEST stop is fetched', () => {
+    const imgs = stubImages();
+    try {
+      const frame = (floorStill) => ({ currentLeg: 0, legT: 0.2, floorStill });
+      const { container, rerender } = render(<JourneyFilmView frame={frame(0)} />);
+      rerender(<JourneyFilmView frame={frame(1)} />);
+      rerender(<JourneyFilmView frame={frame(2)} />);
+      // Half-legs passed while the desk still was on the wire: it is neither cancelled
+      // nor joined by competing requests, and the screen stays on it.
+      expect(imgs.made.map((m) => m.src)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
+      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
+      imgs.arrive(/still-0-desk\.jpg$/);
+      // Landed: shown, and the next request is the NEWEST stop (2), not the stale 1.
+      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-0-desk\.jpg$/)]);
+      expect(imgs.made.map((m) => m.src)).toEqual([
+        expect.stringMatching(/still-0-desk\.jpg$/), expect.stringMatching(/still-2-[a-z]+\.jpg$/),
+      ]);
+      imgs.arrive(/still-2-[a-z]+\.jpg$/);
+      expect(shownSrcs(container)).toEqual([expect.stringMatching(/still-2-[a-z]+\.jpg$/)]);
+    } finally { imgs.restore(); }
+  });
+});
+
 describe('THE GENERATION HOLD — no film byte before the floor\'s first still', () => {
   it('filmAfterFirstStill: no <video> until the first still has loaded, then the film mounts and the surface is told once', async () => {
     const realMM = window.matchMedia;

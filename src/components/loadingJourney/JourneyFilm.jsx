@@ -61,17 +61,25 @@ export function JourneyFilmView({
   // off-screen (an Image preload) and replaces it only once loaded, so a slow line
   // keeps the previous still on screen instead of flashing the ink background. A
   // still that fails still hands over (the floor is never held forever).
+  // ONE STILL IN FLIGHT, THE NEWEST KEPT: an in-flight still is never cancelled (on a
+  // slow line, cancelling at every half-leg meant no still ever landed); until the
+  // first lands the display is pinned to the first one asked for, and when one lands
+  // the newest stop is requested next.
+  const [pinnedStill] = useState(floorStill);
   const [shownStill, setShownStill] = useState(null);
   const onFirstStillRef = useRef(onFirstStill);
   useEffect(() => { onFirstStillRef.current = onFirstStill; }, [onFirstStill]);
   const firstStillToldRef = useRef(false);
+  const inFlightRef = useRef(null);
   useEffect(() => {
-    if (shownStill === floorStill || typeof Image !== 'function') return undefined;
-    let live = true;
+    if (inFlightRef.current || typeof Image !== 'function') return;
+    const want = shownStill == null ? pinnedStill : floorStill;
+    if (want === shownStill) return;
     const img = new Image();
+    inFlightRef.current = img;
     const up = () => {
-      if (!live) return;
-      setShownStill(floorStill);
+      inFlightRef.current = null;
+      setShownStill(want);
       if (!firstStillToldRef.current) {
         firstStillToldRef.current = true;
         onFirstStillRef.current?.();
@@ -79,10 +87,14 @@ export function JourneyFilmView({
     };
     img.onload = up;
     img.onerror = up;
-    img.src = stopStillUrl(floorStill);
-    return () => { live = false; img.onload = null; img.onerror = null; };
-  }, [floorStill, shownStill]);
-  const displayStill = shownStill ?? floorStill;
+    img.src = stopStillUrl(want);
+  }, [floorStill, shownStill, pinnedStill]);
+  // Unmount: drop the in-flight handlers (no state write after unmount).
+  useEffect(() => () => {
+    const img = inFlightRef.current;
+    if (img) { img.onload = null; img.onerror = null; }
+  }, []);
+  const displayStill = shownStill ?? pinnedStill;
 
   // ── Law #4: desktop fine-pointer + motion-allowed gate ──────────────────────
   // Default false (SSR, touch, reduced-motion) → the stills floor alone renders,
