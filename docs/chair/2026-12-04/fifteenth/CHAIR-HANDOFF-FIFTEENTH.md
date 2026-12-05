@@ -1507,3 +1507,30 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - Why two steps: CL-5 touches two files (migration 214 and the client's twin) and the players'
   relationship lines; everything else the acceptance readers re-read is final at JOIN-1, so their
   wall-clock is not spent waiting on it. They look at CL-5's delta afterwards.
+
+### 00:17 UTC on 2026-12-05 — CL-5 BUILT at a6922c753 (lane/tie-veil-2026-12-04); CL-5b ruled; the reader re-reads
+
+- **CL-5 BUILT a6922c753** on lane/tie-veil-2026-12-04 (= d4380d2d2 + a merge of the close line at
+  8c207b559, then one commit). The seat's figures on 700 births, default party link; not re-measured
+  by me: 1,908 ties with a withheld end in 284 towns lose their description and tension, 9.9% of the
+  19,364 tie lines players' pages print (my stop was a quarter); the rows the cure exists for: 394 in
+  188 towns → 0; such a tie prints its header and role line only, no empty body, no new words; owner
+  records and the owner's Relationships tab byte-equal 700/700. Server and client agree row for row,
+  born towns included; one mutant on each side reds. tests/security 2,330 green and 128 neighbour files
+  green (the seat's runs). An OLD client on the new function prints the header and, opened, an empty
+  paragraph, with no error.
+- **214's fingerprints at that tip:** _gallery_sanitize_public_json 25bce40044cc66bbb2533f6d5405ca66
+  (was 1b7bf55c6a997047fc22a08ecfb7696b); _gallery_carry_tie_role 380c4460cd4815f24c832f015e2fc5d3
+  (unchanged). These are NOT yet the values the owner checks: CL-5b may move the first again.
+- Veto row: "a relationship line whose other party's role the page withholds prints without its
+  sentence(s)": 1,908 lines in 284 of 700 towns.
+- The seat's sweep of every served string found two further places (detail BY MESSAGE ONLY): 6 of 700
+  pages and 2 of 700 pages. The security reader's scan of 120 births had found none; at these rates
+  that is no contradiction. **Ruled CL-5b, conditional, same branch:** (1) the same rule for the
+  relationship a page leads with, server and client, built unless more than 100 of 700 pages would
+  lose their lead or new words are needed; (2) one sentence of the stored public prose withheld at
+  compose time if a condition on the page's own record suffices (future stamps only, nothing
+  re-stamped); otherwise it goes on the after-deploy list and I tell the owner. Then the sweep again:
+  0 of 700 or each remaining place named by message.
+- READER CLOSE asked ("now") to re-read CL-5 at a6922c753 and to judge the two further places.
+- CLOSE 2's line is still 8808df471 (AR-2b and JOIN-1 in work).
