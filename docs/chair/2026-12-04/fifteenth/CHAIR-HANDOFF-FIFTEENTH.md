@@ -3860,3 +3860,53 @@ READER CLOSE at 17:10 UTC: the culture tail STANDS on 9e99ec447a (done 13:58; 88
 **DOSSIER-LOOK:** the owner's rulings table committed locally (6b37dd3a7; each row marked the owner's words, a build's sentence, or inferred); the words pin's record keys renamed to the four exact states (86e407322; proven the same record). Its draft twin census on four towns found the veiled page shows strictly less than its draft twin (the differences were its twin's own debt); it amends to the reader's recipe, sent at 17:38 UTC. Bench prep started. Six local commits, none pushed.
 
 **PAGE-CURE:** the reader's view on FIGURES taken; "FIGURES MEASURED" about 17:55 UTC. **The chair's viewing server** (port 5199) reached its time limit and stopped; it is no longer needed.
+
+## 18:00 UTC on 2026-12-05: the join's first part started; the two join cures in hand; FIGURES ruled; the look lane's guards complete; my own viewing done
+
+**Third join.** CLOSE 2 took "GO PART 1" at 17:46 UTC and is joining through the tail's five, holding before
+FORCED-A's first pick. No doors and no push until Part 2.
+
+**The two join cures.**
+- FORCED-A DESC-DRAW: the builder's verdict is STALE ANCHOR, test-only, local commit 5cf3a7e8cd after 9c6cf06c2a.
+  The anchor's "admits every line" record did not in fact admit the burial pool's no-clergy line; it is re-keyed so
+  that it does. 3 of 1,557 cases, births unmoved, the mutant reds the same 3. It is running `tests/generators`
+  whole and `tests/lint` whole before its one push (about 18:30 UTC). I accept the verdict subject to the security
+  reader's confirmation, because a re-keyed anchor is where a defect could hide.
+- TOGGLES B2 (the mutation-manifest entry; the economy state file under its cohesion ceiling): taken 17:45 UTC, due
+  about 18:15 UTC; the PRICE-LIST NAMES measure follows it.
+
+**FIGURES (the players' page's share figures): ruled.** The guarantee, which is all a pushed file says: every share
+a players' page prints is a share of the rows that page prints, and they sum to 100; every band or rank word printed
+with those figures is read off the same figures. The form: one helper at the end of the players' projection, so no
+reader's call site moves; identity where the page already prints every row; integer arithmetic with ties by printed
+order; a label that depends on the audience only; a guard that nothing else on the players' path writes those
+fields; the twin equality and mutants as gates. The security reader's four conditions hold and its one amend (the
+band words in the same pass) is ordered. One named limit, "LIMIT F2": a stamped sentence about the income mix is
+composed under the resting veil and so cannot follow a share's own reveal; nothing withheld can be read from it; its
+cure is queued for after the deploy. One measure outstanding before the projection is built ("F5", the opposite
+delta). Lane `lane/figures-2026-12-05` from e32398b093; about four hours; no push until I say; the look lane merges
+it before any live Economics or Power tab moves. Three strings change on the players' page only (a unit line under
+"Income Sources" and under "The Powers (N)", and the chain card's "of the income listed"): they go on the owner's
+veto list. Two things go on the owner's list as named, not cured: the owner's view-as-player screen shows the
+owner's rows and figures, which will differ from the players' page where a row is withheld; and the stamp under a
+share's own veil (LIMIT F2). Detail of the measure is by message only.
+
+**The look lane (DOSSIER-LOOK), seven local commits, none pushed.**
+- D3 bench prep 6129781fe ACCEPTED: `tests/design/organicSampleTowns.test.jsx` and two frozen towns under
+  `src/components/organic/samples/towns/` (a city, seed look-city, 70,239 bytes; a thorp, seed look-thorp, 11,999
+  bytes), each holding the record's fields for Economics, History and Notes, the frame's labels, and the live tabs'
+  printed text runs in reading order, so a sample typesets the words the page prints. The before/after pair will be
+  the live tab of the same two towns.
+- Twin census 91e8e6954 (`tests/ui/dossierHouseTwins.test.jsx`): 9 towns that hide 1 to 7 houses, both stamp
+  states, 19 tabs, every fold opened = 342 cells. Entries on a town's page that are not on its twin's: 0. Twin debt:
+  0. Arithmetic: the income shares, which is FIGURES. One correction to the recipe found in use (the chain key),
+  sent to the security reader. The guard reds on any rise.
+- F1 to F4 stay HELD until "ROADMAP DECIDED".
+
+**The visual inspection: my own viewing is complete.** Collected: european 35, world 36, modern 39, craft 48, games
+41, house 78 = 277 page images. Two are unusable (a consent banner with no single refusal covers the page). I have
+looked at the other 275 on contact sheets (twenty-one sheets) and at 44 at full size (34 from outside, 10 of our
+own pages), and written notes
+sample by sample. The six scoring passes (one fixed rubric, every sample) are still running; the roadmap is decided
+when their tallies are in, not before. Nothing from the image buckets is committed: the images are for private
+inspection only.
