@@ -4363,7 +4363,7 @@ time the index moved, and the first still (250 KB) shares the line with the page
 3a442e45 (one still in flight, never cancelled, the first still pinned) and P 5b8e1eb3
 (`journeyManifest.js :: prefetchFirstStill`: after load, when idle, once a session, skipped under save-data).
 First slow-line cells, pressed at once: on fast 3G a picture at the reveal's first frame in 18 of 19 runs; on
-1.5 Mbps in 0 of 27, the first picture at a median of 3.7 s, then no blank. Ordered at 20:55: candidate L, a very
+1.5 Mbps in 0 of 27, the first picture at a median of 3.7 s, then no blank. Ordered between 20:51 and 20:53: candidate L, a very
 small soft version of the first still carried inside the lazy chunk and painted until the sharp one has decoded.
 It is adopted only if 60 of 60 pressed-at-once runs carry a picture at the first frame and nothing else moves.
 
@@ -4388,8 +4388,11 @@ that reads a comment line); it is fixed in the same series.
 **The container's base.** `.nvmrc` is 22 and every job in `.github/workflows/ci.yml` reads it; the container runs
 Node v22.23.5 (ICU 78.3). A gate green here is trusted for CI.
 
-**Faults of label.** One label of mine (20:39, from a read at 20:38) was estimated; the message said so. Seats
-that sent estimated labels were told to read the clock; three corrected out loud.
+**Faults of label.** One label of mine (20:39, from a read at 20:38) was estimated; the message said so. Three
+more of mine were written without a read of the clock and each claimed one: two messages labelled 20:53 and one
+labelled 20:55 (the order for candidate L), all sent between a read of 20:51 and a read of 20:53. The 20:55 label
+was wrong; the claim of a read was false on all three. My fault, corrected to each seat. Seats that sent
+estimated labels were told to read the clock; three corrected out loud.
 
 **Queued for after the deploy (added).** The old save shape's honest display. The two duplicated literals
 (`safetyProfile.js` reading from `beneathTheWalls.js`), so the register returns to 4,623. The PDF's foot list above.
