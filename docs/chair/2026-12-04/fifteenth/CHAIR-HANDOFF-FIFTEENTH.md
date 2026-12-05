@@ -2671,3 +2671,17 @@ Sent "now" ("JOIN LIST READ"): report the eight test errors of the rehearsal by 
 - **Stored figures the D units add:** the same 62 red on the REDS-60 files plus tests/pdf, none new; D-2 by row hash: golden 0 of 525, fence 0 of 360, hooks 0 of 60. GAP in doors.sh: no step for the wiring census; RULED: added at the real join.
 - **Sizes, not final** (first paint raw 1,216,684, +902 over the signed figure; gzip 388,957, +295; Brotli 326,321, +185; engine 939,837, +1,361; worker 2,763,703, +2,413). LIVE adds 0 to first paint.
 - "Fixture": none in its container; old Fixture commits sit in the shared history from 11-15 (pre-existing).
+
+### 07:25 UTC on 2026-12-05 — the rehearsal's last word; the observed-shape debt read by identity; three cures seated
+
+**CLOSE 2 ("REHEARSAL RULED"):** typechecks on the rehearsal tree 6d14378f8d: no reds (ratchet 167 of 167; strict domain 1113 of 1113). The clash's second unit is LIVE: the eight stray rejections appear only with PAGE (tie-veil with D-9a/D-9b) and LIVE together. The test-only cure is being rehearsed in scratch; nothing pushed.
+
+**PAGE-CURE ("AMEND 2 SEATED"):** order D-12 → D-10a AMEND 2 → D-10c; D-10c's measure (i): one writer only copies a card's institution.
+
+**The observed-shape debt, read BY IDENTITY by FAITH-CURE (tip ef37f7d7d8): three violations**, two of them on the line before D-1: (1) `PowerStrata.jsx :: readerChipOf` reads a faction `name` (commit 08786afa49, another seat's, older); (2) `npcInteriorityRead.js`, "family / target on intent" (D-3b's; cured, uncommitted); (3) `src/pdf/lib/headlines.js`, "coveragePct on foodBalance" (older). D-1's own read now goes through `rulingPower.js :: nameOf`. FAITH-CURE's earlier "same reds as base" compared test NAMES, which hid a change inside a ratchet already red; it compares by identity from now on. RULED: FAITH-CURE cures (1) as its own one-line commit ("SHAPE RULED") and commits (2); (3) goes to HEADLINES as **SHAPE-3** ("SHAPE-3 SEATED"), measured first, no register row added. D-4 (b): proofs done (130 moved towns self-consistent); fixtures being re-keyed, then the commit.
+
+### 07:41 UTC on 2026-12-05 — the check-in; the join's test-only cure rehearsed; the line's tip
+
+CLOSE 2: the cure of the eight stray rejections is rehearsed on the joined tree, test-only (`tests/security/finalGatesHeld.test.jsx` awaits `CardVoice`'s own `loadVoices` after its tests; `CardVoice.jsx` untouched): the file 7/7; a mutant red (F11); tests/security whole three runs of three, exit 0, 2,365 passed. Kept as a patch for the real join. The census door's dry run moves 6 rows (DS-POW-5's flags) and the file shrinks by 6,834 bytes. **The line `lane/close-2026-12-02` is now at d0d7faba29 (docs only over 9d8a1b64ac).** Its config was clean after the push.
+
+Owed at this hour: BH-1's sha (the buy/hire seat; its gate was re-running at 06:47) → PDF-CURE; MS-1 ROUTES; CL-2, SHAPE-3, CL-3a, CL DESIGN; D-4 BUILT with the shape commits and FAITH's final sha; D-12, D-10a AMEND 2 with 214's new md5 set, D-10c, DONE; the reader on D-13.
