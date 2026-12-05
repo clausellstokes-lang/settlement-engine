@@ -1900,3 +1900,19 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   src/domain/display/defenseDisplay.js that both its own existing line and the head call: one reader
   of the label, the total unchanged, nothing banked; byte-equal on 616 for the heads and the Defense
   tab; a mutant.
+
+### 01:41 UTC on 2026-12-05 — the owner asked "Where are we at?" (answered in full first); HEADLINES' last reader built
+
+- The owner's question was answered in the chat before any tool call (rule 41): JOIN-1 read by both
+  acceptance readers; a last set of small cures in work; then the mechanical steps. No clock time given.
+- **HEADLINES, ruling (a) BUILT 050fd4250b** (pushed inside lane/headlines-2026-12-04 at 10d4c859df).
+  For CLOSE 2, cherry-picked in this order onto the line, no docs commits: ce5b75317f (stablePickIds),
+  b3806ca812 (the no-force condition over every group), 43e1859e22 (the food words round the ratio
+  themselves), f7292bac00 (the manifest row), 050fd4250b (defenseDisplay.js: `isArcaneSupportRow`,
+  +9 lines after ARCANE_NONE_WITH_SERVICE and one line changed in deriveSupportingCapabilities's
+  return; clergyHere untouched). Heads byte-equal 6,776 of 6,776; Defense tab rows and the PDF slice
+  616 of 616 each; the mutant reds; the fact-layers walker 15 of 15. (The seat's runs.)
+- **Said plainly by the seat and recorded as such:** the readers' register now counts one FEWER, not
+  the same number: the walker cannot see a name test spelled through a helper. One reader of the label
+  exists, which is what was wanted; the register's blindness to helpers is a blind spot of the walker,
+  named here for the next chair, not a row banked.
