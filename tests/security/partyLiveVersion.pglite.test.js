@@ -11,7 +11,8 @@
  *     and the gallery page's mode; it stays so after a function of the chain is re-created between two saves.
  *   - the comparison runs for every town up to 1,000,000 bytes (about twice the largest the generator makes);
  *     above that bound it is skipped, the stamp stays, and the save succeeds.
- *   - off returns null; a later on draws a fresh value, never an earlier one.
+ *   - off returns null; a later on draws a fresh value, never an earlier one; a town that is not live runs no
+ *     comparison on any save.
  *   - the stamp's private record is readable and writable by no client role; the owner alone turns the switch;
  *     a live save by the signed-in owner runs through every trigger of the table.
  *   - at 215 every other function's definition is unchanged; get_unlisted_dossier keeps its rights, definer,
@@ -355,6 +356,39 @@ describe('215 on the whole chain', () => {
     expect(src).toMatch(/settlement_party_live/);
     // anchored: `src` is the live body (the line above reads it); the reader's own body names what this one must not
     expect(src).not.toMatch(/sanitize|get_unlisted_dossier\(|apply_member_overrides|_party_link_served|md5/i);
+  });
+});
+
+describe('215: a town that is not live pays nothing on a save', () => {
+  let db;
+  const q = async (sql, args = []) => (await db.query(sql, args)).rows;
+  const calls = async () => (await q('select n from public._live_215_calls'))[0].n;
+  const save = (name) => q(`update public.settlements set data = jsonb_set(data, '{npcs,0,name}', to_jsonb($1::text)) where unlisted_slug = 'paid-link'`, [name]);
+  beforeAll(async () => {
+    ({ db } = await chainDb());
+    // count every run of the served row's function, the comparison's only work
+    await q('create table public._live_215_calls (n int not null)');
+    await q('insert into public._live_215_calls values (0)');
+    await q('alter function public._party_link_served(public.settlements) rename to _party_link_served_215_counted');
+    await q(`create function public._party_link_served(s public.settlements) returns jsonb language plpgsql as $f$
+      begin update public._live_215_calls set n = n + 1; return public._party_link_served_215_counted(s); end $f$`);
+    await q('insert into auth.users(id) values ($1)', [OWNER]);
+    await q('insert into public.profiles(id) values ($1) on conflict do nothing', [OWNER]);
+    await q(`insert into public.settlements(user_id, name, tier, data, unlisted_slug, visibility)
+      values ($1, 'T', 'town', $2::jsonb, 'paid-link', 'unlisted')`, [OWNER, JSON.stringify(TOWN)]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('switch off: a save it serves runs no comparison; turning on runs none; live: a save it serves runs two (OLD and NEW); turning off runs none', async () => {
+    await save('Ana Unshared');
+    expect(await calls()).toBe(0);
+    await q("update public.settlements set party_live = true where unlisted_slug = 'paid-link'");
+    expect(await calls()).toBe(0);
+    await save('Ana Shared');
+    expect(await calls()).toBe(2); // the arm is live: the counter sees the comparison when there is one
+    await q("update public.settlements set party_live = false where unlisted_slug = 'paid-link'");
+    expect(await calls()).toBe(2);
+    await save('Ana Unshared Again');
+    expect(await calls()).toBe(2);
   });
 });
 
