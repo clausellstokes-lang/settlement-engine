@@ -38,6 +38,8 @@ import { SIZES } from '../components/pageCensusWalk.shared.mjs';
 const PINNED = join(dirname(fileURLToPath(import.meta.url)), 'safetyReaderBytes.base.json');
 const RECORD = process.env.SAFETY_READER_BYTES_RECORD === '1';
 const sha = (s) => createHash('sha256').update(s).digest('hex');
+/** The cover's date through its own seam (`Cover`'s `now`): a fixed label, so the hash holds on every day and in every zone. */
+const COVER_DATE = 'December 5, 2026';
 
 /** The PDF's text leaves (the goldenViewModel idiom: the sections are plain hook-free functions). */
 function collectText(node, out = []) {
@@ -70,7 +72,7 @@ function readerHashes(s) {
   }
   const vm = buildViewModel({ settlement: s });
   out['pdf.vm'] = sha(JSON.stringify(vm));
-  out['pdf.cover'] = sha(collectText(Cover({ settlement: s, vm })).join('\n'));
+  out['pdf.cover'] = sha(collectText(Cover({ settlement: s, vm, now: COVER_DATE })).join('\n'));
   out['pdf.overview'] = sha(collectText(Overview({ settlement: s, vm })).join('\n'));
   out['pdf.defense'] = sha(collectText(DefenseSecurity({ settlement: s, vm })).join('\n'));
   out.foundry = sha(JSON.stringify(buildJournalPages(vm, { settlement: s }).map((p) => [p.name, p.markdown])));
