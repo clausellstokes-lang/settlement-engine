@@ -371,7 +371,15 @@ otherwise; the readers' confirmation is at the third join):
   0 → 0; on an unstamped page (section 10, item 36) 155 → 0, 1 → 0, 1 → 0 and 0 → 0. The players' Defense tab
   changed in exactly 155 of the 600 towns. Births, your own tabs, the PDF's line and the gallery page are byte-equal
   in 600 of 600. The test `tests/security/houseChosenClausesOnPlayersPage.test.jsx` passes 15 of 15, and six
-  deliberate breaks of the code each turn it red. [CHAIR: the security reader's re-run on its own corpus is owed.]
+  deliberate breaks of the code each turn it red. The security reader's re-run on its own corpus (its 600 at its own dials, 48 more and 120 further births; the
+  players' Defense tab rendered with every fold open): stands. Printed on a stamped page / printed on an unstamped
+  page / stored, before → after, for the four sentences: 251 / 251 / 251 → 0 / 0 / 251; 21 / 21 / 21 → 0 / 0 / 21;
+  0 / 1 / 1 → 0 / 0 / 1; and the fourth, which no birth of its corpus reached, on 12 constructed towns: 12 / 12 / 12
+  → 0 / 0 / 12. Shown again, the sentence returns in 273 of 273 cases; hidden again, it is gone in 273 of 273. A
+  town against the same town less its hidden houses prints identical descriptions (392 towns). A game master's
+  own edited lines print as written (62 of 62). No other players' tab prints either description a second time (19
+  tabs, 251 towns: 0). Your record, your Defense tab and the PDF are byte-equal (768 of 768). The builder's 155 and
+  the reader's 251 are two corpora at different dials.
 
 ### 4.4 New at your asking: a party link that follows the game master's saves
 
