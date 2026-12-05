@@ -30,6 +30,7 @@ import { humanize } from '../../src/pdf/lib/format.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /** The Create page's untouched hero at a size, with the generate lane's riders (ACCEPT A's plan rows). */
 const CREATE = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
@@ -84,7 +85,7 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     for (const r of marked) expect(text).toContain(`${label(r.svc)} (${r.mark})`);
     expect(text).toContain(`${buyable} buyable across ${cats} categories`);
     expect(buyable).toBe(32);
-    expect(text).not.toContain('34 buyable');
+    expectAbsentWithAnchor(text, '34 buyable', '32 buyable', 'Novoichi: the chapter figure');
   });
 
   test('a failing venture still trades: its rows carry the page\'s mark and stay counted', () => {

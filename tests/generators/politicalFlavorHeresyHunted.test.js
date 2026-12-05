@@ -18,6 +18,7 @@ import { heresyStanceOf } from '../../src/domain/facts/heresyStance.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { atomHolds, declarationOf } from '../../src/domain/facts/factVocabulary.js';
 import { POLITICAL_FLAVOR } from '../../src/generators/narrativeText.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const WARY = /There is a wariness in how people here speak of doctrine/;
 // found by its template's own source (calling the closure draws, which needs the pipeline's seeded stream)
@@ -53,6 +54,9 @@ describe('AR-10: the wariness row is not drawn where the faith hunts heresy now'
   it('Becanha\'s history headline no longer calls the danger past', () => {
     const hc = String(becanha.history?.historicalCharacter || '');
     expect(hc.length, 'anti-vacuity: the headline is born').toBeGreaterThan(0);
-    expect(hc).not.toMatch(WARY);
+    // anchored (the join's negativeAssertionAnchor lint): the same pool's draw resolves to the religious row "Visitors
+    // sometimes ask…" in the wariness row's place, so the headline is the religious pool's and live
+    expectAbsentWithAnchor(hc, 'There is a wariness in how people here speak of doctrine', 'Visitors sometimes ask why the people here seem so personally invested in theological questions',
+      'Becanha: the religious row resolves away from the wariness row');
   });
 });

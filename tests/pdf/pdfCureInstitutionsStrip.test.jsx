@@ -29,6 +29,7 @@ import { setsWithMarkedHousesWorse } from '../../src/domain/display/crisisStoppe
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** The Create page's untouched hero at a size, with the generate lane's riders (ACCEPT A's plan rows). */
 const CREATE = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
@@ -56,7 +57,7 @@ describe('AR-16: the Institutions strip prints no count the tab does not hold', 
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('Palaiopetra (ACCEPT A w1-town-5) and Novoichi (ACCEPT A w1-town-1): Total and Categories, and none of the three counts', () => {
-    for (const seed of ['mx99sgwy004dptbsaf4uyc7o', 'mx99sgwy000dw6uq0d5pm5gk']) {
+    const failures = collectSeedFailures(['mx99sgwy004dptbsaf4uyc7o', 'mx99sgwy000dw6uq0d5pm5gk'], (seed) => {
     const town = birth(seed, 'town');
     const vm = buildViewModel({ settlement: town });
     const stats = findStrip(Institutions({ settlement: town, narrativeMode: false, vm, stateProse: null }));
@@ -64,6 +65,7 @@ describe('AR-16: the Institutions strip prints no count the tab does not hold', 
     expect(Object.values(tabTags(town)).reduce((a, b) => a + b, 0)).toBeGreaterThan(0);
     expect(stats?.map((s) => s.label)).toEqual(['Total', 'Categories']);
     expect(stats?.[0].value).toBe(vm.services.detailed.length);
-    }
+    });
+    expectNoSeedFailures(failures, 'the strip prints Total and Categories and none of the three counts');
   }, 60000);
 });

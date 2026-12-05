@@ -80,7 +80,7 @@ import { scoreBand } from '../defenseScoreBands.js';
 import { TIME_BANDS, timeBandOf, timeBandWord } from '../heraldCausalGrammar.js';
 import { composeStateProse } from './composeStateProse.js';
 import { generalStateProseCandidates } from './generalStateProseCandidates.js';
-import { legibilityRung } from './legibilityRung.js';
+import { legibilityRung } from './legibilityRung.js'; import { craftReasonCorpus } from './craftWorkshopLine.js'; // PDF-CURE AR-14e
 import { powerSentenceName } from '../powerSentenceName.js';
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { defenceOf } from '../../facts/defence.js';
@@ -1434,7 +1434,7 @@ function stalledChain(chains) {
 /**
  * One row of `economicState.activeChains[]`, as `computeActiveChains` writes it.
  * @typedef {{resource?: unknown, upstreamMissing?: unknown,
- *   processingInstitutions?: unknown}} ChainRow
+ *   processingInstitutions?: unknown, needLabel?: unknown}} ChainRow
  */
 
 /**
@@ -2053,7 +2053,7 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
     good: craftKey === 'BOUGHT-IN' ? boughtGood(readings.primaryImports) : undefined,
   };
   const craftReasonLine = craftKey
-    ? legibilityRung('', composeStateProse(CORPUS, 'DS-GEN-18', {
+    ? legibilityRung('', composeStateProse(craftReasonCorpus(CORPUS, stalledRow), 'DS-GEN-18', {
       ...options, slots: craftSlots,
       spineKey: craftKey, candidates: generalStateProseCandidates('DS-GEN-18', readings),
     }), [])

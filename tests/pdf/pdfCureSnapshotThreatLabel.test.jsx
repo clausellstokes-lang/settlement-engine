@@ -23,6 +23,8 @@ import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size */
@@ -43,12 +45,21 @@ function chapter(town) {
   return { text: leaves(SystemStateSnapshot({ settlement: town, narrativeMode: false, vm, causalDetail: false })).join(''), systemState };
 }
 const stressorsOf = (town) => [town.stressors].flat().filter(Boolean);
+/**
+ * The composed line and each raw key on it are absent from the chapter, anchored by the labelled line the chapter prints
+ * in its place (the same row, the same reader). @param {string} text @param {string} raw @param {string[]} labels @param {string} seed
+ */
+function expectNoRawThreat(text, raw, labels, seed) {
+  const shown = `Active threat: ${labels.join(', ')}`;
+  expectAbsentWithAnchor(text, raw, shown, `${seed}: the composed line`);
+  for (const key of raw.match(/\b[a-z]+_[a-z_]+/g) || []) expectAbsentWithAnchor(text, key, shown, `${seed}: ${key}`);
+}
 
 describe('AR-25b: the snapshot\'s threat line names each crisis by its label', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('a siege (pdfcure-thorp-12) and an outbreak (pdfcure-thorp-2)', () => {
-    for (const [seed, size] of [['pdfcure-thorp-12', 'thorp'], ['pdfcure-thorp-2', 'thorp']]) {
+    const failures = collectSeedFailures([['pdfcure-thorp-12', 'thorp'], ['pdfcure-thorp-2', 'thorp']], ([seed, size]) => {
     const town = birth(seed, size);
     const { text, systemState } = chapter(town);
     // The composed line holds the raw key (the cure is the print's, not the derivation's).
@@ -57,8 +68,9 @@ describe('AR-25b: the snapshot\'s threat line names each crisis by its label', (
     const labels = stressorsOf(town).map((s) => s.label);
     expect(labels.length).toBeGreaterThan(0);
     expect(text).toContain(`Active threat: ${labels.join(', ')}`);
-    expect(text).not.toMatch(/Active threat:[^\n•]*\b[a-z]+_[a-z_]+/);
-    }
+    expectNoRawThreat(text, /** @type {string} */ (raw), labels, seed);
+    });
+    expectNoSeedFailures(failures, 'the threat line names each crisis by its label');
   }, 60000);
 
   // THE CORPUS ARM: the 17 of PDF-CURE's 600 births (`pdfcure-<tier>-<i>`, the Create defaults) whose snapshot printed a
@@ -67,12 +79,15 @@ describe('AR-25b: the snapshot\'s threat line names each crisis by its label', (
     const SEEDS = ['thorp-2', 'thorp-12', 'thorp-59', 'thorp-72', 'hamlet-54', 'hamlet-68', 'hamlet-70', 'hamlet-89', 'village-4',
       'village-41', 'village-45', 'village-53', 'village-79', 'town-55', 'city-17', 'city-61', 'city-84'];
     let lines = 0;
-    for (const s of SEEDS) {
+    const failures = collectSeedFailures(SEEDS, (s) => {
       const town = birth(`pdfcure-${s}`, s.split('-')[0]);
-      const { text } = chapter(town);
+      const { text, systemState } = chapter(town);
       if (/Active threat: /.test(text)) lines++;
-      expect(text, s).not.toMatch(/Active threat:[^\n•]*\b[a-z]+_[a-z_]+/);
-    }
+      const raw = (systemState.dimensions?.externalThreat?.risks || systemState.externalThreat?.risks || []).find((r) => /^Active threat: /.test(r));
+      expect(raw, s).toMatch(/Active threat: [a-z]+_[a-z_]+/);
+      expectNoRawThreat(text, /** @type {string} */ (raw), stressorsOf(town).map((st) => st.label), s);
+    });
+    expectNoSeedFailures(failures, 'no raw crisis key on the threat line');
     expect(lines).toBe(SEEDS.length);
   }, 120000);
 });

@@ -240,6 +240,34 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
 - NEXT: U2's dry run on JOIN-1 (the chair: do not wait for the three branches); then the three debt branches; CL-5 (the
   tie-veil) as the fifth merge, CL-4 on the final 214, the FINAL size measure -> JOIN-2.
 
+## JOIN-2 — the second join (the chair's ALL IN, 02:24Z) — pushed at the tip of this note
+- Merged on fa91ca02d, one merge commit each, each a pure merge (checked against git merge-tree): the tie-veil branch
+  3f263f5d4bda (b4fe990b4; it sits on 8c207b559 + d4380d2d2, both in the line, so it brings exactly its five commits), FAITH-CURE
+  05013bf60c (ee21bc2f4; scripts/.writer-reach-baseline.json conflicted: the line's side taken, then the register by its own
+  door), PDF-CURE 2dfac1f63c (7f757caa7) and its final 87914ae586 (AR-14e, d18b851d0); HEADLINES' five picked in order
+  (2cbeabaf3, e69911c71, ced9aaf68, c4cf53e66, f58163707), each patch-id equal to its original.
+- Join doors: observed-shape readers --write (1553 identities, 2199 findings, unchanged; the warFaith drift absorbed; AR-4r and
+  HEADLINES' readers add none); writer reach --write (cohort 1365 -> 1365, 0 stale, 0 lit).
+- CL-4 (CONFIRMED): tests/security/closeBareOrderEquivalence.pglite.test.js 4/4: 214's body and the same body that also bares
+  the ledgers before the root pass agree byte for byte on births with edits on the rows the pass removes; the mutant that bares
+  ONLY before the pass is red on 6+ births (a veiled end's tie words); the manifest row. 214's net-current md5 measured on PGlite
+  (md5 of the function source): _gallery_sanitize_public_json 2c19b94ab082b77d0a9af0792600c5ce, _gallery_carry_tie_role
+  380c4460cd4815f24c832f015e2fc5d3, both as expected. pendingChainHeads (every head 204..214) green in tests/security whole.
+- Gates: tests/security whole 2,334 passed, 1 skipped (pre-existing), 0 red but CL-4's own first construction (cured before
+  its commit); typechecks 167/167 and 1113/1113. tests/lint whole: 12 red in 9 files -> after the two doors and CL-4's row, 9:
+  the line's four (U3, ruled), proseWiringCensus 2 (stored, named by PDF-CURE / PAGE-CURE, U3), the lighting census 3996 -> 4020
+  (U3, LAST), and three DEBTS of PDF-CURE's AR-14e: tuningRegister 2 (craftWorkshopLine.js: an unregistered named constant,
+  ceiling 541 -> 542) and proseDrawnAnchors 1 (tests/pdf/pdfCureCraftWorkshopLine.test.jsx anchors on 3 literal sentences).
+- SIZES AT JOIN-2 (not final): raw 1,216,562 (+780 over signed), gzip 388,885 (+223), Brotli 326,422 (+286), engine 939,837
+  (+1,361), worker 2,763,501 (+2,211). Since JOIN-1 by unit (raw / engine / worker): tie-veil 0 / +173 / +175; FAITH-CURE +157
+  / 0 / 0; PDF-CURE (debts, AR-27, AR-7c) 0 / 0 / 0; HEADLINES 0 / 0 / 0; AR-14e 0 / 0 / 0; CL-4 and registers 0. The shift
+  register 3182 -> 3192 and the six prose byte rows: unchanged since JOIN-1.
+- proseComposed's under-claim limb (REDS-60 #43's second limb, masked by the first): 2,103 -> 2,326, bisected by landing (point 89
+  +219, 106-112 +6, 113 -1 (corrected from 115 by a clean re-run), 119 +1, 122 -6, 126 +2, FAITH-CURE +2); the chair RULED OWED +223 at U3 on the final tip. The 20th
+  over-claim arrived at point 122 (corrected from 89); HEADLINES' D-9a returns it to 19.
+- NEXT: the third join (the owner reopened the list: D-1..D-10b and LIVE); U3 waits for it and the chair's go; the laying of
+  golden/fence rows to their landings in the background.
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 

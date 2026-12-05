@@ -255,6 +255,15 @@ export const ARCANE_NONE = 'No arcane practitioners on the rolls. Wards, detecti
 export const ARCANE_NONE_WITH_SERVICE = 'No arcane practitioner stands with the defence, so wards, detection and counterspell are beyond it.';
 
 /**
+ * THE ONE READER OF THE ARCANE SUPPORT ROW BY ITS LABEL (JOIN-1, the fifteenth chair's ruling (a) of 2026-12-05): the row
+ * `deriveSupportingCapabilities` builds below is found by this predicate and by nothing else, here (the row withheld where
+ * magic does not work) and in the PDF's Defense head (`pdf/lib/headlines.js :: defenseHeadline`, AR-23: the magic clause
+ * only where this row says Present), so the head and the row cannot part.
+ * @param {{ label?: unknown } | null | undefined} cap @returns {boolean}
+ */
+export const isArcaneSupportRow = (cap) => cap?.label === 'Arcane Support';
+
+/**
  * Supporting-capabilities cards (economic backing, arcane support, legal, medical,
  * logistics, and naval when coastal). Computed from defense scores + institution
  * presence flags (economicState.compound.inst). Returns an array of
@@ -423,7 +432,7 @@ export function deriveSupportingCapabilities(settlement) {
   // W2-C-LEAVES-SIDE item 3: "None … No arcane practitioners" is not printed beside a governing arcane power or a named
   // mage (below): the list's second row, as above (no practitioner, so nothing was taken out before it).
   if (!arcane && arcaneNamedHere(r)) caps.splice(1, 1);
-  return magicWorksAt({ settlement: r }) === false ? caps.filter((c) => c.label !== 'Arcane Support') : caps;
+  return magicWorksAt({ settlement: r }) === false ? caps.filter((c) => !isArcaneSupportRow(c)) : caps;
 }
 
 /**

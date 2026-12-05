@@ -393,12 +393,12 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
       if (!tie || typeof tie !== 'object' || Array.isArray(tie)) return tie;
       const out = { ...tie };
       if (veiled.has(String(out.from))) delete out.npc1Role;
-      if (veiled.has(String(out.to))) delete out.npc2Role;
+      if (veiled.has(String(out.to))) delete out.npc2Role; if (veiled.has(String(out.from)) || veiled.has(String(out.to))) { delete out.description; delete out.tension; } // CL-5: a tie with a withheld end is served without its description and its tension (214's twin, row for row)
       return out;
     });
   }
   /** @param {unknown} v @returns {v is Record<string, unknown>} */
-  const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v); const lead = pub.prominentRelationship; if (veiled.size && isRow(lead)) { const withheld = new Set(arrayOf(pub.npcs).filter((c) => isRow(c) && veiled.has(String(c.id)) && typeof c.name === 'string').map((c) => /** @type {Record<string, unknown>} */ (c).name)); if (withheld.has(lead.npc1) || withheld.has(lead.npc2)) { const { full: _full, phrasing: _phrasing, tension: _tension, ...rest } = lead; pub.prominentRelationship = rest; } } // CL-5b: the relationship the page leads with, where it has a withheld end, is served without its prose (214's twin)
   const ps = pub.powerStructure;
   // 208 twin (ALLEGIANCE-CAR2, J-20, the chair's ruling of 2026-11-08 ~23:47 UTC): THE HALL'S HOLD IS DM-ONLY. The
   // capture state is derived from the ruling three's HIDDEN allegiances (domain/people/hallCapture.js), so on a public

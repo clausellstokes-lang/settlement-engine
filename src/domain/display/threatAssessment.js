@@ -375,7 +375,9 @@ export function buildThreatAssessment(r) {
   // desk's drawn row sentence already says so in the print's section 10, so no lead that denies the money prints here: the
   // denying clause is withheld and the rest of the line printed (the fallback where nothing else is left).
   const wellOff = money === 'late' || money === 'none'
-    ? atomHolds('prosperity: ≥ prosperous', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
+    // AR-7c (the fifteenth chair's ruling, 2026-12-05; PDF-CURE): widened by one tier, Comfortable or better (the snapshot's
+    // "Comfortable prosperity cushions shocks" stood beside "Money is already short" in 123 of 1,200 births); the same words
+    ? atomHolds('prosperity: ≥ comfortable', /** @type {Parameters<typeof atomHolds>[1]} */ (factsOf(/** @type {Parameters<typeof factsOf>[0]} */ (r))))
     : false;
   if (money === 'long') {
     econA = `Money enough to ride out a long crisis${laidClause}: emergency measures can be paid for, and `

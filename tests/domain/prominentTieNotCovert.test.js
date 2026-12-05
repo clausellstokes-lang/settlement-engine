@@ -139,3 +139,37 @@ describe('D2 (b): the pick passes over a covert tie, and draws as it did', () =>
     }
   });
 });
+
+/**
+ * CL-5c (the fifteenth chair's ruling of 2026-12-05): a tie served without its description and its tension (an
+ * imported public town holds such ties) is no candidate for the notable connection, so the rumour lines never read a
+ * sentence the tie does not carry: no throw, and no "undefined" written, over 780 draws.
+ */
+describe('CL-5c: the notable connection is drawn only from ties that carry their sentences', () => {
+  it('780 draws over public towns whose ties include some without their sentences: no throw, no "undefined"', async () => {
+    const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
+    const { projectShareVeil, writeShareVeil } = await import('../../src/domain/display/galleryVeil.js');
+    const towns = [];
+    for (let i = 0; i < 40 && towns.length < 26; i += 1) {
+      const owner = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: ['town', 'city', 'metropolis'][i % 3], _randomizePriorities: true }), null, { seed: `cl5c-${i}`, customContent: {} });
+      const page = projectShareVeil(toPublicSafe(owner), writeShareVeil({}, []));
+      if ((page.relationships || []).some((r) => r && !r.description && !r.tension)) towns.push(page);
+    }
+    expect(towns.length, 'anchored: public towns holding ties without their sentences').toBe(26);
+    const failures = [];
+    let drawn = 0;
+    for (const [t, town] of towns.entries()) {
+      for (let k = 0; k < 30; k += 1) {
+        const prev = setActiveRng(createPRNG(`cl5c-draw-${t}-${k}`));
+        try {
+          const out = genRelNarrative(town);
+          if (out) { drawn += 1; if (JSON.stringify(out).includes('undefined')) failures.push(`${t}/${k}: undefined`); }
+        } catch (e) {
+          failures.push(`${t}/${k}: ${e instanceof Error ? e.message : String(e)}`);
+        } finally { clearActiveRng(prev); }
+      }
+    }
+    expect(drawn, 'anchored: draws that name a connection').toBeGreaterThan(100);
+    expect(failures).toEqual([]);
+  }, 300000);
+});

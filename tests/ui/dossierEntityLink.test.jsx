@@ -293,6 +293,21 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
     expect(useStore.getState().focusedEntity?.id).toBe('npc_2');
   });
 
+  it('CL-5: a tie served without its description and its tension prints its header and no empty body; nothing offers to open', async () => {
+    const { NPCRelCard2 } = await import('../../src/components/new/npcComponents.jsx');
+    const { description: _d, tension: _t, ...bare } = TIE;
+    const { container } = render(
+      <Harness settlement={tieTown()} tabs={ALL_TABS} setActiveTab={vi.fn()}>
+        <NPCRelCard2 rel={bare} />
+      </Harness>,
+    );
+    expect(screen.getAllByRole('button', { name: 'Go to Mara Voss' }), 'anchored: the header prints').toHaveLength(1);
+    expect(screen.queryByRole('button', { name: 'Toggle relationship between Mara Voss and Odo Penn' })).toBeNull(); // anchored: the same card with its sentences offers this toggle (the arm above)
+    expect(container.textContent).not.toMatch(/[▲▼]/); // anchored: the header's own text is printed (asserted above)
+    fireEvent.click(screen.getByText((_, el) => el?.getAttribute?.('data-sf-chrome') === '' && /Reeve/.test(el.textContent || '')));
+    expect(container.querySelectorAll('p').length, 'no empty paragraph opens').toBe(0);
+  });
+
   it('narrative tokens keep their own path: a token is never linked twice, the plain text around it is linked', async () => {
     const { default: ProseParagraph } = await import('../../src/components/ProseParagraph.jsx');
     render(

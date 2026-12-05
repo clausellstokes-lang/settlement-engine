@@ -28,7 +28,7 @@
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { factsOf } from '../facts/factsOf.js';
 import { membershipsOf } from './membership.js';
-import { allegianceOf, criminalPowersOf, hiddenMembershipOf, isCriminalPower } from './allegiance.js';
+import { allegianceOf, criminalPowersOf, handlerNameableOf, hiddenMembershipOf, isCriminalPower } from './allegiance.js';
 import { CAPTURE_LINES, CAPTURE_RUNG_LABELS, PATRONAGE_LINES } from '../../data/people/dmPowerLines.js';
 import { keeperFormOf } from './seatKeeper.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
@@ -244,6 +244,10 @@ export function dmPowerViewOf(settlement) {
   const cards = (Array.isArray(s.npcs) ? /** @type {unknown[]} */ (s.npcs) : []).map(rec);
   const byId = new Map(cards.map((c) => [String(c.id ?? ''), c]));
   const three = rulingThreeOf(cards, ruler, vacant);
+  // AR-28: every handler this view names passes the one reader (a crossed handler is withheld, the record untouched)
+  const nameable = handlerNameableOf(s);
+  /** the handler card this view may name for an allegiance, or null @param {ReturnType<typeof allegianceOf>} a */
+  const shownHandlerOf = (a) => { const h = a?.handler ? byId.get(a.handler) : null; return h && nameable(a?.power || a?.house, h) ? h : null; };
   const ties = (Array.isArray(s.relationships) ? /** @type {unknown[]} */ (s.relationships) : []).map(rec).filter((t) => t.handler === true);
   const tieWords = (/** @type {string} */ from, /** @type {string} */ to) => {
     const t = ties.find((x) => String(x.from) === from && String(x.to) === to);
@@ -256,7 +260,7 @@ export function dmPowerViewOf(settlement) {
 
   const rulingThree = three.map(({ card, rank }) => {
     const a = allegianceOf(card);
-    const handler = a?.handler ? byId.get(a.handler) : null;
+    const handler = shownHandlerOf(a);
     const id = String(card.id ?? '');
     const lends = patronage.powers.flatMap((p) => p.patrons.filter((pt) => pt.id === id && pt.boost > 0)
       // the rank-2 face takes the third line, every other place the second (variant 0 is the boosts block's)
@@ -284,6 +288,8 @@ export function dmPowerViewOf(settlement) {
       groups.set(guild, { guild, kind: a.power ? 'power' : 'house', boss: boss ? faceOf(boss) : null, handlers: new Map() });
     }
     const g = /** @type {{ handlers: Map<string, Rec & { agents: Rec[] }> }} */ (groups.get(guild));
+    // AR-28: a crossed handler's line is withheld with the agents beneath it; the power keeps its "led by" line
+    if (a.handler && byId.has(a.handler) && !shownHandlerOf(a)) continue;
     const hid = a.handler || '';
     const h = byId.get(hid);
     if (!g.handlers.has(hid)) g.handlers.set(hid, { ...(h ? faceOf(h) : { id: hid, name: '', title: '', house: '' }), agents: [] });
@@ -292,7 +298,7 @@ export function dmPowerViewOf(settlement) {
   const answers = [...groups.values()].map((g) => ({ guild: g.guild, kind: g.kind, boss: g.boss, handlers: [...g.handlers.values()] }));
 
   const fronts = agents.filter(({ a }) => a?.via === 'front').map(({ card, a }) => {
-    const h = a?.handler ? byId.get(a.handler) : null;
+    const h = shownHandlerOf(a);
     return { ...faceOf(card), guild: a?.power || a?.house || '', handler: h ? String(h.name ?? '') : null };
   });
 

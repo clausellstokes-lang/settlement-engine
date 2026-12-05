@@ -303,5 +303,128 @@ The 17 files of every unit's guard, the re-pointed pins, the two census tests, t
 but for the presumed-things walker's two arms, which are AR-8's named 10 -> 10 re-key (CLOSE 2 applies it at the join;
 the table above).
 
+## THE JOIN DEBTS (the chair, 00:57 UTC 2026-12-05; four commits on JOIN-1 240f365c6)
+
+The branch: this seat may push only lane/faith-cure-2026-12-04, so it was fast-forwarded to JOIN-1 240f365c6 (the old tip
+18d7cac1a is its ancestor) and the four commits sit on top; no force push.
+- negativeAssertionAnchor: 4236ed9c4. dailyLifeMagicPractitioner.test.js and politicalFlavorHeresyHunted.test.js anchored
+  (expectAbsentWithAnchor). Still red only on PDF-CURE's files: pdfCureChainVenture (2), pdfCureDefenseWatchRatio (1),
+  pdfCureServicesVenture (1), pdfCureSnapshotThreatLabel (2).
+- mutationCoverageManifest: b9b4abf9a. Four rationale rows (arcaneAdvisoryNotOnHolder, littleSayNotOnHolder,
+  politicalFlavorHeresyHunted, seat/standingSaysSeated), each naming its mutant run. TOTALITY is still red only on
+  pdfCureMentorElderFirst and headlinesStanding.walker.
+- wiringCensusDeclared: 7628159147. The census re-taken by its door: 9/9 green.
+- writerReach: 63cd7ae2c. The baseline re-frozen by its door (`--write`, shrink-only), the heresy flags' reach stated
+  truly: 52/52 green.
+- Nothing banked. Red at the join and not this seat's: proseComposed 20 against a ceiling of 19 (none in a DS-FTH or
+  DS-WAR pool), the projection contract, dossierProseManifest.
+
+## AR-28: a handler is not named where that person leads or sits in another criminal power of the town (built; its own commit)
+
+The chair's ruling of 01:20 UTC 2026-12-05 on FAITH-CURE's STOP: YES to both questions (the test reads "another criminal
+power of the town", in the tree or not; the same reader also governs the fronts and the ruling three).
+- Measure (600 Create births at ACCEPT A's config, seeds ar28-create-<i>, and 600 with the criminal dial 80-95, seeds
+  ar28-crime-<i>):
+  - m1 (towns printing the tree, and with two or more powers in it): 185 and 58; 261 and 82.
+  - m2 (towns where a handler leads or sits in another power of the tree): 8 (9 lines, all leaders) and 39 (86 lines:
+    52 leaders, 34 members).
+  - The other class (the handler leads a criminal power that has no agents, so is not in the tree): 1 and 7 towns.
+- m3 (the root): the record is crossed at birth. allegiance.js :: handlerPoolOf's crim-house-face tail takes the faces of
+  EVERY criminal house, the leader and members of a rival network included; assignHandlers deals them.
+  patronage.js :: dmPowerViewOf printed the stored handler faithfully. NOT TOUCHED in this release; FOR AFTER THE DEPLOY,
+  the birth root's counts are 9 towns at the defaults and 46 at the criminal dial (the stored handlers stay in the record).
+- m4 (production beside it): the crossed handler's house "Backs" line names the OTHER power for 6 of 9 lines at the
+  defaults and 51 of 86 at the criminal dial; both "led by" lines are true.
+- THE TEST AS BUILT (sent to the chair as a surprise, veto open): "leads or sits in another INDEPENDENT criminal power of
+  the town". A criminal GOVERNING power is set apart: read literally, the ruling also caught handlers who sit in their own
+  network AND in a criminal seat (Nandahalli: "Thieves' Guild · handled by Dharmaraj Devdas", in the Guild and the
+  Senate), 4 lines at the defaults and 13 at the criminal dial. Those lines are true; the ruled counts (8+1 and 39+7) are
+  exactly the independent class.
+- Built: allegiance.js :: handlerNameableOf (beside the allegiance's other readers; both print files already import the
+  module, so no tuning register's dependents move). patronage.js :: dmPowerViewOf reads it for the ruling three's
+  "through", the tree's "handled by" (a crossed handler's line is withheld with the agents beneath it; the power keeps
+  its "led by" line) and the fronts' "handled by". npcComponents.jsx (the person card's DM "answers to …, through …")
+  reads it after its own handler-of-the-house test. The owner's panel and the PDF chapter print the view unchanged. No
+  word was added: a front prints its line to its guild; a "through"-less ruling-three row ends on its guild.
+- The sweep of every site that prints a handler:
+  - Through the reader: the DM tree, the fronts and the ruling three (the owner's page and the PDF), and the person
+    card's DM line.
+  - Named, NOT withheld: the agent's covert handler tie (relationships; its lines name no network) in 10 lines at the
+    defaults and 98 at the criminal dial. Also the goal lines written at birth that name the handler (goalFamilies.js
+    ALLEGIANCE cell; some also name the guild): 2 lines in 2 towns, and 20 lines in 15 towns.
+  - Foundry and every public projection: the allegiance is covert (dropped), and npcs' goal and relationships are
+    stripped (publicSafe.js). No players' surface prints a handler.
+- VETO ROW: "a handler is not named where that person leads or sits in another (independent) criminal power of the town".
+  - Defaults: 9 towns. Tree "handled by" lines 10 -> 0, fronts' "handled by" 8 -> 0 (8 towns), ruling three's "through"
+    1 -> 0 (Vedavaram).
+  - Criminal dial: 46 towns. Tree lines 97 -> 0, fronts 40 -> 0 (25 towns), ruling three 0.
+  - A power left with no handler line: 1 (ar28-crime-442 Chrissolimani, The Underground: its "led by" line only).
+  - The person card's line: 0 lines move in 1200 (its own handler-of-the-house test already withheld every independent
+    cross).
+- Proof (CONFIRMED by run):
+  - After: 0 crossed handler lines at every print site, 600 + 600.
+  - dmPowerViewOf's output moves in EXACTLY the 9 and 46 crossed towns and is byte-equal in the other 1145.
+  - houseBacksShownOf is byte-equal in all 1200.
+  - tests/components/handlerNotCrossed.test.jsx covers Uaxachuitz (accb-1204-w3-3), Breitenholz (ar28-create-268, the
+    other class), Vedavaram (ar28-create-430, the ruling three) and Nandahalli (ar28-create-239, kept), the owner's page
+    and the PDF twin, the reader, and a synthetic person card. Red at 63cd7ae2c: 7 of 9.
+  - THE MUTANT RUN (planted, run, reverted by hand), each red: the tree's withholding removed (4); the fronts reading the
+    stored handler (4); the reader testing leaders only (4); the governing power not set apart (2); the ruling three
+    reading the stored handler (1); the person card bypassing the reader (1).
+  - The neighbours green: whoRunsThisTownPanel, peopleRowsApart, patronage, patronageStyledTitle, whoRunsThisTownDm,
+    relationLinesSayTheRecord, bar2PeoplePowers, bar8People, bar8People2, allegianceVeil, hallLineReadsCrime.
+  - The lint family over the new file: the same reds as at 63cd7ae2c and none new. Reds, all others' or the base's:
+    domainAnyCast (systemStateLinesShown.js), factLayers (pdf/lib/headlines.js), mutationCoverageManifest TOTALITY
+    (pdfCure*, headlinesStanding), negativeAssertionAnchor (pdfCure*), seedLoopTotality (pdfCure*),
+    observedShapeReaders (warFaith.generated.js input drift), proseNumerics, proseComposed 20/19, proseCorpusBytes,
+    ruinFilterRoster, siteCoherence C1, sovereigntyLighting, stablePickIds (pdf.headlines), ledgerCitationIntegrity (the
+    ref branch absent).
+  - tests/components is outside the mutation manifest's enumeration, so no row was written.
+  - typecheck:domain has 167 errors, none in a touched file; eslint is clean on the touched files.
+- Stored figures NAMED, not refreshed: none read red. A stored figure that hashes the DM view would move in exactly the
+  9 / 46 towns above.
+
+## AR-13d: NOT BUILT (measured; the STOP fired: over 60 of 600; a NAMED LIMIT)
+
+The chair's unit of 01:17 UTC 2026-12-05 (ACCEPT A's re-read of JOIN-1, its stop 15). Novoichi's PDF p.17 prints "Mages
+govern, and their magic is their claim to rule." over p.18's ruling three: the wizard, the granary keeper, the master
+butcher.
+- The line is the governing row's `desc`: rulingStructure.js's govDescByFaction or govDescByLabel, written at birth. The
+  ruling group is patronage.js :: dmPowerViewOf's rulingThree.
+- The measure: 600 Create births (ar28-create-<i>), and 600 with one of magic, religion, military or economy at 85-95 and
+  the rest 5-50 (ar13d-kinds-<i>). "Outside the kind" is read by the card's own `category` (economy, magic, military,
+  religious, government, other …).
+- A line claims ONE kind governs:
+  - mages: "Mages govern…", "A senate of senior mages governs…";
+  - merchants: "Wealthy merchants hold exclusive power…", "The richest merchant houses … sit as its senate…", "A senate
+    of the wealthiest merchant houses governs…";
+  - soldiers: "Military commanders hold direct political authority…";
+  - clergy: "Senior clergy hold civic authority…";
+  - guild masters: "A consortium of guild masters holds power…", "…most powerful guild masters holds civic
+    authority…", "The guilds govern together…".
+- Shared-authority lines are not counted: "alongside civic governance", "dominate council seats", "decisive influence",
+  "commanders and their allies".
+
+| claim (kind) | Create: printed / a member outside | kinds dial: printed / outside |
+|---|---|---|
+| Mages govern (magic) | 14 / 14 | 36 / 36 (every one at the magic dial) |
+| A senate of senior mages (magic) | 9 / 9 | 12 / 12 |
+| Wealthy merchants, exclusive (economy) | 22 / 22 | 19 / 19 |
+| The richest merchant houses sit as its senate (economy) | 18 / 15 | 14 / 12 |
+| A senate of the wealthiest merchant houses (economy) | 8 / 6 | 8 / 6 |
+| Military commanders, direct authority (military) | 11 / 11 | 11 / 11 |
+| Senior clergy hold civic authority (religious) | 5 / 5 | 11 / 11 |
+| The guild lines (economy or crafts) | 32 / 29 | 32 / 30 |
+| ALL | 119 / 111 | 143 / 137 |
+| without the guild lines | 87 / 82 | 111 / 107 |
+
+- Both counts are well over 60 of 600 (111 and 137; 82 and 107 even without the guild lines). The claim is nearly always
+  false beside the printed group: the ruling three nearly always seats a civic officer (category government), so the
+  cure is not a withholding.
+- Deciding "outside the kind" would also need a new table: one row per claim line naming its kind. Card kinds are already
+  in the record (category, and npcProfile.js's CATEGORY_TO_ARCHETYPE), but the line-to-kind rows are new.
+- NAMED LIMIT, with these counts: the governing row's kind-claim line vs the ruling three it heads. The birth root (how a
+  council is filled) is already on the after-deploy list and is NOT touched. Nothing was written to src.
+
 ## Next
-Every unit ruled is built and pushed; `FAITHCURE DONE` sent to the chair. Nothing pending on this seat.
+Join debts, AR-28 and AR-13d reported; FAITHCURE DONE sent to the chair. Nothing pending on this seat.
