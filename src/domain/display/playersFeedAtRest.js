@@ -6,7 +6,9 @@
  * rules the record already rests on:
  *   - a power stamped hidden: its name is replaced by the record's own phrase with the record's own
  *     function (`publicSafe.js :: hiddenPowerNamesOf`, `maskText`) in every string the entry carries, at
- *     any depth, over the UNION of every member's hidden powers;
+ *     any depth, over the UNION of every member's hidden powers; its id (`realmEntityWeb.js ::
+ *     realmFactionPulseId`) leaves every list that carries it, a field that is it is emptied, and a string
+ *     that holds it holds the record's phrase instead;
  *   - a house hidden at rest in any member: a line naming it is dropped whole, by the page's own
  *     function (`galleryVeil.js :: veilChronicle`, the line handed to it as its `narrativeSummary`) and,
  *     where the house's display name or label is not its name, by the page's own matcher
@@ -19,6 +21,7 @@ import { veilChronicle } from './galleryVeil.js';
 import { namesAnyOf } from './veilWithheld.js';
 import { institutionDisplayName, institutionHouseLabel } from './institutionDisplayName.js';
 import { playersRecordAtRest } from './playersRecordAtRest.js';
+import { realmFactionPulseId } from '../dossier/realmEntityWeb.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -43,11 +46,18 @@ function housesOf(record) {
 export function playersFeedAtRest(entries, members) {
   /** @type {string[]} */
   const hiddenNames = [];
+  /** @type {string[]} */
+  const hiddenIds = [];
   /** @type {Array<(line: string) => boolean>} */
   const drops = [];
   for (const member of members) {
     const own = isRec(member?.settlement) ? member.settlement : {};
     for (const name of hiddenPowerNamesOf(own)) if (!hiddenNames.includes(name)) hiddenNames.push(name);
+    const ps = isRec(own.powerStructure) ? own.powerStructure : {};
+    listOf(ps.factions).forEach((row, index) => {
+      const id = isRec(row) && row.hidden === true ? realmFactionPulseId(String(member?.id ?? ''), row, index) : '';
+      if (id && !hiddenIds.includes(id)) hiddenIds.push(id);
+    });
     const atRest = playersRecordAtRest(own);
     const shown = new Set(housesOf(atRest).map((h) => h.name));
     const forms = housesOf(own).filter((h) => !shown.has(h.name))
@@ -57,8 +67,8 @@ export function playersFeedAtRest(entries, members) {
   }
   /** Every string the entry carries, at any depth, masked by the record's own function. @param {unknown} v @returns {unknown} */
   const mask = (v) => {
-    if (typeof v === 'string') return maskText(v, hiddenNames);
-    if (Array.isArray(v)) return v.map(mask);
+    if (typeof v === 'string') return hiddenIds.includes(v) ? null : maskText(maskText(v, hiddenIds), hiddenNames);
+    if (Array.isArray(v)) return v.filter((x) => !(typeof x === 'string' && hiddenIds.includes(x))).map(mask);
     if (isRec(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mask(x)]));
     return v;
   };
