@@ -5,8 +5,8 @@
  * (`campaign.wizardNews.entries`) is read beside every member's record, so it is read by the same two
  * rules the record already rests on:
  *   - a power stamped hidden: its name is replaced by the record's own phrase with the record's own
- *     function (`publicSafe.js :: hiddenPowerNamesOf`, `maskText`), over the UNION of every member's
- *     hidden powers (the book prints no id of an entry, so the name is the whole of what it prints);
+ *     function (`publicSafe.js :: hiddenPowerNamesOf`, `maskText`) in every string the entry carries, at
+ *     any depth, over the UNION of every member's hidden powers;
  *   - a house hidden at rest in any member: a line naming it is dropped whole, by the page's own
  *     function (`galleryVeil.js :: veilChronicle`, the line handed to it as its `narrativeSummary`) and,
  *     where the house's display name or label is not its name, by the page's own matcher
@@ -55,17 +55,17 @@ export function playersFeedAtRest(entries, members) {
     const namesForm = namesAnyOf(forms);
     drops.push((line) => veilChronicle(atRest, [{ narrativeSummary: line }]).length === 0 || namesForm(line));
   }
-  const mask = (/** @type {unknown} */ v) => (typeof v === 'string' ? maskText(v, hiddenNames) : v);
+  /** Every string the entry carries, at any depth, masked by the record's own function. @param {unknown} v @returns {unknown} */
+  const mask = (v) => {
+    if (typeof v === 'string') return maskText(v, hiddenNames);
+    if (Array.isArray(v)) return v.map(mask);
+    if (isRec(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mask(x)]));
+    return v;
+  };
   return entries
     .filter((e) => {
       const line = `${typeof e.headline === 'string' ? e.headline : ''} ${typeof e.summary === 'string' ? e.summary : ''}`;
       return !drops.some((dropped) => dropped(line));
     })
-    .map((e) => {
-      /** @type {Rec} */
-      const out = { ...e, headline: mask(e.headline), summary: mask(e.summary) };
-      if (Array.isArray(e.reasons)) out.reasons = e.reasons.map(mask);
-      if (typeof e.source === 'string') out.source = mask(e.source);
-      return /** @type {E} */ (/** @type {unknown} */ (out));
-    });
+    .map((e) => /** @type {E} */ (mask(e)));
 }
