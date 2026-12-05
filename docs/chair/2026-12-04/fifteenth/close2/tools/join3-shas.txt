@@ -38,5 +38,8 @@ pick 0b652d881b
 pick 237c63f9fc
 pick 9914b0a4a6
 pick 9e99ec447a
+# FORCED-A (HEADLINES, by ~17:00Z): its picks AFTER the tail's five, sent with the final shas (its leaf prints "Kept although
+# excluded: <house>." and reads userIntentAssessment's structured fields: tests/lint whole on its tip before the join).
+pick TBD
 # the two docs commits after the tail (86eea5407d CL-WORDINGS.md, 25c595fed2 M1-CULTURE-LEAKS.md) stay OFF the line (the chair,
 # 14:03Z: working papers with unpicked parents; the PR points the owner at them on lane/headlines-2026-12-04).
