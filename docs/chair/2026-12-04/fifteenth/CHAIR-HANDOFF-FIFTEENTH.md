@@ -1940,3 +1940,11 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   cost this session a large block of context. Next time: a small limit, or a subagent.
 - Tips at this check-in: close line 099493047; tie-veil 0a47aa8e6 (PAGE-CURE has pushed, not yet
   reported); FAITH-CURE 63cd7ae2c (AR-28 in build); PDF-CURE as above.
+
+## 01:49 UTC on 2026-12-05: AR-14e ruled (a), conditional on a measure
+
+PDF-CURE stopped AR-14e at its third condition: the 14 false "workshop" printings are NOT the fallback cases (`craftInstitutionFill` is a grammar test, not a craft test). My assumption was wrong; the stop saved a wrong cure (it would have dropped 6 true glassworks lines and kept 12 false ones). Facts over 600 towns: 33 printings; garrison 7, fortification 4, caravan_trade 3 are the 14 non-workshops; leather, leather_goods, smelting, furs_north 13 and glass_print 6 are the 19 true ones.
+
+Ruling: the stop is NEW ON THE RELEASE (production prints the sentence in 0), so under the closed list it is cured if the cure is contained. Option (a): the STALLED pool (DS-GEN-18) in `src/domain/display/stateProse/generalStateProse.js :: stalledChain` reads only a chain whose need family is a craft family, from the field the chain already carries. Conditions: the needLabel split measured first and clean (14 out, 19 in); the need family a stable field on every chain; the paragraph reads whole with the sentence withheld (two of the 14 quoted before and after); no new words; the 19 true lines byte-equal. Any condition failing: STOP, and the 14 of 600 (2.3%) become a named limit with PDF-CURE's join sha staying 2dfac1f63c.
+
+PDF-CURE's branch `lane/pdf-cure-2026-12-04` stands at 2dfac1f63c (AR-27 6dfa77c10d, AR-7c d0c22376be, AR-14d named not built). CLOSE 2 does not merge it until PDFCURE DONE.
