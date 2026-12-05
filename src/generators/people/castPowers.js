@@ -471,24 +471,11 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
     }
     // FAITH-CURE D-4 (b) (the owner's word of 2026-12-05, "fix those 10 before the release"; the chair's ruling (b); vetoable
     // by the owner): a governing power whose line claims ONE kind (D-1's table, powerStrata.js :: claimedKindsOf) and whose
-    // three, dealt as above, hold fewer than two of that kind (by the card's category, ofClaimedKind: D-1's own reading)
-    // takes its own members of the kind (heaviest house first) into its non-kind ROLLED seats, from the third upward, as far
-    // as its members allow: never a seat a floor gave (the seat's first, the ruler's kind, the landmark: castPowers I-5, a
-    // law; the chair's floor ruling). A three already mostly of the kind is untouched (no draw above moves). Here, before a
-    // rank is written and before the importance band below reads it, so every later draw is made from these seats.
-    const claimed = isGoverning && rulerRow ? claimedKindsOf(rulerRow.desc) : null;
-    if (claimed && chosen.length > 1 && chosen.filter((m) => ofClaimedKind(m.card, claimed)).length < 2) {
-      const kin = remaining.filter((m) => ofClaimedKind(m.card, claimed) && !m.card.institution?.veiled)
-        .sort((x, y) => ((y.weight ?? 0) - (x.weight ?? 0)) || (y.share - x.share) || (x.at - y.at));
-      let need = 2 - chosen.filter((m) => ofClaimedKind(m.card, claimed)).length;
-      for (let seat = chosen.length - 1; seat >= Math.max(1, floored) && need > 0 && kin.length; seat--) {
-        if (ofClaimedKind(chosen[seat].card, claimed)) continue;
-        const into = /** @type {Member} */ (kin.shift());
-        remaining.splice(remaining.indexOf(into), 1, chosen[seat]);
-        chosen[seat] = into;
-        need--;
-      }
-    }
+    // three, dealt as above, hold fewer than two of that kind takes its own members of the kind into its non-kind ROLLED seats
+    // (never a seat a floor gave: castPowers I-5, a law; the chair's floor ruling). The pass is councilOfTheKind.js ::
+    // seatTheClaimedKind (its own module, so a reader counts what it did: the chair's U-ARM ruling). Here, before a rank is
+    // written and before the importance band below reads it, so every later draw is made from these seats.
+    seatTheClaimedKind(chosen, remaining, isGoverning && rulerRow ? claimedKindsOf(rulerRow.desc) : null, floored);
     chosen.forEach((m, i) => {
       const membership = m.card.memberships.find((x) => x.power === power);
       if (membership) membership.rank = /** @type {1 | 2 | 3} */ (i + 1);
@@ -765,4 +752,5 @@ function memberOrJoin(houseKey, power, pool, remaining, all) {
   remaining.push(member);
   return member;
 }
-import { claimedKindsOf, ofClaimedKind } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE D-4: D-1's one reading of the claim; at the end, so no cited line moves
+import { claimedKindsOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE D-4: D-1's one reading of the claim; at the end, so no cited line moves
+import { seatTheClaimedKind } from './councilOfTheKind.js'; // FAITH-CURE D-4: the pass, counted by its reader (U-ARM)

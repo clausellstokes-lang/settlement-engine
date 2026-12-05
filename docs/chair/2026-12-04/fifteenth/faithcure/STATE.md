@@ -835,5 +835,63 @@ holds; a LAW, kept green and untouched).
   both (src/pdf/lib/headlines.js coveragePct on foodBalance: shape #3, the headlines lane's). Run in two trees AT ONCE
   these walkers interfere (each tree's results swapped arms); the comparison is read from the one-at-a-time run.
 
+## THE FAITH DEBTS (the chair, 2026-12-05: two debts of this lane found by the rehearsal join's lint run; built, two commits)
+
+- domainAnyCast: D-3b's door and the dossier search carried 5 any-casts (npcInteriorityRead.js 4, dossierSearch.js 1)
+  against an allowance of 0. The TYPES are cured (722aa97644): a GoalCard typedef and Record<string, unknown> reads; no
+  allowance row, no baseline edit. domain-strict and the full typecheck ratchet sit at their ceilings (1113 / 167).
+- mutationCoverageManifest: rationale rows for tests/lint/goalPrintSites.walker.test.js and
+  tests/generators/people/councilSeatsOfTheKind.test.js, each with its mutants executed red (b59c6fc474).
+
+## PART (2): THE FIXTURES RE-KEYED BY IDENTITY, AFTER THE FLOOR FIX (the chair's D-4 FLOOR ruling (2))
+
+Each test below was green at the pre-D-4 base f4a1ca6d2b and red at the floor fix, and is green again with its own
+mutant red on the new fixture:
+- handlerNotCrossed (Vedavaram, the ruling three's "through"): over 1800 births at the pre-D-2 base (create 0-1199, crime
+  0-599) Vedavaram is the only town whose ruling three seat an agent with a crossed handler. Kept, in the saved-town form:
+  SEATS_BEFORE_D2 restores the saved third seat (Daksha Nair; Mohan Desai unseated) with its importance and structural rank.
+  Mutant: the DM view names every stored handler (patronage.js :: shownHandlerOf), red.
+- blocLineSharedPower B3: rr3-town-under_siege-port-0 (Dharmagarh) draws no bloc tie; the same class's
+  rr3-town-under_siege-port-6 (Hupo) prints it for a pair sharing a power. Mutant: the "shared power" word never granted,
+  red on all three guard towns.
+- goals I-13: its seed set widened from 3 towns to 4 (the bar of more than 20 compared is kept, not lowered). Mutant: the draw
+  keyed by position, not by the card (goals.js), red.
+- tailTies4Batch2: r2r-city-24's Citadel row moves to r2r-city-33; r2r-city-13's Garrison and city-watch rows move to
+  r2r-city-585 (the pair in one town; r2r-city 0-584 searched). Mutant: the three office lines put back, red on all three.
+- personRenameGuardWide K12-S32: Qingan (dp-town-2)'s re-dealt ties print the factor's bracketed possessive ("Masao Deng
+  the warehouse factor's hours"); the expectation states that form beside the full name, exactly. Mutant: the cascade keys
+  no production-shaped edge (EDGE_END_KEYS without npc1Id / npc2Id), red.
+- personRenameHeldForms K12-S2: dp-town-2 no longer prints the brewer's possessive; re-keyed to the lowest dp-town that
+  holds the case, Markazmahal (dp-town-297: two Dalila al-Wahabis). Mutant: the shield knows no other printed form
+  (personShieldsOf's forms emptied), red. (K12-S5, red at the base, is green at the tip on the re-dealt ties.)
+- personRenameReachesSentences K12-S3 (the chair's ruling (A)): no born carrier at the tip over dp-city 0-599, dp-town and
+  dp-metropolis 0-199, r2r-city and r2r-town 0-299, r2r-metropolis 0-149; dp-city-78 kept in the saved-town form (tie 5's
+  description, tension and prose variant as the pre-D-4 record held them). Mutant: the later-mention step removed, red.
+  (K12-S1 in the same file is red at the base and stays red: not this lane's.)
+- goalSentencesOnceInTown (u) (the chair's U-ARM RULED 2): D-4's set-aside, the sibling of 117-5 (C). The pass moved into
+  its own module (src/generators/people/councilOfTheKind.js :: seatTheClaimedKind, which returns the seats it moved;
+  births byte-equal over all 125 moved towns), spied by the test. A town whose roster is not d3937c3f8's is a stray except on
+  a withholding land or where the pass moved a seat in that birth; there it is counted and must hold the same card SET as at
+  f4a1ca6d2b (tests/fixtures/roster-sets-f4a1ca6d2b.json, NEW, recorded once by tests/fixtures/rosterSets.mjs;
+  goal-hashes-d3937c3f8.json byte-untouched, asserted by its sha256). FOUND: the pass moved a seat in 21 of the 300 law-1
+  towns; 18 set aside (town 10, city 8), 3 also on a withholding land (town 12, 38; city 19) counted under the land's 16;
+  (u) read on 266. Bounds: exactly 18, at least 264 read, the land's 20. Planted cases (i)-(iv) red in memory; the pass
+  reporting nothing reds the arm (4 tests).
+
+THE U3 LIST (the executed-corpus registers, not re-taken in this lane; frozen -> live at the tip):
+- writerReach: shapes 1748 -> 1746; DARK "weakness on osr001:npc_stone_quarry" and "weakness on osr004:npc_banking_houses"
+  (instance rows of npcAgency's npcStates[].weakness, 227 already banked); banked "weakness on osr004:npc_town_crier" no
+  longer written.
+- newsHeadlineContract and newsVoiceContract: Wizard News introductions 424 -> 421.
+- observedShapeReaders' executed corpus: wizardNewsAccumulatedEntries 2661 -> 2647, FinalEntries 422 -> 419, Unique 424 -> 421.
+- proseFamilyContract: scalarRows 38587 -> 38417 (and the Wizard News figures above).
+- poolDominance: a new drawn pool, NPC_STRUCTURE.magic__stable__subordinate (one entry; a finding, measured below).
+- proseWiringCensus: producerIndexFiles 1505 -> 1506 (the new src file councilOfTheKind.js); its door writes the file whole.
+
+SEAT LAW 1 (the chair's question): `_seatLawVersion` 2 lights the seat-holder train (seatLaw.js :: seatsByHolder: the holder's
+band, standing, coup and strata readers); a town saved under law 1 keeps law 1 on every regen (withRecordSeatLaw). D-4's pass
+reads no seat law, so it acts under law 1, and a user's "Regenerate a section" for people (generateSettlementPipeline.js ::
+regenNPCsPipeline -> enrichNpcCoherence -> rankPowers) re-deals a saved law-1 town's council through it.
+
 ## Next
 D-1, D-2, D-3, D-3b and D-4 (b) built; the branch's tip goes to the chair for the join.
