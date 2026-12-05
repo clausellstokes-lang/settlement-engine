@@ -304,6 +304,9 @@ Each is true at the line's tip and is not cured in this release.
 8. **The Viability Outlook's "keeps order"** prints beside a printed "Unsafe" in 1 of 700 towns, the same on your page and the shared one. Production prints the fact in none.
 9. **The PDF's contents skip from section 15 to 17** where section 16 does not print (cosmetic).
 10. [CHAIR: struck: the "one kind governs" limit is cured as D-1 (655ed72a5d); renumber and move to section 4.3 at the third join.]
+11. **The stability line on a shared page** can say more about a town than the rest of that page shows (5 of 700 towns at the create dials; none at the defaults). Production is the same. Your decision of 2026-12-05: it stays for this release. First after the deploy: a switch for whether players see the stability line.
+12. **The contenders for the seat on a shared page** are listed as the engine computes them from your full record. Your decision of 2026-12-05: it stays for this release. After the deploy: the generator's rule for who contends.
+13. [CHAIR: one unprinted attribute of a disguised power is still served because the page keys on it; wording from PAGE-CURE's DONE, the guarantee side only.]
 
 Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b), and the raw "Active threat:" key on your own page (cured as AR-25c). NL-7 was never opened (AR-7b built).
 
