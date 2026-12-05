@@ -2,8 +2,10 @@
 /**
  * refusedForcesShown.test.jsx — FORCED-A (2) (the chair's ruling of 2026-12-05 on the owner's question): A HOUSE THE USER
  * REQUIRED AND THE WORLD REFUSED IS SAID ON THE OWNER'S INSTITUTIONS TAB, read from the record's own judgment (the one the
- * history page prints), with the reason only where the record states it; a players' page prints none of it.
- * On FAITH's shapes: a forced Wizard's tower where magic does not exist; a forced Shipyard on plains with a road route.
+ * history page stores), with the reason only where the record states it; and a house excluded that a tier-keyed require
+ * kept is said as kept. A players' page prints none of it.
+ * On FAITH's shapes: a forced Wizard's tower where magic does not exist; a forced Shipyard on plains with a road route; and
+ * P2, a tier-keyed require beside an `all::` exclude of the same house.
  */
 import React from 'react';
 import { describe, it, expect, afterEach, beforeAll } from 'vitest';
@@ -33,6 +35,10 @@ beforeAll(async () => {
   T.magic = forced('forced-a-magic-0', "Wizard's tower", { magicExists: false });
   T.ship = forced('forced-a-ship-0', 'Shipyard', { terrainType: 'plains', tradeRouteAccess: 'road' });
   T.placed = forced('forced-a-placed-0', "Wizard's tower", { magicExists: true });
+  T.kept = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city', magicExists: true, _institutionToggles: {
+    [`city::${shelfOf('city', "Wizard's tower")}::Wizard's tower`]: { require: true },
+    [`all::${shelfOf('city', "Wizard's tower")}::Wizard's tower`]: { allow: false, require: false, forceExclude: true },
+  } }), null, { seed: 'forced-a-kept-0', customContent: {} });
   T.plain = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }), null, { seed: 'forced-a-plain-0', customContent: {} });
 }, 300000);
 afterEach(() => cleanup());
@@ -40,19 +46,26 @@ afterEach(() => cleanup());
 describe('FORCED-A (2): a refused force is said on the owner\'s Institutions tab', () => {
   it('THE LEAF: each refused house, from the record\'s judgment, with the reason the record states', () => {
     expect(T.magic.institutions.some((/** @type {any} */ i) => i.name === "Wizard's tower"), 'anti-vacuity: the world refused it').toBe(false);
-    expect(refusedForcesOf(T.magic)).toEqual([{ name: "Wizard's tower", reason: 'magic', line: "Not placed: Wizard's tower. This world has no working magic." }]);
+    expect(refusedForcesOf(T.magic)).toEqual([{ name: "Wizard's tower", kind: 'notPlaced', reason: 'magic', line: "Not placed: Wizard's tower. This world has no working magic." }]);
     expect(T.ship.institutions.some((/** @type {any} */ i) => i.name === 'Shipyard'), 'anti-vacuity: the world refused it').toBe(false);
-    expect(refusedForcesOf(T.ship)).toEqual([{ name: 'Shipyard', reason: 'water', line: 'Not placed: Shipyard. This settlement has no sea access.' }]);
+    expect(refusedForcesOf(T.ship)).toEqual([{ name: 'Shipyard', kind: 'notPlaced', reason: 'water', line: 'Not placed: Shipyard. This settlement has no sea access.' }]);
+    // P2: the tier-keyed require kept the house the `all::` key excluded; said once, as kept
+    expect(T.kept.institutions.some((/** @type {any} */ i) => i.name === "Wizard's tower"), 'anti-vacuity: the require kept it').toBe(true);
+    expect(refusedForcesOf(T.kept)).toEqual([{ name: "Wizard's tower", kind: 'kept', reason: null, line: "Kept although excluded: Wizard's tower." }]);
     // a force the world honoured, and a town with no force: nothing to say
     expect(T.placed.institutions.some((/** @type {any} */ i) => i.name === "Wizard's tower"), 'anti-vacuity: the force was honoured').toBe(true);
     expect(refusedForcesOf(T.placed)).toEqual([]);
+    // THE CHAIR'S QUESTION (measured): the owner takes a placed required house off the roster AFTER the birth (an event's
+    // removal, domain/events/mutateEntities.js): the line is the bare one, since the world's law admits the house here
+    const removed = { ...T.placed, institutions: T.placed.institutions.filter((/** @type {any} */ i) => i.name !== "Wizard's tower") };
+    expect(refusedForcesOf(removed)).toEqual([{ name: "Wizard's tower", kind: 'notPlaced', reason: null, line: "Not placed: Wizard's tower." }]);
     expect(refusedForcesOf(T.plain)).toEqual([]);
     expect(refusedForcesOf(null)).toEqual([]);
     expect(Object.keys(REFUSED_FORCE_REASONS)).toEqual(['magic', 'water', 'law']);
   });
 
   it('THE OWNER\'S PAGE says it once, beside the houses; A PLAYERS\' PAGE (the party link\'s record, and the tab as shared) says none of it', () => {
-    for (const [town, line] of /** @type {Array<[any, string]>} */ ([[T.magic, "Not placed: Wizard's tower. This world has no working magic."], [T.ship, 'Not placed: Shipyard. This settlement has no sea access.']])) {
+    for (const [town, line] of /** @type {Array<[any, string]>} */ ([[T.magic, "Not placed: Wizard's tower. This world has no working magic."], [T.ship, 'Not placed: Shipyard. This settlement has no sea access.'], [T.kept, "Kept although excluded: Wizard's tower."]])) {
       const owner = render(<InstitutionsTab settlement={town} />);
       expect(owner.getByTestId('institutions-refused-forces').textContent).toBe(line);
       cleanup();
@@ -60,7 +73,7 @@ describe('FORCED-A (2): a refused force is said on the owner\'s Institutions tab
         const players = render(<InstitutionsTab settlement={shared} publicDossier />);
         expect(players.getByTestId('institutions-stack'), 'anti-vacuity: the players\' page renders its houses').toBeTruthy();
         expect(players.queryByTestId('institutions-refused-forces')).toBeNull(); // anchored: the stack above is the same render
-        expect(players.container.textContent.includes('Not placed:')).toBe(false); // anchored: the stack above is the same render
+        expect(/Not placed:|Kept although excluded:/.test(players.container.textContent)).toBe(false); // anchored: the stack above is the same render
         cleanup();
       }
     }
