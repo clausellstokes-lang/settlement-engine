@@ -1583,3 +1583,22 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - Named by the seat, count not yet given: DS-ECO-10's {good} is filled from the record's first export,
   not from the printed list. To ask for its count with JOIN-1's report.
 - CLOSE 2 is starting JOIN-1.
+
+### 00:37 UTC on 2026-12-05 — THE OWNER: "I reapprove all size signatures" (his words, in the chat)
+
+- Before it he asked "Where are we with everything?"; answered in full in the chat first (rule 41).
+- **His signature, verbatim: "I reapprove all size signatures".** How the chair applies it, said to him
+  in the chat in the same breath so he can narrow or widen it:
+  - the signed figures stand: first paint raw 1,215,782 / gzip 388,662 / Brotli 326,136; engine chunk
+    938,476; generation worker 2,761,290;
+  - the FINAL measure is taken at JOIN-2. If each of the five figures is no more than 1,024 raw bytes
+    over its signed figure, his re-approval covers it: the size register is re-recorded at the measured
+    figures by its own door, U3 may start on the chair's word without waiting for him, and the exact
+    figures are reported to him;
+  - if any figure is more than 1,024 raw bytes over, it goes back to him with its cause before
+    anything is refreshed.
+- This reading is the chair's, not his words: he signed "all size signatures"; the 1,024-byte bound is
+  the early-stop bound the chair had already set. Last measured: first paint 92 raw bytes over, engine
+  chunk and worker 12 over, before tonight's later units.
+- Sent to CLOSE 2. U3 still waits for the chair's go (the security reader's confirmation of JOIN-2 and
+  the acceptance readers' stops come first).
