@@ -2867,3 +2867,11 @@ Seats at this hour: buy/hire RUNNING (its summary: building commit 5; 600/600 bi
 - RULED, row 19: "Civic licensing" licenses trades, not building; "Building permits" stays at the City hall and yields only beside a stored "Permit applications".
 - RULED, the seat's one rule (a house gives a derived row only where the handed record prints a row of its own under it; a criminal row only beside a criminal row of its own): accepted for the players' page. For the owner's page it goes to a measure: where the guard alone costs any row more than 5 towns in a size, the owner's page drops the guard and the players' page keeps it, pinned by a test both ways. The seat reports the table inside "BH BUILT".
 - The security reader holds BH-5 in its queue behind ROUTES 3, to start on "BH BUILT <sha>": named or implied hidden houses, presence and absence as a tell, served record only, the two audiences not crossing.
+
+### 09:36 UTC on 2026-12-05: the security reader on MS-1 ROUTES 3 (pdf-cure d4115c37f5): STANDS
+
+- Executed in Node against 0264b4c88c on the party link's page record at the resting veil, 1,000 births.
+- The public rail's "It survives by" row is handed the exports the page prints: it moved on 142 of 1,000 (e.g. Kallikastro now reads "what the land yields, on a moderate footing."). The guarantee: the rail names no export the page withholds (0 of 1,000), and its other six rows carry no name the veil withholds (0 of 1,000, tested against every export, import, local good, chain output, house name, income row and power name that prints only with the veil lifted).
+- The price list's imports: 5,611 quotes, 0 beyond the page's printed imports; 156 towns moved, every list a subset of the old in order; 0 quotes where a siege stops trade.
+- The guide's caravan test: 0 of the reader's 1,000 moved. The chain cell reads the card's own reader; its yield word now reads the same printed chain (12,984 printed chains).
+- The reader holds BH-5 queued, to start on "BH BUILT <sha>".
