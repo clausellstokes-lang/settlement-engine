@@ -12,24 +12,16 @@ buyhire 1c1efc497
 pdf TBD
 # FAITH FINAL (verified on origin by the chair): the WHOLE lane, D-1..D-4 FLOOR, its lint debts, fixtures, STATE. D-4 MOVES
 # births in the towns its pass re-deals: the births moved are counted against the pass's own count (fam-d4 in scratch).
-faith d52c329a79
+# (A), the joiner's choice (the chair, "LINE-REDS PUSHED"): the faith merge takes FAITH-CURE's lane/line-reds-2026-12-05 at
+# b75a4fbc93, exactly seven commits on the faith final d52c329a79 (two source lines' imports, the soak's deity fixture, five test
+# files, one docs line). One merge, a superset of faith; the same one conflict (writer reach); the original shas kept.
+faith b75a4fbc93
 # linereds-ties (HEADLINES; lane/line-reds-ties-2026-12-05, tip 1b662c5083, cut from 449d54a17e; the chair verified it on
 # origin): AR-24's three tie reds re-keyed, test-only (bar3PeopleTies, tailTies2Batch1). 17/17 green on the line's tip and on
 # faith's tip with both picked; placed right after the faith merge.
 pick d5c9343d23
 pick 1b662c5083
-# linereds (FAITH-CURE's seven; lane/line-reds-2026-12-05): STILL LOCAL. Uncomment the seven, in this order, ONLY on the
-# chair's "LINE-REDS PUSHED", and delete the TBD line below. Six are test / instrument / docs; c428b1205e is SOURCE (F31:
-# two imports re-broken onto their own lines in src/generators/power/factionStanding.js and claimStanding.js; births
-# byte-equal).
-#pick 046987a8e7
-#pick 14d67c44ae
-#pick 74cb201c54
-#pick e685060380
-#pick c428b1205e
-#pick 34bee9c2d9
-#pick b75a4fbc93
-pick TBD
+# linereds (FAITH-CURE's seven) ride the faith merge above (A): no picks here.
 # GUARD-LINE (PAGE-CURE, lane/guard-line-2026-12-05 from 449d54a17e; display only): joins when built and read.
 guardline TBD
 # HEADLINES' FLOOR (final): D-9a, D-9b, CL-2, CL-2's test debt. CL-3a 807f514fd7 is OUT. A TAIL (CL-3a re-keyed, CL-3b)
