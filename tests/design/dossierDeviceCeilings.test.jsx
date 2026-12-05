@@ -306,12 +306,12 @@ beforeAll(async () => {
 
 describe('the dossier\'s devices (boxes, left stripes, pills, bars, sizes of writing) only ever fall, per town, page state and routed tab', () => {
   test('every routed tab produced a cell, and the city\'s owner page counts boxes on Economics (the counter is not blind)', () => {
-    for (const t of TOWNS) {
-      for (const [state, cells] of Object.entries(now[t.seed])) {
-        for (const [tab, cell] of Object.entries(cells)) expect(Array.isArray(cell), `${t.seed} / ${state} / ${tab}: no mount for a routed tab`).toBe(true);
-        expect(Object.keys(cells).length, `${t.seed} / ${state}`).toBeGreaterThan(10);
-      }
-    }
+    // Every town and page state is read before one assertion, so a failure names them all (not the first alone).
+    const missing = TOWNS.flatMap((t) => Object.entries(now[t.seed]).flatMap(([state, cells]) => [
+      ...Object.entries(cells).filter(([, cell]) => !Array.isArray(cell)).map(([tab]) => `${t.seed} / ${state} / ${tab}: no mount for a routed tab`),
+      ...(Object.keys(cells).length > 10 ? [] : [`${t.seed} / ${state}: only ${Object.keys(cells).length} tabs`]),
+    ]));
+    expect(missing).toEqual([]);
     expect(now['look-city'].owner.economics[0]).toBeGreaterThan(0);
   });
   test('no cell rose above its record, and every fall is banked in the record', () => {
