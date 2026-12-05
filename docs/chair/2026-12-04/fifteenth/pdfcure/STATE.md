@@ -422,3 +422,10 @@ Done; CLOSE 2 takes this tip last at the join.
   after; mutants: the record's list read again (red), the slot not passed (red). No wording changed. Stored figure NAMED,
   not refreshed: the wiring census's stamp of `economyStateProse.js` (census 2914d7d5a7c2). The walkers red at this tip are
   the same 14 with and without D-8 (diffed).
+- AR-14e DEBTS (this seat's own, found running the wider walker set over D-8): `proseDrawnAnchors` (the AR-14e test's 3
+  literal state-prose anchors) and `tuningRegister` (`craftWorkshopLine.js`'s WORKSHOP_VID, one unregistered named
+  constant, 541 -> 542). Cured: the anchors computed through `tests/helpers/drawnProse.js :: variantByVid` (the workshop
+  member vid 5, the members taken vid 8); the vid carried as an id record, `WORKSHOP_LINE = { blockId, poolKey, vid }`
+  (no ceiling raised). Both walkers green; the test green, the inverted-craft mutant red (3 of 4); behaviour byte-equal.
+  Red before AR-14e (measured at 2dfac1f63c), not this seat's: proseComposed, proseWiringCensus (2), ruinFilterRoster,
+  the projection's shift register.
