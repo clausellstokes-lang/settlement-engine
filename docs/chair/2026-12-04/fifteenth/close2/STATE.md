@@ -207,7 +207,11 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
 - One reader in economyDeskRead (exportPostureShown); test economyPostureShown red at 8808df471 (2/3), mutant killed; the
   76 files reading the desk: reds only of the 60 (the prose manifest's red diff identical as printed); typechecks;
   lint = the line's four + the census LAST. NAMED: {good} in DS-ECO-10 fills from the record's first export
-  (leadingGoodNoun), not the printed list.
+  (leadingGoodNoun), not the printed list; MEASURED at JOIN-1 (099493047): it fills in 0 of 600 (all 142 distinct export
+  labels are capitalised and bareCommonFill refuses them), so 0 of 600 sentences name a good the page does not print.
+- FOR THE VETO ROW AND THE KNOWN LIMITS (the chair's words): a saved town keeps its stamped sentence on the shared page
+  until its owner next saves it; until then the owner's live page and the shared page can differ in those towns. No
+  stored record is re-stamped.
 
 ### the stop that preceded it
 - The economy desk's posture is stamped into saved records: every owner save composes the desk into publicProse
