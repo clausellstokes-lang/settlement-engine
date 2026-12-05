@@ -219,3 +219,5 @@ this file were re-read.
   about 17:55 my word on the ruling sent by message only (nothing of it is written here).
   About 17:58 the chair accepted that word, named a limit, and corrected one word of my twin's recipe (my harness already
   read it right); about 18:01 my word on the limit sent by message only (nothing of it is written here).
+  About 18:05 the chair's notice ahead of a build; about 18:06 one correction to it sent by message only (nothing of it is
+  written here). Owed when it lands: that build, by execution.
