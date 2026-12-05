@@ -55,8 +55,6 @@ const WRITERS = Object.freeze({
   'src/lib/structuralFingerprint.js': ['COPIES', 1, 'the fingerprint\'s good ids'],
   'src/pdf/lib/viewModel.js': ['COPIES', 1, 'the PDF view model'],
   'src/pdf/lib/viewModelBodySlices.js': ['COPIES', 2, 'the PDF view model\'s economics slice'],
-  'src/pdf/sections/EconomicsTrade.jsx': ['COPIES', 1, 'a prop: the record\'s list handed to a section'],
-  'src/pdf/sections/SupplyChainFlow.jsx': ['COPIES', 4, 'props: the record\'s list handed down the flow'],
   'src/components/compendium/SupplyChainsManager.jsx': ['COPIES', 2, 'the Compendium\'s props'],
   'scripts/audit/religion-coup-soak.mjs': ['FIXTURE', 1, 'a soak\'s hand-built town'],
   'scripts/audit/religion-plane-soak.mjs': ['FIXTURE', 3, 'a soak\'s hand-built towns'],
