@@ -569,7 +569,11 @@ describe('bounded migration rehearsal plan', () => {
       from: 216,
       to: 216,
       expectedObjects: [
+        { kind: 'function', name: '_gallery_power_event_types' },
+        { kind: 'function', name: '_gallery_power_label' },
         { kind: 'function', name: '_gallery_hidden_power_names' },
+        { kind: 'function', name: '_gallery_mask_forms' },
+        { kind: 'function', name: '_gallery_mask_strings' },
         { kind: 'function', name: '_gallery_public_chronicle_json' },
         { kind: 'function', name: 'get_gallery_dossier' },
         { kind: 'function', name: 'get_gallery_map' },

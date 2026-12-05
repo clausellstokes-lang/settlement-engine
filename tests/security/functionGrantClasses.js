@@ -27,7 +27,8 @@
  * _party_link_served(settlements) (revoked from public, anon and authenticated; it runs inside get_unlisted_dossier
  * and the trigger, both SECURITY DEFINER) and the trigger function _party_live_stamp() (revoked likewise). LIVE BUILT 4:
  * + 2 NOBODY, _party_live_base(settlements) and _party_live_within_bounds(jsonb) (revoked likewise; the trigger calls them).
- * LOG-MASK (2026-12-05): + 2 NOBODY, by hand: migration 216 creates _gallery_hidden_power_names(jsonb) and
+ * LOG-MASK (2026-12-05): + 6 NOBODY, by hand: migration 216 creates _gallery_power_event_types(), _gallery_power_label(text),
+ * _gallery_hidden_power_names(jsonb), _gallery_mask_forms(text[]), _gallery_mask_strings(jsonb,text[]) and
  * _gallery_public_chronicle_json(jsonb,jsonb), each revoked from public, anon and authenticated; they run only inside the
  * SECURITY DEFINER gallery reads get_gallery_dossier and get_gallery_map.
  */
@@ -92,6 +93,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_chronicle_entry(jsonb)": 'NOBODY',
   "_gallery_chronicle_json(jsonb)": 'NOBODY',
   "_gallery_hidden_power_names(jsonb)": 'NOBODY',
+  "_gallery_mask_forms(text[])": 'NOBODY',
+  "_gallery_mask_strings(jsonb,text[])": 'NOBODY',
+  "_gallery_power_event_types()": 'NOBODY',
+  "_gallery_power_label(text)": 'NOBODY',
   "_gallery_public_chronicle_json(jsonb,jsonb)": 'NOBODY',
   "_gallery_dm_full_json(jsonb)": 'ANYONE',
   "_gallery_map_backdrop(jsonb)": 'ANYONE',

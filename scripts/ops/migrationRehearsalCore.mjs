@@ -1020,10 +1020,11 @@ export const MIGRATION_WAVES = Object.freeze([
     from: 216,
     to: 216,
     purpose: '216 — the event log is served with the same mask as the record: a hidden power\'s name is replaced '
-      + 'by the same phrase in every line. Two helpers closed to every client role, '
-      + 'public._gallery_hidden_power_names(jsonb) and public._gallery_public_chronicle_json(jsonb, jsonb), and two '
-      + 'readers re-stated by create or replace from their latest bodies with one line each: public.get_gallery_dossier '
-      + '(204\'s body; its chronicle column) and public.get_gallery_map (088\'s body; each member\'s chronicle). Read '
+      + 'by the same phrase in every line. Six helpers closed to every client role (the power events, the printed '
+      + 'form, the hidden names, the mask forms, the string mask, the masked projection), and two readers re-stated by '
+      + 'create or replace from their latest bodies: public.get_gallery_dossier (204\'s body; its chronicle line) and '
+      + 'public.get_gallery_map (088\'s body; each member\'s chronicle, served only for a member canon by 105\'s own '
+      + 'condition, and one line naming the member\'s campaign state). Read '
       + 'projections only: no table, no column, no policy, no row and no stored data; create or replace keeps every '
       + 'grant. DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
     rollback: Object.freeze({
@@ -1031,13 +1032,17 @@ export const MIGRATION_WAVES = Object.freeze([
       reason: [
         FORWARD_ONLY_REASON,
         'Its own @rollback annotation spells the whole reversal: re-apply 204\'s body of get_gallery_dossier and 088\'s '
-        + 'body of get_gallery_map verbatim, then drop the two helpers — which is why 216 classifies as '
+        + 'body of get_gallery_map verbatim, then drop the six helpers — which is why 216 classifies as '
         + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed on reversal: no function '
         + 'holds state and no row was written.',
       ].join(' '),
     }),
     expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_gallery_power_event_types' }),
+      Object.freeze({ kind: 'function', name: '_gallery_power_label' }),
       Object.freeze({ kind: 'function', name: '_gallery_hidden_power_names' }),
+      Object.freeze({ kind: 'function', name: '_gallery_mask_forms' }),
+      Object.freeze({ kind: 'function', name: '_gallery_mask_strings' }),
       Object.freeze({ kind: 'function', name: '_gallery_public_chronicle_json' }),
       Object.freeze({ kind: 'function', name: 'get_gallery_dossier' }),
       Object.freeze({ kind: 'function', name: 'get_gallery_map' }),

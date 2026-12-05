@@ -8,37 +8,82 @@
 -- 'an unseen interest' (the client's publicSafe.js :: HIDDEN_POWER_MASK). The log is projected beside the
 -- record by _gallery_chronicle_json (032), which this file leaves as it stands.
 -- THE CHANGE:
---   (1) public._gallery_hidden_power_names(jsonb): the root branch's list of a record's hidden powers'
---       names (each row stamped `hidden` true, its `faction` as a string that is not blank by the root
---       branch's own class), each once, longest first and then by code point, so a longer name is masked
---       whole before a shorter one inside it and the client twin replaces in the same order.
---       Closed to every client role (it runs inside the SECURITY DEFINER readers below).
---   (2) public._gallery_public_chronicle_json(entries jsonb, record jsonb): 032's projection of the log,
---       then every string it lets out (but an `id`, as the record keeps its ids) with each name of (1),
---       read from `record`, replaced by the phrase. A null record, or one with no hidden power, returns
---       032's projection unchanged. Closed to every client role.
---   (3) public.get_gallery_dossier: 204's body (the latest), by create or replace, but for ONE line: its
---       `chronicle` column is (2) over the log with the record the row's `data` projection is built from
---       when that projection is the public sanitizer's (`gallery_share_dm` false); when the owner shares
---       the DM view the record is served unmasked and so is the log (null record). Grants kept.
---   (4) public.get_gallery_map: 088's body (the latest), by create or replace, but for ONE line: each
---       member's `chronicle` is (2) over its log with the member's own `data` (its sanitizer's input).
---       Grants kept.
---   The client twin: src/domain/display/publicSafe.js :: maskChronicleHiddenNames (the same names, the
---   same order, the same phrase).
+--   (1) public._gallery_power_event_types(): the events whose line names a power by its raw `event.targetId`: the
+--       four whose target roster is the powers (CHANGE_RULING_POWER, EXPOSE_CORRUPTION, IMPAIR_FACTION,
+--       RESTORE_FACTION) and ADD_FACTION, which names the power it creates. Pinned to the registry by a test.
+--   (2) public._gallery_power_label(text): the form a writer prints a power's target in (the client's
+--       events/registry.js :: labelOf: the last "."-segment, a leading a to z upper-cased, "_" to a space).
+--   (3) public._gallery_hidden_power_names(jsonb): the root branch's list of a record's hidden powers' names
+--       (each row stamped `hidden` true, its `faction` a string that is not blank by the root branch's class).
+--   (4) public._gallery_mask_forms(text[]): each name and its printed form, a blank form left out, each once,
+--       longest first and then by code point (so a longer form is masked whole before a shorter one inside it,
+--       and the client twin replaces in the same order).
+--   (5) public._gallery_mask_strings(jsonb, text[]): every string leaf of a value but an `id` (as the record
+--       keeps its ids), each form replaced by the phrase; a key is never touched.
+--   (6) public._gallery_public_chronicle_json(entries jsonb, record jsonb): 032's projection of the log, entry by
+--       entry (the same newest 50 objects, in order), each entry masked with the forms of the record's hidden
+--       names, and an entry of a power event (1) whose raw target names no power the public record shows also
+--       with that target's forms (a former name of a hidden power included). A record that is not an object
+--       returns 032's projection unchanged.
+--       (1) to (6) are closed to every client role (they run inside the SECURITY DEFINER readers below).
+--   (7) public.get_gallery_dossier: 204's body (the latest), by create or replace, but for ONE line: its
+--       `chronicle` column is (6) over the log with the record the row's `data` projection is built from when
+--       that projection is the public sanitizer's (`gallery_share_dm` false); when the owner shares the DM view
+--       the record is served unmasked and so is the log (null record). Grants kept.
+--   (8) public.get_gallery_map: 088's body (the latest), by create or replace, but for each member's `chronicle`:
+--       (6) over its log with the member's own `data` (its sanitizer's input), served only for a member that is
+--       canon by 105's own condition (publish_settlement's canon gate, copied verbatim and pinned equal by a
+--       test; a NULL state counts as 105 counts it), else an empty list; and one line naming the member's
+--       campaign state `state` for that condition. Grants kept.
+--   The client twin: src/domain/display/publicSafe.js :: maskChronicleHiddenNames (the same forms, the same order,
+--   the same phrase).
 -- NOTHING ELSE: no table, column, policy, row or stored data; the sanitizer and every other function
 --   stand as they are. The party link, its live read and the import serve no line of the log.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..215).
--- Depends on: 032 (_gallery_chronicle_json), 204 (get_gallery_dossier), 088 (get_gallery_map).
+-- Depends on: 032 (_gallery_chronicle_json, _gallery_chronicle_entry), 105 (the canon condition), 204
+--   (get_gallery_dossier), 088 (get_gallery_map).
 -- Re-runnable (`create or replace`, no signature change; the revokes are idempotent).
 -- @rollback: re-apply 204's body of get_gallery_dossier and 088's body of get_gallery_map verbatim, then
 --   drop function if exists public._gallery_public_chronicle_json(jsonb, jsonb); drop function if exists
---   public._gallery_hidden_power_names(jsonb). Nothing is destroyed on reversal: no function holds state
---   and no row was written.
+--   public._gallery_mask_strings(jsonb, text[]); drop function if exists public._gallery_mask_forms(text[]);
+--   drop function if exists public._gallery_hidden_power_names(jsonb); drop function if exists
+--   public._gallery_power_label(text); drop function if exists public._gallery_power_event_types().
+--   Nothing is destroyed on reversal: no function holds state and no row was written.
 -- Guarded by: tests/security/logMask.pglite.test.js (the real chain beside 215, as anon; the client twin).
 -- ════════════════════════════════════════════════════════════════════════════
 
--- ── (1) the hidden powers' names, the root branch's list ─────────────────────
+-- ── (1) to (6): the helpers ───────────────────────────────────────────────────
+
+create or replace function public._gallery_power_event_types()
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select array['ADD_FACTION', 'CHANGE_RULING_POWER', 'EXPOSE_CORRUPTION', 'IMPAIR_FACTION', 'RESTORE_FACTION']::text[];
+$$;
+
+revoke execute on function public._gallery_power_event_types() from public, anon, authenticated;
+
+comment on function public._gallery_power_event_types() is
+  '216: the events whose log line names a power by its raw event.targetId (the client twin: publicSafe.js POWER_EVENT_TYPES).';
+
+create or replace function public._gallery_power_label(name text)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select replace(case when t.tail ~ '^[a-z]'
+                      then translate(left(t.tail, 1), 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') || substr(t.tail, 2)
+                      else t.tail end, '_', ' ')
+    from (select regexp_replace(name, '^.*[.]', '') as tail) as t;
+$$;
+
+revoke execute on function public._gallery_power_label(text) from public, anon, authenticated;
+
+comment on function public._gallery_power_label(text) is
+  '216: the form a writer prints a power''s target in (events/registry.js :: labelOf).';
 
 create or replace function public._gallery_hidden_power_names(value jsonb)
 returns text[]
@@ -61,28 +106,45 @@ $$;
 revoke execute on function public._gallery_hidden_power_names(jsonb) from public, anon, authenticated;
 
 comment on function public._gallery_hidden_power_names(jsonb) is
-  '216: the names of a record''s hidden powers (powerStructure.factions[] rows stamped hidden true; a blank name masks nothing), each once, longest first then by code point. Called only inside _gallery_public_chronicle_json.';
+  '216: the names of a record''s hidden powers (powerStructure.factions[] rows stamped hidden true; a blank name masks nothing).';
 
--- ── (2) the log's projection, masked as the record is ────────────────────────
+create or replace function public._gallery_mask_forms(names text[])
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(array_agg(f.form order by char_length(f.form) desc, f.form collate "C"), '{}')
+    from (
+      select distinct v.form
+        from unnest(coalesce(names, '{}'::text[])) as n(nm)
+        cross join lateral (values (n.nm), (public._gallery_power_label(n.nm))) as v(form)
+       where v.form is not null and v.form ~ '[^ \t\n\r\f\v   -     　﻿]'
+    ) as f;
+$$;
 
-create or replace function public._gallery_public_chronicle_json(entries jsonb, record jsonb)
+revoke execute on function public._gallery_mask_forms(text[]) from public, anon, authenticated;
+
+comment on function public._gallery_mask_forms(text[]) is
+  '216: each name and its printed form (_gallery_power_label), a blank form left out, each once, longest first then by code point.';
+
+create or replace function public._gallery_mask_strings(value jsonb, forms text[])
 returns jsonb
 language plpgsql
 immutable
 set search_path = public, pg_temp
 as $$
 declare
-  out jsonb := public._gallery_chronicle_json(entries);
-  hidden_names text[] := public._gallery_hidden_power_names(record);
+  out jsonb := value;
   txt text;
   leaf_path text[];
   leaf_text text;
   masked text;
 begin
-  if out is null or coalesce(array_length(hidden_names, 1), 0) = 0 then
-    return out;
+  if value is null or coalesce(array_length(forms, 1), 0) = 0 then
+    return value;
   end if;
-  -- every string leaf the projection lets out, at any depth, by its path; a key is never touched
+  -- every string leaf, at any depth, by its path; a key is never touched
   for leaf_path, leaf_text in
     with recursive walk(p, v) as (
       select array[]::text[], out
@@ -104,7 +166,7 @@ begin
        and p[cardinality(p)] is distinct from 'id'
   loop
     masked := leaf_text;
-    foreach txt in array hidden_names loop
+    foreach txt in array forms loop
       masked := replace(masked, txt, 'an unseen interest');
     end loop;
     if masked is distinct from leaf_text then
@@ -115,10 +177,54 @@ begin
 end;
 $$;
 
+revoke execute on function public._gallery_mask_strings(jsonb, text[]) from public, anon, authenticated;
+
+comment on function public._gallery_mask_strings(jsonb, text[]) is
+  '216: every string leaf of a value but an id, each form replaced by ''an unseen interest'' in order.';
+
+create or replace function public._gallery_public_chronicle_json(entries jsonb, record jsonb)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  hidden_names text[];
+  global_forms text[];
+  public_names text[];
+  power_types text[] := public._gallery_power_event_types();
+begin
+  if jsonb_typeof(record) is distinct from 'object' or jsonb_typeof(entries) is distinct from 'array' then
+    return public._gallery_chronicle_json(entries);
+  end if;
+  hidden_names := public._gallery_hidden_power_names(record);
+  global_forms := public._gallery_mask_forms(hidden_names);
+  -- the powers the public record shows: the rows the root branch keeps (not stamped hidden, not named as a hidden one)
+  select coalesce(array_agg(f.row ->> 'faction'), '{}') into public_names
+    from jsonb_array_elements(case when jsonb_typeof(record -> 'powerStructure' -> 'factions') = 'array'
+                                   then record -> 'powerStructure' -> 'factions' else '[]'::jsonb end) as f(row)
+   where jsonb_typeof(f.row) = 'object' and jsonb_typeof(f.row -> 'faction') = 'string'
+     and not coalesce((f.row -> 'hidden') = 'true'::jsonb, false)
+     and not ((f.row ->> 'faction') = any(hidden_names));
+  -- 032's projection, entry by entry: the same newest 50 objects, in order
+  return coalesce((
+    select jsonb_agg(public._gallery_mask_strings(public._gallery_chronicle_entry(elem.value),
+             case when (elem.value #>> '{event,type}') = any(power_types)
+                       and jsonb_typeof(elem.value #> '{event,targetId}') = 'string'
+                       and not ((elem.value #>> '{event,targetId}') = any(public_names))
+                  then public._gallery_mask_forms(hidden_names || (elem.value #>> '{event,targetId}'))
+                  else global_forms end) order by elem.ord)
+      from jsonb_array_elements(entries) with ordinality as elem(value, ord)
+     where elem.ord > jsonb_array_length(entries) - 50
+       and jsonb_typeof(elem.value) = 'object'
+  ), '[]'::jsonb);
+end;
+$$;
+
 revoke execute on function public._gallery_public_chronicle_json(jsonb, jsonb) from public, anon, authenticated;
 
 comment on function public._gallery_public_chronicle_json(jsonb, jsonb) is
-  '216: the public chronicle (032''s projection of the event log) with each hidden power''s name of the record, by _gallery_hidden_power_names, replaced by ''an unseen interest'' in every string but an id. A null record returns the projection unchanged. Called only inside get_gallery_dossier and get_gallery_map (both SECURITY DEFINER).';
+  '216: the public chronicle (032''s projection of the event log), each entry masked with the forms of the record''s hidden powers'' names and, for a power event whose raw target names no public power, that target''s forms. A record that is not an object returns the projection unchanged. Called only inside get_gallery_dossier and get_gallery_map (both SECURITY DEFINER).';
 
 -- ── (3) the gallery dossier: 204's body, its chronicle column masked ─────────
 
@@ -208,7 +314,7 @@ as $$
   limit 1;
 $$;
 
--- ── (4) a shared campaign map: 088's body, each member's chronicle masked ────
+-- ── (4) a shared campaign map: 088's body, each member's chronicle masked, and served only for a canon member ──
 
 create or replace function public.get_gallery_map(p_slug text)
 returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
@@ -233,9 +339,14 @@ begin
       'tier',        s.tier,
       'public_slug', case when s.is_public then s.public_slug else null end,
       'settlement',  public._gallery_sanitize_public_json(s.data),
-      'chronicle',   public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data)
+      'chronicle',   case when not (state is not null
+     and coalesce(state->>'phase', '') <> 'canon'
+     and coalesce(state->>'canonizedAt', '') = ''
+     and coalesce(state->'worldState'->>'canonizedAt', '') = '')
+                     then public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', s.data) else '[]'::jsonb end
     )) into v_members
     from public.settlements s
+    cross join lateral (select s.campaign_state as state) as member_state
     where s.id::text in (
       select jsonb_array_elements_text(coalesce(v_camp->'settlementIds', '[]'::jsonb))
     )
