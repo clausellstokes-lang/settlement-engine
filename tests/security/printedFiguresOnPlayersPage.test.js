@@ -354,7 +354,7 @@ describe('the guards', () => {
       'src/domain/display/printedFigures.js', 'src/domain/factions/powerBands.js'];
     /** The writes allowed: the band ladder's one function the helper calls (POWER WORDS P1: `powerWordsOfShares`), and its one-Dominant pass. */
     const ALLOWED = Object.freeze({
-      'src/domain/factions/powerBands.js': ["ranked.forEach((f, i) => { if (i > 0 || tie) f.powerLabel = 'Strong'; });", 'for (const f of factions) f.powerLabel = powerLabelOf(f.power);'],
+      'src/domain/factions/powerBands.js': ["ranked.forEach((f, i) => { if (i > 0 || tie) f.powerLabel = 'Strong'; });", 'for (const f of factions) f.powerLabel = powerLabelOf(/** @type {number} */ (f.power));'],
     });
     const WRITE = /\.(?:percentage|power|powerLabel)\s*=(?!=)|(?<![\w'":.-])(?:percentage|power|powerLabel)\s*:\s*(?![\s/]*\*)/;
     const found = [];

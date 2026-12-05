@@ -49,7 +49,7 @@ export function isOldPowerShape(list) {
  */
 export function powerWordsOfShares(factions) {
   if (!Array.isArray(factions) || !factions.every((f) => f && typeof f.power === 'number' && Number.isFinite(f.power))) return factions; // the old save shape (isOldPowerShape) and a mixed family pass untouched
-  for (const f of factions) f.powerLabel = powerLabelOf(f.power);
+  for (const f of factions) f.powerLabel = powerLabelOf(/** @type {number} */ (f.power));
   keepOneDominant(/** @type {Array<{ power?: number, powerLabel?: string }>} */ (factions));
   return factions;
 }
