@@ -262,6 +262,9 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   (+1,361), worker 2,763,501 (+2,211). Since JOIN-1 by unit (raw / engine / worker): tie-veil 0 / +173 / +175; FAITH-CURE +157
   / 0 / 0; PDF-CURE (debts, AR-27, AR-7c) 0 / 0 / 0; HEADLINES 0 / 0 / 0; AR-14e 0 / 0 / 0; CL-4 and registers 0. The shift
   register 3182 -> 3192 and the six prose byte rows: unchanged since JOIN-1.
+- proseComposed's under-claim limb (REDS-60 #43's second limb, masked by the first): 2,103 -> 2,326, bisected by landing (point 89
+  +219, 106-112 +6, 115 -1, 119 +1, 122 -6, 126 +2, FAITH-CURE +2); the chair RULED OWED +223 at U3 on the final tip. The 20th
+  over-claim arrived at point 122 (corrected from 89); HEADLINES' D-9a returns it to 19.
 - NEXT: the third join (the owner reopened the list: D-1..D-10b and LIVE); U3 waits for it and the chair's go; the laying of
   golden/fence rows to their landings in the background.
 
