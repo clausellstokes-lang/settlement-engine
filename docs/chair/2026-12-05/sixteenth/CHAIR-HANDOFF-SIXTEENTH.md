@@ -55,3 +55,47 @@ tail of `docs/chair/2026-12-04/fifteenth/CHAIR-HANDOFF-FIFTEENTH.md`.
   `player-files` (takes the figures lane's BUILT tip).
 - **S-6 THE RECORD IS PUSHED WHEN THE CHAIR'S OWN GATE RUNS END,** not during them: the lane hook's typechecks and lint
   on four cores beside a whole security run would make timeouts that are not the tip's.
+
+## The owner orders the whole site's study and roadmap (23:44 UTC on 2026-12-05)
+
+**The owner, verbatim (about 23:33 UTC):** "Now the next thing I want you to do as well is to consider the entire website
+outside of the dossier (which we have already drafted) and look at pathfinder, d&d beyond, world anvil, kanka, and
+others, etc, relevant game websites (decent sample size with comprehensive and holistic analysis and a physical
+inspection of those sites) to create a roadmap to refine and improve our overall website, taking look at each of our
+pages and then the counterparts to those pages by others, as well as comprehensive customer and user experience. Also
+note omissions as well as what's included. I like the direction of our new dossier layout so incorporate a bit of that
+design in as well balanced by what the rest of our pages already has. But the design should be distinct from the
+dossier as the dossier's style is intended to be unique to that function. Any questions?"
+
+Before it, at about 23:30 UTC: "I defer a decision to you". Which decision was not said; the chair asked (A: the chair's
+own vetoable decisions; B: the look; C: the standing words; D: fixes before or with the look). NOT ANSWERED at this
+writing. Until he names it the chair reads it as A only: nothing parked is unparked on that sentence.
+
+**SL-1 THE STUDY LOOKS FROM THE START** (the fifteenth chair's lesson of 17:23 UTC on 2026-12-05: its first passes read
+and did not look). One rubric, `site-look-research/RUBRIC.md`: every capture is filed under a PAGE TYPE (so each of our
+pages meets its counterparts), scored only after it was opened as an image; one JOURNEY row a site (clicks to a first
+result without an account, where an account and a price are first met, what is omitted). Captures stay outside the
+repository (`/home/user/wt/site-look/` in the chair's container): they are other people's pages and are not committed,
+pushed or published.
+**SL-2 FIVE INSPECTORS, subagents of this session (Opus), started together:** `official-a` (D&D Beyond, Roll20, Foundry
+VTT), `official-b` (Paizo, Archives of Nethys, Pathfinder Nexus), `worlds` (Kanka, LegendKeeper, Campfire), `makers`
+(donjon, Watabou, Azgaar, Fantasy Town Generator, Inkarnate, the Orani Prism), `house` (our own site at the third
+join's tip: an inventory of every page, view, modal and state from the source first; captures at 1440 and 390 once the
+chair's gate runs end). The dossier itself is out of the study.
+**SL-3 ACCESS IS HONEST, AND A REFUSAL IS FINAL.** This account's environment allowed one host. The owner approved two
+lists of exact hosts (20 sites and fonts; 20 asset hosts). **World Anvil and Obsidian Portal REFUSE an automated browser**
+(HTTP 403; World Anvil's visitor check does not pass when the browser simply waits). Neither is worked around. World
+Anvil is one of the four he named: he is told, and asked whether he will send screenshots of it himself.
+No account is created and nothing is signed in to on any other site: signed-in surfaces are seen only through public
+demos and public campaigns, and are marked so.
+**SL-4 THE ROADMAP IS THE CHAIR'S,** written after the chair has seen every capture on contact sheets and a selection
+at full size, and checked against the design law (`docs/DESIGN_ORGANIC_CRAFT.md`, `DESIGN_BOUND_BOOK.md`,
+`DESIGN_DEEP_CRAFT_PAGES.md`, `DESIGN_ABOUT_PAGES.md`). Its rule from his words: the site's look takes some of the
+dossier's devices and stays distinct from it; the dossier's style belongs to the dossier. Nothing of it is built before
+he has read it; the release's fixes do not wait for it.
+
+**VEIL-GUARD 2's stop, ruled "CARRY LISTED" (23:32 UTC).** Its 20 intended reds confirmed; all 20 green on the cure
+a02bfc4f8b; one NEW red, rightly: the census of who writes the veil's marks met the cure's carry
+(`galleryVeil.js :: withVeilMarksOf`, two rows). Ruled: the two rows are listed (count 4), the arm retitled; the guard
+also pins the carry's callers (`projectShareVeil`, both returns, no other), and one more mutant shows the record-level
+equality reds if the carry writes a mark the veil did not.
