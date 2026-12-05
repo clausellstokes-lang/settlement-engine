@@ -272,7 +272,7 @@ export const genRelNarrative = (input) => {
   // tie and the rumour below is drawn whatever is picked, so no draw is added, removed or moved; where no tie qualifies
   // there is no prominent tie.
   const covertPairs = new Set(relationships.filter((rel) => rel?.covert === true).map(tiePairKey));
-  const topRel = (topScored = scored.find((s) => s.r?.covert !== true && !covertPairs.has(tiePairKey(s.r)))) == null ? void 0 : topScored.r;
+  const topRel = (topScored = scored.find((s) => s.r?.covert !== true && !covertPairs.has(tiePairKey(s.r)) && tieHasProse(s.r))) == null ? void 0 : topScored.r; // CL-5c: a tie served without its sentences (an imported public town) is no candidate; no draw moves
   const rumour = pickRandom2(STRESS_RUMORS);
   if (!topRel) return null;
   const cards = new Map((Array.isArray(input.npcs) ? input.npcs : []).map((n) => [n?.id, n])); // BAR2-PEOPLE-2 (PP3b): the tie's two cards
@@ -287,3 +287,9 @@ export const genRelNarrative = (input) => {
     tension: topRel.tension,
   };
 };
+
+/** CL-5c: a tie the rumour lines can read: it carries its description and its tension as text. @param {unknown} rel @returns {boolean} */
+function tieHasProse(rel) {
+  const r = /** @type {{ description?: unknown, tension?: unknown } | null} */ (rel && typeof rel === 'object' ? rel : null);
+  return !!r && typeof r.description === 'string' && r.description !== '' && typeof r.tension === 'string' && r.tension !== '';
+}
