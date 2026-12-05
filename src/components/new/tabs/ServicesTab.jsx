@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { useStore } from '../../../store/index.js';
 import { entityIdFor, serviceEntityOf } from '../../../domain/dossier/entityLinks.js';
@@ -13,6 +13,7 @@ import {computeChainSets, computeChainDepthMap} from '../tabHelpers';
 import EconomyFreshnessNote from '../EconomyFreshnessNote.jsx';
 import {ServiceItem, serviceImpactReason} from '../serviceComponents';
 import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
+import { servicesShownOf } from '../../../domain/display/townOffers.js';
 import {NarrativeNote} from '../NarrativeNote';
 import { economyDeskRead } from '../economyDeskRead.js';
 import { DeskLines } from './EconomicsGlance.jsx'; // the shared position renderer (see its docblock)
@@ -96,7 +97,11 @@ export function serviceChainDepthMap(settlement) {
  *   corpus prose. Threaded from OutputContainer and answered inside economyDeskRead.
  * @param {boolean} [props.playerView] the desk audience, the PowerTab term exactly.
  */
-export function ServicesTab({ services, settlement, narrativeNote, publicDossier = false, playerView = false}) {
+export function ServicesTab({ services: storedServices, settlement, narrativeNote, publicDossier = false, playerView = false}) {
+  // BH: the rows a town offers because it holds the house that sells them, added at print on the
+  // owner's own page only (a shared or players' page is handed the stored rows).
+  const services = useMemo(() => servicesShownOf(settlement,
+    { audience: publicDossier || playerView ? 'player' : 'owner', stored: storedServices }), [storedServices, settlement, publicDossier, playerView]);
   const [search, setSearch] = useState('');
   const [openCats, setOpenCats] = useState({});
   const tier = settlement?.tier || 'town';

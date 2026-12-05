@@ -585,7 +585,14 @@ export const getStressFlags = (config = {}, institutions = []) => {
   // ── crimeIsGovt ──────────────────────────────────────────────────────────
   // Criminal network fills the authority vacuum left by weak/absent state.
   const crimeGovtCond = flags.criminalEffective >= 62 && flags.militaryEffective <= 32;
-  const crimeGovtInst = inst.hasCriminalInst && !inst.hasGarrison && !inst.hasWalls;
+  // PDF-CURE D-7b (the fifteenth chair's ruling, 2026-12-05; VETOABLE by the owner): a lone smuggling waypoint is a
+  // criminal house (a stop on someone else's route) and no criminal body of the town's own, so it does not make crime the
+  // government: the house test reads the estate without its waypoints (`crimeSignal.js :: isSmugglingWaypoint`, the crime
+  // home). Measured over 2,000 births: the flag stood on a waypoint alone in 3 towns, none holding a criminal power, which
+  // printed "Unstable — criminal governance", "Dangerous — Criminal Governance" and the gang's dispute court; every other
+  // birth byte-equal. The waypoint stays a criminal house everywhere else (`hasCriminalInst`).
+  const bodyOfItsOwn = getInstFlags(config, institutions.filter((i) => !isSmugglingWaypoint(i?.name))).inst;
+  const crimeGovtInst = bodyOfItsOwn.hasCriminalInst && !inst.hasGarrison && !inst.hasWalls;
   const crimeIsGovt   = crimeGovtCond && crimeGovtInst && fires(55);
 
   // ── arcaneBlackMarket ────────────────────────────────────────────────────
@@ -667,3 +674,4 @@ export const getStressFlags = (config = {}, institutions = []) => {
 // ─── NPC secret tables ───────────────────────────────────────────────────────
 // Kept here because this data is tightly coupled to stress types and shared
 // between npcGenerator.js and defenseGenerator.js.
+import { isSmugglingWaypoint } from '../domain/crimeSignal.js'; // PDF-CURE D-7b

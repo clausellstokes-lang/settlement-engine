@@ -483,8 +483,15 @@ export function impliedGroundsShown(record) {
   return { there: [...states].filter(([, st]) => st === 'there').map(([g]) => g), used: [...states].filter(([, st]) => st === 'used').map(([g]) => g) };
 }
 
-/** THE FAILED VENTURE'S MARK (the owner: "Say abandoned or failing: a failed venture."). VETOABLE wording. @param {Venture | null | undefined} v */
-export const ventureMarkText = (v) => (!v ? null : v.venture === 'failing' ? 'Failing: a failed venture.' : 'Abandoned: a failed venture.');
+/**
+ * THE FAILED VENTURE'S TWO MARKS, the one home of their words (the owner: "Say abandoned or failing: a failed venture.").
+ * VETOABLE wording. PDF-CURE D-6 (the fifteenth chair's ruling, 2026-12-05): a FAILING house still trades, and "failed"
+ * beside "Failing" read as closed, so its mark says the venture is going under (was "Failing: a failed venture.").
+ * Every reader that matches a mark's words reads them here (`crisisStoppedRow.js :: isVentureMark`, the page laws).
+ */
+export const VENTURE_MARKS = Object.freeze({ abandoned: 'Abandoned: a failed venture.', failing: 'Failing: a venture going under.' });
+/** The failed venture's mark, by its kind. @param {Venture | null | undefined} v */
+export const ventureMarkText = (v) => (!v ? null : v.venture === 'failing' ? VENTURE_MARKS.failing : VENTURE_MARKS.abandoned);
 
 /**
  * THE FAILED VENTURE'S ONE LINE, after the gap line (the gap line keeps its words). VETOABLE wording.

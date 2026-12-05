@@ -1035,7 +1035,7 @@ export function leadingGoodNoun(exports_) {
  * @param {EconomyDeskSettlement|null|undefined} settlement
  * @param {{foodBalance?: FoodBalanceView|null, granaryOutlook?: GranaryOutlookView|null,
  *   flowDrift?: {band?: unknown, tradeDependent?: unknown}|null,
- *   exportPosture?: {status?: unknown}|null,
+ *   exportPosture?: {status?: unknown}|null, exportsFrom?: object|null,
  *   notableAbsences?: ReadonlyArray<{key?: string}>|null,
  *   impairedInstitution?: string|null}} [readings] the canonical
  *   derived readings, as their own owners return them — this desk derives none of them.
@@ -1265,7 +1265,7 @@ export function economyStateProse(settlement, readings = {}, options = {}) {
     // THE EXPORT POSTURE (DS-ECO-10). A paragraph inside the Trade Profile section, which
     // already prints the export chips and the entrepôt legend, so the rung has no glance
     // and no detail of its own — the `commercialRung` shape, for the same reason.
-    exportPosture: commercialRung(line('DS-ECO-10', exportKey)),
+    exportPosture: commercialRung(line('DS-ECO-10', exportKey, { good: exportGoodAsPrinted(readings.exportsFrom ?? settlement) })), // PDF-CURE D-8; D-13: the served projection on the public road
     // THE GROUND AND ITS WORKINGS (DS-ECO-11), four lenses over one record at ONE position:
     // what the country is, what the town is good at, what the ground is worth to somebody
     // else, and the one resource line the reader's eye reaches first. The DS-ECO-12 shape.
@@ -1320,7 +1320,20 @@ export function partialUnderNoExport(key, settlement) {
 }
 /** The twin pool's key in DS-ECO-11 (the annex). */
 export const PARTIAL_NO_EXPORT_KEY = 'EXPLOITATION: partiallyExploited, nothing exported';
-import { tradeListsAsPrinted } from '../tradeListDisplay.js';
+import { tradeListsAsPrinted, exportsAsPrinted } from '../tradeListDisplay.js';
+/**
+ * DS-ECO-10's {good} IS AN EXPORT THE PAGE PRINTS (PDF-CURE D-8, the fifteenth chair's ruling, 2026-12-05; CLOSE 2's
+ * finding at AR-2b). The posture's pool is chosen by the count of exports the page prints (`economyDeskRead.js ::
+ * exportPostureShown`), and its "limited" lines name the one export; the fill read the RECORD's first export
+ * (`leadingGoodNoun(eco.primaryExports)`), which can be one the page does not print (a revenue, a service, a good every
+ * maker of is short). It reads the printed list (`tradeListDisplay.js :: exportsAsPrinted`) by the same rule, so the
+ * line and the column cannot name two different goods. Measured over 600 births: the two fills equal in 600 of 600.
+ * @param {unknown} settlement @returns {string|undefined}
+ */
+function exportGoodAsPrinted(settlement) {
+  return settlement && typeof settlement === 'object'
+    ? leadingGoodNoun(exportsAsPrinted(/** @type {Parameters<typeof exportsAsPrinted>[0]} */ (settlement))) : undefined;
+}
 import { tradeStoppedHere } from '../chainStateShown.js';
 
 /**

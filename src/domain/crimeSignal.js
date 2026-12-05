@@ -140,6 +140,17 @@ export function criminalSeatGoverns(seats) {
 }
 
 /**
+ * PDF-CURE D-7b (the fifteenth chair's ruling, 2026-12-05): whether a house is a SMUGGLING WAYPOINT, a stop on someone
+ * else's route and no criminal body of the town's own (`priorityHelpers.js :: getStressFlags` reads the estate without
+ * them before it calls crime the government). A criminal house still, for every other reading.
+ * @param {unknown} name
+ * @returns {boolean}
+ */
+export function isSmugglingWaypoint(name) {
+  return /smuggling waypoint/i.test(String(name ?? ''));
+}
+
+/**
  * Whether a criminal house's name is a smuggling house (TAIL-DEFECON-2, B05884: a front business is not one).
  * TAIL-CLOSE-SRC-3: moved verbatim from `economy/economicState.js`'s criminal-revenue label into the crime home.
  * @param {string} name @returns {boolean}

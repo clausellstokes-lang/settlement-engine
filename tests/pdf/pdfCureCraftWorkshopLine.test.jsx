@@ -27,7 +27,8 @@ import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { generalDeskLines } from '../../src/components/new/generalDeskRead.js';
 import { craftInstitutionFill } from '../../src/domain/display/stateProse/generalStateProse.js';
-import { CRAFT_NEED_LABELS, WORKSHOP_VID, craftReasonCorpus } from '../../src/domain/display/stateProse/craftWorkshopLine.js';
+import { CRAFT_NEED_LABELS, WORKSHOP_LINE, craftReasonCorpus } from '../../src/domain/display/stateProse/craftWorkshopLine.js';
+import { variantByVid } from '../helpers/drawnProse.js';
 import { drawVariant } from '../../src/domain/display/stateProse/stateProseKernel.js';
 import { DOSSIER_STATE_PROSE_GENERAL } from '../../src/data/dossierStateProse/general.generated.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -48,8 +49,10 @@ const leaves = (node, acc = []) => {
   return leaves(node.props?.children, acc);
 };
 
-const WORKSHOP = 'may find a workshop ready to work and waiting on goods';
 const STALLED = DOSSIER_STATE_PROSE_GENERAL['DS-GEN-18'].pools.STALLED;
+const WORKSHOP_VID = WORKSHOP_LINE.vid;
+/** A STALLED member by its vid, filled for one town (the anchor computed from the corpus, never a literal). @param {number} vid @param {string} settlement */
+const stalledLine = (vid, settlement) => variantByVid({ leaf: 'general', blockId: 'DS-GEN-18', poolKey: 'STALLED', vid, slots: { settlement } });
 /** The chain the STALLED reading is about, picked as the desk picks it. @param {any} rec */
 const stalledChainOf = (rec) => {
   const rows = (rec.economicState?.activeChains || []).filter((c) => Array.isArray(c?.upstreamMissing) && c.upstreamMissing.length > 0);
@@ -64,10 +67,11 @@ function read(seed, size) {
   return { name: town.name, chain: stalledChainOf(rec), tab: generalDeskLines(town, { tier: town.tier }).economics.craftReasonLine, pdf };
 }
 
-// Novoichi (ACCEPT A w1-town-1) and Tallzamin (pdfcure-town-5): a garrison chain, each printing the workshop sentence at 2dfac1f63c
-const NON_CRAFT = /** @type {Array<[string, string, string]>} */ ([
-  ['mx99sgwy000dw6uq0d5pm5gk', 'town', "Some of Novoichi's work is held up for want of a supply that nothing in the place provides, and it stays held up until that supply is found."],
-  ['pdfcure-town-5', 'town', "Some of Tallzamin's work is held up for want of a supply that nothing in the place provides, and it stays held up until that supply is found."],
+// Novoichi (ACCEPT A w1-town-1) and Tallzamin (pdfcure-town-5): a garrison chain, each printing the workshop sentence at
+// 2dfac1f63c; each now takes the pool's next line by its own hash, vid 8 (the "held up for want of a supply" member)
+const NON_CRAFT = /** @type {Array<[string, string, number]>} */ ([
+  ['mx99sgwy000dw6uq0d5pm5gk', 'town', 8],
+  ['pdfcure-town-5', 'town', 8],
 ]);
 // a craft chain of each family, the sentence kept byte for byte
 const CRAFT = /** @type {Array<[string, string, string]>} */ ([
@@ -79,11 +83,13 @@ describe('AR-14e: the workshop sentence is said only of a craft chain', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('a stalled garrison chain no longer gets the workshop sentence: the pool\'s next line, on the tab and in the PDF', () => {
-    const failures = collectSeedFailures(NON_CRAFT, ([seed, size, line]) => {
+    const failures = collectSeedFailures(NON_CRAFT, ([seed, size, vid]) => {
       const { name, chain, tab, pdf } = read(seed, size);
       expect(chain?.needLabel, name).toBe('Defense & Security');
-      expectAbsentWithAnchor(String(tab), WORKSHOP, line, `${name}: the owner's Economics tab`);
-      expectAbsentWithAnchor(pdf, WORKSHOP, line, `${name}: the PDF's Economics chapter`);
+      const workshop = stalledLine(WORKSHOP_VID, name);
+      const line = stalledLine(vid, name);
+      expectAbsentWithAnchor(String(tab), workshop, line, `${name}: the owner's Economics tab`);
+      expectAbsentWithAnchor(pdf, workshop, line, `${name}: the PDF's Economics chapter`);
     });
     expectNoSeedFailures(failures, 'a non-craft chain takes the pool\'s next line');
   }, 60000);
@@ -92,7 +98,7 @@ describe('AR-14e: the workshop sentence is said only of a craft chain', () => {
     const failures = collectSeedFailures(CRAFT, ([seed, size, family]) => {
       const { name, chain, tab, pdf } = read(seed, size);
       expect(chain?.needLabel, name).toBe(family);
-      const line = `A visitor at ${name} ${WORKSHOP} that no trade in the place makes.`;
+      const line = stalledLine(WORKSHOP_VID, name);
       expect(tab, name).toBe(line);
       expect(pdf, name).toContain(line);
     });
@@ -101,7 +107,7 @@ describe('AR-14e: the workshop sentence is said only of a craft chain', () => {
 
   test('the corpus is cut only for a non-craft chain, and only by the workshop line', () => {
     const C = DOSSIER_STATE_PROSE_GENERAL;
-    expect(STALLED.find((v) => v.vid === WORKSHOP_VID)?.text).toContain(WORKSHOP);
+    expect(STALLED.filter((v) => v.vid === WORKSHOP_VID)).toHaveLength(1);
     for (const needLabel of CRAFT_NEED_LABELS) expect(craftReasonCorpus(C, { needLabel })).toBe(C);
     expect(craftReasonCorpus(C, null)).toBe(C);
     const cut = craftReasonCorpus(C, { needLabel: 'Defense & Security' })['DS-GEN-18'].pools.STALLED;

@@ -51,7 +51,7 @@ import path from 'node:path';
 import React from 'react';
 import { render, cleanup } from '@testing-library/react';
 import { CHAIN_INPUTS, CHAIN_RAW_INPUT, chainsOfHouse, houseInputAtHand, housesShortOf, impliedGroundsOnPage, ventureHouseOf } from '../../src/domain/facts/houseInputAtHand.js';
-import { FAMILY_NOUN, GROUND_YIELD, familyWord, groundsKeptOf, idOfHouse, impliedGroundsOf, isVentureLine, sourceStoryOf, ventureLineText, ventureMarkText, ventureOfLine } from '../../src/domain/facts/supplyStory.js';
+import { FAMILY_NOUN, GROUND_YIELD, familyWord, groundsKeptOf, idOfHouse, impliedGroundsOf, isVentureLine, sourceStoryOf, ventureLineText, ventureMarkText, ventureOfLine, VENTURE_MARKS } from '../../src/domain/facts/supplyStory.js';
 import { ALSO_USES } from '../../src/domain/facts/houseKinds.js';
 import { HOUSE_TRADE_INPUT, houseDependenceOf, INPUT } from '../../src/data/crisisDependence.js';
 import { RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
@@ -156,7 +156,7 @@ function lawInstances(seed, s) {
     // BIRTH-3 (2026-11-17, the second reader's M5 (iii), H2): the mark is never empty where the house's row takes an input
     // mark (a null mark was accepted before), and never "Short of …"
     // BIRTH-3 (AMENDMENT 2 (B), 2026-11-17): whatever the crisis table's class of its row (a peat cutter is NONE there)
-    if (!/^(?:Abandoned|Failing): a failed venture\.$/.test(mark ?? '')) bad('L1 venture, not its mark', venture.name);
+    if (!Object.values(VENTURE_MARKS).includes(String(mark ?? ''))) bad('L1 venture, not its mark', venture.name); // PDF-CURE D-6: the marks' one home
     if (/Short of/.test(mark ?? '')) bad('L1 venture, marked short', venture.name);
     if (!lines.some((l) => isVentureLine(l))) bad('L1 venture, no line', venture.name);
     if (lines.some((l) => /is worked out: /.test(l) && l.toLowerCase().includes(venture.name.toLowerCase().replace(/\s*\([^)]*\)/g, '')))) bad('L1 venture, a worked-out line beside its line (M1)', venture.name);
@@ -222,7 +222,7 @@ describe('BIRTH-2: the seed picks the supply story; every part of the page tells
     expect(Object.entries(GROUND_YIELD), 'the yields of a spent ground').toEqual(Object.entries(SPENT_GROUND_YIELD));
   });
 
-  test('E · THE VENTURE\'S WORDS, ONE TABLE: every line its writer can build is read back as its version (both versions, a house singular and plural, every material); its marks are four words', () => {
+  test('E · THE VENTURE\'S WORDS, ONE TABLE: every line its writer can build is read back as its version (both versions, a house singular and plural, every material); its marks are at most five words', () => {
     /** @type {string[]} */
     const found = [];
     for (const venture of /** @type {Array<'abandoned' | 'failing'>} */ (['abandoned', 'failing'])) {
@@ -233,7 +233,9 @@ describe('BIRTH-2: the seed picks the supply story; every part of the page tells
         }
       }
       const mark = String(ventureMarkText({ name: '', id: '', family: 'clay', ground: '', venture, line: '' }));
-      if (mark.split(/\s+/).length !== 4) found.push(`${venture}: its mark is not four words: ${mark}`);
+      // PDF-CURE D-6 (the fifteenth chair's ruling, 2026-12-05; VETOABLE): the failing mark is five words ("Failing: a venture
+      // going under."), so the pin holds the marks SHORT (at most five words) where it held them at exactly four
+      if (mark.split(/\s+/).length > 5) found.push(`${venture}: its mark is more than five words: ${mark}`);
     }
     // the words of a town saved before (BIRTH-2's tip wrote "lies" of a plural material and "is" of a plural house): still read
     for (const old of ['The tanners is failing: no hides lies near and none is brought in.', 'The cobbler\'s guild stands abandoned, a venture of an earlier time: no hides lies near and none is brought in.']) if (!isVentureLine(old)) found.push(`the old words unread: ${old}`);
@@ -341,7 +343,7 @@ describe('BIRTH-2: the seed picks the supply story; every part of the page tells
       const inst = liveInstitutions(s).find((i) => i?.name === venture.name);
       const services = Object.values(s.availableServices || {}).flat().filter((/** @type {any} */ x) => x && typeof x === 'object' && x.institution === venture.name);
       const gated = [rowShortOf(s, 'house', inst), ...services.map((/** @type {any} */ x) => rowShortOf(s, 'service', x))].filter(Boolean);
-      const MARK = /(?:Abandoned|Failing): a failed venture\./;
+      const MARK = { test: (/** @type {string} */ t) => Object.values(VENTURE_MARKS).some((m) => t.includes(m)) }; // PDF-CURE D-6: the marks' one home
       if (!gated.every((m) => MARK.test(String(m)))) found.push(`${seed} · the gate: ${gated.join(' | ')}`);
       if (!MARK.test(String(markOnPage(s, 'house', inst)))) found.push(`${seed} · the PDF's reading: ${markOnPage(s, 'house', inst)}`);
       const page = render(React.createElement(InstitutionsTab, { settlement: s })).container.textContent || '';

@@ -70,6 +70,7 @@ import { MentionText } from '../../ProseParagraph.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import InfoPill from '../../primitives/InfoPill.jsx';
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
+import { servicesShownOf } from '../../../domain/display/townOffers.js';
 import { FLUSH, FLUSH_PAGE, FLUSH_STACK } from '../../../design/flush.js';
 import { stoppingCrisesOf, rowStoppedBy, rowShortOf, rowMarkText, STOPPED_WORD, SHORT_WORD, markedDescription, ordinaryTimesLine, setsWithMarkedHousesWorse, isVentureMark } from '../../../domain/display/crisisStoppedRow.js'; // BIRTH-3: no door word beside a failed venture's mark
 
@@ -133,9 +134,11 @@ function serviceRows(availableServices) {
  * worship' under P). The ONE raw-name read of the join serves both lists, so the label seam's
  * census count for this file does not move.
  * @param {{institutions?: unknown, availableServices?: unknown, powerStructure?: unknown}} settlement
+ * @param {{ audience?: 'owner' | 'player' }} [options] 'owner' only on the owner's own page
  */
-export function institutionsWithServices(settlement) {
-  const rows = serviceRows(settlement?.availableServices);
+export function institutionsWithServices(settlement, { audience = 'player' } = {}) {
+  // BH: on the owner's own page a house's card also carries the rows derived from it at print.
+  const rows = serviceRows(servicesShownOf(settlement, { audience }));
   const backers = houseBacksShownOf(/** @type {any} */ (settlement) || {});
   // PEOPLE-6 LINKS: each house's face, the card whose `institution.key` is the row's name.
   const faces = facesByHouse(/** @type {any} */ (settlement)?.npcs);
@@ -368,7 +371,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
 
 export default function InstitutionsTab({ settlement, canAuthor = false, publicDossier = false }) {
   const mobile = useIsMobile(); // bound above the early return: the ordinary-times line is prose, and keeps its phone floor
-  const entries = useMemo(() => institutionsWithServices(settlement), [settlement]);
+  const entries = useMemo(() => institutionsWithServices(settlement, { audience: publicDossier ? 'player' : 'owner' }), [settlement, publicDossier]);
   const houses = useMemo(() => entries.filter((entry) => !entry.fabric), [entries]);
   const fabric = useMemo(() => entries.filter((entry) => entry.fabric), [entries]);
   // BAR6-MARKS (8a.mild): the card's state word prints the leaf's worse state

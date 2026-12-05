@@ -76,8 +76,12 @@ const buyableOnPage = (town, svc) => !UNBUYABLE_VENTURE_MARKS.has(/** @type {str
 
 export function Services({ settlement, narrativeMode, vm, stateProse }) {
   const s = vm.services || {};
+  // BH: the owner's document lists the rows a town offers because it holds their house, after its stored rows; the
+  // absences are read off the same list, so a category a derived row fills is not named absent.
+  const available = /** @type {Record<string, unknown>} */ (servicesShownOf(settlement, { audience: 'owner', stored: s.available }) || {});
+  const absences = deriveNotableAbsences(s.tier, available);
   const cats = SERVICE_CATEGORY_ORDER
-    .map(k => ({ key: k, items: normalizeServiceList(s.available?.[k]) }))
+    .map(k => ({ key: k, items: normalizeServiceList(available[k]) }))
     .filter(c => c.items.length > 0);
   // AR-14: the figure counts what can be bought; a category left with nothing buyable leaves the category count.
   const buyableCats = cats.map((c) => c.items.filter((svc) => buyableOnPage(settlement, svc)).length).filter((n) => n > 0);
@@ -112,11 +116,11 @@ export function Services({ settlement, narrativeMode, vm, stateProse }) {
       <CategoryGrid cats={cats} town={settlement} />
 
       {/* ── Notable absences ──────────────────────────────────── */}
-      {s.notableAbsences?.length > 0 && (
+      {absences.length > 0 && (
         <View style={{ marginTop: space.sm }}>
           <Callout tone="warn" kicker="NOTABLE ABSENCES">
             <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-              {s.notableAbsences.map((a, i) => (
+              {absences.map((a, i) => (
                 <Tag key={`abs-${i}`} tone="warn">
                   {/* RS-18: the callout names a category exactly as its card title does, the
                       one label (servicesDisplay.js) through the same ladder. */}
@@ -328,3 +332,5 @@ import { NORMALLY_YIELDS, chainYieldRefused } from '../../domain/chainYield.js';
 import { chainPrintName } from '../../domain/display/chainPrintName.js';
 import { chainCardOnPage } from '../lib/crisisMarksOnPage.js'; // PDF-2 items 5, 6: the chain the tab's card renders, and its word
 import { chainOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L2: the tab card's outputs
+import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows the owner's document lists; at the end of the file, so no cited line moves
+import { deriveNotableAbsences } from '../../domain/display/servicesDisplay.js'; // BH: the absences read off the list the chapter prints

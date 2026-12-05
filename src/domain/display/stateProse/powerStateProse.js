@@ -1147,7 +1147,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   const namedKey = governing ? GOVERNING_NAME_POOL : null;
   // WIRING W3: the structure flag (DS-POW-5) and the GM advisory (DS-POW-6), both read off the
   // generator's own record; the advisory's {faction} is the OTHER party of the advised pair.
-  const flagKey = structureFlagPoolKey(settlement?.economicState?.safetyProfile?.flags);
+  const flagKey = structureFlagPoolKey(flagsBorne(settlement?.economicState?.safetyProfile?.flags, power.factions)); // PDF-CURE D-7
   const advisoryKey = gmAdvisoryPoolKey(power.factionRelationships);
   const advisedPair = advisedRelationOf(power.factionRelationships)?.pair;
   const advisedParty = Array.isArray(advisedPair)
@@ -1191,3 +1191,22 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
     blocEnd: endKey ? legibilityRung('', line7(endKey), []) : null,
   });
 }
+
+/**
+ * THE FLAGS A POWER OF THE TOWN BEARS (PDF-CURE D-7, the fifteenth chair's ruling, 2026-12-05; VETOABLE by the owner).
+ * "Crime is the government" is said only where a criminal power stands to bear it. The safety profile's `crimeIsGovt` is
+ * raised before the roster of powers exists (`priorityHelpers.js`), on a criminal house by its name, and a lone
+ * "Smuggling waypoint" is such a house: the flag stood in towns whose powers hold no criminal faction (3 of 1,300 births
+ * measured, every one a waypoint's town), and DS-POW-5 said the gang bosses rule there. Where no criminal power holds a
+ * seat, the flag is not handed to `structureFlagPoolKey`, so the next flag in its order speaks, or none.
+ * The record is untouched (the flag, the label and every stored field stand as written).
+ * @param {StructureFlagsView|null|undefined} flags `economicState.safetyProfile.flags`
+ * @param {unknown} factions `powerStructure.factions`
+ * @returns {StructureFlagsView|null|undefined}
+ */
+export function flagsBorne(flags, factions) {
+  if (!flags || flags.crimeIsGovt !== true) return flags;
+  // the crime signal's one home: a criminal power holds a seat on the roster (`crimeSignal.js :: crimeSignalOf`, `seated`)
+  return crimeSignalOf({ seats: Array.isArray(factions) ? factions : [] }).seated ? flags : { ...flags, crimeIsGovt: false };
+}
+import { crimeSignalOf } from '../../crimeSignal.js';

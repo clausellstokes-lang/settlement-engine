@@ -12,6 +12,9 @@ import { IMPLIED_GROUND, SOURCE_GROUNDS } from '../../../src/domain/facts/houseK
 import { SPENT_GROUND_YIELD } from '../../../src/data/crisisDependence.js';
 import { catalogIdForName } from '../../../src/data/institutionalCatalog.js';
 import { liveInstitutions } from '../../../src/domain/institutions/institutionRoster.js';
+import { VENTURE_MARKS } from '../../../src/domain/facts/supplyStory.js';
+/** The two venture marks as one alternation, from their one home (PDF-CURE D-6). */
+const VENTURE_ALT = Object.values(VENTURE_MARKS).map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
 
 export const LAW = 'L8';
 const lc = (s) => String(s || '').toLowerCase();
@@ -101,10 +104,10 @@ export const everyOwnGroundSpent = (record, house) => { const g = ownGroundsOnRe
 const isBlank = (l) => !l || !l.trim();
 
 /** The failed venture's mark (BIRTH-3, `supplyStory.js :: ventureMarkText`), set where the short mark would be. */
-export const VENTURE_LEAD = /^(?:Abandoned|Failing): a failed venture\./;
+export const VENTURE_LEAD = new RegExp(`^(?:${VENTURE_ALT})`);
 /** Every mark a house carries anywhere: its card (head, a description line's lead, a chip) or a Services row of it.
  * LEFT-MARKS M6 (the sixth chair's AMENDMENT 2, 2026-11-17): THE FAILED VENTURE'S MARK IS A MARK ("Abandoned: a failed
- * venture." / "Failing: a failed venture." leading a card's line or a Services row's description, as the short mark does). */
+ * venture." / "Failing: a venture going under." (PDF-CURE D-6) leading a card's line or a Services row's description, as the short mark does). */
 export function houseMarks(T, name) {
   const marks = [];
   const c = T.cards.find((x) => x.name === name);
@@ -138,7 +141,7 @@ function houseSurfaces(T, name) {
 }
 
 /** The house's mark as a line of its own on a person's card (ruling CM1): a row's mark, or the failed venture's. */
-export const CARD_MARK = /^(Stopped by|Curtailed by|Scarce in|Short of|Failing: a failed venture\.|Abandoned: a failed venture\.)/;
+export const CARD_MARK = new RegExp(`^(Stopped by|Curtailed by|Scarce in|Short of|${VENTURE_ALT})`);
 /** The people: { i, name, house, deal, cardMark } for each "How they deal" line, with the house the person's card names and
  * (LEFT-MARKS item 2, 2026-11-17; ruling CM1) the house's mark line the card prints under its house line, or null. */
 export function readPeople(T) {
