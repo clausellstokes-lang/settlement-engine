@@ -354,3 +354,31 @@ it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, r
 ## NEXT
 - JOIN-2 part 1 (the chair, 02:01Z): tie-veil 3f263f5d4bda, FAITH 05013bf60c, PDF 2dfac1f63c (+AR-14e on its sha), HEADLINES' five picks; the join doors; push; "JOIN-2a <sha>". Not yet: CL-4, the final sizes, the census.
 - AR-2b (the posture is stamped into publicProse at save: measure, then stop and tell the chair); U2; the join: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PAGE-CURE d4380d2d2, PDF-CURE 737f630642 LAST; inside it the 10->10 re-key, AR-25c, CL-4, the size measure (stop early above 1,024 B) (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).
+
+## REHEARSALS 6–8 (2026-12-05, scratch, one tree at a time) — the plan of record proven before the join
+- Rehearsal 6: the distillate re-made AFTER the observed-shape door reds its provenance drift classifier -> ORDER changed in
+  join3.sh (approved): the landing town, then the distillate (each its own commit), then observed-shape, writer reach, the cure.
+- The mutation manifest's stringify round-trip is not byte-identical -> tools/keep-both-json-rows.mjs, a textual keep-both
+  that proves the union (no key with two values). A seat's STATE.md conflict: tools/keep-both-appended.mjs (append-only, the
+  base a prefix of both sides).
+- Rehearsal 8 (the full plan): the conflicts are faith's ruled three (writer reach -> ours, then its door; settlementQuickGuide.js
+  and viewModel.js keep both imports) and GUARD-LINE's two (the manifest union 73/1,276; page-cure STATE.md append-only). The
+  landing town and the distillate go stale only at the faith merge; TOGGLES (a) and (b) byte-equal. Security 2,393; lint 22,
+  each with a door or a ruling. PDF-CURE's five green; buy-hire's 25 all on PDFTIP/not-on-the-line. powerStructure F31 red on
+  the line, green joined (c428b1205e). The 46 rowless golden surfaces: none red on any swept tree.
+- The STOP on TOGGLES (b): three new reds (the manifest row for goodsExcludeHolds; economicState.js at 900; institutionDescDraw
+  by FORCED-A 67f28665bd) -> the chair ordered the cures: DESC-DRAW 5cf3a7e8cd, TOGGLES B2 aa9edfc7a8 (both in the plan).
+
+## THE THIRD JOIN (the chair's word; two parts; one push at the end)
+- My fault, stopped and ruled: join3.sh's step() clobbered the loop's `name` (three mis-titled local merges). The chair
+  granted ONE reset in this clone: keep/close2-mistitled -> 36d7b0dfde; `git reset --hard 5181ec2da8`; the fix 7b5a6f0ad5;
+  the tie-veil merge 83b168720b (title verified).
+- PART 1 d2debbf5fd: live, buy-hire, pdf, faith merged (only the ruled conflicts); the ties' two picks; GUARD-LINE 064657d3a6
+  picked and its LOCAL copy reworded by the named step (one sentence replaced, every other byte kept; the old sentence lives
+  only in scratch); b248d276ac; HEADLINES' floor and tail. It stopped once at step 10 (b248d276ac not yet fetched here):
+  fetched lane/guard-line-2026-12-05, resumed --from 10 with JOIN_BASE=5181ec2da8 (b6ef5ea99f). GUARD-LINE door: tree 0,
+  messages 0 since the line's tip; positive control: the original 064657d3a6 message hits.
+- §934.106 (writer reach's chartered rebank) on the line: b8d9bb3a4c, docs only, before the rebank.
+- PART 2: FORCED-A's five, the AMEND 9c6cf06c2a, DESC-DRAW 5cf3a7e8cd, TOGGLES dab8cf5687 / 82caecd145 / B2 aa9edfc7a8; then
+  the generated inputs, the doors, the cure, the proofs, the hand acts. RESULTS AND WHAT IS OPEN: HANDOFF.md beside this file.
+- SAVED on the owner's order (the chair, 21:11Z): every run stopped; pushed once to lane/third-join-2026-12-05; FINAL.
