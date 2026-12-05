@@ -1,0 +1,26 @@
+/* look-history.css: the History look sample's own classes (new selectors only, prefix .lk-history-). */
+
+/* The head's quoted character: a reading line, not a detail line. */
+.lk-history-character { font-size: var(--lk-t3); }
+
+/* The section head is not a rule: the first entry under it carries no hairline (as the annals' first does not). */
+.lk-history-tensions .lk-sechead + .lk-entry { border-top: 0; padding-top: 0.2rem; }
+
+/* A tension's voice: the quotation, its speaker on the line beneath (no dash, as the live byline). */
+.lk-history-voice { margin-top: 0.35rem; }
+.lk-history-by { color: var(--_ink-secondary); }
+.lk-history-voice + .lk-comma, .lk-history-tensions .lk-entry__desc > p + .lk-comma { margin-top: 0.35rem; }
+
+/* The sentences under a field list or under the annals. */
+.lk-history-after { margin-top: 0.7rem; }
+.lk-history-after p + p { margin-top: 0.4em; }
+
+/* The annals: the margin carries the date (figures, as printed) and its era word. */
+.lk-history-annal .lk-entry__key { text-transform: none; letter-spacing: 0.02em; }
+.lk-history-date { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-strong); font-variant-numeric: tabular-nums lining-nums; }
+.lk-history-era { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 600; color: var(--_ink-secondary); margin-left: 0.6em; }
+.lk-history-scale { font-style: italic; font-size: var(--lk-t4); }
+@container lkpage (min-width: 44rem) {
+  .lk-history-annal .lk-entry__key { padding-top: 0.12rem; }
+  .lk-history-era { display: block; margin-left: 0; }
+}

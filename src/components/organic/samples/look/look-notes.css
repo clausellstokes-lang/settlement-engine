@@ -1,0 +1,31 @@
+/* look-notes.css: the Notes look sample's own classes (new selectors only, prefix .lk-notes-). */
+
+/* The field: the feint rules of look.css, drawn as one ruled tile repeated on a whole-pixel pitch (1.75rem), so no rule
+   drops out where a fractional pitch rounds away (seen at 1440: one line in seven missing). */
+.lk-notes-field {
+  margin-top: 0.2rem; line-height: 1.75rem; min-height: calc(7 * 1.75rem); padding-top: 0;
+  background-image: linear-gradient(180deg, transparent calc(1.75rem - 1px), var(--_hairline) calc(1.75rem - 1px));
+  background-size: 100% 1.75rem; background-repeat: repeat;
+}
+.lk-slate .lk-notes-field { background-image: linear-gradient(180deg, transparent calc(1.75rem - 1px), var(--lk-slate-rule) calc(1.75rem - 1px)); }
+.lk-notes-field:focus { outline: 1px solid var(--_ink-secondary); outline-offset: 2px; }
+.lk-slate .lk-notes-field:focus { outline-color: var(--lk-slate-rule); }
+
+/* The hint line beneath the field (the live page prints it there, in italic). */
+.lk-notes-hint { font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); margin-top: 0.6rem !important; max-width: var(--lk-measure); }
+
+/* AI Notes in slate: its label in small capitals, the paragraph and the hint in the slate ink. */
+.lk-notes-label {
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--lk-slate); margin-bottom: 0.15rem !important;
+}
+.lk-slate .lk-notes-text { color: var(--lk-slate); margin-top: 0.6rem; }
+.lk-slate .lk-notes-hint { color: var(--lk-slate); }
+.lk-slate .lk-sechead { padding-left: 0; }
+
+/* The Chronicle as annals: a margin column held open beside the body; one hairline under the line. */
+.lk-notes-annal { padding: 0.5rem 0 0.75rem; border-bottom: 1px solid var(--_hairline); max-width: calc(var(--lk-key) + 1.25rem + var(--lk-measure)); }
+.lk-notes-annal__body { color: var(--_ink-secondary); max-width: var(--lk-measure); }
+@container lkpage (min-width: 44rem) {
+  .lk-notes-annal { display: grid; grid-template-columns: var(--lk-key) minmax(0, 1fr); column-gap: 1.25rem; }
+}

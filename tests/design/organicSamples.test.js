@@ -23,6 +23,14 @@ import { SAMPLES } from '../../src/components/organic/samples/registry.jsx';
 import { organicCssRootBlock } from '../../src/design/organic/index.js';
 
 const UPDATE = process.env.UPDATE_ORGANIC_SAMPLES === '1';
+// The look samples (2026-12-05), each town at desk and phone width in one resizable page.
+const LOOK_IDS = [
+  'look-overview-city', 'look-overview-thorp',
+  'look-institutions-city-a', 'look-institutions-city-b', 'look-institutions-city-c',
+  'look-institutions-thorp-a', 'look-institutions-thorp-b', 'look-institutions-thorp-c',
+  'look-economics-city', 'look-economics-thorp', 'look-economics-players-city', 'look-economics-players-thorp',
+  'look-history-city', 'look-history-thorp', 'look-people-city', 'look-people-thorp', 'look-notes-city', 'look-notes-thorp',
+];
 const DIR = resolve(process.cwd(), 'docs', 'samples', 'organic-craft');
 const ORGANIC_CSS = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');
 const SAMPLES_CSS = readFileSync(resolve(process.cwd(), 'src', 'components', 'organic', 'samples', 'samples.css'), 'utf-8');
@@ -48,9 +56,12 @@ const PAGE_CSS = [
   '.oc-sample-frame{max-width:72rem;margin:0 auto;}',
 ].join('\n');
 
+// A look sample (registry entry with a `stylesheet`) inlines that sheet after the two; the five approved screens carry none,
+// so their documents are the same bytes they always were.
 function buildDoc(sample) {
   const body = renderToStaticMarkup(sample.render());
-  const style = `${FONT_FACES}\n${organicCssRootBlock()}\n${PAGE_CSS}\n${ORGANIC_CSS}\n${SAMPLES_CSS}`;
+  const own = sample.stylesheet ? [sample.stylesheet].flat().map((f) => `\n${readFileSync(resolve(process.cwd(), f), 'utf-8')}`).join('') : '';
+  const style = `${FONT_FACES}\n${organicCssRootBlock()}\n${PAGE_CSS}\n${ORGANIC_CSS}\n${SAMPLES_CSS}${own}`;
   return [
     '<!doctype html>',
     '<html lang="en">',
@@ -94,17 +105,22 @@ function buildIndex() {
 
 function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
+// UPDATE_ORGANIC_SAMPLES_ONLY=<prefix> re-mints only the ids that start with it (an author working on one look sample).
+const ONLY = process.env.UPDATE_ORGANIC_SAMPLES_ONLY || '';
 if (UPDATE) {
   mkdirSync(DIR, { recursive: true });
-  for (const s of SAMPLES) writeFileSync(resolve(DIR, `${s.id}.html`), buildDoc(s));
+  for (const s of SAMPLES) if (s.id.startsWith(ONLY)) writeFileSync(resolve(DIR, `${s.id}.html`), buildDoc(s));
   writeFileSync(resolve(DIR, 'index.html'), buildIndex());
 }
 
 describe('organic craft — the phase-2 sample set', () => {
-  it('enumerates the five taste-veto screens (incl. the field-mode dossier)', () => {
-    expect(SAMPLES.map((s) => s.id)).toEqual([
+  it('enumerates the five taste-veto screens (incl. the field-mode dossier), then the look samples', () => {
+    expect(SAMPLES.slice(0, 5).map((s) => s.id)).toEqual([
       'dossier-desk', 'library-desk', 'compendium-desk', 'pricing-desk', 'dossier-field',
     ]);
+    expect(SAMPLES.slice(0, 5).every((s) => !s.stylesheet)).toBe(true);
+    expect(SAMPLES.slice(5).map((s) => s.id)).toEqual(LOOK_IDS);
+    expect(SAMPLES.slice(5).every((s) => s.stylesheet[0] === 'src/components/organic/samples/look/look.css')).toBe(true);
     expect(SAMPLES.some((s) => s.field)).toBe(true); // FIELD MODE present
     expect(new Set(SAMPLES.map((s) => s.register))).toEqual(new Set(['artifact', 'instrument', 'reference']));
   });

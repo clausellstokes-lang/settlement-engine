@@ -1,0 +1,48 @@
+/* look-economics.css: the Economics look sample's own classes (new selectors only, prefix .lk-economics-). */
+
+/* The head's field list: the italic sentence a line under the list. */
+.lk-economics-under { font-size: var(--lk-t4); font-style: italic; color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.6rem !important; }
+
+/* Lines that follow a block's device (the trade lines, the food sentences, the closing lines). */
+.lk-economics-line { font-size: var(--lk-t4); color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.3rem !important; }
+.lk-economics-posture { margin-top: 0.8rem !important; }
+.lk-economics-lines { margin-top: 0.7rem; }
+.lk-economics-lines:empty { display: none; }
+.lk-economics-local { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--_hairline); }
+
+/* Food Security: a single rule sets the need apart from what comes in. */
+.lk-economics-food tr:has(.lk-economics-need) > * { border-top: 1px solid var(--_ink-strong); }
+
+/* Economic Flows: the filter words as plain-word tabs, the one shown underlined. */
+.lk-economics-filters { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0 0 0.6rem !important; }
+.lk-page a.lk-economics-filter {
+  display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700;
+  color: var(--_ink-secondary); text-decoration: none; border-bottom: 2px solid transparent;
+}
+.lk-page a.lk-economics-filter.is-on { color: var(--_ink); border-bottom-color: var(--_rubric); }
+
+/* The schedule's columns, one width for both of its parts so they align. */
+.lk-economics-flows + .lk-economics-flows { margin-top: 0.6rem; }
+.lk-economics-flowname { font-weight: 700; color: var(--_ink); }
+.lk-economics-flows .lk-comma { font-size: inherit; }
+.lk-economics-share, .lk-economics-rownote { margin-top: 0.3rem !important; color: var(--_ink-body); }
+@container lkpage (min-width: 44rem) {
+  .lk-economics-flows .lk-schedule__table { table-layout: fixed; }
+  .lk-economics-flows .lk-schedule__th:nth-child(1) { width: 17%; }
+  .lk-economics-flows .lk-schedule__th:nth-child(2) { width: 13%; }
+  .lk-economics-flows .lk-schedule__th:nth-child(3) { width: 11%; }
+  .lk-economics-flows .lk-schedule__th:nth-child(4) { width: 11%; }
+  .lk-economics-flows .lk-schedule__th:nth-child(5) { width: 18%; }
+  .lk-economics-flows .lk-schedule__th:nth-child(6) { width: 30%; }
+  .lk-economics-flows .lk-schedule__lead { font-size: var(--lk-t4); }
+  .lk-economics-flows .lk-word { white-space: normal; margin-left: 0; }
+}
+/* On a phone the flows are entries: the kind and the standing word run in on one line under the name, the outputs run in
+   after their label. */
+@container lkpage (max-width: 43.99rem) {
+  .lk-economics-flows .lk-schedule--wide td:nth-child(2), .lk-economics-flows .lk-schedule--wide td:nth-child(3) { display: inline; }
+  .lk-economics-flows .lk-schedule--wide td:nth-child(3) .lk-word { margin-left: 0.4em; }
+  .lk-economics-flows .lk-comma { display: inline; }
+  .lk-economics-flows .lk-schedule--wide td:empty { display: none; }
+  .lk-economics-filters { gap: 0 1rem; }
+}

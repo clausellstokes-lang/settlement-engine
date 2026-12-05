@@ -1,0 +1,47 @@
+/* look-people.css: the People look sample's own classes (new selectors only, prefix .lk-people-). */
+
+/* The head: the count and the words on one line; the filter a ruled slip beneath it. */
+.lk-people-count { font-variant-numeric: lining-nums; }
+.lk-people-filter { margin: 0.1rem 0 0.4rem; }
+.lk-people-filter::placeholder { color: var(--_ink-secondary); opacity: 1; }
+
+/* A group: its label, then its people. The first entry under a label carries no hairline (the label's own rule). */
+.lk-people-group .lk-group { margin-top: 1.6rem; }
+.lk-people-group:first-of-type .lk-group { margin-top: 1rem; }
+
+/* A person: an entry whose summary is the one line (full measure) and the quotation; the fold beneath. */
+.lk-people-person { padding: 0; }
+.lk-people-person > .lk-fold { border-top: 0; }
+.lk-people-person .lk-fold__summary { padding: 0.65rem 0 0.6rem; }
+.lk-people-person .lk-fold > .lk-fold__summary::after, .lk-people-person .lk-fold[open] > .lk-fold__summary::after { content: none; }
+.lk-people-person .lk-fold__body { padding: 0 0 0.85rem; }
+
+.lk-people-line { max-width: none; color: var(--_ink-strong); }
+.lk-people-line::after {
+  content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em;
+}
+.lk-fold[open] .lk-people-line::after { content: '▴'; }
+.lk-people-role::before { content: ', '; }
+.lk-people-house::before { content: ' · '; color: var(--_ink-secondary); }
+.lk-people-house a { white-space: nowrap; }
+.lk-people-dot { color: var(--_ink-secondary); }
+.lk-people-standing { color: var(--_ink-secondary); }
+
+/* The quotation: italic, indented, no rule at its left; the speaker beneath, upright. */
+.lk-people-voice { margin: 0.25rem 0 0 1.5rem; max-width: var(--lk-measure); font-size: var(--lk-t4); line-height: 1.5; }
+.lk-people-voice__text { font-style: italic; color: var(--_ink-body); }
+.lk-people-voice__by { color: var(--_ink-secondary); }
+.lk-people-voice__by::before { content: '— '; }
+
+/* The fold's body: run-in lines one size smaller, held to the reading measure. */
+.lk-people-fold { max-width: var(--lk-measure); font-size: var(--lk-t4); }
+.lk-people-fold .lk-entry__line { margin-top: 0.15rem; }
+.lk-people-colon { color: var(--_ink-secondary); }
+.lk-people-sentence { font-style: italic; margin: 0.35rem 0 0.25rem !important; }
+
+/* On a phone the city runs long: each group's label stays at the top of the screen while its people pass beneath it
+   (on the page's own ground, under 30 px: a running head, not a band), and the closed folds keep each person to one line. */
+@container lkpage (max-width: 43.99rem) {
+  .lk-people-voice { margin-left: 1rem; }
+  .lk-people-group .lk-group { position: sticky; top: 0; z-index: 1; background-color: var(--_ground); padding: 0.25rem 0; }
+}
