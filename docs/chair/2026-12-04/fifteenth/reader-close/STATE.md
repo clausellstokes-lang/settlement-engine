@@ -2,8 +2,9 @@ seat: READER CLOSE (independent security reader) of the fifteenth chair (session
 judged tip: lane/close-2026-12-02 at 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked: `git rev-parse HEAD`)
 deltas read at the chair's word: f2a243c71 (CL-2), 899ce2795 (CL-2 + CL-3), bc449d37b (PAGECURE AR-1)
 branch: lane/reader-close-2026-12-04 (only files under this folder)
-started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's context was summarised three times (about
-19:03 and 21:24 UTC on 2026-12-04, about 02:19 UTC on 2026-12-05), and each time the brief and this file were re-read.
+started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's context was summarised five times (about
+19:03 and 21:24 UTC on 2026-12-04; about 02:19, 06:22 and 10:08 UTC on 2026-12-05), and each time the brief and this file
+were re-read.
 
 ## The word (see FINAL-READER-CLOSE.md)
 - 9ef2cdc3a: STANDS WITH NAMED LIMITS.
@@ -147,3 +148,10 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   what the resting veil withholds, the price list's imports by catalog id, the guide, the chain cells; one town before
   and after. About 09:36 the word sent by message: STANDS. BH-5 (lane/buy-hire-2026-12-05) queued at the chair's word,
   not to start before "BH BUILT".
+  09:38-10:05 unit CL on the players' page (headlines b331924291: CL-2 246ef68188, CL-3a 807f514fd7) read, one run at a
+  time, through the gallery's own route and the party link's, as anon on my PGlite chain of that tree (88 towns, eleven
+  cultures, four veil states). About 09:48 the chair's brief for D-13b acknowledged by message (its read waits for the
+  sha). About 10:07 the word on CL sent by message: STANDS, with one correctness note outside the veil (seven house
+  descriptions in the five cultures keep the word "tithes", from two variant lines outside the 38 twins).
+  10:05-10:11 and 10:17-10:21 two questions of the chair's answered by execution, by message only (nothing of them is
+  written here).
