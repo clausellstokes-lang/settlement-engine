@@ -702,6 +702,14 @@ to the chair.
     sanctioned reader, not `faction.faction || faction.name`. Its JSDoc no longer declares a `name` key.
 - After this commit the arm reads exactly the 2 of 63cd7ae2c. The chair has ruled the PowerStrata.jsx row cured in its
   own commit; the headlines row is sent to its lane.
+- #1 CURED (its own commit, on the chair's word "YES, cure #1 too"): PowerStrata.jsx :: readerChipOf reads
+  `f.faction === name`, byte for byte the line JOIN-2 (9d8a1b64ac) already carries as AR-4r, so the join merges clean.
+  The chair asked for nameOf(f) === name; 9d8a1b64ac's own line was taken instead, to avoid a conflict.
+  - The overlap: origin/lane/pdf-cure-2026-12-04 still carries the old line, `(f.faction || f.name) === name` (its base
+    predates AR-4r); tie-veil, live-page and buy-hire do not touch the file (buy-hire's branch is not on the remote).
+  - No printed byte moves: in 1200 births (600 + 600) every one of 4170 power rows carries `faction`, none carries
+    `name` alone, and none has a `name` that differs from it. The 43 test files that read PowerStrata, readerChipOf or
+    the Power tab pass (918 tests).
 
 ## D-4 (b): a one-kind governing power seats its own members of the kind where its three hold fewer than two (built; its own commit)
 

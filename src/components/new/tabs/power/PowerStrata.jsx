@@ -524,6 +524,6 @@ export function PowerStrata({ settlement, powerStructure, expandedFaction, setEx
 export function readerChipOf(settlement, name, archetype, reader) {
   if (!reader) return archetype;
   const rows = /** @type {{ powerStructure?: { factions?: unknown } }} */ (settlement || {}).powerStructure?.factions;
-  const row = (Array.isArray(rows) ? rows : []).find((f) => f && (f.faction || f.name) === name);
+  const row = (Array.isArray(rows) ? rows : []).find((f) => f && f.faction === name); // AR-4r: a power row's printed name is its `faction` (the key the producer writes)
   return row && isVeiledPower(row) ? printedNameArchetypeOf(name) : archetype;
 }
