@@ -25,3 +25,11 @@ pick 8b27fac4c4
 pick 636ad85a4d
 pick 246ef68188
 pick 4c2eb50970
+# HEADLINES' TAIL: joined ONLY on the chair's word (the reader's re-run owed). Uncomment these five, in order, on that word.
+# 237c63f9fc and 9914b0a4a6 go together (the first alone reds the census). sovereigntyLighting moves by one file with it
+# (floor 4024 -> tip 4025, the seat's measure on its own tree).
+#pick f0c35d793b
+#pick 0b652d881b
+#pick 237c63f9fc
+#pick 9914b0a4a6
+#pick 9e99ec447a
