@@ -6,8 +6,8 @@ tieveil ca043cc39043517b47de80f3c31eca72988680a4
 # LIVE: migration 215; pendingChainHeads; its proofs re-run on the joined 214.
 live 6967dfa2d0
 # buy-hire is merged BEFORE pdf-cure (pdf-cure merges buy-hire's BH-1). BUILT at 62aacc767 (BH-1..BH-5f, the chair verified
-# it on origin); stays TBD until the chair sends the last sha (a BH-6 data commit may follow).
-buyhire TBD
+# it on origin); LAST: 1c1efc497 (BH-7; the chair, "BH LAST 1c1efc497").
+buyhire 1c1efc497
 # the magic-shop lane's final (D-13b, ROUTES 4, MS-1's rule, the Novoichi cure).
 pdf TBD
 # FAITH FINAL (verified on origin by the chair): the WHOLE lane, D-1..D-4 FLOOR, its lint debts, fixtures, STATE. D-4 MOVES
