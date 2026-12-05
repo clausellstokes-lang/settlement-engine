@@ -18,7 +18,7 @@ import { join, relative } from 'node:path';
 
 const ROOT = join(__dirname, '..', '..');
 const TREES = ['src/components', 'src/pdf'];
-const RAW = /primaryExports|\.outputs\b/;
+const RAW = /primaryExports|primaryImports|\.outputs\b/; // ROUTES 3: the import side too
 
 /** [file, a substring of the line, the reason it may stand] */
 const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
@@ -38,6 +38,10 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   ['src/pdf/lib/viewModel.js', 'primaryExports:     ec?.primaryExports || []', 'a CARRIER, not a print: the view model carries the record (the Cover no longer reads it: MS-1 ROUTES 2)'],
   ['src/pdf/lib/headlines.js', 'Array.isArray(eco.exportsShown) ? eco.exportsShown : (eco.primaryExports', 'a bare economics slice with no printed list (the product\'s slice always hands exportsShown; the headline\'s own unit tests hand the bare list)'],
   ['src/pdf/lib/customSupplyChains.js', 'outputs: chain?.outputs || []', 'custom chains print as their author defined them'],
+  // ROUTES 3 (the import side, scanned from here on)
+  ['src/pdf/lib/viewModel.js', 'primaryImports:     ec?.primaryImports || []', 'a CARRIER, not a print: the view model carries the record (the PDF\'s Imports print tradeListsAsPrinted)'],
+  ['src/pdf/sections/ResourcesProduction.jsx', '`primaryImports` key was never consulted, so the depleted-resources', 'a comment inside a JSX block, not a read'],
+  ['src/components/new/generalDeskRead.js', 'primaryImports: eco.primaryImports,', 'DS-GEN-18\'s bought-in reading (generalStateProse.js :: boughtGood): found by ROUTES 3, reported to the chair, not in its routes'],
 ]);
 
 /** @param {string} dir @returns {string[]} */
@@ -62,8 +66,9 @@ describe('MS-1 ROUTES: no printing surface reads the raw trade lists past their 
   });
   test('the three routes read the printed lists', () => {
     expect(readFileSync(join(ROOT, 'src/components/new/SummaryTab.jsx'), 'utf8')).toMatch(/Exports: \$\{exportsAsPrinted\(r\)/);
-    expect(readFileSync(join(ROOT, 'src/components/new/tabs/EconomicsTab.jsx'), 'utf8')).toMatch(/exportsShown: tradeListsAsPrinted\(\{ \.\.\.s, economicState: eco \}\)\.exports/);
-    expect(readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8')).toMatch(/chainOutputsShown\(printedChains\[i\], settlement\)/);
+    // ROUTES 3: the prices quote the printed imports too, and the killswitch cell reads the CARD's reader
+    expect(readFileSync(join(ROOT, 'src/components/new/tabs/EconomicsTab.jsx'), 'utf8')).toMatch(/const lists = tradeListsAsPrinted\(\{ \.\.\.s, economicState: eco \}\);\n.*exportsShown: lists\.exports, importsShown: lists\.imports/);
+    expect(readFileSync(join(ROOT, 'src/pdf/sections/EconomicsTrade.jsx'), 'utf8')).toMatch(/chainOutputsOnCard\(printedChains\[i\], settlement\)/);
   });
   test('ROUTES 2: the leading export\'s homes read the printed first export, and the chain flow\'s mark reads no raw list', () => {
     const src = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');

@@ -596,3 +596,46 @@ Done; CLOSE 2 takes this tip last at the join.
   trade-list writers' register (`tradeListWriters.walker.test.js`: the rows for EconomicsTrade.jsx and SupplyChainFlow.jsx
   are now stale, their raw `primaryExports` hand-off gone) and the lighting file count (4026 -> 4027, the new test file).
   The 193 test files that import the changed modules: 192 green; the one red, safetyReaderBytes, was red before.
+- MS-1 ROUTES 2 ACCEPTED (the chair, 2026-12-05). Its rulings: the allowances (a)-(d) stay, each with its sentence; "It
+  survives by" stays raw on the OWNER's surface ("what the town lives by, not its export list") and reads the served
+  page's printed exports on a players' surface (ROUTES 3); the tradeListWriters rows and the lighting count are named for
+  the join's door; the rule's tests carry one arm on a magical LEADING export.
+- MS-1 ROUTES 3 (ROUTES 2 WIDENED, after ROUTES 2 was pushed; the security reader's amend and addition):
+  (1) THE AMEND: the PDF's fallback chain table (`pdfVisualChains` off) prints its OUT / NORMALLY YIELDS cell by the
+  card's own reader (`economicsCrisisMarks.js :: chainOutputsOnCard`, ruling CY1), not `chainOutputsShown`; the row's
+  yield word reads the same chain (`printedChains[i]`, not the record's i-th: 0 moved). MEASURED (600 births, flag off,
+  base 0264b4c88c): 95 towns moved, only those cells; 7,652 cells -> 7,650 (two rows whose card prints no output keep
+  their row with no cell: pdfcure-town-57, -city-88); after, every cell is its card's list, 7,650 of 7,650. Verbatim:
+  (pdfcure-village-34) "NORMALLY YIELDS Processed textiles, Dyed cloth, Fine textiles" -> "NORMALLY YIELDS Processed
+  textiles, Fine textiles"; (pdfcure-town-4) "NORMALLY YIELDS Finished clothing, Dyed cloth, Tailored garments, Livery
+  and uniforms" -> "NORMALLY YIELDS Finished clothing, Dyed cloth, Tailored garments". THE TWINS: the default
+  SupplyChainFlow and the Services chapter read `chainOutputsOnCard` already; the cell was the one twin on the reading
+  beneath. NAMED for the chair: the card prints its first THREE outputs; the cell prints the card's whole list (3,063 of
+  8,101 chains carry more than three).
+  (2) THE ADDITION: the Economics tab's price list quotes the imports the page prints (`marketPrices.js ::
+  deriveMarketPrices` takes `importsShown`, handed `tradeListsAsPrinted(...).imports`: none where a siege cuts trade).
+  MEASURED: 63 towns' import quotes moved (3,637 -> 3,540), each a subset in order, the exports none; the tab's printed
+  text 0 of 600 (at no campaign, the price section prints only where a quote moves). Verbatim: (pdfcure-village-1
+  Aberbury) "Route maps and intelligence, Incense and votive candles, Gold and silver torcs, Timber, Fish" -> "Incense and
+  votive candles, Gold and silver torcs, Timber, Fish"; (pdfcure-thorp-59 Umaagam, besieged; its Imports print none)
+  "Grain, Salt, Iron" -> none.
+  (3) THE IMPORT SIDE of every routed reader: the Summary's copy has no import line; the headline names no import (the
+  food gap's share only); the Cover names none; the quick guide's "held by clan and caravan" read the record's trade lists
+  (factsOf) and now reads the printed ones (1 moved: pdfcure-thorp-82 "... half-settled and half-moving, held by clan and
+  caravan." -> "... held by clan."). The standing source test scans `primaryImports` too; its new allowances, each with
+  its sentence: the PDF view model's carrier, a comment, and DS-GEN-18's bought-in reading (FOUND, to the chair, not
+  routed: `generalStateProse.js :: boughtGood` names the record's first import).
+  (4) "IT SURVIVES BY" prints on a players' surface: the public dossier (PublicDossierView -> OutputContainer, publicDossier
+  -> PublicSimulationBand, the served record -> SimulationDrawer -> PipelineRail). No PDF prints it. There the rail hands
+  the spine the page's printed exports (`simulationSpineRows(settlement, { exportsShown })`), and the line names those
+  alone: 85 of 600 moved ("It survives by grain surplus and transit trade." -> "It survives by grain surplus."; "raw wool
+  and livestock, among others." -> "raw wool and livestock."); the owner's surface 0.
+  Tests: `tests/components/pdfCureRoutes3.test.jsx` (6 arms, red on the base in 6) and the standing source test (the
+  import side; the route pins). Mutants: the cell back on the reading beneath (3 red); the prices ignoring the printed
+  imports (1); the tab handing none (1, its source pin); the caravan back on the record (1); the rail handing no printed
+  exports (2); the spine ignoring them (1); the yield word on the record's i-th (1, its source pin; 0 moved in 600).
+  Gates: the 277 test files importing the changed modules: 270 green; red, each red on the base too: the four edge-bundle
+  freshness files (9 arms; the bundle stale before this unit) and dossierProseManifest (3) and safetyReaderBytes (1).
+  NAMED, not refreshed, not rebuilt: the aiGrounding edge bundle's input `simulationSpine.js` moved (no payload moves: the
+  grounding calls the spine with no printed list); the lighting file count 4027 -> 4028 (the new test file). The lint
+  walkers' reds are ROUTES 2's set, unchanged.

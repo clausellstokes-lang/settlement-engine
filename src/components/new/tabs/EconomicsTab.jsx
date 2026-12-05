@@ -317,8 +317,10 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
     const campaign = Array.isArray(campaigns)
       ? campaigns.find(c => (c?.settlementIds || []).map(String).includes(sid))
       : null;
-    // PDF-CURE MS-1 ROUTES (ruling (A)): the prices quote the exports the page prints (the trade list's one composition)
-    return deriveMarketPrices({ economicState: eco, worldState: campaign?.worldState || null, settlementId: sid, flowDrift, exportsShown: tradeListsAsPrinted({ ...s, economicState: eco }).exports });
+    // PDF-CURE MS-1 ROUTES (ruling (A)) and ROUTES 3: the prices quote the exports and the imports the page prints (the
+    // trade list's one composition)
+    const lists = tradeListsAsPrinted({ ...s, economicState: eco });
+    return deriveMarketPrices({ economicState: eco, worldState: campaign?.worldState || null, settlementId: sid, flowDrift, exportsShown: lists.exports, importsShown: lists.imports });
   }, [saveId, s, campaigns, eco, flowDrift]);
   const via = s?.economicViability;
   // DS-GEN-18 (`economics.craftReason`) — the general desk's ONE caller with that reader's own

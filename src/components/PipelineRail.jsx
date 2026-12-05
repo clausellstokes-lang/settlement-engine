@@ -193,9 +193,9 @@ export function StepRow({ entry, isLast, traces }) {
 // of the settlement's causal identity. Renders only when at
 // least one spine line is non-placeholder.
 
-function SimulationSpine({ settlement }) {
+function SimulationSpine({ settlement, exportsShown = null }) {
   const mobile = useIsMobile();
-  const rows = simulationSpineRows(settlement);
+  const rows = simulationSpineRows(settlement, { exportsShown });
   if (!rows.length) return null;
   return (
     <section
@@ -251,9 +251,12 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
   const storeSettlement = useStore(s => s.settlement);
   const settlement = settlementProp || storeSettlement;
   const viewerMode = !!settlementProp && (!history || history.length === 0);
+  // PDF-CURE MS-1 ROUTES 3: a settlement HANDED IN is the public dossier's (PublicSimulationBand, the served record; no
+  // owner surface hands one), so the spine's "It survives by" names the exports that page prints, never the record's own
+  const exportsShown = settlementProp ? exportsAsPrinted(settlementProp) : null;
 
   if ((!history || history.length === 0) && !viewerMode) return null;
-  if (viewerMode && simulationSpineRows(settlement).length === 0) return null;
+  if (viewerMode && simulationSpineRows(settlement, { exportsShown }).length === 0) return null;
 
   return (
     <aside
@@ -310,7 +313,7 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
       {/* Simulation spine — the 7-line distillation. Only renders when
           the settlement has the underlying fields populated; tolerant
           of bare settlements via simulationSpineRows. */}
-      <SimulationSpine settlement={settlement} />
+      <SimulationSpine settlement={settlement} exportsShown={exportsShown} />
 
       {!viewerMode && (
         <ol style={{
@@ -330,3 +333,4 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
     </aside>
   );
 }
+import { exportsAsPrinted } from '../domain/display/tradeListDisplay.js'; // PDF-CURE MS-1 ROUTES 3: the printed exports' one home; at the end of the file, so no cited line moves

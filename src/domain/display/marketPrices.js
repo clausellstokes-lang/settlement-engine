@@ -301,10 +301,13 @@ export function strongestDeviation(quotes, driftBand) {
  * @param {ReadonlyArray<string> | null} [args.exportsShown]  PDF-CURE MS-1 ROUTES (the fifteenth chair's ruling (A)):
  *   the exports the page prints (`tradeListDisplay.js :: tradeListsAsPrinted`), which the price list quotes; absent, the
  *   record's own list (a caller with no page).
+ * @param {ReadonlyArray<string> | null} [args.importsShown]  PDF-CURE MS-1 ROUTES 3 (the security reader's addition): the
+ *   imports the page prints (`tradeListsAsPrinted(...).imports`: what trade brings, none where a siege stops it), which the
+ *   price list quotes; absent, the record's own list (a caller with no page).
  * @returns {{ present: boolean, exports: MarketQuote[], imports: MarketQuote[],
  *   highlight: { id: string, label: string, tag: 'dear'|'cheap', crierLine: string } | null }}
  */
-export function deriveMarketPrices({ economicState, worldState = null, settlementId, flowDrift = null, exportsShown = null } = /** @type {never} */ ({})) {
+export function deriveMarketPrices({ economicState, worldState = null, settlementId, flowDrift = null, exportsShown = null, importsShown = null } = /** @type {never} */ ({})) {
   const empty = { present: false, exports: [], imports: [], highlight: null };
   if (settlementId == null) return empty;
   const sid = String(settlementId);
@@ -333,7 +336,7 @@ export function deriveMarketPrices({ economicState, worldState = null, settlemen
   };
 
   const exports = priceList(Array.isArray(exportsShown) ? exportsShown : eco.primaryExports);
-  const imports = priceList(eco.primaryImports);
+  const imports = priceList(Array.isArray(importsShown) ? importsShown : eco.primaryImports);
   const highlight = strongestDeviation([...exports, ...imports], driftBand);
   return { present: exports.length > 0 || imports.length > 0, exports, imports, highlight };
 }

@@ -34,7 +34,7 @@ import { SupplyChainFlow } from './SupplyChainFlow.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { tradePillWord } from '../../domain/display/tradePillWord.js';
 import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // SURFACES-3 item 1: the tab's food row
-import { revenuesOffTheLists, tradeListsAsPrinted, chainOutputsShown } from '../../domain/display/tradeListDisplay.js'; // CENSUS-3c R-P 2 — the revenues that left the trade lists; W2-C-LEAVES-7 item 8 — the tab's trade lists
+import { revenuesOffTheLists, tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // CENSUS-3c R-P 2 — the revenues that left the trade lists; W2-C-LEAVES-7 item 8 — the tab's trade lists
 
 function renderedTradeLabel(economy, direction, item) {
   // §934.22 item 2 — A PRINT GOES THROUGH THE SEAM, A MATCH NEVER DOES. The ownership read
@@ -62,10 +62,12 @@ function renderedTradeLabel(economy, direction, item) {
 export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
   const e = vm.economics;
   // PDF-CURE MS-1 ROUTES: the record's chains in the order the slice keeps them (a chain printed by its name), so a row's
-  // outputs are its card's (tradeListDisplay.js :: chainOutputsShown), never the raw record's
+  // outputs are its card's, never the raw record's. ROUTES 3 (the security reader's amend): by the CARD's own reader
+  // (economicsCrisisMarks.js :: chainOutputsOnCard, ruling CY1: a refused yield names no service the page keeps on offer),
+  // not the reading beneath it; and the row's yield word reads the same chain (printedChains[i], not the record's i-th)
   const printedChains = (settlement?.economicState?.activeChains || []).filter((c) => chainPrintName(c, settlement).label);
   /** @param {number} i */
-  const outsShown = (i) => (printedChains[i] ? chainOutputsShown(printedChains[i], settlement) : []);
+  const outsShown = (i) => (printedChains[i] ? chainOutputsOnCard(printedChains[i], settlement) : []);
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
@@ -267,9 +269,9 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
               statusLabel={cap(c.status)}
               meta={[
                 c.processingInstitutions?.length ? { label: 'PROC', value: chainHousesOf(c.processingInstitutions, []).map((h) => label(h.name)).filter(Boolean).join(', ') } : null,
-                // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (tradeListDisplay.js :: chainOutputsShown);
+                // PDF-CURE MS-1 ROUTES (ruling (A)): the killswitch rows print the card's outputs (economicsCrisisMarks.js :: chainOutputsOnCard);
                 // a chain whose card prints none keeps its row with no OUT cell
-                outsShown(i).length ? { label: chainYieldRefused(settlement?.economicState?.activeChains?.[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map(label).filter(Boolean).join(', ') } : null,
+                outsShown(i).length ? { label: chainYieldRefused(printedChains[i]) ? NORMALLY_YIELDS.toUpperCase() : 'OUT', value: outsShown(i).map(label).filter(Boolean).join(', ') } : null,
                 c.dependency ? { label: 'DEP', value: depText(c.dependency) } : null,
                 c.incomeContribution != null ? { label: 'INC', value: smart(c.incomeContribution) } : null,
               ].filter(b => b && b.value)}
@@ -619,7 +621,7 @@ import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.j
 import { shadowCaptureShown } from '../../domain/display/shadowEconomyShown.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's floor
 import { criticalImportsShown } from '../../domain/display/criticalImportsShown.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1): the critical goods the tab prints
 import { ordinaryTimesOnPage } from '../lib/crisisMarksOnPage.js';
-import { incomeDescShown } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L1: the tab's income row
+import { incomeDescShown, chainOutputsOnCard } from '../../domain/display/economicsCrisisMarks.js'; // LEFT-PDF L1: the tab's income row
 import { ordinaryIncomeLineOf } from '../../domain/display/incomeOrdinaryLines.js'; // PDF-2b item 4: the trade's ordinary line, the tab's reading
 import { incomeDisplayName } from '../../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
 import { chainPrintName } from '../../domain/display/chainPrintName.js'; // PDF-CURE MS-1 ROUTES: the slice's own chain filter

@@ -1,0 +1,148 @@
+/** @vitest-environment jsdom */
+/**
+ * pdfCureRoutes3.test.jsx — PDF-CURE MS-1 ROUTES 3 (the fifteenth chair's ruling, 2026-12-05, on the security reader's word;
+ * VETOABLE by the owner).
+ *
+ * EACH TWIN OF A CARD READS THE CARD'S READER, AND THE IMPORT SIDE READS THE PRINTED LIST.
+ *   - The PDF's fallback chain table (`pdfVisualChains` off) printed its OUT cell by `chainOutputsShown`; the card prints by
+ *     `chainOutputsOnCard` (economicsCrisisMarks.js, ruling CY1), which also leaves off, on a chain whose yield is refused, an
+ *     output naming a service still on offer. Measured over 600 births: 95 towns moved, only those cells; after, every cell
+ *     is its card's list (7,650 of 7,650). The row's yield word reads the same chain as its cell (0 moved).
+ *   - The Economics tab's price list quoted the record's imports; it quotes the imports the page prints (`tradeListsAsPrinted
+ *     (...).imports`: none where a siege cuts trade). 63 towns' import quotes moved, each a subset in order; the exports none.
+ *   - The quick guide's "held by clan and caravan" stood on the record's trade lists; it stands on the printed ones (1 moved).
+ *   - "It survives by ..." (simulationSpine.js): on the OWNER's surface the record's own exports (allowed, by ruling: what the
+ *     town lives by, not its export list). It also prints on a PLAYERS' surface, the public dossier's drawer (PipelineRail
+ *     handed the served record): there it names the exports that page prints (85 of 600 moved).
+ */
+import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+
+vi.mock('../../src/store/index.js', () => {
+  const data = { campaigns: [] };
+  function useStore(selector) { return selector(data); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => data;
+  return { useStore, default: useStore };
+});
+
+import React from 'react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { cleanup, render } from '@testing-library/react';
+import PipelineRail from '../../src/components/PipelineRail.jsx';
+import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { label } from '../../src/pdf/lib/format.js';
+import { setFlagOverride } from '../../src/lib/flagRegistry.js';
+import { chainOutputsOnCard } from '../../src/domain/display/economicsCrisisMarks.js';
+import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
+import { tradeListsAsPrinted, exportsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
+import { deriveMarketPrices } from '../../src/domain/display/marketPrices.js';
+import { simulationSpineRows } from '../../src/domain/simulationSpine.js';
+import { composeSettlementQuickGuide } from '../../src/domain/summary/settlementQuickGuide.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+
+const ROOT = join(__dirname, '..', '..');
+const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
+/** @param {string} seed @param {string} size */
+const birth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }), null, { seed, customContent: {} });
+/** @param {any} node @param {string[]} acc @returns {string[]} */
+const leaves = (node, acc = []) => {
+  if (node == null || typeof node === 'boolean') return acc;
+  if (typeof node === 'string' || typeof node === 'number') { acc.push(String(node)); return acc; }
+  if (Array.isArray(node)) { for (const n of node) leaves(n, acc); return acc; }
+  if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
+  return leaves(node.props?.children, acc);
+};
+/** The killswitch table's output cells, in order (a compact card prints "OUT a, b  ·  DEP c" as one leaf). @param {any} town */
+const cellsOf = (town) => leaves(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }))
+  .filter((x) => /^(OUT|NORMALLY YIELDS) /.test(x)).map((x) => x.replace(/^(OUT|NORMALLY YIELDS) /, '').split('  ·  ')[0]);
+/** What each printed chain's card prints, in the table's order (a card with no output has no cell). @param {any} town */
+const cardsOf = (town) => (town.economicState.activeChains || []).filter((/** @type {any} */ c) => chainPrintName(c, town).label)
+  .map((/** @type {any} */ c) => chainOutputsOnCard(c, town).map(label).filter(Boolean).join(', ')).filter(Boolean);
+/** The rail's text. @param {any} [settlement] */
+const railText = (settlement) => { const { container } = render(<PipelineRail settlement={settlement} />); const text = container.textContent || ''; cleanup(); return text; };
+
+afterEach(() => { cleanup(); setFlagOverride('pdfVisualChains', null); });
+
+describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the import side reads the printed list', () => {
+  beforeAll(async () => {
+    await loadGenerationLawPayloads();
+    window.matchMedia = window.matchMedia || (() => /** @type {any} */ ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+  });
+
+  test('the killswitch cell is its card (Grünbrücke: "Dyed cloth" is a service on offer; the card leaves it off, and so does the cell)', () => {
+    setFlagOverride('pdfVisualChains', false);
+    const town = birth('pdfcure-village-34', 'village');
+    const cells = cellsOf(town);
+    expect(cells).toContain('Processed textiles, Fine textiles');
+    expect(cells).toContain('Finished clothing');
+    const textiles = town.economicState.activeChains.find((/** @type {any} */ c) => c.chainId === 'textiles');
+    expect(textiles.outputs, 'the record holds it (non-vacuity)').toContain('Dyed cloth');
+    expectAbsentWithAnchor(cells.join(' | '), 'Dyed cloth', 'Processed textiles', 'the cells');
+  }, 60000);
+
+  test('OVER A CORPUS: every killswitch cell is its card, in order (a card with no output keeps its row with no cell)', () => {
+    setFlagOverride('pdfVisualChains', false);
+    const towns = /** @type {Array<[string, string]>} */ ([['pdfcure-village-34', 'village'], ['pdfcure-town-4', 'town'], ['pdfcure-town-10', 'town'], ['pdfcure-town-57', 'town'], ['pdfcure-city-3', 'city'], ['pdfcure-metropolis-5', 'metropolis']]);
+    let n = 0;
+    const failures = collectSeedFailures(towns, ([seed, size]) => {
+      const town = birth(seed, size);
+      const cells = cellsOf(town);
+      n += cells.length;
+      expect(cells, seed).toEqual(cardsOf(town));
+    });
+    expectNoSeedFailures(failures, 'cell == card');
+    expect(n).toBeGreaterThan(50);
+  }, 240000);
+
+  test('the price list quotes the imports the page prints (Aberbury: no "Route maps and intelligence"; Umaagam, besieged: none)', () => {
+    const quotes = (/** @type {any} */ town, /** @type {boolean} */ printed) => {
+      const lists = tradeListsAsPrinted(town);
+      return deriveMarketPrices({ economicState: town.economicState, worldState: null, settlementId: town.id || 'x', exportsShown: lists.exports, ...(printed ? { importsShown: lists.imports } : {}) }).imports.map((q) => q.label);
+    };
+    const aberbury = birth('pdfcure-village-1', 'village');
+    expect(quotes(aberbury, false), 'the record\'s list (non-vacuity)').toEqual(['Route maps and intelligence', 'Incense and votive candles', 'Gold and silver torcs', 'Timber', 'Fish']);
+    expect(quotes(aberbury, true)).toEqual(['Incense and votive candles', 'Gold and silver torcs', 'Timber', 'Fish']);
+    const umaagam = birth('pdfcure-thorp-59', 'thorp');
+    expect(tradeListsAsPrinted(umaagam).tradeStopped, 'a siege cuts its trade (non-vacuity)').toBe(true);
+    expect(quotes(umaagam, false)).toEqual(['Grain', 'Salt', 'Iron']);
+    expect(quotes(umaagam, true)).toEqual([]);
+  }, 60000);
+
+  test('the quick guide\'s "caravan" stands on the printed trade (Buyancaravansarai prints none: "held by clan.")', () => {
+    const town = birth('pdfcure-thorp-82', 'thorp');
+    const guide = JSON.stringify(composeSettlementQuickGuide(town));
+    expect(town.economicState.primaryExports, 'the record trades (non-vacuity)').toContain('Transit trade');
+    expect(guide).toContain('half-settled and half-moving, held by clan.');
+    expectAbsentWithAnchor(guide, 'held by clan and caravan', 'half-settled and half-moving', 'the guide');
+  }, 60000);
+
+  test('"It survives by": the players\' rail names the exports its page prints; the owner\'s reading stays the record\'s (Maghworth)', () => {
+    const owner = birth('pdfcure-thorp-16', 'thorp');
+    const served = projectShareVeil(toPublicSafe(owner), writeShareVeil({}, []));
+    expect(exportsAsPrinted(served)).toEqual(['Grain surplus']);
+    const rail = railText(served);
+    expect(rail).toContain('It survives bygrain surplus.');
+    expectAbsentWithAnchor(rail, 'transit trade', 'grain surplus', 'the players\' rail');
+    // the owner's surface (no settlement handed in; the store's record): allowed by ruling, the record's own list
+    expect(simulationSpineRows(owner).find(([frame]) => frame === 'It survives by')?.[1]).toBe('grain surplus and transit trade.');
+  }, 60000);
+
+  test('the players\' surface is the one that hands the rail a record: the public band hands the served record, no owner mount hands one', () => {
+    const src = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
+    expect(src('src/components/OutputContainer.jsx')).toMatch(/\{publicDossier && <Suspense[^\n]*<PublicSimulationBand settlement=\{rawSettlement\} \/>/);
+    expect(src('src/components/dossier/PublicSimulationBand.jsx')).toMatch(/<SimulationDrawer settlement=\{settlement\} \/>/);
+    expect(src('src/components/dossier/SimulationDrawer.jsx')).toMatch(/<PipelineRail compact=\{false\} settlement=\{settlement\} \/>/);
+    expect(src('src/components/dossier/DossierActionBand.jsx')).toMatch(/<SimulationDrawer \/>/);
+    expect(src('src/components/generate/WizardOutputToolbar.jsx')).toMatch(/<SimulationDrawer variant="toolbar" \/>/);
+    expect(src('src/components/PipelineRail.jsx')).toMatch(/const exportsShown = settlementProp \? exportsAsPrinted\(settlementProp\) : null;/);
+    expect(src('src/pdf/sections/EconomicsTrade.jsx')).toMatch(/chainYieldRefused\(printedChains\[i\]\)/);
+  });
+});
