@@ -215,3 +215,5 @@ this file were re-read.
   how my twin is built; about 17:37 the twin's recipe sent by message only. 17:37-17:39 the amend read, one run at a time:
   the walker at the tip, my own scan of every pool's rows, and two constructed rows in my scratch copy (restored
   byte-equal); about 17:39 the word sent by message: STANDS.
+  Between 17:40 and 17:55 the chair's ruling on a measure and two notices (one unit withdrawn; two short reads to come);
+  about 17:55 my word on the ruling sent by message only (nothing of it is written here).
