@@ -130,7 +130,9 @@ describe('the conditions, each both ways', () => {
 
   it('a contested faith: no priest for hire; the rest stand', () => {
     const houses = ['Parish churches (10-30)', 'Bardic college'];
-    expect(named(town('city', houses))).toEqual(['Priest hire', 'Performer hire']);
-    expect(named(town('city', houses, { stress: [{ type: 'religious_conversion' }] }))).toEqual(['Performer hire']);
+    // BH-8 (BARDS, the fifteenth chair, 2026-12-05): the college bears "Illusion shows" where magic works (re-keyed by measurement;
+    // the faith's condition is unchanged: the priest leaves, the rest stand)
+    expect(named(town('city', houses))).toEqual(['Illusion shows', 'Priest hire', 'Performer hire']);
+    expect(named(town('city', houses, { stress: [{ type: 'religious_conversion' }] }))).toEqual(['Illusion shows', 'Performer hire']);
   });
 });
