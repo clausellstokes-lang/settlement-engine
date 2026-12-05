@@ -612,20 +612,4 @@ function conserveAheadOfReaders(pins, settlement) {
   if (conserved !== settlement.powerStructure) settlement.powerStructure = conserved;
   settlePowerWordsAtBirth(settlement);
 }
-/**
- * Every power takes the word its stored share reads (`domain/factions/powerBands.js :: withPowerWordsOfShares`), and where a
- * word moved, the claim descriptions are settled again on the new words (`power/claimStanding.js :: settleClaimsToLabel`, the
- * power step's own pass, read on the roster and houses as they stand). Called ahead of the readers and again after the last
- * power write (where it finds every word true and leaves the roster by reference). Draw-free.
- * @param {any} settlement
- */
-function settlePowerWordsAtBirth(settlement) {
-  const before = settlement.powerStructure;
-  const worded = withPowerWordsOfShares(before);
-  if (worded === before) return;
-  const factions = worded.factions.map((/** @type {any} */ f) => (f && typeof f === 'object' ? { ...f } : f));
-  const names = nativeSemanticNames((settlement.institutions || []).filter((/** @type {any} */ i) => !isMaterializedCustomContent(i))).map((n) => n.toLowerCase());
-  settleClaimsToLabel(factions, settlement.tier, names, worded.publicLegitimacy ?? null, seatHolderApartOf(factions, settlement.config)?.holder.faction ?? null);
-  settlement.powerStructure = { ...worded, factions };
-}
-import { withPowerWordsOfShares } from '../../domain/factions/powerBands.js'; import { settleClaimsToLabel } from '../power/claimStanding.js'; import { seatHolderApartOf } from '../factionDynamics.js'; import { isMaterializedCustomContent, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js'; // POWER WORDS: at the END, as above (this file's writes are cited by LINE)
+import { settlePowerWordsAtBirth } from '../power/powerWordsAtBirth.js'; // POWER WORDS: at the END, as above (this file's writes are cited by LINE)
