@@ -767,9 +767,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     if (!primaryExports.includes(exp)) primaryExports.push(exp);
   });
   nativeTradeCandidates.exports.push(...serviceExports);
-  // TOGGLES (b) (2026-12-05): a good the goods panel excludes leaves the export lists here too. chainExports honoured the
-  // toggle, but the service exports and the finished-goods bonus join after it and never read it ("Legal services" excluded
-  // in a city still sold abroad). The one predicate, deriveExportsFromChains's own; a birth with no goods toggle runs nothing.
+  // TOGGLES (b): a good the goods panel excludes leaves the exports the service exports and the finished-goods bonus joined after deriveExportsFromChains struck it (its one predicate; no toggle, no work).
   for (const [key, val] of Object.entries(goodsToggles || {})) {
     for (const list of [primaryExports, nativeTradeCandidates.exports]) list.splice(0, list.length, ...strikeExcludedGood(list, key, val));
   }

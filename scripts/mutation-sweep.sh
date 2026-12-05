@@ -153,6 +153,7 @@ MUTATED_FILES=(
   src/data/institutionDescVariants.js
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
+  src/generators/economy/economicState.js
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1841,6 +1842,14 @@ check_caught "faults-watch/the holding cells hold pending trial only where a cou
 #      restored byte-identically => 18 passed.
 perl -0pi -e 's/fillAgreement\(effect\.stakes, \{ power: govFaction \}\)/fillAgreement(effect.stakes, { faction: govFaction })/' src/generators/npcGenerator.js
 check_caught "names/a crisis stake's verb takes its power's number" src/generators/npcGenerator.js "npx vitest run tests/data/powerNumberAgreement.test.js --no-file-parallelism" "NAMES-4: the secrets as generateCrimeLevel deals them (its own \`{has}\`), in both numbers, differ only by number, the right way round"
+
+# 143. A GOOD THE GOODS PANEL EXCLUDES IS NOT SOLD ABROAD (TOGGLES (b), the fifteenth chair's ruling of 2026-12-05; B2 the join
+#      debt). The economy no longer strikes the excluded good after the service exports and the finished-goods bonus join the
+#      export lists; tests/generators/goodsExcludeHolds.test.js must red.
+#      Measured in a scratch worktree (TOGGLES B2, 2026-12-05, over 82caecd145): clean => 4 passed; planted => 4 red,
+#      title_matches=1; restored byte-identically => 4 passed.
+perl -0pi -e 's/list\.splice\(0, list\.length, \.\.\.strikeExcludedGood\(list, key, val\)\);/list.splice(0, list.length, ...list);/' src/generators/economy/economicState.js
+check_caught "toggles/a good the goods panel excludes is not sold abroad" src/generators/economy/economicState.js "npx vitest run tests/generators/goodsExcludeHolds.test.js --no-file-parallelism" "every birth"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
