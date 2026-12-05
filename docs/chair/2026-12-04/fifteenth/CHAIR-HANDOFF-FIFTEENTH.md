@@ -3636,3 +3636,10 @@ Answered first and in full. What I told him: both are audit-first; the dossier s
 - Both: the house rules in the prompt (gate-tail, one tree at a time, no push in phase 1, public repository, by-message rule, no pull request).
 
 **For the join's order:** if plan (A) or a SCRUB cure is built in time, each is a pick AFTER TOGGLES, read by READER CLOSE where it touches a players' page, and BEFORE the stored figures are re-taken (the sizes door will move for any CSS or JS).
+
+## TOGGLES B BUILT 82caecd145: TOGGLES is final at two picks (16:44 UTC on 2026-12-05)
+
+FAITH-CURE, 16:44 UTC: tests/security alone on a quiet machine (load 1.7), through `scripts/gate-tail.sh`: exit 0, 179 files, 2,329 tests passed, 1 skipped, no unhandled error (16:35 to 16:41 UTC). Commit 82caecd145, second on `lane/toggles-2026-12-05` (computeActiveChains.js, economicState.js, tests/generators/goodsExcludeHolds.test.js). The hooks ran: lint-staged at the commit (committed bytes equal the tested bytes, by cmp), the pre-push lane gate on the push (typecheck:ratchet 167 of 167; typecheck:domain:strict 1113 of 1113; lint 0 errors). Tip read back from origin: 82caecd14520b0bf4f18628fb2ee973fcfd2140e → dab8cf5687 → 9e99ec447a.
+- **TOGGLES for the join: two picks in order, after FORCED-A's five: dab8cf5687, 82caecd145.** Sent to CLOSE 2 ("TOGGLES ROWS TAKEN" owed inside its report) and to READER CLOSE's queue (restated in full at "now" with FORCED-A's delta; "QUEUE HELD" owed).
+- PUBLIC SENTENCE (b): "A good excluded in the goods panel is no longer sold abroad: the service exports and the finished-goods bonus, which joined the export list after the exclusion was applied, now honour it too."
+- Still named, after the deploy: local production and active chains may name a switched-off good (made here, not sold abroad); the odds checks (`institutionProbability.js:21`, `structuralValidator.js:169`); `tradeGoods.js :: getGoodsModifiers`; no receipt judgment for services, goods or categories.

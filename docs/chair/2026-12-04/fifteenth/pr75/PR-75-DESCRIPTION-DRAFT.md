@@ -728,9 +728,13 @@ combined (the FAITH seat; seeds forced2-<set>-<i>).
   service switched off came back whenever it was its house's only row (19 of 30 ordinary towns: "Hospitality" at
   Dwellings in every thorp, hamlet and village; "Full accommodation" at the inn district in 4 of 5 cities). A good
   switched off stayed among the exports where the export came from a service (10 of 14: "Legal services" in every
-  city, "Educational services" in every metropolis). [CHAIR: cured in this release if TOGGLES BUILT by 17:00 UTC:
-  the commit(s), the 30 of 30 and 14 of 14, the 0 births moved without a switch, and the builder's public sentence
-  per piece; a piece left out becomes item 37.]
+  city, "Educational services" in every metropolis). Both are cured in this release, on `lane/toggles-2026-12-05`. Services (dab8cf5687): a service excluded in the
+  services panel now stays off the page in every house, including houses whose menu has only that one service;
+  30 of 30 ordinary towns hold (11 before) and 30 of 30 forced ones (1 before); a house left with no service shows
+  none, with no empty heading on your page, the players' page or the PDF. Goods (82caecd145): a good excluded in
+  the goods panel is no longer sold abroad; 14 of 14 exporting towns hold (4 before). Neither moves a town born
+  without such a switch (Create 600, golden 525, fence 360: byte-equal). What a switch on a good still does not
+  do is section 10, item 37. [CHAIR: the security reader's word on both is owed.]
 
 ## 5. Earlier decisions overturned or retired on this line
 
@@ -1093,7 +1097,7 @@ Named on 2026-12-05:
 34. **Many required houses in a tiny settlement can name more people than its population** (3 of 27: a thorp of 6 with 10 named people and 17 houses; 0 of 12 unforced thorps and hamlets).
 35. **A requirement keyed for another tier still places the house** (12 of 12): a house required while the grid showed another tier is placed in whatever is born next, and the receipt does not record it. Placing a city's house in a town at your asking is the intended behaviour; the missing record is the limit.
 36. **A save written without its stamp** (the players' page defence card). A save written without its stamp prints the two defence descriptions as stored, answered only for the four clauses; the later view-time re-reads do not run on it. A game master's own edited line prints as written on every page.
-37. **What a switch on a good still does not do.** A good switched off can still be named in local production and in the active trade chains (made here, not sold abroad), and switching a good off does not lower the odds of the houses that make it (a check that has never fired for a switch set on the screen; after the deploy, because it changes which houses a town gets). [CHAIR: add "and can still appear among the exports" if the goods piece of TOGGLES stays out.]
+37. **What a switch on a good still does not do.** A good switched off can still be named in local production and in the active trade chains (made here, not sold abroad), and switching a good off does not lower the odds of the houses that make it (a check that has never fired for a switch set on the screen; after the deploy, because it changes which houses a town gets).
 38. **The PDF and the audience of the magic shop's rule** (section 4.5). The rule can answer for the owner or for a player. Your Economics tab asks as the owner. The PDF's three trade lists always answer as a player, also in your own PDF. It changes nothing today: the two answers differ in 0 decisions over every magical label of the 600 towns measured, and a player's answer is the safe side. After the deploy: your own PDF answers as the owner (section 11).
 39. **The "Spellcasting Services" income row.** The Economics tab's Income Sources lists "Spellcasting Services" in 150 of 600 towns, with a percentage on it in 150 of 150. It is written when the town is born, where the magic priority is 35 or more, the place is a town or larger and it holds a spellcasting house. The players' page prints it in 150 of 600 too. At the lane's final none of the 150 lacks a row offering spellcasting, so the row contradicts no line.
 
