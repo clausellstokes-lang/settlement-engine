@@ -2834,3 +2834,22 @@ Also for the PR text: the preview's honorific differs from the players' card on 
 READER CLOSE on MS-1 ROUTES 2 (pdf-cure 0264b4c88c), by execution on the party link's record at the resting veil, 600 births plus Kallikastro: STANDS. The summary's top export equals the first item of the page's Exports column on 601/601 (before: 42 named something off the column); the players' guide's clause equals the column's first item on 526/526, and 75 print no clause (Kallikastro among them); the "(transit)" mark is the column's own; on 4 besieged towns the summary and guide name what the column prints and the PDF cover says less. BH-1's table and reader have no importer outside their own files at that tip; read with buy/hire's players'-page commit.
 
 Seats at this hour: buy/hire RUNNING (its summary: building commit 5; 600/600 births byte-equal; NO sha reported for commits 3 and 4 yet); PDF-CURE RUNNING (ROUTES 3, the import side); FAITH-CURE idle since 09:13 with no report since 08:33, nudged "now"; CLOSE 2 idle since 08:57 with no "LIST v2 READ", nudged "now" with tie-veil and headlines final; PAGE-CURE and HEADLINES done and holding; the security reader idle, waiting on ROUTES 3, D-13b, the rule, buy/hire's commit 5. With the owner, unanswered: the server-side part before or after the deploy; the guild names moved to after the deploy (his to overrule).
+
+### 09:20 UTC on 2026-12-05 — D-4 FLOOR: re-measured, both conditions met, built (not yet committed); CLOSE 2's second rehearsal running
+
+**FAITH-CURE ("D-4 FLOOR RULED").** 1,200 births against base ef37f7d7d8 ((b)'s first build in brackets):
+
+| | defaults | kind dials |
+|---|---|---|
+| one-kind councils short of two of the kind | 74 | 95 |
+| cured by rolled seats only | 48 (59) | 57 (67) |
+| not curable: only a floor seat could give way | 11 | 10 |
+| no members of the kind at all | 15 | 28 |
+| D-1's flat three | 11 → 1 | 15 → 5 |
+| D-1's line printed | 108 → 118 | 128 → 138 |
+
+"Sit in the council" lines over all 1,200: 272 → 272, the same towns. Conditions: (a) `castPowers.test.js` 13/13 green, I-5 included; (b) 48 of 59 and 57 of 67, both over half. Built: 8 lines in `castPowers.js` (a count of the floor-dealt seats stops the pass above them). Self-consistency over all 125 moved towns: every moved class on the accepted list; 0 new coherence findings; 0 crossed handlers, ties or goals; the ruling three are the seats in 125/125; the receipt byte-equal outside the one conflict mirror. Its fixture re-keyed by identity (Taidao is floor-limited → Dagoy); mutants M1, M2 red, M4 reds I-5; M3 to re-run. WAITING ON its neighbour comparison (328 files, started 08:42), run BEFORE the commit as ruled; then the commit as a new commit on 12e8507275's line, then part (2).
+
+**NAMED LIMIT (the chair's wording, for the owner):** "In a small share of towns ruled by one kind of power (21 of 1,200 measured), the council still seats fewer than two of that kind, because the remaining seats are ones the generator guarantees to other holders. In others (43 of 1,200) the town holds no one of that kind to seat." The floor-limited towns are listed in the builder's report.
+
+**CLOSE 2 ("LIST v2 READ"; its acknowledgement had not been sent).** Second rehearsal running since 08:57 on 449d54a17e: tie-veil ca043cc390, live 6967dfa2d0, buy-hire b2a66fd42e, pdf 0264b4c88c, faith at 817d2371b1 + 693bcfabc9 with D-4 left out (it separates), picks D-9a, D-9b, CL-2 (CL-3a added after the current runs), then the test cure and the two register doors. So far: 214's three md5 figures match; tests/security whole exits 0 with the cure; typechecks green; tests/lint red and being classed; build, sizes and figures running.
