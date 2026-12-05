@@ -2020,3 +2020,38 @@ PAGE-CURE's measure (read-only, the detail by message only) overrides my conditi
 - Lesson kept: a seat that stops where the letter of a ruling and its purpose come apart is doing the job. Three of my rulings in this hour (AR-14d, AR-14e twice, CL-5b (2)) were corrected by the seat's measure before anything was committed.
 
 Remaining before "all in": PDF-CURE's AR-14e commit (D or A). Then CLOSE 2: CL-4 on the final 214, the final sizes by unit.
+
+## 02:24 UTC on 2026-12-05: PDFCURE DONE 87914ae586; every cure branch is final; CLOSE 2 told "all in"
+
+- **AR-14e BUILT 87914ae586 (choice D).** One condition at the pick: for a chain whose `needLabel` is not a craft family, the composer gets the STALLED pool without the workshop variant (`craftWorkshopLine.js :: craftReasonCorpus`; the draw is `stateProseKernel :: drawVariant`, rendezvous over each line's stable id). Chain chosen as before; no new draw; no new words. Whole PDF on the 600: 16 lines moved, 584 byte-equal, nothing else in any section. The sentence 33 → 17; 0 read off a non-craft chain. The owner's Economics tab reads the same desk and prints the same line. All figures the seat's run.
+  Veto row, all from "A visitor at X may find a workshop ready to work and waiting on goods that no trade in the place makes.": → "Some of X's work goes only as far as the goods it needs from elsewhere allow, and stops where they stop." (4); "X has the hands for some of its work and not the goods that work starts from, and the hands alone cannot supply them." (4); "Some of X's work is held up for want of a supply that nothing in the place provides, and it stays held up until that supply is found." (3); "No trade at X makes what some of its work needs, so that much must come from elsewhere or be done without." (3); "Some of the work at X needs goods that nothing here makes." (2). By chain: garrison 7, fortification 4, caravan_trade 3, furs_north 2. Named: a stalled fur trade no longer gets the workshop sentence (2 of 600: Khanserai, Neadton).
+  Proof: `tests/pdf/pdfCureCraftWorkshopLine.test.jsx` red on the base for Novoichi and Tallzamin; two mutants red; lint family over the new test clean.
+  Named, not refreshed: the wiring census's stamp of `generalStateProse.js` (dossierStateProseProjection.contract +2 red); the lighting census file count (3996 stored, 4018 measured).
+- **PDF-CURE's full round:** AR-27 6dfa77c10d, AR-7c d0c22376be, AR-14d named, AR-14e 87914ae586. The limit "the workshop sentence for a non-workshop chain" is NOT opened.
+- **Final branches for the second join:** tie-veil 3f263f5d4, faith-cure 05013bf60c, pdf-cure 87914ae586, HEADLINES' five (ce5b75317f, b3806ca812, 43e1859e22, f7292bac00, 050fd4250b).
+- **Sent CLOSE 2 "ALL IN"** (priority next, acknowledgement asked): the merges, the join doors, CL-4 on the final 214 (md5 pair to expect 2c19b94a… / 380c4460…), the final size measure by unit, "JOIN-2 <sha>".
+
+## 02:25 UTC on 2026-12-05: CLOSE 2's U2 dry run (fa91ca02d): REDS-60 exactly; my rulings for U3
+
+Dry run at JOIN-1 in a throwaway clone (the seat's run): before, 556 tests in the 34 files, 60 red = exactly REDS-60, no fault. After the command doors: 31 of 60 green (golden 1, lit 3, fence 1, golden readers 8, cartography W2 1, prose drift arm 1, safetyReaderBytes 1, edge 15). Machine time of the command doors 23 min; the real run about 2 to 2.5 h in one sitting with the hand pins. Laying each golden/fence row to its landing (92 commits) is about 2 h of background, after JOIN-2a.
+
+Rulings (apply at U3, on the final tip):
+1. hookThemeDraws 2145 → 2144: accepted, re-key by identity; bisected to point 119 B1(i)c-2 (7d8b79401), a ruled cure; no hook lost. Re-measure on the final tip first.
+2. The fence's 117th movement (9829e655 → c7902da3 at JOIN-1, 360/360): accepted under its charter (§934.105); the owner's word for this close is his signing of the refreshed reference captures on 2026-12-04. Hash taken on the final tip, every other arm green first.
+3. proseComposed 20 > 19 (DS-GEN-11 "far from clean"; the matcher reads a negated "clean" as a claim): OWED +1 by hand, cause named. The matcher goes to the after-deploy queue.
+4. siteCoherence (desert/mountain-flank ore 14 → 15, iron 2 → 1): accepted as a grown row only if it bisects to a ruled cure; else STOP.
+5. faithObservationFloorWf0 (e)(f): re-seat the case on another town of the set that bears a pilgrim-drawing observance, assertion unchanged; STOP if none does.
+6. The 17 hand pins by measurement (mergeLadder 4, editCorpus 3, editWorldFact 2, prose manifest inline 2, herald 1, forkCensus 1, worldFactRederive 1, institutionBudget 1, x46 1, choosers A6 1): the chair signs one table, old → new with cause.
+7. **The OWNER's rises:** the shift register +10 variants (point 119 C4 +1; point 126 the survey +9) and the prose bytes (six rows; point 89 most). Put to him now; exact figures on the final tip with the size table.
+8. Edge reproducibility (3 red only for the dry run's symlinked node_modules): to be proven in a real checkout at U3; a red there is a STOP.
+
+Sizes at JOIN-1 re-read by the seat: 1,216,405 / 388,812 / 326,290 / 939,664 / 2,763,326 (gzip and Brotli move a few bytes between builds on identical raw bytes; recorded at the final commit).
+
+## 02:26 UTC on 2026-12-05: the OWNER approves the two rises
+
+Asked at 02:25 UTC: "Do you approve both rises now, whatever the final figures read, or do you want to see the figures first?" (the shift register +10 variants; the prose byte ceilings in six rows). The owner, verbatim: **"i do"**. My reading, said back to him in the same turn: both rises approved now, whatever the final figures read; reported, not held; it covers those two rises only (the merge of PR #75, migrations, deploys, the data statement and his veto stay his). If he meant the other half he says so and I hold them. Passed to CLOSE 2 with the condition that a rise no landing accounts for is a STOP.
+
+## 02:29 UTC on 2026-12-05: CLOSE 2 acknowledged "all in"; the owner asked what is deferred
+
+- CLOSE 2 (02:28 UTC): merged so far on the line: tie-veil 3f263f5d4, faith-cure 05013bf60c, pdf-cure at 2dfac1f63c, HEADLINES' five picks, observed-shape --write; merging AR-14e 87914ae586, then lint, then CL-4, the final sizes, "JOIN-2 <sha>". It read the U2 rulings 1 to 9 and the owner's word on row 7.
+- The owner asked "what have we deferred?"; answered in full first (rule 41) from this close's record, then supplemented from the PR draft's section 11. Owed to the draft at the second join: section 11 does not yet carry the handler birth root (`allegiance.js :: handlerPoolOf`), AR-13d's line-to-kind table, the two criminal-dial towns (crim-22, crim-436), the negated-"clean" matcher, the walker's blind spot, DS-ECO-10's latent slot, and the two residues AR-28 named.
