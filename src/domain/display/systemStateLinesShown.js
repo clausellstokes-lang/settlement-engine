@@ -59,6 +59,7 @@ export function dimensionLinesShown(key, dim, settlement) {
   const drivers = (Array.isArray(dim?.drivers) ? dim.drivers : []).map(String);
   const risks = (Array.isArray(dim?.risks) ? dim.risks : []).map(String);
   if (!settlement || typeof settlement !== 'object') return { drivers, risks };
+  if (key === 'externalThreat') return { drivers, risks: risks.map((r) => threatRiskShown(r, settlement)) };
   if (key === 'volatility') {
     return drivers.includes(CRIME_SUPPRESSED_DRIVER) && crimeReadsContrary(settlement)
       ? { drivers: drivers.filter((d) => d !== CRIME_SUPPRESSED_DRIVER), risks } : { drivers, risks };
@@ -74,4 +75,21 @@ export function dimensionLinesShown(key, dim, settlement) {
     outRisks.splice(slot < 0 ? outRisks.length : slot, 0, SINGLE_EXPORT_RISK);
   }
   return { drivers: outDrivers, risks: outRisks };
+}
+
+/**
+ * THE THREAT LINE NAMES A CRISIS BY ITS LABEL (PDF-CURE AR-25b, lifted here at the join as AR-25c so the owner's page and
+ * the PDF read ONE rule; the fifteenth chair's ruling, 2026-12-04). The risk "Active threat: <names>" is composed by
+ * `domain/state/deriveSystemState.js` from `t.name || t.type`; a stored stressor carries its reader's word as `label`, so
+ * the line printed the raw key ("under_siege", "plague_onset"). Each name that is exactly a stressor's type prints as the
+ * page's stress line prints it (`OverviewTab.jsx`: `v.label || v.type`); any other risk, and any name no stressor of the
+ * record holds, prints as it stands.
+ * @param {string} risk @param {any} settlement @returns {string}
+ */
+function threatRiskShown(risk, settlement) {
+  const m = /^Active threat: (.+)$/.exec(risk);
+  if (!m) return risk;
+  const stressors = [settlement?.stressors ?? settlement?.stress ?? []].flat().filter((x) => x && typeof x === 'object');
+  const byType = new Map(stressors.map((st) => [String(st.type || ''), st]));
+  return `Active threat: ${m[1].split(', ').map((name) => { const st = byType.get(name); return st ? String(st.label || st.type) : name; }).join(', ')}`;
 }
