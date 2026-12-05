@@ -243,7 +243,7 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
               {/* Income contribution */}
               {incomeEntry && !crisisMarks.incomeStopped(incomeEntry) && (
                 <div style={{fontSize:proseFontSize(FS.xxs, mobile),color:swatch.inkMag3,marginTop:4}}>
-                  Contributes to <strong>{incomeDisplayName(incomeEntry)}</strong> - {incomeEntry.percentage}% of income
+                  Contributes to <strong>{incomeDisplayName(incomeEntry)}</strong> - {incomeEntry.percentage}{offerAudience === 'player' ? PRINTED_FIGURE_WORDS.chainIncomeTail : '% of income'}
                 </div>
               )}
             </div>
@@ -410,7 +410,7 @@ export function EconomicsTab({economicState, settlement, narrativeNote, saveId =
         headerRung={deskProse.prosperityHeader} economyRung={deskProse.prosperityRung} />
 
       {econOrdinaryTimesLine(s, eco)&&<p data-testid="economics-ordinary-times" style={{fontSize:proseFontSize(FS.sm, mobile),color:swatch['#5A3A10'],fontStyle:'italic',margin:'0 0 10px',lineHeight:1.5}}>{econOrdinaryTimesLine(s, eco)}</p>}{/* ── INCOME SOURCES ──────────────────────────────────────────────── */}
-      {eco.incomeSources?.length>0&&<Section title="Income Sources" collapsible defaultOpen>
+      {eco.incomeSources?.length>0&&<Section title={offerAudience === 'player' ? PRINTED_FIGURE_WORDS.incomeTitle : 'Income Sources'} collapsible defaultOpen>
         <div style={{display:'flex',flexDirection:'column',gap:5}}>
           {eco.incomeSources.map((src,i)=>{
             const isCrim = src.isCriminal; const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf); // TAIL-DISPLAY-ECON-4 (X25.1): the share's mark, the Services tab's form (economicsCrisisMarks.js)
@@ -894,4 +894,4 @@ import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSibl
 import { storesMonthsOf } from '../../../domain/facts/storesMonths.js';
 /** @param {unknown} s the record @returns {boolean} three months or more in store */
 function storesHeld(s) { const m = storesMonthsOf(s); return typeof m === 'number' && m >= 3; }
-import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
+import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js'; import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays; FIGURES: the words beside a players' page's shares, on the last line so no cited line moves
