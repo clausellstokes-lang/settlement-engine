@@ -134,3 +134,8 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   About 08:36 the word sent by message: AMEND, one small (the PDF chain cell reads a different reader than the card),
   the rest stands; one reader not yet routed named for the next routes unit.
   08:38-08:47 a question of the chair's answered by execution, by message only (nothing of it is written here).
+  About 08:49 the chair: D-10c BUILT (lane/tie-veil-2026-12-04 at ca043cc390), acknowledged by message. 08:50-08:55 read,
+  one run at a time: the successor's shapes on every road (server, client, preview, party link as anon), the DM's
+  expose event on born cards, the draws against the previous tip under one seeded PRNG, the page's own path against
+  b22475e244 on 240 births, and a search of the writers that make or change a card. About 08:55 the word sent by
+  message: STANDS.
