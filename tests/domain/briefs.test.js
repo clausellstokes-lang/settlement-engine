@@ -6,14 +6,14 @@
  *   PIN A (citation-coverage floor): every section of every composed bundle carries a
  *     KNOWN source — bundleCitationCoverage === 1. Nothing is renderable un-cited.
  *   PIN B (player-safe = public projection, structural): the player brief's settlement
- *     section IS exactly toPublicSafe(settlement); no private key leaks.
+ *     section IS exactly playersRecordAtRest(settlement); no private key leaks.
  *   PIN C (audience purity, fail-closed): a player-audience bundle can carry ONLY
  *     player-safe sources; wiring a DM source into a player bundle THROWS.
  *   PIN D (dormancy): a quiet world yields an empty bundle (byte-identical off-state).
  *   PIN E (purity): same input ⇒ byte-identical output, input never mutated.
  */
 import { describe, it, expect } from 'vitest';
-import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
 import {
   BRIEF_COMPOSERS, BRIEF_KINDS,
   settlementBrief, playerSafeBrief, factionBrief, regionalBrief, weeklyDigest,
@@ -111,12 +111,12 @@ describe('briefs — citation coverage (PIN A)', () => {
 // ── PIN B: player brief IS the public projection ─────────────────────────────
 
 describe('briefs — player-safe is the public projection (PIN B)', () => {
-  it('the player settlement section EQUALS toPublicSafe(settlement), byte-for-byte', () => {
+  it('the player settlement section EQUALS playersRecordAtRest(settlement), byte-for-byte', () => {
     const settlement = litSettlement();
     const brief = playerSafeBrief({ settlement, worldState: realmWorld(), tick: 5 });
     const settlementSection = brief.sections.find((s) => s.id === 'settlement');
     expect(settlementSection.source).toBe(SOURCE.SETTLEMENT_PUBLIC);
-    expect(settlementSection.items[0].public).toEqual(toPublicSafe(settlement, { full: false }));
+    expect(settlementSection.items[0].public).toEqual(playersRecordAtRest(settlement));
   });
 
   it('no DM-private field survives into the player bundle', () => {
