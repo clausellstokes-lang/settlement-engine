@@ -687,12 +687,17 @@ combined (the FAITH seat; seeds forced2-<set>-<i>).
   wording owed with FORCED-A BUILT.]
 - **A forced house with its neighbours excluded** (a Cathedral with every parish church excluded): both hold, and
   the viability card says so ("missing: Parish churches").
-- **What stays wrong, by name**: section 10, items 31 to 36. None occurs in a town born at the defaults with no
+- **What stays wrong, by name**: section 10, items 31 to 37. None occurs in a town born at the defaults with no
   house forced or excluded (0 of 600 on each of the four families measured).
 [CHAIR: the thorp burial-ground line beside a forced church: cured in this release only if its measure moves 0
 births; otherwise it joins item 32.]
-[CHAIR: the services switch: FAITH's trace owed; if a switched-off service prints on an unforced house, a question
-to the owner and a line here.]
+- **The services and goods switches, found by this measure, older than this release and in production today.** A
+  service switched off came back whenever it was its house's only row (19 of 30 ordinary towns: "Hospitality" at
+  Dwellings in every thorp, hamlet and village; "Full accommodation" at the inn district in 4 of 5 cities). A good
+  switched off stayed among the exports where the export came from a service (10 of 14: "Legal services" in every
+  city, "Educational services" in every metropolis). [CHAIR: cured in this release if TOGGLES BUILT by 17:00 UTC:
+  the commit(s), the 30 of 30 and 14 of 14, the 0 births moved without a switch, and the builder's public sentence
+  per piece; a piece left out becomes item 37.]
 
 ## 5. Earlier decisions overturned or retired on this line
 
@@ -1039,8 +1044,9 @@ Named on 2026-12-05:
 32. **Sentences that do not notice a forced or excluded house.** With a Garrison required, the Military power can still print "No watch or patrol stands here". With every watch excluded, a town can still print "Town watch; it enforces ordinances, manages disorder, and reports to the council." (4 of 9 such towns). With every house of worship excluded, a village can still speak of a church and a resident priest (4 of 9). With the Black market excluded, the trade chain's label "Black market (operational)" can remain. Curing the watch sentence changes how towns are born, so it lands after the deploy.
 33. **A required house stands even if its whole category is switched off** (87 of 90), and the page does not say the category switch lost.
 34. **Many required houses in a tiny settlement can name more people than its population** (3 of 27: a thorp of 6 with 10 named people and 17 houses; 0 of 12 unforced thorps and hamlets).
-35. **A requirement keyed for another tier still places the house**, and the receipt does not record it (read in the code, not measured).
+35. **A requirement keyed for another tier still places the house** (12 of 12): a house required while the grid showed another tier is placed in whatever is born next, and the receipt does not record it. Placing a city's house in a town at your asking is the intended behaviour; the missing record is the limit.
 36. **A save written without its stamp** (the players' page defence card): [CHAIR: the unstamped-save limit's public wording, owed with GUARD-LINE BUILT: "a save written without its stamp prints the two defence descriptions as stored, answered only for the four clauses; the later view-time re-reads do not run on it."]
+37. **What a switch on a good still does not do.** A good switched off can still be named in local production and in the active trade chains (made here, not sold abroad), and switching a good off does not lower the odds of the houses that make it (a check that has never fired for a switch set on the screen; after the deploy, because it changes which houses a town gets). [CHAIR: add "and can still appear among the exports" if the goods piece of TOGGLES stays out.]
 
 Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b), the raw "Active threat:" key on your own page (cured as AR-25c), and the line saying one kind governs beside a ruling three that seats nobody of that kind (new on this line; cured as D-1, with D-4). NL-7 was never opened (AR-7b built).
 

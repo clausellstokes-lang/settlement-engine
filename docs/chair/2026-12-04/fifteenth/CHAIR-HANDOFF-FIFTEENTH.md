@@ -3499,3 +3499,19 @@ Told the owner: the services switch MAY not work in ordinary use, on one control
 2. (1)'s shape changed: the excludes alone did nothing (the twin needs `church access`, false beside a standing church, so both rows were refused; that was why 0 births moved). New shape APPROVED TO MEASURE: the original excludes `church access` and `church`; its twin drops its `needs`. Gate unchanged (0 births moved in four populations; printed lines moved at view on the natural 600 to be counted); not chased past 16:30 UTC.
 
 FAITH: "P3 TRACE TAKEN" 14:4x UTC. HEADLINES: "KEPT-LINE TAKEN" 14:40 UTC.
+
+## P3 TRACE: the services and goods switches are standing defects; TOGGLES seated (14:47 UTC on 2026-12-05)
+
+FAITH-CURE's trace (14:46 UTC, read and measured at 449d54a17e, nothing built). Told to the owner in full before the fix was seated.
+
+- **Services, CONFIRMED.** The UI's own key (`ServicesTogglePanel.jsx :: cycleService` → `${svcKey}_service_${svcName}`, value `{allow:false, force:false, forceExclude:true}`) does not hold for a natural house: 30 natural births (svc-nat-0..29), 11 held, 19 did not (Dwellings "Hospitality" in every thorp, hamlet and village; "Inns and taverns (district)" "Full accommodation" in 4 of 5 cities; town svc-nat-27 "Inn (multiple)" "Accommodation"). Cause: `src/generators/services/institutionServices.js`, the empty-results fallback (~l.214-228): `overrides[byName] ?? overrides[byResolved] ?? def.on` reads the truthy object as on; the main loop reads `toggle.allow`. Age: older than f1ee002e78 (2026-07-09); on origin/master. Not this release's.
+- **Goods, CONFIRMED.** 30 births (gd-nat-0..29): 14 with a catalogue good among the exports; the exclude held in 4, failed in 10 (every city "Legal services", every metropolis "Educational services", town gd-nat-9 "Quality tools and weapons"). Cause: `economy/economicState.js :: generateEconomicState` (~l.764-767) empties primaryExports, pushes chainExports (toggle honoured, `computeActiveChains.js :: deriveExportsFromChains`), then serviceExports (`deriveServiceExports`, no toggle read); the finished-goods export bonus is pushed after the filter (`customTradeEndpointIntegration.js :: applyFinishedGoodsDemandWithOwnership`). c1ea091f7a (2026-07-26), 255970010b (2026-07-09); both on master.
+- **Also standing since e608542bd2:** `institutionProbability.js:21` and `structuralValidator.js:169` test `goodsToggles[k] === false`, never true for a UI write: a UI-excluded good never lowers its houses' odds. `tradeGoods.js :: getGoodsModifiers` l.185 rolls an excluded good as on (stripped again later; does not reach the page).
+- **A require keyed for another tier, CONFIRMED 12 of 12** (xt-0..11): the out-of-tier pass drops the key's tier; `settlementGenerateAction.js:343/510` passes every tier's toggles; the receipt never records it. An exclude keyed for another tier does not apply (PLAUSIBLE, read).
+
+**RULED, lane `lane/toggles-2026-12-05` (FAITH, box ends 17:00 UTC, ack "TOGGLES TAKEN"):**
+- (a) SERVICES fix IN: one file; the main loop's toggle reading lifted into one function used by both places; pins on the named towns, 30 of 30 natural, the P3 set, a mutant, and the render of a house left with no row (Services tab, players' page, PDF view model).
+- (b) GOODS-EXPORTS fix IN IF PROVEN by 16:30 UTC: one file; the chain exports' own predicate reused over primaryExports and nativeTradeCandidates.exports; pins and a mutant. Local production and active chains still naming an excluded good: ruled not a defect of this cure (made here, not sold abroad), a named limit.
+- NOT IN (after the deploy): the two `=== false` odds checks, getGoodsModifiers, any receipt judgment for services, goods or categories.
+- GATE, each piece apart: 0 births moved without such a toggle on Create 600, golden 525, fence 360, hooks 60 (byte-equal); lint whole, security whole; a register row needs my word.
+- Then: READER CLOSE delta read; CLOSE 2 picks after FORCED-A's.
