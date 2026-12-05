@@ -45,6 +45,7 @@
 
 import { toPublicSafe, veilPublicPayload } from '../domain/display/publicSafe.js';
 import { serializeWorldSnapshotPublic } from '../domain/display/worldSnapshotPublic.js';
+import { playersRecordAtRest } from '../domain/display/playersRecordAtRest.js';
 import { slugify } from '../kernel/slugify.js';
 
 /** The format discriminator a consumer keys on before trusting the shape. */
@@ -130,10 +131,10 @@ export function buildWorldExport(world, options = {}) {
       id: memberKey(member, dossier),
       name: String((member && member.name) || dossier.name || 'Settlement'),
       tier: dossier.tier != null ? String(dossier.tier) : null,
-      // The ONE covert seam: full=true keeps the DM's own secrets/hooks/goals;
-      // default (full=false) is the fail-closed player-safe allowlist. Both are
-      // the server-mirrored toPublicSafe — no redaction logic is invented here.
-      dossier: toPublicSafe(dossier, { full }),
+      // The ONE covert seam: full=true keeps the DM's own secrets/hooks/goals
+      // (the server-mirrored toPublicSafe). A file made for players is made from
+      // the same record as the players' page at rest.
+      dossier: full ? toPublicSafe(dossier, { full }) : playersRecordAtRest(dossier),
     };
   });
 
