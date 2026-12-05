@@ -46,14 +46,31 @@ export function cardInstitutionDoorOf(card, settlement) {
  * @param {unknown} card @param {unknown} [settlement] @returns {string}
  */
 export function cardHonorificOf(card, settlement) {
+  return honorificReadOf(card, settlement).honorific;
+}
+/** @param {unknown} card @param {unknown} [settlement] @returns {{ honorific: string, sexless: boolean }} the honorific, and whether the card carried no sex (AR-17) */
+function honorificReadOf(card, settlement) {
   const inst = cardInstitutionOf(card);
-  if (!inst) return '';
+  if (!inst) return { honorific: '', sexless: false };
   const c = recordOf(card);
   const place = settlement && typeof settlement === 'object'
     ? { coastal: waterOf(/** @type {import('../facts/terrain.js').TerrainRecord} */ (settlement)).coast, culture: resolveSettlementCulture(/** @type {object} */ (settlement)) }
     : {};
   const seed = `${String(c.id || c.name || '')}::${inst.name}`;
-  return savedFaceHonorific(inst.title, c.title, seed) ?? honorificOfTitle(inst.title, honorificSexOf(c), seed, place); // 127-14: the sex from the stored title (both pages alike); 127-17 (6): a saved town's old title, its old honorific
+  const sex = honorificSexOf(c); // 127-14: the sex from the stored title (both pages alike); AR-17: or none in hand
+  return { honorific: savedFaceHonorific(inst.title, c.title, seed) ?? honorificOfTitle(inst.title, sex, seed, place), sexless: sex === SEX_NOT_IN_HAND }; // 127-17 (6): a saved town's old title, its old honorific
+}
+
+/**
+ * AR-17 (the fifteenth chair's ruling of 2026-12-04): THE ROLE WORD A CARD'S ROLE ROW PRINTS WHERE ITS HONORIFIC IS WITHHELD
+ * because the card carries no sex (a players' card whose title's pool holds no sex-neutral form): the card's own role, as
+ * production's players' card printed it; '' everywhere else (an honorific printed, or withheld for any other cause).
+ * @param {unknown} card @param {unknown} [settlement] @returns {string}
+ */
+export function cardRoleWordWithheldOf(card, settlement) {
+  const read = honorificReadOf(card, settlement);
+  const role = recordOf(card).role;
+  return read.sexless && read.honorific === '' && typeof role === 'string' ? role : '';
 }
 
 /**
@@ -67,4 +84,4 @@ export function faceNameOf(card, settlement) {
   return honorific && name ? `${honorific} ${name}` : name;
 }
 
-import { honorificSexOf } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14)
+import { honorificSexOf, SEX_NOT_IN_HAND } from '../../data/holderTitleForms.js'; // CULTURE-TRUE 127 (127-14); AR-17

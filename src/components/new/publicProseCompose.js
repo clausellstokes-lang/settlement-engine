@@ -87,7 +87,7 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // The criminal lens also carries the card's organized-ring note as drawn by the owner's seed
   // (`ringNote`, VEIL-FIX R3): the shared record has no seed to draw its vantage from.
   ...DEFENSE_LENSES.map((lens) => /** @type {const} */ ([`defense:${lens}`, (/** @type {any} */ s, /** @type {boolean} */ publicDossier, /** @type {{veiledRecord: any}} */ ctx) => {
-    const csd = criminalStructureOf(s);
+    const csd = criminalStructureOf(ctx?.veiledRecord ?? s); // AR-1: the ring's note read off the record after the strip (its seed kept), as the lens is
     const drawn = defenseDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, crimStructure: csd?.key ?? null, veiledRecord: ctx?.veiledRecord })[lens];
     return lens === 'criminal' && drawn && typeof csd?.note === 'string' ? { ...drawn, ringNote: csd.note } : drawn;
   }])),

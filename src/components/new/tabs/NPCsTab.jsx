@@ -122,7 +122,7 @@ export function NPCsTab({
           pinnedIds={pinnedIds}
           onTogglePin={onTogglePin}
           canAuthorNpc={canAuthorNpc}
-          settlement={settlement}
+          settlement={settlement} reader={publicDossier || playerView}
         />
       ))}
 

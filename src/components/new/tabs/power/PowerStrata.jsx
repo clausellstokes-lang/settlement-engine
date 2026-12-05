@@ -32,7 +32,7 @@ import EntityLink from '../../../primitives/EntityLink.jsx';
 import { MentionText } from '../../../ProseParagraph.jsx';
 import { factionIdFromName } from '../../../../lib/entities.js';
 import { deriveFactionSupport } from '../../../../domain/dossier/powerSupport.js';
-import { derivePowerStrata, groupRelationships, crisisNoteFor, withoutShownSentences } from '../../../../domain/dossier/powerStrata.js';
+import { derivePowerStrata, groupRelationships, crisisNoteFor, withoutShownSentences } from '../../../../domain/dossier/powerStrata.js'; import { printedNameArchetypeOf } from '../../../../domain/factionArchetypes.js'; import { isVeiledPower } from '../../../../domain/people/cardVeil.js'; // AR-4: a veiled power's chip on a reader's page reads its printed name
 import { coupContenders, coupRiskLabel } from '../../../../domain/rulingPowerCoup.js';
 import { isSeatVacant } from '../../../../domain/people/seatKeeper.js';
 import useIsMobile from '../../../../hooks/useIsMobile.js';
@@ -136,7 +136,7 @@ function groupSupportByBasis(support) {
  * yields to the DS-POW-4 coup-risk sentence where that sentence speaks; PowerTab decides.
  * @param {{ settlement: any, powers: import('../../../../domain/dossier/powerStrata.js').PowerEntry[], factionSupport: Map<string, any[]>, showCoupChip?: boolean }} props
  */
-export function ThePowers({ settlement, powers, factionSupport, showCoupChip = true }) {
+export function ThePowers({ settlement, powers, factionSupport, showCoupChip = true, reader = false }) {
   const [openIdx, setOpenIdx] = useState(null);
   // THE PHONE PROSE FLOOR — the stratum's caption and the support BASIS line,
   // the two reading passages here. Read BEFORE the early return so the hook
@@ -178,7 +178,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
                 <span style={{ fontSize: FS.md, fontWeight: 700, color: swatch.inkMag, flex: 1, minWidth: 0, lineHeight: 1.2 }}>
                   <EntityLink id={factionIdFromName(p.name)} type="faction" fallback={p.name} style={{ color: swatch.inkMag }} />
                 </span>
-                <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 600, color: MUTED, flexShrink: 0 }}>{ARCHETYPE_LABEL[p.archetype] || 'Other'}</span>
+                <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 600, color: MUTED, flexShrink: 0 }}>{ARCHETYPE_LABEL[readerChipOf(settlement, p.name, p.archetype, reader)] || 'Other'}</span>
                 {p.powerLabel && (
                   <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: powerLabelColor(p.powerLabel), background: `${powerLabelColor(p.powerLabel)}12`, border: `1px solid ${powerLabelColor(p.powerLabel)}30`, padding: '1px 5px', flexShrink: 0 }}>
                     {p.powerLabel}
@@ -271,7 +271,7 @@ export function ThePowers({ settlement, powers, factionSupport, showCoupChip = t
  *
  * @param {{ settlement:any, roster:any[], expandedFaction:number|null, setExpandedFaction:(i:number|null)=>void, focusIndex:number, focusedRowRef:any }} props
  */
-export function TheFactions({ settlement, roster, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, shownOnTab = [] }) {
+export function TheFactions({ settlement, roster, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, shownOnTab = [], reader = false }) {
   // THE PHONE PROSE FLOOR — a faction's description and its crisis note, the two
   // reading passages in this stratum. Read BEFORE the early return so the hook
   // order is stable on an empty roster. The names, the archetype, the power
@@ -309,7 +309,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
       <div style={{ border: `1px solid ${SEAM}` }}>
         {roster.map((r, i) => (
           <FactionRow key={i} settlement={settlement} r={r} i={i} last={i === roster.length - 1} powerGold={powerGold}
-            isExp={expandedFaction === i} onToggle={() => setExpandedFaction(expandedFaction === i ? null : i)} rowRef={i === focusIndex ? focusedRowRef : null} onJumpToPower={jumpToPower} shownOnTab={shownOnTab} />
+            isExp={expandedFaction === i} onToggle={() => setExpandedFaction(expandedFaction === i ? null : i)} rowRef={i === focusIndex ? focusedRowRef : null} onJumpToPower={jumpToPower} shownOnTab={shownOnTab} reader={reader} />
         ))}
       </div>
     </Section>
@@ -317,7 +317,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
 }
 
 /** One roster row, extracted verbatim from TheFactions (BUILD-W2-SEARCH U2, no behaviour change) so the dossier search mounts a faction through its own row; TheFactions keeps the expanded index and the focus ref. */
-export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [] }) {
+export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false }) {
   const mobile = useIsMobile();
   const c = FACTION_COLORS[i % FACTION_COLORS.length];
   const f = r.faction || {};
@@ -351,7 +351,7 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
             {holds ? '↑ Holds power' : r.powerBound ? 'Could contest the seat' : 'Contests the seat'}
           </Button>
         )}
-        <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 600, color: MUTED, flexShrink: 0 }}>{ARCHETYPE_LABEL[r.archetype] || 'Other'}</span>
+        <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 600, color: MUTED, flexShrink: 0 }}>{ARCHETYPE_LABEL[readerChipOf(settlement, r.name, r.archetype, reader)] || 'Other'}</span>
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: c, flexShrink: 0, minWidth: 24, textAlign: 'right' }}>{r.power}</span>
         {expandable && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexShrink: 0 }}>{isExp ? '▲' : '▼'}</span>}
       </div>
@@ -494,23 +494,36 @@ function seatListTitle(powers) {
  *
  * @param {{ settlement:any, powerStructure:any, expandedFaction:number|null, setExpandedFaction:(i:number|null)=>void, focusIndex:number, focusedRowRef:any, showCoupChip?: boolean, shownOnTab?: ReadonlyArray<string> }} props
  */
-export function PowerStrata({ settlement, powerStructure, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, showCoupChip = true, shownOnTab = [] }) {
+export function PowerStrata({ settlement, powerStructure, expandedFaction, setExpandedFaction, focusIndex, focusedRowRef, showCoupChip = true, shownOnTab = [], reader = false }) {
   const { powers, roster } = derivePowerStrata(settlement);
   const groups = groupRelationships(powerStructure?.factionRelationships);
   const factionSupport = deriveFactionSupport(settlement);
 
   return (
     <>
-      <ThePowers settlement={settlement} powers={powers} factionSupport={factionSupport} showCoupChip={showCoupChip} />
+      <ThePowers settlement={settlement} powers={powers} factionSupport={factionSupport} showCoupChip={showCoupChip} reader={reader} />
       <TheFactions
         settlement={settlement}
         roster={roster}
         expandedFaction={expandedFaction}
         setExpandedFaction={setExpandedFaction}
         focusIndex={focusIndex}
-        focusedRowRef={focusedRowRef} shownOnTab={shownOnTab}
+        focusedRowRef={focusedRowRef} shownOnTab={shownOnTab} reader={reader}
       />
       <TheWeb groups={groups} conflicts={powerStructure?.conflicts} />
     </>
   );
+}
+
+/**
+ * AR-4 (A'): the chip a row prints. On a reader's page (the players' page, or the owner's preview of it) a power the veil
+ * classes as veiled (`cardVeil.js :: isVeiledPower`) prints the chip its printed name reads (`printedNameArchetypeOf`);
+ * every other row, and every row of the owner's page, prints its own archetype, as before.
+ * @param {unknown} settlement @param {string} name @param {string} archetype @param {boolean} reader @returns {string}
+ */
+export function readerChipOf(settlement, name, archetype, reader) {
+  if (!reader) return archetype;
+  const rows = /** @type {{ powerStructure?: { factions?: unknown } }} */ (settlement || {}).powerStructure?.factions;
+  const row = (Array.isArray(rows) ? rows : []).find((f) => f && (f.faction || f.name) === name);
+  return row && isVeiledPower(row) ? printedNameArchetypeOf(name) : archetype;
 }
