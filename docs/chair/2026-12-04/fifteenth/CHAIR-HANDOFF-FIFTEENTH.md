@@ -2137,3 +2137,12 @@ Lesson: repairing a blind check shows what it could not see. That is the repair 
 - **D-8:** DS-ECO-10's {good} reads the exports the page prints: `economyStateProse.js :: exportGoodAsPrinted`, the same rule as AR-2b's reader (`exportsAsPrinted`), so the line and the column cannot name two goods. 600 births: old fill equals printed fill in 600 of 600; the posture line byte-equal 600 of 600; the slot is latent (0 lines drawn today); no wording changed. Proof: `tests/domain/pdfCureExportGoodAsPrinted.test.js` on a constructed record, red on the base, two mutants red (the seat's run). Named, not refreshed: the wiring census's stamp of `economyStateProse.js`.
 - **A debt the seat found in its own AR-14e (87914ae586)** and is curing in its own commit: proseDrawnAnchors (three literal sentences used as anchors in its test) and tuningRegister (one unregistered named constant, 541 → 542; reshaped, the ceiling not raised). It had run only part of the lint family on that commit. Then D-7.
 - The seat reads as red before it and not its own: proseComposed, proseWiringCensus (2), ruinFilterRoster, the projection's shift register (stored figures; to be matched against REDS-60 by CLOSE 2's answer).
+
+## 03:09 UTC on 2026-12-05: D-9b's three non-veil violation rows: 0 disagreements (registered debts, no page effect)
+
+HEADLINES, read-only (nothing committed), helper against the fact's home on births as the product makes them, 600 at the defaults and 600 with the criminal dial at 100:
+- `supplyStory.js :: onCoast` vs `facts/water.js :: waterOf().coast`: 0 of 600 and 0 of 600 (both say coast in 105).
+- `houseFamily.js :: houseFamilyOf` === 'criminal' vs `corruption.js :: isCriminalInstitution`, per house: 0 of 922 criminal houses in 249 towns; 0 of 1,545 in 334 towns.
+- `systemStateLinesShown.js :: crimeReadsContrary`'s seat limb vs `crimeSignal.js :: criminalSeatGoverns`: 0 of 600 (both true in 24); 0 of 600 (both true in 127).
+Every limb fired on real towns, so the zeros are not vacuous. The seat corrected its own first criminal arm (the birth config re-rolled the dial; re-run with randomizing off).
+**Ruled:** the three stay registered debts, no unit. NOT measured (the seat's named limit): custom content, where a house's category and tags can disagree. The veil's three rows are D-11, PAGE-CURE's.
