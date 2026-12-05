@@ -1,9 +1,9 @@
 <!-- DRAFT of pull request #75's description (lane/join-2026-11-14 → master), compiled 2026-12-04 from 20:26 UTC by
-     `date -u`, for the chair to complete; brought up to the chair's record through its entry of 09:31 UTC on 2026-12-05.
+     `date -u`, for the chair to complete; brought up to the chair's record through its entry of 13:01 UTC on 2026-12-05.
      The record is the chairs' handoffs and the hand-backs they name; this text is a summary of them for the owner. Every
      gap is marked [CHAIR: …] and says which fact is missing and which seat owes it. -->
 
-## Status: NOT READY. Your orders of 2026-12-05 reopened the work: three lanes are still building; a third join takes them; the stored reference figures are re-taken LAST; then the whole suite, CI, and your hand.
+## Status: NOT READY. Your orders of 2026-12-05 reopened the work: two of its lanes are final; the magic-shop lane, one more players'-page unit and the test re-keys are still building; a third join takes them; the stored reference figures are re-taken LAST; then the whole suite, CI, and your hand.
 
 On 2026-12-04 you wrote: "i sign these: Signing the size overruns … Signing the refreshed reference captures, and your veto list of wordings." This pull request carries that work. You signed the veto list unseen; it is written down in full (section 4) so that any wording can still be struck.
 
@@ -11,14 +11,16 @@ On 2026-12-05 you added to it, in your words: "fix those 10 before the release";
 
 Nothing here merges, deploys or touches the database by itself. **The merge, the deploy, the database changes and the edge functions stay your hand.**
 
-Where the work stands at 09:31 UTC on 2026-12-05 (section 9):
+Where the work stands at 13:01 UTC on 2026-12-05 (section 9):
 
 - **Final, and read by the security reader:** the players'-page lane (D-10, D-11, D-12) and the live party link (migration 215).
-- **Final:** the four commits taken from the HEADLINES seat (D-9 and the two culture fixes); the security reader's read of the two culture fixes on the players' page is owed.
-- **Not final:** FAITH-CURE (D-4's last commit), PDF-CURE (the magic shop's route 4, D-13b and the rule), and the buy/hire lane (its last report).
+- **Final:** FAITH-CURE at d52c329a79 (D-1 to D-4, with the council seating's last commit); the buy/hire lane at 1c1efc497 (the security reader's read of it is owed); the four commits of the HEADLINES floor (D-9 and "temple repairs").
+- **Pushed, and joined only after the security reader's re-run:** the culture tail (the reworded house descriptions; five commits after the floor).
+- **Not final:** PDF-CURE (route 4 and D-13b are built, and D-13b is read by the security reader; the magic shop's rule is built but not committed; its merge of the buy/hire lane's last commit and its final measure are owed); one more players'-page unit (GUARD-LINE; section 4.3); the test re-keys and the soak case (section 8).
+- **The whole suite** was run on the line's tip in four shards: 74 reds of 45,541 tests, each with a named home (section 8). The same run on the faith lane's tip is under way.
 
 - [x] the close's cures done and joined to the line: the first join (240f365c6), read by both acceptance readers, and the second (dfdb3eceda), read by them and by the security reader (section 9);
-- [ ] the three lanes still building are final, and the third join is made and read by the security reader and both acceptance readers (section 9);
+- [ ] the lanes still building are final, and the third join is made and read by the security reader and both acceptance readers (section 9);
 - [ ] the stored reference figures re-taken, each through its own procedure, the lighting census last (section 7);
 - [ ] the whole suite green in four shards on the final tip (section 8);
 - [ ] the line fast-forwarded to that tip, so GitHub runs CI on this pull request; every CI job green;
@@ -42,9 +44,9 @@ The line holds **points 1 to 130**, **the close of 2026-12-04** and **the work y
 9. **Your orders of 2026-12-05.** Each is in this release; your veto on every wording stays open until you merge.
    - **"fix those 10 before the release"**: the ten items the chair had queued for after the deploy, built as units D-1 to D-13 (section 4.3). Two of the ten stay as named limits on your word ("Do what you recommend"; section 10, items 10 and 11).
    - **The live party link**: a shared party link that follows the game master's saves while a player has it open, with no reload (section 4.4; migration 215).
-   - **The magic shop** ("Fix this release"; unit MS-1): what a page prints as sold and what the town's houses say they sell now come from one list. Routes 1 to 4 bring every line that names an export, an import or a chain's output to the list the page prints; the rule then prints a magical good only where a house in the town sells it (section 4.5).
-   - **Hiring, and property, land and permits** ("Before the release"; unit BH, lane `lane/buy-hire-2026-12-05`): eighteen new rows on the Services card. A mage, a priest, a guide and other hires at the house that can spare one; the magical goods a town's houses promise, at the house that sells them; land, property and building permits at the house that would grant them (section 4.5).
-   - **The culture fixes** ("Regarding this I defer to you"): two are carried in this release, the culture unit's CL-2 ("temple repairs") and its CL-3a (38 house descriptions reworded outside the European cultures) (section 4.6). Two moved to after the deploy by the chair's decision, yours to overrule: the adventurers' guild's name by culture (the culture unit's CL-1) and the remainder of the worship words (the rest of its CL-3) (question 14; section 11). The culture unit's CL-1 to CL-3 are not the close's CL-1 to CL-5 of item 8.
+   - **The magic shop** ("Fix this release"; unit MS-1): what a page prints as sold and what the town's houses say they sell now come from one list. Routes 1 to 4 bring every line that names an export, an import or a chain's output to the list the page prints; the rule then prints a magical good only where a house in the town sells it, in the exports, on the chain cards, on the price list and in the list of what is made locally (section 4.5).
+   - **Hiring, and property, land and permits** ("Before the release"; unit BH, lane `lane/buy-hire-2026-12-05`, final at 1c1efc497): eighteen new rows on the Services card. A mage, a priest, a guide and other hires at the house that can spare one; the magical goods a town's houses promise, at the house that sells them; land, property and building permits at the house that would grant them (section 4.5).
+   - **The culture fixes** ("Regarding this I defer to you"): two are carried in this release, the culture unit's CL-2 ("temple repairs"), which is certain, and its CL-3a with CL-3b (house descriptions reworded outside the European cultures), which is pushed and is joined only after the security reader's re-run (section 4.6). Two moved to after the deploy by the chair's decision, yours to overrule: the adventurers' guild's name by culture (the culture unit's CL-1) and the remainder of the worship words (the rest of its CL-3) (question 14; section 11). The culture unit's CL-1 to CL-3 are not the close's CL-1 to CL-5 of item 8.
 
 **Size** (measured at 20:27 UTC on 2026-12-04 against `origin/master` 813e14228, the line at 691ea8fdf4): **10,309 commits and 7,452 files** (1,699,118 lines added, 69,843 removed). The final tip will differ by the close's last commits.
 
@@ -276,9 +278,14 @@ otherwise; the readers' confirmation is at the third join):
   125 of those 1,200 towns: in a moved town the ties, the conflicts and what else is dealt from a person's rank are
   dealt afresh, once, and agree with each other; a saved town is untouched. The larger half (people joining a power,
   or made for a seat) is not built. You were told its size in the chat; it is one unit and can be left out, yours to
-  veto until the last join (question 16). [CHAIR: the sha of the final commit ("D-4 FLOOR") and the result of its
-  neighbour comparison, owed by FAITH-CURE. At 09:20 UTC on 2026-12-05 it was built and measured as above but not
-  committed; the commit on the lane before it, 12e8507275, is not the final form.]
+  veto until the last join (question 16). Its final commit is 0c4a1e1c46 ("D-4 FLOOR", on 693bcfabc9); the lane is
+  final at d52c329a79. The comparison with its neighbours, run before the commit (328 test files and the lint suite,
+  read by what each failure says), found nothing newly red. In all 125 moved towns the ruling three are the seats
+  (125 of 125) and no new contradiction was found. The line that says what kind governs (D-1) prints in 108 → 118 /
+  128 → 138 towns. What "dealt afresh" reads like, one goal line in one moved town: "Beat Noor al-Jazari at something
+  this season, in front of people who matter." → "Beat Sharif ibn Tufayl at something this season, in front of people
+  who matter." Ruled by the chair, yours to overrule (question 18): the seating acts in a town of either seat law. One
+  residue is a named limit (section 10, item 26).
 - **"Failing: a venture going under."** (D-6) replaces "(Failing: a failed venture.)" (16 rows on the page, 25 prints
   in the PDF, 7 of 600 towns). The pin on that row's length is amended to at most five words. Yours to veto.
 - **The criminal-governance flag stands on a criminal power** (D-7, D-7b): the desk line no longer prints for a house
@@ -327,10 +334,39 @@ otherwise; the readers' confirmation is at the third join):
   reader: stands. Limit: section 10, item 19.
 - **The income sentences on a shared page** (D-13b), by the guarantee it is to restore: every sentence the players'
   page prints about the town's income is counted from the income rows that page shows, recounted at every save.
-  [CHAIR: not built at 09:31 UTC on 2026-12-05. Its sha, its measure and the security reader's read are owed by
-  PDF-CURE.]
+  Built at 78793d9b90 (PDF-CURE). The stored sentence moves in 31 of 600 towns at the defaults and in 104 of 600 with
+  the criminal dial high, that one sentence only; your own page moves in none. Three of the moved sentences, before
+  → after, yours to veto. Cnocleigh: "Cnocleigh's biggest trade earns a real portion of its living, but none of its
+  trades could carry the place alone." → "Cnocleigh lives on many trades, and no one of them carries the metropolis."
+  Yekegol: "Ask what Yekegol lives on and you will hear more than one trade named." → "Yekegol would hardly notice
+  losing one trade, but could not stand losing several at once." Mahapeth: "Mahapeth's biggest trade earns a real
+  portion of its living, but none of its trades could carry the place alone." → "Mahapeth is not known for any one
+  trade; it lives on many small ones." The wordings state the leader's share of what the page prints and never a
+  remainder. The shadow-economy sentence prints nothing on a players' page at rest, held by a test. One standing
+  test is amended as the ruling's consequence (`tests/components/publicProseEquality.test.jsx`): a line of your page
+  may be missing from the shared page only where it holds your income sentence and the shared page holds the same
+  line with its own income sentence, every other character equal (429 of 429). The security reader, by its own run
+  on 600 births (300 at the defaults, 300 with the criminal dial high): the stored income sentence equals the same
+  sentence drawn wholly on the page's own record at rest in 600 of 600; its 14 wordings state the leader's share as
+  printed; no other economy sentence moved; the amendment to the standing test is as narrow as claimed. Its word:
+  stands. Three defence sentences were measured with this unit and stay as a named limit (section 10, item 25).
 - **Two of the ten are not built, on your word** ("Do what you recommend"): the stability line on a shared page (D-5)
   and the list of contenders for the seat (D-10b(ii)). Section 10, items 10 and 11.
+
+**One more players'-page unit, from the security reader's read of D-13b** (GUARD-LINE; PAGE-CURE, on
+`lane/guard-line-2026-12-05`; the guarantee only)
+
+- **The guarantee:** on a players' page, three sentences of the defence card that are written for the game master
+  are answered on the houses the page itself shows; two towns whose pages show the same houses print the same
+  sentences; where you show a house the sentence follows; where you hide it again the sentence goes. A line you
+  edited yourself prints as you wrote it.
+- **As ruled:** display only. No new town changes (byte-equal on the 600 births of the measure), and your own page
+  and the PDF are byte-equal. A standing test renders the whole players' page at rest for a fixed set of towns, so
+  that a later change that forgets the rule fails.
+- **Ruled not a defect:** a game master who opens the criminal-structure block or the hooks tab on a players' page
+  shows what those hold. The block's help text is queued for after the deploy (section 11).
+- [CHAIR: not built at 13:01 UTC on 2026-12-05 (ruled at 12:33 UTC; the seat's estimate was 3 to 4 hours). Its sha
+  is owed by PAGE-CURE; the security reader re-runs its own count on that sha.]
 
 ### 4.4 New at your asking: a party link that follows the game master's saves
 
@@ -402,19 +438,68 @@ makes. Each count is its builder's, on 600 births at the defaults.
   own column prints: "It survives by grain surplus and transit trade." → "It survives by grain surplus." (85 of 600
   shared pages). On your own page that line is unchanged in 600 of 600 and stays as ruled: "what the town lives by,
   not its export list".
-- **Routes 4** (the "bought-in" line): it is to name the first import the page prints, where it names the record's
-  first today. [CHAIR: not built at 09:31 UTC on 2026-12-05; its measure, its sha and any changed wording are owed by
-  PDF-CURE.]
-- **The rule**: a magical good prints as a chain's output or as an export only where a house the town holds sells it,
-  and the rule never empties a list that prints something today. It reaches the app's own chains; a chain a user
-  defined prints as its author defined it. Towns naming a magical good that no row offers: 216 of 600 before the
-  buy/hire rows below, 165 with them, before the rule. [CHAIR: not built at 09:31 UTC on 2026-12-05; it waits for the
-  buy/hire lane's last sha. Owed by PDF-CURE: its sha, what is left after it by family, any list it would have
-  emptied, and the stored income row "Spellcasting Services" measured again.]
+- **Routes 4** (the "bought-in" line; 3bdd8d50e3): the general desk's line about what the town buys in names a good
+  only from the imports the page prints; on a shared page it reads that page's own record. Measured on 600 births at the defaults and 600 with the criminal dial high, on three surfaces: the line names a
+  good in 144 and 137 towns on every surface; a named good that the Imports column withholds, 0; a bought-in line
+  over an empty column outside a siege, 0. Against the commit before it, 0 of 1,200 towns move on your page (both
+  views) and on the party link at rest, and the whole PDF moves in 0 of 600.
+  - **The siege wording.** The pool holds siege lines that name the good in the past tense, and under a siege the
+    Imports column prints nothing. Two readings were measured. Reading A (the column as the siege cuts it): 9
+    besieged towns of 1,200 would lose their siege line, for an unrelated sentence or for silence. Reading B (the
+    list before the cut): 0 of 1,200 move. **Ruled: B**, yours to overrule. In the 1,200 there are 8 and 8 besieged
+    towns; a siege line names a good in 5 and 1 of them on each surface, each from the page's own list, and none off
+    it. In a siege test of 300 births with the criminal dial high (167 with a withheld house): 289 siege lines, 80
+    naming a good on each surface, 0 naming one off the page's own list.
+  - **One town built for the case no generated town holds** (Khānkot: a real birth, a siege applied, and an import
+    that only your own list holds put first). The players' line reads: "Khānkot bought its grain from outside, and
+    since the siege nothing has come in; what is left is being made to last."
+  - **Where the page prints no imports**, pinned on Ringworth with its imports emptied: where it is not an
+    entrepôt, no line; where it is one, "Some of what changes hands at Ringworth came from somewhere else first.";
+    with its list, "Ask where Ringworth gets its incense and votive candles and somebody will point you at the
+    carts."
+- **The rule**: a magical good prints as a chain's output, as an export, on the price list or in the list of what is
+  made locally only where a house the town holds sells it, and the rule never empties a list or a card that prints
+  something today (the chair's ruling 4). It reaches the app's own chains; a chain a user defined prints as its
+  author defined it. Towns naming a magical good that no row offers: 216 of 600 before the buy/hire rows below, 165
+  with them, before the rule.
+  - **As built** (on 3bdd8d50e3, not yet committed), counted on 600 births at the buy/hire lane's first commit;
+    your page and the shared page at rest move alike. 238 of 600 towns change: the Exports column in 140 towns (194
+    entries); the chain cards in 390 towns (519 outputs); the price list in 101 towns (in 7 of them the same goods
+    in another order). The leading export changes in no town of the 600 and is held by a built case (Silbersteig
+    with the potion put first: the guide, the dossier, the PDF's summary and the cover all name "Medicinal herbs").
+    The earlier measure, before the build and before "ANY" (242 towns; 619 chain outputs and 172 exports), by the
+    family withheld: magic items 167, spellcasting 153, enchanting 136, magical entertainment 129, potions 104,
+    identification 94, reagents 8.
+  - **Ruling 4's named limit.** 0 cards and 0 lists are emptied. 62 cards in 58 towns, which the rule would have
+    left empty, print as they did (Qingyuan, a village: herbalism, "Potions and elixirs"; Collecastra, a town:
+    alchemy; Weiba, a town: magical goods). Section 10, item 27.
+  - **A label that names two families: ruled "ANY"**, yours to overrule. A label of a class of trade stands where
+    the town carries any part of the class. The measure, 600 births: "Alchemical trade (potions, reagents)" as an
+    export, both parts sold in 48 towns, one part in 38 (13 and 25), neither in 3; "Arcane services
+    (identification, enchanting)" as an export, both in 72, one in 26, neither in 19; "Alchemical products" as a
+    chain's output, both in 6, one in 2, neither in 2. Under "ANY" the rule withholds 22 exports and 2 card outputs
+    (23 towns); under "EVERY" it would have withheld 86 and 4 (83 towns).
+  - **"LOCAL", ruled into the same rule.** A third list in the same place, "Local production" (the Economics tab
+    and the PDF's list), printed magical goods no house offers in 109 of 600 towns, 123 entries (Silbersteig:
+    "Potions and elixirs"; Kamalahalli, Nahrkarez and Palaioousa: "Spellcasting (minor)"). The same rule reaches it
+    in the same commit: one family; "ANY" for a label of two; ruling 4's guard; each page read on its own record.
+  - **Named, not built** (the chair leans to a named limit for each; neither is ruled): the income row
+    "Spellcasting services" prints in 150 of 600 towns, and in 28 of them no row offers spellcasting; and the
+    price catalogue reads "Ritual components" as the good "Arcane reagents", so a town where no house offers
+    reagents can still print a price for "Arcane reagents". The second is older than the rule.
+  - [CHAIR: the lane's final commit ("PDF-CURE FINAL": the rule committed, the merge of the buy/hire lane's last
+    commit 1c1efc497, the cure of Novoichi's pinned figures) and its final counts re-taken there on the three
+    surfaces (the rule, "LOCAL" before → after, what is left by family, the "Spellcasting services" row's four
+    facts, the count of "Arcane reagents" prices) are owed by PDF-CURE; the seat's estimate is 16:30 UTC.]
 - **On a shared page**, by guarantee: these lines print nothing that page's own columns do not print. The security
   reader's runs on 600 shared pages: the Summary's "Exports:" line equals the page's export column in 600 of 600; the
-  guide's leading export is the column's first item wherever the clause prints (526 of 526; 75 print none). Its word
-  on routes 1 and 2: stands. [CHAIR: its read of routes 3, of route 4 and of the rule is owed.]
+  guide's leading export is the column's first item wherever the clause prints (526 of 526; 75 print none). On
+  routes 3, by its run on 1,000 shared pages: the line "It survives by …" names no export the page withholds (0 of
+  1,000) and the six rows beside it carry no name the page withholds (0 of 1,000); of 5,611 import quotes on the
+  price list, 0 lie beyond the imports the page prints, and 0 are quoted where a siege stops trade. Its word on
+  routes 1, 2 and 3: stands. For the rule, a case is built on Caerby, a town where one family is offered only by a
+  house the page withholds: your card reads "Herbal remedies, Potions and elixirs", the players' card "Herbal
+  remedies". [CHAIR: the security reader's read of route 4 (sent to it at 12:37 UTC) and of the rule is owed.]
 
 **Hiring, and property, land and permits** (unit BH, the buy/hire seat, `lane/buy-hire-2026-12-05`). Eighteen new
 rows on the Services card and under the house that gives them, in the PDF's Services and Institutions chapters too.
@@ -431,22 +516,55 @@ from a failed or failing venture. The house's name prints as the page prints it 
 | "Spellcasting: Spells cast for a fee." | Wizard's tower | magic does not work | 9 · 35 · 0 |
 | "Illusion shows: Performances with illusion and conjured light." | Multiple theaters, else Theaters | magic does not work | 4 · 46 · 99 |
 | "Mage hire: Contract a mage for a journey or a season. One can be spared." | Mages' guild, Mages' district or Academy of magic | magic does not work | 3 · 41 · 100 |
-| "Priest hire: A priest to travel with a company. Others keep the rites." | the cathedral, else the parish churches | the town's faith is contested | 100 · 100 · 99 |
-| "Grove guide hire: A keeper of the grove to lead travellers through wild country." | Elder Grove Council | none | 15 · 26 · 57 |
-| "Thief hire: Locks, ledgers, and quiet entries. For a fee or a share." | Thieves' guild or Underground city | gives way beside a stored "Burglary" row | 0 · 18 · 62 |
+| "Priest hire: A priest to travel with a company. Others keep the rites." | Great cathedral, Cathedral (only in a place of 10,000 or more), else the parish churches | the town's faith is contested | 100 · 100 · 99 |
+| "Grove guide hire: A keeper of the grove to lead travellers through wild country." | Elder Grove Council | the town has no open route (an isolated town) | 15 · 26 · 57 |
+| "Thief hire: Locks, ledgers, and quiet entries. For a fee or a share." | Thieves' guild, Thieves' guild chapter or Underground city | gives way beside a stored "Burglary" row | your page 0 · 23 · 68; under the players' page's guard 0 · 18 · 62 (see "On your own page" below) |
 | "Pit-fighter hire: A trained fighter as guard or champion." | Gladiatorial school, Colosseum/arena or Fighting pits | gives way beside a stored "Gladiator hire" row | 12 · 24 · 90 |
 | "Route guide hire: An experienced guide for a party or caravan." | Caravan masters' exchange | none | 0 · 72 · 0 |
 | "Performer hire: A singer or player for the road or a patron's hall." | Bardic college or Multiple theaters | none | 0 · 47 · 99 |
-| "Pilgrim escort: A brother or sister to travel with pilgrims." | the monasteries | none | 0 · 61 · 98 |
+| "Pilgrim escort: A brother or sister to travel with pilgrims." | the monasteries | the town has no open route (an isolated town) | 0 · 61 · 98 |
 | "Artisan hire: A maker to brew and mend on the road." | Alchemist quarter or Enchanter's shop | none | 0 · 73 · 96 |
-| "Land tenancy: Hold fields or a plot from the lord, for rent or service." | the lord's house: Lord's steward first, then Lord's reeve, Lord's appointee, Noble governor, Royal seat | the governing seat is vacant; the town is occupied | 7 · 19 · 16 (thorp 3, hamlet 10, village 5) |
-| "Land claims: Claim unworked ground by clearing it. First to work it holds it." | whoever speaks for a small place: Village headman, Village elder, Informal elder consensus, Household elder, Head-of-household consensus | the town is under siege or occupied | thorp 50, hamlet 42, village 32 |
+| "Land tenancy: Hold fields or a plot from the lord, for rent or service." | the lord's house: Lord's steward first, then Lord's reeve, Village reeve (added by BH-6), Lord's appointee, Noble governor, Royal seat | the town has no sovereign; the governing seat is vacant; the town is occupied | 7 · 19 · 16 (thorp 3, hamlet 10, village 23; village was 5 before BH-6) |
+| "Land claims: Claim unworked ground by clearing it. First to work it holds it." | whoever speaks for a small place: Village headman, Village elder, Informal elder consensus, Household elder, Head-of-household consensus; where a thorp, hamlet or village has no governing house, the place's own land house (added by BH-7): Common grazing land, then Farmland, then Subsistence farming | the town is under siege or occupied | your page: thorp 90, hamlet 86, village 73 (were 50, 42, 32 before BH-7); the players' page: thorp 50, hamlet 86, village 73 |
 | "Property sales: Buy or lease a house or shop." | Town hall or City hall | the seat is vacant; the town is occupied or under siege | 93 · 97 · 93 |
 | "Land sales: Buy or rent fields, pasture, or building plots." | Town hall or City hall | the seat is vacant; the town is occupied; gives way where "Land tenancy" prints | 89 · 79 · 80 |
 | "Building permits: Permission to build or extend." | City hall | the seat is vacant; the town is occupied; gives way beside a stored "Permit applications" row | 0 · 98 · 96 |
 
-The rates are the seat's measure at 786979c18. The rows' words are read from `src/data/townOffers.js` (`DERIVED_OFFERS`)
-on that lane at that sha. Eighteen rows are new and none is changed; every one is yours to veto.
+The rates are the seat's measure at 786979c18, with the rows that moved since restated from its later reports: Thief
+hire at d5302c6fe, Land tenancy at 485dd8a44, Land claims at 1c1efc497. The conditions added at c8c584736 (an open
+route for the grove guide and the pilgrim escort, a sovereign for land tenancy) hold back 0 rows over the 600; an
+isolated town loses the escort and the grove guide. The rows' words are read from `src/data/townOffers.js`
+(`DERIVED_OFFERS`) on that lane. Eighteen rows are new and none is changed from the rulings; every one is yours to
+veto.
+
+- **The lane is final at 1c1efc497** (section 9). New towns are byte-equal in 600 of 600 at the last commit.
+  Over the 600, on both pages, three counts stand at 0: a new row beside a stored row of the same kind
+  under the same house; two rows of one name in a town's list; a new row with more than one bearer in a town.
+- **Where a row does not print**, the cause is almost wholly that no running house in the town bears it. No
+  condition holds back more than 5 towns of 100 at any size. "Route guide hire" prints in 72 cities of 100 and in no
+  town or metropolis, because none holds a Caravan masters' exchange; "Spellcasting" prints in 9 towns and 35
+  cities and in no metropolis, because no metropolis holds a Wizard's tower.
+- **Land tenancy in a village** (BH-6, 485dd8a44). Of the 300 thorps, hamlets and villages measured, 47 thorps, 48
+  hamlets and 63 villages printed neither land row on your page. The Village reeve now bears "Land tenancy", after
+  the Lord's steward and the Lord's reeve and before the Lord's appointee, on the same conditions: village 5 → 23 of
+  100 (every village with a reeve); the other sizes are unchanged (thorp 3, hamlet 10, town 7, city 19, metropolis
+  16).
+- **Land claims where no house governs** (BH-7, 1c1efc497). 132 of the 300 (41 thorps, 47 hamlets, 44 villages)
+  have no governing house at all, so "Land claims: Claim unworked ground by clearing it. First to work it holds
+  it." printed nowhere there. Ruled, yours to overrule: only in a thorp, hamlet or village that bears neither land
+  row from a governing house, and where no ruled condition holds the row back, the row falls back to the place's
+  own land house, the first it holds of Common grazing land, Farmland and Subsistence farming. No new kind of
+  bearer, and no change to the card. "Land tenancy" never falls back, and nothing falls back above a village. On
+  your page, of 100: thorp 50 → 90, hamlet 42 → 86, village 32 → 73 (+40, +44, +41). On the players' page: thorp 50,
+  hamlet 86, village 73. The named limit: in 40 thorps the row stands under Subsistence farming, which prints no
+  row of its own, so the row shows on your page and not on the players' page (section 10, item 28). New towns are
+  byte-equal in 600 of 600. Of the 132 towns that lacked the row, 125 gain it and 7 stay
+  without, held back by siege or occupation. (The chair's record entry of 12:18 UTC wrote "+124" and "8"; the
+  figures by size and the seat's measure of 11:53 UTC give 125 and 7, and the record is corrected.)
+- **On three surfaces** (Amargram, a city; Jayawadi, a metropolis): your Services tab prints 12 of 12 and 11 of 11
+  of the new rows; the PDF's Institutions chapter and its Services list print each once; the players' page at the
+  default share prints 12 of 12 and 10 of 11 (the one row is of a house that page hides whole), and 11 of 11 with
+  the veil lifted.
 
 - **Row 19, ruled:** "Building permits" stays at the City hall. The hall's existing "Civic licensing" row licenses
   trades, not building, so the new row does not give way to it; it gives way only beside a stored "Permit
@@ -458,11 +576,16 @@ on that lane at that sha. Eighteen rows are new and none is changed; every one i
 - **On a shared page**, by guarantee: the rows are worked out from the record that page is built from. A house gives
   one of these rows only where the page already prints a row of that house's own under it, and a row from a house
   the share veil covers never prints (the criminal houses are covered by default). [CHAIR: the security reader's read
-  of this commit (BH-5) is owed; it starts on the seat's "BH BUILT".]
-- **On your own page**, the same guard (a house gives a new row only beside a row of its own) is put to a measure:
+  of the lane at its last commit 1c1efc497 (BH-5, with BH-7's fallback) is owed; it was sent to it at 12:18 UTC on
+  2026-12-05.]
+- **On your own page**, the same guard (a house gives a new row only beside a row of its own) was put to a measure:
   where the guard alone costs any row more than 5 towns in a size, your page drops the guard and the players' page
-  keeps it. [CHAIR: that table, asked of the buy/hire seat at 09:31 UTC on 2026-12-05, and the lane's final sha ("BH
-  BUILT") are owed by that seat. 786979c18 is not final, and the rates above were taken before this ruling.]
+  keeps it. Measured: the guard costs one row on your page, "Thief hire", in 5 cities and 6 metropolises of 100;
+  every other row, 0. That is over the threshold, so by the ruling (BH-5b, d5302c6fe) your page and the PDF read
+  your record whole, and the players' page keeps the guard; it is pinned by a test both ways. The guard's table:
+  only "Thief hire" differs between the pages (city: your page 23, the players' page 18; metropolis: 68 and 62);
+  every other row differs by 0 at every size. A players' page prints the row only where it also shows the house.
+  The low rates in the table above are therefore a missing bearer or a condition, not the guard.
 
 ### 4.6 The culture fixes carried in this release
 
@@ -478,17 +601,52 @@ Two fixes are in this release. Both change only what is printed in a town of the
 
 - **"temple repairs"** (the culture unit's CL-2): the Economics tab's need line says "temple repairs" where it said
   "cathedral repairs" ("Cathedral repairs here depend on stone brought in."). One new wording; exactly the 28 towns
-  that printed it change (28 → 0).
+  that printed it change (28 → 0). It is in the floor (below) and is certain for this release.
 - **38 house descriptions reworded** (the culture unit's CL-3a): each is a twin of a stored description that changes
   only its church words: church → temple; sexton → keeper of the grounds; sacraments → the rites; bishop and prelate
   → high priest; ecclesiastical → religious. E.g. "Inside a town every street is in reach of a parish church." →
   "Inside a town every street is in reach of a house of worship." Towns outside Europe with a church word in a house
-  description: 161 → 0. Towns outside Europe with any church word: 180 → 147 of 250 (33 cured wholly). Towns with
-  any culture-foreign word: 420 → 404 of 550. Every wording, old → new, for your veto:
-  `docs/chair/2026-12-04/fifteenth/headlines/CL-WORDINGS.md` on `lane/headlines-2026-12-04`.
+  description: 161 before. Corrected: the first figure given to you, 161 → 0, counted the seat's listed church words
+  only, and "tithes" was not on its list; after CL-3a as first built, 29 of 250 towns still printed a tithe line in a
+  house description; after CL-3b (two more twins, for the two tithe lines; seated as "… Mandatory temple dues." and
+  "… Temple dues are compulsory."), 0, tithes included. Restated after the floor and the tail on one word
+  list, tithes counted, on the same 550 births (`M1-CULTURE-LEAKS.md` at 25c595fed2): non-European towns printing a
+  church word in a house's description 114 → 0 on your page and on the players' page (38 → 0 by a tithe); towns
+  with any culture-foreign word 421 → 405 of 550 (this replaces the earlier 420 → 404, taken on the old list); the
+  worship class 407 → 376 towns on your page and 403 → 364 on the players' page. The earlier "180 → 147 of 250
+  towns outside Europe with any church word" was taken before the tail and on the old list, and is not restated. Every wording, old → new, for your veto:
+  `docs/chair/2026-12-04/fifteenth/headlines/CL-WORDINGS.md` on `lane/headlines-2026-12-04` (86eea5407d).
+- **The floor and the tail.** CL-3a as first built failed three of the line's own wording checks, so the chair
+  split the culture work in two. The floor is four commits (D-9a, D-9b, "temple repairs" and its test-only
+  follow-up) and is joined whatever happens. The tail is the five picks after the floor, pushed at 12:13 UTC on
+  2026-12-05, inside the cut-off: f0c35d793b (CL-3a), 0b652d881b (its test-only follow-up), 237c63f9fc (every twin
+  keyed on its line's own identity and declared, with CL-3b's pair inside), 9914b0a4a6 (one register row, signed by
+  the chair) and 9e99ec447a (one type made exact). Ruled for the tail: a twin is not reworded merely so that a
+  check stops seeing a thing. Of CL-3a's 38 lines, 31 stand verbatim and each gains a second twin of its own, 0 are
+  reworded, 6 are unchanged and 1 left the table (it was a ceiling's reason, not a description); CL-3b adds 2 sets.
+- **The tail on 550 towns**: new towns are byte-equal in 550 of 550; the six European cultures are byte-equal; the
+  PDF's prose is unchanged; your page and the players' page change in the same 161 towns, none European; 0
+  non-European towns print a church word (tithes included) in a house description on either page.
+- **New with the tail: your page and the players' page can word one house differently.** The guarantee: on a
+  players' page each of these descriptions prints the twin that presumes nothing and reads no fact of the town; your
+  page draws the declared set on the record. 146 of 550 towns (282 shown houses) word a house description
+  differently on your page and the players' page. Three, your page → the players' page, yours to veto: "Scores of
+  temples, from fifty to a hundred and more. The faith reaches every street of the city." → "The faith reaches every
+  street of the city."; "The great temple of the metropolis. The region's chief religious authority sits here, and
+  the faithful travel to it." → "The region's chief religious authority sits here."; "Commercial, criminal, and
+  religious courts." → "Commercial and criminal courts."
 - **On a shared page**, by guarantee: a reworded line prints only for a house that page already prints; the fix shows
-  no house and no line the page would not otherwise show. [CHAIR: the security reader's read of the two commits on
-  the players' page is owed.]
+  no house and no line the page would not otherwise show. The security reader read "temple repairs" (246ef68188) and
+  CL-3a as first built (807f514fd7) as a visitor through both public routes, on 88 towns (8 of each culture) in four
+  states of the veil: the two routes print the same description for every house both show (0 differ); no state of
+  the veil moves a shown house's description (0); no covered house's name stands in any printed line at rest (0). In
+  the six European cultures 0 twins print; in the five, 92 on each route; "Cathedral repairs" prints in 0 of 157
+  need lines, and "temple repairs" is answered in 88 of 88. Its word: stands. It also read the line's stored
+  description variants on the players' page: no cure needed (132 towns over 10,666 states of the veil; 0
+  descriptions moved).
+- **The tail is joined only on the chair's word**, after the security reader's re-run of its 88-town read on the
+  tail's last commit. [CHAIR: that re-run on 9e99ec447a, on both public routes, is owed by the security reader;
+  CLOSE 2's rehearsal of the five picks on its floor tree found no conflict and no new red.]
 
 Not in this release, by the chair's decision of 08:53 UTC on 2026-12-05, yours to overrule (question 14): the
 adventurers' guild's name by culture (the culture unit's CL-1: about 85 places in 45 files, 1.5 to 2 days of work)
@@ -500,6 +658,11 @@ culture as the genre's own. Section 10, items 23 and 24; section 11.
 - **The chair's closed list** (01:17 UTC on 2026-12-05: no further cure before the release): overridden by you the same day ("fix those 10 before the release"); question 11.
 - **NL-1 as a limit "not cured in this release"**: overturned by your words "Fix this release" and "Before the release"; sections 4.5 and 10.
 - **The guild's name by culture in this release** (the chair's word to you at 06:51 UTC on 2026-12-05): changed by the chair at 08:53 UTC to after the deploy; question 14.
+- **The eleventh chair's ruling K1b-4** (the soak's deity-bearing case: its two red tests left true and named "for the owner's soak redo"): superseded for this case by the chair's ruling V2b of 11:43 UTC on 2026-12-05, yours to overrule; question 17. The chair's own first ruling on it (11:36 UTC, made without knowing K1b-4 stood) and one of its conditions are corrected there.
+- **"CL-3a is in this release" as a certainty** (the chair's word at 08:53 UTC on 2026-12-05): changed at 10:08 UTC to a floor that is certain ("temple repairs") and a tail that is joined only if pushed, clean and green in time; the tail was pushed at 12:13 UTC; section 4.6.
+- **A droppable unit on the players' page** (SV-0a), seated by the chair at 10:14 UTC on 2026-12-05 before the security reader had answered, and stopped at 10:22 UTC on its answer: nothing built, nothing pushed, nothing joined. You were told of both in the chat. Its subject is in the after-deploy work on what the players' page is served (question 13).
+- **Named limit 25 as first pinned**: re-opened by the chair at 12:00 UTC on 2026-12-05 and settled at 12:14 UTC on the security reader's read; section 10, item 25.
+- **Two of the chair's own counts and classes, corrected the same day**: the whole suite's reds on the line's tip are 60 + 14, not 61 + 13 (section 8); two new rows of the writer-reach register are not a door's to take, and go by a chartered rebank (question 19).
 - **Point 125** (new lines for the most-printed slots): cut from this release by the fourteenth chair (CUT-1); after the deploy.
 - **Point 122's unit D1** ("Governed by <power>; <name> holds the seat"): ruled, never landed.
 - **"Council of Aldermen"** as a birth name: renamed "Council of Notables" at point 127; saved towns keep their stored name.
@@ -512,7 +675,7 @@ None of these blocks the merge unless it says so. Each says what the pages do to
 1. **Your five notes on the interface of 2026-12-02** (the launch pill on hover; the Create page's header; the three first-dossier callouts removed; the texts between cards; where the connections to institutions are): in this release or after it? No builder is seated until you say.
 2. **A cure that changes what a new town writes** (AR-24): where a mentor would have been younger than the pupil by the document's own ages, the line is now written elder first. Measured by its builder on 600 towns: 1,310 such lines before, 0 after; 369 towns carry at least one changed line; no other line and no draw moves; a saved town prints as it was stored. It is in this release unless you veto it; vetoed, it returns to the known limits.
 3. **Two rows leave every default shared page** (AR-3): "Criminal opportunity" and "Law & order" print on a shared page only where the page's record carries what they are graded from. Your own page is unchanged. Before, 17 of 700 shared pages printed a grade against their own safety label (production: 29 of 700).
-4. **The sizes**: you pre-approved the final measure on 2026-12-05 ("I reapprove all size signatures", then "Pre approve"); it is reported to you, not held for you. Signed by you on 2026-12-04: first paint raw 1,215,782, gzip 388,662, Brotli 326,136; engine 938,476; worker 2,761,290. **Not final**, at the first join: first paint raw 1,216,405 (+623), gzip 388,807 (+145), Brotli 326,256 (+120); engine 939,664 (+1,188); worker 2,763,326 (+2,036). **Not final**, at the second join: first paint raw 1,216,562 (+780), gzip 388,885 (+223), Brotli 326,422 (+286); engine 939,837 (+1,361); worker 2,763,501 (+2,211); every byte over is laid to a named unit. **Not final**, at the first rehearsal of the third join (taken early, with only part of its units in): first paint raw 1,216,684 (+902), gzip 388,957 (+295), Brotli 326,321 (+185); engine 939,837 (+1,361); worker 2,763,703 (+2,413); the live link adds nothing to first paint. You also approved two rises whatever their final figures read ("i do", 2026-12-05): ten more sentence variants in one register (3,182 → 3,192) and the stored byte ceilings of six prose rows; both are reported with the sizes. [CHAIR: the five final figures against the signed ones, with the cause by unit, and the two rises' final figures; owed by CLOSE 2 at the third join.]
+4. **The sizes**: you pre-approved the final measure on 2026-12-05 ("I reapprove all size signatures", then "Pre approve"); it is reported to you, not held for you. Signed by you on 2026-12-04: first paint raw 1,215,782, gzip 388,662, Brotli 326,136; engine 938,476; worker 2,761,290. **Not final**, at the first join: first paint raw 1,216,405 (+623), gzip 388,807 (+145), Brotli 326,256 (+120); engine 939,664 (+1,188); worker 2,763,326 (+2,036). **Not final**, at the second join: first paint raw 1,216,562 (+780), gzip 388,885 (+223), Brotli 326,422 (+286); engine 939,837 (+1,361); worker 2,763,501 (+2,211); every byte over is laid to a named unit. **Not final**, at the first rehearsal of the third join (taken early, with only part of its units in): first paint raw 1,216,684 (+902), gzip 388,957 (+295), Brotli 326,321 (+185); engine 939,837 (+1,361); worker 2,763,703 (+2,413); the live link adds nothing to first paint. **Not final**, at the second rehearsal (without the council seating's last commit and without the culture tail): first paint raw 1,217,305 (+1,523), gzip 389,264 (+602), Brotli 326,469 (+333); engine 939,837 (+1,361); worker 2,763,806 (+2,516). First paint by unit, each seat built alone on the line's tip: the players'-page lane +529 (all of it D-10c), FAITH-CURE +138 (D-1 to D-3b, without D-4), PDF-CURE +76 (D-7 and D-8), the live link 0, the HEADLINES floor 0, the buy/hire rows 0. The buy/hire rows load in a part of the app fetched only with the Services and Institutions tabs, search, the PDF and Foundry (3,009 bytes raw, 1,365 gzip at 62aacc767); no first-paint part grew beyond its import references. CL-3a on that rehearsal: raw +0, gzip +30, Brotli +108. You also approved two rises whatever their final figures read ("i do", 2026-12-05): ten more sentence variants in one register (3,182 → 3,192) and the stored byte ceilings of six prose rows; both are reported with the sizes. [CHAIR: the five final figures against the signed ones, with the cause by unit, and the two rises' final figures; owed by CLOSE 2 at the third join.]
 5. **An earlier chair's ruling amended** (COHERENCE-UPKEEP-6 ruling 1(b), "one label speaks for pay"; pin `tests/domain/defencePayReadsStanding.test.js`). It now reads: the money line never speaks for a different number than its row's badge; in a town the page reads as well off, the line's lead is withheld and the badge is unchanged. The pin keeps every old arm for a town not read well off and gains an arm for the well-off shapes. Yours to veto; vetoed, the old lines return as a known limit. The lines it moves, each seat's own measure on its own 1,200 towns: AR-7, 34 of 1,200; AR-7b, 6 of 1,200; AR-7c, 123 of 1,200. [CHAIR: one count of towns across the three on one population is not in the record; owed by CLOSE 2 (AR-7, AR-7b) and PDF-CURE (AR-7c) if you want it.]
 6. **Pull request #74** (superseded by #78): yours to close.
 7. **The repository's visibility** (public): unanswered since 2026-11-30.
@@ -521,10 +684,14 @@ None of these blocks the merge unless it says so. Each says what the pages do to
 10. **Migration 210** takes effect the moment it is applied (section 3), before the site changes.
 11. **The list of cures**: the chair closed it at 01:17 UTC on 2026-12-05 with ten items queued for after the deploy; **you reopened it the same day** ("fix those 10 before the release") and then asked for the live party link, the magic shop, hiring and property, and the culture fixes (section 1, item 9). All are in this release (sections 4.3 to 4.6). Two of the ten stay as named limits on your word ("Do what you recommend"): section 10, items 10 and 11. After these units, a further stop that production also prints becomes a known limit; only a stop new on this line, or a security stop, opens a unit.
 12. **Your veto**, as always: the chair's decisions of 2026-12-04 (FF-1 to FF-6, CL-1), the chair's rule for stops that production also prints (cured before release when new on this line or worse than production; otherwise cured now only when the cure is one reader in display code; otherwise a known limit), and every wording in section 4.
-13. **Limiting what the players' page is served: its first part before the deploy, or right after?** The limit is section 10, item 13. The work is in two parts. The first part can be built before the deploy: about a day and a half (build 5 to 7 hours, proofs 5 to 6, the security reader's read about 2), at a risk its builder puts at moderate to high this late, because it touches both public reads and a slip would hide what a game master chose to show. It would leave migration 214 as it is and would amend 215 or add a 216. Or it can be its own small release right after the deploy, with the larger part behind it. The security reader's judgement: do not hold the deploy for it. **The chair recommends right after.** The decision is yours; nothing is seated.
+13. **Limiting what the players' page is served: its first part before the deploy, or right after?** The limit is section 10, item 13. The work is in two parts. The first part can be built before the deploy: about a day and a half (build 5 to 7 hours, proofs 5 to 6, the security reader's read about 2; corrected at 10:31 UTC on 2026-12-05 to about 11 to 15 hours of build and proofs, from 10 to 13, after a later note of the security reader lengthened the work's list, which is held by message; still about a day and a half with the read), at a risk its builder puts at moderate to high this late, because it touches both public reads and a slip would hide what a game master chose to show. It would leave migration 214 as it is and would amend 215 or add a 216. Or it can be its own small release right after the deploy, with the larger part behind it. The security reader's judgement: do not hold the deploy for it. **The chair recommends right after.** The decision is yours; nothing is seated.
 14. **The adventurers' guild's name by culture: do you overrule moving it to after the deploy, and which names?** The chair moved it (section 4.6) because it is 1.5 to 2 days of work through 45 files for a name printed in 72 of 250 non-European towns. The names proposed, a culture's own word and a plain-English one: arabic "Futuwwa lodges" or "Free companies' khans"; east_asian "Rōnin halls" or "Wanderers' halls"; mesoamerican "Tequihua lodges" or "Pathfinders' lodges"; south_asian "Shikari lodges" or "Free swords' sarais"; steppe "Qazaq companies" or "Free riders' camps". The six European cultures keep "Adventurers' guild". **The chair recommends the plain-English set for all five** (readable at a glance; "Rōnin" is Japanese in a culture whose towns also carry Chinese-style names; "Qazaq" is also the name of a living people).
 15. **A relationship line that leads with its strength** (D-12's note). On a players' page, where the first person's role is not printed, a line can read "formal · Baker", and the strength can be taken for that person's role (one end has no printed role on 138 of 1,247 relationship lines the security reader measured). It tells nothing the page withholds. A word put in the empty place would be a new wording, so it is yours: leave the line, or have it changed.
-16. **What can still be left out at the third join**, each on your word: the council seating (D-4; one unit); the buy/hire rows (their own lane). And "Failing: a venture going under." has two other wordings ready, each a one-line change: "Failing: a venture short of what it works." and "Failing: a venture still trading, not for long."
+16. **What can still be left out at the third join**, each on your word: the council seating (D-4; one unit); the buy/hire rows (their own lane); the culture tail (CL-3a and CL-3b: without it the join takes the floor, and the reworded house descriptions go after the deploy with the guild names). And "Failing: a venture going under." has two other wordings ready, each a one-line change: "Failing: a venture short of what it works." and "Failing: a venture still trading, not for long."
+17. **The soak's deity-bearing case, re-authored ahead of your soak redo** (the chair's ruling V2b, over the eleventh chair's K1b-4; yours to overrule). No page changes; this is a test instrument. Since a change of 2026-11-28 (beaa3c7072, ruling K1b-1: the founding draw keys on the town's id), the town the case seats its patron god in holds no grand observance that qualifies (before: a founding set of 5, all qualifying; after: none), so the case no longer met its own precondition, the soak's faith arm was dark, and two tests were red (`tests/domain/faithObservationFloorWf0.test.js`). The eleventh chair's K1b-4 left those two reds true and named "for the owner's soak redo", because the re-authoring tried then turned another test red (`tests/property/statecraftExposureBand.test.js`: scandals 95 against at most 57). **The chair's ruling of 11:43 UTC on 2026-12-05: build V2b; it supersedes K1b-4 for this case.** V2b swaps the two patrons between two of the soak's four settlements (soak-a and soak-b), gives soak-b the rival's god as its cult, leaves soak-c its Ash Tyrant cult, and changes one literal in the test. Its reasons: K1b-4's one reason (the statecraft test) does not hold for V2b; the soak redo is not in this release; the release ends at 0 red; a dark faith arm is the worse state of the instrument. Measured at two years: that test file green (15 of 15), the statecraft test green (2 of 2), no stored figure moves. The soak's report, every assertion green before and after: its precondition false → true; faith movers in year 0, 13 → 17; `faith_foothold_recruited` 0 → 2; `stressor_birth_religious_conversion_fracture` 0 → 1; deity bearers 3 → 3; and 553 of 1,412 receipt fields differ, the realm's ordinary cascade from a different layout of the gods (war intents 1 → 2; obligations 4 → 2; populations soak-b 841 → 928, soak-a 5,375 → 5,368, soak-c 1,282 → 1,291, soak-d 254 → 258). **The chair's own condition, corrected:** it had required that nothing else in the soak's report move; that was wrongly drawn, because a realm soak cannot hold the cascade fixed when a god's seat moves. The soaks before the change at the default length (30 years; the deity case and the run with no case) are green. Built at 34bee9c2d9 on `lane/line-reds-2026-12-05` (the fixture `scripts/audit/whole-world-soak-deity-fixture.mjs` and one test literal). The soak at its default length (30 years, three runs) is green on every assertion before and after, with the case and without; the run without the case is byte-identical outside its 44 timing fields. With the case: its preconditions are met (false → true); the patron's host moves from the first town to the second; recruits at a foothold 20 → 22; fractures by conversion 0 → 1; faith movers 386 → 387; war mobilisations 23 → 5; final populations 49,548 → 16,396, 666 → 452, 257 → 151 and 182 → 162; 6,883 of 13,272 receipt fields move. The scandals figure of the exposure band moves 54 → 52, inside its bound of 27 to 57; no bound is touched.
+18. **The council seating acts under both seat laws** (D-4; the chair's ruling, for your list). Every town saved in production is a town of the first seat law, and "Regenerate a section" for people is a request for a new deal; switching the seating off there would bring back the contradiction you ordered cured. A saved town that is not regenerated prints as stored.
+19. **A chartered rebank of one register** (the chair's ruling under your grant, for your list). The writer-reach register may only shrink. The council seating re-deals the register's test towns, which leaves two rows new and one gone (exactly +2 −1, proven in the third rehearsal), all three rows of one field the register already holds as dark (`npcStates[].weakness` in the world pulse; 227 rows). The rebank is made once, at the join, after all lanes, for exactly these rows, with the +2 −1 proven again on the joined tree, and is written as §934.106 at the tail of the line's `docs/OWNER_DECISION_QUEUE.md`, in the form of §934.105. No page changes.
+20. **The chair's other rulings of 2026-12-05, each yours to overrule**, are with their units: the siege reading "B" for the bought-in line, "ANY" for a label of two families, "LOCAL" ruled into the magic shop's rule, the fallback bearer for "Land claims", and your page reading your record whole where the players' page keeps its guard (all section 4.5); the three defence sentences (section 10, item 25); the sentences GUARD-LINE answers on the page's own houses, and what is ruled not a defect there (section 4.3).
 
 ## 7. The closes: what is re-taken
 
@@ -561,22 +728,166 @@ its lane; the figures are the seats' and are not final:
 - **The generation captures D-2's seat names** (named, not refreshed): the generator's golden master, the pinned
   pipelines, the edit corpus, the herald's golden, the dossier prose manifest, the NPC band. The first rehearsal's
   own count for D-2, by row hash: 0 of 525 golden rows, 0 of 360 fence rows, 0 of 60 hooks.
-- **The registers D-4's moved births touch** (writer reach, the Wizard News introductions, the prose family
-  contract), and its new rows, to be classed for the chair. [CHAIR: the figures at D-4's final commit, owed by
-  FAITH-CURE; those in the record are of the commit before it.]
+- **The registers D-4's moved births touch**, at the lane's final commit d52c329a79 (named by the seat, not signed):
+  writer reach's shapes 1,748 → 1,746; the Wizard News introductions in the headline and voice contracts 424 → 421;
+  the prose family contract's scalar rows 38,587 → 38,417; one new pool for the pool-dominance register (below); the
+  wiring census's producer index files 1,505 → 1,506; the observed-shape readers' executed corpus. Eight tests are
+  re-keyed by identity in the lane, each green before D-4, red at it and green again, with its mutant red; one test
+  of goal sentences sets aside 18 towns of 300 by a rule read from the town itself (the seating moved a seat in 21;
+  the other 3 are counted under an earlier set-aside), its old fixture untouched.
 - **From the dry run of the doors at the first join** (the chair's rulings for the last close): the hook total 2,145 →
   2,144, re-keyed by identity; the fence's hash, under its charter; the site-coherence row; seventeen hand pins,
   signed as one table, old → new with cause; the two rises you approved (section 6, item 4).
 - **One test's pinned count**: Novoichi's "34 buyable" → "32" in `tests/pdf/pdfCureServicesVenture.test.jsx` is
   re-taken once the buy/hire rows print in that PDF (owed by PDF-CURE when it merges the buy/hire lane's last sha).
+  At that sha, 1c1efc497, it is six red arms, the only reds in the lane's run of the component and PDF tests (6 of
+  4,267).
 - **The function fingerprints of 214 and 215**: re-taken on the joined tree, confirmed by the security reader, and
-  given to you in the chat with step 2.
+  given to you in the chat with step 2. At the second rehearsal 214's three fingerprints equal the figures of record.
+
+Named from 09:41 to 13:01 UTC on 2026-12-05 (the second and third rehearsals, the whole-suite run and the rulings
+on them; none is final):
+
+- **The second rehearsal** (09:41 UTC; without D-4): the lighting census's file count 3,996 → 4,045 (4,046 with the
+  culture tail); the tiers' "held facts with no pool" 33 → 34; the trade-list writers' two stale rows; the prose
+  numerics' rows for `EconomicsTab.jsx` shifted 436 → 437, the door's, with the joiner's review that no row is new;
+  the observed-shape readers shrink only (1,553 → 1,552 identities; 2,199 → 2,197 findings). New towns against the
+  line: golden 0 of 525, fence 0 of 360, hooks 0 of 60.
+- **The third rehearsal** (12:01 UTC; FAITH-CURE's final alone on the line), the births table against the council
+  seating's own count: golden 14 of 525 rows moved, in exactly the 14 where the seating moved a seat; fence 18 of
+  360; hooks 7 of 60. Moved where the seating touched nothing: 0. Touched and not moved: 0. What moves is the
+  council's people and, in the golden, the parties, descriptions and hooks of the power conflicts that name them.
+  The table is re-taken on the joined tree; a row no merged unit accounts for is a stop.
+- **Writer reach, the +2 −1 proof and the join's order** (question 19): two rows new, one gone, all three of the
+  one field; the banked set 1,365 → 1,366. With the rebank and the observed-shape door (1,553 identities, 2,199
+  findings; origins 15,106 → 15,117; shapes 1,748 → 1,746) the register's own test is green, 52 of 52. The rebank
+  alone leaves 3 reds, so the order is fixed: all the merges, then the observed-shape door, then the rebank.
+- **The four news-family figures** (the Wizard News: accumulated 2,661 → 2,647; final 422 → 419; unique 424 → 421;
+  introductions 424 → 421): one hand re-record in one act after the merges, each before → after in its commit.
+- **The pool-dominance row, ruled.** The council seating now seats a magic subordinate, so one pool is drawn
+  that was not drawn before (`NPC_STRUCTURE.magic__stable__subordinate`, written with one line). On the
+  register's 2,050 towns: 1 draw, 1 town, 1 line. It joins the 654 pools of one line (655; pools 979 → 980). The
+  row is written at the real join after all merges; 10 or more towns on the joined tree is a stop. After the
+  deploy: more lines for that pool (section 11).
+- **The site-coherence row** (C1), ruled a door's hand row: desert, mountain-flank: iron 2 → 1, ore 14 → 15 (the
+  two together 16 → 16), with its cause (section 8). Any other C1 row moving on the joined tree is a stop.
+- **The tuning inventory** has its own door (step 1 of the close's doors). It re-takes a constant's dependents as
+  measured and refuses a rise of any ceiling. The buy/hire lane moves one row there: the dependents of the seat's
+  tuning constants 4 → 5 (the new rows read whether the seat is vacant); values and digest unchanged.
+- **The hook pin**: 2,145 → 2,144, re-keyed by identity at 046987a8e7 with point 119's movers named; D-4 moves 0.
+- **Two phone-floor pins**, re-taken in the buy/hire lane for its two new rows: the Services prose on a phone 102 →
+  106; on a desktop 103 → 107.
+- **A rule for the join, found by FAITH-CURE**: the checks that run a corpus of towns give each other's rows red
+  when two worktrees run them at once; one at a time they are equal. The join's script runs one tree at a time, runs
+  the lint suite whole on each seat's tip before its merge, and refuses to run while a lane's sha is not final. No
+  rehearsal figure came from a parallel run.
 
 ## 8. The whole suite
 
 [CHAIR: the final whole-suite figure on the final tip, in four shards, read by name: tests run, red 0 or each red by name and class.]
 
-## 9. Where each cure stands (as of 09:31 UTC on 2026-12-05)
+**Before the join: the whole suite on the line's tip.** The joiner's sets of tests are not the whole suite, and no
+whole-suite run had been made since 9ef2cdc3a on 2026-12-04, before the first and second joins. So the chair had
+it run in four shards on the line's tip (11:38 to 12:37 UTC on 2026-12-05, at b4225873a9, a docs-only step from the
+code tip 449d54a17e), with nothing pushed and every failure read by name.
+
+- **74 reds of 45,541 tests** (17 of 10,581; 8 of 11,278; 30 of 11,271; 19 of 12,411), no suite error, 136 skipped.
+- **Read by file and title against REDS-60** (`docs/chair/2026-12-01/fourteenth/close/REDS-60.md`, the 60 named reds
+  the close began with): the 74 are all 60 of REDS-60, none gone, plus 14 not in it. **Corrected:** the chair first
+  counted 61 + 13, having compared the shards with four older lists of 63 names and not with REDS-60; CLOSE 2
+  caught it.
+- **The 60**, by CLOSE 2's accounting: 57 are cured by a door step each (the stored figures of section 7, the
+  site-coherence row among them); 3 by no door: the two arms of the soak's deity case (question 17) and the hook
+  pin (046987a8e7; 2,145 → 2,144; cause point 119).
+- **The 14, each with a home:**
+  - 5 at the close's doors: two further arms of the state-prose projection and two of the wiring census (door step
+    1), and the lighting census's count (door step 18, LAST).
+  - 3 at a planned commit on the PDF-CURE lane (5951a1ca9d): two arms of the tuning register and one of the
+    drawn-anchors check. AR-14e (joined at the second join) added one named constant without registering it; the
+    commit names it properly, raises no ceiling, and prints byte-equal.
+  - 5 on the landing of AR-24 (mentors are elder; first join), below.
+  - 1 named F31, below.
+
+**AR-24's five.** All went red at 3079fdeecc (AR-24, "a mentor tie is written elder first"), which came in at the
+first join; that is why REDS-60 does not hold them.
+
+- **K12-S1** (`personRenameReachesSentences`, four renames in one village): green at 9ef2cdc3a (37 of 37), red since
+  AR-24. Re-keyed, test only, at 14d67c44ae: in the same village the test now follows the tie that holds the
+  possessive today; 37 of 37.
+- **Three stale anchors on people's ties** (`tests/generators/bar3PeopleTies.test.js`, 2;
+  `tests/generators/tailTies2Batch1.test.js`, 1). Judged one by one: each is a stale anchor and none is a defect of
+  AR-24. AR-24 holds its own claim in all five towns the tests read: the teacher is always the elder, and the two
+  ties of a pair always name one teacher. What prints now:
+  - a hamlet (Muluc, 20s; Chan, 50s; no shared trade): "Chan Chan took Muluc Balam under their wing
+    early and taught them the customs, the clients, and the names worth knowing."; the apprenticeship claim is
+    refused in both orders.
+  - a town (Norbert, 20s; Hildegard, late 40s; a shared trade): "Hildegard Goldstein took Norbert Meyer
+    in as an apprentice and taught them the trade, the clients, and the names worth knowing."; the kept sentence is
+    still said, elder first.
+  - a hamlet: tie 1 "Jabir al-Malik vouched for Bashir al-Malik when nobody else would…", tie 2 "Bashir al-Malik
+    still keeps Jabir al-Malik's hours … recognises the teacher."; one teacher, Jabir (late 50s).
+  - a village: tie 1 "Cassius Corvinus made Junia Corvinus's career, and she rarely says so.", tie 2 "Junia
+    Corvinus owes their place to Cassius Corvinus…"; one teacher, Cassius (50s).
+  - The re-key is test only, on `lane/line-reds-ties-2026-12-05`, and must also be green on the faith lane's tip.
+    Checked by FAITH: four of the five towns are byte-equal under D-4; the fifth is re-dealt and its pinned pair
+    prints the same line on both trees.
+- **K12-S5** (`tests/store/personRenameHeldForms.test.js`): this is K12-S7's ruled limit (a sentence stored with no
+  id moves whole or stays as born) met for the first time on a possessive. After a person's bracketed role is
+  dropped, the tie that has ids follows, and the prominent tie, which has none, is left as born: "Saburo Lin and Masao
+  Deng (the warehouse factor) are teacher and heir. Saburo Lin has begun teaching Masao Deng the warehouse factor's
+  methods as the tavern keeper's own." Ruled: the test's line for the possessive takes the same exemption its line
+  for the full name already has, no wider. The joined tree no longer holds the case (D-4 re-deals that town's
+  ties), so a witness town is searched and added; if none serves, the test is left untouched and the gap is
+  recorded as latent. Section 10, item 29.
+
+**F31: two packed imports** (`tests/generators/powerStructure.test.js`, a shrink-only ceiling on lines that pack two
+statements). It was one of three reds cured before the close, and is red again since the first join: two modules
+each carry a second import on the line of another (`src/generators/power/factionStanding.js`, from AR-13b;
+`src/generators/power/claimStanding.js`, from AR-13c). It was not seen at the first join because `tests/generators`
+was in neither of the joiner's sets. The cure is seated with FAITH: each second import on its own line, in a commit
+of its own (source, not test only; behaviour and new towns byte-equal), no ceiling touched.
+
+**C1: the site-coherence row** (`tests/lint/siteCoherenceRatchet.test.js`; one of the 60). First red at point 119's
+cure "the Furrier's district stands where furs reach the place". One town moved, a desert metropolis that was that
+cure's own target: the district goes, the roster is dealt again (92 → 91 houses; "Veteran's lodge" out, "Great
+library" in) and so are the exports (lost: "Refined iron ingots", "Advanced weapons and armor"; gained: "News and
+information", "Maps and charts"), which leaves "Iron ore" its only iron-bearing export. Ruled: a direct consequence
+of a ruled cure; the row is re-taken by hand at the join's door with that cause (section 7).
+
+**K12-S13: a miss in FAITH-CURE's final, named by the seat itself** (`tests/store/personRenameAiCopyBar.test.js`).
+Not red on the line's tip; green before D-4 and red at the lane's final d52c329a79; the file was not among the 328
+the seat compared. Cause: D-4's fresh deal of goals. The same 263 bracketed people; the goals keyed to them move
+on nine (158 → 163, net +5): Pakal Dzunum +1; Chac Chel Koh −1; Saida ibn Qutayba +1 and one reworded; Halfdan
+Hrafnsson +3; Bozhena Kozlov 2 out and 2 in; Naoise Sweetman one reworded; Hoelun Tayichi'ud 1 out and 1 in; Úna
+MacCulloch +1. Re-keyed, test only, on `lane/line-reds-2026-12-05` with the movers named: every keyed goal still
+follows the rename in the record and in the copy. The re-key is 74cb201c54; its mutant reds on "the record: expected 10 to be
+163". [CHAIR: the record says nine movers and names eight; the ninth is owed by FAITH.]
+
+**What follows from that miss.** A list of neighbouring tests missed a red made by a change to what a seed
+generates, so a red of D-4 outside the joiner's sets would first show on the joined tree. The chair seated the
+whole suite on the faith lane's tip (four shards, started 12:35 UTC on 2026-12-05), read by name against the run
+above: a red there that is not on the line's tip is D-4's, and is cured now. The same run is planned on PDF-CURE's
+final tip, which will hold the buy/hire lane's.
+
+- [CHAIR: the whole suite on the faith lane's tip d52c329a79: its four shards' figures, and each red not on the
+  line's tip, with its home.]
+- [CHAIR: the whole suite on PDF-CURE's final tip (the magic-shop lane with the buy/hire lane merged): owed once
+  that lane is final.]
+- **The re-keys, built.** The three stale anchors: d5c9343d23 and 1b662c5083 on `lane/line-reds-ties-2026-12-05`
+  (HEADLINES; test only; 17 of 17 green on the line's tip and on the faith lane's tip with both picked; with AR-24
+  reverted all three re-keyed arms go red). The faith seat's seven on `lane/line-reds-2026-12-05`, in pick order:
+  046987a8e7 (the hook count 2145 → 2144), 14d67c44ae (K12-S1), 74cb201c54 (K12-S13), e685060380 (K12-S5's
+  exemption, with a witness: Makrokastro, the only town of 600 where it is met), c428b1205e (F31: two imports put
+  back on their own lines; source, new towns byte-equal), 34bee9c2d9 (the soak case, question 17), b75a4fbc93 (a
+  line in the eleventh chair's record). [CHAIR: the faith seat's seven are local until the whole suite on its tip
+  is read; "LINE-REDS PUSHED" is owed.]
+
+**An earlier accounting, on the second rehearsal's joined tree** (without D-4; CLOSE 2, 11:30 UTC, corrected by
+it from 89): 85 reds in the joiner's sets. 70 are a door's (14 of them hand pins re-taken by measurement with their
+cause); 11 are cured by a seat's commit already in the plan; 4 were neither (the soak case's two, the hook pin and
+C1, each now ruled above); none was the environment's alone. The security tests: 0 red.
+
+## 9. Where each cure stands (as of 13:01 UTC on 2026-12-05)
 
 **The first join** (JOIN-1, 240f365c6, 00:55 UTC on 2026-12-05). Each seat's branch started from the close's base
 9ef2cdc3a6; the join took each at the sha named.
@@ -610,29 +921,38 @@ the record names and will move.
 |---|---|---|---|---|
 | PAGE-CURE | `lane/tie-veil-2026-12-04` | ca043cc39043517b47de80f3c31eca72988680a4 | FINAL; read by the security reader | D-10b(i) (c8d4e105f), D-10a (64636211c) and its two amends (34d91d501, b22475e24), D-12 (7b85e73d2), D-10c (ca043cc39); D-11 measured, nothing to build |
 | LIVE | `lane/live-page-2026-12-05` | 6967dfa2 | FINAL; read by the security reader; its re-run on the joined tree is owed | the live party link and migration 215 |
-| HEADLINES | four commits picked from `lane/headlines-2026-12-04` | 8b27fac4c4, 636ad85a4d, 246ef68188, 807f514fd7 | FINAL | D-9a, D-9b, the culture unit's CL-2 and CL-3a |
-| FAITH-CURE | `lane/faith-cure-2026-12-04` | 693bcfabc9 | not final | D-1 (655ed72a5d), D-2 (fdbed29f93), D-3 (774485f03c), D-3b (f4a1ca6d2b), D-4 (12e8507275, not its final form) |
-| PDF-CURE | `lane/pdf-cure-2026-12-04` | d4115c37f5 | not final | D-8 (67e9d22737), D-7 (981e60db48), D-6 (bf13bec787), D-7b (fd2ddf46f9), D-13 (263d1572be), the magic shop's routes 1 to 3 (e378e5d71c, 0264b4c88c, d4115c37f5) |
-| the buy/hire seat | `lane/buy-hire-2026-12-05` | 786979c18 | not final | BH-1 (16c824e2b8), BH-2 (b2a66fd42), BH-3 (b2900186c), BH-4 (4153ab12c, 786979c18), BH-5 (aa5ce7a52) |
+| HEADLINES, the floor | four commits picked from `lane/headlines-2026-12-04` | 8b27fac4c4, 636ad85a4d, 246ef68188, 4c2eb50970 | FINAL (corrected: 807f514fd7 left this list at 10:39 UTC) | D-9a, D-9b, the culture unit's CL-2 and its test-only follow-up |
+| HEADLINES, the tail | five commits picked after the floor (the lane at 858b9e31f4) | f0c35d793b, 0b652d881b, 237c63f9fc, 9914b0a4a6, 9e99ec447a | pushed inside the cut-off; joined only after the security reader's re-run | the culture unit's CL-3a (the content of 807f514fd7) and CL-3b |
+| FAITH-CURE | `lane/faith-cure-2026-12-04` | d52c329a79 | FINAL | D-1 (655ed72a5d), D-2 (fdbed29f93), D-3 (774485f03c), D-3b (f4a1ca6d2b), D-4 (12e8507275 and its last commit 0c4a1e1c46), two lint debts (722aa97644, b59c6fc474), the re-keys (1ce64af52b, a119230d14) |
+| PDF-CURE | `lane/pdf-cure-2026-12-04` | 3bdd8d50e3 | not final | D-8 (67e9d22737), D-7 (981e60db48), D-6 (bf13bec787), D-7b (fd2ddf46f9), D-13 (263d1572be), the magic shop's routes 1 to 3 (e378e5d71c, 0264b4c88c, d4115c37f5), D-13b (78793d9b90), routes 4 (3bdd8d50e3); the planned commit 5951a1ca9d (section 8); the rule built, not committed |
+| the buy/hire seat | `lane/buy-hire-2026-12-05` | 1c1efc497 | FINAL; the security reader's read is owed | BH-1 (16c824e2b8), BH-2 (b2a66fd42), BH-3 (b2900186c), BH-4 (4153ab12c, 786979c18), BH-5 (aa5ce7a52; 5b d5302c6fe, 5c 315634758, 5d c8c584736, 5e 631451843, 5f 62aacc767), BH-6 (485dd8a44), BH-7 (1c1efc497) |
+| PAGE-CURE | `lane/guard-line-2026-12-05`, cut from the line's code tip 449d54a17e | none yet | not built | GUARD-LINE (section 4.3) |
+| FAITH, the re-keys | `lane/line-reds-2026-12-05`, cut from d52c329a79; picked after the faith merge | 046987a8e7, 14d67c44ae so far | not final | the hook pin, K12-S1, K12-S13, K12-S5, F31, the soak case (section 8; question 17) |
+| HEADLINES, the re-keys | `lane/line-reds-ties-2026-12-05`, cut from 449d54a17e | none yet | not final | the three stale anchors on people's ties (section 8) |
 
 The buy/hire lane is merged before PDF-CURE's, which already holds its first commit. CLOSE 2 has rehearsed the join
-twice in a scratch tree; the first rehearsal found no textual conflict and one clash between two units' tests, cured
-in the test.
+three times in a scratch tree. The first rehearsal found no textual conflict and one clash between two units'
+tests, cured in the test. The second (09:41 UTC on 2026-12-05; without D-4's last commit) found three files in
+conflict where the faith lane merges after the other two, each ruled and written into the join's script (two files
+where both lanes add an import at the end, both kept; the writer-reach register, the line's side and then its
+door); 214's three fingerprints equal the figures of record; the security tests exit 0; the type checks are green.
+The third (12:01 UTC; FAITH-CURE's final alone on the line) found that one ruled conflict and nothing else; new
+towns move exactly where the council seating says it moved a seat (section 7).
 
-- [CHAIR: FAITH-CURE's final sha: the D-4 floor commit, its re-keyed fixtures and its new rows classed.]
-- [CHAIR: PDF-CURE's final sha: route 4, D-13b and the magic shop's rule, with its merge of the buy/hire lane's last
-  sha.]
-- [CHAIR: the buy/hire lane's final sha ("BH BUILT"), with the own-row guard's table asked of the seat at 09:31 UTC on
-  2026-12-05.]
-- [CHAIR: the security reader's reads still owed: routes 3 and 4, D-13b, the rule, BH-5, the two culture commits on
-  the players' page, and its last confirm on the joined tree; and both acceptance readers' last looks.]
-- [CHAIR: the third join's sha and CLOSE 2's report of its second rehearsal, which was still running.]
+- [CHAIR: PDF-CURE's final sha ("PDF-CURE FINAL"): the magic shop's rule committed, its merge of the buy/hire lane's
+  last sha 1c1efc497, the cure of Novoichi's pinned figures and its final measure; the seat's estimate is 16:30 UTC
+  on 2026-12-05.]
+- [CHAIR: GUARD-LINE's sha (PAGE-CURE). The two re-key lanes' shas are in section 8.]
+- [CHAIR: the security reader's reads still owed: route 4, the rule, the buy/hire lane at 1c1efc497, the culture
+  tail's re-run on 9e99ec447a, its count on GUARD-LINE's sha, and its last confirm on the joined tree; and both
+  acceptance readers' last looks.]
+- [CHAIR: the third join's sha.]
 
 ## 10. Known limits, by name
 
 Each is true at the line's tip and, unless it says otherwise, is not cured in this release.
 
-1. **NL-1 · Magical services: cured in part.** What could be bought under "Magical services" and what the houses' descriptions, chains and exports said was sold came from three catalogues that did not read each other, and did not agree in 245 of 600 towns at the defaults. Production is the same. In this release the buy/hire rows add sellers, and the magic shop's rule is to print a magical good only where a house sells it (section 4.5): towns naming a magical good that no row offers, 216 of 600 before the buy/hire rows, 165 with them, before the rule. What stays: other houses' descriptions that promise goods with no seller. [CHAIR: what is left after the rule, by family; owed by PDF-CURE with the rule's sha.]
+1. **NL-1 · Magical services: cured in part.** What could be bought under "Magical services" and what the houses' descriptions, chains and exports said was sold came from three catalogues that did not read each other, and did not agree in 245 of 600 towns at the defaults. Production is the same. In this release the buy/hire rows add sellers, and the magic shop's rule is to print a magical good only where a house sells it (section 4.5): towns naming a magical good that no row offers, 216 of 600 before the buy/hire rows, 165 with them, before the rule. The rule as built changes 238 of 600 towns (section 4.5). What stays: other houses' descriptions that promise goods with no seller; the cards the rule would have emptied (item 27); and two things named and not built, on which the chair leans to a named limit and has not ruled: the income row "Spellcasting services" (150 of 600 towns, 28 of them with no row offering spellcasting), and a price for "Arcane reagents" that the price list can print, through "Ritual components", in a town where no house offers reagents. [CHAIR: what is left after the rule, by family, with the two rulings and their counts; owed by PDF-CURE with its final sha and final measure.]
 2. **NL-3 · The PDF's foot of page.** Cards at the foot of a PDF page can be overprinted and unreadable. Production is the same or worse; the cure is the PDF's page layout.
 3. **NL-4 · An abandoned house's keeper** still appears in a relationship or hook line that presumes live trade (2 clear cases of 610). The cure is at birth.
 4. **NL-5 · The resilience band** still counts the record's export list where the page prints a recounted one (5 towns either way of 600). The economy desk's half is cured (AR-2b).
@@ -641,8 +961,8 @@ Each is true at the line's tip and, unless it says otherwise, is not cured in th
 7. **Your own page's Foundations grades** for "Criminal opportunity" and "Law & order" stand against the page's own safety label in 8 of 700 towns (production: 26 of 700).
 8. **The Viability Outlook's "keeps order"** prints beside a printed "Unsafe" in 1 of 700 towns, the same on your page and the shared one. Production prints the fact in none.
 9. **The PDF's contents skip from section 15 to 17** where section 16 does not print (cosmetic).
-10. **The stability line on a shared page** can say more about a town than the rest of that page shows (5 of 700 towns at the create dials; none at the defaults). Production is the same. Your decision of 2026-12-05: it stays for this release. First after the deploy: a switch for whether players see the stability line.
-11. **The contenders for the seat on a shared page** are listed as the engine computes them from your full record. Your decision of 2026-12-05: it stays for this release. After the deploy: the generator's rule for who contends.
+10. **The stability line on a shared page.** The players' page prints the town's stability label as the owner's page prints it. Production is the same. Your decision of 2026-12-05: it stays for this release. First after the deploy: a switch for whether players see the stability line.
+11. **The contenders for the seat on a shared page.** The players' page lists the seat's contenders as the owner's page does. Your decision of 2026-12-05: it stays for this release. After the deploy: the generator's rule for who contends.
 12. **A power the veil covers** prints, on a shared page, only the chip its printed name reads (D-10b).
 
 Named on 2026-12-05:
@@ -656,10 +976,14 @@ Named on 2026-12-05:
 19. **The trade sentence on a shared page, share by share** (D-13). The players' page's trade sentence is counted from the export column the page shows at its resting veil (the page as a party link shows it before you open anything for that share), recounted at every save. Where you lift the veil on a house for one share, that page prints the export while the sentence, taken at the save, does not count it, until the next save. The sentence errs toward saying less than the page prints.
 20. **The live party link's bounds.** A town holding far more than any the generator makes (stored content past 1,500,000 bytes, three times the largest generated town; past 31,000 values, twice; or more than 100 powers, ten times) is saved without the live follow; an open page then follows at its next reload. Nothing tells the game master: that line is not built in this release (section 11).
 21. **Councils of one kind** (D-4). In a small share of towns ruled by one kind of power (21 of 1,200 measured), the council still seats fewer than two of that kind, because the remaining seats are ones the generator guarantees to other holders. In others (43 of 1,200) the town holds no one of that kind to seat.
-22. **Priest hire's condition.** The row is held back where the town's faith is contested. The app has no town-level reading of a faith that is hunted, so the row does not yet answer to that. [CHAIR: the limit's final wording, owed by the buy/hire seat in its "BH BUILT".]
+22. **Priest hire's condition.** The row is held back where the town's faith is contested. The app has no town-level reading of a faith that is hunted, so the row does not yet answer to that. [CHAIR: the limit's final wording is still owed by the buy/hire seat; its "BH BUILT" (62aacc767) and its later reports to 1c1efc497 give only the row's condition, "not where faith is contested".]
 23. **The adventurers' guild** keeps that name in every culture in this release (question 14).
-24. **Church and parish words** remain in 147 of 250 non-European towns outside the house descriptions (the income line, some services, faction lines, the arrival scene and other prose).
-25. **Three defence sentences on the players' page** (D-13b's measure). On the players' page, three defence sentences (how the town would meet a raid, how its law answers offenders, and the state of public order) are worded from the town's full record. In about 1 town in 100 they read harsher or calmer than the houses the page shows would suggest. They name nothing the page hides. The chair's ruling of 2026-12-05, yours to overrule: they stay, because worded from the shown houses alone they would say things false of the town. After the deploy: one question for you with the stability line's switch (limit 10). [CHAIR: the security reader's read of the three wording banks.]
+24. **Church and parish words** remain in 147 of 250 non-European towns outside the house descriptions (the income line, some services, faction lines, the arrival scene and other prose). The figure was taken before the culture tail and is restated with it (section 4.6). If the tail is not joined, the house descriptions keep their church words too (question 16).
+25. **Three defence sentences on the players' page** (D-13b's measure). On the players' page, three defence sentences (how the town would meet a raid, how its law answers offenders, and the state of public order) are worded from the town's full record. In about 1 town in 100 they read harsher or calmer than the houses the page shows would suggest. They name nothing the page hides. The chair's ruling of 2026-12-05, yours to overrule: they stay, because worded from the shown houses alone they would say things false of the town. After the deploy: one question for you with the stability line's switch (limit 10). Settled on the security reader's read at 12:14 UTC on 2026-12-05, in the record's words: the three defence sentences stay on the owner's draw; the reader has read the banks whole and no wording is chosen by a withheld house or carries a withheld name (3,556 of 3,556 equal; 0 of 2,362 withheld names). The game master's fields beside them are cured by GUARD-LINE (section 4.3) and are not part of the limit.
+26. **A seated councillor's position line** (found with D-4; it stood before it). A person who holds a seat on a town's governing body can still show, on the people card, a position or constraint line written for someone below a senior post (for example: "Skill without a senior post leaves the caster at the mercy of whoever decides who may cast."). Measured on 126 cards over 600 towns at the defaults; the line carried the same before the council fix (116). The PDF prints neither line. After the deploy: one reader for the two fields.
+27. **A card the magic shop's rule would have emptied** (the chair's ruling 4). The rule never empties a card or a list that prints something today. So 62 cards in 58 of 600 towns print as they did, naming a magical good that no house in the town sells (Qingyuan, a village: herbalism, "Potions and elixirs"; Collecastra, a town: alchemy; Weiba, a town: magical goods). 0 cards and 0 lists are emptied. The count is re-taken at the lane's final measure (section 4.5).
+28. **"Land claims" in a thorp, on your page only** (BH-7). In 40 thorps of 100 the row stands under Subsistence farming, which prints no row of its own, so the row shows on your page and not on the players' page. In a hamlet or a village the two pages agree (86 and 73 of 100).
+29. **A renamed person's possessive in a sentence with no id** (the rename work's ruled limit K12-S7, met on a possessive since AR-24). After a person's bracketed role is dropped, a sentence the record stores with no id moves whole or stays as born. One stays as born with the role still in a possessive: "Saburo Lin and Masao Deng (the warehouse factor) are teacher and heir. Saburo Lin has begun teaching Masao Deng the warehouse factor's methods as the tavern keeper's own." (section 8).
 
 Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b), the raw "Active threat:" key on your own page (cured as AR-25c), and the line saying one kind governs beside a ruling three that seats nobody of that kind (new on this line; cured as D-1, with D-4). NL-7 was never opened (AR-7b built).
 
@@ -683,6 +1007,16 @@ Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6*
   than three); a record of who owns what, behind the property rows; two test files
   (`tests/scripts/implementationPackets.test.js`, `tests/scripts/implementationSession.test.js`) that must clear an
   inherited repository location before they run git.
+- **Queued on 2026-12-05, from 09:36 to 13:01 UTC:** more lines for the one-line pool the council seating now draws
+  (`NPC_STRUCTURE.magic__stable__subordinate`; section 7); the help text of the criminal-structure block, for a game
+  master who opens it to players (section 4.3); one reader for a seated holder's position and constraint lines
+  (limit 26); the price catalogue's mapping of "Ritual components" to "Arcane reagents", and the income row
+  "Spellcasting services", if each is ruled a named limit (section 4.5; limit 1); the one question on the three
+  defence sentences, with the stability line's switch (limits 10 and 25); the fault in the test harness by which the
+  checks that run a corpus of towns collide when two worktrees run them at once (suspected and unproven: the
+  worktrees' shared `node_modules/.vite`); your soak redo, which this release does not hold (question 17); and the
+  first part of the work on what the players' page is served, whose list grew on the security reader's later notes
+  and is held by message (question 13).
 - **The acceptance reads' queues** (not stops): church and parish words in stored prose, "Lord Burgomaster", the Overview's cathedral, a city called a village, druids, "sacramental services", Old-World food and animals in Mesoamerican towns, adventurers' guilds, past tense in the Tensions panel, magic-adjacent lines with magic off, "Healing (N)" over burial and rites, culture-foreign titles, a council of one, history hooks in the present, grammar, "Thorpe" and "thorp", duplicate items, a founding fragment, "Exile Return", a blended disasters grade, charter-hall genre, small implausibilities, a players' honorific that loses its gender, and sameness (sentences that print in two or more towns); single-town notes: Novoichi's "It gets all its work could yield", Palaiopetra's "Care for the sick is short".
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
