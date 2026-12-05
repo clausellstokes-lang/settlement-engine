@@ -189,3 +189,18 @@ this file were re-read.
   14:55-15:05 read on its own tree, one run at a time (600 births: the players' page at the resting veil, the owner's
   record, every default lifted and hidden again; the merge of the buy/hire final into the lane, file by file against
   1c1efc497); about 15:05 the word sent by message: STANDS on all four points.
+  15:19:37-15:22:45 this record pushed (b069d68e1a, hooks on, exit 0; remote == HEAD checked).
+  About 15:29 the chair: GUARD-LINE (lane/guard-line-2026-12-05 at 064657d3a6, cut from 449d54a17e), acknowledged by
+  message. About 15:30 my own permission check refused one command: `rm -rf` of a scratch path given by a shell variable
+  (the check refuses a removal whose target could expand to the root), meant to clear a scratch folder that did not yet
+  exist; that removal was dropped, nothing was removed and nothing else was tried to the same end. 15:30-16:50 read, one run
+  at a time, by my own harness on my own corpus (768 births on both trees: the players' page rendered stamped and
+  unstamped, every fold open; lifted and hidden again; my own twin of each town; a game master's edits; the owner's page
+  and the PDF; the census of every players' tab) and constructed cases; about 16:50 the word sent by message: STANDS; the
+  chair's two further questions answered by message only (nothing of them is written here).
+  About 15:42 the chair's queue (FORCED-A, then TOGGLES) received; about 16:44 acknowledged by message.
+  16:50-17:03 FORCED-A (lane/forced-2026-12-05 at b0f503f0d6; its five picks on 9e99ec447a built locally as unreferenced
+  objects, tree-equal to the tip) read, one run at a time: the Institutions tab on 32 forced births, the burial line on
+  forced, added and constructed churches, 600 natural births against the base, the walker; about 17:03 the word sent by
+  message: STANDS on two points, one AMEND (a register's count).
+  From 17:03 TOGGLES (lane/toggles-2026-12-05 at 82caecd145, two picks on 9e99ec447a) read, one run at a time.
