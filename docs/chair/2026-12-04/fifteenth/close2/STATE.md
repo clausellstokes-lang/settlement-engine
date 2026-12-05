@@ -313,6 +313,28 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
 - ONE TREE AT A TIME (the chair's ruling): no figure of either rehearsal came from parallel walker runs. join3.sh guards it.
 - Tooling: tools/join3.sh, tools/md5-214.mjs, tools/finalGatesHeld-cure.patch; doors.sh's third-join rows.
 
+## REHEARSAL 3 AND THE DOORS ADDED SINCE (2026-12-05, 11:21-13:51Z, scratch, one tree at a time) — ACCEPTED ("R3 ACCEPTED")
+- FAITH final d52c329a79 alone on the line: one conflict (writer reach, ruled). D-4's births: golden 14/525, fence 18/360
+  (c7902da3 -> c9ed50d0), hooks 7/60, each row moved exactly where an instrumented count of seatTheClaimedKind moved a seat.
+- Writer reach: the door refuses FAITH's +2 −1 `weakness` identities -> RULED a chartered rebank under §934.106 (next free;
+  precedent §934.105's LANDING-9 rebank), at the join after ALL merges, the +2 −1 re-proven on the joined tree
+  (join3.sh + tools/join3-rebank-expect.txt; scratch rehearsal: cohort 1365 -> 1366, writerReach 52/52 after the
+  observed-shape door).
+- The news family (news voice, news headline, prose family, OSR producers arm): one hand act, precedent 3d50676bb. poolDominance's
+  new one-line pool (1 draw, 1 town): its row RULED, with a STOP at >= 10 towns on the joined tree.
+- siteCoherence C1 RULED (PAGE-CURE's bisect: 19a5855f35, point 119 B1(i)c). The tuning inventory: its own door, dependents only.
+- F31 (powerStructure): FAITH AR-13b/AR-13c packed imports, landed at my JOIN-1 merge 63b6f8a8a8; cured by line-reds c428b1205e.
+  bar3PeopleTies / tailTies2Batch1 T6 / K12-S1: AR-24 3079fdeecc; re-keyed on the line-reds lanes.
+- TWO DOORS ADDED (the chair): the landing town (scripts/generate-landing-fixture.mjs --emit, provenance read off the module) and
+  the soak prior (scripts/distill-intent-atlas.mjs), FIRST in doors.sh step 1, before the bundles and the sizes. Rehearsed:
+  13 leaves under fixture.realm move, voice receipts and narration byte-equal, the realm photograph stands; the distillate
+  kept 96 -> 96 (one cell out, one in, 7 moved, no sign flips).
+- The sweep: tests/build (the 8 edge rows only), tests/property (13, all in the plan), interior/goldenViewModel/routeNetwork
+  green. None of the register's 46 rowless surfaces moves.
+- The plan of record (tools/join3-shas.txt): tie-veil, LIVE, buy-hire 1c1efc497, pdf TBD, faith = line-reds b75a4fbc93 (A),
+  ties picks d5c9343d23 + 1b662c5083, guardline TBD, HEADLINES' floor; the tail commented until the chair's word.
+- My two errors: twice I sent a tip sha before the push returned (corrected each time); a tip is now sent only after it.
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
