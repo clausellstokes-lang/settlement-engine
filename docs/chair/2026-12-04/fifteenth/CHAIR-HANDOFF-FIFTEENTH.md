@@ -1737,3 +1737,23 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   weakened; the each-family ceiling still 106; no src change. (The seat's runs.)
 - Lighting census file count on the joined tree: 4,016 against 3,996 stored, for its door, LAST.
 - AR-27 (ruled at 01:08) lands on the same branch; CLOSE 2 merges the branch once, at its final sha.
+
+### 01:08 UTC on 2026-12-05 — ACCEPT A's STOP-22 (new on the release), ruled AR-28 to FAITH-CURE
+
+- **STOP-22, S1, NEW ON THE RELEASE** (production prints no such tree): W3-3 Uaxachuitz, PDF p.27,
+  chapter 09 FOR THE DM ONLY, "WHO ANSWERS TO WHOM" (the owner's page prints the same tree): each of
+  two rival criminal networks' leaders is listed as handling the OTHER network's asset ("The Black
+  Circle · led by Acamapichtli Tut, the black marketeer / handled by Luchtan Coh, the network's head
+  (Smuggling network)"; "Thieves' Guild · led by Luchtan Coh, the network's head / … handled by
+  Acamapichtli Tut, the black marketeer (Black market)"), against the rival's own card ("… wants a
+  share of the black market … and contests them with the established one") and p.20 (the Black market
+  house "Backs Thieves' Guild").
+- **Ruled AR-28, cured before release.** FAITH-CURE measures first (600 at the defaults and 600 with
+  the criminal dial high): towns printing the tree, towns that cross, the root (the tree's own join,
+  or a record crossed at birth), and production's lines beside it. If the join: fixed, one reader. If
+  the record: no generation change in this release; under a power a handler line is withheld where
+  that handler leads or sits in another power of the tree, both print sites through one reader, no new
+  words; the birth root named for after the deploy. STOP to me if more than a fifth of trees cross,
+  another class appears in more than 5 of 600, new words are needed, or withholding would leave the
+  tree false.
+- ACCEPT A told; it goes on reading.
