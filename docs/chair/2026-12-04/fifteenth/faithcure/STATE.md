@@ -659,5 +659,31 @@ The chair's ruling on D-3: LEAVE the tie; WITHHOLD the goal line where AR-28's b
   the Foundry journal and the web display (the door reads `goal.intent`), N -> R on both. The cohort is 1365 -> 1365, no
   row is newly lit or folded, and the scan stamps are re-measured.
 
+## D-4 SIZE A: BUILT, MEASURED, STOPPED (held as a patch, not applied)
+
+Built as ruled (castPowers.js :: rankPowers, D-1's one reading of the claim through powerStrata.js :: claimedKindsOf /
+ofClaimedKind; rank 1 kept; ranks 2 and 3 dealt first from the power's own members of the kind). The code is held,
+unapplied, in D4-sizeA-held.patch beside this file (apply with `git apply`). Both STOP conditions fired; the numbers went
+to the chair.
+- The goal was met: claim towns mostly of the kind 45 -> 104 at the defaults and 48 -> 115 at the kind dials; D-1's flat
+  three 11 -> 1 and 15 -> 5; D-1's line printed 108 -> 118 and 128 -> 138; towns outside scope byte-equal (499 and 485).
+- SIZE: 101 and 115 towns moved, outside 55-80. Towns already mostly of the kind also re-deal ranks 2 and 3 (Aryahalli
+  swaps its second and third).
+- CLASSES not named, counted by card id over every moved town (defaults / dials):
+  - ties re-drawn: 100 / 113 towns;
+  - conflicts: 53 / 59 (with pressureSentence 23 / 36 and prominentRelationship 42 / 50);
+  - factionRelationships: 30 / 14;
+  - handlers re-dealt: 9 / 6 towns (26 / 17 cards);
+  - structuralPosition, activeConstraint and settlementCondition: 17 / 22 towns;
+  - a stored secret: 2 / 1 cards;
+  - the cast's order (sorted by importance).
+  Ranks feed importance, which weights the tie draw (ties.js), the conflict parties (conflicts.js) and the structural
+  pass; the handler pool deals rank 2 and 3 first.
+- Options sent to the chair:
+  - (a) accept as built;
+  - (b) a post-pass that changes seats only where today's three holds fewer than 2 of the kind (about 59 / 67 towns),
+    with the same classes moving inside them;
+  - (c) leave D-4 a named limit.
+
 ## Next
-D-4 proposed to the chair; nothing pending on this seat until its ruling.
+Holding for the chair's ruling on D-4 (a / b / c).
