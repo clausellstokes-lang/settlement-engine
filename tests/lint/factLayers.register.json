@@ -386,6 +386,14 @@
     }
    ]
   },
+  "src/domain/display/townOffers.js": {
+   "crime": [
+    {
+     "line": "const criminalOwn = own.some((r) => r.category === 'criminal');",
+     "reason": "reads the category of the offer rows the page was handed, not the town's crime fact"
+    }
+   ]
+  },
   "src/domain/display/visibilityAudit.js": {
    "crime": [
     {
