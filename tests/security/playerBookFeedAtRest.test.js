@@ -103,10 +103,15 @@ describe('a file made for players is made from the same record as the players\' 
   test('every string an entry carries, at any depth', async () => {
     const { playersFeedAtRest } = await import(LEAF);
     const name = T.power.powerStructure.factions.find((f) => f.hidden === true).faction;
-    const e = entry(1, `${name} moves`, { summary: `${name} again`, reasons: [`${name}'s hold grows`], source: name, extra: { deep: [`by ${name}`] } });
+    const index = T.power.powerStructure.factions.findIndex((f) => f.hidden === true);
+    const id = realmFactionPulseId('c', T.power.powerStructure.factions[index], index);
+    const e = entry(1, `${name} moves`, { id: `wizard_news.1.applied.${id}`, summary: `${name} again`, reasons: [`${name}'s hold grows`], source: name,
+      factionIds: [id, 'c:merchant_guilds'], sourceEventId: id, extra: { deep: [`by ${name}`, id] } });
     const [out] = playersFeedAtRest([e], [{ id: 'c', settlement: printRecordOf(T.power, { audience: 'owner' }) }]);
-    expect(JSON.stringify(out).includes(name)).toBe(false);
+    const text = JSON.stringify(out);
+    expect([text.includes(name), text.includes(id), text.includes(stablePart(name))]).toEqual([false, false, false]);
     expect(out.reasons).toEqual([`${HIDDEN_POWER_MASK}'s hold grows`]);
+    expect([out.factionIds, out.sourceEventId]).toEqual([['c:merchant_guilds'], null]);
   });
 
   test('the printed book: no hidden power by name or by its stable part, in either place', async () => {
