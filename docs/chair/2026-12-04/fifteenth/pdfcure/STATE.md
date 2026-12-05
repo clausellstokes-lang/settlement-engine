@@ -429,3 +429,28 @@ Done; CLOSE 2 takes this tip last at the join.
   (no ceiling raised). Both walkers green; the test green, the inverted-craft mutant red (3 of 4); behaviour byte-equal.
   Red before AR-14e (measured at 2dfac1f63c), not this seat's: proseComposed, proseWiringCensus (2), ruinFilterRoster,
   the projection's shift register.
+- D-7 BUILT: THE ROOT is the flag's house test. `priorityHelpers.js :: crimeIsGovt` is raised before the roster of
+  powers exists, on `hasCriminalInst` (a house by name: "smuggling" among the words), so a lone "Smuggling waypoint"
+  raises it in a town whose powers hold no criminal faction; DS-POW-5 then said the gang bosses rule. MEASURED (this
+  tip; production 813e14228 the same flag figures, and production draws no structure line at all: the line is new on
+  the release): criminal dial (criminal 100, dials randomised) 700: flag 2, no criminal power 1; criminal 100 fixed 700:
+  0; defaults 600: flag 6, no criminal power 2. All three are a waypoint's town. PAGE-CURE's crim-22 / crim-436 did not
+  reproduce under the recipes tried (their recipe is not on their branch); the class did. THE CURE at the desk (the flag
+  cannot be cured where it is raised in one condition: no roster exists there): `powerStateProse.js :: flagsBorne`
+  hands `structureFlagPoolKey` the flag only where a criminal power holds a seat (`crimeSignal.js :: crimeSignalOf`,
+  `seated`, the crime signal's one home); otherwise the next flag speaks, or none. No birth moves; the record, the flag
+  and the label are untouched. FOR THE VETO LIST (3 of 1,300; each line -> no structure line): Kilfield (d7-127) "There
+  is no law at Kilfield but what the gang bosses enforce. They keep a kind of order and charge for it, and whoever
+  cannot pay goes unprotected."; Vatansaray (pdfcure-hamlet-1) "Newcomers at Vatansaray learn quickly that a grievance
+  goes to whoever runs their part of the place, not to the Feudal Stewardship, and that the hearing has a price.";
+  Drumshaw (pdfcure-village-53) "The Elder Council at Drumshaw holds the title and little else. The gang bosses settle
+  disputes, collect debts and hand out punishments, and the village pays them as it would pay a tax." Every other field
+  of the 2,000 births byte-equal. NAMED, NOT BUILT: Vatansaray's label "Unstable — criminal governance" stands over no
+  criminal power (the baseline label reads the same flag, `governanceNarrative.js`); a generation cure (the waypoint not
+  a criminal house for this flag) would move labels, services and safety text, and is the owner's to call.
+  Test `tests/domain/pdfCureCrimeIsGovtBorne.test.js` (Vatansaray and Drumshaw red on the base, green after; Ventoplenum
+  and Bhagaagam keep the line; the reader's arm); mutants: the powers not handed (1 red), the test inverted (3 red).
+  PIN AMENDED: `powerStateProseDesk.test.js` ALIVENESS: the crime-as-government state now carries a criminal power (the
+  ruling's definition of holding it); every other state as it was. Stored figures NAMED, not refreshed: the wiring
+  census's stamp of `powerStateProse.js` (census 23a1d992dc07) and its counts (7 arms of proseWiringCensus beyond the
+  base's 2: rows by source standing LICENSED 131 -> 125, relation rows, the alias draft, the synonym table).
