@@ -4316,3 +4316,80 @@ numbers (median frame rate within 2; median longest stall and its 90th percentil
 run). If A′ fails it, the seat reports and does not tune.
 
 **FIGURES BUILT** moves to about 22:50, with every gate whole on the tree after the four orders; the box is extended to it.
+
+## Record at 20:53 UTC on 2026-12-05: the foundation accepted, the players' files on the remote, a fault found by rendering, five units accepted
+
+**The look (foundation).** FOUNDATION F1 38a5a6a41 accepted at 20:44 UTC: the devices are promoted to
+`src/components/organic/Devices.jsx`, the choices live in `src/design/organic/deviceChoices.js :: DEVICE_CHOICES`,
+the styles in `src/styles/organicDevices.css` (nothing eager imports them). Proofs: the eighteen sample bodies
+byte-identical, 36 screens pixel-identical, the dist byte-identical, first paint 0 B. Ordered: `tests/lint` whole
+once more, then one push of `lane/dossier-look-2026-12-05`. F2 ordered: the Economics proving tab as a NEW,
+UNROUTED component beside the live tab. The owner has not answered on the look, and no live page changes before he
+does. It reads what the live tab reads and computes nothing new. Its guards are tests, on two towns, in both page
+states: the words pin, the twin census, the arithmetic check, the device counter. The seat's context: 53 per cent.
+
+**Players' files.** PLAYER FILES and BOOK FEED are on the remote: `lane/player-files-2026-12-05` cc0d8157b199
+(16 commits on e32398b093), one plain push, the hook with 0 errors. Gates there: `tests/security` whole 2356
+passed, 1 skipped, 0 red; `tests/pdf` 707 passed; lint and domain reds equal the base's by name. The guarantee: a
+players' file (PDF, player book, Foundry export, screen, briefs) is made from the same players' record at rest as
+the players' page, through one end (`playersRecordAtRest`); a new producer of a players' file reds
+`tests/security/playerFilesAtRest.test.js`. Sweep plants #143 and #144. Named limits: the union mask also masks a
+shown power that shares a hidden power's exact name in another member; five of 3,445 real feed lines are dropped
+(pinned as accepted). For the fourth joiner: plants numbered after #142 by other lanes collide (renumber, keep
+both); `publicSafe.js` gains two exports here and is touched by two other lanes (keep all); three re-pointed pins
+(`tests/domain/dmScreenView.test.js`, `tests/domain/briefs.test.js`) are for the owner's eye; the reader-bytes
+base is re-taken once, at the last close, after 7627798a is on the line. The seat is FINAL. The security reader
+reads both units now.
+
+**The PDF's foot.** PDF FOOT BUILT 8f2156c1 accepted (f3170413 red first). Text past the foot: Institutions
+186 to 0, NPC 5 to 0, Who Runs 13 to 0. 230 of 240 page counts unchanged; five towns are one page longer in two
+variants. The PDF chunk +2 B raw; first paint unchanged. It holds unpushed until the third join's sha. Left for
+the PDF's later work, after the release: Plot Hooks past the foot (32 towns on the first page, 18 on a
+continuation), NPC rows 13, Services 7, the scratch page alone 9, the Defense kicker 3, small headings 7.
+
+**Price names.** PRICE NAMES BUILT 46085b9a accepted subject to `tests/domain` whole (9ced7c37 tests red first):
+`src/domain/display/priceListNames.js :: priceListGood`, read by `marketPrices.js :: resolveGood`. 444 of 600
+towns move; rows 6,507 to 6,730; births byte-equal on 120 seeds; the Economics chunk 41,013 to 43,946 B. The
+owner's veto table (the word as the trade list prints, before, now, rows) is owed; one push on a clean by-name diff.
+
+**The third join.** Part 2 ran clean (the rebank proof 1365 to 1366; security three times green, 2,393). One stop,
+ruled: the presumed-things register grows 4,623 to 4,625 (three rows under `src/domain/facts/beneathTheWalls.js`,
+one stale row gone), because two literals are still carried twice. Banked as measured; the de-duplication is
+queued for after the deploy. My earlier ruling ("the count minus one, or as measured") did not foresee the
+copies: my miss. The final report, with the three function md5 VALUES on the joined chain, is owed.
+
+**The scrub.** The cause of the blank on a slow line: the still's hand-over cancelled the download in flight each
+time the index moved, and the first still (250 KB) shares the line with the page background (427 KB). Cured by A''
+3a442e45 (one still in flight, never cancelled, the first still pinned) and P 5b8e1eb3
+(`journeyManifest.js :: prefetchFirstStill`: after load, when idle, once a session, skipped under save-data).
+First slow-line cells, pressed at once: on fast 3G a picture at the reveal's first frame in 18 of 19 runs; on
+1.5 Mbps in 0 of 27, the first picture at a median of 3.7 s, then no blank. Ordered at 20:55: candidate L, a very
+small soft version of the first still carried inside the lazy chunk and painted until the sharp one has decoded.
+It is adopted only if 60 of 60 pressed-at-once runs carry a picture at the first frame and nothing else moves.
+
+**The standing words (the owner has not approved; building on its own lane, unpushed).** Interim rulings: the
+mechanism that stands is `steps/assembleSettlement.js :: conserveAheadOfReaders`; one function,
+`powerBands.js :: powerWordsOfShares`; the relabel writes only on a family whose every row has a finite numeric
+share (old and mixed families byte-equal, red first on four fixtures); after campaign events, the same one
+function. The sums of shares after a transfer or a capture (106 and 105, in 405 of 405) are MEASURE ONLY and go
+to the owner. Two pinned rows need re-picks under the rule: the law's text unchanged, the new row shown by a
+mutant, a separate re-records commit.
+
+**The figures lane: a fault found by rendering.** The builder rendered 600 players' pages and found that its
+pushed tip 6761973cb9 does not hold the guarantee "a players' page at rest prints no block the veil hid". The tip
+is unmerged, and GitHub records no deployment for it (the last recorded deployment is Production on 2026-12-02 at
+8faa616da5). Ruled at 20:51: the cure is its own commit, first (a record-level test red first, a render arm, a
+mutant); then a standing guard (every reader of the veil's marks counted and pinned, a render arm per reader);
+then R1 to R4. The joiner takes only the BUILT tip. THE LESSON FOR EVERY READ: read the rendered page or file,
+not only the record. The security reader is checking the same class on the players' files and on the live page.
+The same pushed tip also has one red of its own in `tests/security/printedFiguresOnPlayersPage.test.js` (a count
+that reads a comment line); it is fixed in the same series.
+
+**The container's base.** `.nvmrc` is 22 and every job in `.github/workflows/ci.yml` reads it; the container runs
+Node v22.23.5 (ICU 78.3). A gate green here is trusted for CI.
+
+**Faults of label.** One label of mine (20:39, from a read at 20:38) was estimated; the message said so. Seats
+that sent estimated labels were told to read the clock; three corrected out loud.
+
+**Queued for after the deploy (added).** The old save shape's honest display. The two duplicated literals
+(`safetyProfile.js` reading from `beneathTheWalls.js`), so the register returns to 4,623. The PDF's foot list above.
