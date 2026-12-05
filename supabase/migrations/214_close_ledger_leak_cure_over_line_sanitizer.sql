@@ -250,7 +250,15 @@ begin
         out := jsonb_set(out, '{powerStructure}', (out -> 'powerStructure') - 'criminalCaptureState');
         if jsonb_typeof(out -> 'powerStructure' -> 'factions') = 'array' then
           out := jsonb_set(out, '{powerStructure,factions}', (
-            select coalesce(jsonb_agg(case when jsonb_typeof(f) = 'object' then f - 'captureState' else f end order by ord), '[]'::jsonb)
+            -- D-10b(i): a power the veil classes as veiled (cardVeil.js :: isVeiledPower: hidden, or criminal by its row) is
+            -- served without its character word (`modifier`; `modifiers` stays: the page reads the seat's vacancy from it),
+            -- and with the presence of its contested niche alone (`contestsNiche` true, never the niche's name)
+            select coalesce(jsonb_agg(case when jsonb_typeof(f) <> 'object' then f
+                     when coalesce((f -> 'hidden') = 'true'::jsonb, false)
+                          or (jsonb_typeof(f -> 'category') = 'string' and lower(f ->> 'category') = 'criminal') then
+                       (case when jsonb_typeof(f -> 'contestsNiche') = 'string' and (f ->> 'contestsNiche') <> ''
+                             then jsonb_set(f, '{contestsNiche}', 'true'::jsonb) else f end) - array['captureState', 'modifier']
+                     else f - 'captureState' end order by ord), '[]'::jsonb)
               from jsonb_array_elements(out -> 'powerStructure' -> 'factions') with ordinality as t(f, ord)));
         end if;
         if jsonb_typeof(out -> 'powerStructure' -> 'factionRelationships') = 'array' then

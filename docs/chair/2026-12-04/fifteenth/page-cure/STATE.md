@@ -279,3 +279,27 @@ dead arm is gone (no exemption, no list widened; the observed-shape walker red f
 | the arm `|| f.name` taken | 0: it was never reached, so AR-4's guarantee held by the `faction` road |
 | chips, this tree vs the CL-5 tip, 1,400 births (create, criminal dial) | byte-identical: 59 and 167 veiled chips, 0 names with two chips |
 The owner's page is unmoved by construction (the chip returns its own archetype before any row is read).
+
+AR-4r PUSHED: 3f263f5d4 (accepted); the branch fast-forwarded to the second join (dfdb3eceda, 05:00 UTC on 2026-12-05).
+
+## D-10b(i) (the chair's ruling of 2026-12-05, with READER CLOSE's addition): a disguised power's row on the wire
+THE GUARANTEE: a power the veil classes as veiled (`cardVeil.js :: isVeiledPower`) is served without its character word
+(`modifier`) and with the presence of its contested niche alone (`contestsNiche: true`, never the niche's name); every
+other row as before; `modifiers` stays (the page reads the seat's vacancy from it). Both twins: 214's root pass (the
+row map that already drops `captureState`) and `publicSafe.js :: publicVeilPass` (the same line).
+| proof | figure |
+|---|---|
+| red first / mutants | `closeHead214` D-10b(i) arm red before the cure; each twin's cut removed, the niche rule removed on each side, the client's predicate set false: each reds 2 (the arm and server == client) |
+| server == client, whole record (PGlite, the full chain) | 180 of 180 born towns (60 each: defaults, Create dials, criminal dial), 52 veiled rows |
+| the served page moves only those two leaves, only on veiled rows (base dfdb3eceda vs this tree, 900 births) | 106 pages move (modifier 68, contestsNiche 46 leaves); 0 other leaves; 0 rows not veiled |
+| the players' Power and People tabs, rendered | byte-identical, 900 of 900 |
+| a veiled ruler's character word in any served string outside its row | 0 (29 rulers) |
+STORED FIGURES NAMED, NOT REFRESHED: `_gallery_sanitize_public_json` 2c19b94ab082b77d0a9af0792600c5ce (the join) ->
+bae3bb6f0ed04bbcb97b54020b0ec536; `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3 (unchanged).
+REGISTER BY ITS DOOR (its own commit): writer-reach (`--write`, shrink-only: cohort 1365 -> 1365, 0 folded); the twin now
+reads the veil's own test, so `publicSafe.js`'s closure takes `cardVeil.js` and its imports (all already in the app's
+first-paint graph: no bundle grows) and identities gain `json-export` reach.
+GATES: `tests/security` 2,336 passed, 1 skipped (CL-4 and the pending heads among them); `tests/lint` 231 files green,
+7 red, each red at dfdb3eceda with the same tests (proseComposed, proseCorpusBytes, proseDrawnAnchors, proseWiringCensus
+x2, siteCoherenceRatchet, sovereigntyLightingContract, tuningRegister x2); factLayers, observedShapeReaders and
+writerReach green on the cure.

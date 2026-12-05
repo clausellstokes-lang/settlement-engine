@@ -32,7 +32,7 @@ import { veilDeep } from '../../lib/civility.js';
 // FIX-PUBLIC-VEIL (migration 207 twin): the veil bit's reader (people/cardPowers.js, a leaf whose
 // closure is membership.js and deterministicSort.js): read, never re-derived.
 import { cardInstitutionVeilOf, publicMembershipsOf } from '../people/cardPowers.js';
-import { getEditRecord } from '../userEdits.js';
+import { getEditRecord } from '../userEdits.js'; import { isVeiledPower } from '../people/cardVeil.js'; // D-10b(i): the veil's own test of a power row
 
 // ── Public top-level allowlist ──────────────────────────────────────────────
 // Character-identical (order-independent) to the NET-CURRENT public_toplevel
@@ -408,7 +408,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   // the SQL's root branch in _gallery_sanitize_public_json (208).
   if (isRow(ps)) {
     delete ps.criminalCaptureState;
-    if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f) || !Object.hasOwn(f, 'captureState')) return f; const { captureState: _drop, ...rest } = f; return rest; });
+    if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f)) return f; const veiled = isVeiledPower(f); const drop = (/** @type {string} */ k) => k === 'captureState' || (veiled && k === 'modifier'); const niche = (/** @type {string} */ k, /** @type {unknown} */ v) => veiled && k === 'contestsNiche' && typeof v === 'string' && v !== ''; return Object.entries(f).some(([k, v]) => drop(k) || niche(k, v)) ? Object.fromEntries(Object.entries(f).filter(([k]) => !drop(k)).map(([k, v]) => [k, niche(k, v) ? true : v])) : f; }); // D-10b(i): a power the veil classes as veiled is served without its character word, and with the presence of its contested niche alone (not the name); 214's twin
     if (Array.isArray(ps.factionRelationships)) ps.factionRelationships = ps.factionRelationships.filter((/** @type {Record<string, unknown>} */ r) => !(isRow(r) && (Object.hasOwn(r, 'captureState') || r.type === 'corrupted')));
   }
   /** @type {Set<unknown>} */

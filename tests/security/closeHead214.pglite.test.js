@@ -55,11 +55,23 @@ const TOWN = {
   institutions: [{ name: 'Ferry', desc: 'The DM words.', _userEdits: { desc: { value: 'The DM words.', originalValue: 'THE ENGINE WORDS', editedAt: '2026-11-30T00:00:00.000Z' } } }],
 };
 
+// D-10b(i): a disguised ruler (criminal by its row, not hidden) carrying the character word, beside an open power with its own
+const VEILED_ROW_TOWN = {
+  name: 'Close Mere', tier: 'town',
+  powerStructure: { factions: [
+    { faction: 'Council of Notables', power: 46, category: 'criminal', isGoverning: true, modifier: 'corruption-riddled', modifiers: ['vacant'] },
+    { faction: 'Temple Council', power: 30, category: 'religious', modifier: 'theocratic-aligned' },
+    { faction: 'The Hidden Hand', power: 12, category: 'criminal', contestsNiche: "Thieves' Guild" },
+    { faction: 'Lantern Guild', power: 10, category: 'economic', contestsNiche: 'Temple Council' },
+  ] },
+  npcs: [],
+};
+
 async function bootWithTown(through) {
   const { db } = await chainDb({ through });
   const q = async (sql, args = []) => (await db.query(sql, args)).rows;
   const born = ['town', 'city'].map((settType, i) => JSON.parse(JSON.stringify(generateSettlementPipeline({ settType }, null, { seed: `close-214-${i}`, customContent: {} }))));
-  const rows = [['close-ford', TOWN], ['close-born-0', born[0]], ['close-born-1', born[1]]];
+  const rows = [['close-ford', TOWN], ['close-born-0', born[0]], ['close-born-1', born[1]], ['close-mere', VEILED_ROW_TOWN]];
   for (const [i, [slug, data]] of rows.entries()) {
     // one owner per row (the free tier's save limit is a trigger of the real chain)
     const owner = `00000000-0000-0000-0000-00000000021${i}`;
@@ -147,8 +159,25 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     expect(open.prominentRelationship.phrasing).toBe(TOWN.prominentRelationship.phrasing);
   });
 
+  it('D-10b(i): a disguised power is served without its character word and with its contested niche as presence alone; an open power keeps both (server and client)', async () => {
+    const before = await cut.dossier('close-mere');
+    const after = await whole.dossier('close-mere');
+    const client = JSON.parse(JSON.stringify(toPublicSafe(VEILED_ROW_TOWN)));
+    expect(before.powerStructure.factions[0].modifier, 'anchored: served at 213').toBe('corruption-riddled');
+    expect(before.powerStructure.factions[2].contestsNiche, 'anchored: served at 213').toBe("Thieves' Guild");
+    for (const [served, side] of [[after, 'server'], [client, 'client']]) {
+      expect(served.powerStructure.factions[0].faction, side).toBe('Council of Notables');
+      expect(Object.keys(served.powerStructure.factions[0]).filter((k) => k === 'modifier'), side).toEqual([]);
+      expect(served.powerStructure.factions[0].modifiers, side).toEqual(['vacant']); // the seat's vacancy is still read from it
+      expect(served.powerStructure.factions[1].modifier, side).toBe('theocratic-aligned');
+      expect(served.powerStructure.factions[2].contestsNiche, side).toBe(true);
+      expect(served.powerStructure.factions[3].contestsNiche, side).toBe('Temple Council');
+    }
+  });
+
   it('server == client (toPublicSafe) on the town and on born towns of the line', async () => {
     expect(sorted(await whole.dossier('close-ford'))).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(TOWN)))));
+    expect(sorted(await whole.dossier('close-mere'))).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(VEILED_ROW_TOWN)))));
     for (const [i, born] of whole.born.entries()) {
       expect(sorted(await whole.dossier(`close-born-${i}`)), `born ${i}`).toBe(sorted(JSON.parse(JSON.stringify(toPublicSafe(born)))));
     }
