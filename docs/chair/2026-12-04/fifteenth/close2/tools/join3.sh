@@ -39,8 +39,13 @@ clean() { [ -z "$(git status --porcelain)" ] || { log "dirty tree"; exit 3; }; }
 case "$SCRATCH" in "$ROOT"*) log "JOIN_SCRATCH is inside the repository"; exit 2;; esac
 grep -q TBD "$SHAS" && { log "the shas file still holds TBD"; exit 2; }
 
+# ONE TREE AT A TIME (the chair's ruling of 2026-12-05, FAITH-CURE's experiment): the executed-corpus walkers
+# (writerReach, observedShapeReaders, the news / prose contracts) interfere when two trees run them at once on one machine.
+# Every suite run below is sequential; `alone` refuses to start one while any other vitest is alive on the machine.
+alone() { if pgrep -f "vitest" > /dev/null; then log "STOP: another vitest is running ($(pgrep -fa vitest | head -2 | cut -c1-120)); one tree at a time"; exit 5; fi; }
 # lint reds by name, for the standing check (a tree's tests/lint whole; names only)
 lint_names() { # lint_names <tree> <out>
+  alone
   (cd "$1" && sh scripts/gate-tail.sh npx vitest run tests/lint > "$2.log" 2>&1)
   full=$(sed 's/\x1b\[[0-9;]*m//g' "$2.log" | grep -o 'full log: [^ ]*' | awk '{print $3}')
   sed 's/\x1b\[[0-9;]*m//g' "$full" | grep -E '^ FAIL ' | sed 's/^ FAIL  //' | sort -u > "$2"; }
@@ -109,8 +114,8 @@ git commit -q -m "fix(close2, the third join): finalGatesHeld flushes CardVoice'
 $TRAILER" -- tests/security/finalGatesHeld.test.jsx
 # ── the proofs ────────────────────────────────────────────────────────────────────────────────────────────────────
 step $((D + 3)) md5-214 node "$HERE/md5-214.mjs"
-step $((D + 4)) chain-cl4-live npx vitest run tests/security/pendingChainHeads.pglite.test.js tests/security/closeBareOrderEquivalence.pglite.test.js tests/security/partyLiveVersion.pglite.test.js tests/security/closeHead214.pglite.test.js || exit 1
-for r in 1 2 3; do step $((D + 5)) "security whole, run $r of 3" sh scripts/gate-tail.sh npx vitest run tests/security || exit 1; done
+alone; step $((D + 4)) chain-cl4-live npx vitest run tests/security/pendingChainHeads.pglite.test.js tests/security/closeBareOrderEquivalence.pglite.test.js tests/security/partyLiveVersion.pglite.test.js tests/security/closeHead214.pglite.test.js || exit 1
+for r in 1 2 3; do alone; step $((D + 5)) "security whole, run $r of 3" sh scripts/gate-tail.sh npx vitest run tests/security || exit 1; done
 step $((D + 6)) finalGatesHeld-alone npx vitest run tests/security/finalGatesHeld.test.jsx || exit 1
 step $((D + 7)) typecheck-ratchet npm run -s typecheck:ratchet || exit 1
 step $((D + 8)) typecheck-domain-strict npm run -s typecheck:domain:strict || exit 1
