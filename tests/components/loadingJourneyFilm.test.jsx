@@ -16,7 +16,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent, waitFor, act } from '@testing-library/react';
 import JourneyFilm, { JourneyFilmView } from '../../src/components/loadingJourney/JourneyFilm.jsx';
-import { JOURNEY_FILM_FINGERPRINT } from '../../src/components/loadingJourney/journeyManifest.js';
+import { JOURNEY_FILM_FINGERPRINT, prefetchFirstStill, __resetFirstStillPrefetch } from '../../src/components/loadingJourney/journeyManifest.js';
 import RealmUnfurlLoading, { REALM_UNFURL_FINGERPRINT } from '../../src/components/loadingJourney/RealmUnfurlLoading.jsx';
 
 const STILL_RE = /\/media\/journey-legs\/bg\/still-\d+-[a-z]+\.jpg$/;
@@ -191,5 +191,61 @@ describe('THE GENERATION HOLD — no film byte before the floor\'s first still',
       imgs.restore();
       window.matchMedia = realMM;
     }
+  });
+});
+
+describe('THE FIRST STILL, WARMED ON CREATE — in the cache before Generate is pressed', () => {
+  // A fake window: the test decides when the page's load and idle moments come.
+  function fakeWin({ readyState = 'loading', saveData = false } = {}) {
+    const made = [];
+    const listeners = {};
+    const idles = [];
+    const win = {
+      document: { readyState },
+      navigator: { connection: { saveData } },
+      Image: class { constructor() { made.push(this); } },
+      addEventListener: (ev, fn) => { (listeners[ev] ||= []).push(fn); },
+      removeEventListener: (ev, fn) => { listeners[ev] = (listeners[ev] || []).filter((f) => f !== fn); },
+      requestIdleCallback: (fn) => { idles.push(fn); return idles.length; },
+      cancelIdleCallback: (id) => { idles[id - 1] = null; },
+      setTimeout: () => 0, clearTimeout: () => {},
+    };
+    const fire = (ev) => (listeners[ev] || []).slice().forEach((f) => f());
+    const idle = () => idles.splice(0).forEach((f) => f && f());
+    return { win, made, fire, idle };
+  }
+  afterEach(() => __resetFirstStillPrefetch());
+
+  it('waits for the page\'s own load, then idle, then fetches the first still ONCE at low priority', () => {
+    const w = fakeWin();
+    prefetchFirstStill({ win: w.win });
+    w.idle();
+    expect(w.made, 'nothing before the page has loaded').toEqual([]);
+    w.fire('load');
+    expect(w.made, 'nothing before the page is idle').toEqual([]);
+    w.idle();
+    expect(w.made).toHaveLength(1);
+    expect(w.made[0].src).toMatch(/still-0-desk\.jpg$/);
+    expect(w.made[0].fetchPriority).toBe('low');
+    // Once per session: a second visit to Create asks again for nothing.
+    const w2 = fakeWin({ readyState: 'complete' });
+    prefetchFirstStill({ win: w2.win });
+    w2.idle();
+    expect(w2.made).toEqual([]);
+  });
+
+  it('never when the browser says the user asked to save data', () => {
+    const w = fakeWin({ readyState: 'complete', saveData: true });
+    prefetchFirstStill({ win: w.win });
+    w.idle();
+    expect(w.made).toEqual([]);
+  });
+
+  it('a Create page left before it went idle fetches nothing', () => {
+    const w = fakeWin({ readyState: 'complete' });
+    const cancel = prefetchFirstStill({ win: w.win });
+    cancel();
+    w.idle();
+    expect(w.made).toEqual([]);
   });
 });

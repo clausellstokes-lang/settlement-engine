@@ -65,3 +65,47 @@ export function legVideoUrl(n) {
 export function stopStillUrl(stopIndex) {
   return `${MEDIA_ROOT}/still-${stopIndex}-${JOURNEY_STAGES[stopIndex]}.jpg`;
 }
+
+// ── THE FIRST STILL, WARMED ON CREATE (2026-12-05) ───────────────────────────
+// On a slow line the reveal's first stop still took seconds to arrive, so the
+// generation opened on an empty frame. The Create page warms it once per session,
+// after the page's own load work and when the browser is idle, at low priority — so
+// it is in the cache when the reveal starts. Never when the user asked to save data.
+let firstStillPrefetched = false;
+
+/**
+ * prefetchFirstStill({ win }) — schedule the one-time warm of still 0. Returns a
+ * cancel function (a Create page left before it went idle fetches nothing).
+ */
+export function prefetchFirstStill({ win = typeof window === 'undefined' ? undefined : window } = {}) {
+  const none = () => {};
+  if (firstStillPrefetched || !win || typeof win.Image !== 'function') return none;
+  if (win.navigator?.connection?.saveData) return none;
+  let idleId = null;
+  let timer = null;
+  let cancelled = false;
+  const run = () => {
+    if (cancelled || firstStillPrefetched) return;
+    firstStillPrefetched = true;
+    const img = new win.Image();
+    try { img.fetchPriority = 'low'; } catch { /* older engines: a plain fetch */ }
+    img.decoding = 'async';
+    img.src = stopStillUrl(0);
+  };
+  const whenIdle = () => {
+    if (cancelled) return;
+    if (typeof win.requestIdleCallback === 'function') idleId = win.requestIdleCallback(run, { timeout: 4000 });
+    else timer = win.setTimeout(run, 1500);
+  };
+  if (win.document?.readyState === 'complete') whenIdle();
+  else win.addEventListener('load', whenIdle, { once: true });
+  return () => {
+    cancelled = true;
+    win.removeEventListener?.('load', whenIdle);
+    if (idleId != null) win.cancelIdleCallback?.(idleId);
+    if (timer != null) win.clearTimeout?.(timer);
+  };
+}
+
+/** Test-only: forget that this session already warmed the first still. */
+export function __resetFirstStillPrefetch() { firstStillPrefetched = false; }
