@@ -652,8 +652,10 @@ Two fixes are in this release. Both change only what is printed in a town of the
   description variants on the players' page: no cure needed (132 towns over 10,666 states of the veil; 0
   descriptions moved).
 - **The tail is joined only on the chair's word**, after the security reader's re-run of its 88-town read on the
-  tail's last commit. [CHAIR: that re-run on 9e99ec447a, on both public routes, is owed by the security reader;
-  CLOSE 2's rehearsal of the five picks on its floor tree found no conflict and no new red.]
+  tail's last commit. On the tail (9e99ec447a) it re-ran the same harness in five states of the veil: every printed
+  line with a twin is its set's twin that presumes nothing (198 of 198); the two routes agree; no state moves a shown
+  house's description; no covered house's name stands in a printed line; no church word is left in the five
+  cultures. Its word on the tail: stands. The tail is joined on that word.
 
 Not in this release, by the chair's decision of 08:53 UTC on 2026-12-05, yours to overrule (question 14): the
 adventurers' guild's name by culture (the culture unit's CL-1: about 85 places in 45 files, 1.5 to 2 days of work)
