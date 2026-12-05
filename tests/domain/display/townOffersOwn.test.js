@@ -8,7 +8,10 @@ import { SIEGE_ARCHETYPE } from '../../../src/domain/facts/siegeMotion.js';
 
 const house = (name) => ({ name });
 /** @param {string} tier @param {string[]} houses @param {object} [extra] */
-const town = (tier, houses, extra = {}) => ({ tier, config: { priorityMagic: 60 }, institutions: houses.map(house), availableServices: {}, ...extra });
+const town = (tier, houses, extra = {}) => ({
+  tier, config: { priorityMagic: 60 }, institutions: houses.map(house),
+  availableServices: { other: houses.map((h) => ({ name: `${h} business`, institution: h })) }, ...extra,
+});
 const OWN = ['Land tenancy', 'Land claims', 'Property sales', 'Land sales', 'Building permits'];
 const owns = (rec) => townOffersOf(rec).filter((r) => r.derived && OWN.includes(r.name)).map((r) => `${r.name} @ ${r.institution}`);
 const named = (rec) => townOffersOf(rec).filter((r) => r.derived).map((r) => r.name);

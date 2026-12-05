@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 // BH-2: what a town sells, derived at print from the houses it holds. A row prints under its one
 // bearer, never beside a row of its own family under that house, never twice by name, and only
-// where magic works. The owner's page and the PDF print it; the players' page waits for its guard.
+// where magic works. Every page prints it from the record it is handed (BH-5: the players' page by its guard).
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // The page's failed or failing venture, set per arm (null: none).
@@ -115,10 +115,9 @@ describe('the BUY rows', () => {
     expect(shown.employment.map((r) => r.name)).toEqual(['Performer hire', 'Artisan hire']);
   });
 
-  it('the players\' page is handed the stored rows only (its guard is a later unit)', () => {
+  it('every page derives by the one rule from the record it is handed', () => {
     const rec = city();
-    expect(servicesShownOf(rec, { audience: 'player' })).toEqual(rec.availableServices);
-    expect(servicesShownOf(rec)).toEqual(rec.availableServices);
+    expect(servicesShownOf(rec, { audience: 'player' })).toEqual(servicesShownOf(rec, { audience: 'owner' }));
   });
 });
 
@@ -131,17 +130,18 @@ describe('the surfaces', () => {
     expect(text).toContain('Written spells, from minor charms to greater workings.');
   });
 
-  it('the players\' Services tab does not print it yet', () => {
+  it('a page handed a record whose scribe prints no row of its own prints no scrolls', () => {
     const rec = city();
+    rec.availableServices = { ...rec.availableServices, information: [] };
     const { container } = render(<ServicesTab services={rec.availableServices} settlement={rec} playerView />);
-    expect(container.textContent).toContain('Document writing');
+    expect(container.textContent).toContain('Arcane identification');
     expect(container.textContent).not.toContain('Spell scrolls');
   });
 
-  it('the owner\'s house cards carry the row under its house; the players\' do not', () => {
+  it('the house cards carry the row under its house', () => {
     const scribe = (aud) => institutionsWithServices(city(), aud).find((h) => h.inst?.name === 'Scroll scribe');
     expect(scribe({ audience: 'owner' }).services.map((r) => r.name)).toEqual(['Document writing', 'Spell scrolls']);
-    expect(scribe(undefined).services.map((r) => r.name)).toEqual(['Document writing']);
+    expect(scribe(undefined).services.map((r) => r.name)).toEqual(['Document writing', 'Spell scrolls']);
   });
 
   it('the PDF services slice prints it', () => {

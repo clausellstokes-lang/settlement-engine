@@ -6,8 +6,15 @@ import { townOffersOf, offerFamiliesOfService, servicesShownOf } from '../../../
 
 const house = (name) => ({ name });
 const row = (name, institution) => ({ name, desc: `${name}.`, institution });
-/** @param {string[]} houses @param {Record<string, unknown[]>} [services] @param {object} [extra] */
-const town = (houses, services = {}, extra = {}) => ({ tier: 'city', config: { priorityMagic: 60 }, institutions: houses.map(house), availableServices: services, ...extra });
+/** Each house prints a row of its own (a thieves' house a criminal one), plus the rows given.
+ * @param {string[]} houses @param {Record<string, unknown[]>} [services] @param {object} [extra] */
+const town = (houses, services = {}, extra = {}) => {
+  /** @type {Record<string, unknown[]>} */ const own = { other: [], criminal: [] };
+  for (const h of houses) (/Thieves|Underground/.test(h) ? own.criminal : own.other).push(row(`${h} business`, h));
+  const merged = { ...own };
+  for (const [k, v] of Object.entries(services)) merged[k] = [...(merged[k] || []), ...v];
+  return { tier: 'city', config: { priorityMagic: 60 }, institutions: houses.map(house), availableServices: merged, ...extra };
+};
 const HIRE_CATEGORIES = ['employment', 'criminal'];
 const hires = (rec) => townOffersOf(rec).filter((r) => r.derived && HIRE_CATEGORIES.includes(r.category)).map((r) => `${r.name} @ ${r.institution}`);
 
@@ -41,6 +48,13 @@ describe('the HIRE rows', () => {
     expect(hires(alone)).toEqual([]);
   });
 
+  it('a house that prints no row of its own gives no derived row; a thief needs a criminal row of its own', () => {
+    const silent = { tier: 'city', config: {}, institutions: [house('Bardic college')], availableServices: {} };
+    expect(hires(silent)).toEqual([]);
+    const lawful = { tier: 'city', config: {}, institutions: [house("Thieves' guild chapter")], availableServices: { information: [row('Rumours', "Thieves' guild chapter")] } };
+    expect(hires(lawful)).toEqual([]);
+  });
+
   it('the pit-fighter yields at a Gladiatorial school that already hires out gladiators', () => {
     const rec = town(['Gladiatorial school', 'Fighting pits'], { employment: [row('Gladiator hire', 'Gladiatorial school')] });
     expect(hires(rec)).toEqual(['Pit-fighter hire @ Fighting pits']);
@@ -55,7 +69,7 @@ describe('the HIRE rows', () => {
 
   it('a hire takes its category: the thief under criminal, the rest under employment', () => {
     const shown = servicesShownOf(town(["Thieves' guild chapter", 'Bardic college']), { audience: 'owner' });
-    expect(shown.criminal.map((r) => r.name)).toEqual(['Thief hire']);
+    expect(shown.criminal.map((r) => r.name)).toEqual(["Thieves' guild chapter business", 'Thief hire']);
     expect(shown.employment.map((r) => r.name)).toEqual(['Performer hire']);
   });
 });

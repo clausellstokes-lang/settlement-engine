@@ -161,6 +161,17 @@ function magicWorks(record) {
 }
 
 /**
+ * THE HOUSE SPEAKS FOR ITSELF ON THIS PAGE: a house gives a derived row only where the record handed in prints a row
+ * of its own under it, and a criminal row only beside a criminal row of its own. So a row is derived from what the page
+ * itself shows: where a shared page withholds a house, its services or a category of them, nothing is derived from it.
+ * @param {ReadonlyArray<TownOffer>} stored @param {string} house @param {string} category
+ * @returns {boolean}
+ */
+function printsOwnRow(stored, house, category) {
+  return stored.some((r) => r.institution === house && (category !== 'criminal' || r.category === 'criminal'));
+}
+
+/**
  * The rows DERIVED at print (`data/townOffers.js :: DERIVED_OFFERS`). A row never comes from a ruined house or from
  * the house the page names a failed or failing venture. Three rules hold for every row:
  *   (a) it never prints under a house whose own stored rows already sell its family;
@@ -192,7 +203,7 @@ function derivedOffersOf(record, stored) {
     if ((def.notWhere || []).some((h) => holds.has(h))) continue;
     if (def.yieldsTo && printed.has(def.yieldsTo)) continue;
     if (names.has(def.name.toLowerCase())) continue;
-    const bearer = def.bearers.find((b) => houses.has(b) && b !== venture
+    const bearer = def.bearers.find((b) => houses.has(b) && b !== venture && printsOwnRow(stored, b, def.category)
       && !stored.some((r) => r.institution === b && r.families.includes(def.family)));
     if (!bearer) continue;
     names.add(def.name.toLowerCase());
@@ -236,15 +247,15 @@ export function townOffersFamily(record, family) {
 /**
  * THE SERVICES A PAGE PRINTS: the record's own `availableServices` (category → rows), with the
  * derived rows added under their categories after the stored rows. The record is never written.
- * `audience` 'owner' (the owner's page and the PDF) prints the derived rows; any other audience,
- * and a call that names none, is handed the stored rows untouched.
+ * Every page derives from the record it is handed and from nothing else: the owner's page and the
+ * PDF from the owner's record, a shared or players' page from the record the share serves. The
+ * `audience` names the page for its readers; the rule is the same on both.
  * @param {unknown} record
- * @param {{ audience?: 'owner' | 'player' }} [options]
+ * @param {{ audience?: 'owner' | 'player' }} [_options]
  * @returns {any}
  */
-export function servicesShownOf(record, { audience = 'player' } = {}) {
+export function servicesShownOf(record, _options = {}) {
   const services = servicesOfRecord(record);
-  if (audience !== 'owner') return services;
   const derived = derivedOffersOf(record, storedOffersOf(services));
   if (derived.length === 0) return services;
   /** @type {Record<string, unknown[]>} */
