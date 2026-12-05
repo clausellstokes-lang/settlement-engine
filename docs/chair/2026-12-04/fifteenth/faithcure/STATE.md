@@ -426,5 +426,48 @@ butcher.
 - NAMED LIMIT, with these counts: the governing row's kind-claim line vs the ruling three it heads. The birth root (how a
   council is filled) is already on the after-deploy list and is NOT touched. Nothing was written to src.
 
+## THE REOPENED LIST (the chair, 2026-12-05: the owner's word "fix those 10 before the release"; four are this seat's)
+
+## D-1 (was AR-13d): the one-kind line withheld where the ruling three seat NOBODY of that kind (built; its own commit)
+
+- The table and the reader: `powerStrata.js :: KIND_CLAIM_LINES` and `powerDescShownOf`.
+  - The table is keyed by each claim sentence as rulingStructure.js writes it (12 lines; the test checks each against the
+    generator's source). Each value names the card categories of the kind the line claims.
+  - The reader withholds the governing card's claim sentence where the power's first, second and third (membersByRank,
+    ranks 1-3: the members the card names beneath its count) hold no card of that kind. A mix keeps its line, and the rest
+    of the description stands as written. No word is added.
+- Print sites: the Power tab's card (PowerStrata.jsx :: FactionRow; the owner's page, the players' page and the dossier
+  search mount), and viewModel.js :: powerSlice (the PDF chapter and the Foundry journal, which reads the same slice).
+  ChroniclePanel.jsx's "Powers" list (the AI chronicle snapshot, which prints no ranked three) is NAMED and not routed.
+- Left out of the table: "Mages and scholars hold the offices here; skill in magic is what earns a seat." (a scholar cannot
+  be read from the record), and the shared-authority lines ("alongside civic governance", "dominate council seats",
+  "decisive influence", "commanders and their allies").
+- Rule 13: the reader reads the record the page holds. On the players' page that is the projected record (veiled
+  memberships dropped), whose ranked members the same row prints, so the line's presence or absence tells nothing the page
+  does not already show.
+- VETO ROW: "the governing line that says one kind governs is withheld where its first, second and third seat nobody of
+  that kind".
+  - Defaults (600, ar28-create-<i>): 11 towns, 11 -> 0. Tarkhanshari, Eldaker, Khānoasis, Ripavetum, Huajin, Ormkvam,
+    Yuncheng, Hongcheng, Naranjobalam, Ulankhurel, Nanguan.
+  - The kind dials (600, ar13d-kinds-<i>): 15 towns, 15 -> 0.
+  - The governing card is left with no description in 3 and 8 of those towns: the line was its whole description; the row
+    still prints its name, its holding and its members.
+  - Every other description (the 100 and 122 mixes, and every other power) is byte-equal: 0 moved in 1200.
+- A NOTE FOR D-4: the generator's own kind reading (castPowers.js FLOOR 2, the ruler's kind) is by HOUSE kind. The
+  librarian's and the sage's houses read arcane there, though the cards' category is `other`. The flat Arcane Senate towns
+  seated the librarian as "of the kind" by that table.
+- Proof (CONFIRMED by run):
+  - tests/components/kindClaimNotFlat.test.jsx: red at 05013bf60c, 4 of 5.
+  - Huajin, Khānoasis and Ripavetum re-rendered (the owner's card and the PDF slice); Novoichi, a mix, kept.
+  - THE MUTANT RUN (planted, run and reverted by hand), each red: the owner's card bypassing the reader; the PDF slice
+    bypassing it; a mix withheld too (2); the Arcane Senate row dropped (2).
+  - presumedThings: the table is keyed by its lines (a table key is not a hit). An array of those literals first redded
+    ARM 1 on "clergy", so the table took that shape.
+  - The lint family: the same reds as at 63cd7ae2c, none new.
+  - eslint is clean; 40 neighbouring test files (every test that reads PowerStrata, FactionRow, the view model, the PDF
+    power chapter or the Foundry journal) pass but one.
+- STORED FIGURE, NAMED and not refreshed: tests/ui/safetyReaderBytes.test.jsx (safetyReaderBytes.base.json) is red at
+  05013bf60c already, with 3233 surfaces moved (the same count at the tip). Its door re-records it on purpose.
+
 ## Next
-Join debts, AR-28 and AR-13d reported; FAITHCURE DONE sent to the chair. Nothing pending on this seat.
+D-2, D-3, then D-4's measure.

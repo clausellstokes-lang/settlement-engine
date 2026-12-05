@@ -32,7 +32,7 @@ import EntityLink from '../../../primitives/EntityLink.jsx';
 import { MentionText } from '../../../ProseParagraph.jsx';
 import { factionIdFromName } from '../../../../lib/entities.js';
 import { deriveFactionSupport } from '../../../../domain/dossier/powerSupport.js';
-import { derivePowerStrata, groupRelationships, crisisNoteFor, withoutShownSentences } from '../../../../domain/dossier/powerStrata.js'; import { printedNameArchetypeOf } from '../../../../domain/factionArchetypes.js'; import { isVeiledPower } from '../../../../domain/people/cardVeil.js'; // AR-4: a veiled power's chip on a reader's page reads its printed name
+import { derivePowerStrata, groupRelationships, crisisNoteFor, powerDescShownOf, withoutShownSentences } from '../../../../domain/dossier/powerStrata.js'; import { printedNameArchetypeOf } from '../../../../domain/factionArchetypes.js'; import { isVeiledPower } from '../../../../domain/people/cardVeil.js'; // AR-4: a veiled power's chip on a reader's page reads its printed name
 import { coupContenders, coupRiskLabel } from '../../../../domain/rulingPowerCoup.js';
 import { isSeatVacant } from '../../../../domain/people/seatKeeper.js';
 import useIsMobile from '../../../../hooks/useIsMobile.js';
@@ -331,7 +331,7 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
   // The crisis note as the dossier prints it (powerStrata.js :: crisisNoteFor), less any sentence the tab prints in another
   // block (X-50, BOILERPLATE ONCE: the legitimacy panel's fracture line has one home; the search mount passes none).
   const crisisNote = withoutShownSentences(crisisNoteFor(settlement, f), shownOnTab);
-  const expandable = !!(f.desc || crisisNote);
+  const desc = powerDescShownOf(settlement, f, f.desc); const expandable = !!(desc || crisisNote); // FAITH-CURE D-1: the one-kind claim withheld where the three seat none of the kind
   const holds = r.powerRole === 'ruler';
   return (
     <div ref={rowRef}
@@ -379,7 +379,7 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
 
       {isExp && expandable && (
         <div id={`roster-faction-${i}-detail`} style={{ padding: '4px 12px 8px 26px', background: swatch['#FAF8F4'] }}>
-          {f.desc && <p style={{ fontSize: proseFontSize(FS.sm, mobile), color: swatch.inkMag2, lineHeight: 1.6, margin: '0 0 4px' }}><MentionText text={f.desc} selfId={factionIdFromName(f.faction)} /></p>}
+          {desc && <p style={{ fontSize: proseFontSize(FS.sm, mobile), color: swatch.inkMag2, lineHeight: 1.6, margin: '0 0 4px' }}><MentionText text={desc} selfId={factionIdFromName(f.faction)} /></p>}
           {crisisNote && <p style={{ fontSize: proseFontSize(FS['11.5'], mobile), color: swatch.danger, fontStyle: 'italic', margin: '6px 0 0', lineHeight: 1.4 }}>{crisisNote}</p>}
         </div>
       )}

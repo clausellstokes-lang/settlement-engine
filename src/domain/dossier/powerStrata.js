@@ -332,7 +332,7 @@ export function groupRelationships(relationships) {
 import { seatCandidatesOf, isOfficeStandIn } from './seatHolder.js';
 import { cardHatsOf } from '../people/cardPowers.js';
 import { seatKeeperLineOf } from '../people/seatKeeper.js';
-import { membersByRank } from '../people/membership.js';
+import { membersByRank, rankIn } from '../people/membership.js';
 import { hasLadder, ladderRungsOf, ladderFactionKeyOf } from '../townMap/ladderRead.js';
 import { CLAIMANT_NAMED, powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
@@ -584,4 +584,49 @@ export function crisisNoteFor(settlement, faction) {
   const said = rival && !relationNamesDecider(settlement, governing, rival)
     ? `Holds the title; the decisions that matter are made by ${powerSentenceName(rival)}.` : '';
   return note.replace(APPEARS_TO_GOVERN, said).replace(/\s{2,}/g, ' ').trim();
+}
+
+/**
+ * FAITH-CURE D-1 (the fifteenth chair's unit of 2026-12-05, the owner's word "fix those 10 before the release"; vetoable by
+ * the owner): THE GOVERNING LINE THAT SAYS ONE KIND GOVERNS, beside a ruling three that seats NOBODY of that kind. The
+ * governing card's line ("Mages govern, and their magic is their claim to rule.", rulingStructure.js's govDesc, written at
+ * birth) is withheld where the power's first, second and third (the members the card names beneath its count:
+ * membersByRank, ranks 1-3) hold no card of the claimed kind (the card's own `category`). A mix (one of the kind among them)
+ * keeps its line. The rest of the description stands as written; no word is added. One table, one reader: the Power tab's
+ * card (PowerStrata.jsx) and the PDF's and the Foundry journal's power slice (viewModel.js :: powerSlice).
+ * Keyed by the line's claim sentence, as the generator writes it; each value, the categories of the kind it names.
+ */
+export const KIND_CLAIM_LINES = Object.freeze(/** @type {Readonly<Record<string, readonly string[]>>} */ ({
+  'Mages govern, and their magic is their claim to rule.': ['magic'],
+  'A senate of senior mages governs; the stronger the mage, the louder the voice.': ['magic'],
+  'Wealthy merchants hold exclusive power; political office is effectively purchased through commercial success.': ['economy'],
+  'Wealthy merchants hold exclusive power; office is effectively purchased through commercial success.': ['economy'],
+  'The richest merchant houses of the metropolis sit as its senate, so the houses that control the trade also make the law.': ['economy'],
+  'A senate of the wealthiest merchant houses governs; political influence is measured in coin, trade concessions, and debt.': ['economy'],
+  'Military commanders hold direct political authority; civic life is subordinate to defence.': ['military'],
+  'Senior clergy hold civic authority; religious law and civil law are functionally the same.': ['religious'],
+  'Religious leadership governs directly; doctrine shapes law and policy.': ['religious'],
+  'A consortium of guild masters holds power; policy is shaped by trade interests and inter-guild bargaining.': ['economy', 'crafts'],
+  "A formal consortium of the metropolis's most powerful guild masters holds civic authority; membership in the consortium is itself a prize.": ['economy', 'crafts'],
+  'The guilds govern together; the richer the guild, the more say it has.': ['economy', 'crafts'],
+}));
+
+/**
+ * A power's description as the dossier prints it (D-1): its one-kind claim withheld where the governing power's ranked three
+ * seat nobody of that kind; every other description, and every other power's, as written.
+ * @param {unknown} settlement @param {{ faction?: unknown, name?: unknown, isGoverning?: unknown } | null | undefined} faction
+ * @param {unknown} text the description as the caller reads it (the card's `desc`, the slice's `description || desc`)
+ * @returns {string}
+ */
+export function powerDescShownOf(settlement, faction, text) {
+  const desc = typeof text === 'string' ? text : '';
+  if (!desc || faction?.isGoverning !== true) return desc;
+  const line = Object.keys(KIND_CLAIM_LINES).find((l) => desc.startsWith(l));
+  if (!line) return desc;
+  const kinds = KIND_CLAIM_LINES[line];
+  const name = String(faction.faction || faction.name || '');
+  const npcs = /** @type {{ npcs?: unknown }} */ (settlement || {}).npcs;
+  const three = membersByRank(Array.isArray(npcs) ? npcs : [], name).filter((c) => [1, 2, 3].includes(Number(rankIn(c, name)))).slice(0, 3);
+  if (!three.length || three.some((c) => kinds.includes(String(/** @type {{ category?: unknown }} */ (c).category)))) return desc;
+  return desc.slice(line.length).trim();
 }
