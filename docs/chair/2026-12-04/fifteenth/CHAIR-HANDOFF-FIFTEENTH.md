@@ -2112,3 +2112,10 @@ Asked at 02:25 UTC: "Do you approve both rises now, whatever the final figures r
 **Wordings for the owner's veto:** the switch "Update open pages live"; the helper "Players with the link open see your changes within a few seconds." (the seat's "each save" amended: a hidden edit shows nothing); the notice "Updated just now."
 
 READER CLOSE has the design to read (hidden edit vs no edit; K4 and CL-4 at the new head; the window; the trigger's rights; the digest column's reach). The owner's order changes: eleven files, the stamp to 215.
+
+## 02:57 UTC on 2026-12-05: LIVE's measure note: the cost of the stamp; what the stamp means
+
+- **Cost (the seat's run, PGlite on the whole chain):** the digest costs 95 ms (village) to 575 ms (metropolis) per save against 1 to 8 ms for a plain update; paid only by a row with the switch on and a link, only when the read's input columns changed. The version lookup is 0.25 to 0.34 ms and does the same work for any edit. Settlement saves are explicit. Accepted.
+- **Shape accepted:** an AFTER trigger calls `get_unlisted_dossier` itself (minus the viewer-dependent key), so the digest is of exactly what is served and no composition is copied; digest and version live in a side table with row security on and no policy, read only by the version function, which returns the version alone.
+- **What the stamp means:** "the served read changed". The seat showed that the served read and the printed page are not yet the same thing in every case (the detail by message only; it is the subject of D-10b). Ruled: no second digest computed on the game master's client; if D-10b lands, the stamp becomes "the printed page changed" with no change to LIVE's code. READER CLOSE is asked whether "nothing beyond what a reload gives today" is the right bar if D-10b does not land, or whether LIVE must ship together with it.
+- Check-in at 02:54 UTC: branches unchanged (line fa91ca02d, the second join in work); the next check-in is at 03:30 UTC.
