@@ -170,3 +170,16 @@ were re-read.
   12:17-13:12 BH-5 read on its own tree, one run at a time: the reader and its table, every caller and the audience
   default, the two real routes as anon on my PGlite chain of that tree (16 towns, 312 pages; a first, heavier run stopped
   by me as too slow and replaced by a lighter one). About 13:14 the word sent by message: STANDS, with one note.
+  13:14:14-13:18:12 this record pushed (8cb1e68c4a, hooks on, exit 0; remote == HEAD checked).
+  About 13:14 the chair: the buy/hire lane's final (lane/buy-hire-2026-12-05 at 1c1efc497), a note to place, and the queue,
+  acknowledged by message. 13:18-13:21 the final's two land rows read on both real routes as anon on my PGlite chain of
+  that tree (20 towns, 300 pages), and the note's direction measured on 120 owner records; about 13:21 the word sent by
+  message: STANDS.
+  13:21-13:25 and 13:41-13:43 two questions of the chair's answered by execution, by message only (nothing of them is
+  written here).
+  13:25-13:41 MS-1 ROUTES 4 (lane/pdf-cure-2026-12-04 at 3bdd8d50e3, against 78793d9b90) read, one run at a time: 600
+  births with sieges, a planted arm, the empty-list forms, and the builder's own test at the tip and, in scratch, against
+  its parent; about 13:42 the word sent by message: STANDS.
+  13:42-13:58 the culture tail (9e99ec447a, in lane/headlines-2026-12-04; the tail's own branch is no longer on the
+  remote) read: the reader by construction, then my 88-town harness on both real routes as anon, five veil states each;
+  about 13:59 the word sent by message: STANDS.
