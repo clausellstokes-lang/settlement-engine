@@ -3238,3 +3238,21 @@ NAMED, not built: the price catalogue resolves "Ritual components" to the good "
 
 **For the PR description (K12-S5), the seat's sentence:** "After a rename that drops a person's bracket ('Masao Deng (the warehouse factor)' to 'Masao Deng', beside another 'Masao Deng (the brewer)'), a sentence stored with no person attached, such as the town's pressure sentence or its prominent tie, keeps the old name exactly as it was born, e.g. 'Saburo Lin and Masao Deng (the warehouse factor) are teacher and heir. Saburo Lin has begun teaching Masao Deng the warehouse factor's methods as the tavern keeper's own.', because that sentence cannot say which of the two Masao Dengs it means, so it is left whole rather than half-rewritten."
 `tests/lint` whole is running on the lane's tip, alone. The push waits for the FAITHTIP whole-suite list.
+
+### 13:09 UTC on 2026-12-05: TIES built and accepted (HEADLINES); the culture claim restated
+
+`lane/line-reds-ties-2026-12-05` = 1b662c5083, cut from 449d54a17e, verified on origin, test-only.
+- d5c9343d23: `tests/generators/bar3PeopleTies.test.js`, hamlet-14 and KEEP town-34 re-keyed to the elder-first written order.
+- 1b662c5083: `tests/generators/tailTies2Batch1.test.js` (T6): the order arm reads the first tie's WRITTEN order; village-12's NOT witness re-chosen as today's backwards mirror.
+
+| check | result |
+|---|---|
+| the line's tip 449d54a17e, the two files alone | 17/17 green (it was 3 red) |
+| faith's tip d52c329a79 with both commits picked, the two files alone | 17/17 green; no anchor re-chosen |
+| mutant A, AR-24 reverted | all three re-keyed arms red |
+| mutant B, the pair's one home removed | T6 red in all three towns; bar3 green (not its property) |
+| `tests/lint` whole on 1b662c5083, alone | 10 red in 8 files, none naming either file; the line's own set |
+
+Rows sent to CLOSE 2: `linereds-ties` = d5c9343d23, 1b662c5083 (right after the faith merge); `linereds` = FAITH's seven, still local until the FAITHTIP list.
+
+**Culture claim restated** (`lane/headlines-2026-12-04` = 25c595fed2, M1-CULTURE-LEAKS.md, one word list on both sides, tithe(s) counted): non-European towns printing a church word in a description 114 → 0 on both pages (38 → 0 by a tithe); any foreign word 421 → 405 (this replaces 420 → 404, which was taken on the old list); births 550/550; the same 161 towns on both pages, none European; PDF prose unchanged. HEADLINES is on stand-by.
