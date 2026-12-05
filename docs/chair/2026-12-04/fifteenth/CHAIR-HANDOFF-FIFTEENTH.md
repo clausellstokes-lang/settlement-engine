@@ -1572,3 +1572,14 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   generator forced over such ties throws in 113 of 780 draws and writes "undefined" in 243).
 - **The lead (CL-5b's first cure): no reader breaks, old or new**, without its three prose fields.
 - The reader is ready for CL-5b's sha.
+
+### 00:31 UTC on 2026-12-05 — CLOSE 2: AR-2b BUILT 1c6a7ec6f; the join begins
+
+- **AR-2b BUILT 1c6a7ec6f:** one reader in economyDeskRead (the posture status follows
+  exportsAsPrinted where the record says limited or established). 2 of 600 sentences move, the two
+  named towns: ar-village-6 → "There is no trade out. …"; ar-thorp-67 → "Ask what this thorp sells and
+  you get one answer, …". Nothing re-stamped. Red at base, mutant killed (the seat's run).
+  **NL-5 keeps only its first half** (the resilience band).
+- Named by the seat, count not yet given: DS-ECO-10's {good} is filled from the record's first export,
+  not from the printed list. To ask for its count with JOIN-1's report.
+- CLOSE 2 is starting JOIN-1.
