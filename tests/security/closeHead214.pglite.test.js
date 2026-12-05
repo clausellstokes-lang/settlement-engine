@@ -50,6 +50,8 @@ const TOWN = {
     { id: 'tie_n3', from: 'n3', to: 'n1', type: 'kin', npc1Role: 'Fence', npc2Role: 'Ferry warden',
       description: 'Cass and the ferry warden are cousins; the fence asks favours.', tension: 'The fence owes her.' },
   ],
+  prominentRelationship: { npc1: 'Cass', npc2: 'Ana', type: 'Kin', phrasing: 'Cass and Ana are cousins, and the ferry knows it.',
+    full: 'Cass and the ferry warden are cousins; the fence asks favours.', tension: 'The fence owes her.' },
   institutions: [{ name: 'Ferry', desc: 'The DM words.', _userEdits: { desc: { value: 'The DM words.', originalValue: 'THE ENGINE WORDS', editedAt: '2026-11-30T00:00:00.000Z' } } }],
 };
 
@@ -127,6 +129,22 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
       expect(served.relationships[0].description, side).toBe(TOWN.relationships[0].description);
       expect(served.relationships[0].tension, side).toBe(TOWN.relationships[0].tension);
     }
+  });
+
+  it('CL-5b: the relationship the page leads with, where it has a withheld end, is served without its prose (server and client)', async () => {
+    const before = await cut.dossier('close-ford');
+    const after = await whole.dossier('close-ford');
+    const client = JSON.parse(JSON.stringify(toPublicSafe(TOWN)));
+    expect(before.prominentRelationship.full, 'anchored: served at 213').toBe(TOWN.prominentRelationship.full);
+    for (const [served, side] of [[after, 'server'], [client, 'client']]) {
+      expect(Object.keys(served.prominentRelationship).filter((k) => k === 'full' || k === 'phrasing' || k === 'tension'), side).toEqual([]);
+      expect(served.prominentRelationship.npc1, side).toBe('Cass');
+    }
+    // an open lead keeps both (the client; the born towns below hold the server to the client row for row)
+    const open = JSON.parse(JSON.stringify(toPublicSafe({ ...TOWN, prominentRelationship: { ...TOWN.prominentRelationship, npc1: 'Bo' } })));
+    expect(open.prominentRelationship.full).toBe(TOWN.prominentRelationship.full);
+    expect(open.prominentRelationship.tension).toBe(TOWN.prominentRelationship.tension);
+    expect(open.prominentRelationship.phrasing).toBe(TOWN.prominentRelationship.phrasing);
   });
 
   it('server == client (toPublicSafe) on the town and on born towns of the line', async () => {

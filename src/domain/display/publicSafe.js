@@ -398,7 +398,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
     });
   }
   /** @param {unknown} v @returns {v is Record<string, unknown>} */
-  const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const isRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v); const lead = pub.prominentRelationship; if (veiled.size && isRow(lead)) { const withheld = new Set(arrayOf(pub.npcs).filter((c) => isRow(c) && veiled.has(String(c.id)) && typeof c.name === 'string').map((c) => /** @type {Record<string, unknown>} */ (c).name)); if (withheld.has(lead.npc1) || withheld.has(lead.npc2)) { const { full: _full, phrasing: _phrasing, tension: _tension, ...rest } = lead; pub.prominentRelationship = rest; } } // CL-5b: the relationship the page leads with, where it has a withheld end, is served without its prose (214's twin)
   const ps = pub.powerStructure;
   // 208 twin (ALLEGIANCE-CAR2, J-20, the chair's ruling of 2026-11-08 ~23:47 UTC): THE HALL'S HOLD IS DM-ONLY. The
   // capture state is derived from the ruling three's HIDDEN allegiances (domain/people/hallCapture.js), so on a public

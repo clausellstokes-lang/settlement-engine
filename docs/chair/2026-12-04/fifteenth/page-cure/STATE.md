@@ -226,3 +226,43 @@ STORED FIGURES NAMED, NOT REFRESHED: 214's two function fingerprints, md5 of the
 `_gallery_sanitize_public_json` 1b7bf55c6a997047fc22a08ecfb7696b (the merge) → 25bce40044cc66bbb2533f6d5405ca66 (this tip);
 `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3 (unchanged); any register or census row hashing 214 or
 `publicSafe.js`. The m4 sweep's findings went to the chair by message.
+
+CL-5 PUSHED: a6922c753 (00:16 UTC on 2026-12-05), accepted.
+
+## CL-5b (the chair's rulings of 00:20 and 00:28 UTC on 2026-12-05)
+(1) BUILT. THE GUARANTEE: where the relationship a page leads with has a withheld end, it is served without its prose
+(`full`, `phrasing`, `tension`), matched by the veiled faces' served names, on both twins (214's root pass, after the
+carries; `publicSafe.js :: publicVeilPass`, one line, row for row).
+| measure, 700 births, default party link | figure |
+|---|---|
+| pages whose lead has a withheld end | 37 (under the 100 the ruling allows) |
+| what those pages lead with afterwards | nothing: the Overview's "Notable Connection" falls away by its own guard; no shipped line refers to it (0 of 37); the pressure sentence it suppressed: 0 of 37 |
+| the ruling's measure of the lead's prose, before → after | 6 → 0 |
+Red first and mutants: `closeHead214.pglite.test.js` CL-5b arm (the chain cut at 213 serves the lead's prose); each
+side's line removed reds 2 (the arm and server == client).
+VETO ROW: "the notable connection is withheld where one of its two people is a face the page withholds": 37 of 700 pages.
+(2) NOT BUILT, by the ruling's own condition (the record the stamp is composed from does not carry a condition that
+suffices). The detail went to the chair by message.
+
+## CL-5c (the chair's ruling of 00:28 UTC on 2026-12-05): a correctness guard
+THE GUARANTEE: the notable connection is drawn only from ties that carry their description and their tension.
+- `src/generators/power/settlementNarrative.js :: genRelNarrative`: such a tie is no candidate (the test sits in the pick,
+  after the scoring, so no draw moves).
+- SWEEP of every other reader of a tie's description or tension: the card's tie lines (print neither), the dossier search
+  (tolerates absence), the PDF's Relationships chapter (guarded), the rename follow (`factionRename.js :: followTitles`,
+  guarded), the people profile (`npcProfile.js`, guarded), the relationship card (CL-5's guard). None needs a change.
+Red first and mutant: `tests/domain/prominentTieNotCovert.test.js` CL-5c arm, 780 draws over 26 public towns holding
+prose-less ties: no throw, no "undefined" (the base's pick threw and wrote "undefined").
+
+CL-5b/CL-5c PROOF: 700 fresh births, the CL-5 tip a6922c753 vs this tree: owner records byte-equal 700/700 (the guard moves
+no birth); players' page records differ on the 37 lead pages only; stored players' prose: 0 leaves moved.
+THE FINAL m4 SWEEP (700 births, the whole served page): the figures went to the chair by message.
+STORED FIGURES NAMED, NOT REFRESHED: 214's fingerprints at this tip: `_gallery_sanitize_public_json`
+2c19b94ab082b77d0a9af0792600c5ce (CL-5: 25bce400...; the merge: 1b7bf55c...); `_gallery_carry_tie_role`
+380c4460cd4815f24c832f015e2fc5d3 (unchanged).
+GATES (01:08 UTC): `tests/security` 2,331 passed, 1 skipped; the neighbour set (142 files, with the line-keyed walkers)
+2,881 passed, 6 red, every one red at the CL-5 tip a6922c753 with the same figures (the roster's 41 golden rows, the
+golden master's 525, the driven corpus 2d9a48fb..., the prose-wiring census's two arms) save one: the writer-reach
+register, whose frozen surface map gains reach on three rows of the lead (`npc1`, `npc2`, `phrasing` on
+`prominentRelationship`: the twin's new read). Re-frozen by its own door (`--write`, shrink-only: cohort 1365 -> 1365,
+0 folded), its own commit; the walker green (52 passed).

@@ -233,6 +233,14 @@ begin
                    order by ord), '[]'::jsonb)
             from jsonb_array_elements(out -> 'relationships') with ordinality as t(r, ord)));
       end if;
+      -- CL-5b: the relationship the page leads with, where it has a withheld end (a veiled face's name), is served without
+      -- its prose (`full`, `phrasing`, `tension`), as the tie itself is above
+      if coalesce(array_length(veiled_ids, 1), 0) > 0 and jsonb_typeof(out -> 'prominentRelationship') = 'object'
+         and exists (select 1 from jsonb_array_elements(case when jsonb_typeof(out -> 'npcs') = 'array' then out -> 'npcs' else '[]'::jsonb end) as t(n)
+                      where jsonb_typeof(n) = 'object' and (n ->> 'id') = any(veiled_ids) and jsonb_typeof(n -> 'name') = 'string'
+                        and ((n -> 'name') = (out -> 'prominentRelationship' -> 'npc1') or (n -> 'name') = (out -> 'prominentRelationship' -> 'npc2'))) then
+        out := jsonb_set(out, '{prominentRelationship}', (out -> 'prominentRelationship') - array['full', 'phrasing', 'tension']);
+      end if;
       -- 208 (ALLEGIANCE-CAR2, J-20): THE HALL'S HOLD IS DM-ONLY. The capture state is derived from the ruling three's
       -- HIDDEN allegiances, so the public page carries none of it: `criminalCaptureState` leaves the power structure,
       -- the governing row's `captureState` seed leaves every power row, and every relation row that carries a
