@@ -28,6 +28,9 @@
  * @typedef {{ label: string, services: ReadonlyArray<string>, labels: ReadonlyArray<string> }} OfferFamily
  */
 
+/** @param {Record<string, 1>} keyed @returns {ReadonlyArray<string>} the keys, in their order */
+const namesOf = (keyed) => Object.freeze(Object.keys(keyed));
+
 /** @type {Readonly<Record<string, OfferFamily>>} */
 export const OFFER_FAMILIES = Object.freeze({
   scrolls: Object.freeze({
@@ -62,8 +65,10 @@ export const OFFER_FAMILIES = Object.freeze({
   }),
   magic_items: Object.freeze({
     label: 'magic items',
-    services: Object.freeze(['Magic item sales', 'Magical item market']),
-    labels: Object.freeze(['Magical item market']),
+    // Names of goods, never a claim that the town holds a market: held as keys, the shape every other
+    // table of service names uses (`institutionServices.js`, `crisisDependence.js`).
+    services: namesOf({ 'Magic item sales': 1, 'Magical item market': 1 }),
+    labels: namesOf({ 'Magical item market': 1 }),
   }),
   potions: Object.freeze({
     label: 'potions',
@@ -97,6 +102,42 @@ export const OFFER_FAMILIES = Object.freeze({
     labels: Object.freeze(['Magical entertainment']),
   }),
 });
+
+/**
+ * @typedef {{ key: string, name: string, desc: string, category: string, family: string,
+ *   bearers: ReadonlyArray<string>, needsMagic: boolean }} DerivedOffer
+ */
+
+/**
+ * THE ROWS DERIVED AT PRINT (BH): a row a town offers because it holds the house that sells it,
+ * though the house's stored menu has no such row. Read by `domain/display/townOffers.js`; nothing
+ * here is stored on a town, so a town saved before these rows existed gains them when opened.
+ *   name, desc — the card's own pattern: a plain noun name and one terse line (the owner's veto list)
+ *   category   — the Services tab's category key (`domain/display/servicesDisplay.js :: SERVICE_LABELS`)
+ *   family     — the family it sells (a key of `OFFER_FAMILIES`, or a family of its own)
+ *   bearers    — the houses that sell it, by catalogue name, IN ORDER: a town prints the row once,
+ *                under the first of these it holds whose own menu sells nothing of that family
+ *   needsMagic — printed only where magic works (`domain/facts/magic.js :: magicOf`)
+ * @type {ReadonlyArray<DerivedOffer>}
+ */
+export const DERIVED_OFFERS = Object.freeze([
+  Object.freeze({
+    key: 'spell_scrolls', name: 'Spell scrolls', desc: 'Written spells, from minor charms to greater workings.',
+    category: 'magic', family: 'scrolls', bearers: Object.freeze(['Scroll scribe']), needsMagic: true,
+  }),
+  Object.freeze({
+    key: 'magic_items', name: 'Magic items', desc: 'Finished pieces, and work to order.',
+    category: 'magic', family: 'magic_items', bearers: Object.freeze(["Enchanter's shop"]), needsMagic: true,
+  }),
+  Object.freeze({
+    key: 'spellcasting', name: 'Spellcasting', desc: 'Spells cast for a fee.',
+    category: 'magic', family: 'spellcasting', bearers: Object.freeze(["Wizard's tower"]), needsMagic: true,
+  }),
+  Object.freeze({
+    key: 'illusion_shows', name: 'Illusion shows', desc: 'Performances with illusion and conjured light.',
+    category: 'entertainment', family: 'magical_entertainment', bearers: Object.freeze(['Multiple theaters', 'Theaters']), needsMagic: true,
+  }),
+]);
 
 /** The families, in the table's order. */
 export const OFFER_FAMILY_KEYS = Object.freeze(Object.keys(OFFER_FAMILIES));

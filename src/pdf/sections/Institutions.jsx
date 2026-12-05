@@ -52,7 +52,8 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
   // rows the screen's Institutions tab prints under it. Joined HERE on the display name
   // (the slice carries the display label, and `institutionDisplayName` is the one spelling
   // both sides use), so the pinned view model does not move.
-  const servicesByHouse = servicesByDisplayName(settlement?.availableServices);
+  // BH: the owner's document carries each house's derived rows under its card.
+  const servicesByHouse = servicesByDisplayName(servicesShownOf(settlement, { audience: 'owner' }));
   // X-40/X-45 (the owner, 2026-11-02): the powers each house backs, keyed by the display name
   // like the service rows above, so the card's one raw read stays the one it has.
   const backsByHouse = new Map([...institutionBackers(settlement || {})].map(([raw, list]) => [institutionDisplayName(raw), list]));
@@ -412,3 +413,4 @@ function countStatuses(list) {
 }
 
 export default Institutions;
+import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows under each house's card; at the end of the file, so no cited line moves

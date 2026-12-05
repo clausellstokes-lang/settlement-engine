@@ -15,7 +15,10 @@
  *
  * @enforced-by tests/domain/display/townOffers.test.js
  */
-import { OFFER_FAMILIES, OFFER_FAMILY_KEYS } from '../../data/townOffers.js';
+import { OFFER_FAMILIES, OFFER_FAMILY_KEYS, DERIVED_OFFERS } from '../../data/townOffers.js';
+import { magicOf } from '../facts/magic.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { ventureHouseOf } from '../facts/houseInputAtHand.js';
 
 /**
  * @typedef {{ name: string, desc: string, institution: string, category: string,
@@ -34,6 +37,7 @@ const SERVICE_INDEX = (() => {
   /** @type {Record<string, ReadonlyArray<string>>} */
   const index = {};
   for (const family of OFFER_FAMILY_KEYS) for (const name of OFFER_FAMILIES[family].services) addTo(index, name, family);
+  for (const def of DERIVED_OFFERS) addTo(index, def.name, def.family);
   return Object.freeze(index);
 })();
 
@@ -70,16 +74,13 @@ export function offerFamiliesOfLabel(label) {
 const str = (v) => (typeof v === 'string' ? v : '');
 
 /**
- * The rows this record offers, in the record's order (category by category, row by row). A row stored as a
- * bare string is read as a row of that name with no house.
- * @param {unknown} record
- * @returns {ReadonlyArray<TownOffer>}
+ * The rows the record STORES, in the record's order (category by category, row by row). A row stored
+ * as a bare string is read as a row of that name with no house.
+ * @param {unknown} services the record's `availableServices`
+ * @returns {TownOffer[]}
  */
-export function townOffersOf(record) {
-  const services = record && typeof record === 'object'
-    ? /** @type {{ availableServices?: unknown }} */ (record).availableServices
-    : null;
-  if (!services || typeof services !== 'object') return NONE;
+function storedOffersOf(services) {
+  if (!services || typeof services !== 'object') return [];
   const lists = Array.isArray(services) ? [['', services]] : Object.entries(services);
   /** @type {TownOffer[]} */
   const out = [];
@@ -99,16 +100,129 @@ export function townOffersOf(record) {
       }));
     }
   }
-  return Object.freeze(out);
+  return out;
+}
+
+/** @param {unknown} record @returns {unknown} */
+const servicesOfRecord = (record) => (record && typeof record === 'object'
+  ? /** @type {{ availableServices?: unknown }} */ (record).availableServices
+  : null);
+
+/**
+ * The names of the LIVE houses the record holds, in its order: a ruined or inactive house sells nothing
+ * (`institutions/institutionRoster.js :: liveInstitutions`).
+ * @param {unknown} record @returns {string[]}
+ */
+function housesOf(record) {
+  if (!record || typeof record !== 'object') return [];
+  return liveInstitutions(/** @type {any} */ (record))
+    .map((inst) => str(/** @type {any} */ (inst).name)).filter(Boolean);
+}
+
+/** @param {unknown} record @returns {string} the venture house's name, or '' */
+function ventureNameOf(record) {
+  try {
+    const venture = ventureHouseOf(/** @type {any} */ (record));
+    return venture && typeof venture.name === 'string' ? venture.name : '';
+  } catch {
+    return '';
+  }
+}
+
+/** @param {unknown} record @returns {boolean} */
+function magicWorks(record) {
+  try {
+    return magicOf(/** @type {any} */ (record)).functions !== false;
+  } catch {
+    return false;
+  }
 }
 
 /**
- * Does this record offer the family? True only where a row the record holds sells it.
+ * The rows DERIVED at print (`data/townOffers.js :: DERIVED_OFFERS`). A row never comes from a ruined house or from
+ * the house the page names a failed or failing venture. Three rules hold for every row:
+ *   (a) it never prints under a house whose own stored rows already sell its family;
+ *   (b) it never prints where a stored row of the town already carries its name;
+ *   (c) it prints at most once in a town, under the first bearer (in the table's order) it may print under.
  * @param {unknown} record
- * @param {string} family a key of `OFFER_FAMILIES`
+ * @param {ReadonlyArray<TownOffer>} stored
+ * @returns {TownOffer[]}
+ */
+function derivedOffersOf(record, stored) {
+  const houses = new Set(housesOf(record));
+  if (houses.size === 0) return [];
+  const names = new Set(stored.map((r) => r.name.trim().toLowerCase()));
+  const magic = magicWorks(record);
+  // A house the page names a failed or failing venture (`facts/houseInputAtHand.js :: ventureHouseOf`) sells no new row.
+  const venture = ventureNameOf(record);
+  /** @type {TownOffer[]} */
+  const out = [];
+  for (const def of DERIVED_OFFERS) {
+    if (def.needsMagic && !magic) continue;
+    if (names.has(def.name.toLowerCase())) continue;
+    const bearer = def.bearers.find((b) => houses.has(b) && b !== venture
+      && !stored.some((r) => r.institution === b && r.families.includes(def.family)));
+    if (!bearer) continue;
+    names.add(def.name.toLowerCase());
+    out.push(Object.freeze({
+      name: def.name,
+      desc: def.desc,
+      institution: bearer,
+      category: def.category,
+      families: offerFamiliesOfService(def.name),
+      derived: true,
+    }));
+  }
+  return out;
+}
+
+/**
+ * The rows this record offers: what it stores, then the rows derived from the houses it holds.
+ * @param {unknown} record
+ * @returns {ReadonlyArray<TownOffer>}
+ */
+export function townOffersOf(record) {
+  const stored = storedOffersOf(servicesOfRecord(record));
+  return Object.freeze([...stored, ...derivedOffersOf(record, stored)]);
+}
+
+/** Every family a row can sell: the table's, and any a derived row names of its own. */
+const FAMILIES = new Set([...OFFER_FAMILY_KEYS, ...DERIVED_OFFERS.map((d) => d.family)]);
+
+/**
+ * Does this record offer the family? True only where a row the record holds or derives sells it.
+ * @param {unknown} record
+ * @param {string} family a key of `OFFER_FAMILIES`, or a derived row's family
  * @returns {boolean}
  */
 export function townOffersFamily(record, family) {
-  if (!OFFER_FAMILY_KEYS.includes(family)) return false;
+  if (!FAMILIES.has(family)) return false;
   return townOffersOf(record).some((row) => row.families.includes(family));
+}
+
+/**
+ * THE SERVICES A PAGE PRINTS: the record's own `availableServices` (category → rows), with the
+ * derived rows added under their categories after the stored rows. The record is never written.
+ * `audience` 'owner' (the owner's page and the PDF) prints the derived rows; any other audience,
+ * and a call that names none, is handed the stored rows untouched.
+ * @param {unknown} record
+ * @param {{ audience?: 'owner' | 'player' }} [options]
+ * @returns {any}
+ */
+export function servicesShownOf(record, { audience = 'player' } = {}) {
+  const services = servicesOfRecord(record);
+  if (audience !== 'owner') return services;
+  const derived = derivedOffersOf(record, storedOffersOf(services));
+  if (derived.length === 0) return services;
+  /** @type {Record<string, unknown[]>} */
+  const out = {};
+  if (Array.isArray(services)) out[''] = [...services];
+  else if (services && typeof services === 'object') {
+    for (const [category, list] of Object.entries(services)) out[category] = Array.isArray(list) ? [...list] : list;
+  }
+  for (const row of derived) {
+    const list = Array.isArray(out[row.category]) ? out[row.category] : (out[row.category] = []);
+    list.push({ name: row.name, desc: row.desc, institution: row.institution, derived: true });
+  }
+  return out;
 }
