@@ -2909,3 +2909,10 @@ Tree, from 449d54a17e: tie-veil ca043cc390, live 6967dfa2d0, buy-hire b2a66fd42e
 - So the low print rates (Land claims 50/42/32, Route guide 0·72·0, Spellcasting 9·35·0) are a bearer or a condition, not the guard: the table in "BH BUILT" says which.
 - BH-5c 315634758 (tip, pushed): `townOffers.js` 0 any-casts; every negative in its four test files anchored; the two lint files' remaining reds are the base's by name.
 - The record push landed at 656819e3b (config intact).
+
+### 10:07 UTC on 2026-12-05: the security reader on the culture unit on the players' page (CL-2 246ef68188, CL-3a 807f514fd7): STANDS; CL-3b seated
+
+- Executed as a visitor through the real routes (the gallery's own and the party link's), 88 towns (8 per culture), in four states: at rest, every default lifted, one house's description hidden by the game master, and an unmarked gallery share.
+- The two routes print the same description for every house both show (0 differ, every state); no veil state moves a shown house's description (0); no covered house's name in any printed line at rest (0). The rewordings read only the record the page is handed and add no content.
+- The six cultures: 0 twins printed. The five: 92 twins printed per road; "Cathedral repairs" printed 0 in 157 chain-need lines; "temple repairs" answered on 88 of 88.
+- A correctness note, not the veil's: 7 five-culture descriptions still print "tithes" (two parish-church variant lines outside the 38 twins). SEATED with HEADLINES as CL-3b: measure on its 550 (is "tithe" in the church-word list; any other variant line), twins "… Mandatory temple dues." and "… Temple dues are compulsory.", the claim of record restated if the list changes. With its seedLoopTotality debt that makes the pick list six shas.
