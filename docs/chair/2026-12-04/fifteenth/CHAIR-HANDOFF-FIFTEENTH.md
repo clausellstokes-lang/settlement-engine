@@ -2875,3 +2875,16 @@ Seats at this hour: buy/hire RUNNING (its summary: building commit 5; 600/600 bi
 - The price list's imports: 5,611 quotes, 0 beyond the page's printed imports; 156 towns moved, every list a subset of the old in order; 0 quotes where a siege stops trade.
 - The guide's caravan test: 0 of the reader's 1,000 moved. The chain cell reads the card's own reader; its yield word now reads the same printed chain (12,984 printed chains).
 - The reader holds BH-5 queued, to start on "BH BUILT <sha>".
+
+### 09:41 UTC on 2026-12-05: the second rehearsal join (CLOSE 2), what is new; the seats' own debts sent to their seats
+
+Tree, from 449d54a17e: tie-veil ca043cc390, live 6967dfa2d0, buy-hire b2a66fd42e, pdf-cure 0264b4c88c, faith 817d2371b1 + 693bcfabc9 (no D-4 floor), picks D-9a, D-9b, CL-2, the finalGatesHeld cure, two register doors. CL-3a being added; an addendum follows.
+
+- Conflicts (new): the faith merge after buy-hire and pdf-cure, three files. `settlementQuickGuide.js` and `pdf/lib/viewModel.js`: two end-of-file imports, both kept. `scripts/.writer-reach-baseline.json`: the line's side, then its door (1365 → 1365). RULED: stands; written into the join's script.
+- 214 on the joined chain: md5 equal to the three figures of record; signatures unchanged. `tests/security` whole exits 0. Typechecks 167/167 and 1113/1113.
+- Doors: writer reach 1365 → 1365; observed-shape readers shrink only (1,553 → 1,552 identities; 2,199 → 2,197 findings); the two observedShapeReaders reds gone.
+- `tests/lint`: 23 red in 11 files (was 15 in 6). Stored figures for U3: tradeListWriters' two stale rows; tiers' "held facts with no pool" 33 → 34; the lighting file count 3,996 → 4,045. SEATS' OWN DEBTS (none named by their builders), each sent to its seat at this time to cure in its lane: domainAnyCast (faith: npcInteriorityRead.js 4, dossierSearch.js 1; buy-hire: townOffers.js 7; allowance 0, the types are cured); mutationCoverageManifest row for `tests/lint/goalPrintSites.walker.test.js` (faith); negativeAssertionAnchor `tests/domain/display/townOffersBuy.test.jsx` 67 and 136 (buy-hire); seedLoopTotality `tests/domain/display/chainNeedCultureWord.test.js` 53 (HEADLINES: one new commit on its tip, a fifth pick). proseNumerics' EconomicsTab.jsx rows shifted 436 → 437: RULED the door's at U3, with the joiner's review that no row is new.
+- REDS-60 + tests/pdf: 66 red (was 62); new are the four Novoichi pins of `tests/pdf/pdfCureServicesVenture.test.jsx`, pdf-cure's at buy-hire's last sha.
+- Births: golden 0/525, fence 0/360, hooks 0/60 against the line tip.
+- Sizes (not final): first paint raw 1,217,305 (+1,523 over signed), gzip 389,264 (+602), Brotli 326,469 (+333); engine 939,837 (+1,361); worker 2,763,806 (+2,516). Lazy: pdfRender.worker +6,107, data-lazy +3,624, new chunks npcCredibility 3,188 and townOffers 2,250. Per-seat attribution of first paint running.
+- New standing check for the join: `tests/lint` whole on each seat's tip BEFORE its merge. Told to buy-hire and faith: run `tests/lint` whole once before calling a lane built.
