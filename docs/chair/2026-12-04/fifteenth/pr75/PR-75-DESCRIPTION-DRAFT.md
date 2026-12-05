@@ -204,7 +204,21 @@ size). The full list, line by line: `docs/chair/2026-12-04/fifteenth/pr75/VETO-L
   with it; the server's copy of the rule for what a shared page is served and the app's copy agree; and at every step of
   the database changes 205 to 214, a shared page is served nothing beyond what production serves today. No wording
   changes. The security reader's verdict is "stands, with named limits"; the limits are in its record and section 10.
-- [CHAIR: AR-5b, AR-7b, AR-2b, AR-25c, CL-4: to be filled when on the line.]
+- **A walled town with no gate of record** (AR-5b): the walls sentence is withheld in every band (88 of 1,200 towns
+  printed one before; 0 after). No new words.
+- **The pay line in a well-off town** (AR-7b, AR-7c): where the page reads the town as Comfortable or better, the money
+  line's lead about money already being short is withheld; the row's badge is unchanged. AR-7b: six lines of 1,200.
+  AR-7c (the same rule, one band lower): 123 of 1,200 (short 94, late 25, none 4). See question 5.
+- **The economy desk's export sentence** (AR-2b): it follows the list the page prints (2 of 600 move: ar-village-6 now
+  reads "There is no trade out. …", ar-thorp-67 "Ask what this thorp sells and you get one answer, …"). A saved town
+  keeps its stored sentence until it is next saved.
+- **"Active threat:" on your own page** (AR-25c): printed a raw internal key in 47 of 600 towns (wartime 21, under siege
+  15, plague 10, occupied 1); it now prints the label the PDF prints. 0 after.
+- **"N vulnerable supply chains"** (AR-27) now reads "N supply chain(s) short of a resource" (426 of 600 towns print
+  it): the count was of chains short of a resource, and the old word read as a risk grade beside the page's own.
+- **Relationship lines on a shared page** (CL-5): a line whose other party's role the page withholds prints without its
+  describing sentence(s) (1,908 lines in 284 of 700 shared pages, 9.9% of lines). Your own page is unchanged.
+- [CHAIR: CL-5b, CL-5c, AR-4r, AR-28, AR-13d, AR-14e, HEADLINES' five follow-ups, CL-4: at the second join.]
 
 ## 5. Earlier decisions overturned or retired on this line
 
@@ -220,14 +234,15 @@ None of these blocks the merge unless it says so. Each says what the pages do to
 1. **Your five notes on the interface of 2026-12-02** (the launch pill on hover; the Create page's header; the three first-dossier callouts removed; the texts between cards; where the connections to institutions are): in this release or after it? No builder is seated until you say.
 2. **A cure that changes what a new town writes** (AR-24): where a mentor would have been younger than the pupil by the document's own ages, the line is now written elder first. Measured by its builder on 600 towns: 1,310 such lines before, 0 after; 369 towns carry at least one changed line; no other line and no draw moves; a saved town prints as it was stored. It is in this release unless you veto it; vetoed, it returns to the known limits.
 3. **Two rows leave every default shared page** (AR-3): "Criminal opportunity" and "Law & order" print on a shared page only where the page's record carries what they are graded from. Your own page is unchanged. Before, 17 of 700 shared pages printed a grade against their own safety label (production: 29 of 700).
-4. **The sizes**: measured once on the joined tip; the table comes to you to sign. [CHAIR: the five figures against the signed ones, with the cause by unit.]
-5. **An earlier chair's pin amended** (the pay line and its badge). [CHAIR: AR-7b's outcome: amended, or dropped and named.]
+4. **The sizes**: you pre-approved the final measure on 2026-12-04 ("Pre approve"); it is reported to you, not held for you. [CHAIR: the five final figures against the signed ones, with the cause by unit; at the first join: first paint raw 1,216,405 (+623), gzip 388,807 (+145), Brotli 326,256 (+120); engine 939,664 (+1,188); worker 2,763,326 (+2,036).]
+5. **An earlier chair's ruling amended** (COHERENCE-UPKEEP-6 ruling 1(b), "one label speaks for pay"; pin `tests/domain/defencePayReadsStanding.test.js`). It now reads: the money line never speaks for a different number than its row's badge; in a town the page reads as well off, the line's lead is withheld and the badge is unchanged. The pin keeps every old arm for a town not read well off and gains an arm for the well-off shapes. Yours to veto; vetoed, the old lines return as a known limit (129 of 1,200 towns).
 6. **Pull request #74** (superseded by #78): yours to close.
 7. **The repository's visibility** (public): unanswered since 2026-11-30.
 8. **The number of working seats** was above the standard's four lanes and above the five you were told; said to you in the chat as yours to cut.
 9. **`VITE_ENGINE_REMOTE`**: the chair's advice is that it stays off for this release, so towns are generated in the browser as today. The engine the edge function carries is rebuilt in the last close and proven equal to the source by its own test.
 10. **Migration 210** takes effect the moment it is applied (section 3), before the site changes.
-11. **Your veto**, as always: the chair's decisions of 2026-12-04 (FF-1 to FF-6, CL-1), the chair's rule for stops that production also prints (cured before release when new on this line or worse than production; otherwise cured now only when the cure is one reader in display code; otherwise a known limit), and every wording in section 4.
+11. **The list of cures is closed** (the chair, 01:17 UTC on 2026-12-05): after the units named here, a further stop that production also prints becomes a known limit; only a stop new on this line, or a security stop, opens a unit.
+12. **Your veto**, as always: the chair's decisions of 2026-12-04 (FF-1 to FF-6, CL-1), the chair's rule for stops that production also prints (cured before release when new on this line or worse than production; otherwise cured now only when the cure is one reader in display code; otherwise a known limit), and every wording in section 4.
 
 ## 7. The closes: what is re-taken
 
@@ -257,7 +272,12 @@ named.
 | PDF-CURE | `lane/pdf-cure-2026-12-04` | 737f630642 | AR-14, AR-14c, AR-14b, AR-16, AR-16b, AR-18, AR-22, AR-25a, AR-25b, AR-24, AR-24k |
 | HEADLINES | `lane/headlines-2026-12-04` | 3032ef30c8 (code); later commits docs only | AR-11, AR-12, AR-19, AR-20, AR-21 (the standing test), AR-21a, AR-21b, AR-21c, AR-21d, AR-23 |
 
-Still to come on the line (CLOSE 2): [CHAIR: AR-5b] · [CHAIR: AR-7b] · [CHAIR: AR-2b] · [CHAIR: AR-25c] · [CHAIR: CL-4].
+On the line since (CLOSE 2): AR-5b and AR-7b (8808df471), AR-2b (1c6a7ec6f), the first join of the five branches and
+AR-25c (240f365c6).
+
+[CHAIR: the second join's table: PAGE-CURE `lane/tie-veil-2026-12-04` (CL-5 a6922c753, CL-5b, CL-5c, AR-4r); PDF-CURE
+(AR-27 6dfa77c10d, AR-7c d0c22376be, AR-14e or its limit); FAITH-CURE (AR-28, AR-13d); HEADLINES' five follow-ups
+(ce5b75317f, b3806ca812, 43e1859e22, f7292bac00, 050fd4250b); CL-4; final shas.]
 
 ## 10. Known limits, by name
 
@@ -266,16 +286,15 @@ Each is true at the line's tip and is not cured in this release.
 1. **NL-1 · Magical services.** What can be bought under "Magical services" and what the houses' descriptions, chains and exports say is sold come from two catalogues and do not agree. Production is the same.
 2. **NL-3 · The PDF's foot of page.** Cards at the foot of a PDF page can be overprinted and unreadable. Production is the same or worse; the cure is the PDF's page layout.
 3. **NL-4 · An abandoned house's keeper** still appears in a relationship or hook line that presumes live trade (2 clear cases of 610). The cure is at birth.
-4. **NL-5 · The resilience band** still counts the record's export list where the page prints a recounted one (5 towns either way of 600). [CHAIR: the economy desk's half is AR-2b; strike or restore on its report.]
+4. **NL-5 · The resilience band** still counts the record's export list where the page prints a recounted one (5 towns either way of 600). The economy desk's half is cured (AR-2b).
 5. **The PDF's chapter heads** withhold three claims they cannot yet check (no crisis this season; needs no outside trade; goods sent out): see section 11.
 6. **The three church words written into a stored town at birth** ("from the pulpit", "a cathedral raised", "the church court"): point 127's named residue.
 7. **Your own page's Foundations grades** for "Criminal opportunity" and "Law & order" stand against the page's own safety label in 8 of 700 towns (production: 26 of 700).
 8. **The Viability Outlook's "keeps order"** prints beside a printed "Unsafe" in 1 of 700 towns, the same on your page and the shared one. Production prints the fact in none.
 9. **The PDF's contents skip from section 15 to 17** where section 16 does not print (cosmetic).
-10. [CHAIR: NL-7, a low pay score in a town the page calls well off (6 of 1,200), only if AR-7b is dropped.]
-11. [CHAIR: the owner's page's raw "Active threat:" key is cured at the join (AR-25c); restore this line only if it is not.]
+10. [CHAIR: the "workshop" sentence for a stalled chain that is not a workshop (14 of 600; new on this line), only if AR-14e stops.]
 
-Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b). [CHAIR: confirm AR-5b on its report.]
+Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b), and the raw "Active threat:" key on your own page (cured as AR-25c). NL-7 was never opened (AR-7b built).
 
 ## 11. What lands after the deploy
 
