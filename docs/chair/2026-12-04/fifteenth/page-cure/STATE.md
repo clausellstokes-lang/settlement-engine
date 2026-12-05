@@ -279,3 +279,131 @@ dead arm is gone (no exemption, no list widened; the observed-shape walker red f
 | the arm `|| f.name` taken | 0: it was never reached, so AR-4's guarantee held by the `faction` road |
 | chips, this tree vs the CL-5 tip, 1,400 births (create, criminal dial) | byte-identical: 59 and 167 veiled chips, 0 names with two chips |
 The owner's page is unmoved by construction (the chip returns its own archetype before any row is read).
+
+AR-4r PUSHED: 3f263f5d4 (accepted); the branch fast-forwarded to the second join (dfdb3eceda, 05:00 UTC on 2026-12-05).
+
+## D-10b(i) (the chair's ruling of 2026-12-05, with READER CLOSE's addition): a disguised power's row on the wire
+THE GUARANTEE: a power the veil classes as veiled (`cardVeil.js :: isVeiledPower`) is served without its character word
+(`modifier`) and with the presence of its contested niche alone (`contestsNiche: true`, never the niche's name); every
+other row as before; `modifiers` stays (the page reads the seat's vacancy from it). Both twins: 214's root pass (the
+row map that already drops `captureState`) and `publicSafe.js :: publicVeilPass` (the same line).
+| proof | figure |
+|---|---|
+| red first / mutants | `closeHead214` D-10b(i) arm red before the cure; each twin's cut removed, the niche rule removed on each side, the client's predicate set false: each reds 2 (the arm and server == client) |
+| server == client, whole record (PGlite, the full chain) | 180 of 180 born towns (60 each: defaults, Create dials, criminal dial), 52 veiled rows |
+| the served page moves only those two leaves, only on veiled rows (base dfdb3eceda vs this tree, 900 births) | 106 pages move (modifier 68, contestsNiche 46 leaves); 0 other leaves; 0 rows not veiled |
+| the players' Power and People tabs, rendered | byte-identical, 900 of 900 |
+| a veiled ruler's character word in any served string outside its row | 0 (29 rulers) |
+STORED FIGURES NAMED, NOT REFRESHED: `_gallery_sanitize_public_json` 2c19b94ab082b77d0a9af0792600c5ce (the join) ->
+bae3bb6f0ed04bbcb97b54020b0ec536; `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3 (unchanged).
+REGISTER BY ITS DOOR (its own commit): writer-reach (`--write`, shrink-only: cohort 1365 -> 1365, 0 folded); the twin now
+reads the veil's own test, so `publicSafe.js`'s closure takes `cardVeil.js` and its imports (all already in the app's
+first-paint graph: no bundle grows) and identities gain `json-export` reach.
+GATES: `tests/security` 2,336 passed, 1 skipped (CL-4 and the pending heads among them); `tests/lint` 231 files green,
+7 red, each red at dfdb3eceda with the same tests (proseComposed, proseCorpusBytes, proseDrawnAnchors, proseWiringCensus
+x2, siteCoherenceRatchet, sovereigntyLightingContract, tuningRegister x2); factLayers, observedShapeReaders and
+writerReach green on the cure.
+STAMP SWEEP (READER CLOSE's condition, 900 births): stamped public prose saying a veiled row's character word, or naming
+its contested niche beside it: 0 (29 rows with the word, 46 with a niche).
+
+D-10b(i) PUSHED: c8d4e105f + 1ac1b3d4c (accepted; read by READER CLOSE: stands).
+
+## D-10a (the chair's ruling of 2026-12-05, with READER CLOSE's order condition): a card's two title homes and a role rewrite
+THE GUARANTEE: where a DM rewrote a card's role and the card's title or its house's title held the replaced words, the
+players' page serves both title homes in the role's current words; a born dual-hat holder (its titles are its house's
+own), a title the DM edited, an unedited card and a veiled face are served as before. Rule R runs BEFORE the carries
+(so before any ledger is bared), reading the role's ledger from the card's own record by id (204's `_gallery_only_match`,
+`publicSafe.js :: onlyMatch`). Three roads: 214's sanitizer, `publicSafe.js :: toPublicSafe` (the client twin) and
+`publicVeiledRecordOf` (the record the public prose is stamped from); the owner's preview of the players' page reads
+the same record (`OutputContainer.jsx`, `recordWithRoleTitlesFollowed`), so the preview prints what is served.
+| proof (300 births: 100 each at defaults, Create dials, criminal dial; every role rewritten; born words planted) | figure |
+|---|---|
+| (a) server == client, whole record (PGlite) | 300 of 300 |
+| (b) only the two title homes move, only where the replaced role was the title or the house's title | 7,974 cards follow; 234 born dual-hats and 548 cards with no served role byte-equal; 0 otherwise |
+| (c) planted born words in a title home, by road (server, client, preview, stamp record) | 0 |
+| (d) a veiled face: role, title, house or ledger served | 0 of 548 |
+| (f) the preview's title homes against the players' page | equal on 8,208 of 8,208 cards |
+| the stamps: a card named by the honorific its born title gave, where R serves the current words (900 births) | 0 |
+Arms in `closeHead214`: the constructed town (a copy, a gendered house title, a born dual-hat, a DM-edited title, a veiled
+face, an unedited card; the chain cut at 213 as the control) and two born towns with every role rewritten.
+MUTANTS (each red): R removed on the server, on the client, in the preview; R reading bared ledgers (server); the dual-hat
+guard removed (server, client); a DM's title overwritten; R taking the role from the owner's record (before the root
+pass, and after it). EQUIVALENT, NAMED: the client's `typeof card.title` guard alone (R already returns on a card with no
+served role). CL-4: 4 of 4 with R in place, and its bare-only-before mutant still red.
+VETO ROW (the players' card of an edited card): its honorific prints the DM's words (it printed the house's), and a card
+the owner's page reads as two hats (the DM's role beside the house's title) reads as one: 7,974 cards of 8,208 in the
+proof corpus. Examples by message.
+NAMED, NOT REACHED: the generated sentences that name the person by the born role (ties, house descriptions, traditions).
+GATES: `tests/security` and 150 neighbour files 4,936 passed, 2 red, both red at dfdb3eceda (personRenameReachesSentences
+K12-S1; safetyReaderBytes, the close's known red); `tests/lint` 231 green, the base's 7 red files only, after one cure of
+mine (the domain any-cast ratchet: a typed cast in place of `any`).
+
+D-10a PUSHED: 64636211c.
+
+## D-10b(i) amend (READER CLOSE's, ruled BUILD): the twins fold a category's case alike
+THE GUARANTEE: the server's test of a veiled row folds case on ASCII letters only (`lower(... collate "C")`), as the
+client's `toLowerCase` answers, so the twins agree on a category written with a non-ASCII capital. Red first: a U+0130
+row in `closeHead214`'s constructed town (server == client red); the mutant (collate removed) is that red. The other
+case-folding comparison in 214's functions is the sanitizer's key denylist (`key ~* '(secret|…)'`), not this unit's: named
+to the reader, unchanged.
+STORED FIGURES NAMED, NOT REFRESHED (final, after D-10b(i), D-10a and this amend): `_gallery_sanitize_public_json`
+2c19b94ab082b77d0a9af0792600c5ce (the join) -> 7934c69469043364c271ba97fa8ed4a4; `_gallery_carry_tie_role`
+380c4460cd4815f24c832f015e2fc5d3 (unchanged). SIGNATURES UNCHANGED: `_gallery_sanitize_public_json(value jsonb, path
+text[] DEFAULT '{}'::text[]) -> jsonb`; `_gallery_apply_member_overrides(base jsonb, dm_full jsonb, overrides jsonb,
+settlement_share_dm boolean, settlement_importable boolean, for_import boolean) -> jsonb` (md5 3d3152f71cc1272eae281fd8fdf21099,
+unchanged). GATE: `tests/security` 2,338 passed, 1 skipped.
+
+D-10b(i) amend PUSHED: 34d91d501 (READER CLOSE: stands).
+
+## D-11 (the chair's measure, by the readers' register walker): the veil's own tests against the crime home's
+MEASURED, 2,100 births (700 each at defaults, Create dials, criminal dial): houses the crime home calls criminal and the
+veil's test does not, or the reverse: 0 of 78,795; power rows criminal by the home's reading and not by the veil's: 0 of
+7,866 (the veil's own extra rows are its `hidden` branch, by design). A registered debt with no page effect; detail by
+message.
+
+## D-12 (the chair's ruling of 2026-12-05): a tie card's role line
+THE GUARANTEE: the role line under a tie's names joins only the parts it prints (`npcComponents.jsx :: NPCRelCard2`, one
+line): a withheld role leaves no separator behind, and each role keeps its side of the strength word, which every line
+carries. Measured, players' pages (700 each at defaults, Create dials, criminal dial): lines with a dangling separator
+2,300 / 1,908 / 2,701 -> 0; the owner's Relationships tab byte-equal 700/700 in each. Red first and mutant (the join's
+filter taken out): `tests/ui/dossierEntityLink.test.jsx` D-12 arm. REGISTER (shrink, reviewed): prose numerics, the one
+row `{rel.strength}` (npcComponents.jsx 167) leaves the baseline, 183 -> 182, floatInterpolation 124 -> 123.
+GATES: tests/ui, tests/components and the walkers (observedShapeReaders, writerReach, factLayers, negative-assertion,
+proseNumerics, seed-loop) green, but `safetyReaderBytes`, the close's known red.
+
+D-12 PUSHED: 7b85e73d2.
+
+## D-10a AMEND 2 (READER CLOSE's amend, ruled BUILD): the role rule's cost and one shape of the twins
+THE GUARANTEE: rule R's cost grows with the town in a straight line, and the twins agree. 214 matches the record's cards
+in ONE grouped join (the carries' exactly-one rule, by id); the client twin reads the owner's cards by id in one pass. A
+title or house-title ledger entry that is JSON null reads as unedited on both twins.
+| proof | figure |
+|---|---|
+| R after the amend against R before it, 240 births (80 each at defaults, Create dials, criminal dial; every role rewritten; the born words planted) | server output byte-equal 240/240; client output byte-equal 240/240; server == client 240/240; planted words served 0; preview == page 240/240 |
+| the sanitizer's cost against the join's body without R (PGlite, a town of N cards, median of 5) | before the amend 1.26 / 2.0 / 2.7 / 10.6x at 182 / 500 / 1,000 / 2,000 cards; after 0.91 / 1.01 / 1.03 / 1.08x |
+| the null ledger entry | `closeHead214`'s constructed card (e7) follows on both twins; the server's old key test restored reds 2 |
+| CL-4 | 4 of 4; its bare-only-before order mutant still red |
+| the collation twins | agree (the U+0130 row under server == client) |
+STORED FIGURES NAMED, NOT REFRESHED: `_gallery_sanitize_public_json` 7934c69469043364c271ba97fa8ed4a4 ->
+359dc047d706cbcc610b43432be09e93; `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3 (unchanged);
+`_gallery_apply_member_overrides` 3d3152f71cc1272eae281fd8fdf21099 (unchanged); no function added; signatures unchanged.
+GATE: `tests/security` whole plus observedShapeReaders, writerReach, factLayers, domainAnyCastBaseline, proseNumerics, the negative-assertion and seed-loop walkers: 2,518 passed, 1 skipped, exit 0.
+
+D-10a AMEND 2 PUSHED: b22475e24.
+
+## D-10c (the chair's ruling of 2026-12-05): a successor seated in an ousted card's place
+THE GUARANTEE: a successor is stored with its house title as the ousted card's page served it: where the ousted card's
+role carried a DM rewrite whose replaced words were its title or its house's title, the successor's house title is the
+role's current words; a DM-edited house title, and every card with no rewrite, pass on as before. The successor carries
+no ledger. One rule, one core: `domain/people/roleTitlesFollowed.js` (moved from `publicSafe.js`, which now imports it),
+called at the copy by `worldPulse/successorNpc.js :: successorNpc` (the only writer that copies a card's house; reached by
+`successorNpc.js :: replaceOustedNpcs` and the DM's expose event, `events/mutateEntities.js`). 214 does not move.
+| proof | figure |
+|---|---|
+| red first, then green: `closeHead214` D-10c arms (the reader's case at the server through the chain, the client, the preview and the party link at the resting veil; a card with no rewrite passes its house on as the same object; a DM-edited house title passes unchanged) | 2 red before, 12/12 after |
+| mutant: the house copied raw | red (it is the state the arms were red on) |
+| draws: every card of 300 births ousted with a seeded generator (100 each at defaults, Create dials, criminal dial), base dfdb3eceda against this tree | successor rosters byte-equal 300/300; the generator's next draw equal 300/300 |
+NAMED: the successor's other copied lines (its goal's long line, a generated sentence) keep the engine's words, as D-10a's
+limit names; a town already stored with such a successor keeps its stored house title (no ledger is left to read).
+GATES: `tests/security` and the 13 files touching successors 2,409 passed, 1 skipped; `tests/lint` the base's 7 red files
+only after one cure of mine (the domain any-cast ratchet: the new core's guard typed without `any`); the type check clean.

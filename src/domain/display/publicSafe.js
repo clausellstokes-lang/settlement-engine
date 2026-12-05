@@ -32,7 +32,8 @@ import { veilDeep } from '../../lib/civility.js';
 // FIX-PUBLIC-VEIL (migration 207 twin): the veil bit's reader (people/cardPowers.js, a leaf whose
 // closure is membership.js and deterministicSort.js): read, never re-derived.
 import { cardInstitutionVeilOf, publicMembershipsOf } from '../people/cardPowers.js';
-import { getEditRecord } from '../userEdits.js';
+import { getEditRecord } from '../userEdits.js'; import { isVeiledPower } from '../people/cardVeil.js'; // D-10b(i): the veil's own test of a power row
+import { roleTitlesFollowed } from '../people/roleTitlesFollowed.js'; // D-10a: the card's title homes after a role rewrite (D-10c: shared with the successor's writer)
 
 // ── Public top-level allowlist ──────────────────────────────────────────────
 // Character-identical (order-independent) to the NET-CURRENT public_toplevel
@@ -408,7 +409,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   // the SQL's root branch in _gallery_sanitize_public_json (208).
   if (isRow(ps)) {
     delete ps.criminalCaptureState;
-    if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f) || !Object.hasOwn(f, 'captureState')) return f; const { captureState: _drop, ...rest } = f; return rest; });
+    if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f)) return f; const veiled = isVeiledPower(f); const drop = (/** @type {string} */ k) => k === 'captureState' || (veiled && k === 'modifier'); const niche = (/** @type {string} */ k, /** @type {unknown} */ v) => veiled && k === 'contestsNiche' && typeof v === 'string' && v !== ''; return Object.entries(f).some(([k, v]) => drop(k) || niche(k, v)) ? Object.fromEntries(Object.entries(f).filter(([k]) => !drop(k)).map(([k, v]) => [k, niche(k, v) ? true : v])) : f; }); // D-10b(i): a power the veil classes as veiled is served without its character word, and with the presence of its contested niche alone (not the name); 214's twin
     if (Array.isArray(ps.factionRelationships)) ps.factionRelationships = ps.factionRelationships.filter((/** @type {Record<string, unknown>} */ r) => !(isRow(r) && (Object.hasOwn(r, 'captureState') || r.type === 'corrupted')));
   }
   /** @type {Set<unknown>} */
@@ -473,7 +474,7 @@ export function publicVeiledRecordOf(settlement) {
       return shown === undefined ? rest : { ...rest, memberships: shown };
     });
   }
-  return out;
+  followRoleEditTitles(out, src); return out; // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does
 }
 
 /**
@@ -643,7 +644,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
   // on the projection BEFORE the root pass (CLOSE 2, CL-2): each carry compares like with like (a served copy
   // with the record's own unmasked words), and the root pass below runs over its RESULT, so what a carry wrote
   // is masked, withheld or dropped as any other leaf is. 214's sanitizer twin places it alike.
-  carryCanonicalWords(/** @type {PlainRecord} */ (clean), settlement);
+  followRoleEditTitles(/** @type {PlainRecord} */ (clean), settlement); carryCanonicalWords(/** @type {PlainRecord} */ (clean), settlement); // D-10a: the card's two title homes follow a role rewrite, before the carries and the root pass (214's twin)
   result = publicVeilPass(clean, hiddenPowerNamesOf(src), veiledCardIdsOf(src));
   }
 
@@ -936,4 +937,30 @@ export function carryCanonicalWords(served, source) {
       break;
     }
   }
+}
+
+/**
+ * D-10a: every card of `record` through `roleTitlesFollowed`, each against its own card in `source` (by id, as the
+ * carries match: none or several, untouched). Mutates `record.npcs`; returns nothing.
+ * @param {PlainRecord} record @param {unknown} source
+ */
+function followRoleEditTitles(record, source) {
+  if (!Array.isArray(record.npcs) || !isPlainRecord(source)) return;
+  // AMEND 2: the owner's cards by id in ONE pass (onlyMatch's rule: a non-empty string id held by exactly one card), so
+  // the cost grows with the town in a straight line, as the server's grouped join does
+  /** @type {Map<string, PlainRecord | null>} */
+  const byId = new Map();
+  for (const own of recordsOf(Array.isArray(source.npcs) ? source.npcs : [])) if (typeof own.id === 'string' && own.id) byId.set(own.id, byId.has(own.id) ? null : own);
+  record.npcs = record.npcs.map((card) => (isPlainRecord(card) ? roleTitlesFollowed(card, typeof card.id === 'string' ? (byId.get(card.id) ?? null) : null) : card));
+}
+
+/**
+ * D-10a, THE OWNER'S PREVIEW of the players' page: the record whose cards' title homes follow their role rewrites, so
+ * the preview prints what the projection serves. The same record where nothing moves.
+ * @template T @param {T} record @returns {T}
+ */
+export function recordWithRoleTitlesFollowed(record) {
+  if (!isPlainRecord(record) || !Array.isArray(record.npcs)) return record;
+  const npcs = record.npcs.map((card) => roleTitlesFollowed(card, card));
+  return npcs.some((c, i) => c !== /** @type {unknown[]} */ (record.npcs)[i]) ? /** @type {T} */ ({ ...record, npcs }) : record;
 }

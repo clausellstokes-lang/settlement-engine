@@ -195,6 +195,36 @@ begin
     -- below then runs over their RESULT: what a carry wrote is masked, withheld or dropped as any
     -- other leaf is. The client twin: publicSafe.js :: toPublicSafe (carryCanonicalWords, then
     -- publicVeilPass).
+    -- D-10a (the fifteenth chair's ruling, 2026-12-05): A CARD'S TWO TITLE HOMES FOLLOW A ROLE REWRITE, before the carries
+    -- (so before any ledger is bared): where the card's own record (by id, exactly one, as the carries match) holds a role
+    -- rewrite whose replaced words are its `title` or its house's title, both homes read the role's current words; a
+    -- dual-hat holder's titles (neither is the replaced role) and a title the DM edited are untouched (a ledger entry
+    -- that is JSON null reads as unedited). AMEND 2: the record's cards are matched in ONE grouped join, so the cost
+    -- grows with the town in a straight line. The client twin: publicSafe.js :: roleTitlesFollowed.
+    if is_toplevel and jsonb_typeof(out -> 'npcs') = 'array' then
+      out := jsonb_set(out, '{npcs}', (
+        select coalesce(jsonb_agg(
+                 case when jsonb_typeof(n) = 'object' and jsonb_typeof(n -> 'role') = 'string'
+                           and jsonb_typeof(m.r #> '{_userEdits,role,originalValue}') = 'string'
+                           and ((m.r -> 'title') = (m.r #> '{_userEdits,role,originalValue}')
+                                or (jsonb_typeof(m.r -> 'institution') = 'object' and (m.r #> '{institution,title}') = (m.r #> '{_userEdits,role,originalValue}')))
+                      then (case when jsonb_typeof(n -> 'institution') = 'object' and jsonb_typeof(n #> '{institution,title}') = 'string'
+                                      and not (jsonb_typeof(m.r -> '_userEdits') = 'object' and coalesce(jsonb_typeof(m.r -> '_userEdits' -> 'institution.title'), 'null') <> 'null')
+                                 then jsonb_set(case when jsonb_typeof(n -> 'title') = 'string'
+                                                          and not (jsonb_typeof(m.r -> '_userEdits') = 'object' and coalesce(jsonb_typeof(m.r -> '_userEdits' -> 'title'), 'null') <> 'null')
+                                                     then jsonb_set(n, '{title}', n -> 'role') else n end,
+                                                '{institution,title}', n -> 'role')
+                                 else (case when jsonb_typeof(n -> 'title') = 'string'
+                                                 and not (jsonb_typeof(m.r -> '_userEdits') = 'object' and coalesce(jsonb_typeof(m.r -> '_userEdits' -> 'title'), 'null') <> 'null')
+                                            then jsonb_set(n, '{title}', n -> 'role') else n end) end)
+                      else n end
+                 order by ord), '[]'::jsonb)
+          from jsonb_array_elements(out -> 'npcs') with ordinality as t(n, ord)
+          left join (select e -> 'id' as id, min(e::text)::jsonb as r
+                       from jsonb_array_elements(case when jsonb_typeof(value -> 'npcs') = 'array' then value -> 'npcs' else '[]'::jsonb end) as raw(e)
+                      where jsonb_typeof(e) = 'object' and jsonb_typeof(e -> 'id') = 'string' and (e -> 'id') <> '""'::jsonb
+                      group by e -> 'id' having count(*) = 1) as m on m.id = (n -> 'id')));
+    end if;
     if is_toplevel then
       out := public._gallery_carry_canonical_words(out, value);
     end if;
@@ -250,7 +280,15 @@ begin
         out := jsonb_set(out, '{powerStructure}', (out -> 'powerStructure') - 'criminalCaptureState');
         if jsonb_typeof(out -> 'powerStructure' -> 'factions') = 'array' then
           out := jsonb_set(out, '{powerStructure,factions}', (
-            select coalesce(jsonb_agg(case when jsonb_typeof(f) = 'object' then f - 'captureState' else f end order by ord), '[]'::jsonb)
+            -- D-10b(i): a power the veil classes as veiled (cardVeil.js :: isVeiledPower: hidden, or criminal by its row) is
+            -- served without its character word (`modifier`; `modifiers` stays: the page reads the seat's vacancy from it),
+            -- and with the presence of its contested niche alone (`contestsNiche` true, never the niche's name)
+            select coalesce(jsonb_agg(case when jsonb_typeof(f) <> 'object' then f
+                     when coalesce((f -> 'hidden') = 'true'::jsonb, false)
+                          or (jsonb_typeof(f -> 'category') = 'string' and lower((f ->> 'category') collate "C") = 'criminal') then -- ASCII folding only, as the client's toLowerCase answers
+                       (case when jsonb_typeof(f -> 'contestsNiche') = 'string' and (f ->> 'contestsNiche') <> ''
+                             then jsonb_set(f, '{contestsNiche}', 'true'::jsonb) else f end) - array['captureState', 'modifier']
+                     else f - 'captureState' end order by ord), '[]'::jsonb)
               from jsonb_array_elements(out -> 'powerStructure' -> 'factions') with ordinality as t(f, ord)));
         end if;
         if jsonb_typeof(out -> 'powerStructure' -> 'factionRelationships') = 'array' then
