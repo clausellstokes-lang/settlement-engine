@@ -22,6 +22,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import { Services } from '../../src/pdf/sections/Services.jsx';
+import { servicesShownOf } from '../../src/domain/display/townOffers.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { rowShortOf, isVentureMark } from '../../src/domain/display/crisisStoppedRow.js';
 import { ventureMarkText } from '../../src/domain/facts/supplyStory.js';
@@ -49,9 +50,12 @@ const leaves = (node, acc = []) => {
 const ORDER = ['lodging', 'food', 'equipment', 'magic', 'healing', 'information', 'transport', 'legal', 'employment', 'entertainment', 'criminal'];
 /** The page's rows, category by category, as the chapter lists them, each with the page's venture mark (or null). */
 function pageRows(town) {
+  // BH (the buy/hire seat, merged at its last sha): the chapter lists the derived rows itself (`townOffers.js ::
+  // servicesShownOf`, the owner's document: audience 'owner'), so the page's rows are those, the stored rows first
+  const shown = /** @type {Record<string, unknown[]>} */ (servicesShownOf(town, { audience: 'owner' }) || {});
   const out = [];
   for (const key of ORDER) {
-    const list = Array.isArray(town.availableServices?.[key]) ? town.availableServices[key].filter(Boolean) : [];
+    const list = Array.isArray(shown?.[key]) ? shown[key].filter(Boolean) : [];
     for (const svc of list) {
       const short = typeof svc === 'object' ? rowShortOf(town, 'service', svc) : null;
       out.push({ key, svc, mark: isVentureMark(short) ? short : null });
@@ -81,11 +85,12 @@ describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks',
     const { text, rows, buyable, cats } = read(town);
     const marked = rows.filter((r) => r.mark);
     expect(marked.map((r) => [label(r.svc), r.mark])).toEqual([['Fired brick', ABANDONED], ['Roof tiles', ABANDONED]]);
-    expect(rows.length).toBe(34); // the figure the acceptance read saw printed
+    // the acceptance read saw 34 printed; the buy/hire seat's derived rows (its last sha) bring the page to 39
+    expect(rows.length).toBe(39);
     for (const r of marked) expect(text).toContain(`${label(r.svc)} (${r.mark})`);
     expect(text).toContain(`${buyable} buyable across ${cats} categories`);
-    expect(buyable).toBe(32);
-    expectAbsentWithAnchor(text, '34 buyable', '32 buyable', 'Novoichi: the chapter figure');
+    expect(buyable).toBe(37);
+    expectAbsentWithAnchor(text, '39 buyable', '37 buyable', 'Novoichi: the chapter figure (the abandoned rows are not counted)');
   });
 
   test('a failing venture still trades: its rows carry the page\'s mark and stay counted', () => {
