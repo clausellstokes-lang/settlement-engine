@@ -3665,3 +3665,27 @@ FAITH-CURE, 16:44 UTC: tests/security alone on a quiet machine (load 1.7), throu
 My first read: 2 to 5 are largely answerable in shared styles (plan A, this release if proven in time); 7 and the Institutions layout are restructures (after the deploy).
 
 **SCRUB, 16:46 UTC:** code read done; a seven-condition sweep (30 generations each, a preview build in e2e mode, Chromium) running, about 45 minutes.
+
+## The owner's design brief for the dossier page (16:56 UTC on 2026-12-05)
+
+The owner, verbatim: "I wanted it to feel natural handcrafted, organic and simulating and modernizing official document and book keeping by an official."
+
+Earlier the same day, verbatim: "comprehensively go through the dossier page and see how it is organized and laid out and visually comprehensively and holistically constructed and do you best to remove all of the tell tell signs of AI constructed", "make sure you do physically (from a browser) look at the dossier page as well not just code by itself", and "the video scrub when generating a settlement sometimes doesn't show and it isn't as smooth, can you check on that?"
+
+The chair's reading, as told to the owner (he may correct it): a clerk's register of the town, kept by hand, in a modern edition.
+
+- Ruled entries instead of boxes (hairlines and white space; the coloured-edge boxes and tinted panels go).
+- Columns of figures instead of meters (Income Sources as an account with a total; no gradient bars).
+- A clerk's marks instead of badges (a level stated once, as an inked note or a small stamp).
+- Marginal notes instead of callouts (the italic one-line summaries as the official's own remarks).
+- Lists as a register lists them (exports and imports as a two-column schedule; Institutions as a roll with keeper, backers and services in aligned columns).
+- The furniture of a document (record-style heads, a sheet header naming town, survey date and surveyor, a restrained seal).
+- Modern in the handling (clean type, margins, readable at 390 px, no fake stains; parchment is the setting, not the entries).
+
+The plan told to the owner: (1) this release, what the shared styles alone can do (boxes to ruled entries, flat ink colours, one mark per level, the padding slips), shown as before/after pairs; (2) after the deploy, the restructures, shown first as a mock-up of one tab (Economics) for his veto before the rest is built.
+
+Seats. DOSSIER-LOOK (session_01FE9mEuaBMMRT3UEkp77zEK, branch lane/dossier-look-2026-12-05 on e32398b093) holds the brief: it acknowledged "CHAIR'S LOOK TAKEN. BRIEF TAKEN." and is capturing 6 towns on every tab at 1440, 1024 and 390, owner page and players' page. It owes "LOOK AUDITED": a sourced checklist, references (five to eight devices to borrow, three to refuse), the register version of each finding, plan (A) and plan (B), and the Economics mock-up at 1440 and 390, uncommitted. SCRUB (session_01FE9mEwomiPtE7mfbtPQUWC, branch lane/scrub-2026-12-05 on the close lane) owes "SCRUB MEASURED": seven conditions, 30 generations each, causes and smallest cures, code before asset.
+
+The chair's own browser look (worktree /home/user/wt/look at e32398b093, 22 tabs at 1440 and 390) found: coloured-left-edge tinted boxes on nearly every tab; chips and badges in excess, with a level shown twice; meters for judgements and gradient income bars; stat tiles holding one word; small uppercase labels; one repeated cadence (the Institutions tab repeats one four-row block for about 5,400 px); padding slips on Economics; copy slips ("armour" beside "armor", Title Case chips, one dash in a services line).
+
+PAGE-CURE acknowledged "WORDING TAKEN" at 16:52 UTC and is building the one-commit correction of GUARD-LINE's limit 3.
