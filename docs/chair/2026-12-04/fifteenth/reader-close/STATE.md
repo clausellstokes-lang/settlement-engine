@@ -17,7 +17,13 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   d4380d2d2, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642, HEADLINES 3032ef30c, CLOSE 2 8c207b559), and a trial join of
   the five made locally as unreferenced objects (textually clean). Finding 4 was sent by message during it.
 - Still to come: the joined tip itself (the chair's three checks: the files carried unchanged, the join's own units,
-  migrations 205..214 byte-equal).
+  migrations 205..214 byte-equal). The owner reopened the list (the chair, 02:48 UTC 2026-12-05): a third join will
+  follow, and the final confirm moves to it; PAGE-CURE's D-5, D-10a and D-10b, a new seat LIVE (the players' page
+  following the game master's saves) and FAITH-CURE's D-2 and D-4 come to this desk first.
+- LIVE at design stage (the chair's ruling of shape A and its amendment, 02:53 UTC): read on 3f263f5d4's chain by the
+  catalogue (rights, policies, views, row-type and whole-row functions, triggers, the chain's determinism) and by
+  behaviour (791 DM edits on 8 births: whether the served object moves when the edited value is not served); the
+  answer, point by point, sent by message about 03:16 UTC, one finding among it (sent by message).
 - Three findings were sent to the chair BY MESSAGE (rule 13), and later the answers the chair asked for by message only
   (the delta reads' particulars, the five older limits, the engine-service order, the wire's governing-power category,
   the owner's rename statement for stored default realm names); nothing of them is written here beyond what
@@ -68,4 +74,7 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   correctness limit; CL-5b's two cures agreed); 00:27-00:31 the import-road trace (no road; CL-5c a belt), sent.
   02:01-02:08 DELTA CL-5b (3f263f5d4) read: fingerprints, the corpus, K4, the window, AR-4r's chips, the two stamped
   lines reproduced; about 02:09 the word sent by message (STANDS; the two lines a named limit). About 02:18 the
-  chair's ruling on the two lines (NOT BUILT, final) agreed by message and recorded. Holding for the second join's tip.
+  chair's ruling on the two lines (NOT BUILT, final) agreed by message and recorded. 02:48 the reopened list
+  acknowledged by message; 02:53 LIVE's design and the chair's ruling received; 03:01-03:15 LIVE's design read (one
+  probe, one run at a time, then a small check of what the party link serves of a share's settings); about 03:16 the
+  answer sent by message. Holding for the second join's tip.
