@@ -358,15 +358,20 @@ otherwise; the readers' confirmation is at the third join):
 
 - **The guarantee:** on a players' page, the sentences of the defence card that are written for the game master
   are answered on the houses the page itself shows; two towns whose pages show the same houses print the same
-  sentences; where you show a house the sentence follows; where you hide it again the sentence goes. A line you
-  edited yourself prints as you wrote it.
+  sentences; where the owner shows a house the sentence follows; where he hides it again the sentence goes. A game
+  master's own edited line prints as he wrote it.
 - **As ruled:** display only. No new town changes (byte-equal on the 600 births of the measure), and your own page
   and the PDF are byte-equal. A standing test renders the whole players' page at rest for a fixed set of towns, so
   that a later change that forgets the rule fails.
 - **Ruled not a defect:** a game master who opens the criminal-structure block or the hooks tab on a players' page
   shows what those hold. The block's help text is queued for after the deploy (section 11).
-- [CHAIR: not built at 13:01 UTC on 2026-12-05 (ruled at 12:33 UTC; the seat's estimate was 3 to 4 hours). Its sha
-  is owed by PAGE-CURE; the security reader re-runs its own count on that sha.]
+- **Built** on `lane/guard-line-2026-12-05` at 064657d3a6, one commit. The builder's counts, on 600 births (200 at
+  the default dials, 200 with randomised priorities, 200 with the criminal dial at 60 to 100), the party link at
+  rest. On the players' page, for the four sentences, before → after: on a stamped page 155 → 0, 1 → 0, 0 → 0 and
+  0 → 0; on an unstamped page (section 10, item 36) 155 → 0, 1 → 0, 1 → 0 and 0 → 0. The players' Defense tab
+  changed in exactly 155 of the 600 towns. Births, your own tabs, the PDF's line and the gallery page are byte-equal
+  in 600 of 600. The test `tests/security/houseChosenClausesOnPlayersPage.test.jsx` passes 15 of 15, and six
+  deliberate breaks of the code each turn it red. [CHAIR: the security reader's re-run on its own corpus is owed.]
 
 ### 4.4 New at your asking: a party link that follows the game master's saves
 
@@ -462,35 +467,43 @@ makes. Each count is its builder's, on 600 births at the defaults.
   something today (the chair's ruling 4). It reaches the app's own chains; a chain a user defined prints as its
   author defined it. Towns naming a magical good that no row offers: 216 of 600 before the buy/hire rows below, 165
   with them, before the rule.
-  - **As built** (on 3bdd8d50e3, not yet committed), counted on 600 births at the buy/hire lane's first commit;
-    your page and the shared page at rest move alike. 238 of 600 towns change: the Exports column in 140 towns (194
-    entries); the chain cards in 390 towns (519 outputs); the price list in 101 towns (in 7 of them the same goods
-    in another order). The leading export changes in no town of the 600 and is held by a built case (Silbersteig
-    with the potion put first: the guide, the dossier, the PDF's summary and the cover all name "Medicinal herbs").
-    The earlier measure, before the build and before "ANY" (242 towns; 619 chain outputs and 172 exports), by the
-    family withheld: magic items 167, spellcasting 153, enchanting 136, magical entertainment 129, potions 104,
+  - **As built** (the rule is commit 0248f966a3; the lane's final is e32398b093), counted on 600 births at the
+    defaults with the buy/hire lane's last commit and the Bardic college's row (question 21) merged in, against the
+    same merge without the rule; your page and the shared page at rest move alike. 155 of 600 towns change: the
+    Exports column in 86 towns (121 entries); 174 chain cards (238 outputs); the price list in 65 towns (in 7 of
+    them the same goods in another order); "Local production" in 89 towns (101 entries). In the measure before the
+    final the leading export changed in no town of the 600; it is held by a built case (Silbersteig with the potion
+    put first: the guide, the dossier, the PDF's summary and the cover all name "Medicinal herbs"). The earlier
+    measure, before the build and before "ANY" (242 towns; 619 chain outputs and 172 exports), by the family
+    withheld: magic items 167, spellcasting 153, enchanting 136, magical entertainment 129, potions 104,
     identification 94, reagents 8.
   - **Ruling 4's named limit.** 0 cards and 0 lists are emptied. 62 cards in 58 towns, which the rule would have
     left empty, print as they did (Qingyuan, a village: herbalism, "Potions and elixirs"; Collecastra, a town:
-    alchemy; Weiba, a town: magical goods). Section 10, item 27.
+    alchemy; Weiba, a town: magical goods). The same at the lane's final. Section 10, item 27.
   - **A label that names two families: ruled "ANY"**, yours to overrule. A label of a class of trade stands where
     the town carries any part of the class. The measure, 600 births: "Alchemical trade (potions, reagents)" as an
     export, both parts sold in 48 towns, one part in 38 (13 and 25), neither in 3; "Arcane services
     (identification, enchanting)" as an export, both in 72, one in 26, neither in 19; "Alchemical products" as a
     chain's output, both in 6, one in 2, neither in 2. Under "ANY" the rule withholds 22 exports and 2 card outputs
-    (23 towns); under "EVERY" it would have withheld 86 and 4 (83 towns).
+    (23 towns); under "EVERY" it would have withheld 86 and 4 (83 towns). At the lane's final, by example: Fjordnes
+    and Krasnosk each sell one part of a class of two and keep the class; Rundbrücke sells neither part and loses
+    it.
   - **"LOCAL", ruled into the same rule.** A third list in the same place, "Local production" (the Economics tab
     and the PDF's list), printed magical goods no house offers in 109 of 600 towns, 123 entries (Silbersteig:
     "Potions and elixirs"; Kamalahalli, Nahrkarez and Palaioousa: "Spellcasting (minor)"). The same rule reaches it
     in the same commit: one family; "ANY" for a label of two; ruling 4's guard; each page read on its own record.
-  - **Named, not built** (the chair leans to a named limit for each; neither is ruled): the income row
-    "Spellcasting services" prints in 150 of 600 towns, and in 28 of them no row offers spellcasting; and the
-    price catalogue reads "Ritual components" as the good "Arcane reagents", so a town where no house offers
-    reagents can still print a price for "Arcane reagents". The second is older than the rule.
-  - [CHAIR: the lane's final commit ("PDF-CURE FINAL": the rule committed, the merge of the buy/hire lane's last
-    commit 1c1efc497, the cure of Novoichi's pinned figures) and its final counts re-taken there on the three
-    surfaces (the rule, "LOCAL" before → after, what is left by family, the "Spellcasting services" row's four
-    facts, the count of "Arcane reagents" prices) are owed by PDF-CURE; the seat's estimate is 16:30 UTC.]
+    At the lane's final the rule changes that list in 89 towns (101 entries).
+  - **Named, not built** (each a named limit: section 10, items 30 and 39): the income row "Spellcasting Services"
+    prints in 150 of 600 towns, and at the lane's final none of the 150 lacks a row offering spellcasting, so it
+    contradicts no line; and the price catalogue reads "Ritual components" as the good "Arcane reagents", so a
+    town where no house offers reagents can still hold a price for "Arcane reagents" (277 of 600 towns on the list
+    itself; the price section renders in 0 of the 600 at rest). The second is older than the rule.
+  - **The lane's final:** `lane/pdf-cure-2026-12-04` at e32398b093, pushed at 14:53 UTC on 2026-12-05, five commits
+    on 3bdd8d50e3: 0248f966a3, the rule (one family, "ANY", "LOCAL"); ec74e0dec9, the merge of the buy/hire lane's
+    last commit 1c1efc497; 88b8dd649c, the Services venture's pinned figures (Novoichi: 39 rows, 37 buyable);
+    b291c54b9e, the Bardic college's row (question 21); e32398b093, the "view as player" screen (below) and the
+    rule's audience (section 10, item 38). [CHAIR: what is left after the rule, by family and in "Local
+    production", at the final is not in the record; owed by PDF-CURE.]
 - **On a shared page**, by guarantee: these lines print nothing that page's own columns do not print. The security
   reader's runs on 600 shared pages: the Summary's "Exports:" line equals the page's export column in 600 of 600; the
   guide's leading export is the column's first item wherever the clause prints (526 of 526; 75 print none). On
@@ -502,7 +515,15 @@ makes. Each count is its builder's, on 600 births at the defaults.
   remedies". On route 4 (3bdd8d50e3), by its
   run on 600 births, 120 of them under a siege: the bought-in line names only a good of the list the page is handed
   (a withheld import 0 times; 34 siege lines name a good, each on the page's own list before the cut). Its word on
-  route 4: stands. [CHAIR: the security reader's read of the rule, with the Bardic college's row, is owed.]
+  route 4: stands. It read the lane's final (e32398b093) by its own run on 600 births; two of its four points are
+  here, and the other two are with the buy/hire rows and the "view as player" screen below. The rule: the owner's
+  answer and the player's answer differ in 0 of 4,223 magical labels; the rule's decision on a players' page reads no house
+  the page withholds; a players' page prints no trade entry, card output or price quote that the same town with
+  only its shown houses would not print (382 towns compared; 0); a house hidden again prints as at rest (0
+  differ); no players' page, and no PDF, reaches the owner's answer. Its word on the rule: stands. The Bardic
+  college's row (question 21): 257 "Illusion shows" rows on players' pages, 24 of them at a Bardic college, each
+  under a printed house with a row of its own (0 exceptions); 198 cards print "Magical entertainment", each where
+  the page offers the family (0 without). Its word: stands.
 
 **Hiring, and property, land and permits** (unit BH, the buy/hire seat, `lane/buy-hire-2026-12-05`). Eighteen new
 rows on the Services card and under the house that gives them, in the PDF's Services and Institutions chapters too.
@@ -578,9 +599,12 @@ veto.
   already offers one; prices; and a record of who owns what (section 11).
 - **On a shared page**, by guarantee: the rows are worked out from the record that page is built from. A house gives
   one of these rows only where the page already prints a row of that house's own under it, and a row from a house
-  the share veil covers never prints (the criminal houses are covered by default). [CHAIR: the security reader's read
-  of the lane at its last commit 1c1efc497 (BH-5, with BH-7's fallback) is owed; it was sent to it at 12:18 UTC on
-  2026-12-05.]
+  the share veil covers never prints (the criminal houses are covered by default). The security reader's word on
+  the lane as merged into the magic-shop lane's final (e32398b093): stands. Against the buy/hire lane's last commit
+  1c1efc497, the rows' reader, its seat file, the Services tab and both PDF sections are byte-equal; the rows'
+  table differs only by the Bardic college as one more bearer (question 21), and the Institutions tab only by the
+  preview's audience (below). [CHAIR: the reader's own read of the lane at 1c1efc497 (the record's entry of 13:21
+  UTC on 2026-12-05) is not yet folded in here.]
 - **On your own page**, the same guard (a house gives a new row only beside a row of its own) was put to a measure:
   where the guard alone costs any row more than 5 towns in a size, your page drops the guard and the players' page
   keeps it. Measured: the guard costs one row on your page, "Thief hire", in 5 cities and 6 metropolises of 100;
@@ -591,8 +615,10 @@ veto.
   The low rates in the table above are therefore a missing bearer or a condition, not the guard.
 - **Your "view as player" screen** answered as a player on the Services tab and as the owner on the Institutions
   tab, so the preview showed more than a players' page prints (the security reader's measure: 5 rows of 583 over
-  120 towns, never fewer). No player is served by that screen. Cured in this release: both tabs answer as a player
-  there, pinned by a test. [CHAIR: its commit and the test's count are owed with PDF-CURE's final.]
+  120 towns, never fewer). No player is served by that screen. Cured in this release (e32398b093, the lane's
+  final): both tabs answer as a player there. A test holds it on the town Víkvik, where your view lists "Land
+  claims" on both tabs and the preview on neither; with the cure deliberately broken the test turns red. The
+  security reader's re-run on 600 towns: 0 rows differ from a players' page (it was 5 of 583).
 
 ### 4.6 The culture fixes carried in this release
 
@@ -666,7 +692,7 @@ culture as the genre's own. Section 10, items 23 and 24; section 11.
 
 You asked whether the town's text notices a house forced into another tier or into an implausible place, and then
 "And what about combinations of forces and exclude?", with the bar "a good enough scenario rather than perfect".
-Two measures, nothing built for them: 1,400 births with one house forced, and 384 births with forces and excludes
+Two measures first: 1,400 births with one house forced, and 384 births with forces and excludes
 combined (the FAITH seat; seeds forced2-<set>-<i>).
 
 - **Nothing breaks.** No birth fails and no card comes out empty in either measure (0 of 1,400; 0 of 384). The
@@ -679,20 +705,25 @@ combined (the FAITH seat; seeds forced2-<set>-<i>).
   (87 of 90; the other 3 are a Shipyard the world refused).
 - **Where you are told, by your ruling of 2026-12-05** ("It's appropriate in the configuration but not the actual
   dossier"): in the panel where you require and exclude houses, before you generate, and nowhere on the dossier.
-  Beside a house both required and excluded: "Required and excluded: it will be placed." Beside a required house
-  the configuration already knows the world refuses: "This world has no working magic: it will not be placed."
-  Where only the birth can know (sea access left to chance) nothing is printed in advance. The dossier keeps only
-  the "YOU" badge. [CHAIR: commits, final wordings and pins owed with FORCED-A BUILT; if it misses its box the note
-  lands after the deploy and this bullet says so.]
+  The notes print as one list under the panel's help line. For a house both required and excluded: "<house>:
+  required and excluded, it will be placed." For a required house the configuration already knows the world
+  refuses: "<house>: this world has no working magic, it will not be placed." Where only the birth can know (sea
+  access left to chance) nothing is printed in advance. The dossier keeps only the "YOU" badge, and the dossier of
+  a town with a house both required and excluded prints no such line, on your page or the players' page. Built at
+  547b9f8a15 (the note), after b33db5ebe5 and fd72f29de2 (the help line); three deliberate breaks of the code each
+  turn its tests red. [CHAIR: the push, the lint result and the reader's word owed with FORCED-A BUILT.]
 - **A new help line in that panel**: "A house you require is placed as asked, unless the world's rules refuse it.
   The town's other text may not mention it, a house forced below its usual size keeps its own description, and two
-  houses that normally exclude each other both stay." [CHAIR: final wording owed with FORCED-A BUILT.]
+  houses that normally exclude each other both stay."
 - **A forced house with its neighbours excluded** (a Cathedral with every parish church excluded): both hold, and
   the viability card says so ("missing: Parish churches").
 - **What stays wrong, by name**: section 10, items 31 to 37. None occurs in a town born at the defaults with no
   house forced or excluded (0 of 600 on each of the four families measured).
-[CHAIR: the thorp burial-ground line beside a forced church: cured in this release only if its measure moves 0
-births; otherwise it joins item 32.]
+- **A church forced into a thorp**: the thorp's burial-ground line beside a church you required is cured in this
+  release (67f28665bd). 0 births moved on the four populations of its gate (Create 600, golden 525, fence 360,
+  hooks 60); 0 printed lines moved on the 600 ordinary towns, on your page and the players' page; the two forced
+  example towns were wrong before and right after. [CHAIR: its push and the reader's word owed with FORCED-A
+  BUILT.]
 - **The services and goods switches, found by this measure, older than this release and in production today.** A
   service switched off came back whenever it was its house's only row (19 of 30 ordinary towns: "Hospitality" at
   Dwellings in every thorp, hamlet and village; "Full accommodation" at the inn district in 4 of 5 cities). A good
@@ -787,10 +818,10 @@ its lane; the figures are the seats' and are not final:
 - **From the dry run of the doors at the first join** (the chair's rulings for the last close): the hook total 2,145 →
   2,144, re-keyed by identity; the fence's hash, under its charter; the site-coherence row; seventeen hand pins,
   signed as one table, old → new with cause; the two rises you approved (section 6, item 4).
-- **One test's pinned count**: Novoichi's "34 buyable" → "32" in `tests/pdf/pdfCureServicesVenture.test.jsx` is
-  re-taken once the buy/hire rows print in that PDF (owed by PDF-CURE when it merges the buy/hire lane's last sha).
-  At that sha, 1c1efc497, it is six red arms, the only reds in the lane's run of the component and PDF tests (6 of
-  4,267).
+- **One test's pinned count**: Novoichi's Services pins in `tests/pdf/pdfCureServicesVenture.test.jsx` were
+  re-taken by the magic-shop lane once the buy/hire rows print in that PDF (88b8dd649c: 39 rows, 37 buyable; six of
+  six arms green). At the buy/hire lane's own last commit, 1c1efc497, they were six red arms, the only reds in that
+  lane's run of the component and PDF tests (6 of 4,267).
 - **The function fingerprints of 214 and 215**: re-taken on the joined tree, confirmed by the security reader, and
   given to you in the chat with step 2. At the second rehearsal 214's three fingerprints equal the figures of record.
 
@@ -996,20 +1027,23 @@ door); 214's three fingerprints equal the figures of record; the security tests 
 The third (12:01 UTC; FAITH-CURE's final alone on the line) found that one ruled conflict and nothing else; new
 towns move exactly where the council seating says it moved a seat (section 7).
 
-- [CHAIR: PDF-CURE's final sha ("PDF-CURE FINAL"): the magic shop's rule committed, its merge of the buy/hire lane's
-  last sha 1c1efc497, the cure of Novoichi's pinned figures and its final measure; the seat's estimate is 16:30 UTC
-  on 2026-12-05.]
-- [CHAIR: GUARD-LINE's sha (PAGE-CURE). The two re-key lanes' shas are in section 8.]
-- [CHAIR: the security reader's reads still owed: route 4, the rule, the buy/hire lane at 1c1efc497, the culture
-  tail's re-run on 9e99ec447a, its count on GUARD-LINE's sha, and its last confirm on the joined tree; and both
-  acceptance readers' last looks.]
+- **PDF-CURE is final, since the table above was written:** `lane/pdf-cure-2026-12-04` at e32398b093, pushed at
+  14:53 UTC on 2026-12-05, five commits on 3bdd8d50e3: 0248f966a3 (the magic shop's rule), ec74e0dec9 (the merge of
+  the buy/hire lane's last commit 1c1efc497), 88b8dd649c (the Services venture's pinned figures, Novoichi),
+  b291c54b9e (the Bardic college's row), e32398b093 (the "view as player" screen and the rule's audience). Its
+  final measure is in section 4.5. Read by the security reader at that commit: the rule, the Bardic college's row,
+  the "view as player" screen and the merge of the buy/hire lane all stand (section 4.5).
+- **GUARD-LINE is built, since the table above was written:** `lane/guard-line-2026-12-05` at 064657d3a6, one commit (section 4.3). The two re-key lanes' shas are in section 8.
+- [CHAIR: the security reader's reads still owed: its count on GUARD-LINE (064657d3a6), the two switch fixes
+  (TOGGLES), the configuration note and the burial-ground cure (FORCED-A), and its last confirm on the joined tree
+  after the third join; and both acceptance readers' last looks.]
 - [CHAIR: the third join's sha.]
 
 ## 10. Known limits, by name
 
 Each is true at the line's tip and, unless it says otherwise, is not cured in this release.
 
-1. **NL-1 · Magical services: cured in part.** What could be bought under "Magical services" and what the houses' descriptions, chains and exports said was sold came from three catalogues that did not read each other, and did not agree in 245 of 600 towns at the defaults. Production is the same. In this release the buy/hire rows add sellers, and the magic shop's rule is to print a magical good only where a house sells it (section 4.5): towns naming a magical good that no row offers, 216 of 600 before the buy/hire rows, 165 with them, before the rule. The rule as built changes 238 of 600 towns (section 4.5). What stays: other houses' descriptions that promise goods with no seller; the cards the rule would have emptied (item 27); and two things named and not built, on which the chair leans to a named limit and has not ruled: the income row "Spellcasting services" (150 of 600 towns, 28 of them with no row offering spellcasting), and a price for "Arcane reagents" that the price list can print, through "Ritual components", in a town where no house offers reagents. [CHAIR: what is left after the rule, by family, with the two rulings and their counts; owed by PDF-CURE with its final sha and final measure.]
+1. **NL-1 · Magical services: cured in part.** What could be bought under "Magical services" and what the houses' descriptions, chains and exports said was sold came from three catalogues that did not read each other, and did not agree in 245 of 600 towns at the defaults. Production is the same. In this release the buy/hire rows add sellers, and the magic shop's rule is to print a magical good only where a house sells it (section 4.5): towns naming a magical good that no row offers, 216 of 600 before the buy/hire rows, 165 with them, before the rule. The rule at the lane's final changes 155 of 600 towns (section 4.5). What stays: other houses' descriptions that promise goods with no seller; the cards the rule would have emptied (item 27); and two things named and not built: the income row "Spellcasting Services" (150 of 600 towns; at the lane's final none of them lacks a row offering spellcasting; item 39), and a price for "Arcane reagents" that the price list can hold, through "Ritual components", in a town where no house offers reagents (item 30). [CHAIR: what is left after the rule, by family, with the two rulings and their counts; owed by PDF-CURE with its final sha and final measure.]
 2. **NL-3 · The PDF's foot of page.** Cards at the foot of a PDF page can be overprinted and unreadable. Production is the same or worse; the cure is the PDF's page layout.
 3. **NL-4 · An abandoned house's keeper** still appears in a relationship or hook line that presumes live trade (2 clear cases of 610). The cure is at birth.
 4. **NL-5 · The resilience band** still counts the record's export list where the page prints a recounted one (5 towns either way of 600). The economy desk's half is cured (AR-2b).
@@ -1038,17 +1072,19 @@ Named on 2026-12-05:
 24. **Church and parish words** remain in 147 of 250 non-European towns outside the house descriptions (the income line, some services, faction lines, the arrival scene and other prose). The figure was taken before the culture tail and is restated with it (section 4.6). If the tail is not joined, the house descriptions keep their church words too (question 16).
 25. **Three defence sentences on the players' page** (D-13b's measure). On the players' page, three defence sentences (how the town would meet a raid, how its law answers offenders, and the state of public order) are worded from the town's full record. In about 1 town in 100 they read harsher or calmer than the houses the page shows would suggest. They name nothing the page hides. The chair's ruling of 2026-12-05, yours to overrule: they stay, because worded from the shown houses alone they would say things false of the town. After the deploy: one question for you with the stability line's switch (limit 10). Settled on the security reader's read at 12:14 UTC on 2026-12-05, in the record's words: the three defence sentences stay on the owner's draw; the reader has read the banks whole and no wording is chosen by a withheld house or carries a withheld name (3,556 of 3,556 equal; 0 of 2,362 withheld names). The game master's fields beside them are cured by GUARD-LINE (section 4.3) and are not part of the limit.
 26. **A seated councillor's position line** (found with D-4; it stood before it). A person who holds a seat on a town's governing body can still show, on the people card, a position or constraint line written for someone below a senior post (for example: "Skill without a senior post leaves the caster at the mercy of whoever decides who may cast."). Measured on 126 cards over 600 towns at the defaults; the line carried the same before the council fix (116). The PDF prints neither line. After the deploy: one reader for the two fields.
-27. **A card the magic shop's rule would have emptied** (the chair's ruling 4). The rule never empties a card or a list that prints something today. So 62 cards in 58 of 600 towns print as they did, naming a magical good that no house in the town sells (Qingyuan, a village: herbalism, "Potions and elixirs"; Collecastra, a town: alchemy; Weiba, a town: magical goods). 0 cards and 0 lists are emptied. The count is re-taken at the lane's final measure (section 4.5).
+27. **A card the magic shop's rule would have emptied** (the chair's ruling 4). The rule never empties a card or a list that prints something today. So 62 cards in 58 of 600 towns print as they did, naming a magical good that no house in the town sells (Qingyuan, a village: herbalism, "Potions and elixirs"; Collecastra, a town: alchemy; Weiba, a town: magical goods). 0 cards and 0 lists are emptied. The count stands at the lane's final measure (section 4.5).
 28. **"Land claims" in a thorp, on your page only** (BH-7). In 40 thorps of 100 the row stands under Subsistence farming, which prints no row of its own, so the row shows on your page and not on the players' page. In a hamlet or a village the two pages agree (86 and 73 of 100).
 29. **A renamed person's possessive in a sentence with no id** (the rename work's ruled limit K12-S7, met on a possessive since AR-24). After a person's bracketed role is dropped, a sentence the record stores with no id moves whole or stays as born. One stays as born with the role still in a possessive: "Saburo Lin and Masao Deng (the warehouse factor) are teacher and heir. Saburo Lin has begun teaching Masao Deng the warehouse factor's methods as the tavern keeper's own." (section 8).
-30. **"Arcane reagents" on the price list** (the chair's ruling of 2026-12-05, yours to overrule). In 277 of 600 towns at the defaults the Economics tab's price list quotes "Arcane reagents" where no house in the town offers reagents, the same on your page and the players' page. A price list says what a good costs here, not who sells it; the PDF prints no price list. After the deploy: price rows keyed to a seller. [CHAIR: one town and its printed line, verbatim, owed with PDF-CURE's final.]
+30. **"Arcane reagents" on the price list** (the chair's ruling of 2026-12-05, yours to overrule). In 277 of 600 towns at the defaults the Economics tab's price list holds "Arcane reagents" where no house in the town offers reagents, the same on your page and the players' page. One town: Erdenüüd (pdfcure-thorp-2), where the price list's exports read "Fuel and charcoal, Arcane reagents". The 277 is counted on the list itself, not on printed pages: with no campaign the tab prints the price section only where a quote moves, and it renders in 0 of the 600 at rest; the PDF prints none. A price list says what a good costs here, not who sells it. After the deploy: price rows keyed to a seller.
 31. **A house forced below its usual size keeps its own description** (the forced-house measure of 2026-12-05). A catalogue description names its own scale ("the city's…") whatever the settlement. Two houses that normally exclude each other both stay when one is required (26 of 26). The help line says both.
 32. **Sentences that do not notice a forced or excluded house.** With a Garrison required, the Military power can still print "No watch or patrol stands here". With every watch excluded, a town can still print "Town watch; it enforces ordinances, manages disorder, and reports to the council." (4 of 9 such towns). With every house of worship excluded, a village can still speak of a church and a resident priest (4 of 9). With the Black market excluded, the trade chain's label "Black market (operational)" can remain. Curing the watch sentence changes how towns are born, so it lands after the deploy.
 33. **A required house stands even if its whole category is switched off** (87 of 90), and the page does not say the category switch lost.
 34. **Many required houses in a tiny settlement can name more people than its population** (3 of 27: a thorp of 6 with 10 named people and 17 houses; 0 of 12 unforced thorps and hamlets).
 35. **A requirement keyed for another tier still places the house** (12 of 12): a house required while the grid showed another tier is placed in whatever is born next, and the receipt does not record it. Placing a city's house in a town at your asking is the intended behaviour; the missing record is the limit.
-36. **A save written without its stamp** (the players' page defence card): [CHAIR: the unstamped-save limit's public wording, owed with GUARD-LINE BUILT: "a save written without its stamp prints the two defence descriptions as stored, answered only for the four clauses; the later view-time re-reads do not run on it."]
+36. **A save written without its stamp** (the players' page defence card). A save written without its stamp prints the two defence descriptions as stored, answered only for the four clauses; the later view-time re-reads do not run on it. A game master's own edited line prints as written on every page.
 37. **What a switch on a good still does not do.** A good switched off can still be named in local production and in the active trade chains (made here, not sold abroad), and switching a good off does not lower the odds of the houses that make it (a check that has never fired for a switch set on the screen; after the deploy, because it changes which houses a town gets). [CHAIR: add "and can still appear among the exports" if the goods piece of TOGGLES stays out.]
+38. **The PDF and the audience of the magic shop's rule** (section 4.5). The rule can answer for the owner or for a player. Your Economics tab asks as the owner. The PDF's three trade lists always answer as a player, also in your own PDF. It changes nothing today: the two answers differ in 0 decisions over every magical label of the 600 towns measured, and a player's answer is the safe side. After the deploy: your own PDF answers as the owner (section 11).
+39. **The "Spellcasting Services" income row.** The Economics tab's Income Sources lists "Spellcasting Services" in 150 of 600 towns, with a percentage on it in 150 of 150. It is written when the town is born, where the magic priority is 35 or more, the place is a town or larger and it holds a spellcasting house. The players' page prints it in 150 of 600 too. At the lane's final none of the 150 lacks a row offering spellcasting, so the row contradicts no line.
 
 Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6** (a no-gate sentence beside a walls line; cured as AR-5b), the raw "Active threat:" key on your own page (cured as AR-25c), and the line saying one kind governs beside a ruling three that seats nobody of that kind (new on this line; cured as D-1, with D-4). NL-7 was never opened (AR-7b built).
 
@@ -1076,12 +1112,21 @@ Struck in this close: **NL-2** (mentors; cured as AR-24, question 2) and **NL-6*
   (`NPC_STRUCTURE.magic__stable__subordinate`; section 7); the help text of the criminal-structure block, for a game
   master who opens it to players (section 4.3); one reader for a seated holder's position and constraint lines
   (limit 26); the price catalogue's mapping of "Ritual components" to "Arcane reagents", and the income row
-  "Spellcasting services", if each is ruled a named limit (section 4.5; limit 1); the one question on the three
+  "Spellcasting Services", if each is ruled a named limit (section 4.5; limit 1); the one question on the three
   defence sentences, with the stability line's switch (limits 10 and 25); the fault in the test harness by which the
   checks that run a corpus of towns collide when two worktrees run them at once (suspected and unproven: the
   worktrees' shared `node_modules/.vite`); your soak redo, which this release does not hold (question 17); and the
   first part of the work on what the players' page is served, whose list grew on the security reader's later notes
   and is held by message (question 13).
+- **The odds check on a good switched off** (limit 37): a good switched off on the screen never lowers the odds of
+  the houses that make it, because the two checks that should do it have never fired for a switch set on the
+  screen. The cure changes which houses a town gets.
+- **The watch sentence** (limit 32): the governing power's sentence about the watch does not notice a watch you
+  excluded or a garrison you required. The cure changes how towns are born.
+- **A narrower read for the trade lists**: the trade lists' magic rule reads more of the town than it needs; a
+  narrower read (10 to 15 lines).
+- **The PDF's owner audience** (limit 38): the three trade lists of your own PDF answer as the owner, as your
+  Economics tab does. It changes nothing today.
 - **The acceptance reads' queues** (not stops): church and parish words in stored prose, "Lord Burgomaster", the Overview's cathedral, a city called a village, druids, "sacramental services", Old-World food and animals in Mesoamerican towns, adventurers' guilds, past tense in the Tensions panel, magic-adjacent lines with magic off, "Healing (N)" over burial and rites, culture-foreign titles, a council of one, history hooks in the present, grammar, "Thorpe" and "thorp", duplicate items, a founding fragment, "Exile Return", a blended disasters grade, charter-hall genre, small implausibilities, a players' honorific that loses its gender, and sameness (sentences that print in two or more towns); single-town notes: Novoichi's "It gets all its work could yield", Palaiopetra's "Care for the sick is short".
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
