@@ -103,6 +103,25 @@ done < "$SHAS"
 # register is restored and the join STOPS. The § commit itself is docs-only, the builder's, before this step.
 D=100
 clean
+# THE TWO GENERATED INPUTS FIRST (rehearsal 6, proven: the observed-shape register records its execution inputs, the soak
+# distillate among them; a distillate re-made AFTER that door reds its provenance drift classifier). So the landing town and
+# the soak prior are re-derived ONCE, right after every merge and pick and BEFORE every door that reads src/, each its own
+# commit; doors.sh step 1 then only checks them. Their diffs (by leaf; by dimension family) go into the join report.
+LF=src/components/home/landingFixture.js
+LF_SEED=$(grep -oE '"seed": *"[^"]+"' "$LF" | head -1 | sed -E 's/.*"([^"]+)"$/\1/')
+LF_WEEKS=$(grep -oE '"weeks": *[0-9]+' "$LF" | head -1 | grep -oE '[0-9]+$')
+LF_TYPE=$(grep -oE '"settType": *"[^"]+"' "$LF" | head -1 | sed -E 's/.*"([^"]+)"$/\1/')
+cp "$LF" "$SCRATCH/landingFixture.before.js"
+step $((D - 2)) landing-fixture node scripts/generate-landing-fixture.mjs --seed "$LF_SEED" --weeks "$LF_WEEKS" --type "$LF_TYPE" --emit || exit 1
+[ -n "$(git status --porcelain -- "$LF")" ] && git commit -q -m "chore(generated): the landing page's stored town re-derived by its own door at the third join (seed $LF_SEED; its diff by leaf in the join report for the owner's veto)
+
+$TRAILER" -- "$LF"
+DIST=src/domain/data/intentAtlas.distillate.json; cp "$DIST" "$SCRATCH/intentAtlas.distillate.before.json"
+step $((D - 1)) intent-atlas-distillate node scripts/distill-intent-atlas.mjs || exit 1
+[ -n "$(git status --porcelain -- "$DIST")" ] && git commit -q -m "chore(generated): the intent atlas distillate re-made by its documented default run at the third join (an input of the engine bundle; its diff by dimension family in the join report)
+
+$TRAILER" -- "$DIST"
+clean
 alone; step $D observed-shape-readers node scripts/check-observed-shape-readers.mjs --write || exit 1
 [ -n "$(git status --porcelain)" ] && git commit -q -m "chore(registers): observed-shape readers by their own door at the third join
 
