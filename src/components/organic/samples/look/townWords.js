@@ -42,7 +42,7 @@ export function runsOf(tree) {
 export const ownRuns = (node) => (node?.c || []).filter(isRun);
 
 /** The text of a node or a list, its runs joined by a space. */
-export const textOf = (tree) => runsOf(tree).map((r) => r[0]).join(' ');
+export const wordsOf = (tree) => runsOf(tree).map((r) => r[0]).join(' ');
 
 export const hasFlag = (run, f) => (run[1] || '').includes(f);
 

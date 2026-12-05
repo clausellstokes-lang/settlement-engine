@@ -36,9 +36,9 @@ function tensionsOf(rs) {
   const items = [];
   for (let j = 0; j < rs.length; j++) {
     const r = rs[j];
-    if (hasFlag(r, 'b')) { items.push({ name: r[0], text: null, quote: null, by: null, parties: [] }); continue; }
+    if (hasFlag(r, 'b')) { items.push({ name: r[0], words: null, quote: null, by: null, parties: [] }); continue; }
     const cur = items[items.length - 1];
-    if (cur.text == null) { cur.text = r[0]; continue; }
+    if (cur.words == null) { cur.words = r[0]; continue; }
     if (hasFlag(r, 'i')) { cur.quote = r[0]; cur.by = rs[j + 1][0]; j += 1; continue; }
     cur.parties.push(r[0]);
   }
@@ -65,10 +65,10 @@ function eventsOf(rs) {
   let j = first;
   while (j < rs.length) {
     if (hasFlag(rs[j], 'i')) { closing.push(rs[j][0]); j += 1; continue; }
-    const ev = { name: rs[j][0], marks: [], text: null, date: [], era: null };
+    const ev = { name: rs[j][0], marks: [], words: null, date: [], era: null };
     j += 1;
     while (j < rs.length && hasFlag(rs[j], 'b')) { ev.marks.push(rs[j][0]); j += 1; }
-    ev.text = rs[j][0]; j += 1;
+    ev.words = rs[j][0]; j += 1;
     while (j < rs.length && hasFlag(rs[j], 'b')) { ev.date.push(rs[j][0]); j += 1; }
     ev.era = rs[j][0]; j += 1;
     items.push(ev);
@@ -90,7 +90,7 @@ function HistoryPage({ h }) {
         <SectionHead>{tensions?.head}</SectionHead>
         {tensions?.items.map((t, k) => (
           <Entry key={k} name={t.name}>
-            <p>{t.text}</p>
+            <p>{t.words}</p>
             {t.quote && (
               <div className="lk-history-voice">
                 <p className="lk-i">{t.quote}</p>
@@ -124,7 +124,7 @@ function HistoryPage({ h }) {
             return (
               <Entry key={k} name={ev.name} word={kind} margin={margin} className="lk-history-annal"
                 particulars={scale && <span className="lk-history-scale">{scale}</span>}>
-                <p>{ev.text}</p>
+                <p>{ev.words}</p>
               </Entry>
             );
           })}

@@ -105,11 +105,9 @@ function buildIndex() {
 
 function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-// UPDATE_ORGANIC_SAMPLES_ONLY=<prefix> re-mints only the ids that start with it (an author working on one look sample).
-const ONLY = process.env.UPDATE_ORGANIC_SAMPLES_ONLY || '';
 if (UPDATE) {
   mkdirSync(DIR, { recursive: true });
-  for (const s of SAMPLES) if (s.id.startsWith(ONLY)) writeFileSync(resolve(DIR, `${s.id}.html`), buildDoc(s));
+  for (const s of SAMPLES) writeFileSync(resolve(DIR, `${s.id}.html`), buildDoc(s));
   writeFileSync(resolve(DIR, 'index.html'), buildIndex());
 }
 

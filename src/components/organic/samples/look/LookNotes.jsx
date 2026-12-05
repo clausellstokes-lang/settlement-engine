@@ -26,7 +26,7 @@ export function notesOf(printed) {
   const aiText = aiRest.filter((r) => r !== aiHint).map((r) => r[0]);
   return {
     dm: { label: dmLabel[0], hint: dmHint?.[0] },
-    ai: { label: aiLabel[0], text: aiText, hint: aiHint?.[0] },
+    ai: { label: aiLabel[0], words: aiText, hint: aiHint?.[0] },
     chronicle: { lines: printed.chronicle.map((r) => r[0]) },
   };
 }
@@ -43,7 +43,7 @@ function NotesPage({ n, labels, name }) {
         <SectionHead id="lk-notes-ai">{labels.ai_notes}</SectionHead>
         <p className="lk-notes-label" id="lk-notes-ai-label">{n.ai.label}</p>
         <textarea className="lk-feint lk-notes-field" aria-labelledby="lk-notes-ai-label" placeholder={PLACEHOLDER.ai} rows={8} />
-        <div className="lk-prose lk-detail lk-notes-text">{n.ai.text.map((t, k) => <p key={k}>{t}</p>)}</div>
+        <div className="lk-prose lk-detail lk-notes-text">{n.ai.words.map((t, k) => <p key={k}>{t}</p>)}</div>
         {n.ai.hint && <p className="lk-notes-hint">{n.ai.hint}</p>}
       </section>
       <section className="lk-block lk-notes-chronicle" aria-labelledby="lk-notes-chronicle">

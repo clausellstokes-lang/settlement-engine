@@ -27,7 +27,6 @@ const sentence = (r) => !!r && /\.$/.test(T(r)) && T(r).includes(' ');
  * live tab prints after the place of Economic Flows (EconomicsTab.jsx :: craftReasonLine, drawn under the flows; a town
  * without flows keeps it in the run list after the food lines).
  */
-const TERRAIN_MARKED = { city: ['Clay and raw materials', 'Precious metal veins'], thorp: [] };
 const AFTER_FLOWS = { city: 0, thorp: 1 };
 
 /** The tab's flat runs, cut at its section heads; the "?" pill's words kept with its head, the fold glyphs dropped. */
@@ -64,11 +63,11 @@ function incomeOf(runs) {
   for (let i = 0; i < runs.length; i++) {
     const r = runs[i];
     if (B(r) && NUM.test(T(r)) && T(runs[i + 1]) === '%') {
-      const row = { figure: T(r), unit: '%', word: null, name: null, desc: null };
+      const row = { figure: T(r), unit: '%', word: null, name: null, about: null };
       i += 2;
       if (B(runs[i]) && B(runs[i + 1]) && !NUM.test(T(runs[i + 1]))) { row.word = T(runs[i]); i++; }
       row.name = T(runs[i]);
-      if (runs[i + 1] && !B(runs[i + 1]) && !I(runs[i + 1])) { row.desc = T(runs[i + 1]); i++; }
+      if (runs[i + 1] && !B(runs[i + 1]) && !I(runs[i + 1])) { row.about = T(runs[i + 1]); i++; }
       rows.push(row);
       continue;
     }
@@ -77,7 +76,7 @@ function incomeOf(runs) {
   return { rows, closing };
 }
 
-function tradeOf(runs, marked) {
+function tradeOf(runs) {
   const t = { exports: null, imports: null, keyLine: null, emptyImports: null, need: null, posture: null, local: null };
   const local = runs.findIndex((r) => B(r) && T(r) === 'Produced locally');
   const body = local < 0 ? runs : runs.slice(0, local);
@@ -94,7 +93,7 @@ function tradeOf(runs, marked) {
       t.need = { label: T(r), items, stop: T(body[j]) === '.' ? '.' : null };
       i = T(body[j]) === '.' ? j : j - 1; list = null; continue;
     }
-    if (list) list.items.push({ name: T(r), mark: list.label === 'Imports' && marked.includes(T(r)) ? '*' : null });
+    if (list) list.items.push({ name: T(r), mark: null });
   }
   if (local >= 0) t.local = { label: T(runs[local]), items: runs.slice(local + 1).map(T) };
   return t;
@@ -125,7 +124,7 @@ function flowsOf(sec) {
   const runs = sec.runs;
   const f = { head: sec.head, pill: sec.pill, filters: [], groups: [{ label: null, rows: [] }], closing: null };
   let i = 0;
-  for (; i < runs.length && /\(\d+\)$/.test(T(runs[i])); i++) f.filters.push({ text: unglyph(T(runs[i])), on: B(runs[i]) });
+  for (; i < runs.length && /\(\d+\)$/.test(T(runs[i])); i++) f.filters.push({ words: unglyph(T(runs[i])), on: B(runs[i]) });
   const chainAt = (k) => B(runs[k]) && B(runs[k + 1]) && B(runs[k + 2]) && B(runs[k + 3]) && FIELD.includes(T(runs[k + 3]));
   const serviceAt = (k) => B(runs[k]) && B(runs[k + 1]) && runs[k + 2] && !B(runs[k + 2]) && B(runs[k + 3]) && /:$/.test(T(runs[k + 4]));
   const lastItalic = I(runs[runs.length - 1]) ? runs.length - 1 : -1;
@@ -154,7 +153,7 @@ function flowsOf(sec) {
     if (T(r) === 'Contributes to' && row) {
       row.extra.push({ kind: 'share', parts: runs.slice(i, i + 5).map(T) }); i += 5; continue;
     }
-    if (row) row.extra.push({ kind: I(r) ? 'italic' : 'plain', text: T(r) });
+    if (row) row.extra.push({ kind: I(r) ? 'italic' : 'plain', words: T(r) });
     i++;
   }
   return f;
@@ -179,7 +178,7 @@ export function economicsOf(townId, state) {
   const out = { name: town.record.name, head: headOf(secs[0].runs), blocks: [] };
   for (const sec of secs.slice(1)) {
     if (sec.head === 'Income Sources') out.blocks.push({ kind: 'income', head: sec.head, ...incomeOf(sec.runs) });
-    else if (sec.head === 'Trade Profile') out.blocks.push({ kind: 'trade', head: sec.head, ...tradeOf(sec.runs, TERRAIN_MARKED[townId]) });
+    else if (sec.head === 'Trade Profile') out.blocks.push({ kind: 'trade', head: sec.head, ...tradeOf(sec.runs) });
     else if (sec.head === 'Food Security') out.blocks.push({ kind: 'food', head: sec.head, ...foodOf(sec.runs) });
     else if (sec.head.startsWith('Economic Flows')) out.blocks.push({ kind: 'flows', ...flowsOf(sec) });
     else out.blocks.push({ kind: 'shadow', ...shadowOf(sec, []) });
@@ -213,7 +212,7 @@ function IncomeAccount({ b, state, total = 'alone' }) {
   const sum = b.rows.reduce((a, r) => a + Number(r.figure), 0);
   const rows = b.rows.map((r, k) => ({
     name: <>{r.name}{r.word && <> <ClerksWord>{r.word}</ClerksWord></>}</>,
-    note: r.desc, figure: figures[k],
+    note: r.about, figure: figures[k],
   }));
   return (
     <Account unit={b.rows[0]?.unit} rows={rows} closing={b.closing}
@@ -227,7 +226,7 @@ function Trade({ b }) {
       {b.exports && <Roll label={b.exports.label} items={b.exports.items} />}
       {b.imports && <Roll label={b.imports.label} items={b.imports.items} />}
       {b.emptyImports && <p className="lk-economics-line lk-i">{b.emptyImports}</p>}
-      {b.keyLine && <MarkKey marks={[['*', b.keyLine]]} />}
+      {b.keyLine && <p className="lk-key">{b.keyLine}</p>}
       {b.need && (
         <p className="lk-economics-line">
           <span>{b.need.label}</span> {b.need.items.map((t, k) => <span key={k}>{t}</span>)}{b.need.stop && <span>{b.need.stop}</span>}
@@ -269,7 +268,7 @@ function flowRow(r) {
         {r.Outputs.length > 0 && <CommaLine items={r.Outputs} />}
         {r.extra.map((x, k) => (x.kind === 'share'
           ? <p key={k} className="lk-economics-share"><span>{x.parts[0]}</span> <strong>{x.parts[1]}</strong> <span>{x.parts[2]}</span> <span>{x.parts[3]}</span><span>{x.parts[4]}</span></p>
-          : <p key={k} className={x.kind === 'italic' ? 'lk-economics-rownote lk-i' : 'lk-economics-rownote'}>{x.text}</p>))}
+          : <p key={k} className={x.kind === 'italic' ? 'lk-economics-rownote lk-i' : 'lk-economics-rownote'}>{x.words}</p>))}
       </>
     ) : null,
   };
@@ -281,8 +280,8 @@ function Flows({ b }) {
     <>
       <p className="lk-economics-filters">
         {b.filters.map((f) => (
-          <a key={f.text} href={`#flows-${slug(f.text)}`} aria-current={f.on ? 'true' : undefined}
-            className={f.on ? 'lk-economics-filter is-on' : 'lk-economics-filter'}>{f.text}</a>
+          <a key={f.words} href={`#flows-${slug(f.words)}`} aria-current={f.on ? 'true' : undefined}
+            className={f.on ? 'lk-economics-filter is-on' : 'lk-economics-filter'}>{f.words}</a>
         ))}
       </p>
       {b.groups.map((g, k) => (
@@ -336,7 +335,7 @@ export default function LookEconomics({ townId, state = 'owner' }) {
   const flows = !e.blocks.find((b) => b.kind === 'flows')?.empty;
   const shadow = e.blocks.some((b) => b.kind === 'shadow');
   const criminal = income?.rows.some((r) => r.word);
-  const marked = trade?.imports?.items.some((it) => it.mark);
+  const marked = !!trade?.keyLine;
   return (
     <SampleSheet title={`S3 ${townId} ${state}`}>
       <SampleNote title={`S3 · Economics · ${e.name} (${townId}), ${owner ? 'the owner’s page' : 'the players’ page (stamped)'}`}>
@@ -345,7 +344,7 @@ export default function LookEconomics({ townId, state = 'owner' }) {
         {owner
           ? <p>Income Sources is an account: the “%” printed beside each figure today is set once, as the head of the figure column;{criminal ? ' “Criminal” is a clerk’s word beside its row’s name;' : ''} under the double rule, the sum of the printed figures, the figure alone (the word “Total” is shown below as a vetoable form).</p>
           : <p>Income Sources is an account with its unit line under the head and no total. Its shares are computed in the sample from the live figures of the rows this page prints, in whole numbers summing to 100 (largest remainder, townWords.js :: wholeShares): the live helper comes from the FIGURES lane (lane/figures-2026-12-05); this sample computes its own.</p>}
-        <p>{trade?.local ? 'Exports, imports and local produce are rolls.' : 'Exports and imports are rolls; this thorp prints no local produce, so that roll is absent.'}{marked ? ' The live tab draws the imports its terrain cannot produce in red, keyed “Terrain cannot produce”; here they carry an asterisk with that key (which goods: read from the live tab’s shot of this town, as the frozen runs do not say).' : ''} The live tab marks re-exported transit goods in blue with the key “Blue = re-exported transit goods”; neither sample town has transit goods, so no dagger appears in either roll. The key in both forms is shown below.</p>
+        <p>{trade?.local ? 'Exports, imports and local produce are rolls.' : 'Exports and imports are rolls; this thorp prints no local produce, so that roll is absent.'}{marked ? ' The live tab draws the imports its terrain cannot produce in red, keyed “Terrain cannot produce”; the frozen runs do not record which imports those are, so none is marked here and the key line stands as the live tab prints it (the fixture tool can keep the mark when the owner wants it).' : ''} The live tab marks re-exported transit goods in blue with the key “Blue = re-exported transit goods”; neither sample town has transit goods, so no dagger appears in either roll. The key in both forms is shown below.</p>
         <p>Food Security is an account, “lbs/day” once in its head, a single rule setting the need apart from what comes in.</p>
         {flows
           ? <p>Economic Flows is a schedule (entries on a phone), in two parts as the live tab prints them: the flows, then the “Service economy” group. A column has a head only where the runs give a label (From, Via, Outputs); a service’s “Via:” is set in the Via column. The filter words are plain-word tabs, the one shown underlined. The “Contributes to” lines and the sentences stay with their row, under its outputs.</p>

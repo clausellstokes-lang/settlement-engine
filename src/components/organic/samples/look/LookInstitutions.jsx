@@ -1,6 +1,6 @@
 import { LookPage, SampleSheet, SampleNote, InfoPill, GroupLabel, Entry, MarkKey } from './LookPrimitives.jsx';
 import { slugify } from '../../../../kernel/slugify.js';
-import { TOWNS, nodeOf, nodesOf, ownRuns, runsOf, textOf } from './townWords.js';
+import { TOWNS, nodeOf, nodesOf, ownRuns, runsOf, wordsOf } from './townWords.js';
 
 /**
  * S2 · INSTITUTIONS (the LOOK SAMPLES seat, 2026-12-05). Every house an entry: its name a bold lead-in and a link, its kind
@@ -18,25 +18,25 @@ const slug = (s) => slugify(s);
 function houseOf(card) {
   const own = ownRuns(card).map((r) => r[0]);
   const status = nodeOf(card.c, 'institution-status');
-  const desc = nodeOf(card.c, 'institution-desc');
+  const about = nodeOf(card.c, 'institution-desc');
   const voice = nodeOf(card.c, 'card-voice');
   const face = nodeOf(card.c, 'institution-face');
   const backs = nodeOf(card.c, 'institution-backs');
   const services = nodeOf(card.c, 'institution-services');
-  const faceLabel = face ? textOf(nodeOf(face.c, 'institution-face-label')) : null;
+  const faceLabel = face ? wordsOf(nodeOf(face.c, 'institution-face-label')) : null;
   const faceRest = face ? ownRuns(face).map((r) => r[0]) : [];
   return {
     name: own[0], kind: own[1], stripe: card.bl || null,
-    status: status ? textOf(status) : null,
-    desc: desc ? textOf(desc) : null,
+    status: status ? wordsOf(status) : null,
+    about: about ? wordsOf(about) : null,
     voice: voice ? {
       quote: ownRuns(voice).map((r) => r[0]).join(' '),
-      by: textOf(nodeOf(voice.c, 'card-voice-by')),
+      by: wordsOf(nodeOf(voice.c, 'card-voice-by')),
       dm: nodeOf(voice.c, 'card-voice-dm') ? runsOf(nodeOf(voice.c, 'card-voice-dm')).map((r) => r[0]) : null,
     } : null,
     face: face ? { label: faceLabel, person: faceRest[0], rest: faceRest.slice(1).join(' ') } : null,
     backs: backs ? { label: ownRuns(backs)[0]?.[0], names: ownRuns(backs).slice(1).map((r) => r[0]) } : null,
-    services: services ? { label: ownRuns(services)[0]?.[0], names: nodesOf(services.c, 'institution-service').map(textOf) } : null,
+    services: services ? { label: ownRuns(services)[0]?.[0], names: nodesOf(services.c, 'institution-service').map(wordsOf) } : null,
   };
 }
 
@@ -47,9 +47,9 @@ export function institutionsOf(tree) {
   const cards = (n) => (n ? n.c.filter((x) => !Array.isArray(x) && x.k === 'institution-card').map(houseOf) : []);
   const fabricCards = fabric ? nodesOf(fabric.c, 'institution-card').map(houseOf) : [];
   return {
-    pill: header ? textOf(nodeOf(header, 'info-pill-text')) : null,
+    pill: header ? wordsOf(nodeOf(header, 'info-pill-text')) : null,
     houses: cards(stack),
-    fabric: fabric ? { head: textOf(nodeOf(fabric.c, 'institutions-fabric-heading')), houses: fabricCards } : null,
+    fabric: fabric ? { head: wordsOf(nodeOf(fabric.c, 'institutions-fabric-heading')), houses: fabricCards } : null,
   };
 }
 
@@ -65,7 +65,7 @@ function House({ h, form }) {
     <Entry id={`dossier-institution-${slug(h.name)}`} name={h.name} href={`#dossier-institution-${slug(h.name)}`}
       particulars={form === 'b' ? null : h.kind} margin={form === 'b' ? h.kind : null} word={h.status} stripe={stripe} lines={lines}
       className={form === 'b' ? 'lk-inst--b' : undefined}>
-      {h.desc && <p>{h.desc}</p>}
+      {h.about && <p>{h.about}</p>}
       {h.voice && (
         <>
           <p className="lk-i lk-inst-voice">{h.voice.quote} <span className="lk-inst-by">{h.voice.by}</span></p>

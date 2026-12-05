@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { slugify } from '../../../../kernel/slugify.js';
 import { LookPage, SampleSheet, SampleNote, SectionHead, GroupLabel, Fold } from './LookPrimitives.jsx';
-import { TOWNS, nodeOf, ownRuns, runsOf, textOf, hasFlag } from './townWords.js';
+import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js';
 
 /**
  * S5 · PEOPLE (the NPCs tab), the owner's page (the LOOK SAMPLES seat, 2026-12-05). Entries under group labels: each person
@@ -44,11 +44,11 @@ function personOf(node) {
   return {
     id: node.k.replace(/^#/, ''),
     name: runsOf(nodeOf(kids, 'button'))[0][0],
-    house: textOf(nodeOf(line?.c || [], 'npc-institution-door')),
+    house: wordsOf(nodeOf(line?.c || [], 'npc-institution-door')),
     dot: dot?.[0] ?? null,
     standing,
-    role: textOf(nodeOf(line?.c || [], 'npc-role')),
-    voice: voice ? { text: ownRuns(voice).map((r) => r[0]).join(' '), by: by ? textOf(by) : null } : null,
+    role: wordsOf(nodeOf(line?.c || [], 'npc-role')),
+    voice: voice ? { words: ownRuns(voice).map((r) => r[0]).join(' '), by: by ? wordsOf(by) : null } : null,
     items,
   };
 }
@@ -56,7 +56,7 @@ function personOf(node) {
 /** The live People tab, read from its outline into the blocks it prints, in its order. */
 export function peopleOf(tree) {
   const pill = nodeOf(tree, 'info-pill');
-  const out = { count: tree[0][0], head: tree[1][0], pill: pill ? textOf(nodeOf(pill.c, 'info-pill-text')) : null, groups: [] };
+  const out = { count: tree[0][0], head: tree[1][0], pill: pill ? wordsOf(nodeOf(pill.c, 'info-pill-text')) : null, groups: [] };
   for (const x of tree.slice(2)) {
     if (isRun(x)) continue;
     if (x.k === 'button') {
@@ -94,7 +94,7 @@ function Person({ p, open }) {
       <PersonLine p={p} />
       {p.voice && (
         <blockquote className="lk-people-voice">
-          <p className="lk-people-voice__text">{p.voice.text}</p>
+          <p className="lk-people-voice__text">{p.voice.words}</p>
           {p.voice.by && <p className="lk-people-voice__by">{p.voice.by}</p>}
         </blockquote>
       )}
