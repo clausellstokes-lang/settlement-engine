@@ -405,3 +405,20 @@ Done; CLOSE 2 takes this tip last at the join.
   `dossierStateProseProjection.contract`: +2 red, "census STALE", the base already 2 red on the shift register); the
   lighting census's file count (3996 stored; 4018 measured, this file 1 of the 22). The file's max-lines ceiling (800)
   held, not raised.
+
+## THE OWNER REOPENED THE LIST (2026-12-05: "fix those 10 before the release"): D-6, D-7, D-8 to this seat
+
+- D-6 PROPOSED, nothing built (to the chair 02:3x UTC): "(Failing: a failed venture.)" is a display fill
+  (`supplyStory.js :: ventureMarkText`), not stored; the birth stores only the kind, in the house's gap row line ("The
+  pottery is failing: no clay lies near and none is brought in."). A cure there reaches saved towns too. Readers keyed on
+  the words: `crisisStoppedRow.js` VENTURE_MARK, `journalPages.js` (the word before ":"); pins leftMarks, law8. Proposed:
+  "Failing: a venture going under." (recommended) / "... short of what it works." / "... still trading, not for long."
+- D-8 BUILT: DS-ECO-10's {good} reads the exports the page prints (`economyStateProse.js :: exportGoodAsPrinted`, the
+  posture call's own slot; every other {good} as it was). MEASURED over the 600: the two fills equal in 600 of 600, the
+  posture line on the tab desk and in print byte-equal in 600 of 600 (no birth's export passes the fill's lower-case shape
+  `bareCommonFill`, so the {good} lines are drawn in none today: the slot is latent). Test
+  `tests/domain/pdfCureExportGoodAsPrinted.test.js` on a constructed record (pdfcure-thorp-5 with exports "toll revenue",
+  "salt": the page prints "salt" alone, the posture reads limited): red on the base (the line named the toll revenue), green
+  after; mutants: the record's list read again (red), the slot not passed (red). No wording changed. Stored figure NAMED,
+  not refreshed: the wiring census's stamp of `economyStateProse.js` (census 2914d7d5a7c2). The walkers red at this tip are
+  the same 14 with and without D-8 (diffed).
