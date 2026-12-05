@@ -154,7 +154,7 @@ function SummaryTab({ settlement:r }) {
       r.arrivalScene?`\n> ${r.arrivalScene}`:'',
       `\n**${characterSentence(r)}**`,
       `\n**Power:** ${allFactions.slice(0,3).map(f=>`${f.faction} (${f.power}%)`).join(', ')}. ${ps?.stability||''}`,
-      `**Economy:** ${eco.prosperity||'?'} - ${eco.economicComplexity||''}.${prosperityInCrisis?` ${prosperityInCrisis}`:''} Exports: ${eco.primaryExports?.join(', ')||'none'}.${foodCanon.deficit>0?` Food deficit ${foodCanon.deficitPct}%.`:''}`,
+      `**Economy:** ${eco.prosperity||'?'} - ${eco.economicComplexity||''}.${prosperityInCrisis?` ${prosperityInCrisis}`:''} Exports: ${exportsAsPrinted(r).join(', ')||'none'}.${foodCanon.deficit>0?` Food deficit ${foodCanon.deficitPct}%.`:''}`,
       `**Defense:** ${dp.readiness?.label||'Unknown'}`,
       `\n**Key NPCs:**`,...topNPCs.map(v=>{
         const traits=normalizeNpcTraits(v).filter(t=>t.visibility!=='gm').slice(0,4).map(t=>`${t.label}: ${t.value}`).join('; ');
@@ -419,4 +419,5 @@ export default React.memo(SummaryTab);
 // import sits here, not at the head, so the line-keyed prose-numerics register's rows above stay put.
 import { crisisHookFor } from '../../domain/crisis/crisisHooks.js';
 import { prosperityInCrisisLine } from '../../domain/display/prosperityInCrisis.js';
+import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // PDF-CURE MS-1 ROUTES (ruling (A)): the summary's exports are the list the page prints
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b-2 (G68 (P1)): the Defense tile's mean reads the scores as printed; at the end, so no line-keyed row moves

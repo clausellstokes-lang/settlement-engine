@@ -528,3 +528,40 @@ Done; CLOSE 2 takes this tip last at the join.
   known-limit pin); mutants: the count off the owner's record (3 red), off the veiled record (3 red). Stored figures
   NAMED, not refreshed: the wiring census's stamp of `economyStateProse.js` (as D-8) and its count "held facts with no
   pool keyed on them" 33 -> 34. Red at the base, not this unit: dossierProseManifest (3 arms).
+
+## MS-1 (the magic shop's printed lists; the owner: "Fix this release") and MS-2 (measure only)
+
+- MS-1 MEASURED (the figure of record, the chair's acceptance): the rule applied in a harness only (HEADLINES' ten families;
+  "Ritual components" not magical), 600 births at the defaults: withheld somewhere 252, exports 157, chain outputs 238 (as
+  raw outputs; WITHDRAWN as a printed-surface count by the chair: re-stated after BH-1 as the CARD prints them), cards left
+  with no output 24, Exports lists emptied 0. Readers through the printed list: the PDF headlines and cover, D-8/D-13's
+  posture and stamp, entrepotUnderNoImport, partialUnderNoExport, systemStateLinesShown, validationOnPage, the cards.
+- MS-2 MEASURED, no build (ruled): "Wizard Tower" (line 165) is reached by no house; the catalogue's "Wizard's tower"
+  resolves to its own menu (line 1622); both from the first commit e608542bd2. Whole table: 31 of 299 menus reached by no
+  catalogue house name and no birth. Draw stream: the union on the tower moves 33 of 600 towns, other houses' service rows
+  too (one shared stream). To the after-deploy list as a data clean-up.
+- MS-1 ROUTES (the chair's ruling (A), amended to routes 1-3): three readers that escaped the printed lists read them, as
+  CURES: (1) the Summary tab's copied "Exports:" line -> `exportsAsPrinted`; (2) the Economics tab's market prices -> the
+  printed list (`marketPrices.js :: deriveMarketPrices` takes `exportsShown`, handed `tradeListsAsPrinted` at the call
+  site, so no file writes a trade list); (3) the PDF chain table's OUT cells on the killswitch path (`pdfVisualChains` off)
+  -> `chainOutputsShown` (EconomicsTrade.jsx :: outsShown, over the record's chains in the slice's own order). The two
+  custom-chain readers (the owner's flow nodes, the PDF's flow line) stay raw: custom chains print as their author defined
+  them. MEASURED (600 births, base vs routes): the PDF at the defaults byte-equal 600 of 600; the Summary copy moved in 334,
+  only its "Exports:" line, a subset by item in order in 334 of 334 (90 items now carry the column's own "(transit)" mark);
+  the Economics tab (rendered, with and without a saveId) moved in 0 (37 towns print the price section; none changed); the
+  killswitch chain table moved in 540, only OUT / NORMALLY YIELDS cells, each its chain's outputs less what the card
+  withholds, 347 rows left with no OUT cell. FOR THE VETO LIST, verbatim: Summary (pdfcure-thorp-7) "Exports: Medicinal
+  herbs, Wild honey, Transit trade, Coal." -> "Exports: Medicinal herbs, Wild honey, Coal."; (pdfcure-hamlet-21) "Exports:
+  Furs and pelts." -> "Exports: Furs and pelts (transit)."; (pdfcure-town-16) "... Wild honey, Candles and wax, News and
+  information, ..." -> "... Ritual components, News and information, ..."; the killswitch row with no output (pdfcure-
+  thorp-2): "Grain & Bread · Running · OUT Baked goods" -> "Grain & Bread · Running" (the next chain's row follows);
+  (pdfcure-thorp-16) "OUT Baked goods, Grain surplus, Agricultural surplus, Bulk food exports" -> "OUT Grain surplus, Bulk
+  food exports"; (pdfcure-town-5) "OUT Flour and meal, Milled lumber, Fulled cloth" -> "OUT Flour and meal, Milled lumber".
+  FOUND, NOT IN THE RULED ROUTES (to the chair): SupplyChainFlow's export mark reads the raw exports (an output already
+  shown marked exported); the quick guide's "Its leading export is ..." reads the raw first export (30 of 600 differ from
+  the printed first export, e.g. "Transit trade"). Tests: `tests/components/pdfCureTradeListRoutes.test.jsx` (red on the
+  base 5 of 5; the players' page: Nektarrema's Summary prints "Exports: none."), `tests/architecture/printedTradeListsRoute.test.js`
+  (the standing source test: every raw read on a printing surface a named allowance, the allowances live, the routes in
+  place); mutants: each route reverted alone (Summary 5 red, prices 2 red, PDF 4 red). Stored figure NAMED, not refreshed:
+  the observed-shape register's row "src/pdf/sections/EconomicsTrade.jsx / outputs on chains" (its read routed away; the
+  erasure guard reads it as erosion because the custom chains' `c.outputs` remains in the file). No print golden moved.

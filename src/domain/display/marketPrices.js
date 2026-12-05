@@ -298,10 +298,13 @@ export function strongestDeviation(quotes, driftBand) {
  * @param {unknown} args.settlementId
  * @param {{ band?: Band } | null | undefined} [args.flowDrift]  the M6d drift (its
  *   settlement-wide band shades every steady quote); absent ⇒ no shade.
+ * @param {ReadonlyArray<string> | null} [args.exportsShown]  PDF-CURE MS-1 ROUTES (the fifteenth chair's ruling (A)):
+ *   the exports the page prints (`tradeListDisplay.js :: tradeListsAsPrinted`), which the price list quotes; absent, the
+ *   record's own list (a caller with no page).
  * @returns {{ present: boolean, exports: MarketQuote[], imports: MarketQuote[],
  *   highlight: { id: string, label: string, tag: 'dear'|'cheap', crierLine: string } | null }}
  */
-export function deriveMarketPrices({ economicState, worldState = null, settlementId, flowDrift = null } = /** @type {never} */ ({})) {
+export function deriveMarketPrices({ economicState, worldState = null, settlementId, flowDrift = null, exportsShown = null } = /** @type {never} */ ({})) {
   const empty = { present: false, exports: [], imports: [], highlight: null };
   if (settlementId == null) return empty;
   const sid = String(settlementId);
@@ -329,7 +332,7 @@ export function deriveMarketPrices({ economicState, worldState = null, settlemen
     return out;
   };
 
-  const exports = priceList(eco.primaryExports);
+  const exports = priceList(Array.isArray(exportsShown) ? exportsShown : eco.primaryExports);
   const imports = priceList(eco.primaryImports);
   const highlight = strongestDeviation([...exports, ...imports], driftBand);
   return { present: exports.length > 0 || imports.length > 0, exports, imports, highlight };
