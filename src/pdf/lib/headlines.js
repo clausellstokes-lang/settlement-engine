@@ -252,11 +252,13 @@ export function economicsHeadline(eco) {
   let food = null;
   if (fb?.deficit > 0) {
     // Shared coverage formula (foodCoverage), banded into words. AR-21a (the fifteenth chair's ruling, 2026-12-04): the band
-    // is drawn from the per cent the chapter's FOOD SECURITY row PRINTS ("imports cover N% of gap": the slice's
-    // `coveragePct`, rounded), never from the raw ratio ("most" beside a printed 90%); the same rounding where a caller
-    // hands no `coveragePct`.
+    // is drawn from the per cent the chapter's FOOD SECURITY row PRINTS ("imports cover N% of gap"), never from the raw
+    // ratio ("most" beside a printed 90%). JOIN-1: that per cent is the producer's own rounding of the same two keys the
+    // record writes (`viewModelPrimitives.js :: coveragePct`, Math.round of importCoverage over rawDeficit, read by
+    // `foodBlockShown`), so the head rounds the ratio itself and reads no key only the view model carries; the standing
+    // test's food arm holds it to the printed row.
     const raw = coverageRatioPct(fb.importCoverage, fb.rawDeficit);
-    const printedPct = fb.coveragePct ?? (raw == null ? 0 : Math.round(raw));
+    const printedPct = raw == null ? 0 : Math.round(raw);
     const shareWords = coverageWords(printedPct);
     food = shareWords
       ? `it grows less food than it eats, and imports make up ${shareWords} of the gap`
