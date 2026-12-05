@@ -118,6 +118,9 @@ export const OFFER_FAMILIES = Object.freeze({
  * @typedef {'seatVacant' | 'occupied' | 'underSiege' | 'faithContested'} OfferHold
  */
 
+/** @param {...OfferHold} names @returns {ReadonlyArray<OfferHold>} */
+const holds = (...names) => Object.freeze(names);
+
 /**
  * THE ROWS DERIVED AT PRINT (BH): a row a town offers because it holds the house that sells it,
  * though the house's stored menu has no such row. Read by `domain/display/townOffers.js`; nothing
@@ -160,7 +163,7 @@ export const DERIVED_OFFERS = Object.freeze([
   }),
   Object.freeze({
     key: 'priest_hire', name: 'Priest hire', desc: 'A priest to travel with a company. Others keep the rites.',
-    category: 'employment', family: 'priest_hire', needs: Object.freeze(['church']), notWhere: Object.freeze(['faithContested']),
+    category: 'employment', family: 'priest_hire', needs: Object.freeze(['church']), notWhere: holds('faithContested'),
     bearers: namesOf({ 'Great cathedral': 1, 'Cathedral (10,000+ only)': 1, 'Parish churches (50-100+)': 1, 'Parish churches (10-30)': 1, 'Parish churches (2-5)': 1 }),
     needsMagic: false,
   }),
@@ -201,28 +204,28 @@ export const DERIVED_OFFERS = Object.freeze([
     key: 'land_tenancy', name: 'Land tenancy', desc: 'Hold fields or a plot from the lord, for rent or service.',
     category: 'legal', family: 'land_tenancy',
     bearers: namesOf({ "Lord's steward": 1, "Lord's reeve": 1, "Lord's appointee": 1, 'Noble governor': 1, 'Royal seat': 1 }),
-    needsMagic: false, notWhere: Object.freeze(['seatVacant', 'occupied']),
+    needsMagic: false, notWhere: holds('seatVacant', 'occupied'),
   }),
   Object.freeze({
     key: 'land_claims', name: 'Land claims', desc: 'Claim unworked ground by clearing it. First to work it holds it.',
     category: 'legal', family: 'land_claims',
     bearers: namesOf({ 'Village headman': 1, 'Village elder': 1, 'Informal elder consensus': 1, 'Household elder': 1, 'Head-of-household consensus': 1 }),
-    needsMagic: false, notWhere: Object.freeze(['underSiege', 'occupied']),
+    needsMagic: false, notWhere: holds('underSiege', 'occupied'),
   }),
   Object.freeze({
     key: 'property_sales', name: 'Property sales', desc: 'Buy or lease a house or shop.',
     category: 'legal', family: 'property_sales', bearers: namesOf({ 'Town hall': 1, 'City hall': 1 }),
-    needsMagic: false, notWhere: Object.freeze(['seatVacant', 'occupied', 'underSiege']),
+    needsMagic: false, notWhere: holds('seatVacant', 'occupied', 'underSiege'),
   }),
   Object.freeze({
     key: 'land_sales', name: 'Land sales', desc: 'Buy or rent fields, pasture, or building plots.',
     category: 'legal', family: 'land_sales', bearers: namesOf({ 'Town hall': 1, 'City hall': 1 }),
-    needsMagic: false, notWhere: Object.freeze(['seatVacant', 'occupied']), yieldsTo: 'land_tenancy',
+    needsMagic: false, notWhere: holds('seatVacant', 'occupied'), yieldsTo: 'land_tenancy',
   }),
   Object.freeze({
     key: 'building_permits', name: 'Building permits', desc: 'Permission to build or extend.',
     category: 'legal', family: 'building_permits', bearers: namesOf({ 'City hall': 1 }),
-    needsMagic: false, notWhere: Object.freeze(['seatVacant', 'occupied']), soldAs: namesOf({ 'Permit applications': 1 }),
+    needsMagic: false, notWhere: holds('seatVacant', 'occupied'), soldAs: namesOf({ 'Permit applications': 1 }),
   }),
 ]);
 
