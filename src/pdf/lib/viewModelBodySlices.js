@@ -288,8 +288,7 @@ export function servicesSlice(active) {
   };
 
   return {
-    // BH: the owner's document prints the rows a town offers because it holds their house.
-    available:      servicesShownOf(s, { audience: 'owner' }) || {},
+    available:      s?.availableServices || {},
     activeChains:   s?.economicState?.activeChains || [],
     tier:           s?.tier || null,
     institutions,
@@ -298,7 +297,7 @@ export function servicesSlice(active) {
     totals,
     // Computed (expected-for-tier minus available) — the engine doesn't emit
     // this; the web ServicesTab derives it the same way.
-    notableAbsences: deriveNotableAbsences(s?.tier, /** @type {Record<string, unknown>} */ (servicesShownOf(s, { audience: 'owner' }) || {})),
+    notableAbsences: deriveNotableAbsences(s?.tier, s?.availableServices),
   };
 }
 
@@ -442,4 +441,3 @@ export function normalizeIncomeSources(arr) {
   }));
 }
 import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9b (RULING G48): the mean reads the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
-import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows the owner's document prints; at the end of the file, so no cited line moves

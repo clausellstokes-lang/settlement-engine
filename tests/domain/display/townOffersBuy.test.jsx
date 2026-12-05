@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 // BH-2: what a town sells, derived at print from the houses it holds. A row prints under its one
 // bearer, never beside a row of its own family under that house, never twice by name, and only
-// where magic works. Every page prints it from the record it is handed (BH-5: the players' page by its guard).
+// where magic works (the PDF's two chapters: tests/pdf/townOffersPdf.test.jsx). Every page prints it from the record it is handed (BH-5: the players' page by its guard).
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // The page's failed or failing venture, set per arm (null: none).
@@ -13,7 +13,6 @@ vi.mock('../../../src/domain/facts/houseInputAtHand.js', async (orig) => ({
 import { cleanup, render } from '@testing-library/react';
 import { ServicesTab } from '../../../src/components/new/tabs/ServicesTab.jsx';
 import { institutionsWithServices } from '../../../src/components/new/tabs/InstitutionsTab.jsx';
-import { servicesSlice } from '../../../src/pdf/lib/viewModelBodySlices.js';
 import { DERIVED_OFFERS } from '../../../src/data/townOffers.js';
 import {
   townOffersOf, townOffersFamily, servicesShownOf, offerFamiliesOfService,
@@ -154,9 +153,4 @@ describe('the surfaces', () => {
     expect(scribe(undefined).services.map((r) => r.name)).toEqual(['Document writing', 'Spell scrolls']);
   });
 
-  it('the PDF services slice prints it', () => {
-    const names = Object.values(servicesSlice(city()).available).flat().map((r) => r.name);
-    expect(names).toContain('Spell scrolls');
-    expect(names).toContain('Illusion shows');
-  });
 });

@@ -100,8 +100,8 @@ export function serviceChainDepthMap(settlement) {
 export function ServicesTab({ services: storedServices, settlement, narrativeNote, publicDossier = false, playerView = false}) {
   // BH: the rows a town offers because it holds the house that sells them, added at print on the
   // owner's own page only (a shared or players' page is handed the stored rows).
-  const services = useMemo(() => servicesShownOf({ ...(settlement || {}), availableServices: storedServices },
-    { audience: publicDossier || playerView ? 'player' : 'owner' }), [storedServices, settlement, publicDossier, playerView]);
+  const services = useMemo(() => servicesShownOf(settlement,
+    { audience: publicDossier || playerView ? 'player' : 'owner', stored: storedServices }), [storedServices, settlement, publicDossier, playerView]);
   const [search, setSearch] = useState('');
   const [openCats, setOpenCats] = useState({});
   const tier = settlement?.tier || 'town';

@@ -11,6 +11,7 @@ vi.mock('../../src/store/index.js', () => {
 });
 
 import { Institutions } from '../../src/pdf/sections/Institutions.jsx';
+import { Services } from '../../src/pdf/sections/Services.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { voicePlanOf } from '../../src/domain/voices/voicePlan.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -42,11 +43,11 @@ describe('the owner\'s document prints the derived rows', () => {
     for (const row of derived) expect(text, row.name).toContain(row.name);
   });
 
-  it('the Services chapter\'s list holds each derived row once', () => {
+  it('the Services chapter\'s name-only list holds each derived row once', () => {
     const vm = buildViewModel({ settlement: town, dmView: true });
-    const names = Object.values(vm.services.available).flat().map((r) => (typeof r === 'string' ? r : r.name));
-    for (const row of townOffersOf(town).filter((r) => r.derived)) {
-      expect(names.filter((n) => n === row.name), row.name).toHaveLength(1);
+    const text = textsOf(<Services settlement={town} narrativeMode={false} vm={vm} stateProse={null} />);
+    for (const row of townOffersOf(town, { audience: 'owner' }).filter((r) => r.derived)) {
+      expect(text.filter((t) => t === row.name), row.name).toHaveLength(1);
     }
   });
 });

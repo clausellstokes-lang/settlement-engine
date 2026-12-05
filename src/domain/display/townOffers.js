@@ -267,13 +267,14 @@ export function townOffersFamily(record, family, { audience = 'player' } = {}) {
  * derived rows added under their categories after the stored rows. The record is never written.
  * Every page derives from the record it is handed and from nothing else: the owner's page and the
  * PDF from the owner's record ('owner'), a shared or players' page from the record the share serves
- * ('player', and any call that names no page).
+ * ('player', and any call that names no page). `stored` is the stored map a caller already holds for this record
+ * (the Services tab's own prop); it stands in for the record's `availableServices`.
  * @param {unknown} record
- * @param {{ audience?: 'owner' | 'player' }} [options]
+ * @param {{ audience?: 'owner' | 'player', stored?: unknown }} [options]
  * @returns {unknown} the category map, or what the record holds where nothing is derived
  */
-export function servicesShownOf(record, { audience = 'player' } = {}) {
-  const services = servicesOfRecord(record);
+export function servicesShownOf(record, { audience = 'player', stored } = {}) {
+  const services = stored === undefined ? servicesOfRecord(record) : stored;
   const derived = derivedOffersOf(record, storedOffersOf(services), audience === 'owner' ? 'owner' : 'player');
   if (derived.length === 0) return services;
   /** @type {Record<string, unknown[]>} */
