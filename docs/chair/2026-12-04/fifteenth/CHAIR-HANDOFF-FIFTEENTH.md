@@ -2306,3 +2306,17 @@ So, on his word:
 - Wordings standing, his veto open until he merges: "Failing: a venture going under."; "Update open pages live"; "Players with the link open see your changes within a few seconds."; "Updated just now."
 
 **The ten as they now stand:** built: D-1 655ed72a5d, D-7 981e60db48 (the sentence), D-8 67e9d22737, D-9a 8b27fac4c4, D-9b 636ad85a4d. In work: D-2, D-3, D-4 (measure and proposal) at FAITH-CURE; D-6, D-7b, D-13 at PDF-CURE; D-10b(i), D-10a, D-11, D-12 at PAGE-CURE; LIVE. Named limits on the owner's word: D-5, D-10b(ii).
+
+## 04:36 UTC on 2026-12-05: D-6 BUILT bf13bec787 (PDF-CURE)
+
+"Failing: a failed venture." → "Failing: a venture going under." ("Abandoned: a failed venture." unchanged). A display fill, so saved towns read the new words too; nothing stored moves. `supplyStory.js :: VENTURE_MARKS` is now the marks' one home; every reader of their words reads it there (`crisisStoppedRow.js :: isVentureMark` and its gate, which held a second copy of the pattern; the page laws law8 and law11Supply, a third copy; supplyStoryLaw; leftMarks). The other two wordings are each a one-line swap and one re-run. All figures the seat's run.
+
+| surface (600 births) | old → new | unchanged |
+|---|---|---|
+| the owner's Services and Institutions readers | 16 rows (9 services, 7 houses) in 7 towns | 7 abandoned rows |
+| PDF | 25 prints (Services 9, Institutions 16), the same 7 towns | every other section |
+| Foundry journal | none | prints only the word "failing" |
+| chain cards | none | name only an abandoned venture |
+
+Veto row: "Failing: a failed venture." → "Failing: a venture going under." (16 tab rows, 25 PDF prints, 7 of 600 towns), e.g. "Charcoal supply (Failing: a venture going under.)". Proof: `tests/pdf/pdfCureFailingMark.test.jsx` pins the defect (the failing mark never says "failed"), not the words; red on the base (2 of 3); two mutants red. **One pin amended, vetoable:** supplyStoryLaw's arm E held the marks at exactly four words; the ruled words are five, so it holds them at most five. Named: the lighting census's file count (3996 stored, 4021 measured).
+The seat confirms my 02:49 ruling reached it only this hour through its notifications. Next at the seat: D-7b's measure, then D-13.
