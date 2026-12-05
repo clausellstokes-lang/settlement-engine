@@ -127,3 +127,9 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   step 2 (_gallery_sanitize_public_json 359dc047d706cbcc610b43432be09e93, _gallery_carry_tie_role
   380c4460cd4815f24c832f015e2fc5d3, _gallery_apply_member_overrides 3d3152f71cc1272eae281fd8fdf21099). Next: MS-1 ROUTES
   (lane/pdf-cure-2026-12-04 at e378e5d71c).
+  08:25:59-08:28:55 this record pushed (9c65455752, hooks on, exit 0; remote == HEAD checked).
+  08:29-08:36 MS-1 ROUTES (e378e5d71c, against its parent 263d1572be) read, one run at a time, on the party link's
+  page record at the resting veil (600 births): the Summary's exports line and its transit mark against the page's
+  column; the price list by catalog id through its own resolver; the PDF's chain cells against the card's own reader.
+  About 08:36 the word sent by message: AMEND, one small (the PDF chain cell reads a different reader than the card),
+  the rest stands; one reader not yet routed named for the next routes unit.
