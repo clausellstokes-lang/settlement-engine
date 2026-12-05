@@ -2515,3 +2515,18 @@ The seat confirms my 02:49 ruling reached it only this hour through its notifica
 - **The md5 pair for the owner's step 2, FINAL unless the reader amends:** `_gallery_sanitize_public_json` 7934c69469043364c271ba97fa8ed4a4; `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3 (unchanged). The two signatures 215 calls are unchanged; `_gallery_apply_member_overrides` md5 3d3152f71cc1272eae281fd8fdf21099.
 - tests/security 2,338 passed, 1 skipped (its run). tests/lint: the base's 7 red files only.
 - Sent to READER CLOSE at 06:24 UTC ("now"). PLAUSIBLE until it answers. Next from PAGE-CURE: D-11's measure, D-12, then DONE with the limits' public wordings.
+
+### 06:25 UTC on 2026-12-05: the owner on land: held from a lord, claimed in open country; row 18 split in three
+
+- **The owner's words:** "Lords steward to buy land certainly as it assumes feudalism but for rural areas it's mostly first come first serve rather than purchase. Your thoughts?"
+- **The chair's answer (first, in chat):** agreed; who you get land from and how depends on who holds it. Under a lord you hold land for rent or service and rarely buy it; in open country you claim it by clearing and working it first, with the leave of whoever speaks for the place (kept as one condition, so a player has someone to ask); in a town or city you buy or lease and the hall records it.
+- **Row 18 split, the proposal of record (his veto open):** 18a "A holding" at the Lord's steward; 18b "Unclaimed land" at the headman or reeve; 18c "Land" at the town-and-up halls. Twenty-one rows in all (10 hire, 6 buy, 5 own).
+- **Said to him:** the claim row needs only someone who speaks for the village, so it can show more widely than a sale would; a place with nobody who speaks for it still shows no land row (every row belongs to a house); saying that land is anyone's in such places would belong to the town's description, a separate piece of work.
+- Asked of LIVE: which houses speak for a small place and how often; what the data can tell where a steward and a headman both stand; conditions only from readers that exist.
+
+### 06:26 UTC on 2026-12-05: D-3b BUILT f4a1ca6d2b (FAITH-CURE); D-1's debt closed
+
+- **D-3b:** one function, `npcInteriorityRead.js :: npcGoalShownOf`, reading the belt's own test (`handlerNameableOf`). On a saved town holding a crossed pair it withholds two halves: the agent's allegiance half that names the crossed handler, and the handler's allegiance half aimed at that agent. The agent's own lines that name only its power stay; the tie stays; no prose is rewritten; the record is untouched. Print sites, all through the function (nine files once helpers were followed): person card, Summary tab, AI chronicle, session page, PDF and Foundry NPC slice, tonight sheet and table cards, quick guide, DM search. The players' page already strips goals.
+- Its run: red first 4 of 4 on saved Uaxachuitz; 3 mutants red; a standing walker (15 goal readers, 5 helper callers, counts pinned; 2 plants red); a card left with no goal line prints no "Wants" label; on pre-D-2 records 6 lines in 5 towns at the defaults and 46 in 29 at the criminal dial, cards left empty 0 / 0; births after D-2 byte-equal; lint family and 252 neighbouring files the same reds as base. No wordings. The writer-reach register re-taken by its door (cohort 1365 → 1365).
+- **D-1's debt closed (its look):** all 11 governing cards left with no description read whole on the owner's page, the players' page and the PDF (name, kind, power, the members line; no empty expander).
+- FAITH-CURE goes on to D-4 Size A. The acknowledgement the chair asked for ("D-3b ruling read") was not given in words; the unit itself is the proof it was read.
