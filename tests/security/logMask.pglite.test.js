@@ -62,7 +62,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
 
 /** The net-current `create or replace function public.<fn>(` statement of the files before `before` (or of one file). */
 function statementOf(fn, { file = null, before = Infinity } = {}) {
-  const re = new RegExp(`^\\s*(--[^\\n]*\\n\\s*)*create\\s+or\\s+replace\\s+function\\s+public\\.${fn}\\(`, 'i');
+  const re = new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${fn}\\(`, 'm');
   let last = null;
   for (const f of file ? [file] : files.filter((x) => Number.parseInt(x, 10) < before)) {
     for (const stmt of splitStatements(readFileSync(join(MIGRATIONS_DIR, f), 'utf8'))) if (re.test(stmt)) last = stmt;
@@ -570,6 +570,7 @@ describe('216 on the whole chain', () => {
       expect(src(now, name), `${name} at the head`).toEqual([md5]);
     }
     for (const helper of HELPERS) {
+      // anchored: each helper's catalogue row is read (the key list above asserts it exists), so its acl is live
       expect(now.get(helper).acl, `${helper}: no client role executes it`).not.toMatch(/(^|[{,])(anon|authenticated)?=X/);
     }
   });
