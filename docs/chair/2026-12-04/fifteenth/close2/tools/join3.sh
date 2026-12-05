@@ -95,17 +95,43 @@ $TRAILER" "$sha"; then
   fi
 done < "$SHAS"
 
-# ── the join doors, each its own commit (shrink-only; a door that would add an identity is a STOP) ─────────────────
+# ── the join doors, AFTER ALL MERGES, each its own commit ─────────────────────────────────────────────────────────
+# ORDER (rehearsal 3, proven): the observed-shape door FIRST (it re-derives the one corpus's meta that writer reach's
+# register is compared against), then writer reach. Writer reach is shrink-only (--write) unless the chair has chartered a
+# rebank: REBANK_CHARTER="§NNN …" with REBANK_EXPECT=<file of `+identity` / `-identity` lines>. Then the CHARTER'S PROOF runs
+# first: the banked dark cohort's set difference, before vs after the rebank, must equal REBANK_EXPECT EXACTLY, or the
+# register is restored and the join STOPS. The § commit itself is docs-only, the builder's, before this step.
 D=100
 clean
-step $D writer-reach node scripts/check-writer-reach.mjs --write || exit 1
-[ -n "$(git status --porcelain)" ] && git commit -q -m "chore(registers): writer reach by its own door at the third join
-
-$TRAILER" -- scripts/.writer-reach-baseline.json
-step $((D + 1)) observed-shape-readers node scripts/check-observed-shape-readers.mjs --write || exit 1
+alone; step $D observed-shape-readers node scripts/check-observed-shape-readers.mjs --write || exit 1
 [ -n "$(git status --porcelain)" ] && git commit -q -m "chore(registers): observed-shape readers by their own door at the third join
 
 $TRAILER" -- scripts/.observed-shape-readers-baseline.json
+clean
+WR=scripts/.writer-reach-baseline.json
+alone
+if step $((D + 1)) writer-reach-write node scripts/check-writer-reach.mjs --write; then
+  [ -n "$(git status --porcelain)" ] && git commit -q -m "chore(registers): writer reach by its own door at the third join
+
+$TRAILER" -- "$WR"
+elif [ -n "${REBANK_CHARTER:-}" ] && [ -f "${REBANK_EXPECT:-/nonexistent}" ]; then
+  cp "$WR" "$SCRATCH/wr-before.json"
+  step $((D + 1)) "writer-reach REBANK under ${REBANK_CHARTER}" node scripts/check-writer-reach.mjs --rebank "--charter=${REBANK_CHARTER}" || { git checkout -- "$WR"; exit 1; }
+  node -e '
+    const fs = require("fs"); const ids = (f) => new Set(JSON.parse(fs.readFileSync(f)).darkUnregistered.map((r) => r.identity));
+    const a = ids(process.argv[1]), b = ids(process.argv[2]);
+    const got = [...[...b].filter((x) => !a.has(x)).map((x) => `+${x}`), ...[...a].filter((x) => !b.has(x)).map((x) => `-${x}`)].sort();
+    const want = fs.readFileSync(process.argv[3], "utf8").split("\n").map((l) => l.trim()).filter(Boolean).sort();
+    console.log(`cohort ${a.size} -> ${b.size}; got ${JSON.stringify(got)}`);
+    process.exit(JSON.stringify(got) === JSON.stringify(want) ? 0 : 1);' "$SCRATCH/wr-before.json" "$WR" "$REBANK_EXPECT" >> "$LOG" 2>&1 \
+    || { log "STOP: the dark cohort's difference is not exactly the chartered set (see the log); the register is restored"; git checkout -- "$WR"; exit 1; }
+  log "   the charter's proof holds: $(tail -1 "$LOG")"
+  git commit -q -m "chore(registers): writer reach re-banked under ${REBANK_CHARTER} at the third join (the charter's proof: the cohort's difference is exactly the chartered set)
+
+$TRAILER" -- "$WR"
+else
+  log "STOP: writer reach refuses growth and no chartered rebank (REBANK_CHARTER + REBANK_EXPECT) was given"; exit 1
+fi
 clean
 # ── the cure, its own commit ──────────────────────────────────────────────────────────────────────────────────────
 step $((D + 2)) finalGatesHeld-cure git apply "$HERE/finalGatesHeld-cure.patch" || exit 1
