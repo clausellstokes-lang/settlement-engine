@@ -8,6 +8,7 @@
  * that states no audience and the DM's own words print as stored. Nothing stored moves.
  */
 import { describe, expect, it } from 'vitest';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { DESC_CHURCH_TWINS } from '../../../src/domain/display/institutionDescChurchTwins.js';
 import { institutionDescShown } from '../../../src/domain/display/institutionDescShown.js';
 import * as CATALOG from '../../../src/data/institutionalCatalog.js';
@@ -64,9 +65,11 @@ describe('CL-3a: a house\'s description carries no church word in a town of the 
 
   it('REAL BIRTHS (M1\'s seeds): a Mesoamerican and a South Asian city print no church word in any house\'s description, on either audience; a Germanic one prints its lines as stored', async () => {
     await loadGenerationLawPayloads();
+    // the births first (async), then EVERY house of every town judged and the failures collected (seedLoopTotality)
+    /** @type {Array<[string, any]>} */ const towns = [];
+    for (const [culture, seed] of [['mesoamerican', 'm1-mesoamerican-0'], ['south_asian', 'm1-south_asian-27']]) towns.push([seed, await born(culture, seed)]);
     let twinned = 0;
-    for (const [culture, seed] of [['mesoamerican', 'm1-mesoamerican-0'], ['south_asian', 'm1-south_asian-27']]) {
-      const town = await born(culture, seed);
+    const failures = collectSeedFailures(towns, ([seed, town]) => {
       for (const inst of town.institutions) {
         for (const audience of /** @type {const} */ (['owner', 'reader'])) {
           const line = institutionDescShown(inst, town, { audience });
@@ -76,7 +79,8 @@ describe('CL-3a: a house\'s description carries no church word in a town of the 
         // no audience stated: as stored (the leaf's own law, S-A-4)
         expect(institutionDescShown(inst, town)).toBe(typeof inst.desc === 'string' ? inst.desc.trim() : '');
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'no house of a non-European town prints a church word in its description');
     expect(twinned, 'anti-vacuity: the two cities hold lines of the table').toBeGreaterThan(0);
     const eu = await born('germanic', 'm1-germanic-3');
     const kept = eu.institutions.filter((/** @type {any} */ i) => Object.hasOwn(DESC_CHURCH_TWINS, String(i.desc).trim()));
