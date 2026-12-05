@@ -2346,3 +2346,11 @@ The seat confirms my 02:49 ruling reached it only this hour through its notifica
 - **The owner:** told the size in chat at this hour; his veto is open until the third join; the unit is one commit, so it can be left out.
 - **D-3b re-sent** with priority "now": the 04:50 UTC "next" message had not been read at 04:55 UTC (third time this close a "next" message did not arrive in time; from here every ruling goes "now").
 - PR 75 draft updated (59ad50443): the owner's reopened list, units D-1 to D-9 as built, section 4.4 for the live link, migration 215 and eleven files, with marked gaps.
+
+### 05:00 UTC on 2026-12-05: D-10b(i) landed (PAGE-CURE), sent to READER CLOSE
+
+- **D-10b(i) LANDED** on `lane/tie-veil-2026-12-04`: c8d4e105f (the unit) and 1ac1b3d4c (the writer-reach figure re-frozen by its door); tip 1ac1b3d4c5, on the second join dfdb3eceda. The guarantee: a shared page's record carries, for a power the veil covers, no more of two of its attributes than the page prints; both twins (client and migration 214) agree on the whole record.
+- Its run: server equals client on 180 of 180 born towns over the full chain; against dfdb3eceda over 900 births only those two attributes move, only on rows the veil marks, 0 other leaves; the players' Power and People tabs byte-identical 900 of 900; production's client prints nothing for the absent attribute; tests/security 2,336 passed, 1 skipped; CL-4's file and pendingChainHeads green; five mutants red.
+- **214's md5 moved** (as expected; it moves once more with D-10a): `_gallery_sanitize_public_json` bae3bb6f0ed04bbcb97b54020b0ec536 (JOIN-2's: 2c19b94ab082b77d0a9af0792600c5ce); `_gallery_carry_tie_role` unchanged 380c4460cd4815f24c832f015e2fc5d3. The owner's step 2 takes the FINAL value, named after D-10a.
+- Sent to READER CLOSE for its diff read at 05:01 UTC ("now"). PLAUSIBLE until it answers.
+- D-10a: built and tested in PAGE-CURE's scratch worktree on the reader's ordering; being ported; then D-11's measure.
