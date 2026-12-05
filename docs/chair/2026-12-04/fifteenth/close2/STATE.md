@@ -217,6 +217,25 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   page prints 2+: 0. A pool stating several where the page prints exactly 1: 1 (ar-thorp-67, established; "Temüriin had
   several trades selling outward before the siege, and none of them can reach a buyer now."). Awaiting the chair's NL.
 
+## THE JOIN — JOIN-1 240f365c6 (pushed, reported 00:5xZ); its registers after it (unpushed at this note)
+- Merged on 1c6a7ec6f, each textually clean: HEADLINES 3032ef30c (a8756a645), FAITH-CURE 18d7cac1a (63b6f8a8a), PAGE-CURE
+  d4380d2d2 (4e7d9d19d), PDF-CURE 737f630642 LAST (6f82ab869). The 10 -> 10 re-key (f14667734): door --check 10/10 -> 0/0.
+  AR-25c (240f365c6): riskShown lifted into systemStateLinesShown; the bar's raw crisis keys 47/600 -> 0 (wartime 21,
+  under_siege 15, plague_onset 10, occupied 1). Typechecks 167/1113.
+- tests/lint at JOIN-1: 16 files red beyond the line's four. The chair's call (b): each seat cures its own on a branch cut
+  from JOIN-1 (lane/faith-join-debts-2026-12-05, lane/pdf-join-debts-2026-12-05, lane/headlines-join-debts-2026-12-05); I
+  merge them when they report (manifest conflicts: the union). Mine, done: domainAnyCast (AR-25c's any typed), the wiring
+  census (1502 -> 1505; DS-FTH-4 marks), proseNumerics (3 rows' lines; 183 = 183), ruinFilterRoster 118 -> 119 (PDF-CURE's
+  chainHouses.js, compliant). observedShapeReaders: TWO NEW READERS sent to the chair (PowerStrata.jsx `name` on factions,
+  PAGE-CURE; headlines.js `coveragePct` on foodBalance, HEADLINES); its input drift (warFaith.generated.js) absorbed by the
+  shrink-only --write once they are cured. The lighting census LAST, after the three branches.
+- SIZES (provisional, sent 01:1xZ, EARLY STOP): signed raw 1,215,782 / gzip 388,662 / Brotli 326,136 / engine 938,476 /
+  worker 2,761,290; at c5470f1e7: 1,216,405 (+623) / 388,807 / 326,256 / 939,664 (+1,188) / 2,763,326 (+2,036). By unit
+  (raw/engine/worker): mine +92/+36/+36; HEADLINES 0/0/0; FAITH-CURE +473/+836/+1,501; PAGE-CURE +95/0/+171; PDF-CURE
+  -37/+316/+328; my join commits 0/0/0.
+- NEXT: U2's dry run on JOIN-1 (the chair: do not wait for the three branches); then the three debt branches; CL-5 (the
+  tie-veil) as the fifth merge, CL-4 on the final 214, the FINAL size measure -> JOIN-2.
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
