@@ -1045,19 +1045,19 @@
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 186,
+    "line": 188,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 336,
+    "line": 338,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 389,
+    "line": 391,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },

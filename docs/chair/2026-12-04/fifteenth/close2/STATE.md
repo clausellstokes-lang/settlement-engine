@@ -207,7 +207,11 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
 - One reader in economyDeskRead (exportPostureShown); test economyPostureShown red at 8808df471 (2/3), mutant killed; the
   76 files reading the desk: reds only of the 60 (the prose manifest's red diff identical as printed); typechecks;
   lint = the line's four + the census LAST. NAMED: {good} in DS-ECO-10 fills from the record's first export
-  (leadingGoodNoun), not the printed list.
+  (leadingGoodNoun), not the printed list; MEASURED at JOIN-1 (099493047): it fills in 0 of 600 (all 142 distinct export
+  labels are capitalised and bareCommonFill refuses them), so 0 of 600 sentences name a good the page does not print.
+- FOR THE VETO ROW AND THE KNOWN LIMITS (the chair's words): a saved town keeps its stamped sentence on the shared page
+  until its owner next saves it; until then the owner's live page and the shared page can differ in those towns. No
+  stored record is re-stamped.
 
 ### the stop that preceded it
 - The economy desk's posture is stamped into saved records: every owner save composes the desk into publicProse
@@ -217,10 +221,66 @@ base: 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked 17:33Z 2026-12-04) · pr
   page prints 2+: 0. A pool stating several where the page prints exactly 1: 1 (ar-thorp-67, established; "Temüriin had
   several trades selling outward before the siege, and none of them can reach a buyer now."). Awaiting the chair's NL.
 
+## THE JOIN — JOIN-1 240f365c6 (pushed, reported 00:5xZ); its registers after it (unpushed at this note)
+- Merged on 1c6a7ec6f, each textually clean: HEADLINES 3032ef30c (a8756a645), FAITH-CURE 18d7cac1a (63b6f8a8a), PAGE-CURE
+  d4380d2d2 (4e7d9d19d), PDF-CURE 737f630642 LAST (6f82ab869). The 10 -> 10 re-key (f14667734): door --check 10/10 -> 0/0.
+  AR-25c (240f365c6): riskShown lifted into systemStateLinesShown; the bar's raw crisis keys 47/600 -> 0 (wartime 21,
+  under_siege 15, plague_onset 10, occupied 1). Typechecks 167/1113.
+- tests/lint at JOIN-1: 16 files red beyond the line's four. The chair's call (b): each seat cures its own on a branch cut
+  from JOIN-1 (lane/faith-join-debts-2026-12-05, lane/pdf-join-debts-2026-12-05, lane/headlines-join-debts-2026-12-05); I
+  merge them when they report (manifest conflicts: the union). Mine, done: domainAnyCast (AR-25c's any typed), the wiring
+  census (1502 -> 1505; DS-FTH-4 marks), proseNumerics (3 rows' lines; 183 = 183), ruinFilterRoster 118 -> 119 (PDF-CURE's
+  chainHouses.js, compliant). observedShapeReaders: TWO NEW READERS sent to the chair (PowerStrata.jsx `name` on factions,
+  PAGE-CURE; headlines.js `coveragePct` on foodBalance, HEADLINES); its input drift (warFaith.generated.js) absorbed by the
+  shrink-only --write once they are cured. The lighting census LAST, after the three branches.
+- SIZES (provisional, sent 01:1xZ, EARLY STOP): signed raw 1,215,782 / gzip 388,662 / Brotli 326,136 / engine 938,476 /
+  worker 2,761,290; at c5470f1e7: 1,216,405 (+623) / 388,807 / 326,256 / 939,664 (+1,188) / 2,763,326 (+2,036). By unit
+  (raw/engine/worker): mine +92/+36/+36; HEADLINES 0/0/0; FAITH-CURE +473/+836/+1,501; PAGE-CURE +95/0/+171; PDF-CURE
+  -37/+316/+328; my join commits 0/0/0.
+- NEXT: U2's dry run on JOIN-1 (the chair: do not wait for the three branches); then the three debt branches; CL-5 (the
+  tie-veil) as the fifth merge, CL-4 on the final 214, the FINAL size measure -> JOIN-2.
+
+## JOIN-2 — the second join (the chair's ALL IN, 02:24Z) — pushed at the tip of this note
+- Merged on fa91ca02d, one merge commit each, each a pure merge (checked against git merge-tree): the tie-veil branch
+  3f263f5d4bda (b4fe990b4; it sits on 8c207b559 + d4380d2d2, both in the line, so it brings exactly its five commits), FAITH-CURE
+  05013bf60c (ee21bc2f4; scripts/.writer-reach-baseline.json conflicted: the line's side taken, then the register by its own
+  door), PDF-CURE 2dfac1f63c (7f757caa7) and its final 87914ae586 (AR-14e, d18b851d0); HEADLINES' five picked in order
+  (2cbeabaf3, e69911c71, ced9aaf68, c4cf53e66, f58163707), each patch-id equal to its original.
+- Join doors: observed-shape readers --write (1553 identities, 2199 findings, unchanged; the warFaith drift absorbed; AR-4r and
+  HEADLINES' readers add none); writer reach --write (cohort 1365 -> 1365, 0 stale, 0 lit).
+- CL-4 (CONFIRMED): tests/security/closeBareOrderEquivalence.pglite.test.js 4/4: 214's body and the same body that also bares
+  the ledgers before the root pass agree byte for byte on births with edits on the rows the pass removes; the mutant that bares
+  ONLY before the pass is red on 6+ births (a veiled end's tie words); the manifest row. 214's net-current md5 measured on PGlite
+  (md5 of the function source): _gallery_sanitize_public_json 2c19b94ab082b77d0a9af0792600c5ce, _gallery_carry_tie_role
+  380c4460cd4815f24c832f015e2fc5d3, both as expected. pendingChainHeads (every head 204..214) green in tests/security whole.
+- Gates: tests/security whole 2,334 passed, 1 skipped (pre-existing), 0 red but CL-4's own first construction (cured before
+  its commit); typechecks 167/167 and 1113/1113. tests/lint whole: 12 red in 9 files -> after the two doors and CL-4's row, 9:
+  the line's four (U3, ruled), proseWiringCensus 2 (stored, named by PDF-CURE / PAGE-CURE, U3), the lighting census 3996 -> 4020
+  (U3, LAST), and three DEBTS of PDF-CURE's AR-14e: tuningRegister 2 (craftWorkshopLine.js: an unregistered named constant,
+  ceiling 541 -> 542) and proseDrawnAnchors 1 (tests/pdf/pdfCureCraftWorkshopLine.test.jsx anchors on 3 literal sentences).
+- SIZES AT JOIN-2 (not final): raw 1,216,562 (+780 over signed), gzip 388,885 (+223), Brotli 326,422 (+286), engine 939,837
+  (+1,361), worker 2,763,501 (+2,211). Since JOIN-1 by unit (raw / engine / worker): tie-veil 0 / +173 / +175; FAITH-CURE +157
+  / 0 / 0; PDF-CURE (debts, AR-27, AR-7c) 0 / 0 / 0; HEADLINES 0 / 0 / 0; AR-14e 0 / 0 / 0; CL-4 and registers 0. The shift
+  register 3182 -> 3192 and the six prose byte rows: unchanged since JOIN-1.
+- NEXT: the third join (the owner reopened the list: D-1..D-10b and LIVE); U3 waits for it and the chair's go; the laying of
+  golden/fence rows to their landings in the background.
+
 ## THE QUEUE AFTER CL-3 (the chair's order): AR-2, AR-5, AR-6, AR-7, AR-9, then U2. AR-8 WITHDRAWN (FAITH-CURE holds
 it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, reformat or move it.
 
-## U2 — door notes gathered (three read-only readers); dry run not started.
+## U2 — THE DRY RUN, DONE at JOIN-1 (DOORS-PLAN.md; tools/doors.sh re-cut) — the family check by landing still to run
+- BEFORE (CONFIRMED, 01:16-01:31Z, the 34 files at 099493047 in scratch): 556 tests, 60 red = exactly REDS-60's 60.
+- Every door run once in a throwaway clone (git clone --shared, its own objects; two DRY RUN records, no owner word): the
+  command doors 23 min of machine time. AFTER (CONFIRMED, 02:20Z): 31 of the 60 green by the command doors; 29 stay red,
+  each a hand pin (17), an owner-gated rise (4), a ruling (4), the hook STOP (1) or the dry run's symlinked node_modules (3).
+- Found: the herald record must predict 471 (475 refused); the lit manifest needs its register row by hand (enroll); the
+  cartography and herald re-records raise inline pins of their own (3, in doors.sh); the 20th over-claim is DS-GEN-11's
+  "far from clean" (point 89); the shift register's +10 = point 119 C4 +1, point 126 the survey +9; the byte rows by landing.
+- hookThemeDraws STOP placed: point 119 B1(i)c-2 (7d8b79401) withholds the desert metropolis's Furrier's district: 2 cards
+  out, 1 in, no hook lost; proposal: re-key by identity 2145 -> 2144.
+- The fence: 9829e655 -> c7902da3, 360/360; proposal: the 117th movement inside this close's window, after every other arm.
+- NEXT for U2: the stepping over 92 landing commits (fam/step.sh in scratch) for the record's familyCheck, after JOIN-2a.
 
 ## NEXT
+- JOIN-2 part 1 (the chair, 02:01Z): tie-veil 3f263f5d4bda, FAITH 05013bf60c, PDF 2dfac1f63c (+AR-14e on its sha), HEADLINES' five picks; the join doors; push; "JOIN-2a <sha>". Not yet: CL-4, the final sizes, the census.
 - AR-2b (the posture is stamped into publicProse at save: measure, then stop and tell the chair); U2; the join: HEADLINES 3032ef30c, FAITH-CURE 18d7cac1a, PAGE-CURE d4380d2d2, PDF-CURE 737f630642 LAST; inside it the 10->10 re-key, AR-25c, CL-4, the size measure (stop early above 1,024 B) (class the 60, the order, the dry run in scratch, DOORS-PLAN.md, tools/doors.sh).

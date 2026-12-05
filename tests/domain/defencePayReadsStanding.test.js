@@ -33,6 +33,7 @@ describe('one label speaks for pay (ruling 1(b))', () => {
   // "the money line never speaks for a different number than its row's badge; in a town the desk reads as well off, the
   // line's lead is withheld and the badge is unchanged." The well-off shape ({ prosperity: 'Wealthy' }: the defense desk's
   // reader, `prosperity: ≥ prosperous` through factsOf) leaves this arm for the one below; every other shape keeps it.
+  // AR-7c (2026-12-05): the reader widened by one tier (`prosperity: ≥ comfortable`); the shapes here stay below it.
   test('the money line speaks for the same number as its row\'s badge, in every record shape not read as well off', () => {
     const rowOf = (r) => buildThreatAssessment(r).find((row) => row.label === 'Economic Survival');
     for (const [economic, words] of [[90, 'Money enough to ride out a long crisis'], [50, 'Money enough for a short crisis'], [30, 'The defenders are already paid late'], [10, 'There is no money']]) {
@@ -44,10 +45,11 @@ describe('one label speaks for pay (ruling 1(b))', () => {
     }
   });
 
+  // AR-7c (the fifteenth chair's ruling, 2026-12-05): well off is Comfortable or better; the Comfortable shape joins the arm.
   test('in a town read as well off the lead that denies the money is withheld, the badge unchanged, force or none (AR-7b)', () => {
     const rowOf = (r) => buildThreatAssessment(r).find((row) => row.label === 'Economic Survival');
     const noForce = (economic, es) => ({ ...record(economic, es), institutions: [{ name: 'Town walls', category: 'Defense' }] });
-    for (const es of [{ prosperity: 'Wealthy' }, { prosperity: 'Prosperous' }]) {
+    for (const es of [{ prosperity: 'Wealthy' }, { prosperity: 'Prosperous' }, { prosperity: 'Comfortable' }]) {
       for (const [economic, force, want] of [
         [30, record, 'A long crisis would empty the reserves and wear out the garrison\'s patience.'],
         [10, record, 'A long crisis would empty the reserves.'],

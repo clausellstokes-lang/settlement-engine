@@ -36,6 +36,8 @@ import { ventureMarkText } from '../../src/domain/facts/supplyStory.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size */
@@ -81,7 +83,7 @@ describe('AR-14b: a chain run only through an abandoned house', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('the three towns: each card names the house with its mark, and no state, no outputs, no export', () => {
-    for (const [, seed, size, house, chainName] of ONLY) {
+    const failures = collectSeedFailures(ONLY, ([, seed, size, house, chainName]) => {
     const town = birth(seed, size);
     const v = ventureHouseOf(town);
     expect([v?.name, v?.venture]).toEqual([house, 'abandoned']);
@@ -97,16 +99,20 @@ describe('AR-14b: a chain run only through an abandoned house', () => {
     const vm = buildViewModel({ settlement: town, dmView: true });
     const card = rendered(Services({ settlement: town, narrativeMode: false, vm, stateProse: null }), 'StatusCard').find((c) => c.props.name === chainName);
     expect(card?.props.description).toContain(`${house} (${ABANDONED})`);
-    expect(card?.props.meta.map((m) => m.label)).not.toContain('EXPORT');
+    // anchored: the card's NEED meta travels the same meta row the EXPORT meta did
+    expectAbsentWithAnchor(card?.props.meta.map((m) => m.label), 'EXPORT', 'NEED', `${chainName}: the silenced card's meta`);
     expect(card?.props.status).toBe('');
     // the PDF's SupplyChainFlow: the mark where the houses print, no EXPORT tag on that chain, none of its outputs
     const flow = leaves(SupplyChainFlow({ chains: town.economicState.activeChains, instNames: instNamesOf(town), primaryExports: town.economicState.primaryExports, tier: town.tier, town })).join('\n');
     expect(flow).toContain(`${house} (${ABANDONED})`);
-    // the Foundry journal: no running state written for it
-    const journal = buildJournalPages(vm, { settlement: town }).map((p) => p.markdown).join('\n');
-    const line = journal.split('\n').find((l) => l.startsWith(`- **${chainName}**`));
-    if (line) expect(line).not.toMatch(/\*\((running|operational|entrepôt|entrepot)\)\*/i);
+    // the Foundry journal: no running state written for it (anchored: the journal's economics page prints the town's
+    // Exports line from the same page builder its supply-chain rows come from)
+    const journal = buildJournalPages(vm, { settlement: town }).map((p) => p.markdown).join('\n').toLowerCase();
+    for (const word of ['running', 'operational', 'entrepôt', 'entrepot']) {
+      expectAbsentWithAnchor(journal, `- **${chainName.toLowerCase()}** *(${word})*`, '- **exports:** ', `${chainName}: the journal's chain row`);
     }
+    });
+    expectNoSeedFailures(failures, 'each card through an abandoned house names it with its mark, and no state, no outputs, no export');
   }, 120000);
 
   test('Ögedeikhurel: the abandoned Cooper leaves "Livestock & Dairy"; its other houses and its state stand', () => {
