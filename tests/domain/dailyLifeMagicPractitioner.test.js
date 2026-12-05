@@ -22,6 +22,7 @@ import { magicPractitioners } from '../../src/domain/magicReliance.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { atomHolds, declarationOf } from '../../src/domain/facts/factVocabulary.js';
 import { OUTSIDER_IMPRESSIONS } from '../../src/data/dailyLife/outsiderImpressions.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /** ACCEPT A's plan rows, the config whole (each row's config is DEFAULT_CONFIG at town plus the lane's riders). */
 const CREATE_TOWN = Object.freeze({
@@ -52,7 +53,9 @@ describe('AR-15b: no line of people who work magic here where Arcane Support fin
     expect(atomHolds('magic', factsOf(TOWN.kitatang))).toBe(true);
   });
   it('Kitatang\'s Daily Life does not say that those who work magic here are overworked', () => {
-    expect(printed(TOWN.kitatang)).not.toContain(G0.text);
+    // anchored (the join's negativeAssertionAnchor lint): the same slot and branch print G1 in G0's place, so the page is live
+    const G1 = /** @type {{ id: string, text: string }} */ (OUTSIDER_IMPRESSIONS['services.magical'].find((l) => l.id === 'G1'));
+    expectAbsentWithAnchor(printed(TOWN.kitatang), G0.text, G1.text, 'Kitatang: the magical lens says G1, never G0');
   });
   it('G0 needs the practitioner atom, and the atom reads the Arcane Support census', () => {
     expect(declarationOf(G0).needs).toContain('magic practitioner');
