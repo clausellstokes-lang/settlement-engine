@@ -87,5 +87,13 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   record of the owner's word ("Do what you recommend"): D-5, D-10b(ii) and `category` stay NAMED LIMITS for this
   release (their proper fixes first after the deploy); PAGE-CURE builds D-10b(i) with this desk's addition and rule R
   with its order condition; D-13 (PDF-CURE: the public economy line counts the exports off the veiled record) opened
-  from the second join's named limit. Holding for the third join's units (PAGE-CURE's build, D-13, LIVE's build,
-  FAITH-CURE's D-2 and D-4).
+  from the second join's named limit. 04:14 the push window opened; 04:18 this record pushed (9208fd3f05).
+  04:47-05:01 LIVE's first build (34969bcd, migration 215) read: the catalogue, a forged row value as each client
+  role, the reader against 214 for three viewers, the stamp under the owner's real saves, a chain change between two
+  saves; about 05:01 the word sent by message (STANDS, one wording amend). 05:02-05:13 PAGE-CURE's D-10b(i)
+  (1ac1b3d4c) read: the predicate's two twins on every shape, the corpus against the join, the kept fields, the old
+  client, CL-4, pendingChainHeads and closeHead214 on its tree; about 05:13 the word sent by message (STANDS, one
+  small amend). 05:14-05:30 LIVE BUILT 2 (bc77b805) read: the merge, the chain, the stamp, a save's cost with the
+  switch off, the skip above the bound, the cost of shapes under it, the printed-page rule, the poll; about 05:31
+  the word sent by message (STANDS on four points, two amends; one finding among it, sent by message). Holding for
+  the third join (PAGE-CURE's D-10a and D-11, D-13, FAITH-CURE's D-2 and D-4, LIVE's next pass).
