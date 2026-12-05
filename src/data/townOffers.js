@@ -202,12 +202,13 @@ export const DERIVED_OFFERS = Object.freeze([
     category: 'employment', family: 'artisan_hire', bearers: namesOf({ 'Alchemist quarter': 1, "Enchanter's shop": 1 }), needsMagic: false,
   }),
   // OWN: what the house that would grant it offers. The hall (one required catalogue family, "Town hall" at a town and
-  // "City hall" above it) sells houses, shops and land around the town; the lord's man lets land held from the lord; the
+  // "City hall" above it) sells houses, shops and land around the town; the lord's man (and a village's reeve, who keeps
+  // the strips and collects the dues owed to the lord) lets land held from the lord; the
   // voice of a small place lets open ground go to whoever works it. Recording who owns what is not here.
   Object.freeze({
     key: 'land_tenancy', name: 'Land tenancy', desc: 'Hold fields or a plot from the lord, for rent or service.',
     category: 'legal', family: 'land_tenancy',
-    bearers: namesOf({ "Lord's steward": 1, "Lord's reeve": 1, "Lord's appointee": 1, 'Noble governor': 1, 'Royal seat': 1 }),
+    bearers: namesOf({ "Lord's steward": 1, "Lord's reeve": 1, 'Village reeve': 1, "Lord's appointee": 1, 'Noble governor': 1, 'Royal seat': 1 }),
     needsMagic: false, notWhere: holds('seatVacant', 'occupied'), needs: ['sovereign'],
   }),
   Object.freeze({

@@ -42,10 +42,14 @@ describe('the OWN rows', () => {
     ]);
   });
 
-  it('a small place\'s own voice lets open ground go to whoever works it; a village reeve does not', () => {
+  it('a small place\'s own voice lets open ground go to whoever works it', () => {
     expect(owns(town('village', ['Village headman']))).toEqual(['Land claims @ Village headman']);
     expect(owns(town('thorp', ['Household elder']))).toEqual(['Land claims @ Household elder']);
-    expect(owns(town('village', ['Village reeve']))).toEqual([]);
+  });
+
+  it('a village reeve keeps the strips for the lord: land is held from the lord there, and no claim is open', () => {
+    expect(owns(town('village', ['Village reeve']))).toEqual(['Land tenancy @ Village reeve']);
+    expect(owns(town('village', ['Village reeve'], { stress: [{ type: 'succession_void' }] }))).toEqual([]);
   });
 
   it('no line prints a price; the lord\'s row never says buy, the claim names no seller', () => {
