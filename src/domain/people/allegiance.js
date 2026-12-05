@@ -186,6 +186,27 @@ export function criminalPowersOf(settlement) {
 }
 
 /**
+ * FAITH-CURE AR-28 (the fifteenth chair's ruling of 2026-12-05, 01:20 UTC; vetoable by the owner): A HANDLER IS NOT NAMED WHERE
+ * THAT PERSON LEADS OR SITS IN ANOTHER (INDEPENDENT) CRIMINAL POWER OF THE TOWN. The birth deal (`allegiance.js :: handlerPoolOf`, its
+ * crim-house-face tail) can hand one network's agents to a face who heads or sits in a rival network ("Uaxachuitz: The Black
+ * Circle · handled by Luchtan Coh", the Thieves' Guild's own leader); the record keeps that handler, untouched in this
+ * release. Every DM line that prints a handler reads it through this ONE reader: the DM view's ruling three ("through"),
+ * its "who answers to whom" tree ("handled by") and its fronts ("handled by"), and the person card's DM line ("through").
+ * The test reads the record only (the handler's memberships against the town's criminal powers); no words are added.
+ * Pure, draw-free. Here, beside the allegiance's other readers, so every print site (patronage.js's DM view, the person card) reads
+ * it from the module it already imports; the birth deal (handlerPoolOf, assignHandlers) is not touched.
+ * @param {unknown} settlement
+ * @returns {(guild: unknown, handler: unknown) => boolean} true where the handler may be named for an allegiance to `guild`
+ */
+export function handlerNameableOf(settlement) {
+  // the town's INDEPENDENT criminal powers: a criminal governing power is not a rival network (the ruled counts, 9 and 46
+  // towns, are exactly these; a handler who sits in their own network and in a criminal seat is named, as before)
+  const governing = nameOf(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (settlement))));
+  const criminal = new Set(criminalPowersOf(settlement).map((p) => nameOf(p)).filter((n) => n && n !== governing));
+  return (guild, handler) => !membershipsOf(handler).some((m) => m.power && m.power !== guild && criminal.has(m.power));
+}
+
+/**
  * ORGANIZED CRIME (J-5): organization, not volume — the summed backing weight of the roster's criminal
  * houses (institutionBacking.js :: backingRowFor(name).weight, a weight-0 house 0.5) over
  * `organizedFull`, plus `powerBonus` when an independent criminal power stands, clamped to [0, 1].
