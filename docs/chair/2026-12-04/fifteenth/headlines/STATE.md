@@ -162,6 +162,44 @@ economics ids (AR-12's, named below), red only because of that named change.
   standing test reads the chapter's figures, so a drift reds there. AR-21d restates the chapter's no-force condition; the
   equivalence arm holds it.
 
+## D-9 — two test-tool repairs (the owner reopened the list, 2026-12-05; the chair's rulings D-9a, D-9b). No product code, no wording.
+Built on the second join: this branch merged with `lane/close-2026-12-02` at dfdb3eceda. One commit each.
+
+**D-9a** (`src/domain/prose/entryWalker.js :: claimsField`): a word that "far from", "anything but" or "nowhere near" stands
+directly before claims nothing (DS-GEN-11's "its story is far from clean" was read as a claim on `readings.recordClean`). The word
+standing bare elsewhere still claims; a `{slot}` still claims outright; "no X" stays a claim. proseComposed A0b on the joined
+tree: over-claims 20 → 19 (ceiling 19); implicit negations 13 → 13; under-claims 2,326 → 2,326 (that limb is red at the line
+before and after: a known red, not this unit's). Red first (seven constructed cases); mutant (the idiom list emptied) red.
+
+**D-9b** (`tests/lint/factLayers.shared.mjs :: helperRows`): the READERS arm now sees a name test inside a helper a reader
+calls (a one-line arrow, or a column-0 function of twelve lines at most; called on a test-call line in its own file or in a
+file importing it by name; homes excluded). **The register's readers rise 452 → 462 on the joined tree: a rise BY SIGHT,
+NOT BY CODE** (the ten lines stood in the tree before; the arm changed). (The chair's ruling said 455 → 465 from my earlier
+figure; the register held 453 at the line and 452 here, and 452 is the measure.) The ten rows are banked by hand and pinned
+in `factLayers.walker.test.js :: REBASED_D9B` (ceiling ten, shrink-only; cause: "the walker now sees a name test inside a
+helper a reader calls"), each with its disposition by the register's own law:
+
+| row | the helper answers | disposition |
+|---|---|---|
+| display/defenseDisplay.js :: isArcaneSupportRow | the printed defence row's own label | LAWFUL: another sense (the row is built from the magic home) |
+| display/stateProse/powerStateProse.js :: operationRolePoolKey | the operation-role reader's fallback label → pool key | LAWFUL: another sense |
+| foodways.js :: stoppedBy | the failed food source ('mill' is a food-source atom) | LAWFUL: another sense |
+| tradeRouteSemantics.js :: waterAccessKind | the world law's water rule | LAWFUL: the rule the docks home itself reads through |
+| facts/supplyStory.js :: onCoast | is the town on a coast | VIOLATION: owed to facts/water.js |
+| people/cardVeil.js :: isCriminalInstitution | is a house criminal | VIOLATION: owed to corruption.js |
+| people/cardVeil.js :: isVeiledPower | is a power veiled | VIOLATION: owed to crimeSignal.js |
+| seat/seatTable.js :: isVeiledRow | the same, off the row | VIOLATION: owed to crimeSignal.js |
+| voices/houseFamily.js :: houseFamilyOf | a criminal house's family | VIOLATION: owed to corruption.js |
+| display/systemStateLinesShown.js :: crimeReadsContrary | does a criminal power rule | VIOLATION: owed to crimeSignal.js |
+
+The violations are reported to the chair, not cured here. Measured read-only for three of them (the chair's ask): helper
+against home on 600 default births and 600 with the criminal dial at 100 (randomizing off): 0 disagreements in each (coast in
+105 and 105 towns; 922 and 1,545 criminal houses; a criminal seat governing in 24 and 127). Custom content was not measured.
+The three veil rows are PAGE-CURE's to measure. Red first: the helper test fails on the old arm, and the joined tree's walker
+read 10 rises before the rows were banked. Mutants: the comparison limb dropped and the caller requirement dropped each redden
+the constructed-helper test; an eleventh marked row reddens the declaration. The door reads 0 rises and 0 falls after, and
+REFUSED a planted helper and caller (1 rise, exit 1, nothing written).
+
 ## SHAS (all on `lane/headlines-2026-12-04`)
 AR-11 b19ab42f2f · AR-12 95a237b7d8 · AR-19 8f97235174 · AR-20 22983e98a2 · AR-23 4723032c3a · STATE 836496b6d3 ·
 AR-21 32993b1e45 · AR-21a 9137a54f47 · AR-21b e2312b34d6 · AR-21c 821c252401 · AR-21d 7ed8b6e116 · this STATE.

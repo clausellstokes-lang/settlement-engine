@@ -13,7 +13,7 @@
  *            the fact's house words), or by a roster helper called with a house word (`hasInst…('…')`).
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codeOf, resolveNameConstants } from './defenceFactReaders.shared.mjs';
 import { INSTITUTION_KINDS } from '../../src/domain/facts/institutions.js';
@@ -368,21 +368,121 @@ const walk = (dir, out = []) => {
 /** A banked line's form: the code line as the arm reads it, its whitespace collapsed. @param {string} line */
 export const lineKey = (line) => line.trim().replace(/\s+/g, ' ');
 
+// ── THE HELPER A READER CALLS (the chair's ruling D-9b, 2026-12-05; the owner's reopened list) ──────────
+// The arm read a line, not what the line calls: `insts.filter(isCriminalHouse)` named no word, and the helper's own
+// `category === 'criminal'` called nothing, so a name test split across a small helper and its caller was seen by
+// neither line. A HELPER is a one-line arrow `(export) const NAME = (args) => BODY`, or a column-0
+// `(export) function NAME(` whose body ends at a column-0 `}` within HELPER_BODY_MAX lines. Its body NAME-TESTS a
+// family when a line of it is a name test (`readsFamily`) or COMPARES a value with a literal holding the family's
+// word (`x === 'criminal'`). It is counted where a reader CALLS it: a CALL line (`some`, `filter`, `find`, ...)
+// naming it, in its own file or in a file that imports it by name from it. Each such body line is then a row of the
+// helper's file, as any name test is; a family's homes stay excluded, the helper's and the caller's alike.
+const HELPER_ARROW = /^\s*(?:export\s+)?const\s+(\w+)\s*=\s*(?:\([^)]*\)|\w+)\s*=>\s*(.+)$/;
+const HELPER_FUNCTION = /^(?:export\s+)?function\s+(\w+)\s*\(/;
+const HELPER_BODY_MAX = 12;
+/** @type {Record<string, RegExp>} */
+const COMPARES = Object.fromEntries(Object.entries(LITERALS).map(([k, lit]) => [k,
+  new RegExp(String.raw`[!=]==?\s*(?:${lit.source})|(?:${lit.source})\s*[!=]==?`, 'i')]));
+/** Does this line of a helper's body name-test the family (a name test, or a comparison with its word)? @param {string} family @param {string} line */
+export const helperNamesFamily = (family, line) => readsFamily(family, line) || COMPARES[family].test(line);
+
+/**
+ * The helpers a file defines and the families their bodies name-test (body lines as the arm reads them).
+ * @param {string[]} lines @param {string} rel
+ * @returns {Array<{ name: string, exported: boolean, rows: Record<string, string[]> }>}
+ */
+export function helpersOf(lines, rel) {
+  /** @type {Array<{ name: string, exported: boolean, rows: Record<string, string[]> }>} */ const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const arrow = HELPER_ARROW.exec(lines[i]);
+    const fn = arrow ? null : HELPER_FUNCTION.exec(lines[i]);
+    if (!arrow && !fn) continue;
+    /** @type {string[]} */ let body = [lines[i]];
+    if (fn) {
+      for (let j = i + 1; j < lines.length && !/^}/.test(body[body.length - 1]); j++) body.push(lines[j]);
+      if (body.length > HELPER_BODY_MAX || !/^}/.test(body[body.length - 1])) continue;
+    }
+    /** @type {Record<string, string[]>} */ const rows = {};
+    for (const [family, def] of Object.entries(FAMILIES)) {
+      if (def.homes.includes(rel)) continue;
+      const named = (arrow ? [arrow[2]] : body).some((l) => helperNamesFamily(family, l));
+      if (named) rows[family] = body.filter((l) => helperNamesFamily(family, l));
+    }
+    if (Object.keys(rows).length) out.push({ name: (arrow || fn)[1], exported: /^\s*export\b/.test(lines[i]), rows });
+  }
+  return out;
+}
+
+/**
+ * The names a file imports from each module it imports by a relative path: per module (root-relative), each exported
+ * name and the local name it is called by in the file (`{ a as b }` is `a -> b`).
+ * @param {string} source @param {string} rel @returns {Map<string, Map<string, string>>}
+ */
+export const importsOf = (source, rel) => {
+  /** @type {Map<string, Map<string, string>>} */ const out = new Map();
+  for (const m of source.matchAll(/\bimport\s*\{([^}]*)\}\s*from\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    const target = normalize(join(dirname(rel), m[2])).replace(/\\/g, '/');
+    const file = /\.(js|jsx|mjs)$/.test(target) ? target : `${target}.js`;
+    const names = out.get(file) || new Map();
+    for (const spec of m[1].split(',').map((n) => n.trim()).filter(Boolean)) {
+      const [exported, local = exported] = spec.split(/\s+as\s+/);
+      names.set(exported, local);
+    }
+    out.set(file, names);
+  }
+  return out;
+};
+
+/**
+ * The rows the helpers readers call add, per file, per family (D-9b, above): each helper's body name-test lines, where a
+ * CALL line naming it stands in its own file or in a file importing it by name from it, neither a home of the family.
+ * @param {ReadonlyArray<{ rel: string, imports: Map<string, Map<string, string>>, lines: string[] }>} files the code lines as the arm reads them
+ * @returns {Record<string, Record<string, Set<string>>>}
+ */
+export function helperRows(files) {
+  /** @type {Record<string, Record<string, Set<string>>>} */ const called = {};
+  for (const { rel, lines } of files) {
+    for (const helper of helpersOf(lines, rel)) {
+      const own = new Set(Object.values(helper.rows).flat());
+      /** the name a file calls the helper by: its own in its own file, the import's local name elsewhere */
+      const nameIn = (/** @type {typeof files[number]} */ f) => (f.rel === rel ? helper.name
+        : helper.exported ? f.imports.get(rel)?.get(helper.name) : undefined);
+      const callsIt = (/** @type {typeof files[number]} */ f) => {
+        const name = nameIn(f);
+        return !!name && f.lines.some((l) => !own.has(l) && !/^\s*import\b/.test(l) && CALL.test(l) && new RegExp(String.raw`\b${name}\b`).test(l));
+      };
+      for (const [family, rows] of Object.entries(helper.rows)) {
+        if (!files.some((f) => !FAMILIES[family].homes.includes(f.rel) && callsIt(f))) continue;
+        for (const row of rows) ((called[rel] ||= {})[family] ||= new Set()).add(row);
+      }
+    }
+  }
+  return called;
+}
+
 /**
  * Per file, per family: THE LINES (by content, sorted) that answer a homed fact by a name test. Banked by content,
- * not by count (REVIEW-W2A F6): a banked line swapped for a new one in the same file and family is red.
+ * not by count (REVIEW-W2A F6): a banked line swapped for a new one in the same file and family is red. A helper a
+ * reader calls adds its body's name-test lines to its own file (D-9b, above).
  * @param {(family: string, line: string) => boolean} [test]
  * @returns {Record<string, Record<string, string[]>>}
  */
 export function readerArm(test = readsFamily) {
   /** @type {Record<string, Record<string, string[]>>} */ const out = {};
+  /** @type {Array<{ rel: string, imports: Map<string, Map<string, string>>, lines: string[] }>} */ const files = [];
   for (const path of walk(SRC)) {
     const rel = relative(ROOT, path).replace(/\\/g, '/');
     if (!/\.(js|jsx)$/.test(rel) || /\.generated\.js$/.test(rel) || EXCLUDED.test(rel)) continue;
-    const lines = resolveNameConstants(codeOf(readFileSync(path, 'utf8'))).split('\n').map(outsideHomeCalls);
+    const source = readFileSync(path, 'utf8');
+    files.push({ rel, imports: importsOf(source, rel), lines: resolveNameConstants(codeOf(source)).split('\n').map(outsideHomeCalls) });
+  }
+  const called = helperRows(files);
+  for (const { rel, lines } of files) {
     for (const [family, def] of Object.entries(FAMILIES)) {
       if (def.homes.includes(rel)) continue;
-      const hit = lines.filter((line) => test(family, line)).map(lineKey).sort();
+      const seen = lines.filter((line) => test(family, line));
+      const helperRows = [...(called[rel]?.[family] || [])].filter((row) => !seen.includes(row));
+      const hit = [...seen, ...helperRows].map(lineKey).sort();
       if (hit.length) (out[rel] ||= {})[family] = hit;
     }
   }
