@@ -121,3 +121,39 @@ Written 17:46:58 UTC 2026-12-04 (from `date -u`). Updated as the read goes.
   Cross-checks against the owner's pages: power shares, seat holder, relationship counts (18/21/27) agree.
 - Task B reading complete: the three draft PDFs whole, every section. Next: the addendum FINAL-ACCEPT-A-PDF.md, this
   STATE, tools/overlap.py; one commit by explicit paths; one push; then ACCEPT A PDF FINAL to the chair.
+- (scratch only, after the push) The chair ruled 12 = AR-16, 13 = AR-19, 14 = AR-20 (+ AR-21 standing test), 15 = AR-13b,
+  16 = AR-14b, 17 = named limit, 18 = AR-15b, 19 = NL-2, 20 = AR-23 (headline units to a HEADLINES builder).
+  18:48:55 push of 2c0265a2d done (exit 0; lint 0 errors); remote = HEAD. Mentor-age figure (tools-b/mentor-ages.mjs):
+  release 11 of 30 mentor lines with the elder's part 10+ years younger (15 younger at all); production 3 of 14.
+  ACCEPT A PDF FINAL sent before 18:49:57. HOLDING for the cure shas.
+- 18:50 the chair: FINAL recorded; NL-2 reopened as AR-24 (measure and propose, orientation by age if no draw moves);
+  "mountain_timber" = AR-25 (cure); overprinted cards = NL-3 (named limit); the AR-14b note is in the unit.
+  HOLD QUIET until the cure shas. At the cure tip: re-read my stops' towns AND read ONE CITY's draft PDF whole: ACCEPT B's
+  row W3-3 Uaxachuitz (ACCEPT B passed over two pairs there that I had sent as stops).
+- Prep (no message, nothing pushed): ACCEPT B's plan fetched read-only (lane/accept-read-b-2026-12-04 @ 114b7d655);
+  its W3-3 row saved as acceptb/plan-a.json (its birthConfig given whole). Born with my tools at 9ef2cdc3a, 18:51:49: fingerprint
+  f1fcb26986f58f14 = ACCEPT B's (Uaxachuitz, city 4,791). Baseline PDF: out/city/w3-3-city/draft_brief.pdf.
+  To birth at a cure tip: sh tools/run.sh <cure worktree> <tools dir with absolute imports re-pointed> out/cure-city pdf
+  acceptb/plan-a.json w3-3-city (the tools' imports are absolute to /home/user/settlement-engine; a cure tree needs its own copy).
+- 2026-12-05 00:54 the chair: JOIN-1 = lane/close-2026-12-02 at 240f365c617db3409f5f9410dc96c403e3d43db4. Re-read every stop
+  town (same seed, same dials) on the stopped surface + the one beside it, and W3-3 Uaxachuitz's PDF whole. Answer: one row
+  per stop (CURED / NOT CURED / CHANGED BUT STILL WRONG, quoted as printed now), then NEW S1/S2 (each AT ONCE by message,
+  with production's line), then what was not checked. Intended changes and named limits listed in the chair's message.
+- 00:56 worktree /home/user/join1 (detached at 240f365c6; node_modules symlinked to the release tree's: package.json and
+  package-lock.json unchanged since 9ef2cdc3a). tools-join1 = tools with imports re-pointed; generateSettlementPDF.js and
+  ExportDraftButton.jsx unchanged, so the PDF props stand. 00:56:46 renders started (run-join1.sh; logs/join1-all.log).
+- 00:57-01:00:36 JOIN-1 renders: 10 towns x owner/player/pdf, city pdf+owner, production city pdf (all exit 0; logs/join1-all.log).
+  Records differ from 9ef2cdc3a only in the cured places (mentor descriptions/tensions/variants, Novoichi's one faction desc,
+  Caercombe's safetyDesc + its public-prose blocks); the city's record is unchanged (f1fcb26986f58f14).
+  Earlier stops re-read on the stopped surface + the one beside it: all CURED except STOP-5 (Yekebalik still "Money is already
+  short" beside "Comfortable prosperity cushions shocks"), STOP-15 (one of two sentences withheld; "Mages govern" stands) and
+  STOP-16 (chain cured; "a workshop ready to work" line still prints). All changed lines on 30 surfaces read: no new S1/S2.
+- STOP-21 CONFIRMED (city PDF re-rendered 01:05:10, text identical) and SENT before 01:05:25, PRE-EXISTING: p.6 "3 vulnerable supply
+  chains" vs pp.11-13 six chains marked Vulnerable (deriveSystemState.js:337 counts depleted/substitute chains). City PDF read
+  through p.23 so far.
+- STOP-22 CONFIRMED (city PDF re-render 01:05:10) and SENT before 01:07:51, NEW on the release (production has no tree): p.27
+  "WHO ANSWERS TO WHOM", each criminal network's leader handles the other's assets, against The Black Circle's card ("A rival
+  criminal network ... contests them with the established one"). Owner's page the same.
+- City PDF read whole (p.1-45). Not worse than production on raw keys (0 vs 1), overprints (44 vs 66 pairs), church words.
+- 01:08:30 record written: FINAL-ACCEPT-A-REREAD.md (no veil detail); tools copied (stopcheck.sh, recdiff.mjs, mentor-ages.mjs);
+  plan-city.json = ACCEPT B's W3-3 row. Next: commit by explicit paths, one push, then the answer to the chair.
