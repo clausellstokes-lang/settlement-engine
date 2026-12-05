@@ -126,6 +126,19 @@ describe('FAULTS-TOOLS item 1 · the matcher tells a name and a verb from a clai
     expect(claimsField('No court sits here.', 'readings.inst.hasCourtSystem')).toBe('court');
   });
 
+  it('D-9a: a word DEGREE-NEGATED by its idiom ("far from", "anything but", "nowhere near") claims nothing; the bare word and "no X" still do', () => {
+    // the owner's reopened list (2026-12-05), the chair's ruling D-9a: "far from clean" says the record is NOT clean,
+    // so it is no claim on `recordClean`; the matcher read the word and stopped there
+    expect(claimsField('Its story is far from clean.', 'readings.recordClean')).toBe('');
+    expect(claimsField('Its story is anything but clean.', 'readings.recordClean')).toBe('');
+    expect(claimsField('Its story is nowhere near clean.', 'readings.recordClean')).toBe('');
+    // positives beside it: the bare word, the word again after the idiom, and "no X" (a claim of absence, counted)
+    expect(claimsField('Its story is clean.', 'readings.recordClean')).toBe('clean');
+    expect(claimsField('Far from clean once, its story is clean now.', 'readings.recordClean')).toBe('clean');
+    expect(claimsField('{settlement} keeps no court.', 'readings.inst.hasCourtSystem')).toBe('court');
+    expect(claimsField('Its story is far from {clean}.', 'readings.recordClean')).toBe('{clean}');
+  });
+
   it('PLANTED over-claims of each kind are still found by armA0b, and a clean line finds none', () => {
     const universe = ['walls', 'readings.inst.hasWatch', 'readings.inst.granary', 'settlement', 'defenseProfile.economicGates'];
     const planted = armA0b({ id: 'plant', text: 'The settlement has walls; the watch walks, the {granary} is full and the economic gates hold.',
