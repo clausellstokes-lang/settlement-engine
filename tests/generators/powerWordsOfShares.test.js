@@ -11,14 +11,47 @@
  *   3. a single leader at 35 or more is Dominant;
  *   4. the one function (`powerBands.js :: powerWordsOfShares`) is idempotent, and a birth is its fixed point;
  *   5. a birth saved and reloaded (JSON, then `domain/normalizeSettlement.js :: normalizeSettlement`) is byte-equal.
+ * THE SEAM (the chair's M1 ruling): the readers between the resize and the conserve read the word the page prints, so, judged
+ * on the record with the ladder's words:
+ *   6. no NPC constraint line (`npcStructure.js :: enrichNPCsWithStructure`, CONSTRAINT_VARIANTS) has needs the record refuses;
+ *   7. the crime lines (`safetyProfile.js :: settleCrimeLinesToSignal`) and the coherence seam (`narrativeGenerator.js ::
+ *      generateCoherence`: the noble face band, `people/castPowers.js`; the constraint line) receive, by execution, the word the
+ *      final stored share reads (the ladder, one Dominant) for every power that survives to the record;
+ *   8. a stored theocratic-economy flag stands on the word (`safetyLineTruth.js :: theocraticEconomyStands`), and the crime
+ *      lines and the coherence seam are reached only after the words are settled (`steps/assembleSettlement.js`, in order).
  * Births: `pw-<size>-<i>`, six sizes, i = 1..100, calm, the app's own config shape.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+/** The words each seam reader received on the birth under way (filled by the two wrappers below). @type {Array<[string, Record<string, string>]>} */
+let seamReads = [];
+const wordsByName = (/** @type {any} */ rows) => Object.fromEntries((Array.isArray(rows) ? rows : []).map((/** @type {any} */ f) => [String(f?.faction), String(f?.powerLabel)]));
+vi.mock('../../src/generators/safetyProfile.js', async (orig) => {
+  const m = /** @type {any} */ (await orig());
+  return { ...m, settleCrimeLinesToSignal: (/** @type {any} */ es, /** @type {any} */ lists) => { seamReads.push(['crime lines', wordsByName(lists?.seats)]); return m.settleCrimeLinesToSignal(es, lists); } };
+});
+vi.mock('../../src/generators/narrativeGenerator.js', async (orig) => {
+  const m = /** @type {any} */ (await orig());
+  return { ...m, generateCoherence: (/** @type {any} */ s, /** @type {any[]} */ ...rest) => { seamReads.push(['coherence seam', wordsByName(s?.powerStructure?.factions)]); return m.generateCoherence(s, ...rest); } };
+});
 import * as bands from '../../src/domain/factions/powerBands.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { readFileSync } from 'node:fs';
+import { CONSTRAINT_VARIANTS } from '../../src/data/npcStructureVariants.js';
+import { declarationAdmits, declarationOf } from '../../src/domain/facts/factVocabulary.js';
+import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { theocraticEconomyStands } from '../../src/generators/safetyLineTruth.js';
+
+// the constraint pools' rows, sliced from the writer's file as tests/generators/people/npcConstraintPools.test.js slices them
+const WRITER = readFileSync(new URL('../../src/generators/npcStructure.js', import.meta.url), 'utf8');
+const cut = (/** @type {string} */ from, /** @type {string} */ to) => { const a = WRITER.indexOf(from); const b = WRITER.indexOf(to, a); if (a < 0 || b < 0) throw new Error(`slice ${from}`); return WRITER.slice(a, b); };
+const { T } = await import(/* @vite-ignore */ `data:text/javascript;base64,${Buffer.from([cut('const GOVERNANCE_FRACTURED', 'function getPrimaryCondition'), cut('const T = {};', '// ── Score NPCs'), 'export { T };'].join('\n')).toString('base64')}`);
+const esc = (/** @type {string} */ t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const VARIANTS = Object.keys(CONSTRAINT_VARIANTS).flatMap((key) => [{ text: T[key].constraint, ...declarationOf(T[key], { tagged: true }) }, ...CONSTRAINT_VARIANTS[key]]
+  .map((row, at) => ({ key, at, row, re: new RegExp(`^${esc(row.text).replace(/\\\{(?:house|export|import)\\\}/g, '(.+)')}$`) }))).filter((r) => r.at > 0);
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const SEEDS = SIZES.flatMap((size) => Array.from({ length: 100 }, (_, i) => /** @type {[string, string]} */ ([size, `pw-${size}-${i + 1}`])));
@@ -34,13 +67,20 @@ const wordsOfShares = (/** @type {any[]} */ rows) => {
   return copy.map((f) => f.powerLabel);
 };
 
-/** @type {Array<{ seed: string, record: any }>} */
+/** The record with every power at the ladder's word (the word the page prints), the rest as stored. @param {any} s */
+const withLadderWords = (s) => {
+  const rows = s.powerStructure?.factions || [];
+  const words = wordsOfShares(rows);
+  return { ...s, powerStructure: { ...s.powerStructure, factions: rows.map((f, i) => ({ ...f, powerLabel: words[i] })) } };
+};
+
+/** @type {Array<{ seed: string, record: any, seam: Array<[string, Record<string, string>]> }>} */
 const births = [];
 
 describe('POWER WORDS · the stored word is the ladder of the stored share, on 600 births', () => {
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    for (const [size, seed] of SEEDS) births.push({ seed, record: born(size, seed) });
+    for (const [size, seed] of SEEDS) { seamReads = []; const record = born(size, seed); births.push({ seed, record, seam: seamReads }); }
   }, 1800000);
 
   it('every row\'s stored word is the ladder of its stored share, then one Dominant', () => {
@@ -96,5 +136,52 @@ describe('POWER WORDS · the stored word is the ladder of the stored share, on 6
       if (loaded !== saved || again !== loaded) differ.push(seed);
     }
     expect(differ, differ.slice(0, 20).join(' ')).toEqual([]);
+  });
+
+  it('THE SEAM: no NPC constraint line has needs the record, at the ladder\'s words, refuses', () => {
+    const refused = [];
+    for (const { seed, record } of births) {
+      const s = withLadderWords(record);
+      const facts = factsOf(s);
+      for (const c of s.npcs || []) {
+        const p = String(c.activeConstraint || '');
+        for (const v of p ? VARIANTS.filter((x) => x.re.test(p)) : []) {
+          const verdict = declarationAdmits(declarationOf(v.row), facts, { ctx: { npc: c } });
+          if (!verdict.admitted) refused.push(`${seed} ${c.name} ${v.key}#${v.at} (${verdict.refused.join(', ')})`);
+        }
+      }
+    }
+    expect(refused, refused.slice(0, 20).join('\n')).toEqual([]);
+  });
+
+  it('THE SEAM: the crime lines and the coherence seam (the noble face band, the constraint line) read the word the stored share reads', () => {
+    const stale = [];
+    let reads = 0;
+    for (const { seed, record, seam } of births) {
+      const stored = wordsByName(withLadderWords(record).powerStructure.factions); // the word the stored share reads
+      for (const [reader, words] of seam) {
+        for (const [name, word] of Object.entries(words)) {
+          if (!(name in stored)) continue;
+          reads += 1;
+          if (stored[name] !== word) stale.push(`${seed} ${reader}: ${name} read ${word}, its share reads ${stored[name]}`);
+        }
+      }
+    }
+    expect(reads).toBeGreaterThan(1000);
+    expect(stale.length, stale.slice(0, 20).join('\n')).toBe(0);
+  });
+
+  it('THE SEAM: a stored theocratic-economy flag stands on the ladder\'s words; the crime lines and the coherence seam come after the words', () => {
+    const fallen = [];
+    for (const { seed, record } of births) {
+      const es = record.economicState;
+      if (es?.safetyProfile?.flags?.theocraticEconomy === true && !theocraticEconomyStands(es.incomeSources, withLadderWords(record).powerStructure.factions)) fallen.push(seed);
+    }
+    expect(fallen).toEqual([]);
+    const step = readFileSync(new URL('../../src/generators/steps/assembleSettlement.js', import.meta.url), 'utf8');
+    const words = step.indexOf('conserveAheadOfReaders(pins, settlement);');
+    expect(words, 'the words are settled at the seam').toBeGreaterThan(-1);
+    expect(words).toBeLessThan(step.indexOf('settleCrimeLinesToSignal('));
+    expect(words).toBeLessThan(step.indexOf('generateCoherence(settlement'));
   });
 });

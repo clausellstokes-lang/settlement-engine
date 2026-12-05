@@ -7,7 +7,9 @@
  *   2. P4, THE NAMED LIMIT (a decision, not an accident): load relabels the word only. A sentence a town saved before this
  *      release keeps (a power's description, a house's description, a stress summary) is NOT rewritten at load, even where
  *      it was written from the stale word; only a birth writes those sentences after the word is settled.
- *   3. P1: the two other ladders in the tree (`generators/power/economyReconciliation.js :: powerLabelFor`,
+ *   3. THE OLD SAVE SHAPE (the chair's ruling of 20:16 UTC): a family whose rows carry no finite numeric share (a word in
+ *      `power`, the four fixture saves of 2026-04..07) or a mixed family is relabelled by nothing: byte-equal through load.
+ *   4. P1: the two other ladders in the tree (`generators/power/economyReconciliation.js :: powerLabelFor`,
  *      `generators/steps/neighbourFactions.js :: powerLabelFor`, module-private, read from their files) equal the one
  *      ladder on every share from -1 to 101 by halves.
  */
@@ -16,6 +18,7 @@ import { describe, expect, it } from 'vitest';
 import * as bands from '../../src/domain/factions/powerBands.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { SCHEMA_VERSION } from '../../src/domain/settlement.schema.js';
+import { migrateSettlementToLatest } from '../../src/domain/settlementMigrations.js';
 
 /** A saved town whose words were written before its shares moved (the birth fault's shape), with the sentences it keeps. */
 const staleTown = () => ({
@@ -55,19 +58,44 @@ describe('POWER WORDS · a saved town at load', () => {
     expect(loaded.powerStructure.factions[1].desc).toBe('Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical.');
   });
 
-  it('the one function: the ladder, then one Dominant; a row with no stored share keeps its word; idempotent', () => {
+  it('the one function: the ladder, then one Dominant; idempotent; a family with a row that has no numeric share is left untouched', () => {
     expect(typeof bands.powerWordsOfShares).toBe('function');
     const rows = [
-      { faction: 'A', power: 40, powerLabel: 'Minor' }, { faction: 'B', power: 40, powerLabel: 'Minor' },
-      { faction: 'C', power: 18, powerLabel: 'Dominant' }, { faction: 'D', powerLabel: 'Strong' },
+      { faction: 'A', power: 40, powerLabel: 'Minor' }, { faction: 'B', power: 40, powerLabel: 'Minor' }, { faction: 'C', power: 18, powerLabel: 'Dominant' },
     ];
     const out = bands.powerWordsOfShares(rows);
     expect(out).toBe(rows);
-    expect(rows.map((f) => f.powerLabel)).toEqual(['Strong', 'Strong', 'Significant', 'Strong']);
+    expect(rows.map((f) => f.powerLabel)).toEqual(['Strong', 'Strong', 'Significant']);
     const again = JSON.parse(JSON.stringify(rows));
     bands.powerWordsOfShares(again);
     expect(again).toEqual(rows);
     expect(bands.powerWordsOfShares(undefined)).toBe(undefined);
+    // A MIXED FAMILY (the chair's ruling of 20:16 UTC): a numeric share beside a row with none, or beside a word in `power`, is
+    // relabelled by nothing; every row keeps its word.
+    const mixed = [{ faction: 'A', power: 40, powerLabel: 'Minor' }, { faction: 'D', powerLabel: 'Strong' }, { faction: 'E', power: 'dominant' }];
+    const mixedText = JSON.stringify(mixed);
+    bands.powerWordsOfShares(mixed);
+    expect(JSON.stringify(mixed)).toBe(mixedText);
+  });
+
+  it('THE OLD SAVE SHAPE (a word in `power`, the saves of 2026-04..07): through the migrations and load, the powers are byte-equal', () => {
+    /** @param {string} path */
+    const records = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8')).map((/** @type {any} */ e) => e.settlement).filter(Boolean);
+    const all = [
+      ...records('../fixtures/legacy-saves/april-2026-v1.json').slice(0, 2),
+      ...records('../fixtures/save-museum/02-v2-draft-2026-06.json').slice(0, 1),
+      ...records('../fixtures/save-museum/03-campaign-canon-2026-07.json').slice(0, 1),
+    ];
+    expect(all.length).toBe(4);
+    let words = 0;
+    for (const saved of all) {
+      const migrated = /** @type {any} */ (migrateSettlementToLatest(JSON.parse(JSON.stringify(saved))));
+      const loaded = /** @type {any} */ (normalizeSettlement(JSON.parse(JSON.stringify(saved))));
+      words += (migrated.powerStructure?.factions || []).filter((/** @type {any} */ f) => typeof f?.power === 'string').length;
+      expect(JSON.stringify(loaded.powerStructure)).toBe(JSON.stringify(migrated.powerStructure));
+      expect((loaded.powerStructure?.factions || []).some((/** @type {any} */ f) => 'powerLabel' in f)).toBe(false);
+    }
+    expect(words).toBeGreaterThan(0);
   });
 
   it('the two other ladders equal the one ladder on every share from -1 to 101 by halves', () => {
