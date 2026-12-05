@@ -72,7 +72,6 @@ import InfoPill from '../../primitives/InfoPill.jsx';
 import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { FLUSH, FLUSH_PAGE, FLUSH_STACK } from '../../../design/flush.js';
 import { stoppingCrisesOf, rowStoppedBy, rowShortOf, rowMarkText, STOPPED_WORD, SHORT_WORD, markedDescription, ordinaryTimesLine, setsWithMarkedHousesWorse, isVentureMark } from '../../../domain/display/crisisStoppedRow.js'; // BIRTH-3: no door word beside a failed venture's mark
-import { refusedForcesOf } from '../../../domain/display/refusedForcesShown.js'; // FORCED-A (2): a refused force, said on the owner's page
 
 // ── The institution provenance badge (R-5b item #10), moved from OverviewTab ──────────
 // The badge reads the ONE derived provenance record (domain/provenance/rosterProvenance.js),
@@ -392,9 +391,6 @@ export default function InstitutionsTab({ settlement, canAuthor = false, publicD
   const shortBy = useMemo(() => new Map(entries.map(({ inst }) => [inst, rowShortOf(settlement, 'house', inst)])), [entries, settlement]);
   const serviceShortBy = useMemo(() => new Map(entries.flatMap(({ services }) => services.map((svc) => [svc, rowShortOf(settlement, 'service', svc)]))), [entries, settlement]);
   const markOf = (inst) => (stoppedBy.get(inst) || shortBy.get(inst) ? rowMarkText(settlement, 'house', inst) : null);
-  // FORCED-A (2), the chair's ruling of 2026-12-05: a house the user required and the world refused is said here, quietly,
-  // from the record's own judgment (domain/display/refusedForcesShown.js); the owner's page only, never a shared one.
-  const refused = useMemo(() => (publicDossier ? [] : refusedForcesOf(settlement)), [publicDossier, settlement]);
   const ordinaryLine = ordinaryTimesLine([...stoppedBy.values(), ...serviceStoppedBy.values()].filter(Boolean), [...shortBy.values(), ...serviceShortBy.values()]); // LEFT-MARKS M3: the leaf reads a venture's mark as no short mark
   if (!entries.length) return <Empty message="No institutions are recorded for this settlement." />;
 
@@ -407,11 +403,6 @@ export default function InstitutionsTab({ settlement, canAuthor = false, publicD
       </div>
       {ordinaryLine && (
         <div data-testid="institutions-ordinary-times" style={{ padding: '2px 12px 6px', fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, fontStyle: 'italic' }}>{ordinaryLine}</div>
-      )}
-      {refused.length > 0 && (
-        <div data-testid="institutions-refused-forces" style={{ padding: '2px 12px 6px', fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3 }}>
-          {refused.map((r) => <div key={r.name}>{r.line}</div>)}
-        </div>
       )}
       {/* THE FLUSH RULE (X-44): the houses sit edge to edge, parted by their own hairlines. */}
       <div data-testid="institutions-stack" style={FLUSH_STACK}>
