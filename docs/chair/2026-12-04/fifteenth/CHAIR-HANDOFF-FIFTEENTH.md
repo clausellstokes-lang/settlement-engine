@@ -1916,3 +1916,27 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   the same number: the walker cannot see a name test spelled through a helper. One reader of the label
   exists, which is what was wanted; the register's blindness to helpers is a blind spot of the walker,
   named here for the next chair, not a row banked.
+
+### 01:47 UTC on 2026-12-05 — check-in; PDF-CURE read by its transcript: AR-7c BUILT, AR-14d's premise wrong, AR-14e ruled
+
+- The record's push landed: remote = 259b35d83 (CONFIRMED at 01:44 UTC).
+- PDF-CURE had not answered whether my 01:17 message reached it, so I read its transcript (it had, and
+  it was working). **AR-7c BUILT d0c22376be:** the well-off reader widened by one tier (prosperity at
+  Comfortable or better), the same words. Measured on 1,200: a denying lead in a Comfortable town in
+  123 rows ("Money is already short" 94, "already paid late" 25, "no money" 4), every one beside its
+  own snapshot's "Comfortable prosperity cushions shocks"; 0 rows move outside that tier. Three pins
+  adjusted (one gains the Comfortable shape; one's witnesses re-keyed by identity, assertions
+  unchanged); red on base 5 of 11; two mutants red. Yekebalik re-rendered. (The seat's runs.)
+- **AR-14d NOT built, rightly: my premise was wrong.** The "workshop ready to work and waiting on
+  goods" sentence (new on the release; production prints it in 0) prints in 33 of 600; in 0 of the 33
+  is the chain's house an abandoned venture; in Novoichi it reads the garrison chain, not the
+  brickworks. What the measure does show: in 14 of the 33 the chain is a garrison, fortification or
+  caravan chain, which no reader calls a workshop.
+- **Ruled AR-14e (new on the release, so it is inside the closed list's rule):** the sentence prints
+  only where the chain it reads passes the product's own craft test; where only the fallback chain
+  exists it is withheld, no new words; the 19 true ones byte-equal. STOP if the 14 are not the
+  fallback cases, if the paragraph is left dangling, or if new words are needed.
+- A note on my own method: reading a seat's transcript through list_events without a filter to a file
+  cost this session a large block of context. Next time: a small limit, or a subagent.
+- Tips at this check-in: close line 099493047; tie-veil 0a47aa8e6 (PAGE-CURE has pushed, not yet
+  reported); FAITH-CURE 63cd7ae2c (AR-28 in build); PDF-CURE as above.
