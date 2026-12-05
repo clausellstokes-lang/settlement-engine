@@ -2009,3 +2009,14 @@ Ruling: only the workshop sentence is false off a non-craft chain; the other 80 
 - **The 2 of 700 (CL-5b (2)): NOT a stop, by the reader:** not worse than production, a named limit of the class already queued by message. It corrects a premise: the stamper (`composePublicProse`) holds the full record at save, so a compose-time condition exists; and production holds no such stamp, so a cure in this release means no stamp ever carries the line.
 - **Ruling:** PAGE-CURE builds it if it is one condition in the composer, no new words, the owner's prose and page byte-equal 700/700, at most 30 of 700 public pages lose the line, and the page reads whole without it. Otherwise a named limit of the by-message kind, branch stays 3f263f5d4. Sent priority next (the seat is in its measure turn); to confirm it was read.
 - **CLOSE 2 acknowledged the second join, part 1** (02:07 UTC). U2's dry run has run every door; its residual pass finishes, the U2 report comes first, then the merges.
+
+## 02:18 UTC on 2026-12-05: CL-5b (2) FINAL: not built; PAGE-CURE's branch is final at 3f263f5d4
+
+PAGE-CURE's measure (read-only, the detail by message only) overrides my conditional build ruling of 02:09, out loud: the sweep's two remaining strings are a word-match, not a disclosure. The sentence names no person; every page that carries it prints the same fact openly in two to four other served places; and a withholding keyed to what the page hides would itself mark it, where nothing marks it today. So: not a disclosure, not a limit, nothing to cure. READER CLOSE had already judged it not a stop and not worse than production.
+
+- `lane/tie-veil-2026-12-04` is FINAL at 3f263f5d4, the tree READER CLOSE read and found to stand.
+- Counts for the account (700 births per mode): no such stamp at the defaults; 44 structure-line stamps in the create mode.
+- Named for after the deploy: at the criminal dial, 2 of 700 towns (crim-22, crim-436) raise the governance flag with no criminal power in the town while the owner's own label says something else; the owner's page draws the same sentence. A generator coherence note, 0 at the defaults.
+- Lesson kept: a seat that stops where the letter of a ruling and its purpose come apart is doing the job. Three of my rulings in this hour (AR-14d, AR-14e twice, CL-5b (2)) were corrected by the seat's measure before anything was committed.
+
+Remaining before "all in": PDF-CURE's AR-14e commit (D or A). Then CLOSE 2: CL-4 on the final 214, the final sizes by unit.
