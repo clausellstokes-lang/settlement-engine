@@ -1,4 +1,4 @@
-import { LookPage, SampleSheet, SampleNote, SheetHead, SectionHead, Entry, FieldList, CommaLine } from './LookPrimitives.jsx';
+import { LookPage, SampleSheet, SampleNote, SheetHead, SectionHead, Entry, FieldList, CommaLine , Timeline} from './LookPrimitives.jsx';
 import { TOWNS, sectionsOf, hasFlag } from './townWords.js';
 
 /**
@@ -81,7 +81,7 @@ function Quoted({ parts }) {
   return <p className="lk-head__line lk-i lk-history-character">{parts.map((p, k) => <span key={k}>{p}</span>)}</p>;
 }
 
-function HistoryPage({ h }) {
+function HistoryPage({ h, timeline = null }) {
   const { head, tensions, founding, events } = h;
   return (
     <LookPage main label={`${head.name}: History`}>
@@ -112,6 +112,7 @@ function HistoryPage({ h }) {
       </section>
       <section className="lk-block lk-history-events">
         <SectionHead>{events?.head}</SectionHead>
+        {timeline && <Timeline {...timeline} />}
         <div className="lk-history-annals">
           {events?.items.map((ev, k) => {
             const [kind, scale] = ev.marks;
@@ -137,7 +138,23 @@ function HistoryPage({ h }) {
   );
 }
 
-export default function LookHistory({ townId }) {
+/**
+ * F1 (the chair's L3): the live strip kept as a timeline: one ruled line from its first word to its second, a tick and its
+ * age at each event (placed by the town's age), the kind words beneath as plain words (their colour key is the owner's).
+ */
+export function timelineOf(strip, age) {
+  if (!strip?.length) return null;
+  const [from, to, ...rest] = strip;
+  const points = [];
+  let i = 0;
+  for (; i + 1 < rest.length && /^\d+$/.test(rest[i]) && rest[i + 1] === 'y'; i += 2) {
+    points.push({ at: Math.max(0, Math.min(1, 1 - Number(rest[i]) / age)), label: <><span>{rest[i]}</span><span>{rest[i + 1]}</span></> });
+  }
+  return { from, to, points, legend: rest.slice(i) };
+}
+
+export default function LookHistory({ townId, f1 = false }) {
+  if (f1) return <LookHistoryF1 townId={townId} />;
   const town = TOWNS[townId];
   const h = historyOf(town.printed.history.owner, town.record.history);
   // The strip's words as it prints them: a figure and its "y" read as one label ("90y").
@@ -152,6 +169,22 @@ export default function LookHistory({ townId }) {
         <p>Not drawn: the timeline strip above the events. Its words leave the page: {strip.map((w) => `“${w}”`).join(', ')}. The figures are those of the margin dates; the kind words are each event's rubric word; “Founded” and “Now” (the strip's two ends) have no place in the annals. The fold arrows (▲ ▼) are dropped, and the closed folds' lasting effects stay closed, as on the live page.</p>
       </SampleNote>
       <HistoryPage h={h} />
+    </SampleSheet>
+  );
+}
+
+/** F1 · the chair's L3 on a new page beside S4 (the S4 pages stay as the owner was shown them). */
+function LookHistoryF1({ townId }) {
+  const town = TOWNS[townId];
+  const h = historyOf(town.printed.history.owner, town.record.history);
+  const timeline = timelineOf(h.events?.strip, town.record.history.age);
+  return (
+    <SampleSheet title={`F1 S4 ${townId}`}>
+      <SampleNote title={`F1 · History · ${h.head.name} (${townId}), the owner's page, after the chair's look (L3); S4 beside it is unchanged`}>
+        <p>L3 · The live tab's timeline strip is kept, as one plain ruled line from its first word to its last with a tick and its age at each event (placed by the town's age, {town.record.history.age} years), no coloured squares. Its colour key's kind words stay beneath it as plain words until the owner rules on them.</p>
+        <p>Beside it: <a href={`./look-history-${townId}.html`}>S4 as the owner was shown it</a>.</p>
+      </SampleNote>
+      <HistoryPage h={h} timeline={timeline} />
     </SampleSheet>
   );
 }

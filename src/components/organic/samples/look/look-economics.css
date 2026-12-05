@@ -46,3 +46,8 @@
   .lk-economics-flows .lk-schedule--wide td:empty { display: none; }
   .lk-economics-filters { gap: 0 1rem; }
 }
+
+/* F1 · L1: the head flush left. */
+.lk-economics-head--f1 .lk-economics-rating { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0 0 0.2rem; }
+.lk-economics-head--f1 .lk-economics-sub { font-size: var(--lk-t4); color: var(--_ink-body); max-width: var(--lk-measure); margin: 0.1rem 0 0; }
+.lk-economics-head--f1 .lk-fields { margin-top: 0.6rem; }

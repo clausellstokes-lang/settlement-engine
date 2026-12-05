@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   SheetHead, SectionHead, InfoPill, GroupLabel, Entry, ClerksWord, FieldList, Account, Schedule, Roll, CommaLine, MarkKey,
-  DeviceRule, IndexTabs, Rating, SituationRegister, Quotation, FeintField, Fold, Verb,
+  DeviceRule, IndexTabs, Rating, SituationRegister, Quotation, FeintField, Fold, Verb, Timeline,
 } from '../../src/components/organic/Devices.jsx';
 import {
   DEVICE_CHOICES, ACCENTS, MEASURES, HEAD_CASES, HEAD_ORDERS, TOTALS, TOTAL_WORD, sentenceCase, orderParticulars, accentOf,
@@ -178,6 +178,16 @@ describe('the quotation, the feint field, the fold and the verb', () => {
   it('the fold is a details whose summary is the entry’s line; the verb is a quiet link, the launch skin on request', () => {
     expect(html(<Fold summary="Name, role">body</Fold>)).toBe('<details class="lk-fold"><summary class="lk-fold__summary">Name, role</summary><div class="lk-fold__body">body</div></details>');
     expect(html(<Verb launch>Export PDF</Verb>)).toBe('<a class="lk-verb lk-verb--launch" href="#"><span class="lk-verb__text">Export PDF</span></a>');
+  });
+});
+
+describe('the timeline (the chair’s L3)', () => {
+  it('one ruled line from its first word to its last, a tick and its label at each point, the legend as plain words', () => {
+    const out = html(<Timeline from="Founded" to="Now" points={[{ at: 0.126, label: '90y' }, { at: 0.8, label: '20y' }]} legend={['Disaster']} />);
+    expect(out).toContain('<span class="lk-timeline__tick" style="--lk-at:12.6%">90y</span>');
+    expect(text(<Timeline from="Founded" to="Now" points={[{ at: 0.5, label: '40y' }]} legend={['Political']} />)).toBe('Founded 40y Now Political');
+    expect(CSS).toMatch(/\.lk-timeline__track::before \{[^}]*border-top: 1px solid/);
+    expect(CSS).not.toMatch(/\.lk-timeline[^{]*\{[^}]*background/);
   });
 });
 

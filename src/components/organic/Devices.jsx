@@ -320,6 +320,25 @@ export function FeintField({ className = '', labelledBy, placeholder, rows = 8 }
   return <textarea className={cx('lk-feint', className)} aria-labelledby={labelledBy} placeholder={placeholder} rows={rows} />;
 }
 
+/**
+ * THE TIMELINE (the chair's L3): one plain ruled line from its first word to its last, a tick and its label at each point,
+ * no colour; `points` = [{ at, label }] with `at` from 0 (the left end) to 1 (the right); `legend` = plain words beneath it.
+ */
+export function Timeline({ from, to, points, legend = [] }) {
+  return (
+    <figure className="lk-timeline">
+      <div className="lk-timeline__track">
+        <span className="lk-timeline__end lk-timeline__end--from">{from}</span>
+        {points.map((p, k) => (
+          <span key={k} className="lk-timeline__tick" style={{ '--lk-at': `${Math.round(p.at * 1000) / 10}%` }}>{p.label}</span>
+        ))}
+        <span className="lk-timeline__end lk-timeline__end--to">{to}</span>
+      </div>
+      {legend.length > 0 && <CommaLine items={legend} />}
+    </figure>
+  );
+}
+
 /** A fold: the live page's opened control, here a <details> whose summary is the entry's line. */
 export function Fold({ summary, children, open = false }) {
   return (

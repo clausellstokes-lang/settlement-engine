@@ -26,4 +26,8 @@ export const LOOK_SAMPLES = Object.freeze([
   ...both((t) => look(`look-history-${t}`, `Look S4 · History: ${TOWN[t]}`, 'look-history.css', () => <LookHistory townId={t} />)),
   ...both((t) => look(`look-people-${t}`, `Look S5 · People: ${TOWN[t]}`, 'look-people.css', () => <LookPeople townId={t} />)),
   ...both((t) => look(`look-notes-${t}`, `Look S6 · Notes: ${TOWN[t]}`, 'look-notes.css', () => <LookNotes townId={t} />)),
+  // FOUNDATION F1 (the chair's look, L1 to L4): new pages beside the ones the owner was shown, which stay as they are.
+  ...both((t) => look(`look-f1-overview-${t}`, `F1 · the frame with Overview (L4): ${TOWN[t]}`, null, () => <LookOverview townId={t} f1 />)),
+  ...both((t) => look(`look-f1-economics-${t}`, `F1 · Economics, the owner's page (L1, L2): ${TOWN[t]}`, 'look-economics.css', () => <LookEconomics townId={t} state="owner" f1 />)),
+  ...both((t) => look(`look-f1-history-${t}`, `F1 · History (L3): ${TOWN[t]}`, 'look-history.css', () => <LookHistory townId={t} f1 />)),
 ]);

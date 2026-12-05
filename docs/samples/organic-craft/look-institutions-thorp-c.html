@@ -844,6 +844,24 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 }
 .lk-sechead + .lk-entry, .lk-sechead + section.lk-entry { border-top: 0; }
 
+/* ── The timeline (L3): one plain ruled line, a tick and its label at each point, no colour ── */
+.lk-timeline { margin: 0.4rem 0 0.9rem; max-width: 46rem; }
+.lk-timeline__track { position: relative; height: 3.1rem; margin: 0 1.5rem; }
+.lk-timeline__track::before { content: ''; position: absolute; left: 0; right: 0; top: 1.1rem; border-top: 1px solid var(--_ink-strong); }
+.lk-timeline__end {
+  position: absolute; top: 0; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--_ink-secondary); transform: translateX(-50%);
+}
+.lk-timeline__end--from { left: 0; }
+.lk-timeline__end--to { left: 100%; }
+.lk-timeline__end::after { content: ''; position: absolute; left: 50%; top: 1.1rem; height: 0.7rem; border-left: 1px solid var(--_ink-strong); }
+.lk-timeline__tick {
+  position: absolute; left: var(--lk-at); top: 1.55rem; transform: translateX(-50%); white-space: nowrap;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-variant-numeric: tabular-nums; color: var(--_ink-strong);
+}
+.lk-timeline__tick::before { content: ''; position: absolute; left: 50%; top: -0.45rem; height: 0.45rem; border-left: 1px solid var(--_ink-strong); }
+.lk-timeline .lk-comma { margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }
+
 /* ─────────────────────────────────────────────────────────────────────────────
    look.css — the LOOK SAMPLES' own apparatus (2026-12-05): the sample sheet, its notes and
    side-by-side forms, the drawing of the live frame (the dark header bar and the foot), and
@@ -919,6 +937,21 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 
 .lk-callouts .lk-fields__value { font-size: var(--lk-t4); color: var(--_ink-body); max-width: 34em; }
 .lk-callouts .lk-fields { max-width: none; }
+
+/* F1 · L4: on a phone the bar's three verbs stay behind the "⋯" button, as the live header keeps them. */
+.lk-bar__verbs { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+.lk-bar__more { display: none; position: relative; }
+.lk-bar__more > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
+  border: 1px solid var(--lk-bar-quiet); color: var(--lk-bar-ink); font-family: var(--_sans); font-size: var(--lk-t3);
+}
+.lk-bar__more > summary::-webkit-details-marker { display: none; }
+.lk-bar__menu { position: absolute; right: 0; top: 3rem; z-index: 3; display: flex; flex-direction: column; padding: 0.3rem 0.9rem; background: var(--lk-bar-ground); border: 1px solid var(--lk-bar-quiet); }
+@media (max-width: 40rem) {
+  .lk-bar { flex-wrap: nowrap; }
+  .lk-bar__verbs { display: none; }
+  .lk-bar__more { display: block; }
+}
 
 /* look-institutions.css: S2 Institutions' own classes (new selectors only, prefix .lk-inst-). */
 .lk-inst { --lk-inst-keyed: var(--_rubric); }

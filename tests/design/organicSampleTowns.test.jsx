@@ -110,6 +110,21 @@ async function printed(rec, el, voices, shape = runsOf) {
   return runs;
 }
 
+/**
+ * The imports the live Economics tab marks by colour alone (EconomicsTab.jsx: a terrain-critical import is drawn in
+ * #7a0a0a on #fdf0f0, a settlement necessity in #8b1a1a on #fdf4f4, keyed "Terrain cannot produce" / "Settlement
+ * necessity"): the frozen runs keep words, not colours, so the marks are kept beside them (F1, the chair's L2).
+ */
+function importMarksOf(container) {
+  const out = { terrain: [], necessity: [] };
+  for (const el of container.querySelectorAll('span')) {
+    const c = el.style?.color; const bg = el.style?.backgroundColor;
+    if (c === 'rgb(122, 10, 10)' && bg === 'rgb(253, 240, 240)') out.terrain.push(el.textContent.trim());
+    else if (c === 'rgb(139, 26, 26)' && bg === 'rgb(253, 244, 244)') out.necessity.push(el.textContent.trim());
+  }
+  return out;
+}
+
 const KEPT_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'SECTION', 'BUTTON', 'SUMMARY', 'P', 'LI']);
 
 /**
@@ -166,6 +181,10 @@ async function snapshotOf({ id, settType, seed }) {
       economics: {
         owner: await printed(s, <EconomicsTab settlement={s} narrativeNote={null} saveId={null} {...owner} />, 'owner'),
         players: await printed(players, <EconomicsTab settlement={players} narrativeNote={null} saveId={null} {...reader} />, 'reader'),
+        importMarks: {
+          owner: await printed(s, <EconomicsTab settlement={s} narrativeNote={null} saveId={null} {...owner} />, 'owner', importMarksOf),
+          players: await printed(players, <EconomicsTab settlement={players} narrativeNote={null} saveId={null} {...reader} />, 'reader', importMarksOf),
+        },
       },
       history: {
         owner: await printed(s, <HistoryTab settlement={s} narrativeNote={null} recentEvents={[]} onReroll={null} {...owner} />, 'owner'),

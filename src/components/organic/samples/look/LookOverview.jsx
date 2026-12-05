@@ -1,5 +1,5 @@
 import { LookPage, SampleSheet, SampleNote, Forms, SheetHead, SectionHead, Entry, ClerksWord, CommaLine, FieldList,
-  Rating, IndexTabs, Verb, LookRule , SituationRegister, Quotation} from './LookPrimitives.jsx';
+  IndexTabs, Verb, LookRule , SituationRegister, Quotation} from './LookPrimitives.jsx';
 import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js';
 import { landing } from '../../../../copy/landing.js';
 
@@ -138,7 +138,7 @@ const CALLOUTS = [
   ['Where hooks come from', 'This hook came from the tension above, not a random table. That’s the difference between a simulator and a roller.'],
 ];
 
-export function LookFrame({ town, o, children, tab = 'overview', group = 'summary' }) {
+export function LookFrame({ town, o, children, tab = 'overview', group = 'summary', f1 = false }) {
   const groups = Object.entries(town.frame.groups).map(([id, g]) => ({ id, label: g.label }));
   const subs = [['overview', 'Overview'], ['crisis', 'Crisis', true], ['substrate', 'Foundations'], ['plot_hooks', 'Plot Hooks']]
     .map(([id, label, crisis]) => ({ id, label: town.frame.labels[id] || label, crisis }));
@@ -147,7 +147,17 @@ export function LookFrame({ town, o, children, tab = 'overview', group = 'summar
       <div className="lk-bar">
         <Verb>Back</Verb>
         <div className="lk-bar__id"><span className="lk-bar__name">{o.name}</span><span className="lk-bar__sub">{o.kind} · pop. {o.facts[0].replace(/ pop\.$/, '')}</span></div>
-        <Verb>How this was simulated</Verb><Verb>Regenerate draft</Verb><Verb>New Draft</Verb>
+        {f1 ? (
+          <>
+            {/* F1 (the chair's L4): at desk width the three verbs stand in the bar; on a phone they stay behind the live
+                header's "⋯" button (aria-label "More draft actions"; its menu "Draft actions", as the live header names them). */}
+            <div className="lk-bar__verbs"><Verb>How this was simulated</Verb><Verb>Regenerate draft</Verb><Verb>New Draft</Verb></div>
+            <details className="lk-bar__more">
+              <summary aria-label="More draft actions"><span aria-hidden="true">⋯</span></summary>
+              <div className="lk-bar__menu" role="group" aria-label="Draft actions"><Verb>How this was simulated</Verb><Verb>Regenerate draft</Verb><Verb>New Draft</Verb></div>
+            </details>
+          </>
+        ) : <><Verb>How this was simulated</Verb><Verb>Regenerate draft</Verb><Verb>New Draft</Verb></>}
       </div>
       <div className="lk-page lk-page--frame oc-surface" data-look-page="">
         <input className="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly />
@@ -164,7 +174,8 @@ export function LookFrame({ town, o, children, tab = 'overview', group = 'summar
 }
 
 
-export default function LookOverview({ townId }) {
+export default function LookOverview({ townId, f1 = false }) {
+  if (f1) return <LookOverviewF1 townId={townId} />;
   const town = TOWNS[townId];
   const o = overviewOf(town.printed.overview.ownerTree);
   const heads = [o.health.head, o.tensions.head, o.origin.head];
@@ -195,6 +206,21 @@ export default function LookOverview({ townId }) {
           { label: 'Sentence case', body: <LookPage>{heads.map((h) => <SectionHead key={h} headCase="sentence">{h}</SectionHead>)}</LookPage> },
         ]} />
       </div>
+    </SampleSheet>
+  );
+}
+
+/** F1 · the chair's L4 on a new page beside S1 (the S1 pages stay as the owner was shown them). */
+function LookOverviewF1({ townId }) {
+  const town = TOWNS[townId];
+  const o = overviewOf(town.printed.overview.ownerTree);
+  return (
+    <SampleSheet title={`F1 S1 ${townId}`}>
+      <SampleNote title={`F1 · The frame with Overview · ${o.name} (${townId}), after the chair's look (L4); S1 beside it is unchanged`}>
+        <p>L4 · On a phone the header bar keeps its three verbs behind the live header's “⋯” button, as today; at desk width they stand in the bar. Open it on a phone to see the menu.</p>
+        <p>Beside it: <a href={`./look-overview-${townId}.html`}>S1 as the owner was shown it</a>.</p>
+      </SampleNote>
+      <LookFrame town={town} o={o} f1><OverviewPage o={o} /></LookFrame>
     </SampleSheet>
   );
 }

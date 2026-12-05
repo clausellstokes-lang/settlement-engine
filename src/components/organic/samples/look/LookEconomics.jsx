@@ -76,7 +76,7 @@ function incomeOf(runs) {
   return { rows, closing };
 }
 
-function tradeOf(runs) {
+function tradeOf(runs, marks = null) {
   const t = { exports: null, imports: null, keyLine: null, emptyImports: null, need: null, posture: null, local: null };
   const local = runs.findIndex((r) => B(r) && T(r) === 'Produced locally');
   const body = local < 0 ? runs : runs.slice(0, local);
@@ -93,7 +93,7 @@ function tradeOf(runs) {
       t.need = { label: T(r), items, stop: T(body[j]) === '.' ? '.' : null };
       i = T(body[j]) === '.' ? j : j - 1; list = null; continue;
     }
-    if (list) list.items.push({ name: T(r), mark: null });
+    if (list) list.items.push({ name: T(r), mark: list.label === 'Imports' && marks?.terrain.includes(T(r)) ? TERRAIN_MARK : null });
   }
   if (local >= 0) t.local = { label: T(runs[local]), items: runs.slice(local + 1).map(T) };
   return t;
@@ -172,13 +172,13 @@ function shadowOf(sec, after) {
 }
 
 /** The live Economics tab of one state, read from its runs into the blocks it prints, in its order. */
-export function economicsOf(townId, state) {
+export function economicsOf(townId, state, f1 = false) {
   const town = TOWNS[townId];
   const secs = sectionsOf(town.printed.economics[state]);
   const out = { name: town.record.name, head: headOf(secs[0].runs), blocks: [] };
   for (const sec of secs.slice(1)) {
     if (sec.head === 'Income Sources') out.blocks.push({ kind: 'income', head: sec.head, ...incomeOf(sec.runs) });
-    else if (sec.head === 'Trade Profile') out.blocks.push({ kind: 'trade', head: sec.head, ...tradeOf(sec.runs) });
+    else if (sec.head === 'Trade Profile') out.blocks.push({ kind: 'trade', head: sec.head, ...tradeOf(sec.runs, f1 ? town.printed.economics.importMarks?.[state] : null) });
     else if (sec.head === 'Food Security') out.blocks.push({ kind: 'food', head: sec.head, ...foodOf(sec.runs) });
     else if (sec.head.startsWith('Economic Flows')) out.blocks.push({ kind: 'flows', ...flowsOf(sec) });
     else out.blocks.push({ kind: 'shadow', ...shadowOf(sec, []) });
@@ -193,6 +193,23 @@ export function economicsOf(townId, state) {
 }
 
 const slug = (s) => slugify(s);
+
+/** F1 (the chair's L2): the mark of an import the terrain cannot produce, keyed where it is used by the page's own words. */
+const TERRAIN_MARK = '*';
+
+/** F1 (the chair's L1): the head flush left: the rating word at head size, its sentences beneath, the field list for the
+ *  labelled field only. */
+function HeadF1({ h }) {
+  return (
+    <section className="lk-block lk-economics-head lk-economics-head--f1">
+      <p className="lk-economics-rating">{h.rating}</p>
+      {h.ratingNote && <p className="lk-economics-sub lk-i">{h.ratingNote}</p>}
+      {h.rows.filter((r) => !r.labelled).map((r) => <p key={r.value} className="lk-economics-sub">{r.value}</p>)}
+      <FieldList rows={h.rows.filter((r) => r.labelled).map((r) => ({ label: r.label, value: <span className="lk-cap">{r.value}</span> }))} />
+      {h.under.map((t) => <p key={t} className="lk-economics-under">{t}</p>)}
+    </section>
+  );
+}
 
 function Head({ h }) {
   const rows = [
@@ -226,7 +243,9 @@ function Trade({ b }) {
       {b.exports && <Roll label={b.exports.label} items={b.exports.items} />}
       {b.imports && <Roll label={b.imports.label} items={b.imports.items} />}
       {b.emptyImports && <p className="lk-economics-line lk-i">{b.emptyImports}</p>}
-      {b.keyLine && <p className="lk-key">{b.keyLine}</p>}
+      {b.keyLine && (b.imports?.items.some((it) => it.mark === TERRAIN_MARK)
+        ? <MarkKey marks={[[TERRAIN_MARK, b.keyLine]]} />
+        : <p className="lk-key">{b.keyLine}</p>)}
       {b.need && (
         <p className="lk-economics-line">
           <span>{b.need.label}</span> {b.need.items.map((t, k) => <span key={k}>{t}</span>)}{b.need.stop && <span>{b.need.stop}</span>}
@@ -303,10 +322,10 @@ function Shadow({ b }) {
   );
 }
 
-function EconomicsPage({ e, state, main = true }) {
+function EconomicsPage({ e, state, main = true, f1 = false }) {
   return (
     <LookPage main={main} label={`${e.name}: Economics`} className="lk-economics">
-      <Head h={e.head} />
+      {f1 ? <HeadF1 h={e.head} /> : <Head h={e.head} />}
       {e.blocks.map((b) => (
         <section key={b.kind} className={`lk-block lk-economics-${b.kind}`}>
           <SectionHead pill={b.pill || null}>{b.head}</SectionHead>
@@ -327,7 +346,8 @@ function EconomicsPage({ e, state, main = true }) {
   );
 }
 
-export default function LookEconomics({ townId, state = 'owner' }) {
+export default function LookEconomics({ townId, state = 'owner', f1 = false }) {
+  if (f1) return <LookEconomicsF1 townId={townId} state={state} />;
   const e = economicsOf(townId, state);
   const income = e.blocks.find((b) => b.kind === 'income');
   const trade = e.blocks.find((b) => b.kind === 'trade');
@@ -374,6 +394,24 @@ export default function LookEconomics({ townId, state = 'owner' }) {
           </div>
         </>
       )}
+    </SampleSheet>
+  );
+}
+
+/** F1 · the chair's L1 and L2 on a new page beside S3 (the S3 pages stay as the owner was shown them). */
+function LookEconomicsF1({ townId, state }) {
+  const e = economicsOf(townId, state, true);
+  const marked = e.blocks.find((b) => b.kind === 'trade')?.imports?.items.filter((it) => it.mark).map((it) => it.name) || [];
+  return (
+    <SampleSheet title={`F1 S3 ${townId} ${state}`}>
+      <SampleNote title={`F1 · Economics · ${e.name} (${townId}), the owner’s page, after the chair’s look (L1, L2); S3 beside it is unchanged`}>
+        <p>L1 · The head is set flush left: the rating word at the head size, its sentence beneath, then the base and yield lines as plain lines; the field list keeps only the field the page labels (Trade). No empty label column.</p>
+        <p>L2 · {marked.length
+          ? `The imports the live tab draws in red carry a mark of their own (“${TERRAIN_MARK}”, not the dagger), keyed where it is used by the page’s own words “Terrain cannot produce”: ${marked.join(', ')} (recorded by the fixture tool from the live tab’s colours, printed.economics.importMarks).`
+          : 'This town has no import its terrain cannot produce, so no mark and no key line appear (the fixture tool records none, printed.economics.importMarks).'}</p>
+        <p>Beside it: <a href={`./look-economics-${townId}.html`}>S3 as the owner was shown it</a>.</p>
+      </SampleNote>
+      <EconomicsPage e={e} state={state} f1 />
     </SampleSheet>
   );
 }
