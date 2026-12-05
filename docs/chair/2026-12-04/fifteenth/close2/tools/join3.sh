@@ -84,7 +84,8 @@ resolve_or_stop() { # after a conflicted merge: the ruled set only
 
 # ── 1. the line's own lint reds (the standing check's base) ──────────────────────────────────────────────────────
 clean
-JOIN_BASE=$(git rev-parse HEAD)
+# a resumed run (--from) names the line's tip in JOIN_BASE, so the GUARD-LINE door still reads every picked message since it
+JOIN_BASE=${JOIN_BASE:-$(git rev-parse HEAD)}
 if [ -n "${JOIN_REUSE_SEAT_LINT:-}" ] && [ -s "$SCRATCH/lint-line.txt" ]; then log "   reusing the finished line lint ($SCRATCH/lint-line.txt)"
 else step 1 line-lint lint_names "$ROOT" "$SCRATCH/lint-line.txt" || true; fi
 i=1
