@@ -7,14 +7,17 @@
  *   - get_unlisted_dossier_version(slug) answers ONE opaque value (a random uuid) or null, nothing else; null
  *     while the switch is off, for an unknown slug, and for a revoked link; the same one lookup for any save.
  *   - the stamp moves exactly when what the party link serves changes: a save that changes only what the link
- *     withholds leaves it unchanged, and so do a gallery view, a gallery description and the time of a gallery
- *     snapshot; it stays so after a function of the chain is re-created between two saves.
+ *     withholds leaves it unchanged, and so do a gallery view, a gallery description, a gallery snapshot's refresh
+ *     and the gallery page's mode; it stays so after a function of the chain is re-created between two saves.
+ *   - the comparison runs for every town up to 1,000,000 bytes (about twice the largest the generator makes);
+ *     above that bound it is skipped, the stamp stays, and the save succeeds.
  *   - off returns null; a later on draws a fresh value, never an earlier one.
  *   - the stamp's private record is readable and writable by no client role; the owner alone turns the switch;
  *     a live save by the signed-in owner runs through every trigger of the table.
  *   - at 215 every other function's definition is unchanged; get_unlisted_dossier keeps its rights, definer,
- *     volatility and search_path, and for a visitor, a signed-in user and the owner answers the chain's read at
- *     214 plus the one key `live` (false on every row), less `$veil.at`.
+ *     volatility and search_path, and for a visitor, a signed-in user and the owner: 215's answer minus `live`,
+ *     `$veil.at` and `$veil.mode` is byte-equal to 214's (whatever 214 is on the tree), and `live` is false on
+ *     every row.
  * Each withheld edit is anchored: the stored row is shown to carry the edit and the served read shown not to.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -39,13 +42,18 @@ const sorted = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' &
   ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, x[k]])) : x));
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const clone = (v) => JSON.parse(JSON.stringify(v));
-/** The answer less the keys 215 adds or removes: `live`, and `$veil.at` inside the overrides. */
+/** The answer less the keys 215 adds or removes: `live`, and `$veil.at` and `$veil.mode` inside the overrides. */
 const comparable = (answer) => {
   const out = clone(answer);
   delete out.live;
-  if (out.gallery_member_overrides?.$veil) delete out.gallery_member_overrides.$veil.at;
+  if (out.gallery_member_overrides?.$veil) {
+    delete out.gallery_member_overrides.$veil.at;
+    delete out.gallery_member_overrides.$veil.mode;
+  }
   return out;
 };
+/** PARTY_LIVE_COMPARE_MAX_BYTES in 215: the comparison's bound on the row's town (or narration) as text. */
+const COMPARE_MAX_BYTES = 1000000;
 
 const OWNER = '00000000-0000-0000-0000-000000002150';
 const OTHER = '00000000-0000-0000-0000-000000002151';
@@ -142,7 +150,7 @@ describe('215 on the whole chain', () => {
     for (const field of ['acl', 'prosecdef', 'provolatile', 'cfg']) expect(at215.get(reader)[field], field).toEqual(at214.get(reader)[field]);
   });
 
-  it('get_unlisted_dossier at 215 answers the read at 214 plus `live` (false on every row), less `$veil.at`, for a visitor, a signed-in user and the owner', async () => {
+  it("215's answer minus `live`, `$veil.at` and `$veil.mode` is byte-equal to 214's, and `live` is false on every row, for a visitor, a signed-in user and the owner", async () => {
     const viewers = [['anon', ''], ['authenticated', OTHER], ['authenticated', OWNER]];
     for (const slug of [SLUG, SNAP_SLUG, 'live-born-1']) {
       for (const [role, uid] of viewers) {
@@ -159,9 +167,10 @@ describe('215 on the whole chain', () => {
         expect(sorted(a), `${slug} ${role} ${uid}`).toBe(sorted(b));
       }
     }
-    // the arm is live: at 214 the snapshot share's time is served, at 215 it is not
-    expect((await cut.served(SNAP_SLUG)).gallery_member_overrides.$veil.at).toBe('2026-12-01T10:00:00.000Z');
-    expect('at' in (await w.served(SNAP_SLUG)).gallery_member_overrides.$veil).toBe(false);
+    // the arm is live: at 214 the snapshot share's time and mode are served, at 215 neither is
+    const veil214 = (await cut.served(SNAP_SLUG)).gallery_member_overrides.$veil;
+    expect([veil214.at, veil214.mode]).toEqual(['2026-12-01T10:00:00.000Z', 'snapshot']);
+    expect(Object.keys((await w.served(SNAP_SLUG)).gallery_member_overrides.$veil).filter((k) => k === 'at' || k === 'mode')).toEqual([]);
     expect((await w.q('select count(*)::int as n from public.settlements where party_live'))[0].n).toBe(0);
   });
 
@@ -231,7 +240,54 @@ describe('215 on the whole chain', () => {
     expect(await w.version(SNAP_SLUG)).toBe(before);
   });
 
-  it('the stamp moves exactly when the served read changes, whatever the page then projects', async () => {
+  it("the gallery page's mode (snapshot or live) leaves the stamp unchanged", async () => {
+    const before = await w.version(SNAP_SLUG);
+    const servedBefore = JSON.stringify(await w.served(SNAP_SLUG));
+    await w.q('update public.settlements set gallery_member_overrides = $1::jsonb where unlisted_slug = $2',
+      [JSON.stringify(writeShareVeil({}, [], { mode: 'live', at: '2026-12-05T04:00:00.000Z', snapshot: null })), SNAP_SLUG]);
+    expect((await w.q('select gallery_member_overrides as o from public.settlements where unlisted_slug = $1', [SNAP_SLUG]))[0].o.$veil.mode).toBe('live');
+    expect(JSON.stringify(await w.served(SNAP_SLUG))).toBe(servedBefore);
+    expect(await w.version(SNAP_SLUG)).toBe(before);
+  });
+
+  it('the comparison runs for a town just under 1,000,000 bytes; above that the stamp stays and the save succeeds', async () => {
+    const padTo = (bytes) => async () => {
+      const d = clone(await w.stored());
+      d.dmNotes = '';
+      const base = Buffer.byteLength(JSON.stringify(d));
+      d.dmNotes = 'x'.repeat(Math.max(0, bytes - base - 64));
+      return d;
+    };
+    const write = (d) => w.q('update public.settlements set data = $1::jsonb where unlisted_slug = $2', [JSON.stringify(d), SLUG]);
+    const textBytes = async () => (await w.q('select octet_length(data::text) as n from public.settlements where unlisted_slug = $1', [SLUG]))[0].n;
+    // just under the bound: a served change moves the stamp
+    const under = await padTo(COMPARE_MAX_BYTES - 4000)();
+    await write(under);
+    const v0 = await w.version(SLUG);
+    under.npcs[0].name = 'Ana Under The Bound';
+    await write(under);
+    expect(await textBytes()).toBeLessThanOrEqual(COMPARE_MAX_BYTES);
+    expect(await w.version(SLUG)).not.toBe(v0);
+    // above the bound: the same kind of served change leaves it, and the save is stored
+    const over = await padTo(COMPARE_MAX_BYTES + 4000)();
+    await write(over);
+    const v1 = await w.version(SLUG);
+    over.npcs[0].name = 'Ana Over The Bound';
+    await write(over);
+    expect(await textBytes()).toBeGreaterThan(COMPARE_MAX_BYTES);
+    expect((await w.stored()).npcs[0].name).toBe('Ana Over The Bound');
+    expect(await w.version(SLUG)).toBe(v1);
+    // back under (that save's OLD row is still over the bound, so it is skipped too): the next change it serves moves it
+    const back = clone(await w.stored());
+    delete back.dmNotes;
+    await write(back);
+    expect(await w.version(SLUG)).toBe(v1);
+    back.npcs[0].name = 'Ana';
+    await write(back);
+    expect(await w.version(SLUG)).not.toBe(v1);
+  });
+
+  it('the stamp moves exactly when the served read changes', async () => {
     const before = await w.version(SLUG);
     await w.save((d) => { d.institutions = [{ name: 'Night market', category: 'Criminal', desc: 'Stalls at dusk.', tags: ['criminal'] }]; });
     const s1 = JSON.stringify(await w.served(SLUG));
@@ -325,6 +381,11 @@ describe("215 under the hosted platform's default privileges", () => {
     await q(`insert into public.settlements(user_id, name, tier, data, unlisted_slug, visibility)
       values ($1, 'T', 'town', $2::jsonb, $3, 'unlisted')`, [OWNER, JSON.stringify(TOWN), SLUG]);
   }, PGLITE_BOOT_TIMEOUT_MS);
+
+  it('the private record keeps row level security on and has no policy', async () => {
+    expect((await q("select relrowsecurity from pg_class where oid = 'public.settlement_party_live'::regclass"))[0].relrowsecurity).toBe(true);
+    expect((await q("select count(*)::int as n from pg_policies where schemaname = 'public' and tablename = 'settlement_party_live'"))[0].n).toBe(0);
+  });
 
   it("the stamp's private record is readable and writable by no client role", async () => {
     for (const [role, uid] of [['anon', ''], ['authenticated', OWNER]]) {

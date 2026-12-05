@@ -15,13 +15,14 @@
 --       uuid drawn by gen_random_uuid(). Row level security on and NO policy, every grant revoked
 --       from public, anon and authenticated: the stamp leaves only through (5).
 --   (3) public._party_link_served(settlements): what the party link serves from a row: the member
---       overrides less the frozen copy and its time (`$veil.snapshot`, `$veil.at`) and the dossier
+--       overrides less the gallery's frozen copy, its time and its mode (`$veil.snapshot`, `$veil.at`,
+--       `$veil.mode`; the link always serves the saved row and its page reads none of them) and the dossier
 --       (the public sanitizer once, then the member-override splice, as 209 composed them). ONE
 --       function, called by the reader (4) and by the stamp's writer (6); it copies no sanitizer
 --       body. Closed to every client role (it runs inside the two SECURITY DEFINER callers).
 --   (4) public.get_unlisted_dossier: `create or replace` (its grants kept): 209's object, built from
 --       (3), plus the one key `live` (the switch), so an open page learns whether to poll from the
---       read it already makes. Its answer is 209's but for `live` and the absent `$veil.at`.
+--       read it already makes. Its answer is 209's but for `live` and the absent `$veil.at` and `$veil.mode`.
 --   (5) public.get_unlisted_dossier_version(p_slug): the stamp of a live party link, else null. One
 --       lookup by the unique unlisted slug and no projection, whatever the save was. anon and
 --       authenticated execute it.
@@ -31,7 +32,11 @@
 --       statement; skipped when no column it reads changed). Nothing is stored to compare against,
 --       so a later change to the chain cannot make a save that serves nothing new move the stamp.
 --       Switched off or unlinked: the private row is deleted, so the next on draws a fresh stamp.
---       A failure inside the comparison leaves the stamp as it was and never fails the save.
+--       A failure inside the comparison leaves the stamp as it was and never fails the save. Above
+--       PARTY_LIVE_COMPARE_MAX_BYTES (1,000,000 bytes of the row's town or narration, as text: about
+--       twice the largest town the generator makes at its largest tier, 474,766 bytes measured on
+--       2026-12-05) the comparison is skipped and the stamp stays: an open page then takes that save
+--       at a later change it prints, or at a reload.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..214).
 -- Depends on: 168 (the unlisted slug and its unique index), 209 (get_unlisted_dossier), 001's
 --   settlements, and the public sanitizer and member-override splice at the chain's head (called).
@@ -79,9 +84,10 @@ as $$
   select jsonb_build_object(
     -- R8 (the re-review of 2026-11-10): nothing but what HIDES travels. A gallery export in
     -- snapshot mode stores its frozen public copy at $veil.snapshot, and with Reveal DM (or a
-    -- revealDm member) that copy is the DM projection; it never leaves on the link. 215: nor does
-    -- the copy's time ($veil.at), which the link's page never reads.
-    'gallery_member_overrides', s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}',
+    -- revealDm member) that copy is the DM projection; it never leaves on the link. 215: nor do the
+    -- copy's time and the gallery page's mode ($veil.at, $veil.mode): the link always serves the
+    -- saved row, and its page reads neither.
+    'gallery_member_overrides', s.gallery_member_overrides #- '{$veil,snapshot}' #- '{$veil,at}' #- '{$veil,mode}',
     'dossier', public._gallery_apply_member_overrides(
       pub.j, pub.j,
       s.gallery_member_overrides, false, s.gallery_importable, false
@@ -104,7 +110,7 @@ $$;
 revoke all on function public._party_link_served(public.settlements) from public, anon, authenticated;
 
 comment on function public._party_link_served(public.settlements) is
-  '215: what the party link serves from a settlements row (the overrides less $veil.snapshot and $veil.at, and the sanitized, spliced dossier). Called only inside get_unlisted_dossier and _party_live_stamp (both SECURITY DEFINER).';
+  '215: what the party link serves from a settlements row (the overrides less $veil.snapshot, $veil.at and $veil.mode, and the sanitized, spliced dossier). Called only inside get_unlisted_dossier and _party_live_stamp (both SECURITY DEFINER).';
 
 -- ── (4) the served read: 209's object from (3), plus `live` ──────────────────
 
@@ -178,12 +184,16 @@ begin
      or old.gallery_member_overrides is distinct from new.gallery_member_overrides
      or old.gallery_share_narrated is distinct from new.gallery_share_narrated
      or old.gallery_importable is distinct from new.gallery_importable then
-    begin
-      -- both by the chain as it stands, in this statement: nothing stored to go stale
-      v_move := public._party_link_served(old) is distinct from public._party_link_served(new);
-    exception when others then
-      v_move := false; -- the stamp stays; the save is never failed by its stamp
-    end;
+    -- PARTY_LIVE_COMPARE_MAX_BYTES: above it the comparison is skipped and the stamp stays
+    if greatest(octet_length(coalesce(old.data::text, '')), octet_length(coalesce(new.data::text, '')),
+                octet_length(coalesce(old.ai_data::text, '')), octet_length(coalesce(new.ai_data::text, ''))) <= 1000000 then
+      begin
+        -- both by the chain as it stands, in this statement: nothing stored to go stale
+        v_move := public._party_link_served(old) is distinct from public._party_link_served(new);
+      exception when others then
+        v_move := false; -- the stamp stays; the save is never failed by its stamp
+      end;
+    end if;
   end if;
   if v_move then
     insert into public.settlement_party_live as pl (settlement_id, version)
@@ -197,7 +207,7 @@ $$;
 revoke all on function public._party_live_stamp() from public, anon, authenticated;
 
 comment on function public._party_live_stamp() is
-  '215: AFTER trigger on settlements (SECURITY DEFINER). On a live row with a party link, draws a new stamp when the switch turns on, the link, name, tier or owner change, or _party_link_served differs between OLD and NEW; switched off or unlinked, deletes the private row.';
+  '215: AFTER trigger on settlements (SECURITY DEFINER). On a live row with a party link, draws a new stamp when the switch turns on, the link, name, tier or owner change, or _party_link_served differs between OLD and NEW (compared only when the row''s town and narration are each at most 1,000,000 bytes as text; above, the stamp stays); switched off or unlinked, deletes the private row.';
 
 drop trigger if exists trg_party_live_stamp_insert on public.settlements;
 create trigger trg_party_live_stamp_insert
