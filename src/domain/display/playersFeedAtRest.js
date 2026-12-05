@@ -14,6 +14,8 @@
  *     where the house's display name or label is not its name, by the page's own matcher
  *     (`veilWithheld.js :: namesAnyOf`).
  *
+ * A named limit, on the safe side: a shown power that shares a hidden power's exact name in another member is masked too.
+ *
  * @enforced-by tests/security/playerBookFeedAtRest.test.js
  */
 import { hiddenPowerNamesOf, maskText } from './publicSafe.js';

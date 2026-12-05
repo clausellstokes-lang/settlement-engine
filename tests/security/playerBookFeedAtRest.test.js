@@ -95,6 +95,17 @@ describe('a file made for players is made from the same record as the players\' 
     expect(JSON.stringify(await book(members, entries, 'dm'))).toContain(name);
   });
 
+  test('a ruined house hidden at rest is withheld as a standing one is, in both places', async () => {
+    const ruined = structuredClone(T.display);
+    const house = ruined.institutions.find((i) => institutionDisplayName(i) !== i.name && !houses(playersRecordAtRest(T.display)).includes(i.name));
+    house.status = 'ruined';
+    expect([houses(ruined).includes(house.name), houses(playersRecordAtRest(ruined)).includes(house.name)]).toEqual([true, false]);
+    const line = `${institutionDisplayName(house)} were seen at the gate.`;
+    const members = [['a', ruined], ['p', T.plain]];
+    expect(printed(await book(members, [entry(1, line)], 'dm')).chronicle).toEqual([line]);
+    expect(printed(await book(members, [entry(1, line)], 'player'))).toEqual({ chronicle: [], majors: [] });
+  });
+
   test('accepted: a line whose words are a hidden house\'s name is dropped, whatever it means', async () => {
     const line = `The Hidden Hand is pushing for black market tolerance in ${T.display.name}.`;
     expect(printed(await book([['a', T.display]], [entry(1, line)], 'player')).chronicle).toEqual([]);
