@@ -9,8 +9,8 @@
  *   - the stamp moves exactly when what the party link serves changes: a save that changes only what the link
  *     withholds leaves it unchanged, and so do a gallery view, a gallery description, a gallery snapshot's refresh
  *     and the gallery page's mode; it stays so after a function of the chain is re-created between two saves.
- *   - the comparison runs for every town up to 1,000,000 bytes (about twice the largest the generator makes);
- *     above that bound it is skipped, the stamp stays, and the save succeeds.
+ *   - the comparison runs within its bounds on the base the link would serve (the town, or its narration when the
+ *     link serves it); above any of them it is skipped, the stamp stays, and an open page follows at its next reload.
  *   - off returns null; a later on draws a fresh value, never an earlier one; a town that is not live runs no
  *     comparison on any save.
  *   - the stamp's private record is readable and writable by no client role; the owner alone turns the switch;
@@ -53,8 +53,6 @@ const comparable = (answer) => {
   }
   return out;
 };
-/** PARTY_LIVE_COMPARE_MAX_BYTES in 215: the comparison's bound on the row's town (or narration) as text. */
-const COMPARE_MAX_BYTES = 1000000;
 
 const OWNER = '00000000-0000-0000-0000-000000002150';
 const OTHER = '00000000-0000-0000-0000-000000002151';
@@ -143,7 +141,7 @@ describe('215 on the whole chain', () => {
       from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prokind = 'f'`)).map((r) => [r.sig, r]));
     const [at214, at215] = [await defs(cut), await defs(w)];
     const added = [...at215.keys()].filter((k) => !at214.has(k)).sort();
-    expect(added).toEqual(['_party_link_served(settlements)', '_party_live_stamp()', 'get_unlisted_dossier_version(text)']);
+    expect(added).toEqual(['_party_link_served(settlements)', '_party_live_base(settlements)', '_party_live_stamp()', '_party_live_within_bounds(jsonb)', 'get_unlisted_dossier_version(text)']);
     expect([...at214.keys()].filter((k) => !at215.has(k))).toEqual([]);
     const changed = [...at214.keys()].filter((k) => at214.get(k).h !== at215.get(k).h);
     expect(changed).toEqual(['get_unlisted_dossier(text)']);
@@ -251,43 +249,6 @@ describe('215 on the whole chain', () => {
     expect(await w.version(SNAP_SLUG)).toBe(before);
   });
 
-  it('the comparison runs for a town just under 1,000,000 bytes; above that the stamp stays and the save succeeds', async () => {
-    const padTo = (bytes) => async () => {
-      const d = clone(await w.stored());
-      d.dmNotes = '';
-      const base = Buffer.byteLength(JSON.stringify(d));
-      d.dmNotes = 'x'.repeat(Math.max(0, bytes - base - 64));
-      return d;
-    };
-    const write = (d) => w.q('update public.settlements set data = $1::jsonb where unlisted_slug = $2', [JSON.stringify(d), SLUG]);
-    const textBytes = async () => (await w.q('select octet_length(data::text) as n from public.settlements where unlisted_slug = $1', [SLUG]))[0].n;
-    // just under the bound: a served change moves the stamp
-    const under = await padTo(COMPARE_MAX_BYTES - 4000)();
-    await write(under);
-    const v0 = await w.version(SLUG);
-    under.npcs[0].name = 'Ana Under The Bound';
-    await write(under);
-    expect(await textBytes()).toBeLessThanOrEqual(COMPARE_MAX_BYTES);
-    expect(await w.version(SLUG)).not.toBe(v0);
-    // above the bound: the same kind of served change leaves it, and the save is stored
-    const over = await padTo(COMPARE_MAX_BYTES + 4000)();
-    await write(over);
-    const v1 = await w.version(SLUG);
-    over.npcs[0].name = 'Ana Over The Bound';
-    await write(over);
-    expect(await textBytes()).toBeGreaterThan(COMPARE_MAX_BYTES);
-    expect((await w.stored()).npcs[0].name).toBe('Ana Over The Bound');
-    expect(await w.version(SLUG)).toBe(v1);
-    // back under (that save's OLD row is still over the bound, so it is skipped too): the next change it serves moves it
-    const back = clone(await w.stored());
-    delete back.dmNotes;
-    await write(back);
-    expect(await w.version(SLUG)).toBe(v1);
-    back.npcs[0].name = 'Ana';
-    await write(back);
-    expect(await w.version(SLUG)).not.toBe(v1);
-  });
-
   it('the stamp moves exactly when the served read changes', async () => {
     const before = await w.version(SLUG);
     await w.save((d) => { d.institutions = [{ name: 'Night market', category: 'Criminal', desc: 'Stalls at dusk.', tags: ['criminal'] }]; });
@@ -389,6 +350,128 @@ describe('215: a town that is not live pays nothing on a save', () => {
     expect(await calls()).toBe(2);
     await save('Ana Unshared Again');
     expect(await calls()).toBe(2);
+  });
+
+  it('a live town above a bound: a save it serves runs no comparison', async () => {
+    await q("update public.settlements set party_live = true where unlisted_slug = 'paid-link'");
+    const before = await calls();
+    const big = clone(TOWN);
+    big.npcs = [...big.npcs, ...Array.from({ length: 200 }, (_, i) => ({ id: `g${i}`, name: `Hand ${i}`, role: 'Hand' }))];
+    await q("update public.settlements set data = $1::jsonb where unlisted_slug = 'paid-link'", [JSON.stringify(big)]);
+    await save('Ana Large');
+    expect(await calls()).toBe(before);
+    await q("update public.settlements set party_live = false where unlisted_slug = 'paid-link'");
+  });
+});
+
+/** The comparison's bounds in 215, on the base it compares (the town, or its narration when the link serves it). */
+const BOUND = Object.freeze({ bytes: 1500000, npcs: 182, relationships: 182, institutions: 200, factions: 100, chains: 100, values: 31000 });
+
+describe("215: the comparison's bounds, on what the link would serve", () => {
+  let db;
+  const q = async (sql, args = []) => (await db.query(sql, args)).rows;
+  const SLUG_B = 'bounded-link';
+  const version = async () => { await db.exec('set role anon'); try { return (await q('select public.get_unlisted_dossier_version($1) as v', [SLUG_B]))[0].v; } finally { await db.exec('reset role'); } };
+  const served = async () => { await db.exec('set role anon'); try { return (await q('select public.get_unlisted_dossier($1) as d', [SLUG_B]))[0].d; } finally { await db.exec('reset role'); } };
+  const setData = (d) => q('update public.settlements set data = $1::jsonb where unlisted_slug = $2', [JSON.stringify(d), SLUG_B]);
+  const setNarration = (n, shared) => q('update public.settlements set ai_data = $1::jsonb, gallery_share_narrated = $2 where unlisted_slug = $3',
+    [JSON.stringify(n ? { aiSettlement: n } : null), shared, SLUG_B]);
+  const values = async (j) => (await q(`select count(*)::int as n from jsonb_path_query($1::jsonb, 'strict $.**')`, [JSON.stringify(j)]))[0].n;
+  const textBytes = async (j) => (await q('select octet_length($1::jsonb::text) as n', [JSON.stringify(j)]))[0].n;
+  const named = (d, name) => { const o = clone(d); o.npcs[0].name = name; return o; };
+  const growTo = (d, path, n, make) => {
+    const o = clone(d);
+    let at = o;
+    for (const k of path.slice(0, -1)) at = (at[k] ||= {});
+    const key = path.at(-1);
+    at[key] = [...(at[key] || [])];
+    for (let i = at[key].length; at[key].length < n; i++) at[key].push(make(i));
+    return o;
+  };
+  const LISTS = {
+    npcs: [['npcs'], (i) => ({ id: `g${i}`, name: `Hand ${i}`, role: 'Hand' })],
+    relationships: [['relationships'], (i) => ({ id: `t${i}`, from: 'n1', to: 'n2', type: 'rivals' })],
+    institutions: [['institutions'], (i) => ({ name: `Hall ${i}`, category: 'Civic', desc: 'A hall.' })],
+    factions: [['powerStructure', 'factions'], (i) => ({ faction: `Guild ${i}`, power: 1 })],
+    chains: [['economicState', 'activeChains'], (i) => ({ chainId: `c${i}`, label: 'A chain' })],
+  };
+  /** The town padded with withheld text to exactly `target` bytes as text. */
+  const toBytes = async (d, target) => {
+    const o = clone(d);
+    o.dmNotes = '';
+    o.dmNotes = 'x'.repeat(Math.max(0, target - (await textBytes(o))));
+    o.dmNotes = 'x'.repeat(o.dmNotes.length + target - (await textBytes(o)));
+    expect(await textBytes(o)).toBe(target);
+    return o;
+  };
+  /** The town padded with withheld values to exactly `target` of them. */
+  const toValues = async (d, target) => {
+    const o = clone(d);
+    o.dmScratch = [];
+    o.dmScratch = Array(Math.max(0, target - (await values(o)))).fill(1);
+    expect(await values(o)).toBe(target);
+    return o;
+  };
+  /**
+   * Just under: a visible change is compared and moves the stamp. Just over: it stays, and a reload serves the change.
+   * `under` and `over` build the town for a given first card name (so a size is taken after the name is set).
+   */
+  async function bothSides(under, over) {
+    try {
+      await setData(await under('Ana Under'));
+      const v0 = await version();
+      await setData(await under('Ana Under, Moved'));
+      expect(await version(), 'just under: the visible change moves the stamp').not.toBe(v0);
+      await setData(await over('Ana Over'));
+      const v2 = await version();
+      await setData(await over('Ana Over, Moved'));
+      expect(await version(), 'just over: the stamp stays').toBe(v2);
+      expect((await served()).dossier.npcs[0].name, 'a reload serves the change').toBe('Ana Over, Moved');
+    } finally {
+      await setData(TOWN);
+    }
+  }
+  beforeAll(async () => {
+    ({ db } = await chainDb());
+    await q('insert into auth.users(id) values ($1)', [OWNER]);
+    await q('insert into public.profiles(id) values ($1) on conflict do nothing', [OWNER]);
+    await q(`insert into public.settlements(user_id, name, tier, data, unlisted_slug, visibility, party_live)
+      values ($1, 'T', 'town', $2::jsonb, $3, 'unlisted', true)`, [OWNER, JSON.stringify(TOWN), SLUG_B]);
+  }, PGLITE_BOOT_TIMEOUT_MS);
+
+  for (const [bound, [path, make]] of Object.entries(LISTS)) {
+    it(`${bound}: at most ${BOUND[bound]} the comparison runs; above, the stamp stays and a reload serves the change`, async () => {
+      await bothSides(async (n) => named(growTo(TOWN, path, BOUND[bound], make), n), async (n) => named(growTo(TOWN, path, BOUND[bound] + 1, make), n));
+    });
+  }
+
+  it(`the base's values: at most ${BOUND.values} the comparison runs; above, the stamp stays and a reload serves the change`, async () => {
+    await bothSides((n) => toValues(named(TOWN, n), BOUND.values), (n) => toValues(named(TOWN, n), BOUND.values + 1));
+  });
+
+  it(`the base's bytes: at most ${BOUND.bytes} the comparison runs; above, the stamp stays and a reload serves the change`, async () => {
+    await bothSides((n) => toBytes(named(TOWN, n), BOUND.bytes), (n) => toBytes(named(TOWN, n), BOUND.bytes + 1));
+  });
+
+  it('a narration the link does not serve never counts: a visible change on the town moves the stamp', async () => {
+    const narration = await toBytes({ ...clone(TOWN), name: 'Narrated Ford' }, BOUND.bytes + 100000);
+    await setNarration(narration, false);
+    try {
+      const v0 = await version();
+      await setData(named(TOWN, 'Ana Beside A Long Narration'));
+      expect(await version()).not.toBe(v0);
+    } finally { await setNarration(null, false); await setData(TOWN); }
+  });
+
+  it('a narration the link serves is the base: above the bound the stamp stays and a reload serves the change', async () => {
+    const narration = await toBytes(clone(TOWN), BOUND.bytes + 100000);
+    await setNarration(named(narration, 'Ana Narrated'), true);
+    try {
+      const v0 = await version();
+      await setNarration(named(narration, 'Ana Narrated Moved'), true);
+      expect(await version()).toBe(v0);
+      expect((await served()).dossier.npcs[0].name).toBe('Ana Narrated Moved');
+    } finally { await setNarration(null, false); await setData(TOWN); }
   });
 });
 

@@ -552,6 +552,8 @@ describe('bounded migration rehearsal plan', () => {
       expectedObjects: [
         { kind: 'table', name: 'public.settlement_party_live' },
         { kind: 'function', name: '_party_link_served' },
+        { kind: 'function', name: '_party_live_base' },
+        { kind: 'function', name: '_party_live_within_bounds' },
         { kind: 'function', name: '_party_live_stamp' },
         { kind: 'function', name: 'get_unlisted_dossier_version' },
         { kind: 'function', name: 'get_unlisted_dossier' },

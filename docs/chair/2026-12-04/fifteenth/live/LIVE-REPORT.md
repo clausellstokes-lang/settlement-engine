@@ -42,9 +42,24 @@ Built on `lane/live-page-2026-12-05` from `fa91ca02`. Three units, one commit ea
   when the switch turns on, the link, name, tier or owner change, or what the row function serves differs
   between OLD and NEW (both by the chain as it stands, in the same statement; skipped when no column it reads
   changed). Nothing is stored to compare against. An error the comparison raises that can be caught
-  leaves the stamp and the save goes on. Above 1,000,000 bytes (the row's town or narration as text, OLD or NEW) the comparison is
-  skipped and the stamp stays. Switched off or unlinked: the private row is deleted (a later on draws a fresh
-  stamp).
+  leaves the stamp and the save goes on. The comparison runs only within `_party_live_within_bounds` on
+  `_party_live_base` of OLD and of NEW (the base is the narration's settlement when the link serves the
+  narration, else the town; an unshared narration never counts); outside, nothing is compared and the stamp
+  stays: an open page follows at its next reload. Switched off or unlinked: the private row is deleted (a later
+  on draws a fresh stamp).
+- LIVE BUILT 4 (the reader's two amends): the bounds, each on the base, chosen by the chair's rule (the costliest
+  shape within all of them costs about twice the largest born town; every town the generator makes sits within
+  each with at least a twofold margin). Born maxima, measured over the 525-row golden corpus (every tier and
+  dial) and 48 further seeds at the two largest tiers: cards 91, ties 91, institutions 100, factions 10, supply
+  chains 38, values 15,443, bytes 474,766. Bounds: bytes 1,500,000 (as text), cards 182, ties 182, institutions
+  200, factions 100, supply chains 100, values 31,000. One run of the served read, the largest born town = 1.0:
+  the costliest composite within every bound measured 2.0–2.3× (PGlite, five runs, noise about ±10%). Counting
+  the values costs 50–260 ms per side, run only after the cheaper bounds pass. Tests: each bound on both sides
+  (the comparison runs at the bound and moves on a visible change; one over, the stamp stays and a reload serves
+  the change), an unshared narration over the byte bound beside a visible change that moves, a shared narration
+  over it that does not; the counting arm with a town above a bound (0 comparisons). Red: 10 on the 215 before
+  the bounds. Mutants: each bound raised a hundredfold, 1 red each (2 for bytes); the narration counted whether
+  or not it is served, 1 red.
 
 Proof: `tests/security/partyLiveVersion.pglite.test.js` (25 arms; the whole chain as anon, a signed-in user
 and the owner, and under the hosted default privileges; 215's answer minus `live`, `$veil.at` and `$veil.mode`
@@ -104,8 +119,8 @@ Test: `tests/ui/partyLiveSwitch.test.jsx` (8). Red with the source absent; mutan
 
 ## Stored figures (named, not refreshed)
 
-- `PARTY_LIVE_COMPARE_MAX_BYTES` 1,000,000 (in 215's trigger; the largest of 24 generated metropolises is
-  474,766 bytes as text).
+- The comparison's bounds in `215 :: _party_live_within_bounds`: bytes 1,500,000, cards 182, ties 182,
+  institutions 200, factions 100, supply chains 100, values 31,000.
 - `src/lib/gallery.js` stands at 800 of its layer's 800 effective lines (`tests/lint/sizeBaseline.test.js`; it
   was 784): zero slack, reached by tightening this lane's own lines, no ceiling raised.
 
@@ -117,24 +132,28 @@ Test: `tests/ui/partyLiveSwitch.test.jsx` (8). Red with the source absent; mutan
 One run of the served read: village 69k chars 95 ms, town 159k 233 ms, city 344k 509 ms, metropolis 385k
 575 ms; the trigger runs it twice on a save of a live town that changed a column it reads; a plain update
 1–8 ms; the stamp lookup 0.25–0.34 ms. A live save of the largest generated metropolis (474,766 bytes) 1.4 s; of
-a 748,392-byte town 2.7–2.8 s; at the 1,000,000-byte bound about 3.7 s by extrapolation. Only live towns pay. The
-trigger runs inside the save's statement; above the bound it compares nothing. The hosted statement timeout is
-unverified: the owner's read below should show at least 8 s (twice the bound's PGlite cost).
+a 748,392-byte town 2.7–2.8 s; the costliest shape within every bound about 2.0–2.3× the largest born town's
+run, twice per save, plus the value count (about 3.5–4 s per save in PGlite). Only live towns pay. The trigger
+runs inside the save's statement; outside the bounds it compares nothing. The hosted statement timeout is
+unverified: the owner's read below should show at least 8 s.
 
 ## For the owner's post-deploy proof (read-only, after `supabase db push`)
 
 - Body md5s (`select p.oid::regprocedure, md5(p.prosrc) from pg_proc p join pg_namespace n on n.oid =
   p.pronamespace where n.nspname = 'public' and p.proname in ('get_unlisted_dossier',
-  'get_unlisted_dossier_version', '_party_live_stamp', '_party_link_served');`):
+  'get_unlisted_dossier_version', '_party_live_stamp', '_party_link_served', '_party_live_base',
+  '_party_live_within_bounds');`):
   `get_unlisted_dossier(text)` 574418e3a6e6a39e392da3729b67ad6b · `get_unlisted_dossier_version(text)`
-  fb011e770598dd4ed78ecdb437137648 · `_party_live_stamp()` 13d9d860e925837a1c55eced584b21fd ·
-  `_party_link_served(settlements)` d42176e0eca74e18809fac80771b9222 (the FINAL values follow the third join).
+  fb011e770598dd4ed78ecdb437137648 · `_party_live_stamp()` 44a9b3dbdb5aaee42ce3c8965aa97e0e ·
+  `_party_link_served(settlements)` d42176e0eca74e18809fac80771b9222 · `_party_live_base(settlements)`
+  0de2468e4b242d07a8bb515c77507c15 · `_party_live_within_bounds(jsonb)` 5cf1457df0b011e046a4d999dca35e12 (the
+  FINAL values follow the third join).
 - `select has_function_privilege('anon', 'public.get_unlisted_dossier_version(text)', 'execute');` → true;
   the same for `public._party_link_served(public.settlements)` → false.
 - `select count(*) from public.settlements where party_live;` → 0.
 - `select tgname, (tgtype & 2) <> 0 as before from pg_trigger where tgrelid = 'public.settlements'::regclass
   and not tgisinternal;` → `trg_party_live_stamp_insert` and `trg_party_live_stamp_update` are AFTER triggers,
   so they run after `trg_guard_server_owned_columns` (BEFORE) on every write.
-- `set role authenticated; show statement_timeout; reset role;` → at least 8s wanted (the bound's PGlite cost is
-  about 3.7 s).
+- `set role authenticated; show statement_timeout; reset role;` → at least 8s wanted (a live save at the
+  bounds' costliest shape is about 3.5–4 s in PGlite).
 - No hosted setting.

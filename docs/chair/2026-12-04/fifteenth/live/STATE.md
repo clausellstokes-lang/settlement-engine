@@ -15,7 +15,7 @@ The guarantees only. The receipts: `LIVE-REPORT.md` beside this file.
   and the owner; `live` is false on every row until a game master turns it on. The link's page, on the new client
   and on production's, renders the same with `$veil.at` and `$veil.mode` absent.
 - A town whose switch is off runs no comparison on any save. On a live town, an error the comparison raises
-  that can be caught leaves the stamp as it was and the save goes on; above 1,000,000 bytes (the row's town or
-  narration as text) the comparison is skipped and the stamp stays: an open page then takes that save at a later change it prints, or at
-  a reload.
+  that can be caught leaves the stamp as it was and the save goes on. The comparison runs within bounds on what
+  the link would serve; above the bounds an open page follows at its next reload, and that reload serves the
+  town as saved.
 - The private stamp table has row level security on and no policy; no client role reads or writes it.

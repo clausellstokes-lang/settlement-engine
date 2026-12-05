@@ -25,7 +25,8 @@
  * LIVE (2026-12-05): + 1 ANYONE, + 1 NOBODY, + 1 TRIGGER, by hand: migration 215 creates
  * get_unlisted_dossier_version(text) (granted to anon and authenticated by name: an open players' page reads it),
  * _party_link_served(settlements) (revoked from public, anon and authenticated; it runs inside get_unlisted_dossier
- * and the trigger, both SECURITY DEFINER) and the trigger function _party_live_stamp() (revoked likewise).
+ * and the trigger, both SECURITY DEFINER) and the trigger function _party_live_stamp() (revoked likewise). LIVE BUILT 4:
+ * + 2 NOBODY, _party_live_base(settlements) and _party_live_within_bounds(jsonb) (revoked likewise; the trigger calls them).
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
@@ -104,7 +105,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
   "_party_link_served(settlements)": 'NOBODY',
+  "_party_live_base(settlements)": 'NOBODY',
   "_party_live_stamp()": 'TRIGGER',
+  "_party_live_within_bounds(jsonb)": 'NOBODY',
   "_payment_refund_recovery_cron_should_dispatch(jsonb)": 'SERVER',
   "_pricing_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
   "_require_operational_service_role()": 'SERVER',

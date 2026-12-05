@@ -990,14 +990,16 @@ export const MIGRATION_WAVES = Object.freeze([
       + 'from it plus the one key `live` and without `$veil.at`, the read public.get_unlisted_dossier_version(text) '
       + '(the stamp or null; anon and authenticated execute it), and an AFTER trigger function '
       + 'public._party_live_stamp (SECURITY DEFINER: a new stamp when what the link serves differs between OLD and '
-      + 'NEW; switched off or unlinked, the private row is deleted). No stored data is rewritten. DEPLOYMENT remains '
+      + 'NEW, compared only within public._party_live_within_bounds(jsonb) on public._party_live_base(settlements) of '
+      + 'each, both closed to every client role; switched off or unlinked, the private row is deleted). No stored data '
+      + 'is rewritten. DEPLOYMENT remains '
       + 'the owner\'s manual act (`supabase db push` plus the applied-head bump).',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'Its own @rollback annotation spells the whole reversal: drop the two triggers, the trigger function and the '
-        + 'version read, re-apply 209\'s body of get_unlisted_dossier verbatim, drop the row function, the private '
+        'Its own @rollback annotation spells the whole reversal: drop the two triggers, the trigger function, the two '
+        + 'bound functions and the version read, re-apply 209\'s body of get_unlisted_dossier verbatim, drop the row function, the private '
         + 'table and the switch column — which is why 215 classifies as documented-manual-reversal rather than taking the wave '
         + 'policy. The switch and the stamps are the only state lost; every page then behaves as before 215.',
       ].join(' '),
@@ -1005,6 +1007,8 @@ export const MIGRATION_WAVES = Object.freeze([
     expectedObjects: Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.settlement_party_live' }),
       Object.freeze({ kind: 'function', name: '_party_link_served' }),
+      Object.freeze({ kind: 'function', name: '_party_live_base' }),
+      Object.freeze({ kind: 'function', name: '_party_live_within_bounds' }),
       Object.freeze({ kind: 'function', name: '_party_live_stamp' }),
       Object.freeze({ kind: 'function', name: 'get_unlisted_dossier_version' }),
       Object.freeze({ kind: 'function', name: 'get_unlisted_dossier' }),

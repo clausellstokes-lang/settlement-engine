@@ -18,7 +18,7 @@
 --       overrides less the gallery's frozen copy, its time and its mode (`$veil.snapshot`, `$veil.at`,
 --       `$veil.mode`; the link always serves the saved row and its page reads none of them) and the dossier
 --       (the public sanitizer once, then the member-override splice, as 209 composed them). ONE
---       function, called by the reader (4) and by the stamp's writer (6); it copies no sanitizer
+--       function, called by the reader (4) and by the stamp's writer (7); it copies no sanitizer
 --       body. Closed to every client role (it runs inside the two SECURITY DEFINER callers).
 --   (4) public.get_unlisted_dossier: `create or replace` (its grants kept): 209's object, built from
 --       (3), plus the one key `live` (the switch), so an open page learns whether to poll from the
@@ -26,25 +26,27 @@
 --   (5) public.get_unlisted_dossier_version(p_slug): the stamp of a live party link, else null. One
 --       lookup by the unique unlisted slug and no projection, whatever the save was. anon and
 --       authenticated execute it.
---   (6) public._party_live_stamp(), AFTER INSERT/UPDATE on public.settlements, SECURITY DEFINER: on a
+--   (6) public._party_live_base(settlements) and public._party_live_within_bounds(jsonb): the document
+--       the link serves its dossier from (the shared narration, else the town) and the bounds the
+--       comparison runs within. Closed to every client role.
+--   (7) public._party_live_stamp(), AFTER INSERT/UPDATE on public.settlements, SECURITY DEFINER: on a
 --       row that is live with a link, a new stamp when the switch turns on, the link changes, or what
 --       (3) serves differs between OLD and NEW (both computed by the chain as it stands, in the same
 --       statement; skipped when no column it reads changed). Nothing is stored to compare against,
 --       so a later change to the chain cannot make a save that serves nothing new move the stamp.
 --       Switched off or unlinked: the private row is deleted, so the next on draws a fresh stamp.
 --       An error the comparison raises that PL/pgSQL can catch leaves the stamp as it was and the save
---       goes on (it is not failed by that error). Above
---       PARTY_LIVE_COMPARE_MAX_BYTES (1,000,000 bytes of the row's town or narration, as text: about
---       twice the largest town the generator makes at its largest tier, 474,766 bytes measured on
---       2026-12-05) the comparison is skipped and the stamp stays: an open page then takes that save
---       at a later change it prints, or at a reload.
+--       goes on (it is not failed by that error). Outside the bounds (6) the comparison is skipped and
+--       the stamp stays: an open page follows at its next reload.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..214).
 -- Depends on: 168 (the unlisted slug and its unique index), 209 (get_unlisted_dossier), 001's
 --   settlements, and the public sanitizer and member-override splice at the chain's head (called).
 -- Re-runnable (`if not exists`, `create or replace`, `drop trigger if exists`).
 -- @rollback: drop trigger if exists trg_party_live_stamp_insert on public.settlements; drop trigger
 --   if exists trg_party_live_stamp_update on public.settlements; drop function if exists
---   public._party_live_stamp(); drop function if exists public.get_unlisted_dossier_version(text);
+--   public._party_live_stamp(); drop function if exists public._party_live_within_bounds(jsonb);
+--   drop function if exists public._party_live_base(public.settlements); drop function if exists
+--   public.get_unlisted_dossier_version(text);
 --   re-apply 209's body of get_unlisted_dossier verbatim; drop function if exists
 --   public._party_link_served(public.settlements); drop table if exists public.settlement_party_live;
 --   alter table public.settlements drop column if exists party_live. Nothing a town holds is
@@ -157,7 +159,57 @@ grant execute on function public.get_unlisted_dossier_version(text) to authentic
 comment on function public.get_unlisted_dossier_version(text) is
   '215: the opaque stamp of a live party link (a random uuid, drawn anew when what the link serves changes), else null. One lookup by the unique unlisted slug; it returns nothing else.';
 
--- ── (6) the stamp's writer ────────────────────────────────────────────────────
+-- ── (6) the comparison's bounds, on what the link would serve ────────────────
+-- The base (7) compares: the narration's settlement when the link serves the narration, else the town.
+-- The bounds (measured 2026-12-05 against every town the generator makes; the receipts are in
+-- docs/chair/2026-12-04/fifteenth/live/LIVE-REPORT.md): each is at least twice the largest born
+-- town's figure, and the costliest shape within all of them costs about twice the largest born town.
+
+create or replace function public._party_live_base(s public.settlements)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case
+    when s.gallery_share_narrated
+      and s.ai_data is not null
+      and jsonb_typeof(s.ai_data -> 'aiSettlement') = 'object'
+    then s.ai_data -> 'aiSettlement'
+    else s.data
+  end;
+$$;
+
+revoke all on function public._party_live_base(public.settlements) from public, anon, authenticated;
+
+comment on function public._party_live_base(public.settlements) is
+  '215: the document the party link serves its dossier from (the shared narration''s settlement, else the town). Called only inside _party_live_stamp.';
+
+create or replace function public._party_live_within_bounds(j jsonb)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  -- in order, cheapest first; the count of every value runs last
+  select case
+    when j is null then true
+    when octet_length(j::text) > 1500000 then false
+    when jsonb_typeof(j -> 'npcs') = 'array' and jsonb_array_length(j -> 'npcs') > 182 then false
+    when jsonb_typeof(j -> 'relationships') = 'array' and jsonb_array_length(j -> 'relationships') > 182 then false
+    when jsonb_typeof(j -> 'institutions') = 'array' and jsonb_array_length(j -> 'institutions') > 200 then false
+    when jsonb_typeof(j #> '{powerStructure,factions}') = 'array' and jsonb_array_length(j #> '{powerStructure,factions}') > 100 then false
+    when jsonb_typeof(j #> '{economicState,activeChains}') = 'array' and jsonb_array_length(j #> '{economicState,activeChains}') > 100 then false
+    else (select count(*) from jsonb_path_query(j, 'strict $.**')) <= 31000
+  end;
+$$;
+
+revoke all on function public._party_live_within_bounds(jsonb) from public, anon, authenticated;
+
+comment on function public._party_live_within_bounds(jsonb) is
+  '215: whether the comparison runs on this base: at most 1,500,000 bytes as text, 182 cards, 182 ties, 200 institutions, 100 factions, 100 supply chains and 31,000 values. Called only inside _party_live_stamp.';
+
+-- ── (7) the stamp's writer ────────────────────────────────────────────────────
 
 create or replace function public._party_live_stamp()
 returns trigger
@@ -185,9 +237,9 @@ begin
      or old.gallery_member_overrides is distinct from new.gallery_member_overrides
      or old.gallery_share_narrated is distinct from new.gallery_share_narrated
      or old.gallery_importable is distinct from new.gallery_importable then
-    -- PARTY_LIVE_COMPARE_MAX_BYTES: above it the comparison is skipped and the stamp stays
-    if greatest(octet_length(coalesce(old.data::text, '')), octet_length(coalesce(new.data::text, '')),
-                octet_length(coalesce(old.ai_data::text, '')), octet_length(coalesce(new.ai_data::text, ''))) <= 1000000 then
+    -- outside the bounds (6), on what the link would serve from OLD or NEW, nothing is compared and the stamp stays
+    if public._party_live_within_bounds(public._party_live_base(old))
+       and public._party_live_within_bounds(public._party_live_base(new)) then
       begin
         -- both by the chain as it stands, in this statement: nothing stored to go stale
         v_move := public._party_link_served(old) is distinct from public._party_link_served(new);
@@ -208,7 +260,7 @@ $$;
 revoke all on function public._party_live_stamp() from public, anon, authenticated;
 
 comment on function public._party_live_stamp() is
-  '215: AFTER trigger on settlements (SECURITY DEFINER). On a live row with a party link, draws a new stamp when the switch turns on, the link, name, tier or owner change, or _party_link_served differs between OLD and NEW (compared only when the row''s town and narration are each at most 1,000,000 bytes as text; above, the stamp stays); switched off or unlinked, deletes the private row.';
+  '215: AFTER trigger on settlements (SECURITY DEFINER). On a live row with a party link, draws a new stamp when the switch turns on, the link, name, tier or owner change, or _party_link_served differs between OLD and NEW (compared only within _party_live_within_bounds on _party_live_base of each; outside, the stamp stays); switched off or unlinked, deletes the private row.';
 
 drop trigger if exists trg_party_live_stamp_insert on public.settlements;
 create trigger trg_party_live_stamp_insert
