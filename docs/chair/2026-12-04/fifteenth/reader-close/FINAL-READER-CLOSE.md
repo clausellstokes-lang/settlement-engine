@@ -254,7 +254,9 @@ finds its row by the key the producer writes (AR-4r). Measured on my own harness
 - Production's site: every reader of the lead is guarded, and in the window CL-5b strips nothing from its own towns.
 - AR-4r: one chip per printed name, as before.
 - What remains (two stamped lines in 700 births, sent by message): a named limit of the class the chair has already
-  queued, not more than production serves for such towns; its compose-time cure is the chair's.
+  queued, not more than production serves for such towns. The chair ruled it NOT BUILT, final (02:17 UTC), and I
+  agree: the line names no person, the same fact is printed openly elsewhere, and the condition I first suggested
+  would itself have marked the towns it was meant to protect; I withdrew it.
 
 ## (9) For the owner: the release in eight steps
 
