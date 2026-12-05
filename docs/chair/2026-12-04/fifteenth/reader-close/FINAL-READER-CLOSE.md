@@ -242,6 +242,20 @@ its description and its tension, in 214's tie block and in its client twin. Read
 - CL-5b (the same rule for the page's lead relationship, and one stamped sentence): I agree with both cures (by
   message); its delta is still to come.
 
+## DELTA CL-5b (lane/tie-veil-2026-12-04, a6922c753 to 3f263f5d4): STANDS
+
+The relationship a page leads with, where it has a withheld end, is served without its prose (both twins, after the
+carries); the generator's notable connection is drawn only from ties that carry their prose (CL-5c); a power's chip
+finds its row by the key the producer writes (AR-4r). Measured on my own harness, 02:02 to 02:08 UTC:
+- 214's fingerprints: `_gallery_sanitize_public_json` `2c19b94ab082b77d0a9af0792600c5ce` (this replaces the values given
+  in (9) step 2 and in DELTA CL-5), `_gallery_carry_tie_role` `380c4460cd4815f24c832f015e2fc5d3` (unchanged).
+- On my 132 towns the server equals the client on every town; only the lead's three prose fields move (11 towns, both
+  sides alike); births do not move; K4 stays equivalent (byte-identical).
+- Production's site: every reader of the lead is guarded, and in the window CL-5b strips nothing from its own towns.
+- AR-4r: one chip per printed name, as before.
+- What remains (two stamped lines in 700 births, sent by message): a named limit of the class the chair has already
+  queued, not more than production serves for such towns; its compose-time cure is the chair's.
+
 ## (9) For the owner: the release in eight steps
 
 The chair's order (its first line: the build guard's override VERCEL_ALLOW_MIGRATION_DRIFT is NOT used for this
