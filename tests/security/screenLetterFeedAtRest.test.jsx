@@ -109,7 +109,8 @@ describe('the screen\'s player face reads the realm feed as a file made for play
     let powers = 0;
     for (const crim of [62, 85]) for (const [tid, channels, stressors] of TOPO) { // seed-loop: collected
       const cid = `${tid}-${crim}`;
-      let saves = IDS.map((id, i) => ({ id, name: `${cid}-${id}`, settlement: born(`sf-${cid}-${id}`, TIERS[i], crim) }));
+      // Member c is an infiltrated birth (a power stamped hidden), so every campaign carries one.
+      let saves = IDS.map((id, i) => ({ id, name: `${cid}-${id}`, settlement: id === 'c' ? born('pf-crim-53', 'metropolis', 62) : born(`sf-${cid}-${id}`, TIERS[i], crim) }));
       let campaign = { id: cid, name: cid, settlementIds: IDS, worldState: { rngSeed: `${cid}-seed`, tick: 0, stressors },
         regionalGraph: ensureRegionalGraph({ channels: channels.map(([type, from, to]) => ({ type, from, to, status: 'confirmed' })) }), wizardNews: { currentTick: 0, entries: [] } };
       for (let i = 0; i < 12; i++) {
@@ -137,7 +138,7 @@ describe('the screen\'s player face reads the realm feed as a file made for play
     }
     expect(campaigns).toBe(4);
     expect(lines).toBeGreaterThan(100);
-    expect(powers).toBeGreaterThan(0);
+    expect(powers).toBeGreaterThanOrEqual(4);
     expect(missing).toEqual([]);
     expect(found).toEqual([]);
   }, 600000);

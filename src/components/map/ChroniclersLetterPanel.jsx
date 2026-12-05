@@ -53,6 +53,16 @@ function downloadLetter(text, tick) {
 export default function ChroniclersLetterPanel({ campaign, audience = 'dm' }) {
   const mobile = useIsMobile();
   const markCampaignLettersRead = useStore((s) => s.markCampaignLettersRead);
+  const savedSettlements = useStore((s) => s.savedSettlements);
+  // A letter for any audience but the DM reads the feed as a file made for players does, over the campaign's
+  // member records (the owner's, as the Player Book is handed them); the DM's letter never reads them.
+  const members = useMemo(() => {
+    if (audience === 'dm' || !campaign) return [];
+    const ids = new Set((Array.isArray(campaign.settlementIds) ? campaign.settlementIds : []).map(String));
+    return (Array.isArray(savedSettlements) ? savedSettlements : [])
+      .filter((save) => save && ids.has(String(save.id)))
+      .map((save) => ({ id: save.id, settlement: save.settlement }));
+  }, [audience, campaign, savedSettlements]);
 
   const letter = useMemo(() => composeChroniclersLetter({
     wizardNews: campaign?.wizardNews,
@@ -60,7 +70,8 @@ export default function ChroniclersLetterPanel({ campaign, audience = 'dm' }) {
     simulationRules: campaign?.worldState?.simulationRules,
     flagsSeen: campaign?.flagsSeen ?? null,
     audience,
-  }), [campaign, audience]);
+    members,
+  }), [campaign, audience, members]);
 
   if (!campaign) return null;
 
