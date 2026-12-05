@@ -139,3 +139,6 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   expose event on born cards, the draws against the previous tip under one seeded PRNG, the page's own path against
   b22475e244 on 240 births, and a search of the writers that make or change a card. About 08:55 the word sent by
   message: STANDS.
+  08:56-08:59 MS-1 ROUTES 2 (lane/pdf-cure-2026-12-04 at 0264b4c88c, against e378e5d71c) read on the party link's page
+  record at the resting veil (601 births): the summary's top export and the players' guide's leading export against
+  the page's Exports column, under a siege too. About 08:59 the word sent by message: STANDS.
