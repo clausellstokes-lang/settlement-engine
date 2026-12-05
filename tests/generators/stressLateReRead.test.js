@@ -64,7 +64,8 @@ const RIVAL = ['r2r-thorp-60','r2s-insurgency-village-1', 'r2s-insurgency-city-2
 /** No rival of standing at the end, though the roster held one when the summary was first rendered (lost in the resize). */
 const LOST_IN_RESIZE = ['r2r-thorp-22', 'r2r-thorp-29', 'r2r-thorp-52', 'r2s-insurgency-thorp-0', 'r2s-insurgency-thorp-1', 'r2s-insurgency-thorp-2', 'r2s-insurgency-hamlet-0', 'r2s-insurgency-hamlet-1', 'r2s-insurgency-hamlet-2', 'r2s-insurgency-hamlet-3'];
 /** No rival of standing at any point. */
-const NEVER = ['r2r-metropolis-51', 'r2s-insurgency-metropolis-1'];
+// RE-PICKED 2026-12-05 (POWER WORDS): r2s-insurgency-metropolis-1 held a rival only by the ladder (19, 18 stored Minor: Significant)
+const NEVER = ['r2r-metropolis-51', 'r2s-insurgency-metropolis-3'];
 /** monster_pressure: a defence that exists keeps "built for quieter times"; none takes the twin. */
 const DEFENDED = ['r2r-hamlet-10', 'r2s-monster_pressure-thorp-2', 'r2s-monster_pressure-metropolis-3'];
 const UNDEFENDED = ['r2r-thorp-5', 'r2s-monster_pressure-village-3'];
