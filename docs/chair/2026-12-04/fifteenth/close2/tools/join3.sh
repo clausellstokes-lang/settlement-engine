@@ -152,6 +152,12 @@ step $((D + 8)) typecheck-domain-strict npm run -s typecheck:domain:strict || ex
 step $((D + 9)) lint-joined lint_names "$ROOT" "$SCRATCH/lint-joined.txt" || true
 comm -13 "$SCRATCH/lint-line.txt" "$SCRATCH/lint-joined.txt" > "$SCRATCH/lint-joined-new.txt"
 log "   joined-tree reds not on the line: $(wc -l < "$SCRATCH/lint-joined-new.txt") (each to be classed: U3 stored / a seat's debt / a clash)"
-step $((D + 10)) build npm run build || exit 1
-step $((D + 11)) sizes env VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js tests/build/generationWorkerLazy.test.js || true
+# THE SWEEP ON THE FULLY JOINED TREE (the chair, 2026-12-05): every registered golden surface and every committed-versus-fresh
+# artefact, so a surface the joined births move is found here and not after. Each red is named and classed: a surface in the
+# plan (its door), or one of the register's rowless surfaces (a STOP to the chair: it needs a signed record by the golden door).
+for t in tests/build tests/property "tests/interior tests/pdf/goldenViewModel.test.js tests/domain/routeNetworkDormancy.test.js"; do
+  alone; step $((D + 10)) "sweep: $t" sh scripts/gate-tail.sh npx vitest run $t || true
+done
+step $((D + 11)) build npm run build || exit 1
+step $((D + 12)) sizes env VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js tests/build/generationWorkerLazy.test.js || true
 log "== join3 done ($(date -u +%H:%M:%SZ)); log $LOG; push NOTHING before the report"

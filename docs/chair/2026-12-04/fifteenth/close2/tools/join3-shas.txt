@@ -30,11 +30,15 @@ pick 8b27fac4c4
 pick 636ad85a4d
 pick 246ef68188
 pick 4c2eb50970
-# HEADLINES' TAIL: joined ONLY on the chair's word (the reader's re-run owed). Uncomment these five, in order, on that word.
-# 237c63f9fc and 9914b0a4a6 go together (the first alone reds the census). sovereigntyLighting moves by one file with it
-# (floor 4024 -> tip 4025, the seat's measure on its own tree).
-#pick f0c35d793b
-#pick 0b652d881b
-#pick 237c63f9fc
-#pick 9914b0a4a6
-#pick 9e99ec447a
+# HEADLINES' TAIL: JOINED on the chair's word (13:58Z; READER CLOSE re-ran its 88-town harness on both real routes on
+# 9e99ec447a: STANDS). In order after the floor's four. 237c63f9fc and 9914b0a4a6 go together (the first alone reds the census).
+# sovereigntyLighting moves by one file with it (the door's at step 18).
+pick f0c35d793b
+pick 0b652d881b
+pick 237c63f9fc
+pick 9914b0a4a6
+pick 9e99ec447a
+# then the two docs-only commits the PR points the owner at, LAST, only if they apply cleanly (if either conflicts: leave it and
+# tell the chair): 86eea5407d CL-WORDINGS.md (+ its tools/m1Words.mjs), 25c595fed2 the restated M1-CULTURE-LEAKS.md.
+pick 86eea5407d
+pick 25c595fed2
