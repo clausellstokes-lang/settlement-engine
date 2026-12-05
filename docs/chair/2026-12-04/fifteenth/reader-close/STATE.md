@@ -111,3 +111,10 @@ started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's con
   the cost of R's match on large towns, with a measured shape), all else stands, three limits named (particulars by
   message). Next in the chair's order: D-13 (lane/pdf-cure-2026-12-04 at 263d1572be), then D-10c, MS-1, the buy/hire
   players'-page commit, unit CL, the final confirm.
+  07:07-07:43 PDF-CURE's D-13 (263d1572be, against its parent fd2ddf46f9) read, one run at a time: each economy site's
+  desk as stamped against the same desk drawn wholly from the page's record at the resting veil (600 births, and the
+  400 seeds of this desk's AR-2b measure, before and after), the towns with a covered house, every admissible covering
+  address of a share's veil on 150 towns, the stamp's bytes; and what the party link serves beside the stamp (30
+  births, my PGlite chain of that tree). About 07:43 the word sent by message: STANDS (the one disagreeing stamp of
+  that measure moves to the page's own class; the share's error is only to say less; nothing of the served record is
+  stored), with one unlisted unit named for the chair's call (particulars by message).
