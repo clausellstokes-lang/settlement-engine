@@ -2055,3 +2055,32 @@ Asked at 02:25 UTC: "Do you approve both rises now, whatever the final figures r
 
 - CLOSE 2 (02:28 UTC): merged so far on the line: tie-veil 3f263f5d4, faith-cure 05013bf60c, pdf-cure at 2dfac1f63c, HEADLINES' five picks, observed-shape --write; merging AR-14e 87914ae586, then lint, then CL-4, the final sizes, "JOIN-2 <sha>". It read the U2 rulings 1 to 9 and the owner's word on row 7.
 - The owner asked "what have we deferred?"; answered in full first (rule 41) from this close's record, then supplemented from the PR draft's section 11. Owed to the draft at the second join: section 11 does not yet carry the handler birth root (`allegiance.js :: handlerPoolOf`), AR-13d's line-to-kind table, the two criminal-dial towns (crim-22, crim-436), the negated-"clean" matcher, the walker's blind spot, DS-ECO-10's latent slot, and the two residues AR-28 named.
+
+## 02:48 UTC on 2026-12-05: THE OWNER REOPENS THE LIST: the ten deferred items are release work; one feature added
+
+**The owner's words (2026-12-05).** He asked what was deferred, then what the ten "queued for after the deploy" items mean for a user, and then: **"fix those 10 before the release"**. Then: **"and lastly, can you make it so that if the game master edits his page, the player page (if toggled update it real time) updates in real time even if the player has it open. (as in the player doens't have to refresh the page)?"**
+
+**My closed-list ruling of 01:17 UTC is OVERRIDDEN by the owner, out loud.** Both were answered in full before any tool call (rule 41). What I told him: the second join finishes as planned; the ten go to the four idle builder seats, measured first; a THIRD join takes them; the readers' final looks, U3, the four-shard suite and CI move to after it; the hand-over moves later by many hours, likely most of a day (an estimate, not a promise); a measure that shows a fix makes something else worse comes to him with the numbers and is not quietly named a limit.
+
+**The ten, as units:**
+
+| Unit | Item | Seat | Mode |
+|---|---|---|---|
+| D-1 | A one-kind-governs line beside a ruling three with nobody of that kind (was AR-13d's limit; 11 of 600) | FAITH-CURE | build: the line-to-kind table, display code |
+| D-2 | The handler chosen at birth from the right power (`allegiance.js :: handlerPoolOf` / `assignHandlers`) | FAITH-CURE | build: a generation change |
+| D-3 | The two residues (the stored handler tie; goal lines that name the handler) | FAITH-CURE | new towns by D-2; saved towns measured |
+| D-4 | The seating of councils (design X-45) | FAITH-CURE | MEASURE AND PROPOSE FIRST |
+| D-5 | The stability label's cause on the players' page (35 of 700) | PAGE-CURE | measure and propose first; READER CLOSE reads |
+| D-6 | "(Failing: a failed venture.)" (9 rows in 7 of 600 towns) | PDF-CURE | proposes words; the chair rules; the owner's veto |
+| D-7 | The governance flag raised with no criminal power (2 of 700 at the criminal dial) | PDF-CURE | build at the root |
+| D-8 | DS-ECO-10's slot reads the printed export list (0 of 600 today) | PDF-CURE | build: one reader |
+| D-9a | The proseComposed matcher reads a negated "clean" as a claim | HEADLINES | build; supersedes my U2 ruling 3 (OWED +1) if it lands |
+| D-9b | The readers' register walker sees helper functions | HEADLINES | build; the register may grow, by its door |
+| D-10a | A DM's rewritten role on the shared card's title and house line | PAGE-CURE | measure and propose first; READER CLOSE reads |
+| D-10b | The share veil's list (the served data of a disguised power; one tell by absence) | PAGE-CURE | measure and propose first; READER CLOSE reads |
+
+**The feature: LIVE** (new seat, session_01FE9mEvCqyp7BPujnRWzSWA, Opus at high, branch `lane/live-page-2026-12-05` cut from the close's line): the players' page follows the game master's saves without a refresh when a switch is on. Defaults I chose and told the owner: the switch off by default; live means within a few seconds of a save. **The one fixed rule:** the live channel never carries the town's contents, only "this town changed"; the open page re-reads through the same guarded path. Phase 1 is measure and proposal only (how the shared page loads, whether a switch exists, poll vs a broadcast signal, whether a migration 215 or a hosted setting is needed); READER CLOSE reads the proposal before I rule.
+
+**Sent:** FAITH-CURE, PAGE-CURE, PDF-CURE, HEADLINES (priority now); READER CLOSE and CLOSE 2 (priority next; acknowledgement asked). CLOSE 2: finish the second join as instructed, sizes labelled "at JOIN-2"; U3 does not start; a third join follows. The owner's approvals stand as recorded (sizes pre-approved; the two rises approved), each reported with final figures.
+
+**Seats now:** CLOSE 2, PAGE-CURE, PDF-CURE, FAITH-CURE, HEADLINES, LIVE (builders); READER CLOSE, ACCEPT A, ACCEPT B (readers). The number is above the standard's four lanes; the owner was told earlier it is his to cut.
