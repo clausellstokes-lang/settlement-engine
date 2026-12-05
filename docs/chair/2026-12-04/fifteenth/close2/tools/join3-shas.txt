@@ -24,7 +24,8 @@ pick d5c9343d23
 pick 1b662c5083
 # linereds (FAITH-CURE's seven) ride the faith merge above (A): no picks here.
 # GUARD-LINE (PAGE-CURE, lane/guard-line-2026-12-05 from 449d54a17e; display only): joins when built and read.
-guardline TBD
+# GUARD-LINE: ONE commit (cut from 449d54a17e): a PICK applies cleanest (the joiner's choice). Joined only on the chair's word.
+pick 064657d3a6
 # HEADLINES' FLOOR (final): D-9a, D-9b, CL-2, CL-2's test debt. CL-3a 807f514fd7 is OUT. A TAIL (CL-3a re-keyed, CL-3b)
 # is added only if the chair sends it before the join's instruction.
 pick 8b27fac4c4
@@ -39,6 +40,12 @@ pick 0b652d881b
 pick 237c63f9fc
 pick 9914b0a4a6
 pick 9e99ec447a
+# FORCED-A: FOUR picks in order (not yet pushed: do NOT fetch until the chair sends the tip): b33db5ebe5, fd72f29de2, 67f28665bd,
+# 547b9f8a15. Uncomment them and delete the TBD below on the chair's tip.
+#pick b33db5ebe5
+#pick fd72f29de2
+#pick 67f28665bd
+#pick 547b9f8a15
 # FORCED-A (HEADLINES, by ~17:00Z): its picks AFTER the tail's five, sent with the final shas (its leaf prints "Kept although
 # excluded: <house>." and reads userIntentAssessment's structured fields: tests/lint whole on its tip before the join).
 pick TBD

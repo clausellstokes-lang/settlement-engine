@@ -60,6 +60,13 @@ resolve_or_stop() { # after a conflicted merge: the ruled set only
     case "$f" in
       src/domain/summary/settlementQuickGuide.js|src/pdf/lib/viewModel.js)
         keep_both_imports "$f" || { log "STOP: $f conflicts beyond end-of-file imports"; return 1; }; git add "$f"; log "   resolved $f (both imports)";;
+      scripts/mutation-coverage-manifest.json)
+        # the chair's ruling (GUARD-LINE): a hot file for every lane; keep BOTH sides' rows, never drop one. A key both sides
+        # give DIFFERENT values is a STOP. The lanes whose rows met are logged.
+        git show :2:"$f" > "$SCRATCH/mcm.ours.json" && git show :3:"$f" > "$SCRATCH/mcm.theirs.json" \
+          && node "$HERE/keep-both-json-rows.mjs" "$f" "$SCRATCH/mcm.ours.json" "$SCRATCH/mcm.theirs.json" >> "$LOG" 2>&1 \
+          || { log "STOP: the mutation manifest cannot keep both sides (a key with two values, or a kept-both text that will not parse; see the log)"; return 1; }
+        git add "$f"; log "   resolved $f (both sides' rows kept)";;
       scripts/.writer-reach-baseline.json|scripts/.observed-shape-readers-baseline.json)
         git checkout --ours -- "$f" && git add "$f"; log "   resolved $f (the line's side; its door follows)";;
       *) log "STOP: conflict outside the ruled set: $f"; return 1;;
