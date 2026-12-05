@@ -256,7 +256,6 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
             <SupplyChainFlow
               chains={settlement?.economicState?.activeChains}
               instNames={(settlement?.institutions || []).map((inst) => inst.name || '')}
-              primaryExports={settlement?.economicState?.primaryExports || []}
               tier={settlement?.tier} town={settlement}
             />
           ) : e.chains.map((c, i) => (

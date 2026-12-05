@@ -16,7 +16,7 @@
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, pt } from '../theme.js';
 import { SUPPLY_CHAIN_NEEDS } from '../../data/supplyChainData.js';
-import { exactGoodId, goodText } from '../../domain/region/goodsCatalog.js';
+import { goodText } from '../../domain/region/goodsCatalog.js';
 import { compareCodepoint } from '../../domain/deterministicSort.js';
 import { safe } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
@@ -71,7 +71,7 @@ function Connector() {
   return <Text style={{ fontSize: pt['8'], color: palette.muted, marginRight: 2, marginBottom: 2 }}>&gt;</Text>;
 }
 
-function ChainRow({ chain, instNames, primaryExports, town }) { const shown = chainPrintName(chain, town); // COHERENCE-AGREE-6 (F1): the source node prints under the town's access
+function ChainRow({ chain, instNames, town }) { const shown = chainPrintName(chain, town); // COHERENCE-AGREE-6 (F1): the source node prints under the town's access
   const st = getStatus(chain.status);
   const def = CHAIN_DEFS[chain.chainId] || {};
   const isExportable = chain.exportable && !chain.entrepot;
@@ -84,28 +84,16 @@ function ChainRow({ chain, instNames, primaryExports, town }) { const shown = ch
   // rule reads at work on another ground of its own (the seventeen mines).
   const insts = chainHousesOf(chain.processingInstitutions, instNames, town ? { chain, town } : null);
 
-  // Canonical good id first, substring fallback — the same predicate as the
-  // web SupplyChainsPanel, or the PDF badge disagrees with the screen when
-  // subsumption keeps a different alias spelling as the surviving export.
-  const exportIds = new Set((primaryExports || []).map(exactGoodId).filter(Boolean));
   const outputs = (town ? chainOutputsOnCard(chain, town) : (chain.outputs || def.outputs || [])).slice(0, 3).map((o) => { // SURFACES-1 item 2: the tab card's outputs; LEFT-PDF L2 (BRIEF-LEFT, 2026-11-17; vetoable by the owner): by the tab card's own reading (economicsCrisisMarks.js :: chainOutputsOnCard, ruling CY1), not chainOutputsShown beneath it
-    const oid = exactGoodId(o);
     return {
       label: o,
       // TAIL-EXPORTS-PDF-2: with the town, the list is the tab's printed Exports and an output is on it by its own name
       // (exportedAsPrinted, below). The first-word read badged "Milled lumber" off "Milled flour", and the good id is a
       // family ("timber", "fuel", "clay", "leather"): it badged "Milled lumber" off "Shipbuilding timber" and "Peat fuel"
-      // off "Coal". Without the town, the record's list as before.
-      isExport: isExportable && (town ? exportedAsPrinted(o, exportsPrintedOf(town)) : (
-        (oid != null && exportIds.has(oid)) ||
-        (primaryExports || []).some((ex) => {
-          // ex may be a bare string OR the {good/name/label} object shape —
-          // goodText() keeps `.toLowerCase()` from crashing the whole PDF render.
-          const e = goodText(ex).toLowerCase();
-          return e.includes(String(o).toLowerCase().split(' ')[0]) ||
-            String(o).toLowerCase().includes(e.split(' ')[0]);
-        })
-      )),
+      // off "Coal". MS-1 ROUTES 2 (the fifteenth chair, 2026-12-05): the mark reads the printed list ALONE. Without a town
+      // there is no printed list, so nothing is marked (the record's raw list badged by a first word, and printed a good
+      // the page's Exports withhold); the one product caller (EconomicsTrade) always hands the town.
+      isExport: isExportable && !!town && exportedAsPrinted(o, exportsPrintedOf(town)),
     };
   });
 
@@ -209,7 +197,7 @@ function Legend() {
   );
 }
 
-function CategoryGroup({ needLabel, needKey, chains, instNames, primaryExports, town }) {
+function CategoryGroup({ needLabel, needKey, chains, instNames, town }) {
   const impaired = chains.filter((c) => c.status === 'impaired' || c.status === 'broken').length;
   const vulnerable = chains.filter((c) => c.status === 'vulnerable').length;
   return (
@@ -241,13 +229,13 @@ function CategoryGroup({ needLabel, needKey, chains, instNames, primaryExports, 
         </Text>
       </View>
       {chains.map((c, i) => (
-        <ChainRow key={c.chainId || i} chain={c} instNames={instNames} primaryExports={primaryExports} town={town} />
+        <ChainRow key={c.chainId || i} chain={c} instNames={instNames} town={town} />
       ))}
     </View>
   );
 }
 
-export function SupplyChainFlow({ chains, instNames = [], primaryExports = [], tier = 'village', town = null }) {
+export function SupplyChainFlow({ chains, instNames = [], tier = 'village', town = null }) {
   const list = (chains || []).filter((c) => c && c.status !== 'unexploited').map((c) => chainCardOnPage(c, town).chain); // SURFACES-1 item 1: the tab's shown state (colour, group count, order); PDF-2 items 5, 6 (BRIEF-BAR8, 2026-11-17; vetoable by the owner): the chain the tab's card renders (`chainCardUnderSiege` over `chainAsShown`), so its state, its outputs and its houses are the card's
   if (!list.length) return null;
 
@@ -274,7 +262,7 @@ export function SupplyChainFlow({ chains, instNames = [], primaryExports = [], t
       <View>
         <Legend />
         {sorted.map((g) => (
-          <CategoryGroup key={g.needKey} {...g} instNames={instNames} primaryExports={primaryExports} town={town} />
+          <CategoryGroup key={g.needKey} {...g} instNames={instNames} town={town} />
         ))}
       </View>
     );
@@ -284,7 +272,7 @@ export function SupplyChainFlow({ chains, instNames = [], primaryExports = [], t
     <View>
       <Legend />
       {list.map((c, i) => (
-        <ChainRow key={c.chainId || i} chain={c} instNames={instNames} primaryExports={primaryExports} town={town} />
+        <ChainRow key={c.chainId || i} chain={c} instNames={instNames} town={town} />
       ))}
     </View>
   );

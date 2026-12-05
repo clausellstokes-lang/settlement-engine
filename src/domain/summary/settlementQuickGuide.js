@@ -1000,7 +1000,7 @@ function composeMaterialTruth(settlement) {
   // the need unmet reads "Pressured"; an import dependence with no imports reads "Deficit"). A record with no food
   // record (a legacy save) keeps its stored label, as it always read.
   const food = cleanText(foodBandOf(economy.foodSecurity?.foodRecord)?.label || economy.foodSecurity?.label);
-  const topExport = cleanText(firstText(economy.primaryExports));
+  const topExport = cleanText(firstText(exportsAsPrinted(/** @type {Parameters<typeof exportsAsPrinted>[0]} */ (settlement)))); // MS-1 ROUTES 2: the first export the page prints (tradeListDisplay.js), not the record's
   const situation = cleanText(economy.situationDesc);
 
   // The three fields were spliced in as bare labels and joined with "and", which
@@ -1294,3 +1294,4 @@ function sentence(value) {
   return /[.!?]$/.test(text) ? text : `${text}.`;
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { exportsAsPrinted } from '../display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves

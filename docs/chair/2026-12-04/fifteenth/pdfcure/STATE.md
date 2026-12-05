@@ -565,3 +565,34 @@ Done; CLOSE 2 takes this tip last at the join.
   place); mutants: each route reverted alone (Summary 5 red, prices 2 red, PDF 4 red). Stored figure NAMED, not refreshed:
   the observed-shape register's row "src/pdf/sections/EconomicsTrade.jsx / outputs on chains" (its read routed away; the
   erasure guard reads it as erosion because the custom chains' `c.outputs` remains in the file). No print golden moved.
+- BH-1 MERGED (2026-12-05): 16c824e2b8 (lane/buy-hire-2026-12-05; `townOffers.js`, its table and its test) by merge
+  c095777edd; a clean merge of its three files. The MS-1 rule reads it (`townOffersFamily`, `offerFamiliesOfLabel`) and
+  writes no reader and no family table of its own.
+- MS-1 ROUTES 2 (the chair's "ROUTES 2 SEATED"): the leading export's homes read the printed first export
+  (`exportsAsPrinted`): the quick guide's "Its leading export is ..." (`settlementQuickGuide.js :: composeMaterialTruth`),
+  the dossier view model's top export (`deriveTopExport`, through `tradeListsAsPrinted`), the PDF summary's
+  (`pdf/lib/viewModel.js`), and the Cover's fallback where no printed list is handed in (now the summary's, never the raw
+  first). The headline and the Cover already read the printed list. The PDF chain flow's EXPORT mark reads the printed
+  list alone: no town, no printed list, no mark (its raw `primaryExports` prop and first-word match are gone, and the
+  EconomicsTrade call hands none). MEASURED (600 births, base c095777edd vs cure): the guide line moved in 30, exactly the
+  30 whose printed first export differs from the record's (27 name another good, 3 drop the clause where the page prints
+  no export); the players' page the same 30; the dossier and PDF summaries agree with the guide in 600 of 600; the whole
+  PDF byte-equal 600 of 600 (the guide's line prints on the web Overview; the mark had the town at its one product
+  caller: 0 moved). FOR THE VETO LIST, verbatim: (pdfcure-thorp-47) "... secure. Its leading export is transit trade." ->
+  "... secure. Its leading export is coal."; (pdfcure-thorp-82, no export printed) "The economy is struggling; the food
+  supply is under pressure. Its leading export is transit trade." -> "The economy is struggling; the food supply is under
+  pressure."; (pdfcure-hamlet-21) "... Its leading export is furs and pelts." -> "... Its leading export is furs and pelts
+  (transit)."; (pdfcure-metropolis-77) "... Its leading export is toll revenue." -> "... Its leading export is healing
+  waters (bottled).". The players' page names no export the page withholds (Nektarrema). The standing source test's
+  allowances shrank by ten; what stands is each named with its sentence (the custom-chain readers and the compendium's
+  chain manager as ruled; the view models' carriers that print nothing; the non-chain `.outputs` the pattern catches;
+  the headline's bare-slice fallback; the chain flow's no-town outputs, which no product caller reaches). FOUND, NOT
+  ROUTED (a different sentence, to the chair): the simulation drawer's "It survives by ..." (`simulationSpine.js ::
+  deriveSurvivesBy`) reads the record's first two exports: 41 of 600 name "transit trade" or "toll revenue" that the
+  Exports withhold. Tests: `tests/components/pdfCureLeadingExportRoutes.test.jsx` (red on the base in 4 of 5; the fifth,
+  the mark with the town, is the standing hold) and the standing source test's ROUTES 2 arm.
+  Mutants (each red in a behavioural arm): the guide, the dossier, the PDF summary, the Cover's fallback each back on the
+  raw first export; the mark on a bare chain; the mark on every output of a town. Stored figures NAMED, not refreshed: the
+  trade-list writers' register (`tradeListWriters.walker.test.js`: the rows for EconomicsTrade.jsx and SupplyChainFlow.jsx
+  are now stale, their raw `primaryExports` hand-off gone) and the lighting file count (4026 -> 4027, the new test file).
+  The 193 test files that import the changed modules: 192 green; the one red, safetyReaderBytes, was red before.
