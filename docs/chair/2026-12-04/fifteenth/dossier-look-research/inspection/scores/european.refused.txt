@@ -1,0 +1,5 @@
+commons.wikimedia.org (API)	429 twice (17:30 and again after a pause >60 s, 17:33 UTC): 'too many requests to the API'	wanted: file search for pipe rolls, catasto, parish registers, ledgers; dropped, upload.wikimedia.org not tried
+digitalcollections.folger.edu	200 but a 'Verifying Connection' Turnstile challenge page (bot wall)	wanted: whole leaves of Folger MS L.b.41 (Revels Office account book with auditors' dots); not pursued; the blog post itself (www.folger.edu) answered but carries only small details
+gallica.bnf.fr (SRU search)	403 Cloudflare 'Attention Required'	wanted: BnF registers (censiers, parish registers, comptes); IIIF image host not tried after the block
+api.lib.harvard.edu (LibraryCloud)	403 Forbidden	wanted: item list for the Harvard Law School English manor rolls; not pursued further
+portfolio.winchester.ac.uk	unreachable (proxy 502, connect_unreachable; no HTTP answer from the site)	wanted: Exchequer Port Book Project page images; not retried

@@ -1,0 +1,4 @@
+historicengland.org.uk	403	Historic England list entry page (https://historicengland.org.uk/listing/the-list/list-entry/1000001) at 1440; headless browser refused, not retried
+www.visionofbritain.org.uk	502	A Vision of Britain through Time place page (/place/934) at 1440; plain client got a connection reset on the home page, headless browser got 502; not retried further
+pleiades.stoa.org	200 (bot wall)	Pleiades gazetteer place page (/places/423025) at 1440; Anubis "Access Denied" wall served to the headless browser
+www.oldbaileyonline.org	403	Old Bailey Online trial text page (/record/t17800628-33) at 1440; headless browser refused

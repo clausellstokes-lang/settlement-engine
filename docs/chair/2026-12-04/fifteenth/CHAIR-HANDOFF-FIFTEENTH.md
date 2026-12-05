@@ -3910,3 +3910,48 @@ own pages), and written notes
 sample by sample. The six scoring passes (one fixed rubric, every sample) are still running; the roadmap is decided
 when their tallies are in, not before. Nothing from the image buckets is committed: the images are for private
 inspection only.
+
+## The inspection is complete and the roadmap is decided (18:29 UTC on 2026-12-05)
+
+**The inspection.** 277 pages collected in six groups, every one opened as an image, 274 scored on one
+rubric, three set aside. All six scorers reported. The chair saw every sample on twenty-one contact sheets
+and more than forty at full size. The scores, the source lists, the refusals, the tools, the scorers'
+reports, the cross-group table and the chair's viewing notes are under
+`docs/chair/2026-12-04/fifteenth/dossier-look-research/inspection/`. No sample image is in the repository.
+
+**The roadmap** is `docs/chair/2026-12-04/fifteenth/dossier-look-research/ROADMAP.md`, status DECIDED.
+Its section 2 holds the counts; section 2.7 holds what the chair had wrong before looking. One scorer's
+finding was struck after a check in the code (the dossier's serif is Lora under an alias name). Samples
+come first; no live tab moves before the owner has seen them.
+
+**Seats started in this stretch.**
+
+| Seat | Session | Work | State |
+|---|---|---|---|
+| PLAYER-FILES | session_01FE9mEuaSiheMeJAmUorYnA | the files made for players | measured; BUILD ordered on `lane/player-files-2026-12-05` from e32398b093, red-first, no push until the chair says |
+| POWER-WORDS | session_01FE9mEx2hLR4FnWjyg2YL4n | the standing word beside a power's share | measure only, 60-minute box |
+| PDF-FOOT | session_01FE9mEwLbbEiN9z6hXSoF9B | a card overprinting at a page's foot in the PDF | measure first, then a cure on the chair's word |
+
+**Rulings in this stretch, stated as guarantees.**
+
+- SCRUB: two code cures ordered on `lane/scrub-2026-12-05`, red-first, in two commits: the stills stay
+  until the first frame of the video has decoded, and the progress that drives the scrub is continuous. The
+  video file itself is not touched; shrinking it is the owner's call because its provenance manifest is
+  pinned by `tests/build/aiMediaProvenance.test.js`.
+- FIGURES: every share a players' page prints is a share of the rows that page prints, and they sum to 100.
+  Every banded or ranked word printed with those shares is read off the same figures. A power's standing
+  word on a players' page is read off the share that page prints. An older stamp is read as absent for the
+  lenses that speak of those figures until the owner's next save.
+- A finding that is not a secret: the standing word stored at birth (`powerStructure.factions[].powerLabel`)
+  does not always read the stored share, because a later step
+  (`src/generators/power/normalizeAndAnnotateFactions.js`) moves the shares after
+  `src/generators/factionDynamics.js :: applyLegitimacyMultipliers` has written the word. A builder counted
+  75 of 120 births. POWER-WORDS is measuring a cure at birth and for saved towns; the chair rules on its
+  facts.
+- PLAYER FILES: a file made for players is made from the same record as the players' page at rest.
+- PDF-FOOT: seen by the chair in a render of the owner's PDF at e32398b093 (seed house-look-1, the default
+  town): on the Institutions pages the last card on the page is squeezed into the foot and its lines print
+  over each other. Whether it is older than this release is part of the measure.
+
+**Correction.** The chair's message to PLAYER-FILES ordering the build was labelled 18:31 UTC; it was sent
+at about 18:28 UTC. The label was estimated instead of read from the clock, against rule 29.

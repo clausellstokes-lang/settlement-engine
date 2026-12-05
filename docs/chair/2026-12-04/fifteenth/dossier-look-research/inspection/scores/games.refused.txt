@@ -1,0 +1,4 @@
+roll20.net	200 + purchase wall ("Unlock to Continue Reading: Purchase this content to gain full access") over the page	the 2024 settlement tables (Rules:Settlements?expansion=33359); treated as a refusal, not scored
+wiki.travellerrpg.com	502	a Traveller world page with its UWP profile box (Regina_(world))
+www.basicfantasy.org	403	the downloads page, to fetch the open Basic Fantasy RPG rules PDF (equipment and hireling tables)
+oldschoolessentials.necroticgnome.com	500	the Old-School Essentials SRD adventuring-gear price table page

@@ -1,0 +1,8 @@
+basicfantasy.org	403	downloads page (core rules PDF list) wanted for Basic Fantasy RPG reference pages
+api.github.com	403	repository tree of the Cairn project (PDF paths); the session proxy does not enable this repository; used cairnrpg.com instead
+d1vzi28wh99zvq.cloudfront.net	403	one object only: pdf_previews/255651-sample.pdf (a remembered product number for a Troika! store preview; no such preview file; not retried). Other previews on this host answered 200
+oldschoolessentials.necroticgnome.com	500	Old-School Essentials online SRD (Adventuring Gear page) at 1440 and 390; server error on both requests, not retried
+store.steampowered.com	200 (age-check interstitial)	store pages of two games with in-game codex or manuscript screens (app 379430 and app 1205520); the age gate was not passed or routed around; one game was taken from its type designers' case study instead, the other skipped
+webtypography.net	200 (verification interstitial, bot wall)	one retake at 390 of rule page 3.2.1 (sample 15) after its first capture showed overlapping text; not retried; sample 15 stays out of rubric.tsv
+www.thearcanelibrary.com	gate (shop checkout, no HTTP refusal)	free quick-start PDF is delivered only through a checkout; not emulated; the publisher-posted store preview was used instead
+necroticgnome.com	gate (shop checkout, no HTTP refusal)	free basic-rules PDF is delivered only through a checkout; not emulated; the publisher-posted store preview was used instead

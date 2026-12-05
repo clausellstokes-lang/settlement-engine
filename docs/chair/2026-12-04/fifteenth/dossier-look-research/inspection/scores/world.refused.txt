@@ -1,0 +1,5 @@
+commons.wikimedia.org	429	API search for Codex Mendoza tribute folios (first request; one retry after a pause allowed) -- NOTE: the one retry after a pause (about 70 s) answered 200; Commons then used slowly, one request at a time
+commons.wikimedia.org	429	second API search (Matricula de Tributos), a few minutes after the first 429; the one pause had been used, so the Commons API was dropped from here on (also not used: Merer papyrus, Abusir, fish-scale register, hojeok, pistsovaya kniga images that are hosted there)
+archives.nobl.ru	TLS certificate not verifiable from this machine (curl 60)	wanted a photographed page of a Russian pistsovaya kniga; verification was not disabled, source dropped
+repository.lib.cuhk.edu.hk	403	land deeds collection page (wanted a fish-scale register volume); not retried
+quod.lib.umich.edu	403 (bot wall, "Just a moment...")	APIS record image of the Karanis tax roll (P.Mich.inv. 4172); not retried
