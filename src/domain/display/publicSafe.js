@@ -381,6 +381,32 @@ function maskProse(prose, names) {
   return out;
 }
 
+/** @param {string} a @param {string} b @returns {number} longest first, then by code point (216's order) */
+const longestFirst = (a, b) => {
+  const [x, y] = [[...a], [...b]];
+  if (x.length !== y.length) return y.length - x.length;
+  for (let i = 0; i < x.length; i += 1) {
+    const d = /** @type {number} */ (x[i].codePointAt(0)) - /** @type {number} */ (y[i].codePointAt(0));
+    if (d) return d;
+  }
+  return 0;
+};
+
+/**
+ * THE LOG'S MASK (216 twin, `_gallery_public_chronicle_json`): the event log is served with the same mask
+ * as the record: a hidden power's name is replaced by the same phrase in every line. The names are the
+ * record's own (`hiddenPowerNamesOf`), longest first and then by code point; every string of the projected
+ * log is masked but an `id`. Character for character the SQL's.
+ * @param {unknown} chronicle  the projected log (032's allowlist)
+ * @param {unknown} record  the record the page's settlement is projected from
+ * @returns {unknown}
+ */
+export function maskChronicleHiddenNames(chronicle, record) {
+  const names = record && typeof record === 'object' && !Array.isArray(record)
+    ? hiddenPowerNamesOf(/** @type {Record<string, unknown>} */ (record)).sort(longestFirst) : [];
+  return names.length ? maskHiddenNames(chronicle, names) : chronicle;
+}
+
 /**
  * The root pass over a projected settlement (207 twin).
  * @param {Record<string, unknown>} pub @param {string[]} hiddenNames @param {string[]} veiledIds

@@ -126,7 +126,7 @@ it('PRESENCE: 215 exists, re-states get_unlisted_dossier and creates the version
 describe('215 on the whole chain', () => {
   let w;
   let cut;
-  beforeAll(async () => { w = await boot(Infinity); }, PGLITE_BOOT_TIMEOUT_MS);
+  beforeAll(async () => { w = await boot(215); }, PGLITE_BOOT_TIMEOUT_MS); // 215 itself (216, the log's mask, re-states two gallery reads)
   beforeAll(async () => { cut = await boot(214); }, PGLITE_BOOT_TIMEOUT_MS);
 
   it('switch off (the default): the version read answers null and the served read says live: false', async () => {
