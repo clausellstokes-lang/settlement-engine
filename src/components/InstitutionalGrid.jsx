@@ -9,6 +9,7 @@ import { selectTierForGrid, selectCurrentCatalog, selectTierInstitutionNames, se
 // component's synchronous import graph.
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../generators/lookups.js';
 import { truncateAtWord } from '../lib/text.js';
+import { forcedHouseNotesOf } from './forcedHouseNotes.js'; // FORCED-A (2): the configuration's notes on a required house
 
 // Category accent colours route through the exact-value swatch escape hatch.
 // The handful with no exact swatch key map to the nearest existing entry
@@ -381,9 +382,9 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
 
 /**
  * FORCED-A (3): the one line of help beside the institution picker, where a user forces a house. A NEW WORDING under the
- * owner's veto; the refused case is said on the owner's Institutions tab (domain/display/refusedForcesShown.js).
+ * owner's veto. Below it, the notes the configuration alone decides for a required house (`forcedHouseNotes.js`).
  */
-export const FORCED_HOUSE_HELP = "A house you require is placed as asked, unless the world's rules refuse it (the Institutions tab then says so). A required house stands even if you also exclude it. The town's other text may not mention it, a house forced below its usual size keeps its own description, and two houses that normally exclude each other both stay.";
+export const FORCED_HOUSE_HELP = "A house you require is placed as asked, unless the world's rules refuse it. The town's other text may not mention it, a house forced below its usual size keeps its own description, and two houses that normally exclude each other both stay.";
 
 export default function InstitutionalGrid() {
   const tier = useStore(selectTierForGrid);
@@ -395,6 +396,8 @@ export default function InstitutionalGrid() {
   const config = useStore(s => s.config);
   const _goodsToggles = useStore(s => s.goodsToggles);
   const tierInstitutionNames = useStore(selectTierInstitutionNames);
+  // FORCED-A (2), in the configuration (the owner's veto of the dossier lines): what a required house's settings decide
+  const forcedNotes = useMemo(() => forcedHouseNotesOf({ toggles, tier, config }), [toggles, tier, config]);
   const isManualTier = useStore(selectIsManualTier);
   const bulkSetInstitutions = useStore(s => s.bulkSetInstitutions);
 
@@ -476,6 +479,11 @@ export default function InstitutionalGrid() {
       <div data-testid="institutions-force-help" style={{ padding: '4px 12px 8px', fontSize: FS.xs, color: body, lineHeight: 1.45 }}>
         {FORCED_HOUSE_HELP}
       </div>
+      {forcedNotes.length > 0 && (
+        <div data-testid="institutions-force-notes" style={{ padding: '0 12px 8px', fontSize: FS.xs, color: body, lineHeight: 1.45 }}>
+          {forcedNotes.map((n) => <div key={n.name}>{n.line}</div>)}
+        </div>
+      )}
 
       {/* Category sections */}
       <div style={{ borderTop: `1px solid ${border}` }}>
