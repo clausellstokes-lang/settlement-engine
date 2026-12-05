@@ -1557,3 +1557,18 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
 - The reader agrees with both CL-5b cures and sharpens the first: the lead's three prose fields, both
   twins, applied after the owner's carried words. Adopted and sent. On the second it notes production
   holds no stored summaries at all, so if it ships now nothing stored ever carries the sentence.
+
+### 00:30 UTC on 2026-12-05 — the import road traced by READER CLOSE: NO STOP; the owner's order stands
+
+- **Production's site e3d8482d4: no road.** CONFIRMED by reading (the one unguarded reader is reached
+  only from the pipeline's assemble step, over ties that same run has just written; import and the
+  "(imported)" copy generate nothing; NPC regeneration writes fresh ties; every other reader guards the
+  fields) and decisive by running: between the owner's step 2 and step 5 every town production serves
+  is an old-site town, and on 60 old-site births the new function removes 0 of 1,580 ties' sentences.
+  The old site never meets such a tie in that window. So neither a change of the function nor of the
+  order is needed. The reader adds that serving the fields empty would also survive every old reader
+  and be expressible on both twins, but removal is the smaller and already proven.
+- **The new tip a6922c753: the same.** CL-5c is therefore a BELT, not a must; it is still built (the
+  generator forced over such ties throws in 113 of 780 draws and writes "undefined" in 243).
+- **The lead (CL-5b's first cure): no reader breaks, old or new**, without its three prose fields.
+- The reader is ready for CL-5b's sha.
