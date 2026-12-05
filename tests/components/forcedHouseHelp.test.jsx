@@ -18,7 +18,7 @@ describe('FORCED-A (3): the picker says what a forced house does', () => {
     const help = getAllByTestId('institutions-force-help');
     expect(help.length).toBe(1);
     expect(help[0].textContent).toBe(FORCED_HOUSE_HELP);
-    expect(FORCED_HOUSE_HELP).toBe("A house you require is placed as asked, unless the world's rules refuse it (the Institutions tab then says so). The town's other text may not mention it, a house forced below its usual size keeps its own description, and two houses that normally exclude each other both stay.");
+    expect(FORCED_HOUSE_HELP).toBe("A house you require is placed as asked, unless the world's rules refuse it (the Institutions tab then says so). A required house stands even if you also exclude it. The town's other text may not mention it, a house forced below its usual size keeps its own description, and two houses that normally exclude each other both stay.");
     expect(container.textContent.includes('Search institutions') || container.querySelector('input') !== null, 'anti-vacuity: the picker itself rendered').toBe(true);
   }, 120000);
 });
