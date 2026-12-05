@@ -1664,3 +1664,24 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   negativeAssertionAnchor is FAITH-CURE's (the same negative, counted twice); the manifest's one more
   missing row is tests/pdf/headlinesStanding.walker.test.js (HEADLINES); nothing is PAGE-CURE's. Both
   seats told.
+
+### 01:05 UTC on 2026-12-05 — two NEW readers the walker names at JOIN-1; not banked; routed to their seats to establish
+
+- CLOSE 2 named, as my bound asked, the "violations 2" of tests/lint observedShapeReaders: two readers
+  new on the cure branches that read a key the walker says no producer writes:
+  (1) src/components/new/tabs/power/PowerStrata.jsx reads `name` on `factions` (PAGE-CURE 08786afa4,
+  AR-4 powers); (2) src/pdf/lib/headlines.js reads `coveragePct` on `foodBalance` (HEADLINES
+  AR-21b/c/d). The walker's register can only shrink, so neither can be banked, and I would not.
+- **Why this matters:** if either read is dead or mis-keyed, part of that unit's "0 after" was not
+  proven by the road the seat thought. Each seat first establishes it by running on its own births
+  (how often the key is defined at that site): (i) dead or mis-keyed → read the key the producer
+  writes, red first, the unit RE-MEASURED and the result said plainly; (ii) a display shape that does
+  carry the key, read by the walker by its name → the walker's own road, no exemption; an exemption
+  as the only way → STOP to me.
+- Routed: (1) PAGE-CURE on the tie-veil branch (AR-4r); (2) HEADLINES on its join-debts branch.
+  CLOSE 2 absorbs the remaining input drift (warFaith.generated.js) by the shrink-only door after both.
+- CLOSE 2's doors done so far: domainAnyCastBaseline (typed), wiring census 1502 → 1505 (the DS-FTH-4
+  marks), proseNumerics (3 rows' lines moved, none added). Next: ruinFilterRoster's cause, the
+  provisional sizes, U2's dry run.
+- 01:05 check-in: PAGE-CURE on CL-5b/CL-5c/AR-4r; FAITH-CURE, PDF-CURE, HEADLINES on their join debts;
+  ACCEPT A and B reading JOIN-1; READER CLOSE holding for CL-5b's sha. No seat waits on me.
