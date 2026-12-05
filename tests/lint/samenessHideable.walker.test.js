@@ -537,11 +537,20 @@ export function poolLeaves(value) {
  */
 export function readHandLines(hand, exempt = EXEMPT, words = FREE_TEXT_READ, dm = DM_BY_CONSTRUCTION, keys = HAND_CRIME_KEYS, derived = DERIVED_FORMS) {
   /** @type {Array<{ pool: string, sha: string, text: string|null, why: string[], houses: string[], quiet: boolean }>} */ const out = [];
-  for (const { ref, value } of hand) for (const { path, x } of poolLeaves(value)) {
+  for (const { ref, value } of hand) {
+  const leaves = poolLeaves(value);
+  // FORCED-A AMEND (the security reader's read, the chair's ruling of 2026-12-05): A TWIN THAT DECLARES NOTHING prints only
+  // where its original is refused, so it depends on what its original EXCLUDES: its houses are read through that original
+  // (the row of the same set whose text the twin's `twinOf` names). Derived, so a later such twin is caught with no hand row.
+  /** @type {Map<string, Record<string, any>>} */ const originals = new Map();
+  for (const { path, x } of leaves) if (isRow(x) && typeof lineText(x) === 'string') originals.set(`${[ref, ...path].join('::')}\u0000${lineText(x)}`, /** @type {Record<string, any>} */ (x));
+  for (const { path, x } of leaves) {
     const pool = [ref, ...path].join('::');
     const row = /** @type {Record<string, any>} */ (isRow(x) ? x : {});
     const declared = Array.isArray(row.needs) || Array.isArray(row.marks);
-    const atoms = declared ? [...new Set([...(row.needs || []), ...(row.marks || []).filter((/** @type {string} */ m) => m !== COVERT)])] : [];
+    const original = !declared && typeof row.twinOf === 'string' ? originals.get(`${pool}\u0000${row.twinOf}`) : undefined;
+    const reach = original && Array.isArray(original.excludes) ? original.excludes.filter((/** @type {unknown} */ a) => typeof a === 'string') : [];
+    const atoms = declared ? [...new Set([...(row.needs || []), ...(row.marks || []).filter((/** @type {string} */ m) => m !== COVERT)])] : [...new Set(reach)];
     const text = lineText(x);
     /** @type {string[]} */ const why = [];
     if (path.some(isCrimeKey)) why.push('crime pool');
@@ -551,6 +560,7 @@ export function readHandLines(hand, exempt = EXEMPT, words = FREE_TEXT_READ, dm 
     if (text === null) why.push('unreadable');
     const quiet = (row.marks || []).includes(COVERT) || Object.hasOwn(exempt, pool) || Object.hasOwn(exempt, ref) || Object.hasOwn(dm, ref);
     out.push({ pool, sha: textSha(text), text, why, houses: atoms.filter((a) => atomClass(a) === 'house'), quiet });
+  }
   }
   return out;
 }
