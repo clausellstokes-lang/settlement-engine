@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1502
+    "producerIndexFiles": 1505
   },
   "totals": {
     "pools": 861,
@@ -54245,7 +54245,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 5,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "readings.faithFlags",
@@ -54298,8 +54298,9 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 3,
-        "institution: temple": 2
+        "colour": 2,
+        "institution: temple": 2,
+        "magic": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -54324,7 +54325,7 @@
       "slotsWithoutProvider": [],
       "hasBag": true,
       "variants": 5,
-      "grammars": 1,
+      "grammars": 2,
       "predicate": [],
       "branchReads": [
         "readings.faithFlags",
@@ -54377,8 +54378,9 @@
       },
       "declares": [],
       "lineDeclares": {
-        "colour": 3,
-        "institution: temple": 2
+        "colour": 1,
+        "institution: temple": 2,
+        "magic": 4
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -54524,7 +54526,8 @@
       },
       "declares": [],
       "lineDeclares": {
-        "institution: temple": 2
+        "institution: temple": 2,
+        "magic": 2
       },
       "undeclared": 0,
       "crisisScoped": false
@@ -54744,7 +54747,7 @@
       "declares": [],
       "lineDeclares": {
         "church": 1,
-        "colour": 13,
+        "colour": 12,
         "crisis: any": 4,
         "crisis: calm, politically_fractured, indebted, recently_betrayed, infiltrated, succession_void, monster_pressure, insurgency, religious_conversion, slave_revolt, mass_migration": 1,
         "crisis: under_siege, famine, occupied, plague_onset, wartime": 1,
@@ -54761,6 +54764,7 @@
         "no crisis: plague_onset": 3,
         "no crisis: under_siege": 3,
         "no crisis: wartime": 1,
+        "no heresy: hunted": 1,
         "sacredHouse": 1
       },
       "undeclared": 28,
@@ -74881,7 +74885,7 @@
       "subject": "FLAG: heresySuppression: hunted",
       "fields": [],
       "readingFunction": "heresyPoolKey",
-      "count": "5 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
@@ -74889,7 +74893,7 @@
       "subject": "FLAG: heresySuppression: preached",
       "fields": [],
       "readingFunction": "heresyPoolKey",
-      "count": "5 variant(s) · 1 grammar(s) · slots {settlement}"
+      "count": "5 variant(s) · 2 grammar(s) · slots {settlement}"
     },
     {
       "tier": "THIN",
