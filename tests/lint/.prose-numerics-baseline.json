@@ -319,12 +319,6 @@
   },
   {
     "path": "src/components/new/npcComponents.jsx",
-    "line": 167,
-    "category": "floatInterpolation",
-    "snippet": "{rel.strength}"
-  },
-  {
-    "path": "src/components/new/npcComponents.jsx",
     "line": 173,
     "category": "floatInterpolation",
     "snippet": "{rel.tension}"

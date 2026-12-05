@@ -164,7 +164,7 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
           {rel.flagDriven&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:swatch.magic,background:swatch['#F0EBFF'],padding:'1px 6px',textTransform:'uppercase'}}>◆ Emergent</span>}
         </div>
         <button type="button" aria-expanded={hasBody ? open : undefined} aria-label={hasBody ? `Toggle relationship between ${rel.npc1Name} and ${rel.npc2Name}` : undefined} onClick={()=>{ if (hasBody) setOpen(v=>!v); }} style={{width:'100%',display:'flex',alignItems:'flex-start',gap:8,background:'none',border:'none',cursor:'pointer',padding:'0 14px 10px',textAlign:'left',WebkitTapHighlightColor:'transparent'}}>
-          <div data-sf-chrome="" style={{flex:1,fontSize:chromeFontSize(FS.xs,mobile),color:MUTED}}>{roleShown(rel.from, rel.npc1Role, rel.npc1Name)} · {rel.strength} · {roleShown(rel.to, rel.npc2Role, rel.npc2Name)}</div>
+          <div data-sf-chrome="" style={{flex:1,fontSize:chromeFontSize(FS.xs,mobile),color:MUTED}}>{[roleShown(rel.from, rel.npc1Role, rel.npc1Name), rel.strength, roleShown(rel.to, rel.npc2Role, rel.npc2Name)].filter((part) => (typeof part === 'string' ? part.trim() !== '' : part != null)).join(' · ')}</div>
           {hasBody && <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED,flexShrink:0,paddingTop:2}}>{open?'▲':'▼'}</span>}
         </button>
       </div>

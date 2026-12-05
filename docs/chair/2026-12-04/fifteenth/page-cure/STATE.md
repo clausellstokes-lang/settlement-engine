@@ -352,3 +352,21 @@ STORED FIGURES NAMED, NOT REFRESHED (final, after D-10b(i), D-10a and this amend
 text[] DEFAULT '{}'::text[]) -> jsonb`; `_gallery_apply_member_overrides(base jsonb, dm_full jsonb, overrides jsonb,
 settlement_share_dm boolean, settlement_importable boolean, for_import boolean) -> jsonb` (md5 3d3152f71cc1272eae281fd8fdf21099,
 unchanged). GATE: `tests/security` 2,338 passed, 1 skipped.
+
+D-10b(i) amend PUSHED: 34d91d501 (READER CLOSE: stands).
+
+## D-11 (the chair's measure, by the readers' register walker): the veil's own tests against the crime home's
+MEASURED, 2,100 births (700 each at defaults, Create dials, criminal dial): houses the crime home calls criminal and the
+veil's test does not, or the reverse: 0 of 78,795; power rows criminal by the home's reading and not by the veil's: 0 of
+7,866 (the veil's own extra rows are its `hidden` branch, by design). A registered debt with no page effect; detail by
+message.
+
+## D-12 (the chair's ruling of 2026-12-05): a tie card's role line
+THE GUARANTEE: the role line under a tie's names joins only the parts it prints (`npcComponents.jsx :: NPCRelCard2`, one
+line): a withheld role leaves no separator behind, and each role keeps its side of the strength word, which every line
+carries. Measured, players' pages (700 each at defaults, Create dials, criminal dial): lines with a dangling separator
+2,300 / 1,908 / 2,701 -> 0; the owner's Relationships tab byte-equal 700/700 in each. Red first and mutant (the join's
+filter taken out): `tests/ui/dossierEntityLink.test.jsx` D-12 arm. REGISTER (shrink, reviewed): prose numerics, the one
+row `{rel.strength}` (npcComponents.jsx 167) leaves the baseline, 183 -> 182, floatInterpolation 124 -> 123.
+GATES: tests/ui, tests/components and the walkers (observedShapeReaders, writerReach, factLayers, negative-assertion,
+proseNumerics, seed-loop) green, but `safetyReaderBytes`, the close's known red.

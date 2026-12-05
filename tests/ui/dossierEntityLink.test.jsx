@@ -308,6 +308,27 @@ describe('X-20 (a, b, d): every mention is a door, rendered', () => {
     expect(container.querySelectorAll('p').length, 'no empty paragraph opens').toBe(0);
   });
 
+  it('D-12: a tie\'s role line joins only the parts it prints: a withheld role leaves no separator, and each role keeps its side of the strength', async () => {
+    const { NPCRelCard2 } = await import('../../src/components/new/npcComponents.jsx');
+    const lineOf = (rel) => {
+      const { container } = render(
+        <Harness settlement={tieTown()} tabs={ALL_TABS} setActiveTab={vi.fn()}>
+          <NPCRelCard2 rel={rel} />
+        </Harness>,
+      );
+      const text = container.querySelector('[data-sf-chrome]')?.textContent;
+      cleanup();
+      return text;
+    };
+    const { npc1Role: _first, ...firstWithheld } = TIE;
+    const { npc2Role: _second, ...secondWithheld } = TIE;
+    const { npc1Role: _a, npc2Role: _b, ...bothWithheld } = TIE;
+    expect(lineOf(TIE)).toBe('Reeve · strong · Smith');
+    expect(lineOf(firstWithheld)).toBe('strong · Smith');
+    expect(lineOf(secondWithheld)).toBe('Reeve · strong');
+    expect(lineOf(bothWithheld)).toBe('strong');
+  });
+
   it('narrative tokens keep their own path: a token is never linked twice, the plain text around it is linked', async () => {
     const { default: ProseParagraph } = await import('../../src/components/ProseParagraph.jsx');
     render(
