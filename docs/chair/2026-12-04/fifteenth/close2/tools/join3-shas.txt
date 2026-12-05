@@ -27,8 +27,8 @@ pick 1b662c5083
 # GUARD-LINE: READER CLOSE STANDS; the chair's word given. 064657d3a6 is picked and its LOCAL copy REWORDED by join3.sh's named
 # step (GUARDLINE_ORIGINAL_SENTENCE); then the wording commit.
 pick 064657d3a6
-# GUARD-LINE's following WORDING commit (PAGE-CURE): the row is TWO picks; its sha on the chair's "GUARD-LINE WORDING <sha>".
-pick TBD
+# GUARD-LINE's WORDING commit (FINAL; STATE.md limit 3 and one test title; no code, no assertion): the second of the two picks.
+pick b248d276ac
 # HEADLINES' FLOOR (final): D-9a, D-9b, CL-2, CL-2's test debt. CL-3a 807f514fd7 is OUT. A TAIL (CL-3a re-keyed, CL-3b)
 # is added only if the chair sends it before the join's instruction.
 pick 8b27fac4c4

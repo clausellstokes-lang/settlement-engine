@@ -82,6 +82,7 @@ resolve_or_stop() { # after a conflicted merge: the ruled set only
 
 # ── 1. the line's own lint reds (the standing check's base) ──────────────────────────────────────────────────────
 clean
+JOIN_BASE=$(git rev-parse HEAD)
 step 1 line-lint lint_names "$ROOT" "$SCRATCH/lint-line.txt" || true
 i=1
 while read -r name sha; do
@@ -121,6 +122,12 @@ $TRAILER" "$sha"; then
     fi
   fi
 done < "$SHAS"
+# THE GUARD-LINE DOOR (the chair, 2026-12-05): after the picks, the old limit-3 sentence (GUARDLINE_ORIGINAL_SENTENCE, a scratch
+# file, never a pushed one) has 0 hits in the joined tree and in the picked commits' messages since the line's tip.
+if [ -f "${GUARDLINE_ORIGINAL_SENTENCE:-/nonexistent}" ] || { log "STOP: GUARDLINE_ORIGINAL_SENTENCE missing"; exit 1; }; then
+  node "$HERE/guardline-door.mjs" "$GUARDLINE_ORIGINAL_SENTENCE" "$JOIN_BASE" >> "$LOG" 2>&1 || { log "STOP: the old GUARD-LINE sentence survives (see the log)"; exit 1; }
+  log "   $(tail -1 "$LOG")"
+fi
 
 # ── the join doors, AFTER ALL MERGES, each its own commit ─────────────────────────────────────────────────────────
 # ORDER (rehearsal 3, proven): the observed-shape door FIRST (it re-derives the one corpus's meta that writer reach's
