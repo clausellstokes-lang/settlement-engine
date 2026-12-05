@@ -3983,3 +3983,22 @@ at about 18:28 UTC. The label was estimated instead of read from the clock, agai
   seat is listing the locale-dependent calls reachable from the hashed surfaces; CI takes Node from
   `.nvmrc` (22).
 - **Check-ins:** the next fires at 18:58 UTC (`trig_01CJfwjA7usZkivJsa2pWjgH`).
+
+## The look lane handed to a fresh seat; the PDF's foot measured and its cure ordered (18:38 UTC on 2026-12-05)
+
+- **DOSSIER-LOOK handed off on context** and pushed `lane/dossier-look-2026-12-05` once, at fd7d67a35 (eight
+  commits over e32398b093; under `src/` only the two frozen fixture towns, which nothing live imports). Its
+  start file for the next seat is `docs/chair/2026-12-04/fifteenth/dossier-look/HANDOFF-LOOK.md` on that lane.
+- **LOOK-SAMPLES** (session_01FE9mEsi5oWgs1fQUthp7W7, Opus at high, from that tip) has the sample order: six
+  pages, both fixture towns, desk and phone, new files only, three-hour box, one push, then "LOOK SAMPLES
+  <sha>" and its capture script by message. The chair makes the before-and-after sheets for the owner.
+- **PDF-FOOT measured** (CONFIRMED by execution, by laying the document out with the library's own layout
+  and by the text boxes of the bytes): in the two card grids (`src/pdf/sections/Institutions.jsx ::
+  CategoryGrid` and the compact grid of `NotableNPCs.jsx`) a card at a page's foot is cut to its minimum
+  height and its lines overprint. It is OLD: `origin/master` shows it on the same seed. Over 60 towns of the
+  canon variant 55 documents show it on 194 pages (186 institution cards, 5 people cards, 13 rows of "who
+  runs this town" at height 0). The cure is `wrap={false}` on the row in both grids; in a scratch copy it
+  clears every institution and people case, with five of sixty documents one page longer. No stored byte pin
+  reads those chapters. **Build ordered** on `lane/pdf-foot-2026-12-05` from e32398b093, red-first; the
+  height-0 rows and a squeezed Defense heading are in scope if their cure is the same kind; text running into
+  the bottom margin in two other chapters is listed and left for the PDF's later work.
