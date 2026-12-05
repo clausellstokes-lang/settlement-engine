@@ -230,3 +230,5 @@ this file were re-read.
   About 19:02 the chair: FORCED-A DESC-DRAW (lane/forced-2026-12-05 at 5cf3a7e8cd, test-only). 19:03-19:04 read, one run at
   a time: the test at the sha and three mutants of my own in my scratch copy (each restored byte-equal; one first landed on
   a line outside the test's pools and was re-planted on a pool line); about 19:05 the word sent by message: STANDS.
+  About 19:05 a question of the chair's on a coming unit, answered on sight about 19:06 by message only (nothing of it is
+  written here).
