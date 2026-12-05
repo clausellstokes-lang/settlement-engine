@@ -1,0 +1,40 @@
+--- a/src/domain/rulingPower.js
++++ b/src/domain/rulingPower.js
+@@ -35,7 +35,7 @@
+ 
+ import { factionArchetype, FACTION_ARCHETYPES } from './factionArchetypes.js';
+ import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
+-import { FACES_127 } from '../data/officeHolderForms.js'; import { withPowerWordsOfShares } from './factions/powerBands.js'; // POWER WORDS (M3 (a)); CULTURE-TRUE 127 (127-35): a 127 face's role is its face word (the zero-import leaf: first paint holds no forms table)
++import { FACES_127 } from '../data/officeHolderForms.js'; import { withPowerWordsOfShares } from './factions/powerBands.js'; import { renormalizeFactionPower } from '../generators/power/renormalizeFactionPower.js'; // POWER WORDS (M3 (a)); CULTURE-TRUE 127 (127-35): a 127 face's role is its face word (the zero-import leaf: first paint holds no forms table)
+ // ⚠ THE DENSITY LAW'S OWN GATE, NOT A SECOND DIAL. `rollsRegisterVii` reads the version
+ // a world was BORN under, so a save, a load, a same-seed regen and an undo all replay the
+ // law the world was born under (densityLaw.js property 3). It costs this module nothing at
+@@ -749,7 +749,7 @@
+       ...(npcs ? { npcs } : {}),
+       powerStructure: {
+         ...ps,
+-        factions: withPowerWordsOfShares({ factions: rosterFactions }).factions, // POWER WORDS (M3 (a)): the words of the shares this act writes
++        factions: withPowerWordsOfShares({ factions: renormalizeFactionPower(rosterFactions.map((f) => ({ ...f }))) }).factions, // M3b SCRATCH // POWER WORDS (M3 (a)): the words of the shares this act writes
+         governingName: toGovernment,
+         government: toGovernment,
+         // the kept form (U5): nothing was renamed, so no government is "previous" (the record's own rows stay as they were)
+--- a/src/domain/worldPulse/applyWorldPulseFactionRoster.js
++++ b/src/domain/worldPulse/applyWorldPulseFactionRoster.js
+@@ -8,7 +8,7 @@
+ import { INSTITUTION_SUPPRESSION_SEVERITY } from './factionCompetition.js';
+ import { transferRulingPower } from '../rulingPower.js';
+ import { withImpairment } from '../entities/status.js';
+-import { seatCircumstancesOf } from '../seat/seatCircumstances.js'; import { withPowerWordsOfShares } from '../factions/powerBands.js'; // POWER WORDS (M3 (a))
++import { seatCircumstancesOf } from '../seat/seatCircumstances.js'; import { withPowerWordsOfShares } from '../factions/powerBands.js'; import { renormalizeFactionPower } from '../../generators/power/renormalizeFactionPower.js'; // POWER WORDS (M3 (a))
+ // THE TYPE SURFACE IS PART OF THE PUBLIC SURFACE (R-BLD-9 / the file-2 lesson):
+ // these aliases are re-declared in every member of the family that names them, so a
+ // split never silently drops a typedef and lands strict errors on a consumer.
+@@ -65,7 +65,7 @@
+     ...settlement,
+     powerStructure: withPowerWordsOfShares({ // POWER WORDS (M3 (a)): the words of the shares this act writes
+       ...ps,
+-      factions: factions.map((f) => (f === fac ? { ...f, power: Math.round(rosterNum(f.power) + amount) } : f)),
++      factions: renormalizeFactionPower(factions.map((f) => (f === fac ? { ...f, power: Math.round(rosterNum(f.power) + amount) } : { ...f }))), // M3b SCRATCH
+     }),
+   };
+ }
