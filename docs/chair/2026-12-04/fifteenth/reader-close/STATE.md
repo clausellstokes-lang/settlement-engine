@@ -217,3 +217,5 @@ this file were re-read.
   byte-equal); about 17:39 the word sent by message: STANDS.
   Between 17:40 and 17:55 the chair's ruling on a measure and two notices (one unit withdrawn; two short reads to come);
   about 17:55 my word on the ruling sent by message only (nothing of it is written here).
+  About 17:58 the chair accepted that word, named a limit, and corrected one word of my twin's recipe (my harness already
+  read it right); about 18:01 my word on the limit sent by message only (nothing of it is written here).
