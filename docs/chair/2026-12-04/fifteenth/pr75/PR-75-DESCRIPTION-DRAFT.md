@@ -499,7 +499,10 @@ makes. Each count is its builder's, on 600 births at the defaults.
   price list, 0 lie beyond the imports the page prints, and 0 are quoted where a siege stops trade. Its word on
   routes 1, 2 and 3: stands. For the rule, a case is built on Caerby, a town where one family is offered only by a
   house the page withholds: your card reads "Herbal remedies, Potions and elixirs", the players' card "Herbal
-  remedies". [CHAIR: the security reader's read of route 4 (sent to it at 12:37 UTC) and of the rule is owed.]
+  remedies". On route 4 (3bdd8d50e3), by its
+  run on 600 births, 120 of them under a siege: the bought-in line names only a good of the list the page is handed
+  (a withheld import 0 times; 34 siege lines name a good, each on the page's own list before the cut). Its word on
+  route 4: stands. [CHAIR: the security reader's read of the rule, with the Bardic college's row, is owed.]
 
 **Hiring, and property, land and permits** (unit BH, the buy/hire seat, `lane/buy-hire-2026-12-05`). Eighteen new
 rows on the Services card and under the house that gives them, in the PDF's Services and Institutions chapters too.
@@ -869,8 +872,12 @@ whole suite on the faith lane's tip (four shards, started 12:35 UTC on 2026-12-0
 above: a red there that is not on the line's tip is D-4's, and is cured now. The same run is planned on PDF-CURE's
 final tip, which will hold the buy/hire lane's.
 
-- [CHAIR: the whole suite on the faith lane's tip d52c329a79: its four shards' figures, and each red not on the
-  line's tip, with its home.]
+- **The whole suite on the faith lane's tip d52c329a79** (four shards): 45,548 tests, 97 red and 1 suite error.
+  67 of the 98 names are on the line's own lists. Of the 31 that are not: 17 are the lane's stored figures for the
+  join's doors; 10 are differences of base age (the line holds the cure and the lane never touched the file); 1 is
+  K12-S13, cured above; 3 are two stored artefacts the lane moves that had no door in the join's plan: the landing
+  page's town (section 7) and the AI clerk's soak prior. Both doors were added to the join the same hour. No test
+  red of D-4's was found beyond K12-S13.
 - [CHAIR: the whole suite on PDF-CURE's final tip (the magic-shop lane with the buy/hire lane merged): owed once
   that lane is final.]
 - **The re-keys, built.** The three stale anchors: d5c9343d23 and 1b662c5083 on `lane/line-reds-ties-2026-12-05`
@@ -879,8 +886,8 @@ final tip, which will hold the buy/hire lane's.
   046987a8e7 (the hook count 2145 → 2144), 14d67c44ae (K12-S1), 74cb201c54 (K12-S13), e685060380 (K12-S5's
   exemption, with a witness: Makrokastro, the only town of 600 where it is met), c428b1205e (F31: two imports put
   back on their own lines; source, new towns byte-equal), 34bee9c2d9 (the soak case, question 17), b75a4fbc93 (a
-  line in the eleventh chair's record). [CHAIR: the faith seat's seven are local until the whole suite on its tip
-  is read; "LINE-REDS PUSHED" is owed.]
+  line in the eleventh chair's record). Pushed at 13:36 UTC on 2026-12-05 (origin b75a4fbc93), after the whole
+  suite on the faith lane's tip was read by name.
 
 **An earlier accounting, on the second rehearsal's joined tree** (without D-4; CLOSE 2, 11:30 UTC, corrected by
 it from 89): 85 reds in the joiner's sets. 70 are a door's (14 of them hand pins re-taken by measurement with their
