@@ -78,6 +78,7 @@ MUTATED_FILES=(
   scripts/mutation-coverage-manifest.json
   src/domain/display/chroniclersLetter.js
   src/domain/simulationSpine.js
+  src/utils/generateWorldBook.js
   src/generators/generateSettlementPipeline.js
   src/design/townGlyphs/medieval.js
   src/lib/flagRegistry.js
@@ -1841,6 +1842,14 @@ check_caught "faults-watch/the holding cells hold pending trial only where a cou
 #      restored byte-identically => 18 passed.
 perl -0pi -e 's/fillAgreement\(effect\.stakes, \{ power: govFaction \}\)/fillAgreement(effect.stakes, { faction: govFaction })/' src/generators/npcGenerator.js
 check_caught "names/a crisis stake's verb takes its power's number" src/generators/npcGenerator.js "npx vitest run tests/data/powerNumberAgreement.test.js --no-file-parallelism" "NAMES-4: the secrets as generateCrimeLevel deals them (its own \`{has}\`), in both numbers, differ only by number, the right way round"
+
+# 143. A FILE MADE FOR PLAYERS IS MADE FROM THE SAME RECORD AS THE PLAYERS' PAGE AT REST (PLAYER-FILES, the fifteenth
+#      chair's ruling of 2026-12-05). The Player Book's call to the end is dropped; tests/security/playerFilesAtRest.test.js
+#      must red.
+#      Measured in this checkout (PLAYER-FILES, 2026-12-05): clean => 6 passed; planted => 2 red, 4 passed,
+#      title_matches=1; restored byte-identically => 6 passed.
+perl -0pi -e 's/const projected = player \? playersRecordAtRest\(save\.settlement \|\| \{\}\) :/const projected = player ? (save.settlement || {}) :/' src/utils/generateWorldBook.js
+check_caught "player-files/a file made for players is made from the same record as the players' page at rest" src/utils/generateWorldBook.js "npx vitest run tests/security/playerFilesAtRest.test.js --no-file-parallelism" "(a) the Player Book"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

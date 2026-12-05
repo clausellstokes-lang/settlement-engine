@@ -22,8 +22,5 @@ import { projectShareVeil, writeShareVeil } from './galleryVeil.js';
  * @returns {Record<string, unknown>}
  */
 export function playersRecordAtRest(settlement) {
-  return projectShareVeil(
-    /** @type {Record<string, unknown>} */ (toPublicSafe(/** @type {any} */ (settlement || {}))),
-    writeShareVeil({}, []),
-  );
+  return projectShareVeil(toPublicSafe(settlement || {}), writeShareVeil({}, []));
 }
