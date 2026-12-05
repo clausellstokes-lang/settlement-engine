@@ -27,7 +27,7 @@ import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
 import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
-import { allegianceOf } from '../../domain/people/allegiance.js';
+import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
 import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
 import {
   NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf,
@@ -394,7 +394,7 @@ export function NPCInlineCard({
     : null;
   const handlerOfHouse = !!handlerCard && !!allegianceGuild && (String(handlerCard.institution?.key || '') === allegianceGuild
     || (Array.isArray(handlerCard.memberships) && handlerCard.memberships.some((m) => m?.power === allegianceGuild)));
-  const allegianceHandler = handlerOfHouse ? handlerCard?.name || null : null;
+  const allegianceHandler = handlerOfHouse && handlerNameableOf(placeSettlement || settlement)(allegianceGuild, handlerCard) ? handlerCard?.name || null : null; // FAITH-CURE AR-28: nor where the handler leads or sits in another independent criminal power of the town (allegiance.js :: handlerNameableOf, the DM view's reader); the line reads whole without its "through"
 
   // Pin UI is optional. When `onTogglePin` isn't provided (read-only views,
   // unsaved settlements) the icon doesn't render at all. `pinnedIds` is a Set
