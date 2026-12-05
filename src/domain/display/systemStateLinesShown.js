@@ -50,6 +50,23 @@ function crimeReadsContrary(settlement) {
 const DIVERSIFIED = /^Diversified exports \(\d+\)$/;
 
 /**
+ * PDF-CURE AR-27 (the fifteenth chair's ruling (b), 2026-12-05; the chair's words, VETOABLE by the owner): ONE WORD FOR TWO
+ * MEASURES. The Resource Pressure risk "N vulnerable supply chains" (`state/deriveSystemState.js`, held at fixed bytes)
+ * counts the chains with a depleted resource or a substitute in use, while the chain cards mark "Vulnerable" by the chain's
+ * own state (290 of the 426 towns of 600 that print the line printed a count other than the cards'). The count is kept and
+ * said for what it counts: "N supply chains short of a resource". Matched by the line's exact form, as DIVERSIFIED is;
+ * tests/pdf/pdfCureShortChainsShown.test.jsx holds the model's written line to this pattern, so a change of its words reds.
+ */
+export const SHORT_CHAINS_RISK = /^(\d+) vulnerable supply chains?$/;
+/** @param {string} risk @returns {string} */
+const shortChainsShown = (risk) => {
+  const m = SHORT_CHAINS_RISK.exec(risk);
+  if (!m) return risk;
+  const n = Number(m[1]);
+  return `${n} supply chain${n === 1 ? '' : 's'} short of a resource`;
+};
+
+/**
  * @param {string} key the dimension's key (`resilience`, `volatility`, …)
  * @param {{ drivers?: unknown, risks?: unknown } | null | undefined} dim the dimension as the state holds it
  * @param {unknown} settlement the record the state was derived from (absent: the lines as held)
@@ -58,6 +75,7 @@ const DIVERSIFIED = /^Diversified exports \(\d+\)$/;
 export function dimensionLinesShown(key, dim, settlement) {
   const drivers = (Array.isArray(dim?.drivers) ? dim.drivers : []).map(String);
   const risks = (Array.isArray(dim?.risks) ? dim.risks : []).map(String);
+  if (key === 'resourcePressure') return { drivers, risks: risks.map(shortChainsShown) }; // AR-27: needs no record
   if (!settlement || typeof settlement !== 'object') return { drivers, risks };
   if (key === 'externalThreat') return { drivers, risks: risks.map((r) => threatRiskShown(r, /** @type {{ stressors?: unknown, stress?: unknown }} */ (settlement))) };
   if (key === 'volatility') {

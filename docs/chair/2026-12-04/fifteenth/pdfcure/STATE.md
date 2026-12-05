@@ -342,3 +342,41 @@ AR-24 accepted by the chair (NL-2 struck). `PDFCURE DONE c67a0f4544` sent.
 ## NEXT
 
 Done; CLOSE 2 takes this tip last at the join.
+
+## AFTER THE JOIN (2026-12-05) — on lane/pdf-cure-2026-12-04, fast-forwarded to JOIN-1 240f365c6 (it held this tip)
+
+- AR-26 (tab vs PDF threat badge): NOT REPRODUCED on 600 births (this tip, production, the close tip: 0 of 3000 rows),
+  nor on CLOSE 2's named towns; closed by the chair.
+- JOIN DEBTS: 51c8fbe907 (negativeAssertionAnchor: this seat's 6 negatives anchored), 1c4668022b (seedLoopTotality: 4
+  loops collected), 0ee69aec9d (the mutation manifest's row for pdfCureMentorElderFirst, its two mutants run again on the
+  joined tree, each killed). Left, not this seat's: FAITH-CURE's dailyLifeMagicPractitioner and politicalFlavorHeresyHunted
+  (anchors), five other seats' manifest rows, the lighting census's file count (its door, LAST).
+- AR-27 (the chair's ruling (b)): the Resource Pressure risk "N vulnerable supply chains" counts the chains with a depleted
+  resource or a substitute in use, where the cards mark Vulnerable by the chain's state: the line printed in 426 of 600, N
+  other than the cards' in 290 (production 289 of 402), N equal to the chains it counts in 426 of 426. Shown at the one
+  reader both print sites use (`systemStateLinesShown.js :: dimensionLinesShown`, matched by its exact form,
+  `SHORT_CHAINS_RISK`) as the chair's words. FOR THE VETO LIST: OLD "N vulnerable supply chain(s)" -> NEW "N supply
+  chain(s) short of a resource" (426 of 600 births). After: the PDF prints "vulnerable supply chains" in 0 of 600; 426
+  relabelled; no other driver or risk of any dimension moved; `deriveSystemState.js` byte-equal. Test
+  `tests/pdf/pdfCureShortChainsShown.test.jsx` (W3-3 Uaxachuitz and Palaiopetra: the drift arm holding the model's written
+  line to the reader's pattern, the reader arm, the PDF snapshot and the owner's bar opened): red on the base, green after;
+  mutants: the relabel off (2 of 3 red), the pattern drifted (3 of 3 red). Stored figures: none found (the page census
+  green; safetyReaderBytes, red on the base, hashes no snapshot); the lighting census's file count +1 (this file).
+- AR-7c (d0c22376be; the chair's ruling, 2026-12-05): the threat assessment's well-off reader widened by one tier (prosperity
+  >= comfortable), the same words. MEASURED on 1,200 (this seat's 600 + 600 of CLOSE 2's `ar-` shape): a denying lead in a
+  Comfortable town 123 (short 94, late 25, none 4), every one beside its snapshot's "Comfortable prosperity cushions shocks";
+  production words the row otherwise ("Chronic underfunding limits emergency response..." in 53 Comfortable towns, "Economic
+  base cannot support crisis response." in 7). FOR THE VETO LIST: "Money is already short; a long crisis would empty the
+  reserves." -> "A long crisis would empty the reserves." 94; "The defenders are already paid late; a long crisis would empty
+  the reserves and wear down the people who defend the place." -> "A long crisis would empty the reserves and wear down the
+  people who defend the place." 25; "There is no money to meet a crisis; ..." -> "A long crisis would empty the reserves." 4;
+  0 rows outside the Comfortable tier. Pins: defencePayReadsStanding (the Comfortable shape joins the well-off arm),
+  threatEconomicProsperity (the flag moved to the widened reader, a Comfortable arm gained), threatAssessmentTwoSurfaces
+  (witnesses re-keyed by identity, r2r-thorp-3/-14 -> r2r-thorp-9/-31; assertions unchanged); red on base 5 of 11; mutants
+  >= prosperous (5 red) and >= moderate (1 red). Yekebalik (w2-hamlet-1) re-rendered: the PDF's one line moved; the owner's
+  page byte-equal (the tab prints no money line on that row).
+- AR-14d NAMED, not built: the "workshop ready to work and waiting on goods" sentence (DS-GEN-18, STALLED, new on the
+  release, production 0) prints in 33 of 600 and reads the first stalled chain whose house can be named
+  (generalStateProse.js :: stalledChain); in 0 of 33 is that chain's house an abandoned venture (no venture town among
+  them); in Novoichi it is the garrison chain (Town watch), not the brickworks. Seen, not ruled: 14 of the 33 are garrison,
+  fortification or caravan chains a reader would not call a workshop.
