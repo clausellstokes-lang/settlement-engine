@@ -2,8 +2,8 @@ seat: READER CLOSE (independent security reader) of the fifteenth chair (session
 judged tip: lane/close-2026-12-02 at 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked: `git rev-parse HEAD`)
 deltas read at the chair's word: f2a243c71 (CL-2), 899ce2795 (CL-2 + CL-3), bc449d37b (PAGECURE AR-1)
 branch: lane/reader-close-2026-12-04 (only files under this folder)
-started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's context was summarised twice (about 19:03
-and about 21:24 UTC), and each time the brief and this file were re-read.
+started 2026-12-04 17:31 UTC (the container's clock, `date -u`); this seat's context was summarised three times (about
+19:03 and 21:24 UTC on 2026-12-04, about 02:19 UTC on 2026-12-05), and each time the brief and this file were re-read.
 
 ## The word (see FINAL-READER-CLOSE.md)
 - 9ef2cdc3a: STANDS WITH NAMED LIMITS.
@@ -11,7 +11,8 @@ and about 21:24 UTC), and each time the brief and this file were re-read.
 - The one mutant that survives at 899ce2795 (K4) is EQUIVALENT, by reading and by execution (byte-identical on 132 towns),
   and stays equivalent on CL-5's edited 214.
 - DELTA CL-5 (a6922c753): STANDS (its import-road limit traced: no road; the guard CL-5c a belt).
-- DELTA CL-5b (3f263f5d4): STANDS; two stamped lines remain, a named limit of a class already queued (by message).
+- DELTA CL-5b (3f263f5d4): STANDS; two stamped lines remain, a named limit of a class already queued (by message). The
+  chair ruled them NOT BUILT, final, and declared lane/tie-veil-2026-12-04 final at 3f263f5d4; I agree (by message).
 - The last delta (the chair's list of 23:14 UTC): the four cure tips and CLOSE 2 read on their own branches (PAGE-CURE
   d4380d2d2, FAITH-CURE 18d7cac1a, PDF-CURE 737f630642, HEADLINES 3032ef30c, CLOSE 2 8c207b559), and a trial join of
   the five made locally as unreferenced objects (textually clean). Finding 4 was sent by message during it.
@@ -66,5 +67,5 @@ and about 21:24 UTC), and each time the brief and this file were re-read.
   the old site's tie card, the import road's generator; about 00:26 the word sent by message (STANDS, one named
   correctness limit; CL-5b's two cures agreed); 00:27-00:31 the import-road trace (no road; CL-5c a belt), sent.
   02:01-02:08 DELTA CL-5b (3f263f5d4) read: fingerprints, the corpus, K4, the window, AR-4r's chips, the two stamped
-  lines reproduced; about 02:09 the word sent by message (STANDS; the two lines a named limit). Holding for the
-  second join's tip.
+  lines reproduced; about 02:09 the word sent by message (STANDS; the two lines a named limit). About 02:18 the
+  chair's ruling on the two lines (NOT BUILT, final) agreed by message and recorded. Holding for the second join's tip.
