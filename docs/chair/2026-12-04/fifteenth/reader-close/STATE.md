@@ -232,3 +232,7 @@ this file were re-read.
   a line outside the test's pools and was re-planted on a pool line); about 19:05 the word sent by message: STANDS.
   About 19:05 a question of the chair's on a coming unit, answered on sight about 19:06 by message only (nothing of it is
   written here).
+  About 19:12 a further question of the chair's; about 19:14 answered by reading, by message only (nothing of it is written
+  here). About 19:14 my own permission check refused one command: a shell command that wrote a scratch script through a
+  heredoc and ran it on my PGlite chain (no removal in it), because the check could not be sure it read the command as
+  the shell would. Per my brief it was not retried by any route; the answer was sent as read, not executed.
