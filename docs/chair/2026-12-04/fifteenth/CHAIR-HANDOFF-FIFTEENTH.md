@@ -4143,3 +4143,94 @@ in this record are not to be used. The other two hashes LOG-MASK measured match 
 - **PLAYER FILES, the realm's news: the form is settled.** A targeted measure on the births that carry the
   one rare kind of hidden power found the condition the reader and the chair had agreed on, so the news is
   printed in a players' file under the players' record's own rules, in both places. Building.
+
+## Part 1 of the third join; four reports; five rulings; two faults of the chair's own (19:46 UTC on 2026-12-05)
+
+**Two faults of the chair's own, said out loud.**
+1. *Time labels.* The labels on the chair's messages between 19:19 and 19:31 UTC were estimated from the
+   last clock read, not read from the clock, against rule 29. They were within about two minutes of the
+   true time; two were ahead of it. Every label since 19:30 is read from `date -u` immediately before the
+   message is written.
+2. *Rulings sent to join a running turn arrived late.* A ruling sent to PDF-FOOT at 18:45 reached it at
+   19:41, after it had reported; four messages to LOG-MASK sent between 19:19 and 19:29 reached it at
+   19:38, after it had committed. A seat inside a long command does not see such a message until the command
+   ends. From now on a ruling is sent so that it interrupts, and asks for an acknowledgement phrase; only
+   a note for the record is sent to join the turn. Cost: about forty minutes on one PDF item; nothing wrong
+   was built.
+
+**The third join, Part 1: d2debbf5fd (local to the joiner, not pushed).** The five merges (tie-veil, LIVE,
+buy-hire, pdf, the faith side) and the picks d5c9343d23 to 9e99ec447a are in. The only conflicts were the
+ruled ones. One fault of the joiner's own, handled: a pick's branch had not been fetched; it fetched
+`lane/guard-line-2026-12-05` and resumed. Part 2 is running.
+
+**FIGURES is on the remote for an early read:** `lane/figures-2026-12-05` = 6761973cb9 (read back by the
+chair), two commits over e32398b093: aacdaf11cc (the projection, the helper, the law marker,
+`src/domain/factions/powerBands.js` moved verbatim, the security test, the road test, the two assertions
+on the hosted sanitizer) and 6761973cb9 (the strings). The builder amended both before the push (two
+comments brought to the built form; a declared type; a typed array; no behaviour moved) and confirmed that
+no pushed word says more than the guarantee. Seven mutants red and restore. Its 600-render harness and the
+four whole gates are still running; "FIGURES BUILT" about 21:45 UTC. The security reader is asked to read
+the two commits now, as a verdict on the pre-gate tip. The live read does not exist on that base and is
+tested after the third join's tip is merged.
+
+**The guarantees FIGURES carries** (wording only):
+- on every players' page one function makes the figures: every share is a share of the rows that page
+  prints, in whole numbers summing to 100, and a power's standing word is read off that share;
+- the stamp written at a save carries a constant that says the save was made under this law; a stamp
+  without it leaves four sentences unprinted on every players' page alike, the same silent form an
+  unstamped page already has, until the owner saves once. An absent or stale stamp is silent, never
+  re-drawn at view (the owner's standing rulings B10(a) and §885.3).
+
+**SCRUB BUILT e106cc2d (A e6bad0d0, B e106cc2d; base e0af05d0, on the close lane; not pushed).** Nine
+conditions, same harness, before and after:
+- warm, cold on localhost, CPU 4x and 6x: about 8 frames a second before, 39 to 42 after; the longest stall
+  from 634 to 1,280 ms down to 50 to 181 ms; seeks stacked on a running seek from 46 to 73 down to 0;
+- 10 Mbps cold: nothing shown in 8 of 8 runs before, 0 of 15 after; 25 Mbps cold: first shown at 7.0 s
+  before, 0.21 s after, but the film itself no longer shows inside the reveal (it showed at its last instant
+  in 6 of 8 before);
+- fast 3G and 1.5 Mbps cold: nothing shown in 30 of 30 runs, before AND after. Cause, confirmed: the first
+  still shares the line with the 20 MB realm video and never finishes loading inside the 7.5 s reveal.
+**Ruled: build A′** (the realm video's request starts only after the first still has loaded; the previous
+still stays until the next has decoded), re-measured on all nine conditions, 60-minute box. The owner's
+complaint was "sometimes doesn't show", and a slow line is where it does not. The size of the realm video
+is the owner's call (a provenance pin reads that file); a fact sheet for him is ordered.
+
+**PDF-FOOT built for the two grids (dd369fef, 1e699925, d850e2f0; not pushed).** Squeezed cards: 186
+institution cards and 5 people cards down to 0 in the two variants that print them; 230 of 240 documents
+keep their page count, five towns gain one page in two variants; 16 bytes in two lazy chunks; first paint
+unchanged; the reader-bytes map 0 of 3,300. Its third item ("who runs this town": the wrapper becomes a
+fragment; red on three towns at 6, 9 and 6 squeezed texts) is building now, about 20:35 UTC. Left for the
+PDF's later work, counted: text past the content foot in Plot Hooks (32 towns) and Services (6); a heading
+alone at a page's foot (the session scratch in 9, a Defense kicker in 3); continuation pages (20 and 7).
+One stored figure the lane touches by one: the estate's file count (4,037 at base, 4,038 with the new
+test file, 3,996 stored), already a held figure.
+
+**POWER WORDS MEASURED (CONFIRMED by execution on 600 births; mapping of steps by reading).**
+- Placed straight after the last power write, the cure moves 4 more towns than at the tail (3 house
+  descriptions, 1 insurgency summary): three steps between that write and the tail read the word and store
+  text. Readers between the resize and the last write still read the old word under either placement.
+- The three ladders in the code use the same four thresholds.
+- A relabel in `normalizeSettlement` is idempotent on 600 of 600, saves and reloads byte-equal, and gives
+  the same words as the cure at birth; a fresh birth passes that function after the last power write (by
+  reading; to be confirmed by execution). Two event paths leave the word stale (by reading).
+- Red only under the cure: four generator test files (claim descriptions against the word; the two late
+  re-reads; one people pool). Claim descriptions written against the old word would sit beside the new
+  word unless they are written after the relabel.
+**Ruled, subject to the owner's word for landing** (births and the words on his own page move): one
+function beside the ladder, called in `normalizeSettlement`; at birth every stored sentence written from
+the word is written after it; for a saved town the word is corrected at load and stored sentences stay (a
+named limit, its size being counted); events measured first. Lane `lane/power-words-2026-12-05` from the
+figures lane (the same ladder file), red first, the four re-records in a separate commit for the owner to
+sign, six-hour box. **The question is with the owner** (asked at 19:45 UTC): without this cure the owner's
+page and the players' page would print different words for the same power in about half of all towns.
+
+**LOG-MASK: the form is ruled, with the security reader.** The guarantee stays: the event log is served
+with the same mask as the record, on every road that hands it to someone who is not the owner, and the
+client's door carries the same mask as its own defence. A second guarantee is added to the same migration:
+a shared map serves a member's event log only where the gallery itself would. Named limits ride on the safe
+side only. Detail by message only. Built before the join about 20:45 UTC; final on the joined tree.
+
+**Owner questions open:** the standing-word cure (asked); the realm video's size (after the fact sheet);
+"Precious metal veins" as the imports pill's wording; what a shared map shows of a member town that is
+still a draft; twelve migration files if 216 lands.
+- **Check-ins:** the next fires at 19:56 UTC (`trig_01VK9phmzuowNERfz8xNYuWB`).
