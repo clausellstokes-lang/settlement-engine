@@ -454,3 +454,18 @@ Done; CLOSE 2 takes this tip last at the join.
   ruling's definition of holding it); every other state as it was. Stored figures NAMED, not refreshed: the wiring
   census's stamp of `powerStateProse.js` (census 23a1d992dc07) and its counts (7 arms of proseWiringCensus beyond the
   base's 2: rows by source standing LICENSED 131 -> 125, relation rows, the alias draft, the synonym table).
+- D-6 BUILT (the chair's ruling: wording 1; the owner holds all three): the failing venture's mark "Failing: a failed
+  venture." -> "Failing: a venture going under." ("Abandoned: a failed venture." unchanged). A display fill, so saved
+  towns read it too (nothing stored moves). ONE STRING: `supplyStory.js :: VENTURE_MARKS` is the marks' one home, and
+  every reader of their words reads it there (`crisisStoppedRow.js :: isVentureMark` and its gate, the page laws law8
+  and law11Supply, supplyStoryLaw, leftMarks); a swap is that one line and one re-run. MEASURED over the 600 (before /
+  after): 7 towns; the owner's readers 16 rows old -> new (9 services, 7 houses), the 7 abandoned rows unchanged; the PDF
+  25 prints old -> new (Services 9, Institutions 16), nothing else in any section; the Foundry journal prints only the
+  mark's first word ("failing"), unchanged; the chain cards name only an abandoned venture, unchanged. FOR THE VETO LIST:
+  "Failing: a failed venture." -> "Failing: a venture going under." (16 rows on the owner's tabs, 25 PDF prints, 7 of
+  600 towns), e.g. "Charcoal supply (Failing: a venture going under.)". Test `tests/pdf/pdfCureFailingMark.test.jsx`
+  (pdfcure-town-29, pdfcure-hamlet-3; Novoichi's abandoned mark kept; it pins the defect, not the words): red on the
+  base (2 of 3), green after; mutants: the old words (2 red), the gate blind to the failing mark (1 red). PIN AMENDED,
+  VETOABLE: supplyStoryLaw's E held the marks at exactly four words; it holds them at most five (the ruled words are
+  five). Stored figure NAMED: the lighting census's file count (3996 stored; 4021 measured, this file 1 of them).
+  Unchanged by D-6 (red on the base with the same count): safetyReaderBytes (3,233 rows).

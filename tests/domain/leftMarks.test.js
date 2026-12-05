@@ -21,7 +21,7 @@
  *         the base; r2r-hamlet-27 of them now carries a short mark of its own, the maltster's (L16), and prints it); it
  *         prints in a town with a short mark (r2r-city-20).
  *   (M6)  THE OLD DETECTOR KNOWS THE FAILED VENTURE'S MARK (AMENDMENT 2): `law8.mjs :: houseMarks` reads "Abandoned: a failed
- *         venture." / "Failing: a failed venture." as a mark, so a venture printed as designed beside "Needed, and not
+ *         venture." / "Failing: a venture going under." as a mark, so a venture printed as designed beside "Needed, and not
  *         brought in: clay." is no 8a.input instance; the same card bare is one (a constructed page).
  *   (M7)  RULING BR11 (AMENDMENT 2): under a siege a house whose material is the town's own BY A PROVEN GROUND reads as the
  *         town's own land reads, "Curtailed by the siege.", and so do the houses that work that material: over the
@@ -42,7 +42,7 @@ import { liveInstitutions } from '../../src/domain/institutions/institutionRoste
 import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { MATERIAL_OF } from '../../src/domain/facts/houseKinds.js';
 import { HOUSE_TRADE_INPUT } from '../../src/data/crisisDependence.js';
-import { FAMILY_NOUN } from '../../src/domain/facts/supplyStory.js';
+import { FAMILY_NOUN, VENTURE_MARKS } from '../../src/domain/facts/supplyStory.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import React from 'react';
 import { render, cleanup } from '@testing-library/react';
@@ -158,7 +158,7 @@ describe('M6 · the page form of 8a.input reads a failed venture\'s mark as a ma
       '== Systems/Institutions ==', 'Potter · Crafts', `${lead}A wheel and a small kiln for domestic pottery.`, ''].join('\n');
     const found = (/** @type {string} */ lead) => law8(readTown(page(lead), { institutions: [{ name: 'Potter' }], config: {} }), 'constructed').filter((/** @type {any} */ i) => i.rule === '8a.input').length;
     expect(found(''), 'the potter bare').toBe(1);
-    for (const lead of ['Abandoned: a failed venture. ', 'Failing: a failed venture. ', 'Short of clay. ']) expect(found(lead), `the potter under "${lead.trim()}"`).toBe(0);
+    for (const lead of [`${VENTURE_MARKS.abandoned} `, `${VENTURE_MARKS.failing} `, 'Short of clay. ']) expect(found(lead), `the potter under "${lead.trim()}"`).toBe(0);
   });
 });
 
