@@ -1794,3 +1794,34 @@ ACCEPT A and B hold for the joined sha. No seat waits on the chair.
   then "Pre approve"); the FINAL figures are taken at JOIN-2 with the later units added to the table,
   reported to him, and the size register re-recorded at them by its own door.
 - ACCEPT B pushed its record (lane/accept-read-b-2026-12-04 at 3d24b1752) and holds for JOIN-2.
+
+### 01:14 UTC on 2026-12-05 — ACCEPT A's re-read of JOIN-1: 17 of 20 cured, 0 new from the cures; three follow-ups ruled; THE LIST IS CLOSED
+
+- The record's push landed: remote = b36f21053 (CONFIRMED). CLOSE 2 pushed the join's registers:
+  the line is at 099493047 (CONFIRMED by ls-remote); U2's dry run next.
+- **ACCEPT A at JOIN-1 240f365c6** (30 surfaces of its stop towns rendered; W3-3 Uaxachuitz's PDF read
+  whole, 45 pages; its record at 3d13f9f18). The records differ from 9ef2cdc3a only where the cures
+  aimed; no draw moved. **Stops 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20 and AR-25:
+  CURED**, each quoted as printed now. Stop 17 is NL-1, not worse. **New S1 or S2 from the cures:
+  none**; it read every changed line on all 30 surfaces.
+- The city's PDF whole: STOP-21 (AR-27) and STOP-22 (AR-28), already ruled; otherwise not worse than
+  production (raw keys 0 against 1; overprinted word pairs 44 against 66; fewer church words, with
+  "Church" as a tag, "Every parish served" and "for the church" remaining).
+- **Three stops not fully cured, each ruled conditionally (measure first; one reader or a named limit):**
+  - Stop 5, NOT CURED in Yekebalik (cured in 2 of 3): "Money is already short; …" beside "Comfortable
+    prosperity cushions shocks". AR-7 and AR-7b stopped at Prosperous. **AR-7c → PDF-CURE:** the same
+    condition widened by one tier, same words; STOP if more than 150 of 1,200 rows move.
+  - Stop 15, CHANGED BUT STILL WRONG (Novoichi): "Mages govern, and their magic is their claim to
+    rule." over a ruling three with a granary keeper and a master butcher. **AR-13d → FAITH-CURE:** the
+    claim sentence withheld where the printed ruling group holds a member outside the claimed kind;
+    STOP if more than 60 of 600, or a new table of roles or new words are needed. The birth root (how
+    a council is filled) stays on the after-deploy list.
+  - Stop 16, CHANGED BUT STILL WRONG (Novoichi): "… a workshop ready to work and waiting on goods that
+    no trade in the place makes." where the only such workshop is the abandoned one. **AR-14d →
+    PDF-CURE:** that sentence's reader takes AR-14b's live-house test; not built if it is stored prose.
+- **THE LIST IS CLOSED (the chair's ruling, said to the owner):** after AR-27, AR-28, AR-7c, AR-13d,
+  AR-14d and CL-5b/c, a further stop that production also prints becomes a NAMED LIMIT; only a stop
+  new on the release, or a security stop, opens a unit.
+- Veil, by message only: noted by the reader; what remains on its page is JOIN-2's.
+- NOT CHECKED by ACCEPT A: pages beyond their changed lines, stop lines and cited facts; the city's
+  players' page; ACCEPT B's other towns; canon-only PDF variants; any device; any gate.
