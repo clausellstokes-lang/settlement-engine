@@ -2,6 +2,17 @@
 
 - Seat: DOORS 11, a builder of the sixteenth chair, taking over from DOORS 6. Branch `lane/doors-2026-12-06`. HEAD at seating d7ab90d9456ecf96efc04c562077362b9f15653b (the local branch fast-forwarded from d7cff3c6d4 to the remote's d7ab90d945; CONFIRMED). Opened 2026-12-06 22:41 UTC. Plants numbered on from D-30 (D-31 onward).
 
+## PART 1, THE ANCHOR WALKER — BUILT
+The walker `tests/lint/negativeAssertionAnchor.walker.test.js` is not changed (its logic read whole; its frozen roster between lines 205 and 769 is a data literal, checked by search to hold no row for the file). The four sites in `tests/components/doorMounts.walker.test.js` are anchored by a positive assertion on the same source in the same arm, with a one-line `// anchored:` marker above each negative. Both files green together, 21 of 21 (CONFIRMED).
+
+| site | anchor (the same source read live) | plant | fault | red |
+|---|---|---|---|---|
+| the registry imports nothing | the registry's one question, its body whole (`export function doorClosed(name) { return CLOSED_DOORS.includes(name);`) | D-31 | the registry imports a module | 1 arm ("the registry is code") |
+| the registry reads no environment, global, address or storage | the same | D-32 | the registry reads a global | 1 arm (the same) |
+| the outlines import nothing | both of the outline file's exports, in order | D-33 | the outlines import a module | 1 arm ("the lettering's outlines are data") |
+| the shell has no eager import of the door | the arm's own positive one line up (the lazy import) | D-34 | the shell takes the door eagerly | 1 arm ("the eager shell takes the door lazily") |
+Each plant made in place, the walker run alone, the file restored byte for byte (sha256 before = after, CONFIRMED by the plant script).
+
 # DOORS 6 — state (opened 2026-12-06 21:53 UTC)
 
 - Seat: DOORS 6, a builder of the sixteenth chair, taking over from DOORS 2. Branch `lane/doors-2026-12-06`. HEAD at seating 0c700b19c63252ded1308a8de22cd49d40c1a824 (holds 667e0e2ba0, CONFIRMED). Opened 2026-12-06 21:53 UTC. Plants numbered on from D-17 (D-18 onward).

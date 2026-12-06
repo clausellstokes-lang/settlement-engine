@@ -108,7 +108,10 @@ describe('the doors walker', () => {
 
   test('the registry is code: a leaf that reads no environment, global, address or storage', () => {
     const src = read('src/lib/underDevelopment.js');
+    expect(src).toMatch(/export function doorClosed\(name\) \{\s*return CLOSED_DOORS\.includes\(name\);/);
+    // anchored: the same source is read live one line up (the registry's one question, its body whole)
     expect(src).not.toMatch(/\bimport\b/);
+    // anchored: the same source is read live two assertions up (the registry's one question, its body whole)
     expect(src).not.toMatch(/import\.meta|process\.env|window|globalThis|localStorage|sessionStorage|location|document/);
   });
 
@@ -122,6 +125,8 @@ describe('the doors walker', () => {
 
   test("the lettering's outlines are data, imported by the door alone (so they ride only the door's lazy chunk)", () => {
     const outline = read('src/components/doorLetteringOutline.js');
+    expect(outline).toMatch(/export const DOOR_LETTERING_VIEWBOX = '0 0 18036 1474';\s*export const DOOR_LETTERING_PATH =/);
+    // anchored: the same source is read live one line up (both of its exports, in order)
     expect(outline).not.toMatch(/\bimport\b/);
     const importers = [];
     const walk = (dir) => {
@@ -138,6 +143,7 @@ describe('the doors walker', () => {
   test('the eager shell takes the door lazily', () => {
     const src = read('src/AppViews.jsx');
     expect(src).toMatch(/const UnderDevelopment = lazy\(\(\) => import\('\.\/components\/UnderDevelopment\.jsx'\)\)/);
+    // anchored: the same source is shown one line up to take the door by its lazy import
     expect(src).not.toMatch(/import UnderDevelopment from/);
   });
 });
