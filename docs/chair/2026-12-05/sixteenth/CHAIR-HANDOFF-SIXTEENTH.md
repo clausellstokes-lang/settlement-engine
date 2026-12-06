@@ -1255,3 +1255,24 @@ his card, remove that redundancy".
   moved. It is step 10 of the join, after figures' amend.
 - **JOINER 6 is told:** none of the eight blocks a step; steps 7 and 8 go on; after step 8 the whole-directory runs
   start on that tree without waiting for step 9.
+
+### The eighth round, his ruling on the strength of the painting (08:38 UTC on 2026-12-06)
+
+His words, whole, after the chair told him the first cuts showed the painting at full strength around the paper and
+that a lighter version was being added: "The rest of the picture should still be tinted / muted to match the
+background of what the text is in front of".
+
+- **U-11 HIS RULING ON THE WASH.** Outside the text's ground the painting is never at full strength. It stays
+  muted under the page's own tone, as it is today, and that same tone rises to fully opaque where the text sits,
+  along the irregular outline of U-9. The wash is therefore ONE layer of the page tone whose opacity varies in
+  space, and the page reads as one surface with a clearing in it. The chair's reading of what follows from his
+  words: the veil's colour is exactly the paper's colour under the text; the veil is even down the page (today's
+  top-heavy gradient existed to protect text that now has its own opaque ground); the torn edge is dropped, a hard
+  edge at low contrast being wrong for a fade.
+- **STILL HIS TO PICK: how muted.** The boards show three strengths of the veil beside today's page (50 percent,
+  62 percent which is today's value at the foot of a screen, 75 percent) on Terms at desk and phone width, on
+  Pricing at 1440 and 1920, on the new grammar's own page, and on the busiest painting. The chair gives its pick
+  with the boards. Decision 6 is amended in the files when he has picked.
+- **THE CHAIR'S FIRST CUTS WERE WRONG IN ONE THING AND IT IS SAID:** the helper's brief asked for the painting at
+  full strength outside the paper. Nothing in the owner's words of U-9 said so ("Retain the image"); the chair
+  read "retain" as "restore". The helper's order is changed; its first cuts are kept in its tries folder.
