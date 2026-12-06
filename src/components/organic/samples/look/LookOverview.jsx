@@ -138,10 +138,14 @@ const CALLOUTS = [
   ['Where hooks come from', 'This hook came from the tension above, not a random table. That’s the difference between a simulator and a roller.'],
 ];
 
-export function LookFrame({ town, o, children, tab = 'overview', group = 'summary', f1 = false }) {
+export function LookFrame({ town, o, children, tab = 'overview', group = 'summary', f1 = false, callouts = true, barExtra = null }) {
   const groups = Object.entries(town.frame.groups).map(([id, g]) => ({ id, label: g.label }));
-  const subs = [['overview', 'Overview'], ['crisis', 'Crisis', true], ['substrate', 'Foundations'], ['plot_hooks', 'Plot Hooks']]
-    .map(([id, label, crisis]) => ({ id, label: town.frame.labels[id] || label, crisis }));
+  // F3 (the section list, 2026-12-06) draws the frame round the Systems group's Economics: its sub-tabs are the group's own,
+  // in the live order (OutputContainer :: TAB_GROUPS, the fixture's frame.groups), each under its live label.
+  const subs = group === 'summary'
+    ? [['overview', 'Overview'], ['crisis', 'Crisis', true], ['substrate', 'Foundations'], ['plot_hooks', 'Plot Hooks']]
+      .map(([id, label, crisis]) => ({ id, label: town.frame.labels[id] || label, crisis }))
+    : town.frame.groups[group].tabs.map((id) => ({ id, label: town.frame.labels[id] }));
   return (
     <div className="lk-frame">
       <div className={f1 ? "lk-bar lk-bar--f1" : "lk-bar"}>
@@ -158,12 +162,13 @@ export function LookFrame({ town, o, children, tab = 'overview', group = 'summar
             </details>
           </>
         ) : <><Verb>How this was simulated</Verb><Verb>Regenerate draft</Verb><Verb>New Draft</Verb></>}
+        {barExtra}
       </div>
       <div className="lk-page lk-page--frame oc-surface" data-look-page="">
         <input className="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly />
         <IndexTabs groups={groups} active={group} tabs={subs} activeTab={tab} />
-        <div className="lk-callouts"><FieldList rows={CALLOUTS.map(([label, value]) => ({ label, value }))} /></div>
-        <p className="lk-dismiss"><Verb>Got it ×</Verb></p>
+        {callouts && <div className="lk-callouts"><FieldList rows={CALLOUTS.map(([label, value]) => ({ label, value }))} /></div>}
+        {callouts && <p className="lk-dismiss"><Verb>Got it ×</Verb></p>}
       </div>
       {children}
       <div className="lk-page lk-page--frame oc-surface lk-frame__foot" data-look-page="">

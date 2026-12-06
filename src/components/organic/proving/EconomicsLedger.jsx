@@ -186,7 +186,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
   const instNames = (town?.institutions || []).map((i) => i?.name || '');
   const f = flowFiltersOf({ chains: eco.activeChains, institutionalServices: services, incomeSources: eco.incomeSources || [], town, flowFilter });
   return (
-    <SectionFold head={`Economic Flows${f.flowCount.words}`} open={f.impairedCount > 0} pill={SECTION_HELP.supplyChains}>
+    <SectionFold head={`Economic Flows${f.flowCount.words}`} open={f.impairedCount > 0} pill={SECTION_HELP.supplyChains} id="economics-flows">
       <p className="lk-ledger-filters">
         {f.filters.map((x) => (
           <Button key={x.key} type="button" variant="ghost" className="lk-ledger-filter" style={AS_WORDS} aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
@@ -251,7 +251,7 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
   return (
     <>
       {flowDrift && (
-        <SectionFold head="Live Trade Flow">
+        <SectionFold head="Live Trade Flow" id="economics-live-trade">
           <p className="lk-ledger-line"><strong>{flowDrift.label}</strong> <span className="lk-secondary">measured now</span></p>
           <p className="lk-ledger-line">{drawnAtMount('economics.tradeFlow', tradeFlowRung)?.sentence || flowDrift.headline}</p>
           <FieldList rows={[{ label: 'Inbound:', value: <span className="lk-ledger-cap">{flowDrift.inbound}</span> }, { label: 'Outbound:', value: <span className="lk-ledger-cap">{flowDrift.outbound}</span> }]} />
@@ -296,7 +296,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
       {ordinary && <p className="lk-ledger-line lk-i">{ordinary}</p>}
 
       {eco.incomeSources?.length > 0 && (
-        <SectionFold head="Income Sources">
+        <SectionFold head="Income Sources" id="economics-income">
           <Account unit="%" totalForm={LEDGER_CHOICES.total}
             rows={eco.incomeSources.map((src) => {
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
@@ -308,7 +308,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
       <LedgerLines mount="economics.commercialProfile" settlementName={name} tier={tier} rungs={[deskProse.incomeMix, deskProse.criminalLine, deskProse.incomeWeight, deskProse.criticalImport]} />
 
       {(v.shownExports.length > 0 || v.shownImports.length > 0 || v.unmetNeeds.length > 0 || v.shownLocal.length > 0) && (
-        <SectionFold head="Trade Profile">
+        <SectionFold head="Trade Profile" id="economics-trade">
           <LedgerTrade v={v} s={s} eco={eco}
             posture={<LedgerLines mount="economics.exportPosture" settlementName={name} tier={tier} rungs={[deskProse.exportPosture]} />} />
         </SectionFold>
@@ -317,7 +317,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
       {marketPrices?.present && <MarketPricesSection prices={marketPrices} />}
 
       {v.food && (
-        <SectionFold head="Food Security">
+        <SectionFold head="Food Security" id="economics-food">
           <Account unit={FOOD_UNIT} rows={v.food.rows.map((r) => ({ name: r.need ? <span className="lk-ledger-need">{r.name}</span> : r.name, figure: r.figure }))} />
           <p className="lk-ledger-line">{v.food.sentence}</p>
           {drawnFoodGlance?.sentence && <p className="lk-ledger-line lk-i">{drawnFoodGlance.sentence}</p>}
@@ -334,7 +334,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
 
       {sh && (
         <>
-          <SectionFold head={`Shadow Economy: ${sh.bmc}% of trade unrecorded`} open={sh.bmc >= 15}>
+          <SectionFold head={`Shadow Economy: ${sh.bmc}% of trade unrecorded`} open={sh.bmc >= 15} id="economics-shadow">
             {/* A LEVEL STATED ONCE (roadmap 6.4, the chair's choice): the share off the books is the head's; the live block's
                 second statement of it ("N%" over "Off-book") is not printed again here. */}
             {sh.dragDesc && <p className="lk-ledger-line lk-i">{sh.dragDesc}</p>}
@@ -348,7 +348,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
       )}
 
       {v.custom.views.length > 0 && (
-        <SectionFold head={`Custom Supply Chains (${v.custom.active} active · ${v.custom.views.length - v.custom.active} unavailable)`} open={false}>
+        <SectionFold head={`Custom Supply Chains (${v.custom.active} active · ${v.custom.views.length - v.custom.active} unavailable)`} open={false} id="economics-custom-chains">
           {v.custom.views.map(({ chain: c, presentation }, i) => {
             const nodes = [c.resource, ...(c.processingInstitutions || []), ...((c.outputs || []).slice(0, 3))].filter(Boolean);
             const reasons = presentation.reasons.slice(0, 3);

@@ -717,6 +717,10 @@
       "kind": "mutation",
       "label": "look-f2/a frozen sample town names the birth it froze"
     },
+    "tests/design/organicSectionList.test.jsx": {
+      "kind": "mutation",
+      "label": "look-f3/the section list is read from what the page prints"
+    },
     "tests/design/organicPosture.test.js": {
       "kind": "uncovered"
     },

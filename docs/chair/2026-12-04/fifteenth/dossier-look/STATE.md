@@ -19,6 +19,57 @@ The proving file, the device tests, the mount walker, economyReadModelCoverage, 
   ("look-overview-city: a note stands above the dossier"), green after the re-mint. tests/design whole: 21 files, 252
   green (251 + 1); the proving file and its neighbours with organicPrimitives: 6 files, 98 green.
 
+## ORDER 2, THE SECTION LIST, family F3 (CONFIRMED; the commit that carries this line; a SAMPLE, nothing routed)
+Pages: `look-f3-economics-city`, `-thorp`, `-players-city` (the F2 ledger in the frame as LookOverview draws it: the bar
+with L4's verbs, the search slip, the Systems tab strip with Economics on, the foot; the first-visit callouts not drawn).
+The device is sample-side: `samples/look/LookSectionList.jsx` + `look-f3.css`; `EconomicsTab.jsx` not edited. The twin
+gained ids on its seven section heads (`economics-income`, `-trade`, `-food`, `-flows`, `-shadow`, `-custom-chains`,
+`-live-trade`), each on its own line: NO line of EconomicsLedger.jsx moved (371 lines; the proseNumerics rows stay at 213).
+The four F2 pages re-minted by those ids alone (5 / 4 / 3 / 3 ids; old bytes = new less the ids, checked).
+The forms are the page's address: `?form=b` (form B), `?list=none` (R9 (ii)); the index entry links each.
+- R1 entries = the printed heads, page order, own words, one level. R2 read from the ledger's own markup (`headsOf`): the
+  players' city has no Shadow economy entry and no `economics-shadow` id. MUTANT (plant 144, `scripts/mutation-sweep.sh`;
+  manifest entry): the withheld section given an entry: R1, R2, R9 red, the R2 title once; restored by sha256; clean 10.
+- R3 desk at 60rem (960 px) and wider; below 960 the desk form gives way (at 960 the column's content is 637 px against
+  the 590 px measure line). R4 form A: current entry in the names' ink, bold; form B: a 1 px rule in the single rule's ink
+  from the entry to the sheet's edge. R5 one native select, in flow (A) or carried in the pinned bar once the tab's head is
+  gone (B); nothing fixed. R6 links to `#economics-*`; a shut fold opens; focus moves to the head; heads land 11-12 px
+  under the bar (script or none); back returns; smooth only with no reduced-motion preference. R7 nav named "Economics"
+  (the tab's own label), aria-current, labelled selects; list 12.5 px (12.0 on a phone), labels 12.0, select 16 px. R8 print
+  display none on all three parts (measured); nothing outside samples/look imports it. Test file:
+  `tests/design/organicSectionList.test.jsx`, 10 tests.
+- OLD -> NEW for the veto list: (none: the tab has no section list) -> "Jump to" (the select's label).
+- NAMED: (1) the F3 pages pin the dossier's bar (sticky); the S1/F1 drawings and the live dossier's own bar do not (the
+  live site's arrow header pins); R3 and R5(B) presume a pinned bar. (2) Without script the select is inert (a native select
+  needs a script or a button; no button word was added); the desk links work. (3) "Market Prices" (campaign only, drawn by
+  the live Section, not a SectionFold) would get no entry: on none of the three pages. (4) Form B on a phone: the bar grows
+  from 72 to 125 px while the select rides in it.
+
+| Measured in Chromium (served with the app's fonts) | City 1440 | City 390 | Thorp 1440 | Thorp 390 |
+|---|---|---|---|---|
+| Height in screens, list / no list | 4.43 / 4.43 | 6.10 / 6.04 | 2.01 / 2.01 | 2.34 / 2.28 |
+| The list's place and width | margin, sheet's left edge, 208 px wide, pinned at the bar's foot | none (the select) | as the city | none |
+| Reading column (box / content), 1440 · 1280 · 1024 | 896/816 · 896/816 · 775/695; measure line 612 · 612 · 595 = F2's | n/a | the same | n/a |
+| Column's left, list / no list | 376 / 376 px | 12 / 12 | 376 / 376 | 12 / 12 |
+| Select's share of the first phone screen | n/a | 56 px at y 245 (of 844) | n/a | 56 px at y 245 |
+| Bytes added (nav + selects + script; sheet) | 420 + 1,137 + 3,480; 5,024 | (same page) | 274 + 837 + 3,480; 5,024 | (same page) |
+| Reader characters added | entries 105, labels 14 (options repeat the heads: 210) | | 40, 14 (80) | |
+| A1 A3 A6 A10 / A8 (→, A·B·C, 01) / A16 / left stripes, first paint and every fold open; F2 the same | 0 0 0 0 / 0,0,0 and 0,5,0 / 0 and 7 / 0; F2 identical; the list alone 0 on all | | all 0; F2 identical | |
+
+- PROOF OF NOTHING ELSE: against c7382471a4, the five approved and the 24 look pages byte-identical (29 of 29, sha256);
+  the four F2 pages moved by the ids alone; the index by the three F3 entries.
+- GATES (07:00-07:27 UTC, through scripts/gate-tail.sh, one at a time): tests/design whole 22 files, 262 green; the proving
+  file, the device tests, the mount walker, economyReadModelCoverage, organicLedgerTowns, organicPrimitives and the
+  presumedThings walker: 7 files, 142 green; tests/lint whole: 18 red files, the foundation's 18 BY NAME, 38 red tests
+  (3,436 green). A 19th red, ledgerCitationIntegrity, was this container's missing local ref `review-fixes-2026-07-08`
+  (COMMON 4's fetch, then done): 10 green. The 38 are matched by count and file, not re-run by name on the foundation.
+- STORED FIGURES MOVED, NAMED, NOT REFRESHED: sovereigntyLightingContract's estate file count 4,044 -> 4,045 (the new test
+  file; pinned 3,996; the owner's signing, B6). negativeAssertionAnchor: the new file's three negatives anchored (one by
+  expectAbsentWithAnchor, two by a one-line marker), so it names nothing of F3's. observedShapeReaders unchanged at 6
+  violations; proseNumerics: the ledger's two rows still at line 213 (no line moved).
+- NEXT: the owner looks at the three F3 pages (both forms; the thorp without the list); the switch is not this seat's;
+  debts B4 to B7 stay named and untouched. WAITING.
+
 ---
 
 # DOSSIER-LOOK 4 (the seat that carries out MIRROR ROWS), from 20adb4b4d53c (2026-12-06 02:44 UTC)

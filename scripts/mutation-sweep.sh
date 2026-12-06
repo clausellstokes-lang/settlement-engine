@@ -154,6 +154,7 @@ MUTATED_FILES=(
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
   src/components/organic/samples/towns/thorp.ledger.json
+  src/components/organic/samples/look/LookSectionList.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1850,6 +1851,14 @@ check_caught "names/a crisis stake's verb takes its power's number" src/generato
 #      restored byte-identically => 4 passed.
 perl -0pi -e 's/"seed":"look-thorp"/"seed":"look-thorp-planted"/' src/components/organic/samples/towns/thorp.ledger.json
 check_caught "look-f2/a frozen sample town names the birth it froze" src/components/organic/samples/towns/thorp.ledger.json "npx vitest run tests/design/organicLedgerTowns.test.jsx --no-file-parallelism" "the thorp record exists, names its town and states, stays under its size bound, and still prints a page"
+
+# 144. THE SECTION LIST IS READ FROM WHAT THE PAGE PRINTS (F3, law R2, DOSSIER-LOOK 5, 2026-12-06). The F3 sample's list is
+#      given an entry for the Shadow economy wherever the page does not print that section (the players' page withholds it),
+#      so a withheld section gets an entry with no address; tests/design/organicSectionList.test.jsx must red on R2.
+#      Measured in this checkout (DOSSIER-LOOK 5, 2026-12-06): clean => 10 passed; planted => 3 red (R1, R2, R9), 7 passed,
+#      the R2 title once; restored byte-identically (sha256) => 10 passed.
+perl -0pi -e "s/const heads = list \\? headsOf\\(ledgerHtml\\) : \\[\\];/const heads = list ? [...headsOf(ledgerHtml), ...(ledgerHtml.includes('id=\"economics-shadow\"') ? [] : [{ id: 'economics-shadow', words: 'Shadow economy' }])] : [];/" src/components/organic/samples/look/LookSectionList.jsx
+check_caught "look-f3/the section list is read from what the page prints" src/components/organic/samples/look/LookSectionList.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R2 · built from what the page prints: a withheld section has no entry and no id; every entry lands on an id printed once"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

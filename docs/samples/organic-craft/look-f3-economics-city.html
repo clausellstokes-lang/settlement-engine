@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F3 · Economics with the section list, the owner's page: the city · Organic Craft sample</title>
+<style>
+@font-face{font-family:'Lora';src:url('/fonts/Lora-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Lora';src:url('/fonts/Lora-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Lora';src:url('/fonts/Lora-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:'Lora';src:url('/fonts/Lora-BoldItalic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:swap;}
+@font-face{font-family:'Nunito';src:url('/fonts/Nunito-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Nunito';src:url('/fonts/Nunito-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Nunito';src:url('/fonts/Nunito-ExtraBold.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap;}
+:root {
+  --oc-ink-deepest: #1B1408;
+  --oc-ink-strong: #2C2210;
+  --oc-ink-body: #4A3B22;
+  --oc-ink-secondary: #6B5340;
+  --oc-ink-hairline: #C8B89A;
+  --oc-field-ground: #211B12;
+  --oc-field-panel: #2C2416;
+  --oc-field-ink: #ECE0C6;
+  --oc-field-body: #D8C8A8;
+  --oc-field-secondary: #C0AE8A;
+  --oc-field-faint: #9C8C6E;
+  --oc-field-hairline: #5A4E38;
+  --oc-rubric: #8B2E2E;
+  --oc-entry: #6A511F;
+  --oc-field-rubric: #E8A860;
+  --oc-field-entry: #D9B566;
+  --oc-btn-fill: #F4EAD0;
+  --oc-btn-ink: #2C2210;
+  --oc-btn-border: #A6863C;
+  --oc-btn-primary: #C9A24C;
+  --oc-btn-primaryink: #1B1408;
+  --oc-field-btn-fill: #2C2416;
+  --oc-field-btn-ink: #ECE0C6;
+  --oc-field-btn-border: #907E56;
+  --oc-field-btn-primary: #D9B566;
+  --oc-field-btn-primaryink: #1B1408;
+  --oc-type-eyebrow: clamp(0.6875rem, 0.6619rem + 0.1136vw, 0.75rem);
+  --oc-type-uiS: clamp(0.75rem, 0.7372rem + 0.0568vw, 0.7813rem);
+  --oc-type-uiM: clamp(0.8125rem, 0.7869rem + 0.1136vw, 0.875rem);
+  --oc-type-uiL: clamp(0.875rem, 0.8494rem + 0.1136vw, 0.9375rem);
+  --oc-type-mono: clamp(0.8125rem, 0.7997rem + 0.0568vw, 0.8438rem);
+  --oc-type-body: clamp(1rem, 0.9489rem + 0.2273vw, 1.125rem);
+  --oc-type-bodyLarge: clamp(1.0625rem, 0.9858rem + 0.3409vw, 1.25rem);
+  --oc-type-displayS: clamp(1.3125rem, 1.1591rem + 0.6818vw, 1.6875rem);
+  --oc-type-displayM: clamp(1.5625rem, 1.2813rem + 1.25vw, 2.25rem);
+  --oc-type-displayL: clamp(1.875rem, 1.3636rem + 2.2727vw, 3.125rem);
+  --oc-type-displayXL: clamp(2.25rem, 1.4318rem + 3.6364vw, 4.25rem);
+  --oc-space-xs: clamp(0.25rem, 0.2244rem + 0.1136vw, 0.3125rem);
+  --oc-space-sm: clamp(0.5rem, 0.4489rem + 0.2273vw, 0.625rem);
+  --oc-space-md: clamp(0.75rem, 0.6477rem + 0.4545vw, 1rem);
+  --oc-space-lg: clamp(1rem, 0.8466rem + 0.6818vw, 1.375rem);
+  --oc-space-xl: clamp(1.375rem, 1.1193rem + 1.1364vw, 2rem);
+  --oc-space-xxl: clamp(1.875rem, 1.4148rem + 2.0455vw, 3rem);
+  --oc-space-xxxl: clamp(2.75rem, 1.9318rem + 3.6364vw, 4.75rem);
+  --oc-motion-press: 120ms;
+  --oc-motion-ink: 180ms;
+  --oc-motion-strike: 300ms;
+  --oc-motion-settle: 420ms;
+  --oc-motion-lay: 640ms;
+  --oc-ease-ink: cubic-bezier(0.33, 0, 0.2, 1);
+  --oc-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --oc-ease-press: cubic-bezier(0.4, 0, 0.6, 1);
+}
+.oc-sample-page{margin:0;min-height:100vh;background:#f7f0e4;padding:clamp(1rem,3vw,2.5rem) 0;-webkit-font-smoothing:antialiased;}
+.oc-sample-page--field{background:var(--oc-field-ground);}
+.oc-sample-frame{max-width:72rem;margin:0 auto;}
+/* ─────────────────────────────────────────────────────────────────────────────
+   organic.css — THE ORGANIC CRAFT primitive stylesheet (law §3/§4/§6/§7).
+
+   The manuscript grammar as CSS: register grids driven by CONTAINER queries (a
+   panel adapts to its pane, never the viewport — law §8), asymmetric functional
+   margins with the wide outer margin as the gloss channel, graded dropcaps, the
+   rule family's spacing, and the FIELD-mode dim theme as a single class swap.
+
+   EVERYTHING is scoped under .oc-* / .oc-surface so it can be loaded beside the
+   live app without touching one existing pixel (phase-1 zero-regression). Colours
+   and sizes come from the JS tokens via var(--oc-*), emitted by
+   design/organic/index.js#emitOrganicTokens (lazy) or inlined by the sample
+   generator. No @font-face here — the app already registers the faces (index.css)
+   and the fixtures inline them, so this file never double-declares a face.
+   No runtime filters, no blend-modes on long registers (§8).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── The surface: role vars, swapped wholesale in field mode ──────────────────
+   Components read the ROLE vars (--_ink*, --_ground, --_rubric); the light values
+   are the default, and .oc-field re-points every one to the warm-dark ramp. One
+   class turns the whole subtree into the field notebook. */
+.oc-surface {
+  --_ground: var(--oc-page-ground, #fbf5e6);
+  --_panel: #fffbf5;
+  --_ink: var(--oc-ink-deepest);
+  --_ink-strong: var(--oc-ink-strong);
+  --_ink-body: var(--oc-ink-body);
+  --_ink-secondary: var(--oc-ink-secondary);
+  --_hairline: var(--oc-ink-hairline);
+  --_rubric: var(--oc-rubric);
+  --_entry: var(--oc-entry);
+  /* Instrument fills — the operated register's own machined surfaces. */
+  --_btn-fill: var(--oc-btn-fill);
+  --_btn-ink: var(--oc-btn-ink);
+  --_btn-border: var(--oc-btn-border);
+  --_btn-primary: var(--oc-btn-primary);
+  --_btn-primary-ink: var(--oc-btn-primaryink);
+  --_serif: 'Lora', 'Crimson Text', Georgia, serif;
+  --_sans: 'Nunito', system-ui, sans-serif;
+  color: var(--_ink-body);
+  background-color: var(--_ground);
+  font-family: var(--_serif);
+}
+.oc-surface.oc-field {
+  --_ground: var(--oc-field-ground);
+  --_panel: var(--oc-field-panel);
+  --_ink: var(--oc-field-ink);
+  --_ink-strong: var(--oc-field-ink);
+  --_ink-body: var(--oc-field-body);
+  --_ink-secondary: var(--oc-field-secondary);
+  --_hairline: var(--oc-field-hairline);
+  --_rubric: var(--oc-field-rubric);
+  --_entry: var(--oc-field-entry);
+  --_btn-fill: var(--oc-field-btn-fill);
+  --_btn-ink: var(--oc-field-btn-ink);
+  --_btn-border: var(--oc-field-btn-border);
+  --_btn-primary: var(--oc-field-btn-primary);
+  --_btn-primary-ink: var(--oc-field-btn-primaryink);
+}
+
+/* ── Typography tiers (the fluid scale) ───────────────────────────────────────
+   Reading serif on a 45–90ch measure; display = the period voice at 24px+ only;
+   ui = compact chrome. Ink DENSITY (tone) ranks content, never a box. */
+.oc-prose { max-width: 68ch; font-size: var(--oc-type-body); line-height: 1.62; color: var(--_ink-body); }
+.oc-prose.oc-prose--wide { max-width: 82ch; }
+.oc-prose p { margin: 0 0 0.9em; }
+.oc-prose p + p { text-indent: 1.1em; }               /* the pilcrow→indent lesson */
+.oc-prose p:first-of-type { text-indent: 0; }
+
+.oc-display   { font-family: var(--_serif); color: var(--_ink); line-height: 1.12; font-weight: 700; letter-spacing: 0.002em; margin: 0 0 0.3em; }
+.oc-display--xl { font-size: var(--oc-type-displayXL); }
+.oc-display--l  { font-size: var(--oc-type-displayL); }
+.oc-display--m  { font-size: var(--oc-type-displayM); }
+.oc-display--s  { font-size: var(--oc-type-displayS); }
+
+.oc-eyebrow {
+  font-family: var(--_sans); font-size: var(--oc-type-eyebrow); font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--_ink-secondary);
+}
+
+/* Ink tonal steps as text colours (depth = ink, not shadow). */
+.oc-ink          { color: var(--_ink); }
+.oc-ink-strong   { color: var(--_ink-strong); }
+.oc-ink-body     { color: var(--_ink-body); }
+.oc-ink-secondary{ color: var(--_ink-secondary); }
+
+/* ── The rubric — the interface speaking (one reserved voice) ─────────────────*/
+.oc-rubric {
+  color: var(--_rubric); font-family: var(--_sans); font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; font-size: var(--oc-type-eyebrow);
+}
+.oc-rubric--instruction { text-transform: none; letter-spacing: 0.01em; font-style: italic; font-family: var(--_serif); }
+.oc-entry { color: var(--_entry); }
+
+/* Links declare themselves without colour alone and without hover (§6). */
+.oc-prose a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; text-decoration-color: var(--_rubric); }
+
+/* ── The register: manuscript grid without boxes (CONTAINER queries) ──────────
+   Narrow → one column, gloss reflows inline beneath its anchor. Wide → the
+   asymmetric two-column codex leaf: main block + the wide outer gloss margin. */
+.oc-register { container-type: inline-size; container-name: register; }
+.oc-register__inner { display: grid; grid-template-columns: 1fr; gap: var(--oc-space-md); }
+.oc-register__gloss { font-size: var(--oc-type-uiM); color: var(--_ink-secondary); font-style: italic; }
+.oc-register__gloss > * + * { margin-top: var(--oc-space-sm); }
+
+@container register (min-width: 44rem) {
+  .oc-register__inner {
+    grid-template-columns: minmax(0, 1fr) clamp(11rem, 26cqi, 17rem);
+    column-gap: var(--oc-space-xl);
+    align-items: start;
+  }
+  .oc-register__gloss { border-left: 1px solid var(--_hairline); padding-left: var(--oc-space-md); }
+}
+
+/* ── Marginalia — a tap-gloss that re-anchors from space to point on narrow ───
+   Wide: the gloss lives in the margin channel. Narrow: an inline italic aside in
+   flow (also the screen-reader order). The <details> gives a real tap target. */
+.oc-margin-note { font-size: var(--oc-type-uiM); color: var(--_ink-secondary); font-style: italic; }
+.oc-margin-note > summary { cursor: pointer; list-style: none; }
+.oc-margin-note > summary::-webkit-details-marker { display: none; }
+
+/* ── The illuminated initial (graded dropcap) ─────────────────────────────────
+   At most one large initial per view marks THE entry point. CSS initial-letter
+   with a float fallback (@supports) — no wrapper markup that a screen reader
+   would split. */
+.oc-dropcap::first-letter {
+  -webkit-initial-letter: 3;
+  initial-letter: 3;
+  font-family: var(--_serif);
+  font-weight: 700;
+  color: var(--_entry);
+  margin-right: 0.08em;
+}
+@supports not (initial-letter: 3) {
+  .oc-dropcap::first-letter {
+    float: left; font-size: 3.1em; line-height: 0.78; padding: 0.02em 0.08em 0 0; color: var(--_entry); font-weight: 700;
+  }
+}
+
+/* ── The dossier prose initial (2-line, self-sufficient) ──────────────────────
+   The manuscript grammar on the dossier's FLOWING PROSE surfaces only (the
+   Overview narrative band, the DM Summary lede) — NEVER a data register. Unlike
+   .oc-dropcap above (the .oc-surface entry: 3 lines, role-var toned) these
+   paragraphs sit OUTSIDE an .oc-surface, so this reads the :root ink ramp
+   directly and needs no surface context. Two lines suits the dossier's compact
+   prose. Tone is per-ground via --oc-dropcap-ink (the dark --oc-entry default
+   for parchment; a dark umber band passes the light --oc-field-entry inline).
+   Upright even inside italic prose; initial-letter with the float fallback. */
+.oc-dropcap-prose::first-letter {
+  -webkit-initial-letter: 2;
+  initial-letter: 2;
+  font-family: 'Lora', 'Crimson Text', Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--oc-dropcap-ink, var(--oc-entry));
+  margin-right: 0.09em;
+}
+@supports not (initial-letter: 2) {
+  .oc-dropcap-prose::first-letter {
+    float: left; font-size: 2.4em; line-height: 0.8; padding: 0.02em 0.1em 0 0; margin-right: 0;
+    color: var(--oc-dropcap-ink, var(--oc-entry)); font-weight: 700; font-style: normal;
+    font-family: 'Lora', 'Crimson Text', Georgia, serif;
+  }
+}
+/* A ONE-LETTER FIRST WORD ("A merchant…", "I…"): the space after the raised initial collapses
+   at the line's start, so the initial runs into the next word ("Amerchant"; measured 0.0 px against
+   5.0 px after "The"). OverviewTab adds --lone when the text opens on one letter and a space; the
+   initial then carries a word-space of its own on both paths. */
+.oc-dropcap-prose--lone::first-letter { margin-right: 0.3em; }
+@supports not (initial-letter: 2) {
+  .oc-dropcap-prose--lone::first-letter { margin-right: 0.25em; }
+}
+/* Narrow panes: the initial steps down to normal so a short prose block on a
+   phone-width pane isn't dominated by one glyph (graceful degradation). */
+@media (max-width: 520px) {
+  .oc-dropcap-prose::first-letter { -webkit-initial-letter: 1; initial-letter: 1; }
+}
+@supports not (initial-letter: 1) {
+  @media (max-width: 520px) {
+    .oc-dropcap-prose::first-letter { float: none; font-size: 1.5em; line-height: inherit; padding: 0; }
+  }
+}
+
+/* ── Rules — the family's block rhythm (SVG comes from Rule.jsx / rules.js) ────*/
+.oc-rule { display: block; width: 100%; }
+.oc-rule--hairline { margin: var(--oc-space-sm) 0; }
+.oc-rule--single   { margin: var(--oc-space-lg) 0; }
+.oc-rule--double   { margin: var(--oc-space-xl) 0; }
+.oc-rule--swelled  { margin: var(--oc-space-lg) auto; width: auto; text-align: center; }
+.oc-rule--swelled svg { display: inline-block; max-width: min(100%, 16rem); height: auto; }
+
+/* ── Seeded ornament — decorative, non-interactive, clean space around it ─────*/
+.oc-ornament { display: inline-block; line-height: 0; }
+.oc-ornament svg { display: block; }
+/* A cartouche frame scales to its (responsive) container, holding aspect ratio. */
+.oc-cartouche__frame svg { width: 100%; height: 100%; }
+/* The plate is an inline-size container: the NAME sizes to the plate, never to the
+   viewport (the review revision — a viewport-fluid display size crowded the frame
+   at desk widths). 15cqi of a 300px plate ≈ 45px, capped at 2.05rem; the floor
+   keeps short plates legible. line-height tight so two-line names stay inside. */
+.oc-cartouche { container-type: inline-size; }
+.oc-cartouche__label .oc-display { font-size: clamp(1.25rem, 15cqi, 2.05rem); line-height: 1.06; margin: 0; text-wrap: balance; }
+
+/* ── The colophon — seal and counterseal at a document's foot ─────────────────
+   Self-sufficient: mounts on live surfaces OUTSIDE an .oc-surface, so it reads
+   the :root --oc-* vars directly (organicVars.css), never the surface role vars. */
+.oc-colophon { text-align: center; padding: var(--oc-space-md) 0 var(--oc-space-sm); }
+.oc-colophon__seals { display: inline-flex; align-items: center; gap: var(--oc-space-md); }
+.oc-colophon__counterseal { opacity: 0.85; }
+.oc-colophon__motto {
+  margin-top: 6px; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-style: italic;
+  font-size: var(--oc-type-uiM); color: var(--oc-ink-secondary); letter-spacing: 0.02em;
+}
+
+/* ── THE MATERIAL LAYER — pre-baked paper grain (Deep Craft, foundation 1) ────
+   Opt-in alpha-overlay tooth on grounds. The tiles are pre-baked seeded noise
+   (scripts/gen-paper-grain.mjs; runtime feTurbulence is BANNED — law §8) at
+   ≤4.5% peak opacity, so every ink token keeps its contrast headroom (law §6).
+   The URL only fetches when a matching element actually renders — no .oc-grain
+   on a first-paint surface means zero first-paint bytes. .oc-field subtrees
+   swap to the dim fiber tile automatically. */
+.oc-grain { background-image: url('/textures/paper-grain-light.png'); background-repeat: repeat; }
+.oc-field .oc-grain,
+.oc-grain--dim { background-image: url('/textures/paper-grain-dim.png'); }
+
+/* ── THE MOTION GRAMMAR — twelve behaviors, paper physics only ────────────────
+   (Deep Craft, foundation 2; tokens in design/organic/motion.js → --oc-motion-*
+   / --oc-ease-* via organicVars.css.) The vocabulary is CLOSED: these twelve,
+   nothing else. No bounce, no spring, no generic fade; keyframes animate
+   TRANSFORM/OPACITY ONLY (compositor-cheap — pinned by organicMotion.test.js);
+   hover ink-darken transitions color-family properties in place (small paint,
+   no continuous work). Reduced-motion collapses every behavior to its instant
+   end state at the foot of this file. */
+
+/* 1 · lay-down — page arrival: the document lands and settles. */
+.oc-m-laydown { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) both; }
+@keyframes oc-laydown {
+  from { opacity: 0; transform: translateY(-10px) rotate(-0.3deg) scale(1.004); }
+  to   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+/* 2 · unfold — a folded leaf opens from its crease (top edge). */
+.oc-m-unfold { animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) both; transform-origin: top center; }
+@keyframes oc-unfold {
+  from { opacity: 0; transform: scaleY(0.94); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+
+/* 3 · rule-draw — a rule draws itself once, left to right (first paint). */
+.oc-m-ruledraw { animation: oc-ruledraw var(--oc-motion-lay) var(--oc-ease-ink) both; transform-origin: left center; }
+@keyframes oc-ruledraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* 4 · ink-darken — hover: ink darkens in place. NEVER lift, NEVER shadow. */
+.oc-m-inkdarken { transition: color var(--oc-motion-ink) var(--oc-ease-ink), background-color var(--oc-motion-ink) var(--oc-ease-ink), border-color var(--oc-motion-ink) var(--oc-ease-ink), text-decoration-color var(--oc-motion-ink) var(--oc-ease-ink), opacity var(--oc-motion-ink) var(--oc-ease-ink); }
+
+/* 5 · press — the instrument gives under the finger. */
+.oc-m-press { transition: transform var(--oc-motion-press) var(--oc-ease-press); }
+.oc-m-press:active { transform: translateY(1px) scale(0.985); }
+
+/* 6 · slip-in — a slip slid onto the desk edge (toasts, notes). */
+.oc-m-slipin { animation: oc-slipin var(--oc-motion-settle) var(--oc-ease-settle) both; }
+@keyframes oc-slipin {
+  from { opacity: 0; transform: translateX(14px) rotate(0.4deg); }
+  to   { opacity: 1; transform: translateX(0) rotate(0deg); }
+}
+
+/* 7 · page-turn — the almanac leaf pivots at its binding. */
+.oc-m-pageturn { animation: oc-pageturn var(--oc-motion-lay) var(--oc-ease-settle) both; transform-origin: left center; }
+@keyframes oc-pageturn {
+  from { opacity: 0; transform: perspective(1200px) rotateY(-14deg); }
+  to   { opacity: 1; transform: perspective(1200px) rotateY(0deg); }
+}
+
+/* 8 · impress — the seal arrives with weight, sets, and is done (plays once). */
+.oc-m-impress { animation: oc-impress var(--oc-motion-lay) var(--oc-ease-settle) both; }
+@keyframes oc-impress {
+  from { opacity: 0; transform: scale(1.12); }
+  60%  { opacity: 1; transform: scale(0.985); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* 9 · ink-pulse — one breath of ink acknowledges a change (medallions). */
+.oc-m-inkpulse { animation: oc-inkpulse var(--oc-motion-lay) var(--oc-ease-ink) both; }
+@keyframes oc-inkpulse {
+  from { opacity: 1; }
+  45%  { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+
+/* 10 · warm-dim — the room dims warm behind a modal plate; the overlay's color
+   is mixed from the deep ink token (in-palette by construction). */
+.oc-m-warmdim { background-color: color-mix(in srgb, var(--oc-ink-deepest) 58%, transparent); animation: oc-warmdim var(--oc-motion-settle) var(--oc-ease-ink) both; }
+@keyframes oc-warmdim {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 11 · draft-settle — an AI draft settles onto the desk, tentative until stamped. */
+.oc-m-draftsettle { animation: oc-draftsettle var(--oc-motion-settle) var(--oc-ease-settle) both; }
+@keyframes oc-draftsettle {
+  from { opacity: 0; transform: translateY(6px) rotate(0.25deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+/* 12 · tally-strike — the line struck through: done, counted. The host gets
+   position; the stroke is a drawn ::after, left to right. */
+.oc-m-tallystrike { position: relative; }
+.oc-m-tallystrike::after {
+  content: ''; position: absolute; left: -0.1em; right: -0.1em; top: 50%;
+  height: 0.08em; background: currentColor; transform-origin: left center;
+  animation: oc-ruledraw var(--oc-motion-strike) var(--oc-ease-ink) both;
+}
+
+/* ── THE ARRIVAL — hero H1 (docs/DESIGN_DEEP_CRAFT_PAGES.md, phase 0d spec) ────
+   Forge → dossier delivered as a document laid down. The orchestration class
+   goes on the dossier's mount wrapper: the wrapper LAYS DOWN, then each
+   top-level block of the document UNFOLDS on a token-derived stagger (half the
+   ink beat per rank — no literal durations, ever). Content is fully in the DOM
+   at t=0; blocks beyond rank 12 arrive together in the final rank, so the last
+   block begins ≤ (ink/2)×13 = 1,170ms and settles ≤ 1,590ms — under the 2s law
+   at any block count. Reduced-motion: the document is simply present (below). */
+.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) both; }
+.oc-arrival > div > * {
+  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) both;
+  animation-delay: calc(var(--oc-motion-ink) * var(--oc-arrival-i, 13) / 2);
+}
+.oc-arrival > div > *:nth-child(1)  { --oc-arrival-i: 2; }
+.oc-arrival > div > *:nth-child(2)  { --oc-arrival-i: 3; }
+.oc-arrival > div > *:nth-child(3)  { --oc-arrival-i: 4; }
+.oc-arrival > div > *:nth-child(4)  { --oc-arrival-i: 5; }
+.oc-arrival > div > *:nth-child(5)  { --oc-arrival-i: 6; }
+.oc-arrival > div > *:nth-child(6)  { --oc-arrival-i: 7; }
+.oc-arrival > div > *:nth-child(7)  { --oc-arrival-i: 8; }
+.oc-arrival > div > *:nth-child(8)  { --oc-arrival-i: 9; }
+.oc-arrival > div > *:nth-child(9)  { --oc-arrival-i: 10; }
+.oc-arrival > div > *:nth-child(10) { --oc-arrival-i: 11; }
+.oc-arrival > div > *:nth-child(11) { --oc-arrival-i: 12; }
+
+/* Reduced motion: every behavior collapses to its instant end state; the
+   organic layer honours the intent globally, not only inside .oc-surface. */
+@media (prefers-reduced-motion: reduce) {
+  .oc-surface * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  [class*='oc-m-'], [class*='oc-m-']::after, [class*='oc-m-']::before,
+  .oc-arrival, .oc-arrival > div > * {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   samples.css — the phase-2 taste-veto sample COMPOSITIONS (Organic Craft law).
+
+   BESPOKE FORM PER SURFACE is the point: the dossier (artifact register) is NOT
+   laid out like the library (instrument ledger) which is NOT laid out like the
+   catalog or the pricing bench — one shared type/ink/rubric system, different
+   compositions. These classes read the primitive var(--oc-*) / var(--_*) tokens
+   from organic.css, so field mode swaps here too. Container queries so each
+   surface adapts to its pane (never the viewport). Loaded only by the sample
+   fixtures + a phase-3 harness; scoped under .oc-* — zero effect on the live app.
+
+   Legibility floor (§6): every text-on-fill here clears AA against its ground.
+   The two instrument FILLS (parchment / brand gold) are literal because the
+   fixture carries only the --oc-* vars, not the app's --color-* tokens; the
+   ink-on-those pairings are the app's proven ≥4.5 combinations.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.oc-dossier, .oc-compendium, .oc-library, .oc-pricing {
+  container-type: inline-size;
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4cqi, 2.5rem);
+  box-sizing: border-box;
+}
+.oc-dossier.oc-prose-host, .oc-compendium.oc-prose-host { max-width: 58rem; }
+
+/* Screen-reader-only (table captions / action-column labels in the static sample). */
+.oc-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── Documented utilities + reading rhythm (system-not-instances) ─────────────
+   The samples carry NO one-off inline magic: tabular figures, the italic aside,
+   and the paragraph/section rhythm are all named, reproducible rules keyed off the
+   surface + fluid space tokens — a future contributor reproduces a surface by
+   composing these, never by copying a margin literal. */
+.oc-tnum { font-variant-numeric: tabular-nums; }
+.oc-i { font-style: italic; }
+.oc-dossier section, .oc-compendium section { margin: 0 0 var(--oc-space-md); }
+.oc-dossier p, .oc-compendium p { margin: 0 0 0.7em; }
+.oc-dossier ol, .oc-dossier ul { margin: 0.4em 0 0; padding-left: 1.2em; }
+.oc-dossier li { margin: 0 0 0.5em; }
+.oc-register__gloss p { margin: 0 0 0.5em; }
+
+/* ── Instrument primitives (quiet, orthodox — the operated register) ──────────
+   Fully tokenised: fills come from the --_btn-* role vars (design/organic/
+   instruments.js), so a button is never a literal and field mode swaps for free. */
+.oc-btn {
+  display: inline-block;
+  font-family: var(--_sans); font-size: var(--oc-type-uiM); font-weight: 700;
+  color: var(--_btn-ink); background: var(--_btn-fill); border: 1px solid var(--_btn-border);
+  border-radius: 4px; padding: 0.4em 0.9em; cursor: pointer; line-height: 1.1;
+}
+.oc-btn--primary { color: var(--_btn-primary-ink); background: var(--_btn-primary); border-color: var(--_btn-primary); }
+
+.oc-control {
+  display: inline-block;
+  font-family: var(--_sans); font-size: var(--oc-type-uiS); color: var(--_ink-secondary);
+  border: 1px solid var(--_btn-border); border-radius: 4px; padding: 0.35em 0.7em; white-space: nowrap;
+}
+.oc-control--input { flex: 1 1 12rem; min-width: 8rem; }
+
+.oc-segmented { display: inline-flex; border: 1px solid var(--_btn-border); border-radius: 4px; overflow: hidden; margin: var(--oc-space-sm) 0; }
+.oc-segmented__opt { font-family: var(--_sans); font-size: var(--oc-type-uiS); font-weight: 700; color: var(--_ink-secondary); padding: 0.35em 0.9em; border-right: 1px solid var(--_btn-border); }
+.oc-segmented__opt:last-child { border-right: 0; }
+.oc-segmented__opt--on { color: var(--_btn-ink); background: var(--_btn-fill); }
+
+/* ── DOSSIER (artifact register) ─────────────────────────────────────────────*/
+.oc-dossier__plate { display: flex; align-items: center; flex-wrap: wrap; gap: var(--oc-space-md); margin: var(--oc-space-sm) 0; }
+.oc-dossier__plate .oc-display { margin: 0; }
+.oc-dossier__facts { font-family: var(--_serif); font-size: var(--oc-type-bodyLarge); margin: 0.4em 0; }
+.oc-dossier__facts .oc-rubric { font-size: var(--oc-type-eyebrow); }
+.oc-dossier__char { font-style: italic; }
+.oc-dossier__foot { margin-top: var(--oc-space-xl); }
+
+.oc-score-register { width: 100%; border-collapse: collapse; margin: 0.4em 0; }
+.oc-score-register th { text-align: left; font-weight: normal; padding: 0.5em 0.8em 0.5em 0; white-space: nowrap; vertical-align: baseline; }
+.oc-score-register td { padding: 0.5em 0.8em; vertical-align: baseline; }
+.oc-score-register tr + tr th, .oc-score-register tr + tr td { border-top: 1px solid var(--_hairline); }
+.oc-score-register__num { font-family: var(--_serif); font-size: var(--oc-type-bodyLarge); white-space: nowrap; text-align: right; }
+.oc-crisis { margin-top: var(--oc-space-lg); padding-left: var(--oc-space-md); border-left: 2px solid var(--_rubric); }
+.oc-hooks li::marker { color: var(--_rubric); }
+
+/* ── LIBRARY (instrument ledger) ─────────────────────────────────────────────*/
+.oc-library__quota { font-family: var(--_sans); font-size: var(--oc-type-uiM); margin: 0.3em 0 0.8em; }
+.oc-library__toolbar { display: flex; flex-wrap: wrap; gap: var(--oc-space-sm); align-items: center; margin: var(--oc-space-sm) 0; }
+
+/* A genuinely tabular comparison surface → a real table; the sanctioned narrow
+   behaviour is horizontal-scroll-in-container (keep-vs-stack ruling), not a stack. */
+.oc-ledger-scroll { overflow-x: auto; margin-top: var(--oc-space-sm); }
+.oc-ledger { width: 100%; border-collapse: collapse; min-width: 34rem; }
+.oc-ledger thead th { text-align: left; font-weight: normal; padding: 0 var(--oc-space-md) 0.5em 0; vertical-align: bottom; }
+.oc-ledger tbody td { padding: 0.7em var(--oc-space-md) 0.7em 0; border-top: 1px solid var(--_hairline); vertical-align: top; }
+.oc-ledger thead th:last-child, .oc-ledger tbody td:last-child { padding-right: 0; }
+.oc-ledger__signal { font-size: var(--oc-type-uiM); font-style: italic; margin-top: 0.15em; }
+.oc-ledger__standing { white-space: nowrap; }
+.oc-ledger__standing .oc-pip { margin-right: 0.3em; }
+.oc-ledger__actions { text-align: right; white-space: nowrap; }
+.oc-pip { font-size: 0.7em; }
+
+/* ── COMPENDIUM (reference catalog) ──────────────────────────────────────────*/
+.oc-catalog__entry { padding: var(--oc-space-sm) 0; }
+.oc-catalog__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--oc-space-md); }
+.oc-catalog__head .oc-display { margin: 0; }
+.oc-catalog__entry p { margin: 0.2em 0 0.4em; }
+.oc-catalog__tags { font-size: var(--oc-type-uiM); margin: 0.2em 0 0; }
+.oc-catalog__tags .oc-rubric { font-size: var(--oc-type-eyebrow); }
+
+/* ── PRICING (the differentiated bench — NOT three uniform cards) ────────────*/
+.oc-tiers { display: grid; grid-template-columns: 1fr; gap: var(--oc-space-lg); margin: var(--oc-space-md) 0; }
+@container (min-width: 46rem) { .oc-tiers { grid-template-columns: 1fr 1.15fr 1fr; align-items: start; } }
+.oc-tier { padding: var(--oc-space-md); border-top: 2px solid var(--_hairline); }
+.oc-tier .oc-display { margin: 0 0 0.1em; }
+.oc-bundle .oc-display { margin: 0.1em 0; }
+.oc-bundle__body p { margin: 0; }
+.oc-tier--featured { border-top-color: var(--_entry); background: linear-gradient(180deg, rgba(201,162,76,0.08), transparent 40%); }
+.oc-tier__flag { margin-bottom: 0.2em; }
+.oc-tier__price { font-family: var(--_serif); font-size: var(--oc-type-displayS); margin: 0.2em 0; }
+.oc-tier--featured .oc-tier__price { font-size: var(--oc-type-displayM); }
+.oc-tier__tag { font-size: var(--oc-type-uiM); margin: 0 0 0.6em; }
+.oc-tier__features { list-style: none; padding: 0; margin: 0 0 var(--oc-space-md); font-size: var(--oc-type-uiL); }
+.oc-tier__features li { margin: 0 0 0.5em; text-indent: -1.1em; padding-left: 1.1em; }
+.oc-tier__mark { color: var(--_rubric); font-weight: 700; }
+.oc-pricing__service { font-family: var(--_serif); font-size: var(--oc-type-body); max-width: 46rem; margin: var(--oc-space-md) 0; }
+.oc-bundle { display: flex; flex-wrap: wrap; gap: var(--oc-space-lg); align-items: center; justify-content: space-between; }
+.oc-bundle__price { display: flex; flex-direction: column; align-items: flex-end; gap: var(--oc-space-sm); font-family: var(--_serif); font-size: var(--oc-type-displayS); }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicDevices.css — THE DOSSIER'S DEVICES (the ledger kit, class prefix lk-), promoted
+   from the look samples (foundation F1, 2026-12-05). The styles of
+   src/components/organic/Devices.jsx and nothing else.
+
+   NOT EAGER: main.jsx does not import it (organic.css is the eager sheet and the five
+   approved samples inline it; this sheet moves neither). A tab that adopts a device
+   imports this sheet with it, inside the dossier's lazy chunk.
+
+   FIVE SIZES OF WRITING, and no others, on a page:
+     --lk-t1 title · --lk-t2 head · --lk-t3 reading · --lk-t4 detail · --lk-t5 label
+   (the house's fluid scale; on a 390 phone t4 is 14 px and t5 is 12 px: the floors).
+   Lora for anything read as a sentence; Nunito for labels and controls.
+   No box round an entry, no pill but the "?", no bar but a rating's measure where the
+   owner's choice asks for one, no zebra, no vertical rule, no shadow, no rounded corner
+   but the "?" circle.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lk-page {
+  --lk-t1: var(--oc-type-displayM);
+  --lk-t2: var(--oc-type-displayS);
+  --lk-t3: var(--oc-type-body);
+  --lk-t4: var(--oc-type-uiL);
+  --lk-t5: var(--oc-type-uiS);
+  --lk-slate: #435463;
+  --lk-slate-rule: #9AA8B4;
+  --lk-bar-ground: #1B1408;
+  --lk-bar-ink: #F3E7C6;
+  --lk-bar-gold: #D9B566;
+  --lk-bar-quiet: #C0AE8A;
+  --lk-crisis-red: #E25A4F;
+  --lk-launch-ground: linear-gradient(180deg, #3C3365 0%, #2B2158 42%, #1C1540 100%);
+  --lk-launch-edge: #4A3A8C;
+  --lk-launch-ink: #D9B566;
+  --lk-measure: 34em;
+  --_serif: 'Lora', 'Crimson Text', Georgia, serif;
+  --_sans: 'Nunito', system-ui, sans-serif;
+  --lk-key: 8.5rem;
+}
+
+
+/* ── The page ─────────────────────────────────────────────────────────────── */
+.lk-page {
+  container: lkpage / inline-size;
+  font-family: var(--_serif); font-size: var(--lk-t3); line-height: 1.55; color: var(--_ink-body);
+  background-color: var(--_ground);
+  padding: clamp(1rem, 3cqi, 2rem) clamp(1rem, 4cqi, 2.5rem) 2rem;
+  box-sizing: border-box; max-width: 75rem; margin: 0 auto;
+}
+.lk-page p { margin: 0; }
+.lk-page a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; text-decoration-color: var(--_hairline); }
+.lk-page section, .lk-block { margin: 0; }
+.lk-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lk-num { text-align: right; font-variant-numeric: tabular-nums; }
+.lk-i { font-style: italic; }
+.lk-secondary { color: var(--_ink-secondary); }
+.lk-strong { color: var(--_ink-strong); font-weight: 700; }
+
+/* A block: one section of the tab, closed by a single rule. Its head at the head size. */
+.lk-block { padding: 1.4rem 0 1.2rem; border-top: 1px solid var(--_ink-strong); }
+.lk-block:first-of-type { border-top: 0; }
+.lk-sechead { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.7rem; }
+.lk-sechead__text { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0; }
+.lk-prose { max-width: var(--lk-measure); }
+.lk-prose p + p { margin-top: 0.6em; }
+.lk-detail { font-size: var(--lk-t4); line-height: 1.55; max-width: var(--lk-measure); }
+.lk-dropcap::first-letter {
+  float: left; font-size: 3.35em; line-height: 0.8; padding: 0.06em 0.08em 0 0; color: var(--_entry); font-weight: 700; font-style: normal;
+}
+
+/* The "?" pill (kept): the circle painted, its words in a tip on hover or focus. */
+.lk-pill { position: relative; display: inline-flex; }
+.lk-pill__q {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; color: var(--_ink-secondary);
+  border: 1px solid var(--_ink-secondary); border-radius: 50%; cursor: help;
+}
+.lk-pill__tip { display: none; }
+.lk-pill:hover .lk-pill__tip, .lk-pill:focus-within .lk-pill__tip {
+  display: block; position: absolute; left: 0; top: 1.6rem; z-index: 2; width: 18rem; padding: 0.5rem 0.7rem;
+  font-family: var(--_serif); font-size: var(--lk-t4); color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
+}
+
+/* ── 1 · The sheet head ───────────────────────────────────────────────────── */
+.lk-head { padding: 0.4rem 0 1rem; border-bottom: 3px double var(--_ink-strong); margin-bottom: 0.2rem; }
+.lk-head__name { font-family: var(--_serif); font-size: var(--lk-t1); font-weight: 700; color: var(--_ink); line-height: 1.1; margin: 0 0 0.25rem; }
+.lk-head__formula { font-family: var(--_serif); font-size: var(--lk-t3); color: var(--_ink-strong); margin: 0 0 0.35rem; }
+.lk-head__part + .lk-head__part::before { content: ' · '; color: var(--_ink-secondary); }
+.lk-head__line { font-size: var(--lk-t4); color: var(--_ink-body); margin: 0.15rem 0 0; max-width: var(--lk-measure); }
+.lk-head__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--_rubric); margin-right: 0.35em; }
+.lk-head__controls { margin-top: 0.6rem; display: flex; gap: 1.1rem; flex-wrap: wrap; }
+
+/* ── 2 · The group label ──────────────────────────────────────────────────── */
+.lk-group {
+  display: flex; align-items: baseline; gap: 0.5em; margin: 1.1rem 0 0.2rem; padding: 0.3rem 0;
+  border-top: 1px solid var(--_hairline); border-bottom: 1px solid var(--_hairline);
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--_rubric);
+}
+.lk-group__count { color: var(--_ink-secondary); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+
+/* ── 3 · The entry, 10 · its margin key, 9 · the clerk's word ─────────────── */
+.lk-entry { padding: 0.7rem 0 0.75rem; border-top: 1px solid var(--_hairline); }
+.lk-group + .lk-entry, .lk-entry:first-child { border-top: 0; }
+.lk-entry__body { max-width: var(--lk-measure); min-width: 0; }
+.lk-entry__lead { font-size: var(--lk-t3); line-height: 1.45; }
+.lk-entry__name { font-weight: 700; color: var(--_ink); }
+a.lk-entry__name { text-decoration-color: var(--_hairline); }
+.lk-entry__parts { color: var(--_ink-secondary); }
+.lk-entry__parts::before { content: ' '; }
+.lk-entry__desc { font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); margin-top: 0.15rem; }
+.lk-entry__desc p + p { margin-top: 0.35em; }
+.lk-entry__line { font-size: var(--lk-t4); line-height: 1.5; margin-top: 0.2rem; }
+.lk-entry__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); }
+.lk-word {
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--_rubric); white-space: nowrap; margin-left: 0.15em;
+}
+.lk-entry__key {
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--_ink-secondary); line-height: 1.3; margin: 0 0 0.15rem;
+}
+@container lkpage (min-width: 44rem) {
+  .lk-entry--keyed { display: grid; grid-template-columns: var(--lk-key) minmax(0, 1fr); column-gap: 1.25rem; }
+  .lk-entry__key { text-align: right; padding-top: 0.28rem; margin: 0; }
+  .lk-keyed-run { padding-left: calc(var(--lk-key) + 1.25rem); }
+}
+/* Form A and C: a coloured left edge (today's accents, or the keyed middle form). */
+.lk-entry--striped { border-left: 3px solid var(--lk-stripe); padding-left: 0.85rem; }
+/* The one rubric rule: the active crisis only. */
+.lk-entry--crisis { border-top: 2px solid var(--_rubric); }
+.lk-rule-rubric { height: 0; border-top: 2px solid var(--_rubric); margin: 0; }
+
+/* ── 4 · The field list (label above value on a phone) ────────────────────── */
+.lk-fields { margin: 0; max-width: 52rem; }
+.lk-fields__row { padding: 0.45rem 0; border-top: 1px solid var(--_hairline); }
+.lk-fields__row:first-child { border-top: 0; }
+.lk-fields__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); margin: 0 0 0.1rem; }
+.lk-fields__value { margin: 0; font-size: var(--lk-t3); color: var(--_ink-strong); }
+.lk-fields__note { display: block; font-size: var(--lk-t4); color: var(--_ink-body); font-style: italic; margin-top: 0.1rem; }
+@container lkpage (min-width: 44rem) {
+  .lk-fields__row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; }
+  .lk-fields__label { margin: 0; }
+}
+
+/* ── 5 · The account ──────────────────────────────────────────────────────── */
+.lk-account { max-width: 46rem; }
+.lk-account__table { width: 100%; border-collapse: collapse; }
+.lk-account__unit { text-align: right; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_ink-secondary); padding: 0 0 0.3rem; }
+.lk-account__row th, .lk-account__row td { vertical-align: baseline; padding: 0.35rem 0; border-top: 1px solid var(--_hairline); }
+.lk-account__row:first-child th, .lk-account__row:first-child td { border-top: 0; }
+.lk-account__item { text-align: left; font-weight: normal; padding-right: 0.75rem; }
+.lk-account__name { font-weight: 700; color: var(--_ink); }
+.lk-account__note { display: block; font-size: var(--lk-t4); color: var(--_ink-body); }
+.lk-account__fig { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; color: var(--_ink-strong); width: 5rem; }
+.lk-account__total th, .lk-account__total td { padding: 0.35rem 0 0; vertical-align: baseline; }
+.lk-account__fig--total { border-top: 3px double var(--_ink-strong); font-weight: 700; }
+.lk-account__closing { font-size: var(--lk-t4); font-style: italic; margin-top: 0.6rem !important; max-width: var(--lk-measure); }
+@container lkpage (min-width: 44rem) {
+  .lk-account__item { position: relative; }
+}
+
+/* ── 6 · The schedule (wide ones become entries on a phone) ───────────────── */
+.lk-schedule__table { width: 100%; border-collapse: collapse; }
+.lk-schedule__th {
+  text-align: left; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--_ink-secondary); padding: 0 0.9rem 0.35rem 0; border-bottom: 1px solid var(--_ink-strong); vertical-align: bottom;
+}
+.lk-schedule__lead, .lk-schedule__td { text-align: left; font-weight: normal; vertical-align: top; padding: 0.5rem 0.9rem 0.5rem 0; border-top: 1px solid var(--_hairline); font-size: var(--lk-t4); }
+.lk-schedule__lead { font-size: var(--lk-t3); }
+.lk-schedule tr:first-child > * { border-top: 0; }
+@container lkpage (max-width: 43.99rem) {
+  .lk-schedule--wide .lk-schedule__table, .lk-schedule--wide tbody, .lk-schedule--wide tr, .lk-schedule--wide th, .lk-schedule--wide td { display: block; }
+  .lk-schedule--wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lk-schedule--wide tr { padding: 0.6rem 0; border-top: 1px solid var(--_hairline); }
+  .lk-schedule--wide tr:first-child { border-top: 0; }
+  .lk-schedule--wide .lk-schedule__lead, .lk-schedule--wide .lk-schedule__td { border: 0; padding: 0.1rem 0; }
+  .lk-schedule--wide .lk-schedule__td:not(:empty)::before {
+    content: attr(data-label) ' '; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary);
+  }
+}
+
+/* ── 7 · The roll and the comma line; 8 · marks and their key ─────────────── */
+.lk-roll { margin: 0.3rem 0 0.6rem; }
+.lk-roll__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); margin-bottom: 0.25rem !important; }
+.lk-roll__list { list-style: none; margin: 0; padding: 0; columns: 1; column-gap: 2rem; font-size: var(--lk-t4); }
+.lk-roll__item { break-inside: avoid; padding: 0.12rem 0; }
+@container lkpage (min-width: 36rem) { .lk-roll__list { columns: 2; } }
+@container lkpage (min-width: 56rem) { .lk-roll__list { columns: 3; } }
+.lk-comma { font-size: var(--lk-t4); }
+.lk-comma__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); margin-right: 0.5em; }
+.lk-comma__item + .lk-comma__item::before { content: ', '; }
+.lk-mark { color: var(--_rubric); font-weight: 700; margin-left: 0.15em; }
+.lk-key { font-size: var(--lk-t4); color: var(--_ink-secondary); font-style: italic; margin-top: 0.3rem !important; }
+.lk-key__item + .lk-key__item::before { content: '   '; white-space: pre; }
+.lk-mark--key { font-style: normal; margin-left: 0; }
+.lk-swatch { display: inline-block; width: 3px; height: 1em; vertical-align: -0.12em; background: var(--lk-stripe); margin-right: 0.35em; }
+
+/* ── 12 · The rules ───────────────────────────────────────────────────────── */
+.lk-rule { margin: 0.6rem 0; }
+
+/* ── 13 · The verbs, search as a ruled slip, the index tabs (the crisis tab black and red; the launch skin purple) ── */
+.lk-verb { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong); text-decoration: none; white-space: nowrap; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.lk-verb__text { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline); }
+.lk-verb--launch { background: var(--lk-launch-ground); border: 1px solid var(--lk-launch-edge); padding: 0 1rem; }
+.lk-verb--launch .lk-verb__text { color: var(--lk-launch-ink); text-decoration: none; }
+.lk-search {
+  display: block; width: 100%; box-sizing: border-box; padding: 0.55rem 0; margin: 0; border: 0; border-bottom: 1px solid var(--_ink-secondary);
+  font-family: var(--_serif); font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); background: transparent;
+}
+.lk-tabs { padding: 0.6rem 0 0; }
+.lk-tabs__groups, .lk-tabs__subs { margin: 0; padding: 0; display: flex; }
+.lk-tabs__groups { gap: 0 0.25rem; border-bottom: 1px solid var(--_ink-strong); }
+.lk-tabs__group {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; margin-bottom: -1px;
+  font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); text-decoration: none;
+  border: 1px solid transparent; border-bottom: 0;
+}
+.lk-page .lk-tabs__group { text-decoration: none; }
+.lk-tabs__group.is-on { color: var(--_ink); border-color: var(--_ink-strong); background: var(--_ground); }
+.lk-tabs__subs { gap: 0 1.3rem; padding: 0.15rem 0.2rem 0; }
+.lk-tabs__sub {
+  display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700;
+  color: var(--_ink-secondary); text-decoration: none; border-bottom: 2px solid transparent;
+}
+.lk-page .lk-tabs__sub { text-decoration: none; }
+.lk-tabs__sub.is-on { color: var(--_ink); border-bottom-color: var(--_rubric); }
+.lk-tabs__sub.is-crisis { background: var(--lk-bar-ground); color: var(--lk-crisis-red); padding: 0 0.7rem; font-weight: 800; }
+.lk-tabs__sub.is-launch { background: var(--lk-launch-ground); color: var(--lk-launch-ink); padding: 0 0.7rem; }
+
+/* ── 14 · The rating and its two measures ─────────────────────────────────── */
+.lk-rating { display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
+.lk-rating__word { font-weight: 700; color: var(--_ink-strong); }
+.lk-track { display: inline-flex; gap: 3px; }
+.lk-track__box { width: 0.6rem; height: 0.6rem; border: 1px solid var(--_ink-secondary); box-sizing: border-box; }
+.lk-track__box.is-full { background: var(--_ink-secondary); }
+.lk-scale {
+  position: relative; display: inline-block; width: 5.5rem; height: 0.55rem; box-sizing: border-box;
+  border-bottom: 1px solid var(--_ink-secondary);
+  background-image: linear-gradient(90deg, var(--_ink-secondary) 1px, transparent 1px);
+  background-size: 25% 100%; background-repeat: repeat-x; background-position: 0 0;
+}
+.lk-scale::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 1px; background: var(--_ink-secondary); }
+.lk-scale__fill { position: absolute; left: 0; bottom: -1px; height: 3px; width: var(--lk-level); background: var(--_ink-strong); }
+
+/* The situation register (label · rating · sentence), a hairline between rows. */
+.lk-situation { width: 100%; border-collapse: collapse; max-width: 60rem; }
+.lk-situation th { text-align: left; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); padding: 0.5rem 1rem 0.5rem 0; white-space: nowrap; vertical-align: baseline; width: 1%; }
+.lk-situation td { padding: 0.5rem 1rem 0.5rem 0; vertical-align: baseline; }
+.lk-situation tr + tr > * { border-top: 1px solid var(--_hairline); }
+.lk-situation__note { font-size: var(--lk-t4); font-style: italic; color: var(--_ink-body); }
+@container lkpage (max-width: 43.99rem) {
+  .lk-situation, .lk-situation tbody, .lk-situation tr, .lk-situation th, .lk-situation td { display: block; width: auto; }
+  .lk-situation tr { padding: 0.45rem 0; }
+  .lk-situation tr + tr { border-top: 1px solid var(--_hairline); }
+  .lk-situation tr + tr > * { border-top: 0; }
+  .lk-situation th, .lk-situation td { padding: 0.05rem 0; white-space: normal; }
+}
+
+/* The quotation: indented italic, no rule at its left. */
+.lk-quote { margin: 0.4rem 0 0 2rem; font-style: italic; font-size: var(--lk-t3); color: var(--_ink-body); max-width: var(--lk-measure); }
+.lk-quote p + p { margin-top: 0.4em; }
+
+/* ── 6 · Notes: DM Notes on feint rules, AI Notes in slate ────────────────── */
+.lk-feint {
+  display: block; width: 100%; max-width: var(--lk-measure); min-height: 12.4em; box-sizing: border-box; border: 0; resize: vertical;
+  padding: 0 0.2rem; margin: 0.3rem 0 0; font-family: var(--_serif); font-size: var(--lk-t3); line-height: 1.55em; color: var(--_ink-body);
+  background-color: transparent;
+  background-image: repeating-linear-gradient(180deg, transparent 0, transparent calc(1.55em - 1px), var(--_hairline) calc(1.55em - 1px), var(--_hairline) 1.55em);
+  background-attachment: local;
+}
+.lk-feint::placeholder { color: var(--_ink-secondary); font-style: italic; opacity: 1; }
+.lk-slate { color: var(--lk-slate); }
+.lk-slate .lk-sechead__text { color: var(--lk-slate); }
+.lk-slate .lk-feint { color: var(--lk-slate); background-image: repeating-linear-gradient(180deg, transparent 0, transparent calc(1.55em - 1px), var(--lk-slate-rule) calc(1.55em - 1px), var(--lk-slate-rule) 1.55em); }
+.lk-slate .lk-feint::placeholder { color: var(--lk-slate); }
+
+/* ── The fold ─────────────────────────────────────────────────────────────── */
+.lk-fold { border-top: 1px solid var(--_hairline); }
+.lk-fold__summary { list-style: none; cursor: pointer; padding: 0.6rem 0 0.35rem; }
+.lk-fold__summary::-webkit-details-marker { display: none; }
+.lk-fold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em; }
+.lk-fold[open] > .lk-fold__summary::after { content: '▴'; }
+.lk-fold__body { padding: 0 0 0.7rem; }
+
+
+/* The index tabs on a phone: the four groups share one row; the sub-tabs run on one line that scrolls. */
+.lk-tabs__groups { flex-wrap: nowrap !important; }
+.lk-tabs__groups > .lk-tabs__group { flex: 0 1 auto; min-width: 0; }
+.lk-tabs__subs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+.lk-tabs__subs > .lk-tabs__sub { flex: none; }
+@media (max-width: 40rem) {
+  .lk-tabs__groups > .lk-tabs__group { flex: 1 1 0; }
+  .lk-tabs__group { justify-content: center; box-sizing: border-box; padding: 0 0.2rem; letter-spacing: 0.02em; }
+  .lk-tabs__subs { gap: 0 1rem; }
+}
+.lk-sechead + .lk-entry, .lk-sechead + section.lk-entry { border-top: 0; }
+
+/* ── The timeline (L3): one plain ruled line, a tick and its label at each point, no colour ── */
+.lk-timeline { margin: 0.4rem 0 0.9rem; max-width: 46rem; }
+.lk-timeline__track { position: relative; height: 3.1rem; margin: 0 1.5rem; }
+.lk-timeline__track::before { content: ''; position: absolute; left: 0; right: 0; top: 1.1rem; border-top: 1px solid var(--_ink-strong); }
+.lk-timeline__end {
+  position: absolute; top: 0; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--_ink-secondary); transform: translateX(-50%);
+}
+.lk-timeline__end--from { left: 0; }
+.lk-timeline__end--to { left: 100%; }
+.lk-timeline__end::after { content: ''; position: absolute; left: 50%; top: 1.1rem; height: 0.7rem; border-left: 1px solid var(--_ink-strong); }
+.lk-timeline__tick {
+  position: absolute; left: var(--lk-at); top: 1.55rem; transform: translateX(-50%); white-space: nowrap;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-variant-numeric: tabular-nums; color: var(--_ink-strong);
+}
+.lk-timeline__tick::before { content: ''; position: absolute; left: 50%; top: -0.45rem; height: 0.45rem; border-left: 1px solid var(--_ink-strong); }
+.lk-timeline .lk-comma { margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   look.css — the LOOK SAMPLES' own apparatus (2026-12-05): the sample sheet, its notes and
+   side-by-side forms, the drawing of the live frame (the dark header bar and the foot), and
+   S1's small pieces. The devices themselves are src/styles/organicDevices.css, inlined
+   before this sheet into each look sample's fixture only.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lk-sheet {
+  --lk-t1: var(--oc-type-displayM);
+  --lk-t2: var(--oc-type-displayS);
+  --lk-t3: var(--oc-type-body);
+  --lk-t4: var(--oc-type-uiL);
+  --lk-t5: var(--oc-type-uiS);
+  --lk-slate: #435463;
+  --lk-slate-rule: #9AA8B4;
+  --lk-bar-ground: #1B1408;
+  --lk-bar-ink: #F3E7C6;
+  --lk-bar-gold: #D9B566;
+  --lk-bar-quiet: #C0AE8A;
+  --lk-crisis-red: #E25A4F;
+  --lk-launch-ground: linear-gradient(180deg, #3C3365 0%, #2B2158 42%, #1C1540 100%);
+  --lk-launch-edge: #4A3A8C;
+  --lk-launch-ink: #D9B566;
+  --lk-measure: 34em;
+  --_serif: 'Lora', 'Crimson Text', Georgia, serif;
+  --_sans: 'Nunito', system-ui, sans-serif;
+  --lk-key: 8.5rem;
+}
+
+
+/* ── The sample sheet and its notes (the sample's own words, never the page's) ── */
+.lk-sheet { max-width: 80rem; margin: 0 auto; padding: 0 clamp(0.75rem, 2vw, 1.5rem) 3rem; box-sizing: border-box; }
+.lk-note {
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 0.8125rem; line-height: 1.45; color: #4b5563;
+  background: #eef0f2; border-left: 4px solid #6b7280; padding: 0.6rem 0.9rem; margin: 1rem 0;
+}
+.lk-note p { margin: 0 0 0.35rem; }
+.lk-note__title { font-weight: 800; color: #1f2937; letter-spacing: 0.02em; }
+.lk-note__form {
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 0.75rem; font-weight: 800; color: #374151;
+  background: #eef0f2; padding: 0.2rem 0.5rem; margin: 0 0 0.4rem; display: inline-block;
+}
+.lk-note code { font-size: 0.75rem; }
+.lk-forms { display: grid; grid-template-columns: 1fr; gap: 1.25rem; container-type: inline-size; }
+@media (min-width: 64rem) { .lk-forms { grid-template-columns: repeat(var(--lk-forms, 3), minmax(0, 1fr)); } }
+.lk-forms__one { min-width: 0; }
+
+/* ── The drawing of the live frame (the dark header bar and the foot) ── */
+.lk-frame { max-width: 75rem; margin: 0 auto; }
+.lk-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding: 0.8rem clamp(1rem, 3vw, 1.25rem);
+  background: var(--lk-bar-ground); color: var(--lk-bar-ink);
+}
+.lk-bar__id { display: flex; flex-direction: column; margin-right: auto; }
+.lk-bar__name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; color: var(--lk-bar-gold); line-height: 1.2; }
+.lk-bar__sub { font-family: var(--_sans); font-size: var(--lk-t5); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lk-bar-quiet); }
+.lk-bar .lk-verb { color: var(--lk-bar-ink); }
+.lk-bar .lk-verb__text { text-decoration-color: var(--lk-bar-quiet); }
+.lk-frame__foot { display: flex; gap: 1.5rem; justify-content: center; align-items: center; padding: 1rem 0 1.5rem; border-top: 1px solid var(--_ink-strong); }
+.lk-frame .lk-page { max-width: none; }
+
+/* ── S1's own small pieces ────────────────────────────────────────────────── */
+.lk-cap { display: inline-block; }
+.lk-cap::first-letter { text-transform: uppercase; }
+.lk-crisis-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.8rem; padding-top: 0.7rem; margin-bottom: 0.4rem !important; }
+.lk-crisis-name { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_rubric); }
+.lk-block--crisis { padding-top: 0; }
+.lk-site { margin-top: 0.8rem; }
+.lk-entry__plain { font-weight: normal; color: var(--_ink-strong); }
+.lk-dismiss { text-align: right; }
+.lk-page--frame { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.lk-page--frame + .lk-page { border-top: 0; }
+
+.lk-callouts .lk-fields__value { font-size: var(--lk-t4); color: var(--_ink-body); max-width: 34em; }
+.lk-callouts .lk-fields { max-width: none; }
+
+/* F1 · L4: on a phone the bar's three verbs stay behind the "⋯" button, as the live header keeps them. */
+.lk-bar__verbs { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+.lk-bar__more { display: none; position: relative; }
+.lk-bar__more > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
+  border: 1px solid var(--lk-bar-quiet); color: var(--lk-bar-ink); font-family: var(--_sans); font-size: var(--lk-t3);
+}
+.lk-bar__more > summary::-webkit-details-marker { display: none; }
+.lk-bar__menu { position: absolute; right: 0; top: 3rem; z-index: 3; display: flex; flex-direction: column; padding: 0.3rem 0.9rem; background: var(--lk-bar-ground); border: 1px solid var(--lk-bar-quiet); }
+@media (max-width: 40rem) {
+  .lk-bar--f1 { flex-wrap: nowrap; }
+  .lk-bar__verbs { display: none; }
+  .lk-bar__more { display: block; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicEconomicsLedger.css — THE PROVING ECONOMICS TAB'S OWN CLASSES (F2, 2026-12-05):
+   src/components/organic/proving/EconomicsLedger.jsx, beside the devices' sheet
+   (organicDevices.css). New selectors only, every one under the prefix .lk-ledger-;
+   the five sizes of writing only (--lk-t1..t5). Not eager: the ledger imports it.
+   The section fold's marker is drawn here, scoped to the ledger, because the look
+   pages inline organicDevices.css whole and are held byte-identical.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The section fold: the head is the control (a tap target of 44 px), the marker after it. */
+.lk-ledger-page .lk-secfold { padding: 1.2rem 0 0.9rem; border-top: 1px solid var(--_ink-strong); }
+.lk-ledger-page .lk-secfold__summary { list-style: none; cursor: pointer; min-height: 2.75rem; margin: 0; }
+.lk-ledger-page .lk-secfold__summary::-webkit-details-marker { display: none; }
+.lk-ledger-page .lk-secfold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-ledger-page .lk-secfold[open] > .lk-secfold__summary::after { content: '▴'; }
+.lk-ledger-page .lk-secfold__body { padding-top: 0.4rem; }
+
+/* L1 · the head flush left: the rating word at the head size, its sentences beneath, the one labelled field. */
+.lk-ledger-head { padding: 0 0 1rem; }
+.lk-ledger-rating { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0 0 0.2rem !important; }
+.lk-ledger-sub { font-size: var(--lk-t4); color: var(--_ink-body); max-width: var(--lk-measure); margin: 0.1rem 0 0 !important; }
+.lk-ledger-head .lk-fields { margin-top: 0.6rem; }
+.lk-ledger-under { font-size: var(--lk-t3); color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.7rem !important; }
+.lk-ledger-cap { text-transform: capitalize; }
+
+/* Lines in a block, and the desk's paragraphs between blocks. */
+.lk-ledger-line { font-size: var(--lk-t4); color: var(--_ink-body); max-width: var(--lk-measure); margin-top: 0.35rem !important; }
+.lk-ledger-desk { font-size: var(--lk-t3); font-style: italic; color: var(--_ink-body); max-width: var(--lk-measure); margin: 0 0 1rem !important; }
+
+/* Trade: the two lists side by side at desk width, stacked on a phone; the parts after them ruled off. */
+.lk-ledger-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2rem; }
+@container lkpage (min-width: 44rem) { .lk-ledger-lists { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.lk-ledger-lists .lk-roll__list { columns: 1; }
+.lk-ledger-part { margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--_hairline); }
+.lk-ledger-transit { color: var(--oc-ink-blue, #2a3a7a); }
+.lk-ledger-necessity { color: var(--_rubric); }
+
+/* Food Security: a single rule sets the need apart from what comes in. */
+.lk-ledger-page tr:has(.lk-ledger-need) > * { border-top: 1px solid var(--_ink-strong); }
+
+/* Economic Flows: the filter words as plain-word tabs (real buttons), the one shown underlined. */
+.lk-ledger-filters { display: flex; flex-wrap: wrap; gap: 0 1.2rem; margin: 0 0 0.4rem !important; }
+.lk-ledger-filter {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; margin: 0; border: 0; border-bottom: 2px solid transparent; background: none;
+  font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-secondary); cursor: pointer;
+}
+.lk-ledger-filter[aria-pressed='true'] { color: var(--_ink); border-bottom-color: var(--_rubric); }
+.lk-ledger-flow { padding: 0.55rem 0; border-top: 1px solid var(--_hairline); }
+.lk-ledger-flow .lk-entry__parts { margin-left: 0.5em; color: var(--_ink-secondary); font-size: var(--lk-t4); }
+.lk-ledger-flow .lk-entry__desc p + p { margin-top: 0.25rem; }
+.lk-ledger-flow .lk-comma { display: inline; font-size: inherit; }
+
+/* No faux small capitals on this page (the chair's TELLS, 2026-12-05). Lora and Nunito carry no true small capitals, so
+   the kit's labels set in capitals and spaced out are capitals feigned at a small size. Here every such label is the
+   plain word as printed, bold, at the small size: the same words, no capitals the page did not write. */
+.lk-ledger-page :is(.lk-head__label, .lk-group, .lk-entry__label, .lk-word, .lk-entry__key, .lk-fields__label,
+  .lk-account__unit, .lk-schedule__th, .lk-roll__label, .lk-comma__label) { text-transform: none; letter-spacing: normal; }
+
+/* look-f3.css: F3, the section list (a sample, 2026-12-06). New selectors only, every one under .lk-f3. No new colour:
+   the entries are the heads' words in the page's inks (body ink at rest; the names' ink for the current one in form A); the
+   bookmark of form B is the single rule's ink; the select's slip is the search slip's rule. No stripe, pill, icon, rounded
+   corner or shadow. The desk form holds at 60rem and wider. */
+
+/* The dossier's bar is pinned on these pages (the list and the carried select stand under it). */
+.lk-f3 .lk-bar { position: sticky; top: 0; z-index: 2; }
+.lk-f3 .lk-bar--f1 { flex-wrap: wrap; } /* the carried select (form B) takes a row of its own under the bar's one row */
+
+/* The sheet: one ground; on a desk, the margin (where the list stands) and the reading column. */
+.lk-f3-sheet { display: block; }
+.lk-f3-column > .lk-page { max-width: none; margin: 0; }
+.lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-f3-top, 4.5rem) + 0.75rem); }
+.lk-f3 .lk-sechead__text:focus { outline: none; }
+.lk-f3 .lk-sechead__text:focus-visible { outline: 1px solid var(--_ink-strong); outline-offset: 2px; }
+
+/* The list: one level, the heads' own words, a link each. */
+.lk-f3-list { display: none; }
+.lk-f3-list__entries { list-style: none; margin: 0; padding: 0; }
+.lk-f3-list a {
+  position: relative; display: block; padding: 0.3rem 0; font-family: var(--_sans); font-size: var(--lk-t5); line-height: 1.35;
+  color: var(--_ink-body); text-decoration: none;
+}
+.lk-f3-list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
+/* R4 · form A: ink and weight alone. */
+.lk-f3--a .lk-f3-list a[aria-current] { color: var(--_ink); font-weight: 700; }
+/* R4 · form B: a short rule from the entry to the sheet's edge (the bookmark). */
+.lk-f3--b .lk-f3-list a[aria-current]::before {
+  content: ''; position: absolute; top: 0.95em; right: calc(100% + 0.5rem); width: calc(var(--lk-f3-gutter) - 0.5rem); border-top: 1px solid var(--_ink-strong);
+}
+
+/* R5 · the select: a ruled slip with the sheet's fold marker, in the page's flow (form A) or carried in the bar (form B). */
+.lk-f3-jump, .lk-f3-barjump { display: flex; }
+.lk-f3-jump__row { display: flex; flex: 1 1 auto; align-items: center; gap: 0.75rem; min-width: 0; }
+.lk-f3-jump { padding: 0.75rem clamp(1rem, 4vw, 2.5rem) 0; }
+.lk-f3-barjump { flex-basis: 100%; }
+.lk-f3-barjump[hidden], .lk-f3-jump[hidden] { display: none; }
+.lk-f3-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+.lk-f3-barjump .lk-f3-jump__label { color: var(--lk-bar-quiet); }
+.lk-f3-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
+.lk-f3-jump__field::after {
+  content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
+  font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
+}
+.lk-f3-barjump .lk-f3-jump__field::after { color: var(--lk-bar-quiet); }
+.lk-f3-select {
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; margin: 0;
+  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-bottom: 1px solid var(--_ink-secondary); border-radius: 0; box-shadow: none;
+  background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
+}
+.lk-f3-barjump .lk-f3-select { color: var(--lk-bar-ink); border-bottom-color: var(--lk-bar-quiet); }
+.lk-f3-barjump .lk-f3-select option { color: initial; }
+
+/* R3 · the desk form: the margin always kept, so the column stands in the same place with a list or without one. */
+@media (min-width: 60rem) {
+  .lk-f3-sheet { --lk-f3-margin: 13rem; --lk-f3-gutter: clamp(1rem, 2vw, 1.5rem); display: grid; grid-template-columns: var(--lk-f3-margin) minmax(0, 1fr); }
+  .lk-f3-list {
+    display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-f3-top, 4.5rem);
+    max-height: calc(100vh - var(--lk-f3-top, 4.5rem)); overflow-y: auto; box-sizing: border-box;
+    padding: clamp(1.25rem, 2.5vw, 2rem) 0.5rem 1rem var(--lk-f3-gutter);
+  }
+  .lk-f3-column { grid-column: 2; grid-row: 1; min-width: 0; }
+  .lk-f3-jump, .lk-f3-barjump, .lk-f3-barjump[hidden] { display: none; }
+}
+
+/* R9 · the sheet with no list (the address ?list=none): the list and the select go; the margin stays. */
+.lk-f3--nolist .lk-f3-list, .lk-f3--nolist .lk-f3-jump, .lk-f3--nolist .lk-f3-barjump { display: none; }
+
+/* R6 · the move to a head animates only where the reader has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) { html:has(.lk-f3) { scroll-behavior: smooth; } }
+
+/* R8 · not printed (the PDF is drawn by its own renderer and never draws this list). */
+@media print {
+  .lk-f3-list, .lk-f3-jump, .lk-f3-barjump { display: none !important; }
+  .lk-f3-sheet { display: block; }
+  .lk-f3 .lk-bar { position: static; }
+}
+
+</style>
+</head>
+<body class="oc-sample-page" data-posture="desk">
+<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="F3 S3 city owner"><div class="lk-f3 lk-f3--a"><div class="lk-frame"><div class="lk-bar lk-bar--f1"><a class="lk-verb" href="#"><span class="lk-verb__text">Back</span></a><div class="lk-bar__id"><span class="lk-bar__name">Sanctamagnum</span><span class="lk-bar__sub">city · pop. 8,770</span></div><div class="lk-bar__verbs"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div><details class="lk-bar__more"><summary aria-label="More draft actions"><span aria-hidden="true">⋯</span></summary><div class="lk-bar__menu" role="group" aria-label="Draft actions"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div></details><div class="lk-f3-barjump" hidden=""><label class="lk-f3-jump__row" for="lk-f3-jump-bar"><span class="lk-f3-jump__label">Jump to</span><span class="lk-f3-jump__field"><select id="lk-f3-jump-bar" class="lk-f3-select"><option value="#economics-income" selected="">Income sources</option><option value="#economics-trade">Trade profile</option><option value="#economics-food">Food security</option><option value="#economics-flows">Economic flows (38 active)</option><option value="#economics-shadow">Shadow economy: 31% of trade unrecorded</option></select></span></label></div></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__group" href="#summary">Summary</a><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#institutions">Institutions</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#services">Services</a><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#economics">Economics</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#resources">Resources</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#power">Power</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#defense">Defense</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#magic">Magic</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#viability">Outlook</a></div></nav></div><div class="oc-surface lk-f3-sheet"><nav class="lk-f3-list" aria-label="Economics"><ol class="lk-f3-list__entries"><li><a href="#economics-income" aria-current="location">Income sources</a></li><li><a href="#economics-trade">Trade profile</a></li><li><a href="#economics-food">Food security</a></li><li><a href="#economics-flows">Economic flows (38 active)</a></li><li><a href="#economics-shadow">Shadow economy: 31% of trade unrecorded</a></li></ol></nav><div class="lk-f3-jump"><label class="lk-f3-jump__row" for="lk-f3-jump-flow"><span class="lk-f3-jump__label">Jump to</span><span class="lk-f3-jump__field"><select id="lk-f3-jump-flow" class="lk-f3-select"><option value="#economics-income" selected="">Income sources</option><option value="#economics-trade">Trade profile</option><option value="#economics-food">Food security</option><option value="#economics-flows">Economic flows (38 active)</option><option value="#economics-shadow">Shadow economy: 31% of trade unrecorded</option></select></span></label></div><div class="lk-f3-column"><article class="oc-surface lk-page lk-ledger-page"><section class="lk-ledger-head"><p class="lk-ledger-rating">Moderate</p><p class="lk-ledger-sub lk-i">Comfortable before the insurgency; Moderate while it lasts.</p><p class="lk-ledger-sub">Diversified — broad institutional economic base</p><p class="lk-ledger-sub">It gets about four fifths of what its work could yield.</p><dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade</dt><dd class="lk-fields__value"><span class="lk-ledger-cap">river</span></dd></div></dl><p class="lk-ledger-under lk-i">With a little left over each year, Sanctamagnum gets by on a broad base of trades, and every year people argue over how to spend it.</p></section><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-income">Income sources</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colSpan="2" scope="col">%</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name"><span class="lk-word">Criminal</span> Shadow Economy (untaxed)</span><span class="lk-account__note">Untaxed trade, fencing and theft bring money in here, but it goes to the criminals who run them and the treasury sees none of it.</span></th><td class="lk-account__fig">31</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Market Taxes</span><span class="lk-account__note">District-level duties on specialized goods; a major civic revenue stream across the urban districts.</span></th><td class="lk-account__fig">19</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">River Tolls</span><span class="lk-account__note">Tolls on river traffic, dock fees, and ferry rights.</span></th><td class="lk-account__fig">9</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Guild Fees</span><span class="lk-account__note">Annual licensing fees and fines levied by guild oversight.</span></th><td class="lk-account__fig">8</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Banking Fees</span><span class="lk-account__note">Interest income, currency exchange commissions, and safe deposit charges.</span></th><td class="lk-account__fig">6</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Property Rents</span><span class="lk-account__note">Ground rents on civic-owned buildings, stalls, and residential plots within the walls.</span></th><td class="lk-account__fig">6</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Court Fees &amp; Fines</span><span class="lk-account__note">Filing fees, fines levied on offenders, and fees for notarial and legal certification services.</span></th><td class="lk-account__fig">5</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Fish &amp; Preserved Produce</span><span class="lk-account__note">Fish is sold here, fresh or preserved.</span></th><td class="lk-account__fig">4</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Wool &amp; Textile Trade</span><span class="lk-account__note">Cloth is woven or finished here.</span></th><td class="lk-account__fig">4</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Grain Sales</span></th><td class="lk-account__fig">3</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Spellcasting Services</span><span class="lk-account__note">A busy market for spell services. Identification, augury, message sending, and contract-grade enchanting bring steady coin.</span></th><td class="lk-account__fig">3</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Apothecary &amp; Alchemy</span><span class="lk-account__note">An alchemical trade in reagents, preparations, and curative potions draws customers from surrounding settlements.</span></th><td class="lk-account__fig">2</td></tr></tbody></table></div></div></details><p class="lk-ledger-desk">No one trade earns half of what Sanctamagnum makes, so a bad year in any one of them would hurt without ruining it. Nobody at Sanctamagnum names its biggest trade aloud, because naming it would get someone hurt. In Sanctamagnum&#x27;s dealings, the question of what magic can do comes up again with each new bargain. No amount of work in the country around Sanctamagnum brings up enough clay for what the place does with it: the shortfall is in the land, not in the hands.</p><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-trade">Trade profile</h2></summary><div class="lk-secfold__body"><div class="lk-ledger-lists"><div><div class="lk-roll"><p class="lk-roll__label">Exports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Milled flour</span></li><li class="lk-roll__item"><span>Sacred wood</span></li><li class="lk-roll__item"><span>Ritual components</span></li><li class="lk-roll__item"><span>Medicinal herbs</span></li><li class="lk-roll__item"><span>Alchemical reagents</span></li><li class="lk-roll__item"><span>Wild honey</span></li><li class="lk-roll__item"><span>Furs and pelts</span></li><li class="lk-roll__item"><span>Game meat</span></li><li class="lk-roll__item"><span>Hunting trophies</span></li><li class="lk-roll__item"><span>Spellcasting (minor)</span></li><li class="lk-roll__item"><span>Magical identification</span></li><li class="lk-roll__item"><span>Magical item market</span></li><li class="lk-roll__item"><span>Financial services (letters of credit)</span></li><li class="lk-roll__item"><span>Legal services (contracts, notarial)</span></li><li class="lk-roll__item"><span>Military contract services</span></li><li class="lk-roll__item"><span>Waterborne freight services (cargo, pilotage)</span></li><li class="lk-roll__item"><span>Scholarly services (research access, rare texts)</span></li><li class="lk-roll__item"><span>Alchemical trade (potions, reagents)</span></li></ul></div></div><div><div class="lk-roll"><p class="lk-roll__label">Imports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Clay and raw materials</span><span class="lk-mark">*</span></li><li class="lk-roll__item"><span>Cut stone and masonry</span></li><li class="lk-roll__item"><span>Incense and votive candles</span></li><li class="lk-roll__item"><span>Iron</span></li><li class="lk-roll__item"><span>Luxury materials</span></li><li class="lk-roll__item"><span>Luxury textiles and exotic goods</span></li><li class="lk-roll__item"><span>Paper materials</span></li><li class="lk-roll__item"><span>Precious metal veins</span><span class="lk-mark">*</span></li><li class="lk-roll__item"><span>Raw hides and animal products</span></li><li class="lk-roll__item"><span>Replacement arms and basic equipment</span></li><li class="lk-roll__item"><span>Wool</span></li></ul></div><p class="lk-key"><span class="lk-key__item"><span class="lk-mark lk-mark--key">*</span> Terrain cannot produce</span></p><p class="lk-ledger-line">Needed, and not brought in: salt.</p></div></div><p class="lk-ledger-desk">There is always something going out, and not always the same thing.</p><div class="lk-ledger-part"><div class="lk-roll"><p class="lk-roll__label">Produced locally</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Grain</span></li><li class="lk-roll__item"><span>Flour</span></li><li class="lk-roll__item"><span>Medicinal herbs</span></li><li class="lk-roll__item"><span>Honey</span></li><li class="lk-roll__item"><span>Game meat</span></li><li class="lk-roll__item"><span>Animal hides</span></li><li class="lk-roll__item"><span>Furs and pelts</span></li><li class="lk-roll__item"><span>Leather goods</span></li><li class="lk-roll__item"><span>Baked goods</span></li><li class="lk-roll__item"><span>Herbal remedies</span></li><li class="lk-roll__item"><span>Potions and elixirs</span></li><li class="lk-roll__item"><span>Guild-manufactured goods</span></li><li class="lk-roll__item"><span>Preserved foods</span></li><li class="lk-roll__item"><span>Wild honey</span></li><li class="lk-roll__item"><span>Candles and wax</span></li><li class="lk-roll__item"><span>Religious services</span></li><li class="lk-roll__item"><span>Education (basic)</span></li></ul></div></div></div></details><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-food">Food security</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colSpan="2" scope="col">lbs/day</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Production</span></th><td class="lk-account__fig">10,766</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Imported</span></th><td class="lk-account__fig">6,638</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">By arcane provision</span></th><td class="lk-account__fig">41</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name"><span class="lk-ledger-need">Need</span></span></th><td class="lk-account__fig">17,540</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Short</span></th><td class="lk-account__fig">95</td></tr></tbody></table></div><p class="lk-ledger-line">Sanctamagnum grows about three parts in five of what it needs, and boats bring in nearly all the rest. Arcane provision makes up less than a fifth of what it needs. Between them, nearly every household is fed, and a bad season would leave some of them short.</p><p id="dossier-stores-economy-food-stores" class="lk-ledger-line">Stores: a granary, about nine months of grain.</p><p class="lk-ledger-line">The table is bread from the home fields, with the day&#x27;s catch beside it. Market vendors and shared dining customs make food distribution visibly civic.</p></div></details><p class="lk-ledger-desk">There is enough food in Sanctamagnum, mostly. Portions have got smaller, and people have noticed.</p><p class="lk-ledger-desk">Sanctamagnum grows only part of what it eats; the rest comes in from the farms around it and from trade. Its food comes from more than one source, the grain harvest most of all, and together they do not quite cover what the city eats.</p><details class="lk-secfold"><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-flows">Economic flows (38 active)</h2><span class="lk-pill"><span class="lk-pill__q" aria-label="What this shows" role="img">?</span><span class="lk-pill__tip" role="tooltip">What is made here and what it depends on.</span></span></summary><div class="lk-secfold__body"><p class="lk-ledger-filters"><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="true">All (38)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Issues (14)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Productive (8)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Entrepôt (9)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Services (7)</button></p><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Manufacturing &amp; crafts</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Leatherworking &amp; Cordwaining</span> <span class="lk-word">Vulnerable</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Tanner (established) · Cobbler&#x27;s guild</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Boots and shoes</span><span class="lk-comma__item">Saddles and harness</span><span class="lk-comma__item">Leather armour</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Arcane &amp; magical</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Spellcasting Services</span> <span class="lk-word">Vulnerable</span></p><div class="lk-entry__desc"><p>Contributes to <strong>Spellcasting Services</strong>, 3% of income</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Wizard&#x27;s tower</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Spellcasting (minor)</span><span class="lk-comma__item">Magical identification</span><span class="lk-comma__item">Enchanting services</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Arcane &amp; magical</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Magical Items &amp; Enchanting</span> <span class="lk-word">Vulnerable</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Wizard&#x27;s tower · Enchanter&#x27;s shop · Scroll scribe</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Magical item market</span><span class="lk-comma__item">Weapon enchantment</span><span class="lk-comma__item">Armour warding</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Defense &amp; security</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Standing Garrison</span> <span class="lk-word">Vulnerable</span></p><div class="lk-entry__desc"><p>Law enforcement, patrol and investigation here depend on iron brought in, which a siege, a closed road or a blockade would cut off.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Garrison · Professional city watch</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Defence services</span><span class="lk-comma__item">Weapons training</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Knowledge &amp; information</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Intelligence &amp; Communications</span> <span class="lk-word">Vulnerable</span></p><div class="lk-entry__desc"><p>Research, document copying and sage consultation here depend on paper materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Post relay station · Sage&#x27;s quarter</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Information brokerage</span><span class="lk-comma__item">Long-distance messages</span><span class="lk-comma__item">Intelligence services</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Manufacturing &amp; crafts</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Luxury Goods</span> <span class="lk-word">Vulnerable</span></p><div class="lk-entry__desc"><p>Fine metalwork, armour crafting and weapon commission here depend on metal ore brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Specialized metalworkers · Luxury goods quarter</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Luxury manufactured goods</span><span class="lk-comma__item">Fine metalwork and jewelry</span><span class="lk-comma__item">Extreme luxury goods</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Trade &amp; entrepôt</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Spices &amp; Dyes</span> <span class="lk-word">Vulnerable</span></p><div class="lk-entry__desc"><p>Luxury clothing, fine jewellery and decorative goods here depend on luxury materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Merchant guilds · Luxury goods quarter · Major annual fairs</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Rare spices and exotic dyes</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Trade &amp; entrepôt</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Silk &amp; Luxury Textiles</span> <span class="lk-word">Vulnerable</span></p><div class="lk-entry__desc"><p>Luxury clothing, fine jewellery and decorative goods here depend on luxury materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Luxury goods quarter · Merchant guilds</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Fine textiles</span><span class="lk-comma__item">Luxury manufactured goods</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Trade &amp; entrepôt</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Letters of Credit &amp; Finance</span> <span class="lk-word">Vulnerable</span></p><div class="lk-entry__desc"><p>Currency exchange, loans and letters of credit here depend on precious metals brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Banking houses</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Financial services</span><span class="lk-comma__item">International banking services</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Trade &amp; entrepôt</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Storage &amp; Logistics</span> <span class="lk-word">Vulnerable</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Caravan masters&#x27; exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Cargo handling</span><span class="lk-comma__item">Goods storage</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Trade &amp; entrepôt</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Caravan &amp; Overland Trade</span> <span class="lk-word">Vulnerable</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Caravan masters&#x27; exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Overland cargo transport</span><span class="lk-comma__item">Escorted caravan</span><span class="lk-comma__item">Pack animal hire</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Trade &amp; entrepôt</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Camel Caravan Trade</span> <span class="lk-word">Vulnerable</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Caravan masters&#x27; exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Overland freight revenue</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Defense &amp; security</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Fortifications</span> <span class="lk-word">Vulnerable</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> Stone quarry</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> City walls and gates · Citadel</p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Food security</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Grain &amp; Bread</span> <span class="lk-word">Running</span></p><div class="lk-entry__desc"><p>Contributes to <strong>Grain Sales</strong>, 3% of income</p></div><p class="lk-entry__line"><span class="lk-entry__label">From</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Mills</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Baked goods</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Food security</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Hunting &amp; Trapping</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Tanner (established)</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Game meat</span><span class="lk-comma__item">Furs and pelts</span><span class="lk-comma__item">Hunting trophies</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Food security</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Brewing &amp; Malting</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Cooper</p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Healing &amp; medicine</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Herbalism &amp; Remedies</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> Wild foraging areas</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Apothecary district</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Herbal remedies</span><span class="lk-comma__item">Potions and elixirs</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Manufacturing &amp; crafts</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Leather &amp; Hides</span> <span class="lk-word">Vulnerable</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Tanner (established) · Cobbler&#x27;s guild · Furrier&#x27;s district</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Leather goods</span><span class="lk-comma__item">Guild-manufactured goods</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Manufacturing &amp; crafts</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Food Processing</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Bakers · Butchers</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Baked goods</span><span class="lk-comma__item">Preserved foods</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Manufacturing &amp; crafts</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Beekeeping &amp; Wax</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> Wild foraging areas</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Chandler</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Wild honey</span><span class="lk-comma__item">Candles and wax</span><span class="lk-comma__item">Medicinal honey</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Religion &amp; civic</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Faith &amp; Worship</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Houses of worship · Multiple monasteries · Almshouse</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Religious services</span><span class="lk-comma__item">Education (basic)</span><span class="lk-comma__item">Poor relief</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Trade &amp; entrepôt</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Furs &amp; Pelts</span> <span class="lk-word">Running</span></p><div class="lk-entry__desc"><p class="lk-i">Furs travel from the hunting grounds through trading posts, and the settlements along the route profit from the trade.</p></div><p class="lk-entry__line"><span class="lk-entry__label">From</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Furrier&#x27;s district</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Furs and pelts</span><span class="lk-comma__item">Leather goods</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Trade &amp; entrepôt</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">River Toll</span> <span class="lk-word">Entrepôt</span></p><p class="lk-entry__line"><span class="lk-entry__label">From</span> River traffic</p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Toll bridge · Coaching inn · Customs house</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Transit trade profit</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Criminal economy</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Black market</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Front businesses · Black market</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Contraband goods</span><span class="lk-comma__item">Forged documents</span><span class="lk-comma__item">Fencing stolen goods</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Defense &amp; security</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Adventuring &amp; Escort</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Multiple adventurers&#x27; guilds</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Armed escort</span><span class="lk-comma__item">Monster hunting services</span><span class="lk-comma__item">Dungeon clearance</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Entertainment &amp; culture</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Taverns &amp; Social Life</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Inns and taverns (district) · Public bathhouse</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Lodging</span><span class="lk-comma__item">Meals and drink</span><span class="lk-comma__item">Stabling</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Entertainment &amp; culture</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Performance &amp; Theater</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Bardic college</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Performances</span><span class="lk-comma__item">Music and song</span><span class="lk-comma__item">Musical education</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Healing &amp; medicine</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Almshouse Care</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Almshouse</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Medical treatment</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Knowledge &amp; information</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Maps &amp; Cartography</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Cartographer&#x27;s guild</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">News and information</span><span class="lk-comma__item">Maps and charts</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Knowledge &amp; information</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">News &amp; Public Information</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Cartographer&#x27;s guild</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">News and information</span><span class="lk-comma__item">Broadsheets</span><span class="lk-comma__item">Public proclamations</span></p></p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Religion &amp; civic</div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Law &amp; Governance</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via</span> Multiple courthouses · City hall</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs</span> <p class="lk-comma"><span class="lk-comma__item">Civil disputes</span><span class="lk-comma__item">Criminal trials</span><span class="lk-comma__item">Notary services</span></p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Service economy</span></h3><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Service<span> Export</span></div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Banking &amp; Finance</span> <span class="lk-word">Operational</span></p><div class="lk-entry__desc">Financial services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> banking houses</p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Service<span> Export</span></div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Legal Services</span> <span class="lk-word">Operational</span></p><div class="lk-entry__desc">Legal services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> multiple courthouses</p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Service<span> Export</span></div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Military Contracts</span> <span class="lk-word">Operational</span></p><div class="lk-entry__desc">Armed escort &amp; mercenary hire</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> professional city watch</p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Service<span> Export</span></div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Entertainment &amp; Culture</span> <span class="lk-word">Operational</span></p><div class="lk-entry__desc">Entertainment &amp; cultural tourism</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> bardic college</p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Service<span> Export</span></div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Port Revenue</span> <span class="lk-word">Operational</span></p><div class="lk-entry__desc">Waterborne freight services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> docks/port facilities</p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Service<span> Export</span></div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Scholarly Revenue</span> <span class="lk-word">Operational</span></p><div class="lk-entry__desc">Research &amp; scholarly services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> sage&#x27;s quarter</p></div></section><section class="lk-entry lk-entry--keyed lk-ledger-flow"><div class="lk-entry__key">Service<span> Export</span></div><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Alchemical Trade</span> <span class="lk-word">Operational</span></p><div class="lk-entry__desc">Alchemical products &amp; services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> alchemist quarter</p></div></section></div></details><p class="lk-ledger-desk">Sanctamagnum has the hands for some of its work and not the goods that work starts from, and the hands alone cannot supply them.</p><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-shadow">Shadow economy: 31% of trade unrecorded</h2></summary><div class="lk-secfold__body"><p class="lk-ledger-line lk-i">Goods change hands here in back rooms and after dark, the duty on them goes unpaid, and the stalls that pay their fees lose custom to the ones that do not.</p><div class="lk-roll"><p class="lk-roll__label">Criminal supply chains</p><ul class="lk-roll__list"><li class="lk-roll__item">Black market · Operational</li></ul></div></div></details><p class="lk-ledger-desk">A large share of what Sanctamagnum earns is earned out of sight, and none of it by accident.</p></article></div></div><div class="lk-page lk-page--frame oc-surface lk-frame__foot" data-look-page=""><a class="lk-verb" href="#"><span class="lk-verb__text">Save to Library</span></a><a class="lk-verb lk-verb--launch" href="#"><span class="lk-verb__text">Export PDF</span></a></div></div><script>(function () {
+  var root = document.currentScript.closest('.lk-f3');
+  var q = new URLSearchParams(location.search);
+  if (q.get('form') === 'b') { root.classList.remove('lk-f3--a'); root.classList.add('lk-f3--b'); }
+  if (q.get('list') === 'none') root.classList.add('lk-f3--nolist');
+  var bar = root.querySelector('.lk-bar');
+  var flow = root.querySelector('.lk-f3-jump');
+  var carried = root.querySelector('.lk-f3-barjump');
+  var selects = [].slice.call(root.querySelectorAll('.lk-f3-select'));
+  var links = [].slice.call(root.querySelectorAll('.lk-f3-list a'));
+  if (!selects.length) return;
+  var ids = [].map.call(selects[0].options, function (o) { return o.value.slice(1); });
+  var base = bar.offsetHeight, full = base;
+  if (carried && root.classList.contains('lk-f3--b')) { carried.hidden = false; full = bar.offsetHeight; carried.hidden = true; }
+  // A head is landed on below the bar as it stands when the reader is past the tab's head (form B: with the select in it).
+  function setTop() { root.style.setProperty('--lk-f3-top', Math.max(full, bar.offsetHeight) + 'px'); }
+  function mark(i) {
+    links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    selects.forEach(function (s) { s.selectedIndex = i; });
+  }
+  function current() {
+    var edge = bar.getBoundingClientRect().bottom + 16, i = 0;
+    ids.forEach(function (id, k) { var h = document.getElementById(id); if (h && h.getBoundingClientRect().top <= edge) i = k; });
+    return i;
+  }
+  function carry() {
+    if (!carried) return;
+    var away = root.classList.contains('lk-f3--b') && flow.getBoundingClientRect().bottom < bar.getBoundingClientRect().top + base;
+    if (carried.hidden === away) carried.hidden = !away;
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; carry(); mark(current()); });
+  }
+  function go(id, focus) {
+    var h = document.getElementById(id);
+    if (!h) return;
+    var d = h.closest('details');
+    if (d && !d.open) d.open = true;
+    if (focus) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.lk-f3-list a') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    go(id, false);
+    setTimeout(function () { go(id, true); mark(ids.indexOf(id)); }, 0);
+  });
+  selects.forEach(function (s) {
+    s.addEventListener('change', function () {
+      var id = s.value.slice(1);
+      go(id, false);
+      location.hash = s.value;
+      go(id, true);
+      mark(ids.indexOf(id));
+    });
+  });
+  window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (ids.indexOf(id) > -1) go(id, false); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    var was = carried ? carried.hidden : true;
+    if (carried && root.classList.contains('lk-f3--b')) { carried.hidden = true; base = bar.offsetHeight; carried.hidden = false; full = bar.offsetHeight; carried.hidden = was; }
+    else { base = full = bar.offsetHeight; }
+    setTop(); onScroll();
+  });
+  if (location.hash && ids.indexOf(location.hash.slice(1)) > -1) go(location.hash.slice(1), false);
+  setTop(); carry(); mark(current());
+})();</script></div></div></main>
+</body>
+</html>
