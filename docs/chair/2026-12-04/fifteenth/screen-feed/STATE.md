@@ -44,6 +44,17 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
 - THE FEED CENSUS with its count pin: written beside `(d)` as `(f)` in `tests/security/playerFilesAtRest.test.js`, NOT
   committed: 12 rows over the players' surfaces; 3 through the leaf, 7 that read no feed text a players' audience sees
   (each with its reason checked in code), 2 not through the leaf, sent to the chair with executed plants, rulings awaited.
-- Bytes (the chunk carrying the screen, raw and gzip; first paint).
+- BYTES, MEASURED (2026-12-06 00:3x UTC; `vite build` at cc0d8157 and at this tree into scratch; gzip by node's
+  zlib default), raw/gzip, cc0d8157 -> here. No stored budget reads any of these figures (the repository's size
+  baseline counts lines, kept by the lint gate); none refreshed.
+  | chunk | cc0d8157 | here |
+  |---|---|---|
+  | DmScreen (carries the screen) | 30007/10535 | 30708/10679 |
+  | ChroniclersLetterPanel | 12243/4821 | 12678/4980 |
+  | playersFeedAtRest (new shared chunk, split out of the Player Book's) | - | 1356/746 |
+  | generateWorldBook | 16764/7058 | 15610/6533 |
+  | first paint (index.html's 9 files) | 1236272/394509 | 1236405/394596 |
+  First paint moves +133/+87 in the entry only: the preload map names the new shared chunk; no code of the leaf is
+  in first paint. Eight other lazy chunks move by under 600 raw each (import maps and hashes).
 - Gates, each whole, one at a time, reds by name against cc0d8157: `tests/security`, `tests/lint`, the screen's ui
   tests, the Letter's tests.
