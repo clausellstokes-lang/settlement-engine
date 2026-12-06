@@ -8,7 +8,7 @@ rules on each step.
 ## How to start (any account, any model)
 
 1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then the last three rounds of
-   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-114 and after, on this
+   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-115 and after, on this
    branch, `lane/chair-2026-11-08`). Section 1 of that record holds the owner's words that govern.
 2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair, which he was sent in chat (its last
    section is 17). It holds what a public file must not say (rule 13): the readers' findings by path and example,
@@ -105,6 +105,7 @@ override is not used for this release. The order is the owner's alone.
 | `lane/site-words-3-2026-12-06` | c342fc91bf | SITE-WORDS 3 CLOSED with `SITE-WORDS 3 STOP 2` (W-100): the Guide's rest, the sign-in pages, four mails; filed on the record | THE OWNER'S VETO on `words/RULED-3.md` |
 | `lane/site-words-4-2026-12-06` | b2ada0abfb | SITE-WORDS 4 CLOSED with `SITE-WORDS 4 STOP unit 2` (W-102): the census of every pledge, and the Account page's head, errors, data section and four mails; filed on the record | THE OWNER'S VETO on `words/RULED-4.md`, the promises ruling |
 | `lane/site-words-5-2026-12-06` | ecb8c17c7f | SITE-WORDS 5 CLOSED with `SITE-WORDS 5 BUILT` (W-114): the legal read of the Terms and Privacy, accuracy only, tables only; filed on the record | THE OWNER'S VETO on `words/RULED-5.md`, and on the rows ruled by message (the private hand-over, section 17). SITE-WORDS 6 takes the Account page's rest on a branch of its own |
+| `lane/site-words-6-2026-12-06` | 3800ceac6c | SITE-WORDS 6 SEATED (W-115): the Account page's rest, the privacy panel with `words/RULED-5.md` binding, the traces owed; tables only | its closing word `SITE-WORDS 6 BUILT <sha>` or `SITE-WORDS 6 STOP <part>`; the chair rules it (`words/RULED-6.md`); then the Library, one seat at a time |
 | `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
@@ -189,7 +190,7 @@ Where it stands:
   lawyer; the file he reads is `words/RULED-5.md` (eight sentences ruled in the file; the frame's banner that
   says the pages are not yet reviewed legal text STAYS; the rows where the code does a thing the Privacy page
   does not say are ruled by message, in the private hand-over's section 17; the chair's row D15 of `RULED-4.md`
-  is WITHDRAWN there). Then SITE-WORDS 6, the Account page's rest with `RULED-5.md`'s section 5 binding, then
+  is WITHDRAWN there). SITE-WORDS 6 IS SEATED (W-115): the Account page's rest with `RULED-5.md`'s section 5 binding. Then
   the Library, the Realm, the DM Screen and the rest, one seat at a time. A later builder applies
   what he passes with the pins, in the next release by the chair's advice; whether a words-only cure of the
   lines that say more than the product does rides earlier is his call.

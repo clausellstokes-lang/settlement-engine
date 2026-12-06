@@ -2826,3 +2826,11 @@ background of what the text is in front of".
     rows, 3 hold.
   - NEXT, one words seat at a time: SITE-WORDS 6, the Account page's rest, with RULED-5's section 5 binding on
     the privacy panel's lines.
+- **W-115 SITE-WORDS 6 SEATED (19:03 UTC): THE ACCOUNT PAGE'S REST.** `lane/site-words-6-2026-12-06`, cut from the record
+  at 3800ceac6c. One unit in five parts: the privacy panel line by line, with `words/RULED-5.md`'s rows binding; the
+  traces owed (the picture's upload, the mails sent whatever the settings, the recovery question, the campaign
+  delete path, and About's line on what a map is drawn from); the rest of the page in page order; every line of the
+  page that speaks of deletion; the measure and the pins. Tables only (`words/PAGE-account-3.md`,
+  `words/STATE-6.md`). A row where the code keeps a thing a printed line says is removed, or collects a thing a line
+  does not say, comes back by message and not in the pushed table. Its closing word: `SITE-WORDS 6 BUILT <sha>` or
+  `SITE-WORDS 6 STOP <part>`.
