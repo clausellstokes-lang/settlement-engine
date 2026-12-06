@@ -237,7 +237,12 @@ describe('launch lock: PricingMomentCard', () => {
   });
 
   test('the gold Sign in to unlock CTA stays live with no pill', () => {
-    setStore({ activePricingMoment: { headline: 'Headline', body: 'Body', reason: 'signup_unlock' } });
+    // The gold sign-in CTA is drawn for a visitor with no account; a signed-in account is
+    // offered the upgrade instead (site defects B, P5). So this reader is signed out.
+    setStore({
+      auth: { user: null, tier: 'anon', isFounder: false, displayName: '', loading: false },
+      activePricingMoment: { headline: 'Headline', body: 'Body', reason: 'signup_unlock' },
+    });
     render(<PricingMomentCard />);
     // The exact name proves no pill words ride on the sign-in CTA.
     const cta = screen.getByRole('button', { name: /^Sign in to unlock$/ });
