@@ -56,5 +56,13 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
   | first paint (index.html's 9 files) | 1236272/394509 | 1236405/394596 |
   First paint moves +133/+87 in the entry only: the preload map names the new shared chunk; no code of the leaf is
   in first paint. Eight other lazy chunks move by under 600 raw each (import maps and hashes).
-- Gates, each whole, one at a time, reds by name against cc0d8157: `tests/security`, `tests/lint`, the screen's ui
-  tests, the Letter's tests.
+- GATES, RUN (2026-12-06, each whole, one at a time, through `sh scripts/gate-tail.sh`; the tree carried the
+  uncommitted census `(f)`), reds by name against cc0d8157:
+  | gate | cc0d8157 | here |
+  |---|---|---|
+  | `tests/security` | 2345 passed, 0 red | 2353 passed, 2 red: the export test's whole-file arm (red by the chair's ruling, owed by the projection's cure) and the census `(f)` (2 rows awaiting rulings) |
+  | `tests/lint` | 35 red | the same 35 by name; none of their messages names a file of this lane |
+  | the screen's ui tests (`tests/ui/dmScreenWizardNewsPrivacy.test.jsx`, `tests/ui/oracleRemoved.test.jsx`) | 3 passed | 3 passed |
+  | the Letter's tests (`tests/domain/chroniclersLetter.test.js`, `tests/property/chroniclersLetterGolden.test.js`, `tests/components/chroniclersLetterSpanWords.test.jsx`, `tests/simulation/narrativeParity.test.js`) | 35 passed | 35 passed |
+- NEXT: the census, on the chair's rulings for its two rows; the ruling on the whole-file arm's shared-name shape; then
+  `SCREEN-FEED BUILT <sha>` with the whole-file arm the only red, by name.
