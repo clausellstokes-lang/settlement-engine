@@ -2890,3 +2890,100 @@ background of what the text is in front of".
     host, then a redeploy. The particulars are by message.
   - FACT 7 OF W-116 is answered by this read (by message).
   - NAMED FOR THE DEFECTS SEAT, by message: the public script carries only the settings the client reads.
+
+### The tenth round: two builders closed and ruled, one successor and two readers seated (19:36 UTC on 2026-12-06)
+
+- **W-118 FEED-CURE 3 CLOSED at 90bd07a94e with `FEED-CURE 3 STOP C4` at its context line (19:11 UTC by its commit). RULED. FEED-CURE 4 seated on the branch (19:31 UTC).**
+  - READ BY THE CHAIR: its final message, its state file whole, the four product files' changes whole, the two
+    new tests whole and the walker's new arm.
+  - ACCEPTED AS BUILT, subject to their reader (R17b):
+    - M, EVERY MAKER OF A PLAYERS' THING OUTSIDE A PAGE TAKES THE PLAYERS' RECORD AT REST (d373a01bed). The two
+      makers, one call each; the DM's branch of each is untouched (CONFIRMED by the chair's read). Measured
+      first: every call of the one projection in `src`, each with who hands it its record; and the record at
+      rest of a record at rest is itself, byte for byte, on 12 of 12 births. Red first (2 of 4 on the parent),
+      green; both makers' player and public outputs equal the page at rest byte for byte on 12 of 12; the DM's
+      faces identical by hash, 12 of 12; plants #178 and #179.
+    - P, THE OWNER'S PLAYER VIEW SEARCHES AND LINKS WHAT A PLAYER WOULD (02df105403). In the owner's player view
+      the search and the mention index read the record at rest. A players' page keeps its own projection of
+      the record it serves: a share whose owner moved its veil would otherwise be hidden again. TRACED BY THE
+      CHAIR: the dossier container has three mounts, and only the owner's own screens reach the new branch
+      (the players' page mounts read-only with no save id, which sets the page's flag). Red first (2 of 4),
+      green; the mention index equals the page's on 18 of 18 records; the owner's own search and the page's,
+      identical by hash on 18 of 18; plants #181 and #182.
+    - W, A WALKER HOLDS THE RULE (b489c9bdbe): arm (g) of `tests/security/playerFilesAtRest.test.js`. Every call
+      of the projection outside the one function is listed with its reason, its count and the line that proves
+      it (seven files); plant #180.
+  - THE CHAIR'S OWN FINDING ON THE WALKER, RULED INTO THE NEXT UNIT (W2): it counts calls, and a walker of this
+    rule counts every reference. THE GUARANTEE: outside the definition and the one function, the projection's
+    name appears in code only in a listed file, as many times as listed, whatever the form. Particulars by
+    message.
+  - ITS THREE QUESTIONS, RULED.
+    1. THE SCENE'S STORED GOLDEN (`tests/property/townCartographyDormancyGolden`) is green on the seat's parent
+       and red on its tip: its player and public rows move because the scene now compiles from the record at
+       rest; its DM rows hold. ONE CAUSE, and the cause is the reader's amend (W-96), so the golden has to
+       move. NAMED FOR THE OWNER on the signing list; NOT re-recorded. FEED-CURE 4 proves the one cause at M's
+       own commit and says what of a compiled manifest moved. No surface reaches either maker today, so
+       nothing a visitor sees moves.
+    2. P's TWO RESIDUES STAND AS NAMED. Both are on the owner's own screen and show a player nothing. The first
+       (the search's callers hand the owner's print copy) leaves this release's line with C4, below. The second
+       is a ruled design (CTR9, CTR11).
+    3. THE INLINE COMPOSITION in `publicProseCompose.js` STANDS: arm (g) pins its expression to the one
+       function's. The stamp is a persisted shape and is not re-made for neatness in this release.
+  - C4 LEAVES THIS RELEASE'S LINE, RULED (W-105 had it as a part of this lane). It is the owner's own preview
+    on a long log printing an entry the page does not. The page prints less, which is the safe way, and nothing
+    a player reads changes. With P's first residue it is THE PREVIEW'S FIDELITY, a row for after the release.
+  - ITS GATES: `tests/security` 206 files, 2,610 passed, 1 skipped, 1 red (the map share's planted arm, a
+    timeout under the whole directory's load; alone 4 of 4). `tests/lint` 23 red in 11 files, its own red
+    cured; parity with its parent is PLAUSIBLE (counts compared, not run there). The 16 files that name a
+    changed module: 2 red (`safetyReaderBytes`, red on the parent too; the scene's golden, its own). NOT READ:
+    `tests/domain` whole (the platform stopped the run at its limit) and the build's byte ceilings.
+  - FEED-CURE 4, ONE UNIT: G, the owed gates (`tests/domain` in four shards; the build's ceilings by name on
+    parent and tip; `tests/lint` executed on the parent); D, the golden's one cause and what moved; W2; H, a
+    hidden house in any form, measured, which stops if anything is found. It changes no file under `src`, so
+    the reader reads at 90bd07a94e while it works. Its closing word: `FEED-CURE 4 BUILT <sha>` or
+    `FEED-CURE 4 STOP <part>`.
+  - THE TIMEOUT, FOR THE JOINER: the map share's planted arm times out under the whole directory's load on
+    three seats' runs and passes alone. At the join that arm's limit is set from its measured time under load,
+    in the join's own commit, named. A known red that is waved through teaches the gate nothing.
+  - Its figures of what the makers carried before the cure are by message (the private hand-over, 17g).
+- **W-119 SHARE 3 CLOSED at fdf90360b0 with `SHARE 3 BUILT` (19:22 UTC by its commit; the code's tip 61abc959d3). RULED.**
+  - READ BY THE CHAIR: its final message, its state section whole, the four product files' changes whole.
+  - ACCEPTED AS BUILT, subject to its re-read (R17c): THE AMEND OF GUARANTEE 3 (W-106). For any stored row, on
+    either road, no save id is printed where a settlement is named. ONE predicate (a text is an id, not a name)
+    is refused wherever a name is held or looked up; ONE helper reads the stored digest (each id replaced by
+    the name the page holds; a digest still holding an id is not printed), and both prints of the digest read
+    through it, held by a scan. Red first (7 of 11 on the parent), 11 of 11 green. The cured editor's pages are
+    identical by hash before and after, 16 of 16. Plants #162 (in the sweep) and #163 to #167 (by hand), each
+    red and restored byte for byte. THE PIN: a trade war constructed as the pulse writes one; no page names a
+    thing a member's record hides; the buyer and the winner print by held names or the panel's own fallback
+    words. No stored shape, no server and no printed word changed.
+  - ITS JUDGMENT, ACCEPTED (the owner may veto): the predicate refuses a text that holds an id's head anywhere,
+    not only a text that is exactly an id. It fails closed: a real name of that shape prints as the panel's
+    fallback words. The re-read measures that cost.
+  - A CORRECTION TO THE CHAIR'S BRIEF, by the seat's reading: the campaigns detail's digest does not pass the
+    sanitizer the brief named. The chair's reading that it is printed as stored was right.
+  - A BREACH OF RULE 13 BY THE SEAT, NAMED BY IT AND REPAIRED BY IT WITHIN MINUTES. One of its state commits
+    said more than the guarantee form allows; its next commit restored the form. The earlier commit stays in
+    the branch's history. ASSESSED BY THE CHAIR, having read both commits: no withheld thing is reached by what
+    it says. THE CHAIR'S ADVICE STANDS: no branch's history is rewritten for it, and the release's deploy ends
+    what it describes. Rewriting a branch's history is the owner's alone. FROM HERE every brief tells a seat to
+    read its own diff before each push for anything beyond the guarantee form.
+  - ITS GATES: `tests/security` 205 files, 2,615 tests, 2 red (the census arm the feed lane cures; the same
+    timeout, 4 of 4 alone). `tests/lint` 22 red in 11 files, each red on its base with the same count. The 14
+    files that import a touched file: 130 of 132, the two reds known. NOT RUN: `tests/components`,
+    `tests/domain` and `tests/ops` whole.
+  - NAMED BY IT, NOT THIS UNIT: the panel's chronicle headlines and the pantheon's deity names are product
+    text too. The re-read is asked whether either road prints a headline from a stored row.
+- **W-120 TWO READERS SEATED, ONE READ EACH (W-106), each on a branch of its own cut from the last reader's tip 7b7ec0973a.**
+  - READER CLOSE 13 (19:36 UTC), `lane/reader-close-j-2026-12-06`: R17b, THE FEED LANE AT 90bd07a94e, four
+    guarantees in this order: a brief, a slice or a bloc made for players names no hidden member in any form
+    (with the chair's question: a hidden house and a withheld title in the forms an identifier gives a name);
+    every maker of a players' thing outside a page takes the record at rest, and a walker holds it (the reader
+    wires both makers itself and searches the compiled bytes); the owner's player view reads what a player
+    would; the census sees every reader. Its word: `R17b STANDS`, `AMEND` or `REFUSE` for each.
+  - READER CLOSE 14 (19:39 UTC), `lane/reader-close-k-2026-12-06`: R17c, THE MAP SHARE'S AMEND AT fdf90360b0: guarantee 3
+    as amended and the trade war's pin, with five questions of the chair (a print that does not read through
+    the helper; a stored chronicle section; what bounds a stored row and the pages' time; the cured editor's
+    pages unmoved; the cost of the fail-closed reading). Its word: `R17c STANDS`, `AMEND` or `REFUSE`.
+  - STILL OWED TO A READER: R16 (the server's lane, when unit F closes); the figures' unit 6 (when FIGURES 6
+    closes).
