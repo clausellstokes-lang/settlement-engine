@@ -1,9 +1,20 @@
 /**
- * organicSectionList.test.jsx — F3, THE SECTION LIST (a sample for the owner, DOSSIER-LOOK 5, 2026-12-06). The laws R1 to R9
- * of the chair's order, each a test, on the three F3 pages rendered fresh from the registry (the
- * committed docs/samples/organic-craft/look-f3-economics-*.html are held byte-equal to that render by organicSamples) and on the device (samples/look/LookSectionList.jsx, its sheet
+ * organicSectionList.test.jsx — F3, THE SECTION LIST, its SECOND CUT (a sample for the owner; DOSSIER-LOOK 5's first cut,
+ * DOSSIER-LOOK 6's second, 2026-12-06, to the sixteenth chair's rulings under the owner's deferral). The laws R1 to R11,
+ * each a test, on the F3 pages rendered fresh from the registry (the committed docs/samples/organic-craft/look-f3-*.html
+ * are held byte-equal to that render by organicSamples) and on the device (samples/look/LookSectionList.jsx, its sheet
  * look-f3.css). The page's behaviour (R4 to R6) is run in jsdom with the page's own inline script, the heads' places stubbed.
- * Sample-side only: the live Economics tab is not touched; the proving ledger only gained ids on its heads.
+ *
+ * LAWS THE RULINGS CHANGED, old -> new:
+ *  R1 "the entries are the printed heads, in their own words" -> "an entry is the head's NAME WITHOUT ITS FIGURE" (ruling b).
+ *  R3 "pinned under the dossier's bar (the bar sticky)" -> "the bar is not pinned; the list pins by itself under the site's
+ *     header" (ruling c).
+ *  R4 "form A ink and weight; form B a rule to the sheet's edge (?form=b)" -> "form A alone" (ruling a).
+ *  R5 "form B carries the select in the pinned bar" -> "one row at the tab's head that alone docks under the site's header,
+ *     opaque, one hairline, a head landing whole below it; nothing in the bar" (ruling d).
+ *  R9 "the thorp prints the list; ?list=none shows the sheet without it" -> "THE RULE OF FOUR: a list only with four section
+ *     heads or more" (ruling e).
+ *  New: R10 the site's header in one custom property (ruling c); R11 the rule is general, over every look tab (ruling f).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -11,14 +22,18 @@ import { resolve, join } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
-import { headsOf, JUMP_LABEL } from '../../src/components/organic/samples/look/LookSectionList.jsx';
+import { headsOf, entriesOf, JUMP_LABEL, LIST_MIN } from '../../src/components/organic/samples/look/LookSectionList.jsx';
+import { LEDGER_HEADS } from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const CSS = readFileSync(resolve(process.cwd(), 'src/components/organic/samples/look/look-f3.css'), 'utf-8');
 // Each page rendered fresh from the registry (the committed fixture is held byte-equal to this render by organicSamples).
 const page = (id) => `<!doctype html><html lang="en"><body>${renderToStaticMarkup(LOOK_SAMPLES.find((s) => s.id === id).render())}</body></html>`;
-const F3 = ['look-f3-economics-city', 'look-f3-economics-thorp', 'look-f3-economics-players-city'];
-const F2_OF = { 'look-f3-economics-city': 'look-f2-economics-city', 'look-f3-economics-thorp': 'look-f2-economics-thorp', 'look-f3-economics-players-city': 'look-f2-economics-players-city' };
+const F3 = ['look-f3-economics-city', 'look-f3-economics-thorp', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp'];
+const LISTED = ['look-f3-economics-city', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp'];
+/** The look page whose main page each F3 column is, byte for byte. */
+const SOURCE = { 'look-f3-economics-city': 'look-f2-economics-city', 'look-f3-economics-thorp': 'look-f2-economics-thorp', 'look-f3-economics-players-city': 'look-f2-economics-players-city', 'look-f3-overview-city': 'look-overview-city', 'look-f3-overview-thorp': 'look-overview-thorp' };
 
 /** The page's parts, read from its markup with a DOM (no script run). */
 function partsOf(id) {
@@ -29,23 +44,24 @@ function partsOf(id) {
   return { doc, column, printed, entries };
 }
 
-/** The page run with its own script, at an address; `places` stubs each head's top (by id) and the select's foot. */
-function run(id, { query = '', places = {}, flowBottom = 500 } = {}) {
-  const dom = new JSDOM(page(id), { runScripts: 'dangerously', pretendToBeVisual: true, url: `http://sample.invalid/${id}.html${query}` });
+/** The page run with its own script; `places` stubs each head's top (by id); the site's band is 41 px tall. */
+function run(id, { places = {} } = {}) {
+  const dom = new JSDOM(page(id), { runScripts: 'dangerously', pretendToBeVisual: true, url: `http://sample.invalid/${id}.html` });
   const { window } = dom;
   const rect = (top, h = 20) => ({ top, bottom: top + h, left: 0, right: 0, width: 0, height: h, x: 0, y: top });
   window.HTMLElement.prototype.getBoundingClientRect = function () {
     if (this.id && this.id in places) return rect(places[this.id]);
-    if (this.classList.contains('lk-f3-jump')) return rect(flowBottom - 40, 40);
+    if (this.classList.contains('lk-f3-site')) return rect(0, 41);
     return rect(0, 0);
   };
   window.dispatchEvent(new window.Event('scroll')); // the places are known from here on
   return dom;
 }
 const frame = (window) => new Promise((r) => window.requestAnimationFrame(() => setTimeout(r, 0)));
+const block = (sel) => { const m = CSS.match(new RegExp(`(^|\\n)\\s*${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`)); return m ? m[2] : null; };
 
-describe('F3 · the section list (sample pages only)', () => {
-  it('the three F3 pages are registered, each with its stylesheet and its index note', () => {
+describe('F3 · the section list, second cut (sample pages only)', () => {
+  it('the five F3 pages are registered, each with its stylesheet and its index note', () => {
     const f3 = LOOK_SAMPLES.filter((s) => s.id.startsWith('look-f3-'));
     expect(f3.map((s) => s.id)).toEqual(F3);
     for (const s of f3) {
@@ -54,19 +70,28 @@ describe('F3 · the section list (sample pages only)', () => {
     }
   });
 
-  it('R1 · the entries are the printed heads, in page order, in their own words, one level; the list adds no other words', () => {
-    for (const id of F3) {
+  it('R1 · an entry is the head\'s name without its figure, from the code\'s own name where it holds one; page order, one level', () => {
+    expect(partsOf('look-f3-economics-city').entries.map((e) => e.words)).toEqual(['Income sources', 'Trade profile', 'Food security', 'Economic flows', 'Shadow economy']);
+    expect(partsOf('look-f3-overview-city').entries.map((e) => e.words)).toEqual(['The place', 'Systems Health', 'Tensions & Conflicts', 'Settlement Origin']);
+    for (const id of LISTED) {
       const { doc, printed, entries } = partsOf(id);
-      expect(printed.length, id).toBeGreaterThan(0);
-      expect(entries.map((e) => e.words), id).toEqual(printed.map((h) => h.words));
+      expect(entries.map((e) => e.href), id).toEqual(printed.map((h) => `#${h.id}`));
+      entries.forEach((e, i) => {
+        expect(printed[i].words.startsWith(e.words), `${id}: "${e.words}" is not the name "${printed[i].words}" prints`).toBe(true);
+        expect(e.words, `${id}: an entry carries a figure`).not.toMatch(/\d|:|\(/); // anchored: the entries are asserted equal to their names above
+        if (id.includes('economics')) expect(e.words).toBe(headIn(LEDGER_HEADS[e.href.slice(1)])); // the ledger's own name
+      });
       expect(doc.querySelectorAll('nav.lk-f3-list ol ol, nav.lk-f3-list ul').length, id).toBe(0);
-      expect(doc.querySelector('nav.lk-f3-list').textContent, id).toBe(printed.map((h) => h.words).join(''));
-      for (const jump of doc.querySelectorAll('.lk-f3-jump, .lk-f3-barjump')) {
-        expect(jump.querySelector('label .lk-f3-jump__label').textContent).toBe(JUMP_LABEL);
-        expect([...jump.querySelectorAll('option')].map((o) => o.textContent), id).toEqual(printed.map((h) => h.words));
-        expect(jump.textContent).toBe(JUMP_LABEL + printed.map((h) => h.words).join(''));
-      }
+      expect(doc.querySelector('nav.lk-f3-list').textContent, id).toBe(entries.map((e) => e.words).join(''));
+      const jumps = doc.querySelectorAll('.lk-f3-jump');
+      expect(jumps.length, id).toBe(1);
+      expect(jumps[0].querySelector('label .lk-f3-jump__label').textContent).toBe(JUMP_LABEL);
+      expect([...jumps[0].querySelectorAll('option')].map((o) => o.textContent), id).toEqual(entries.map((e) => e.words));
+      expect(jumps[0].textContent).toBe(JUMP_LABEL + entries.map((e) => e.words).join(''));
     }
+    // The flows' and the shadow's printed heads carry a figure; their entries are the names alone.
+    const city = partsOf('look-f3-economics-city').printed.map((h) => h.words);
+    expect(city.filter((w) => /\d/.test(w))).toEqual([expect.stringMatching(/^Economic flows \(\d+ active\)$/), expect.stringMatching(/^Shadow economy: \d+% of trade unrecorded$/)]);
     expect(JUMP_LABEL).toBe('Jump to'); // the one new wording, on the owner's veto list
   });
 
@@ -78,69 +103,72 @@ describe('F3 · the section list (sample pages only)', () => {
     expect(players.doc.getElementById('economics-shadow')).toBeNull();
     for (const id of F3) {
       const { doc, column, entries, printed } = partsOf(id);
-      expect(entries.map((e) => e.href), id).toEqual(printed.map((h) => `#${h.id}`));
+      if (LISTED.includes(id)) expect(entries.map((e) => e.href), id).toEqual(printed.map((h) => `#${h.id}`));
       for (const e of entries) expect(doc.querySelectorAll(`[id="${e.href.slice(1)}"]`).length, `${id} ${e.href}`).toBe(1);
-      // The list is read from the ledger's own markup (headsOf), and the column is the F2 page's ledger, byte for byte.
-      expect(headsOf(column.innerHTML).map((h) => h.words)).toEqual(printed.map((h) => h.words));
-      const f2 = new JSDOM(page(F2_OF[id])).window.document.querySelector('.lk-ledger-page').outerHTML;
-      expect(column.innerHTML, `${id}: the column is not the F2 ledger`).toBe(f2);
+      // The list is read from the page's own markup (headsOf), and the column is the tab's own look page, byte for byte.
+      expect(headsOf(column.innerHTML).map((h) => h.id)).toEqual(printed.map((h) => h.id));
+      const src = new JSDOM(page(SOURCE[id])).window.document.querySelector('.lk-ledger-page, [data-look-page="main"]').outerHTML;
+      expect(column.innerHTML, `${id}: the column is not ${SOURCE[id]}'s page`).toBe(src);
     }
   });
 
-  it('R3 · desk: the list in the margin, pinned under the bar; the margin is kept with no list, so the column stands in place', () => {
+  it('R3 · desk: the list in the margin pins by itself under the site\'s header; the dossier\'s bar is not pinned; the margin is kept', () => {
     const desk = CSS.slice(CSS.indexOf('@media (min-width: 60rem)'));
     expect(desk).toMatch(/\.lk-f3-sheet \{[^}]*display: grid; grid-template-columns: var\(--lk-f3-margin\) minmax\(0, 1fr\);/);
-    expect(desk).toMatch(/\.lk-f3-list \{[^}]*position: sticky; top: var\(--lk-f3-top, 4\.5rem\);/);
+    expect(desk).toMatch(/\.lk-f3-list \{[^}]*position: sticky; top: var\(--lk-site-header\);/);
     expect(desk).toMatch(/\.lk-f3-column \{ grid-column: 2;/);
-    expect(CSS).toMatch(/\.lk-f3 \.lk-bar \{ position: sticky; top: 0;/);
-    const noList = CSS.split('\n').filter((l) => l.includes('.lk-f3--nolist'));
-    expect(noList).toEqual(['.lk-f3--nolist .lk-f3-list, .lk-f3--nolist .lk-f3-jump, .lk-f3--nolist .lk-f3-barjump { display: none; }']);
+    // anchored: the same sheet's selectors are read whole; its list, row and band rules are asserted present above and below
+    expect(CSS).not.toMatch(/\.lk-bar/); // nothing in this sheet reaches the dossier's bar: it stands unpinned, as live
+    const { doc } = partsOf('look-f3-economics-thorp'); // three heads: no list, the margin still there (the grid's first column)
+    expect(doc.querySelector('.lk-f3-sheet > .lk-f3-column')).not.toBeNull();
+    expect(doc.querySelectorAll('nav.lk-f3-list, .lk-f3-jump, script').length).toBe(0);
   });
 
-  it('R4 · the current section is marked as the reader scrolls (form A ink and weight; form B the bookmark rule)', async () => {
+  it('R4 · the current section\'s entry is marked as the reader scrolls, in the names\' ink, bold (the one form)', async () => {
     const dom = run('look-f3-economics-city', { places: { 'economics-income': -900, 'economics-trade': -300, 'economics-food': 400, 'economics-flows': 900, 'economics-shadow': 1300 } });
     const { window } = dom; const doc = window.document;
     await frame(window);
     const current = () => [...doc.querySelectorAll('nav.lk-f3-list a[aria-current]')].map((a) => a.getAttribute('href'));
     expect(current()).toEqual(['#economics-trade']);
-    expect(doc.querySelector('#lk-f3-jump-flow').value).toBe('#economics-trade');
+    expect(doc.querySelector('#lk-f3-jump').value).toBe('#economics-trade');
     window.HTMLElement.prototype.getBoundingClientRect = function () {
-      const top = { 'economics-income': -1500, 'economics-trade': -900, 'economics-food': -50, 'economics-flows': 10, 'economics-shadow': 900 }[this.id] ?? 0;
+      if (this.classList.contains('lk-f3-site')) return { top: 0, bottom: 41 };
+      const top = { 'economics-income': -1500, 'economics-trade': -900, 'economics-food': -50, 'economics-flows': 50, 'economics-shadow': 900 }[this.id] ?? 0;
       return { top, bottom: top + (this.id ? 20 : 0) };
     };
     window.dispatchEvent(new window.Event('scroll'));
     await frame(window);
-    expect(current()).toEqual(['#economics-flows']);
-    expect(doc.querySelector('#lk-f3-jump-bar').value).toBe('#economics-flows');
-    // The two forms, and nothing else: no colour but the page's inks, no rubric, no stripe, pill, icon, rounding or shadow.
-    expect(CSS).toContain('.lk-f3--a .lk-f3-list a[aria-current] { color: var(--_ink); font-weight: 700; }');
-    expect(CSS).toMatch(/\.lk-f3--b \.lk-f3-list a\[aria-current\]::before \{[^}]*border-top: 1px solid var\(--_ink-strong\);/);
-    // anchored: the same sheet is read whole; its two marks (the ink and the rule) are asserted present on the lines above
-    expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|--_rubric|border-left|box-shadow: (?!none)|border-radius: (?!0)/i);
-    expect(doc.querySelector('.lk-f3').classList.contains('lk-f3--a')).toBe(true);
-    const b = run('look-f3-economics-city', { query: '?form=b' }).window.document.querySelector('.lk-f3');
-    expect([b.classList.contains('lk-f3--b'), b.classList.contains('lk-f3--a')]).toEqual([true, false]);
+    expect(current()).toEqual(['#economics-flows']); // 50 px is at or above the edge: the band's foot and 16 px
+    expect(doc.querySelector('#lk-f3-jump').value).toBe('#economics-flows');
+    expect(block('.lk-f3-list a[aria-current]')).toBe(' color: var(--_ink); font-weight: 700; ');
+    // anchored: the same sheet is read whole; its one mark (the ink and the weight) is asserted present on the line above
+    expect(CSS).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|--_rubric|border-left|::before|--b\b|form=b|box-shadow: (?!none)|border-radius: (?!0)/i);
+    expect(doc.querySelector('.lk-f3').className).toBe('lk-f3'); // one form: no form class, no address switch
   });
 
-  it('R5 · below the desk nothing floats: one native select in the flow (A); the same carried in the pinned bar once the head is gone (B)', async () => {
-    const { doc } = partsOf('look-f3-economics-city');
-    expect(doc.querySelectorAll('.lk-f3-jump select').length).toBe(1);
-    expect(doc.querySelector('.lk-f3-jump').closest('.lk-bar')).toBeNull();
-    expect(doc.querySelector('.lk-f3-barjump').closest('.lk-bar')).not.toBeNull();
-    expect(doc.querySelector('.lk-f3-barjump').hasAttribute('hidden')).toBe(true);
-    // anchored: the same sheet's positions are live; its two sticky ones are counted on the next line
+  it('R5 · below the desk: one "Jump to" row at the tab\'s head docks alone under the site\'s header, opaque, one hairline; a head lands below it', () => {
+    for (const id of LISTED) {
+      const { doc } = partsOf(id);
+      expect(doc.querySelectorAll('select').length, id).toBe(1);
+      const row = doc.querySelector('.lk-f3-jump');
+      expect(row.closest('.lk-bar'), id).toBeNull();
+      expect(row.nextElementSibling.className, id).toBe('lk-f3-column'); // at the head of the tab, in the flow
+      expect(doc.querySelectorAll('.lk-bar select, .lk-bar .lk-f3-jump').length, id).toBe(0);
+    }
+    const r = block('.lk-f3-jump');
+    expect(r).toMatch(/position: sticky; top: var\(--lk-site-header\);/);
+    expect(r).toMatch(/height: var\(--lk-f3-row\);/);
+    expect(r).toMatch(/background-color: var\(--_ground\);/); // opaque: the sheet's ground, so it docks over no text
+    expect(r).toMatch(/border-bottom: 1px solid var\(--_hairline\);/); // one hairline under it
+    expect(block('.lk-f3-select')).toMatch(/border: 0;/); // the row's hairline is the only line
+    expect(block('.lk-f3 .lk-sechead__text')).toMatch(/scroll-margin-top: calc\(var\(--lk-site-header\) \+ var\(--lk-f3-row\) \+ 0\.75rem\);/);
+    // anchored: the same sheet's positions are live; its three sticky ones are counted on the next line
     expect(CSS).not.toMatch(/position: fixed/);
-    expect(CSS.match(/position: sticky/g)).toHaveLength(2); // the dossier's bar, and the desk list
-    const a = run('look-f3-economics-city', { flowBottom: -10 }); await frame(a.window);
-    expect(a.window.document.querySelector('.lk-f3-barjump').hidden).toBe(true); // form A never carries it
-    const b = run('look-f3-economics-city', { query: '?form=b', flowBottom: -10 }); await frame(b.window);
-    expect(b.window.document.querySelector('.lk-f3-barjump').hidden).toBe(false);
-    const back = run('look-f3-economics-city', { query: '?form=b', flowBottom: 300 }); await frame(back.window);
-    expect(back.window.document.querySelector('.lk-f3-barjump').hidden).toBe(true);
+    expect(CSS.match(/position: sticky/g)).toHaveLength(3); // the band, the row, the desk list
   });
 
-  it('R6 · each entry is a link to the head; it opens a shut fold and moves focus there; no animation under reduced motion', async () => {
-    for (const id of F3) for (const a of partsOf(id).doc.querySelectorAll('nav.lk-f3-list a')) expect(a.getAttribute('href')).toMatch(/^#economics-[a-z-]+$/);
+  it('R6 · each entry is a link to the head; it opens a shut fold and moves focus there; the select jumps; no animation under reduced motion', async () => {
+    for (const id of LISTED) for (const a of partsOf(id).doc.querySelectorAll('nav.lk-f3-list a')) expect(a.getAttribute('href')).toMatch(/^#(economics|overview)-[a-z-]+$/);
     const dom = run('look-f3-economics-city');
     const { window } = dom; const doc = window.document;
     const flows = doc.getElementById('economics-flows');
@@ -150,24 +178,35 @@ describe('F3 · the section list (sample pages only)', () => {
     expect(flows.closest('details').open).toBe(true);
     expect(doc.activeElement).toBe(flows);
     expect(window.location.hash).toBe('#economics-flows');
-    const select = doc.querySelector('#lk-f3-jump-flow');
+    const select = doc.querySelector('#lk-f3-jump');
     select.value = '#economics-food'; select.dispatchEvent(new window.Event('change'));
     expect(window.location.hash).toBe('#economics-food');
     expect(doc.activeElement).toBe(doc.getElementById('economics-food'));
+    // A head the reader chose stays marked, though it cannot reach the edge (near the page's foot), until a scroll by hand.
+    const at = (tops) => { window.HTMLElement.prototype.getBoundingClientRect = function () { const top = this.classList.contains('lk-f3-site') ? 0 : (tops[this.id] ?? -3000); return { top, bottom: top + (this.classList.contains('lk-f3-site') ? 41 : 20) }; }; };
+    at({ 'economics-trade': 20, 'economics-food': 400 }); window.dispatchEvent(new window.Event('scroll')); await frame(window);
+    expect([doc.querySelector('nav.lk-f3-list a[aria-current]').getAttribute('href'), select.value]).toEqual(['#economics-food', '#economics-food']);
+    at({ 'economics-income': -900, 'economics-trade': -600, 'economics-food': -200, 'economics-flows': 30, 'economics-shadow': 900 }); window.dispatchEvent(new window.Event('scroll')); await frame(window);
+    expect(doc.querySelector('nav.lk-f3-list a[aria-current]').getAttribute('href')).toBe('#economics-food'); // the browser's own scroll keeps the choice
+    window.dispatchEvent(new window.Event('wheel')); window.dispatchEvent(new window.Event('scroll')); await frame(window);
+    expect(doc.querySelector('nav.lk-f3-list a[aria-current]').getAttribute('href')).toBe('#economics-flows'); // a scroll by hand: the scroll rules again
+    const ov = run('look-f3-overview-city').window;
+    const s = ov.document.querySelector('#lk-f3-jump');
+    s.value = '#overview-origin'; s.dispatchEvent(new ov.Event('change'));
+    expect([ov.location.hash, ov.document.activeElement.id]).toEqual(['#overview-origin', 'overview-origin']);
     expect(CSS).toContain('@media (prefers-reduced-motion: no-preference) { html:has(.lk-f3) { scroll-behavior: smooth; } }');
     expect(CSS.match(/scroll-behavior/g)).toHaveLength(1);
   });
 
   it('R7 · a named nav, aria-current on one entry, the select labelled; chrome at 12 px or more, the select at 16 px', () => {
-    for (const id of F3) {
+    for (const id of LISTED) {
       const { doc, entries } = partsOf(id);
-      expect(doc.querySelector('nav.lk-f3-list').getAttribute('aria-label')).toBe('Economics');
+      expect(doc.querySelector('nav.lk-f3-list').getAttribute('aria-label')).toBe(id.includes('overview') ? 'Overview' : 'Economics');
       expect(entries.filter((e) => e.current === 'location')).toHaveLength(1);
-      for (const s of doc.querySelectorAll('select.lk-f3-select')) {
-        const label = doc.querySelector(`label[for="${s.id}"]`);
-        expect(label.contains(s)).toBe(true); // the label names the select and holds it
-        expect(label.querySelector('.lk-f3-jump__label').textContent).toBe(JUMP_LABEL);
-      }
+      const s = doc.querySelector('select.lk-f3-select');
+      const label = doc.querySelector(`label[for="${s.id}"]`);
+      expect(label.contains(s)).toBe(true); // the label names the select and holds it
+      expect(label.querySelector('.lk-f3-jump__label').textContent).toBe(JUMP_LABEL);
     }
     expect(CSS).toMatch(/\.lk-f3-select \{[^}]*font-size: 16px;/);
     for (const m of CSS.matchAll(/font-size: ([^;]+);/g)) expect(['var(--lk-t5)', '16px']).toContain(m[1]);
@@ -178,18 +217,65 @@ describe('F3 · the section list (sample pages only)', () => {
 
   it('R8 · not printed, and never in the PDF (nothing outside the look samples draws it)', () => {
     const print = CSS.slice(CSS.indexOf('@media print'));
-    expect(print).toMatch(/\.lk-f3-list, \.lk-f3-jump, \.lk-f3-barjump \{ display: none !important; \}/);
+    expect(print).toMatch(/\.lk-f3-list, \.lk-f3-jump, \.lk-f3-site \{ display: none !important; \}/);
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
     const users = walk(resolve(process.cwd(), 'src')).filter((p) => /\.(jsx?|mjs)$/.test(p) && !p.includes(join('samples', 'look')))
       .filter((p) => /LookSectionList|look-f3\.css/.test(readFileSync(p, 'utf-8')));
     expect(users).toEqual([]);
   });
 
-  it('R9 · the city prints the list; the thorp prints it, and the same sheet with no list keeps the column in place', () => {
-    expect(partsOf('look-f3-economics-city').entries).toHaveLength(5);
-    expect(partsOf('look-f3-economics-thorp').entries).toHaveLength(3);
-    const none = run('look-f3-economics-thorp', { query: '?list=none' }).window.document;
-    expect(none.querySelector('.lk-f3').classList.contains('lk-f3--nolist')).toBe(true);
-    expect(none.querySelector('.lk-f3-sheet > .lk-f3-column')).not.toBeNull();
+  it('R9 · the rule of four: a tab prints the list and the row with four section heads or more, and neither with fewer', () => {
+    expect(LIST_MIN).toBe(4);
+    for (const id of F3) {
+      const { doc, printed, entries } = partsOf(id);
+      const listed = printed.length >= LIST_MIN;
+      expect(listed, id).toBe(LISTED.includes(id));
+      expect(entries.length, id).toBe(listed ? printed.length : 0);
+      expect(doc.querySelectorAll('.lk-f3-jump').length, id).toBe(listed ? 1 : 0);
+      expect(doc.querySelectorAll('script').length, id).toBe(listed ? 1 : 0);
+    }
+    expect(partsOf('look-f3-economics-thorp').printed).toHaveLength(3);
+    expect(partsOf('look-f3-economics-players-city').printed).toHaveLength(4);
+  });
+
+  it('R10 · the site\'s header is ONE custom property; the sample keeps an empty band there', () => {
+    const decl = [...CSS.matchAll(/--lk-site-header:/g)];
+    expect(decl).toHaveLength(2); // the phone value and the desk value, both on .lk-f3 (the arrow's two compositions)
+    expect(block('.lk-f3')).toMatch(/^ --lk-site-header: min\(40\.8px, calc\(100vw \* 68 \/ 1135\)\);/);
+    expect(CSS).toContain('@media (min-width: 64rem) { .lk-f3 { --lk-site-header: min(40.8px, calc(100vw * 68 / 2133)); } }');
+    expect(block('.lk-f3-site')).toBe(' position: sticky; top: 0; z-index: 3; height: var(--lk-site-header); ');
+    for (const id of F3) {
+      const band = partsOf(id).doc.querySelector('.lk-f3 > .lk-f3-site');
+      expect(band.getAttribute('aria-hidden'), id).toBe('true');
+      expect(band.childNodes.length, id).toBe(0); // nothing drawn in it
+      expect(band.nextElementSibling.className, id).toBe('lk-frame'); // above the frame: where the site's header sits
+    }
+  });
+
+  it('R11 · the rule is general: every look tab\'s heads carry addresses, and the list stands exactly where a tab prints four or more', () => {
+    // THE TABLE (unit 1e): each look page's main page and its section heads. Institutions prints none (its parts are house
+    // entries and one group label); People prints one (its parts are group labels and a fold per person).
+    const TABLE = {
+      'look-overview-city': 4, 'look-overview-thorp': 4, 'look-f1-overview-city': 4, 'look-f1-overview-thorp': 4,
+      'look-f2-economics-city': 5, 'look-f2-economics-thorp': 3, 'look-f2-economics-players-city': 4, 'look-f2-economics-players-thorp': 3,
+      'look-history-city': 3, 'look-history-thorp': 3, 'look-f1-history-city': 3, 'look-f1-history-thorp': 3,
+      'look-people-city': 1, 'look-people-thorp': 1, 'look-notes-city': 3, 'look-notes-thorp': 3,
+      'look-institutions-city-a': 0, 'look-institutions-city-b': 0, 'look-institutions-city-c': 0,
+      'look-institutions-thorp-a': 0, 'look-institutions-thorp-b': 0, 'look-institutions-thorp-c': 0,
+    };
+    for (const [id, n] of Object.entries(TABLE)) {
+      const main = new JSDOM(page(id)).window.document.querySelector('.lk-ledger-page, [data-look-page="main"]');
+      const heads = [...main.querySelectorAll('h2.lk-sechead__text')];
+      expect(heads.length, id).toBe(n);
+      for (const h of heads) expect(h.id, `${id}: "${h.textContent}" has no address`).toMatch(/^[a-z][a-z-]+$/);
+      expect(entriesOf(main.outerHTML).length, id).toBe(n);
+    }
+    // People's one head is its name and a figure: the entry would be the name alone (if the tab ever printed four).
+    const people = new JSDOM(page('look-people-city')).window.document.getElementById('people-figures');
+    expect([people.textContent, people.querySelector('.lk-people-count').textContent]).toEqual(['63 Key Figures', '63']);
+    // Where a tab prints four or more, an F3 page draws it with its list; no F3 page lists a tab that prints fewer.
+    const listedTabs = Object.entries(TABLE).filter(([, n]) => n >= LIST_MIN).map(([id]) => id.replace(/^look-(f1-|f2-)?/, '')).sort();
+    expect([...new Set(listedTabs)]).toEqual(['economics-city', 'economics-players-city', 'overview-city', 'overview-thorp']);
+    expect(LISTED.map((id) => id.replace('look-f3-', '')).sort()).toEqual([...new Set(listedTabs)]);
   });
 });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F3 · Economics with the section list, the owner's page: the thorp · Organic Craft sample</title>
+<title>F3 · Economics, three heads and so no list, the owner's page: the thorp · Organic Craft sample</title>
 <style>
 @font-face{font-family:'Lora';src:url('/fonts/Lora-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Lora';src:url('/fonts/Lora-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
@@ -1007,156 +1007,84 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-ledger-page :is(.lk-head__label, .lk-group, .lk-entry__label, .lk-word, .lk-entry__key, .lk-fields__label,
   .lk-account__unit, .lk-schedule__th, .lk-roll__label, .lk-comma__label) { text-transform: none; letter-spacing: normal; }
 
-/* look-f3.css: F3, the section list (a sample, 2026-12-06). New selectors only, every one under .lk-f3. No new colour:
-   the entries are the heads' words in the page's inks (body ink at rest; the names' ink for the current one in form A); the
-   bookmark of form B is the single rule's ink; the select's slip is the search slip's rule. No stripe, pill, icon, rounded
-   corner or shadow. The desk form holds at 60rem and wider. */
+/* look-f3.css: F3, the section list, its second cut (a sample, 2026-12-06, to the sixteenth chair's rulings). New selectors
+   only, every one under .lk-f3. No new colour: the entries are the heads' names in the page's inks (body ink at rest; the
+   names' ink, bold, for the current one); the row's ground is the sheet's and its rule the page's hairline. No stripe, pill,
+   icon, rounded corner or shadow. The desk form holds at 60rem and wider. The dossier's bar is NOT pinned (as on the live
+   page): only the site's header is, and the list and the row pin under it by themselves. */
 
-/* The dossier's bar is pinned on these pages (the list and the carried select stand under it). */
-.lk-f3 .lk-bar { position: sticky; top: 0; z-index: 2; }
-.lk-f3 .lk-bar--f1 { flex-wrap: wrap; } /* the carried select (form B) takes a row of its own under the bar's one row */
+/* R10 · THE SITE'S HEADER, in ONE custom property. The product sets it to its header's height: --sf-header-h, which
+   components/nav/ArrowHeader.jsx writes before first paint (arrowGeometry.js: the painted band, BAND_H 68 rows at the
+   strip's scale, at most 40.8 px; 23.4 px at 390). The sample stands in for it with the same geometry, and keeps an EMPTY
+   band where the header sits (.lk-f3-site: the sheet's ground, nothing drawn in it), from the very top of the window. */
+.lk-f3 { --lk-site-header: min(40.8px, calc(100vw * 68 / 1135)); --lk-f3-row: 3.25rem; margin-top: calc(-1 * clamp(1rem, 3vw, 2.5rem)); }
+@media (min-width: 64rem) { .lk-f3 { --lk-site-header: min(40.8px, calc(100vw * 68 / 2133)); } }
+.lk-f3-site { position: sticky; top: 0; z-index: 3; height: var(--lk-site-header); }
 
 /* The sheet: one ground; on a desk, the margin (where the list stands) and the reading column. */
 .lk-f3-sheet { display: block; }
 .lk-f3-column > .lk-page { max-width: none; margin: 0; }
-.lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-f3-top, 4.5rem) + 0.75rem); }
+/* R5 · a head jumped to lands whole below the docked row (phone) or the site's header (desk). */
+.lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-site-header) + var(--lk-f3-row) + 0.75rem); }
+/* A head the reader jumped to takes the focus (the next Tab goes on from there) but draws no box: it is not a control. */
 .lk-f3 .lk-sechead__text:focus { outline: none; }
-.lk-f3 .lk-sechead__text:focus-visible { outline: 1px solid var(--_ink-strong); outline-offset: 2px; }
 
-/* The list: one level, the heads' own words, a link each. */
+/* The list: one level, the heads' names, a link each. */
 .lk-f3-list { display: none; }
 .lk-f3-list__entries { list-style: none; margin: 0; padding: 0; }
 .lk-f3-list a {
-  position: relative; display: block; padding: 0.3rem 0; font-family: var(--_sans); font-size: var(--lk-t5); line-height: 1.35;
+  display: block; padding: 0.3rem 0; font-family: var(--_sans); font-size: var(--lk-t5); line-height: 1.35;
   color: var(--_ink-body); text-decoration: none;
 }
 .lk-f3-list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
-/* R4 · form A: ink and weight alone. */
-.lk-f3--a .lk-f3-list a[aria-current] { color: var(--_ink); font-weight: 700; }
-/* R4 · form B: a short rule from the entry to the sheet's edge (the bookmark). */
-.lk-f3--b .lk-f3-list a[aria-current]::before {
-  content: ''; position: absolute; top: 0.95em; right: calc(100% + 0.5rem); width: calc(var(--lk-f3-gutter) - 0.5rem); border-top: 1px solid var(--_ink-strong);
-}
+/* R4 · the current entry: the names' ink, bold. */
+.lk-f3-list a[aria-current] { color: var(--_ink); font-weight: 700; }
 
-/* R5 · the select: a ruled slip with the sheet's fold marker, in the page's flow (form A) or carried in the bar (form B). */
-.lk-f3-jump, .lk-f3-barjump { display: flex; }
+/* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
+.lk-f3-jump {
+  position: sticky; top: var(--lk-site-header); z-index: 2; display: flex; align-items: center; box-sizing: border-box;
+  height: var(--lk-f3-row); padding: 0 clamp(1rem, 4vw, 2.5rem); background-color: var(--_ground); border-bottom: 1px solid var(--_hairline);
+}
 .lk-f3-jump__row { display: flex; flex: 1 1 auto; align-items: center; gap: 0.75rem; min-width: 0; }
-.lk-f3-jump { padding: 0.75rem clamp(1rem, 4vw, 2.5rem) 0; }
-.lk-f3-barjump { flex-basis: 100%; }
-.lk-f3-barjump[hidden], .lk-f3-jump[hidden] { display: none; }
 .lk-f3-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
-.lk-f3-barjump .lk-f3-jump__label { color: var(--lk-bar-quiet); }
 .lk-f3-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
 .lk-f3-jump__field::after {
   content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
   font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
 }
-.lk-f3-barjump .lk-f3-jump__field::after { color: var(--lk-bar-quiet); }
 .lk-f3-select {
   appearance: none; -webkit-appearance: none; display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; margin: 0;
-  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-bottom: 1px solid var(--_ink-secondary); border-radius: 0; box-shadow: none;
+  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-radius: 0; box-shadow: none;
   background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
 }
-.lk-f3-barjump .lk-f3-select { color: var(--lk-bar-ink); border-bottom-color: var(--lk-bar-quiet); }
-.lk-f3-barjump .lk-f3-select option { color: initial; }
 
-/* R3 · the desk form: the margin always kept, so the column stands in the same place with a list or without one. */
+/* R3 · the desk form: the margin always kept, so the column stands in the same place with a list or without one; the list
+   pins by itself under the site's header. */
 @media (min-width: 60rem) {
   .lk-f3-sheet { --lk-f3-margin: 13rem; --lk-f3-gutter: clamp(1rem, 2vw, 1.5rem); display: grid; grid-template-columns: var(--lk-f3-margin) minmax(0, 1fr); }
   .lk-f3-list {
-    display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-f3-top, 4.5rem);
-    max-height: calc(100vh - var(--lk-f3-top, 4.5rem)); overflow-y: auto; box-sizing: border-box;
+    display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-site-header);
+    max-height: calc(100vh - var(--lk-site-header)); overflow-y: auto; box-sizing: border-box;
     padding: clamp(1.25rem, 2.5vw, 2rem) 0.5rem 1rem var(--lk-f3-gutter);
   }
   .lk-f3-column { grid-column: 2; grid-row: 1; min-width: 0; }
-  .lk-f3-jump, .lk-f3-barjump, .lk-f3-barjump[hidden] { display: none; }
+  .lk-f3-jump { display: none; }
+  .lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-site-header) + 0.75rem); }
 }
-
-/* R9 · the sheet with no list (the address ?list=none): the list and the select go; the margin stays. */
-.lk-f3--nolist .lk-f3-list, .lk-f3--nolist .lk-f3-jump, .lk-f3--nolist .lk-f3-barjump { display: none; }
 
 /* R6 · the move to a head animates only where the reader has not asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) { html:has(.lk-f3) { scroll-behavior: smooth; } }
 
-/* R8 · not printed (the PDF is drawn by its own renderer and never draws this list). */
+/* R8 · not printed (the PDF is drawn by its own renderer and never draws this list); the band draws nothing on paper. */
 @media print {
-  .lk-f3-list, .lk-f3-jump, .lk-f3-barjump { display: none !important; }
+  .lk-f3-list, .lk-f3-jump, .lk-f3-site { display: none !important; }
   .lk-f3-sheet { display: block; }
-  .lk-f3 .lk-bar { position: static; }
+  .lk-f3 { margin-top: 0; }
 }
 
 </style>
 </head>
 <body class="oc-sample-page" data-posture="desk">
-<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="F3 S3 thorp owner"><div class="lk-f3 lk-f3--a"><div class="lk-frame"><div class="lk-bar lk-bar--f1"><a class="lk-verb" href="#"><span class="lk-verb__text">Back</span></a><div class="lk-bar__id"><span class="lk-bar__name">Kalidvor</span><span class="lk-bar__sub">thorp · pop. 8</span></div><div class="lk-bar__verbs"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div><details class="lk-bar__more"><summary aria-label="More draft actions"><span aria-hidden="true">⋯</span></summary><div class="lk-bar__menu" role="group" aria-label="Draft actions"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div></details><div class="lk-f3-barjump" hidden=""><label class="lk-f3-jump__row" for="lk-f3-jump-bar"><span class="lk-f3-jump__label">Jump to</span><span class="lk-f3-jump__field"><select id="lk-f3-jump-bar" class="lk-f3-select"><option value="#economics-income" selected="">Income sources</option><option value="#economics-trade">Trade profile</option><option value="#economics-food">Food security</option></select></span></label></div></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__group" href="#summary">Summary</a><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#institutions">Institutions</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#services">Services</a><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#economics">Economics</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#resources">Resources</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#power">Power</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#defense">Defense</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#magic">Magic</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#viability">Outlook</a></div></nav></div><div class="oc-surface lk-f3-sheet"><nav class="lk-f3-list" aria-label="Economics"><ol class="lk-f3-list__entries"><li><a href="#economics-income" aria-current="location">Income sources</a></li><li><a href="#economics-trade">Trade profile</a></li><li><a href="#economics-food">Food security</a></li></ol></nav><div class="lk-f3-jump"><label class="lk-f3-jump__row" for="lk-f3-jump-flow"><span class="lk-f3-jump__label">Jump to</span><span class="lk-f3-jump__field"><select id="lk-f3-jump-flow" class="lk-f3-select"><option value="#economics-income" selected="">Income sources</option><option value="#economics-trade">Trade profile</option><option value="#economics-food">Food security</option></select></span></label></div><div class="lk-f3-column"><article class="oc-surface lk-page lk-ledger-page"><section class="lk-ledger-head"><p class="lk-ledger-rating">Comfortable</p><p class="lk-ledger-sub lk-i">Prosperous before the insurgency; Comfortable while it lasts.</p><p class="lk-ledger-sub">Subsistence economy</p><p class="lk-ledger-sub">It gets about two thirds of what its work could yield, held back by having no market.</p><dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade</dt><dd class="lk-fields__value"><span class="lk-ledger-cap">port</span></dd></div></dl><p class="lk-ledger-under lk-i">With a little left over each year, Kalidvor gets by on a subsistence living, and every year people argue over how to spend it.</p></section><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-income">Income sources</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colSpan="2" scope="col">%</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Harvest</span><span class="lk-account__note">What the households grow and raise on their holdings; the main living at this scale.</span></th><td class="lk-account__fig">100</td></tr></tbody></table></div></div></details><p class="lk-ledger-desk">Ask at Kalidvor what the place lives on and everyone gives the same answer.</p><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-trade">Trade profile</h2></summary><div class="lk-secfold__body"><div class="lk-ledger-lists"><div><div class="lk-roll"><p class="lk-roll__label">Exports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Recovered artefacts</span></li></ul></div></div><div><p class="lk-roll__label">Imports</p><p class="lk-ledger-line lk-i">No recorded imports.</p></div></div><p class="lk-ledger-desk">Ask what this thorp sells and you get one answer, given without hesitation and without a second item.</p></div></details><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-food">Food security</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colSpan="2" scope="col">lbs/day</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Production</span></th><td class="lk-account__fig">16</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name"><span class="lk-ledger-need">Need</span></span></th><td class="lk-account__fig">16</td></tr></tbody></table></div><p class="lk-ledger-line">What is grown here covers each day&#x27;s food, with nothing to spare against a bad year.</p><p id="dossier-stores-economy-food-stores" class="lk-ledger-line">No granary; about two months in household stores.</p><p class="lk-ledger-line">Each holding grows for its own table, and beyond that its food is salted fish. Fermentation, pickling, and drying stretch the harvest through winter.</p></div></details><p class="lk-ledger-desk">Kalidvor is fed, but what it keeps put by would not outlast a run of poor harvests.</p><p class="lk-ledger-desk">Of the food Kalidvor raises for itself, its fishing and what each family grows on its own holding come first, and a poor season in either means less to go round.</p><p class="lk-ledger-desk">There is more to be had in the country around Kalidvor than the thorp takes, and an outsider with money could make use of it.</p></article></div></div><div class="lk-page lk-page--frame oc-surface lk-frame__foot" data-look-page=""><a class="lk-verb" href="#"><span class="lk-verb__text">Save to Library</span></a><a class="lk-verb lk-verb--launch" href="#"><span class="lk-verb__text">Export PDF</span></a></div></div><script>(function () {
-  var root = document.currentScript.closest('.lk-f3');
-  var q = new URLSearchParams(location.search);
-  if (q.get('form') === 'b') { root.classList.remove('lk-f3--a'); root.classList.add('lk-f3--b'); }
-  if (q.get('list') === 'none') root.classList.add('lk-f3--nolist');
-  var bar = root.querySelector('.lk-bar');
-  var flow = root.querySelector('.lk-f3-jump');
-  var carried = root.querySelector('.lk-f3-barjump');
-  var selects = [].slice.call(root.querySelectorAll('.lk-f3-select'));
-  var links = [].slice.call(root.querySelectorAll('.lk-f3-list a'));
-  if (!selects.length) return;
-  var ids = [].map.call(selects[0].options, function (o) { return o.value.slice(1); });
-  var base = bar.offsetHeight, full = base;
-  if (carried && root.classList.contains('lk-f3--b')) { carried.hidden = false; full = bar.offsetHeight; carried.hidden = true; }
-  // A head is landed on below the bar as it stands when the reader is past the tab's head (form B: with the select in it).
-  function setTop() { root.style.setProperty('--lk-f3-top', Math.max(full, bar.offsetHeight) + 'px'); }
-  function mark(i) {
-    links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-    selects.forEach(function (s) { s.selectedIndex = i; });
-  }
-  function current() {
-    var edge = bar.getBoundingClientRect().bottom + 16, i = 0;
-    ids.forEach(function (id, k) { var h = document.getElementById(id); if (h && h.getBoundingClientRect().top <= edge) i = k; });
-    return i;
-  }
-  function carry() {
-    if (!carried) return;
-    var away = root.classList.contains('lk-f3--b') && flow.getBoundingClientRect().bottom < bar.getBoundingClientRect().top + base;
-    if (carried.hidden === away) carried.hidden = !away;
-  }
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { ticking = false; carry(); mark(current()); });
-  }
-  function go(id, focus) {
-    var h = document.getElementById(id);
-    if (!h) return;
-    var d = h.closest('details');
-    if (d && !d.open) d.open = true;
-    if (focus) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-  }
-  root.addEventListener('click', function (e) {
-    var a = e.target.closest ? e.target.closest('.lk-f3-list a') : null;
-    if (!a) return;
-    var id = a.getAttribute('href').slice(1);
-    go(id, false);
-    setTimeout(function () { go(id, true); mark(ids.indexOf(id)); }, 0);
-  });
-  selects.forEach(function (s) {
-    s.addEventListener('change', function () {
-      var id = s.value.slice(1);
-      go(id, false);
-      location.hash = s.value;
-      go(id, true);
-      mark(ids.indexOf(id));
-    });
-  });
-  window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (ids.indexOf(id) > -1) go(id, false); });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () {
-    var was = carried ? carried.hidden : true;
-    if (carried && root.classList.contains('lk-f3--b')) { carried.hidden = true; base = bar.offsetHeight; carried.hidden = false; full = bar.offsetHeight; carried.hidden = was; }
-    else { base = full = bar.offsetHeight; }
-    setTop(); onScroll();
-  });
-  if (location.hash && ids.indexOf(location.hash.slice(1)) > -1) go(location.hash.slice(1), false);
-  setTop(); carry(); mark(current());
-})();</script></div></div></main>
+<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="F3 economics thorp owner"><div class="lk-f3"><div class="oc-surface lk-f3-site" aria-hidden="true"></div><div class="lk-frame"><div class="lk-bar lk-bar--f1"><a class="lk-verb" href="#"><span class="lk-verb__text">Back</span></a><div class="lk-bar__id"><span class="lk-bar__name">Kalidvor</span><span class="lk-bar__sub">thorp · pop. 8</span></div><div class="lk-bar__verbs"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div><details class="lk-bar__more"><summary aria-label="More draft actions"><span aria-hidden="true">⋯</span></summary><div class="lk-bar__menu" role="group" aria-label="Draft actions"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div></details></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__group" href="#summary">Summary</a><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#institutions">Institutions</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#services">Services</a><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#economics">Economics</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#resources">Resources</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#power">Power</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#defense">Defense</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#magic">Magic</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#viability">Outlook</a></div></nav></div><div class="oc-surface lk-f3-sheet"><div class="lk-f3-column"><article class="oc-surface lk-page lk-ledger-page"><section class="lk-ledger-head"><p class="lk-ledger-rating">Comfortable</p><p class="lk-ledger-sub lk-i">Prosperous before the insurgency; Comfortable while it lasts.</p><p class="lk-ledger-sub">Subsistence economy</p><p class="lk-ledger-sub">It gets about two thirds of what its work could yield, held back by having no market.</p><dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade</dt><dd class="lk-fields__value"><span class="lk-ledger-cap">port</span></dd></div></dl><p class="lk-ledger-under lk-i">With a little left over each year, Kalidvor gets by on a subsistence living, and every year people argue over how to spend it.</p></section><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-income">Income sources</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colSpan="2" scope="col">%</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Harvest</span><span class="lk-account__note">What the households grow and raise on their holdings; the main living at this scale.</span></th><td class="lk-account__fig">100</td></tr></tbody></table></div></div></details><p class="lk-ledger-desk">Ask at Kalidvor what the place lives on and everyone gives the same answer.</p><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-trade">Trade profile</h2></summary><div class="lk-secfold__body"><div class="lk-ledger-lists"><div><div class="lk-roll"><p class="lk-roll__label">Exports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Recovered artefacts</span></li></ul></div></div><div><p class="lk-roll__label">Imports</p><p class="lk-ledger-line lk-i">No recorded imports.</p></div></div><p class="lk-ledger-desk">Ask what this thorp sells and you get one answer, given without hesitation and without a second item.</p></div></details><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-food">Food security</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colSpan="2" scope="col">lbs/day</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Production</span></th><td class="lk-account__fig">16</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name"><span class="lk-ledger-need">Need</span></span></th><td class="lk-account__fig">16</td></tr></tbody></table></div><p class="lk-ledger-line">What is grown here covers each day&#x27;s food, with nothing to spare against a bad year.</p><p id="dossier-stores-economy-food-stores" class="lk-ledger-line">No granary; about two months in household stores.</p><p class="lk-ledger-line">Each holding grows for its own table, and beyond that its food is salted fish. Fermentation, pickling, and drying stretch the harvest through winter.</p></div></details><p class="lk-ledger-desk">Kalidvor is fed, but what it keeps put by would not outlast a run of poor harvests.</p><p class="lk-ledger-desk">Of the food Kalidvor raises for itself, its fishing and what each family grows on its own holding come first, and a poor season in either means less to go round.</p><p class="lk-ledger-desk">There is more to be had in the country around Kalidvor than the thorp takes, and an outsider with money could make use of it.</p></article></div></div><div class="lk-page lk-page--frame oc-surface lk-frame__foot" data-look-page=""><a class="lk-verb" href="#"><span class="lk-verb__text">Save to Library</span></a><a class="lk-verb lk-verb--launch" href="#"><span class="lk-verb__text">Export PDF</span></a></div></div></div></div></main>
 </body>
 </html>

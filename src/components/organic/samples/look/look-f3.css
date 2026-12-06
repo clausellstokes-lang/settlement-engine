@@ -1,77 +1,74 @@
-/* look-f3.css: F3, the section list (a sample, 2026-12-06). New selectors only, every one under .lk-f3. No new colour:
-   the entries are the heads' words in the page's inks (body ink at rest; the names' ink for the current one in form A); the
-   bookmark of form B is the single rule's ink; the select's slip is the search slip's rule. No stripe, pill, icon, rounded
-   corner or shadow. The desk form holds at 60rem and wider. */
+/* look-f3.css: F3, the section list, its second cut (a sample, 2026-12-06, to the sixteenth chair's rulings). New selectors
+   only, every one under .lk-f3. No new colour: the entries are the heads' names in the page's inks (body ink at rest; the
+   names' ink, bold, for the current one); the row's ground is the sheet's and its rule the page's hairline. No stripe, pill,
+   icon, rounded corner or shadow. The desk form holds at 60rem and wider. The dossier's bar is NOT pinned (as on the live
+   page): only the site's header is, and the list and the row pin under it by themselves. */
 
-/* The dossier's bar is pinned on these pages (the list and the carried select stand under it). */
-.lk-f3 .lk-bar { position: sticky; top: 0; z-index: 2; }
-.lk-f3 .lk-bar--f1 { flex-wrap: wrap; } /* the carried select (form B) takes a row of its own under the bar's one row */
+/* R10 · THE SITE'S HEADER, in ONE custom property. The product sets it to its header's height: --sf-header-h, which
+   components/nav/ArrowHeader.jsx writes before first paint (arrowGeometry.js: the painted band, BAND_H 68 rows at the
+   strip's scale, at most 40.8 px; 23.4 px at 390). The sample stands in for it with the same geometry, and keeps an EMPTY
+   band where the header sits (.lk-f3-site: the sheet's ground, nothing drawn in it), from the very top of the window. */
+.lk-f3 { --lk-site-header: min(40.8px, calc(100vw * 68 / 1135)); --lk-f3-row: 3.25rem; margin-top: calc(-1 * clamp(1rem, 3vw, 2.5rem)); }
+@media (min-width: 64rem) { .lk-f3 { --lk-site-header: min(40.8px, calc(100vw * 68 / 2133)); } }
+.lk-f3-site { position: sticky; top: 0; z-index: 3; height: var(--lk-site-header); }
 
 /* The sheet: one ground; on a desk, the margin (where the list stands) and the reading column. */
 .lk-f3-sheet { display: block; }
 .lk-f3-column > .lk-page { max-width: none; margin: 0; }
-.lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-f3-top, 4.5rem) + 0.75rem); }
+/* R5 · a head jumped to lands whole below the docked row (phone) or the site's header (desk). */
+.lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-site-header) + var(--lk-f3-row) + 0.75rem); }
+/* A head the reader jumped to takes the focus (the next Tab goes on from there) but draws no box: it is not a control. */
 .lk-f3 .lk-sechead__text:focus { outline: none; }
-.lk-f3 .lk-sechead__text:focus-visible { outline: 1px solid var(--_ink-strong); outline-offset: 2px; }
 
-/* The list: one level, the heads' own words, a link each. */
+/* The list: one level, the heads' names, a link each. */
 .lk-f3-list { display: none; }
 .lk-f3-list__entries { list-style: none; margin: 0; padding: 0; }
 .lk-f3-list a {
-  position: relative; display: block; padding: 0.3rem 0; font-family: var(--_sans); font-size: var(--lk-t5); line-height: 1.35;
+  display: block; padding: 0.3rem 0; font-family: var(--_sans); font-size: var(--lk-t5); line-height: 1.35;
   color: var(--_ink-body); text-decoration: none;
 }
 .lk-f3-list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
-/* R4 · form A: ink and weight alone. */
-.lk-f3--a .lk-f3-list a[aria-current] { color: var(--_ink); font-weight: 700; }
-/* R4 · form B: a short rule from the entry to the sheet's edge (the bookmark). */
-.lk-f3--b .lk-f3-list a[aria-current]::before {
-  content: ''; position: absolute; top: 0.95em; right: calc(100% + 0.5rem); width: calc(var(--lk-f3-gutter) - 0.5rem); border-top: 1px solid var(--_ink-strong);
-}
+/* R4 · the current entry: the names' ink, bold. */
+.lk-f3-list a[aria-current] { color: var(--_ink); font-weight: 700; }
 
-/* R5 · the select: a ruled slip with the sheet's fold marker, in the page's flow (form A) or carried in the bar (form B). */
-.lk-f3-jump, .lk-f3-barjump { display: flex; }
+/* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
+.lk-f3-jump {
+  position: sticky; top: var(--lk-site-header); z-index: 2; display: flex; align-items: center; box-sizing: border-box;
+  height: var(--lk-f3-row); padding: 0 clamp(1rem, 4vw, 2.5rem); background-color: var(--_ground); border-bottom: 1px solid var(--_hairline);
+}
 .lk-f3-jump__row { display: flex; flex: 1 1 auto; align-items: center; gap: 0.75rem; min-width: 0; }
-.lk-f3-jump { padding: 0.75rem clamp(1rem, 4vw, 2.5rem) 0; }
-.lk-f3-barjump { flex-basis: 100%; }
-.lk-f3-barjump[hidden], .lk-f3-jump[hidden] { display: none; }
 .lk-f3-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
-.lk-f3-barjump .lk-f3-jump__label { color: var(--lk-bar-quiet); }
 .lk-f3-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
 .lk-f3-jump__field::after {
   content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
   font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
 }
-.lk-f3-barjump .lk-f3-jump__field::after { color: var(--lk-bar-quiet); }
 .lk-f3-select {
   appearance: none; -webkit-appearance: none; display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; margin: 0;
-  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-bottom: 1px solid var(--_ink-secondary); border-radius: 0; box-shadow: none;
+  padding: 0.4rem 1.4rem 0.4rem 0; border: 0; border-radius: 0; box-shadow: none;
   background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
 }
-.lk-f3-barjump .lk-f3-select { color: var(--lk-bar-ink); border-bottom-color: var(--lk-bar-quiet); }
-.lk-f3-barjump .lk-f3-select option { color: initial; }
 
-/* R3 · the desk form: the margin always kept, so the column stands in the same place with a list or without one. */
+/* R3 · the desk form: the margin always kept, so the column stands in the same place with a list or without one; the list
+   pins by itself under the site's header. */
 @media (min-width: 60rem) {
   .lk-f3-sheet { --lk-f3-margin: 13rem; --lk-f3-gutter: clamp(1rem, 2vw, 1.5rem); display: grid; grid-template-columns: var(--lk-f3-margin) minmax(0, 1fr); }
   .lk-f3-list {
-    display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-f3-top, 4.5rem);
-    max-height: calc(100vh - var(--lk-f3-top, 4.5rem)); overflow-y: auto; box-sizing: border-box;
+    display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-site-header);
+    max-height: calc(100vh - var(--lk-site-header)); overflow-y: auto; box-sizing: border-box;
     padding: clamp(1.25rem, 2.5vw, 2rem) 0.5rem 1rem var(--lk-f3-gutter);
   }
   .lk-f3-column { grid-column: 2; grid-row: 1; min-width: 0; }
-  .lk-f3-jump, .lk-f3-barjump, .lk-f3-barjump[hidden] { display: none; }
+  .lk-f3-jump { display: none; }
+  .lk-f3 .lk-sechead__text { scroll-margin-top: calc(var(--lk-site-header) + 0.75rem); }
 }
-
-/* R9 · the sheet with no list (the address ?list=none): the list and the select go; the margin stays. */
-.lk-f3--nolist .lk-f3-list, .lk-f3--nolist .lk-f3-jump, .lk-f3--nolist .lk-f3-barjump { display: none; }
 
 /* R6 · the move to a head animates only where the reader has not asked for reduced motion. */
 @media (prefers-reduced-motion: no-preference) { html:has(.lk-f3) { scroll-behavior: smooth; } }
 
-/* R8 · not printed (the PDF is drawn by its own renderer and never draws this list). */
+/* R8 · not printed (the PDF is drawn by its own renderer and never draws this list); the band draws nothing on paper. */
 @media print {
-  .lk-f3-list, .lk-f3-jump, .lk-f3-barjump { display: none !important; }
+  .lk-f3-list, .lk-f3-jump, .lk-f3-site { display: none !important; }
   .lk-f3-sheet { display: block; }
-  .lk-f3 .lk-bar { position: static; }
+  .lk-f3 { margin-top: 0; }
 }

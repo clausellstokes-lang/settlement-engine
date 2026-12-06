@@ -119,7 +119,7 @@ function PeoplePage({ t, name }) {
   return (
     <LookPage main label={`${name}: People`}>
       <section className="lk-block lk-people">
-        <SectionHead pill={t.pill}><span className="lk-people-count">{t.count}</span> {t.head}</SectionHead>
+        <SectionHead pill={t.pill} id="people-figures"><span className="lk-people-count">{t.count}</span> {t.head}</SectionHead>
         <input className="lk-search lk-people-filter" aria-label="Filter by name, role, or power" placeholder="Filter by name, role, or power…" readOnly />
         {t.groups.map((g) => (
           <div className="lk-people-group" key={g.name}>

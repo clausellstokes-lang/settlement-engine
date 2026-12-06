@@ -4,33 +4,45 @@ import { TOWNS } from './townWords.js';
 import { Surface } from '../../Manuscript.jsx';
 
 /**
- * samples/look/LookSectionList.jsx — F3, THE SECTION LIST (DOSSIER-LOOK 5, 2026-12-06), a SAMPLE for the owner's judgement
- * ("a bookmark on the left hand side corresponding to the subsections … a jump to dropdown for the phone"). Sample-side only:
- * nothing live imports it (organicFixtureLeak), the live Economics tab is not edited, and the proving ledger is drawn as the
- * F2 pages draw it. The laws (tests/design/organicSectionList.test.jsx):
- *  R1 the entries are the tab's printed heads, in page order, in the heads' own words; one level; no new sentence.
- *  R2 the list is READ FROM WHAT THE PAGE PRINTS: `headsOf` takes the ledger's own markup, so a section a players' page
- *     withholds has no head there, and so no entry and no id.
- *  R3 desk (60rem and wider): the list stands in the sheet's left margin, pinned under the dossier's bar; the margin is
- *     kept whether or not a list is printed, so the reading column stands in the same place on both.
- *  R4 the current section is marked as the reader scrolls: form A by ink and weight; form B by a short rule from the entry
- *     to the sheet's edge (the bookmark).
- *  R5 below 60rem nothing floats: form A, one native select at the head of the tab, in the page's flow; form B, the same
- *     select carried in the dossier's pinned bar once the tab's head has scrolled away. Its label "Jump to" is new words.
+ * samples/look/LookSectionList.jsx — F3, THE SECTION LIST, its SECOND CUT (DOSSIER-LOOK 6, 2026-12-06), a SAMPLE built to
+ * the sixteenth chair's rulings on the first cut (the owner deferred its open questions to the chair; his veto stands on
+ * every word). Sample-side only: nothing live imports it (organicFixtureLeak), no live tab is edited. The laws
+ * (tests/design/organicSectionList.test.jsx):
+ *  R1 an entry is the head's NAME WITHOUT ITS FIGURE ("Economic flows", "Shadow economy"), taken from the head's own name
+ *     where the code holds one (`names`, e.g. the ledger's LEDGER_HEADS, in the device's case), else the printed head; in
+ *     page order; one level; no new sentence.
+ *  R2 the list is READ FROM WHAT THE PAGE PRINTS: `headsOf` takes the page's own markup, so a section a players' page
+ *     withholds has no head there, and so no entry and no address.
+ *  R3 desk (60rem and wider): the list stands in the sheet's left margin and pins BY ITSELF under the site's header; the
+ *     dossier's bar is not pinned (as on the live page); the margin is kept with or without a list, so the column stands in
+ *     one place.
+ *  R4 the current section's entry is marked as the reader scrolls: in the names' ink, bold (form A, the one form).
+ *  R5 below 60rem: one "Jump to" row stands in the flow at the tab's head; it alone docks under the site's header once the
+ *     tab's head has scrolled away (sticky: opaque, one hairline under it, over no text); a head jumped to lands whole below
+ *     it. Nothing rides in the dossier's bar.
  *  R6 each entry is a real link to the head's address; the script opens a shut fold and moves focus to the head.
- *  R7 a named nav, aria-current on the current entry, the select labelled.  R8 not printed.  R9 see the thorp page.
- * The forms are the page's address: `?form=b` draws form B, `?list=none` the sheet with its margin and no list; with no
- * script the page is form A with its list, and the links still land on their heads.
+ *  R7 a named nav, aria-current on the current entry, the select labelled.  R8 not printed.
+ *  R9 THE RULE OF FOUR: a tab prints the list (and the row) only when it prints four section heads or more.
+ *  R10 the site's header is held in ONE custom property, --lk-site-header (look-f3.css), which the product sets to its
+ *     header's height (--sf-header-h, written by components/nav/ArrowHeader.jsx); the sample keeps an empty band there.
  */
 
 /** The label of the select: NEW WORDS for the owner's veto (old: none, the live tab has no section list). */
 export const JUMP_LABEL = 'Jump to';
 
+/** R9 · a tab prints the list when it prints this many section heads or more. */
+export const LIST_MIN = 4;
+
 /** R2 · the heads the page prints, read from its own markup: every section head that carries an address, in page order. */
 export function headsOf(html) {
   const out = [];
-  for (const m of html.matchAll(/<h2 class="lk-sechead__text" id="([^"]+)">([^<]*)<\/h2>/g)) out.push({ id: m[1], words: unescapeText(m[2]) });
+  for (const m of html.matchAll(/<h2 class="lk-sechead__text" id="([^"]+)">(.*?)<\/h2>/g)) out.push({ id: m[1], words: unescapeText(m[2].replace(/<[^>]*>/g, '')) });
   return out;
+}
+
+/** R1 · the entries: each printed head's own name where the code holds one (`names`, by address), else its printed words. */
+export function entriesOf(html, names = null) {
+  return headsOf(html).map((h) => ({ id: h.id, words: names?.[h.id] ?? h.words }));
 }
 
 /** The head's printed words as text (the renderer escapes them again, the same way, where the list prints them). */
@@ -38,15 +50,14 @@ function unescapeText(t) {
   return t.replace(/&(lt|gt|quot|#x27|amp);/g, (_, e) => ({ lt: '<', gt: '>', quot: '"', '#x27': "'", amp: '&' })[e]);
 }
 
-/** The select, at the head of the tab or carried in the bar; its options are the entries, in order. */
-function Jump({ heads, where, hidden = false }) {
-  const id = `lk-f3-jump-${where}`;
+/** R5 · the "Jump to" row at the head of the tab; its options are the entries, in order. */
+function Jump({ heads }) {
   return (
-    <div className={where === 'bar' ? 'lk-f3-barjump' : 'lk-f3-jump'} hidden={hidden}>
-      <label className="lk-f3-jump__row" htmlFor={id}>
+    <div className="lk-f3-jump">
+      <label className="lk-f3-jump__row" htmlFor="lk-f3-jump">
         <span className="lk-f3-jump__label">{JUMP_LABEL}</span>
         <span className="lk-f3-jump__field">
-          <select id={id} className="lk-f3-select" defaultValue={`#${heads[0].id}`}>
+          <select id="lk-f3-jump" className="lk-f3-select" defaultValue={`#${heads[0].id}`}>
             {heads.map((h) => <option key={h.id} value={`#${h.id}`}>{h.words}</option>)}
           </select>
         </span>
@@ -69,47 +80,36 @@ function SectionList({ heads, name }) {
 }
 
 /**
- * The page's behaviour (R4 to R6), inline so the sample stays one file. It reads the entries from the select's options,
- * marks the current section on scroll (the last head at or above the bar's foot), keeps the select's value with it, carries
- * the select into the bar in form B, and on an entry or a choice opens a shut fold and moves focus to the head. The move
- * itself is the browser's own fragment navigation (so the address changes and the back button returns); it animates only
- * where the reader has not asked for reduced motion (look-f3.css).
+ * The page's behaviour (R4 to R6), inline so the sample stays one file and the select jumps on a phone; SAMPLE PAGES ONLY.
+ * It marks the current section on scroll (the last head at or above the edge: the site's band, or the docked row below it)
+ * and keeps the select's value with it; a head the reader chose stays marked until the reader scrolls by hand (a head near
+ * the page's foot cannot reach the edge); on an entry or a choice it opens a shut fold and moves focus to the head. The move
+ * itself is the browser's own fragment navigation (the address changes, back returns); it animates only where the reader
+ * has not asked for reduced motion (look-f3.css). Without script the links still land and the select does nothing.
  */
 export const SECTION_LIST_SCRIPT = `(function () {
   var root = document.currentScript.closest('.lk-f3');
-  var q = new URLSearchParams(location.search);
-  if (q.get('form') === 'b') { root.classList.remove('lk-f3--a'); root.classList.add('lk-f3--b'); }
-  if (q.get('list') === 'none') root.classList.add('lk-f3--nolist');
-  var bar = root.querySelector('.lk-bar');
-  var flow = root.querySelector('.lk-f3-jump');
-  var carried = root.querySelector('.lk-f3-barjump');
-  var selects = [].slice.call(root.querySelectorAll('.lk-f3-select'));
+  var band = root.querySelector('.lk-f3-site');
+  var row = root.querySelector('.lk-f3-jump');
+  var select = root.querySelector('.lk-f3-select');
   var links = [].slice.call(root.querySelectorAll('.lk-f3-list a'));
-  if (!selects.length) return;
-  var ids = [].map.call(selects[0].options, function (o) { return o.value.slice(1); });
-  var base = bar.offsetHeight, full = base;
-  if (carried && root.classList.contains('lk-f3--b')) { carried.hidden = false; full = bar.offsetHeight; carried.hidden = true; }
-  // A head is landed on below the bar as it stands when the reader is past the tab's head (form B: with the select in it).
-  function setTop() { root.style.setProperty('--lk-f3-top', Math.max(full, bar.offsetHeight) + 'px'); }
+  var ids = [].map.call(select.options, function (o) { return o.value.slice(1); });
+  var chosen = -1;
   function mark(i) {
     links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
-    selects.forEach(function (s) { s.selectedIndex = i; });
+    select.selectedIndex = i;
   }
   function current() {
-    var edge = bar.getBoundingClientRect().bottom + 16, i = 0;
+    if (chosen > -1) return chosen;
+    var edge = Math.max(band.getBoundingClientRect().bottom, row.offsetParent ? row.getBoundingClientRect().bottom : 0) + 16, i = 0;
     ids.forEach(function (id, k) { var h = document.getElementById(id); if (h && h.getBoundingClientRect().top <= edge) i = k; });
     return i;
-  }
-  function carry() {
-    if (!carried) return;
-    var away = root.classList.contains('lk-f3--b') && flow.getBoundingClientRect().bottom < bar.getBoundingClientRect().top + base;
-    if (carried.hidden === away) carried.hidden = !away;
   }
   var ticking = false;
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    requestAnimationFrame(function () { ticking = false; carry(); mark(current()); });
+    requestAnimationFrame(function () { ticking = false; mark(current()); });
   }
   function go(id, focus) {
     var h = document.getElementById(id);
@@ -123,64 +123,61 @@ export const SECTION_LIST_SCRIPT = `(function () {
     if (!a) return;
     var id = a.getAttribute('href').slice(1);
     go(id, false);
-    setTimeout(function () { go(id, true); mark(ids.indexOf(id)); }, 0);
+    chosen = ids.indexOf(id);
+    setTimeout(function () { go(id, true); mark(chosen > -1 ? chosen : ids.indexOf(id)); }, 0);
   });
-  selects.forEach(function (s) {
-    s.addEventListener('change', function () {
-      var id = s.value.slice(1);
-      go(id, false);
-      location.hash = s.value;
-      go(id, true);
-      mark(ids.indexOf(id));
-    });
+  select.addEventListener('change', function () {
+    var id = select.value.slice(1);
+    chosen = ids.indexOf(id);
+    go(id, false);
+    location.hash = select.value;
+    go(id, true);
+    mark(ids.indexOf(id));
   });
   window.addEventListener('hashchange', function () { var id = location.hash.slice(1); if (ids.indexOf(id) > -1) go(id, false); });
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () {
-    var was = carried ? carried.hidden : true;
-    if (carried && root.classList.contains('lk-f3--b')) { carried.hidden = true; base = bar.offsetHeight; carried.hidden = false; full = bar.offsetHeight; carried.hidden = was; }
-    else { base = full = bar.offsetHeight; }
-    setTop(); onScroll();
-  });
+  ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { chosen = -1; }, { passive: true }); });
+  window.addEventListener('resize', onScroll);
   if (location.hash && ids.indexOf(location.hash.slice(1)) > -1) go(location.hash.slice(1), false);
-  setTop(); carry(); mark(current());
+  mark(current());
 })();`;
 
 /**
- * An F3 page: the frame as S1 draws it (the header bar with L4's verbs, the search slip, the tab strip, the foot), the
- * Systems group's Economics tab on, and the sheet: the list in its margin, the select at the
- * head of the tab, and the proving ledger exactly as rendered (`ledgerHtml`, the F2 pages' render). `list` false draws
- * the sheet with no list (the R9 comparison is also the address `?list=none`).
+ * An F3 page: the site's header band (kept empty: the painting is not drawn), then the frame as F1 draws it (the dossier's
+ * bar with L4's verbs, unpinned; the search slip; the tab strip with this tab on; the foot), and the sheet: the list in its
+ * margin and the "Jump to" row at the head of the tab when the tab prints four heads or more (R9), and the tab's page
+ * exactly as rendered (`columnHtml`: the F2 ledger, or the look composition's page), so the list reads what it prints.
  */
-export function F3Page({ townId, title, ledgerHtml, list = true }) {
+export function F3Page({ townId, title, tab, group, columnHtml, names = null }) {
   const town = TOWNS[townId];
   const o = overviewOf(town.printed.overview.ownerTree);
-  const heads = list ? headsOf(ledgerHtml) : [];
-  const name = town.frame.labels.economics;
+  const heads = entriesOf(columnHtml, names);
+  const listed = heads.length >= LIST_MIN;
   return (
     <SampleSheet title={title}>
-      <div className="lk-f3 lk-f3--a">
-        <LookFrame town={town} o={o} tab="economics" group="systems" f1
-          barExtra={heads.length > 0 ? <Jump heads={heads} where="bar" hidden /> : null}>
+      <div className="lk-f3">
+        <Surface className="lk-f3-site" aria-hidden="true" />
+        <LookFrame town={town} o={o} tab={tab} group={group} f1>
           <Surface className="lk-f3-sheet">
-            {heads.length > 0 && <SectionList heads={heads} name={name} />}
-            {heads.length > 0 && <Jump heads={heads} where="flow" />}
-            <div className="lk-f3-column" dangerouslySetInnerHTML={{ __html: ledgerHtml }} />
+            {listed && <SectionList heads={heads} name={town.frame.labels[tab]} />}
+            {listed && <Jump heads={heads} />}
+            <div className="lk-f3-column" dangerouslySetInnerHTML={{ __html: columnHtml }} />
           </Surface>
         </LookFrame>
-        {heads.length > 0 && <script dangerouslySetInnerHTML={{ __html: SECTION_LIST_SCRIPT }} />}
+        {listed && <script dangerouslySetInnerHTML={{ __html: SECTION_LIST_SCRIPT }} />}
       </div>
     </SampleSheet>
   );
 }
 
-/** The F3 page's words for the owner: the samples' index entry (order 1: no note on the page). */
-export function F3Note({ townId, state, name, id }) {
-  const thorp = townId === 'thorp';
+/** The F3 page's words for the owner: the samples' index entry (no note on the page). */
+export function F3Note({ townId, state, name, tab, heads }) {
+  const listed = heads >= LIST_MIN;
   return (
-    <SampleNote title={`F3 · the section list · ${name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · a sample, unrouted`}>
-      <p>The F2 ledger in the dossier’s frame, with a list of the tab’s printed heads in the sheet’s left margin at desk width (60rem and wider), pinned under the dossier’s bar; narrower, one native select at the head of the tab, labelled “{JUMP_LABEL}” (new words, for your veto; today the tab has none). Each entry is a link to its head: it opens a shut fold and moves focus there.{state === 'players' ? ' A section this page withholds has no entry.' : ''}</p>
-      <p>Two forms of the current section’s mark: <a href={`./${id}.html`}>A, ink and weight; the select stays at the head of the tab</a> · <a href={`./${id}.html?form=b`}>B, a short rule to the sheet’s edge (the bookmark); the select rides in the bar once the tab’s head has scrolled away</a>{thorp ? <> · <a href={`./${id}.html?list=none`}>the same sheet with no list, the column in its place</a></> : null}.</p>
+    <SampleNote title={`F3 · the section list (second cut) · ${tab} · ${name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · a sample, unrouted`}>
+      <p>{listed
+        ? `This tab prints ${heads} section heads, so it prints the list: at desk width (60rem and wider) in the sheet's left margin, pinned by itself under the site's header (the band at the top, kept empty here); narrower, one row labelled “${JUMP_LABEL}” (new words, for your veto) at the head of the tab, which alone stays pinned under the site's header once the tab's head has scrolled away. Each entry is the head's name without its figure, and a link to it: it opens a shut fold and moves focus there; the current section's entry is in the names' ink, bold.`
+        : `This tab prints ${heads} section ${heads === 1 ? 'head' : 'heads'}, fewer than four, so it prints no list and no row; at desk width the margin stays, so the column stands where it stands on a tab with a list.`}{state === 'players' ? ' A section this page withholds has no entry.' : ''} The dossier's bar is not pinned, as on the live page.</p>
     </SampleNote>
   );
 }

@@ -98,12 +98,13 @@ function Head({ o, order }) {
   return <SheetHead name={o.name} parts={parts} order={order} lines={lines} />;
 }
 
-function OverviewPage({ o }) {
+/** The Overview page itself; its four section heads carry their addresses (F3, the section list). */
+export function OverviewPage({ o }) {
   return (
     <LookPage main label={`${o.name}: Overview`}>
       <Head o={o} order="today" />
       <section className="lk-block">
-        <SectionHead>{o.place.head}</SectionHead>
+        <SectionHead id="overview-place">{o.place.head}</SectionHead>
         <div className="lk-prose"><p className="lk-dropcap">{o.place.words}</p></div>
       </section>
       {o.crisis && (
@@ -114,18 +115,18 @@ function OverviewPage({ o }) {
         </section>
       )}
       <section className="lk-block">
-        <SectionHead pill={o.health.pill}>{o.health.head}</SectionHead>
+        <SectionHead pill={o.health.pill} id="overview-health">{o.health.head}</SectionHead>
         <SituationRegister rows={o.health.rows} measure="none" />
         {o.siteLines.length > 0 && <div className="lk-prose lk-detail lk-site">{o.siteLines.map((t, k) => <p key={k} className="lk-i">{t}</p>)}</div>}
       </section>
       <section className="lk-block">
-        <SectionHead pill={o.tensions.pill}>{o.tensions.head}</SectionHead>
+        <SectionHead pill={o.tensions.pill} id="overview-tensions">{o.tensions.head}</SectionHead>
         {o.tensions.items.map((t, k) => (t.kind === 'conflict'
           ? <Entry key={k} name={<>{t.a} {t.vs} {t.b}</>} word={t.word}><p>{t.words}</p></Entry>
           : <Entry key={k} name={<span className="lk-entry__plain">{t.words}</span>}><CommaLine items={t.parties} /></Entry>))}
       </section>
       <section className="lk-block">
-        <SectionHead>{o.origin.head}</SectionHead>
+        <SectionHead id="overview-origin">{o.origin.head}</SectionHead>
         <Quotation lines={o.origin.lines} />
       </section>
     </LookPage>

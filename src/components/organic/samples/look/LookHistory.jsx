@@ -87,7 +87,7 @@ function HistoryPage({ h, timeline = null }) {
     <LookPage main label={`${head.name}: History`}>
       <SheetHead name={head.name} particulars={[<>{head.age} {head.ageWord}</>]} lines={head.quote.length > 0 && <Quoted parts={head.quote} />} />
       <section className="lk-block lk-history-tensions">
-        <SectionHead>{tensions?.head}</SectionHead>
+        <SectionHead id="history-tensions">{tensions?.head}</SectionHead>
         {tensions?.items.map((t, k) => (
           <Entry key={k} name={t.name}>
             <p>{t.words}</p>
@@ -99,7 +99,7 @@ function HistoryPage({ h, timeline = null }) {
         ))}
       </section>
       <section className="lk-block lk-history-founding">
-        <SectionHead>{founding?.head}</SectionHead>
+        <SectionHead id="history-founding">{founding?.head}</SectionHead>
         {founding && (
           <FieldList rows={founding.rows.map((r) => ({ label: <>{r.label}<span>{r.colon}</span></>, value: r.value }))} />
         )}
@@ -108,7 +108,7 @@ function HistoryPage({ h, timeline = null }) {
         )}
       </section>
       <section className="lk-block lk-history-events">
-        <SectionHead>{events?.head}</SectionHead>
+        <SectionHead id="history-events">{events?.head}</SectionHead>
         {timeline && <Timeline {...timeline} />}
         <div className="lk-history-annals">
           {events?.items.map((ev, k) => {

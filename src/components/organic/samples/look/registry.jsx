@@ -5,12 +5,15 @@ import LookHistory from './LookHistory.jsx';
 import LookPeople from './LookPeople.jsx';
 import LookNotes from './LookNotes.jsx';
 import { SampleSheet, SampleNote } from './LookPrimitives.jsx';
-import { F3Page, F3Note } from './LookSectionList.jsx';
+import { F3Page, F3Note, entriesOf } from './LookSectionList.jsx';
+import { OverviewPage, overviewOf } from './LookOverview.jsx';
+import { TOWNS } from './townWords.js';
+import { headIn } from '../../../../design/organic/deviceChoices.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { VoicesAudience } from '../../../primitives/CardVoice.jsx';
 // THE PROVING TWIN (F2): this registry is the one file outside src/components/organic/proving/ that may import from it (the
 // mount walker's PROVING TWIN arm); the F2 pages render the ledger itself from the frozen records (samples/towns/*.ledger.json).
-import EconomicsLedger from '../../proving/EconomicsLedger.jsx';
+import EconomicsLedger, { LEDGER_HEADS } from '../../proving/EconomicsLedger.jsx';
 import cityLedger from '../towns/city.ledger.json';
 import thorpLedger from '../towns/thorp.ledger.json';
 
@@ -58,8 +61,9 @@ function F2Page({ townId, state, part }) {
   );
 }
 /**
- * An F3 page (the section list): the ledger is rendered first, as the F2 pages render it, and the page is built round that
- * markup, so the list reads the heads the page prints (R2) and the column is those very bytes.
+ * An F3 page (the section list): the tab's page is rendered first, as its own look page renders it, and the F3 page is built
+ * round that markup, so the list reads the heads the page prints (R2) and the column is those very bytes. Economics is the
+ * F2 ledger (its heads' names are the ledger's own, LEDGER_HEADS, in the device's case); Overview is S1's page.
  */
 function ledgerOf(townId, state) {
   const rec = LEDGER_TOWNS[townId].states[state];
@@ -70,10 +74,19 @@ function ledgerOf(townId, state) {
     </VoicesAudience>
   );
 }
-const f3 = (id, title, townId, state) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
-  stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css', `${DIR}/look-f3.css`]),
-  render: () => <F3Page townId={townId} title={`F3 S3 ${townId} ${state}`} ledgerHtml={renderToStaticMarkup(ledgerOf(townId, state))} />,
-  note: () => <F3Note townId={townId} state={state} name={LEDGER_TOWNS[townId].states.owner.name} id={id} /> });
+const LEDGER_NAMES = Object.freeze(Object.fromEntries(Object.entries(LEDGER_HEADS).map(([id, n]) => [id, headIn(n)])));
+const F3_TABS = {
+  economics: { group: 'systems', column: (townId, state) => renderToStaticMarkup(ledgerOf(townId, state)), names: LEDGER_NAMES },
+  overview: { group: 'summary', column: (townId) => renderToStaticMarkup(<OverviewPage o={overviewOf(TOWNS[townId].printed.overview.ownerTree)} />), names: null },
+};
+const f3 = (id, title, tab, townId, state) => {
+  const t = F3_TABS[tab];
+  const column = () => t.column(townId, state);
+  return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
+    stylesheet: Object.freeze([...sheets(null), ...(tab === 'economics' ? ['src/styles/organicEconomicsLedger.css'] : []), `${DIR}/look-f3.css`]),
+    render: () => <F3Page townId={townId} title={`F3 ${tab} ${townId} ${state}`} tab={tab} group={t.group} columnHtml={column()} names={t.names} />,
+    note: () => <F3Note townId={townId} state={state} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels[tab]} heads={entriesOf(column(), t.names).length} /> });
+};
 const f2 = (id, title, townId, state) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
   stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css']), render: () => <F2Page townId={townId} state={state} />,
   note: () => <F2Page townId={townId} state={state} part="note" /> });
@@ -94,8 +107,10 @@ export const LOOK_SAMPLES = Object.freeze([
   // F2 (the proving Economics tab): the ledger itself, unrouted, on the frozen record of each town in each page state.
   ...both((t) => f2(`look-f2-economics-${t}`, `F2 · Economics, the proving ledger, the owner's page: ${TOWN[t]}`, t, 'owner')),
   ...both((t) => f2(`look-f2-economics-players-${t}`, `F2 · Economics, the proving ledger, the players' page (stamped): ${TOWN[t]}`, t, 'players')),
-  // F3 (the section list, a sample for the owner, 2026-12-06): the F2 ledger in the frame, with the list of its printed heads.
-  f3('look-f3-economics-city', 'F3 · Economics with the section list, the owner\'s page: the city', 'city', 'owner'),
-  f3('look-f3-economics-thorp', 'F3 · Economics with the section list, the owner\'s page: the thorp', 'thorp', 'owner'),
-  f3('look-f3-economics-players-city', 'F3 · Economics with the section list, the players\' page (stamped): the city', 'city', 'players'),
+  // F3 (the section list, its second cut, 2026-12-06): each tab's page in the frame, with the list of its heads where it
+  // prints four or more (R9): Economics (the F2 ledger) and Overview (S1's page); the thorp's Economics prints three.
+  f3('look-f3-economics-city', 'F3 · Economics with the section list, the owner\'s page: the city', 'economics', 'city', 'owner'),
+  f3('look-f3-economics-thorp', 'F3 · Economics, three heads and so no list, the owner\'s page: the thorp', 'economics', 'thorp', 'owner'),
+  f3('look-f3-economics-players-city', 'F3 · Economics with the section list, the players\' page (stamped): the city', 'economics', 'city', 'players'),
+  ...both((t) => f3(`look-f3-overview-${t}`, `F3 · Overview with the section list, the owner's page: ${TOWN[t]}`, 'overview', t, 'owner')),
 ]);
