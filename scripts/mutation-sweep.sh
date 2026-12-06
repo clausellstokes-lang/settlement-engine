@@ -155,6 +155,7 @@ MUTATED_FILES=(
   src/generators/npcGenerator.js
   src/components/organic/samples/towns/thorp.ledger.json
   src/components/organic/samples/look/LookSectionList.jsx
+  src/components/organic/samples/look/look-people.css
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1859,6 +1860,13 @@ check_caught "look-f2/a frozen sample town names the birth it froze" src/compone
 #      the R2 title once; restored byte-identically (sha256) => 10 passed.
 perl -0pi -e "s/const heads = list \\? headsOf\\(ledgerHtml\\) : \\[\\];/const heads = list ? [...headsOf(ledgerHtml), ...(ledgerHtml.includes('id=\"economics-shadow\"') ? [] : [{ id: 'economics-shadow', words: 'Shadow economy' }])] : [];/" src/components/organic/samples/look/LookSectionList.jsx
 check_caught "look-f3/the section list is read from what the page prints" src/components/organic/samples/look/LookSectionList.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R2 · built from what the page prints: a withheld section has no entry and no id; every entry lands on an id printed once"
+
+# 145. THE VOICE IS ONE DEVICE (ORDER 3, the chair, 2026-12-06). People's quote is indented again by a rule of its own tab's
+#      sheet that does not name the voice (the card's line, then the voice); tests/design/organicVoice.test.jsx must red on
+#      the arm that lets no rule but the voice's own sheet reach a quote. Measured in this checkout (DOSSIER-LOOK 5,
+#      2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title once; restored byte-identically => 4 passed.
+perl -0pi -e 's/\z/.lk-people-line + div { margin-left: 1.5rem; }\n/' src/components/organic/samples/look/look-people.css
+check_caught "look-voice/a card's quote is placed by its one sheet alone" src/components/organic/samples/look/look-people.css "npx vitest run tests/design/organicVoice.test.jsx --no-file-parallelism" "no rule but the voice's own sheet reaches a quote, its byline or its DM note (whatever its specificity)"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

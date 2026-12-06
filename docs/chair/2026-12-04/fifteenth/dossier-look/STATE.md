@@ -70,6 +70,40 @@ The forms are the page's address: `?form=b` (form B), `?list=none` (R9 (ii)); th
 - NEXT: the owner looks at the three F3 pages (both forms; the thorp without the list); the switch is not this seat's;
   debts B4 to B7 stay named and untouched. WAITING.
 
+## ORDER 3, THE VOICE IS ONE DEVICE (CONFIRMED; the commit that carries this line). Received from the chair at 06:41 UTC,
+read by this seat only at 07:29, after ORDER 2 was pushed: so it lands after F3, not between orders 1 and 2.
+- One primitive, `LookPrimitives.jsx :: Voice`, draws a card's quote on every look page (People, History S4 and F1,
+  Institutions A/B/C); one sheet, `look-voice.css`, styles it, inlined only into the pages that print a quote. The per-tab
+  quote rules left look-people.css, look-history.css, look-institutions.css. The quote sits on its card's text column
+  (offset 0; People's 1.5rem indent gone), at the reading measure, Lora italic at the detail size in the body ink; the
+  byline "Name, role" upright on its own line in the quieter hand; the liar's DM note in one owner-only form. Its lines
+  are blocks, not paragraphs: the house rule `.lk-entry__desc p + p` had given History's and Institutions' bylines a gap
+  People's lacked (found by the test).
+- NO WORD CHANGED: the printed characters of every moved page are equal except one space on each Institutions city page
+  (15,999 -> 15,998; 16,010 -> 16,009 on C): the space that joined the quote to its byline on one line. The dash the sheets
+  DREW before People's and Institutions' bylines (`::before { content: '— ' }`) is gone, as the product prints none (R3-8).
+- Measured in Chromium, every quote at 1440: offset 0 from its card's line, 510 px wide, Lora 15 px italic rgb(74,59,34),
+  byline upright rgb(107,83,64) on its own line (at 390: 14.0 px, 334 px; Institutions A 317, its striped card narrower).
+- Quotes printed: People city 3, History city 3 (S4 and F1 each), Institutions city 1 on each of A/B/C (one with a DM
+  note: 1); every thorp page 0. Product tabs with a quote slot (`<CardVoice>`) and no look page: Power (PowerStrata.jsx),
+  Traditions, Crisis (and SessionMode, the session view, not a dossier tab).
+- Pages re-minted (bytes before -> after): history-city 68,036 -> 69,273; f1-history-city 68,688 -> 69,925; people-city
+  155,368 -> 156,181; institutions-city-a/b/c 133,610 -> 134,686, 131,274 -> 132,350, 130,338 -> 131,414; and, by their
+  tab's sheets alone (no quote, text equal), history-thorp 65,239 -> 65,123, f1-history-thorp 65,606 -> 65,490,
+  people-thorp 66,059 -> 65,627, institutions-thorp-a/b/c 65,932 -> 65,680, 65,740 -> 65,488, 65,602 -> 65,350. Every
+  other page byte-identical, the five approved among them.
+- TEST `tests/design/organicVoice.test.jsx` (4): the quotes are the primitive's, and only pages that print one carry its
+  sheet; no sheet but the voice's names a quote; NO RULE BUT THE VOICE'S OWN SHEET REACHES A QUOTE, its byline or DM note,
+  whatever its specificity (every rule of every sheet a page carries, matched against the voice's parts); one computed
+  style and a zero offset from the card's line (jsdom's cascade, which orders by source, not specificity: hence the arm
+  before it). MUTANT plant 145 (People indented again by `.lk-people-line + div`): 1 red, the title once; restored by
+  sha256; clean 4. Manifest entry added.
+- GATES at 07:35-07:38 UTC: tests/design whole 23 files, 266 green; the neighbours 7 files, 145 green with
+  negativeAssertionAnchor's two foundation reds (my files not named); tests/lint whole (07:38-07:57 UTC): 18 red files, the
+  foundation's 18 by name, 38 red tests (3,446 green). NAMED, NOT REFRESHED: the estate file count 4,045 -> 4,046 (this
+  order's test file; pinned 3,996; the owner's signing).
+- NEXT: WAITING. The switch is not this seat's; debts B4 to B7 stay named and untouched.
+
 ---
 
 # DOSSIER-LOOK 4 (the seat that carries out MIRROR ROWS), from 20adb4b4d53c (2026-12-06 02:44 UTC)

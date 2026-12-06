@@ -721,6 +721,10 @@
       "kind": "mutation",
       "label": "look-f3/the section list is read from what the page prints"
     },
+    "tests/design/organicVoice.test.jsx": {
+      "kind": "mutation",
+      "label": "look-voice/a card's quote is placed by its one sheet alone"
+    },
     "tests/design/organicPosture.test.js": {
       "kind": "uncovered"
     },

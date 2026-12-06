@@ -1,4 +1,4 @@
-import { LookPage, SampleSheet, SampleNote, InfoPill, GroupLabel, Entry, MarkKey } from './LookPrimitives.jsx';
+import { LookPage, SampleSheet, SampleNote, InfoPill, GroupLabel, Entry, MarkKey, Voice } from './LookPrimitives.jsx';
 import { slugify } from '../../../../kernel/slugify.js';
 import { TOWNS, nodeOf, nodesOf, ownRuns, runsOf, wordsOf } from './townWords.js';
 
@@ -66,10 +66,7 @@ function House({ h, form }) {
       className={form === 'b' ? 'lk-inst--b' : undefined}>
       {h.about && <p>{h.about}</p>}
       {h.voice && (
-        <>
-          <p className="lk-i lk-inst-voice">{h.voice.quote} <span className="lk-inst-by">{h.voice.by}</span></p>
-          {h.voice.dm && <p className="lk-inst-dm"><span className="lk-entry__label">{h.voice.dm[0]}</span> {h.voice.dm.slice(1).join(' ')}</p>}
-        </>
+        <Voice words={h.voice.quote} by={h.voice.by} dm={h.voice.dm} />
       )}
     </Entry>
   );

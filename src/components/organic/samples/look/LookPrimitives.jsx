@@ -26,6 +26,23 @@ export function SampleNote({ title, children }) {
   );
 }
 
+/**
+ * THE ONE VOICE (ORDER 3, the chair, 2026-12-06): a card's quote, drawn the same on every look page, as the product's one
+ * quote slot (components/primitives/CardVoice.jsx) prints it: the quoted line, its byline "Name, role" on its own line (no
+ * dash), and the liar's DM note (its mark, then the note) in one owner-only form. It sits on its card's text column with no
+ * indent of its own; one sheet styles it (look-voice.css). No tab draws a quote any other way.
+ */
+export function Voice({ words, by = null, dm = null }) {
+  return (
+    <div className="lk-voice" data-look-voice="">
+      {/* Lines set as blocks, not paragraphs: no house rule for a card's paragraphs reaches the voice (one sheet draws it). */}
+      <span className="lk-voice__words">{words}</span>
+      {by && <span className="lk-voice__by">{by}</span>}
+      {dm && <span className="lk-voice__dm" data-layer="dm"><span className="lk-voice__mark">{dm[0]}</span> {dm.slice(1).join(' ')}</span>}
+    </div>
+  );
+}
+
 /** Several forms of the same block side by side (a row at desk width, a stack on a phone), each under its form label. */
 export function Forms({ forms }) {
   return (

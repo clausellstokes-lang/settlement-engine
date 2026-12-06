@@ -1,4 +1,4 @@
-import { LookPage, SampleSheet, SampleNote, SheetHead, SectionHead, Entry, FieldList, CommaLine , Timeline} from './LookPrimitives.jsx';
+import { LookPage, SampleSheet, SampleNote, SheetHead, SectionHead, Entry, FieldList, CommaLine, Timeline, Voice } from './LookPrimitives.jsx';
 import { TOWNS, sectionsOf, hasFlag } from './townWords.js';
 
 /**
@@ -92,10 +92,7 @@ function HistoryPage({ h, timeline = null }) {
           <Entry key={k} name={t.name}>
             <p>{t.words}</p>
             {t.quote && (
-              <div className="lk-history-voice">
-                <p className="lk-i">{t.quote}</p>
-                <p className="lk-history-by">{t.by}</p>
-              </div>
+              <Voice words={t.quote} by={t.by} />
             )}
             {t.parties.length > 0 && <CommaLine items={t.parties} />}
           </Entry>

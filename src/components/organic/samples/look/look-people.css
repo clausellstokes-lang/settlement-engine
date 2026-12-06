@@ -27,12 +27,6 @@
 .lk-people-dot { color: var(--_ink-secondary); }
 .lk-people-standing { color: var(--_ink-secondary); }
 
-/* The quotation: italic, indented, no rule at its left; the speaker beneath, upright. */
-.lk-people-voice { margin: 0.25rem 0 0 1.5rem; max-width: var(--lk-measure); font-size: var(--lk-t4); line-height: 1.5; }
-.lk-people-voice__text { font-style: italic; color: var(--_ink-body); }
-.lk-people-voice__by { color: var(--_ink-secondary); }
-.lk-people-voice__by::before { content: '— '; }
-
 /* The fold's body: run-in lines one size smaller, held to the reading measure. */
 .lk-people-fold { max-width: var(--lk-measure); font-size: var(--lk-t4); }
 .lk-people-fold .lk-entry__line { margin-top: 0.15rem; }
@@ -42,6 +36,5 @@
 /* On a phone the city runs long: each group's label stays at the top of the screen while its people pass beneath it
    (on the page's own ground, under 30 px: a running head, not a band), and the closed folds keep each person to one line. */
 @container lkpage (max-width: 43.99rem) {
-  .lk-people-voice { margin-left: 1rem; }
   .lk-people-group .lk-group { position: sticky; top: 0; z-index: 1; background-color: var(--_ground); padding: 0.25rem 0; }
 }

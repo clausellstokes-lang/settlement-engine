@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { slugify } from '../../../../kernel/slugify.js';
-import { LookPage, SampleSheet, SampleNote, SectionHead, GroupLabel, Fold } from './LookPrimitives.jsx';
+import { LookPage, SampleSheet, SampleNote, SectionHead, GroupLabel, Fold, Voice } from './LookPrimitives.jsx';
 import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js';
 
 /**
@@ -93,10 +93,7 @@ function Person({ p, open }) {
     <>
       <PersonLine p={p} />
       {p.voice && (
-        <blockquote className="lk-people-voice">
-          <p className="lk-people-voice__text">{p.voice.words}</p>
-          {p.voice.by && <p className="lk-people-voice__by">{p.voice.by}</p>}
-        </blockquote>
+        <Voice words={p.voice.words} by={p.voice.by} />
       )}
     </>
   );

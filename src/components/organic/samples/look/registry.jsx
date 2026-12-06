@@ -21,12 +21,18 @@ import thorpLedger from '../towns/thorp.ledger.json';
  * resizing the one page.
  */
 const DIR = 'src/components/organic/samples/look';
-const sheets = (own) => Object.freeze(['src/styles/organicDevices.css', `${DIR}/look.css`, ...(own ? [`${DIR}/${own}`] : [])]);
+const sheets = (own) => Object.freeze(['src/styles/organicDevices.css', `${DIR}/look.css`, ...[own || []].flat().map((f) => `${DIR}/${f}`)]);
+// ORDER 3 (the one voice): a page that prints a card's quote takes its one sheet after its own; a page that prints none
+// (the thorp's) takes nothing more, so its bytes stay as they were.
+const VOICED = (own) => ({ own, voiced: true });
 // ORDER 1 ("no note on the page", the owner, 2026-12-06): a look page carries no note above the dossier. The note's words,
 // unchanged, are the sample's entry in the samples' index (tests/design/organicSamples.test.js :: buildIndex renders `note`).
 // `draw(part)` is the composition: part 'note' returns only the note; no part returns the page without it.
-const look = (id, title, own, draw) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact', stylesheet: sheets(own),
-  render: () => draw(), note: () => draw('note') });
+const look = (id, title, own, draw) => {
+  const voiced = own?.voiced && renderToStaticMarkup(draw()).includes('data-look-voice');
+  return Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
+    stylesheet: sheets(own?.voiced ? [own.own, ...(voiced ? ['look-voice.css'] : [])] : own), render: () => draw(), note: () => draw('note') });
+};
 const TOWN = { city: 'the city', thorp: 'the thorp' };
 const both = (fn) => ['city', 'thorp'].map(fn);
 
@@ -75,16 +81,16 @@ const f2 = (id, title, townId, state) => Object.freeze({ id, title, field: false
 export const LOOK_SAMPLES = Object.freeze([
   ...both((t) => look(`look-overview-${t}`, `Look S1 · the frame with Overview: ${TOWN[t]}`, null, (part) => <LookOverview townId={t} part={part} />)),
   ...both((t) => ['a', 'b', 'c'].map((f) => look(`look-institutions-${t}-${f}`, `Look S2 · Institutions, accent form ${f.toUpperCase()}: ${TOWN[t]}`,
-    'look-institutions.css', (part) => <LookInstitutions townId={t} form={f} part={part} />))).flat(),
+    VOICED('look-institutions.css'), (part) => <LookInstitutions townId={t} form={f} part={part} />))).flat(),
   ...both((t) => look(`look-economics-${t}`, `Look S3 · Economics, the owner's page: ${TOWN[t]}`, 'look-economics.css', (part) => <LookEconomics townId={t} state="owner" part={part} />)),
   ...both((t) => look(`look-economics-players-${t}`, `Look S3 · Economics, the players' page (stamped): ${TOWN[t]}`, 'look-economics.css', (part) => <LookEconomics townId={t} state="players" part={part} />)),
-  ...both((t) => look(`look-history-${t}`, `Look S4 · History: ${TOWN[t]}`, 'look-history.css', (part) => <LookHistory townId={t} part={part} />)),
-  ...both((t) => look(`look-people-${t}`, `Look S5 · People: ${TOWN[t]}`, 'look-people.css', (part) => <LookPeople townId={t} part={part} />)),
+  ...both((t) => look(`look-history-${t}`, `Look S4 · History: ${TOWN[t]}`, VOICED('look-history.css'), (part) => <LookHistory townId={t} part={part} />)),
+  ...both((t) => look(`look-people-${t}`, `Look S5 · People: ${TOWN[t]}`, VOICED('look-people.css'), (part) => <LookPeople townId={t} part={part} />)),
   ...both((t) => look(`look-notes-${t}`, `Look S6 · Notes: ${TOWN[t]}`, 'look-notes.css', (part) => <LookNotes townId={t} part={part} />)),
   // FOUNDATION F1 (the chair's look, L1 to L4): new pages beside the ones the owner was shown, which stay as they are.
   ...both((t) => look(`look-f1-overview-${t}`, `F1 · the frame with Overview (L4): ${TOWN[t]}`, null, (part) => <LookOverview townId={t} f1 part={part} />)),
   ...both((t) => look(`look-f1-economics-${t}`, `F1 · Economics, the owner's page (L1, L2): ${TOWN[t]}`, 'look-economics.css', (part) => <LookEconomics townId={t} state="owner" f1 part={part} />)),
-  ...both((t) => look(`look-f1-history-${t}`, `F1 · History (L3): ${TOWN[t]}`, 'look-history.css', (part) => <LookHistory townId={t} f1 part={part} />)),
+  ...both((t) => look(`look-f1-history-${t}`, `F1 · History (L3): ${TOWN[t]}`, VOICED('look-history.css'), (part) => <LookHistory townId={t} f1 part={part} />)),
   // F2 (the proving Economics tab): the ledger itself, unrouted, on the frozen record of each town in each page state.
   ...both((t) => f2(`look-f2-economics-${t}`, `F2 · Economics, the proving ledger, the owner's page: ${TOWN[t]}`, t, 'owner')),
   ...both((t) => f2(`look-f2-economics-players-${t}`, `F2 · Economics, the proving ledger, the players' page (stamped): ${TOWN[t]}`, t, 'players')),
