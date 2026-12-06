@@ -1917,6 +1917,14 @@ check_caught "site-defects-a/the sign-in family's typed fields leave the house f
 perl -0pi -e "s/        color: 'inherit', fontWeight: 600, textDecoration: 'underline', fontFamily: sans,/        color: GOLD, fontWeight: 600, textDecoration: 'none', fontFamily: sans,/" src/components/auth/authUI.jsx
 check_caught "site-defects-a/the sign-in and register cross-links are in the body ink and underlined" src/components/auth/authUI.jsx "npx vitest run tests/ui/authCrossLinkContract.test.jsx --no-file-parallelism" "a footer link takes the body ink and is underlined"
 
+# SITE-DEFECTS A, P23. THE SIGN-IN FAMILY'S WAYS BACK TO SIGN IN ARE ONE SPELLING, IN SENTENCE CASE (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). /verify-email's refusal goes back to "Go to Sign In";
+#      tests/ui/authLinkBackSpellingContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 2 red, 1 passed,
+#      title_matches=1; restored byte-identically => 3 passed.
+perl -0pi -e "s/      goSignIn:   'Go to sign in',/      goSignIn:   'Go to Sign In',/" src/copy/en.js
+check_caught "site-defects-a/the sign-in family's ways back to sign in are one sentence-case spelling" src/copy/en.js "npx vitest run tests/ui/authLinkBackSpellingContract.test.jsx --no-file-parallelism" "verify and confirm offer the same words on the same refusal"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done

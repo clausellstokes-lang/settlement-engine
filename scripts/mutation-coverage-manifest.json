@@ -2232,6 +2232,7 @@
     },
     "tests/ui/authFieldFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" },
     "tests/ui/authCrossLinkContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in and register cross-links are in the body ink and underlined" },
+    "tests/ui/authLinkBackSpellingContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-in family's ways back to sign in are one sentence-case spelling" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

@@ -210,7 +210,7 @@ export default function AuthPanel({
           We sent a confirmation link to <strong>{email}</strong>. Check your inbox and click the link to activate your account.
         </Alert>
         <AuthCTAButton variant="ghost" onClick={() => requestMode('signin')}>
-          Back to Sign In
+          {t('auth.button.backToSignIn')}
         </AuthCTAButton>
       </div>
     );

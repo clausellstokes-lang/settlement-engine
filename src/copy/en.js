@@ -313,7 +313,7 @@ export const en = Object.freeze({
       confirmed:  'Your email is confirmed. Taking you to your settlements…',
       expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a fresh link.',
       continue:   'Continue',
-      goSignIn:   'Go to Sign In',
+      goSignIn:   'Go to sign in',
       // The post-signup "check your inbox" screen now waits for the confirmation
       // link and signs the original window in automatically. These lines explain
       // that wait, calmly, with no countdown drama.
