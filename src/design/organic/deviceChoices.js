@@ -3,25 +3,36 @@
  *
  * The look samples put six questions to the owner (docs/samples/organic-craft/look-*.html; the roadmap's section 6).
  * Each is a PROP of a device in components/organic/Devices.jsx, never a fork; its default lives here, ONE place, so his
- * answer flips a default in this file and nowhere else. The defaults are the forms the samples' main pages use today:
+ * answer flips a default in this file and nowhere else. The defaults are the chair's choices (below); the forms:
  *   accent      'a' today's coloured left stripe · 'b' the kind as a word in the margin · 'c' a stripe only where the
  *               tab prints its key (the houses with a status word)
  *   measure     'none' the rating word alone · 'boxes' with a short track of five boxes · 'rule' with a graduated rule
  *   headCase    'today' the heads as the live page spells them · 'sentence' sentence case
  *   headOrder   'today' kind, population, the rest · 'book' kind and size, government, population (the game books')
  *   total       'figure' the sum alone under the double rule · 'word' the sum under the label TOTAL_WORD · 'none' no total
- *               (today's live Economics tab prints none; the proving ledger passes it, PENDING the owner)
+ *               (today's live Economics tab prints none; the chair's choice, NO HUNDRED)
  *   transitKey  'blue' re-exported transit goods told apart as today, keyed TRANSIT_KEYS.blue · 'dagger' a "†" mark keyed
- *               TRANSIT_KEYS.dagger (F2, PENDING the owner: today's words by default)
+ *               TRANSIT_KEYS.dagger (F2; the chair's choice)
+ *   terrainPlace 'today' the terrain word where the live page prints it · 'particulars' moved up into the sheet head's
+ *               particulars line (L5)
  * Lazy like the rest of design/organic: nothing in the eager first-paint graph imports it.
+ *
+ * THE CHAIR'S CHOICES (2026-12-05, after the owner wrote "I like the direction of our new dossier layout" and deferred the
+ * open choices to the chair; each vetoable by the owner): accent 'b' (the kind as a word in the margin; no stripe; the one
+ * rubric rule belongs to the active crisis only); measure 'rule' (the graduated rule, drawn only where the live page draws
+ * a bar: a Rating given no level draws none); headCase 'sentence'; headOrder 'today' with terrainPlace 'particulars' (L5);
+ * total 'none' (the owner, 2026-12-05: "remove the 100% in economics", the chair's ruling NO HUNDRED: an account whose total
+ * is 100 by construction prints none; TOTAL_WORD applies only where a total still prints); transitKey 'dagger'. The look
+ * samples already shown to the owner pass their forms explicitly, so their pages stay byte-identical.
  */
 export const DEVICE_CHOICES = Object.freeze({
-  accent: 'a',
-  measure: 'none',
-  headCase: 'today',
+  accent: 'b',
+  measure: 'rule',
+  headCase: 'sentence',
   headOrder: 'today',
-  total: 'figure',
-  transitKey: 'blue',
+  terrainPlace: 'particulars',
+  total: 'none',
+  transitKey: 'dagger',
 });
 
 export const ACCENTS = Object.freeze(['a', 'b', 'c']);
@@ -30,6 +41,7 @@ export const HEAD_CASES = Object.freeze(['today', 'sentence']);
 export const HEAD_ORDERS = Object.freeze(['today', 'book']);
 export const TOTALS = Object.freeze(['figure', 'word', 'none']);
 export const TRANSIT_FORMS = Object.freeze(['blue', 'dagger']);
+export const TERRAIN_PLACES = Object.freeze(['today', 'particulars']);
 
 /**
  * The key to re-exported transit goods in each form: its mark (none for 'blue', where the goods are told apart by their

@@ -1,4 +1,5 @@
 import { Surface } from '../../Manuscript.jsx';
+import * as Devices from '../../Devices.jsx';
 
 /**
  * samples/look/LookPrimitives.jsx — the look samples' own apparatus (the LOOK SAMPLES seat, 2026-12-05): the sample sheet,
@@ -53,5 +54,19 @@ export function LookPage({ children, className = '', label, main = false }) {
 
 // THE DEVICES were promoted to the organic kit (foundation F1): the samples draw them from there.
 export * from '../../Devices.jsx';
+
+/*
+ * THE FORMS AS THE OWNER WAS SHOWN THEM (2026-12-05). The look pages up to F1 were drawn when every default in
+ * design/organic/deviceChoices.js :: DEVICE_CHOICES was today's form; the chair has since set the defaults to his choices.
+ * These pages are the record of what was put to the owner and stay byte-identical, so the sample apparatus pins the devices
+ * whose default moved to the forms the pages were drawn with (a page that names a form still passes it, and wins).
+ */
+const SHOWN = Object.freeze({ accent: 'a', measure: 'none', headCase: 'today', total: 'figure' });
+export const SectionHead = (p) => <Devices.SectionHead headCase={SHOWN.headCase} {...p} />;
+export const SectionFold = (p) => <Devices.SectionFold headCase={SHOWN.headCase} {...p} />;
+export const Entry = (p) => <Devices.Entry accent={SHOWN.accent} {...p} />;
+export const Account = (p) => <Devices.Account totalForm={SHOWN.total} {...p} />;
+export const Rating = (p) => <Devices.Rating measure={SHOWN.measure} {...p} />;
+export const SituationRegister = (p) => <Devices.SituationRegister measure={SHOWN.measure} {...p} />;
 export { DeviceRule as LookRule } from '../../Devices.jsx';
 

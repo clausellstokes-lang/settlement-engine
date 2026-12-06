@@ -13,7 +13,7 @@ import {
   DeviceRule, IndexTabs, Rating, SituationRegister, Quotation, FeintField, Fold, Verb, Timeline, SectionFold,
 } from '../../src/components/organic/Devices.jsx';
 import {
-  DEVICE_CHOICES, ACCENTS, MEASURES, HEAD_CASES, HEAD_ORDERS, TOTALS, TOTAL_WORD, sentenceCase, orderParticulars, accentOf,
+  DEVICE_CHOICES, ACCENTS, MEASURES, HEAD_CASES, HEAD_ORDERS, TOTALS, TOTAL_WORD, TERRAIN_PLACES, sentenceCase, orderParticulars, accentOf,
   TRANSIT_FORMS, TRANSIT_KEYS,
 } from '../../src/design/organic/deviceChoices.js';
 
@@ -21,9 +21,10 @@ const html = (el) => renderToStaticMarkup(el);
 const text = (el) => html(el).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const CSS = readFileSync(resolve(process.cwd(), 'src/styles/organicDevices.css'), 'utf8');
 
-describe('the owner’s choices: one place, today’s forms by default', () => {
-  it('each default is one of its choice’s forms, and the defaults are the samples’ main-page forms', () => {
-    expect(DEVICE_CHOICES).toEqual({ accent: 'a', measure: 'none', headCase: 'today', headOrder: 'today', total: 'figure', transitKey: 'blue' });
+describe('the owner’s choices: one place, the chair’s choices by default (2026-12-05, each vetoable by the owner)', () => {
+  it('each default is one of its choice’s forms, and the defaults are the chair’s choices', () => {
+    expect(DEVICE_CHOICES).toEqual({ accent: 'b', measure: 'rule', headCase: 'sentence', headOrder: 'today', terrainPlace: 'particulars', total: 'none', transitKey: 'dagger' });
+    expect(TERRAIN_PLACES).toContain(DEVICE_CHOICES.terrainPlace);
     expect(TRANSIT_FORMS).toContain(DEVICE_CHOICES.transitKey);
     expect(TRANSIT_KEYS.blue).toEqual({ mark: null, words: 'Blue = re-exported transit goods' });
     expect(TRANSIT_KEYS.dagger).toEqual({ mark: '†', words: 're-exported transit goods' });
@@ -58,7 +59,8 @@ describe('1 · the sheet head', () => {
 
 describe('the section head and the "?" pill (kept, X-42)', () => {
   it('spells a string head by the choice, and carries the pill with its words in a tip', () => {
-    expect(text(<SectionHead>Systems Health</SectionHead>)).toBe('Systems Health');
+    expect(text(<SectionHead headCase="today">Systems Health</SectionHead>)).toBe('Systems Health');
+    expect(text(<SectionHead>Systems Health</SectionHead>)).toBe('Systems health'); // the chair's choice, sentence case
     expect(text(<SectionHead headCase="sentence">Systems Health</SectionHead>)).toBe('Systems health');
     const out = html(<SectionHead pill="Who is at odds.">Tensions</SectionHead>);
     expect(out).toContain('class="lk-pill__q"');
@@ -89,12 +91,14 @@ describe('3 · the entry, 9 · the clerk’s word, 10 · the margin key, and the
   });
   it('the accent is a prop: A today’s stripe, B the kind in the margin, C a keyed stripe only beside a status word', () => {
     const house = { name: 'Bakers', kind: 'Crafts', todayStripe: 'rgb(1, 2, 3)', keyed: 'var(--k)' };
-    expect(html(<Entry {...house} />)).toContain('style="--lk-stripe:rgb(1, 2, 3)"');
+    expect(html(<Entry {...house} accent="a" />)).toContain('style="--lk-stripe:rgb(1, 2, 3)"');
+    expect(html(<Entry {...house} />)).toBe(html(<Entry {...house} accent="b" />)); // the chair's choice, form B
     expect(html(<Entry {...house} accent="b" />)).toContain('<div class="lk-entry__key">Crafts</div>');
     expect(html(<Entry {...house} accent="b" />)).not.toContain('lk-entry--striped');
     expect(html(<Entry {...house} accent="c" />)).not.toContain('lk-entry--striped');
     expect(html(<Entry {...house} accent="c" word="Vulnerable" />)).toContain('style="--lk-stripe:var(--k)"');
-    expect(accentOf({ kind: 'K', todayStripe: 's' })).toEqual({ particulars: 'K', margin: null, stripe: 's' });
+    expect(accentOf({ kind: 'K', todayStripe: 's' }, 'a')).toEqual({ particulars: 'K', margin: null, stripe: 's' });
+    expect(accentOf({ kind: 'K', todayStripe: 's' })).toEqual({ particulars: null, margin: 'K', stripe: null }); // form B
   });
 });
 
@@ -108,13 +112,14 @@ describe('4 · the field list', () => {
 describe('5 · the account', () => {
   const rows = [{ name: 'Tolls', figure: '60' }, { name: 'Rents', figure: '40' }];
   it('figures at the line’s end, the unit once in the head, the total under a double rule', () => {
-    const out = html(<Account unit="%" rows={rows} total="100" />);
+    expect(html(<Account unit="%" rows={rows} total="100" />)).not.toContain('tfoot'); // the chair's choice, NO HUNDRED
+    const out = html(<Account unit="%" rows={rows} total="100" totalForm="figure" />);
     expect(out).toContain('<th class="lk-account__unit" colSpan="2" scope="col">%</th>');
     expect(out).toContain('lk-account__fig--total">100</td>');
     expect(CSS).toMatch(/\.lk-account__fig--total \{ border-top: 3px double/);
   });
-  it('"Total" is the owner’s choice (the figure alone by default); a players’ page passes no total', () => {
-    expect(text(<Account rows={rows} total="100" />)).not.toContain(TOTAL_WORD);
+  it('"Total" is the owner’s choice, printed only where a total still prints (no total by default: NO HUNDRED); a players’ page passes no total', () => {
+    expect(text(<Account rows={rows} total="100" totalForm="figure" />)).not.toContain(TOTAL_WORD);
     expect(text(<Account rows={rows} total="100" totalForm="word" />)).toContain(`${TOTAL_WORD} 100`);
     expect(html(<Account rows={rows} />)).not.toContain('tfoot');
     // 'none' (F2: today's live Economics tab prints no total): no total, whatever the account is handed.
@@ -162,8 +167,10 @@ describe('13 · the index tabs', () => {
 });
 
 describe('14 · the rating and its measure; the situation register', () => {
-  it('the measure is the owner’s choice: none by default, boxes or a graduated rule where a level is given', () => {
-    expect(html(<Rating word="Strong" level={68} />)).toBe('<span class="lk-rating"><span class="lk-rating__word">Strong</span></span>');
+  it('the measure is the owner’s choice: the graduated rule by default, the word alone or boxes by choice, a measure only where a level is given', () => {
+    expect(html(<Rating word="Strong" level={68} measure="none" />)).toBe('<span class="lk-rating"><span class="lk-rating__word">Strong</span></span>');
+    expect(html(<Rating word="Strong" level={68} />)).toContain('style="--lk-level:68%"');
+    expect(html(<Rating word="Strong" />)).toBe('<span class="lk-rating"><span class="lk-rating__word">Strong</span></span>');
     expect(html(<Rating word="Strong" level={68} measure="boxes" />).match(/lk-track__box is-full/g)).toHaveLength(3);
     expect(html(<Rating word="Strong" level={68} measure="rule" />)).toContain('style="--lk-level:68%"');
     expect(html(<Rating word="Strong" measure="rule" />)).not.toContain('lk-scale');
@@ -190,7 +197,7 @@ describe('the quotation, the feint field, the fold and the verb', () => {
 
 describe('the section fold (F2)', () => {
   it('a details whose summary is the section head, the pill beside it, open unless told otherwise; no marker printed', () => {
-    expect(html(<SectionFold head="Income Sources">rows</SectionFold>)).toBe('<details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary">'
+    expect(html(<SectionFold head="Income Sources" headCase="today">rows</SectionFold>)).toBe('<details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary">'
       + '<h2 class="lk-sechead__text">Income Sources</h2></summary><div class="lk-secfold__body">rows</div></details>');
     expect(html(<SectionFold head="Flows" open={false}>x</SectionFold>)).toContain('<details class="lk-secfold">');
     const pilled = html(<SectionFold head="Flows" pill="How the goods move.">x</SectionFold>);
