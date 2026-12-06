@@ -1238,3 +1238,20 @@ his card, remove that redundancy".
   wait: five local builders started on the parts that no ground changes (the words old beside new, the devices,
   the order of the page). Their brief says the ground may change and forbids anything that leans on the sheet's
   edge, width or band; the chair takes the pictures again on the ground he picks. He is told so in chat.
+
+### The eighth round, the join's open reds ruled (08:37 UTC on 2026-12-06)
+
+- **W-50 JOINER 6'S SECTION A AT 4fcae2b914, READ AND ACCEPTED.** Eight open reds laid by runs at each step of
+  the join; each is red by the same name at its lane's own tip; none is a merge's slip.
+  | red | first red at | whose | ruled |
+  |---|---|---|---|
+  | `dossierPhoneFloorAllViews` MOBILE_BASELINE and DESKTOP_BASELINE (Systems/Power 32 to 33, 33 to 34; the under-floor counts unmoved) | step 4 | figures' | FIGURES 3, unit 5b: names the one added line and the two figures. Stored figures, for signing, not re-recorded |
+  | `pdfCureIncomeMixServed`, the three towns' arm ("the owner's own view is as before") | step 4 | figures' | FIGURES 3, unit 5a: measures whether the OWNER'S page moved (a regression, cured) or only what the arm computes (then says why). No pin re-recorded |
+  | `pdfCureIncomeMixServed`, the standing arm (1 witness, needs more than 2) | step 4 | figures' | FIGURES 3, unit 5a: gives it honest witnesses, or stops with the count if the thing it guarded cannot happen now |
+  | `observedShapeReaders` SHRINK-ONLY, THE ERASURE GUARD, A1/A7 | step 5; the lane's base was red on the arms already | the players' files lane (its builder has ended) | JOIN-DEBTS: triage of every stale and erosion row first; a class-(a) identity is a STOP; stale rows removed; a re-freeze left as a command for the owner's signature |
+  | `ruinFilterRoster` count (120 against 119) | step 5 | the players' files lane | JOIN-DEBTS: THE CHAIR RULES the pin moves to the measured count with the new reader's row and note, by the walker's own door |
+- **JOIN-DEBTS IS SEATED**, session_01ACmDYYBLNzCBdhNvmHiPoh, on `lane/join-debts-2026-12-06`, cut from the
+  join's tip. It also writes the ten-line recipe a joiner runs after any later merge to see whether either walker
+  moved. It is step 10 of the join, after figures' amend.
+- **JOINER 6 is told:** none of the eight blocks a step; steps 7 and 8 go on; after step 8 the whole-directory runs
+  start on that tree without waiting for step 9.
