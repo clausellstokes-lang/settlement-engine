@@ -2652,3 +2652,40 @@ background of what the text is in front of".
     the iPhone's Compendium background; which build is live; whether the hosted database runs the retention job);
     whether a words-only cure of the lines of `RULED-4.md`, section 1.1, rides before the next release; the signing
     list; the merge; the deploy.
+
+### The eighth round, the owner's idea of a reveal at a page's foot; the legal read seated (18:15 UTC on 2026-12-06)
+
+- **W-108 U-13, THE OWNER'S IDEA (18:09 UTC, verbatim): "Oh for each of the pages with a background image, can we have scroll function of where a user scroll to the bottom they can keep scrolling to the max height of the background image (in a fade back in way)to see it fully, where it snaps back to the actual bottom of the content of the page once scrolling stops? What are your thoughts? It's also a good way to show off the full artwork?"**
+  - MEASURED BEFORE ANSWERING, on the join. (1) Every painting is about 16:9 (1,672 by 933 or 941) and is laid fixed
+    to the screen, covering it, anchored at the top (`src/index.css`, `.page-painted`). At a desk the whole height is
+    already on screen behind the veil and the page (100 percent at 1440 by 900 and at 1920 by 1080): there is no
+    hidden lower part to scroll down to. (2) A phone's screen shows 26 percent of a painting's width; the whole
+    painting on a phone is a band about 218 px tall, which is what the wash sets at the head of the page (W-70).
+    (3) HIS OWN ORDER OF 2026-09-16 ALREADY USES THE END OF THE SCROLL AT A DESK: the footer's links row floats, and
+    the rest of the footer shows only at maximum scroll (`e2e/pinned-footer.spec.js`).
+  - THE CHAIR'S THOUGHTS, GIVEN TO HIM: yes, and worth building. It gives each painting one place at full strength
+    with no text on it, and on a phone it matches a pull people already make. Three faults in "snaps back once
+    scrolling stops": a mouse wheel cannot hold a position, so the painting would flash and leave; nobody is told it
+    is there, and extra page length would make the scrollbar show more page than exists; a page that moves by itself
+    must be off under reduced motion, and a keyboard or a screen reader needs another way.
+  - THE CHAIR'S READING OF WHAT TO BUILD, HIS TO VETO. ON A PHONE, HIS WORDS AS GIVEN: a pull past the end shows the
+    painting at full strength, and on release the page returns to its true bottom. AT A DESK, THE SAME MOTION, BUT IT
+    HOLDS: past the end the veil lifts and the page slides away; past halfway it stays open until the reader scrolls
+    back, clicks or presses Esc; short of halfway it eases back; no scroll length is added. A NAMED CONTROL at the
+    true bottom, "See the painting", does the same for every reader. NOT ON the landing, Create's first screen or
+    the Hall (full paintings already; a phone's landing has no scroll, §934.27), the legal pages (type only), or
+    the dossier. Under reduced motion, no animation, and the control still shows the painting. THE REST POSITION IS
+    THE TRUE BOTTOM, the whole footer in view, so his footer order stands and its tests stay green.
+  - THE PEERS: the chair saw the pull on none of the sites studied and did not test for it; art opened on purpose
+    in a viewer is what the largest sites do, and the named control is that half.
+  - IN HAND: one local helper makes ONE sample on Pricing (a short film and stills at desk and phone width, under
+    the wash at 62). Nothing in the product changes. TOLD TO HIM: it is the one thing started outside the release
+    since the weekly limit's warning; his iPhone is the real test of the phone's pull before any sweep. It joins the
+    roadmap as a device only after he has seen the film.
+- **W-109 SITE-WORDS 5 SEATED: THE LEGAL READ (W-107, 4).** `lane/site-words-5-2026-12-06`, cut from the record at
+  f8fd27f461. One unit in four parts: the Terms sentence by sentence; the Privacy page sentence by sentence with an
+  inventory of what the code collects, stores and sends; the pages against each other; the measure and the builder's
+  list. Tables only (`words/PAGE-legal.md`, `words/STATE-5.md`). It gives no legal judgment. A place where the code
+  does a thing the Privacy page does not say goes by message, never in a pushed file. The frame's own banner says the
+  pages are under review; this read does not lift it. Its closing word: `SITE-WORDS 5 BUILT <sha>` or
+  `SITE-WORDS 5 STOP <part>`.

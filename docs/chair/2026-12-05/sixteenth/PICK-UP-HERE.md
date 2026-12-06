@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 18:07 UTC)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 18:18 UTC)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -8,7 +8,7 @@ rules on each step.
 ## How to start (any account, any model)
 
 1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then the last three rounds of
-   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-107 and after, on this
+   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-109 and after, on this
    branch, `lane/chair-2026-11-08`). Section 1 of that record holds the owner's words that govern.
 2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair, which he was sent in chat. It holds what a
    public file must not say (rule 13): the readers' findings by path and example, and the prompt of the seat
@@ -95,7 +95,8 @@ override is not used for this release. The order is the owner's alone.
 | `lane/site-words-2026-12-06` | 474252ed9c | SITE-WORDS 1 CLOSED with `SITE-WORDS 1 BUILT` (W-95): tables only, filed on the record under `site-look-research/words/` | THE OWNER'S VETO, line by line, on `words/RULED-1.md` (the chair's ruling, the file he reads). SITE-WORDS 2 takes the remaining pages on a branch of its own (`lane/site-words-2-2026-12-06`), About and the Guide first |
 | `lane/site-words-2-2026-12-06` | b2aec2e5a0 | SITE-WORDS 2 CLOSED with `SITE-WORDS 2 STOP guide` (W-98): About whole, the Guide in part; filed on the record | THE OWNER'S VETO on `words/RULED-2.md` |
 | `lane/site-words-3-2026-12-06` | c342fc91bf | SITE-WORDS 3 CLOSED with `SITE-WORDS 3 STOP 2` (W-100): the Guide's rest, the sign-in pages, four mails; filed on the record | THE OWNER'S VETO on `words/RULED-3.md` |
-| `lane/site-words-4-2026-12-06` | b2ada0abfb | SITE-WORDS 4 CLOSED with `SITE-WORDS 4 STOP unit 2` (W-102): the census of every pledge, and the Account page's head, errors, data section and four mails; filed on the record | THE OWNER'S VETO on `words/RULED-4.md`, the promises ruling. SITE-WORDS 5 on `lane/site-words-5-2026-12-06`: the legal read of the Terms and Privacy (W-107). Then the Account page's rest |
+| `lane/site-words-4-2026-12-06` | b2ada0abfb | SITE-WORDS 4 CLOSED with `SITE-WORDS 4 STOP unit 2` (W-102): the census of every pledge, and the Account page's head, errors, data section and four mails; filed on the record | THE OWNER'S VETO on `words/RULED-4.md`, the promises ruling |
+| `lane/site-words-5-2026-12-06` | f8fd27f461 | SITE-WORDS 5 SEATED (W-109): the legal read of the Terms and Privacy, accuracy only, tables only | its closing word `SITE-WORDS 5 BUILT <sha>` or `SITE-WORDS 5 STOP <part>`; the chair rules it (`words/RULED-5.md`); then the Account page's rest |
 | `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
@@ -142,6 +143,12 @@ Where it stands:
   rulings, word and measure tables) are filed under `site-look-research/samples/`; their pictures are not filed
   and are re-made from the sources with the mounting tool (`grammar/mount.cjs --ground=wash`).
 - On a phone the wash sets the painting whole across the head of the page (W-70).
+- THE REVEAL AT A PAGE'S FOOT (the owner's idea, W-108): past the end of a painted page the reader sees the
+  painting at full strength, and the page returns to its true bottom. The chair's reading: on a phone as he said;
+  at a desk it holds past halfway; a named control, "See the painting", for every reader; not on the landing,
+  Create's first screen, the Hall, the legal pages or the dossier; his footer order stands. ONE SAMPLE FILM on
+  Pricing is in hand (a local helper; its files are in the chair's scratch, not in a branch). It joins the roadmap
+  as a device only after he has seen it; his iPhone is the phone pull's real test.
 - NOTHING OF THE ROADMAP IS BUILT IN THE PRODUCT YET. The sweep is website work: it waits for the release, and for
   the owner's word on how the weekly limit is spent.
 - THE WORDS (W-91, W-93). Line by line, old beside new, only the five sample pages were done; the other pages
