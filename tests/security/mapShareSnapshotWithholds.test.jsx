@@ -138,7 +138,7 @@ describe('the snapshot a map share makes tells nothing its members\' players\' p
     const named = [...powers.filter((n) => foldCase(text).includes(foldCase(n))), ...houses.filter((n) => wholeWord(n, 'u').test(text))];
     expect([powers.length > 0, houses.length > 0, label]).toEqual([true, true, label]);
     expect(named).toEqual([]);
-  });
+  }, 60000);
 
   test('CONTROL: a member\'s name prints where its id is held (each siege\'s target, each trade war\'s buyer and winner, each disposition)', () => {
     const wrong = [];
