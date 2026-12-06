@@ -69,6 +69,11 @@ step 6 0063326b9f: 8 red; the tip 120720d772: the same 8 by name. Then each lane
 | ruinFilterRoster "the scan reads CODE ..." (120 against 119) | step 5 | its base e32398b093: 119 against its pin 118 (red); its tip 120 against 118 | A LANE'S DEBT, player-files', now CONFIRMED (was PLAUSIBLE): the readers listed by the file's own `discoverReaders` at step 4 and at the tip (a scratch dump) differ by ONE, `src/domain/display/playersFeedAtRest.js` (its EXEMPT row merged clean); the count pin owes 119 -> 120 with that row's note. Not re-keyed (no ruling names it) |
 No red here is a slip of a merge: each is red by the same name at its lane's own tip. tests/lib's saves.smoke: figures', cured by step 9.
 
+### FOURTH JOIN STEP 7 d40745dabc (written 08:50Z)
+| step | lane @ sha | merge commit | conflicts | gate at the merge |
+|---|---|---|---|---|
+| 7 | desc-eye @ 2e7412ad73 (DESC-EYE 2 BUILT) | d40745dabc | none | tests/security whole + mutationCoverageManifest (08:34:06Z to 08:49:34Z): 2,507 passed, 1 skipped, 2 red: (1) `playerExportFeedAtRest` whole-file arm, BY RULING 2 (owed to veil-cure): 9 campaign-name pairs on 4 campaigns, the same as at step 6; (2) mutationCoverageManifest TOTALITY, figures' two files (ruled). Its own two files (`houseDescEyeClosed`, `houseDescReadCensus`) green; `playerFilesAtRest` (f) green (Ruling 1). tests/security itself: 1 red, the ruled arm |
+
 ## Next
 Step 7: merge `lane/desc-eye-2026-12-06` at 2e7412ad73 (merge-tree: clean); its own tests and tests/security whole. Step 8:
 `lane/veil-cure-2026-12-06` at 9d13a030fb: `git merge` reports 8 conflicted files (criss-cross: three merge bases), each
