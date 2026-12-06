@@ -405,12 +405,16 @@ describe('a file made for players is made from the same record as the players\' 
     expect(rows.length).toBe(24);
   });
 
-  test('(g) every call of the public projection outside the record at rest is listed with its reason and the line that proves it', () => {
+  test('(g) every reference to the public projection outside the record at rest is listed with its reason, its count and the line that proves it', () => {
     // FEED-CURE 3 (W): a maker of a players' thing takes the players' record at rest (`playersRecordAtRest`), so a third
-    // maker cannot be born on the bare projection. Every call of `toPublicSafe` in `src`, comments stripped, outside its
-    // definition and the one function that makes the record at rest, passes only if its file is listed below with its
-    // reason, its number of calls, and the line that proves the reason. A new call fails with its file named; so does an
-    // import of the projection under another name.
+    // maker cannot be born on the bare projection. FEED-CURE 4 (W2): the arm counts every REFERENCE, not only a call.
+    // In `src`, comments stripped, outside the definition and the one function that makes the record at rest, the
+    // projection's name appears only in a listed file, as many times as listed (an import and a call are two); a listed
+    // file's reason is proven by its line. Any other appearance fails with its file named, whatever its form: a call, the
+    // function handed as a value, a re-export, a namespace member. A form that reaches the projection without spelling
+    // its name counts as an appearance too: a namespace import of its module (`import * as`, `export * from`, a dynamic
+    // import or a `require` whose result is not destructured by name). An import under another name fails anywhere, and
+    // so does a destructuring that renames it.
     const walk = (dir) => readdirSync(dir).flatMap((n) => {
       const p = join(dir, n);
       return statSync(p).isDirectory() ? walk(p) : [p];
@@ -418,42 +422,51 @@ describe('a file made for players is made from the same record as the players\' 
     const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"\\])\/\/.*$/gm, '$1');
     const code = (f) => strip(readFileSync(join(ROOT, f), 'utf8'));
     const OWN = ['src/domain/display/publicSafe.js', 'src/domain/display/playersRecordAtRest.js'];
-    /** file -> [its calls, the line that proves its reason] */
+    /** file -> [its references (FEED-CURE 4: each listed file is its import and its one call), the line that proves its reason] */
     const LISTED = {
       // The players' page at rest itself: the record at rest is defined as what it prints.
-      'src/lib/gallery.js': [1, (src) => /export function atRestDossier\(/.test(src) && /const settlement = projectShareVeil\(toPublicSafe\(source, \{\s*full: dmFull,/.test(src)],
+      'src/lib/gallery.js': [2, (src) => /export function atRestDossier\(/.test(src) && /const settlement = projectShareVeil\(toPublicSafe\(source, \{\s*full: dmFull,/.test(src)],
       // The share's publish stage, the page's own input: its copy is the owner's (Manage) or is stored as the share's frozen
       // copy, which the page reads as its source and projects and veils again at view time.
-      'src/domain/display/galleryVeil.js': [1, (src) => /export function galleryPayloadFor\([^)]*\) \{\s*return\s*\(toPublicSafe\(settlement, \{/.test(src)
+      'src/domain/display/galleryVeil.js': [2, (src) => /export function galleryPayloadFor\([^)]*\) \{\s*return\s*\(toPublicSafe\(settlement, \{/.test(src)
         && /const source = share\.mode === 'snapshot' && share\.snapshot \? share\.snapshot : row\.data;/.test(code('src/lib/gallery.js'))],
       // The world export: the projection with `full` is the owner's copy; the players' road is the record at rest.
-      'src/lib/worldExport.js': [1, (src) => /dossier: full \? toPublicSafe\(dossier, \{ full \}\) : playersRecordAtRest\(dossier\),/.test(src)],
+      'src/lib/worldExport.js': [2, (src) => /dossier: full \? toPublicSafe\(dossier, \{ full \}\) : playersRecordAtRest\(dossier\),/.test(src)],
       // The public stamp's served record: the record at rest's own composition, written inline (the resting share veil
       // over the projection), its expression the one function's own.
-      'src/components/new/publicProseCompose.js': [1, (src) => /servedRecord: publicDossier \? null : projectShareVeil\(toPublicSafe\(settlement\), writeShareVeil\(\{\}, \[\]\)\),/.test(src)
+      'src/components/new/publicProseCompose.js': [2, (src) => /servedRecord: publicDossier \? null : projectShareVeil\(toPublicSafe\(settlement\), writeShareVeil\(\{\}, \[\]\)\),/.test(src)
         && /return projectShareVeil\(toPublicSafe\(settlement \|\| \{\}\), writeShareVeil\(\{\}, \[\]\)\);/.test(code('src/domain/display/playersRecordAtRest.js'))],
       // The dossier search and the mention index (FEED-CURE 3, P): a players' page (`publicDossier`: a read-only dossier with
       // no save) is handed the record it serves, already projected and veiled, and keeps the projection; the owner's player
       // view is handed the owner's record and reads the record at rest.
-      'src/domain/dossier/dossierSearch.js': [1, (src) => /const view = !playerView \? source : viewer\.publicDossier === true \? toPublicSafe\(source\) : playersRecordAtRest\(source\);/.test(src)
+      'src/domain/dossier/dossierSearch.js': [2, (src) => /const view = !playerView \? source : viewer\.publicDossier === true \? toPublicSafe\(source\) : playersRecordAtRest\(source\);/.test(src)
         && /enumerateDossierObjects\(publicDossier \? settlement : printRecordOf\(settlement, \{ audience: 'owner' \}\)/.test(code('src/components/dossier/DossierSearchResults.jsx'))
         && /searchDossier\(publicDossier \? settlement : printRecordOf\(settlement, \{ audience: 'owner' \}\)/.test(code('src/components/dossier/DossierSearchBar.jsx'))
         && /const publicDossier = readOnly && !saveId;/.test(code('src/components/OutputContainer.jsx'))],
-      'src/domain/dossier/linkMentions.js': [1, (src) => /buildDossierEntityIndex\(viewer\.publicDossier \? toPublicSafe\(settlement \|\| \{\}\) : playersRecordAtRest\(settlement\)\)/.test(src)
+      'src/domain/dossier/linkMentions.js': [2, (src) => /buildDossierEntityIndex\(viewer\.publicDossier \? toPublicSafe\(settlement \|\| \{\}\) : playersRecordAtRest\(settlement\)\)/.test(src)
         && /const publicDossier = readOnly && !saveId;/.test(code('src/components/OutputContainer.jsx'))],
       // The visibility audit: a constructed literal, its result a pass or a fail; no players' thing.
-      'src/domain/display/visibilityAudit.js': [1, (src) => /const covertDossier = toPublicSafe\(\{\s*name: 'Brackwater'/.test(src)],
+      'src/domain/display/visibilityAudit.js': [2, (src) => /const covertDossier = toPublicSafe\(\{\s*name: 'Brackwater'/.test(src)],
     };
-    const files = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => /\.(m?js|jsx|tsx?)$/.test(p) && !OWN.includes(p));
-    const calls = Object.fromEntries(files.map((f) => [f, (code(f).match(/\btoPublicSafe\s*\(/g) || []).length]).filter(([, n]) => n > 0));
-    const aliased = files.filter((f) => /\btoPublicSafe\s+as\b/.test(code(f)));
-    const unlisted = Object.entries(calls).filter(([f, n]) => !(f in LISTED) || LISTED[f][0] !== n).map(([f, n]) => `${f}: ${n}`);
-    const unproven = Object.entries(LISTED).filter(([f, [n, holds]]) => calls[f] !== n || !holds(code(f))).map(([f]) => f);
-    expect(Object.keys(calls).length).toBeGreaterThan(0);
+    const files = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => /\.[cm]?[jt]sx?$/.test(p) && !OWN.includes(p));
+    // The projection's module, by any specifier that ends in it.
+    const MODULE = String.raw`['"](?:[^'"]*\/)?publicSafe(?:\.js)?['"]`;
+    const NAMESPACE = new RegExp(String.raw`\bimport\s*\*\s*as\s+[\w$]+\s+from\s*${MODULE}|\bexport\s*\*\s*(?:as\s+[\w$]+\s+)?from\s*${MODULE}`, 'g');
+    const LOADED = new RegExp(String.raw`(\}\s*=\s*(?:await\s+)?)?\b(?:import|require)\s*\(\s*${MODULE}\s*\)`, 'g');
+    /** Every appearance: the name in any form, and each namespace import of its module (a load not destructured by name). */
+    const refsOf = (src) => (src.match(/\btoPublicSafe\b/g) || []).length + (src.match(NAMESPACE) || []).length
+      + [...src.matchAll(LOADED)].filter((m) => !m[1]).length;
+    const refs = Object.fromEntries(files.map((f) => [f, refsOf(code(f))]).filter(([, n]) => n > 0));
+    const aliased = files.filter((f) => /\btoPublicSafe\s+as\b|\btoPublicSafe\s*:/.test(code(f)));
+    const unlisted = Object.entries(refs).filter(([f, n]) => !(f in LISTED) || LISTED[f][0] !== n).map(([f, n]) => `${f}: ${n}`);
+    const unproven = Object.entries(LISTED).filter(([f, [n, holds]]) => refs[f] !== n || !holds(code(f))).map(([f]) => f);
+    expect(Object.keys(refs).length).toBeGreaterThan(0);
     expect(aliased).toEqual([]);
     expect(unlisted).toEqual([]);
     expect(unproven).toEqual([]);
-    // The one function makes the record at rest, and is the only caller beside the definition.
+    // The one function makes the record at rest, and is the only caller beside the definition: its file holds its import
+    // and that one call, and no other appearance.
     expect(/export function playersRecordAtRest\(settlement\) \{\s*return projectShareVeil\(toPublicSafe\(settlement \|\| \{\}\), writeShareVeil\(\{\}, \[\]\)\);\s*\}/.test(code('src/domain/display/playersRecordAtRest.js'))).toBe(true);
+    expect(refsOf(code('src/domain/display/playersRecordAtRest.js'))).toBe(2);
   });
 });
