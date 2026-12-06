@@ -1,0 +1,548 @@
+# SERVER-VEIL — state (a builder seat of the sixteenth chair; branch `lane/server-veil-2026-12-06`)
+
+Cut from the fourth join `lane/fourth-join-2026-12-06` after step 8b: HEAD at the cut 6a1029bdb3 (`git merge-base
+--is-ancestor 6a1029bdb3 HEAD`: holds). CONFIRMED = executed in this seat; PLAUSIBLE otherwise. Every hour from `date -u`
+(this section written 2026-12-06 10:31 UTC). Gates read through `sh scripts/gate-tail.sh`. The particulars that reached this seat by
+message go into no pushed file (rule 13); a finding of that kind goes to the chair by the seat's final message only.
+
+Order (the chair's): units 1, 2, 4, 5 now; unit 3 waits for the join's tip after step 9. One migration file, 217 (the
+thirteenth of the release), applied nowhere but this tree's local PGlite chain; applying it is the owner's.
+
+## UNIT 1, THE GUARDS READ WHAT IS SERVED: BUILT (CONFIRMED)
+- NO HARNESS KEPT IN THE TREE: `tests/security/logMask.pglite.test.js` serves rows from the chain as anon, but inline
+  (its own `boot`, not exported). Built: `tests/security/servedRecordPglite.js :: servedRoads` (a helper, not a suite):
+  a chain booted by `migrationChainPglite.js :: chainDb` (every file through the head), the owner's record and its
+  campaign's log written as one row, read back AS ANON on three roads (`get_gallery_dossier`, a shared campaign map's
+  member through `get_gallery_map`, the party link through `get_unlisted_dossier`), and the page's record cut by the
+  client's own door at rest (`lib/gallery.js :: atRestDossier`; `:: atRestOfRoad` for the member and the link).
+  Boot about 3 s; a served metropolis about 2 s.
+- `tests/security/veilNamesInCampaignRecord.test.js`: every arm reads the record as served (the campaigns, the
+  controls, the CONSTRUCTED chronicle arm, the CONSTRUCTED house arms). On the served road at 6a1029bdb3: 21 of 21 green.
+- `tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx`: reads the record as served. Red 2 of 3 (4 of 4 births in
+  each), NOT VACUOUS green: unit 2's red, on the served road, as the chair ruled.
+- PLANTS (each in the chain's own file, restored byte for byte, sha256 checked):
+  | plant | the served-road file |
+  |---|---|
+  | 216's public chronicle projection taken out of `get_gallery_dossier` (032's bare projection in its place) | 5 of 21 red: the four whole-scan arms and the CONSTRUCTED chronicle arm (the file on the owner's record reads no SQL, and the client's own mask covered these lines there) |
+  | 214's root-pass name mask taken out of the public sanitizer | 1 of 21 red (a whole-scan arm) |
+- Manifest: the two files' rationales (`veil-scan-red-first-2026-12-06`, `veil-cure-guards-red-first-2026-12-06`) gain
+  a SERVER-VEIL UNIT 1 sentence with the plants. `mutationCoverageManifest` TOTALITY red on figures' two files only
+  (the join's, ruled); `pgliteHookTimeoutRatchet` and `seedLoopTotality.walker` green.
+
+## UNITS 2 AND 4, THE SERVER PASSES AND THEIR TWIN: BUILT 55b1cd4b3 (CONFIRMED; section written 2026-12-06 11:14 UTC)
+- MEASURE FIRST (unit 2): own seeds, served through the chain at 6a1029bdb3 as anon: 200 births (\`sv2-birth-<i>\`, tier
+  i mod 6, the criminal dial and the infiltrated stress on odd i) and 40 campaigns run forward (\`sv2-camp-<i>\`, village
+  to metropolis, the dial, the stress; the product's events on each hidden power, twelve ticks): 22 births and 8
+  campaigns hide a power; then 200 more births at the dial (\`sv2-birthc-<i>\`, village to metropolis): 51 hide a power.
+  316,575 served record strings and 208 served lines of the log: a case-blind mask changes 0 strings the exact mask does
+  not (none to read; no shown power's or shown house's own name among them). Power names on these seeds carry no letter
+  outside Basic Latin. NO STOP.
+- THE RULE, ONE ON BOTH SIDES: a name is masked wherever the folded text holds the folded name (left to right, never
+  overlapping; the names longest first, then by code point). The fold is an explicit table, letter to letter: Basic
+  Latin, Latin-1, Latin Extended-A, Greek and Coptic, Cyrillic (U+0400..U+04FF): each capital whose lower case is one
+  code point that upper-cases back to it (298 pairs). The client derives it (\`publicSafe.js :: CASE_FOLD\`); 217 carries
+  it as a literal (\`_gallery_fold_case\`); a test pins them equal over U+0020..U+D7FF. NAMED LIMIT: a letter outside
+  those blocks is matched in its own case only. The mask keeps its substring reading (as 207 to 216: a name inside a
+  longer word is masked too).
+- UNIT 4's twin: \`hiddenPowerNamesOf\` reads \`faction ?? name\`; 217's \`_gallery_hidden_power_names\` reads
+  \`coalesce(nullif(faction, null), name)\`, a string; the log's public names read the same (a shown power of the old
+  shape is not taken for a former name). The root pass now reads its names from that helper: so a hidden row whose name
+  is not a string masks nothing on either side (214's root read it as text; its twin did not; on births: none).
+- 217 (applied nowhere but this tree's PGlite chain): \`_gallery_fold_case\`, \`_gallery_mask_text\` (new; NOBODY);
+  216's three helpers each with one change; the sanitizer from 214's body with two lines of its root changed (diffed:
+  exactly those). The door, as 216's: rehearsal wave \`hidden-power-any-case\` and its test (30 of 30), the deploy head
+  line (\`deployRunbookFreshness\` green), two NOBODY rows, \`migrationChainPglite.js :: SANITIZER_HELPERS\` (the
+  net-current loader's default), logMask boots 216 itself (216's own precedent with partyLiveVersion).
+- RED FIRST: \`tests/security/hiddenPowerAnyCase.pglite.test.js\` red on the parent 8de420015 6 of 7, green 7 of 7;
+  \`hiddenPowerAnyCaseOnHistoryTab\` (served road) red 2 of 3 on the parent, green 3 of 3.
+- PLANTS (restored byte for byte, sha256): root mask exact: 4 red (the chain file 2, the History-tab file 2); log mask
+  exact: 2; client unfolded: 2; client faction-only: 1; SQL faction-only: 2; one Cyrillic pair dropped from 217's table: 1.
+
+## UNIT 4, THE PAGE: BUILT 6f14f4018 (CONFIRMED)
+- \`PowerStrata.jsx :: TheFactions, FactionRow, shareKnown\`: a row whose record carries no figure prints none (no
+  "0 percent", no "(power 0)" in the bar's label, an empty figure cell), and the heading's ": shares among the powers
+  listed" prints only where a share is printed. NO NEW WORD (the heading is then "The Powers (N)", the owner's page's own).
+  FOR THE CHAIR (vetoable): the same rule acts on the owner's page of an old-shape save (its "0" was no truer there).
+- \`tests/security/oldRosterShapeOnPlayersPage.test.jsx\` (three served births turned to the old shape): red on the
+  parent 2 of 4 (the hidden name printed; the figures), green 4 of 4. Plants: every share known: 1 red; the raw row
+  figure: 1 red (an arm was added for it after a first plant stayed green).
+
+## UNIT 5, A SHOWN HOUSE KEEPS ITS OWN NAME: BUILT d4ca4d9a5 (CONFIRMED)
+- THE SITE: defined at \`src/domain/display/veilWithheld.js :: withholdStringsNamingHiddenHouses\`, called once from
+  \`src/domain/display/galleryVeil.js :: applyVeil\` (both records were right: one names the definition, one the call).
+- MEASURE: 240 served players' records at rest of own seeds (200 births \`sv5-birth-<i>\`, 40 campaigns
+  \`sv5-camp-<i>\` run forward with events on each hidden house and power; 118 hide a house, 30 a power), parent
+  8de420015 against the cure tree (units 2, 4 and 5 together, 217 in the chain): byte-identical 240 of 240. The pass takes
+  0 strings on these seeds that a shown house's longer name would keep: the reach is constructed only.
+- The cure: at each place the longest house name decides; a hidden form inside a shown house's own longer form (whole
+  words, exact form) withholds nothing; where no shown form holds a hidden one the test is the one it was.
+- RED FIRST: the CONSTRUCTED arm (hidden "Black market", shown "Black market bazaar") red on the parent, green; its
+  CONTROL green on both. Plant (the longer name not read): red. A length clause no mutant could red was taken out.
+- NOT TOUCHED, named: LL-7's economy sweep and LL-11's roles read hidden house names any case, whole words, with no
+  reading of a shown longer name; on these seeds they move nothing either (the 240 records above).
+
+## LATER COMMITS (same guarantees)
+- 3683a70af..: \`closeHead214\` PRESENCE re-pointed (the commit after 3683a70af: the sanitizer's net-current definer is 217, pinned line by line
+  to 214's body but for the two root changes; 12 of 12). 134606fe2: unit 4's page cure re-shaped so no line the
+  prose-numerics baseline keys moves, and two negatives anchored (\`proseNumerics\`, \`negativeAssertionAnchor\` green;
+  three plants red). ac085bfc6: the log's public names drop the hidden ones by a set difference, so
+  \`powerKindNameReads\`'s listed count for \`publicSafe.js\` holds at 2.
+
+## PROOFS (CONFIRMED unless marked; written 2026-12-06 12:27 UTC)
+| proof | result |
+|---|---|
+| unit 1 | served-road scan 21 of 21 green at 6a1029bdb3; plants: 216's log mask out reds 5, 214's root mask out reds 1 |
+| unit 2 | chain test red 6 of 7 on the parent 8de420015, green 7 of 7; History-tab file red 2 of 3 on the served road, green 3 of 3; 6 plants red |
+| unit 4 | page test red 2 of 4 on the parent, green 4 of 4; the chain test's unit 4 arm and twin arm; 5 plants red |
+| unit 5 | constructed arm red on the parent, green; control green on both; 1 plant red |
+| 217 read back from the chain (216 head vs 217 head, md5 of prosrc) | added: \`_gallery_fold_case\` 1e636936, \`_gallery_mask_text\` 0c554747 (ACL owner only); moved: \`_gallery_hidden_power_names\` cb8a310f -> 49a2c34b, \`_gallery_mask_strings\` 0012ecd5 -> e4b197f5, \`_gallery_public_chronicle_json\` 79d2e10a -> 0b59c1cc, \`_gallery_sanitize_public_json\` 359dc047 -> e694b797; every ACL unchanged; nothing else of 423 functions moved |
+| the record served, before and after | 240 served players' records at rest (200 births, 40 campaigns; 102 + 11 hide nothing, 118 hide a house, 30 a power), parent 8de420015 vs the cure (55b1cd4b3..d4ca4d9a5): byte-identical 240 of 240. So the players' page, built from that record, moves on no tab on these seeds (PLAUSIBLE for the page: renders not run; the one render-side change, PowerStrata, acts only on a row with no figure, which no birth carries) |
+| the owner's faces | PLAUSIBLE, not executed: the owner's tabs read the owner's record, which no change here touches; PowerStrata's cure acts only on a row with no figure |
+| tests/security whole (3683a70af) | 2,591: 2,589 passed, 1 skipped, 1 red, \`closeHead214\` PRESENCE (mine: cured the commit after 3683a70af, 12 of 12). The case file's 2 by-ruling reds: GREEN |
+| tests/lint whole (closeHead fix) | 3,473: 26 red = the join's 22 by name (proseComposed A0b 1, proseCorpusBytes 2, siteCoherence C1 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3) + 4 mine: proseNumerics 3 and negativeAssertionAnchor 1, both cured in 134606fe2 (green there). \`ledgerCitationIntegrity\` fails to load (no ledger ref here; a setup fact) |
+| observedShapeReaders at the tip vs 6a1029bdb3 | SHRINK-ONLY: parent stale 4 (the join's), tip stale 4 + violations 1: NEW \`name on factions\` in \`src/domain/display/publicSafe.js\` (2 reads: unit 4's \`faction ?? name\`); A1/A7 reads 2193 -> 2195, identities 1551 -> 1552. FOR THE CHAIR, below |
+| governing suites outside security and lint (135 files naming a changed module, 134606fe2) | 2,358: 7 red: the join's 4 by name (dossierPhoneFloorAllViews 2, pdfCureIncomeMixServed 2); \`phoneChromeFloor.census\` 1, red identically at 6a1029bdb3 (floored +1 on five routes: the join's, not on its step-6 list); \`powerKindNameReads\` 2, mine, cured in ac085bfc6 |
+| tests/ops rehearsal, tests/docs freshness | 30 of 30 |
+| typecheck ratchet, strict domain, eslint on touched files | 167 = ceiling; 1113 = ceiling; clean |
+
+## STORED FIGURES THAT MOVE, NAMED (none re-recorded)
+| figure | old -> new | cause |
+|---|---|---|
+| the sanitizer's md5 at the chain head | 359dc047 -> e694b797 | 217 re-states it. logMask's pin reads 216 itself (its head boot moved to 216, as 216 moved partyLiveVersion's to 215) and holds 359dc047 there |
+| observed-shape readers register | identities 1551 -> 1552, reads 2193 -> 2195; one NEW row \`publicSafe.js / name on factions\` 2 | unit 4's twin reads the old shape's key, which no current writer writes. The walker forbids a new identity; nothing re-frozen |
+| the estate's file count (sovereignty census, already red) | 4,085 -> 4,087 at 6a1029bdb3 vs the tip | this lane's new files |
+| first-paint bytes | not measured (no build run); \`publicSafe.js\` gains the fold table's derivation and the text mask (PLAUSIBLE: a few hundred bytes raw) |
+
+## FOR THE CHAIR
+1. UNIT 4 against the observed-shape walker: the brief's cure (\`faction ?? name\`, client and SQL) is a read of a key no
+   current writer writes, and the walker reds it as a NEW identity. Choices: (a) the owner signs the register's growth
+   (one row, \`publicSafe.js / name on factions\` 2); (b) read the name through \`factionRefs.js ::
+   factionDisplayNameOf\` (the estate's alias reader; it trims and turns a number to text, so 217's twin would change to
+   that rule); (c) take unit 4's twin out (the page side stands alone). Built as the brief said; no reading of it routed
+   around the walker.
+2. Units 2 and 4's server passes share 217 and one SQL helper, so they are one commit (55b1cd4b3) with unit 4's page
+   side in its own (6f14f4018, 134606fe2); a drop of either rewrites 217.
+3. The fold's blocks (Latin, Greek, Cyrillic): a letter outside them matches in its own case only (named limit).
+
+# SERVER-VEIL 2 (the seat that takes this branch over at 1f0a10cdb2; HEAD at the take-over 1f0a10cdb2, CONFIRMED by `git rev-parse`)
+
+The predecessor's sections above stand as written. This seat's sections follow. Hours from `date -u`.
+
+## UNIT 4 AS RULED, CHOICE (b): BUILT 9f3b6fc6f, its falling register fe4ff1996 (CONFIRMED; written 14:04 UTC)
+- THE RULE, ONE ON BOTH SIDES: a power's name is what `src/domain/factionRefs.js :: factionDisplayNameOf` answers for
+  its row (`faction` trimmed, else `name` trimmed; a finite number as its text; anything else no name); an empty answer
+  masks nothing. Client: `publicSafe.js :: hiddenPowerNamesOf`, `maskChronicleHiddenNames` (the log's public names) and
+  `publicVeilPass` (the row dropped by a hidden name) call it; publicSafe.js reads `name` on no power's row. Server: 217
+  gains `_gallery_power_name(jsonb)` (NOBODY): JavaScript's trim by an explicit list of its 25 characters (never the
+  database's default trim), the fall-through, a number's text; `_gallery_hidden_power_names`, the log's public names and
+  the sanitizer root's row drop read it (the root's changed lines are three, pinned in `closeHead214` PRESENCE).
+- NAMED LIMIT, in 217's header in guarantee form: a number's text is one text on both sides for every form JSON.stringify
+  writes for a finite number of size 1e-6 up to (not including) 1e21; outside it the client writes an exponent.
+- MEASURE FIRST (the predecessor's seeds, rebuilt: sv5 200 births + 40 campaigns; sv2 200 births + 200 dial births + 40
+  campaigns; births tier i mod 6 with the criminal dial and the infiltrated stress on odd i; dial births and campaigns
+  village to metropolis, i mod 4; campaigns run forward with events on each hidden power and on three houses, then twelve
+  ticks): 680 owner's records, 3,017 power rows, 111 records hide a power (the predecessor's 30 + 22 + 8 + 51), 131
+  hidden names. The new rule reads 0 of 131 differently from `faction ?? name`; the row drop, the log's public names, a
+  conflict's party and a stake's power move on 0. NO STOP.
+
+| proof | result |
+|---|---|
+| red on the parent 1f0a10cdb2 | the walker: SHRINK-ONLY carries 1 violation, `publicSafe.js / name on factions` (beside the join's 4 stale); the chain file 4 of 11 red (the two road arms by the leak itself: a padded hidden name, an empty or blank `faction` beside a `name`; the two twin arms because the parent has no such reader), 7 green |
+| green at 9f3b6fc6f | the chain file 11 of 11; the walker: violations 0, stale 4 (the join's count), live reads 2193 and identities 1551 = the base 6a1029bdb3's (its three reds are the join's three, as on the base); `powerKindNameReads` 3 of 3 |
+| plants (each restored byte for byte, sha256 checked) | client names back to `faction ?? name`: 2 red; client row drop reading `faction`: 1; client log public names `faction ?? name`: 1; 217's trim the database's default: 3; 217's number as no name: 3; 217 with no fall-through: 5; 217's row drop reading `faction`: 2; 217's log public names reading `faction`: 4 |
+| the twin by execution | strings: every character of U+0001..U+FFFF (surrogates out; a database text holds no U+0000) at either end and inside a name, each blank at both ends of `faction` beside a `name`, empty, blank, both, neither, blanks only, non-strings: 0 differ. Numbers: 19,553 numbers in range (13,947 distinct texts) (whole and fractional, 1 to 17 significant digits, negative, zero, 2^53 neighbours): 0 differ; outside the range the limit is pinned (1e21, 1e-7 differ) |
+| 217 read back from the chain (parent 1f0a10cdb2 vs 9f3b6fc6f, md5 of prosrc) | added `_gallery_power_name` 702bfa89 (ACL owner only); moved `_gallery_hidden_power_names` 49a2c34b -> c1288e6c, `_gallery_public_chronicle_json` 0b59c1cc -> 5d114ab8, `_gallery_sanitize_public_json` e694b797 -> 139bc05e; every ACL unchanged; nothing else of 425 moved |
+| the served record, before and after | the 240 (sv5) served as anon through each tree's own chain on the three roads, and each road's page cut at rest by each tree's own client: byte-identical 240 of 240 on all eight columns (clock fields zeroed: a first pass hashed a served `updatedAt` and differed by the clock alone, read). 30 hide a power |
+| the players' page | its record at rest is byte-identical (above); renders not run (PLAUSIBLE: `PowerStrata.jsx` not touched) |
+| 216's twin test (`logMask`) | its "JavaScript twin and the SQL agree" arm compared today's client with 216's SQL and reds on 216's case `f(42)` (a number is a name by the ruling, not by 216); it now reads the net-current chain: 41 of 41 |
+| tests/security whole | 2,595: 2,594 passed, 1 skipped, 0 red (logMask 41 of 41, closeHead214, hostedDefaultGrants, oldRosterShapeOnPlayersPage, hiddenPowerAnyCaseOnHistoryTab among them) |
+| tests/lint whole | 3,473: 22 red = the join's 22 by name (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3); the predecessor's proseNumerics and negativeAssertionAnchor green; `ledgerCitationIntegrity` fails to load (no ledger ref here: a setup fact) |
+| typecheck ratchet, strict domain, eslint on touched files | 167 = ceiling; 1113 = ceiling; clean |
+
+## STORED FIGURES THAT MOVE, NAMED (none re-recorded)
+| figure | old -> new | cause |
+|---|---|---|
+| the sanitizer's md5 at the chain head | e694b797 -> 139bc05e | 217's root drop line reads the one rule (logMask's pin reads 216 and holds) |
+| observed-shape readers (live) | reads 2195 -> 2193, identities 1552 -> 1551 (the base's); the register untouched | the NEW row is gone |
+| `powerKindNameReads` listed count, publicSafe.js | 2 -> 0, the row removed (fe4ff1996, its own commit) | a FALL: both reads go through the one reader |
+| public functions on the chain | 425 -> 426 | `_gallery_power_name` |
+
+## FOR THE CHAIR (unit 4)
+1. A finding on how a reference to a power (outside a roster row) is compared with a name read by the one rule is
+   sent to the chair in this seat's report (rule 13). Constructed only: 0 on 680 records. Not built.
+2. Outside publicSafe.js the veil still reads a power's `.name` itself: `galleryVeil.js` (the faction card's id and
+   label) and `people/cardVeil.js` (a membership's power): rows of the base register, not this seat's; not touched.
+3. `powerKindNameReads` spells no `factionDisplayNameOf`: a name read through the one reader is not seen by it (its
+   header names that scope already).
+4. By the rule a hidden power named by a number masks that number's text in every string (constructed only).
+
+## UNIT 4, THE READER'S SIX PROOFS (the chair's message of 2026-12-06): BUILT 4d82bb3a1 (CONFIRMED; written 14:42 UTC)
+- 217 gains `_gallery_js_number_text(numeric)` (NOBODY): a stored number's text as JavaScript prints it (the stored
+  decimal's fewest digits, rounded half up, that read back as the same double; ECMAScript's Number::toString; an
+  overflow is no number, an underflow 0). The numeric range limit leaves the header: no confinement is needed.
+  `_gallery_power_name` calls it (its md5 86f20044 now).
+
+| proof | result |
+|---|---|
+| 1 THE TRIM | one explicit class both sides; each of 17 blanks stripped at both ends; the database's default trim strips none of the non-space ones (anchored); with the earlier plane-wide twin (U+0001..U+FFFF) |
+| 2 THE FALL | a blank, null, true, false, object, empty and filled array `faction` each falls to `name` on both sides; a number is its own text; no `faction` reads `name` |
+| 3 A NUMBER'S TEXT | every biased exponent of the double (0..2046), both signs, two random mantissas each, subnormals, MAX_VALUE, 1e21, 1e-7, -0, and 1,220 decimal forms: 0 differ; stored texts JSON.stringify never writes (`1.0`, `-0`, `0.10`, `1E2`, a 34-digit decimal, a 30-digit integer, `1e400`, `±1e-400`) read alike through JSON.parse |
+| 4 THE SUBSTRING REACH (measured, nothing built) | on three metropolis records' public strings (4,955 / 5,413 / 5,881, ids and the root name outside): a hidden name `1` would touch 128 / 130 / 396 strings, `7` 27 / 32 / 44, `42` 0 / 1 / 0, `2026` 0 / 0 / 134, `a` 3,610 / 3,957 / 4,331, `an` 1,135 / 1,302 / 1,333, `Or` 921 / 1,015 / 1,201, `Order` 10 / 26 / 15, `Hand` 45 / 55 / 61, `Guild` 174 / 187 / 270 (records sv5-birth-5, sv5-birth-11, sv5-camp-3) |
+| 5 ONE READER ON EVERY ROAD | one arm: the server's hidden names equal the client's; the root pass (the client twin projects the served record; the shown rows stay); the log's mask and its public names (a shown power's line kept) with the client twin; the page on the gallery, member and link roads |
+| 6 THE ROSTERS | the same arm over a new, an old and a mixed roster |
+| red, green, plants | the file 13 of 13; 11 plants red, each restored byte for byte (names 3, drop 1, log names 2, default trim 5, number as no name 4, number as the database prints it 1, not shortened 1, no exponent form 1, no fall-through 8, SQL drop 2, SQL log names 5) |
+| 217 read back (parent 1f0a10cdb2 vs 4d82bb3a1) | added `_gallery_js_number_text` d37d9b00, `_gallery_power_name` 86f20044 (ACL owner only); moved as before (`_gallery_hidden_power_names` c1288e6c, `_gallery_public_chronicle_json` 5d114ab8, sanitizer 139bc05e); ACLs unchanged; nothing else of 425 moved (427 now) |
+| the served record | the 240 again on the final 217: byte-identical to the parent on all eight columns |
+| tests/security whole | 2,597: 2,596 passed, 1 skipped, 0 red (at 4d82bb3a1) |
+| tests/lint whole (4d82bb3a1) | 3,473: 22 red = the join's 22 by name, as at 9f3b6fc6f (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files), ruinFilterRoster 1, observedShapeReaders 3: violations 0, stale 4, reads 2193, identities 1551); `ledgerCitationIntegrity` fails to load (no ledger ref: a setup fact) |
+| stored figures that move since 9f3b6fc6f | public functions on the chain 426 -> 427 (`_gallery_js_number_text`); `_gallery_power_name` md5 702bfa89 -> 86f20044; nothing re-recorded |
+
+## B (R15'S AMENDS, RULED): NOT STARTED, HANDED ON
+This seat closes after A at its context line (the chair's word: past 250k before C, close with what is built). B1 (the guarantee and its measure as the chair's
+message states them) and B2 (the fold's table: every one-to-one case pair
+of every plane at one named Unicode version plus the named one-way entries, one committed literal on both sides, the
+first-paint measure) are untouched: nothing of either is on the tree. Each is to start with its measure first as the
+chair's message states it. NOT BUILT, LATER ROWS (each fails closed): a shown power's own name that holds a hidden one
+is masked inside it; the mask's substring reading of a common word; the economy sweep and the roles pass withholding a
+shown house's longer name.
+
+## FOR THE SUCCESSOR (written by SERVER-VEIL 2 at its close)
+- THE FOLD'S TABLE lives in two places: the client derives it at load, `src/domain/display/publicSafe.js :: CASE_FOLD`
+  (five blocks, 298 pairs, from the running engine's own case functions) with `FOLD`, `foldCase`, `maskText`; the server
+  holds it as a literal in `supabase/migrations/217_hidden_power_any_case.sql :: _gallery_fold_case` (a `translate`
+  over the two strings, with an ASCII-only fast path). B2 replaces the client's derivation by one committed literal.
+- THE TWIN TESTS READ THE CHAIN: `tests/security/hiddenPowerAnyCase.pglite.test.js` boots `migrationChainPglite.js ::
+  chainDb` (216 for the base, the whole chain for the head; a statement that fails is skipped silently, so a new
+  function is pinned by calling it) and serves through `tests/security/servedRecordPglite.js :: servedRoads`
+  (`roads(owner, log)` gives the gallery, member and link rows as anon; `atRestOfRoad(road, row)` the page's record).
+  The fold twin arm compares `_gallery_fold_case` with `foldCase` over U+0020..U+D7FF; the name twins call
+  `_gallery_power_name` over a JSON array in one query (`serverNames`). `logMask.pglite.test.js`'s twin arm reads the
+  net-current chain. Run one file: `sh scripts/gate-tail.sh npx vitest run tests/security/hiddenPowerAnyCase.pglite.test.js`.
+- THE 240 RECORDS AND THEIR COMPARISON: the scripts are NOT in the tree (scratch, lost with this container); rebuild
+  them so: generate with `generateSettlementPipeline(birthConfig({...DEFAULT_CONFIG, settType, priorityCriminal: 80,
+  selectedStressesRandom: false, selectedStresses: ['infiltrated']}), null, { seed, customContent: {} })` after
+  `loadGenerationLawPayloads()` (the dial only on odd i for births); seeds `sv5-birth-<i>` (i < 200, tier `TIER_ORDER[i % 6]`)
+  and `sv5-camp-<i>` (i < 40, village..metropolis by i % 4), a campaign run forward as
+  `tests/security/veilNamesInCampaignRecord.test.js :: runCampaign` runs it (events on each hidden power and three
+  houses, twelve `simulateCampaignWorldPulse` ticks). Serve each record through `servedRoads` on each tree (the parent
+  in a detached worktree OUTSIDE the tree, `git worktree add --detach <scratch>/parent <sha>`, node_modules symlinked),
+  hash the gallery row (less `published_at`, `updated_at`, `author_name`, `id`, `public_slug`), the member and link
+  rows, and the three pages at rest, with every `updatedAt`/`updated_at`/`published_at`/`created_at` key zeroed (a
+  served `updatedAt` is the clock), and compare the two lists. Plain node cannot import `src/lib/gallery.js`
+  (`import.meta.env`): run node with a load hook that replaces `import.meta.env` by `({})` under `src/`, or run the
+  scripts as a vitest file. The function hashes: on each chain, `select p.oid::regprocedure::text, md5(p.prosrc),
+  p.proacl::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public'`.
+- HARNESSES KEPT IN THE TREE: `tests/security/servedRecordPglite.js` (above) and `tests/security/migrationChainPglite.js`
+  (`chainDb`, `SANITIZER_HELPERS`, `netCurrentFunctionsSql`). Everything else this seat ran (the sample generator, the
+  serve-and-hash script, the hash reader, the plant runner) was scratch and is LOST.
+- THE PLANT RUNNER (lost; its shape): for each plant, replace one exact string in `publicSafe.js` or 217, sha256 the
+  file before, run the chain file through `sh scripts/gate-tail.sh`, restore the text, check the sha256, read the
+  `Tests` line and the `×` titles.
+
+## Next (SERVER-VEIL 2)
+B: B1, then B2, as the chair ruled them (above), for the successor seat. C: on the chair's message naming the join's tip after step 9, merge it plainly (no rebase), read the
+figures lane's state as joined, build UNIT 3 (the served shares re-taken over the served rows) into 217.
+
+
+# SERVER-VEIL 3 (the seat that takes this branch over at c4ccd047d1; HEAD at the take-over c4ccd047d1, CONFIRMED: `git merge --ff-only` from 1f0a10cdb2 to the pushed tip, `git rev-parse`)
+
+The sections above stand as written. This seat's two units follow. Hours from `date -u`. The particulars of both findings
+reached this seat by message and go into no pushed file (rule 13).
+
+## B0, A REFERENCE IS READ AS A NAME IS: MEASURE FIRST (written 2026-12-06 15:14 UTC; CONFIRMED by reading the sources and the chain)
+Every site that compares a reference to a power with a power's name. Client: `src/domain/display/publicSafe.js` at
+c4ccd047d1. Server: 217 read back from the booted chain at c4ccd047d1 (427 public functions; a scan of every body for
+`parties`, `factionId`, `targetId`, `hidden_names`: three functions, and `apply_cut_trade_route_command`'s
+`targetId` is a trade route's, no power's).
+
+| site (client :: server) | compares by | the name read | the reference read (parent) |
+|---|---|---|---|
+| `publicVeilPass` row drop :: sanitizer root, the powers' drop | equality | the one reader | (the row's own name: the one reader) |
+| `publicVeilPass` `dropConflicts` (both homes) :: sanitizer root, `parties` | equality | the one reader | AS STORED (client: the value; server: `jsonb_array_elements_text`, a number by the database's text) |
+| `publicVeilPass` `dropStakes` (`stress`, `stressors`) :: sanitizer root, `factionId` | equality | the one reader | AS STORED (client: the value; server: `->>`, a number by the database's text) |
+| `maskChronicleHiddenNames` the log's public names :: `_gallery_public_chronicle_json` `public_names` | equality | the one reader | AS STORED, a string only (`targetId`) |
+| the same, a target named by no public power masks its forms :: the same, `_gallery_mask_forms(hidden_names \|\| targetId)` | the mask's substring reading | — | AS STORED |
+| `maskText` over the record and the log :: `_gallery_mask_text` | the mask's substring reading (folded) | the one reader | — (no reference) |
+
+- `galleryVeil.js` compares no reference with a POWER's name: it hides houses (`veilWithheld.js ::
+  withholdStringsNamingHiddenHouses` by a house's forms; the log's house veil), and a power's card is never hidden whole
+  (its floor keeps its name). `people/cardVeil.js :: isVeiledPower` reads a row's own stamp and category, no name.
+  `playersFeedAtRest.js` (another lane's feed) compares pulse ids, not names: not touched.
+- A TWIN DRIFT ON THE PARENT, constructed: a party or a stake's `factionId` stored as a number is read by the server as
+  the database's text and by the client as a number (never equal to a name): the two passes disagree. The ruling's one
+  reader on both sides ends it.
+- THE CURE'S SHAPE: a reference is read as `factionDisplayNameOf({ faction: ref })` on the client and
+  `_gallery_power_name(jsonb_build_object('faction', ref))` on the server: the one reader and its twin, applied to the
+  reference, so no new reader and no new function.
+
+## B1, THE COLUMNS OF A SERVED ROW: MEASURE FIRST (on the parent's tree, written before the cure was committed, after it was drafted; written 2026-12-06 15:30 UTC; CONFIRMED by execution unless marked)
+- THE CUT: `_gallery_public_tile_rows` (net-current 147's body, 212's revoke; read back from the chain) is the one function
+  that cuts a gallery row's columns from the record: nine text columns (`terrain`, `government_type`, `magic_level`,
+  `stability`, `primary_resource`, `threat_level`; `culture`, `prosperity`, `primary_deity`, each the sharer's
+  facet first) and `population` (digits only). Every reader of a gallery row reads its columns through it. Its other
+  columns are the sharer's own words for the page (title or the settlement's own name, description, tags, image text).
+- (i) AS BORN (on the parent): the lane's 240 records (rebuilt: 200 births `sv5-birth-<i>`, 40 campaigns
+  `sv5-camp-<i>` run forward; 30 hide a power): rows whose six columns name a hidden power in any letter case: 0; the
+  nine: 0; the sharer's columns: 0. The 400 births (rebuilt: `sv2-birth-<i>` tier i mod 6, the dial and the infiltrated stress on odd i; `sv2-birthc-<i>` village to metropolis at the dial; 73 hide a power): six 0, nine 0, the sharer's 0. THE GOVERNING POWER: the one writer of
+  `hidden: true` is the infiltrator (`generators/power/stressFactions.js`, never governing at birth); the DM's
+  `CHANGE_RULING_POWER` can target any row of the roster: on the 400 births' 86 hidden powers it applied 86 of 86, and
+  afterwards no governing row is stamped hidden and `government`, `governingName`, `stability` hold no hidden name: 0.
+  The reach is constructed only.
+- (ii) EVERY OTHER FUNCTION THAT CUTS THE RAW RECORD (a scan of the booted chain's 427 bodies for a path read of a
+  `data` column, and of every function reading `settlements`): none beside the tile rows. The readers of a record
+  (`get_gallery_dossier`, `import_gallery_dossier`, `_party_link_served`, `_party_live_base`, `get_gallery_map`)
+  take it WHOLE into the sanitizer (or into `_gallery_dm_full_json` where the sharer chose to reveal everything); the
+  rest that read `data` paths are the owner's writes and commands or another table's `data` column: no served text.
+- (iii) THE CLIENT: a tile is printed from `src/lib/gallery.js :: sanitizeTile` (read by `GalleryCard.jsx`): the served
+  column first, then the row's `data`, which is served only already cut. No players' road reads these fields from an
+  uncut record: no client mask added. NAMED, owner-side: `lib/shareImage.js :: settlementToShareSummary` (the owner's
+  image of a held record) and `ShareToGallery.jsx :: suggestedTagsFor` (tags offered to the sharer, published by hand).
+
+## B0: BUILT a8f365044 (manifest b40cfed4e) (CONFIRMED unless marked; written 2026-12-06 16:55 UTC)
+- THE RULE: a reference to a power (a conflict's party, a stake's `factionId`, a power event's `targetId`) is read by
+  the estate's one reader before it is compared: `publicSafe.js :: powerRefName` (`factionDisplayNameOf({ faction:
+  ref })`), and 217's twin `_gallery_power_name(jsonb_build_object('faction', ref))`. No new function. A target that is
+  a number now reads as its text on both sides (the parent's server read only a string target).
+
+| proof | result |
+|---|---|
+| the measure | the table above: six sites on each side; four read a reference as stored (three compare by equality, one masks by the substring reading) |
+| red on the parent c4ccd047d1 | the chain file's arm `A REFERENCE IS READ AS A NAME IS (B0)`: 1 of 14 red (a conflict of a padded hidden power kept); green 14 of 14 at a8f365044 |
+| plants (sha256 before and after equal) | client conflicts, stakes, log target read as stored: 3 red; SQL conflicts, stakes (one entry), stakes (an array), log target read as stored: 4 red |
+| 217 read back from the chain (c4ccd047d1 vs a8f365044, md5 of prosrc) | moved `_gallery_public_chronicle_json` 5d114ab8 -> 10e350c0, `_gallery_sanitize_public_json` 139bc05e -> edeb3732; ACLs unchanged; nothing else of 427 moved, none added |
+| `closeHead214` PRESENCE | re-pinned to the root's changed lines (214's lines not carried 13 -> 17): 12 of 12 |
+| the served record, before and after | the 240 (rebuilt as written above; 30 hide a power) served as anon through each tree's own chain on three roads, each road's page cut at rest by each tree's client: byte-identical 240 of 240 on all eight columns (clock fields and the per-boot pseudonym `author_name` zeroed: a first pass differed on every record by that pseudonym alone, read) |
+| tests/security whole (a8f365044) | 2,598: 2,597 passed, 1 skipped, 0 red |
+| tests/lint whole (a8f365044) | 3,473: 22 red = the join's 22 by name (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3: violations 0, stale 4, reads 2193, identities 1551); `ledgerCitationIntegrity` fails to load (no ledger ref: a setup fact) |
+| governing suites outside security and lint (91 files naming publicSafe.js or 217) | 1,915: 2 red, `pdfCureIncomeMixServed` 2 (the join's, by name) |
+| eslint on touched files | clean |
+| stored figures that move | the sanitizer's md5 at the chain head 139bc05e -> edeb3732, the chronicle projection's 5d114ab8 -> 10e350c0 (logMask pins 216 and holds); nothing re-recorded |
+
+## B1: BUILT bfae84c41 (CONFIRMED unless marked; written 2026-12-06 16:55 UTC)
+- THE CUT: 217 (7) re-creates `_gallery_public_tile_rows` from 147's body: the record's hidden names read once per row
+  (`_gallery_hidden_power_names`, so each hidden row's name by the one reader) and each of the nine columns cut from the
+  record passed through `_gallery_mask_text` (any letter case, the phrase `an unseen interest`). The sharer's own
+  columns (title, description, tags, image text) and `population` are not touched. No client change (measure (iii)).
+
+| proof | result |
+|---|---|
+| red on the parent a8f365044 | the chain file's arm `THE COLUMNS OF A SERVED ROW (B1)`: 1 of 15 red, its anchors green (216 served the name in every column of the dossier (6), the listing (9) and the sharer's other works (9)); green 15 of 15 at bfae84c41 |
+| plants (sha256 before and after equal) | a dossier column unmasked: red; a listings-only column unmasked: red; no hidden names read: red; the names read by another rule than the one reader: red (each the chain file); the tile rows' search_path left bare: `migrationSearchPathPin` 2 red |
+| 217 read back from the chain (a8f365044 vs bfae84c41) | moved `_gallery_public_tile_rows` 0ed52a46 -> e9dda7ec; ACL unchanged `{postgres=X/postgres}`, still SECURITY DEFINER and stable; its `proconfig` `search_path=public` -> `search_path=public, pg_temp`; nothing else of 427 moved, none added |
+| the gallery's tile suites (13 files naming the tile rows or their readers) | 206: 205 passed, 1 skipped, 0 red |
+| the served record, before and after | the 240 on three trees (c4ccd047d1, a8f365044, bfae84c41): byte-identical 240 of 240 on all eight columns, and every row of `_gallery_public_tile_rows` (all nine columns and `population`, 240 rows) identical on all three |
+| tests/security whole (bfae84c41) | 2,599: 2,598 passed, 1 skipped, 0 red |
+| tests/lint whole (bfae84c41) | 3,473: 22 red = the join's 22 by name, as at a8f365044 (TOTALITY the figures' two files only; observedShapeReaders violations 0, stale 4, reads 2193, identities 1551); `migrationSearchPathPin` 5 of 5 green; `ledgerCitationIntegrity` fails to load (a setup fact) |
+| eslint on touched files | clean |
+| stored figures that move | `_gallery_public_tile_rows` md5 0ed52a46 -> e9dda7ec; the search-path baseline 1 row out and POST_CONVENTION_BARE 1 row out (the shrink direction, by the walker's own instruction); nothing re-recorded |
+
+## FOR THE CHAIR
+1. B1's SEARCH PATH (vetoable): re-creating the tile rows in 217 is a re-create after 131, and the walker
+   (`tests/lint/migrationSearchPathPin.test.js`) reds a bare re-create and forbids moving its ledger row; so 217 pins it
+   `public, pg_temp` and both registers shrink by that row. The ledger's header calls pinning a posture change for the
+   owner: this is that pin, carried by the cure. The other way (the row's file moved to 217) the walker refuses.
+2. COST (PLAUSIBLE, not measured): every listing now reads each public record's powers once more per row (one jsonb walk);
+   a record that hides nothing masks nothing (the mask returns at once on no names).
+3. A FINDING on B1's reach and the road it closes went to the chair by this seat's final message only (rule 13).
+
+## LATER ROWS, NAMED, NOT BUILT (each fails closed)
+- a shown power's own name that holds a hidden one is masked inside it (a hidden short name inside a shown longer one);
+- the mask's substring reading of a common word (a hidden name inside a longer word is masked too);
+- the economy sweep and the roles pass withholding a shown house's longer name (LL-7, LL-11);
+- owner-side, named in B1 (iii): the owner's share image and the tags suggested to the sharer read the owner's record.
+
+## Next (SERVER-VEIL 3, at its close)
+Both units built and pushed. Not this seat's: THE FOLD'S TABLE (`_gallery_fold_case` and `CASE_FOLD` left as they are), UNIT 3
+(the served shares), the map share, the feed census. The scripts this seat ran (the generator, the serve-and-hash, the
+comparison, the plant runner, the chain scan) were scratch: rebuild them as the predecessor's section says; `author_name`
+is a pseudonym drawn per boot and is zeroed with the clock fields.
+
+
+# SERVER-VEIL 4 (the seat that takes this branch over at 3650fb32b2; HEAD at the take-over 3650fb32b2, CONFIRMED: `git merge --ff-only` from 1f0a10cdb2 to the pushed tip, `git rev-parse HEAD`)
+
+The sections above stand as written. This seat's two units are G (the save's guard granted by name) and F (the fold's
+table, B2 above). Hours from `date -u`. Particulars that reached this seat by message go into no pushed file (rule 13).
+
+## UNIT G, MEASURE FIRST (written 2026-12-06 17:45 UTC, before any change; CONFIRMED by execution)
+`tests/security/hostedDefaultHarness.js :: bootHostedChain`, the chain through 217 at 3650fb32b2 (no failure but pg_cron's),
+an authenticated owner (premium profile, own row) writing `saved_maps`; a snapshot the checker accepts and one it refuses.
+A third chain, NO DEFAULTS BUT THE TABLE'S (`grant select, insert, update on public.saved_maps to authenticated` after the
+boot), isolates the function's privilege from the table's.
+
+| write, as the owner | no defaults | no defaults, the table granted | hosted defaults |
+|---|---|---|---|
+| insert, a snapshot the checker accepts | refused: permission denied for TABLE saved_maps | refused: permission denied for FUNCTION _gallery_world_snapshot_is_safe | written |
+| insert, no snapshot | refused (table) | refused (function): the sections column is read on every write | written |
+| update of the snapshot | refused (table) | refused (function) | written |
+| update of another column (the row holds a snapshot) | refused (table) | refused (function): the guard fires on every update | written |
+| insert, a snapshot the checker refuses | refused (table) | refused (function) | refused by the guard's own message |
+| insert, sections the checker refuses | refused (table) | refused (function) | refused by the guard's own message |
+
+| `has_function_privilege` on the checker | anon | authenticated | service_role | proacl |
+|---|---|---|---|---|
+| no defaults | false | false | false | `{postgres=X/postgres}` |
+| hosted defaults | true | true | true | `{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}` |
+
+- A MISMATCH WITH THE BRIEF'S FACT, named: on a chain with no defaults at all the owner's write is refused at the TABLE
+  first (no migration grants `saved_maps` to `authenticated`; the hosted table default does). The checker's refusal
+  shows only once the table is granted. The ruled grant cures the function's half; the table's half is not this
+  unit's (the ruling grants nothing else). So the guarantee is built and proven on the hosted chain and on the chain
+  with no function default (the table granted); on a chain with no default at all the table still refuses: FOR THE CHAIR.
+- THE LIST (not cured): the chain's trigger functions that are not SECURITY DEFINER: 12. The public functions their
+  bodies call, and which are open to the writing role by the hosted default alone:
+
+| invoker trigger function | on | public functions it calls (no defaults / hosted, anon/authenticated) |
+|---|---|---|
+| `_saved_maps_world_snapshot_guard()` | saved_maps | `_gallery_world_snapshot_is_safe(jsonb)` 0/0 / 1/1: OPEN BY THE DEFAULT ALONE (the one) |
+| `support_ticket_assign_number()` | support_messages | `format_ticket_number(bigint)` 1/1 / 1/1 (PUBLIC) |
+| `update_updated_at()` | profiles, settlements, saved_maps | none |
+| `touch_custom_content_updated_at()` | custom_content | none |
+| `enforce_moderation_ban()` | settlements, saved_maps | none |
+| `enforce_version_history_cap()` | settlements | none |
+| `support_ticket_touch()` | support_messages | none |
+| `guard_inactive_profile_billing()` | profiles | none |
+| `_custom_content_head_valid()` | custom_content_definitions | none |
+| `_content_pack_active_valid()` | content_packs | none |
+| `_custom_content_reviewed_lifecycle_guard()` | custom_content_definitions | none |
+| `_guard_server_owned_columns()` | settlements, saved_maps | none |
+
+  (Read from each body: every `name(` that names a function of schema public; `auth.*` and built-ins left out. The
+  tables those bodies read are not in this list: a function's privilege only.)
+- THE REGISTER: `functionGrantClasses.js` classes the checker KEPT_OPEN ("server-only by grant, but a user path needs
+  it"). Once 217 grants it to `authenticated` by name, its grants say USER (the register's instruction: "add the row by
+  hand with the class its grants say"); the KEPT_OPEN reason leaves with it (the test holds reasons to KEPT_OPEN rows
+  only). Moves: KEPT_OPEN 3 -> 2, USER 82 -> 83. The standing check reads USER and KEPT_OPEN alike: no row moves there.
+
+## UNIT G: BUILT d7867a936 (CONFIRMED unless marked; written 2026-12-06 18:29 UTC)
+- 217 (8): `grant execute on function public._gallery_world_snapshot_is_safe(jsonb) to authenticated;` as its own part,
+  the guarantee (G) in the header, Depends on 089, 130, 091; the @rollback line: none, and do NOT revoke on reversal
+  (the rehearsal's note reads it: 1,102 characters of its 1,200). Nothing else granted.
+- `functionGrantClasses.js`: the checker KEPT_OPEN -> USER by the register's own instruction (its grants say USER), its
+  KEPT_OPEN reason out; `hostedDefaultGrants`'s KEPT_OPEN count pin 3 -> 2 (the shrink direction, its reason beside it).
+
+| proof | result |
+|---|---|
+| red on the parent 3650fb32b2 | `tests/security/savedMapsGuardGrant.pglite.test.js` 7 of 15 red (every arm on the chain without the function default: `permission denied for function _gallery_world_snapshot_is_safe`); green 15 of 15 |
+| plants (sha256 before and after equal) | the grant out: 7 red; the grant to anon too: 1 red; a checker that accepts everything: 4 red (the guard's own refusals, both chains) |
+| manifest | the new file: rationale `pglite-executed` (the pglite family's); TOTALITY red on figures' two files only, as before |
+| 217 read back from the chain (3650fb32b2 vs the tree, md5 of prosrc and proacl, both chains) | no defaults: one ACL moves, the checker `{postgres=X/postgres}` -> `{postgres=X/postgres,authenticated=X/postgres}`, body 793adfa7 unchanged; hosted: nothing moves; 427 functions on each, none added |
+| permissions after | no defaults: anon false, authenticated TRUE, service_role false; hosted: true, true, true (as before) |
+| the owner's writes after (the measure's table, re-run) | no defaults but the table: all four writes WRITTEN, the refused snapshot and sections refused by the guard's own messages; hosted: as before; no defaults at all: still refused at the TABLE (named above, not cured) |
+| the served record | not touched by G (no function body moves; the served roads read no ACL of this checker) |
+| tests/security whole (d7867a936) | 2,614: 2,613 passed, 1 skipped, 0 red |
+| tests/lint whole (d7867a936) | 3,473: 22 red = the join's 22 by name (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3); `ledgerCitationIntegrity` fails to load (a setup fact) |
+| tests/ops migrationRehearsal; migration213AccessClosures; pgliteHookTimeoutRatchet | 15 of 15; 51 of 51; 22 of 22 |
+| eslint on touched files | clean |
+| stored figures that move | KEPT_OPEN 3 -> 2, USER 82 -> 83 (falls/moves by the register's door); the estate's file count +1 (the new test file; the sovereignty census, already red); nothing re-recorded |
+
+FOR THE CHAIR (G): on a chain with no default privileges at all the owner's save is refused at the TABLE (`saved_maps`
+is granted to `authenticated` by no migration); 217 cures the function's half only, as ruled. Whether the table's
+grant is stated is the chair's to rule (not built).
+
+## UNIT F (B2), THE FOLD'S TABLE: MEASURE FIRST (written 2026-12-06 18:35 UTC; CONFIRMED by execution unless marked). NOT BUILT: this seat stops at its context line
+- (i) THE PAIRS, read from node v22.23.5, ICU 78.3, `process.versions.unicode` = 17.0: every one-to-one case pair of every
+  plane (a character whose lower case is one code point that upper-cases back to it; surrogates aside): 1,451, against the
+  298 built (all 298 inside it). By block: Basic Latin 26, Latin-1 30, Latin Ext-A 62, Latin Ext-B 103, Greek and Coptic 56,
+  Cyrillic 124, Cyrillic Supplement 24, Armenian 38, Georgian 40, Cherokee 86 (with its supplement's lower cases), Cyrillic
+  Ext-C 1, Georgian Ext 46, Latin Ext Additional 123, Greek Extended 69, Letterlike 1, Number Forms 17, Enclosed
+  Alphanumerics 26, Glagolitic 48, Latin Ext-C 15, Coptic 53, Cyrillic Ext-B 37, Latin Ext-D 93, Fullwidth 26; BEYOND THE
+  FIRST PLANE 307: Deseret 40, Osage 36, Vithkuqi 35, Old Hungarian 51, Garay 22, Warang Citi 32, Medefaidrin 32,
+  U+16EA0..U+16EB8 25, Adlam 34. With the eight named one-way entries: 1,459 entries, 8,355 bytes of UTF-8.
+- UTF-16 AGAINST CODE POINT: no pair crosses a plane (0 of 1,451), so the fold keeps each character's UTF-16 length and
+  the client's mask (index by UTF-16 unit) and the server's (by code point) cut the same characters of a well-formed text
+  (ANALYTIC, from the census; the served astral arm is not yet run). The generator refuses a cross-plane entry.
+- THE ENGINE'S OWN ANSWER against the table at 17.0 (`toLowerCase` per code point): 34 differences, the exact list the
+  second test is to hold: U+0130 (engine i + U+0307), U+0131, U+03C2 (the table's one-way entries the engine answers
+  otherwise), U+03F4, U+1F88..1F8F, U+1F98..1F9F, U+1FA8..1FAF, U+1FBC, U+1FCC, U+1FFC, U+2126, U+212A, U+212B (one-way
+  lower casings the table does not reach: to be NAMED in 217's header). U+1E9E and the four digraphs agree with the engine.
+- (ii) FIRST PAINT, the project's own rule (`tests/build/vendorPdfLazy.test.js`: the entry's static closure, gzip 9,
+  Brotli 11), a fresh `npm run build` of 3650fb32b2 in a scratch worktree, before and with the plain literal in place
+  (the derivation replaced by the generated region): raw 1,219,003 -> 1,219,003; gzip 390,031 -> 389,993 (-38); Brotli
+  327,083 -> 326,972 (-111): chunk noise. `publicSafe.js` is in NO first-paint chunk (the mask phrase is in none): the
+  literal rides the lazy `galleryVeil` chunk (47,581 raw, 20,778 gzip after; its before not measured). The literal
+  alone: 8,564 raw, 6,662 gzip, 4,057 Brotli. Against the three ceilings (raw 1,175,492, gzip 373,999, Brotli 313,994):
+  the base is already over all three (the join's state, not this unit's); F moves none. BELOW THE 4,000 LINE: the plain
+  literal is the form to build, as ruled.
+- (iii) THE SERVED READ'S TIME: NOT MEASURED (PLAUSIBLE cost: `translate` scans its from-string per character of a
+  non-ASCII text; the table grows 298 -> 1,459, so a non-ASCII leaf folds about five times slower; ASCII leaves keep the
+  fast path). The successor measures it on the lane's largest records that hide a power.
+
+## FOR THE SUCCESSOR (F), written by SERVER-VEIL 4
+- KEPT IN THE TREE (measure tools, not product): `measure/generate-case-fold-table.mjs` (the table from the running
+  engine: pairs + the eight one-way entries; `--write` fills the region between `// <case-fold-table>` markers in
+  publicSafe.js and `-- <case-fold-table>` markers inside 217's `translate(t,`; `--check`; it refuses a cross-plane
+  entry). Move it to `scripts/` when the unit is built. `measure/first-paint-closure.mjs` (run in a built tree).
+- THE CLIENT'S SHAPE that was measured: `CASE_FOLD` becomes `Object.freeze({ unicode, upper, lower })` (the literal), and
+  `const FOLD_LOWER = [...CASE_FOLD.lower]; const FOLD = new Map([...CASE_FOLD.upper].map((c, i) => [c, FOLD_LOWER[i]]));`
+  (the present line spreads `lower` once per entry: quadratic at 1,459).
+- STILL TO DO, as ruled: 217's literal and header (the version, the unreached list above); the red arms (a name in a script
+  outside the built blocks in its other case: a record string, the log, a row's column; a name beyond the first plane;
+  each one-way entry) on the served road and the client twin; THE FOLD arm widened to every plane pair for pair against
+  217's literal read from `pg_proc`; the engine test (a new file, its manifest entry); the 240 served records before and
+  after (rebuild as the sections above say); (iii).
+
+## Next (SERVER-VEIL 4, at its close)
+G built and pushed. F measured (no stop by bytes: first paint does not move), not built: the seat's context line.
+
+
+# SERVER-VEIL 5 (the seat that takes this branch over at 29705f56b8; HEAD at the take-over 29705f56b8, CONFIRMED: `git merge --ff-only` from 1f0a10cdb2 to the pushed tip, `git rev-parse HEAD`)
+
+The sections above stand as written. This seat's one unit is F (the fold's table, built as measured). Hours from `date -u`.
+
+## UNIT F, THE SERVED READ'S TIME: MEASURE FIRST (written 2026-12-06 18:58 UTC; CONFIRMED by execution)
+The lane's 240 records rebuilt (`sv5-birth-<i>` i < 200, tier `TIER_ORDER[i % 6]`, the dial and the infiltrated stress on odd
+i; `sv5-camp-<i>` i < 40, village..metropolis by i % 4, at the dial, run forward: events on three houses and on each hidden
+power, twelve ticks). The three LARGEST that hide a power (record and log, JSON characters), each written once to the whole
+chain at 29705f56b8 and read as anon by `get_gallery_dossier`: 3 warm reads, then the MEDIAN OF 25, per variant, the
+variants in turn on one chain by `create or replace` of `_gallery_fold_case` alone (the before twice, the literal twice,
+to read the drift).
+
+| record (chars) | before (298) | the literal (1,459) | the guard named below | before, again | literal, again |
+|---|---|---|---|---|---|
+| sv5-camp-15, metropolis (1,001,836) | 1148 ms | 1312.8 ms | 1229.4 ms | 1155.5 ms | 1211.8 ms |
+| sv5-camp-23, metropolis (928,475) | 981.1 | 923.9 | 1004.5 | 929.6 | 996.8 |
+| sv5-camp-22, city (751,900) | 860.2 | 784.1 | 784.4 | 831.6 | 811.6 |
+
+- THE LARGEST RECORD: at worst +14.4% (1148 -> 1312.8), at the repeat +4.9% (1155.5 -> 1211.8); the run-to-run drift of the
+  same variant is up to 8%. BELOW THE QUARTER LINE: NO STOP. Built as ruled (the plain literal, no guard).
+- THE GUARD MEASURED BESIDE IT (not built): a leaf is folded through the long table only if it holds a character outside
+  ASCII and the old built blocks (U+0080..U+017F, U+0370..U+04FF); a leaf inside them takes those blocks' 275 entries of the
+  table (the same answer); ASCII keeps its fast path.
+- The served row was identical across the five variants on all three records (the fold moves no answer on these records).
+- PLAUSIBLE: a heavy test run of a helper of this seat may have overlapped the last variants (the drift column reads it).
+
+## UNIT F: BUILT 977b9eb3a (CONFIRMED by execution in this seat's container unless marked; written 2026-12-06 19:51 UTC)
+- THE TABLE: ONE committed literal, the same on both sides: `publicSafe.js :: CASE_FOLD` (`{ unicode: '17.0', upper, lower }`;
+  the map built once from the two strings) and 217 :: `_gallery_fold_case` (`translate` over the same two strings; the
+  ASCII fast path kept). 1,459 entries: the 1,451 one-to-one case pairs of every plane at Unicode 17.0 and the eight named
+  one-way entries; no entry folds across a plane. Written and checked by `scripts/generate-case-fold-table.mjs` (moved from
+  `measure/`; `--check` current on both; it names node v22.23.5, ICU 78.3). 217's header names the version, the one-way
+  entries and what the fold does not reach (one-to-many foldings, the other one-way lower casings, composed against
+  decomposed forms, width forms, later versions).
+- TESTS: `tests/security/hiddenPowerAnyCase.pglite.test.js` (THE FOLD reads 217's literal back from `pg_proc` and holds it
+  entry for entry against the client's, and the two folds equal on every code point U+0001..U+10FFFF, surrogates aside;
+  arms SCRIPT (Armenian, Georgian Mtavruli, Cherokee), DESERET (beyond the first plane; the client's mask by UTF-16 unit and
+  the server's by code point compared on mixed astral texts, executed), ONE-WAY (each of the eight), on a record string,
+  the log and a row's columns, the client twin alike); NEW `tests/security/caseFoldEngineDifferences.test.js` (at the
+  named version the exact 34 differences from the running engine; on another version no pair contradicts the engine and
+  what the engine adds is printed; the generator reproduces the table), its manifest entry.
+
+| proof | result |
+|---|---|
+| the time measure | above: the largest record +14.4% at worst (1148 -> 1312.8 ms median of 25), +4.9% at the repeat: no stop |
+| red on the parent 29705f56b8, green | the chain file red 4 of 18 (THE FOLD, SCRIPT, DESERET, ONE-WAY), green 18 of 18; the engine file red 3 of 4, green 4 of 4 (its no-contradiction arm green on both: the old table came from the engine) |
+| plants (restored byte for byte, sha256 checked); chain file / engine file | an Armenian pair out of 217's literal only 3 / 0; a Deseret pair out of the client's only 2 / 3; the capital sharp s out of both 1 / 3; the client's fold by UTF-16 unit 2 / 1; a client pair changed to contradict the engine 2 / 3 |
+| 217 read back from the chain (29705f56b8 vs the cure; md5 of prosrc, proacl) | moved `_gallery_fold_case(text)` 1e636936 -> f1471cd9, ACL `{postgres=X/postgres}` before and after; nothing else of 427 moved, none added, no ACL moved |
+| the served record, before and after | the 240 (rebuilt as above; 200 births, 40 campaigns) served as anon through each tree's chain on three roads and each page cut at rest by each tree's client: byte-identical 240 of 240 on all six hashes (clock fields, the pseudonym and string ids zeroed) |
+| first paint (vendorPdfLazy's rule, fresh builds of 29705f56b8 and with the cure's client) | raw 1,219,003 -> 1,219,003; gzip 390,031 -> 389,993; Brotli 327,083 -> 326,972; `publicSafe.js` in no first-paint chunk. The ceilings (raw 1,175,492, gzip 373,999, Brotli 313,994): the base is over all three (the join's state); F moves none upward |
+| tests/security whole (977b9eb3a) | 2,621: 2,620 passed, 1 skipped, 0 red |
+| tests/lint whole (977b9eb3a) | 3,473: 22 red = the join's 22 by name and count (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3); `ledgerCitationIntegrity` fails to load (a setup fact) |
+| eslint on touched files; the generator's --check | clean; current |
+
+STORED FIGURES THAT MOVE (none re-recorded): `_gallery_fold_case` md5 1e636936 -> f1471cd9; the estate's file count +1 (the
+new test file; the sovereignty census, already red). PLAUSIBLE, not read: a figure inside an already-red lint arm (matched by
+name and count only).
+
+## Next (SERVER-VEIL 5, at its close)
+F built and pushed. Not this seat's: UNIT 3 (the served shares), the later rows named above. The time, served and pg_proc
+scripts were scratch (shapes: the sections above).

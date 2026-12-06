@@ -63,7 +63,6 @@ const EXEMPT = Object.freeze({
   'src/domain/display/stateProse/generalStateProse.js': { count: 1, reason: THE_NAME },
   'src/domain/display/governanceAccount.js': { count: 1, reason: IDENTITY },
   'src/domain/display/stateProse/magicFlagTruth.js': { count: 1, reason: `${IDENTITY} (a backer's category, looked up by its name: the K3-3 key form)` },
-  'src/domain/display/publicSafe.js': { count: 2, reason: `${IDENTITY} (the share's name shield and its hidden set)` },
   'src/domain/dossier/powerStrata.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype: kind.occupier')}; routed (R6, the chair's ruling of 20:40 UTC on 2026-11-29) — a vacant seat's claimants (CLAIMANT_NAMED): kind.claimant` },
   'src/domain/dossier/powerSupport.js': { count: 5, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form)` },
   'src/domain/events/batch.js': { count: 3, reason: `${IDENTITY} (the event namespace)` },

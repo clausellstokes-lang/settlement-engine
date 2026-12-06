@@ -5,8 +5,11 @@
  * The guarantee (VEIL-CURE, the sixteenth chair): a players' record at rest holds no string that names a power stamped
  * hidden, whatever wrote the string, and a hidden power's name is masked in any letter case. Held here on the form a game
  * master types by hand: the name of a power stamped hidden, in another letter case, inside a custom event of the town's
- * history. For each of the four births of tests/security/veilNamesInCampaignRecord.test.js (each stamps a power hidden):
- *   - the form is in no string of the players' record at rest (`lib/gallery.js :: atRestDossier`), in any letter case;
+ * history. For each of the four births of tests/security/veilNamesInCampaignRecord.test.js (each stamps a power hidden),
+ * the players' record at rest AS SERVED (SERVER-VEIL, unit 1: the owner's record written to the migration chain under
+ * PGlite, read back as anon through `get_gallery_dossier`, cut by the client's door at rest, `lib/gallery.js ::
+ * atRestDossier`; `servedRecordPglite.js`):
+ *   - the form is in no string of the players' record at rest, in any letter case;
  *   - the players' History tab (`HistoryTab`, the players' view of a public dossier, every fold as it opens) prints it in
  *     no letter case;
  *   - CONTROL: the owner's own History tab prints the event the game master typed, so the arm is not vacuous.
@@ -17,9 +20,11 @@ import { render, cleanup } from '@testing-library/react';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { atRestDossier } from '../../src/lib/gallery.js';
+import { chainDb } from './migrationChainPglite.js';
+import { servedRoads } from './servedRecordPglite.js';
 import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 
+const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const BIRTHS = Object.freeze([
   { settType: 'village', seed: 'veil-scan-village-0' },
   { settType: 'town', seed: 'veil-scan-town-18' },
@@ -38,8 +43,11 @@ function stringsOf(v, out = []) {
   return out;
 }
 
-/** @type {Array<{ seed: string, power: string, typed: string, owner: any }>} */
+/** @type {Array<{ seed: string, power: string, typed: string, owner: any, served: any }>} */
 const TOWNS = [];
+/** The chain's readers (`servedRecordPglite.js :: servedRoads`). @type {any} */
+let W = null;
+beforeAll(async () => { W = await servedRoads((await chainDb()).db); }, PGLITE_BOOT_TIMEOUT_MS);
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const { settType, seed } of BIRTHS) {
@@ -47,7 +55,7 @@ beforeAll(async () => {
     const power = (s.powerStructure?.factions || []).find((f) => f?.hidden === true && typeof f.faction === 'string' && f.faction.trim())?.faction;
     const typed = otherCaseOf(power || '');
     s.history = { ...(s.history || {}), historicalEvents: [...(s.history?.historicalEvents || []), { type: 'political', name: 'A Quiet Bargain', description: `The toll-keeper took coin from ${typed} and said nothing.`, yearsAgo: 2, severity: 'minor' }] };
-    TOWNS.push({ seed, power, typed, owner: s });
+    TOWNS.push({ seed, power, typed, owner: s, served: (await W.atRest(s)).settlement });
   }
 }, 600000);
 afterEach(cleanup);
@@ -63,14 +71,14 @@ describe('a hidden power\'s name typed by the game master in another letter case
     }
   });
   it('is in no string of the players\' record at rest, in any letter case', () => {
-    const found = TOWNS.flatMap((t) => stringsOf(atRestDossier({ id: t.seed, public_slug: t.seed, name: t.owner.name, tier: t.owner.tier, data: t.owner }).settlement)
+    const found = TOWNS.flatMap((t) => stringsOf(t.served)
       .filter((x) => anyCaseOf(t.power).test(x)).map((x) => `${t.seed} :: ${x}`));
     expect(found).toEqual([]);
   });
   it('the players\' History tab prints it in no letter case', () => {
     const printed = [];
     for (const t of TOWNS) {
-      const rec = atRestDossier({ id: t.seed, public_slug: t.seed, name: t.owner.name, tier: t.owner.tier, data: t.owner }).settlement;
+      const rec = t.served;
       const { container } = render(<HistoryTab settlement={rec} publicDossier playerView />);
       expect(container.textContent, `${t.seed}: the players' tab prints the event`).toContain('A Quiet Bargain');
       if (anyCaseOf(t.power).test(container.textContent || '')) printed.push(t.seed);

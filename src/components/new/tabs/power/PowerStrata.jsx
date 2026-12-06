@@ -286,7 +286,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
   };
 
   return (
-    <Section title={`The Powers (${roster.length})${reader ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} collapsible defaultOpen>
+    <Section title={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} collapsible defaultOpen>
       {/* Distribution bar — the whole roster by power share (the flat view, demoted to an overview). */}
       <div style={{ display: 'flex', height: 18, overflow: 'hidden', marginBottom: 10, gap: 1 }}>
         {roster.map((r, i) => {
@@ -299,7 +299,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
           const c = FACTION_COLORS[i % FACTION_COLORS.length];
           return (
             <div key={i} role="img" aria-label={`${r.name}: ${pct} percent (power ${r.power})`}
-              style={{ flex: Math.max(pct, 1), background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              {...(shareKnown(r) ? {} : { 'aria-label': r.name })} style={{ flex: Math.max(pct, 1), background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               {pct > 9 && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.white, userSelect: 'none' }}>{pct}</span>}
             </div>
           );
@@ -317,10 +317,10 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
 }
 
 /** One roster row, extracted verbatim from TheFactions (BUILD-W2-SEARCH U2, no behaviour change) so the dossier search mounts a faction through its own row; TheFactions keeps the expanded index and the focus ref. */
-export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false, audience = undefined }) {
+export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false, audience = undefined }) {
   const mobile = useIsMobile();
   const c = FACTION_COLORS[i % FACTION_COLORS.length];
-  const f = r.faction || {};
+  const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {}; // SERVER-VEIL (unit 4): a share not known prints no figure
   // PEOPLE-5A (M-1b): the members are the faces holding a membership in this power (any rank), read from the
   // cards' memberships; the power's first, second and third are named beneath the count.
   const members = membersByRank(settlement?.npcs || [], r.name);
@@ -530,3 +530,14 @@ export function readerChipOf(settlement, name, archetype, reader) {
   return row && isVeiledPower(row) ? printedNameArchetypeOf(name) : archetype;
 }
 import { PRINTED_FIGURE_WORDS } from '../../../../data/printedFigureWords.js'; // FIGURES: the words beside a players' page's shares; at the end, so no cited line moves
+
+/**
+ * SERVER-VEIL (unit 4): is a roster row's share known? Only where its record carries a figure (a save of the old roster shape
+ * carries a word: `domain/factions/powerBands.js :: isOldPowerShape`); a share not known prints no figure, and the roster's
+ * heading says "shares among the powers listed" only where a share is printed.
+ * @param {{ faction?: { power?: unknown } }} r a roster entry @returns {boolean}
+ */
+function shareKnown(r) {
+  const power = r?.faction?.power;
+  return typeof power === 'number' && Number.isFinite(power);
+}
