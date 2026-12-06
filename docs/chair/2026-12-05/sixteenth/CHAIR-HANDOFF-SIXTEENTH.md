@@ -3619,3 +3619,24 @@ background of what the text is in front of".
 - **W-151 SITE-WORDS 7 SEATED 22:37 UTC (session_01ACmDYaxou7HNTdrVmCAmcF) on a new lane `lane/site-words-7-2026-12-06` from the record's f1c589b9c3 (brief 139).** Tables only: the Library signed in,
   the DM Screen, the Library signed out, the Library's campaign dialogs, the measure. Lines that sell or describe
   a closed feature take the doors' census row and no new wording. On the owner's question of 22:30 UTC.
+- **W-152 SERVER-VEIL 6 CLOSED `SERVER-VEIL 6 STOP L1` at 59ea51fbf4. RULED, and SERVER-VEIL 7 SEATED 22:45 UTC (session_01ACmDYZzDTSMAMfTnbX6a2N) on the same lane from that commit (brief 142) (written 22:45 UTC).**
+  - L0 ACCEPTED AS MEASURED (ae5b628f68, on a local chain): every served reader returned under its bound, as a
+    visitor and signed in, at 64 and 570 rows, through 216 and 217; the reader's unfinished run is not explained and
+    is not chased further. THE CAUSE, CONFIRMED by the seat: the names step unfolded once per masked column, and the
+    tile function never inlined, so every reader masked every public row.
+  - L1, THE CURE (a8ed2e4f5e, in 217 in place), ACCEPTED IN FORM, SUBJECT TO PROOFS: the columns cut once; the
+    names read once per row and only where the record's factions hold a row stamped hidden; no mask where there are
+    no names; the tile function a plain SQL function inlined into each reader. ITS STRUCTURE TEST red on the parent
+    4 of 4 and green 4 of 4, three plants. Only the tile function's source moves; no permission moves.
+  - THE CHAIR READ THE CURE'S DIFF and the two helpers it leans on: the containment test answers exactly as the
+    names helper's own test (the helper reads the factions only as an array and only object rows whose `hidden` is
+    the JSON true; 217 lines 280 to 295), and the text mask given no names returns its text (lines 139 to 141). So
+    the shortcut drops no name. Dropping the tile function's definer bit is a NARROWING (it runs only inside the
+    gallery's definer readers, and no client role executes it); its callers are proved by SERVER-VEIL 7 by the
+    catalogue. The owner's to veto, as a change of security posture that narrows.
+  - THE LISTING still masks every filtered row that hides a power before it pages; re-creating it is a pinned
+    function's change and NOT made in this release. It is measured after the cure; if still over a quarter, the
+    mask's own work is measured and the chair rules.
+  - LEFT TO SERVER-VEIL 7: byte identity before and after on every served road (240 and 570 records, both roles,
+    both chains); the table again after the cure with the ratios; the tile function's callers; `tests/security` and
+    `tests/lint` whole; then unit K (the grants) as briefed before. Units H, I and J go to SERVER-VEIL 8.
