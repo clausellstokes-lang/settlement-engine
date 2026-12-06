@@ -1983,7 +1983,7 @@ check_caught "site-defects-c/P36 one name for one covenant" src/components/found
 #      The tier entry prints the artifact label again; tests/design/compendiumTierWord.test.jsx must red.
 #      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 1 red, 2 passed, title_matches=1;
 #      restored byte-identically => 3 passed.
-perl -0pi -e 's/term: SIZE_LABEL\[t\.id\] \|\| t\.label, category: \x27Tier\x27/term: t.label, category: \x27Tier\x27/' src/domain/compendium/searchIndex.js
+perl -0pi -e 's/term: TIER_WORD\[t\.id\] \|\| t\.label, category: \x27Tier\x27/term: t.label, category: \x27Tier\x27/' src/domain/compendium/searchIndex.js
 check_caught "site-defects-c/P38 the Compendium says Thorpe" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierWord.test.jsx --no-file-parallelism" "the tier entry reads \"Thorpe\" at its unchanged address"
 
 echo ""
