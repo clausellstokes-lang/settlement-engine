@@ -3036,3 +3036,122 @@ background of what the text is in front of".
     it; a box inside the page that still scrolls keeps its own wheel).
   - HIS: whether it joins the roadmap as a device, the clock, the choices. It is in no product file.
   - The helper asked to delete its trial stills and its permission check refused; the chair left them.
+- **W-123 SERVER-VEIL 5 CLOSED `SERVER-VEIL 5 BUILT 977b9eb3a` AT b76253a2a5 (19:56 UTC): UNIT F ACCEPTED AS BUILT, SUBJECT TO ITS TWO READERS; THE JOIN'S ORDER CHANGED; FOUR SEATS (written 20:25 UTC).**
+  - WHAT IT BUILT: the fold's table as ONE COMMITTED LITERAL on both sides (the page's module and migration
+    217), made by a generator under `scripts/`: 1,459 entries at Unicode 17.0. A test that fails when the
+    engine's own case pairs differ from the literal. The chain's test of the letters.
+  - ITS PROOFS (its own runs): the chain's file 4 red of 18 on the parent and 18 of 18 after; the engine's
+    file 3 red of 4 and 4 of 4 after; five plants, each red and restored; in the catalogue only the fold's
+    function moved, no permission moved, 427 public functions; its 240 served records byte-identical before
+    and after; `tests/security` 2,621: 2,620 passed, 1 skipped, 0 red; `tests/lint` 22 red, the join's 22 by
+    name.
+  - THE TIME: the read of its largest record that hides a power, median of 25 reads: slower by 14.4 per
+    cent, and by 4.9 per cent at the repeat; between two runs of one variant the drift reached 8 per cent.
+    Under the chair's line of a quarter. A cheaper guard was measured and not built.
+  - THE FIRST PAINT: raw bytes unchanged, both compressed sizes a little down. The join's base is already
+    over all three ceilings: on the owner's list.
+  - THE CHAIR'S OWN CHECK (executed, on the same engine): 1,459 code points on each side; no source twice;
+    1,451 one-to-one pairs and the 8 named one-way entries; none across a plane; no pair of the engine
+    missing; migration 217's two literals equal to the page's, character for character.
+  - FOR THE SIGNING LIST: the fold function's hash (1e636936 to f1471cd9).
+  - THE ORDER CHANGED. Step 11 no longer waits for the lane's unit 3. The server lane at b76253a2a5 and the
+    share lane at fdf90360b0 are merged now (steps 11 and 12). Unit 3 is built later on the join's tip,
+    with whatever the lane's readers amend, as a step of its own with its own reader. THE REASON: unit 3
+    copies the figures' row rule, which is not final; nothing else on the lane waits for it. No migration
+    218 is expected.
+  - THE SEATS: JOINER 7 closed at its line after steps 10 and 9 (no message was sent to it). JOINER 8 seated
+    20:07 UTC (steps 11 and 12); its merge of step 11 was pushed at 20:12 UTC. READER CLOSE 15 seated
+    20:07 UTC (R16a, the names). READER CLOSE 16 seated 20:12 UTC (R16b, the permissions, the callers and
+    the cost).
+- **W-124 R17b RULED: THE PLAYERS' FEED, READ BY READER CLOSE 13 AT 90bd07a94e (closed 20:06 UTC, `R17b AMEND`) (written 20:25 UTC).**
+  - ITS READ: 162 births and 24 campaigns of its own (84 members, 13 months), 2,562 outputs; every string
+    and every key matched against every member's hidden things, in any letter case and in the forms an
+    identifier gives a name; each hit judged against the record at rest.
+  - WHAT STANDS: a players' bloc carries its six listed fields and no other. The fail-closed choice holds:
+    in one town's scope a players' realm brief lists that town's blocs or none. A veiled person's withheld
+    title rides nowhere beyond what the page prints. Both makers, wired by the reader, equal the page at
+    rest and leave the DM's record untouched. Guarantee 3 (a): no road hands the search or the mentions a
+    served record with the player view on and without the page's flag.
+  - GUARANTEE 1, AMEND. Three things, each ruled; the places by message only.
+    (i) THE FORM AN IDENTIFIER GIVES A NAME. THE GUARANTEE: nothing made for players, and no served record,
+    carries a hidden power's name in the form an identifier gives it. Two cures. One on the feed lane, by
+    its next builder. One on BOTH sides of the served record (the page's projection and the server's
+    sanitizer, by one rule, because the twin's pin binds the two): a new unit H of the server lane, by its
+    next builder.
+    (ii) THE RECORD AT REST STATES THE PRESENCE OF NO HOUSE IT WITHHOLDS. The feed lane's next builder. The
+    lane's fourth builder stopped its own part H on a measure of the same family; its particulars come
+    with its close and are ruled with this.
+    (iii) A READING THAT HOLDS WHAT IT DOES NOT PRINT, in the owner's player view. The reader found that
+    no screen of this tree opens the owner's player view; the chair read the mounts and agrees: the one
+    mount that turns the player view on hands it a served record. That view is DORMANT, as its three new
+    branches and the two makers are. RULED A LATER ROW THAT BINDS WHOEVER WIRES THE VIEW: every reading of
+    the owner's player view reads the record at rest, proven by execution on saves before the view is
+    reachable. Not a blocker of this release.
+  - GUARANTEES 2 AND 4, AMEND (the walker and the census). The reader planted makers and readers in forms
+    the two arms do not see, and executed each. THE WALKERS' RULE, ruled once for every walker of this kind:
+    1. A walker reads code as the engine reads it: a string's or a template's content is never taken for a
+       comment, nor a comment for code. A file it cannot read that way is counted whole.
+    2. A walker follows a name through every form a builder writes by habit: a call, an optional call, a
+       call through `call`, `apply` or `bind`, the function handed on as a value, a renamed import or
+       destructuring, a member of a namespace by dot or by a quoted key, a re-export (named, whole or
+       default), a dynamic import. A form that reaches the thing without spelling its name (a namespace
+       binding of its module) counts as an appearance.
+    3. The census's surface holds the home of every maker of a players' thing: the slicers' home joins it.
+    4. The walker of the projection counts the projection's sibling too (the owner's record after the root
+       pass), each appearance listed with its reason.
+    5. NAMED LIMIT: a name assembled at run time, or written with an escape inside an identifier, is
+       disguise, not habit. A walker guards against a mistake; a committer who disguises a call can as well
+       edit the list. Where the cure of 1 or 2 catches one for free, good; none is chased.
+    The lane's fourth builder has already rebuilt the projection's arm to count every appearance (its part
+    W2, six plants): accepted as built, subject to points 1 and 4.
+  - NOT READ by the reader (its line): guarantee 3 by execution, and question (b). Both concern the dormant
+    view and go with row (iii).
+  - WHO BUILDS: the feed lane's fifth builder, seated when its fourth closes (two sessions never write one
+    branch). Unit H: the server lane's next builder, seated when R16a and R16b close.
+- **W-125 R17c RULED: THE MAP SHARE'S AMEND, READ BY READER CLOSE 14 AT fdf90360b0 (closed 20:09 UTC, `R17c AMEND`); SHARE 4 SEATED 20:23 UTC (written 20:25 UTC).**
+  - ITS READ: 24 campaigns of its own (84 members, 14 months, a trade war constructed in each), the chain
+    through migration 217, both roads rendered from the rows the read functions serve a visitor.
+  - WHAT STANDS: THE PIN (a constructed trade war names no hidden thing on any page, and its buyer and
+    winner are printed by held names). Guarantee 3 holds on every row an editor of any release stores: the
+    cured editor's rows, rows stored before the cure, and the five earlier shapes. The cured editor's pages
+    are identical before and after the cure. A details save on an older row rewrites its digest with names.
+    Neither road prints a chronicle section.
+  - AMEND 1, REQUIRED: THE COST. THE GUARANTEE: on both roads a page's time grows with its stored row as
+    the parent's does, and the predicate's answers do not move. The lane's cure did not hold it. A defect
+    the cure brought, found before it shipped.
+  - AMEND 2: the scan of the digest's prints sees a print written as a fallback or a conditional expression
+    (the rendered tests already catch one).
+  - THE CHAIR NARROWS ITS OWN WORDING, SAID OUT LOUD. The amended guarantee 3 read "for any stored row". The
+    reader stored five rows of its own that print an id. Each is a row that only the share's owner can
+    store, by a direct write; no editor, old or new, makes one. RULED A NAMED LIMIT, NOT CURED: such a row
+    shows its owner's own id on its owner's own page and harms no one else, and judging every text of a row
+    would withhold more real names. THE GUARANTEE AS IT NOW STANDS: FOR ANY ROW AN EDITOR OF ANY RELEASE
+    STORES. The owner's to veto.
+  - STAYS NAMED: a real name shaped like an id is refused as a name, and on such a name both roads withhold
+    the whole digest (the safe side; already on the owner's list).
+  - ONE LATER ROW FOR THE OWNER'S LIST, named by message only: a migration, his hand, not this release.
+  - NOT READ by the reader: the editor as it stood before the cure was not mounted (its rows were made as
+    the builder made them).
+- **W-126 FIGURES 6 CLOSED `FIGURES STOP 6e` AT 71d10e28a8 (20:12 UTC): A RIGHT STOP; FIGURES 7 SEATED 20:23 UTC (written 20:25 UTC).**
+  - WHAT IT DID: built 6b (choice A) and 6e (a players' row carries only the keys a players' reader reads)
+    in one commit and proved them: red on the parent, green, four plants, 9,576 renders of the 19 tabs on
+    five players' roads and the DM's face unmoved, 2,016 briefs and slices unmoved. It then ran
+    `tests/security` whole, read 7 red of 2,369, and REVERTED its commit: the lane's tip carries its
+    parent's code.
+  - WHY IT STOPPED: a DM's rename writes a key on a power row that the tabs read; its births renamed
+    nothing, so its list missed the key. Five arms compare a served row to its birth whole and must be
+    re-cast to the lists. One guard reads the list's own key names as writes.
+  - RULED: 6b and 6e as built are accepted on everything they proved, subject to their reader. The key the
+    rename writes stays by name. A second key the rename leaves on the row is settled by the unit's own
+    rule: it stays only if a players' reader reads it, and if one does the part stops for the chair (why,
+    by message). THE RULE OF A RE-CAST: a pin holds everything it held on every key that stays and holds a
+    leaving key absent; no arm is dropped and no record taken out of one; the old arm and the new arm are
+    each shown red on the fault the arm was written to catch. The guard is not changed: the list names its
+    keys as strings.
+  - NOT RUN by FIGURES 6: `tests/components`, `tests/domain`, the build and the size test. FIGURES 7 runs
+    them, with records a DM has edited beside the births and the campaign records.
+  - The server's twin of the row's rule (the server lane's unit 3) waits for FIGURES 7's close.
+  - THE LINE FROM HERE: steps 11 and 12 (JOINER 8, running); the share's amend as a further step when
+    SHARE 4 closes; step 13, the feed lane, after its fifth builder and that builder's reader; step 14,
+    the figures, after FIGURES 7 and the reader of unit 6; the server lane's next builder (unit H and what
+    R16a and R16b amend, then unit 3 after step 14) with its reader; part E once; then the declaration.
