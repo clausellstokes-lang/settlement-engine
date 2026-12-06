@@ -544,7 +544,11 @@ button {
   position: fixed;
   left: 0;
   top: 50%;
-  transform: translateY(-50%);
+  /* Centred by `translate`, not `transform` (site defects B, P16b, measured 2026-12-06):
+     the shared press give (.oc-m-press:active, organic.css) sets `transform`, which
+     replaced this centring on mouse-down; the door dropped ~17 px under the pointer and
+     no click fired at desk width. `translate` composes with the press instead. */
+  translate: 0 -50%;
   z-index: 60;
   /* a slim marginalia tab, but never under the 44px hit floor */
   min-width: 44px;
