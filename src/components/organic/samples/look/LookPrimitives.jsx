@@ -31,13 +31,17 @@ export function SampleNote({ title, children }) {
  * quote slot (components/primitives/CardVoice.jsx) prints it: the quoted line, its byline "Name, role" on its own line (no
  * dash), and the liar's DM note (its mark, then the note) in one owner-only form. It sits on its card's text column with no
  * indent of its own; one sheet styles it (look-voice.css). No tab draws a quote any other way.
+ * ONE AMENDMENT (the sixteenth chair, 2026-12-06): `own` is the card's own person, as its head prints the name; a byline
+ * whose person is that person ("Name" or "Name, role") would repeat the head one line above it, so it does not print. A
+ * quote spoken by anyone else keeps its byline; a card that names no person of its own passes no `own`.
  */
-export function Voice({ words, by = null, dm = null }) {
+export function Voice({ words, by = null, dm = null, own = null }) {
+  const ownLine = by != null && own != null && (by === own || by.startsWith(`${own}, `));
   return (
     <div className="lk-voice" data-look-voice="">
       {/* Lines set as blocks, not paragraphs: no house rule for a card's paragraphs reaches the voice (one sheet draws it). */}
       <span className="lk-voice__words">{words}</span>
-      {by && <span className="lk-voice__by">{by}</span>}
+      {by && !ownLine && <span className="lk-voice__by">{by}</span>}
       {dm && <span className="lk-voice__dm" data-layer="dm"><span className="lk-voice__mark">{dm[0]}</span> {dm.slice(1).join(' ')}</span>}
     </div>
   );

@@ -50,6 +50,32 @@ describe('the one voice: a card\'s quote is one device on every look page', () =
     }
   });
 
+  // UNIT 2, THE VOICE, ONE AMENDMENT (the sixteenth chair, 2026-12-06): on a person's OWN card the byline under the quote
+  // would repeat the name the card's head prints one line above it, so there it does not print. The rule: no byline when
+  // the byline's person is the card's own person; a quote spoken by anyone else keeps its byline (History's tensions,
+  // Institutions' houses and every other tab unchanged).
+  it('a byline never names its own card\'s person; a quote spoken by anyone else keeps its byline', () => {
+    const BYLINES = { 'look-history-city': 3, 'look-f1-history-city': 3, 'look-institutions-city-a': 1, 'look-institutions-city-b': 1, 'look-institutions-city-c': 1 };
+    const repeats = [];
+    let quotes = 0;
+    for (const s of LOOK_SAMPLES.filter((x) => EXPECTED[x.id])) {
+      const w = domOf(s);
+      let bylines = 0;
+      for (const v of w.document.querySelectorAll('[data-look-voice]')) {
+        quotes += 1;
+        const own = v.closest('section.lk-entry')?.querySelector('.lk-entry__name')?.textContent;
+        expect(own, `${s.id}: a quote outside a card`).toBeTruthy();
+        const by = v.querySelector('.lk-voice__by')?.textContent;
+        if (by == null) continue;
+        bylines += 1;
+        if (by === own || by.startsWith(`${own}, `)) repeats.push(`${s.id}: "${by}" under ${own}'s own card`);
+      }
+      expect(bylines, s.id).toBe(BYLINES[s.id] || 0);
+    }
+    expect(repeats).toEqual([]);
+    expect(quotes).toBe(12); // the walk read every quote: People 3 (each on its speaker's own card), History 3 + 3, Institutions 3
+  });
+
   it('no sheet but the voice\'s own draws a quote (no per-tab class names it)', () => {
     const seen = new Set();
     for (const s of LOOK_SAMPLES) for (const [f, t] of sheetsOf(s)) if (/lk-voice|-voice\b|blockquote/.test(t)) seen.add(f);

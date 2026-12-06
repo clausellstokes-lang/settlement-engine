@@ -156,6 +156,7 @@ MUTATED_FILES=(
   src/components/organic/samples/towns/thorp.ledger.json
   src/components/organic/samples/look/LookSectionList.jsx
   src/components/organic/samples/look/look-people.css
+  src/components/organic/samples/look/LookPeople.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1867,6 +1868,14 @@ check_caught "look-f3/the section list is read from what the page prints" src/co
 #      2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, the title once; restored byte-identically => 4 passed.
 perl -0pi -e 's/\z/.lk-people-line + div { margin-left: 1.5rem; }\n/' src/components/organic/samples/look/look-people.css
 check_caught "look-voice/a card's quote is placed by its one sheet alone" src/components/organic/samples/look/look-people.css "npx vitest run tests/design/organicVoice.test.jsx --no-file-parallelism" "no rule but the voice's own sheet reaches a quote, its byline or its DM note (whatever its specificity)"
+
+# 146. A BYLINE NEVER REPEATS ITS OWN CARD'S PERSON (UNIT 2, the voice's one amendment, the sixteenth chair, 2026-12-06).
+#      People's card stops telling the voice whose card it is, so each person's own quote prints a byline that repeats the
+#      name the card's head prints one line above it; tests/design/organicVoice.test.jsx must red on the byline arm.
+#      Measured in this checkout (DOSSIER-LOOK 6, 2026-12-06): clean => 5 passed; planted => 1 red, 4 passed, the title once;
+#      restored byte-identically (sha256) => 5 passed.
+perl -0pi -e 's/ by=\{p\.voice\.by\} own=\{p\.name\} \/>/ by={p.voice.by} \/>/' src/components/organic/samples/look/LookPeople.jsx
+check_caught "look-voice/a byline never repeats its own card's person" src/components/organic/samples/look/LookPeople.jsx "npx vitest run tests/design/organicVoice.test.jsx --no-file-parallelism" "a byline never names its own card's person; a quote spoken by anyone else keeps its byline"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
