@@ -23,6 +23,7 @@
  * not scan this file.
  */
 import { titleForView, viewToPath } from './routes.js';
+import { DOOR, doorClosed } from './underDevelopment.js';
 
 export const ORIGIN = 'https://settlementforge.com';
 export const SITE_NAME = 'SettlementForge';
@@ -76,7 +77,11 @@ export const VIEW_DESCRIPTIONS = {
   // truncates past ~160) AND byte-lean: seo.js is first-paint EAGER and the
   // closure budget has only a few hundred bytes of headroom. Trim, never pad.
   compendium: 'The SettlementForge compendium: settlement tiers, trade, power and faction archetypes, religion, stress, and the institution catalog.',
-  pricing:    'SettlementForge pricing. Generate and save settlements for free, or unlock the Realm, AI narration, and cross-settlement simulation.',
+  // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
+  // sells the Realm is withheld while its door is closed.
+  pricing:    doorClosed(DOOR.REALM)
+    ? 'SettlementForge pricing. Generate and save settlements for free, or unlock AI narration.'
+    : 'SettlementForge pricing. Generate and save settlements for free, or unlock the Realm, AI narration, and cross-settlement simulation.',
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.

@@ -20,3 +20,28 @@
 | M-3 | two doors: shows only when EVERY door is closed | 1 (two doors, one opened) |
 | M-4 | dark ground takes the light token | 1 (dark ground) |
 | M-5 | light ground takes the theme's gold | 1 (one closed door, gold text on light) |
+
+## PART 2, THE WALKER and PART 3, THE ROWS — BUILT (2026-12-06 21:52 UTC)
+- Walker `tests/components/doorSites.walker.test.js` (4 arms) reads every table in `tests/helpers/doorSites/`; table `tests/helpers/doorSites/selling.js` (8 rows). Row arms `tests/components/sellingDoors.test.jsx` (17 arms: a closed and an opened arm per site, one file for all of this seat's sites). Shared map `src/components/pricing/closedLines.js` (the selling lines that name a closed thing, keyed by their words).
+
+| plant | fault | red (CONFIRMED, restored by sha256) |
+|---|---|---|
+| M-6 | a row whose file does not ask | walker 1 (row's file asks) |
+| M-7 | a file that asks, in no table | walker 1 (file in a table) |
+| M-8 | an unknown door name | walker 1 (known doors) |
+| M-9 | tier cards: no mark | sites 1 |
+| M-10 | comparison rows: no mark | sites 1 |
+| M-11 | task menu: no mark | sites 1 |
+| M-12 | teaser: no mark | sites 1 |
+| M-13 | save meter: pitch never withheld | sites 1 |
+| M-14 | save meter: withheld only when BOTH doors closed | sites 1 |
+| M-15 | save meter: pitch always withheld | sites 1 (opened arm) |
+| M-16 | ladder: no mark | sites 1 |
+| M-17 | landing: See Cartographer never withheld | sites 1 |
+| M-18 | landing: See Cartographer always withheld | sites 2 (both opened arms) |
+| M-19 | landing: no mark under the heading | sites 2 |
+| M-20 | landing: no mark on the closer line | sites 2 |
+| M-21 | landing: no mark at the waypoint | sites 2 |
+| M-22 | seo: clause always withheld | sites 1 (opened arm) |
+| M-23 | seo: clause never withheld | sites 1 |
+| M-24 | closedLines loses a keyed line | sites 2 (drift arm, tier cards) |

@@ -36,6 +36,22 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import FounderBadge from '../primitives/FounderBadge.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a row that sells a
+// closed thing wears the two words beside its name while its door is closed.
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR } from '../../lib/underDevelopment.js';
+
+/** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. */
+export const CLOSED_LADDER_ROWS = Object.freeze({
+  'custom-content': [DOOR.CUSTOM_CONTENT],
+  'living-realm': [DOOR.REALM],
+  'map-chains': [DOOR.REALM],
+});
+/** The task menu's tasks (copy keys) that build a closed thing, and its doors. */
+export const CLOSED_TASKS = Object.freeze({
+  customContent: [DOOR.CUSTOM_CONTENT],
+  constructRealm: [DOOR.REALM],
+});
 
 const SECTION_GAP = space['space-8']; // 48 — between major page regions (PricingPage's rhythm)
 const TIER_ROW_MAX = 3 * 320 + 2 * 16; // 992 — the page's shared column edge
@@ -213,7 +229,10 @@ export function TaskMenu({ livePricing = null }) {
         <tbody>
           {rows.map(([key, credits]) => (
             <tr key={key} style={{ borderBottom: `1px solid ${BORDER}` }}>
-              <td style={{ padding: '8px 8px 8px 0', color: INK, fontWeight: 600 }}>{taskNames[key] || key}</td>
+              <td style={{ padding: '8px 8px 8px 0', color: INK, fontWeight: 600 }}>
+                {taskNames[key] || key}
+                {CLOSED_TASKS[key] && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
+              </td>
               <td style={{ padding: '8px 0', textAlign: 'right', color: BODY, whiteSpace: 'nowrap' }}>
                 {tp('band3.taskMenu.perTask', { credits, approx: approxDollarsForCredits(credits) })}
               </td>
@@ -310,7 +329,10 @@ export function ComparisonTable() {
                 const carto = cell(row.cartographer);
                 return (
                   <tr key={row.id} style={{ borderBottom: `1px solid ${BORDER}` }}>
-                    <td style={{ padding: '6px 8px 6px 0', color: INK }}>{rowLabels[row.id] || row.id}</td>
+                    <td style={{ padding: '6px 8px 6px 0', color: INK }}>
+                      {rowLabels[row.id] || row.id}
+                      {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}
+                    </td>
                     {/* `normal` wrapping only where the pill joins the figure: the cells are
                         `nowrap` so a two-word value never breaks mid-phrase, and the pill
                         needs a line of its own inside a narrow column. */}

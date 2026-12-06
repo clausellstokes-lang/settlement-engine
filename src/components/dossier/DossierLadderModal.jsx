@@ -32,6 +32,31 @@ import { SINGLE_DOSSIER, TIERS } from '../../config/pricing.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { proseFontSize } from '../../design/proseScale.js';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): "plus the living
+// simulation" sells the Realm, so the two words stand at that sentence's end while its door
+// is closed.
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR } from '../../lib/underDevelopment.js';
+
+/** The rung whose description sells the Realm, and the sentence the mark follows. */
+const SIMULATION_SENTENCE_END = 'living simulation.';
+
+/**
+ * The description with the mark after the sentence that sells the Realm.
+ * @param {string} text
+ */
+function withSimulationMark(text) {
+  const at = text.indexOf(SIMULATION_SENTENCE_END);
+  if (at < 0) return text;
+  const cut = at + SIMULATION_SENTENCE_END.length;
+  return (
+    <>
+      {text.slice(0, cut)}
+      <UnderDevelopmentMark doors={DOOR.REALM} />
+      {text.slice(cut)}
+    </>
+  );
+}
 
 const CARTOGRAPHER_PRICE = `$${(TIERS.cartographer.priceCents / 100).toFixed(2)}`;
 
@@ -62,7 +87,7 @@ export default function DossierLadderModal({ onClose, onCreateAccount, onCartogr
     {
       id: 'cartographer',
       label: t('dossierExport.ladder.cartographer.label'),
-      description: t('dossierExport.ladder.cartographer.description', { price: CARTOGRAPHER_PRICE }),
+      description: withSimulationMark(t('dossierExport.ladder.cartographer.description', { price: CARTOGRAPHER_PRICE })),
       onClick: onCartographer,
       variant: 'secondary',
       purchase: true,

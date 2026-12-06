@@ -27,6 +27,8 @@ import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06).
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 // The premium pitch — names the SIMULATION, not size or saves. Single source so
 // the test can assert the copy references the simulation and never a size cap.
@@ -48,6 +50,10 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
   // Pre-launch lockout (lib/launchGate.js): Upgrade is a purchase control, so it
   // renders disabled and wears the pill until purchases open. Sign in stays live.
   const purchasesAreOpen = purchasesOpen();
+  // The pitch sells the Realm (advance time) and custom content (your own gods): it is
+  // WITHHELD while either door is closed. The meter, its quota words and Upgrade stay:
+  // the count of saves left is Upgrade's own reason (Cartographer's saves are unlimited).
+  const pitchWithheld = doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT);
 
   return (
     <div
@@ -124,7 +130,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
         </Button>
       ) : !isPremium ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          <span data-testid="premium-pitch" style={{
+          {!pitchWithheld && <span data-testid="premium-pitch" style={{
             // Tint-only token-pill (no border): a bordered chip inside the
             // borderless meter strip re-introduced a box-on-tint and undercut the
             // strip's demotion (P5). GOLD_BG fill + bold GOLD_TXT carry it,
@@ -133,7 +139,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
             fontWeight: 700, background: GOLD_BG, padding: '2px 8px',
           }}>
             {PREMIUM_PITCH}
-          </span>
+          </span>}
           <Button variant="gold" size="sm" disabled={!purchasesAreOpen} onClick={() => onUpgrade?.()} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
             Upgrade
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
