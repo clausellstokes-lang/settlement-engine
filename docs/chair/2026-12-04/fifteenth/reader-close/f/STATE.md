@@ -57,3 +57,29 @@ scenario had left unfit to publish); 11:22-11:24 the live stamp, the founder's a
 Context at this close: about 190k tokens.
 LEFT (each by message with its sha): R5b (FIGURES 3, lane/figures-2026-12-05); the server's passes (lane/server-veil-2026-12-06,
 migration 217 and its client twins); SERVER-VEIL's houses unit when it lands.
+THE CHAIR'S RULING (by message, read 12:13 UTC): R14 ACCEPTED (W-75); the amend is the deploy's order; the chair reads that
+209 cannot be held back alone (215 re-creates its object from 209's body). R13's staff line stays withdrawn.
+
+## R15, THE SERVER'S PASSES AS BUILT (lane/server-veil-2026-12-06 at 3683a70af0; units 1, 2, 4, 5), 12:14-13:02 UTC
+Read: the builder's STATE and `217_hidden_power_any_case.sql` whole; the client twins by their diff against the join's tip
+6a1029bdb (`publicSafe.js`, `veilWithheld.js`, `PowerStrata.jsx`; `galleryVeil.js` is not changed by the lane) and every
+function the diff touches whole; `tests/security/servedRecordPglite.js` (unit 1). Executed: my own seeds (36 births
+`rc9p-<tier>-<i>`, village to metropolis, the criminal dial and the infiltrated stress; those that hide a power), each also
+with DM-typed forms in other cases appended to every free-text leaf, constructed names (letters of many alphabets and
+planes, combining marks, a common word, a name inside longer words, names that hold one another), an old roster shape, and a
+constructed log line; the chain (the join's harness, hosted defaults) at 216 and at 217, served as anon on the gallery road
+and the party link, and the page's record cut by the client's own door (`gallery.js :: atRestDossier`); the twin compared on
+every string tried and on every code point; the served read timed (median of 21 runs, one machine, PGlite: not the hosted
+database's times).
+
+| guarantee (as ordered) | holds at 217? |
+|---|---|
+| UNIT 1: the guards read the record as served (the chain, as anon), never the owner's record | STANDS (by reading; my own served reads agree) |
+| UNIT 2: no string of the served record or chronicle names a hidden power in any letter case | holds in the served `data` and chronicle on both roads and the page for every letter the table folds (CONFIRMED); does NOT hold everywhere: one part of one road, a finding sent to the chair by this seat's final message (rule 13); some letters (named in the final message); a shown power's own name holding a hidden one is masked inside it (a withholding too wide) |
+| UNIT 2: the server's pass and the client's twin apply one rule | STANDS (the same bytes on every string tried; the fold the same on every code point) |
+| UNIT 4: an old roster's `name` read as `faction`, both sides | STANDS on the served road (CONFIRMED); the page's "no figure" by reading only (PLAUSIBLE) |
+| UNIT 5: a shown house keeps its own name; a hidden one standing on its own is still withheld | STANDS on the constructed case (CONFIRMED by the unit's own function) |
+| (d) the economy sweep and the roles pass | each withholds a shown house's longer name on the constructed case (named in the final message) |
+| (b) the cost, (c) the table's reach | measured; the figures for the chair's ruling are in the final message |
+
+## The word on R15: AMEND (what, in the final message). Context at this close: about 300k tokens; R5b not started.
