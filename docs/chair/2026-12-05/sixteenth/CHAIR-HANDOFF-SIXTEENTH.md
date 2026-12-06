@@ -1739,3 +1739,86 @@ background of what the text is in front of".
 - **THE JOIN**: part E on the step 8b tree so far: the security directory 2 red, both by ruling; the domain directory
   8 red in 5 files of 21,182 tests, the same 8 by name as before step 7, all the third join's. The generators
   directory and the build are running. The joiner stands at about 272,000 tokens; its successor's prompt is drafted.
+
+### The eighth round, the order of the deploy read; the walkers' debts accepted; a new joiner; four seats ruled (12:11 UTC on 2026-12-06)
+
+- **W-75 R14 (READER CLOSE 9 at a977ebea70): ACCEPTED. AMEND, AND THE AMEND IS THE DEPLOY'S ORDER.** Executed, not
+  read: the older client's own code, 149 steps, through the tree's chain under hosted default grants, with the
+  release's migrations applied. WHAT THE RELEASE'S DATABASE GUARANTEES TO A CLIENT OLDER THAN THE RELEASE: saves, maps,
+  publishing, uploads, the profile, the gallery's votes, comments and reports, the staff console and the edge functions
+  answer as they did, and the shared players' pages are served none of the three kinds of thing R13 names. ONE CHANGE
+  THE OLDER CLIENT MISSTATES: under the release a party link is independent of a town's public listing (migration 209;
+  the owner's words of 2026-11-09, "both at once"), and only the owner's own publish or unpublish changes the listing;
+  the older client's share screen still tells its user that making the link takes the town out of the Gallery. THE
+  RULING: 209 goes live in the same sitting as the release's client and never ahead of it. After that sitting the one
+  window is a tab left open across it, which a reload ends.
+  - THE CHAIR READ WHETHER 209 COULD BE HELD BACK ALONE WHILE THE OTHERS GO AHEAD: it cannot. 215 names 209 as what it
+    depends on and re-creates 209's object from 209's body; 209 applied after 215 would put the older body back. So
+    the migrations are one set.
+  - THE ADVICE TO THE OWNER (the order is his alone, rule 17): the migrations (205 to 216, and 217 when it is whole)
+    and the release's client in one sitting, the migrations first by minutes, not by hours or days.
+  - What else changes for the older client, each by the release's own law and none a fault of the release: the
+    Surveyor's door admits by the owner's tier law (210): premium and founders, and a purchased row alone no longer; a
+    display name over the server's limit is refused on every road, and the older client prints the refusal unworded
+    (the release's client has no second road for it: read by the chair in `src/lib/auth.js`).
+  - R13's staff line is withdrawn by the reader's execution as it was by the chair's reading (W-73). The sweep behind
+    it: 83 call sites in the browser's code; three functions refuse a signed-out caller and staff keep them; eight
+    change what they return; every edge function already calls with the service key.
+  - FOR THE DEPLOY SITTING, READ BY THE CHAIR IN 213: its storage part catches a refusal of privilege and raises a
+    WARNING that the three image buckets' read rules were not changed and are to be set in the dashboard. The owner
+    reads the apply's output for that warning; if it prints, those three rules are set by hand in the same sitting.
+- **ROWS FOR A DEFECTS SEAT, found by the readers while executing, none made by the release and none cured by it**: a
+  signed-out visitor is offered the feedback form and the server refuses the ticket; editing a published map's share
+  details writes a column no migration gives that table; the founders' hall and the founder's own line call two
+  functions and read a column that no migration defines (the chair searched the migrations: no file names them).
+  Each needs the owner's word only if its cure is a migration.
+- **JOIN-DEBTS: ACCEPTED AS BUILT at 9bd1232d67 (step 10 of the fourth join).** The players' feed and the realm's web
+  now take a power's id from one writer (`realmEntityWeb.js :: realmFactionPulseIdOfName`), pinned by a twin test
+  with its manifest entry and a plant; the observed-shape register is byte-identical; the lint directory goes from 22
+  red to 18 (the third join's 14 and the figures lane's 4; the player files' 4 are cured). Later rows it named:
+  `worldPulse/warSeatBooks.js` keeps a hand copy of the id's form; the ruin roster's manifest entry stays uncovered.
+- **THE JOINERS**: JOINER 6 came to its line with the generators directory and the build still running; its branch is
+  closed to it and its last rows come by its final message. JOINER 7 is seated from 8c8780c560 with this order: step
+  10 now (the walkers' debts); step 9 on the chair's message (the figures' amend, when FIGURES 3 names its commit);
+  step 11 on the chair's message (the server's passes and 217); part E once, at the end. It removes the sweep
+  script's doubled block for plants 147 and 148 in its own commit.
+- **THE PHONE-FLOOR CENSUS, RULED**: the share screen's ruled sentence (VEIL-CURE 2) is set through the phone's
+  floor like its neighbour, so five routes' counts rise by one (/create, /settlements, /realm, /map, /gallery). The
+  census is right to say so and the sentence is right to be floored. A RISE is named for the owner and refreshed once,
+  last; the test stays red by name on the join until then. On the defects lane three of those rows fell by one when
+  the first-visit cards' file left, and were banked there by the census's own door (49213a1880). The joiner of the
+  later join MEASURES those rows; it does not add and subtract.
+- **SITE-DEFECTS B2: CLOSED at e51af968ba; its three further units ACCEPTED AS BUILT.** P16b: the cause found and
+  proved: the shared press on a button sets the one property the door was centred by, so on mouse-down the door drops
+  by half its height and the release lands off it; the door is now centred by a property the press cannot replace, a
+  click opens it at 1440 and 1024 on twelve routes, its place and look unchanged; red first by the rule, a plant red.
+  READ BY THE CHAIR: the same two rules stand on production's tree, so a click on the tab's upper half does nothing
+  there (PLAUSIBLE: read, not executed). P21b: the wait's steps done read at 5.8 to 1 or better, the current step
+  leads, and done and to come share one ink and differ by their mark; the raw-colour budget fell by one more and is
+  banked by its door. The lane rests for a later join. P16 (the door on a phone) is with the owner.
+- **SERVER-VEIL at 3683a70af0: UNITS 2, 4 AND 5 ACCEPTED AS BUILT, SUBJECT TO THE READER (R15).** Unit 2: one rule on
+  both sides, a name masked wherever the folded text holds the folded name; the fold is an explicit table of one-to-one
+  case pairs that the client derives and 217 carries as a literal, pinned equal by a test; measured first on its own
+  240 records and 400 births: a case-blind mask changes no string the exact mask leaves, and wrongs no shown name.
+  Unit 4: a hidden power is read from an old roster's `name` as from `faction`, on both sides; a share that is not
+  known prints no figure and the heading claims shares only where one prints. THE CHAIR TAKES THE SEAT'S READING: the
+  same holds on the owner's own page of an old save, where the "0" was no truer. Unit 5: a shown house keeps its own
+  name where a hidden house's name stands whole inside it; 240 served records byte-identical before and after. TWO
+  THINGS GO TO THE READER WITH THESE PASSES AND ARE NOT YET RULED: (a) THE COST: the fold runs on every string leaf of
+  a record that hides a power, and its long table on every leaf holding a character outside Basic Latin; the read's
+  time, 216 against 217, on the largest such record is not measured. (b) THE TABLE'S REACH: the table holds five
+  blocks of letters. Whether it should hold every one-to-one pair of the plane is ruled when (a) is measured, since
+  the two pull against each other. Named, not built: the economy
+  sweep and the roles pass read hidden house names in any case with no reading of a shown longer name.
+- **DOSSIER-LOOK 8 at a4d91908b3: SECTION LIST 3 ACCEPTED AS BUILT.** MEASURED BY THE CHAIR on the minted pages, old
+  beside new, five listed pages at two widths, walked to the end in 40 px steps: BEFORE, no page marked its last entry
+  at its end, and on a desk one or two of the last entries were never marked on any page; AFTER, every page marks its
+  last entry at its end at both widths and no entry goes unmarked. Unit 2: Institutions for a city prints 11 category
+  words for 73 houses where it printed 73; on a phone the page is 13,073 px where it was 14,189; no name moves. The
+  thorp's reading stands as built (2 of 6: the fabric's roll follows the same rule). The seat's eye, kept as built: on
+  a phone a run's first card prints its word just under the row that names it; the row travels with the reader and
+  the word is the run's head on the page. Reported and left as the owner saw it: Economics' flow cards print a
+  category each and are not sorted by it. SHOWN TO THE OWNER as two boards, old beside new. Unit 2 is a word change
+  and is on his list for veto.
+- **THE WATCHER, a correction**: the watcher adopts by pattern any lane it was not handed and reports its tip as a
+  move. It is handed the whole of its last STATE line every time.
