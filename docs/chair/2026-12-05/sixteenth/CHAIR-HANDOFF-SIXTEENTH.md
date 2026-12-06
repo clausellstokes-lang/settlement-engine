@@ -1706,3 +1706,36 @@ background of what the text is in front of".
   which it is the marked one, measured in 8 px steps over a page's last two screens, a stretch under 24 px stops that
   page. UNIT 2, ORDERED (W-72 held it as intended): on Institutions a run prints its category once; the F3 city and
   thorp pages only; the other tabs counted and reported, not built. Closing word `SECTION LIST 3 <sha>`.
+
+### The eighth round, the second defects seat ruled; one stop for the owner (11:29 UTC on 2026-12-06)
+
+- **W-74 SITE-DEFECTS B2 (5ef1e6f626): EIGHT CURES ACCEPTED AS BUILT.** Each reproduced in a browser on a production
+  build before it was touched, red on the parent, green, a plant, pictures looked at at both widths: a dead address
+  says so on a cold load (P26; the cause proved by a control arm, the suspension); the six gauge stations stand on one
+  row at phone width (P17); the Realm's phone notice ends in one action, "Library" (P25); a signed-in account's landing
+  leads to its Library (P29); the Welcome's films wait for the visitor's first scroll (P31: two files of about 6 MB
+  each were fetched at the top of the page); the wait's steps to come can be read, 6.45 to 1 or better where they read
+  1.2 to 1, in a face the site loads (P21); a button with no face of its own takes the house's (P22); a Library row's
+  date prints its year whole and delete says its word (G). The four lint reds were moved or cured as ruled, each in its
+  own commit; the seat corrected the first seat's note that a prose-numerics row had left (none had).
+- **P16, THE SURVEYOR'S DOOR ON A PHONE: THE STOP IS ACCEPTED AND GOES TO THE OWNER.** Measured at 390: the door is a
+  fixed 44 by 44 tab at the left edge whose name shows only on hover, which a phone has not, and it lies over a line of
+  text on About and over the plate's edge on Create. The owner's own ruling for the door (one floating slate tab on the
+  left edge, no text until hover or focus) and the cure (it covers no text and carries its name) cannot both hold at
+  phone width; the roadmap sends that case back to him. THE CHAIR'S RECOMMENDATION TO HIM: under 600 px the floating
+  tab is not drawn, and the Surveyor is reached by its name from the phone's bottom bar; his ruling stands unchanged on
+  a desk. The opened composer lying partly under the bottom bar at 390 goes with it.
+- **THREE SMALL UNITS ORDERED OF THE SAME SEAT, only if its context allows** (else rows for a later seat): (1) P16b: at
+  desk width on Create the door cannot be clicked, the page's main takes the pointer, and it opens by keyboard only; a
+  plain defect whose cure changes nothing of the door's look, place or text; a hit test red first. (2) The phone-floor
+  census's three rows that moved down by one when the first-visit cards' file left, moved by the census's own door in
+  their own commit. (3) P21b: the steps done still read 2.4 to 1, now fainter than the steps to come; they meet 4.5 to
+  1, the current step stays the strongest, and done and to come are told apart by their mark.
+- **ROWS NAMED FOR THE PAGES' WAVE, from this seat's notes**: the refusal notice's coloured left rule and rounded
+  Close (the primitive's own); the wait list's step glyphs; the Library row's chevron standing alone and the clock
+  glyph on its date.
+- **FIRST PAINT, this lane, for the owner's signing with the others**: raw 1,220,038 against the stored 1,175,492;
+  gzip 390,381 against 373,999; Brotli 327,170 against 313,994 (the same four build tests are red on the lane's base).
+- **THE JOIN**: part E on the step 8b tree so far: the security directory 2 red, both by ruling; the domain directory
+  8 red in 5 files of 21,182 tests, the same 8 by name as before step 7, all the third join's. The generators
+  directory and the build are running. The joiner stands at about 272,000 tokens; its successor's prompt is drafted.
