@@ -204,6 +204,7 @@ describe('the living-world panel of a map share prints a name where the page hol
     const { container } = render(<CampaignStatePanel snapshot={snapshot} sections={['warNetwork']} memberNames={new Map([['save-a', 'Ashford'], ['save-b', 'Brindle']])} />);
     const titles = titlesOf(panelsOf(container));
     expect(titles).toEqual(['trade route: Ashford', 'war front', 'military protection: Ashford to Brindle']);
+    // anchored: the line above asserts the three chips present, so this markup is the live panel's
     expect(container.innerHTML).not.toMatch(/save-[xyz]/);
   });
 });
