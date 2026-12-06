@@ -4,7 +4,74 @@ The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predece
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
 ## FIGURES 7: UNIT 6, PARTS 1-5 (THE KEYS A DM'S EDIT WRITES), from 71d10e28a8 on 2026-12-06 (opened 2026-12-06 20:24 UTC)
-HEAD taken: 71d10e28a8 (the lane's tip, FIGURES 6's STOP). In progress.
+**FIGURES STOP 6e-id** (written 2026-12-06 20:46 UTC). HEAD taken: 71d10e28a8 (the lane's tip, FIGURES 6's STOP). The id of a power the DM
+adds has a players' reader, so by the rule it STAYS by name; what it holds after a rename went to the chair by message, and no
+new id or word is built. Parts 1-4 are built; part 5's gates are NOT RUN (the seat reached its context stop). CONFIRMED means
+executed in this seat; PLAUSIBLE is said where it stands.
+
+### Part 1
+| step | result | word |
+|---|---|---|
+| `git cherry-pick -x 2e49c8a96` | 01d6575d3, clean | CONFIRMED |
+| `playersRowsCarryOnlyPrintedShare.test.js` on it | 6 of 6 | CONFIRMED |
+
+### Part 2, THE MEASUREMENT (guarantee form)
+Records made: three births (village, town, city) and, on each, every DM edit the event layer and the rename offer on a power
+row: a power added in the draft (`ADD_FACTION`; drafts apply events), added then renamed (`applyFactionRenameToSettlement`,
+`storeKind`, as the store's rename passes it), a born power renamed, the ruler renamed, impaired, restored, exposed
+(`EXPOSE_CORRUPTION`), the ruler changed (`CHANGE_RULING_POWER`). No writer outside birth and the pulse writes an income row
+(none of these edits moved one; the edit layer declares no income field), so the income list is unchanged.
+| key a DM's edit writes on a power row | written by | players' reader | stays? |
+|---|---|---|---|
+| `faction`, `name`, `desc`, `contestsNiche`, `category`, `crisisNote`, `legitimacyCrisis`, `modifiers`, `power` | rename, change of ruler | already listed | stays |
+| `kind` | the DM's rename | `facts/powerKind.js :: powerKindOf` (the tabs) | STAYS (listed) |
+| `id` | the add | `entityLinks.js :: buildDossierEntityIndex` (its alias in `byId`): the players' page's link index (`useNavigateToEntity.js :: useDossierEntityNav`), its search (`dossierSearch.js :: enumerateDossierObjects`) and its mention scope (`linkMentions.js :: mentionScopeFor`) | STAYS (listed): **STOP 6e-id** |
+| `status`, `impairments` | add, impair, restore, expose | none: the one counter of status (`deriveSystemState.js :: countByStatus`) counts institutions only | leaves |
+| `internalSeats` | add | none: its one helper (`roles/roleCatalog.js :: rolesForFaction`) has no caller | leaves |
+| `memberNpcIds` | add | none outside the generators, the pulse, the events and the edit layer | leaves |
+| `createdByEventId` | add | none on a players' record: `boughtHallNames.js :: isUserAuthoredPower` is read by the ruler's change and the rename (DM writers); `canonStatus.js` by the DM's badge | leaves |
+| `description` | add | none on a power row (read on relationship rows only) | leaves |
+- An added power carries no share until the DM gives it one; until then every players' road prints the power family silent
+  (6d's rule), which this seat did not change (NAMED).
+
+### Parts 2 and 4, proofs
+| proof | result | word |
+|---|---|---|
+| the new arm ("a key a DM's edit writes and a players' reader reads stays ...") on 01d6575d3 | red: "the added power's stored id" | CONFIRMED |
+| the same arm on this tree | green | CONFIRMED |
+| plant #162: `id` dropped from the list | red ("the added power's stored id"); restored, sha256 equal | CONFIRMED |
+| plant #163: `kind` dropped from the list | red ("the renamed power's kind"); restored, sha256 equal | CONFIRMED |
+| part 4: the reader map names its keys as quoted strings (19 keys; kept through the hook's eslint fix); the guard unchanged | the guard's arm NOT RUN here | PLAUSIBLE |
+
+### Part 3, the pins re-cast (strength kept: every key that stays equal to birth key for key; every key that leaves absent, anchored)
+| proof | the old arm (a4db7ce592's module) | the new arm (this tree) | word |
+|---|---|---|---|
+| `ledgerLeakCriminalIncome` unplanted | 24 of 24 | 24 of 24 | CONFIRMED |
+| plant #164: the criminal row never withheld (both removers off) | red: 3 of the 4 arms (both at-rest arms; the opened arms pass, as that direction is the other plant's) | red: the same 3 | CONFIRMED |
+| plant #166: a kept key not as born (`desc` emptied) | red: all 4 arms | red: all 4 | CONFIRMED |
+| `printedFiguresOnPlayersPage` "where nothing is withheld ...", unplanted | green | green | CONFIRMED |
+| plant #167: a stored figure not returned (a point moved) | red | red | CONFIRMED |
+| restored: the module, `veilWithheld.js`, `galleryVeil.js` | sha256 equal | | CONFIRMED |
+- Each arm was read on every record it reads; no arm dropped, no record taken out. The two at-rest arms of the found towns
+  read the page's rows by `figureless` (every kept key but the share, equal to birth) and now also hold `keysLeft` empty.
+
+### Part 5, the gates
+NOT RUN by this seat (its context stop): `tests/security` whole, `tests/components` whole, `tests/domain` whole, every file
+importing `printedFigures.js` (by scan: `silentFamilyRenders`, `fractionalRosterPrints`, `ledgerLeakCriminalIncome`,
+`playersRowsCarryOnlyPrintedShare`, `printedFiguresOnPlayersPage`), the build and `tests/build/vendorPdfLazy.test.js`
+(first paint: this seat adds two reader strings to `printedFigures.js`, which rides the entry closure: a RISE expected, to be
+NAMED with the parent's figure, not re-recorded). The pages proof on DM-edited records was written but not run.
+
+### What changed, file by file
+- `src/domain/display/printedFigures.js`: `kind` and `id` listed in `POWER_ROW_KEYS_READ`, each with its reader; both maps name
+  their keys as quoted strings (part 4).
+- `tests/security/playersRowsCarryOnlyPrintedShare.test.js`: `kind`, `id` pinned; the arm on records the DM has edited.
+- `tests/security/ledgerLeakCriminalIncome.test.js`: `asPrinted` keeps the kept keys as born; `keysLeft`; four arms re-cast.
+- `tests/security/printedFiguresOnPlayersPage.test.js`: the arm "where nothing is withheld ..." re-cast.
+
+### THE NEXT STEP (the successor)
+Run part 5 whole (each to a file through `scripts/gate-tail.sh`, red files re-run on a4db7ce592), the build and the size test;
+the chair rules 6e-id.
 
 ## FIGURES 6: UNIT 6, PARTS 6b (THE REST) AND 6e, from a4db7ce592 on 2026-12-06 (written 2026-12-06 19:54 UTC)
 **FIGURES STOP 6e** (written 2026-12-06 20:12 UTC). 6b and 6e were built together in 2e49c8a96 (red on the parent, green,
