@@ -353,4 +353,53 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       expect(JSON.stringify(page), `anchored: the page on the ${road} road shows the shown power`).toContain('Mill Guild');
     }
   });
+
+  /** SERVER-VEIL 3, B1: a town whose every column a gallery row cuts from the record names its hidden power, in other letter cases. */
+  const TILED = (hidden = true) => ({
+    name: hidden ? 'Tilebury' : 'Tileford', tier: 'town', population: 2400,
+    config: { terrainType: 'The Quiet Hand fen', magicLevel: 'the quiet hand', culture: 'THE QUIET HAND', nearbyResources: ['The quiet Hand salt'], primaryDeitySnapshot: { name: 'Saint of tHe QuIeT hAnD' } },
+    economicState: { prosperity: 'held by the quiet hand' },
+    threatProfile: { level: 'THE Quiet HAND' },
+    powerStructure: {
+      government: 'The Quiet Hand', stability: 'Tense: the Quiet Hand holds the seat',
+      factions: [
+        { faction: 'The Quiet Hand', category: 'other', power: 60, isGoverning: true, ...(hidden ? { hidden: true } : {}) },
+        { faction: 'Town Council', category: 'civic', power: 40 },
+      ],
+    },
+  });
+  /** The columns a gallery row cuts from the record: the dossier serves the first six, the listings all nine. */
+  const TILE_COLUMNS = ['terrain', 'government_type', 'magic_level', 'stability', 'primary_resource', 'threat_level', 'culture', 'prosperity', 'primary_deity'];
+
+  it('THE COLUMNS OF A SERVED ROW (B1): no column of a gallery row names a hidden power of its record, in any letter case, on every reader of a row', async () => {
+    /** The town's row on each reader of a gallery row, as anon: the dossier, the listing, and the sharer's other works. */
+    const rowsOf = async (w, town) => {
+      const { gallery } = await w.roads(town, []);
+      // the newest of the sharer's works, so the sharer's other works (twelve at most, the newest first; an unstamped
+      // share sorts first) hold it
+      await w.q("update public.settlements set published_at = timestamptz '2000-01-01' where published_at is null");
+      await w.q("update public.settlements set published_at = timestamptz '2030-01-01' + (select count(*) from public.settlements) * interval '1 day' where public_slug = $1", [gallery.public_slug]);
+      const other = await w.roads(PLAIN(), []);
+      const listing = await w.anon(async () => w.q("select * from public.list_gallery_dossiers(0, 24, 'relevant', $1, '{}'::jsonb, false)", [town.name]));
+      const more = await w.anon(async () => w.q('select * from public.list_gallery_more_by_creator($1, 12)', [other.gallery.public_slug]));
+      const pick = (r) => Object.fromEntries(TILE_COLUMNS.filter((k) => k in r).map((k) => [k, r[k]]));
+      return { dossier: pick(gallery), listing: pick(listing.find((r) => r.public_slug === gallery.public_slug)), more: pick(more.find((r) => r.public_slug === gallery.public_slug)) };
+    };
+    const [was, now] = [await rowsOf(base, TILED()), await rowsOf(head, TILED())];
+    expect([Object.keys(was.dossier).length, Object.keys(was.listing).length, Object.keys(was.more).length], 'anchored: the columns each reader serves').toEqual([6, 9, 9]);
+    for (const reader of ['dossier', 'listing', 'more']) {
+      expect(Object.values(was[reader]).every((v) => anyCase(String(v), 'The Quiet Hand')), `anchored: 216 served the name in every column of the ${reader}`).toBe(true);
+      expect(Object.values(now[reader]).filter((v) => v === null || anyCase(String(v), 'The Quiet Hand')), reader).toEqual([]);
+    }
+    expect(now.listing).toEqual({
+      terrain: `${MASK} fen`, government_type: MASK, magic_level: MASK, stability: `Tense: ${MASK} holds the seat`, primary_resource: `${MASK} salt`,
+      threat_level: MASK, culture: MASK, prosperity: `held by ${MASK}`, primary_deity: `Saint of ${MASK}`,
+    });
+    expect(now.more, 'the sharer\'s other works read the one cut').toEqual(now.listing);
+    expect(now.dossier, 'the dossier reads the one cut').toEqual(Object.fromEntries(Object.keys(now.dossier).map((k) => [k, now.listing[k]])));
+    // the same town with nothing hidden: every column as 216 served it
+    const [plainWas, plainNow] = [await rowsOf(base, TILED(false)), await rowsOf(head, TILED(false))];
+    expect(plainNow).toEqual(plainWas);
+    expect(plainNow.dossier.government_type, 'anchored: a shown power\'s name stays').toBe('The Quiet Hand');
+  });
 });

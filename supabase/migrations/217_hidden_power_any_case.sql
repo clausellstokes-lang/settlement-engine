@@ -13,6 +13,10 @@
 --     power with a power's name (a conflict's party to drop the conflict, a stake's `factionId` to drop the stake, a power
 --     event's `targetId` to keep a public power's line or to mask the target), the reference is read by the same rule as
 --     the name before it is compared, on the record and in the log alike.
+--   (B1; SERVER-VEIL 3) THE COLUMNS OF A SERVED ROW: no column a gallery row cuts from the record (its terrain, government,
+--     magic, stability, resource, threat, culture, prosperity and deity) names a hidden power of that record in any letter
+--     case: the one function that cuts them masks each by the record's hidden names, so every reader of a row (the dossier,
+--     the listing, the sharer's other works, the owner's own list, and the image a shared link draws) reads the masked one.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -37,20 +41,25 @@
 --   (6) public._gallery_sanitize_public_json: 214's body (the net-current) but for three lines of its root: the hidden
 --       names are (3)'s, the hidden name a row is dropped by is (2b)'s, and each string leaf is masked by (2); and (B0)
 --       the reference a conflict's party and a stake's power are compared by: (2b) of the reference.
---   (1) to (5) are closed to every client role (they run inside SECURITY DEFINER readers); (6) keeps 214's posture.
+--   (7) public._gallery_public_tile_rows(): 147's body (the net-current; 212 revoked it from every client role) but for
+--       the record's hidden names read once per row by (3), and each column cut from the record masked by (2) (B1). Its
+--       search_path is pinned `public, pg_temp` (the pin a definer re-created after 131 takes;
+--       tests/lint/migrationSearchPathPin.test.js).
+--   (1) to (5) and (7) are closed to every client role (they run inside SECURITY DEFINER readers); (6) keeps 214's posture.
 --   The client twin: src/domain/display/publicSafe.js :: CASE_FOLD, foldCase, maskText, hiddenPowerNamesOf,
 --   maskChronicleHiddenNames, publicVeilPass (the same table, the same order, the same phrase), each power's name by
 --   src/domain/factionRefs.js :: factionDisplayNameOf, and each reference to a power by the same (powerRefName).
--- NOTHING ELSE: no table, column, policy, row or stored data; every reader of the sanitizer and the log's
---   projection stands as it is and calls the bodies above.
+-- NOTHING ELSE: no table, column, policy, row or stored data; every reader of the sanitizer, of the log's
+--   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
--- Depends on: 214 (the sanitizer's body), 216 (the log's helpers).
+-- Depends on: 214 (the sanitizer's body), 216 (the log's helpers), 147 (the tile rows' body), 212 (their grant posture).
 -- Re-runnable (`create or replace`, no signature change; the revokes are idempotent).
 -- @rollback: re-apply 214's body of _gallery_sanitize_public_json and 216's bodies of _gallery_hidden_power_names,
 --   _gallery_mask_strings and _gallery_public_chronicle_json verbatim, then drop function if exists
 --   public._gallery_mask_text(text, text[]); drop function if exists public._gallery_power_name(jsonb);
 --   drop function if exists public._gallery_js_number_text(numeric);
---   drop function if exists public._gallery_fold_case(text).
+--   drop function if exists public._gallery_fold_case(text); and re-apply 147's body of _gallery_public_tile_rows verbatim
+--   (with 212's revoke).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 -- Guarded by: tests/security/hiddenPowerAnyCase.pglite.test.js (the chain as anon beside 216; the client twin),
 --   tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx (the players' page on the served road).
@@ -721,3 +730,147 @@ revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) f
 
 comment on function public._gallery_sanitize_public_json(jsonb, text[]) is
   'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call carries the ledger-leak cure (204''s, re-laid over the line): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words, run BEFORE the root pass so each carry compares like with like and the pass runs over its result) and every edit ledger is the bare fact, last (_gallery_bare_user_edits). 217 (SERVER-VEIL): the root pass reads the hidden names by _gallery_hidden_power_names (each hidden row''s name by _gallery_power_name: its faction trimmed, else its name trimmed; a number as its text), drops a row whose name (the same rule) is a hidden one, and masks each name in any letter case by _gallery_mask_text.';
+
+-- ── (7) the gallery row's columns: 147's body, each column cut from the record masked (B1) ──
+
+create or replace function public._gallery_public_tile_rows()
+returns table (
+  id uuid,
+  public_slug text,
+  name text,
+  tier text,
+  published_at timestamptz,
+  updated_at timestamptz,
+  view_count integer,
+  is_curated boolean,
+  gallery_description text,
+  gallery_image_url text,
+  gallery_image_alt text,
+  gallery_tags text[],
+  population integer,
+  terrain text,
+  government_type text,
+  magic_level text,
+  stability text,
+  primary_resource text,
+  threat_level text,
+  culture text,
+  prosperity text,
+  primary_deity text,
+  at_war boolean,
+  net_votes integer,
+  comment_count integer,
+  owner_id uuid,
+  importable boolean,
+  aliveness integer,
+  reactions jsonb
+)
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select
+    s.id,
+    s.public_slug,
+    -- 148: the sharer's display title (147), falling back to the settlement
+    -- name — the ONE fallback chokepoint for every gallery surface.
+    coalesce(nullif(btrim(s.gallery_title), ''), s.name) as name,
+    s.tier,
+    s.published_at,
+    coalesce(s.gallery_updated_at, s.updated_at, s.published_at) as updated_at,
+    s.view_count,
+    s.is_curated,
+    s.gallery_description,
+    s.gallery_image_url,
+    s.gallery_image_alt,
+    s.gallery_tags,
+    case
+      when (s.data->>'population') ~ '^[0-9]+$' then (s.data->>'population')::integer
+      else null
+    end as population,
+    public._gallery_mask_text(coalesce(
+      nullif(s.data #>> '{config,terrainType}', ''),
+      nullif(s.data #>> '{config,terrainOverride}', ''),
+      nullif(s.data #>> '{geography,terrain}', ''),
+      nullif(s.data->>'terrain', '')
+    ), hn.names) as terrain,
+    public._gallery_mask_text(coalesce(
+      nullif(s.data #>> '{powerStructure,government}', ''),
+      nullif(s.data #>> '{powerStructure,governingName}', ''),
+      nullif(s.data #>> '{powerStructure,governmentType}', ''),
+      nullif(s.data #>> '{government,type}', ''),
+      nullif(s.data->>'governmentType', '')
+    ), hn.names) as government_type,
+    public._gallery_mask_text(coalesce(
+      nullif(s.data #>> '{config,magicLevel}', ''),
+      nullif(s.data->>'magicLevel', '')
+    ), hn.names) as magic_level,
+    public._gallery_mask_text(coalesce(
+      nullif(s.data #>> '{powerStructure,stability}', ''),
+      nullif(s.data #>> '{viability,stability}', ''),
+      nullif(s.data #>> '{systemState,stability}', ''),
+      nullif(s.data->>'stability', '')
+    ), hn.names) as stability,
+    public._gallery_mask_text(coalesce(
+      nullif(s.data #>> '{config,nearbyResources,0}', ''),
+      nullif(s.data #>> '{nearbyResources,0}', '')
+    ), hn.names) as primary_resource,
+    public._gallery_mask_text(coalesce(
+      nullif(s.data #>> '{threatProfile,level}', ''),
+      nullif(s.data #>> '{defense,threatLevel}', ''),
+      nullif(s.data->>'threatLevel', '')
+    ), hn.names) as threat_level,
+    public._gallery_mask_text(coalesce(
+      nullif(s.gallery_facet_culture, ''),
+      nullif(s.data #>> '{config,culture}', '')
+    ), hn.names) as culture,
+    public._gallery_mask_text(coalesce(
+      nullif(s.gallery_facet_prosperity, ''),
+      nullif(s.data #>> '{economicState,prosperity}', '')
+    ), hn.names) as prosperity,
+    public._gallery_mask_text(coalesce(
+      nullif(s.gallery_facet_deity, ''),
+      nullif(s.data #>> '{config,primaryDeitySnapshot,name}', '')
+    ), hn.names) as primary_deity,
+    coalesce(s.gallery_facet_at_war, false) as at_war,
+    coalesce(v.vote_count, 0)::integer as net_votes,
+    coalesce(c.comment_count, 0)::integer as comment_count,
+    s.user_id as owner_id,
+    coalesce(s.gallery_importable, false) as importable,
+    -- 148: the publish-time aliveness snapshot (147). RAW + nullable — null is
+    -- "never stamped" (pre-phase-2 share / no owning campaign), which sorts
+    -- nulls-last under most_alive instead of masquerading as a zero score.
+    s.gallery_facet_aliveness as aliveness,
+    -- 148: per-key reaction counts (146), '{}' when none — the card digest
+    -- rides the tile row instead of N+1 state RPCs.
+    coalesce(rx.reactions, '{}'::jsonb) as reactions
+  from public.settlements s
+  -- 217 (SERVER-VEIL 3, B1): the record's hidden powers' names, read once per row by the one helper the record's and the
+  -- log's masks read (each hidden row's name by _gallery_power_name)
+  cross join lateral (select public._gallery_hidden_power_names(s.data) as names) as hn
+  left join (
+    select settlement_id, count(*)::integer as vote_count
+    from public.gallery_votes
+    group by settlement_id
+  ) v on v.settlement_id = s.id
+  left join (
+    select settlement_id, count(*)::integer as comment_count
+    from public.gallery_comments
+    where deleted_at is null
+    group by settlement_id
+  ) c on c.settlement_id = s.id
+  left join (
+    select settlement_id, jsonb_object_agg(reaction_key, cnt) as reactions
+    from (
+      select settlement_id, reaction_key, count(*)::integer as cnt
+      from public.gallery_reactions
+      group by settlement_id, reaction_key
+    ) rk
+    group by settlement_id
+  ) rx on rx.settlement_id = s.id
+  where s.is_public = true;
+$$;
+
+-- the posture 212 left: no client role executes it (it runs inside the gallery's SECURITY DEFINER readers)
+revoke execute on function public._gallery_public_tile_rows() from public, anon, authenticated;

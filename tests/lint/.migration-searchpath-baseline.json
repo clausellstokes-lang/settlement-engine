@@ -1,7 +1,6 @@
 {
   "public._assert_service_admin_actor": "017_fix_credit_auth_integrity.sql",
   "public._audit_action": "009_profile_security.sql",
-  "public._gallery_public_tile_rows": "071_gallery_importable_facet.sql",
   "public.account_is_active": "057_enforce_account_status_writes.sql",
   "public.add_internal_note": "053_admin_user_management.sql",
   "public.admin_billing_summary": "053_admin_user_management.sql",
