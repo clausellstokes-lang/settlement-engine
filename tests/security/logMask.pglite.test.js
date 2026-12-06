@@ -34,6 +34,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { applyEvent } from '../../src/domain/events/applyEvent.js';
 import { buildTargetOptions } from '../../src/domain/events/targetRosters.js';
 import * as publicSafe from '../../src/domain/display/publicSafe.js';
+import { factionDisplayNameOf } from '../../src/domain/factionRefs.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { EVENT_REGISTRY, EVENT_TYPES } from '../../src/domain/events/registry.js';
@@ -310,6 +311,10 @@ describe('216 on the whole chain', () => {
   });
 
   describe('the JavaScript twin and the SQL agree', () => {
+    // SERVER-VEIL 2: the client's twin is the NET-CURRENT SQL's (217 re-states 216's helpers and reads each power's name by the
+    // estate's one rule, factionRefs.js :: factionDisplayNameOf, where 216 read a string `faction`), so the twin is read there
+    let net;
+    beforeAll(async () => { net = await boot(); }, PGLITE_BOOT_TIMEOUT_MS);
     const f = (faction, hidden = true) => ({ faction, power: 5, hidden });
     const rec = (...rows) => ({ name: 'Case', powerStructure: { factions: rows } });
     const line = (id, text, extra = {}) => ({ id, appliedAt: '2026-12-01T10:00:00.000Z', timestamp: '2026-12-01T10:00:00.000Z', narrativeSummary: text, cause: text, partyCaused: true, event: { id, type: 'IMPAIR_FACTION', cause: text, partyCaused: false }, extraKey: 'dropped', ...extra });
@@ -339,7 +344,7 @@ describe('216 on the whole chain', () => {
     ];
     for (const [label, record, entries] of CASES) {
       it(label, async () => {
-        const [{ sql, projected }] = await head.q(`select public._gallery_public_chronicle_json($1::jsonb, $2::jsonb) as sql,
+        const [{ sql, projected }] = await net.q(`select public._gallery_public_chronicle_json($1::jsonb, $2::jsonb) as sql,
           public._gallery_chronicle_json($1::jsonb) as projected`, [JSON.stringify(entries), record === null ? null : JSON.stringify(record)]);
         expect(typeof publicSafe.maskChronicleHiddenNames, 'the twin is exported').toBe('function');
         expect(publicSafe.maskChronicleHiddenNames(projected, record, entries)).toEqual(sql);
@@ -348,8 +353,8 @@ describe('216 on the whole chain', () => {
     it('the names are the root branch\'s list (the record masks exactly these)', async () => {
       for (const [, record] of CASES) {
         if (record === null) continue;
-        const [{ names }] = await head.q('select public._gallery_hidden_power_names($1::jsonb) as names', [JSON.stringify(record)]);
-        const expected = [...new Set((record.powerStructure?.factions || []).filter((r) => r.hidden === true && typeof r.faction === 'string' && /\S/.test(r.faction)).map((r) => r.faction))];
+        const [{ names }] = await net.q('select public._gallery_hidden_power_names($1::jsonb) as names', [JSON.stringify(record)]);
+        const expected = [...new Set((record.powerStructure?.factions || []).filter((r) => r.hidden === true).map(factionDisplayNameOf).filter(Boolean))];
         expect([...names].sort()).toEqual(expected.sort());
       }
     });

@@ -33,7 +33,8 @@
  * SECURITY DEFINER gallery reads get_gallery_dossier and get_gallery_map.
  * SERVER-VEIL (2026-12-06): + 2 NOBODY, by hand: migration 217 creates _gallery_fold_case(text) and
  * _gallery_mask_text(text,text[]), each revoked from public, anon and authenticated; they run only inside the public
- * sanitizer and the log's mask.
+ * sanitizer and the log's mask. SERVER-VEIL 2 (2026-12-06): + 1 NOBODY, by hand: 217 creates _gallery_power_name(jsonb)
+ * (a power row's name by the estate's one rule), revoked likewise; it runs only inside the sanitizer and the log's mask.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
@@ -103,6 +104,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_public_chronicle_json(jsonb,jsonb)": 'NOBODY',
   "_gallery_fold_case(text)": 'NOBODY',
   "_gallery_mask_text(text,text[])": 'NOBODY',
+  "_gallery_power_name(jsonb)": 'NOBODY',
   "_gallery_dm_full_json(jsonb)": 'ANYONE',
   "_gallery_map_backdrop(jsonb)": 'ANYONE',
   "_gallery_npc_key(jsonb)": 'ANYONE',

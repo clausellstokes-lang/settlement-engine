@@ -336,7 +336,7 @@ const arrayOf = (v) => (Array.isArray(v) ? v : []);
 const NON_BLANK_NAME = /[^ \t\n\r\f\v\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]/;
 
 /**
- * The names of the record's hidden powers (each row's `faction`, else its `name`), from its own stamp.
+ * The names of the record's hidden powers (each row's name by `factionRefs.js :: factionDisplayNameOf`), from its own stamp.
  * @param {Record<string, unknown>} settlement @returns {string[]}
  */
 export function hiddenPowerNamesOf(settlement) {
@@ -347,11 +347,11 @@ export function hiddenPowerNamesOf(settlement) {
     if (!row || typeof row !== 'object' || Array.isArray(row)) continue;
     const power = /** @type {Record<string, unknown>} */ (row);
     if (power.hidden !== true) continue;
-    // R5/R11 (2026-11-10): a blank name masks nothing. Blank is ONE explicit class, character for
-    // character the SQL's (a no-break space is blank on both sides). SERVER-VEIL (unit 4): a row's name is its `faction`,
-    // or its `name` where it has no `faction` (the old save shape keys its roster `name`); 217's twin reads the same.
-    const name = power.faction ?? power.name;
-    if (typeof name === 'string' && NON_BLANK_NAME.test(name)) names.add(name);
+    // SERVER-VEIL 2 (unit 4, the chair's ruling (b)): a row's name is what the estate's one reader answers (its `faction`
+    // trimmed, else its `name` trimmed: the old save shape; a number's text), and an empty answer masks nothing. The trim
+    // strips the blank class the mask's forms use (NON_BLANK_NAME). 217 :: _gallery_power_name states the same rule.
+    const name = factionDisplayNameOf(power);
+    if (name) names.add(name);
   }
   return [...names];
 }
@@ -464,10 +464,10 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
   const hidden = hiddenPowerNamesOf(record);
   const ps = record.powerStructure;
-  const nameOf = (/** @type {Record<string, unknown>} */ f) => f.faction ?? f.name; // SERVER-VEIL (unit 4): 217's twin
+  // SERVER-VEIL 2 (unit 4): a row's name by the estate's one reader (217 :: _gallery_power_name); a row with no name is no public power
   const publicNames = new Set(arrayOf(isPlainRow(ps) ? ps.factions : null)
-    .filter((f) => isPlainRow(f) && typeof nameOf(f) === 'string' && f.hidden !== true)
-    .map((f) => nameOf(/** @type {Record<string, unknown>} */ (f))));
+    .filter((f) => isPlainRow(f) && f.hidden !== true)
+    .map((f) => factionDisplayNameOf(/** @type {Record<string, unknown>} */ (f))).filter(Boolean));
   for (const name of hidden) publicNames.delete(name); // a name a hidden row also carries is not a public power's
   const global = maskForms(hidden);
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
@@ -515,7 +515,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   // R5 (2026-11-10): a row stamped hidden leaves whatever its `faction` (missing or empty included),
   // so the removal sits OUTSIDE the name check, as in 210.
   if (isRow(ps) && Array.isArray(ps.factions)) {
-    ps.factions = ps.factions.filter((f) => !(isRow(f) && (f.hidden === true || hidden.has(f.faction))));
+    ps.factions = ps.factions.filter((f) => !(isRow(f) && (f.hidden === true || hidden.has(factionDisplayNameOf(f)))));
   }
   if (!hiddenNames.length) return pub;
   /** @param {unknown[]} list a conflicts array of the public JSON (the caller checked Array.isArray) */
@@ -1065,3 +1065,4 @@ export function recordWithRoleTitlesFollowed(record) {
   return npcs.some((c, i) => c !== /** @type {unknown[]} */ (record.npcs)[i]) ? /** @type {T} */ ({ ...record, npcs }) : record;
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end, so no cited line moves
+import { factionDisplayNameOf } from '../factionRefs.js'; // SERVER-VEIL 2: a power's name, the estate's one reader (at the end, so no cited line moves)

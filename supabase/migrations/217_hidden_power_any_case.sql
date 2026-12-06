@@ -5,8 +5,17 @@
 --   (unit 2) no string of the served record or of the served chronicle names a hidden power in any letter case: the
 --     record's root pass (214 :: _gallery_sanitize_public_json) and the log's mask (216 :: _gallery_mask_strings)
 --     replace each name by the phrase 'an unseen interest' wherever the folded text holds the folded name;
---   (unit 4) a hidden power's name is a row's `faction`, else its `name` (a save of the old shape keys its roster
---     `name`), on the record and in the log alike.
+--   (unit 4; SERVER-VEIL 2, the chair's ruling (b)) a power's name is read by ONE rule on both sides, the estate's one
+--     reader's (src/domain/factionRefs.js :: factionDisplayNameOf): the row's `faction` trimmed, and where that is empty its
+--     `name` trimmed (a save of the old shape keys its roster `name`); a finite number reads as its text; anything else is
+--     no name; an empty name masks nothing. On the record and in the log alike.
+--   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
+--     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
+--     U+FEFF, at either end; a character inside a name is kept.
+--   THE NUMBER'S TEXT, NAMED LIMIT: the database's text of a stored number is the client's (String(n)) for every form the
+--     product's own serializer (JSON.stringify) writes for a finite number of size 1e-6 up to (not including) 1e21, whole
+--     and fractional, negative and zero. No writer of the product stores a power's name as a number, and none stores a
+--     number outside that range there; outside it the two texts may differ (the client writes an exponent).
 -- THE CHANGE:
 --   (1) public._gallery_fold_case(text): a letter folded to its lower case, one code point to one (translate over an
 --       explicit table: Basic Latin, Latin-1, Latin Extended-A, Greek and Coptic, Cyrillic; each capital whose lower
@@ -15,15 +24,16 @@
 --   (2) public._gallery_mask_text(text, text[]): the names longest first, then by code point, each replaced by the
 --       phrase wherever the folded text holds the folded name (left to right, never overlapping), the text's other
 --       characters as they were; an empty name masks nothing. NEW.
---   (3) public._gallery_hidden_power_names(jsonb): 216's body but for the name it reads: `faction`, else `name`.
+--   (2b) public._gallery_power_name(jsonb): a power row's name by the rule above (factionDisplayNameOf's twin). NEW.
+--   (3) public._gallery_hidden_power_names(jsonb): 216's body but for the name it reads: (2b).
 --   (4) public._gallery_mask_strings(jsonb, text[]): 216's body but for its one mask line, now (2).
---   (5) public._gallery_public_chronicle_json(jsonb, jsonb): 216's body but for the public powers' names it reads:
---       `faction`, else `name`.
---   (6) public._gallery_sanitize_public_json: 214's body (the net-current) but for two lines of its root: the hidden
---       names are (3)'s, and each string leaf is masked by (2).
+--   (5) public._gallery_public_chronicle_json(jsonb, jsonb): 216's body but for the public powers' names it reads: (2b).
+--   (6) public._gallery_sanitize_public_json: 214's body (the net-current) but for three lines of its root: the hidden
+--       names are (3)'s, the hidden name a row is dropped by is (2b)'s, and each string leaf is masked by (2).
 --   (1) to (5) are closed to every client role (they run inside SECURITY DEFINER readers); (6) keeps 214's posture.
 --   The client twin: src/domain/display/publicSafe.js :: CASE_FOLD, foldCase, maskText, hiddenPowerNamesOf,
---   maskChronicleHiddenNames (the same table, the same order, the same phrase).
+--   maskChronicleHiddenNames, publicVeilPass (the same table, the same order, the same phrase), each power's name by
+--   src/domain/factionRefs.js :: factionDisplayNameOf.
 -- NOTHING ELSE: no table, column, policy, row or stored data; every reader of the sanitizer and the log's
 --   projection stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -31,7 +41,8 @@
 -- Re-runnable (`create or replace`, no signature change; the revokes are idempotent).
 -- @rollback: re-apply 214's body of _gallery_sanitize_public_json and 216's bodies of _gallery_hidden_power_names,
 --   _gallery_mask_strings and _gallery_public_chronicle_json verbatim, then drop function if exists
---   public._gallery_mask_text(text, text[]); drop function if exists public._gallery_fold_case(text).
+--   public._gallery_mask_text(text, text[]); drop function if exists public._gallery_power_name(jsonb);
+--   drop function if exists public._gallery_fold_case(text).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 -- Guarded by: tests/security/hiddenPowerAnyCase.pglite.test.js (the chain as anon beside 216; the client twin),
 --   tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx (the players' page on the served road).
@@ -106,6 +117,33 @@ revoke execute on function public._gallery_mask_text(text, text[]) from public, 
 comment on function public._gallery_mask_text(text, text[]) is
   '217: a text with each name masked in any letter case (longest first, then by code point; folded by _gallery_fold_case) by ''an unseen interest'' (the client twin: publicSafe.js maskText).';
 
+-- ── (2b): a power row's name, the one rule (factionRefs.js :: factionDisplayNameOf) ──
+
+create or replace function public._gallery_power_name(f jsonb)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  -- the first non-empty of the row's `faction` and its `name`: a string trimmed by JavaScript's trim (the explicit list in
+  -- the header), a number as its text, anything else empty; '' where neither names the row
+  select coalesce((
+    select r.t
+      from (values (1, f -> 'faction'), (2, f -> 'name')) as v(k, x)
+           cross join lateral (select case jsonb_typeof(v.x)
+                                        when 'string' then btrim(v.x #>> '{}', E'\u0009\u000a\u000b\u000c\u000d\u0020\u00a0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000\ufeff')
+                                        when 'number' then v.x #>> '{}'
+                                        else '' end as t) as r
+     where jsonb_typeof(f) = 'object' and r.t <> ''
+     order by v.k
+     limit 1), '');
+$$;
+
+revoke execute on function public._gallery_power_name(jsonb) from public, anon, authenticated;
+
+comment on function public._gallery_power_name(jsonb) is
+  '217 (SERVER-VEIL 2): a power row''s name: its faction trimmed by JavaScript''s trim, else its name trimmed; a number as its text; else empty (the client twin: factionRefs.js factionDisplayNameOf).';
+
 -- ── (3) to (5): 216's helpers, each with the one change named above ─────────
 
 create or replace function public._gallery_hidden_power_names(value jsonb)
@@ -116,22 +154,19 @@ set search_path = public, pg_temp
 as $$
   select coalesce(array_agg(n.nm order by char_length(n.nm) desc, n.nm collate "C"), '{}')
     from (
-      select distinct n.v #>> '{}' as nm
+      -- 217 (SERVER-VEIL 2): a row's name by the one rule (_gallery_power_name); an empty name masks nothing
+      select distinct public._gallery_power_name(f.row) as nm
         from jsonb_array_elements(case when jsonb_typeof(value -> 'powerStructure' -> 'factions') = 'array'
                                        then value -> 'powerStructure' -> 'factions' else '[]'::jsonb end) as f(row)
-             -- 217 (SERVER-VEIL): a row's name is its `faction`, else its `name` (the old save shape), as the client's `??`
-             cross join lateral (values (coalesce(nullif(f.row -> 'faction', 'null'::jsonb), f.row -> 'name'))) as n(v)
        where jsonb_typeof(f.row) = 'object' and (f.row -> 'hidden') = 'true'::jsonb
-         and jsonb_typeof(n.v) = 'string'
-         -- blank is ONE explicit class, the root branch's own (a no-break space included)
-         and (n.v #>> '{}') ~ '[^ \t\n\r\f\v   -     　﻿]'
-    ) as n;
+    ) as n
+   where n.nm <> '';
 $$;
 
 revoke execute on function public._gallery_hidden_power_names(jsonb) from public, anon, authenticated;
 
 comment on function public._gallery_hidden_power_names(jsonb) is
-  '216: the names of a record''s hidden powers (powerStructure.factions[] rows stamped hidden true; a blank name masks nothing). 217: a row''s faction, else its name.';
+  '216: the names of a record''s hidden powers (powerStructure.factions[] rows stamped hidden true; a blank name masks nothing). 217: a row''s name by _gallery_power_name (its faction trimmed, else its name trimmed; a number as its text).';
 
 create or replace function public._gallery_mask_strings(value jsonb, forms text[])
 returns jsonb
@@ -203,14 +238,14 @@ begin
   hidden_names := public._gallery_hidden_power_names(record);
   global_forms := public._gallery_mask_forms(hidden_names);
   -- the powers the public record shows: the rows the root branch keeps (not stamped hidden, not named as a hidden one)
-  -- 217 (SERVER-VEIL): a row's name is its `faction`, else its `name` (the old save shape), as the client's `??`
-  select coalesce(array_agg(n.v #>> '{}'), '{}') into public_names
+  -- 217 (SERVER-VEIL 2): a row's name by the one rule (_gallery_power_name); a row with no name is no public power
+  select coalesce(array_agg(n.nm), '{}') into public_names
     from jsonb_array_elements(case when jsonb_typeof(record -> 'powerStructure' -> 'factions') = 'array'
                                    then record -> 'powerStructure' -> 'factions' else '[]'::jsonb end) as f(row)
-         cross join lateral (values (coalesce(nullif(f.row -> 'faction', 'null'::jsonb), f.row -> 'name'))) as n(v)
-   where jsonb_typeof(f.row) = 'object' and jsonb_typeof(n.v) = 'string'
+         cross join lateral (values (public._gallery_power_name(f.row))) as n(nm)
+   where jsonb_typeof(f.row) = 'object' and n.nm <> ''
      and not coalesce((f.row -> 'hidden') = 'true'::jsonb, false)
-     and not ((n.v #>> '{}') = any(hidden_names));
+     and not (n.nm = any(hidden_names));
   -- 032's projection, entry by entry: the same newest 50 objects, in order
   return coalesce((
     select jsonb_agg(public._gallery_mask_strings(public._gallery_chronicle_entry(elem.value),
@@ -229,7 +264,7 @@ $$;
 revoke execute on function public._gallery_public_chronicle_json(jsonb, jsonb) from public, anon, authenticated;
 
 comment on function public._gallery_public_chronicle_json(jsonb, jsonb) is
-  '216: the public chronicle (032''s projection of the event log), each entry masked with the forms of the record''s hidden powers'' names and, for a power event whose raw target names no public power, that target''s forms. A record that is not an object returns the projection unchanged. Called only inside get_gallery_dossier and get_gallery_map (both SECURITY DEFINER). 217: the public powers'' names read as a row''s faction, else its name.';
+  '216: the public chronicle (032''s projection of the event log), each entry masked with the forms of the record''s hidden powers'' names and, for a power event whose raw target names no public power, that target''s forms. A record that is not an object returns the projection unchanged. Called only inside get_gallery_dossier and get_gallery_map (both SECURITY DEFINER). 217: the public powers'' names read by _gallery_power_name.';
 
 -- ── (6) the public sanitizer: 214's body, two lines of its root changed ──────────
 
@@ -423,8 +458,8 @@ begin
     -- `hidden`) and the veiled faces' ids (each card's own bit, by the house-record test
     -- above, stamped true or absent), from the ORIGINAL record.
     if is_toplevel then
-      -- 217 (SERVER-VEIL): the names by the one helper the log's mask reads (216's, re-created below: a row's `faction`,
-      -- else its `name`; a string that is not blank), so the record and the log mask the same names
+      -- 217 (SERVER-VEIL): the names by the one helper the log's mask reads (216's, re-created above: each hidden row's
+      -- name by _gallery_power_name; an empty name masks nothing), so the record and the log mask the same names
       hidden_names := public._gallery_hidden_power_names(value);
       select coalesce(array_agg(n ->> 'id'), '{}') into veiled_ids
         from jsonb_array_elements(case when jsonb_typeof(value -> 'npcs') = 'array'
@@ -494,7 +529,7 @@ begin
             from jsonb_array_elements(out -> 'powerStructure' -> 'factions') with ordinality as t(f, ord)
            where not coalesce(jsonb_typeof(f) = 'object'
                       and (coalesce((f -> 'hidden') = 'true'::jsonb, false)
-                           or coalesce((f ->> 'faction') = any(hidden_names), false)), false)));
+                           or public._gallery_power_name(f) = any(hidden_names)), false))); -- 217 (SERVER-VEIL 2): a row's name by the one rule
       end if;
       if coalesce(array_length(hidden_names, 1), 0) > 0 then
         -- every conflict whose parties name a hidden power, at both homes
@@ -593,4 +628,4 @@ $$;
 revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) from public;
 
 comment on function public._gallery_sanitize_public_json(jsonb, text[]) is
-  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call carries the ledger-leak cure (204''s, re-laid over the line): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words, run BEFORE the root pass so each carry compares like with like and the pass runs over its result) and every edit ledger is the bare fact, last (_gallery_bare_user_edits). 217 (SERVER-VEIL): the root pass reads the hidden names by _gallery_hidden_power_names (a row''s faction, else its name) and masks each in any letter case by _gallery_mask_text.';
+  'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call carries the ledger-leak cure (204''s, re-laid over the line): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words, run BEFORE the root pass so each carry compares like with like and the pass runs over its result) and every edit ledger is the bare fact, last (_gallery_bare_user_edits). 217 (SERVER-VEIL): the root pass reads the hidden names by _gallery_hidden_power_names (each hidden row''s name by _gallery_power_name: its faction trimmed, else its name trimmed; a number as its text), drops a row whose name (the same rule) is a hidden one, and masks each name in any letter case by _gallery_mask_text.';
