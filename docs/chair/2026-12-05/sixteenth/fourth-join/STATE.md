@@ -134,6 +134,18 @@ named file exists and reads the module. The file 20 of 20; the call hidden again
 
 **tests/security after 8b and the listing, by name: 3 red** (the case file 2, by ruling; TOTALITY, figures', ruled).
 
+### PART E on the step 8b tree 6a1029bdb3 (scratch worktree, one run at a time; written 11:48Z), each whole, by name, against the table at 120720d772
+| directory | at 6a1029bdb3 | against 120720d772 / laid |
+|---|---|---|
+| tests/security (09:48:21Z to 10:01:52Z) | 2 red of 2,576 (1 skipped) | the case file 2 (`hiddenPowerAnyCaseOnHistoryTab`, by ruling: SERVER-VEIL unit 2). At 120720d772 this directory read 0 red at merge 6's Ruling 1; the export arm is now ZERO, the two census rows listed |
+| tests/lint (to 10:17:35Z) | 22 red in 10 files of 3,483 | THE SAME 22 in 10 by name: the third join's 14 (proseWiringCensus 9, proseCorpusBytes 2, proseComposed 1, siteCoherenceRatchet 1, sovereigntyLightingContract 1); figures' 4 (tuningRegister 2, writerReach 1 `incomeSources on economicState`, TOTALITY 1: its two files); player-files' 4 (ruinFilterRoster 120 against 119; observedShapeReaders stale 4, the erosion row, reads 2193, identities 1551): JOIN-DEBTS, step 10. No new lane adds one |
+| tests/components (to 10:33:38Z) | 5 red in 3 files of 3,632 | figures' 4 as laid (step 9, unit 5) + ONE NEW: `phoneChromeFloor.census` "each surface matches its registry row, and an owned surface may only shrink": ROUTE_BASELINE floored /create 625 -> 626, /settlements 870 -> 871, /realm 496 -> 497, /map 496 -> 497, /gallery 670 -> 671. LAID by runs of the file (a second scratch worktree): green at 120720d772, step 7 d40745dabc and step 8 8af568f3b9; red at step 8b 7087d60b70 and at VEIL-CURE 2's own tip 985bb55ee4; green at its parent 9d13a030fb. A STORED FIGURE, VEIL-CURE 2's: unit 2's line on the two owner share screens is one floored line more on each route that mounts them; its door is the file's own (re-measure, re-record the row in the same car, the cause named). Not re-recorded |
+| tests/lib (to 10:34:49Z) | 1 red of 1,925 | the same: `saves.smoke` (figures'; step 9's fourth unit) |
+| tests/pdf (to 10:38:50Z) | 0 red: 97 files, 710 of 710 | the same |
+| tests/domain (to 11:24:25Z) | 8 red in 5 files of 21,182, 0 timeouts | THE SAME 8 in 5, all the third join's (editWorldFactResources 2, mergeLadderHeldKeys 3, townCartographyCalibration 1, worldFactRederive 1; governmentNameClassifiers127 F3, `institutionDescShown.js: 1 (listed 0)`) |
+| tests/generators | running (restarted 11:48Z: the first run was stopped by the background time limit before any file reported) | - |
+| `npm run build` + `VERIFY_DIST=1` tests/build | after generators | JOINER 5 at 120720d772: 13 red in 5 files, the same 13 at the third join (JOINER5-CLOSE.md) |
+
 ## Next
 E on the step 8b tree (running). Step 9: merge `lane/figures-2026-12-05` at the sha the chair sends (FIGURES 3's amend, four units; the fourth cures
 saves.smoke). Then E: each directory whole, by name, against the third join and the table at 120720d772; `npm run build` and
