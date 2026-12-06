@@ -121,8 +121,46 @@ Tip before this record: `06b8fe976` (build `b74e08b0c`, pictures `06b8fe976`). P
 - Light: new step `gold-900` **#5C461B** (gold-800's hue, 40°, HLS saturation kept) in `src/design/tokens.js`; export `GOLD_TXT_PAINTED` (tokens.js, re-exported by theme.js). Dark: `gold-400` #D9B566 (theme's `GOLD_B`). `UnderDevelopmentMark.jsx` takes both; its header says so.
 - Candidates on the hue, worst light p5 over every light site: #6A511F 3.78 · #634B1D 4.16 · #5F481C 4.37 · #5D471B 4.46 · #5C471B 4.48 · **#5C461B 4.53** · #5B451B 4.59 · #574219 4.83 · #4A3812 (the chair's estimate) 5.69. Chosen: the lightest that reaches 4.5.
 - Dark, the closer card: #C9A24C 3.94 / 3.82 → **#D9B566 4.84 / 4.69**.
-- Every site with the chosen colours (median / p5): the worst three are the comparison rows at 1440 (Map chains 4.66/4.53; Custom gods 4.83/4.57) and the service line 4.87/4.63; tier cards 4.9–5.1 / 4.8–5.0; task menu 8.6/8.6; subtitle 6.8/6.7; landing waypoint 7.8/7.5; under the heading 9.2/9.1; teaser 8.3/8.2; the dossier ladder (mounted on the dev server) 8.6/8.6. 390: the same grounds, each a little higher. The landing's below-fold stops are not rendered at 390, so there is no mark there to measure.
+- Every site with the chosen colours (median / p5): the worst three are the comparison rows at 1440 (Map chains 4.66/4.53; Custom gods 4.83/4.57) and the service line 4.87/4.63; tier cards 5.00–5.06 / 4.88–5.00; task menu 8.23/8.23; subtitle 6.29/6.23; landing waypoint 7.16/6.91; under the heading 8.47/8.40; teaser 7.67/7.67 and 7.60/7.60; the dossier ladder (mounted on the dev server) 7.89/7.89. At 390 every site measures 4.97 or better at p5. The whole table follows. (The first copy of this line, in the commit before, carried figures written before the table was read. They are corrected here.) The landing's below-fold stops are not rendered at 390, so there is no mark there to measure.
 - No test under tests/design lists every palette step, so none was changed. `tests/design` on the base: 1 red, `deepCraftKillList` borderRadius 83 > 82, from DOORS 1's `UnderDevelopment.jsx` (819b47fe6). Not this seat's file. The `tests/design` run after the change was NOT RUN (paused).
+
+| width | page | mark beside | colour | median | p5 |
+|---|---|---|---|---|---|
+| 1440 | / | (waypoint) | #5C461B | 7.16 | 6.91 |
+| 1440 | / | (under the heading) | #5C461B | 8.47 | 8.40 |
+| 1440 | / | Unlimited saves and unlimited exports. The l | #D9B566 | 4.84 | 4.69 |
+| 1440 | /pricing | Generate a town in seconds. Then run the reg | #5C461B | 6.29 | 6.23 |
+| 1440 | /pricing | Generate a town in seconds, then run the reg | #5C461B | 5.00 | 4.88 |
+| 1440 | /pricing | Advance time and the region runs for years | #5C461B | 5.00 | 4.89 |
+| 1440 | /pricing | The self-ending war layer: sieges, coalition | #5C461B | 5.00 | 4.94 |
+| 1440 | /pricing | The living pantheon: deities contest convert | #5C461B | 5.00 | 4.89 |
+| 1440 | /pricing | A chronicle that writes itself | #5C461B | 5.06 | 5.00 |
+| 1440 | /pricing | Custom content | #5C461B | 5.05 | 4.94 |
+| 1440 | /pricing | Cartographer is a service, not a feature key | #5C461B | 4.87 | 4.63 |
+| 1440 | /pricing | Compile homebrew content | #5C461B | 8.23 | 8.23 |
+| 1440 | /pricing | Construct a realm from intent | #5C461B | 8.23 | 8.23 |
+| 1440 | /pricing | Custom gods, guilds, and goods | #5C461B | 4.83 | 4.57 |
+| 1440 | /pricing | The living Realm (advance time, neighbours) | #5C461B | 4.85 | 4.63 |
+| 1440 | /pricing | Map chains | #5C461B | 4.66 | 4.53 |
+| 1440 | /create | · Advance time and run the region for years | #5C461B | 7.67 | 7.67 |
+| 1440 | /create | · The self-ending war layer + the living pan | #5C461B | 7.60 | 7.60 |
+| 1440 | ladder | Unlimited PDFs of every settlement you save, | #5C461B | 7.89 | 7.89 |
+| 390 | /pricing | Generate a town in seconds. Then run the reg | #5C461B | 6.48 | 6.41 |
+| 390 | /pricing | Generate a town in seconds, then run the reg | #5C461B | 5.17 | 5.10 |
+| 390 | /pricing | Advance time and the region runs for years | #5C461B | 5.14 | 5.00 |
+| 390 | /pricing | The self-ending war layer: sieges, coalition | #5C461B | 5.17 | 5.10 |
+| 390 | /pricing | The living pantheon: deities contest convert | #5C461B | 5.16 | 5.10 |
+| 390 | /pricing | A chronicle that writes itself | #5C461B | 5.14 | 5.04 |
+| 390 | /pricing | Custom content | #5C461B | 5.16 | 5.10 |
+| 390 | /pricing | Cartographer is a service, not a feature key | #5C461B | 5.09 | 4.97 |
+| 390 | /pricing | Compile homebrew content | #5C461B | 8.23 | 8.23 |
+| 390 | /pricing | Construct a realm from intent | #5C461B | 8.23 | 8.23 |
+| 390 | /pricing | Custom gods, guilds, and goods | #5C461B | 5.09 | 4.98 |
+| 390 | /pricing | The living Realm (advance time, neighbours) | #5C461B | 5.13 | 5.03 |
+| 390 | /pricing | Map chains | #5C461B | 5.13 | 5.00 |
+| 390 | /create | · Advance time and run the region for years | #5C461B | 7.62 | 7.60 |
+| 390 | /create | · The self-ending war layer + the living pan | #5C461B | 7.60 | 7.54 |
+| 390 | ladder | Unlimited PDFs of every settlement you save, | #5C461B | 7.89 | 7.89 |
 
 #### Strings (old → new)
 | where | old | new |
