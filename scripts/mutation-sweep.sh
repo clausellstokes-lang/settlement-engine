@@ -121,8 +121,6 @@ MUTATED_FILES=(
   src/components/OutputContainer.jsx
   src/domain/display/playersPoliticsAtRest.js
   src/components/new/powerDeskRead.js
-  src/domain/townMap/audienceProjection.js
-  src/domain/townScene/sceneProjection.js
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js

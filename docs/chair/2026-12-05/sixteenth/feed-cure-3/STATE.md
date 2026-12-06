@@ -69,3 +69,21 @@ equal): 12 of 12 births, the two that hide a power among them. And the record at
 | red | with the parent's makers put back, the arm names both makers (2 rows); before P's cure it named the search and the mentions |
 | plant #180 (new) | a new maker with a bare call (`src/domain/townMap/_mutsweepBareMaker.js`): red, the file named; removed, no planted file left |
 | NAMED (for the chair) | `publicProseCompose.js` writes the record at rest's composition inline instead of calling the one function; the arm pins the expression to the function's own. One call would replace it; not done here (the row holds the guarantee, and the stamp is a persisted shape) |
+
+## GATES (CONFIRMED unless marked; written 2026-12-06 19:11 UTC)
+- `tests/security` whole (at 1ecf2c475's tree): 206 files, 2,610 passed, 1 skipped, 1 red: `mapShareSnapshotWithholds` PLANTED arm, a 20 s timeout under load; alone 4 of 4. Not mine (recorded by both predecessors).
+- `tests/lint` whole: 23 red in 11 files. The same files and counts FEED-CURE 2 recorded red on its parent: `ledgerCitationIntegrity` (1), `observedShapeReaders` (3), `proseComposed` (1), `proseCorpusBytes` (2), `proseWiringCensus` (9), `ruinFilterRoster` (1), `siteCoherenceRatchet` (1), `sovereigntyLightingContract` (1), `tuningRegister` (2), `writerReach` (1), `mutationCoverageManifest` TOTALITY (KNOWN). PLAUSIBLE that they are red on 1f38496603 (counts compared, not re-run there). MINE, CURED: `mutationCoverageManifest` guard-the-guard (M's commit added the two makers to `MUTATED_FILES`, already rows: duplicates removed); after: TOTALITY alone.
+- Named (every test file outside security, lint and domain naming a changed module or its mounts, by scan: 16 files): 2 red. `tests/ui/safetyReaderBytes` (1): red on 1f38496603 too (run there). `tests/property/townCartographyDormancyGolden` (1): GREEN on 1f38496603, RED here: MINE, A STORED FIGURE MOVES, NAMED, NOT RE-RECORDED: the dormancy golden of the compiled town scenes moves on its 28 player and public rows (part M: the scene compiles from the record at rest); its DM rows hold. Re-recording is the owner's to sign.
+- `tests/domain` whole: NOT READ. Started after M's code; stopped by the platform at its 30-minute background limit before it ended (no summary). Owed.
+- The build and its byte ceilings: NOT RUN (owed; the cures add `playersRecordAtRest.js` to the town scene's, the map's and the dossier search's chunks).
+
+## WHAT CHANGED, FILE BY FILE
+- `src/domain/townMap/audienceProjection.js`, `src/domain/townScene/sceneProjection.js`: one call each (M).
+- `src/domain/dossier/dossierSearch.js`, `src/domain/dossier/linkMentions.js`: the owner's player view reads the record at rest (P).
+- `tests/security/playersMakersAtRest.test.js`, `tests/security/playerViewSearchAtRest.test.js`: new. `tests/security/playerFilesAtRest.test.js`: arm (g) (W).
+- `scripts/mutation-sweep.sh` (#178 to #182; `MUTATED_FILES` gains the two dossier files), `scripts/mutation-coverage-manifest.json` (five `meta:` claims).
+
+## NEXT (the seat stopped at its context line)
+- C4 NOT BUILT: the preview prints no entry the page does not (the brief's part, unchanged; `OutputContainer.jsx` to be read whole first).
+- H NOT MEASURED: a hidden house in any form.
+- Owed: `tests/domain` whole; the build and its byte ceilings by name, parent and tip. The chair's rulings: the scene golden's 28 rows; the two P residues; the inline composition in `publicProseCompose.js`.
