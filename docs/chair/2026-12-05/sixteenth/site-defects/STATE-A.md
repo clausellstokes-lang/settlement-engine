@@ -116,6 +116,7 @@ Corrected out loud (the same turn it was found): 689a80e33's message says /creat
 | /account?section=…, tab title | Account · SettlementForge (every section) | Profile / Login and security / Subscription / Messages / Customer Support / Data and privacy / Product Preferences / AI provider & keys, then " · Account · SettlementForge" | P30: each panel's printed heading, its case kept (two are Title Case in the page itself: not changed here) |
 | The route's error box, tab title | the route's own title (e.g. Pricing · SettlementForge) | This page couldn’t be loaded · SettlementForge | P30: the box's heading, without its full stop |
 | Descriptions | (none changed) | (none added) | the STOP above |
+| /signin, tab title (the chair's amend, 42c3d8457; it replaces the "Welcome back" row above) | Sign In · SettlementForge | Sign in · SettlementForge | the title names the page; the heading "Welcome back" is a greeting, so the title names the function, in sentence case. The heading is not touched |
 
 ### Pins changed
 
@@ -145,3 +146,13 @@ Nothing on section A's list. Not this seat's and recorded for the owner by the c
 Red on the parent re-proved after the rewrite: the four new test files of this seat on e82102eb4 (clean scratch worktree): 9 of 9 red; at the tip 9 of 9 green.
 
 Last written by A2 2026-12-06 10:25 UTC, at the tip after b5853c800.
+
+### The chair's ruling on 45cb26627, and the one amend (A2)
+
+ACCEPTED as built: P30's titles in three units; the descriptions' STOP; note 4; the account menu's STOP; the free plan's two names (to the Pricing wave). The first-paint figures and the three ceilings go to the owner for signing. `tests/lib/routes.test.js`'s title stays.
+
+AMEND, built in 42c3d8457: /signin's tab reads "Sign in · SettlementForge". Red first on the tip (the new arm of `tests/ui/routeTitleContract.test.jsx`, 'sign in, whose heading is a greeting, is titled by its function', and `tests/lib/routes.test.js`, both reading "Welcome back · SettlementForge"); green after (53 passed with `tests/lib/seo.test.js`). The route-title plant still reds: clean 5 passed; planted 1 red, title_matches=1; restored byte-identically, 5 passed. Item 2 of "For the owner or the chair (A2)" is answered by this amend.
+
+The other routes in this seat's table whose heading is a sentence and not a name, named and LEFT as the chair ruled: the route's error box, titled "This page couldn’t be loaded" (its heading, a sentence). Every other title in the table is a name or the name of the act (Create a settlement, Create your account, Reset your password, Set a new password, Verify your email, Email confirmed, the Account panel headings).
+
+Last written by A2 2026-12-06 10:43 UTC, at the tip after 42c3d8457.
