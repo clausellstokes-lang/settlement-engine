@@ -298,8 +298,8 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
           const pct = Math.max(0, Math.min(100, Math.round(r.power || 0)));
           const c = FACTION_COLORS[i % FACTION_COLORS.length];
           return (
-            <div key={i} role="img" aria-label={shareKnown(r) ? `${r.name}: ${pct} percent (power ${r.power})` : r.name /* SERVER-VEIL (unit 4): a share not known prints no figure */}
-              style={{ flex: Math.max(pct, 1), background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+            <div key={i} role="img" aria-label={`${r.name}: ${pct} percent (power ${r.power})`}
+              {...(shareKnown(r) ? {} : { 'aria-label': r.name })} style={{ flex: Math.max(pct, 1), background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               {pct > 9 && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.white, userSelect: 'none' }}>{pct}</span>}
             </div>
           );
@@ -317,10 +317,10 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
 }
 
 /** One roster row, extracted verbatim from TheFactions (BUILD-W2-SEARCH U2, no behaviour change) so the dossier search mounts a faction through its own row; TheFactions keeps the expanded index and the focus ref. */
-export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false, audience = undefined }) {
+export function FactionRow({ settlement, r: row, i, last = false, isExp, onToggle, rowRef = null, onJumpToPower, powerGold = powerAccent('ruler'), shownOnTab = [], reader = false, audience = undefined }) {
   const mobile = useIsMobile();
   const c = FACTION_COLORS[i % FACTION_COLORS.length];
-  const f = r.faction || {};
+  const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {}; // SERVER-VEIL (unit 4): a share not known prints no figure
   // PEOPLE-5A (M-1b): the members are the faces holding a membership in this power (any rank), read from the
   // cards' memberships; the power's first, second and third are named beneath the count.
   const members = membersByRank(settlement?.npcs || [], r.name);
@@ -352,7 +352,7 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
           </Button>
         )}
         <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 600, color: MUTED, flexShrink: 0 }}>{ARCHETYPE_LABEL[readerChipOf(settlement, r.name, r.archetype, reader)] || 'Other'}</span>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: c, flexShrink: 0, minWidth: 24, textAlign: 'right' }}>{shareKnown(r) ? r.power : ''}</span>
+        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: c, flexShrink: 0, minWidth: 24, textAlign: 'right' }}>{r.power}</span>
         {expandable && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexShrink: 0 }}>{isExp ? '▲' : '▼'}</span>}
       </div>
 

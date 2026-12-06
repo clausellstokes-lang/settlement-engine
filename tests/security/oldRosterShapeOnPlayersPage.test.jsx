@@ -95,9 +95,12 @@ describe('a save of the old roster shape on the players\' page, as served', () =
     for (const t of TOWNS) {
       const { text, labels } = printed(PowerTab, t.page);
       expect(text, `${t.seed}: anchored, the roster prints`).toContain(`The Powers (${t.page.powerStructure.factions.length})`);
+      expect(labels, `${t.seed}: anchored, the bar's labels are read`).toContain(t.page.powerStructure.factions[0].name);
+      // anchored: the line above shows the bar's labels name the roster's first power
       expect(labels, t.seed).not.toMatch(/\b0 percent|\(power 0\)/);
       const { rowFigures } = printed(PowerTab, t.page);
       expect(rowFigures, `${t.seed}: every row's figure cell, empty`).toEqual(t.page.powerStructure.factions.map(() => ''));
+      // anchored: the heading "The Powers (N)" is asserted present at the top of this loop
       expect(text, t.seed).not.toContain(PRINTED_FIGURE_WORDS.powersTitleTail);
     }
   });
