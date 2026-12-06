@@ -114,6 +114,7 @@ MUTATED_FILES=(
   tests/security/systemConfigPublicRead.pglite.test.js
   supabase/migrations/087_review_money_hardening.sql
   src/lib/worldExport.js
+  src/components/gallery/mapShareSnapshot.js
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1868,6 +1869,36 @@ check_caught "player-files/a file made for players is made from the same record 
 #      title_matches=1; restored byte-identically => 5 passed.
 perl -0pi -e 's/ \|\| namesForm\(line\)//' src/domain/display/playersFeedAtRest.js
 check_caught "player-files/the realm feed of a file made for players reads every name form of a hidden house" src/domain/display/playersFeedAtRest.js "npx vitest run tests/security/playerBookFeedAtRest.test.js --no-file-parallelism" "the houses: every name form, any case, dropped whole in both places"
+
+# 146. THE SCREEN'S PLAYER FACE READS THE REALM FEED AS A FILE MADE FOR PLAYERS DOES (SCREEN-FEED, the sixteenth chair's
+#      seat of 2026-12-05). The Letter's call to the players' feed is dropped, so a players' letter reads the projected feed
+#      as kept; tests/security/screenLetterFeedAtRest.test.jsx must red.
+#      Measured in this checkout (SCREEN-FEED 2, 2026-12-06): clean => 4 passed; planted => 3 red, 1 passed,
+#      title_matches=1; restored byte-identically => 4 passed.
+perl -0pi -e 's/: playersFeedAtRest\(held\.filter\(\(e\) => e != null && typeof e === .object.\), Array\.isArray\(members\) \? members : \[\]\);/: held;/' src/domain/display/chroniclersLetter.js
+check_caught "screen-feed/the screen's player face reads the realm feed as a file made for players does" src/domain/display/chroniclersLetter.js "npx vitest run tests/security/screenLetterFeedAtRest.test.jsx --no-file-parallelism" "a two-member campaign: a hidden house and a hidden power, absent on the player face, present on the DM face"
+
+# 147. THE PLAYER EXPORT'S REALM SNAPSHOT READS THE FEED AS A FILE MADE FOR PLAYERS DOES (SCREEN-FEED, the sixteenth
+#      chair's seat of 2026-12-05). The export's call to the players' feed is dropped, so the 'player' variant's chronicle
+#      prints the snapshot's lines as kept; the realm-snapshot arm of tests/security/playerExportFeedAtRest.test.js must
+#      red. The check names that arm alone (the file's whole-file arm is red on content outside the feed, owed by the
+#      projection's cure, the chair's ruling of 2026-12-06).
+#      Measured in this checkout (SCREEN-FEED 2, 2026-12-06): clean => 1 passed, 3 skipped; planted => 1 red, 3 skipped,
+#      title_matches=1; restored byte-identically. The block moved into domain/display/playersChronicleAtRest.js, the one
+#      function the export and the map share both call (SCREEN-FEED 3, 2026-12-06); the plant now drops the export's call
+#      to it. Measured in this checkout: clean => 1 passed, 3 skipped; planted => 1 red, 3 skipped, title_matches=1;
+#      restored byte-identically.
+perl -0pi -e 's/  if \(!full\) realm\.snapshot = playersChronicleAtRest\(realm\.snapshot, members\);\n//' src/lib/worldExport.js
+check_caught "screen-feed/the player export's realm snapshot reads the feed as a file made for players does" src/lib/worldExport.js "npx vitest run tests/security/playerExportFeedAtRest.test.js --no-file-parallelism -t snapshot.names" "real campaigns from births: the player export's realm snapshot names no hidden house and no hidden power; the owner's names each"
+
+# 148. THE CHRONICLE A MAP SHARE PUBLISHES IS READ THROUGH THE PLAYERS' FEED OVER THE CAMPAIGN'S MEMBER RECORDS, AS THE
+#      PLAYER EXPORT'S IS (SCREEN-FEED 3, the sixteenth chair's ruling of 2026-12-06, row A). The share's call to
+#      domain/display/playersChronicleAtRest.js is dropped, so the snapshot a share publishes prints the serializer's lines
+#      as kept; tests/security/mapShareFeedAtRest.test.jsx must red.
+#      Measured in this checkout (SCREEN-FEED 3, 2026-12-06): clean => 3 passed; planted => 3 red, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/  return playersChronicleAtRest\(serializeWorldSnapshotPublic\(worldState, regionalGraph, list, sections\), list\);/  return serializeWorldSnapshotPublic(worldState, regionalGraph, list, sections);/' src/components/gallery/mapShareSnapshot.js
+check_caught "screen-feed/the chronicle a map share publishes is read through the players' feed" src/components/gallery/mapShareSnapshot.js "npx vitest run tests/security/mapShareFeedAtRest.test.jsx --no-file-parallelism" "a hidden house and a hidden power: absent from the page a share publishes, present in the owner's snapshot"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

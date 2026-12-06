@@ -46,6 +46,7 @@
 import { toPublicSafe, veilPublicPayload } from '../domain/display/publicSafe.js';
 import { serializeWorldSnapshotPublic } from '../domain/display/worldSnapshotPublic.js';
 import { playersRecordAtRest } from '../domain/display/playersRecordAtRest.js';
+import { playersChronicleAtRest } from '../domain/display/playersChronicleAtRest.js';
 import { slugify } from '../kernel/slugify.js';
 
 /** The format discriminator a consumer keys on before trusting the shape. */
@@ -146,6 +147,10 @@ export function buildWorldExport(world, options = {}) {
     // variants (realm-level DM overlay is a recorded follow-on).
     snapshot: serializeWorldSnapshotPublic(worldState, regionalGraph, members, SNAPSHOT_SECTIONS),
   };
+  // A file made for players reads the realm's chronicle as the Player Book reads the realm feed: its
+  // lines through the players' feed, over the campaign's member records (the owner's, as the export is
+  // handed them), by the one function the map share calls too. The owner's export never reads them.
+  if (!full) realm.snapshot = playersChronicleAtRest(realm.snapshot, members);
   // The seed is DM-variant provenance ONLY. It replays the procedural world, so a
   // player export never carries it (mirrors the gallery seed-posture strip).
   if (full && w.seed != null && String(w.seed)) realm.seed = String(w.seed);
