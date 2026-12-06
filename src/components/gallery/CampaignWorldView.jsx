@@ -30,7 +30,7 @@
  */
 
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import CampaignStatePanel, { sectionHasContent } from './CampaignStatePanel.jsx';
+import CampaignStatePanel, { memberNamesOf, sectionHasContent } from './CampaignStatePanel.jsx';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 
@@ -173,9 +173,7 @@ export default function CampaignWorldView({ detail }) {
   const members = useMemo(() => (Array.isArray(d.members) ? d.members : []), [d.members]);
   // The names this page holds for its members, by save id: the world panel prints a settlement by
   // its name (a channel's ends, a siege's coalition), never by the id the snapshot keys it on.
-  const memberNames = useMemo(() => new Map(members
-    .filter((m) => m && m.old_id != null && typeof m.name === 'string' && m.name)
-    .map((m) => [String(m.old_id), m.name])), [members]);
+  const memberNames = useMemo(() => memberNamesOf(members), [members]);
   const snapshot = d.world?.snapshot || null;
   const sections = useMemo(() => (Array.isArray(d.world?.sections) ? d.world.sections.map(String) : []), [d.world]);
 

@@ -16,9 +16,16 @@
  * (a channel's two ends, a siege's target and coalition, a trade war's buyer and winner, a chronicle tick's affected
  * towns), the panel prints the name the page holds for that id and NOTHING where it holds none. The names a page
  * holds (`heldNames`): the road's own members, handed in as `memberNames` (the gallery page's `get_gallery_map`
- * members), then the id and name pairs the snapshot itself carries; a "name" that is its own id (a row stored when the
- * share's member view carried no id) is no name. A channel's chip is titled `<type>: <from> to <to>` with both ends
- * named, `<type>: <that name>` with one, the type alone with neither.
+ * members), then the id and name pairs the snapshot itself carries. A channel's chip is titled `<type>: <from> to <to>`
+ * with both ends named, `<type>: <that name>` with one, the type alone with neither.
+ *
+ * AN ID IS NO NAME, FOR ANY STORED ROW (SHARE 3): ONE predicate (`isIdText`) says a text is an id, not a name: it holds
+ * a run shaped like a save id's head in any letter case, or a whole token equal to an id the page knows (a member's,
+ * or one in the snapshot's settlement id fields), read the same way (letter case and spaces round it ignored). The
+ * held names refuse such a text as a name, a field with no id beside it included, and a held name is looked up by its
+ * id read the same way. ONE helper (`heldDigest`) reads the stored realm-arc digest for a players' page: each id in
+ * it is replaced by the name the page holds for that id, and a digest still holding an id is not printed at all.
+ * Every print of the stored digest reads through it (tests/security/mapShareStoredRowNames.test.jsx, the scan).
  *
  * It reads from the SANITIZED snapshot only (the shape produced by
  * domain/display/worldSnapshotPublic.js: worldClock, chronicle, pantheon,
@@ -54,65 +61,132 @@ function listOf(value) {
   return Array.isArray(value) ? value : [];
 }
 
+/** A run shaped like a save id's head (eight hex digits, a hyphen, four more), any letter case. */
+const ID_HEAD = /[0-9a-f]{8}-[0-9a-f]{4}/i;
+/** A whole save id, any letter case, bounded so a longer run is not cut into one. */
+const ID_TOKENS = /(?<![0-9a-z-])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![0-9a-z-])/gi;
+
+/** An id read the same way on both sides: spaces round it dropped, one letter case. @param {any} id @returns {string} */
+function idKey(id) {
+  return String(id).trim().toLowerCase();
+}
+
+/** @param {string} text */
+function escapeRe(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** A known id as a whole token in a text, any letter case. @param {string} key @returns {RegExp} */
+function tokenRe(key) {
+  return new RegExp(`(?<![\\p{L}\\p{N}_-])${escapeRe(key)}(?![\\p{L}\\p{N}_-])`, 'giu');
+}
+
+/**
+ * THE ONE PREDICATE: this text is an id, not a name. It holds a run shaped like a save id's head (any letter case), or
+ * a whole token equal to an id the page knows, read the same way.
+ * @param {any} text @param {Set<string>} [known] the ids the page knows, each read by `idKey`
+ * @returns {boolean}
+ */
+export function isIdText(text, known) {
+  if (typeof text !== 'string') return false;
+  if (ID_HEAD.test(text)) return true;
+  for (const key of known || []) if (key && tokenRe(key).test(text)) return true;
+  return false;
+}
+
+/**
+ * @typedef {Map<string, string> & { known: Set<string> }} HeldNames
+ *   the names the page holds, keyed by each id read by `idKey`; `known` is every id the page knows.
+ */
+
 /**
  * The names the page holds for a settlement's id: the road's own members first, then the id and name pairs the
- * snapshot carries. A name that is its own id is not held (the snapshot's fallback when its maker had no name).
+ * snapshot carries. A text the predicate calls an id is not held as a name (a row stored when the share's member
+ * view carried no id holds the id in every name field; a direct write can hold any id there).
  * @param {Record<string, any> | null | undefined} snapshot
  * @param {Map<string, string> | Record<string, string> | null | undefined} [memberNames]
- * @returns {Map<string, string>}
+ * @returns {HeldNames}
  */
 export function heldNames(snapshot, memberNames) {
-  /** @type {Map<string, string>} */
-  const held = new Map();
-  /** @param {any} id @param {any} name */
-  const hold = (id, name) => {
-    if (id == null || typeof name !== 'string') return;
-    const key = String(id);
-    const text = name.trim();
-    if (!text || text === key || held.has(key)) return;
-    held.set(key, text);
-  };
   const members = memberNames instanceof Map ? [...memberNames.entries()]
     : (memberNames && typeof memberNames === 'object' ? Object.entries(memberNames) : []);
-  for (const [id, name] of members) hold(id, name);
   const net = snapshot?.warNetwork;
+  /** The id and name pairs the snapshot carries, in the order they are held. @type {Array<[any, any]>} */
+  const pairs = [];
   for (const s of listOf(net?.sieges)) {
-    hold(s?.targetId, s?.targetName);
-    listOf(s?.coalition).forEach((id, k) => hold(id, listOf(s?.coalitionNames)[k]));
+    pairs.push([s?.targetId, s?.targetName]);
+    listOf(s?.coalition).forEach((id, k) => pairs.push([id, listOf(s?.coalitionNames)[k]]));
   }
-  for (const w of listOf(net?.tradeWars)) { hold(w?.buyerId, w?.buyerName); hold(w?.winnerId, w?.winnerName); }
-  for (const d of listOf(net?.dispositions)) hold(d?.id, d?.name);
+  for (const w of listOf(net?.tradeWars)) pairs.push([w?.buyerId, w?.buyerName], [w?.winnerId, w?.winnerName]);
+  for (const d of listOf(net?.dispositions)) pairs.push([d?.id, d?.name]);
   for (const t of listOf(snapshot?.chronicle)) {
-    listOf(t?.affectedSettlementIds).forEach((id, k) => hold(id, listOf(t?.affectedSettlementNames)[k]));
+    listOf(t?.affectedSettlementIds).forEach((id, k) => pairs.push([id, listOf(t?.affectedSettlementNames)[k]]));
+  }
+  /** @type {Set<string>} */
+  const known = new Set();
+  for (const [id] of [...members, ...pairs]) if (id != null && idKey(id)) known.add(idKey(id));
+  for (const c of listOf(net?.channels)) for (const id of [c?.from, c?.to]) if (id != null && idKey(id)) known.add(idKey(id));
+  const held = /** @type {HeldNames} */ (Object.assign(new Map(), { known }));
+  for (const [id, name] of [...members, ...pairs]) {
+    if (id == null || typeof name !== 'string') continue;
+    const key = idKey(id);
+    const text = name.trim();
+    if (!key || !text || isIdText(text, known) || held.has(key)) continue;
+    held.set(key, text);
   }
   return held;
 }
 
 /**
- * The name to print for a settlement the snapshot names by `id` (and, beside it, by `name`): the held name, or null.
- * A field with no id beside it prints its name as given.
- * @param {Map<string, string>} held @param {any} id @param {any} name @returns {string | null}
+ * The names a gallery page holds for its members, by save id (the `get_gallery_map` members' `old_id` and `name`).
+ * @param {any} members @returns {Map<string, string>}
  */
-function nameFor(held, id, name) {
-  if (id != null) return held.get(String(id)) || null;
-  return typeof name === 'string' && name.trim() ? name : null;
+export function memberNamesOf(members) {
+  return new Map(listOf(members)
+    .filter((m) => m && m.old_id != null && typeof m.name === 'string' && m.name)
+    .map((m) => [String(m.old_id), m.name]));
 }
 
 /**
- * Names for a list of ids with a parallel list of names; a list with no ids keeps its names as given.
- * @param {Map<string, string>} held @param {any} ids @param {any} names @returns {string[]}
+ * THE ONE HELPER FOR THE STORED DIGEST on a players' page: each id in it is replaced by the name the page holds for
+ * that id; if any id is left, the digest is not printed at all (null). A digest with no id is printed as stored.
+ * @param {any} digest the stored realm-arc digest @param {HeldNames} held @returns {string | null}
+ */
+export function heldDigest(digest, held) {
+  if (typeof digest !== 'string' || !digest.trim()) return null;
+  const known = held?.known || new Set();
+  /** @param {string} token */
+  const named = (token) => held?.get(idKey(token)) ?? token;
+  let text = digest.replace(ID_TOKENS, named);
+  for (const key of [...known].sort((a, b) => b.length - a.length)) if (key) text = text.replace(tokenRe(key), named);
+  return isIdText(text, known) ? null : text;
+}
+
+/**
+ * The name to print for a settlement the snapshot names by `id` (and, beside it, by `name`): the held name, or null.
+ * A field with no id beside it prints its name as given, unless that name is an id.
+ * @param {HeldNames} held @param {any} id @param {any} name @returns {string | null}
+ */
+function nameFor(held, id, name) {
+  if (id != null) return held.get(idKey(id)) || null;
+  return typeof name === 'string' && name.trim() && !isIdText(name, held.known) ? name : null;
+}
+
+/**
+ * Names for a list of ids with a parallel list of names; a list with no ids keeps its names as given, an id refused.
+ * @param {HeldNames} held @param {any} ids @param {any} names @returns {string[]}
  */
 function namesFor(held, ids, names) {
   const idList = listOf(ids);
   const nameList = listOf(names);
-  if (idList.length === 0) return nameList.filter(n => typeof n === 'string' && n.trim());
+  if (idList.length === 0) return nameList.filter(n => typeof n === 'string' && n.trim() && !isIdText(n, held.known));
   return /** @type {string[]} */ (idList.map((id, k) => nameFor(held, id, nameList[k])).filter(Boolean));
 }
 
 /**
  * A public channel's chip title: `<type>: <from> to <to>` with both ends named, `<type>: <that name>` with one,
  * the type alone with neither.
- * @param {any} channel @param {Map<string, string>} held @returns {string}
+ * @param {any} channel @param {HeldNames} held @returns {string}
  */
 function channelTitle(channel, held) {
   const type = human(channel?.type);

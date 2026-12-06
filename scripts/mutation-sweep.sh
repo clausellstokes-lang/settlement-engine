@@ -117,6 +117,7 @@ MUTATED_FILES=(
   src/components/gallery/mapShareSnapshot.js
   src/components/map/MapShareEditorOverlay.jsx
   src/components/gallery/CampaignStatePanel.jsx
+  src/components/gallery/CampaignPlayerView.jsx
   src/components/gallery/WorldSectionToggles.jsx
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
@@ -1925,6 +1926,13 @@ check_caught "share/the living-world panel of a map share prints a name where th
 #      restored byte-identically => 5 passed.
 perl -0pi -e 's/(  \[\x27worldClock\x27, \x27World clock\x27, [^\n]*\n)/$1  [\x27chronicle\x27, \x27Chronicle\x27, \x27The headline log of what happened each tick across the realm.\x27],\n/' src/components/gallery/WorldSectionToggles.jsx
 check_caught "share/every snapshot the map share editor can make is stored, at publish and at save" src/components/gallery/WorldSectionToggles.jsx "npx vitest run tests/security/mapShareStoredSections.test.jsx --no-file-parallelism" "THE TWIN PIN: every key the editor offers and every key the client admits is stored by the chain's own check, a snapshot holding that section alone"
+
+# 162. A MAP SHARE'S PLAYERS' PAGES PRINT A SETTLEMENT BY A NAME THEY HOLD, OR NOT AT ALL, FOR ANY STORED ROW (SHARE 3,
+#      the sixteenth chair's seat). The party link's player view prints the stored realm-arc digest raw again, past the
+#      helper; tests/security/mapShareStoredRowNames.test.jsx must red. Measured in this checkout (SHARE 3, 2026-12-06):
+#      see the lane's STATE, SHARE 3's plants; restored byte-identically => 11 passed.
+perl -0pi -e 's/\{digest && <div style=\{\{ fontSize: FS\.sm, color: INK, fontStyle: \x27italic\x27, lineHeight: 1\.5 \}\}>\{digest\}<\/div>\}/{realmArcSummary && <div style={{ fontSize: FS.sm, color: INK, fontStyle: \x27italic\x27, lineHeight: 1.5 }}>{realmArcSummary}<\/div>}/' src/components/gallery/CampaignPlayerView.jsx
+check_caught "share/a map share prints a settlement by a name its page holds, or not at all, for any stored row" src/components/gallery/CampaignPlayerView.jsx "npx vitest run tests/security/mapShareStoredRowNames.test.jsx --no-file-parallelism" "A ROW STORED BEFORE THE CURE: no save id on the party link or on the gallery (the card, the opened detail, its header tabs), the panel and the stored digest each place it is printed"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
