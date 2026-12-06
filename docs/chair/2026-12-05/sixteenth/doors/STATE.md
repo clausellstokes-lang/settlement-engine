@@ -44,6 +44,23 @@ Both folders run whole at 5a376f3c1 (only comments changed in `src/` since the b
 | `tests/ui/safetyReaderBytes.test.jsx` | "each town's every reader surface hashes as pinned" | red alike on the base d7cff3c6d4, run there in a detached worktree (1 failed, 1 passed): the base's, reaches no door | none (not this lane's) |
 DOORS 1's likely list (`tests/ui/compendium*`, `tests/ui/customContentRestore`, `tests/hooks/*Gallery*`) is green as it stands: none of those reaches a closed branch.
 
+## PART 7, THE GATES — PARTIAL; PAUSED BY THE OWNER'S ORDER (2026-12-06 23:33 UTC, relayed by the chair: weekly usage at 95%)
+| gate | result |
+|---|---|
+| own tests (mounts walker with the anchor walker; notices page, shipped-asset licence, the section's test; the re-cast file) | 21 of 21; 46 of 46; 2 of 2 (CONFIRMED) |
+| `tests/hooks` whole | 13 files, 65 of 65 (CONFIRMED) |
+| `tests/ui` whole | 184 files, 1,287 passed, 2 red before the re-cast: `compendiumCatDeepLink` (re-cast, now green) and `safetyReaderBytes` (red on the base) |
+| `tests/lint` whole | 240 files, 3,455 passed, 18 red, in 8 files: `ledgerCitationIntegrity` (needs the local `review-fixes-2026-07-08` ref, absent in this checkout), `proseComposed.walker`, `proseCorpusBytes`, `proseWiringCensus.walker`, `siteCoherenceRatchet`, `sovereigntyLightingContract.walker`, `tuningRegister.walker`, `writerReach.walker`. None names a file this lane touched; `negativeAssertionAnchor.walker` is GREEN. Whether each is the base's was NOT run here (UNVERIFIED) |
+| the build with its size gate | build exit 0; `vendorPdfLazy` with `VERIFY_DIST=1` 51 of 55, the base's four reds (Part 2); `accountImportLazy` 2 of 2 |
+| the push hooks (type ratchet, domain strict, whole lint) | passed for 26ed3c53a and d3f002873 |
+| `tests/components` whole | STARTED, KILLED at the pause (not read) |
+| `tests/security` whole | NOT RUN |
+
+## LEFT, IN ORDER (to resume)
+1. PART 6 whole, NOT STARTED: the one shared spec-side helper under `e2e/` (a Playwright route serving `src/lib/underDevelopment.js` to the page with the door's name removed; dev server only), shown red first, then the five specs (`e2e/landing-realm-capture.spec.js`, `e2e/realm-herald-gate.spec.js`, `e2e/regional-causality.spec.js`, `e2e/visual-polish.spec.js`, `e2e/pinned-footer.spec.js`) each run alone: `npx playwright test e2e/<spec> --trace off`.
+2. PART 7's rest: `sh scripts/gate-tail.sh npx vitest run tests/components --reporter=json --outputFile=<scratch>/comp.json`; the same for `tests/security`; the eight `tests/lint` reds each run on the base d7cff3c6d4 in a detached worktree outside the tree (`git worktree add --detach <scratch>/wt d7cff3c6d4`, node_modules linked) to place them.
+3. The chair's ruling asked by Part 2: whether the take-down takes `src/lib/gallery.js` lazily (+428,062 raw on the Account page's load).
+
 ## PART 3, THE TWO STALE COMMENTS — BUILT
 `src/components/account/AccountDataPrivacySection.jsx` read whole; comments only: the header's bullet now says "Shared maps and campaigns" (each listed or linked map and campaign, by title, kind and state, one control per share, remove from the gallery or end the link, each behind a confirm step); the mount comment says a listing is removed and a party link ended, and that nothing renders when nothing is shared. No code line changed (`git diff` shows comment lines only).
 
