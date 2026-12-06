@@ -8,7 +8,7 @@ rules on each step.
 ## How to start (any account, any model)
 
 1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then the last three rounds of
-   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-121 and after, on this
+   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-122 and after, on this
    branch, `lane/chair-2026-11-08`). Section 1 of that record holds the owner's words that govern.
 2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair, which he was sent in chat (its last
    section is 17, ending at part 17j; ask him for the latest copy he was sent). It holds what a public file must not say (rule 13): the readers' findings by path and example,
@@ -174,7 +174,8 @@ Where it stands:
   films half a second too); a fling that lands on the bottom stops there; the down keys do what the wheel does;
   on a phone the same clock from the finger's lift; off under reduced motion. Not on the landing, Create's first
   screen, the Hall, the legal pages or the dossier. ONE SAMPLE on Pricing is MADE (a local helper, closed; four films, three strips and its notes
-  are in the chair's scratch, not in a branch; proven in one browser only). It joins the roadmap as a device only after he has seen it; his
+  are in the chair's scratch, not in a branch; proven in one browser only). CHECKED BY THE CHAIR AND SHOWN TO HIM
+  (W-122): his are the clock, the helper's small choices, and whether it joins. It joins the roadmap as a device only after he has seen it; his
   iPhone is the real test of the phone's part.
 - NOTHING OF THE ROADMAP IS BUILT IN THE PRODUCT YET. The sweep is website work: it waits for the release, and for
   the owner's word on how the weekly limit is spent.

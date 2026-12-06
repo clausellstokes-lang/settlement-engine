@@ -3009,3 +3009,30 @@ background of what the text is in front of".
   - FROM HERE, EVERY BRIEF: a seat commits and pushes its state file within its first minutes, before any
     work is at stake, and stops at once if that commit is refused.
   - NOT SEATED: the next words seat (the rest of the Account page), until this is ruled.
+- **W-122 THE REVEAL'S SAMPLE IS MADE, CHECKED BY THE CHAIR AND SHOWN TO THE OWNER (19:56 UTC); the private hand-over sent to him again, through part 17j.**
+  - THE SAMPLE: the reveal on Pricing, on the standing sample build, by a local helper that is now closed. No
+    product file changed, nothing committed; its driver refuses every request to a host other than the local
+    one. Four films (a desk with the one-second clock and with the half-second clock; a fast scroll that
+    must not open it; a phone), two strips of stills, one still under reduced motion, its notes. All in the
+    chair's scratch, on no branch.
+  - WHAT THE CHAIR CHECKED ITSELF: the films are real (11.5 s, 11.0 s, 7.6 s, 11.0 s); eleven frames pulled at
+    the times the notes name show what the notes say; the strips' captions agree with the figures; the
+    geometry recomputed from the painting's size (1,672 by 941): at a desk of 1,440 by 900 the painting at
+    the window's width is 810 px high and the window 738 px, so 91 per cent of it stands in the window at
+    full strength, its top under the header and its lower edge on the footer; at rest the page shows 74 per
+    cent of it, under the veil. The helper's logs hold no error. AS RULED (W-110, W-111): the header and
+    the footer do not move, no scroll length is added, no control is added, the clock sends it back, the
+    first scroll up sends it back at once and does not move the page, a scroll that arrives at the bottom
+    still running does not open it, the down keys do what the wheel does, and under reduced motion it is off.
+  - THE CLOCK, MEASURED: a reader who stops at the turn that opens the painting sees it whole for a third
+    of a second at the half-second clock and for 0.83 s at the one-second clock. The chair's setting stays
+    one second, his to veto.
+  - NOT PROVEN: it ran in one browser, headless. Not run: a real iPhone, Firefox, a real wheel or trackpad,
+    the pinned footer's own tests, widths between a phone and a desk, any other painting.
+  - NAMED: the page's own scroll button fades with the page while the painting is up, and its shadow on
+    the footer's top edge fades with it: a patch 67 by 13 px, the one place a pixel of the footer changes.
+    The painting shows through the header's open parts. Thirteen small choices of the helper that the owner
+    has not ruled are listed in its notes (on a phone the painting stands centred in the window; Tab shuts
+    it; a box inside the page that still scrolls keeps its own wheel).
+  - HIS: whether it joins the roadmap as a device, the clock, the choices. It is in no product file.
+  - The helper asked to delete its trial stills and its permission check refused; the chair left them.
