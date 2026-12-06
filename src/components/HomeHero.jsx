@@ -87,7 +87,13 @@ function GaugeStation({ value, label, active, onClick, onHover }) {
       aria-pressed={active}
       className="sf-gauge-station oc-m-inkdarken oc-m-press"
       style={{
-        flex: '1 1 0', minWidth: 76, padding: `0 ${SP.xs}px ${SP.sm}px`,
+        // ⛔ SIX ON ONE ROW AT PHONE WIDTH (P17, measured 2026-12-06: at 390 the group is
+        // 324 px and six 76 px floors plus padding asked 504, so City and Metropolis
+        // wrapped under Thorpe). On a phone a station claims only its content's own
+        // minimum (`auto`: no word is ever cut) and the group's gap keeps the names apart;
+        // the desktop station is unchanged.
+        flex: '1 1 0', minWidth: mobile ? 'auto' : 76,
+        padding: `0 ${mobile ? 0 : SP.xs}px ${SP.sm}px`,
         background: 'transparent', border: 'none',
         cursor: 'pointer',
         textAlign: 'center', fontFamily: sans,
@@ -409,6 +415,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
             display: 'flex', alignItems: 'flex-start',
             borderTop: `1px solid ${GOLD_DEEP}`,
             paddingTop: 0, flexWrap: 'wrap',
+            columnGap: mobile ? SP.xs : undefined,
           }}
         >
           {sizes.map(size => (
