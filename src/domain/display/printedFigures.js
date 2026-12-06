@@ -19,21 +19,59 @@
  *     raw figure) and those the world's pulse writes onto it later stay on the owner's record and leave the players' row, and
  *     a number a row gains tomorrow leaves too. No players' page prints a number from a row but its share (measured by
  *     execution, every players' tab: no other number a row carries moves a page).
- * The governing modifier's identifier (a power row's `modifier`) rides a players' row only where a players' page can print its
- * word (FIGURES unit 6b): a crime-family identifier never can, its word being decided by the hall's hold, which no players'
- * record carries (`publicSafe.js`: THE HALL'S HOLD IS DM-ONLY); nor can a veiled power's (`cardVeil.js :: isVeiledPower`: a
- * reader's page prints nothing that classes it). There it reads as a row with no modifier (null).
+ * The governing modifier's identifier (a power row's `modifier`) rides a players' row only where a players' page of that record
+ * prints its word (FIGURES unit 6b, the chair's CHOICE A): kept iff `governingModifierWordsOf(the players' record)` prints, the
+ * ruler is not veiled, and the row is the ruler (or a row marked governing); a crime-family identifier never, its word being
+ * decided by the hall's hold, which no players' record carries (`publicSafe.js`: THE HALL'S HOLD IS DM-ONLY); a veiled power's
+ * never (`cardVeil.js :: isVeiledPower`: a reader's page prints nothing that classes it). Elsewhere it reads as a row with no
+ * modifier reads (null); a key of no family prints no word, so it reads null too.
+ * A row carries only the keys a players' reader of the record reads (FIGURES unit 6e): one list for each of the two rows, by
+ * name, each key with the reader that reads it written beside it (`INCOME_ROW_KEYS_READ`, `POWER_ROW_KEYS_READ`). Every other
+ * key leaves, and a key a row gains tomorrow leaves until it is listed with its reader; inside a kept key the numbers' rule
+ * above holds. The owner's opted-in full share passes here too and keeps the hidden mark, which its page reads.
  * The owner's record never passes here. Pure: the record handed in is not mutated; each family read is a copy.
  * @enforced-by tests/security/printedFiguresOnPlayersPage.test.js
  * @enforced-by tests/security/playersRowsCarryOnlyPrintedShare.test.js
  * @enforced-by tests/security/fractionalRosterPrints.test.js
  */
 import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
-import { modifierFamilyOf } from './governingModifierWords.js';
+import { governingModifierWordsOf, modifierFamilyOf } from './governingModifierWords.js';
 import { isVeiledPower } from '../people/cardVeil.js';
+import { governingFactionOf } from '../rulingPower.js';
 
 /** The share every printed family sums to. */
 const WHOLE = 100;
+
+/**
+ * THE KEYS A PLAYERS' INCOME ROW CARRIES (unit 6e), each with a reader that reads it on a players' record; no other key rides.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const INCOME_ROW_KEYS_READ = Object.freeze({
+  source: 'the Economics tab; the PDF (EconomicsTrade.jsx); economyStateProse.js',
+  desc: 'the Economics tab (incomeDescShown); the PDF (EconomicsTrade.jsx)',
+  percentage: 'the printed share: the Economics tab; the PDF (EconomicsTrade.jsx)',
+  isCriminal: 'the Economics tab (its mark); the PDF (EconomicsTrade.jsx, its tone); economyStateProse.js',
+});
+
+/**
+ * THE KEYS A PLAYERS' POWER ROW CARRIES (unit 6e), each with a reader that reads it on a players' record; no other key rides.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const POWER_ROW_KEYS_READ = Object.freeze({
+  faction: 'rulingPower.js :: nameOf; the Power tab and every tab that names a power; the PDF; dossierSearch.js',
+  name: 'rulingPower.js :: nameOf (where faction is missing): the Power tab, the governing chip',
+  category: 'the Services, Power and Faith tabs; the PDF (PowerStructure.jsx); cardVeil.js :: isVeiledPower',
+  desc: 'the Power tab (PowerStrata.jsx); the PDF; dossierSearch.js (the search index)',
+  power: 'the printed share: the Power tab; the PDF',
+  powerLabel: 'the standing word: the Power tab; the PDF',
+  isGoverning: 'rulingPower.js :: governingFactionOf; the Power and Faith tabs; the PDF (PowerStructure.jsx)',
+  legitimacyCrisis: 'the Power tab (PowerStrata.jsx)',
+  crisisNote: 'powerStrata.js :: crisisNoteFor (the Power tab; the PDF view model); dossierSearch.js',
+  modifiers: 'the Institutions and Power tabs; the PDF (PowerStructure.jsx)',
+  modifier: 'governingModifierWords.js :: governingModifierWordsOf (the governing chip: the Power tab, the PDF)',
+  contestsNiche: 'stressPowerFaces.js :: stressPowerRowOf (the Power tab, by leaderlessLineOf)',
+  hidden: 'cardVeil.js :: isVeiledPower (the opted-in full share, the one road that keeps a hidden power)',
+});
 
 /**
  * A copy of a value with every number in it left out, at any depth (an object keeps its other keys, an array its other
@@ -80,10 +118,12 @@ export function sharesOfPrinted(rows, key) {
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /**
- * A list's rows with their figure taken over the list and no other number, at any depth, or null where it cannot be read.
- * @param {unknown} list @param {string} key @returns {Array<Record<string, unknown>> | null}
+ * A list's rows with their figure taken over the list, only the keys a players' reader reads, and no other number at any depth
+ * inside them, or null where the list cannot be read.
+ * @param {unknown} list @param {string} key @param {Readonly<Record<string, string>>} keysRead
+ * @returns {Array<Record<string, unknown>> | null}
  */
-function rowsWithShares(list, key) {
+function rowsWithShares(list, key, keysRead) {
   if (!Array.isArray(list)) return null;
   const shares = sharesOfPrinted(list, key);
   if (!shares) return list.length ? [] : null; // a family the page cannot compute is silent: neither its rows nor its share
@@ -91,6 +131,7 @@ function rowsWithShares(list, key) {
     /** @type {Record<string, unknown>} */
     const out = {};
     for (const [k, x] of Object.entries(/** @type {Record<string, unknown>} */ (row))) {
+      if (!Object.hasOwn(keysRead, k)) continue; // a key no players' reader reads leaves (6e)
       if (k === key) out[k] = shares[i];
       else if (typeof x !== 'number') out[k] = withoutNumbers(x);
     }
@@ -105,12 +146,28 @@ function rowsWithShares(list, key) {
  */
 function powersWithShares(list) {
   if (isOldPowerShape(list)) return null; // the old save shape passes as stored (an open item)
-  const rows = rowsWithShares(list, 'power');
+  const rows = rowsWithShares(list, 'power', POWER_ROW_KEYS_READ);
   if (!rows) return null;
   for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
   for (const row of rows) if (row.modifier != null && (modifierFamilyOf(row.modifier) === 'crime' || isVeiledPower(row))) row.modifier = null;
   keepOneDominant(/** @type {never} */ (rows));
   return rows;
+}
+
+/**
+ * The governing modifier's identifier, left only where a players' page of this record prints its word (6b, CHOICE A): the
+ * record's words print, its ruler is not veiled, and the row is the ruler or a row marked governing; elsewhere null. Mutates
+ * the rows of the record handed in, which are this module's own copies.
+ * @param {Record<string, unknown>} record the players' record with its printed powers
+ */
+function keepModifierWherePrinted(record) {
+  const ps = /** @type {{ factions: Array<Record<string, unknown>> }} */ (record.powerStructure);
+  if (!ps.factions.some((row) => row.modifier != null)) return;
+  const ruler = governingFactionOf(/** @type {never} */ (record));
+  const prints = governingModifierWordsOf(/** @type {never} */ (record)) !== '' && !isVeiledPower(ruler);
+  for (const row of ps.factions) {
+    if (row.modifier != null && !(prints && (row === ruler || row.isGoverning === true))) row.modifier = null;
+  }
 }
 
 /**
@@ -123,10 +180,13 @@ export function withPrintedFigures(record) {
   /** @type {Record<string, unknown>} */
   let out = record;
   const es = record.economicState;
-  const income = isRec(es) ? rowsWithShares(es.incomeSources, 'percentage') : null;
+  const income = isRec(es) ? rowsWithShares(es.incomeSources, 'percentage', INCOME_ROW_KEYS_READ) : null;
   if (income) out = { ...out, economicState: { .../** @type {Record<string, unknown>} */ (es), incomeSources: income } };
   const ps = record.powerStructure;
   const powers = isRec(ps) ? powersWithShares(ps.factions) : null;
-  if (powers) out = { ...out, powerStructure: { .../** @type {Record<string, unknown>} */ (ps), factions: powers } };
+  if (powers) {
+    out = { ...out, powerStructure: { .../** @type {Record<string, unknown>} */ (ps), factions: powers } };
+    keepModifierWherePrinted(out);
+  }
   return /** @type {T} */ (out);
 }
