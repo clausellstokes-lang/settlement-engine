@@ -1,3 +1,32 @@
+# DOSSIER-LOOK 4 (the seat that carries out MIRROR ROWS), from 20adb4b4d53c (2026-12-06 02:44 UTC)
+Reports go out as this session's final message (messages to the chair are refused). CONFIRMED = executed here.
+
+## Step 0 (CONFIRMED, 02:46-02:50 UTC, on 20adb4b4d53c)
+The proving file, the device tests, the mount walker and economyReadModelCoverage: 4 files, 87 tests, all green (72 + 15),
+as the predecessor said. presumedThings.walker alone: red on exactly the three food sentences of economicsView.js
+(arm 1) and one strip of EconomicsLedger.jsx (arm 3); 41 of 43 green. Nothing refutes the brief.
+
+## MIRROR ROWS 1, the register (CONFIRMED, commit c401e374a4)
+- `after-base: look-twin` in `presumedThings.widened.register.json` with the ruling's text; four rows under it, no other:
+  economicsView.js famineToCome x3 (the live tab's literals and hashes cfea0dc4b97b3d2c, 0472acdb359dd1ea,
+  00b8c0b243849636) and the strip EconomicsLedger.jsx :: revenuesOffTheLists(s). arm1 4,623 -> 4,626, strips 108 -> 109:
+  the chair's counts, checked, no difference.
+- ONE CODE LINE to make the pin's "same receiver" literal: the twin's strip read `off.map` through a local `off`; it now
+  spells the live tab's `revenuesOffTheLists(s).map` (the local's line became a comment, so no line moved; same output).
+  The chair may veto this and rule the pin by another key instead.
+- THE PIN is in the walker's file (`tests/lint/presumedThings.walker.test.js`, "the register" describe, "MIRROR ROWS"):
+  a look-twin row stands only under `src/components/organic/proving/`, with the row of a live file its own `PROVING_TWIN`
+  names beside it (arm 1: same thing and hash under `family`; strips: same receiver under `not-a-draw`), and the
+  look-twin rows number at most 4. Red first on the real register twice (a planted counterpart-less arm-1 row; the live
+  strip row removed), each restored byte for byte (sha256 eeea3ea0...); in-memory plants pinned in the test too.
+  The walker whole: 44 green. The register's other readers (templeTithes127, r3cRekeyed, lastDeclare) and the proving
+  file: 31 green.
+- At the switch: the live tab's row leaves, so the pin reds by design; the switch's own commit re-reasons these rows.
+
+## Next: MIRROR ROWS 2 (the machine-made signs on the twin), then 3 (the site study), 4 (gates), the report.
+
+---
+
 # DOSSIER-LOOK 3: STATE (F2, the proving Economics tab)
 
 Branch `lane/dossier-look-f2-2026-12-05`; started at c0dc748a5d73 (2026-12-05 23:56 UTC). The live `EconomicsTab.jsx`
