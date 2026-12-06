@@ -46,9 +46,14 @@ Both files were red on the lane's tip (745a704cd5 plus Parts 1-2): one test each
 
 | file | what was red | the re-cast | result |
 |---|---|---|---|
-| `tests/components/postGenCoach.test.jsx` | "renders each forward move (save/export/refine/place) as its own step" | a file-level double opening the realm door only (`openDoors(actual, ['realm'])`) | 40/40 |
-| `tests/components/launchLock.upsells.test.jsx` | "FaithSection: the free-tier teaser \"Awaken the pantheon\" CTA" | a per-test switch on the helper's double: the realm door opened for that one test only (reset by `onTestFinished`); every other test reads the registry as it stands, so the other builder's re-casts in that file are untouched | 8/8 |
+| `tests/components/postGenCoach.test.jsx` | "renders each forward move (save/export/refine/place) as its own step" | a file-level double opening the realm door only (`openDoors(actual, ['realm'])`) | 36/36 (first written here as 40/40: wrong, corrected the same hour) |
+| `tests/components/launchLock.upsells.test.jsx` | "FaithSection: the free-tier teaser \"Awaken the pantheon\" CTA" | a per-test switch on the helper's double: the realm door opened for that one test only (reset by `onTestFinished`); every other test reads the registry as it stands, so the other builder's re-casts in that file are untouched | 12/12 (first written here as 8/8: wrong, corrected the same hour) |
 
 Together 48/48 — CONFIRMED; eslint exit 0. Seam named: the other builder adding its own double of the registry to `launchLock.upsells.test.jsx` will meet this one at the join (the two must become one double; `DOORS_OPEN.names` takes any doors).
 
 The full re-cast list of the lane (DOORS 5 and DOORS 9): `tests/components/charterRoadCard.test.jsx`, `tests/ui/CommandPalette.test.jsx`, `tests/ui/accountPreferencesSection.test.jsx`, `tests/components/wizardNextSteps.test.js`, `tests/components/postGenCoach.test.jsx`, `tests/components/launchLock.upsells.test.jsx` (one test).
+
+## PART 4, THE TABLE — CHECKED BY HAND (2026-12-06T22:41Z)
+`tests/helpers/doorSites/works.js`: 11 rows, one per file under `src/` that DOORS 5 or DOORS 9 changed to ask the registry (the lane's `src/` diff from 1cdf6128 is 12 files; the twelfth, `src/copy/en.js`, asks nothing: Part 3 of DOORS 5's two words). Checked by a script that reads the table and greps `src/` — CONFIRMED:
+- Rule 1 (every row's file calls `doorClosed(` or mounts the door): 11 of 11 hold; every row's `cure` is one of the four, its `doors` registry names, its `what` non-empty; no file twice.
+- Rule 2 (every file under `src/` that asks or mounts is a row or one of DOORS 1's mounts): 16 files ask or mount on this branch (the registry and the door excluded); 11 are this table's rows, 3 are DOORS 1's mounts (`src/AppViews.jsx`, `src/components/CompendiumPanel.jsx`, `src/components/GalleryPage.jsx`), and 2 are DOORS 1's own first build (`src/App.jsx`, pinned by DOORS 1's walker; `src/hooks/useGalleryPageState.js`), which are DOORS 1's to table, not this lane's. No mark exists on this branch.
