@@ -5,7 +5,7 @@ import { TOWNS, nodeOf, nodesOf, ownRuns, runsOf, wordsOf } from './townWords.js
 /**
  * S2 · INSTITUTIONS (the LOOK SAMPLES seat, 2026-12-05). Every house an entry: its name a bold lead-in and a link, its kind
  * run in, its one status word beside the name as a clerk's word, its description one size smaller, then the run-in lines
- * "Connection:", "Backs", "Services". The accents in three forms, one sample each (roadmap 6.2):
+ * "Connection", "Backs", "Services" (no colon after a label: the chair's unit 5). The accents in three forms, one sample each (roadmap 6.2):
  *   A · today's left stripes (the colour the live card draws, read from the fixture);
  *   B · the kind as a word in the margin, no stripe (the one rubric rule is the active crisis's, which this tab does not
  *       print, so no coloured rule appears here);
@@ -23,7 +23,8 @@ function houseOf(card) {
   const face = nodeOf(card.c, 'institution-face');
   const backs = nodeOf(card.c, 'institution-backs');
   const services = nodeOf(card.c, 'institution-services');
-  const faceLabel = face ? wordsOf(nodeOf(face.c, 'institution-face-label')) : null;
+  // UNIT 5 (the sixteenth chair, 2026-12-06): "Connection" keeps the owner's word (2026-11-09); its colon is not printed.
+  const faceLabel = face ? wordsOf(nodeOf(face.c, 'institution-face-label')).replace(/\s*:\s*$/, '') : null;
   const faceRest = face ? ownRuns(face).map((r) => r[0]) : [];
   return {
     name: own[0], kind: own[1], stripe: card.bl || null,

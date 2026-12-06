@@ -13,6 +13,8 @@ import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js
 
 const isRun = Array.isArray;
 const slug = (s) => slugify(s);
+/** UNIT 5 (the sixteenth chair, 2026-12-06): no colon after a capitals label; the capitals part the label from its value. */
+const unColon = (label) => label.replace(/\s*:\s*$/, '');
 
 /** One person's node, read into its line, its quotation and its particulars (in the live order). */
 function personOf(node) {
@@ -30,15 +32,15 @@ function personOf(node) {
     if (!isRun(x)) {
       const r = runsOf(x);
       cur = null;
-      if (hasFlag(r[0], 'b')) items.push({ label: r[0][0], values: r.slice(1) });
+      if (hasFlag(r[0], 'b')) items.push({ label: unColon(r[0][0]), values: r.slice(1) });
       else items.push({ sentence: r });
       return;
     }
     const nextIsColon = isRun(rest[j + 1]) && rest[j + 1][0] === ':';
     if (hasFlag(x, 'b') || (nextIsColon && !hasFlag(x, 'i'))) {
-      cur = { label: x[0], colon: null, values: [] };
+      cur = { label: unColon(x[0]), values: [] };
       items.push(cur);
-    } else if (x[0] === ':' && cur && !cur.colon && !cur.values.length) cur.colon = ':';
+    } else if (x[0] === ':' && cur && !cur.values.length) return; // UNIT 5: the label's colon, its own run, is not printed
     else if (cur) cur.values.push(x);
   });
   return {
@@ -105,7 +107,7 @@ function Person({ p, open }) {
             ? <p key={k} className="lk-entry__line lk-people-sentence"><Runs runs={it.sentence} /></p>
             : (
               <p key={k} className="lk-entry__line">
-                <span className="lk-entry__label">{it.label}</span>{it.colon && <span className="lk-people-colon">{it.colon}</span>}
+                <span className="lk-entry__label">{it.label}</span>
                 {' '}<Runs runs={it.values} />
               </p>
             )))}

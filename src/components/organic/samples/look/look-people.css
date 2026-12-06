@@ -30,7 +30,6 @@
 /* The fold's body: run-in lines one size smaller, held to the reading measure. */
 .lk-people-fold { max-width: var(--lk-measure); font-size: var(--lk-t4); }
 .lk-people-fold .lk-entry__line { margin-top: 0.15rem; }
-.lk-people-colon { color: var(--_ink-secondary); }
 .lk-people-sentence { font-style: italic; margin: 0.35rem 0 0.25rem !important; }
 
 /* On a phone the city runs long: each group's label stays at the top of the screen while its people pass beneath it

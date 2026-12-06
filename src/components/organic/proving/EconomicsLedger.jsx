@@ -230,7 +230,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
               <Entry key={i} className="lk-ledger-flow" name={svc.label}
                 kind={<>Service{svc.exportable && <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span>}</>}
                 word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
-                lines={[{ label: 'Via:', value: svc.institutions.map(institutionHouseLabel).join(' · ') }]}>
+                lines={[{ label: 'Via', value: svc.institutions.map(institutionHouseLabel).join(' · ') }]}>
                 {svc.output}
               </Entry>
             );

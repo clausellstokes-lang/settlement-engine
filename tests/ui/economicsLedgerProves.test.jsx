@@ -151,6 +151,13 @@ const PENDING = [
       for (const [lo, n] of [['i', f.imported], ['b', f.byProv]]) if (n > 0) { take(lo, n); live.set(lo.toUpperCase(), (live.get(lo.toUpperCase()) || 0) + n); }
     },
   },
+  // UNIT 5, ONE FORM FOR A LABEL (the sixteenth chair's ruling of 2026-12-06), on the twin only.
+  {
+    what: 'the service economy\'s label "Via:" -> "Via" (no colon after a capitals label), one per service the live tab prints',
+    why: 'the label\'s capitals already part it from its value; the flows\' own "Via" carries no colon, so the page printed one label two ways',
+    waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colon until the switch',
+    apply: (live, rec, ledger, ctx) => { const n = ctx.facts.via; if (n > 0) live.set(':', live.get(':') - n); },
+  },
 ];
 
 /** The live tab's "Contributes to X - N% of income" lines (the ones MIRROR ROWS 2 re-punctuates), seen or all. */
@@ -159,7 +166,8 @@ const isContributes = (el) => CONTRIBUTES.test(el.textContent.replace(/\s+/g, ' 
 const contributesOf = (container, visibleOnly) => [...container.querySelectorAll('div, p')]
   .filter((el) => isContributes(el) && ![...el.querySelectorAll('div, p')].some(isContributes) && (!visibleOnly || seen(el, container))).length;
 /** What the live tab prints that F2 SHOWN re-sets, read from its own page, seen or all: the Contributes lines, the
- * lower-case first letters of its "Produced locally" goods, and the food stat line's pieces. */
+ * service economy's "Via:" labels (unit 5), the lower-case first letters of its "Produced locally" goods, and the food
+ * stat line's pieces. */
 function liveFactsOf(container, visibleOnly) {
   const ok = (el) => !visibleOnly || seen(el, container);
   const label = [...container.querySelectorAll('div')].find((d) => d.textContent === 'Produced locally');
@@ -167,6 +175,7 @@ function liveFactsOf(container, visibleOnly) {
   const spans = [...container.querySelectorAll('span')].filter((el) => el.children.length === 0 && ok(el)).map((el) => el.textContent.replace(/\s+/g, ' ').trim());
   return {
     contributes: contributesOf(container, visibleOnly),
+    via: spans.filter((t) => t === 'Via:').length,
     localLower: goods.map((g) => g.textContent.trim()[0]).filter((ch) => /[a-z]/.test(ch || '')),
     food: {
       colon: spans.filter((t) => /^(Production|Need|Short): [\d,]+ lbs\/day$/.test(t)).length,

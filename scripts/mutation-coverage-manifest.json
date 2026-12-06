@@ -725,6 +725,10 @@
       "kind": "mutation",
       "label": "look-voice/a card's quote is placed by its one sheet alone"
     },
+    "tests/design/organicOneForm.test.jsx": {
+      "kind": "mutation",
+      "label": "look-one-form/no colon after a capitals label on a look page"
+    },
     "tests/design/organicPosture.test.js": {
       "kind": "uncovered"
     },

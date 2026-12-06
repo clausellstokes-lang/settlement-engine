@@ -157,6 +157,7 @@ MUTATED_FILES=(
   src/components/organic/samples/look/LookSectionList.jsx
   src/components/organic/samples/look/look-people.css
   src/components/organic/samples/look/LookPeople.jsx
+  src/components/organic/samples/look/LookInstitutions.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1877,6 +1878,14 @@ check_caught "look-voice/a card's quote is placed by its one sheet alone" src/co
 #      restored byte-identically (sha256) => 5 passed.
 perl -0pi -e 's/ by=\{p\.voice\.by\} own=\{p\.name\} \/>/ by={p.voice.by} \/>/' src/components/organic/samples/look/LookPeople.jsx
 check_caught "look-voice/a byline never repeats its own card's person" src/components/organic/samples/look/LookPeople.jsx "npx vitest run tests/design/organicVoice.test.jsx --no-file-parallelism" "a byline never names its own card's person; a quote spoken by anyone else keeps its byline"
+
+# 147. ONE FORM FOR A LABEL (UNIT 5, the sixteenth chair's ruling, 2026-12-06). Institutions' "Connection" gets its colon
+#      back (the owner's word keeps; only its colon went), so a capitals label on six look pages ends in a colon again;
+#      tests/design/organicOneForm.test.jsx must red on the walk. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06):
+#      clean => 1 passed; planted => 1 red (195 "Connection" labels end in a colon, the six Institutions pages), the
+#      title once; restored byte-identically (sha256) => 1 passed.
+perl -0pi -e 's/\.replace\(\/\\s\*:\\s\*\$\/, \x27\x27\) : null;/ : null;/' src/components/organic/samples/look/LookInstitutions.jsx
+check_caught "look-one-form/no colon after a capitals label on a look page" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "every look page, every capitals label: none ends in a colon, none is followed by a colon run"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

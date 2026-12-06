@@ -50,7 +50,8 @@ function foundingOf(rs) {
   const lines = [];
   for (let j = 0; j < rs.length; j++) {
     const r = rs[j];
-    if (hasFlag(r, 'b') && rs[j + 1]?.[0] === ':') { rows.push({ label: r[0], colon: rs[j + 1][0], value: rs[j + 2][0] }); j += 2; continue; }
+    // UNIT 5 (the sixteenth chair, 2026-12-06): the label's colon run is read and not printed (one form for a label).
+    if (hasFlag(r, 'b') && rs[j + 1]?.[0] === ':') { rows.push({ label: r[0], value: rs[j + 2][0] }); j += 2; continue; }
     if (hasFlag(r, 'i')) lines.push(r[0]);
   }
   return { rows, lines };
@@ -101,7 +102,7 @@ function HistoryPage({ h, timeline = null }) {
       <section className="lk-block lk-history-founding">
         <SectionHead id="history-founding">{founding?.head}</SectionHead>
         {founding && (
-          <FieldList rows={founding.rows.map((r) => ({ label: <>{r.label}<span>{r.colon}</span></>, value: r.value }))} />
+          <FieldList rows={founding.rows.map((r) => ({ label: r.label, value: r.value }))} />
         )}
         {founding?.lines.length > 0 && (
           <div className="lk-prose lk-detail lk-history-after">{founding.lines.map((l, k) => <p key={k} className="lk-i">{l}</p>)}</div>
@@ -162,7 +163,7 @@ export default function LookHistory({ townId, f1 = false, part }) {
   const note = (
     <SampleNote title={`S4 · History · ${h.head.name} (${townId}), the owner's page, a pipeline-born fixture town`}>
       <p>The page's words are this town's printed History (every fold open), in the live tab's order: the head, Current Tensions, Founding, Major Historical Events and its closing sentence. The live head is the same size as the Overview's identity band, so it is set as the sheet head.</p>
-      <p>Tensions are entries: the tension's name as the lead-in, its description one size smaller, {hasQuote ? 'the quotation and its speaker beneath, ' : ''}the parties as one comma line. {ranged ? 'No severity word prints, as on the live page (each tension holds more than one). ' : ''}Founding is a field list; its labels keep the live colon. Events are annals: the date and its era in the margin (folding in above the entry on a phone), the event's name as the head, its kind as the rubric word and its scale beside it.</p>
+      <p>Tensions are entries: the tension's name as the lead-in, its description one size smaller, {hasQuote ? 'the quotation and its speaker beneath, ' : ''}the parties as one comma line. {ranged ? 'No severity word prints, as on the live page (each tension holds more than one). ' : ''}Founding is a field list; its labels print without the live colon (one form for a label: the capitals part a label from its value). Events are annals: the date and its era in the margin (folding in above the entry on a phone), the event's name as the head, its kind as the rubric word and its scale beside it.</p>
       <p>Not drawn: the timeline strip above the events. Its words leave the page: {strip.map((w) => `“${w}”`).join(', ')}. The figures are those of the margin dates; the kind words are each event's rubric word; “Founded” and “Now” (the strip's two ends) have no place in the annals. The fold arrows (▲ ▼) are dropped, and the closed folds' lasting effects stay closed, as on the live page.</p>
     </SampleNote>
   );
