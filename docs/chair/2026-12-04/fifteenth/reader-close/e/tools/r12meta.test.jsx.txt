@@ -1,0 +1,26 @@
+/** @vitest-environment jsdom */
+// RC8 R12 (scratch): per record, the veiled faces (the product's own bit, cardInstitutionVeilOf), the titles their cards lose
+// (title, role on the owner's card), the ties with a veiled end and their text, the lead relationship. Env: RC8_GEN, RC8_OUT
+import { test } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { cardInstitutionVeilOf } from '../../src/domain/people/cardPowers.js';
+test('RC8 r12 meta', () => {
+  const lines = gunzipSync(readFileSync(process.env.RC8_GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const out = {};
+  for (const L of lines) for (const m of L.members) {
+    const s = m.stamped;
+    const npcs = Array.isArray(s.npcs) ? s.npcs : [];
+    const veiled = npcs.filter((c) => c && cardInstitutionVeilOf(c) === 'veiled' && typeof c.id === 'string' && c.id);
+    const vid = new Set(veiled.map((c) => String(c.id)));
+    const persons = veiled.map((c) => ({ id: String(c.id), name: c.name ?? null, title: typeof c.title === 'string' ? c.title : null, role: typeof c.role === 'string' ? c.role : null }));
+    const ties = (Array.isArray(s.relationships) ? s.relationships : []).filter((t) => t && (vid.has(String(t.from)) || vid.has(String(t.to))))
+      .map((t) => ({ from: String(t.from), to: String(t.to), npc1: t.npc1Name ?? t.npc1 ?? null, npc2: t.npc2Name ?? t.npc2 ?? null, typeName: t.typeName ?? t.type ?? null, strength: t.strength ?? null, description: t.description ?? null, tension: t.tension ?? null }));
+    const names = new Set(veiled.map((c) => c.name).filter(Boolean));
+    const lead = s.prominentRelationship && (names.has(s.prominentRelationship.npc1) || names.has(s.prominentRelationship.npc2))
+      ? { npc1: s.prominentRelationship.npc1, npc2: s.prominentRelationship.npc2, full: s.prominentRelationship.full ?? null, phrasing: s.prominentRelationship.phrasing ?? null, tension: s.prominentRelationship.tension ?? null } : null;
+    const allTies = Array.isArray(s.relationships) ? s.relationships.length : 0;
+    out[`${L.seed}|${m.id}|rest`] = { persons, ties, lead, allTies, npcs: npcs.length, tier: L.tier, kind: L.kind };
+  }
+  writeFileSync(process.env.RC8_OUT, JSON.stringify(out));
+});

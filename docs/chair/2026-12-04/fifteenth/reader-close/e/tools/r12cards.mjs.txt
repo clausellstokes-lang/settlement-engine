@@ -1,0 +1,29 @@
+// RC8 R12 (b): the cards of ties with a veiled end as printed (names, kind, role line, what follows), on a walk.
+import { readFileSync, readdirSync } from 'node:fs';
+const [META, P, N = '6'] = process.argv.slice(2);
+const meta = JSON.parse(readFileSync(META, 'utf8'));
+const rows = readdirSync('.').filter((f) => f.startsWith(`${P}.`) && f.endsWith('.jsonl')).flatMap((f) => readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))).filter((r) => !r.done);
+let cards = 0, found = 0, odd = 0, chevron = 0, toggle = 0; const ex = []; const oddEx = [];
+for (const r of rows) {
+  const m = meta[r.key]; if (!m) continue;
+  for (const tab of ['relationships', 'npcs']) {
+    const L = String(r.tabs?.[tab] || '').split('\n');
+    const plain = L.filter((l) => !l.startsWith('@') || /^@aria-label=Toggle relationship/.test(l));
+    for (const t of m.ties) {
+      cards++;
+      for (let i = 0; i < plain.length - 3; i++) {
+        if (plain[i] !== t.npc1 || plain[i + 2] !== t.npc2) continue;
+        found++;
+        const snip = plain.slice(i, i + 6);
+        if (snip.some((l) => /^@aria-label=Toggle relationship/.test(l))) toggle++;
+        if (snip.slice(3, 5).some((l) => /^[▼▲]$/.test(l.trim()))) chevron++;
+        const role = plain[i + 3] || '';
+        if (/^\s*[·•—–:|-]|[·•—–:|-]\s*$|undefined|null|NaN|^\s*$/.test(role)) { odd++; if (oddEx.length < 6) oddEx.push(`${r.key} ${tab} :: ${snip.join(' ‖ ')}`); }
+        if (ex.length < +N) ex.push(`${r.key} ${tab} :: ${snip.join(' ‖ ')}`);
+        break;
+      }
+    }
+  }
+}
+console.log(JSON.stringify({ tieTabPairs: cards, cardsFound: found, withToggle: toggle, withChevron: chevron, oddRoleLine: odd }));
+console.log(ex.join('\n')); if (oddEx.length) console.log('ODD:\n' + oddEx.join('\n'));

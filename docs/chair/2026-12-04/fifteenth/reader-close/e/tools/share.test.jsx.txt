@@ -1,0 +1,45 @@
+/** @vitest-environment jsdom */
+// RC8 R12 (e), scratch: the share screens rendered with my own towns; the whole document read (text and attributes) and the
+// sentence counted at each step, every fold opened. Env: RC8_GEN, RC8_OUT
+import { test, vi } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { render, cleanup, fireEvent, act, screen } from '@testing-library/react';
+const { storeRef } = vi.hoisted(() => ({ storeRef: { current: {} } }));
+vi.mock('../../src/store/index.js', () => { function useStore(sel) { return sel(storeRef.current); } useStore.getState = () => storeRef.current; useStore.subscribe = () => () => {}; return { useStore }; });
+vi.mock('../../src/lib/gallery.js', async (orig) => ({ ...(await orig()), publishSettlement: vi.fn(async () => 'slug'), unpublishSettlement: vi.fn(async () => {}), updateGalleryMetadata: vi.fn(async (id, m) => m), shareSettlementUnlisted: vi.fn(async () => 'p'), rotateSettlementUnlistedSlug: vi.fn(async () => 'p2'), revokeSettlementUnlisted: vi.fn(async () => {}), shareMap: vi.fn(async () => 'm'), unshareMap: vi.fn(async () => {}), updateMapGalleryMetadata: vi.fn(async () => {}), fetchCampaignGalleryFields: vi.fn(async () => null) }));
+vi.mock('../../src/lib/mapThumb.js', () => ({ captureMapThumb: vi.fn(async () => null), captureCampaignThumb: vi.fn(async () => null) }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+const SENT = 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.';
+const all = () => { const out = []; const w = document.createTreeWalker(document.body, 5); for (let n = w.currentNode; n; n = w.nextNode()) { if (n.nodeType === 3) out.push(n.nodeValue); else if (n.attributes) for (const a of n.attributes) out.push(a.value); } return out.join(' ').replace(/\s+/g, ' '); };
+const count = () => all().split(SENT).length - 1;
+async function openAll() { for (let r = 0; r < 10; r++) { const c = [...document.querySelectorAll('[aria-expanded="false"]')]; if (!c.length) break; for (const el of c) await act(async () => { fireEvent.click(el); }); } for (const d of document.querySelectorAll('details')) d.open = true; }
+test('RC8 share screens', async () => {
+  const lines = gunzipSync(readFileSync(process.env.RC8_GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const { writeShareVeil } = await import('../../src/domain/display/galleryVeil.js');
+  const res = [];
+  const picks = lines.filter((L) => L.kind === 'camp').filter((_, i) => i % 6 === 0).slice(0, 4);
+  for (const L of picks) {
+    const s = L.members[0].stamped;
+    storeRef.current = { auth: { user: { id: 'u1' } }, updateSavedSettlement: vi.fn(), savedSettlements: [], campaigns: [] };
+    const { default: ShareToGallery } = await import('../../src/components/ShareToGallery.jsx');
+    render(<ShareToGallery saveId="rc8-1" isPublic publicSlug="rc8" campaignState={{ phase: 'canon', eventLog: [], locks: {} }} settlement={s} galleryTags={['town']} galleryMemberOverrides={writeShareVeil({}, [])} />);
+    const r = { seed: L.seed, closed: count() };
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^manage gallery$/i })); });
+    r.manage = count();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^curate for visitors$/i })); });
+    r.curate = count(); await openAll(); r.curateAllOpen = count();
+    r.inCurateRegion = (screen.getByRole('region', { name: 'Curate for visitors' }).textContent.replace(/\s+/g, ' ').split(SENT).length - 1);
+    cleanup();
+    const members = L.members.map((m) => ({ name: m.stamped.name, tier: m.stamped.tier, settlement: m.stamped }));
+    const { default: MapShareEditor } = await import('../../src/components/gallery/MapShareEditor.jsx');
+    for (const [label, props] of [['before, map and campaign', { isPublic: false, shareKind: 'map_with_campaign' }], ['before, map only', { isPublic: false, shareKind: 'map_only' }], ['after, map and campaign', { isPublic: true, shareKind: 'map_with_campaign', publicSlug: 'rc8m' }], ['after, map only', { isPublic: true, shareKind: 'map_only', publicSlug: 'rc8m' }]]) {
+      storeRef.current = { auth: { tier: 'premium', role: 'user', user: { id: 'user-1' } }, updateSavedCampaign: vi.fn() };
+      render(<MapShareEditor campaign={{ id: '11111111-2222-4333-8444-555555555555', name: L.campaign?.name || 'Realm', ...props }} members={members} bridge={null} ownerId="user-1" />);
+      const a = count(); await openAll(); const b = count(); const det = screen.queryByRole('button', { name: /^gallery details$/i }); if (det) await act(async () => { fireEvent.click(det); }); await openAll(); r[`map ${label}`] = `${a}/${b}/${det ? 'details:' + count() : 'no details button'}`;
+      cleanup();
+    }
+    res.push(r);
+  }
+  writeFileSync(process.env.RC8_OUT, JSON.stringify(res, null, 1));
+}, 600000);

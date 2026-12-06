@@ -77,5 +77,53 @@ and the owner's record, both 0); the builder's gates (a green test is not my evi
 
 Hours (date -u): 09:24 start; 09:26-09:27 trees; 09:31-09:36 the sample on four trees; 09:36-09:39 the chain; 09:39-09:48 the
 roads on two trees, near-misses, catalogue, edges; 09:50-10:01 the walks (join, then join-nc); 10:01-10:04 four states and the
-books; 10:04-10:08 the constructed case and the owner's files; 10:09 this file.
-LEFT: R12 (VEIL-CURE 2's ties), next; then R5b and the unseated builder's server passes, each when its message comes.
+books; 10:04-10:08 the constructed case and the owner's files; 10:09 this file; 10:13 pushed (b3dfcecb4).
+THE CHAIR'S RULING (by message, read 10:16 UTC): R11 AMEND accepted as given; the finding is a withholding too wide, not a
+leak, and does not stop the join; its cure goes to the builder SERVER-VEIL as a unit of its own, which this seat reads when it
+lands.
+
+## R12, THE TIES (VEIL-CURE 2 at 985bb55ee4, merged on the fourth join at step 8b 7087d60b70; read at the join's tip
+## 6a1029bdb3), read 10:16-10:36 UTC
+Set-up (CONFIRMED): the join's worktree moved to 6a1029bdb3 (`git diff 17ed3c69f 6a1029bdb3 -- src supabase`: VEIL-CURE 2's
+three files only, `CurateMode.jsx`, `MapShareEditor.jsx`, `copy/en.js`; the migration folder one tree object, 27e7f5e592); a
+scratch control of the same tip with CL-5 and CL-5b (`publicSafe.js :: publicVeilPass`, the tie text and the lead's prose)
+put out of play. My R11 sample; the people a share veils read by the product's own bit (`cardPowers.js ::
+cardInstitutionVeilOf`): 32 of 84 records, 158 people, 315 title or role entries withheld on their cards; 337 of 2,329 ties
+have a veiled end (every one with text); 7 lead relationships have one. Served by the tip's chain as anon at its head (216)
+and cut at production's head (204: `_gallery_sanitize_public_json` aecbc1f8, `_gallery_carry_tie_role` 2c7061ee), both RPCs,
+116 of 116 rows each.
+CONFIRMED (executed):
+(a) THE RELEASE LINE (the tip, served at 216): the text of a tie with a veiled end (its description, its tension; the lead's
+prose) prints 0 times on every road: the records of the gallery share, the party link, the map member page (fed the owner's
+record), the brief, the screen's players' side, the export, the Player Book model and the letter (84, 84, 84, 84, 84, 60, 60,
+60 records; 32 or 24 with such ties); the page walked whole on 32 records (592 tab pages, Relationships, People and Overview
+among them; 115 searches, 83 of them for the veiled people's names; 32 Table Views); 60 Player Books painted (24 with such
+ties). The served answers at 216: 247 such ties served on the gallery RPC, 0 with text (the unlisted RPC: 0 such strings). Three sentences matched only by their
+first 40 characters: other ties sharing a template opening (other names). No relationship web opens on the players' page
+(every fold and toggle opened).
+(b) WHERE THE TEXT IS GONE: 248 cards of such ties found on the release line's pages: each prints the two names, the kind and
+a role line with the veiled end's role dropped; no chevron, no toggle; 0 dangling separators, 0 "undefined", 0 empty role lines.
+(c) THE WIDER QUESTION: the withheld titles (a leading "the" dropped, 5 letters or more, whole words, any case) on every
+players' road of the release line: records 0; the walked pages 62 lines, 60 of them the visitor's own query echoed by the
+search and 2 the services search box's placeholder example ("fence"): 0 speak of a person; painted books 0. CONTROL (the pass
+out of play, the roads cut from the owner's record): 39 hits, 37 distinct strings, in 17 records (6 births, 7 campaigns), every
+one a tie's text or the lead's prose; read 37 of 37 by eye: every one speaks of the person by the withheld title.
+(d) THE SERVER: at the head (216) both RPCs serve a tie with a veiled end without its text (247 of 247). At 204 (production's
+head) both serve all 247 with text: 515 strings on each RPC in 32 of 32 records with veiled people, and the veiled cards'
+titles and roles too (the record the page is handed holds 157 titles and 154 roles). Rendered: the release's client served by 204 prints them (Relationships 350 whole sentences, Overview 10,
+search 293; the titles on the people cards 311), and prints exactly the same with its client pass out of play. On the served
+roads (the gallery share, the party link, and by reading the map member page, which takes the served member) the release's
+guarantee rests on the server's 214, not on the client twin; the client twin holds the roads cut from the owner's record (the
+files; control above). The reason is in this seat's final message (rule 13). For the owner's list, not a finding against the lane.
+(e) THE SENTENCE, rendered with my own towns (4 campaigns): "Curate for visitors" prints it once (the share screen closed 0,
+Manage open 0, Curate open 1, every fold open 1, inside its region 1); the map share editor before publishing once (both kinds),
+after publishing 0 until its "Gallery details" opens, then once (both kinds). Nowhere else: 0 on the players' pages walked (96)
+and on 4 owner pages (89 tab pages); the copy entry is read at those two sites only.
+
+## The word on R12: STANDS (0 on every road of the release line; the 204 figure and where the guarantee rests, for the owner).
+
+Hours (date -u): 10:16 the ruling read and R12 taken; 10:16-10:18 trees; 10:18-10:21 the chain at 204; 10:21-10:27 the records
+three ways and the people; 10:22-10:32 the walks (216, 204, the control at 204); 10:32-10:34 the share screens and owner pages;
+10:34 the books; 10:36 this file.
+LEFT: R5b (FIGURES 3) and the unseated builder's server passes, each when its message comes; SERVER-VEIL's houses unit when it
+lands.

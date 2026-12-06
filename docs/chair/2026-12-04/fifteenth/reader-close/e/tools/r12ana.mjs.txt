@@ -1,0 +1,34 @@
+// RC8 R12: on each road of a rec output, the text of ties with a veiled end (and the lead's prose) that survives; the
+// withheld titles (whole words, any case, "the" dropped, 5 letters or more) anywhere. node r12ana.mjs <meta.json> <rec.jsonl.gz> [hitsOut]
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const [META, REC, HITS] = process.argv.slice(2);
+const meta = JSON.parse(readFileSync(META, 'utf8'));
+const J = gunzipSync(readFileSync(REC)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const metasFor = (key) => { const [seed, mid] = key.split('|'); return mid === '*' ? Object.entries(meta).filter(([k]) => k.startsWith(`${seed}|`)).map(([, v]) => v) : [meta[`${seed}|${mid}|rest`]].filter(Boolean); };
+const textsOf = (ms) => [...new Set(ms.flatMap((m) => [...m.ties.flatMap((t) => [t.description, t.tension]), ...(m.lead ? [m.lead.full, m.lead.phrasing, m.lead.tension] : [])]).filter((x) => typeof x === 'string' && x.trim().length >= 12))];
+const titlesOf = (ms) => [...new Set(ms.flatMap((m) => m.persons.flatMap((p) => [p.title, p.role])).filter(Boolean).map((t) => t.replace(/^\s*the\s+/i, '').trim()).filter((t) => (t.match(/\p{L}/gu) || []).length >= 5))];
+function walk(o, p, cb) { if (Array.isArray(o)) o.forEach((v) => walk(v, `${p}[]`, cb)); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, `${p}.${k}`, cb); else if (typeof o === 'string') cb(p, o); }
+const R = {}; const hits = [];
+for (const r of J) {
+  if (['meta', 'owner'].includes(r.road)) continue;
+  const [, , st] = r.key.split('|'); if (st !== 'rest') continue;
+  const ms = metasFor(r.key); if (!ms.length) continue;
+  const T = textsOf(ms); const Tset = new Set(T);
+  const titles = titlesOf(ms).map((t) => [t, new RegExp(`(?<![\\p{L}\\p{N}])${esc(t)}(?![\\p{L}\\p{N}])`, 'iu')]);
+  const parts = r.road === 'served' ? [['served:gallery', r.obj.gallery?.[0]?.data], ['served:unlisted', r.obj.unlisted?.dossier ?? r.obj.unlisted]] : [[r.road, r.obj]];
+  for (const [road, o] of parts) {
+    const c = R[road] ||= { records: 0, withTies: 0, exact: 0, contained: 0, recordsWithText: 0, titleHits: 0 };
+    c.records++; if (T.length) c.withTies++;
+    let n = 0;
+    walk(o, '', (p, v) => {
+      if (Tset.has(v)) { c.exact++; n++; } else if (T.some((t) => v.includes(t))) { c.contained++; n++; }
+      for (const [t, re] of titles) if (re.test(v)) { c.titleHits++; const i = v.search(re); hits.push({ road, key: r.key, path: p.replace(/\[\]/g, '[]'), title: t, window: v.slice(Math.max(0, i - 90), i + t.length + 90) }); }
+    });
+    if (n) c.recordsWithText++;
+  }
+}
+console.log(JSON.stringify(R));
+if (HITS) writeFileSync(HITS, JSON.stringify(hits, null, 1));
+console.log('title hits', hits.length);

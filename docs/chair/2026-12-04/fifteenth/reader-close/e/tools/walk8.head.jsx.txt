@@ -132,12 +132,12 @@ test(`RC8 walk ${SHARD}`, async () => {
   }
   // every key with a hidden house, plus a control of keys with none (every 6th)
   const pub0 = (m) => toPublicSafe(m.stamped);
-  const sel = jobs.filter((j, i) => { const p = pub0(j.m); const shown = new Set((projectShareVeil(p, j.a.ov).institutions || []).map((h) => h?.name)); j.hidden = (p.institutions || []).filter((h) => h?.name && !shown.has(h.name)); j.shown = (p.institutions || []).filter((h) => h?.name && shown.has(h.name)); return j.hidden.length || i % 6 === 0; })
-    .filter((j, i) => (ENV.RC8_ONLY ? ENV.RC8_ONLY.split(',').includes(j.key) : i % OF === SHARD));
+  const sel = jobs.filter((j, i) => { const p = pub0(j.m); const shown = new Set((projectShareVeil(p, j.a.ov).institutions || []).map((h) => h?.name)); j.hidden = (p.institutions || []).filter((h) => h?.name && !shown.has(h.name)); j.shown = (p.institutions || []).filter((h) => h?.name && shown.has(h.name)); return ENV.RC8_ONLYFILE ? true : (j.hidden.length || i % 6 === 0); })
+    .filter((j) => (ENV.RC8_ONLYFILE ? JSON.parse(readFileSync(ENV.RC8_ONLYFILE, 'utf8')).includes(j.key) : true)).filter((j, i) => i % OF === SHARD);
   const t0 = Date.now();
   for (const j of sel) {
     const { L, m, st, key, a } = j;
-    const queries = [...new Set([...j.hidden.flatMap((h) => [h.name, institutionHouseLabel(h)]), ...j.shown.slice(0, 2).map((h) => h.name)])].filter(Boolean).slice(0, 6);
+    const queries = ENV.RC8_QFILE ? (JSON.parse(readFileSync(ENV.RC8_QFILE, 'utf8'))[key] || []) : [...new Set([...j.hidden.flatMap((h) => [h.name, institutionHouseLabel(h)]), ...j.shown.slice(0, 2).map((h) => h.name)])].filter(Boolean).slice(0, 6);
     globalThis.__RC8_CUR__ = a;
     const roads = [];
     const dG = await fetchPublicDossier(a.pub);

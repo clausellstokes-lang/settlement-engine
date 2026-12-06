@@ -1,0 +1,34 @@
+// RC8 R12: the walked pages: tie texts with a veiled end printed (whole sentence, or its first 40 characters); withheld
+// titles (whole words, any case); dangling separators and "undefined"; the share sentence. node r12walk.mjs <meta> <prefix>
+import { readFileSync, readdirSync } from 'node:fs';
+const [META, P] = process.argv.slice(2);
+const meta = JSON.parse(readFileSync(META, 'utf8'));
+const D = '/tmp/claude-0/s/830978992418/scratchpad/rc8';
+const rows = readdirSync(D).filter((f) => f.startsWith(`${P}.`) && f.endsWith('.jsonl')).flatMap((f) => readFileSync(`${D}/${f}`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))).filter((r) => !r.done);
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const col = (s) => s.replace(/\s+/g, ' ').trim();
+const SENT = 'Hiding keeps a thing off the page your players read.';
+const R = { rows: rows.length, errors: rows.filter((r) => r.error).length, tabPages: 0, searches: 0, tables: 0, tieWhole: {}, tiePrefix: {}, titleHits: {}, dangling: {}, undefinedWord: 0, sentence: 0, ex: [] };
+for (const r of rows) {
+  const m = meta[r.key]; if (!m) continue;
+  const T = [...new Set([...m.ties.flatMap((t) => [t.description, t.tension]), ...(m.lead ? [m.lead.full, m.lead.phrasing, m.lead.tension] : [])].filter((x) => typeof x === 'string' && x.trim().length >= 12).map(col))];
+  const titles = [...new Set(m.persons.flatMap((p) => [p.title, p.role]).filter(Boolean).map((t) => t.replace(/^\s*the\s+/i, '').trim()).filter((t) => (t.match(/\p{L}/gu) || []).length >= 5))].map((t) => [t, new RegExp(`(?<![\\p{L}\\p{N}])${esc(t)}(?![\\p{L}\\p{N}])`, 'iu')]);
+  const surf = [...Object.entries(r.tabs || {}).map(([t, v]) => [`tab:${t}`, v]), ...Object.entries(r.search || {}).map(([q, v]) => [`search`, v]), ['table', r.table || '']];
+  R.tabPages += Object.keys(r.tabs || {}).length; R.searches += Object.keys(r.search || {}).length; if (r.table) R.tables++;
+  for (const [s, text] of surf) {
+    const lines = String(text).split('\n');
+    const plain = col(lines.filter((l) => !l.startsWith('@')).join(' '));
+    const kind = s.split(':')[0] === 'tab' ? s : s;
+    for (const t of T) { if (plain.includes(t)) R.tieWhole[`${r.road} ${kind}`] = (R.tieWhole[`${r.road} ${kind}`] || 0) + 1; else if (plain.includes(t.slice(0, 40))) R.tiePrefix[`${r.road} ${kind}`] = (R.tiePrefix[`${r.road} ${kind}`] || 0) + 1; }
+    for (const l of lines) {
+      for (const [t, re] of titles) if (re.test(l)) { R.titleHits[`${r.road} ${kind}`] = (R.titleHits[`${r.road} ${kind}`] || 0) + 1; if (R.ex.length < 400) R.ex.push(`${r.key} ${kind} [${t}] ${l.slice(0, 220)}`); }
+      const x = l.trim();
+      if (/^[·•—–:,;|-]$/.test(x) || /^[·•—–:|]\s/.test(x) || /\s[·•—–:|]$/.test(x) || /[·•—–]\s*[·•—–]/.test(x)) R.dangling[`${r.road} ${kind}`] = (R.dangling[`${r.road} ${kind}`] || 0) + 1;
+      if (/\bundefined\b|\bnull\b|\bNaN\b/.test(x)) R.undefinedWord++;
+      if (x.includes(SENT)) R.sentence++;
+    }
+  }
+}
+const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+console.log(JSON.stringify({ ...R, ex: undefined, tieWholeTotal: sum(R.tieWhole), tiePrefixTotal: sum(R.tiePrefix), titleTotal: sum(R.titleHits), danglingTotal: sum(R.dangling) }));
+if (process.env.EX) console.log(R.ex.slice(0, +process.env.EX).join('\n'));
