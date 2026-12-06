@@ -121,6 +121,10 @@
       "kind": "rationale",
       "ref": "server-veil-units-2-4-red-first-2026-12-06"
     },
+    "tests/security/oldRosterShapeOnPlayersPage.test.jsx": {
+      "kind": "rationale",
+      "ref": "server-veil-units-2-4-red-first-2026-12-06"
+    },
     "tests/security/tieTextNamesNoWithheldTitle.test.jsx": {
       "kind": "rationale",
       "ref": "veil-cure-2-tie-titles-red-first-2026-12-06"

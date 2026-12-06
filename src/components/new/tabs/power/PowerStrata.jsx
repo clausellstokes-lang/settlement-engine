@@ -286,7 +286,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
   };
 
   return (
-    <Section title={`The Powers (${roster.length})${reader ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} collapsible defaultOpen>
+    <Section title={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`} collapsible defaultOpen>
       {/* Distribution bar — the whole roster by power share (the flat view, demoted to an overview). */}
       <div style={{ display: 'flex', height: 18, overflow: 'hidden', marginBottom: 10, gap: 1 }}>
         {roster.map((r, i) => {
@@ -298,7 +298,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
           const pct = Math.max(0, Math.min(100, Math.round(r.power || 0)));
           const c = FACTION_COLORS[i % FACTION_COLORS.length];
           return (
-            <div key={i} role="img" aria-label={`${r.name}: ${pct} percent (power ${r.power})`}
+            <div key={i} role="img" aria-label={shareKnown(r) ? `${r.name}: ${pct} percent (power ${r.power})` : r.name /* SERVER-VEIL (unit 4): a share not known prints no figure */}
               style={{ flex: Math.max(pct, 1), background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               {pct > 9 && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.white, userSelect: 'none' }}>{pct}</span>}
             </div>
@@ -352,7 +352,7 @@ export function FactionRow({ settlement, r, i, last = false, isExp, onToggle, ro
           </Button>
         )}
         <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 600, color: MUTED, flexShrink: 0 }}>{ARCHETYPE_LABEL[readerChipOf(settlement, r.name, r.archetype, reader)] || 'Other'}</span>
-        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: c, flexShrink: 0, minWidth: 24, textAlign: 'right' }}>{r.power}</span>
+        <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 700, color: c, flexShrink: 0, minWidth: 24, textAlign: 'right' }}>{shareKnown(r) ? r.power : ''}</span>
         {expandable && <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexShrink: 0 }}>{isExp ? '▲' : '▼'}</span>}
       </div>
 
@@ -530,3 +530,14 @@ export function readerChipOf(settlement, name, archetype, reader) {
   return row && isVeiledPower(row) ? printedNameArchetypeOf(name) : archetype;
 }
 import { PRINTED_FIGURE_WORDS } from '../../../../data/printedFigureWords.js'; // FIGURES: the words beside a players' page's shares; at the end, so no cited line moves
+
+/**
+ * SERVER-VEIL (unit 4): is a roster row's share known? Only where its record carries a figure (a save of the old roster shape
+ * carries a word: `domain/factions/powerBands.js :: isOldPowerShape`); a share not known prints no figure, and the roster's
+ * heading says "shares among the powers listed" only where a share is printed.
+ * @param {{ faction?: { power?: unknown } }} r a roster entry @returns {boolean}
+ */
+function shareKnown(r) {
+  const power = r?.faction?.power;
+  return typeof power === 'number' && Number.isFinite(power);
+}
