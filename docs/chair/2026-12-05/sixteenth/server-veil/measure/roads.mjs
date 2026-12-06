@@ -2,6 +2,7 @@
 // reader (authenticated). Run from the ROOT OF THE TREE WHOSE CHAIN IS READ (the harness reads `supabase/migrations` there):
 //   node --import <measure>/env-register.mjs <measure>/roads.mjs <mode> <records-dir> <rows> <upTo|all> <out-file> [hosted|nodefaults]
 //   (hash: SKIP_PER=1 in the environment skips the per-record roads; <rows> may be a slice a:b)
+//   (hash: BLANK_PSEUDONYM=1 also blanks `author_name`, the pseudonym the chain draws on every boot; that one field, nothing else)
 // mode probe:  every road once, a progress line written BEFORE each call (an outer `timeout` names the call that does not end).
 // mode median: every road 3 warm reads, then the median of 21 (ms), one JSON line per road and role.
 // mode hash:   every record on every road as both roles, sha256 of each answer with the clock keys zeroed; one JSON line each.
@@ -65,9 +66,11 @@ const as = async (role, uid, fn) => {
   try { return await fn(); } finally { await db.exec('reset role'); await db.exec("set test.uid = ''"); }
 };
 const ROLES = [['anon', null], ['authenticated', READER]];
+// the single-record roads of probe and median (built there only: a hash slice may hold no record that hides a power)
+const roadsOf = () => {
 const plain = rows.find((x) => !x.hides); const hiding = rows.find((x) => x.hides);
 const hmap = maps.find((m) => m.hides) || maps[0];
-const ROADS = [
+return [
   ['dossier.plain', 'select * from public.get_gallery_dossier($1)', [plain.slug]],
   ['dossier.hiding', 'select * from public.get_gallery_dossier($1)', [hiding.slug]],
   ['link.plain', 'select public.get_unlisted_dossier($1) d', [`${plain.slug}-link`]],
@@ -80,14 +83,16 @@ const ROADS = [
   ['import_dossier.plain', 'select * from public.import_gallery_dossier($1)', [plain.slug]],
   ['import_dossier.hiding', 'select * from public.import_gallery_dossier($1)', [hiding.slug]],
 ];
-const ZERO = new Set(['updatedAt', 'updated_at', 'published_at', 'created_at', 'publishedAt', 'createdAt']);
+};
+const ZERO = new Set(['updatedAt', 'updated_at', 'published_at', 'created_at', 'publishedAt', 'createdAt',
+  ...(process.env.BLANK_PSEUDONYM === '1' ? ['author_name'] : [])]);
 const zero = (v) => (Array.isArray(v) ? v.map(zero) : v && typeof v === 'object'
   ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ZERO.has(k) ? 0 : zero(x)])) : v);
 const sha = (v) => createHash('sha256').update(JSON.stringify(zero(v))).digest('hex').slice(0, 16);
 const call = async (role, uid, sql, args) => as(role, uid, () => q(sql, args));
 if (mode === 'probe' || mode === 'median') {
   // the tile rows as the definer reads them (the replaying role), one road of its own
-  const roads = [['tile_rows(definer)', 'select * from public._gallery_public_tile_rows()', [], { definer: true }], ...ROADS];
+  const roads = [['tile_rows(definer)', 'select * from public._gallery_public_tile_rows()', [], { definer: true }], ...roadsOf()];
   for (const [name, sql, args, opt = {}] of roads) {
     for (const [role, uid0] of opt.definer ? [['postgres', null]] : ROLES) {
       const uid = opt.authUid && role === 'authenticated' ? opt.authUid : uid0;
