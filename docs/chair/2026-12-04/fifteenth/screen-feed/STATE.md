@@ -1,4 +1,4 @@
-# SCREEN-FEED state (SCREEN-FEED 2, seated by the sixteenth chair)
+# SCREEN-FEED state (SCREEN-FEED 2, then SCREEN-FEED 3, seated by the sixteenth chair)
 
 Branch `lane/screen-feed-2026-12-05`. Started at d138b6bcf615 (cut from cc0d8157). Every hour below is from `date -u`.
 The guarantee: every feed a players' audience reads is read as a file made for players reads it, through
@@ -60,16 +60,55 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
 - The owner's-side mutant: shown; accepted.
 - SCREEN-FEED 2 handed over at its context limit; a fresh seat, SCREEN-FEED 3, carries the next steps from this tip.
 
-## Next steps, in order (SCREEN-FEED 3)
-1. Row A: red first on the published snapshot as the gallery's pages print it; the cure in one shared function that the
-   export and the share both call; its mutant; the owner's faces byte-identical (hash harness:
-   `ownerFacesHash.harness.mjs` in this folder, run at cc0d8157 and at the tip).
-2. The census `(f)` committed (`census-f.patch` in this folder, written before the rulings) with row A through the leaf and
-   row B under its own reason, checked in code; count 12.
-3. NAME PER PLACE in the whole-file arm, with its mutant and its pinned list.
-4. Gates, each whole, one at a time, reds by name against cc0d8157: `tests/security`, `tests/lint`, the Letter's tests,
-   the screen's tests.
-5. `SCREEN-FEED BUILT <sha>` with the whole-file arm the only red, by name.
+## SCREEN-FEED 3 (seated 2026-12-06; started at af62a8e0dd20): BUILT, the whole-file arm the only red, by name
+Step 0 (03:04 UTC), CONFIRMED on the start tip: the screen test green 4 of 4; the export test's whole-file arm red and its
+realm-snapshot arm green; with `census-f.patch` applied the census red on exactly its two unruled rows; the predecessor's
+plant for those rows printed what it said.
+
+1. ROW A, BUILT (7b83b69b48). Guarantee: the chronicle a map share publishes is read through the players' feed over the
+   campaign's member records, as the player export's is; the owner's faces never read it.
+   - `src/domain/display/playersChronicleAtRest.js`: the ONE function that reads a realm snapshot's chronicle through
+     `playersFeedAtRest`. `src/lib/worldExport.js` (player variant) and the share both call it; the block moved there
+     unchanged in behaviour. `serializeWorldSnapshotPublic` does not call it (the owner's export reads the serializer).
+   - `src/components/gallery/mapShareSnapshot.js :: mapShareWorldSnapshot`: the snapshot a share publishes, the one call
+     `MapShareEditor.jsx :: buildShareOpts` makes; a test calls it without mounting the editor.
+   - `tests/security/mapShareFeedAtRest.test.jsx`, titled by the guarantee, reads what a gallery page prints (the
+     snapshot through `publishMapParams`, `adaptUnlistedCampaign` and `CampaignPlayerView`): a constructed campaign, the
+     export test's four real campaigns, and the owner's export byte-equal whatever the feed returns. RED 3 of 3 on the
+     start tip with the share's build moved into its file (behaviour unchanged); GREEN 3 of 3 with the cure. CONFIRMED.
+   - Byte-equality, CONFIRMED by hash (`ownerFacesHash.harness.mjs`, plus the player export): the owner's export, the DM
+     letter (both forms) and the owner's book identical at cc0d8157, at the start tip and here; the player export
+     identical to the start tip, on the harness campaign and on the four real campaigns with every hidden name planted.
+   - Mutants, CONFIRMED, each restored by copy-back and compared byte for byte: the share's call dropped reds the new test
+     3 of 3; the export's call dropped reds the realm-snapshot arm. Sweep: #146 follows the moved call, #147 drops the
+     share's call; manifest line for the new test; the sweep itself not run.
+   - A share already stored is not rewritten by anything in this lane (stored rows are the owner's alone).
+2. THE CENSUS (f), COMMITTED (8deee3383e). Through: a call to the players' feed, to `playersChronicleAtRest` (whose own
+   call to the feed is checked), or to the Letter with the member records. The gallery page's chronicle (`lib/gallery.js`)
+   sits under its own reason, checked in code: a page's own event log read through the page's own veil; its strings are
+   held by the veil guard's string scan. Twelve rows pinned (the shared function's file is not a surface row; the share's
+   row is now `mapShareSnapshot.js`). Mutants, CONFIRMED: the share's call dropped, and the page's veil dropped, each red.
+3. NAME PER PLACE, COMMITTED (9e167d832f), in the export test's whole-file arm, a correction of its reading: H is the
+   names hidden on any member; S(i) the exact names member i's record at rest holds as shown, from its house rows and
+   power rows. In member i's own dossier a name of H in S(i) is LISTED (pinned: 2 entries, 14 strings); any other name of
+   H there is a fault; everywhere else in the file any name of H is a fault. The arm stays RED on hidden house names only:
+   before, 17 campaign-name pairs (9 names); after, 15 campaign-name pairs (8 names, every one a house), 0 outside the
+   dossiers. Owed by the projection's cure. Mutant, CONFIRMED: the namesake stamped hidden on the member that shows it, in
+   the record the arm reads S from, reds the arm on that member's dossier in both campaigns; restored byte for byte.
+4. GATES (2026-12-06, each whole, one at a time, through `sh scripts/gate-tail.sh`), reds by name against cc0d8157:
+   | gate | cc0d8157 | here |
+   |---|---|---|
+   | `tests/security` | 2345 passed, 0 red (SCREEN-FEED 2's run) | 2357 passed, 1 red: the export test's whole-file arm (by ruling) |
+   | `tests/lint` | 35 red | the same 35 by name, run at both; none of their messages names a file of this lane |
+   | the Letter's tests, the screen's ui tests, `tests/domain/worldSnapshotPublic.test.js` | - | 63 passed |
+   | `tests/lib` | - | 1895 passed |
+   The domain any-cast ratchet named the new shared function's file in its (already red) messages; its types were made
+   exact (no `any`), and its messages are now identical to cc0d8157's. The four files touched by that change re-run after
+   it: the one red is the whole-file arm; the hashes unchanged.
+5. BYTES (`vite build` at the start tip and here, into scratch; gzip by node's zlib default), raw/gzip. Raw changes in two
+   chunks only: `MapShareEditorOverlay` 22967/8295 -> 24064/8738 (the share's chunk now reads the shared feed);
+   `WorldMap` 84447/29424 -> 84507/29435 (its lazy import's preload list). First paint (index.html's 9 files) raw
+   identical, 1236405. Every other chunk moves only in gzip, by chunk-name hashes. No stored figure refreshed.
 
 ## Measured before the rulings
 - BYTES, MEASURED (2026-12-06 00:3x UTC; `vite build` at cc0d8157 and at this tree into scratch; gzip by node's
@@ -93,4 +132,4 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
   | the screen's ui tests (`tests/ui/dmScreenWizardNewsPrivacy.test.jsx`, `tests/ui/oracleRemoved.test.jsx`) | 3 passed | 3 passed |
   | the Letter's tests (`tests/domain/chroniclersLetter.test.js`, `tests/property/chroniclersLetterGolden.test.js`, `tests/components/chroniclersLetterSpanWords.test.jsx`, `tests/simulation/narrativeParity.test.js`) | 35 passed | 35 passed |
 - ROUTE (the chair, 2026-12-06): reports are this session's final output; public facts go here.
-- NEXT: see "Next steps, in order (SCREEN-FEED 3)" above.
+- NEXT: the chair's rulings on SCREEN-FEED 3's report; the whole-file arm stays red until the projection's cure.
