@@ -47,3 +47,9 @@ Each opens the door by the shared helper (a hoisted switch over `tests/helpers/o
 2. A closed arm for row 12 (`ConfigurationPanel.jsx`'s switch).
 3. The walker's manifest row (a file this lane does not hold) if the chair renames the walker.
 4. Measures B, C, D.
+
+# DOORS 13 — row 12, the walker's name, the gates (STATE)
+
+Seat: DOORS 13, a builder of the sixteenth chair. Branch: `lane/doors-draw-2026-12-06`.
+HEAD at seating: `fc882cc6c24d20af993a8e2bc5efcf109037614d` (DOORS 8's tip fc882cc6c2, CONFIRMED held). Opened: 2026-12-06 23:15 UTC.
+Plants: C-13 onward. Sites table: `tests/helpers/doorSites/customContent.js`.
