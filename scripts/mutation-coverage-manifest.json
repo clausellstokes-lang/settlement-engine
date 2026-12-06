@@ -486,6 +486,10 @@
       "kind": "rationale",
       "rationale": "Deity-panel<->manifest parity pin authored 2026-07-26 by the live deity/capability lane and banked mid-flight at THE BANKING FOLD. Its catching power is the parity diff itself (panel fields vs manifest declarations, both directions). A mutation plant is deferred to that lane's close per the E-A amendment (b0fc33e1): the subject surface is under active edit in this shared tree, and a plant against a moving surface proves nothing durable. Upgrade to kind:mutation at the deity lane's close."
     },
+    "tests/components/doorMounts.walker.test.js": {
+      "kind": "rationale",
+      "rationale": "THE DOORS' walker (the owner's order of 2026-12-06; src/lib/underDevelopment.js). Proven red-first by hand at its build, each plant restored by hash and listed in docs/chair/2026-12-05/sixteenth/doors/STATE.md (D-1 to D-10): a door's mount lost, a closed component's render site that does not ask the registry, the party link's hook keeping the campaign's answer, the Realm pitch unguarded, the registry reading a global. The doors are temporary by the owner's word (each is removed by deleting its name), so a standing sweep plant against a surface meant to be taken down is disproportionate; the behaviour arms beside it (tests/components/underDevelopmentDoors.test.jsx, realmDoorPitch.test.jsx) hold the same faults at render."
+    },
     "tests/components/galleryFilterParity.test.jsx": {
       "kind": "rationale",
       "rationale": "A presentational STRUCTURE-parity pin (owner order 14): it asserts the three gallery tabs' filter panels render through the one shared GalleryFilterShell (bordered aside + Filters header) and that the gold-accent EmptyState renders centered. It has no domain/correctness logic to mutate; the convergence it guards is a render-structure assertion checked by querying the shared shell markers, so a planted source mutation is disproportionate for a three-assertion UI parity pin. The shell's byte-shape is separately lint-guarded (kill-list) and its consumers are compile-checked."

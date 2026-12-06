@@ -16,6 +16,8 @@ import GalleryHubPage from './gallery/GalleryHubPage.jsx';
 import GalleryList from './gallery/GalleryList.jsx';
 import GalleryMaps from './gallery/GalleryMaps.jsx';
 import { useGalleryPageState } from '../hooks/useGalleryPageState.js';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
+import UnderDevelopment from './UnderDevelopment.jsx';
 import Button from './primitives/Button.jsx';
 import PageHeader from './primitives/PageHeader.jsx';
 import Page from './primitives/Page.jsx';
@@ -112,6 +114,11 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     // slug so opening a different dossier clears a stale error.
     // V-25b — the slug resolved to an unlisted CAMPAIGN party link, not a
     // settlement dossier: render its read-only player face.
+    // THE DOOR (lib/underDevelopment.js): while share campaign is closed the party link
+    // shows the two words; the hook kept only the fact that the address is a campaign.
+    if (unlistedCampaign && doorClosed(DOOR.SHARE_CAMPAIGN)) {
+      return <Page><UnderDevelopment door={DOOR.SHARE_CAMPAIGN} /></Page>;
+    }
     if (unlistedCampaign) {
       return (
         <FeatureErrorBoundary
@@ -186,10 +193,16 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
         fallbackTitle={tr('errors.galleryView')}
         resetKeys={[tab]}
       >
+        {/* THE DOORS (lib/underDevelopment.js): a closed tab's body is the two words, and
+            its fetchers are never called because its component is never mounted. */}
         {tab === 'maps' ? (
-          <GalleryMaps onNavigate={onNavigate} />
+          doorClosed(DOOR.SHARE_MAPS)
+            ? <UnderDevelopment door={DOOR.SHARE_MAPS} />
+            : <GalleryMaps onNavigate={onNavigate} />
         ) : tab === 'campaigns' ? (
-          <GalleryCampaigns onNavigate={onNavigate} />
+          doorClosed(DOOR.SHARE_CAMPAIGN)
+            ? <UnderDevelopment door={DOOR.SHARE_CAMPAIGN} />
+            : <GalleryCampaigns onNavigate={onNavigate} />
         ) : (
           <GalleryList
             items={items}

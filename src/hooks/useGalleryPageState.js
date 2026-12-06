@@ -16,6 +16,7 @@ import { navigate } from './useRoute.js';
 import { useStore } from '../store/index.js';
 import { useEnsureSavedSettlementsLoaded } from './useOwnerScopedSaves.js';
 import usePartyLiveRefresh from './usePartyLiveRefresh.js';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
 /** LIVE: the players' page's notice after it took the game master's change in place. */
 export const LIVE_UPDATED_NOTICE = 'Updated just now.';
@@ -224,7 +225,9 @@ export function useGalleryPageState(routeSlug = null) {
       if (!next) {
         const campaign = await fetchUnlistedCampaign(slug);
         if (dossierRequestGenRef.current !== requestGen) return;
-        if (campaign) { setUnlistedCampaign(campaign); setDossier(null); }
+        // THE DOOR (lib/underDevelopment.js): while share campaign is closed, nothing of the
+        // answer is kept but the fact that the address is a campaign.
+        if (campaign) { setUnlistedCampaign(doorClosed(DOOR.SHARE_CAMPAIGN) ? true : campaign); setDossier(null); }
         else { setDossier(null); setDossierError('This settlement is not available.'); }
       } else if (ownsPartyLink(next, useStore.getState().auth?.user?.id, useStore.getState().savedSettlements)) {
         setDossier(null);
