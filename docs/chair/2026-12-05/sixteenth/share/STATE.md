@@ -352,3 +352,67 @@ Guarantee 1 on the constructed trade war (no page names a thing a member's recor
 four pages, parent.
 NAMED, NOT THIS UNIT: the panel's chronicle headlines and the pantheon's deity names are product text
 too; a direct row write could put an id there; the chronicle section is a later lane's, and a deity names no settlement.
+
+## PART 2, THE CURE BY RULE: BUILT 61abc959d3 (CONFIRMED; section written 2026-12-06 19:22 UTC)
+- (a) ONE PREDICATE (`CampaignStatePanel.jsx :: isIdText`): a text is an id, not a name, when it holds a run shaped like
+  a save id's head (eight hex, a hyphen, four hex; any letter case) or a whole token equal to an id the page knows (the
+  members handed in; the snapshot's settlement id fields: a siege's target and coalition, a trade war's buyer and winner,
+  a disposition, a chronicle tick's affected towns, a channel's two ends), read the same way (`idKey`: spaces round it
+  dropped, one letter case). `heldNames` (its hold), `nameFor` and `namesFor` refuse such a text as a name, a field
+  with no id beside it included; a held name is keyed and looked up by `idKey` on both sides. MY JUDGMENT, VETOABLE: the
+  shape is read as "holds an id's head anywhere", not "is exactly an id", so a name holding an id among other words, and
+  a digest cut short inside an id (the maker's 600-character bound), are refused too.
+- (b) ONE HELPER FOR THE STORED DIGEST (`CampaignStatePanel.jsx :: heldDigest`): each whole save id, and each id the page
+  knows as a whole token, is replaced by the name the page holds for it; if the predicate still finds an id, the digest
+  is not printed at all. No splitting into sentences. Both prints read through it: `CampaignPlayerView.jsx` (the names:
+  the snapshot's pairs) and `GalleryCampaigns.jsx`'s opened detail (its members by `memberNamesOf`, which
+  `CampaignWorldView.jsx` now shares, and the snapshot's pairs). The scan in the test holds every rendering file that
+  reads the stored digest's field (its imports aside) to the helper and to no raw print of the field.
+- No stored shape, no server, no printed word changed (the digest's text is the stored text or the same text with names
+  where ids were; the fallbacks "A settlement", "A power", "a market" are the panel's own).
+
+## PART 3, A TRADE WAR, CONSTRUCTED: BUILT in the same test (CONFIRMED; CONSTRUCTED, not a natural run)
+Read first: `tradeWar.js :: evaluateTradeWar` writes `worldState.tradeWarState[<stablePart(buyer)>:<stablePart(commodity)>]
+= { winnerId, incumbentId, buyerId, commodityId, lastFlipTick, updatedTick }`; `warStatus.js :: liveTradeWars` and the
+maker's `publicTradeWars` read an entry with `lastFlipTick` set. CONSTRUCTED on the first seed campaign after its
+fourteen ticks: the buyer member c (the member that hides a power, a house and a person), the winner member a, the
+incumbent member b, the commodity the a-to-c trade channel carries. Run through the overlay ("Share to gallery"), then
+`publishMapParams`, and as a row before the cure; both roads rendered whole. Guarantee 1 (no page names a hidden power,
+house or withheld title, any letter case): holds, parent and cure. Guarantee 3: the trade war chip is titled by the
+members' names on both roads for the cured editor's row; for the row before the cure, by the members' names on the
+gallery and by names or the panel's fallback words on the party link; no save id on any of the four pages (cure).
+
+## THE PROOFS (CONFIRMED unless marked; parent = 3c01ad2452, whose `src` is SHARE 2's 6daeb1ba3b; written 2026-12-06 19:22 UTC)
+| proof | parent | cure 61abc959d3 |
+|---|---|---|
+| `tests/security/mapShareStoredRowNames.test.jsx` (11 tests; the parent read in a detached worktree, the file copied in) | 7 red: a row stored before the cure; the rows no editor makes; the gallery names the digest; the digest helper; the predicate; the scan; guarantee 3 on the trade war. 4 green: the cured editor's rows (the digest as stored), the planted scan, not vacuous, guarantee 1 | 11 of 11 green |
+| the cured editor's pages, by sha256 (5 seed campaigns x 2 roads, the trade war's 2, the two shapes that held: 16 pages) | recorded | 16 of 16 identical |
+| plant #162 (sweep): the party link's digest printed raw | | 4 red (a row stored before the cure, the rows no editor makes, the scan, guarantee 3); restored, sha256 OK; the sweep's perl anchor applied to a copy |
+| plant #163 (by hand): the gallery detail's digest printed raw | | 5 red (the four above and the gallery names the digest); restored, sha256 OK |
+| plant #164 (by hand): the predicate without the id's shape | | 1 red (the digest helper); restored, sha256 OK |
+| plant #165 (by hand): ids read without one letter case | | 2 red (the digest helper, the predicate); restored, sha256 OK |
+| plant #166 (by hand): the digest printed with an id left | | 3 red (a row stored before the cure, the digest helper, guarantee 3); restored, sha256 OK |
+| plant #167 (by hand): a name with no id beside it printed as given | | 1 red (the rows no editor makes); restored, sha256 OK |
+| the files that import a touched file (a scan): `galleryCampaignsTab`, `guidanceRegistry.walker`, `premiumGateSingleSource`, `campaignPanelPrintsNoSaveId`, `ledgerLeakChronicleRoads`, `ledgerLeakCriminalIncomeRoads`, `ledgerLeakPartyAndCampaign`, `mapShareFeedAtRest`, `mapShareStoredRowNames`, `playerFilesAtRest`, `veilMarksPerProducer`, `galleryDetailRestore`; with `mutationCoverageManifest`, `unlistedCampaignAdapter` | | 14 files, 130 of 132 green; red: `playerFilesAtRest` arm (f) (`composers.js`, known: another lane cures), `mutationCoverageManifest` TOTALITY (the figures lane's two files, known) |
+| eslint on the five touched source and test files | | 0 errors (2 warnings, `GalleryCampaigns.jsx`'s own, on lines not touched) |
+
+THE GATES, each through `scripts/gate-tail.sh` to its own log, on 61abc959d3's tree:
+| gate | files / tests | red, by name | on the parent |
+|---|---|---|---|
+| tests/security (18:34-18:59 UTC) | 205 / 2,615 (1 skipped): 2 red | `playerFilesAtRest` arm (f); `mapShareSnapshotWithholds` PLANTED: a 20-second timeout under the whole directory's load | arm (f): red there (SHARE 2's unit C; known). `mapShareSnapshotWithholds`: green on SHARE 2's run; it imports no touched file; re-run alone at the tip 19:20-19:22: 4 of 4 green. A timeout, not the cure's |
+| tests/lint (18:59-19:20 UTC) | 240 / 3,473: 11 files, 22 tests red | `ledgerCitationIntegrity`, `mutationCoverageManifest` (TOTALITY: the figures lane's two files), `observedShapeReaders.walker` (3), `proseComposed.walker`, `proseCorpusBytes` (2), `proseWiringCensus.walker` (9), `ruinFilterRoster.walker`, `siteCoherenceRatchet`, `sovereigntyLightingContract.walker`, `tuningRegister.walker` (2), `writerReach.walker` | each red on the base, the same count (SHARE 2's unit C list, its own anchor red cured since); none names a touched file |
+NOT RUN: tests/components, tests/domain, tests/ops, the mutation sweep whole (its new plant #162 executed by hand). No stored
+figure re-recorded; none rose. No printed word changed.
+
+WHAT CHANGED, FILE BY FILE (61abc959d3): `src/components/gallery/CampaignStatePanel.jsx` (`isIdText`, `idKey`, `heldNames`
+returning the known ids beside the names, `nameFor`, `namesFor`, `memberNamesOf`, `heldDigest`); `CampaignPlayerView.jsx`
+and `GalleryCampaigns.jsx` (the stored digest through `heldDigest`); `CampaignWorldView.jsx` (`memberNamesOf`, no
+behaviour change); `tests/security/mapShareStoredRowNames.test.jsx` (new); `scripts/mutation-sweep.sh` (#162;
+`MUTATED_FILES` gains the player view); `scripts/mutation-coverage-manifest.json` (one entry).
+
+FOR THE CHAIR: commit aad4d417ed (pushed, then repaired by 3c01ad2452 within minutes) carried in its STATE diff, by
+place and road, which stored shapes did not hold on the parent: a breach of rule 13 by this seat, named in the final
+message; only a history rewrite (the owner's) removes it.
+
+## THE SEAT'S END (SHARE 3)
+BUILT: part 1 (aad4d417ed, kept to form 3c01ad2452); parts 2 and 3 (61abc959d3); this STATE. Next: none of this seat's.
