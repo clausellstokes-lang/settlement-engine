@@ -3784,3 +3784,8 @@ background of what the text is in front of".
   answer over the shown houses; a value made from the influence figures joins their named limit). FEED-CURE 7 was seated
   at 23:30 UTC (session_01ACmDYXj45XaqmeBwso6oYS, the same lane from 267f969bba): H4, the registers, the gates. Part S
   (the plants as sweep entries) and part W (the walkers' rule) go to the seat after it.
+- **W-165 THE OWNER PAUSED EVERYTHING (23:40 UTC).** His words: "take the time to pause everything and push and save progress
+  where they are at, we are at 95% weekly usage". The chair relayed the order to the ten seats at work; each wrote what
+  is left in its STATE, committed, and pushed its own branch with `STOP PAUSED` at the head of its subject (all ten
+  read on GitHub). The paused tips and what each left are in `PICK-UP-HERE.md`, block "PAUSED BY THE OWNER". The
+  watcher is stopped. Nothing is seated. The private hand-over is written through part 17v and sent.

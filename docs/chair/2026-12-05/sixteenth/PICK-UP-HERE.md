@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 23:19 UTC)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 23:40 UTC, AT THE OWNER'S PAUSE)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -11,7 +11,7 @@ rules on each step.
    `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-126 and after, on this
    branch, `lane/chair-2026-11-08`). Section 1 of that record holds the owner's words that govern.
 2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair, which he was sent in chat (its last
-   section is 17, ending at part 17u; he was sent the copy through 17u at about 23:19 UTC). It holds what a public file must not say (rule 13): the readers' findings by path and example,
+   section is 17, ending at part 17v; he was sent the copy through 17v at about 23:40 UTC). It holds what a public file must not say (rule 13): the readers' findings by path and example,
    the legal read's rows that go by message with the chair's ruling on each, and the prompt of the seat
    SERVER-VEIL. Do not paste it into any file that is pushed.
 3. The seats of this account are gone for you. Their work is on the branches in the table below, each with its
@@ -21,6 +21,30 @@ rules on each step.
    grant). What stays his alone is in the last section here.
 
 ## Where the release stands
+
+### PAUSED BY THE OWNER AT 23:40 UTC ON 2026-12-06 (W-165). THIS BLOCK HOLDS OVER EVERY BLOCK BELOW.
+
+The owner's order, verbatim: "take the time to pause everything and push and save progress where they are at, we are
+at 95% weekly usage". Every seat was told to stop, write what is left in its STATE, commit and push its own branch once.
+ALL TEN DID; each tip below was read on GitHub at the pause and its subject starts `... STOP PAUSED`. No seat is at work.
+JOINER 8 was idle and was not touched. The record's last push before this one: a2be80ded1 (W-164).
+
+| seat | branch | paused tip | what is left (its STATE says it whole) |
+|---|---|---|---|
+| ENGINE-CURE 2 | `lane/engine-cure-2026-12-06` | 88d7ad9af4 | parts A to D done; part E (the gates) left, its commands in STATE; part A's measure to be ruled |
+| DOORS 12 | `lane/doors-cures-2026-12-06` | 9383e70c8c | the per-site contrast table recorded; part 9 (the gates) unfinished; the pictures and colours to be viewed and ruled |
+| DOORS 11 | `lane/doors-2026-12-06` | 0d894f3867 | parts 1 to 5 built; part 6 (the end-to-end specs) not started; part 7 (the gates) partial |
+| DOORS 10 | `lane/doors-guide-2026-12-06` | e9142f83fb | rows 20, 4, 50, 51 built; contrast measured; one anchor cure unfinished; its pictures to be viewed |
+| DOORS 9 | `lane/doors-works-2026-12-06` | f67d36ac37 | parts 1 to 5 built; the gates stopped at `tests/store`; its pictures to be viewed |
+| DOORS 13 | `lane/doors-draw-2026-12-06` | 87863c1aab | row 12's arms and the walker's name built; the gates stopped at the pins |
+| SERVER-VEIL 8 | `lane/server-veil-2026-12-06` | 95d8069f40 | steps 3 and 5 built and proven; L's and K's byte identity, the medians and the gates left |
+| READER CLOSE 17 | `lane/reader-close-n-2026-12-06` | f31695be17 | R18 not ruled: records made, roads measured on three trees, not yet read |
+| SITE-WORDS 9 | `lane/site-words-9-2026-12-06` | ad3f59d345 | part 1 (the Library's rest) done; part 2 (the frame) unfinished, notes in STATE-9 |
+| FEED-CURE 7 | `lane/feed-cure-2026-12-06` | 9da72605bf | H4's makers read (each value a named limit, by its STATE); the guard's measure, the registers and the gates left |
+
+TO RESUME (a new chair, after the owner's word and the weekly reset at 23:00 UTC on 2026-12-12): read each branch's
+STATE at its paused tip; seat ONE successor per branch from that tip, with the part left; rule what each closed seat
+built (the rulings W-159 to W-164 stand). The private hand-over is written through part 17v and sent to the owner.
 
 ### THE STATE AT 23:19 UTC ON 2026-12-06 (W-136 to W-163). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
 
