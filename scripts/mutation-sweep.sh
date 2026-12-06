@@ -1999,12 +1999,11 @@ check_caught "site-defects-a/the account page names its subscription section one
 
 # SITE-DEFECTS A, P30. CREATE AND THE SIGN-IN FAMILY ARE TITLED BY THEIR OWN HEADINGS (the sixteenth chair's
 #      site-defects lane A, 2026-12-06). Create goes back to the bare site name, and /confirm-email stops naming its
-#      confirmed state to lib/seo.js; tests/ui/routeTitleContract.test.jsx must red on each.
+#      confirmed state to lib/seo.js; tests/ui/routeTitleContract.test.jsx must red on each. The manifest joins one
+#      label per test file, so the sweep keeps the routing-table plant; the confirm-email plant's figures are in STATE-A.
 #      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row for both plants' figures.
 perl -0pi -e "s/  if \(!r\) return SITE_NAME;/  if (!r || view === DEFAULT_VIEW) return SITE_NAME;/" src/lib/routes.js
 check_caught "site-defects-a/create is titled by its own heading" src/lib/routes.js "npx vitest run tests/ui/routeTitleContract.test.jsx --no-file-parallelism" "the title is the heading Create prints"
-perl -0pi -e "s/    setViewStateTitle\('confirm-email', confirmed \? t\('auth\.confirm\.title'\) : null\);/    void confirmed;/" src/components/auth/ConfirmEmailPage.jsx
-check_caught "site-defects-a/a confirmed link is titled by its heading" src/components/auth/ConfirmEmailPage.jsx "npx vitest run tests/ui/routeTitleContract.test.jsx --no-file-parallelism" "a confirmed link is titled by its heading, \"Email confirmed\""
 
 # SITE-DEFECTS A, P30. THE ACCOUNT PAGE IS TITLED BY THE SECTION IT SHOWS (the sixteenth chair's site-defects
 #      lane A, 2026-12-06). The page stops naming its section to lib/seo.js, so every section reads "Account" again;
