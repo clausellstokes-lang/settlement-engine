@@ -159,6 +159,7 @@ MUTATED_FILES=(
   src/generators/economy/economicState.js
   src/copy/pricingPage.js
   src/components/legal/LegalPage.jsx
+  src/components/gallery/GalleryList.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1915,6 +1916,13 @@ check_caught "site-defects-c/P10 Pricing sells the living realm as the code runs
 #      restored byte-identically => 4 passed.
 perl -0pi -e 's/<a href=\{href\} style=\{\{ color: BODY, /<a href={href} style={{ /' src/components/legal/LegalPage.jsx
 check_caught "site-defects-c/P1 links on Terms and Privacy are the body ink, underlined" src/components/legal/LegalPage.jsx "npx vitest run tests/design/legalLinkInk.test.jsx --no-file-parallelism" "Terms: every link draws in the body ink with an underline"
+
+# 151. THE GALLERY SEARCH BOX COMES FIRST IN THE KEYBOARD ORDER (SITE-DEFECTS C, P11, the sixteenth chair, 2026-12-06).
+#      The filter sidebar is written before the search strip again; tests/design/galleryFocusOrder.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 4 passed; planted => 2 red, 2 passed, title_matches=1;
+#      restored byte-identically => 4 passed.
+perl -0pi -e 's/(        <GalleryTopbar\n.*?\/>\n)(        <GallerySidebar\n.*?\/>\n)/$2$1/s' src/components/gallery/GalleryList.jsx
+check_caught "site-defects-c/P11 the Gallery search box comes first in the keyboard order" src/components/gallery/GalleryList.jsx "npx vitest run tests/design/galleryFocusOrder.test.jsx --no-file-parallelism" "the search box is the first stop of the Settlements tab, before any filter"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

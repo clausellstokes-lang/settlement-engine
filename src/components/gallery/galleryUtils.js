@@ -28,7 +28,16 @@ export const REPORT_REASON_OPTIONS = [
 export const GALLERY_RESPONSIVE_CSS = `
   .gallery-main-layout {
     grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "side top" "side main";
   }
+
+  /* The search strip is written FIRST in each tab (P11, 2026-12-06: it was keyboard
+     stop 53 of 86, after every filter) and set back in its place by area, so the
+     page looks as it did and the keyboard reaches the search box first. */
+  .gallery-main-layout > .gallery-topbar { grid-area: top; }
+  .gallery-main-layout > main { grid-area: main; }
+  .gallery-main-layout > :not(.gallery-topbar):not(main) { grid-area: side; }
 
   .gallery-sidebar-panel {
     position: sticky;
@@ -57,6 +66,11 @@ export const GALLERY_RESPONSIVE_CSS = `
 
     .gallery-sidebar-panel {
       position: static;
+    }
+
+    .gallery-main-layout {
+      grid-template-rows: auto;
+      grid-template-areas: "top" "side" "main";
     }
   }
 
