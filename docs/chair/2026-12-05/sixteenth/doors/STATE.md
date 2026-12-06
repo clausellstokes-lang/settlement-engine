@@ -50,3 +50,8 @@ RED-FIRST PLANTS (each planted, the arm run, the file restored by sha256 — CON
 
 ## NOT DONE
 Pictures; the in-browser contrast measurement; G3's runs; G5; tests/lint and tests/security whole; the build and its size gate; tests/ui, tests/hooks re-cast reads (`tests/ui/compendium*`, `tests/ui/customContentRestore`, `tests/hooks/*Gallery*` are the likely re-casts).
+
+## THE CHAIR'S TWO MESSAGES (read 21:24 UTC)
+- The registry now names, beside each door, what is owed before it reopens (the chair's words, verbatim).
+- G2 CONFIRMED by two searches: the three share calls are made only from `src/components/gallery/MapShareEditor.jsx`; `MapShareEditorOverlay` mounts it and `WorldMap.jsx` mounts the overlay.
+- PART 1b (the take-down on the Account page): NOT STARTED. This seat is at its context limit; the part is left whole for a successor.

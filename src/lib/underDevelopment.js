@@ -36,9 +36,13 @@ export const DOOR = Object.freeze({
  * @type {readonly string[]}
  */
 export const CLOSED_DOORS = Object.freeze([
+  // Owed before this door reopens: the host's map setting (the owner's), and the chair's ruling on where a share is taken down.
   DOOR.REALM,
+  // Owed before this door reopens: nothing recorded.
   DOOR.CUSTOM_CONTENT,
+  // Owed before this door reopens: the map share's amend (the chair's record W-125; lane/share-2026-12-06, left unfinished at 52cb3a959d by the owner's order of 2026-12-06).
   DOOR.SHARE_MAPS,
+  // Owed before this door reopens: the map share's amend (the chair's record W-125; lane/share-2026-12-06, left unfinished at 52cb3a959d by the owner's order of 2026-12-06).
   DOOR.SHARE_CAMPAIGN,
 ]);
 
