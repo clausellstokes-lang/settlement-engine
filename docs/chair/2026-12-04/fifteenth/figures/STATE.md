@@ -66,5 +66,23 @@ executed in this seat; UNVERIFIED otherwise. Every gate below was read through `
 ## Not built, by order
 The old save shape (`powerBands.js :: isOldPowerShape`) passes as stored: an open item with the owner.
 
+## The chair's ruling SENTENCE FOLLOWS THE FIGURE (02:36 UTC on 2026-12-06), terms in progress
+- Term 1 (the income-mix sentence): not a defect, nothing cured; 15 of 600 towns, stamped Economics only, go to the owner
+  as a named consequence. The pin over the 600 births: NOT YET BUILT.
+- Term 2 (a roster with no figure): STOPPED, a finding (CONFIRMED by execution). A minimal hand-built town whose powers
+  carry no figure gives, on both page states, byte for byte the page of the same town with an empty roster. A BORN town
+  (figures-town-0) with `power` removed from every row does so unstamped, but NOT stamped: the stamp is composed from the
+  owner's record, and its Traditions block still names powers as keepers ("It falls to the Town Council"; "falls to the
+  Religious Authorities"), word for word the full roster's stamp, while the page prints no power. Nothing veiled is
+  involved (the powers are silent for want of a figure, not hidden). No arm built; the chair's word is awaited.
+- Term 3 (the tuning ceiling): no true home for either constant. P2 counts `src/domain` and `src/generators` and exempts
+  no file or form for a numeric law stamp (`densityLaw.js`'s `DEFAULT_DENSITY_LAW_VERSION = 1` is counted; `seatLaw.js`'s
+  list form is only unmatched by the pattern, and moving to it would be dodging the count); no constant in the tree means
+  the whole of a percentage. Both stay, NAMED for the owner's door at the join: 541 -> 543 (`WHOLE`, `PUBLIC_PROSE_LAW`).
+- Term 4 (the prose-numerics fall): banked by the baseline's own door in 83b9266b91: 183 -> 182, percentToken 43 -> 42,
+  the one removed row reviewed, 15 pure line re-addresses (identical on e32398b093), none added; the +1 arm re-pointed
+  (183 exceeds 182); a planted +1 leak in src reds three arms; `tests/lint/proseNumerics.test.js` 29 of 29 green.
+- Term 5: writerReach's export path, the estate file count and the first-paint bytes stay NAMED (above).
+
 ## Next
-The chair's ruling on the income-mix sentence (item 1); then FIGURES BUILT.
+The chair's word on term 2; then term 1's pin; then `tests/security` and `tests/lint` whole; then FIGURES BUILT.
