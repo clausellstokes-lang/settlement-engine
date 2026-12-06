@@ -35,6 +35,15 @@ import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import { proseFontSize } from '../../design/proseScale.js';
 
+// THE EMPTY TABLE'S SENTENCE, KEPT WHOLE (site defects B, the sixteenth chair's ruling on
+// P28's walker red): the sentence is one literal, so tests/lint/presumedThings.walker.test.js
+// reads it as it always did, and it is split around the words that become the link, the
+// house's pattern for one string with an element inside it (components/edit/FreeField.jsx,
+// `t('edit.field.uncovered').split('{chars}')`). The link's words are the sentence's own.
+const EMPTY_LINE = 'Open a settlement from your library to set the table: its dossier, its ledger, and its auspices will gather here.';
+const LIBRARY_WORDS = 'your library';
+const [EMPTY_BEFORE, EMPTY_AFTER] = EMPTY_LINE.split(LIBRARY_WORDS);
+
 const AUDIENCE_OPTIONS = [
   { id: 'dm', label: 'DM view' },
   { id: 'player', label: 'Player view' },
@@ -93,7 +102,7 @@ export default function DmScreen() {
               no way there. "your library" is the link, no word added, in the paragraph's own
               ink and underlined; a plain click navigates in place. */}
           <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: 0 }}>
-            Open a settlement from{' '}
+            {EMPTY_BEFORE}
             <a
               href={viewToPath('settlements')}
               onClick={(e) => {
@@ -103,9 +112,9 @@ export default function DmScreen() {
               }}
               style={{ color: 'inherit', textDecoration: 'underline' }}
             >
-              your library
-            </a>{' '}
-            to set the table: its dossier, its ledger, and its auspices will gather here.
+              {LIBRARY_WORDS}
+            </a>
+            {EMPTY_AFTER}
           </p>
         </Card>
       )}
