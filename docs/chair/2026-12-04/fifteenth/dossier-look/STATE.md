@@ -147,7 +147,78 @@ the city's three cases CONFIRMED in the fixture, which was captured from the liv
 Who speaks on a person card: `domain/voices/cardsOf.js` ("its own people first, then anyone"); whether anyone else ever
 speaks on a person card was not measured beyond the fixture (3 of 3 own). PLAUSIBLE, not CONFIRMED.
 
-## GATES: tests/design whole (CONFIRMED, 08:33 UTC, at 1fe2a4d021): 23 files, 270 green (266 + the four new laws). tests/lint whole: RUNNING at this commit (started Sun Dec  6 08:37:16 UTC 2026); its reds by name follow in the next commit.
+## THE CHAIR'S THIRD MESSAGE (08:50 UTC): ONE NAME accepted; units 4, 5, 6
+### UNIT 4, THE LIST ON THE TWO LONGEST TABS (CONFIRMED, 143b8f1bc6)
+- People: where a tab has fewer than four section heads and four or more group labels, the list takes the group labels
+  (`LookSectionList :: groupsOf`, read from the page's markup; each entry the label's words without its count). The city:
+  1 head, 7 groups: "Merchant Guilds", "Religious Authorities", "Thieves' Guild", "Merchant Guild Council", "The Commercial
+  Circle", "Unranked members", "In no power" (the printed labels' own words; no new word). The thorp: 1 and 1, no list.
+  Addresses `people-group-<slug>` on People's own group wrapper (the kit's GroupLabel untouched). No players' People page
+  exists (the live players' page prints the groups; the fixture holds the owner's outline only): R2 on groups is untested.
+- Institutions, MEASURED, NOTHING BUILT: the live tab prints ONE group heading, "The fabric of the place"
+  (`InstitutionsTab.jsx`, `institutions-fabric-heading`), for the owner and for players alike, and no category heads by
+  design ("No category cards: the Services tab already groups by service category"); its houses are sorted by category,
+  then by name, and each card prints its category word beside the kind. The record's grouping (`inst.category`, the
+  frozen owner records): CITY 73 houses: Economy 24, Crafts 20, Infrastructure 6, Religious 4, Defense 4, Adventuring 4,
+  Criminal 4, Magic 3, Government 2, Entertainment 2 (10 categories); THORP 6: Economy 2, Infrastructure 2, Crafts 1,
+  Religious 1 (4). For the chair to rule; the category words would be heads the live tab does not print.
+- RED on ec25841063: 9 of 12; green after. Pictures LOOKED AT: desk 1440 mid-scroll, the list of seven pinned at 40.8 px,
+  "Unranked members" marked; phone 390: the row at 252.7, docked at 23.4, a jump to "The Commercial Circle" lands at 87.5
+  under the row's foot 75.4, focused, the row names it. Heights (1440 / 390): F3 People city 6.56 / 9.22 (the shown S5
+  page 6.02 / 8.80: the frame adds the rest), thorp 1.19 / 1.32; no sideways scroll.
+
+### UNIT 5, ONE FORM FOR A LABEL ON A CARD: MEASURED AND PROPOSED, NOT BUILT (this seat's context is at its limit)
+Every capitals label on the look pages (city + thorp, owner's), by component, colon or not:
+| Component | With a colon | Without |
+|---|---|---|
+| People rows (`.lk-entry__label`, LookPeople from the live card's runs) | Secret 64, Temperament 42 and Flaw 41 (the colon its own run), Constraint 5 | Wants 64, How they deal 64, Disposition 42, Standing 6, Hidden allegiance 4 |
+| Institutions rows | Connection: 64 + 1 | Backs 72 + 3, Services 72 + 5 |
+| F2 ledger entries | Via: 7 (the service economy) | Via 31, Outputs 29, From 11 (the flows); players' the same less one |
+| History founding (field list) | Founded by 2, Early trial 2, How survived 2, Origin 1 (S4 and F1) | — |
+| Rolls and the ledger's field list | — | Exports, Imports, Produced locally, Criminal supply chains, Trade |
+The look prints each as the LIVE card does: `npcComponents.jsx` writes "Secret: " and the trait chips with their colon,
+the rows of wants and dealing without; `InstitutionsTab.jsx` writes "Connection:"; `EconomicsTab.jsx` "Via:" in the
+service economy. PROPOSED: no colon after a capitals label anywhere on a card. It changes no word (punctuation only), but
+on the live product it is a change to those live components, and "Connection:" IS THE OWNER'S OWN WORD (ruled 2026-11-09,
+"Actually rather than contact… 'Connection:'"): the proposal keeps "Connection:" unless he says otherwise. On the look,
+the cure is sample-side (LookPeople drops the label's colon and its colon run; LookHistory's founding labels; the
+ledger's "Via:" is the twin's line and would wait for the live tab). Old -> new: "Flaw: vain" -> "Flaw vain"; "Secret:
+Has been …" -> "Secret Has been …"; "Constraint: …" -> "Constraint …"; "Temperament: loyal" -> "Temperament loyal";
+"Founded by: …" -> "Founded by …"; "Via: Wizard's tower …" -> "Via Wizard's tower …". Owed to the next seat.
+
+### UNIT 6, PREPARED, NOT BUILT (the chair sends the word)
+Where each cut goes in the look's code: kind 2 and kind 3 in `LookPeople.jsx :: personOf` (the card's items; the head's
+standing is `standing`, the row is the item labelled "Standing"; Temperament/Disposition are two items); kind 4 in the
+twin `proving/EconomicsLedger.jsx :: LedgerFlows` (the `Contributes to` line, where `incomeDisplayName(incomeEntry)`
+equals the card's shown name) or, sample-side only, not at all (the twin mirrors the live tab: the chair's word on which).
+Kind 2, the five Standing rows (and the thorp's one), old -> new:
+| Card | Old | New |
+|---|---|---|
+| Trebonianus Celer | Standing first of Merchant Guilds, the strongest power here | Standing the strongest power here |
+| Floria Opimius | Standing first of Religious Authorities, the second strongest power here | Standing the second strongest power here |
+| Severus Scaeva | Standing first of Thieves' Guild, the third strongest power here | Standing the third strongest power here |
+| Vergilius Tacitus | Standing first of Merchant Guild Council, one of the lesser powers here | Standing one of the lesser powers here |
+| Cassius Metellus | Standing first of The Commercial Circle, the weakest power here | Standing the weakest power here |
+| Emilia Sidorov (thorp) | Standing first of Elder Council, the only power here | Standing the only power here |
+No row is left empty on these pages. Kind 3: 41 city cards + 1 thorp lose "Disposition <word>"; none differs. Kind 4:
+1 card per city page ("Contributes to Spellcasting Services, 3% of income" -> "Contributes 3% of income").
+
+## GATES (CONFIRMED, through scripts/gate-tail.sh, one heavy run at a time)
+- tests/design whole: 23 files, 270 green at 1fe2a4d021 (08:33 UTC); again at 143b8f1bc6 (08:59 UTC) with the walkers below.
+- tests/lint whole (08:34-08:57 UTC, started at 1fe2a4d021; unit 4's edits landed in the tree during the run): 239 files,
+  18 red, 221 green; 38 red tests, 3,446 green. THE 18 ARE THE FOUNDATION'S 18 BY NAME (domainAnyCastBaseline, factLayers,
+  mutationCoverageManifest, negativeAssertionAnchor, observedShapeReaders, proseComposed, proseCorpusBytes, proseNumerics,
+  proseWiringCensus, ruinFilterRoster, samenessCensus, siteCoherenceRatchet, sovereigntyLightingContract, stablePickIds,
+  tradeListWriters, tuningRegister, wiringCensusDeclared, writerReach); 38 red tests as at the start of this lane.
+  proseNumerics names two look rows (LookPeople.jsx line 86 `{p.standing}`, Devices.jsx line 94): both stand where they
+  stood at 27edb72ae0, not this seat's. Re-run at 143b8f1bc6: presumedThings green (an index word of mine, "docks", was
+  read as a thing: reworded, no row); mutationCoverageManifest red on the foundation's seven files only (my plant 146's meta
+  entry and plant 144's re-aim pass the join); negativeAssertionAnchor its two foundation reds, none of my files.
+- STORED FIGURES, NAMED, NOT RE-RECORDED: the estate file count stands at 4,046 against the pinned 3,996 (no new test file
+  this lane; the two new F3 pages per tab are docs); it goes to the owner's signing at the look's join (B6). No register,
+  ceiling or golden moved. Plant 144's and the sweep's recorded counts were rewritten for the new code (clean 12).
+- NEXT: unit 5's build (owed, proposal above); unit 6 on the chair's word; the Institutions grouping on the chair's
+  ruling. The switch and debts B4 to B7 stay named and untouched.
 
 ---
 
