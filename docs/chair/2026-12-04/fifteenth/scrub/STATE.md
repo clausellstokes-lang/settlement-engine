@@ -50,5 +50,24 @@ frames/s), not inside the 250 ms first-frame fade the item-1 cure touches. Cause
 The report to the chair was REFUSED by the platform (send_message: elevated_session_untrusted_device); the
 text was given to the owner in this session. Open for the chair: does the tip stand; bisect P vs tip?
 
+## Item 3 — at 10 and 25 Mbps, does the film itself show again, and when (MEASURED on the tip)
+Tip build (P + cure), cold, throttled from page load (CONFIRMED, 2026-12-05 23:43 – 2026-12-06 01:46 UTC).
+| line | realm first frame inside the reveal | film covers the stills | film moves |
+|---|---|---|---|
+| 25 Mbps at once (30) | 23/30, med 6282 ms | 22/30, from med 6568 ms (4369–7234) | 0/30 |
+| 25 Mbps 8 s think (30) | 21/30, med 6600 ms | 18/30, from med 6826 ms (5934–7357) | 0/30 |
+| 10 Mbps at once (30) | 0/30 | 0/30 | 0/30 |
+| 10 Mbps 8 s think (30) | 0/30 | 0/30 | 0/30 |
+FINDING (25 Mbps): where the film covers the stills it is its FIRST frame, frozen, for the reveal's last
+~1.2–1.9 s: the chase has already seeked toward the end of a file that has not arrived (readyState 1,
+seeking, held at frame 0; pixels steady across 600 ms in every shot run). Not cured: no rule for it.
+10 Mbps: stills from the first sample in 28/30 (at once) and 29/30 (think), no blank after, film never.
+
+Table lines on the tip, pressed at once (15 cold runs each): fast 3G picture at first sample 15/15 (worst
+45 ms), film 0; 1.5 Mbps 0/15 at first sample, first picture med 3743 ms (worst 3816), no blank after,
+film 0; phone (no throttle; coarse pointer, no film by law) 11/15 at first sample (worst 58 ms), film 0.
+Item 5 is NOT triggered: the cure changes nothing a pressed-at-once slow line shows (ink never rises at
+fast 3G or 1.5 Mbps; 1.5 Mbps first picture med 3743 ms vs P's stored 3708).
+
 ## Next
-Item 3: 10 and 25 Mbps — does the film itself show again, and when. Then item 4, the gates.
+Item 4: the gates whole on the tip, by name against base e0af05d0ae4e; production bytes.
