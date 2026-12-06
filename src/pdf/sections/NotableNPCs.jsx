@@ -354,7 +354,7 @@ function CompactGrid({ items, index, voices = null }) {
   return (
     <View>
       {rows.map((pair, ri) => (
-        <View key={`cg-${ri}`} style={{ flexDirection: 'row', marginBottom: 4 }}>
+        <View key={`cg-${ri}`} style={{ flexDirection: 'row', marginBottom: 4 }} wrap={false}>
           <View style={{ flex: 1, marginRight: 5 }}>
             {pair[0] && <CompactCard npc={pair[0]} index={index} voices={voices} />}
           </View>

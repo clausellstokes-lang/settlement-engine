@@ -164,7 +164,7 @@ function CategoryGrid({ items, catKey, entityIndex, servicesByHouse, backsByHous
   return (
     <View>
       {rows.map((pair, ri) => (
-        <View key={`r-${catKey}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3 }}>
+        <View key={`r-${catKey}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3 }} wrap={false}>
           <View style={{ flex: 1, marginRight: 4 }}>
             {pair[0] && <InstitutionCard inst={pair[0]} idx={`${catKey}-${ri}-a`} entityIndex={entityIndex} services={servicesByHouse?.get(pair[0].name)} backs={backsByHouse?.get(institutionDisplayName(pair[0]))} town={town} raw={rawById?.get(pair[0].id)} voices={voices} />}
           </View>
