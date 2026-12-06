@@ -202,14 +202,34 @@ const ARMS = {
   },
 };
 
+/**
+ * Readers that print no page: each is listed with the file arms that hold it (THE FOURTH JOIN, 2026-12-06, the chair's ruling:
+ * the census lists every reader with the arm that holds it, wherever that arm lives). PLAYER-FILES' realm feed in a file made
+ * for players drops a line naming a house the veil hides whole through `veilChronicle`; with that one call hidden, both arms
+ * below red (the join's record holds the proof).
+ */
+const FILE_ARMS = Object.freeze({
+  'src/domain/display/playersFeedAtRest.js :: playersFeedAtRest → veilChronicle': Object.freeze([
+    'tests/security/playerBookFeedAtRest.test.js',
+    'tests/security/playerExportFeedAtRest.test.js',
+  ]),
+});
+
 describe('A. every reader of the veil\'s marks under src has an arm', () => {
   it('the accessors: the two mark maps and every exported function that reads one', () => {
     expect(markAccessors()).toEqual({ maps: ['VEILED_GROUPINGS', 'VEILED_HOUSES'], readers: ['isVeiled', 'veilChronicle', 'veilGroupingsOf'] });
   });
   it('the census: every call of an accessor in src code is a reader with an arm here (count pinned)', () => {
     const census = readerCensus(markAccessors().readers);
-    expect(census).toEqual(Object.keys(ARMS).sort());
-    expect(census).toHaveLength(2);
+    expect(census).toEqual([...Object.keys(ARMS), ...Object.keys(FILE_ARMS)].sort());
+    expect(census).toHaveLength(3);
+  });
+  it('every reader listed with file arms is held by files that exist and read that reader\'s module', () => {
+    for (const [reader, files] of Object.entries(FILE_ARMS)) {
+      const module = reader.split(' :: ')[0].replace(/^src\//, '');
+      expect(files.length).toBeGreaterThan(0);
+      for (const file of files) expect(readFileSync(join(ROOT, file), 'utf8'), `${file} reads ${module}`).toContain(module);
+    }
   });
   it('the census reads code, not prose: an accessor named in a comment or a string is not a reader', () => {
     const src = "// isVeiled(r, 'x')\nconst a = 'veilChronicle(x)';\nexport function f(r) { return isVeiled(r, 'b'); }\n";
@@ -246,7 +266,9 @@ describe('B. what the owner\'s veil hides by mark is not printed on the players\
 
 describe('D. where a reader is not reached from a rendered page', () => {
   it('every reader renders on the page at rest and on a gallery share; the chronicle\'s reader alone is not reached on the party link, which serves no chronicle', async () => {
-    expect(Object.keys(ARMS)).toHaveLength(readerCensus(markAccessors().readers).length);
+    expect(Object.keys(ARMS).length + Object.keys(FILE_ARMS).length).toBe(readerCensus(markAccessors().readers).length);
+    // A reader listed with file arms prints no page, so no road reaches it: it is held by its files, above.
+    expect(Object.keys(FILE_ARMS)).toEqual(['src/domain/display/playersFeedAtRest.js :: playersFeedAtRest → veilChronicle']);
     const skipped = Object.entries(ARMS).flatMap(([reader, arm]) => Object.keys(ROADS).filter((r) => arm.roads && !arm.roads(r)).map((r) => `${reader} @ ${r}`));
     expect(skipped).toEqual(['src/lib/gallery.js :: sanitizeDossier → veilChronicle @ the party link (lib/gallery.js :: fetchPublicDossier, unlisted)']);
     const link = await ROADS['the party link (lib/gallery.js :: fetchPublicDossier, unlisted)'](STATES.born);
