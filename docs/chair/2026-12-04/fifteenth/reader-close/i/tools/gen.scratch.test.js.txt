@@ -1,0 +1,81 @@
+/** RC12 generator (scratch only): campaigns on my own seeds (rc12-*), every tier, 3 or 4 members, run 14 months. Env RC12_OUT, RC12_FROM, RC12_TO. */
+import { test } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from '../../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../../src/components/new/publicProseCompose.js';
+import { hiddenPowerNamesOf } from '../../../src/domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../../../src/domain/display/playersRecordAtRest.js';
+import { applyEvent } from '../../../src/domain/events/applyEvent.js';
+import { buildTargetOptions, institutionTargets } from '../../../src/domain/events/targetRosters.js';
+import { advanceCampaignWorld } from '../../../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../../../src/domain/region/index.js';
+import { SIMULATION_RULE_PRESETS } from '../../../src/domain/worldPulse/simulationRules.js';
+const god = (ref, name, a, l, r) => ({ _deityRef: ref, name, alignmentAxis: a, lawAxis: l, rankAxis: r });
+const GODS = [god('custom:rc12_tide', 'The Tide Mother', 'good', 'neutral', 'major'), god('custom:rc12_ash', 'Ashen Crown', 'evil', 'lawful', 'major'), god('custom:rc12_choir', 'Hollow Choir', 'evil', 'chaotic', 'minor'), god('custom:rc12_eye', 'Gilded Eye', 'neutral', 'lawful', 'minor')];
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const NOW = '2026-02-01T00:00:00.000Z';
+const json = (v) => JSON.parse(JSON.stringify(v));
+export const uuidOf = (seed) => { const h = createHash('sha256').update(`rc12:${seed}`).digest('hex'); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${'89ab'[parseInt(h[16], 16) % 4]}${h.slice(17, 20)}-${h.slice(20, 32)}`; };
+const houses = (r) => (r.institutions || []).flatMap((h) => [h?.name, h?.displayName, h?.label]).filter((n) => typeof n === 'string' && n.trim());
+export function hiddenOf(s) {
+  const at = playersRecordAtRest(s);
+  const shownH = new Set(houses(at)); const shownF = new Set((at.factions || []).map((f) => f?.name).filter(Boolean));
+  const powers = [...new Set([...hiddenPowerNamesOf(s), ...(s.factions || []).map((f) => f?.name).filter((n) => typeof n === 'string' && n && !shownF.has(n))])];
+  const hh = [...new Set(houses(s).filter((n) => !shownH.has(n)))];
+  const cards = new Map((at.npcs || []).map((c) => [c.id, c]));
+  const veiled = []; const titles = [];
+  for (const c of s.npcs || []) { const r = c?.id && cards.get(c.id); if (!r) continue; const w = ['role', 'title'].filter((k) => typeof c[k] === 'string' && c[k].trim() && !r[k]); if (w.length) { veiled.push(c.name); for (const k of w) titles.push(c[k]); } }
+  return { powers, houses: hh, veiled: [...new Set(veiled.filter(Boolean))], titles: [...new Set(titles)] };
+}
+function bear(seed, tier, crim, k) {
+  const cfg = { ...(crim ? { priorityCriminal: 88, selectedStressesRandom: false, selectedStresses: ['infiltrated'] } : { priorityCriminal: 40 }), primaryDeityRef: GODS[k % 2]._deityRef, primaryDeitySnapshot: GODS[k % 2], cultDeitySnapshots: [GODS[2 + ((k + 1) % 2)]] };
+  const s = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...cfg }), null, { seed, customContent: {} }));
+  return withPublicProse(s, composePublicProse(s));
+}
+function events(s0) {
+  const h = hiddenOf(s0); let live = s0; let n = 0;
+  const ev = (type, targetId, payload = {}) => { const r = applyEvent({ settlement: live, systemState: null, event: { id: `rc12-${type}-${n}`, type, targetId, payload, cause: 'world_event' }, now: NOW }); if (r.veto) return; live = json(r.nextSettlement); n += 1; };
+  const hs = institutionTargets(live); const ps = buildTargetOptions(live, 'factions');
+  for (const name of h.powers) { const id = ps.find((o) => o.name === name)?.id || name; ev('EXPOSE_CORRUPTION', id); ev('IMPAIR_FACTION', id, { severity: 0.5 }); }
+  for (const name of h.houses.slice(0, 3)) { const id = hs.find((o) => o.name === name)?.id || name; ev('IMPAIR_INSTITUTION', id); }
+  ev('PLAGUE', ''); ev('STARTED_RIOT', '');
+  return { s: live, n };
+}
+test('rc12 gen', async () => {
+  await loadGenerationLawPayloads();
+  const from = Number(process.env.RC12_FROM || 0); const to = Number(process.env.RC12_TO || 32); const out = [];
+  for (let i = from; i < to; i++) {
+    const keys = i % 2 ? ['p', 'q', 'r', 's'] : ['p', 'q', 'r'];
+    const hider = keys[i % keys.length];
+    const saves = []; let tries = 0;
+    for (const [k, key] of keys.entries()) {
+      const tier = key === hider ? ['village', 'town', 'city', 'metropolis'][i % 4] : (process.env.RC12_THORP && k === 1 ? 'thorp' : TIERS[(i + k * 2) % 6]);
+      let s; let t = 0;
+      for (;;) { s = bear(`rc12-${i}-${key}${t ? `-${t}` : ''}`, tier, key === hider || i % 3 === 0, k); const h = hiddenOf(s); if (key !== hider || (h.powers.length && h.houses.length && h.titles.length) || t >= 50) break; t += 1; }
+      if (key === hider) tries = t;
+      const e = events(s); saves.push({ id: uuidOf(`${i}-${key}`), key, name: e.s.name, tier: e.s.tier, settlement: e.s });
+    }
+    const id = Object.fromEntries(saves.map((s) => [s.key, s.id]));
+    const chs = [['war_front', 'p', 'q'], ['trade_dependency', 'r', 'p'], ['trade_route', 'q', 'r'], ['military_protection', 'r', 'q']];
+    if (keys.length === 4) chs.push(['political_authority', 's', 'p'], ['trade_dependency', 's', 'q'], ['war_front', 'r', 's']);
+    const sts = i % 2 ? [{ type: 'war', severity: 0.85, k: ['p', 'q'] }, { type: 'famine', severity: 0.55, k: ['r'] }] : [{ type: 'war', severity: 0.75, k: ['q', 'r'] }, { type: 'racket', severity: 0.6, k: ['p'] }];
+    const rules = i % 2 ? { ...SIMULATION_RULE_PRESETS.dramatic_campaign.rules, infoMode: 'full' } : { ...SIMULATION_RULE_PRESETS.realistic_regional.rules, faithSpreadEnabled: true, religionDynamicsEnabled: true, infoMode: 'full' };
+    let campaign = { id: uuidOf(`camp-${i}`), name: `RC12 Realm ${i}`, settlementIds: saves.map((s) => s.id), worldState: { rngSeed: `rc12-camp-${i}`, tick: 0, simulationRules: rules, stressors: sts.map((x, j) => ({ id: `ws.${x.type}.${j}`, type: x.type, severity: x.severity, affectedSettlementIds: x.k.map((q) => id[q]) })) },
+      regionalGraph: ensureRegionalGraph({ channels: chs.map(([type, f, tt]) => ({ type, from: id[f], to: id[tt], status: 'confirmed' })) }), wizardNews: { currentTick: 0, entries: [] } };
+    let ticks = 0; let cur = saves;
+    for (let t = 0; t < 14; t++) {
+      const r = advanceCampaignWorld({ campaign, saves: cur.map((s) => ({ ...s, phase: 'canon', campaignState: { phase: 'canon', eventLog: [], locks: {} } })), interval: 'one_month', now: `2026-04-01T00:${String(t).padStart(2, '0')}:00.000Z` });
+      if (!r) break; ticks += 1;
+      campaign = { ...campaign, worldState: r.worldState, regionalGraph: r.regionalGraph, wizardNews: r.wizardNews };
+      cur = cur.map((x) => { const u = r.settlementUpdates.find((y) => String(y.saveId) === String(x.id)); return u ? { ...x, settlement: json(u.settlement) } : x; });
+    }
+    const hidden = Object.fromEntries(cur.map((s) => [s.id, hiddenOf(s.settlement)]));
+    out.push(JSON.stringify({ i, hider, tries, ticks, campaign: json(campaign), saves: cur, hidden }));
+    console.log(`rc12 camp ${i} ticks ${ticks} tries ${tries} hider ${JSON.stringify(Object.values(hidden).map((h) => [h.powers.length, h.houses.length, h.titles.length]))}`);
+  }
+  writeFileSync(process.env.RC12_OUT, out.join('\n'));
+}, 7200000);
