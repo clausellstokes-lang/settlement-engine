@@ -20,6 +20,10 @@
 --   (G; SERVER-VEIL 4, the chair's ruling) THE SAVE'S GUARD IS GRANTED BY NAME: a signed-in owner's write of their own
 --     saved map that holds a world snapshot the checker accepts is not refused for want of a privilege on the checker the
 --     guard calls, with the hosted project's default privileges or without them; the grant opens nothing the guard forbids.
+--   (L; SERVER-VEIL 6) THE SERVED READ'S WORK IS THE ROWS IT SERVES: a read of one record computes and masks that record
+--     alone; a record that hides nothing pays for no mask; a record's hidden names are read once per row a read computes.
+--     The listing (list_gallery_dossiers) counts every row its filters keep before it pages, so it masks each filtered row
+--     that hides a power, and no other; no answer moves.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -57,9 +61,10 @@
 --       names are (3)'s, the hidden name a row is dropped by is (2b)'s, and each string leaf is masked by (2); and (B0)
 --       the reference a conflict's party and a stake's power are compared by: (2b) of the reference.
 --   (7) public._gallery_public_tile_rows(): 147's body (the net-current; 212 revoked it from every client role) but for
---       the record's hidden names read once per row by (3), and each column cut from the record masked by (2) (B1). Its
---       search_path is pinned `public, pg_temp` (the pin a definer re-created after 131 takes;
---       tests/lint/migrationSearchPathPin.test.js).
+--       the record's hidden names read once per row by (3), and each column cut from the record masked by (2) (B1). (L)
+--       A record none of whose powers is stamped hidden reads no names and calls no mask; the names are one evaluation per
+--       row (fenced); and the function is a plain SQL function (not SECURITY DEFINER, no SET clause) so its body is inlined
+--       into each reader's query: the dossier's read computes its one row. Every name it reads is schema-qualified.
 --   (8) grant execute on public._gallery_world_snapshot_is_safe(jsonb) to authenticated (G). The trigger
 --       trg_saved_maps_world_snapshot_guard (091) runs the invoker function _saved_maps_world_snapshot_guard, which calls
 --       the checker as the writing user on every insert and update of saved_maps; 089 to 130 revoke the checker from
@@ -87,6 +92,8 @@
 -- Guarded by: tests/security/hiddenPowerAnyCase.pglite.test.js (the chain as anon beside 216; the client twin),
 --   tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx (the players' page on the served road),
 --   tests/security/savedMapsGuardGrant.pglite.test.js (the owner's save on a chain with the hosted defaults and without).
+--   tests/security/servedReadCost.pglite.test.js (L: the mask's and the names helper's calls of each served read, read from
+--   the chain).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -759,7 +766,7 @@ revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) f
 comment on function public._gallery_sanitize_public_json(jsonb, text[]) is
   'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call carries the ledger-leak cure (204''s, re-laid over the line): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words, run BEFORE the root pass so each carry compares like with like and the pass runs over its result) and every edit ledger is the bare fact, last (_gallery_bare_user_edits). 217 (SERVER-VEIL): the root pass reads the hidden names by _gallery_hidden_power_names (each hidden row''s name by _gallery_power_name: its faction trimmed, else its name trimmed; a number as its text), drops a row whose name (the same rule) is a hidden one, and masks each name in any letter case by _gallery_mask_text.';
 
--- ── (7) the gallery row's columns: 147's body, each column cut from the record masked (B1) ──
+-- ── (7) the gallery row's columns: 147's body, each column cut from the record masked (B1), one row's work per row read (L) ──
 
 create or replace function public._gallery_public_tile_rows()
 returns table (
@@ -793,10 +800,12 @@ returns table (
   aliveness integer,
   reactions jsonb
 )
+-- SERVER-VEIL 6 (L): NOT security definer and no SET clause, so the planner inlines this body into the reader's own query:
+-- a reader that reads one row (the dossier) computes and masks that row alone, and a reader that keeps a page computes the
+-- rows its own plan keeps. Every name it reads is schema-qualified or built in; no client role executes it (the revoke
+-- below): it runs only inside the gallery's SECURITY DEFINER readers, as their owner, as before.
 language sql
 stable
-security definer
-set search_path = public, pg_temp
 as $$
   select
     s.id,
@@ -817,50 +826,15 @@ as $$
       when (s.data->>'population') ~ '^[0-9]+$' then (s.data->>'population')::integer
       else null
     end as population,
-    public._gallery_mask_text(coalesce(
-      nullif(s.data #>> '{config,terrainType}', ''),
-      nullif(s.data #>> '{config,terrainOverride}', ''),
-      nullif(s.data #>> '{geography,terrain}', ''),
-      nullif(s.data->>'terrain', '')
-    ), hn.names) as terrain,
-    public._gallery_mask_text(coalesce(
-      nullif(s.data #>> '{powerStructure,government}', ''),
-      nullif(s.data #>> '{powerStructure,governingName}', ''),
-      nullif(s.data #>> '{powerStructure,governmentType}', ''),
-      nullif(s.data #>> '{government,type}', ''),
-      nullif(s.data->>'governmentType', '')
-    ), hn.names) as government_type,
-    public._gallery_mask_text(coalesce(
-      nullif(s.data #>> '{config,magicLevel}', ''),
-      nullif(s.data->>'magicLevel', '')
-    ), hn.names) as magic_level,
-    public._gallery_mask_text(coalesce(
-      nullif(s.data #>> '{powerStructure,stability}', ''),
-      nullif(s.data #>> '{viability,stability}', ''),
-      nullif(s.data #>> '{systemState,stability}', ''),
-      nullif(s.data->>'stability', '')
-    ), hn.names) as stability,
-    public._gallery_mask_text(coalesce(
-      nullif(s.data #>> '{config,nearbyResources,0}', ''),
-      nullif(s.data #>> '{nearbyResources,0}', '')
-    ), hn.names) as primary_resource,
-    public._gallery_mask_text(coalesce(
-      nullif(s.data #>> '{threatProfile,level}', ''),
-      nullif(s.data #>> '{defense,threatLevel}', ''),
-      nullif(s.data->>'threatLevel', '')
-    ), hn.names) as threat_level,
-    public._gallery_mask_text(coalesce(
-      nullif(s.gallery_facet_culture, ''),
-      nullif(s.data #>> '{config,culture}', '')
-    ), hn.names) as culture,
-    public._gallery_mask_text(coalesce(
-      nullif(s.gallery_facet_prosperity, ''),
-      nullif(s.data #>> '{economicState,prosperity}', '')
-    ), hn.names) as prosperity,
-    public._gallery_mask_text(coalesce(
-      nullif(s.gallery_facet_deity, ''),
-      nullif(s.data #>> '{config,primaryDeitySnapshot,name}', '')
-    ), hn.names) as primary_deity,
+    case when cardinality(hn.names) = 0 then col.terrain else public._gallery_mask_text(col.terrain, hn.names) end as terrain,
+    case when cardinality(hn.names) = 0 then col.government_type else public._gallery_mask_text(col.government_type, hn.names) end as government_type,
+    case when cardinality(hn.names) = 0 then col.magic_level else public._gallery_mask_text(col.magic_level, hn.names) end as magic_level,
+    case when cardinality(hn.names) = 0 then col.stability else public._gallery_mask_text(col.stability, hn.names) end as stability,
+    case when cardinality(hn.names) = 0 then col.primary_resource else public._gallery_mask_text(col.primary_resource, hn.names) end as primary_resource,
+    case when cardinality(hn.names) = 0 then col.threat_level else public._gallery_mask_text(col.threat_level, hn.names) end as threat_level,
+    case when cardinality(hn.names) = 0 then col.culture else public._gallery_mask_text(col.culture, hn.names) end as culture,
+    case when cardinality(hn.names) = 0 then col.prosperity else public._gallery_mask_text(col.prosperity, hn.names) end as prosperity,
+    case when cardinality(hn.names) = 0 then col.primary_deity else public._gallery_mask_text(col.primary_deity, hn.names) end as primary_deity,
     coalesce(s.gallery_facet_at_war, false) as at_war,
     coalesce(v.vote_count, 0)::integer as net_votes,
     coalesce(c.comment_count, 0)::integer as comment_count,
@@ -874,9 +848,64 @@ as $$
     -- rides the tile row instead of N+1 state RPCs.
     coalesce(rx.reactions, '{}'::jsonb) as reactions
   from public.settlements s
+  -- the columns cut from the record, as 147 cuts them
+  cross join lateral (
+      select
+        coalesce(
+          nullif(s.data #>> '{config,terrainType}', ''),
+          nullif(s.data #>> '{config,terrainOverride}', ''),
+          nullif(s.data #>> '{geography,terrain}', ''),
+          nullif(s.data->>'terrain', '')
+        ) as terrain,
+        coalesce(
+          nullif(s.data #>> '{powerStructure,government}', ''),
+          nullif(s.data #>> '{powerStructure,governingName}', ''),
+          nullif(s.data #>> '{powerStructure,governmentType}', ''),
+          nullif(s.data #>> '{government,type}', ''),
+          nullif(s.data->>'governmentType', '')
+        ) as government_type,
+        coalesce(
+          nullif(s.data #>> '{config,magicLevel}', ''),
+          nullif(s.data->>'magicLevel', '')
+        ) as magic_level,
+        coalesce(
+          nullif(s.data #>> '{powerStructure,stability}', ''),
+          nullif(s.data #>> '{viability,stability}', ''),
+          nullif(s.data #>> '{systemState,stability}', ''),
+          nullif(s.data->>'stability', '')
+        ) as stability,
+        coalesce(
+          nullif(s.data #>> '{config,nearbyResources,0}', ''),
+          nullif(s.data #>> '{nearbyResources,0}', '')
+        ) as primary_resource,
+        coalesce(
+          nullif(s.data #>> '{threatProfile,level}', ''),
+          nullif(s.data #>> '{defense,threatLevel}', ''),
+          nullif(s.data->>'threatLevel', '')
+        ) as threat_level,
+        coalesce(
+          nullif(s.gallery_facet_culture, ''),
+          nullif(s.data #>> '{config,culture}', '')
+        ) as culture,
+        coalesce(
+          nullif(s.gallery_facet_prosperity, ''),
+          nullif(s.data #>> '{economicState,prosperity}', '')
+        ) as prosperity,
+        coalesce(
+          nullif(s.gallery_facet_deity, ''),
+          nullif(s.data #>> '{config,primaryDeitySnapshot,name}', '')
+        ) as primary_deity
+  ) as col
   -- 217 (SERVER-VEIL 3, B1): the record's hidden powers' names, read once per row by the one helper the record's and the
-  -- log's masks read (each hidden row's name by _gallery_power_name)
-  cross join lateral (select public._gallery_hidden_power_names(s.data) as names) as hn
+  -- log's masks read (each hidden row's name by _gallery_power_name). SERVER-VEIL 6 (L): a record none of whose powers is
+  -- stamped hidden (the helper's own test, as a containment) has no names and pays for no helper and no mask; `offset 0`
+  -- keeps the names one evaluation per row.
+  cross join lateral (
+      select case when (s.data -> 'powerStructure' -> 'factions') @> '[{"hidden": true}]'::pg_catalog.jsonb
+                  then public._gallery_hidden_power_names(s.data)
+                  else '{}'::pg_catalog.text[] end as names
+      offset 0
+  ) as hn
   left join (
     select settlement_id, count(*)::integer as vote_count
     from public.gallery_votes

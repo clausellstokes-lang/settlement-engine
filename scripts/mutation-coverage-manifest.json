@@ -2166,6 +2166,10 @@
     "tests/security/securityQuestions.test.js": {
       "kind": "uncovered"
     },
+    "tests/security/servedReadCost.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-executed"
+    },
     "tests/security/serviceAdjustCredits.pglite.test.js": {
       "kind": "rationale",
       "ref": "pglite-executed"

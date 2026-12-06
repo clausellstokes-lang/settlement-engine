@@ -1,6 +1,7 @@
 // MEASURE TOOL (SERVER-VEIL 6, unit L): the served readers on a local PGlite chain, as a visitor (anon) and as a signed-in
 // reader (authenticated). Run from the ROOT OF THE TREE WHOSE CHAIN IS READ (the harness reads `supabase/migrations` there):
 //   node --import <measure>/env-register.mjs <measure>/roads.mjs <mode> <records-dir> <rows> <upTo|all> <out-file> [hosted|nodefaults]
+//   (hash: SKIP_PER=1 in the environment skips the per-record roads; <rows> may be a slice a:b)
 // mode probe:  every road once, a progress line written BEFORE each call (an outer `timeout` names the call that does not end).
 // mode median: every road 3 warm reads, then the median of 21 (ms), one JSON line per road and role.
 // mode hash:   every record on every road as both roles, sha256 of each answer with the clock keys zeroed; one JSON line each.
@@ -30,7 +31,9 @@ const all = readdirSync(dir).filter((f) => f.endsWith('.json')).sort((a, b) => a
   .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
 const hides = (r) => (r.owner?.powerStructure?.factions || []).some((f) => f && f.hidden === true);
 const N = Number(rowsArg);
-const recs = N === 64 ? [...all.filter(hides).slice(0, 24), ...all.filter((r) => !hides(r)).slice(0, 40)] : all.slice(0, N);
+// rows may also be a slice `a:b` (the records a..b-1, in name order): the per-record roads read one record, so slices compose
+const [sa, sb] = rowsArg.includes(':') ? rowsArg.split(':').map(Number) : [0, N];
+const recs = N === 64 ? [...all.filter(hides).slice(0, 24), ...all.filter((r) => !hides(r)).slice(0, 40)] : all.slice(sa, sb);
 const rows = [];
 for (const [i, r] of recs.entries()) {
   const id = `00000000-0000-0000-0000-${String(600_000_000_000 + i).padStart(12, '0')}`;
@@ -104,8 +107,9 @@ if (mode === 'probe' || mode === 'median') {
     }
   }
 } else if (mode === 'hash') {
+  // SKIP_PER=1: only the readers of a set (maps, listing, the owner's lists, the creator's works)
   for (const [role, uid] of ROLES) {
-    for (const x of rows) {
+    for (const x of process.env.SKIP_PER === '1' ? [] : rows) {
       const g = (await call(role, uid, 'select * from public.get_gallery_dossier($1)', [x.slug]))[0];
       const l = (await call(role, uid, 'select public.get_unlisted_dossier($1) d', [`${x.slug}-link`]))[0]?.d;
       const im = (await call(role, uid, 'select * from public.import_gallery_dossier($1)', [x.slug]))[0] ?? null;
