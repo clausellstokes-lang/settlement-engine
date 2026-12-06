@@ -52,6 +52,34 @@ Each restored byte for byte (sha256 checked by the plant script). D-24 was first
 - LEFT IN THE SECTION FILE: `AccountDataPrivacySection.jsx`'s header line and its mount comment still say the take-down "rotates the link" / "Party links" (comments only; the file is not changed by this seat).
 - NAMED, NOT MINE: `tests/lint/negativeAssertionAnchor.walker.test.js` is red on `tests/components/doorMounts.walker.test.js` (4 un-anchored sites, DOORS 1's, on the branch at seating).
 
+## PART 2, THE PICTURES — BUILT (7a30a1e39)
+`pictures/account-shares-desk.jpg` (1440 by 900, 273 KB), `account-shares-phone.jpg` (390 by 844, 128 KB), `account-shares-confirm-desk.jpg` (273 KB), `account-shares-confirm-phone.jpg` (128 KB): device scale 2, the e2e's configured dev server (port 5174, mode e2e), every Supabase route stubbed, a stubbed session; one listed campaign ("The Ashen March") and one party link ("Saltreach"); the confirm step opened on the campaign. Read in the browser: the section's text exactly as the table above; no page error; page width equal to the viewport at both sizes (no horizontal scroll). The pale box at the left edge and the "flags" chip are the dev server's own furniture, there before the Data tab is opened.
+
+## PART 3, THE NOTICE — NOT DONE (measured)
+`THIRD-PARTY-NOTICES.md` is 47,729 bytes and `public/third-party-notices.html` 62,667 bytes; each must be read whole before it is changed, which this seat's remaining context could not hold beside the gates. Left whole for the next seat: the face's row in §2 of both, in the form of the other faces; the credit already stands in `public/fonts/OFL.txt`.
+
+## THE GATES (CONFIRMED, each run to its own file through `scripts/gate-tail.sh`)
+| gate | result |
+|---|---|
+| own tests (component, lib, chain) | 23 of 23 |
+| G3, the Account page's twelve files | 131 of 131 (unchanged) |
+| `tests/security` whole | 206 files passed, 1 skipped; 2,634 tests passed, 1 skipped |
+| eslint, touched files | 0 problems |
+| `typecheck:ratchet` | OK, 167 of ceiling 167 |
+| push hooks for ef8d818cc (type ratchet, domain strict, whole lint) | passed |
+| `tests/lint/mutationCoverageManifest.test.js` | 10 of 10 (the new row) |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | red on DOORS 1's `doorMounts.walker.test.js` only (4 sites); this seat's files anchored |
+| `npm run build` | exit 0 |
+| `tests/build/vendorPdfLazy.test.js` (the size gate) | exit 0: 41 passed, 14 skipped. DOORS 2 recorded four reds there on the base; why 14 arms skipped on this run was NOT read: the first-paint figures are NOT CONFIRMED by this seat and nothing was re-recorded |
+| a whole `tests/security` run collided with a scratch run (memory); its result above was read after both ended | |
+
+## STOPPED AT THE CONTEXT LINE (2026-12-06 22:31 UTC) — what is left, in order
+1. Part 3, the notice row (above).
+2. The size gate: read why 14 arms skip, and measure the first-paint figures against DOORS 2's (the take-down now imports `lib/gallery.js` for `unshareMap`).
+3. The section file's two stale comments (`AccountDataPrivacySection.jsx`: "rotates the link", "Party links").
+4. Not this seat's, as the chair listed: the re-casts of `tests/ui` and `tests/hooks`, the end-to-end helper and its five specs, the whole-suite gates; DOORS 1's four un-anchored negatives.
+- Findings on what a share serves and on deleting a campaign: sent by the final message only.
+
 # DOORS 2 — state (opened 2026-12-06 21:30 UTC)
 
 - Seat: DOORS 2, a builder of the sixteenth chair, taking over from DOORS 1. Branch `lane/doors-2026-12-06`. HEAD at seating 1cdf61283be4c006ddfda19b86e7abfecc80a4c4 (holds 1cdf61283b, CONFIRMED). Opened 2026-12-06 21:30 UTC.
