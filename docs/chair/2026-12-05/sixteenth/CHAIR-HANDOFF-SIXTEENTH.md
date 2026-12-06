@@ -3497,3 +3497,71 @@ background of what the text is in front of".
     feature marked; his headline kept, with the tension that the controls that run a realm are closed); the
     take-down's section and its two controls. ASKED, ONE QUESTION: whether his "Available at launch" pill stays
     now that the pages promise nothing. Until he says, it stays (W-138 iii).
+- **W-143 FEED-CURE 5 CLOSED `FEED-CURE 5 STOP W` AT f6cf97155b (22:14 UTC). H STOPPED AS BRIEFED AND ITS FORM IS RULED. THE RUMOUR'S ID ACCEPTED.**
+  - H0, measured: the readers are nine families; the maker reproduces both homes on every birth; no twin binds a cure
+    in the veil; importing the maker from the veil is refused by the domain's boundary walker (the stop the brief
+    named). The counts are by message.
+  - THE CHAIR'S READ (in the code at f6cf97155b): the presence flags are one private classifier inside the maker's
+    module, built only from domain parts; the figures beside them are the maker's own scoring.
+  - THE FORM, RULED (FEED-CURE 6, brief 136). H1: the classifier moves byte for byte to a domain home, and
+    generation is proven byte-identical. H2: in the veil, when a house is withheld, a presence flag stays true only
+    if a house the record shows sets it. The cure only clears; it adds no key and touches no figure. "No figure is
+    recomputed" (LL-7) STANDS and its two tests stay unchanged. H3: the ring beyond the presence flags is measured
+    after, by message, and ruled next. NAMED LIMIT: the influence figures (a town's condition reflects every house
+    in it).
+  - R, THE RUMOUR'S ID: ACCEPTED AS BUILT (47d1265153), subject to the lane's reader. A players' rumour's id is a
+    digest of what the rumour shows, unique and stable in its list; the DM's id and join are unchanged. Proven on a
+    ledger the seat built by hand (it says so); 1,584 of 1,585 over 45 files, the one red the parent's own.
+  - LEFT: S, the gates, W. FEED-CURE 6 SEATED 22:23 UTC (session_01ACmDYZ1XZ75rNFyBuiHkss).
+- **W-144 DOORS 4 CLOSED `DOORS STOP Part 2 (context)` AT 7a0b0c124a (22:18 UTC). THE DRAW'S GATE ACCEPTED AS BUILT.**
+  - THE GATE: one helper beside the registry. While the custom content page is closed, an account with the switch
+    on or unset answers as an account holding nothing, the vanilla stamp included; an account with the switch off
+    answers as it does today. THE BRIEF WAS WRONG ON THAT LAST STATE and the seat measured it: the parity pin
+    "neither side stamps" stands. ACCEPTED. A campaign's pin is not read; a stored patron is not given to a new
+    town; the stored switch, library and pins are untouched. 36 states proven closed and opened; plants C-1 to C-4.
+  - THE CHAIR'S READ in the code: on the service's path the request then carries nothing the service refuses.
+    CORRECTION OF W-138 (v) AND OF WHAT THE OWNER WAS TOLD IN W-142: with the custom content page closed, a build
+    made with the engine switch on DOES make a town inside a campaign (without the campaign's custom content, its
+    stamp standalone). The neighbour's refusal stands. Read, not run: the engine's second reader runs it. THE OWNER
+    WAS TOLD THE CORRECTION IN CHAT at 22:26 UTC.
+  - Row 10's sentence ACCEPTED: "No campaigns yet. Create one in the Library, then return here." (the Library makes
+    a campaign: read in the code). The telemetry line accepted: it reports a draw.
+  - RULED: the wizard closeout's patron picker, which the census missed, is withheld like row 11.
+  - THE WALKER TOLD (a message to DOORS 3, delivered 22:23 UTC): asking the draw's helper is asking the registry.
+  - LEFT, to DOORS 8 (SEATED 22:24 UTC, session_01ACmDYZutWKby9fLExj38wq; brief 137): row 17 and the composer's
+    library offers; that picker; the component re-casts; the readers' walker; the gates whole; the measures of
+    paths B, C, D.
+- **W-145 DOORS 5 CLOSED `DOORS 5 BUILT` AT 745a704cd5 (22:19 UTC).**
+  - ACCEPTED AS BUILT: the workshop's five stages (Content shows the custom content door; Run shows the realm door;
+    Build offers a settlement only while the realm is closed; Apply and Corpus are LEFT, their headers read by the
+    chair: Apply compiles session text into reviewed operations through the existing writers; Corpus stages
+    candidates for the owner's own fold and writes no custom content). The cue rows are kept, so a prompt lands on
+    its stage's door. Rows 2, 3, 7, 8, 18, 19, 23, 28 withheld; plants K-1 to K-14. The refusal's two words.
+  - NOT ACCEPTED: the workshop opening on a door (its first stage is closed). RULED: with no stage asked for, or an
+    unknown one, it opens on its first open stage; a named closed stage still shows its door.
+  - RULED: the "Charter a road" tab, in a file outside the seat's, is withheld while the realm is closed.
+  - NAMED FOR THE SIGNING LIST, not re-recorded: the prose-numerics baseline's eight rows for the Faith section
+    (each one line down, by an added import); the lighting walker's file count 4095 to 4097 (red on the base).
+  - LEFT, to DOORS 9 (SEATED 22:25 UTC, session_01ACmDYZrj1ozGJLjgzAUN1k; brief 138): those two rulings, two
+    re-casts, the pictures (the door inside the workshop's panel), the gates whole, one measure by message.
+- **W-146 DOORS 7 SEATED 22:14 UTC (session_01ACmDYZtXuVpgaCJfdHk3K2) ON A NEW LANE `lane/doors-guide-2026-12-06`, CUT FROM THE MARK'S COMMIT 748421724a (brief 134).**
+  The Guide's, the About page's and the Compendium's rows (4, 5, 6, 20, 42 to 48, 50, 51) as W-136 ruled. THE
+  MARK'S PLACE RULED: at a sentence's end (a longer string is split there with no word changed, every split
+  listed); under a heading as its own line; a withheld link's words stay in the sentence as plain text. Row 4 read
+  by the chair: two lines of words and no control. The mark as built at its commit was read by the chair whole: a
+  leaf, the line's own face and size, italic, the theme's gold for its ground, the two words never split.
+- **W-147 ENGINE-CURE 1 SEATED 22:19 UTC (session_01ACmDYb6gvCbWdemjeQoxcK) ON A NEW LANE `lane/engine-cure-2026-12-06`, CUT FROM d96fd003fa (brief 135). THE FOURTH GUARANTEE'S CURES RULED** after the chair read the handler and the shared helpers whole where cited and looked up the edge provider's documentation on its client-address header.
+  - (1) A caller with no account is counted under the address the platform's edge sets; where that is absent or
+    malformed, such callers share one bucket. The bucket's key holds no address in the clear: it is the function's
+    own keyed digest, which the cost log already uses, so no new secret and no new variable. A signed-in caller's
+    key is unchanged. The shared reader of request headers is not changed: every function reads it.
+  - (2) Every metered operation's body outside its record bag and its toggle bags is held to the 32 KB rule,
+    measured first on what the client really sends.
+  - NOT BUILT, BY RULING: nothing is written into a pushed file about what a call keeps. That is the Privacy
+    page's wording, with the legal read's rows, and the owner's.
+  - THE HOUSE'S OWN NOTE, read: a peppered digest in the shared logger was left owner-gated because it needed a
+    new secret. This cure adds none.
+  - OWED AT THE DEPLOY (the owner's list; its particulars by message): one check of the limit on the deployed
+    function. The platform does not document its header handling itself; the deployed check settles it.
+  - Deno is not on a seat's machine: the arms are executed in Node through the repository's own loader, and the
+    function's own test file is re-cast unexecuted, to run in CI.
