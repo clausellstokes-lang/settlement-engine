@@ -50,12 +50,15 @@ Owed on it, in this order:
    chair's word to WRITE the migration is given; APPLYING it is the owner's. The seats' prompts and messages, and
    SERVER-VEIL 3's drafted brief, are in the private hand-over.
 3. THE SECURITY READER. READER CLOSE 9 (`lane/reader-close-f-2026-12-06`, 0c652bc934) gave R14 (accepted, W-75)
-   and R15 (AMEND, ruled, W-77) and closed at its context line. READER CLOSE 10 IS SEATED (W-80) on
-   `lane/reader-close-g-2026-12-06` (be04dfab59 at this writing): R5b (the figures' amend at dbc24f982f) is being
-   read; as far as pushed, guarantees 1 and 2 read AMEND (they stand on every page road and do not hold on every
-   players' file) and guarantee 3 is pending; the chair rules when its turn ends. Owed to it by message, each with
-   its sha: R16 (the server's lane: the name rule's twin, the two amends, the served shares) and R17 (the map
-   share's lane and the feed cure's lane).
+   and R15 (AMEND, ruled, W-77) and closed at its context line. READER CLOSE 10
+   (`lane/reader-close-g-2026-12-06`, ebf5755432) gave R5b, the figures' amend: AMEND, RULED (W-86), and is closed
+   at its line. What R5b leaves: the figures lane's UNIT 6 (a players' row carries no number but its printed
+   share, pinned on campaign records and on records that hide a power; a row carries a word only where the page
+   prints it; a sum that is not finite reads as silent), to a fresh builder when FIGURES 4
+   has closed unit 5; and one part NOT RULED until read again: the players' files, on the join after step 9.
+   OWED TO FRESH READERS, each with one or two reads and a line of 250,000: R5c (the players' files on the join
+   after step 9) with R17 (the map share's lane and the feed cure's lane); R16 (the server's lane: the name rule's
+   twin, the two amends, the served shares, and the chair's one question on the wire, by message); unit 6 when built.
 4. THE MAP SHARE (`lane/share-2026-12-06`, cut from the server's lane at 1f0a10cdb2). The first seat closed at
    b7f1455620 at the chair's order, past its context line (W-83). Built and accepted: unit 1 (W-78: no section of a
    map share's snapshot names a hidden thing; the server has refused the chronicle section at write since migration
@@ -85,7 +88,7 @@ override is not used for this release. The order is the owner's alone.
 | Lane (branch) | Tip at this writing | State | Next |
 |---|---|---|---|
 | `lane/fourth-join-2026-12-06` | a190d50579 | steps 1 to 8b and step 10 merged and recorded, part E's rows on the step 8b tree by name; JOINER 7 seated (W-75), running step 9 (W-80) | the list above |
-| `lane/figures-2026-12-05` | 2d8ba9c4ad | units 1 to 4 built and ACCEPTED AS BUILT at dbc24f982f (W-80); unit 5 not started by that seat; FIGURES 4 seated for it (W-81) | step 9, ordered (dbc24f982f); R5b, being read; unit 5's closing word |
+| `lane/figures-2026-12-05` | 2d8ba9c4ad | units 1 to 4 built and ACCEPTED AS BUILT at dbc24f982f (W-80); R5b: AMEND, ruled (W-86); unit 5 not started by that seat; FIGURES 4 seated for it (W-81) | step 9, ordered (dbc24f982f); unit 5's closing word; then UNIT 6 (W-86) to a fresh seat |
 | `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
@@ -93,7 +96,7 @@ override is not used for this release. The order is the owner's alone.
 | `lane/reader-close-b-`, `-c-`, `-d-2026-12-06` | d31f2d45e1, 64e2bc0465, 2aab2d2542 | the reader's files so far | kept |
 | `lane/reader-close-e-2026-12-06` | 0db075c8d4 | R11 AMEND, R12 STANDS, R13 accepted in part (W-73); the seat closed at its context line | kept |
 | `lane/reader-close-f-2026-12-06` | 0c652bc934 | R14 given and accepted (W-75); R15 given: AMEND, ruled (W-77); the seat closed at its context line | kept |
-| `lane/reader-close-g-2026-12-06` | be04dfab59 | READER CLOSE 10, seated (W-80): R5b being read (1 and 2 AMEND as far as pushed, 3 pending); R16 and R17 by message | item 3 above |
+| `lane/reader-close-g-2026-12-06` | ebf5755432 | READER CLOSE 10: R5b given, AMEND, ruled (W-86); the seat closed at its context line | kept; its tools under `g/tools/` |
 | `lane/server-veil-2026-12-06` | 4e79dfb037 | units 1, 2, 4 and 5 built (W-75, W-76); SERVER-VEIL 2: unit 4 by the estate's one reader with six proofs, STOPPED AT ITS LINE by the chair and closing (W-85); owed to fresh seats, one after the other: R15's two amends as ruled (W-77), then unit 3 after step 9 | item 2 above |
 | `lane/share-2026-12-06` | b7f1455620 | the first seat CLOSED (W-83): units 1, 2 and 4 built and accepted, the census red by finding on two readers; writes no migration; SHARE 2 seated (W-84): the channel chips, the share publishes, the lane's gates | item 4 above |
 | `lane/feed-cure-2026-12-06` | not yet pushed (cut from b7f1455620) | FEED-CURE seated (W-84): the census's two readers cured, the census green and whole | item 4 above |

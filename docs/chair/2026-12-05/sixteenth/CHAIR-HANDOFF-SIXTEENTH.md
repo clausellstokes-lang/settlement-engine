@@ -2055,3 +2055,43 @@ background of what the text is in front of".
 - **READER CLOSE 10, R5b IN PROGRESS** (`lane/reader-close-g-2026-12-06` at be04dfab59). As far as pushed:
   guarantees 1 and 2 read AMEND (they stand on every page road; they do not hold on every players' file), and
   guarantee 3 (the owner's faces do not move) is pending. Nothing is ruled until its turn ends.
+
+### The eighth round, the reader's word on the figures' amend ruled (R5b); one part read again on the join before anything is built (14:49 UTC on 2026-12-06)
+
+- **W-86 R5b, THE FIGURES' AMEND (`lane/figures-2026-12-05` at dbc24f982f), THE READER'S WORD: AMEND. RULED.**
+  READER CLOSE 10 read it by execution on its own records (336 births, 40 campaigns of three run fifteen months,
+  10,944 pages compared across the two trees) and closed at ebf5755432.
+  - WHAT STANDS, CONFIRMED BY THE READER. On every players' page road an income row carries its printed share and
+    nothing else, and no withheld row's share could be taken from any number on a row. A roster holding a
+    fractional figure prints whole shares summing to 100 on every page road, and the born figure is carried by no
+    page road's record. The DM's face did not move on any page. The governing modifier's word is drawn from the
+    priority dials and never from a power's figure.
+  - AMEND 1, THE ROW CARRIES OTHER NUMBERS. On a record a campaign has run, a players' power row carries numbers
+    the world's pulse writes. None is a share, no players' page reads one, and no taking used one. THE RULING: the
+    guarantee is the lane's own words taken to the letter, A PLAYERS' ROW CARRIES NO NUMBER BUT ITS PRINTED SHARE,
+    and it is pinned on a corpus that holds records a campaign has run and records that hide a power. The lane's
+    two new pins hold neither (their births select no stress), so they are widened with a floor that fails when
+    the corpus holds no hidden power or no fractional roster.
+  - AMEND 2, A ROW CARRIES A WORD ONLY WHERE THE PAGE PRINTS IT. THE RULING, as a guarantee: whatever a players'
+    row carries beside its share, a players' page of the same record prints. The particulars are by message
+    (private hand-over, 11a). Measure first; if the rule is not one line, the builder stops with the choices.
+  - AMEND 3, GUARANTEE 3 RESTATED, ACCEPTED: the DM's face does not move; the owner's player-view preview moves
+    only where a roster holds a non-whole figure, and there it moves because the roster now prints (the cure of
+    the fractional roster reaching the preview).
+  - A SMALL ROW, RULED IN: a roster whose figures are finite but whose sum is not reads as silent (no figure and
+    no zero). No writer read makes one; it fails closed all the same.
+  - THE FILES, NOT RULED YET, READ AGAIN FIRST. The reader found that guarantees 1 and 2 do not hold on every
+    players' file OF THE LANE'S OWN TREE. The chair's brief sent it to that lane alone. THE CHAIR'S READ: the
+    join makes every players' file from the players' record at rest (the lane joined at step 5), and that record
+    ends in the same re-take as the page; the figures lane's own tree is older than that function. So on the join
+    after step 9 the finding PLAUSIBLY has no object (read, not executed). It is read by execution on the join
+    after step 9 (R5c) before anything is built for it. CORRECTION: the brief for R5b should have named the join
+    for the files; a lane's guarantee about a file is read where the lanes that make the file meet.
+  - THE WIRE is not ruled here: it is R16's, with one question added by the chair and sent by message.
+  - WHO BUILDS: the figures lane's UNIT 6 (the row carries no number but its share; the pins' corpus; a word
+    only where the page prints it; the sum that is not finite), to a fresh seat when FIGURES 4 has closed unit 5. The
+    server's unit 3 (the served shares) mirrors the row's final rule, so it follows unit 6 and its joining.
+  - READER CLOSE 10 IS CLOSED by this record at its context line (no message: the next reader has its own
+    branch). Owed to the next readers, each a fresh seat with one or two reads and a line of 250,000: R5c (the
+    players' files on the join after step 9) with R17 (the map share's lane and the feed cure's lane); R16 (the
+    server's lane); the figures' unit 6 when built.
