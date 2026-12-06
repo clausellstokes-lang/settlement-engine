@@ -30,6 +30,8 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { publicVeiledRecordOf, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { defaultVeilFor, projectShareVeil, toggleVeilDelta, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { modifierFamilyOf } from '../../src/domain/display/governingModifierWords.js';
+import { isVeiledPower } from '../../src/domain/people/cardVeil.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CRIMINAL_DIALS = [10, 50, 90];
@@ -126,6 +128,43 @@ describe('a players\' income row and power row carry no figure but the share the
     expect(incomeRows).toBeGreaterThan(500);
     expect(powerRows).toBeGreaterThan(500);
     expect(withheldIncome, 'towns whose players\' page withholds an income row (the arm bites on them)').toBeGreaterThan(0);
+    expect(bad.slice(0, 20)).toEqual([]);
+  }, 1800000);
+
+  test('the governing modifier\'s identifier rides no players\' record whose page cannot print its word: none of the crime family (its word is decided by the hall\'s hold, the owner\'s alone), none on a veiled power', () => {
+    const bad = [];
+    let ownerCrime = 0;
+    let ownerVeiled = 0;
+    for (const { seed, s } of TOWNS) {
+      RETURNED.length = 0;
+      runRoads(seed, s);
+      if (powersOf(s).some((f) => f && modifierFamilyOf(f.modifier) === 'crime')) ownerCrime += 1;
+      if (powersOf(s).some((f) => f && f.modifier != null && isVeiledPower(f) && f.hidden !== true)) ownerVeiled += 1;
+      RETURNED.forEach((rec, k) => {
+        for (const f of powersOf(rec)) {
+          if (!f || typeof f !== 'object' || f.modifier == null) continue;
+          if (modifierFamilyOf(f.modifier) === 'crime' || isVeiledPower(f)) bad.push(`${seed} #${k} "${f.faction}"`);
+        }
+      });
+    }
+    // a constructed witness: a veiled power the players' page prints, given an identifier of another family
+    let witnesses = 0;
+    for (const { seed, s } of TOWNS) {
+      const t = structuredClone(s);
+      const f = powersOf(t).find((x) => x && typeof x === 'object' && x.hidden !== true && isVeiledPower(x));
+      if (!f) continue;
+      f.modifier = 'merchant-led';
+      RETURNED.length = 0;
+      runRoads(`${seed}-witness`, t);
+      if (!RETURNED.some((rec) => powersOf(rec).some((x) => x?.faction === f.faction))) continue;
+      witnesses += 1;
+      RETURNED.forEach((rec, k) => { for (const x of powersOf(rec)) if (x?.faction === f.faction && x.modifier != null) bad.push(`${seed} (witness) #${k} "${x.faction}"`); });
+      if (witnesses >= 3) break;
+    }
+    // anchored: the owner's records carry such identifiers, so the arm has something to keep off the players' record
+    expect(ownerCrime, 'owner records whose roster carries a crime-family identifier').toBeGreaterThan(0);
+    expect(ownerVeiled, 'owner records whose veiled power carries an identifier').toBeGreaterThan(0);
+    expect(witnesses, 'veiled powers the page prints, given an identifier of another family').toBeGreaterThan(0);
     expect(bad.slice(0, 20)).toEqual([]);
   }, 1800000);
 

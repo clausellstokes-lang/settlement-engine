@@ -19,12 +19,18 @@
  *     raw figure) and those the world's pulse writes onto it later stay on the owner's record and leave the players' row, and
  *     a number a row gains tomorrow leaves too. No players' page prints a number from a row but its share (measured by
  *     execution, every players' tab: no other number a row carries moves a page).
+ * The governing modifier's identifier (a power row's `modifier`) rides a players' row only where a players' page can print its
+ * word (FIGURES unit 6b): a crime-family identifier never can, its word being decided by the hall's hold, which no players'
+ * record carries (`publicSafe.js`: THE HALL'S HOLD IS DM-ONLY); nor can a veiled power's (`cardVeil.js :: isVeiledPower`: a
+ * reader's page prints nothing that classes it). There it reads as a row with no modifier (null).
  * The owner's record never passes here. Pure: the record handed in is not mutated; each family read is a copy.
  * @enforced-by tests/security/printedFiguresOnPlayersPage.test.js
  * @enforced-by tests/security/playersRowsCarryOnlyPrintedShare.test.js
  * @enforced-by tests/security/fractionalRosterPrints.test.js
  */
 import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
+import { modifierFamilyOf } from './governingModifierWords.js';
+import { isVeiledPower } from '../people/cardVeil.js';
 
 /** The share every printed family sums to. */
 const WHOLE = 100;
@@ -99,7 +105,10 @@ function powersWithShares(list) {
   if (isOldPowerShape(list)) return null; // the old save shape passes as stored (an open item)
   const rows = rowsWithShares(list, 'power');
   if (!rows) return null;
-  for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
+  for (const row of rows) {
+    row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
+    if (row.modifier != null && (modifierFamilyOf(row.modifier) === 'crime' || isVeiledPower(row))) row.modifier = null;
+  }
   keepOneDominant(/** @type {never} */ (rows));
   return rows;
 }
