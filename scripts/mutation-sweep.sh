@@ -163,6 +163,7 @@ MUTATED_FILES=(
   src/components/gallery/galleryUtils.js
   src/components/compendium/CompendiumDashboard.jsx
   src/domain/compendium/searchIndex.js
+  src/components/gallery/GalleryHubPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1954,6 +1955,13 @@ check_caught "site-defects-c/P19 a tier entry lands on its own row" src/domain/c
 #      restored byte-identically => 3 passed.
 perl -0pi -e 's/  return \x60\$\{formatCount\(value\)\} pop\.\x60;/  return \x60\${formatNumber(value)} pop\x60;/' src/components/gallery/galleryUtils.js
 check_caught "site-defects-c/P24 the Gallery gives a population in one form and counts votes in words" src/components/gallery/galleryUtils.js "npx vitest run tests/design/galleryCountWords.test.jsx --no-file-parallelism" "a card gives the population in the dossier’s one form"
+
+# 156. A GALLERY HUB READS BACK TO GALLERY WITH NO ARROW SIGN (SITE-DEFECTS C, P34, the sixteenth chair, 2026-12-06).
+#      The hub link back reads its old arrow and wording again; tests/design/galleryHubBackLink.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/\{t\(\x27gallery\.backToList\x27\)\}(\n\s+<\/Button>\n\s+<h1)/← Full gallery$1/' src/components/gallery/GalleryHubPage.jsx
+check_caught "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" src/components/gallery/GalleryHubPage.jsx "npx vitest run tests/design/galleryHubBackLink.test.jsx --no-file-parallelism" "reads \"Back to gallery\", as the dossier does, with no arrow sign"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

@@ -517,6 +517,7 @@
       "kind": "mutation",
       "label": "voice/exclamation in scanned data prose"
     },
+    "tests/design/galleryHubBackLink.test.jsx": { "kind": "mutation", "label": "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" },
     "tests/design/galleryCountWords.test.jsx": { "kind": "mutation", "label": "site-defects-c/P24 the Gallery gives a population in one form and counts votes in words" },
     "tests/design/compendiumTierEntryAnchor.test.jsx": { "kind": "mutation", "label": "site-defects-c/P19 a tier entry lands on its own row" },
     "tests/design/compendiumHubPhone.test.jsx": { "kind": "mutation", "label": "site-defects-c/P18 the Compendium hub lays two columns on a phone" },
