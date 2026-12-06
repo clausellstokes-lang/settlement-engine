@@ -2280,3 +2280,37 @@ background of what the text is in front of".
   - NOT CHANGED: the design documents under `docs/` that quote the old mark (history); the repository's front
     page carries no such line (scanned).
   - NEXT: SITE-WORDS 2, one seat, the remaining pages line by line, About and the Guide first.
+- **W-96 READER CLOSE 11 CLOSED R5c at 5bff30eef2 (15:25 UTC): GUARANTEES 1 AND 2 STAND ON THE JOIN; GUARANTEE 3 AMEND. RULED, 16:06 UTC.**
+  - A CORRECTION, OUT LOUD: the chair read this close forty minutes late. The watcher was restarted at 15:49
+    with the reader's closing commit as its starting point, so it could not fire on it, and the chair's own
+    note called that commit unfinished. The session list shows a seat's last word: it is read at each restart.
+  - WHAT IT READ, by execution on its own records (320 births of every tier, 68 constructed with a fractional
+    income, 36 campaigns of three members run fifteen months), on the join's step 9 tree 041edb4d0a (the tip
+    209acefc40 changes one state file only): every file made for players.
+  - 1. A PLAYERS' FILE CARRIES NO FIGURE BUT THE PRINTED SHARE: STANDS. The record every file takes equals the
+    page at rest byte for byte on every member reading; no withheld row is in any file; the taking of a
+    withheld share, executed on every such row, succeeded on none. THE CHAIR'S READING OF W-83 IS NOW
+    CONFIRMED: the finding of R5b has no object on the join.
+  - 2. A FRACTIONAL ROSTER IN A FILE: STANDS. Whole shares summing to 100 in every file; no born fractional
+    figure, as a number or in any text.
+  - 3. EVERY MAKER OF A PLAYERS' FILE TAKES THE PLAYERS' RECORD AT REST: AMEND, ACCEPTED. Every maker a surface
+    reaches does. Two makers of a players' thing outside a page do not, and no surface on the join reaches
+    either (CONFIRMED by its scan). The cure is one call each. THE GUARANTEE IT HOLDS: every maker of a
+    players' thing outside a page, wired or not, takes the players' record at rest.
+  - RULED: the cure is a unit of the feed lane (its subject is the players' readers), after that lane's
+    present seat closes: the two makers, and A WALKER THAT HOLDS THE RULE: a scan that fails when a maker of a
+    players' thing takes any record but the one at rest, so a third cannot be born. The particulars are by
+    message.
+  - ITS NOTES FOR THE MAP SHARE'S READ (by message): two more readers that serve the owner's player-view
+    preview take a record that has not passed the re-take. On the players' own roads they are handed the
+    served record. In the preview the order of results differs from a player's: the same feed-lane unit,
+    under the guarantee the lane already holds (the owner's player view reads what a player would).
+  - A PRODUCT NOTE, not a leak: one question panel sends a players' settlement section with no rows. A row
+    for the defects list.
+  - ALREADY RULED, seen again: the pulse's numbers and one identifier ride the join's files as they ride the
+    page's record. Unit 6 of the figures lane, in hand (FIGURES 5).
+  - THE READER'S CONTEXT at this close is about 267,000 as the platform counts it, past its line of 250,000.
+    R17 GOES TO A FRESH READER (READER CLOSE 12), started from this reader's branch for its set-up and tools.
+  - SEATS AT THIS HOUR: FIGURES 5 (unit 6-zero applied as ruled, ca2c0be119; part 6a running); SERVER-VEIL 3
+    (B0 and B1 pushed, proofs running); SHARE 2 (unit B built, 2fd4919dc7; its gates running); FEED-CURE
+    (running); SITE-WORDS 2 (seated 16:05 UTC, About and the Guide); JOINER 7 idle, waiting for step 11.

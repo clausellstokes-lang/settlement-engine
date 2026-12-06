@@ -57,10 +57,14 @@ Owed on it, in this order:
    at its line. What R5b leaves: the figures lane's UNIT 6 (a players' row carries no number but its printed
    share, pinned on campaign records and on records that hide a power; a row carries a word only where the page
    prints it; a sum that is not finite reads as silent), which FIGURES 5 is building (W-94); and one part NOT RULED until read again: the players' files, on the join after step 9.
-   READER CLOSE 11 IS SEATED (W-89) on `lane/reader-close-h-2026-12-06`: R5c (the players' files on the join at
-   041edb4d0a) now; R17 (the map share's lane and the feed cure's lane) later by message. OWED TO A FURTHER FRESH
-   READER: R16 (the server's lane: the name rule's twin, the amends, the served shares, and the chair's one
-   question on the wire, by message); the figures' unit 6 when built.
+   READER CLOSE 11 CLOSED R5c at 5bff30eef2 (W-96): on the join's step 9 tree every players' file carries no
+   figure but the printed share (STANDS) and a fractional roster prints whole shares (STANDS); "every maker of a
+   players' file takes the players' record at rest" is AMEND: two makers that no surface reaches do not (one call
+   each; the particulars by message). THE CURE is a unit of the feed lane after its present seat closes, with a
+   walker that holds the rule. That reader is past its context line: R17 (the map share's lane and the feed
+   cure's lane) goes to A FRESH READER, READER CLOSE 12, started from `lane/reader-close-h-2026-12-06` for its
+   set-up and tools. OWED TO A FURTHER FRESH READER: R16 (the server's lane: the name rule's twin, the amends,
+   the served shares, and the chair's one question on the wire, by message); the figures' unit 6 when built.
 4. THE MAP SHARE (`lane/share-2026-12-06`, cut from the server's lane at 1f0a10cdb2). The first seat closed at
    b7f1455620 at the chair's order, past its context line (W-83). Built and accepted: unit 1 (W-78: no section of a
    map share's snapshot names a hidden thing; the server has refused the chronicle section at write since migration
@@ -101,7 +105,7 @@ override is not used for this release. The order is the owner's alone.
 | `lane/reader-close-f-2026-12-06` | 0c652bc934 | R14 given and accepted (W-75); R15 given: AMEND, ruled (W-77); the seat closed at its context line | kept |
 | `lane/reader-close-g-2026-12-06` | ebf5755432 | READER CLOSE 10: R5b given, AMEND, ruled (W-86); the seat closed at its context line | kept; its tools under `g/tools/` |
 | `lane/server-veil-2026-12-06` | c4ccd047d1 | units 1, 2, 4 and 5 built; unit 4 by the estate's one reader with six proofs, ACCEPTED AS BUILT, that seat closed (W-88); SERVER-VEIL 3 seated (W-89): a reference read as a name is, the columns of a served row; then the fold's table, then unit 3, each to a fresh seat | item 2 above |
-| `lane/reader-close-h-2026-12-06` | not yet pushed | READER CLOSE 11, seated (W-89): R5c, the players' files on the join; R17 by message | item 3 above |
+| `lane/reader-close-h-2026-12-06` | 5bff30eef2 | READER CLOSE 11 CLOSED R5c (W-96): 1 and 2 STAND, 3 AMEND (two makers no surface reaches). Past its context line: it takes no further read | item 3 above; READER CLOSE 12 starts from this branch for R17 |
 | `lane/share-2026-12-06` | b7f1455620 | the first seat CLOSED (W-83): units 1, 2 and 4 built and accepted, the census red by finding on two readers; writes no migration; SHARE 2 seated (W-84): the channel chips, the share publishes, the lane's gates | item 4 above |
 | `lane/feed-cure-2026-12-06` | not yet pushed (cut from b7f1455620) | FEED-CURE seated (W-84): the census's two readers cured, the census green and whole | item 4 above |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |
