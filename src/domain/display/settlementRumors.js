@@ -849,7 +849,6 @@ function projectPlayerRumor(key, record, { tick, nameFor, activatedDeityNames, n
   const { headline, detail } = renderFiction(record, { nameFor, deityName, seed });
   const arrivalTick = Math.max(0, finiteNumber(record.arrivalTick, 0));
   return {
-    id: String(key),
     carrier: 'trade',
     significance: record.significance === 'major' ? 'major' : 'notable',
     headline,
@@ -988,14 +987,37 @@ export function settlementRumors({
     .sort(([keyA, a], [keyB, b]) => (finiteNumber(b.arrivalTick, 0) - finiteNumber(a.arrivalTick, 0))
       || (finiteNumber(b.score, 0) - finiteNumber(a.score, 0))
       || compareCodepoint(keyA, keyB));
+  /** @type {Map<string, number>} */
+  const shownSeen = new Map();
   return arrived.map(([key, record]) => {
     const newsDelayTicks = newsDigest
       ? routeAwareHopDelayTicks(newsDigest, String(record?.provenance?.originId ?? ''), String(settlementId), newsEmbattlement)
       : 0;
     const projection = projectPlayerRumor(key, record, { tick, nameFor, activatedDeityNames, newsDelayTicks });
-    if (!includeGroundTruth) return projection;
-    return { ...projection, truth: projectTruth(record, wizardNews) };
+    if (!includeGroundTruth) return { id: shownRumorId(projection, shownSeen), ...projection };
+    return { id: String(key), ...projection, truth: projectTruth(record, wizardNews) };
   });
+}
+
+/** The shown fields the players' id is made from: every whitelisted field but the two that age with the clock. */
+const SHOWN_ID_FIELDS = Object.freeze(['carrier', 'significance', 'headline', 'detail', 'arrivalTick', 'distance',
+  'confidence', 'magnitude', 'knownWhenTick', 'whereId', 'subjectIds', 'deityName']);
+
+/**
+ * THE PLAYERS' RUMOUR ID: made from what the telling itself SHOWS (the whitelisted fields above), never from the
+ * ledger key, which the player projection does not carry. Unique in its list (a telling that shows exactly what an
+ * earlier one in the list shows takes the next ordinal) and stable for it (the same tellings give the same ids).
+ * The DM's projection keeps the ledger key as its id, and its `truth.eventRef` keeps the join.
+ * @param {Record<string, unknown>} shown the player projection, without an id
+ * @param {Map<string, number>} seen the ids already given in this list
+ * @returns {string}
+ */
+function shownRumorId(shown, seen) {
+  const fixed = SHOWN_ID_FIELDS.map((k) => shown[k]); // what it shows that does not age with the clock
+  const base = `rumor-${fnv1a32(JSON.stringify(fixed)).toString(36)}`;
+  const n = (seen.get(base) ?? 0) + 1;
+  seen.set(base, n);
+  return n === 1 ? base : `${base}-${n}`;
 }
 
 /**
