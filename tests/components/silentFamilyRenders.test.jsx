@@ -59,8 +59,9 @@ afterEach(cleanup);
 describe('a players\' page with a silent family renders', () => {
   test('income silent, and powers silent: every tab renders, with no NaN, no undefined, no bare "%", no "0 percent"', () => {
     const plants = {
-      'income silent': (s) => { for (const r of s.economicState.incomeSources) r.percentage += 0.5; },
-      'powers silent': (s) => { for (const f of s.powerStructure.factions) f.power += 0.5; },
+      // a figure not finite, a figure below zero: what makes a family unreadable since a fractional figure prints (the AMEND)
+      'income silent': (s) => { for (const r of s.economicState.incomeSources) r.percentage = Number.POSITIVE_INFINITY; },
+      'powers silent': (s) => { for (const f of s.powerStructure.factions) f.power = -1; },
     };
     const bad = [];
     for (const [name, write] of Object.entries(plants)) {
