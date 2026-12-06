@@ -259,18 +259,77 @@ describe('a file made for players is made from the same record as the players\' 
   test('(f) every feed a players\' audience reads passes through the players\' feed: the census, with its count pin', () => {
     /** The surfaces a players' audience reads: the producers of (d), the screen, the gallery and what it publishes. */
     // SHARE (unit 4) widened it to the readers a players' page mounts (the page's own tabs, its container) and the realm-arc
-    // digest every share prints.
-    const SURFACE = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*|components\/screen\/.*|components\/map\/ChroniclersLetterPanel|components\/gallery\/.*|lib\/gallery[^/]*|components\/PublicDossierView|components\/ShareToGallery|components\/OutputContainer|components\/new\/tabs\/.*|domain\/display\/realmArcSummary|pdf\/.*)\.jsx?$/;
+    // digest every share prints. FEED-CURE 2 (C2, C3): and the Power tab's desk, which holds the politics for the tab.
+    const SURFACE = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*|components\/screen\/.*|components\/map\/ChroniclersLetterPanel|components\/gallery\/.*|lib\/gallery[^/]*|components\/PublicDossierView|components\/ShareToGallery|components\/OutputContainer|components\/new\/tabs\/.*|components\/new\/powerDeskRead|domain\/display\/realmArcSummary|pdf\/.*)\.jsx?$/;
     /** A feed reached in code: the realm feed, the pulse history, the page's chronicle, or a function that reads one. */
     // SHARE (unit 4) added the realm-arc digest's two readers and the realm's politics' two.
-    const FEED = /\b(wizardNews|pulseHistory|publicChronicle)\b|\b(serializeWorldSnapshotPublic|composeChroniclersLetter|collectRealmSummary|buildChronicleGrounding|settlementWorldPulseEntries|projectWizardNewsForAudience|settlementRumors|veilChronicle|sanitizeChronicle|buildRealmArcSummary|realmArcLines|settlementBlocs|realmPolitics)\(|\.chronicle\b/;
+    const READERS = ['serializeWorldSnapshotPublic', 'composeChroniclersLetter', 'collectRealmSummary', 'buildChronicleGrounding', 'settlementWorldPulseEntries', 'projectWizardNewsForAudience', 'settlementRumors', 'veilChronicle', 'sanitizeChronicle', 'buildRealmArcSummary', 'realmArcLines', 'settlementBlocs', 'realmPolitics'];
+    const REALM_FEED = new RegExp(`\\b(wizardNews|pulseHistory|publicChronicle)\\b|\\b(${READERS.join('|')})\\(|\\.chronicle\\b`);
+    // FEED-CURE 2 (C3 (i)): a save's own event log, read bare.
+    const SAVE_LOG = /\beventLog\b/;
     const walk = (dir) => readdirSync(dir).flatMap((n) => {
       const p = join(dir, n);
       return statSync(p).isDirectory() ? walk(p) : [p];
     });
     const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"\\])\/\/.*$/gm, '$1');
     const code = (f) => strip(readFileSync(join(ROOT, f), 'utf8'));
-    const rows = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => SURFACE.test(p) && FEED.test(code(p))).sort();
+    /** FEED-CURE 2 (C3 (ii)): A READER IS SEEN UNDER ANY IMPORT NAME. The scan follows the binding, not the local name: an
+     *  import under an alias, a namespace import, and a module's re-export (`export { a as b } from`, `export * from`, or
+     *  the export of an imported binding), to the reader it names. */
+    const resolve = (from, spec) => {
+      if (!spec.startsWith('.')) return null;
+      const base = join(dirname(join(ROOT, from)), spec);
+      const hit = [base, `${base}.js`, `${base}.jsx`, join(base, 'index.js')].find((p) => { try { return statSync(p).isFile(); } catch { return false; } });
+      return hit ? relative(ROOT, hit).split('\\').join('/') : null;
+    };
+    const specs = (list) => list.split(',').map((x) => x.trim()).filter(Boolean).map((x) => x.split(/\s+as\s+/)).map(([a, b]) => [a, b ?? a]);
+    /** The imports of a file: local binding -> [module, imported name]; and its namespace bindings -> module. */
+    const importsOf = (f) => {
+      const src = code(f);
+      const named = new Map();
+      const spaces = new Map();
+      for (const m of src.matchAll(/import\s+(?:[\w$]+\s*,\s*)?(?:\{([^}]*)\}|\*\s+as\s+([\w$]+))\s*from\s*['"]([^'"]+)['"]/g)) {
+        if (m[2]) spaces.set(m[2], resolve(f, m[3]));
+        else for (const [a, b] of specs(m[1])) named.set(b, [resolve(f, m[3]), a]);
+      }
+      return { named, spaces };
+    };
+    const exportsMemo = new Map();
+    /** The exports of a module that name a reader: exported name -> the reader's own name. */
+    const readerExportsOf = (f, seen = new Set()) => {
+      if (!f || seen.has(f)) return new Map();
+      if (exportsMemo.has(f)) return exportsMemo.get(f);
+      seen.add(f);
+      const src = code(f);
+      const out = new Map();
+      const origin = (mod, name) => (mod ? readerExportsOf(mod, seen).get(name) : (READERS.includes(name) ? name : undefined));
+      for (const m of src.matchAll(/export\s+(?:async\s+)?(?:function\*?|const|let|var)\s+([\w$]+)/g)) if (READERS.includes(m[1])) out.set(m[1], m[1]);
+      for (const m of src.matchAll(/export\s*\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]/g)) {
+        for (const [a, b] of specs(m[1])) { const o = origin(resolve(f, m[2]), a); if (o) out.set(b, o); }
+      }
+      for (const m of src.matchAll(/export\s*\*\s*from\s*['"]([^'"]+)['"]/g)) for (const [k, v] of readerExportsOf(resolve(f, m[1]), seen)) out.set(k, v);
+      const { named } = importsOf(f);
+      for (const m of src.matchAll(/export\s*\{([^}]*)\}(?!\s*from)/g)) {
+        for (const [a, b] of specs(m[1])) { const bound = named.get(a); const o = bound && origin(bound[0], bound[1]); if (o) out.set(b, o); }
+      }
+      exportsMemo.set(f, out);
+      return out;
+    };
+    const esc = (x) => x.replace(/\$/g, '\\$');
+    /** A call of a reader under another name than its own. */
+    const boundRead = (f) => {
+      const src = code(f);
+      const { named, spaces } = importsOf(f);
+      const calls = [];
+      for (const [local, [mod, name]] of named) {
+        const o = mod ? readerExportsOf(mod).get(name) : (READERS.includes(name) ? name : undefined);
+        if (o && local !== o) calls.push(new RegExp(`(^|[^\\w$.])${esc(local)}\\(`));
+      }
+      for (const [ns, mod] of spaces) for (const [name, o] of readerExportsOf(mod)) if (name !== o) calls.push(new RegExp(`\\b${esc(ns)}\\.${esc(name)}\\(`));
+      return calls.some((rx) => rx.test(src));
+    };
+    const readsRealm = (f) => REALM_FEED.test(code(f)) || boundRead(f);
+    const rows = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => SURFACE.test(p) && (readsRealm(p) || SAVE_LOG.test(code(p)))).sort();
     /** Through the players' feed: a call to it; to the one function that reads a realm snapshot's chronicle through it
      *  (`playersChronicleAtRest.js`); or to the Letter with the campaign's member records (the Letter runs it). */
     const through = rows.filter((f) => /\bplayersFeedAtRest\(/.test(code(f)) || /\bplayersChronicleAtRest\(/.test(code(f)) || /\bplayersPolitics\(/.test(code(f)) || /composeChroniclersLetter\(\{[^}]*\bmembers\b/.test(code(f)));
@@ -316,11 +375,33 @@ describe('a file made for players is made from the same record as the players\' 
       'src/lib/gallery.js': (src) => /chronicle:\s*veilChronicle\(settlement,\s*\(dmFull \? sanitizeChronicle\(row\.chronicle\) : maskChronicleHiddenNames\(sanitizeChronicle\(row\.chronicle\), source\)\)/.test(src)
         && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
     };
-    const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);
+    /** FEED-CURE 2 (C3 (i)): the readers of a save's own event log that read no realm feed, each with the line that proves its
+     *  audience is the owner's. A new one fails the census until it is listed here with its proof or reads through the
+     *  players' feed. */
+    const ownerDetail = () => /m\.generateFoundryModule\(g\.printRecordOf\(settlement, \{ audience: 'owner' \}\)/.test(code('src/components/SettlementDetail.jsx'));
+    const ownerPdf = () => /\bdmView: true,/.test(code('src/pdf/SettlementPDF.jsx'));
+    const OWNERS_LOG = {
+      // The owner's settlement PDF: it prints the owner's record (`printRecordOf(..., { audience: 'owner' })`).
+      'src/utils/generateSettlementPDF.js': (src) => /printRecordOf\(normalizeSettlement\(settlement\), \{ audience: 'owner' \}\)/.test(src),
+      // The PDF document: its view model is the DM's (`dmView: true`).
+      'src/pdf/SettlementPDF.jsx': ownerPdf,
+      // The Timeline chapter: mounted by the PDF document alone, whose view model is the DM's.
+      'src/pdf/sections/Timeline.jsx': () => ownerPdf() && walk(join(ROOT, 'src')).filter((p) => /from '\.\/sections\/Timeline\.jsx'|sections\/Timeline(\.jsx)?'/.test(code(relative(ROOT, p)))).map((p) => relative(ROOT, p).split('\\').join('/')).join() === 'src/pdf/SettlementPDF.jsx',
+      // The view model: its two callers are the PDF document (the DM's) and the Foundry module (the owner's record).
+      'src/pdf/lib/viewModel.js': () => ownerPdf() && ownerDetail(),
+      // The Foundry module: its one caller hands it the owner's record.
+      'src/foundry/generateFoundryModule.js': ownerDetail,
+      'src/foundry/journalPages.js': ownerDetail,
+    };
+    const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE, ...OWNERS_LOG }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);
     expect(unread).toEqual([]);
-    expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE))).toEqual([]);
+    // A row excused as the owner's reads no realm feed: its excuse covers a save's own log alone.
+    expect(Object.keys(OWNERS_LOG).filter((f) => readsRealm(f))).toEqual([]);
+    expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE) && !(f in OWNERS_LOG))).toEqual([]);
     // FEED-CURE: the owner's player view of a save (OutputContainer, (a)) and the players' briefs (composers, (b)) joined.
-    expect(through).toEqual(['src/components/OutputContainer.jsx', 'src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/domain/briefs/composers.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
-    expect(rows.length).toBe(17);
+    // FEED-CURE 2: the Power tab's desk (C2) joined.
+    expect(through).toEqual(['src/components/OutputContainer.jsx', 'src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/components/new/powerDeskRead.js', 'src/domain/briefs/composers.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
+    // FEED-CURE 2 (C3): 17 -> 24, the census widened: the Power tab's desk, and the six readers of a save's own log above.
+    expect(rows.length).toBe(24);
   });
 });

@@ -1942,6 +1942,24 @@ check_caught "feed-cure-2/a players' bloc names no hidden member in any form" sr
 perl -0pi -e 's/politics: opts\.playerView \? \(playersPolitics\(politics \? \[politics\] : \[\], \[\{ id: settlementId, settlement \}\]\)\[0\] \?\? null\) : politics,/politics,/' src/components/new/powerDeskRead.js
 check_caught "feed-cure-2/the Power tab's desk holds the players' politics" src/components/new/powerDeskRead.js "npx vitest run tests/security/playersPoliticsAtRest.test.js --no-file-parallelism" "the Power tab's desk in the player view holds the politics the players' composers hold, and no other"
 
+# 173a, 176, 177. THE CENSUS SEES TWO MORE KINDS (FEED-CURE 2, part C3; tests/security/playerFilesAtRest.test.js arm (f)).
+#      173a: a tab reads a save's own event log bare, skipping every feed. 176: a tab reads a politics reader under an
+#      alias. 177: a tab reads one through a namespace import of a module that re-exports it under another name (here the
+#      tab re-exports it itself). Each must red, naming the planted file. Measured (FEED-CURE 2, 2026-12-06): before the
+#      widening, all three green; after it, each red; removed, the census green.
+check_caught_planted "feed-cure-2/the census sees a save's own event log read bare" \
+  src/components/new/tabs/_mutsweepSaveLog.jsx \
+  "export const plantSaveLog = (save) => (save?.campaignState?.eventLog || []).map((e) => e.summary);" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-2/the census sees a reader under an alias" \
+  src/components/new/tabs/_mutsweepAliasRead.jsx \
+  "import { settlementBlocs as blocsOf } from '../../../domain/display/politicsRead.js'; export const plantAlias = (worldState) => blocsOf({ worldState, settlementId: 'x' });" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+check_caught_planted "feed-cure-2/the census sees a reader through a namespace and a re-export" \
+  src/components/new/tabs/_mutsweepNamespaceRead.jsx \
+  "export { realmPolitics as politicsOfRealm } from '../../../domain/display/politicsRead.js'; import * as realm from './_mutsweepNamespaceRead.jsx'; export const plantNs = (worldState) => realm.politicsOfRealm({ worldState });" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
