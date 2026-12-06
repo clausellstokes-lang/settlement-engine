@@ -45,10 +45,10 @@ import { legsForTier } from '../loadingJourney/journeyManifest.js';
 import JourneyFilm from '../loadingJourney/JourneyFilm.jsx';
 import ProgressJourneyOverlay from '../loadingJourney/ProgressJourneyOverlay.jsx';
 import { pipelineStepFraction } from '../loadingJourney/journeyProgress.js';
+import { fontFamily } from '../../design/tokens.js';
 
-// Mono font for the step list. theme.js doesn't export one, so we
-// declare it locally — kept tight (single value, used once).
-const mono = '"JetBrains Mono", Consolas, monospace';
+// Mono font for the step list: the type token's own stack (site defects B, P21: the
+// private copy named a face the site never loads).
 
 const STEP_INTERVAL_MS = 280;
 const MIN_TOTAL_MS = 2000;
@@ -203,15 +203,18 @@ export default function PipelineReveal({ onComplete }) {
         }}>
           Forging {settlementName}…
         </div>
-        <div style={{ textAlign: 'left', fontFamily: mono, fontSize: FS.sm }}>
+        <div style={{ textAlign: 'left', fontFamily: fontFamily.mono, fontSize: FS.sm }}>
           {steps.map((s, i) => {
             const done = i < activeIndex;
             const active = i === activeIndex;
             return (
               <div key={s.id} style={{
                 padding: `${SP.xs}px ${SP.sm}px`, marginBottom: 2,
-                color: active ? GOLD : done ? '#a08060' : '#5a4530',
-                opacity: active ? 1 : done ? 0.7 : 0.4,
+                // A step still to come takes the overlay's own ink at full strength (site
+                // defects B, P21: the old brown at 0.4 measured 1.2 to 1; this clears 4.5 to 1
+                // over the lightest ground the card can show).
+                color: active ? GOLD : done ? '#a08060' : swatch['#C8B098'],
+                opacity: done ? 0.7 : 1,
                 transition: 'all 0.3s',
                 display: 'flex', alignItems: 'center', gap: SP.sm,
               }}>

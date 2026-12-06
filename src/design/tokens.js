@@ -451,7 +451,10 @@ export const swatch = Object.freeze({
 export const fontFamily = Object.freeze({
   serif: '"Crimson Text", Georgia, serif',
   sans:  '"Nunito", system-ui, sans-serif',
-  mono:  '"JetBrains Mono", "Fira Code", Consolas, monospace',
+  // ⛔ A TOKEN NAMES ONLY A FACE THE SITE LOADS (site defects B, P21, measured 2026-12-06:
+  // the wait's step list named "JetBrains Mono" and the page had loaded Nunito and Crimson
+  // Text alone). No monospace face is shipped, so the token names the generic families.
+  mono:  'ui-monospace, monospace',
 });
 
 // The DISPLAY face is swappable at runtime via the `--oc-display-face` CSS custom
