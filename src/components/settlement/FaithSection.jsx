@@ -38,6 +38,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import { BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GREEN, INK, MUTED, RED, SECOND, sans } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 const TONE_COLOR = { good: GREEN, gold: GOLD, bad: RED };
 const TREND = {
@@ -335,7 +336,9 @@ function FaithTeaser({ lines, hint = null, publicDossier, showUpsell }) {
           {hint}
         </div>
       )}
-      {showUpsell && !publicDossier && (
+      {/* THE REALM DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): the prompt sells
+          the living pantheon, so while that door is closed it and its control are not rendered. */}
+      {showUpsell && !publicDossier && !doorClosed(DOOR.REALM) && (
         <div data-testid="faith-upsell" style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', borderTop: `1px solid ${BORDER}`, paddingTop: 8, marginTop: 4 }}>
           <span style={{ color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
             Awaken a living pantheon (a patron god, rival cults, and the rising and ebbing of devotion) with a premium campaign.

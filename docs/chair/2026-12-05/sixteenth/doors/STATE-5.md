@@ -16,7 +16,7 @@ Each stage and scope whose feature is closed takes its door; the registry is the
 | Corpus | unchanged (measured: see the final message) |
 
 - Routes: a prompt routed to a closed stage or scope lands on that stage's door (the workshop's first stage is itself a door, so its fallback for an unknown id lands on a door). The router and the one door are unchanged; judgment on the cue rows in the final message.
-- Tests (new): `tests/components/doorsWorksSurveyor.test.jsx` (19: closed arms and the arms opened by the shared helper, one file). Sites table `tests/helpers/doorSites/works.js`.
+- Tests (new): `tests/components/doorsWorksSurveyor.test.jsx` (11 since its two `each` calls became plain loops for the lighting walker's park ceiling; closed arms and the arms opened by the shared helper, one file). Sites table `tests/helpers/doorSites/works.js`.
 - RED-FIRST PLANTS (planted, the file run, restored, sha256 equal — CONFIRMED):
 
 | plant | fault | red |
@@ -28,7 +28,32 @@ Each stage and scope whose feature is closed takes its door; the registry is the
 | K-5 | the Run stage shut regardless of the registry (opened arms bite) | 2 of 19 |
 | K-6 | the Realm scope withheld regardless of the registry (opened arm bites) | 1 of 19 |
 
+Re-run on the 11-test form (same plants, restored, sha256 equal — CONFIRMED): K-1 4, K-2 3, K-3 2, K-4 1, K-5 2, K-6 1 of 11.
+
 - Governing suites of the two changed files (16 files: the workshop's, the panel's, the one door's and its router guard, the doors' walker and doors test, the lazy-panel build test, the router pins, the engine-remote preview pin, the campaign runtime caller and route gates, three lint walkers, the AI surface source scan, the local engine callers): 226 passed, 2 skipped (not this seat's), exit 0 — CONFIRMED. eslint on the four touched files: exit 0.
 - Re-cast tests: none needed for Part 1.
 
-NEXT: Part 2.
+
+## PART 2, THE ROWS — BUILT (2026-12-06 22:09 UTC)
+Each row WITHHELD while the realm door is closed; each asks the registry and nothing else; nothing stored is written.
+
+| row | file | while closed | plant | red |
+|---|---|---|---|---|
+| 2, 3 | settlement/NextActionRail.jsx | neither Realm step offered; the next rung ("Apply your first event") is primary by the rail's order | K-8 | 1 of 16 |
+| 2, 3 | settlementDetail/useNextActionRailHandlers.js | the rail is handed no way into the Realm | K-7 | 1 of 16 |
+| 7 | CommandPalette.jsx | the eight lens commands not offered; the Realm page entry stays | K-9 | 1 of 16 |
+| 8 | generate/nextSteps.js | the map step not offered (three steps) | K-10 | 1 of 16 |
+| 18 | settlement/FaithSection.jsx | the upsell sentence and its control not rendered; its moment cannot fire from here | K-11 | 1 of 16 |
+| 19 | settlementDetail/CharterRoadCard.jsx | the card renders nothing; its charter cannot run. NOT MINE: the "Charter a road" tab that hosts it is in `settlementDetail/SettlementDetailLinkNeighbourCard.jsx`; it still shows, over an empty body | K-12 | 1 of 16 |
+| 23 | account/AccountPreferencesSection.jsx | the control not rendered; the stored value kept | K-13 | 1 of 16 |
+| 28 | store/settlementRegenAction.js | the moment does not fire; the counter counts as before; nothing else changed | K-14 | 1 of 16 |
+
+- Tests (new): `tests/components/doorsWorksRows.test.jsx` (16: each row's closed arm and its arm opened by the shared helper). Plants K-7..K-14 each planted, run, restored, sha256 equal — CONFIRMED.
+- RE-CAST (opened with the shared helper for the realm door, every assertion held; 30 of 30 green — CONFIRMED): `tests/components/charterRoadCard.test.jsx`, `tests/ui/CommandPalette.test.jsx`, `tests/ui/accountPreferencesSection.test.jsx`, `tests/components/wizardNextSteps.test.js`.
+- RE-CAST LEFT (each reds one test on this change; not done for context, the file not yet read whole): `tests/components/postGenCoach.test.jsx` ("renders each forward move (save/export/refine/place) as its own step"), `tests/components/launchLock.upsells.test.jsx` (the FaithSection "Awaken the pantheon" CTA). The cure is the same four-line helper double the other four carry.
+- NAMED, NOT RE-RECORDED: `tests/lint/proseNumerics.test.js` (green on the base, red here): its line-keyed baseline's eight rows for `src/components/settlement/FaithSection.jsx` move by the one import line: 56→57, 56→57, 60→61, 60→61, 242→243, 246→247, 246→247, 256→257. The re-record is the chair's.
+- NAMED (base red, measured on a worktree of 1cdf6128): `tests/lint/sovereigntyLightingContract.walker.test.js` — the estate's file count 4095 on the base, 4097 here (+2: this seat's two new test files); the each-family park figure 107 on the base (ceiling 106), unchanged by this seat after the loops. `tests/components/phoneChromeFloor.census.test.js`: base red, untouched.
+- Governing suites of the eight files (43 files): before the re-casts 16 red, of which the three files above are base or named, and the re-casts and the two left account for the rest.
+- END-TO-END: a search of `e2e/` for every withheld control's words and ids finds no spec that clicks one (nothing under `e2e/` changed).
+
+NEXT: Part 3.

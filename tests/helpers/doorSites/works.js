@@ -19,4 +19,12 @@ export const DOOR_SITES = Object.freeze([
     cure: 'withheld',
     what: "the Build stage's Realm scope",
   },
+  { file: 'src/components/settlement/NextActionRail.jsx', doors: ['realm'], cure: 'withheld', what: 'the two Realm steps of the rail' },
+  { file: 'src/components/settlementDetail/useNextActionRailHandlers.js', doors: ['realm'], cure: 'withheld', what: "the rail's way into the Realm" },
+  { file: 'src/components/CommandPalette.jsx', doors: ['realm'], cure: 'withheld', what: 'the eight map lens commands' },
+  { file: 'src/components/generate/nextSteps.js', doors: ['realm'], cure: 'withheld', what: 'the post-generate map step' },
+  { file: 'src/components/settlement/FaithSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the living pantheon upsell and its control' },
+  { file: 'src/components/settlementDetail/CharterRoadCard.jsx', doors: ['realm'], cure: 'withheld', what: 'the charter-road card' },
+  { file: 'src/components/account/AccountPreferencesSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the campaign map auto-save control' },
+  { file: 'src/store/settlementRegenAction.js', doors: ['realm'], cure: 'withheld', what: 'the regen burst pricing moment' },
 ]);

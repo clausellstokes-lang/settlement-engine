@@ -8,7 +8,12 @@
  *
  * Pure and DOM-free so it can be unit-tested without a renderer
  * (tests/components/wizardNextSteps.test.js).
+ *
+ * THE REALM DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while it is
+ * closed the map step is not offered.
  */
+
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 /** The save step's framing depends on whether the user can save yet. */
 export function saveStep({ canSave, signedIn }) {
@@ -75,7 +80,8 @@ export function buildNextSteps({ settlement, canSave = false, signedIn = false, 
       // State-aware: only instruct "drag from library" once the settlement is
       // actually saved — an unsaved draft isn't in the library yet, so the drag
       // has nothing to grab. For the unsaved case, point at the prerequisite.
-      saved
+      // Offered only while the realm door is open.
+      ...(doorClosed(DOOR.REALM) ? [] : [saved
         ? {
             id: 'map',
             label: 'Place it on your world map',
@@ -85,7 +91,7 @@ export function buildNextSteps({ settlement, canSave = false, signedIn = false, 
             id: 'map',
             label: 'Place it on your world map',
             hint: 'Save it first, then drag it from your library to link trade and neighbours.',
-          },
+          }]),
     ],
     footer: {
       id: 'another',

@@ -162,20 +162,25 @@ describe('closed: the workshop keeps every tab and puts the door in each closed 
     expect(imported('CustomContentPanel')).toBe(0);
   });
 
-  test.each([
-    ['keep advancing the world until a war starts', DOOR.REALM],
-    ['set standing instructions for the campaign', DOOR.REALM],
-    ['construct a realm of warring city-states', DOOR.REALM],
-    ['invent a custom item for the temple', DOOR.CUSTOM_CONTENT],
-    ['create a new deity of tides', DOOR.CUSTOM_CONTENT],
-  ])('a prompt routed to a closed stage or scope lands on that door: %s', async (q, door) => {
-    const routed = routeDoorPrompt(q);
-    const SurveyorWorkshop = await loadWorkshop();
-    // The props the one door hands the workshop (SurveyorDoor.jsx :: openPanel).
-    render(<SurveyorWorkshop open initialStage={routed.destination} initialPrompt={q} initialScope={routed.scope} />);
-    await waitFor(() => expect(doorOf()).not.toBeNull());
-    expect(doorOf().getAttribute('data-under-development')).toBe(door);
-    expect(importedAny()).toBe(0);
+  test('a prompt routed to a closed stage or scope lands on that door', async () => {
+    const rows = [
+      ['keep advancing the world until a war starts', DOOR.REALM],
+      ['set standing instructions for the campaign', DOOR.REALM],
+      ['construct a realm of warring city-states', DOOR.REALM],
+      ['invent a custom item for the temple', DOOR.CUSTOM_CONTENT],
+      ['create a new deity of tides', DOOR.CUSTOM_CONTENT],
+    ];
+    for (const [q, door] of rows) {
+      H.importerCalls = [];
+      const routed = routeDoorPrompt(q);
+      const SurveyorWorkshop = await loadWorkshop();
+      // The props the one door hands the workshop (SurveyorDoor.jsx :: openPanel).
+      render(<SurveyorWorkshop open initialStage={routed.destination} initialPrompt={q} initialScope={routed.scope} />);
+      await waitFor(() => expect(doorOf(), q).not.toBeNull());
+      expect(doorOf().getAttribute('data-under-development'), q).toBe(door);
+      expect(importedAny(), q).toBe(0);
+      cleanup();
+    }
   });
 
   test('the Build panel offers no Realm scope, even when routed to it', async () => {
@@ -192,22 +197,27 @@ describe('closed: the workshop keeps every tab and puts the door in each closed 
 describe('opened by the helper: every stage and scope mounts what it mounted before', () => {
   beforeEach(() => { H.open = [DOOR.REALM, DOOR.CUSTOM_CONTENT, DOOR.SHARE_MAPS, DOOR.SHARE_CAMPAIGN]; });
 
-  test.each([
-    ['content', 'invent a custom item', 'settlement'],
-    ['autonomy', 'keep advancing the world', 'realm'],
-    ['construct', 'construct a realm', 'realm'],
-    ['construct', 'build a town', 'settlement'],
-    ['apply', 'the party sacked the customs house', 'settlement'],
-  ])('stage %s mounts its body with the routed prompt and scope', async (stage, prompt, scope) => {
-    const SurveyorWorkshop = await loadWorkshop();
-    render(<SurveyorWorkshop open initialStage={stage} initialPrompt={prompt} initialScope={scope} />);
-    const mounted = await screen.findByTestId(`stage-${stage}`);
-    expect(mounted.getAttribute('data-prompt')).toBe(prompt);
-    expect(mounted.getAttribute('data-scope')).toBe(scope);
-    expect(doorOf()).toBeNull();
-    expect(tabs()).toEqual(TABS);
-    // Anti-vacuity for the closed arms' import counts: an opened body's importer is counted.
-    expect(importedAny()).toBe(1);
+  test('each stage mounts its body with the routed prompt and scope', async () => {
+    const rows = [
+      ['content', 'invent a custom item', 'settlement'],
+      ['autonomy', 'keep advancing the world', 'realm'],
+      ['construct', 'construct a realm', 'realm'],
+      ['construct', 'build a town', 'settlement'],
+      ['apply', 'the party sacked the customs house', 'settlement'],
+    ];
+    for (const [stage, prompt, scope] of rows) {
+      H.importerCalls = [];
+      const SurveyorWorkshop = await loadWorkshop();
+      render(<SurveyorWorkshop open initialStage={stage} initialPrompt={prompt} initialScope={scope} />);
+      const mounted = await screen.findByTestId(`stage-${stage}`);
+      expect(mounted.getAttribute('data-prompt'), stage).toBe(prompt);
+      expect(mounted.getAttribute('data-scope'), stage).toBe(scope);
+      expect(doorOf(), stage).toBeNull();
+      expect(tabs()).toEqual(TABS);
+      // Anti-vacuity for the closed arms' import counts: an opened body's importer is counted.
+      expect(importedAny(), stage).toBe(1);
+      cleanup();
+    }
   });
 
   test('Run and Content chosen by hand mount their bodies; Corpus too', async () => {
