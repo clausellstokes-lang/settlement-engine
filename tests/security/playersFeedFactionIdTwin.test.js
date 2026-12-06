@@ -33,12 +33,14 @@ const TOPO = [
 const IDS = ['a', 'b', 'c', 'd'];
 const TIERS = ['town', 'city', 'metropolis', 'village'];
 
-/** @type {Array<{ id: string, settlement: any }>} every member as the feed reads it: the owner's print record */
-const MEMBERS = [];
-
-beforeAll(async () => {
+/**
+ * The sample, DERIVED from the producers (births, then pulsed campaigns): every member as the feed reads it, the owner's
+ * print record. @returns {Promise<Array<{ id: string, settlement: any }>>}
+ */
+async function sampleOf() {
   await loadGenerationLawPayloads();
-  for (const [seed, tier, crim] of BIRTHS) MEMBERS.push({ id: `birth-${seed}`, settlement: born(seed, tier, crim) }); // seed-loop: collected
+  const members = [];
+  for (const [seed, tier, crim] of BIRTHS) members.push({ id: `birth-${seed}`, settlement: born(seed, tier, crim) }); // seed-loop: collected
   for (const crim of [62, 85]) for (const [tid, channels, stressors] of TOPO) { // seed-loop: collected
     const cid = `twin-${tid}-${crim}`;
     let saves = IDS.map((id, i) => ({ id: `${cid}-${id}`, name: `${cid}-${id}`, phase: 'canon', campaignState: { phase: 'canon', eventLog: [], locks: {} }, settlement: born(`tw-${cid}-${id}`, TIERS[i], crim) }));
@@ -51,10 +53,14 @@ beforeAll(async () => {
       campaign = { ...campaign, worldState: r.worldState, regionalGraph: r.regionalGraph, wizardNews: r.wizardNews };
       saves = saves.map((x) => { const u = r.settlementUpdates.find((y) => String(y.saveId) === String(x.id)); return u ? { ...x, settlement: u.settlement } : x; });
     }
-    for (const s of saves) MEMBERS.push({ id: s.id, settlement: s.settlement });
+    for (const s of saves) members.push({ id: s.id, settlement: s.settlement });
   }
-  for (const m of MEMBERS) m.settlement = printRecordOf(m.settlement, { audience: 'owner' });
-}, 600000);
+  return members.map((m) => ({ id: m.id, settlement: printRecordOf(m.settlement, { audience: 'owner' }) }));
+}
+
+/** @type {Array<{ id: string, settlement: any }>} */
+let MEMBERS;
+beforeAll(async () => { MEMBERS = await sampleOf(); }, 600000);
 
 const rowsOf = (m) => (Array.isArray(m.settlement?.powerStructure?.factions) ? m.settlement.powerStructure.factions : []);
 
