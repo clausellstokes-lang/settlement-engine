@@ -24,6 +24,10 @@
 --     alone; a record that hides nothing pays for no mask; a record's hidden names are read once per row a read computes.
 --     The listing (list_gallery_dossiers) counts every row its filters keep before it pages, so it masks each filtered row
 --     that hides a power, and no other; no answer moves.
+--   (K; SERVER-VEIL 7, the chair's ruling) NO CLIENT ROLE EXECUTES A HELPER OF THE SERVED VEIL DIRECTLY: neither a visitor
+--     nor a signed-in user may execute the public sanitizer or the per-member reveal (they run only inside the gallery's
+--     SECURITY DEFINER readers, as their owner); a visitor may not execute the save's checker, and a signed-in owner's save
+--     still reaches its guard; every served reader answers as before, with the hosted default privileges and without them.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -70,15 +74,22 @@
 --       the checker as the writing user on every insert and update of saved_maps; 089 to 130 revoke the checker from
 --       public only and 212 leaves it open by name with no grant, so before this file the owner's write passed only by the
 --       hosted default. The checker calls no other function. Nothing else is granted.
---   (1) to (5) and (7) are closed to every client role (they run inside SECURITY DEFINER readers); (6) keeps 214's posture.
+--       (K) The checker is also revoked from public and anon by name: a hosted default no longer hands it to a visitor.
+--   (9) revoke execute on public._gallery_apply_member_overrides(jsonb, jsonb, jsonb, boolean, boolean, boolean) from
+--       public, anon and authenticated (K). Its callers, read from the chain: get_gallery_dossier and import_gallery_dossier
+--       (SECURITY DEFINER), and two invoker helpers (_gallery_public_member_overrides, _party_link_served) that only the
+--       definer reader get_gallery_dossier, the definer reader get_unlisted_dossier and the definer trigger function
+--       _party_live_stamp call: it runs as their owner. No view, rule, default or trigger names it.
+--   (1) to (7) and (9) are closed to every client role (they run inside SECURITY DEFINER readers); (6) is revoked from anon
+--       and authenticated by name besides public (K; 020 to 214 revoked it from public only).
 --   The client twin: src/domain/display/publicSafe.js :: CASE_FOLD, foldCase, maskText, hiddenPowerNamesOf,
 --   maskChronicleHiddenNames, publicVeilPass (the same table, the same order, the same phrase), each power's name by
 --   src/domain/factionRefs.js :: factionDisplayNameOf, and each reference to a power by the same (powerRefName).
--- NOTHING ELSE: no table, column, policy, row or stored data, and no grant but (8); every reader of the sanitizer, of the log's
+-- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
 -- Depends on: 214 (the sanitizer's body), 216 (the log's helpers), 147 (the tile rows' body), 212 (their grant posture),
---   089 and 130 (the checker), 091 (the guard and its trigger).
+--   089 and 130 (the checker), 091 (the guard and its trigger), 092, 093 and 204 (the per-member reveal).
 -- Re-runnable (`create or replace`, no signature change; the revokes and the grant are idempotent).
 -- @rollback: re-apply 214's body of _gallery_sanitize_public_json and 216's bodies of _gallery_hidden_power_names,
 --   _gallery_mask_strings and _gallery_public_chronicle_json verbatim, then drop function if exists
@@ -87,13 +98,14 @@
 --   drop function if exists public._gallery_fold_case(text); and re-apply 147's body of _gallery_public_tile_rows verbatim
 --   (with 212's revoke).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
---   The grant (8): none, and do NOT revoke it on reversal: on a hosted project the same grant stood before this file by the
+--   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
 --   default privileges, and a revoke would refuse every owner's save of a map.
 -- Guarded by: tests/security/hiddenPowerAnyCase.pglite.test.js (the chain as anon beside 216; the client twin),
 --   tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx (the players' page on the served road),
 --   tests/security/savedMapsGuardGrant.pglite.test.js (the owner's save on a chain with the hosted defaults and without).
 --   tests/security/servedReadCost.pglite.test.js (L: the mask's and the names helper's calls of each served read, read from
 --   the chain).
+--   tests/security/servedVeilHelperGrants.pglite.test.js (K: the direct calls as a visitor and as a signed-in user).
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -760,8 +772,10 @@ begin
 end;
 $$;
 
--- Preserve the original grant posture (020 revoked from public; unchanged at 207, 208, 211 and 214).
-revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) from public;
+-- SERVER-VEIL 7 (K): no client role executes it. 020 to 214 revoked it from public only, so a hosted default handed it to
+-- anon and authenticated by name; it runs only inside the gallery's SECURITY DEFINER readers (directly, or through the
+-- invoker helpers they call), as their owner.
+revoke execute on function public._gallery_sanitize_public_json(jsonb, text[]) from public, anon, authenticated;
 
 comment on function public._gallery_sanitize_public_json(jsonb, text[]) is
   'Public dossier JSON projection. TOP-LEVEL keys are gated by an explicit allowlist (fail closed — mirrors publicSafe.js PUBLIC_TOPLEVEL_KEYS); deeper levels keep the recursive DM-private denylist (incl. seed/_config so config._seed cannot leak — 099; latentPantheon so the unrevealed starting pantheon cannot leak — 128; note narrowed to dossierNotes/tabNotes/\ynotes?\y so public economics-attribution notes survive — 130) + NPC allowlist (033) applied to npcs[] elements AND roster members (paths ending ''members'' under a ''factions'' ancestor — 189; since 206 only a deeper roster such as powerStructure.factions[].members, fail-closed) + a VALUE-level covert drop (142): any non-root object flagged covert:true is dropped whole. 206: the people car''s three retired keys (top-level factions, npc factionAffiliation / secondaryAffiliation) are no longer public. 207: the card''s veil bit — an NPC object''s institution and memberships are public only where institution.veiled is false (each membership only where its own veiled is false), and a face whose institution is an object with veiled true or absent loses title and role (fail-closed); a card with no institution object takes the 206 allowlist unchanged. search_path pinned public, pg_temp (111/131). _gallery_dm_full_json left net-current at 121 (its _regenSeed strip preserved); _gallery_world_snapshot_is_safe already rejects covert-keyed snapshots (net-current 136). 208: THE HALL''S HOLD IS DM-ONLY — powerStructure.criminalCaptureState and every factions[].captureState are stripped, and every factionRelationships[] row carrying a captureState or typed corrupted is dropped whole (client twin publicSafe.js :: publicVeilPass); _gallery_world_snapshot_is_safe untouched (the simulation''s factionStates ladder stays acceptable). 211: publicProse joins the top-level allowlist — the owner''s composed blocks drawn owner-side (player audience, the record''s seed) and carried as text; the seed never travels (STYLE-RULINGS-2 B10(a)). 214: the ROOT call carries the ledger-leak cure (204''s, re-laid over the line): every second home carries its canonical entity''s current words (_gallery_carry_canonical_words, run BEFORE the root pass so each carry compares like with like and the pass runs over its result) and every edit ledger is the bare fact, last (_gallery_bare_user_edits). 217 (SERVER-VEIL): the root pass reads the hidden names by _gallery_hidden_power_names (each hidden row''s name by _gallery_power_name: its faction trimmed, else its name trimmed; a number as its text), drops a row whose name (the same rule) is a hidden one, and masks each name in any letter case by _gallery_mask_text.';
@@ -935,3 +949,11 @@ revoke execute on function public._gallery_public_tile_rows() from public, anon,
 -- ── (8) the save's guard: its checker granted to signed-in users by name (G) ──
 
 grant execute on function public._gallery_world_snapshot_is_safe(jsonb) to authenticated;
+-- SERVER-VEIL 7 (K): a visitor writes no map and calls no checker; a hosted default no longer hands it the checker
+revoke execute on function public._gallery_world_snapshot_is_safe(jsonb) from public, anon;
+
+-- ── (9) the per-member reveal: closed to every client role (K) ──
+
+-- it runs only inside the gallery's SECURITY DEFINER readers (directly, or through the invoker helpers they call), as their owner
+revoke execute on function public._gallery_apply_member_overrides(jsonb, jsonb, jsonb, boolean, boolean, boolean)
+  from public, anon, authenticated;

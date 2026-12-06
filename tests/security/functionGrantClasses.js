@@ -39,13 +39,20 @@
  * SERVER-VEIL 4 (2026-12-06): _gallery_world_snapshot_is_safe(jsonb) KEPT_OPEN -> USER, by hand: 217 (8) grants it to
  * authenticated by name (the invoker trigger _saved_maps_world_snapshot_guard calls it as the writing user), so its grants
  * now say USER and its KEPT_OPEN reason leaves with it. KEPT_OPEN 3 -> 2, USER 82 -> 83.
+ * SERVER-VEIL 7 (2026-12-06), by hand, by the grants 217 now states: _gallery_sanitize_public_json(jsonb,text[]) KEPT_OPEN ->
+ * NOBODY (revoked from public, anon and authenticated; its reason leaves with it: the invoker per-member reveal that calls it
+ * runs only inside SECURITY DEFINER readers, as their owner, and is itself closed now);
+ * _gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean) ANYONE -> NOBODY (revoked likewise; it runs
+ * only inside the definer readers get_gallery_dossier, import_gallery_dossier and get_unlisted_dossier and the definer
+ * trigger _party_live_stamp); _gallery_world_snapshot_is_safe(jsonb) stays USER and joins SIGNED_IN_ONLY (217 revokes it
+ * from public and anon: a visitor writes no map). KEPT_OPEN 2 -> 1, ANYONE -1, NOBODY +2, SIGNED_IN_ONLY 3 -> 4.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
-  "_gallery_sanitize_public_json(jsonb,text[])": "called by the SECURITY INVOKER _gallery_apply_member_overrides, which a user runs",
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
 });
 
 export const SIGNED_IN_ONLY = Object.freeze({
+  "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public"
@@ -91,7 +98,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_deity_chart_axes_valid(jsonb)": 'ANYONE',
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
   "_founder_transfer_dial(text,integer)": 'SERVER',
-  "_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)": 'ANYONE',
+  "_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)": 'NOBODY',
   "_gallery_bare_user_edits(jsonb,boolean)": 'NOBODY',
   "_gallery_carry_canonical_words(jsonb,jsonb)": 'NOBODY',
   "_gallery_carry_key(jsonb,jsonb,text)": 'NOBODY',
@@ -115,7 +122,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_only_match(jsonb,text,jsonb)": 'NOBODY',
   "_gallery_public_member_overrides(jsonb,boolean)": 'NOBODY',
   "_gallery_public_tile_rows()": 'NOBODY',
-  "_gallery_sanitize_public_json(jsonb,text[])": 'KEPT_OPEN',
+  "_gallery_sanitize_public_json(jsonb,text[])": 'NOBODY',
   "_gallery_world_snapshot_is_safe(jsonb)": 'USER',
   "_gc_dim_sql(text)": 'NOBODY',
   "_guard_server_owned_columns()": 'TRIGGER',
