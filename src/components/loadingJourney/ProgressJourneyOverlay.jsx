@@ -105,8 +105,21 @@ function VideoScrubLayer({ videoSrc, progress, progressAt, onError, onFirstFrame
   // framed: a frame is DECODED (`loadeddata`) — only now is the video shown.
   const [videoReady, setVideoReady] = useState(false);
   const [framed, setFramed] = useState(false);
+  // THE COVER GUARANTEE (the chair, 2026-12-06): the film covers the stills only while it
+  // can show the place the reveal has reached — a decoded frame, not mid-seek, within one
+  // chase SNAP of the target. A frame far behind it (measured at 25 Mbps: the film's FIRST
+  // frame, held while the chase seeks into bytes not yet arrived) would show the journey's
+  // start at its end, so the stills stay instead. A duration not yet known gives no evidence.
+  const canShowReached = (v) => {
+    if (!v || v.seeking) return false;
+    const d = v.duration;
+    if (!(d > 0) || !Number.isFinite(d)) return true;
+    const read = progressAtRef.current;
+    const p = typeof read === 'function' ? read(Date.now()) : progressRef.current;
+    return Math.min(p * d, d - CHASE.EPS) - (v.currentTime || 0) <= CHASE.SNAP;
+  };
   const showFrame = () => {
-    if (framed) return;
+    if (framed || !canShowReached(videoRef.current)) return;
     setFramed(true);
     onFirstFrame?.();
   };
@@ -168,6 +181,7 @@ function VideoScrubLayer({ videoSrc, progress, progressAt, onError, onFirstFrame
       onLoadedMetadata={() => setVideoReady(true)}
       onLoadedData={() => { setVideoReady(true); showFrame(); }}
       onCanPlay={() => { setVideoReady(true); showFrame(); }}
+      onSeeked={showFrame}
       onError={onError}
       style={{ ...fill, opacity: framed ? 1 : 0, transition: `opacity ${VIDEO_FADE_MS}ms linear` }}
     />

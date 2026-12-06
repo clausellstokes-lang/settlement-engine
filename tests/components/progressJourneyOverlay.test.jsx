@@ -124,6 +124,37 @@ describe('ProgressJourneyOverlay — dormant-safe socket', () => {
     expect(root().style.background).not.toBe('transparent');
   });
 
+  it('THE COVER GUARANTEE: a first frame far behind the reached place does not cover the stills; the landed seek does', async () => {
+    // Measured at 25 Mbps (2026-12-06): the first frame decoded while the chase was already seeking
+    // near the end, so the film covered the stills with its FIRST frame, frozen, for the reveal's end.
+    enableMotion();
+    const { container } = render(
+      <ProgressJourneyOverlay progress={0.9} probe={present} fallback={<div data-testid="fb">still</div>} />,
+    );
+    await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+    const v = container.querySelector('video');
+    let ct = 0;
+    let seeking = false;
+    Object.defineProperty(v, 'duration', { configurable: true, get: () => 15 });
+    Object.defineProperty(v, 'currentTime', { configurable: true, get: () => ct, set: (x) => { ct = x; } });
+    Object.defineProperty(v, 'seeking', { configurable: true, get: () => seeking });
+    // Frame 0 decoded while the reveal stands at 13.5 s of 15: the stills stay, no ink.
+    fireEvent(v, new Event('loadeddata'));
+    fireEvent(v, new Event('canplay'));
+    expect(v.style.opacity).toBe('0');
+    expect(container.querySelector('[data-testid="fb"]')).not.toBeNull();
+    expect(container.querySelector('[data-progress-journey]').style.background).toBe('transparent');
+    // Mid-seek is not a frame of the reached place either.
+    seeking = true; ct = 13.4;
+    fireEvent(v, new Event('canplay'));
+    expect(v.style.opacity).toBe('0');
+    // The seek lands at the reached place: now the film covers the stills.
+    seeking = false;
+    fireEvent(v, new Event('seeked'));
+    await waitFor(() => expect(v.style.opacity).toBe('1'));
+    await waitFor(() => expect(container.querySelector('[data-testid="fb"]')).toBeNull());
+  });
+
   it('no fallback given → the overlay covers with ink from the first paint (the realm cover is unchanged)', async () => {
     enableMotion();
     const { container } = render(<ProgressJourneyOverlay progress={0.4} probe={present} />);
