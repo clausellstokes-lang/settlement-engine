@@ -1,3 +1,140 @@
+# DOSSIER-LOOK 7 (UNITS 5 AND 6 BUILT · UNIT 7 STOPPED BY ITS OWN RULE), from 3383abce97 (09:23 UTC)
+Reports go out as this session's final message (messages to the chair are not tried). CONFIRMED = executed here.
+Sample pages and the twin only; no live component moves. Commits: 38c9046c6c (unit 5), 70fa49e452 (unit 6).
+
+## Step 0 (CONFIRMED, 09:25-09:30 UTC, on 3383abce97): the measurement that could refute the brief
+- Unit 5: a walk of every capitals label on every minted look page counts 541 with a colon, exactly the predecessor's
+  measure (Connection 195, Secret 128, Temperament 84, Flaw 82, Via 28, Constraint 10, Founded by 4, Early trial 4, How
+  survived 4, Origin 2). No other capitals label carries one. Does not refute.
+- Unit 7: the look page's order is NOT one run per category. It REFUTES the unit as ruled: LOOK STOP 7, below.
+
+## UNIT 5, ONE FORM FOR A LABEL (CONFIRMED, 38c9046c6c)
+- Sample-side: `LookPeople.jsx` (the label's colon and the colon run after Temperament and Flaw; the dead
+  `.lk-people-colon` rule left look-people.css), `LookHistory.jsx` (the founding field list; its index note's sentence
+  "its labels keep the live colon" now says they print without it), `LookInstitutions.jsx` ("Connection" keeps its
+  word). The twin: `EconomicsLedger.jsx :: LedgerFlows` "Via:" -> "Via" (line 233 in place; no line moved), with a
+  named PENDING item in `tests/ui/economicsLedgerProves.test.jsx` (the live tab keeps "Via:").
+- THE LAW: `tests/design/organicOneForm.test.jsx` (unit 5's test) walks every look page, rendered fresh from the
+  registry, and checks it covers every minted look-*.html; on each, every element a selector of the page's own sheets
+  sets in capitals. THE CLASSES IT READS (13): .lk-account__unit, .lk-entry__key, .lk-entry__label, .lk-fields__label,
+  .lk-group, .lk-head__label, .lk-notes-label, .lk-roll__label, .lk-schedule__th, .lk-situation th, .lk-timeline__end,
+  .lk-voice__mark, .lk-word. The ledger's sheet sets some of them back to the plain word on its own page ("Via" is drawn
+  as a plain word there); the walk reads them still, as the ruling names "Via". Over 2,000 labels read.
+- RED on 3383abce97: 541 colon labels listed; green after. PLANT 147 (Connection's colon restored): 1 red, the title
+  once, 195 labels; restored by sha256; clean 1. Manifest: the file's invariants entry.
+- NAMED, NOT CHANGED: the twin's "Inbound:" / "Outbound:" (Live trade flow, a field list, campaign towns only) print on
+  no look page and on 0 of the 120 corpus pages; by the rule they would lose their colon. The chair's word.
+
+## UNIT 6, A CARD SAYS A THING ONCE (CONFIRMED, 70fa49e452)
+- KIND 2 and KIND 3 in `LookPeople.jsx :: onceOnCard` (exported; used by `personOf`); KIND 4 in the twin
+  `EconomicsLedger.jsx :: LedgerFlows`, line 213 rewritten in place (the two proseNumerics rows stay on it), with a named
+  PENDING item in the guard: the live line whose bold name equals its card's own name loses "to", the name and the comma.
+- RED on 38c9046c6c (unit 5's commit), each kind on its own law; green after. PLANTS (each 1 red, 3 passed, the title
+  once; restored by sha256; clean 4): 148 the Standing cut stopped; 149 the Disposition row dropped whatever it says (reds
+  the arm on a person BUILT IN THE TEST whose Disposition differs: no card on the pages differs); 150 the twin names the
+  card again. Manifest: three `meta:` entries (the file's one invariants entry is spent on 147).
+- THE GUARD (tests/ui/economicsLedgerProves.test.jsx whole, the 60-birth corpus included): 13 passed at unit 5 and again
+  at unit 6. Each new PENDING item checks itself: had the own-name line not been found on the live page, the city's
+  pages would differ by 23 characters and red.
+- PLAYERS' PAGES: People and Institutions have NO players' look page (the fixtures hold the owner's outline only), so
+  kinds 2 and 3 and "Connection" touch owner's pages alone. The players' Economics city prints "Via" 7 times and the
+  Spellcasting line once: both cut there too. NO PLAYERS' PAGE PRINTS ANYTHING IT DID NOT PRINT BEFORE: every moved page,
+  owner's and players', is its old text less removals (the new text is a subsequence of the old, character by character;
+  scratch `diffpages.mjs`), unit 5 removing colons alone.
+
+## UNIT 7, THE LIST ON INSTITUTIONS: LOOK STOP 7 (measured, nothing built, the page not re-sorted)
+The ruling's own stop: "If the page's order is not by category on the look page (so that a category's houses do not sit
+in one run), STOP". MEASURED on look-institutions-city-a/b/c (the same order on all three) and the thorp's:
+- CITY, 73 houses: the roll above the one group label holds 72, sorted by category then name, in ten runs: Adventuring 4,
+  Crafts 20, Criminal 4, Defense 4, Economy 24, Entertainment 2, Government 2, Infrastructure 5, Magic 3, Religious 4.
+  Then "The fabric of the place" holds ONE house, Housing (Infrastructure). So Infrastructure's six houses sit in TWO
+  runs (5, then 1 after Religious, under the fabric label).
+- THORP, 6 houses: the roll Economy 2, Religious 1; the fabric Crafts 1, Infrastructure 2 (no list by the rule anyway: 4
+  categories, 6 houses).
+- WHY: the live tab (`InstitutionsTab.jsx`) sorts every house by category then name and then sets the fabric houses
+  (`isFabricInstitution`) apart at the foot under their own label (X-46); the look page prints that order.
+- FOR THE CHAIR (my recommendation first, nothing built): (a) the list takes the roll's category runs and then the fabric's
+  own printed label as its last entry (city: 11 entries, every one a printed word, in page order; "Infrastructure" lands
+  on its run of five, the sixth house sits under "The fabric of the place"); (b) categories only, the fabric unlisted
+  (over the fabric house the mark would still name "Religious"); (c) no list on Institutions.
+
+## PICTURES (CONFIRMED, Chromium, served with the app's fonts; scratch, not kept), LOOKED AT
+- Economics city, desk 1440, wheel 1400 px: the list pinned at 40.8 px (the band's foot), "Income sources" marked (the
+  reader is in Income's closing paragraph; "Trade profile" stands at 330 px). Phone 390: the row at 252.7, docked at
+  23.4 after a scroll, 52 px, one hairline, naming the section in view; no sideways scroll.
+- People city, desk: the seven groups listed; Celer's card OLD BESIDE NEW at 1440 and 390: "FLAW: vain" -> "FLAW vain",
+  "CONSTRAINT: …" -> "CONSTRAINT …", "STANDING first of Merchant Guilds, the strongest power here" -> "STANDING the
+  strongest power here", "SECRET: …" -> "SECRET …"; the head keeps "first of Merchant Guilds"; the 390 card 21 px shorter.
+  Spellcasting Services' flow card old beside new: "Contributes to Spellcasting Services, 3% of income" -> "Contributes 3%
+  of income".
+- Institutions: no pictures of a list (unit 7 stopped).
+- MY EYE FOUND: (1) on People at a scroll where "Unranked members"' label stands 13 px under the edge (y 70 against the
+  band's foot + 16 = 57), the mark still names "The Commercial Circle", whose last card has left the screen. That is R4's
+  rule as built (the last head at or above the edge), unchanged; NOT FIXED: moving the edge moves it for every tab, the
+  chair's to rule. (2) The ledger draws "Via" as a plain word (its sheet sets the kit's capitals back), so on the F2/F3
+  pages the colon read as punctuation on a plain word; gone now. Nothing else.
+
+### Heights in screens (1440 / 390), no sideways scroll at 390 on any
+People S5 city 5.91 / 8.64 (was 6.02 / 8.80), thorp 1.09 / 1.04; F3 People city 6.45 / 9.06 (was 6.56 / 9.22), thorp
+1.16 / 1.26 (was 1.19 / 1.32); F2 Economics city 4.01 / 5.69, players' city 3.52 / 5.02; F3 Economics city 4.43 / 6.11,
+players' city 3.94 / 5.44 (unchanged); Institutions B city 12.83 / 16.39, thorp 1.11 / 1.33 (unchanged); History city
+1.94 / 2.46, thorp 1.27 / 1.49 (unchanged).
+
+### Every page, bytes at 3383abce97 -> 70fa49e452 (sha256 compared at each unit)
+Unit 5 moved 18 look pages and the index (index.html 42,577 -> 42,725: History's note); 22 byte-identical, the five
+approved among them. Unit 6 moved 8; 33 byte-identical. Old -> new over both units:
+look-people-city 156,063 -> 148,559; -thorp 65,496 -> 65,245; look-f3-people-city 167,856 -> 160,352; -thorp 73,438 ->
+73,187; look-f2-economics-city 102,669 -> 102,619; -players-city 100,838 -> 100,788; look-f3-economics-city 113,979 ->
+113,929; -players-city 112,036 -> 111,986; look-history-city 69,154 -> 69,112; -thorp 65,004 -> 64,948;
+look-f1-history-city 69,806 -> 69,764; -thorp 65,371 -> 65,315; look-institutions-city-a/b/c 134,503 -> 134,439,
+132,167 -> 132,103, 131,231 -> 131,167; -thorp-a/b/c 65,497 -> 65,496, 65,305 -> 65,304, 65,167 -> 65,166.
+
+### THE WORDS, OLD -> NEW, ONE TABLE FOR THE OWNER'S VETO (counts per page: city / thorp; owner's page unless said)
+| Where | Old | New | Count |
+|---|---|---|---|
+| Institutions A/B/C, a house's contact row: A LABEL THE OWNER RULED (2026-11-09) | "Connection:" | "Connection" (the word kept) | 64 / 1 a page; no players' page |
+| People (S5, F3), a person's fold | "Secret:" | "Secret" | 63 / 1 |
+| People | "Temperament:" (the colon its own run) | "Temperament" | 41 / 1 |
+| People | "Flaw:" (the colon its own run) | "Flaw" | 40 / 1 |
+| People | "Constraint:" | "Constraint" | 4 / 1 |
+| History S4 and F1, Founding | "Founded by:", "Early trial:", "How survived:" | "Founded by", "Early trial", "How survived" | 1 / 1 each |
+| History S4 and F1, Founding | "Origin:" | "Origin" | 0 / 1 |
+| Economics F2/F3, the service economy (the twin) | "Via:" | "Via" | owner's city 7, players' city 7; thorp 0 |
+| People, the Standing row (head keeps "first of …") | "Standing first of Merchant Guilds, the strongest power here" | "Standing the strongest power here" | Trebonianus Celer |
+| People | "Standing first of Religious Authorities, the second strongest power here" | "Standing the second strongest power here" | Floria Opimius |
+| People | "Standing first of Thieves' Guild, the third strongest power here" | "Standing the third strongest power here" | Severus Scaeva |
+| People | "Standing first of Merchant Guild Council, one of the lesser powers here" | "Standing one of the lesser powers here" | Vergilius Tacitus |
+| People | "Standing first of The Commercial Circle, the weakest power here" | "Standing the weakest power here" | Cassius Metellus |
+| People (thorp) | "Standing first of Elder Council, the only power here" | "Standing the only power here" | Emilia Sidorov |
+| People, a trait said twice | "Temperament loyal" and "Disposition loyal" | "Temperament loyal" | 41 / 1 cards lose "Disposition …"; none differs |
+| Economics F2/F3, a flow card (the twin) | "Contributes to Spellcasting Services, 3% of income" | "Contributes 3% of income" | owner's city 1, players' city 1; thorp 0 |
+| The samples' index, History's note | "its labels keep the live colon" | "its labels print without the live colon (one form for a label: …)" | 2 entries (S4, F1) |
+
+## GATES (CONFIRMED, through scripts/gate-tail.sh, one heavy run at a time)
+- tests/design whole (09:47 UTC, at 70fa49e452): 24 files, 274 green (270 + this seat's 4).
+- The twin's guard, tests/ui/economicsLedgerProves.test.jsx whole: 13 passed at unit 5 (09:31-09:33 UTC) and at unit 6
+  (09:39-09:41 UTC). organicSamples, organicSectionList, organicVoice, organicOneForm: green at each commit.
+- tests/lint whole (09:48-10:05 UTC, at 70fa49e452): 239 files, 18 red, 221 green; 38 red tests, 3,446 green. THE 18 ARE
+  THE FOUNDATION'S 18 BY NAME (domainAnyCastBaseline, factLayers, mutationCoverageManifest, negativeAssertionAnchor,
+  observedShapeReaders, proseComposed, proseCorpusBytes, proseNumerics, proseWiringCensus, ruinFilterRoster,
+  samenessCensus, siteCoherenceRatchet, sovereigntyLightingContract, stablePickIds, tradeListWriters, tuningRegister,
+  wiringCensusDeclared, writerReach); 38 red tests as at the start of the lane (matched by count and file, not re-run by
+  name on the foundation). mutationCoverageManifest: red on the foundation's seven files only (this seat's file and its
+  four plants pass the join); negativeAssertionAnchor: its two foundation reds, no file of this seat's named.
+- STORED FIGURES THAT MOVE, NAMED, NOT RE-RECORDED: (1) sovereigntyLightingContract's estate file count 4,046 -> 4,047
+  (this seat's one new test file; pinned 3,996; the owner's signing, B6). (2) proseNumerics: the look's one unbanked row
+  `LookPeople.jsx {p.standing}` (named by DOSSIER-LOOK 6 as standing since 27edb72ae0, not banked) MOVES LINE 86 -> 110
+  (unit 6's onceOnCard sits above it); still unbanked, no row added. The ledger's two banked rows stay on line 213.
+  (3) The sweep gains plants 147-150 and MUTATED_FILES gains LookInstitutions.jsx and EconomicsLedger.jsx (a floor,
+  not a pin). No golden, ceiling or register moved.
+
+## NEXT
+The chair rules LOOK STOP 7 ((a), (b) or (c) above) and the R4 edge for group labels (eye finding 1); the owner's veto on
+the table above ("Connection" first). Not this seat's and untouched: the switch, debts B4 to B7, the live cards (lane
+one-name), the players' twin's security reading, every signing.
+
+---
+
 # DOSSIER-LOOK 6 (SECTION LIST 2 · THE VOICE, ONE AMENDMENT · THE FIRST-VISIT CARDS LEAVE), from 27edb72ae0 (08:05 UTC)
 Reports go out as this session's final message (messages to the chair are refused). CONFIRMED = executed here.
 Sample pages only; nothing live moves. Commits: 389d8abdee (unit 3), c2a739296e (unit 2), 1fe2a4d021 (unit 1).
