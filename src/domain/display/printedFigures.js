@@ -88,7 +88,5 @@ export function withPrintedFigures(record) {
   const ps = record.powerStructure;
   const powers = isRec(ps) ? powersWithShares(ps.factions) : null;
   if (powers) out = { ...out, powerStructure: { .../** @type {Record<string, unknown>} */ (ps), factions: powers } };
-  const rootPowers = powersWithShares(record.factions);
-  if (rootPowers) out = { ...out, factions: rootPowers };
   return /** @type {T} */ (out);
 }
