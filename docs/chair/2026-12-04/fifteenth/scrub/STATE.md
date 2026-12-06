@@ -69,5 +69,36 @@ film 0; phone (no throttle; coarse pointer, no film by law) 11/15 at first sampl
 Item 5 is NOT triggered: the cure changes nothing a pressed-at-once slow line shows (ink never rises at
 fast 3G or 1.5 Mbps; 1.5 Mbps first picture med 3743 ms vs P's stored 3708).
 
+## Item 4 — gates whole on the final tip 131784c310cd, by name against base e0af05d0ae4e (CONFIRMED)
+Each run whole, one at a time, through `sh scripts/gate-tail.sh` (2026-12-06 03:03–03:31 UTC).
+| gate | final tip | base | by name |
+|---|---|---|---|
+| tests/components | 479/479 files, 3583/3583 tests, exit 0 | — | — |
+| tests/lint | 11 red (10 tests + ledgerCitationIntegrity file), exit 1 | 11 red | IDENTICAL |
+| VERIFY_DIST=1 tests/build (after `npm run build`) | 13 red, 616 passed, exit 1 | 13 red | IDENTICAL |
+The journey's own build tests (aiMediaProvenance, loadingJourneyLazy, realmJourneyAsset, boundBook) are green.
+
+FIRST PAINT HAD MOVED, AND IS CURED (131784c3). On the tip before it, P's static import of journeyManifest into
+GenerateWizard made the manifest a shared chunk named in the entry's preload table: static closure 1,216,562 →
+1,216,603 B (+41), Brotli 326,422 → 326,496. Cure: the Create page loads the manifest with import() inside the
+same idle-warm effect. Red first: a new tests/build/loadingJourneyLazy.test.js case (no chunk named in the
+entry's preload table carries a journey fingerprint) reds on that dist, green on base and after. The warm still
+works through the import: 1.5 Mbps with the 8 s think, picture at the first sample 14/15 (worst 51 ms).
+Production bytes, final tip vs base (raw / gzip):
+| file | base | final tip |
+|---|---|---|
+| entry index.js | 486,859 / 155,396 | 486,859 / 155,391 |
+| first paint (repo measure: closure / gzip / Brotli) | 1,216,562 / 388,885 / 326,422 | 1,216,562 / 388,880 / 326,484 |
+| ProgressJourneyOverlay chunk | 3,690 / 1,774 | 4,584 / 2,075 |
+| PipelineReveal chunk | 3,229 / 1,710 | 3,504 / 1,834 |
+| JourneyFilm chunk | 2,520 / 1,254 | 2,902 / 1,367 |
+The entry is byte-identical to base apart from 180 content-hash strings (CONFIRMED by normalizing them): first
+paint moves 0 B raw; gzip −5 / Brotli +62 are hash entropy only. The first-paint budgets were already red on base
+(same names). Nothing re-recorded.
+
+## Item 5 — L once more: NOT TRIGGERED
+The item-1 cure changes nothing a pressed-at-once slow line shows (ink never rises at fast 3G or 1.5 Mbps;
+see item 3). L's patch stays saved; the rule stays 60 of 60.
+
 ## Next
-Item 4: the gates whole on the tip, by name against base e0af05d0ae4e; production bytes.
+Item 6: the report (SCRUB BUILT), below; the chair's rulings on item 2 (the tip fails the CPU rule on fps).
