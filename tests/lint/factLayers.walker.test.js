@@ -173,6 +173,36 @@ describe('nothing reads at or above its own layer (shrink-only)', () => {
     expect(readerArm()).toEqual(bankedReaderLines(REGISTER.readers));
     for (const fams of Object.values(REGISTER.readers)) for (const rows of Object.values(fams)) for (const row of rows) expect(row.reason.length).toBeGreaterThan(20);
   });
+  /**
+   * F2 SHOWN, B1 (the sixteenth chair's ruling of 2026-12-06, on MIRROR ROWS 1's terms): a LOOK-TWIN MIRROR row stands only
+   * in a file of the proving directory, and only while a file its own `PROVING_TWIN` names holds a banked row of the same
+   * family reading the same line (whitespace aside) under any other reason; at most the ruled two. Red first on a planted
+   * row with no live counterpart.
+   */
+  test('⛔ LOOK-TWIN MIRROR: every twin row has its live tab\'s banked row beside it, and there are at most the ruled two', async () => {
+    const MIRROR = 'LOOK-TWIN MIRROR';
+    const PROVING = 'src/components/organic/proving/';
+    const { PROVING_TWIN } = await import('../../src/components/organic/proving/economicsView.js');
+    const twinsOf = (file) => (file === `${PROVING}economicsView.js` ? [...PROVING_TWIN] : []);
+    const bare = (line) => String(line).replace(/\s+/g, '');
+    /** @param {Record<string, Record<string, Array<{ line: string, reason: string }>>>} readers */
+    const orphans = (readers) => Object.entries(readers).flatMap(([f, fams]) => Object.entries(fams).flatMap(([fam, rows]) => rows
+      .filter((r) => r.reason.startsWith(MIRROR))
+      .filter((r) => !twinsOf(f).some((lf) => (readers[lf]?.[fam] || []).some((x) => !x.reason.startsWith(MIRROR) && bare(x.line) === bare(r.line))))
+      .map((r) => `${f} ${fam} ${r.line}`)));
+    const count = (readers) => Object.values(readers).flatMap((fams) => Object.values(fams).flat()).filter((r) => r.reason.startsWith(MIRROR)).length;
+    // the real register
+    expect(orphans(REGISTER.readers), 'a look-twin row mirrors a row its live tab holds banked; nothing else is banked under it').toEqual([]);
+    expect(count(REGISTER.readers)).toBeGreaterThan(0);
+    expect(count(REGISTER.readers)).toBeLessThanOrEqual(2);
+    // planted: a twin row whose line the live tab does not bank, in another family, and one outside the proving directory
+    const V = `${PROVING}economicsView.js`;
+    const planted = { ...REGISTER.readers, [V]: { ...REGISTER.readers[V], market: [{ line: "const black = names.some((n) => n.includes('black market'));", reason: `${MIRROR}: planted` }] },
+      'src/data/planted.js': { magic: [{ line: ": flowFilter === 'magic' ? chains.filter(c => c.status === 'magically_sustained' || c.magicNote)", reason: `${MIRROR}: planted` }] } };
+    expect(orphans(planted)).toEqual([`${V} market const black = names.some((n) => n.includes('black market'));`,
+      "src/data/planted.js magic : flowFilter === 'magic' ? chains.filter(c => c.status === 'magically_sustained' || c.magicNote)"]);
+    expect(count(planted)).toBeGreaterThan(2);
+  });
   test('no arm\'s total ever rises above its first commit\'s', () => {
     const count = (/** @type {Record<string, string[]>} */ o) => Object.values(o).reduce((s, l) => s + l.length, 0);
     expect(count(REGISTER.leaves)).toBeLessThanOrEqual(FIRST.leaves);

@@ -184,6 +184,20 @@
     }
    ]
   },
+  "src/components/organic/proving/economicsView.js": {
+   "crime": [
+    {
+     "line": "const crimChains = (s?.economicState?.activeChains || []).filter(c => c.needKey === 'criminal_economy');",
+     "reason": "LOOK-TWIN MIRROR (the sixteenth chair's ruling F2 SHOWN, B1, 2026-12-06, on MIRROR ROWS 1's terms): the proving twin's mirror of the live Economics tab's banked row in src/components/new/tabs/EconomicsTab.jsx (the same family, the same read, whitespace aside); banked by hand against the letter of this register's no-row-added rule; it stands only while the twin and the live tab both stand; at the switch the live tab's row leaves in the switch's own commit and this row carries its debt"
+    }
+   ],
+   "magic": [
+    {
+     "line": ": flowFilter === 'magic' ? chains.filter(c => c.status === 'magically_sustained' || c.magicNote)",
+     "reason": "LOOK-TWIN MIRROR (the sixteenth chair's ruling F2 SHOWN, B1, 2026-12-06, on MIRROR ROWS 1's terms): the proving twin's mirror of the live Economics tab's banked row in src/components/new/tabs/EconomicsTab.jsx (the same family, the same read, whitespace aside); banked by hand against the letter of this register's no-row-added rule; it stands only while the twin and the live tab both stand; at the switch the live tab's row leaves in the switch's own commit and this row carries its debt"
+    }
+   ]
+  },
   "src/domain/arcaneInstitutionIdentity.js": {
    "magic": [
     {
