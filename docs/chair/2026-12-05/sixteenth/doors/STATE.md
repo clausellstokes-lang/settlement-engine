@@ -2,6 +2,56 @@
 
 - Seat: DOORS 6, a builder of the sixteenth chair, taking over from DOORS 2. Branch `lane/doors-2026-12-06`. HEAD at seating 0c700b19c63252ded1308a8de22cd49d40c1a824 (holds 667e0e2ba0, CONFIRMED). Opened 2026-12-06 21:53 UTC. Plants numbered on from D-17 (D-18 onward).
 
+## THE CHAIN'S VERIFICATION — CONFIRMED (executed in pglite, each function as its latest definition stands)
+| what | latest definition | executed result |
+|---|---|---|
+| `revoke_map_unlisted(target_id)` | 168 | owner: visibility 'public', slug cleared, is_public untouched; the by-slug read answers nothing; the owner's link list omits it; name and map data untouched. Another person and a visitor: refused, nothing changes |
+| `unpublish_map(target_id)` | 059 | owner: is_public false; `list_gallery_maps` (148) omits the row; everything else untouched. Another person and a visitor: refused, nothing changes |
+| one row listed AND linked | `share_map_unlisted` (168) then `publish_map` (148) | YES: publish_map leaves visibility and the slug as they were. Each call then ends only its own share, so such a row gets both controls |
+| the listed read (saved_maps, is_public = true) | policy "Users read own maps" (002, the only SELECT policy) | owner: own rows; another person filtering by the owner's id: none; a visitor: none |
+The chair's reading AGREES with the chain on every point.
+
+## PART 1, THE TAKE-DOWN COMPLETED — BUILT (63e68bb35)
+- `src/lib/galleryUnlisted.js`: `revokeMapUnlisted(id)` (one call, `revoke_map_unlisted`, the id alone); `fetchMyListedMaps(userId)` (the person's own `saved_maps` rows with `is_public = true`: id, name, share_kind, published_at, no more; throws on a failure); `fetchMyUnlistedMaps({ throwOnError })` (default unchanged).
+- `AccountShareTakeDown.jsx`: one row per map, listed ones first, by title, kind and state; one control per share; a row both listed and linked has both. Confirm in place after the Account page's deletion pattern (the bordered panel, the question, the act's button, Cancel); focus goes to Cancel. Done line in a `role="status"` `aria-live="polite"` region. Nothing renders with no person, while reading, or with nothing shared (after the last share is ended the heading stays with its done line until the page is left). Rotation and its strings are gone.
+- Tests: `tests/components/accountShareTakeDown.test.jsx` 11 of 11; `tests/lib/accountShareCalls.test.js` 4 of 4; `tests/security/accountShareEnd.pglite.test.js` 8 of 8 (its mutation-manifest row added: rationale, pglite-executed). Every negative assertion anchored.
+
+| plant | fault | red |
+|---|---|---|
+| D-18 | the control calls the act at once | component 4 |
+| D-19 | "End link" calls the gallery removal | component 2 |
+| D-20 | a failure drops the row | component 1 |
+| D-21 | the listed read left out | component 7 |
+| D-22 | the link shown beside the title | component 5 |
+| D-23 | a failed read shown as nothing shared | component 1 |
+| D-24 | Cancel makes the call | component 1 |
+| D-25 | the done line not said | component 3 |
+| D-26 | the listed read selects every column | lib 1 |
+| D-27 | the end call sends more than the id | lib 1 |
+| D-28 | the read policy without its owner predicate | chain 1 |
+| D-29 | `revoke_map_unlisted` without its owner check | chain 1 |
+| D-30 | `unpublish_map` ends the link as well | chain 1 |
+Each restored byte for byte (sha256 checked by the plant script). D-24 was first planted inside a callback that never saw the open step (green: a dead plant, not a pass) and re-planted on the Cancel button. The component plants were re-run at the final component (sha256 ecfafcfbb90d…).
+
+| copy key (`src/copy/accountShares.js`) | words |
+|---|---|
+| heading | Shared maps and campaigns |
+| kindMap / kindCampaign | Map / Campaign |
+| stateListed / stateLinked | In the gallery / Party link |
+| untitled | Untitled map |
+| removeControl / endControl | Remove from the gallery / End link |
+| removeQuestion(name) / endQuestion(name) | Remove {name} from the gallery? / End the party link to {name}? |
+| confirmNote | It cannot be shared again while sharing is under development. |
+| removeConfirm / endConfirm / cancel | Remove / End link / Cancel |
+| working | Working… |
+| removed / ended | Removed from the gallery. / Link ended. |
+| removeFailed / endFailed | Could not remove it. Try again. / Could not end the link. Try again. |
+| loadFailed / retry | Could not load your shared maps. / Try again |
+| controlLabel(control, name) | "{control}: {name}" (each control's accessible name) |
+
+- LEFT IN THE SECTION FILE: `AccountDataPrivacySection.jsx`'s header line and its mount comment still say the take-down "rotates the link" / "Party links" (comments only; the file is not changed by this seat).
+- NAMED, NOT MINE: `tests/lint/negativeAssertionAnchor.walker.test.js` is red on `tests/components/doorMounts.walker.test.js` (4 un-anchored sites, DOORS 1's, on the branch at seating).
+
 # DOORS 2 — state (opened 2026-12-06 21:30 UTC)
 
 - Seat: DOORS 2, a builder of the sixteenth chair, taking over from DOORS 1. Branch `lane/doors-2026-12-06`. HEAD at seating 1cdf61283be4c006ddfda19b86e7abfecc80a4c4 (holds 1cdf61283b, CONFIRMED). Opened 2026-12-06 21:30 UTC.
