@@ -13,24 +13,29 @@
  */
 import { playersFeedAtRest } from './playersFeedAtRest.js';
 
+/** @typedef {Record<string, unknown>} Rec */
+
+/** @param {unknown} v @returns {v is Rec} */
+const isObject = (v) => v != null && typeof v === 'object';
+
 /**
  * The snapshot with its chronicle's headlines read through the players' feed; a snapshot without a chronicle is
  * returned as it is. The snapshot handed in is not mutated.
- * @param {Record<string, any>} snapshot  a realm snapshot
- * @param {ReadonlyArray<any>} members  the campaign's member saves (`{ id, settlement }`), or bare settlements
- * @returns {Record<string, any>}
+ * @param {Rec} snapshot  a realm snapshot
+ * @param {ReadonlyArray<unknown>} members  the campaign's member saves (`{ id, settlement }`), or bare settlements
+ * @returns {Rec}
  */
 export function playersChronicleAtRest(snapshot, members) {
   if (!snapshot || !Array.isArray(snapshot.chronicle)) return snapshot;
   const records = members.map((member) => ({
-    id: member && typeof member === 'object' ? member.id : undefined,
-    settlement: member && member.settlement && typeof member.settlement === 'object' ? member.settlement : member,
+    id: isObject(member) ? member.id : undefined,
+    settlement: isObject(member) && isObject(member.settlement) ? member.settlement : member,
   }));
   return {
     ...snapshot,
-    chronicle: snapshot.chronicle.map((/** @type {any} */ slot) => ({
-      ...slot,
-      headlines: playersFeedAtRest(Array.isArray(slot.headlines) ? slot.headlines : [], records),
-    })),
+    chronicle: snapshot.chronicle.map((slot) => {
+      const tick = /** @type {Rec} */ (slot);
+      return { ...tick, headlines: playersFeedAtRest(Array.isArray(tick.headlines) ? /** @type {Rec[]} */ (tick.headlines) : [], records) };
+    }),
   };
 }
