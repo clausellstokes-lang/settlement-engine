@@ -1,11 +1,138 @@
-# SITE-DEFECTS C: state (interim, 2026-12-06T08:28Z)
+# SITE-DEFECTS C: state
 
-Seat: SITE-DEFECTS C of the sixteenth chair. Branch `lane/site-defects-c-2026-12-06`, cut from the fourth join at fcc2894a.
-Brief: `docs/chair/2026-12-05/sixteenth/site-defects/COMMON-SITE-DEFECTS.md` on `lane/chair-2026-11-08`, section C.
+Seat: SITE-DEFECTS C of the sixteenth chair. Branch `lane/site-defects-c-2026-12-06`, cut from the fourth join at
+`fcc2894a`. Brief: `docs/chair/2026-12-05/sixteenth/site-defects/COMMON-SITE-DEFECTS.md` on `lane/chair-2026-11-08`,
+section C. Written 2026-12-06T08:41Z (the proofs below are still running at this hour).
 
-Built and pushed so far, one commit a defect, each red first with its plant: P10 (7479022403), P1 (cee5adcb4b),
-P11 (e67f1b1432), P12 (21de59497e), P18 (f2b6689aaf), P19 (285f852c68), P24 (7ae3150325), P34 (6818e63c8c),
-P35 (f145c037d9). P33 stops: nothing in the repository states the reward (the owner's fact is needed).
+**Outcome.** Twelve defects built, one commit each, red first, each with its plant. One stops (P33: the owner's fact is
+needed). Two do not reproduce and are left unchanged (P37, G). Sections A and B were not touched; in the shared copy
+file (`src/copy/en.js`) no key was changed. The only copy-module key changed is `pricingPage.band2.serviceLine`, P10's.
 
-Next, in order: P36, P37, P38, G; then the proofs (tests/lint whole against the base's reds, tests/design whole,
-the build and its first-paint bytes) and this file's final tables.
+## How each defect was measured
+
+The app was served from this checkout by the Vite dev server in e2e mode (`vite --mode e2e`): the local copy on :5173
+and a copy that believes in a backend on :5174 (`VITE_SUPABASE_URL=https://mock.supabase.co`, as `playwright.config.js`
+boots it). The base `fcc2894a` was served the same way from a scratch worktree (:5175, :5176) for the "before"
+pictures. Signed-in states used the e2e mock-auth seam in localStorage. On :5174 every Supabase call was answered by a
+local stub (six listed towns; the public frame carried a town generated on Create in this checkout), as the study's
+runner did. Every request to any other host was aborted. Pictures: 1440 and 390 wide, before and after, each looked at.
+None is committed. `scrollWidth <= clientWidth` held on every page at both widths, before and after.
+
+## The defects (one row each)
+
+| No. | Reproduced (route, state, width) | Red on parent | Green | Plant (sweep #, restored byte for byte) | Pictures | Cure | Commit |
+|---|---|---|---|---|---|---|---|
+| P10 | /pricing and /roadmap, signed out, 1440, 390: Pricing said "every month of simulation is a month of our servers doing it"; Roadmap "Building". Mechanism verified in source (below) | 2 of 3 | 3 of 3 | #149, `src/copy/pricingPage.js` | looked at | Pricing and the rule line say what runs | 7479022403 |
+| P1 | /terms, /privacy, signed out, 1440, 390: four links in rgb(0, 0, 238) | 2 of 4 (the hash arm green) | 4 of 4 | #150, `legal/LegalPage.jsx` | looked at; focus ring seen | LegalLink: body ink, underlined | cee5adcb4b |
+| P11 | /gallery (stubbed), signed out, 1440: search box stop 53 of 86 | 4 of 4 | 4 of 4 | #151, `gallery/GalleryList.jsx` | looked at; 1440 pixel-identical | search strip first, placed by grid area (stop 13: the first after the header and tabs) | e67f1b1432 |
+| P12 | /gallery, signed out, 1440, 390: "Plains", "Forest", "Hills", "Riverside", "Desert", "Germanic" … | 2 of 2 | 2 of 2 | #152, `gallery/galleryUtils.js` | looked at (and the phone sheet) | chips read Create's names | 21de59497e |
+| P18 | /compendium, signed out, 390: three 100 px columns | 1 of 1 | 1 of 1 | #153, `compendium/CompendiumDashboard.jsx` | looked at | two columns on a phone | f2b6689aaf |
+| P19 | /compendium/tier-village, signed out, 1440, 390: lands on the section's opening line (anchor `tiers`) | 2 of 2 | 2 of 2 | #154, `domain/compendium/searchIndex.js` | looked at; #tier-village at 131 px = its scroll margin | each tier row its own anchor | 285f852c68 |
+| P24 | /gallery and /gallery/dunham (stubbed), signed out, 1440, 390: "1 votes"; a bare "0" in the vote box; "2.4k Population" over the dossier's "2,392 pop."; the card "2.4k pop" | 3 of 3 | 3 of 3 | #155, `gallery/galleryUtils.js` | looked at; focus ring on the vote box seen | one population form; votes in words | 7ae3150325 |
+| P33 | /bounty: the page invites reports and states no reward | STOP | | | | | |
+| P34 | /gallery/tier/town, signed out, 1440, 390: "← Full gallery" | 1 of 1 | 1 of 1 | #156, `gallery/GalleryHubPage.jsx` | looked at | the dossier's "Back to gallery" | 6818e63c8c |
+| P35 | /compendium and /compendium/institutions, signed out, 1440, 390: "Search the whole Compendium…" and "Search..." | 2 of 2 | 2 of 2 | #157, `CompendiumPanel.jsx` | looked at | "Search this section"; no trailing dots | f145c037d9 |
+| P36 | /covenant, /founders, /about/what-this-is, signed out, 1440, 390: three headings "covenant" | 2 of 3 | 3 of 3 | #158, `founders/HallCovenant.jsx` | looked at | the two names in full | bc60ea96bc |
+| P37 | /gallery/dunham and /gallery/party-dunham, 1440 and 390, motion on and reduced: NOT REPRODUCED (below) | | | | | left unchanged | |
+| P38 | /compendium/tier-thorp and /compendium/institutions, signed out, 1440, 390: "Thorp" (table, "Size:", the entry and its head, the A–Z, the search) | 3 of 3 | 3 of 3 | #159, `domain/compendium/searchIndex.js` | looked at; head reads "Thorpe · SettlementForge Compendium" | the Compendium draws SIZE_LABEL | 36d7e35789 |
+| G | /gallery/party-dunham: NOT REPRODUCED in the product (below) | | | | | left unchanged | |
+
+Each new test file has its entry in `scripts/mutation-coverage-manifest.json` (kind `mutation`, label
+`site-defects-c/…`), and each plant is a `check_caught` line in `scripts/mutation-sweep.sh` (#149 to #159). The ten
+files planted join `MUTATED_FILES`. Each plant was run here: planted, red with its named title matching exactly once,
+restored by copy, `cmp` equal, green again. The whole sweep was not run.
+
+The new test files: `tests/copy/livingWorldClaim.test.js`; `tests/design/legalLinkInk.test.jsx`,
+`galleryFocusOrder.test.jsx`, `galleryFilterNames.census.test.jsx`, `compendiumHubPhone.test.jsx`,
+`compendiumTierEntryAnchor.test.jsx`, `galleryCountWords.test.jsx`, `galleryHubBackLink.test.jsx`,
+`compendiumSearchWords.test.jsx`, `covenantNames.census.test.jsx`, `compendiumTierWord.test.jsx`.
+
+### P10: the mechanism, verified first
+
+Nothing on a server advances a world. `store/campaignSlice.js` `setActiveCampaign` fires `catchUpCampaignWorld`;
+for a realm set to Living or Autonomous the lazy body `store/campaignAdvanceSession.js` `runCatchUpCampaignWorld`
+runs in the browser over the whole weeks of real time since the world was last seen, capped at
+`CATCH_UP_CAP_WEEKS = 26` (`domain/worldPulse/simulationRules.js`); a Frozen or On-your-mark realm returns at once. The
+scheduled jobs in `supabase/migrations` (`cron.schedule`) are cleanups, purges, the refund and operator-message
+workers, the founder transfer, deletions, rollups and pricing resync; none advances a world. The edge function
+`surveyor-autonomy` composes a proposed stop condition and "writes NO state and advances NO world" (its header), the
+client running the bounded advance. The chair's measurement stands. The sample-fixture copy of the old sentence in
+`components/organic/samples/fixtures.js` (a taste-veto sample, byte-held by its sample golden) was left; it is no page.
+
+### P33: STOP
+
+`SITE-DEFECTS C STOP P33`: the Bounty page (`/bounty`, `src/components/legal/BountyPage.jsx`) invites reports and
+states no reward. Searched: `src`, `supabase`, `docs`, `scripts` and the ledger branch for the bounty with any of
+reward, credit, pay, prize, grant, thank: the only mentions are this page, the legal consult packet's description of
+it ("a standing public invitation to report coherence failures", `docs/legal/LEGAL_CONSULT_PACKET.md:31`, which asks
+counsel whether it creates an enforceable promise), and the simulation's own unrelated in-world bounties. Nothing
+states what a reporter gets. The owner's fact is needed. Nothing changed.
+
+### P37: not reproduced
+
+With motion on and with `prefers-reduced-motion: reduce`, at 1440 and 390, on both public frames (`/gallery/dunham`
+and the party link `/gallery/party-dunham`, a generated town in the stub): the study's measure (an element below the
+fold at opacity under 0.1 or shifted 10 px or more) finds exactly two elements, both `role="tooltip"` spans of the
+dossier's "?" help marks ("Safety, viability and defense, read side by side…", "Who is at odds with whom…"), shown
+on hover or focus. They are not a scroll reveal, and under reduced motion their fade is 0.001 s. No block waits for a
+scroll. The "?" marks are the owner's; nothing changed.
+
+### G: not reproduced in the product
+
+"Shared with the players by A game master." is `PartyLinkView.jsx:42` printing the author's public name. The name "A
+game master" is the study's own stub (`site-look-research/house/scripts/cap.cjs`: `author_name: 'A game master'`). The
+product never sends it: the public name is `profiles.external_name`, generated as an adjective, a noun and three
+digits ("QuietCartographer123", migration 075) or chosen by the person; the component's fallback with no name reads
+"Shared with the players." Nothing in source or migrations supplies "A game master". Nothing changed.
+
+## The words, old to new (the owner's veto table)
+
+| Where | Old | New | Why |
+|---|---|---|---|
+| Pricing, under the plans (`src/copy/pricingPage.js` `band2.serviceLine`) | Cartographer is a service, not a feature key: your realm keeps living (wars resolve, prices move, chronicles write) and every month of simulation is a month of our servers doing it. | Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written. | P10, the chair's words: no server advances a world; it catches up when reopened |
+| A realm's rules, Time, Autonomous (`map/SimulationRulesAxes.jsx`) | The realm carries its own story forward. It advances and acts on its own while you are away. | The realm carries its own story forward. It catches up when you return, and acts on its own. | P10, the chair's words |
+| Gallery, Terrain chips | Plains · Forest · Hills · Riverside · Desert | Plains / Farmland · Forest / Woodland · Rolling Hills · River Valley · Desert / Arid | P12: Create's names (its own `<option>` words) |
+| Gallery, Culture chips | Germanic · Latin · … · East Asian · … | Germanic-inspired · Latin-inspired · … · East-Asian-inspired · … | P12: Create's names (`CULTURE_PROFILES` labels) |
+| Gallery card, the badge | 1 votes | 1 vote | P24 |
+| Gallery card and public frame, the vote box | 0 (a bare number) | 0 votes | P24: the box says what it counts |
+| Gallery card, the facts line | 2.4k pop | 2,392 pop. | P24: the dossier's one form |
+| Public frame, the head's facts line | 2.4k Population | 2,392 pop. | P24: the dossier's one form |
+| Vote box's name (read aloud) | Upvote (1 votes) | Upvote (1 vote) | P24 |
+| Gallery hub, link back | ← Full gallery | Back to gallery | P34: the dossier's words (`gallery.backToList`), no arrow sign |
+| Compendium section page, the search box (words and name) | Search... (name "Search catalog") | Search this section | P35: says what it searches, in the dossier's form "Search this dossier" |
+| Compendium landing, the search box | Search the whole Compendium… | Search the whole Compendium | P35: the house's search boxes carry no trailing dots |
+| Compendium, My Custom Content, the search box | Search custom content... | Search custom content | P35: the same form |
+| Founders' Hall, the clauses' heading (and the region's name) | The covenant (name: The founders' covenant) | The Founders’ Covenant | P36, the roadmap's 4.I6 |
+| About, "What this is", the band of structural promises | The covenant | The Portability Covenant | P36: it names one in full; its fourth promise already points to that page |
+| Compendium, the smallest size (table, "Size:", entry, A–Z, search, the entry's title) | Thorp | Thorpe | P38: the house ruling of 2026-09-19 (`SIZE_LABEL`) |
+
+Unchanged on purpose: P1 changes no character of the legal text (both pages' rendered text hashed on the parent and
+held after the cure); the `/covenant` page's own title; the hub's anchor `#the-covenant`; the address
+`/compendium/tier-thorp`.
+
+## Existing tests changed, each named
+
+| File | What changed | Why the old assertion was wrong |
+|---|---|---|
+| `tests/components/galleryPage.test.jsx:100` | `getAllByText('4')` → `getAllByText('4 votes')` | it matched only the vote box's bare number, the P24 defect |
+| `tests/ui/compendiumPanel.smoke.test.jsx` (seven lines), `tests/ui/compendiumInstitutionSearch.test.jsx:84` | find the section box by `Search this section`, not `Search catalog` | locators on the box's old name (P35); no assertion about what the box does moved |
+| `tests/components/foundersHallPage.test.jsx:61` | heading `The covenant` → `The Founders’ Covenant` | pinned the Hall's third "covenant" (P36) |
+| `tests/ui/aboutManifesto.test.jsx:45` | `The covenant` → `The Portability Covenant` | pinned About's third "covenant" (P36) |
+| `tests/copy/tierWord.census.test.js` | the register row "the Compendium tier entries" and its liveness arm on the artifact's `'Thorp'` deleted; the unused import dropped | the row is cured at the display (P38), and the register's rule is that a cured row is deleted. The register shrank 2 → 1 |
+| `tests/domain/compendiumSearchDrift.test.js:28` | finds each tier entry by its own row anchor, not by the term equal to the artifact's label | the term is now the reader's word (P38); the lookup pinned the defect's source |
+
+## Stored figures that would move (NAMED, not re-recorded: the owner's to sign)
+
+- `tests/copy/tierWord.census.test.js`, the register ceiling `rows.length <= 2`: one row is left; a ceiling of 1 would hold
+  it at full strength. Not changed.
+- No golden, corpus count, byte baseline or generated artifact moved: `compendiumData.generated.js` is untouched
+  (its label stays `Thorp`; the display reads `SIZE_LABEL`). The build and its first-paint bytes: running at this hour, recorded at the next push.
+
+## Proofs
+
+Running at this hour (tests/lint whole on the base and on this tip, tests/design whole, the tests that name a touched file, the two builds). Recorded at the next push.
+
+## Next
+
+Nothing of section C is left except what needs the owner: P33's reward; the veto on the words above. Not in this lane:
+P20 and P32, as the brief says.
