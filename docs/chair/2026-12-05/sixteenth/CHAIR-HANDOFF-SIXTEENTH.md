@@ -1633,3 +1633,42 @@ background of what the text is in front of".
   (6b06d90152).
 - **STILL WITH THE OWNER, unanswered**: the wash's strength (50, 62 or 70); the five samples and their words; the
   look as shown; the four facts only he has; how the weekly limit is spent.
+
+### The eighth round, the foot of the page ruled; the list on Institutions shown (10:54 UTC on 2026-12-06)
+
+- **W-72 SITE-DEFECTS A2 IS CLOSED at 3676c824e5**: the sign-in page's tab title names the page's function, as
+  amended in W-71. The lane waits for a later join; its words table is on the owner's list.
+- **THE LOOK (DOSSIER-LOOK 7 at 1f50daf9a1): UNIT 7 ACCEPTED AS BUILT** to ruling (a): on a city the list takes eleven
+  entries, the ten category runs in page order and the fabric's own label last; a thorp (four categories, six houses)
+  gets no list. Named by the seat and not its to cure: on the sample pages the first house of each run is reached by
+  its run's address (on a live tab a house keeps its own address and the run gets one); there is no players'
+  Institutions look page, so the list's players' law is untested on runs.
+- **LOOK STOP 4 RULED: THE FOOT OF THE PAGE.** The seat measured before building, as ordered: with the line 96 px
+  under the band's foot the first law holds on every page (at every step the marked entry's section has a line on the
+  screen), and the second cannot (every entry is marked at some step): a short section second from the end never
+  brings its head up to the line before the page ends, on two of the six pages. RULED, with no room added at a page's
+  foot and no page's length changed: (1) THE LINE COMES DOWN TO THE HEADS: while a full screen of page remains below,
+  the line stands 96 px under the band's foot; within the last screen of scroll it moves down evenly and stands at the
+  screen's foot when the page ends, so every head is crossed in page order and the last entry is marked at the end.
+  (2) THE READER'S PICK IS MARKED: an entry picked in the list or in the phone's Jump to is marked at once and stays
+  marked while the page stands where the jump left it; the first scroll after that returns the mark to rule (1); no
+  timer. Laws to measure first, on six pages at both widths, the Economics fold shut and open, walked down and back:
+  the two above; the mark never moves backwards on the way down nor forwards on the way up; the top of the page marks
+  what it marks today; after a pick of each entry that entry is marked and the phone's row names it; each page differs
+  from its parent by the script alone. Closing word `SECTION LIST 3 <sha>`.
+- **THE LIST ON INSTITUTIONS IS SHOWN TO THE OWNER** (one board: desk at the top and scrolled, phone at the top and
+  scrolled), rendered by the chair from the seat's tip. No picture was taken at the page's end, where the mark is not
+  yet right (the rule above).
+- **MEASURED BY THE CHAIR on that page, and a unit intended, not yet ordered.** The city's 73 houses stand in 11 runs
+  (the longest 24 houses), and each house prints its category: 62 of the 73 words repeat the one above. On a phone
+  each is a line of its own, 1,116 px of the page's 14,189 (7.9 percent); on a desk the word hangs in the margin and
+  no length moves. With the list now naming the run (the margin's mark on a desk, the row on a phone), the word on
+  each house says it a second time. INTENDED for the look's builder once the reach line is in: a run prints its
+  category once, at its first house; old beside new shown to the owner, whose veto it is. It answers his order to
+  balance a tab's length and his word on noise. People already prints a group's label once.
+- **THE JOIN.** JOINER 6 is still on part E (the domain directory running) and stands near its context line (about
+  270,000 tokens); a successor is likely needed for steps 9 and 10. Nothing is owed to it now.
+- **A CHEAPER READ OF A SEAT'S LAST WORDS**: the events list asked for the kind "assistant" with a limit of 8 costs
+  about 2,500 tokens, against about 6,000 for the result event. Still after the watcher and the state file.
+- **THE PRIVATE HAND-OVER WAS SENT TO THE OWNER AGAIN**, brought up to date (the server builder's prompt as sent;
+  what the eighth reader's R12 means for the order of a deploy). It replaces the copy he held.

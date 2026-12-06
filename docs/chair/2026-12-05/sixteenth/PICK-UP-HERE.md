@@ -71,8 +71,8 @@ build guard's override is not used for this release.
 | `lane/reader-close-e-2026-12-06` | 77f08198e1 | R11 AMEND, R12 STANDS; the reader on R13 | item 5 above |
 | `lane/server-veil-2026-12-06` | 8de4200155 | seated (W-71); unit 1 built; units 2, 4, 5 being built; unit 3 waits for step 9 | item 4 above |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |
-| `lane/dossier-look-f2-2026-12-05` | 16817829f1 | the look: the section list on Economics and People, one voice, one name on a card, one form for a label, a card says a thing once: accepted and shown to the owner; the list on Institutions built, the reach line being built (W-70, W-71) | closing word `SECTION LIST 3 <sha>`. NO LIVE TAB MOVES BEFORE HIS WORD ON THE LOOK |
-| `lane/site-defects-a-2026-12-06` | 45cb26627f | eleven cures accepted; the second seat's work (a tab title for each address; three small rows) ACCEPTED AS BUILT with one small amend, the sign-in page's tab title (W-71) | closing word `SITE-DEFECTS A2 CLOSED <sha>`; a later join |
+| `lane/dossier-look-f2-2026-12-05` | 1f50daf9a1 | the look: the section list on Economics and People, one voice, one name on a card, one form for a label, a card says a thing once: accepted and shown to the owner; the list on Institutions built, accepted and shown to the owner (W-72); the reach line stopped on a measurement and RULED (the foot of the page, W-72), being built | closing word `SECTION LIST 3 <sha>`. NO LIVE TAB MOVES BEFORE HIS WORD ON THE LOOK |
+| `lane/site-defects-a-2026-12-06` | 3676c824e5 | CLOSED (W-72): eleven cures, then a tab title for each address and three small rows, accepted; the sign-in page's tab title amended as ruled (W-71) | a later join; its words table is on the owner's list |
 | `lane/site-defects-b-2026-12-06` | 6b06d90152 | five cures accepted; a second seat working (the dead-address notice built, then four rows more and a walker) | closing word; a later join |
 | `lane/site-defects-c-2026-12-06` | ff360fee11 | ACCEPTED AS BUILT (W-68) | a later join; its words table is on the owner's list |
 | `lane/power-words-2026-12-05` | 66388e72d0 | PARKED: the owner has not approved | nothing merges before he approves |
@@ -108,8 +108,8 @@ Where it stands:
 
 1. His pick of the wash's strength (50, 62 or 70).
 2. The five samples, shown: his word on them, and his veto on the cuts and new words named in W-70.
-3. The look, shown: the section list, the card that says a thing once, labels without a colon ("Connection" among
-   them, a label he ruled on).
+3. The look, shown: the section list (Economics, People, Institutions), the card that says a thing once, labels
+   without a colon ("Connection" among them, a label he ruled on).
 4. Facts only he has: which build is live now; the currency he charges in and whether tax is added at checkout;
    what the Bounty gives a reporter; whether the Compendium's background on his iPhone is the painting or an
    enlargement of it (W-70).
