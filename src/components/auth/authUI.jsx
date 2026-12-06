@@ -215,7 +215,10 @@ export function Select({ value, onChange, ariaLabel, children }) {
         // UI-boundary floor) so the picker and the answer field below it match.
         border: `1px solid ${BORDER_STRONG}`,
         fontSize: FS['14'], fontFamily: sans,
-        background: swatch.white, color: INK, outline: 'none',
+        // ⛔ NO `outline` HERE (P2's rule, 2026-12-06): the same inline `outline: none`
+        // beat the house ring on the sign-up's question pickers.
+        // tests/ui/authSelectFocusContract.test.jsx.
+        background: swatch.white, color: INK,
         boxSizing: 'border-box', cursor: 'pointer',
       }}
     >

@@ -2244,6 +2244,7 @@
     "tests/ui/routeTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/create is titled by its own heading" },
     "tests/ui/accountSectionTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page is titled by the section it shows" },
     "tests/components/routeErrorTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the route's error box titles the tab" },
+    "tests/ui/authSelectFocusContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the sign-up question pickers leave the house focus ring in place" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

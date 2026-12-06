@@ -2020,6 +2020,13 @@ check_caught "site-defects-a/the account page is titled by the section it shows"
 perl -0pi -e "s/\{ setViewStateTitle\(view, ROUTE_ERROR_HEADING\); return/{ void ROUTE_ERROR_HEADING; return/" src/App.jsx
 check_caught "site-defects-a/the route's error box titles the tab" src/App.jsx "npx vitest run tests/components/routeErrorTitleContract.test.jsx --no-file-parallelism" "a page that could not be loaded is not titled as the page"
 
+# SITE-DEFECTS A, NOTE 4. THE SIGN-UP QUESTION PICKERS LEAVE THE HOUSE FOCUS RING IN PLACE (the sixteenth chair's
+#      site-defects lane A, 2026-12-06; P2's rule carried to the auth Select). The inline `outline: none` returns;
+#      tests/ui/authSelectFocusContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's note-4 row.
+perl -0pi -e "s/background: swatch\.white, color: INK,\n/background: swatch.white, color: INK, outline: 'none',\n/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-up question pickers leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authSelectFocusContract.test.jsx --no-file-parallelism" "auth.security.question1 takes focus with no inline outline of its own"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
