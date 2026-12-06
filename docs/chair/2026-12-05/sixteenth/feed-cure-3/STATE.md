@@ -47,3 +47,25 @@ equal): 12 of 12 births, the two that hide a power among them. And the record at
 | on the seeds after | both makers, both audiences, equal the record at rest byte for byte on 12 of 12 births (moved on 12 of 12) |
 | the DM's faces | by hash, parent against cure, both makers' DM audience on the 12 births: 12 of 12 identical |
 | plants #178, #179 (new) | each maker takes the bare projection again: executed by the sweep's own perl lines: each 2 red of 4 (the two arms above); restored by copy, sha256 checked. `MUTATED_FILES` gains both files; the manifest two `meta:` claims |
+
+## PART P, THE OWNER'S PREVIEW OF THE SEARCH AND THE MENTIONS: BUILT (CONFIRMED; written 2026-12-06 18:09 UTC)
+| item | proof |
+|---|---|
+| measure first | on the 12 births and 6 constructed records, in the owner's player view (the search handed the owner's print copy, as its bar and results hand it; the mentions handed the owner's record) against the players' page at rest (the served record, `publicDossier` and `playerView` as the page mounts them): the parent does not hold the guarantee for the mention index (15 of 18 records apart) nor for the search (every record apart on some query) |
+| the cure | `dossierSearch.js :: enumerateDossierObjects`: with the player view on, a players' page (`publicDossier`) keeps `toPublicSafe` of the record it serves; the owner's player view takes `playersRecordAtRest` of the owner's record. `linkMentions.js :: mentionScopeFor` the same. The search's import sits at the file's end (its lines are keyed by a lint walker; no keyed line moves: line 329 checked) |
+| why the players' page keeps its call | a share whose owner moved its veil serves a record under its own veil; the record at rest (the resting veil) would hide again what that share reveals. Its expression is the parent's, byte for byte |
+| red on the parent | `tests/security/playerViewSearchAtRest.test.js` (new; three births and a record with two wardens born 23 and 24, printed tied, beside a hidden power): on d373a01be, 2 red of 4 (the search's arm: the order of the two powers, the record searched, the results of three queries over six tabs; the mentions' arm); the not-vacuous arm and the faces arm green |
+| green | 4 of 4 |
+| on the seeds after | the mention index equals the page's on 18 of 18 |
+| faces unmoved by hash | the owner's own search (player view off) and mentions, and the players' page's search and mentions, parent against cure: 18 of 18 identical |
+| plants #181, #182 (new) | the search, then the mentions, take the bare projection in the owner's player view again: each 1 red of 4 (its own arm); restored by copy, sha256 checked. `MUTATED_FILES` gains both files |
+| NAMED, NOT CURED (for the chair) | two residues the reader's record does not reach, both outside this part's one call: (i) the search's bar and results hand the owner's print copy (`printRecordOf(..., { audience: 'owner' })`), so a house's description is matched as the owner reads it (the houses found are the page's, as a set; a query on description words can find more); (ii) the traditions branch (`dossierSearch.js :: traditionsOf`) reads the owner's tradition set in the player view and the shipped rows on a page (a ruled design, CTR9 and CTR11). The arm restricts its results check to the six tabs these do not touch. Curing (i) moves the callers, which a print-gate walker holds |
+
+## PART W, A WALKER HOLDS THE RULE: BUILT (CONFIRMED; written 2026-12-06 18:09 UTC)
+| item | proof |
+|---|---|
+| the walker | arm (g) of `tests/security/playerFilesAtRest.test.js`: every call of `toPublicSafe` in `src` (comments stripped) outside its definition and `playersRecordAtRest.js` passes only if its file is listed with its reason, its count of calls, and the line that proves it; an import of the projection under another name fails |
+| the list (7 files) | the page itself (`lib/gallery.js :: atRestDossier`); the share's publish stage (`galleryVeil.js :: galleryPayloadFor`, its stored copy read only by the page); the owner's export copy (`worldExport.js`, `full`); the public stamp's served record (`publicProseCompose.js`, its expression the one function's own); the search and the mentions on a players' page (P); the visibility audit's constructed literal |
+| red | with the parent's makers put back, the arm names both makers (2 rows); before P's cure it named the search and the mentions |
+| plant #180 (new) | a new maker with a bare call (`src/domain/townMap/_mutsweepBareMaker.js`): red, the file named; removed, no planted file left |
+| NAMED (for the chair) | `publicProseCompose.js` writes the record at rest's composition inline instead of calling the one function; the arm pins the expression to the function's own. One call would replace it; not done here (the row holds the guarantee, and the stamp is a persisted shape) |
