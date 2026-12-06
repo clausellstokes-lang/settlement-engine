@@ -162,6 +162,7 @@ MUTATED_FILES=(
   src/components/SingleDossierSuccessPage.jsx
   src/components/PrivacySettings.jsx
   src/components/CommandPalette.jsx
+  src/components/StaffOnlyPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1960,6 +1961,14 @@ check_caught "site-defects-a/account data states each default as the switch hold
 #      title_matches=1; restored byte-identically => 2 passed.
 perl -0pi -e "s/    if \(r\.guard === 'auth' && !signedIn\) continue;\n//" src/components/CommandPalette.jsx
 check_caught "site-defects-a/the command palette offers no page a signed-out visitor cannot open" src/components/CommandPalette.jsx "npx vitest run tests/ui/paletteSignedOutContract.test.jsx --no-file-parallelism" "a signed-out visitor is not offered Account"
+
+# SITE-DEFECTS A, P27. THE STAFF-ONLY REFUSAL ENDS IN ONE LINK ONWARD (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The notice's link to Create is dropped, so it says whose page it is and stops;
+#      tests/ui/staffRefusalOnwardContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/\n        actions=\{\(\n.*?\n        \)\}//s' src/components/StaffOnlyPage.jsx
+check_caught "site-defects-a/the staff-only refusal ends in one link onward" src/components/StaffOnlyPage.jsx "npx vitest run tests/ui/staffRefusalOnwardContract.test.jsx --no-file-parallelism" "it ends in one link onward, to Create, in the words the product prints"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
