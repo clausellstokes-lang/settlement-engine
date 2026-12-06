@@ -3155,3 +3155,161 @@ background of what the text is in front of".
     SHARE 4 closes; step 13, the feed lane, after its fifth builder and that builder's reader; step 14,
     the figures, after FIGURES 7 and the reader of unit 6; the server lane's next builder (unit H and what
     R16a and R16b amend, then unit 3 after step 14) with its reader; part E once; then the declaration.
+- **W-127 THE OWNER'S ORDER: FOUR DOORS (U-15, about 20:36 UTC; written 21:23 UTC).** His words: "So what is left to
+  release? The map is being developed. It should not work. Don't develop it. Its page should say under development in
+  gold archaic lettering that appropriate until we remove that. Same with the custom content page, the share maps, and
+  share campaign."
+  - THE CHAIR'S READING, RULED, HIS TO VETO. D1 the map: the Realm page at every width (`/realm`; `/map` forwards to
+    it). D2 the custom content page: Compendium, My Custom Content. D3 share maps: the Gallery's Maps tab. D4 share
+    campaign: the Gallery's Campaigns tab and a campaign's party link. While a door is closed its page shows the two
+    words "Under development" in gold archaic lettering and nothing of the feature; no date and no "soon" (rule C);
+    the header, the footer and every way back stay. ONE REGISTRY in code names the doors; removing a name reopens a
+    page; no setting, address or stored flag opens one.
+  - SEVEN RULINGS WITH IT. (1) Nothing stored is touched: no write, no persisted shape changed. (2) While D2 is closed
+    a new town does not draw on custom content and Create's switch for it is withheld; a town already made keeps what
+    it has. The builder measures first (one seam, or it stops). (3) No upgrade is pitched on a closed feature. (4) No
+    open page says a closed feature works: the builder lists every such control, pitch and sentence and the chair
+    rules them row by row (the paid tier's lines take the same two words beside them). (5) The lettering is drawn as
+    outlines from an open-licence face, no font file added (W-135). (6) The map share's amend (W-125) leaves this
+    release: the pages it repairs are closed; it is owed before D3 or D4 reopens, and the registry says so. (7) The
+    map setting on his host leaves his list while D1 is closed. §934.26 is suspended, not repealed, while D1 is closed.
+  - WHAT A DOOR IS NOT. A door closes a page. What the database guarantees is not changed by a door and rests on the
+    migrations' own guards; no migration is written for the doors in this release (the chair's advice, his to
+    overrule). Whether the paid tier is sold while its main features are closed is his (the purchases switch is on
+    his host).
+  - A CORRECTION, SAID TO HIM. The chair told him a person could still withdraw a share already made. Measured after:
+    the control that takes a shared map or campaign down is inside the Realm page, which closes. He answered (U-17):
+    "And yes to the account page". READ AS: that control goes on the Account page. Whether his yes also files the
+    words seat's two Account-page files (W-121) was asked of him in one word ("file") and is NOT answered: they are
+    not filed.
+- **W-128 DOORS 1 SEATED (20:49 UTC) ON `lane/doors-2026-12-06`, CUT FROM THE JOIN AT d7cff3c6d4; SHARE 4 STOPPED BY THE OWNER'S ORDER.**
+  - DOORS 1 (session_01ACmDYaWFjCyBKHQb5BMmht; brief 124). PART 1: the registry, one component, the lettering as one
+    swappable child, the tests, and five things proved and not built for (nothing stored changes; the way to take a
+    share down is not lost; the Account page's export and deletion do what they did; the Gallery's settlement side is
+    unchanged; a door's page requests no chunk and no data of its feature). PART 1b, by his word: the take-down on the
+    Account page, by the server calls that exist, every new string listed for the chair's ruling. The pictures. PART 2:
+    the census of what an open page says or sells of a closed feature (measure only). PART 3: the draw (measure only).
+    It does not edit the closed features. Closing word `DOORS 1 BUILT` or `DOORS STOP <part>`.
+  - SHARE 4 (session_01ACmDYWi6m283TavE1e8MbB) closed `SHARE 4 STOP by the owner's order` at 52cb3a959d. Its cure is
+    committed as unfinished and is NOT ACCEPTED: no test of it was run, no plant, no gate. Owed before D3 or D4
+    reopens: the amend finished, its gates, its reader. Its timings are kept by message.
+- **W-129 THE FOURTH JOIN: STEP 11 CLOSED, STEP 12 MERGED.** JOINER 8: `FOURTH JOIN STEP 11 d7cff3c6d` (its state at
+  c828eecf9b): the server lane (migration 217 at b76253a2a5) merged clean; `tests/security` 0 red on the joined tree
+  (the case file's 2 green); lint the same 17 in 7. Step 12's merge is pushed (582b51b569: the map share at
+  fdf90360b0, as R17c read it); its gates were running when this was written.
+- **W-130 R16a RULED: THE NAMES AND THE LETTERS OF 217, READ BY READER CLOSE 15 AT e4b7000e16 (`R16a AMEND`).**
+  Guarantee 1 (a hidden power's name is masked in any letter case on every served road): AMEND, two units, the
+  particulars by message. Guarantee 2 (the server's fold and the page's are one): STANDS (207 constructions, nine
+  columns, three scripts). Guarantee 3: NOT READ. Guarantee 4: STANDS for the two folds, equal on every code point;
+  the mask's twin on every leaf is PLAUSIBLE only. THE CHAIR READ the generator
+  (`scripts/generate-case-fold-table.mjs` at b76253a2a5) before ruling.
+  - UNIT I: the fold's table is derived by one more rule in the generator and completed, in both literals, generated
+    and never typed; the header's named limits are rewritten to match. The fold function's hash moves again (the
+    signing list).
+  - UNIT J: a second road takes the same mask as the rest of a record, on the page's side and on the import's.
+  - Both go to the server lane with unit H (W-124); see W-134 for who builds. The lane's next reader also reads
+    guarantee 3 and the mask's twin on every leaf, which this read left.
+- **W-131 FIGURES 7 CLOSED `FIGURES STOP 6e-id` AT 5d927449cb: A RIGHT STOP; THE ID RULED; FIGURES 8 SEATED (21:17 UTC).**
+  - ACCEPTED AS BUILT, subject to its gates and a reader: parts 1 to 4 (01d6575d3c, b491450c0c, 06a5cd51b5): `kind`
+    and `id` kept by name with their readers in `src/domain/display/printedFigures.js`; the other keys a DM's edit
+    writes leave a players' row; five arms re-cast by the rule of a re-cast (W-126), 24 of 24 on old and new; plants
+    #162 to #167. NOT DONE by it (its line): part 4's guard arm was not run; part 5's gates were not run.
+  - THE ID, RULED. THE CHAIR TRACED its reader (`src/domain/dossier/entityLinks.js :: buildDossierEntityIndex`: a
+    power's entry is keyed from its printed name and takes the stored id as an alias, so a link written against the
+    stored id still resolves; the page's search and the mention scope read the same index). A power row's `id` STAYS
+    on a players' row, by name. The seat built no new id, rightly. What it reported of an id after a rename is a
+    NAMED LIMIT of this release, kept by message, with a later row outside this lane.
+  - FIGURES 8 (session_01ACmDYWsYJ75YdzbV9xswNp; brief 126): `kind` measured on the three sizes of a players' record
+    of a renamed power, cured by the unit's own rule or stopped; the guard arm run; the gates (`tests/security`,
+    `tests/components`, the importers, `tests/domain` in four shards, the build and its size test); the plants for
+    the sweep. Closing word `FIGURES UNIT 6 BUILT`. Then a reader of unit 6, then step 14.
+- **W-132 HIS QUESTIONS ON THE SERVER (U-16), ANSWERED IN PLAIN WORDS.** "So how does the server work with all of this
+  now?" and "Explain in layman's." ANSWERED: a door changes a page, not the database; the release's guards hold
+  whether a page is open or closed. Nothing ruled.
+- **W-133 HIS ORDER: THE ENGINE SWITCH GOES ON WITH THIS RELEASE (U-18, U-19; written 21:23 UTC).**
+  - U-18, his words: "And my point in general is does the server now act as a barrier to stop people from using AI to
+    directly analyze my code and its measurements from the code. I know it does not stop them from emulating but i
+    don't want them to look at their own cpu usage to get my compiled code of how I generate settlements."
+  - ANSWERED FROM MEASUREMENT (the figures by message). What he asked for on 2026-11-03 is built
+    (docs/DESIGN_ENGINE_SERVICE.md; docs/DEPLOY.md, "Turning the engine service on"): generation behind the edge
+    function `engine-generate`; the client's switch `VITE_ENGINE_REMOTE` (only the literal 'true' opens it; no
+    fallback to a local engine); the protection step (`vite.config.js :: engineAbsentWhenRemote`: a build made with
+    the switch on carries no generator; `tests/build/engineAbsentWhenRemote.test.js`). The switch is a setting of his
+    host and the function is his deploy. THE CHAIR'S ADVICE, HIS ALONE: the GitHub repository made private.
+  - U-19, his words: "Can we move the prose pool there abd tables of numbers? And yes turn on". THE ORDER: the switch
+    is ON for this release's client.
+  - WHAT THE ORDER ADDS TO THE RELEASE'S LINE.
+    (a) A READER OF THE RELEASE AS IT WILL BE SERVED. ENGINE CHECK 1 (session_01ACmDYYvtGNUTwQ5LPkdPgt; brief 125;
+        `lane/engine-check-2026-12-06`, the join at 582b51b569; seated 21:17 UTC). Four guarantees: a client built
+        with the switch on carries no generator; the service answers byte for byte what the local engine answers; on
+        every open page every flow that makes, re-makes, re-derives or previews a town works through the service or
+        says plainly that it does not, with no silent failure, no local fallback and no promise (rule C); the service
+        serves a visitor within its limits and keeps of a call only what its header names. Its word, per guarantee:
+        `E1 STANDS`, `E1 AMEND` or `E1 REFUSE`.
+    (b) THE EDGE BUNDLES ARE REBUILT AT THE RELEASE'S FINAL TREE. MEASURED BY THE CHAIR on 582b51b569: the committed
+        engine bundle's meta reads sourceHash cab0dcca92d6ffd0 and engineVersion a78ff216b7d31df1 (built 2026-11-19);
+        `node scripts/build-edge-shared.mjs` on that tree gives sourceHash f5720c9b78fa4bac and engineVersion
+        46e99dbdb5eff0be; four other bundles move as well. SO: a builder's unit at the last join step rebuilds the
+        five (three runs, byte-equal), shows the replay test green on the fresh engine bundle, and NAMES the engine
+        version's movement old and new for the owner's signing list. Not before the final tree: every lane that
+        touches an input would move them again.
+    (c) PART E, the whole tree's one run, is made on both builds: the switch off as before, and the switch on for the
+        build's own arms and whatever E1 names.
+    (d) THE DEPLOY'S ORDER GAINS TWO STEPS, HIS ALONE (docs/DEPLOY.md). After the migrations: the functions
+        `engine-generate` and `engine-version` deployed from the release's commit, and `engine-version` read to equal
+        that commit's meta. Then `VITE_ENGINE_REMOTE=true` on his host and the client built. His notes' own advice
+        stands: a preview deployment with the switch on is tried before production. The rate dials in the function
+        (6 a minute and 200 a day for each account or address; staff unlimited) are his to veto. Turning the switch
+        back is one setting and a redeploy.
+  - THE PROSE AND THE TABLES, RULED, HIS TO VETO. (1) This release is not held for it: the release carries the cures
+    for what shared pages show. (2) After the release a program of its own moves the writing of the pages' text, then
+    the rules behind the pages, to the service: the design's own later step ("server-rendered dossiers behind a thin
+    viewer"), whose open item for him ("whether the voice pools get the later server-rendering step") his question
+    answers. The code's own model for it is the public prose projection (`src/components/new/publicProseCompose.js`:
+    text written once at the save boundary and printed from the record). It is sized from a design measure before any
+    seat builds. (3) The Realm reopens only with its simulation's server side (the design's reserved slot; the advance
+    service is its own follow-up design). (4) What no service hides: what a page prints.
+  - NOT YET KNOWN: whether a closed page's code can leave the build while its door is closed. Measured by the doors'
+    reader before any ruling.
+- **W-134 R16b RULED: THE PERMISSIONS, THE CALLERS AND THE COST OF 217, READ BY READER CLOSE 16 AT 901289d056 (closed 21:19 UTC, `R16b AMEND`; written 21:23 UTC).**
+  - ITS READ: four chains by the lane's own boot (through 216 and through 217, each with the hosted defaults and
+    without), 570 records of its own, its own owners, a signed-in reader and a visitor; each chain's catalogue scanned
+    for every function's callees.
+  - GUARANTEE 1 (a signed-in save of a map row reaches the guard and is judged by it; a visitor executes neither the
+    save nor the checker): AMEND on its second clause, nothing disclosed by it. The owner's four allowed writes pass
+    and three bad ones are refused with the guard's own reason, on both 217 chains; without unit G's grant every owner
+    write is refused, so the grant is needed and right. UNIT K.
+  - GUARANTEE 2 (every served reader still answers, and no helper is open): AMEND, the particulars by message. Eight
+    client-callable readers reach the sanitizer or the tile rows and every one is a definer; no client role executes
+    a helper 217 creates or the tile rows' function. UNIT K, with the register's stale reason rewritten.
+  - GUARANTEE 3 (the pin changes no answer): NOT RULED. The tile rows' function executes under its pinned path on
+    every reader that calls it; the comparison of answers before and after was not finished. To the lane's next
+    reader.
+  - GUARANTEE 4 (nothing else moved): STANDS. A CORRECTION OF THE CHAIR'S OWN LINE: the catalogue holds 423 public
+    functions at the parent and 427 at the tip (the four names 217 creates). "None added" was true between the lane's
+    own commits, not against the parent; the signing list's "425 to 427" is WITHDRAWN until the lane's next builder
+    names the count on both trees. The register: the open class 3 to 2 and the signed-in class 82 to 83, as recorded,
+    and the no-client class 74 to 78, which the chair's line omitted.
+  - THE COST: OVER THE CHAIR'S LINE OF A QUARTER. The builder's measure (W-123) read one record. The reader read the
+    roads with 64 public rows on the chain: the listing, the dossier, a sharer's other works and the owner's list each
+    took about 2.4 times the parent's time, single reads. A run of the tip's served reads did not finish in 31 minutes
+    where the parent's finished in 224 seconds; the reader did not isolate the call. UNIT F IS NOT ACCEPTED ON ITS
+    TIME (W-123's acceptance is withdrawn on that point; its letters and its proofs stand as R16a read them). THE
+    GUARANTEE (unit L): on every served road a read's time grows with the rows on the chain as the parent's does,
+    within a quarter, measured as a median at 64 and at 570 public rows; no served call runs without end; and no
+    answer moves by a byte.
+  - WHO BUILDS (one seat at a time on 217). SERVER-VEIL 6: unit L first (the call that did not end is found before
+    anything is changed), then unit K. SERVER-VEIL 7: units H (W-124), I and J (W-130), on the structure unit L
+    leaves. Then ONE reader of 217 whole, who also reads what R16a and R16b left: guarantee 3 of each, the mask's twin
+    on every leaf, the product's own save path. Unit 3 after step 14, as ruled.
+  - NOT READ by the reader (its line): the medians, the dossier's three timings, the product's own save path, the
+    served reads of the pair without defaults.
+- **W-135 THE DOORS' LETTERING: CHOSEN BY THE CHAIR AND SHOWN TO THE OWNER (21:20 UTC); HIS TO VETO.** A helper drew
+  five candidates as outlines from open-licence faces (the site's own serif in small capitals; IM Fell English SC;
+  Cinzel; Uncial Antiqua; a blackletter), on the darkest ground, on parchment and on the veiled painting, in flat gold
+  and in a brass gradient sampled from the header's plate. MEASURED: the flat gold is under 3 to 1 on parchment and
+  under 3 to 1 against the lightest place behind the words on the veiled painting; the gradient's dark end fails on
+  the painting. THE PICK: IM Fell English SC, capital U and D, flat gold, a hairline above and below. The asset is on
+  this branch with its README (the face, its licence, the look):
+  `docs/chair/2026-12-05/sixteenth/doors/lettering/under-development.svg`. Whether a page needs the dark panel is
+  settled by the builder's measure on the real pages (brief 124's rule). Seen in one headless browser only.
