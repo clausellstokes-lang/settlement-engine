@@ -153,6 +153,8 @@ MUTATED_FILES=(
   src/data/institutionDescVariants.js
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
+  src/components/new/publicProseCompose.js
+  src/domain/display/printedFigures.js
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1841,6 +1843,23 @@ check_caught "faults-watch/the holding cells hold pending trial only where a cou
 #      restored byte-identically => 18 passed.
 perl -0pi -e 's/fillAgreement\(effect\.stakes, \{ power: govFaction \}\)/fillAgreement(effect.stakes, { faction: govFaction })/' src/generators/npcGenerator.js
 check_caught "names/a crisis stake's verb takes its power's number" src/generators/npcGenerator.js "npx vitest run tests/data/powerNumberAgreement.test.js --no-file-parallelism" "NAMES-4: the secrets as generateCrimeLevel deals them (its own \`{has}\`), in both numbers, differ only by number, the right way round"
+
+# 143. A STAMPED PLAYERS' PAGE STATES ITS INCOME MIX FROM THE SHARES IT PRINTS (FIGURES, the sixteenth chair's ruling SENTENCE
+#      FOLLOWS THE FIGURE). The stamp's served record is taken before the players' figures are re-taken (the resting veil applied
+#      to the public projection, without the re-take), so the income-mix rung reads the born shares where the page prints the
+#      re-taken ones; tests/security/incomeMixFollowsPrintedShares.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the tree of 1e1fcce499): clean => 1 passed; planted => 1 red (15 of 600
+#      births named), title_matches=1; restored byte-identically.
+perl -0pi -e 's/import \{ projectShareVeil, writeShareVeil \} from (\x27\.\.\/\.\.\/domain\/display\/galleryVeil\.js\x27);/import { projectShareVeil, writeShareVeil, applyVeil, resolveVeil, defaultVeilFor } from $1;/; s/servedRecord: publicDossier \? null : projectShareVeil\(toPublicSafe\(settlement\), writeShareVeil\(\{\}, \[\]\)\),/servedRecord: publicDossier ? null : applyVeil(toPublicSafe(settlement), resolveVeil(defaultVeilFor(toPublicSafe(settlement)), [])),/' src/components/new/publicProseCompose.js
+check_caught "figures/the stamp's income mix follows the shares the page prints" src/components/new/publicProseCompose.js "npx vitest run tests/security/incomeMixFollowsPrintedShares.test.js --no-file-parallelism" "over 600 births: the stamp's income-mix rung is the rung of the leading share the page prints"
+
+# 144. A ROSTER WHOSE POWERS CARRY NO FIGURE PRINTS WHAT AN EMPTY ROSTER PRINTS (FIGURES F1, the sixteenth chair's ruling NAME IT,
+#      PIN IT). A row with no figure is given a default weight in the shares of the printed rows, so the roster prints rows and
+#      shares; tests/security/figurelessRosterReadsEmpty.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the tree of 1e1fcce499): clean => 3 passed; planted => 3 red, title_matches=1;
+#      restored byte-identically.
+perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| !Number\.isInteger\(w\) \|\| w < 0\) return null;)/    if (w === undefined) { weights.push(1); continue; }\n$1/' src/domain/display/printedFigures.js
+check_caught "figures/a figureless roster reads as empty" src/domain/display/printedFigures.js "npx vitest run tests/security/figurelessRosterReadsEmpty.test.js --no-file-parallelism" "(b) a born town with every figure removed: the unstamped page is byte for byte the empty roster's"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

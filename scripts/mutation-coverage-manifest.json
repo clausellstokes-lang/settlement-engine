@@ -94,6 +94,14 @@
       "kind": "rationale",
       "ref": "figures-mutants-executed-2026-12-05"
     },
+    "tests/security/incomeMixFollowsPrintedShares.test.js": {
+      "kind": "mutation",
+      "label": "figures/the stamp's income mix follows the shares the page prints"
+    },
+    "tests/security/figurelessRosterReadsEmpty.test.js": {
+      "kind": "mutation",
+      "label": "figures/a figureless roster reads as empty"
+    },
     "tests/generators/powersStrongestFirstReaders.test.js": {
       "kind": "rationale",
       "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
