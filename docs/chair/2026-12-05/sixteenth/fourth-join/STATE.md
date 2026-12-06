@@ -145,8 +145,8 @@ named file exists and reads the module. The file 20 of 20; the call hidden again
 | tests/lib (to 10:34:49Z) | 1 red of 1,925 | the same: `saves.smoke` (figures'; step 9's fourth unit) |
 | tests/pdf (to 10:38:50Z) | 0 red: 97 files, 710 of 710 | the same |
 | tests/domain (to 11:24:25Z) | 8 red in 5 files of 21,182, 0 timeouts | THE SAME 8 in 5, all the third join's (editWorldFactResources 2, mergeLadderHeldKeys 3, townCartographyCalibration 1, worldFactRederive 1; governmentNameClassifiers127 F3, `institutionDescShown.js: 1 (listed 0)`) |
-| tests/generators | running (restarted 11:48Z: the first run was stopped by the background time limit before any file reported) | - |
-| `npm run build` + `VERIFY_DIST=1` tests/build | after generators | JOINER 5 at 120720d772: 13 red in 5 files, the same 13 at the third join (JOINER5-CLOSE.md) |
+| tests/generators (11:48Z to 12:30:39Z; JOINER 6's row, received by the chair's message, scratch at 6a1029bdb3) | 11 red in 8 files of 3,489, 0 timeouts | THE SAME 11 in 8 as at 120720d772, all 11 titles on the pre-join shard lists (`docs/chair/2026-12-04/fifteenth/shards/PREJOIN/`), the golden-corpus family awaiting its one refresh: pipelinePinnedMode 3, pipelinePinnedChoosers 2, and one each in generationForkCensus, institutionBudgetPromise, nameHeldThroughAssembly, powerEconomyFreshness, rosterFinalUnderHeldRoster, x46NpcBand |
+| `npm run build` (exit 0, 313 prerendered routes) + `VERIFY_DIST=1` tests/build (to 12:35:53Z; JOINER 6's row, received by the chair's message) | 13 red in 5 files of 634 (6 skipped) | JOINER 5's 13 in 5 at 120720d772, file for file (titles not compared): 8 edge-bundle rows (engineBundleReplay 3, engineServiceCore 1, engineServiceStoreParity 4), 5 byte ceilings (generationWorkerLazy 1, vendorPdfLazy 4); all 13 red at the third join already |
 
 ## JOINER 7 (took the branch at 8c8780c560; JOINER 6 reached its limit, its scratch lost)
 
@@ -167,11 +167,11 @@ named file exists and reads the module. The file 20 of 20; the call hidden again
 being #149); no `check_caught` line and no `perl` plant line occurs twice; the headers #140 to #149 each occur once; the
 worldExport plant (#147) and the map-share plant (#148) once each. Plants before: 163; after: 163 + #149 = 164; each number
 #140 to #149 used once. (Low numbered headers that repeat, e.g. `# 1.`, `# 37.`, are numbered lists inside older comment
-blocks, not plants: untouched.) CONFIRMED by grep on each tree. The ruling's act has no object here; the chair rules
-whether the debts seat read another tree.
+blocks, not plants: untouched.) CONFIRMED by grep on each tree. The ruling's act has no object here. THE CHAIR (12:41Z): the
+reading stands; the ruling is WITHDRAWN; no commit. Step 10 ACCEPTED at 9bbc3b648.
 
 ## Next
-Step 10 done (9bbc3b648). WAITING for the chair's message with step 9's sha (`lane/figures-2026-12-05`, FIGURES 3's amend),
-then step 11's (`lane/server-veil-2026-12-06`). Part E on the step 8b tree: the generators row and the build row come by the
-chair's message. Part E once more after the last step: security, lint, domain, generators, lib, pdf, components; `npm run
+Step 10 ACCEPTED (9bbc3b648). Part E on the step 8b tree COMPLETE (its last two rows received). WAITING for the chair's message with step 9's sha (`lane/figures-2026-12-05`, FIGURES 3's amend),
+then step 11's (`lane/server-veil-2026-12-06`, two seats; its sha after step 9's), a likely step 12 (`lane/share-2026-12-06`,
+perhaps migration 218). Part E once more after the last step: security, lint, domain, generators, lib, pdf, components; `npm run
 build` and `VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
