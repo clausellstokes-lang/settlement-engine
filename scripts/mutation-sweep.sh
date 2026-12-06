@@ -118,6 +118,7 @@ MUTATED_FILES=(
   src/components/map/MapShareEditorOverlay.jsx
   src/components/OutputContainer.jsx
   src/domain/briefs/composers.js
+  src/domain/display/playersPoliticsAtRest.js
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1922,8 +1923,16 @@ check_caught "feed-cure/the owner's player view of a save prints the players' pa
 #      chair's seat). The brief's one helper hands the politics on past the players' feed;
 #      tests/security/playersPoliticsAtRest.test.js must red. Measured in this checkout (FEED-CURE, 2026-12-06): clean =>
 #      2 passed; planted => 2 red (the players' arm and the DM's arm); restored byte-identically => 2 passed.
-perl -0pi -e 's/  return playersFeedAtRest\(views\.filter\(\(v\) => held\.has\(String\(v\.settlementId\)\)\), records\);/  return views.filter((v) => held.has(String(v.settlementId)));/' src/domain/briefs/composers.js
-check_caught "feed-cure/a brief or a slice made for players names no power its settlement's record hides" src/domain/briefs/composers.js "npx vitest run tests/security/playersPoliticsAtRest.test.js --no-file-parallelism" "the players' briefs and slices: no hidden power, in any letter case; the blocs are kept, the names masked"
+#      FEED-CURE 2 (2026-12-06): the helper moved to domain/display/playersPoliticsAtRest.js (the Power tab's desk reads it
+#      too); the plant follows it. Re-measured there: planted => red; restored byte-identically => 3 passed.
+perl -0pi -e 's/  return playersFeedAtRest\(views\.filter\(\(v\) => held\.has\(String\(v\.settlementId\)\)\)\.map\(playersView\), records\);/  return views.filter((v) => held.has(String(v.settlementId))).map(playersView);/' src/domain/display/playersPoliticsAtRest.js
+check_caught "feed-cure/a brief or a slice made for players names no power its settlement's record hides" src/domain/display/playersPoliticsAtRest.js "npx vitest run tests/security/playersPoliticsAtRest.test.js --no-file-parallelism" "the players' briefs and slices: no hidden power, in any letter case or any form an identifier gives it; the blocs are kept, the names masked"
+
+# 174. A PLAYERS' BLOC NAMES NO HIDDEN MEMBER IN ANY FORM (FEED-CURE 2, part C1). The helper hands every field of a bloc
+#      on, past its one list; tests/security/playersPoliticsAtRest.test.js must red (the players' arm, by a form an
+#      identifier gives a hidden name, and the list's arm). Measured: see the seat's STATE.
+perl -0pi -e 's/\.map\(playersBloc\) \}\);/ });/' src/domain/display/playersPoliticsAtRest.js
+check_caught "feed-cure-2/a players' bloc names no hidden member in any form" src/domain/display/playersPoliticsAtRest.js "npx vitest run tests/security/playersPoliticsAtRest.test.js --no-file-parallelism" "a players' bloc carries only the fields its one list names: a field a bloc gains tomorrow does not ride"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

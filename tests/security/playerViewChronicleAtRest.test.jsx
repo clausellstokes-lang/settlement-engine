@@ -7,7 +7,7 @@
  * (`lib/gallery.js :: atRestDossier`, its chronicle read as the page reads it, `OutputContainer.jsx :: collectChronicle`),
  * through the one function the players' files read a feed with (`domain/display/playersFeedAtRest.js`). With the player
  * view off, the owner's own Chronicle prints every entry of the owner's feed. One assertion is absolute, read off the owner's
- * record: no hidden power in any letter case, and no house the page at rest withholds by its exact name, in the player view.
+ * record: no hidden power in any letter case or any form an identifier gives it (`tests/fixtures/hiddenNameForms.js`), and no house the page at rest withholds by its exact name, in the player view.
  * The births: the criminal dial up, the product's events applied to each hidden house and power, each event's log entry kept
  * as a save keeps it. Every loop collects its cases and asserts once.
  */
@@ -28,7 +28,8 @@ vi.mock('../../src/components/new/tabs/OverviewTab', () => ({ default: () => <di
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { foldCase, hiddenPowerNamesOf } from '../../src/domain/display/publicSafe.js';
+import { hiddenPowerNamesOf } from '../../src/domain/display/publicSafe.js';
+import { namesIn } from '../fixtures/hiddenNameForms.js';
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
 import { applyEvent } from '../../src/domain/events/applyEvent.js';
 import { buildTargetOptions, institutionTargets } from '../../src/domain/events/targetRosters.js';
@@ -104,11 +105,11 @@ describe('the owner\'s player view of a save reads what a player would', () => {
     expect(apart).toEqual([]);
   }, 120000);
 
-  test('absolute: no hidden power in any letter case, and no house the page at rest withholds by its exact name, in the player view', async () => {
+  test('absolute: no hidden power in any letter case or any form an identifier gives it, and no house the page at rest withholds by its exact name, in the player view', async () => {
     const found = [];
     for (const t of BORN) { // seed-loop: collected
       const text = await chronicleTab(t, true);
-      for (const n of t.hiddenPowers) if (foldCase(text).includes(foldCase(n))) found.push(`${t.seed} power: ${n}`);
+      for (const n of namesIn(text, t.hiddenPowers)) found.push(`${t.seed} power: ${n}`);
       for (const n of t.hiddenHouses) if (text.includes(n)) found.push(`${t.seed} house: ${n}`);
     }
     expect(found).toEqual([]);

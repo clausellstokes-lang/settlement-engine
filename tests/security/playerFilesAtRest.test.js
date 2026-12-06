@@ -273,9 +273,12 @@ describe('a file made for players is made from the same record as the players\' 
     const rows = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => SURFACE.test(p) && FEED.test(code(p))).sort();
     /** Through the players' feed: a call to it; to the one function that reads a realm snapshot's chronicle through it
      *  (`playersChronicleAtRest.js`); or to the Letter with the campaign's member records (the Letter runs it). */
-    const through = rows.filter((f) => /\bplayersFeedAtRest\(/.test(code(f)) || /\bplayersChronicleAtRest\(/.test(code(f)) || /composeChroniclersLetter\(\{[^}]*\bmembers\b/.test(code(f)));
+    const through = rows.filter((f) => /\bplayersFeedAtRest\(/.test(code(f)) || /\bplayersChronicleAtRest\(/.test(code(f)) || /\bplayersPolitics\(/.test(code(f)) || /composeChroniclersLetter\(\{[^}]*\bmembers\b/.test(code(f)));
     expect(/\bplayersFeedAtRest\(/.test(code('src/domain/display/chroniclersLetter.js'))).toBe(true);
     expect(/\bplayersFeedAtRest\(/.test(code('src/domain/display/playersChronicleAtRest.js'))).toBe(true);
+    // The players' politics (FEED-CURE (b); FEED-CURE 2 moved the one helper beside the feed): it returns the players' feed
+    // over the members' records, of views whose blocs carry only the fields its one list names.
+    expect(/export function playersPolitics\([^)]*\) \{[^}]*return playersFeedAtRest\(views\.filter\([^;]*\)\.map\(playersView\), records\);/.test(code('src/domain/display/playersPoliticsAtRest.js'))).toBe(true);
     /** The rows that read no feed text a players' audience sees, each for its own reason. */
     const READS_NONE = {
       // The campaign PDF: its one caller hands it the owner's record; it is the owner's file.
@@ -286,7 +289,7 @@ describe('a file made for players is made from the same record as the players\' 
       // (SHARE unit 4 found them unproven; FEED-CURE (b) cured them): every players' politics read passes the players' feed
       // over the members' records, in the brief's one helper (tests/security/playersPoliticsAtRest.test.js executes it).
       'src/domain/briefs/composers.js': (src) => !/\bwizardNews\b/.test(src)
-        && /function playersPolitics\([^)]*\) \{[^}]*return playersFeedAtRest\(/.test(src)
+        && /import \{ playersPolitics \} from '\.\.\/display\/playersPoliticsAtRest\.js';/.test(src) && !/function playersPolitics\(/.test(src)
         && /const blocArr = blocs \? playersPolitics\(\[blocs\], \[settlement\]\)/.test(src)
         && /const politics = dm \? realm : playersPolitics\(realm, /.test(src),
       'src/pdf/lib/liveWorld.js': (src) => !/\bwizardNews\b/.test(src),

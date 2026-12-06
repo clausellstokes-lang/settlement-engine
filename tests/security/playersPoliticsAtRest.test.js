@@ -7,7 +7,9 @@
  * `domain/ai/stateSlicers.js :: selectSlices`, which the analyst, the interview and the Surveyor's write send) passes the
  * players' feed over the members' records (`domain/display/playersFeedAtRest.js`): a hidden power's name, in any letter
  * case, reads as the record's own phrase; a settlement whose record is not in hand keeps no bloc on a players' face. The
- * DM's briefs and slices do not read the players' feed. The record: one birth that hides a power; a second member is the
+ * DM's briefs and slices do not read the players' feed. A players' bloc carries only the fields one list names
+ * (`domain/display/playersPoliticsAtRest.js :: PLAYERS_BLOC_FIELDS`); a hidden name is searched in any letter case and in
+ * the forms an identifier gives it (`tests/fixtures/hiddenNameForms.js`). The record: one birth that hides a power; a second member is the
  * same record with a second hidden power of its own. Every loop collects its cases and asserts once.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
@@ -16,6 +18,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { HIDDEN_POWER_MASK, foldCase, hiddenPowerNamesOf } from '../../src/domain/display/publicSafe.js';
 import { blocId } from '../../src/domain/worldPulse/settlementPolitics.js';
+import { namesIn } from '../fixtures/hiddenNameForms.js';
 
 const FEED = '../../src/domain/display/playersFeedAtRest.js';
 const COMPOSERS = '../../src/domain/briefs/composers.js';
@@ -48,12 +51,12 @@ beforeAll(async () => {
   };
 }, 600000);
 
-/** Every hidden name the case's text carries, in any letter case. */
-const named = (v) => hidden.filter((n) => foldCase(JSON.stringify(v)).includes(foldCase(n)));
+/** Every hidden name the case's text carries, in any letter case or in a form an identifier gives it. */
+const named = (v) => namesIn(JSON.stringify(v), hidden);
 const names = () => [A, B].map((m) => ({ id: m.id, name: m.name }));
 
 describe('a brief or a slice made for players names no power its settlement\'s record hides', () => {
-  test('the players\' briefs and slices: no hidden power, in any letter case; the blocs are kept, the names masked', async () => {
+  test('the players\' briefs and slices: no hidden power, in any letter case or any form an identifier gives it; the blocs are kept, the names masked', async () => {
     const { playerSafeBrief, factionBrief } = await import(COMPOSERS);
     const { selectSlices } = await import(SLICERS);
     const cases = {
@@ -106,5 +109,27 @@ describe('a brief or a slice made for players names no power its settlement\'s r
     expect(before.player).not.toBe(after.player);
     expect(before.dm).toBe(after.dm);
     expect(hidden.filter((n) => !before.dm.includes(n))).toEqual([]);
+  }, 120000);
+
+  test('a players\' bloc carries only the fields its one list names: a field a bloc gains tomorrow does not ride', async () => {
+    const READ = '../../src/domain/display/politicsRead.js';
+    vi.resetModules();
+    vi.doMock(READ, async () => {
+      const real = await vi.importActual(READ);
+      const gain = (view) => (view ? { ...view, blocs: view.blocs.map((b) => ({ ...b, tomorrow: { by: hidden.map((n) => n.toLowerCase()) } })) } : view);
+      return { ...real, settlementBlocs: (a) => gain(real.settlementBlocs(a)), realmPolitics: (a) => real.realmPolitics(a).map(gain) };
+    });
+    const { playerSafeBrief, factionBrief, settlementBrief } = await import(COMPOSERS);
+    const { PLAYERS_BLOC_FIELDS } = await import('../../src/domain/display/playersPoliticsAtRest.js');
+    const blocsOf = (brief) => brief.sections.filter((s) => s.id === 'blocs').flatMap((s) => s.items).flatMap((i) => (Array.isArray(i.blocs) ? i.blocs : [i]));
+    const players = [playerSafeBrief({ settlement: A, worldState, tick: 6 }), factionBrief({ worldState, settlements: names(), members: [A, B], audience: 'player' })].flatMap(blocsOf);
+    const dm = blocsOf(settlementBrief({ settlement: A, worldState, tick: 6 }));
+    vi.doUnmock(READ);
+    vi.resetModules();
+    expect(players.flatMap((b) => Object.keys(b)).filter((k) => !(k in PLAYERS_BLOC_FIELDS))).toEqual([]);
+    expect(namesIn(JSON.stringify(players), hidden)).toEqual([]);
+    // Not vacuous: the players' blocs are there, and the DM's still carry what a bloc gains.
+    expect(players.length).toBeGreaterThan(0);
+    expect(dm.filter((b) => 'tomorrow' in b && 'id' in b).length).toBe(dm.length);
   }, 120000);
 });

@@ -23,7 +23,7 @@ import { settlementCredibility, realmCredibility } from '../display/credibilityR
 import { settlementRumors } from '../display/settlementRumors.js';
 import { warCausalBrief } from '../worldPulse/peaceReasons.js';
 import { playersRecordAtRest } from '../display/playersRecordAtRest.js';
-import { playersFeedAtRest } from '../display/playersFeedAtRest.js';
+import { playersPolitics } from '../display/playersPoliticsAtRest.js';
 import { tonightAtTheTable } from '../summary/tonightAtTheTable.js';
 import { collectPlotHooks } from '../dossier/plotHooks.js';
 import { plantIsExposed, projectPlants } from '../worldPulse/brokerageServicesPlant.js';
@@ -52,36 +52,6 @@ function nameResolver(settlements) {
 /** @param {Record<string, unknown>|null|undefined} settlement @returns {string} */
 function settlementIdOf(settlement) {
   return settlement && settlement.id != null ? String(settlement.id) : '';
-}
-
-/** @param {unknown} v @returns {v is Record<string, unknown>} */
-const isRecord = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
-
-/**
- * A member as the players' feed reads one (`{ id, settlement }`): a save's own record, or a bare record (one that
- * carries its power structure, where a hidden power is stamped). An `{ id, name }` entry holds no record: null.
- * @param {unknown} item @returns {{ id: unknown, settlement: Record<string, unknown> } | null}
- */
-function memberRecordOf(item) {
-  if (!isRecord(item)) return null;
-  if (isRecord(item.settlement)) return { id: item.id ?? item.settlement.id, settlement: item.settlement };
-  return isRecord(item.powerStructure) ? { id: item.id, settlement: item } : null;
-}
-
-/**
- * FEED-CURE (b) — THE POLITICS A PLAYERS' AUDIENCE READS. A bloc's presence line names its member powers, and an open
- * bloc can hold a power its settlement's record stamps hidden. So every players' read of the politics passes the players'
- * feed over the members' records (`display/playersFeedAtRest.js`, the estate's one rule): a hidden power's name, in any
- * letter case, at any depth, reads as the record's own phrase. A settlement whose record is not in hand keeps no bloc: its
- * hidden powers cannot be read (fail closed).
- * @param {Array<Record<string, unknown>>} views  per-settlement politics views (`settlementBlocs` / `realmPolitics`), covert out
- * @param {unknown[]} members  saves (`{ id, settlement }`) or records
- * @returns {Array<Record<string, unknown>>}
- */
-function playersPolitics(views, members) {
-  const records = /** @type {Array<{ id: unknown, settlement: Record<string, unknown> }>} */ (members.map(memberRecordOf).filter((m) => m !== null));
-  const held = new Set(records.map((m) => String(m.id)));
-  return playersFeedAtRest(views.filter((v) => held.has(String(v.settlementId))), records);
 }
 
 /**
