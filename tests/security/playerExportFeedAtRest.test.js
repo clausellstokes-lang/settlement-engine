@@ -116,6 +116,52 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
     expect(found).toEqual([]);
   }, 600000);
 
+  test('real campaigns from births: the player export\'s realm snapshot names no hidden house and no hidden power; the owner\'s names each', async () => {
+    // The feed's own guarantee on the same campaigns as the arm above, read in the realm snapshot alone.
+    const TOPO = [
+      ['underworld', [['trade_dependency', 'a', 'b'], ['trade_route', 'b', 'c'], ['political_authority', 'c', 'd'], ['military_protection', 'd', 'e']], [{ id: 'ws.crime.c', type: 'racket', severity: 0.6, affectedSettlementIds: ['c'] }]],
+      ['conflict', [['war_front', 'a', 'b'], ['military_protection', 'b', 'c'], ['trade_route', 'c', 'd'], ['political_authority', 'd', 'e']], [{ id: 'ws.war.a', type: 'war', severity: 0.8, affectedSettlementIds: ['a', 'b'] }]],
+    ];
+    const IDS = ['a', 'b', 'c', 'd', 'e'];
+    const TIERS = ['city', 'town', 'metropolis', 'village', 'town'];
+    const found = [];
+    const missing = [];
+    let campaigns = 0;
+    let names = 0;
+    for (const crim of [62, 85]) for (const [tid, channels, stressors] of TOPO) { // seed-loop: collected
+      const cid = `${tid}-${crim}`;
+      let saves = IDS.map((id, i) => ({ id, name: `${cid}-${id}`, settlement: id === 'c' ? born('pf-crim-53', 'metropolis', 62) : born(`sf-${cid}-${id}`, TIERS[i], crim) }));
+      let campaign = { id: cid, name: cid, settlementIds: IDS, worldState: { rngSeed: `${cid}-seed`, tick: 0, stressors },
+        regionalGraph: ensureRegionalGraph({ channels: channels.map(([type, from, to]) => ({ type, from, to, status: 'confirmed' })) }), wizardNews: { currentTick: 0, entries: [] } };
+      for (let i = 0; i < 12; i++) {
+        const r = advanceCampaignWorld({ campaign, saves: saves.map((s) => ({ ...s, phase: 'canon', campaignState: { phase: 'canon', eventLog: [], locks: {} } })), interval: 'one_month', now: `2026-03-01T00:${String(i).padStart(2, '0')}:00.000Z` });
+        if (!r) break;
+        campaign = { ...campaign, worldState: r.worldState, regionalGraph: r.regionalGraph, wizardNews: r.wizardNews };
+        saves = saves.map((x) => { const u = r.settlementUpdates.find((y) => String(y.saveId) === String(x.id)); return u ? { ...x, settlement: u.settlement } : x; });
+      }
+      const hiddenH = [...new Set(saves.flatMap((s) => hiddenHouses(s.settlement)))];
+      const hiddenP = [...new Set(saves.flatMap((s) => hiddenPowerNamesOf(s.settlement)))];
+      const pulses = Array.isArray(campaign.worldState.pulseHistory) ? campaign.worldState.pulseHistory : [];
+      const tick = Number(campaign.worldState.tick) || 1;
+      const planted = [...hiddenH.map((n) => `Word spreads of the ${n} at the river gate.`), ...hiddenP.map((n) => `${n} buys favour at the fairs.`)]
+        .map((h, i) => ({ tick: tick + 1 + i, selectedOutcomes: [outcome(`p${i}`, h)] }));
+      const worldState = { ...campaign.worldState, canonizedAt: '2026-01-01T00:00:00.000Z', pulseHistory: [...pulses, ...planted] };
+      campaigns += 1;
+      names += hiddenH.length + hiddenP.length;
+      const { dm, player } = await both(worldOf(saves, worldState, campaign.regionalGraph));
+      const owner = JSON.stringify(dm.realm);
+      const players = JSON.stringify(player.realm);
+      for (const n of [...hiddenH, ...hiddenP]) {
+        if (!owner.includes(JSON.stringify(n).slice(1, -1))) missing.push(`${cid}: ${n}`);
+        if (players.includes(JSON.stringify(n).slice(1, -1))) found.push(`${cid}: ${n}`);
+      }
+    }
+    expect(campaigns).toBe(4);
+    expect(names).toBeGreaterThan(20);
+    expect(missing).toEqual([]);
+    expect(found).toEqual([]);
+  }, 600000);
+
   test('the owner\'s export never reads the players\' feed: byte-equal whatever the leaf returns; the player export reads it', async () => {
     const power = hiddenPowerNamesOf(T.power)[0];
     const saves = [{ id: 'a', name: T.display.name, settlement: T.display }, { id: 'c', name: T.power.name, settlement: T.power }];
