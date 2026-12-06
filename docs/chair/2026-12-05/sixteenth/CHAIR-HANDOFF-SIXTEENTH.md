@@ -133,7 +133,7 @@ the site roadmap; other sites' member areas; the sample. Each decision below is 
   REFUSE an automated browser (Kassoon, Fantasy Name Generators, Owlbear Rodeo, Notebook.ai, DriveThruRPG,
   Pathbuilder): final, recorded in `second/refused.txt`. A sixth inspector, `second`, takes the five that answer
   (Chartopia, Alchemy, Eigengrau's Generator, StartPlaying, the Homebrewery). First-hand in all: twenty sites and ours.
-- **D-6 THE CHAIR STOPS WAITING FOR THE PRIVATE FILE** (asked for at 23:03, 23:29, 23:31 and 23:45; not sent). The
+- **D-6 THE CHAIR STOPS WAITING FOR THE PRIVATE FILE** (asked for at 23:03, 23:29, 23:30 and 23:45 UTC, read from the session's own log; not sent). The
   public record is enough to start: SCREEN-FEED 2 resumes its lane from its hand-over file and writes the feed census
   as a MEASUREMENT (every row not through the leaf comes to the chair by message; none is pinned as an exception
   without a ruling); READER CLOSE 2, a fresh security reader, starts from its predecessor's public state and tools and
@@ -152,3 +152,129 @@ the site roadmap; other sites' member areas; the sample. Each decision below is 
 set for one machine with one test gate (rules 2.1, 20, 33); here every seat has its own container and its own gate, as
 under the twelfth to fifteenth chairs. What binds is the chair's attention: reports are at most 300 words, and a seat
 that has nothing landing without rework is not filled.
+
+## The owner orders the same fidelity, the Economics total out, and no sign of machine making (written 00:44 UTC on 2026-12-06)
+
+**The owner, 23:57 UTC on 2026-12-05, word for word:** "Treat those research to the same fidelity as you did the
+dossier revamp. In the dossier remove the 100% in economics. That seems redundant and just extra noise. And make sure
+to avoid and remove any of the tell tell signs of being constructed by AI."
+
+**CORRECTION of this record (rule 29).** The D-6 line gave four clock times for the chair's asks for the private file,
+and the third was not read from a clock. It now carries the four times as the session's own log holds them.
+
+- **O-1 THE SAME FIDELITY.** The dossier study had five reading passes kept as files, 277 pages each opened as an
+  image and scored on one rubric, a cross-group table made by a tool, and the chair's own viewing of every sample
+  before a line of the roadmap was written. The site study gets the same, and one thing the dossier study lacked:
+  1. a COMPLETION PASS in every bucket, because the first pass left pages unreadable where a style, script or
+     picture host was blocked (the owner approved six host lists in all; the last three opened what the inspectors
+     named, and nothing else);
+  2. FIVE READING PASSES kept as files under `site-look-research/reading/`: R1 what users say of these sites; R2 the
+     eight refused sites at second hand, labelled so; R3 the signed-in parts as the sites' own help pages describe
+     them, sharing with players above all; R4 the list of machine-made signs checked against what practitioners
+     name; R5 what a game master needs and what usability research says of each page type. Every finding is marked
+     read, search excerpt, or memory;
+  3. ONE COUNTER (`tools/tells.cjs`) run on every captured page, ours and theirs, so the comparison table has figures
+     and not only the inspectors' words;
+  4. the cross-site TABLE made by a tool from the buckets' files, not by hand;
+  5. the chair views every capture on contact sheets and forty or more at full size, and writes its viewing notes,
+     before the roadmap;
+  6. the ROADMAP takes the dossier roadmap's form: what it is for in the owner's words; what decides what; what the
+     inspection found, with its limits and what the chair had wrong before looking; page by page; what is refused;
+     the list for the owner; the sequence; how we know nothing else moved. Sample pages in new files come to the
+     owner before any live page moves (D-3 stands).
+- **O-2 "NO HUNDRED" (sent to DOSSIER-LOOK 3 at once; delivered).** The chair looked at the Economics sample: the
+  Income Sources account prints a share at each line's end and a total of 100 under a double rule. That total goes,
+  on the twin and on the sample page, as a choice in `DEVICE_CHOICES` in its own commit. The seat measures whether
+  the LIVE tab prints a total and names it. The same holds for any Economics account whose total is 100 by
+  construction. A total that is NOT 100 by construction stays and is named for the owner.
+- **O-3 "TELLS".** The chair reads the order as the pages a visitor sees, in the dossier and on the rest of the site:
+  layout, dress and wording. It is not read as an order about this repository's working record; the owner is told so
+  and can widen it. Two limits the chair holds and has told him: no honest record of how a thing was made is removed
+  (the realm video's provenance manifest stays pinned), and no claim of hand making is added that is not true.
+  - `site-look-research/TELLS.md`, version 1: the signs in four families (the skeleton of a page; devices on the
+    rendered page; wording; behaviour and states), each with the way it is counted and the house law that already
+    bans it; what the owner has ruled and stays; the census each bucket adds.
+  - A count is a CANDIDATE; a tell is a candidate the eye confirms on the capture. The counter was tried on three
+    live pages before use and two miscounts were mended (a link dressed as a button; a skip link of one pixel).
+  - DOSSIER-LOOK 3 adds a TELLS line to every twin and sample page from its device counter.
+  - The house inspector counts every one of our own surfaces, lists word for word every place a page says how the
+    product or its pictures were made (the chair rules on those), and splits the four source scanners' figures into
+    dossier and everything else.
+  - The roadmap will carry, per page and per sign, today's count, the count after the work, and the guard: the four
+    source scanners' ceilings go on falling; a wording scanner joins them with its ceiling frozen at the day's count.
+
+## The owner offers his own computer for the refused sites (00:02 and 00:16 UTC on 2026-12-06)
+
+**The owner, word for word:** "feel free to use this device to view those pages if need be, you can take control",
+then "i turned on remote control i think".
+
+- The chair had said a site's refusal of an automated browser is final. The owner's offer is a different thing and
+  the chair takes it on these terms: the page is opened in an ordinary browser window on his own computer, as he
+  would open it, in a clean profile with none of his sign-ins; nothing is signed in to; a "verify you are human" box
+  is never pressed by the chair; no headless or driven browser is used there; captures stay on his computer and are
+  never committed. What the automated browser was refused stays refused for the automated browser.
+- Done: he confirmed in person that he trusts what is attached to this session; the session attached to a folder on
+  his computer that is NOT his working copy of this repository, so nothing there can be touched. Attaching limits
+  this session to his trusted devices for good; he was told.
+- The trial (one page): the window opened, but the picture came back as his desktop only. His system does not let a
+  program without its screen-recording permission see another program's window. The chair closed the window.
+  **Whether to grant that permission is the owner's.** Until then the eight refused sites are covered at second hand
+  only (R2: 0 pages read, about 133 findings from search excerpts, about 43 from memory), and the roadmap says so.
+
+## The third join's three owed runs, read by name (the chair's container, tip 149fd6dd7250)
+
+| Run | Result | Read by name |
+|---|---|---|
+| `tests/lint` | 15 failed in 7 files | 14 are the joiner's declared 14 (proseComposed A0b; proseCorpusBytes 2; siteCoherence C1; sovereigntyLighting 1; proseWiringCensus 9). The other 2 files (ledgerCitationIntegrity, domainAnyCastBaseline) failed on the container's set-up: a shallow clone and no local ledger branch. After a full fetch both pass alone, 29 of 29. |
+| `tests/generators` | 11 failed in 8 files, 0 timeouts | every one is on the pre-join line's lists by name: stored reference figures awaiting the one refresh |
+| `tests/security` | 2,393 passed, 1 skipped, 0 failed (182 files) | equals the joiner's record at 0af9a29e45 |
+
+The chair's reading: the third join carries no red of its own in these three runs. Acceptance waits on READER CLOSE
+2's R1 and on JOINER 4's rehearsal, as S-4 says.
+
+## Rulings on the seats since the last entry
+
+- **JOINER 4, "RECOUNT DONE"** (pushed c799fe2261): 0 register rows unaccounted. The faith merge moved 14 golden, 18
+  fence and 7 hook rows, the same rows where the D-4 pass moved a seat. It named, and did not re-record, the two
+  stored hashes that moved. It is in rehearsal 4A: `tests/pdf` whole on the pdf-foot merge 710 of 710; `tests/domain`
+  whole on the price-names merge running.
+- **VEIL-GUARD 2, "CARRY LISTED"** done at 8498e3b822, its four mutants red. Its merge of the figures lane shows 7
+  `tests/security` reds, identical by name to the figures lane's commit a02bfc4f8b alone and green on the root. Two of
+  the seven are NEW with that commit. Ruled "SEVEN FORWARDED": they are FIGURES 2's; the seat changes none.
+- **FIGURES 2** was sent the table and owes each of the seven by name in FIGURES BUILT. For the two new ones it
+  measures whether the cure takes something a page should still print (then the cure is narrowed) or only the test's
+  fixture leaned on a figure now rightly withheld (then the fixture is rebuilt and the arm's mutant shown red). No
+  matcher loosened, no arm deleted or skipped.
+- **SCREEN-FEED 2, "WHOLE ARM STANDS".** Its cure of the export's feed is written and two of three arms are green.
+  The third, a check over a whole players' file from four real campaigns, stays red for a cause outside the feed: a
+  players' file names houses its page hides (detail by message, rule 13). The chair measured that this is NEW to the
+  record and sits in the record the players' page at rest is cut from. Ruled: the arm is not narrowed; it stays red
+  and is named as owed by the projection's cure; a second arm proves the feed's own guarantee with its mutant; the
+  seat may declare BUILT with that one arm red by name; the fourth join's list cannot close while it is red.
+- **READER CLOSE 2, read "R4"**, ahead of R2 and R3: confirm or refute that finding by rendering; on which lines,
+  production included; both twins, reading the SQL and running nothing against the hosted database; whether any page
+  prints it; the class of free-text fields; the smallest cure at the projection and the guard that would have caught
+  it. The cure is made once, at the projection, by a seat the chair names after that read.
+- **VEIL-GUARD 2** is asked, when it reaches its census, whether any standing arm reads every string of a players'
+  record of a campaign that has run events, and what such an arm would cost. It builds nothing before a ruling.
+
+## The study's state at this writing
+
+| Bucket | Sites | Captures | Scored | Counter lines |
+|---|---|---|---|---|
+| official-a | D&D Beyond, Roll20, Foundry VTT | 50 | 49 | 46 OK, 8 refused (three not-found pages and one pricing page) |
+| official-b | Archives of Nethys, Paizo, Pathfinder Nexus | 63 | 63 (the store on content only until its style host loads) | 62 OK, 2 refused |
+| worlds | Kanka, LegendKeeper, Campfire | 67 | 57 | 64 OK, 6 refused |
+| makers | donjon, Watabou, Azgaar, Fantasy Town Generator, Inkarnate, the Orani Prism | 71 | 68 | 67 OK, 6 refused, 2 failed |
+| second | Chartopia, Alchemy, Eigengrau's Generator, StartPlaying, the Homebrewery | 56 | 55 | 52 OK, 4 refused |
+| house | ours, 68 surfaces in the inventory | 104 so far | in hand | in hand |
+
+- The counter read a site's own not-found page as a refusal; it now takes a flag for that and those rows are re-run.
+- REFUSED and final for the automated browser: World Anvil, Obsidian Portal, Kassoon, Fantasy Name Generators,
+  Owlbear Rodeo, Notebook.ai, DriveThruRPG, Pathbuilder; and, found in the completion pass, Roll20's sign-up, log-in
+  and help centre and D&D Beyond's support site.
+- A last sweep is out to five inspectors for the eleven hosts of the sixth list (the frame the Orani generator runs
+  in, Campfire's pricing and eight more of its pages, Paizo's store dress, the D&D Beyond builder's steps).
+- **A LIMIT, said to the owner.** R2 and R5 read NO page: the hosts of the sources they needed are not open to this
+  container, so every finding of theirs is a search excerpt or memory, marked so. The chair decides whether to ask
+  for a list of reading hosts when R1, R3 and R4 have reported what they could not reach.
