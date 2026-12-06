@@ -2,6 +2,7 @@
 // through their stable DOMAIN address rather than spelling them again here.
 import { TERRAINS, CULTURES as CANONICAL_CULTURES } from '../../domain/worldFactOptions.js';
 import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
+import { formatCount } from '../../domain/formatNumber.js';
 
 // Facet vocabularies aligned to what the engine ACTUALLY persists AND what the
 // server list RPC filters on (migration 063/071). 'capital' is dropped — the
@@ -116,6 +117,18 @@ export function formatNumber(value) {
   if (n >= 1000000) return `${(n / 1000000).toFixed(1)}m`;
   if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
   return String(Math.max(0, Math.round(n)));
+}
+
+// P24 (2026-12-06): one form for a population, the dossier's own ("2,392 pop.",
+// DossierHeaderRow.jsx), on the card and the frame alike; and a count of votes in
+// words ("1 vote", "0 votes"), so the vote box says what it counts.
+export function populationLabel(value) {
+  return `${formatCount(value)} pop.`;
+}
+
+export function voteCountLabel(value) {
+  const n = Math.max(0, Number(value) || 0);
+  return `${n} ${n === 1 ? 'vote' : 'votes'}`;
 }
 
 export function fallbackInitial(name) {

@@ -1948,6 +1948,13 @@ check_caught "site-defects-c/P18 the Compendium hub lays two columns on a phone"
 perl -0pi -e 's/anchor: \x60tier-\$\{t\.id\}\x60,/anchor: \x27tiers\x27,/' src/domain/compendium/searchIndex.js
 check_caught "site-defects-c/P19 a tier entry lands on its own row" src/domain/compendium/searchIndex.js "npx vitest run tests/design/compendiumTierEntryAnchor.test.jsx --no-file-parallelism" "the Village entry is the Village row, not the table"
 
+# 155. THE GALLERY GIVES A POPULATION IN ONE FORM AND COUNTS VOTES IN WORDS (SITE-DEFECTS C, P24, the sixteenth chair,
+#      2026-12-06). The population label falls back to the short 2.4k form; tests/design/galleryCountWords.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 2 red, 1 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/  return \x60\$\{formatCount\(value\)\} pop\.\x60;/  return \x60\${formatNumber(value)} pop\x60;/' src/components/gallery/galleryUtils.js
+check_caught "site-defects-c/P24 the Gallery gives a population in one form and counts votes in words" src/components/gallery/galleryUtils.js "npx vitest run tests/design/galleryCountWords.test.jsx --no-file-parallelism" "a card gives the population in the dossier’s one form"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
