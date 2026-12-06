@@ -274,7 +274,7 @@ remembered number.** Migration numbers grow every release, so this guide
 deliberately does NOT pin a "latest" number that would rot and cause an operator
 to under-apply.
 
-**Current migration head: `215_party_link_live_stamp.sql`** (this
+**Current migration head: `216_event_log_public_mask.sql`** (this
 filename is kept current by a freshness pin — `tests/docs/deployRunbookFreshness.test.js`
 derives the head from `supabase/migrations/` and fails the gate if this line drifts).
 <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
@@ -339,6 +339,13 @@ the read `get_unlisted_dossier_version(text)` (the stamp or null), and re-states
 function plus the one key `live`, without the gallery snapshot's time. No stored data is
 rewritten; every town starts off. Push it after 205..214. A client shipped before it is pushed keeps every page as
 today (the switch's write fails visibly and the key `live` is absent, so no page polls).
+
+`216_event_log_public_mask.sql` (LOG-MASK) makes the event log served with the same mask as the
+record: a hidden power's name is replaced by the same phrase in every line. It adds six helper
+functions no client may call and re-states `get_gallery_dossier` and `get_gallery_map` (create or
+replace, their grants kept; a shared map serves a member's log only when the member is canon by
+105's own condition). Read projections only; no table, column, rule, row or stored data. Push it
+after 205..215.
 
 **Read these preambles before the push, whatever the head number says.** Most
 migrations are additive and need no separate reading; these are the pending ones whose

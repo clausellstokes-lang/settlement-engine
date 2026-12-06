@@ -149,6 +149,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
         returns jsonb language sql immutable as $$ select coalesce(p, '{}'::jsonb) $$;
       create or replace function public._gallery_chronicle_json(p jsonb)
         returns jsonb language sql immutable as $$ select coalesce(p, '[]'::jsonb) $$;
+      -- 216: the log's projection masked as the record is (its own test: logMask.pglite.test.js)
+      create or replace function public._gallery_public_chronicle_json(p jsonb, r jsonb)
+        returns jsonb language sql immutable as $$ select coalesce(p, '[]'::jsonb) $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is

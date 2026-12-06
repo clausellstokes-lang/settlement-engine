@@ -382,6 +382,61 @@ function maskProse(prose, names) {
   return out;
 }
 
+/** @param {string} a @param {string} b @returns {number} longest first, then by code point (216's order) */
+const longestFirst = (a, b) => {
+  const [x, y] = [[...a], [...b]];
+  if (x.length !== y.length) return y.length - x.length;
+  for (let i = 0; i < x.length; i += 1) {
+    const d = /** @type {number} */ (x[i].codePointAt(0)) - /** @type {number} */ (y[i].codePointAt(0));
+    if (d) return d;
+  }
+  return 0;
+};
+
+/**
+ * The events whose line names a power by its raw target (216 :: `_gallery_power_event_types`): the four whose
+ * target roster is the powers, and ADD_FACTION, which names the power it creates.
+ */
+export const POWER_EVENT_TYPES = Object.freeze(['ADD_FACTION', 'CHANGE_RULING_POWER', 'EXPOSE_CORRUPTION', 'IMPAIR_FACTION', 'RESTORE_FACTION']);
+
+/** The form a writer prints a power's target in (events/registry.js :: labelOf; 216 :: `_gallery_power_label`). @param {string} name */
+const powerLabel = (name) => /** @type {string} */ (name.split('.').pop()).replace(/^[a-z]/, (c) => c.toUpperCase()).replace(/_/g, ' ');
+
+/** Each name and its printed form, a blank form left out, once each, longest first (216 :: `_gallery_mask_forms`). @param {string[]} names */
+const maskForms = (names) => [...new Set(names.flatMap((n) => [n, powerLabel(n)]).filter((f) => NON_BLANK_NAME.test(f)))].sort(longestFirst);
+
+/** @param {unknown} v @returns {v is Record<string, unknown>} */
+const isPlainRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * THE LOG'S MASK (216 twin, `_gallery_public_chronicle_json`): the event log is served with the same mask
+ * as the record: a hidden power's name is replaced by the same phrase in every line. Every entry is masked
+ * with the record's hidden names (`hiddenPowerNamesOf`) in both forms (the name, and the form a writer prints);
+ * an entry of a power event whose raw target is no power the public record shows has that target masked too,
+ * in both forms. Every string of the projected entry is masked but an `id`. Character for character the SQL's.
+ * @param {unknown} chronicle  the projected log (032's allowlist)
+ * @param {unknown} record  the record the page's settlement is projected from (not an object: nothing is masked)
+ * @param {unknown} [rawEntries]  the raw log the projection was made from, when at hand (its targets)
+ * @returns {unknown}
+ */
+export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
+  if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
+  const hidden = hiddenPowerNamesOf(record);
+  const ps = record.powerStructure;
+  const publicNames = new Set(arrayOf(isPlainRow(ps) ? ps.factions : null)
+    .filter((f) => isPlainRow(f) && typeof f.faction === 'string' && f.hidden !== true && !hidden.includes(f.faction))
+    .map((f) => /** @type {Record<string, unknown>} */ (f).faction));
+  const global = maskForms(hidden);
+  const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
+  return chronicle.map((entry, i) => {
+    const ev = isPlainRow(raws[i]) && isPlainRow(raws[i].event) ? /** @type {Record<string, unknown>} */ (raws[i].event) : null;
+    const target = ev && typeof ev.type === 'string' && POWER_EVENT_TYPES.includes(ev.type) && typeof ev.targetId === 'string' && !publicNames.has(ev.targetId)
+      ? ev.targetId : null;
+    const forms = target === null ? global : maskForms([...hidden, target]);
+    return forms.length ? maskHiddenNames(entry, forms) : entry;
+  });
+}
+
 /**
  * The root pass over a projected settlement (207 twin).
  * @param {Record<string, unknown>} pub @param {string[]} hiddenNames @param {string[]} veiledIds

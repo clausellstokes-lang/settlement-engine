@@ -14,7 +14,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
-import { toPublicSafe, veilPublicPayload } from '../domain/display/publicSafe.js';
+import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames } from '../domain/display/publicSafe.js';
 import { projectShareVeil, veilChronicle, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
@@ -931,8 +931,8 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // The event chronicle (separate allowlisted column, migration 032) —
     // deliberately NOT routed through toPublicSafe; see sanitizeChronicle. LL-15 (6n): a
     // line naming a house the page hid whole leaves, and a frozen page prints no line
-    // applied after its copy (galleryVeil.js :: veilChronicle).
-    chronicle:    veilChronicle(settlement, sanitizeChronicle(row.chronicle), snapshotAt),
+    // applied after its copy (galleryVeil.js :: veilChronicle). 216's twin masks a held record's hidden names (not under Reveal DM).
+    chronicle:    veilChronicle(settlement, /** @type {any} */ (dmFull ? sanitizeChronicle(row.chronicle) : maskChronicleHiddenNames(sanitizeChronicle(row.chronicle), source)), snapshotAt),
     // Owner opted to reveal DM-private content — the public viewer must render in
     // DM mode (not player view), or the DM tabs/secrets stay hidden despite the
     // data being present. See PublicDossierView.
