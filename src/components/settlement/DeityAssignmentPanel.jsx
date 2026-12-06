@@ -52,6 +52,7 @@ import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 // THE VOTIVE REGISTER (Deep Craft — the dossier's faith register voice): the
 // patron/cult assignment reads as a rule-framed dedication plate, not a rounded
@@ -140,6 +141,11 @@ export default function DeityAssignmentPanel() {
   const currentSnap = config.primaryDeitySnapshot || null;
   const currentRef = config.primaryDeityRef || (currentSnap?._deityRef) || '';
   const cults = Array.isArray(config.cultDeitySnapshots) ? config.cultDeitySnapshots : [];
+  // ── THE CUSTOM CONTENT PAGE IS CLOSED (src/lib/underDevelopment.js) ────────────
+  // The picker, its empty state and its upgrade line are withheld for every account;
+  // what the town already carries still shows, with the controls that only remove it
+  // (the lapsed branch's shed-only shape, without its renew line).
+  const closed = doorClosed(DOOR.CUSTOM_CONTENT);
 
   // ── LAPSED: not premium, but this settlement owns a live embed ──────────────
   // Read-only for the ASSIGN direction (no picker, ever) and WRITABLE for the SHED
@@ -150,7 +156,7 @@ export default function DeityAssignmentPanel() {
   // dead one. Hiding them was the last piece of the defect the seam already cured:
   // a lapsed subscriber was locked INTO deity content they could no longer take out.
   // Free tier (unentitled, no embed) never reaches here and stays refused both ways.
-  if (!canUseCustom && (currentSnap || cults.length)) {
+  if ((closed || !canUseCustom) && (currentSnap || cults.length)) {
     return (
       <div data-testid="deity-assignment-panel" style={wrapStyle}>
         <div style={{ ...headingStyle(mobile), marginBottom: 6 }}>{td('assign.patronHeading')}</div>
@@ -185,16 +191,17 @@ export default function DeityAssignmentPanel() {
             ))}
           </div>
         )}
-        <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, marginTop: 8, lineHeight: 1.45 }}>
+        {!closed && <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: MUTED, marginTop: 8, lineHeight: 1.45 }}>
           {td('assign.lapsedNote')}{' '}
           <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => setPurchaseModalOpen?.(true)} style={{ background: 'none', border: 'none', padding: 0, minHeight: 0, color: DEITY_ACCENT, fontWeight: 800, ...(purchasesAreOpen ? null : { flexWrap: 'wrap' }) }}>
             {td('assign.upsellCta')}
             {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
           </Button>
-        </div>
+        </div>}
       </div>
     );
   }
+  if (closed) return null;
 
   // ── FREE / ANON, no embed: the in-place upsell (names NO deity) ─────────────
   if (!canUseCustom) {

@@ -9,6 +9,12 @@ import {
   setPrimaryDeityImpl,
 } from '../../src/store/settlementDeityHelpers.js';
 
+// These pins assign deities from the library, so the custom content page is opened for
+// this file by the shared helper (src/lib/underDevelopment.js); the closed answer is
+// pinned in tests/store/customContentDrawEntries.test.js.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
+
 function deity(localUid, name, alignmentAxis) {
   return {
     localUid,
