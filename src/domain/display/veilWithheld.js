@@ -32,6 +32,15 @@
  *   ALSO leaves with the capture reading `block:power.criminalUnderside`, closed by default:
  *   galleryVeil.js :: GROUPING_REMOVERS. This rule acts while that block is open.)
  *
+ *   THE PRESENCE FLAGS (FEED-CURE 6, the sixteenth chair's ruling H). The economy stores the roster's presence
+ *   flags twice (`compound.inst` and `safetyProfile.compound.inst`), made at birth over every house by their one maker
+ *   (`domain/facts/institutionFlags.js :: getInstitutionNames`). When at least one house is hidden whole, a flag stored
+ *   `true` that the maker owns as a boolean takes the maker's answer over the houses the record shows: a flag only a
+ *   hidden house set reads false; a flag a shown house also sets stays true. It can only CLEAR a flag: it never sets
+ *   one, never adds a key, and touches no key the maker does not own; `names`, the counts and every figure are left as
+ *   LL-7 leaves them. Guarantee: in the players' record, no presence flag reads true unless a house the record shows
+ *   sets it.
+ *
  *   LL-11, ROLES AND LEVERS. A person's `role` (on the person, the roster copies and the
  *   tie roles) and a crisis lever's `institution` that name such a house (the name, or the
  *   name less its tier parenthesis; any case; whole words) are withheld. A name that cannot
@@ -44,6 +53,7 @@
 import { catalogIdForName, institutionalCatalog } from '../../data/institutionalCatalog.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
 import { criminalIncomeRowUnlabelled } from '../criminalIncome.js';
+import { getInstitutionNames } from '../facts/institutionFlags.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -281,6 +291,26 @@ export function withholdHiddenHousesInEconomy(s, hidden, shown, join = {}) {
     if (k === 'activeChains') continue;
     const next = sweep(child, names, false);
     if (next === WITHHELD) delete es[k]; else es[k] = next;
+  }
+  clearFlagsNoShownHouseSets(es, shown);
+}
+
+/**
+ * THE PRESENCE FLAGS (FEED-CURE 6, ruling H): in both homes, a flag stored `true` that the maker owns as a boolean takes
+ * the maker's answer over the houses the record shows. It can only clear a flag; no other key is read or written.
+ * Called by `withholdHiddenHousesInEconomy` only when a house is hidden whole.
+ * @param {Rec} es  the served economy @param {ReadonlyArray<Rec>} shown  the roster houses the record shows
+ */
+export function clearFlagsNoShownHouseSets(es, shown) {
+  /** @type {Record<string, unknown>} */
+  const answer = /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (getInstitutionNames(/** @type {Array<{name: string}>} */ ([...shown]))));
+  const sp = isRec(es.safetyProfile) ? es.safetyProfile : {};
+  for (const compound of [es.compound, sp.compound]) {
+    const inst = isRec(compound) ? compound.inst : null;
+    if (!isRec(inst)) continue;
+    for (const [k, v] of Object.entries(inst)) {
+      if (v === true && typeof answer[k] === 'boolean') inst[k] = answer[k];
+    }
   }
 }
 
