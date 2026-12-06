@@ -115,6 +115,7 @@ MUTATED_FILES=(
   supabase/migrations/087_review_money_hardening.sql
   src/lib/worldExport.js
   src/components/gallery/mapShareSnapshot.js
+  src/components/map/MapShareEditorOverlay.jsx
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1899,6 +1900,14 @@ check_caught "screen-feed/the player export's realm snapshot reads the feed as a
 #      restored byte-identically => 3 passed.
 perl -0pi -e 's/  return playersChronicleAtRest\(serializeWorldSnapshotPublic\(worldState, regionalGraph, list, sections\), list\);/  return serializeWorldSnapshotPublic(worldState, regionalGraph, list, sections);/' src/components/gallery/mapShareSnapshot.js
 check_caught "screen-feed/the chronicle a map share publishes is read through the players' feed" src/components/gallery/mapShareSnapshot.js "npx vitest run tests/security/mapShareFeedAtRest.test.jsx --no-file-parallelism" "a hidden house and a hidden power: absent from the page a share publishes, present in the owner's snapshot"
+
+# 159. THE SNAPSHOT A MAP SHARE MAKES PRINTS A MEMBER'S NAME WHERE A NAME BELONGS (SHARE, the sixteenth chair's seat,
+#      unit 2). The share overlay's member view drops the save id, so every name lookup of the snapshot and of the
+#      realm-arc digest falls back to the raw id; tests/security/mapShareSnapshotWithholds.test.jsx must red.
+#      Measured in this checkout (SHARE, 2026-12-06): clean => 4 passed; planted => 2 red (the editor's arm and the
+#      control); restored byte-identically => 4 passed.
+perl -0pi -e 's/\.map\(s => \(\{ id: s\.id, name: s\.name, tier: s\.tier, settlement: s\.settlement \}\)\);/.map(s => ({ name: s.name, tier: s.tier, settlement: s.settlement }));/' src/components/map/MapShareEditorOverlay.jsx
+check_caught "share/the snapshot a map share makes prints a member's name where a name belongs" src/components/map/MapShareEditorOverlay.jsx "npx vitest run tests/security/mapShareSnapshotWithholds.test.jsx --no-file-parallelism" "AS THE EDITOR MAKES IT: no section names a hidden power, a hidden house or a withheld title, and no name field prints a save id"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

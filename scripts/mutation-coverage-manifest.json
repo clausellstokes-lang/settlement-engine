@@ -152,6 +152,7 @@
     "tests/security/playerBookFeedAtRest.test.js": { "kind": "mutation", "label": "player-files/the realm feed of a file made for players reads every name form of a hidden house" },
     "tests/security/playerFilesAtRest.test.js": { "kind": "mutation", "label": "player-files/a file made for players is made from the same record as the players' page at rest" },
     "tests/security/mapShareFeedAtRest.test.jsx": { "kind": "mutation", "label": "screen-feed/the chronicle a map share publishes is read through the players' feed" },
+    "tests/security/mapShareSnapshotWithholds.test.jsx": { "kind": "mutation", "label": "share/the snapshot a map share makes prints a member's name where a name belongs" },
     "tests/security/playerExportFeedAtRest.test.js": { "kind": "mutation", "label": "screen-feed/the player export's realm snapshot reads the feed as a file made for players does" },
     "tests/security/screenLetterFeedAtRest.test.jsx": { "kind": "mutation", "label": "screen-feed/the screen's player face reads the realm feed as a file made for players does" },
     "tests/security/ledgerLeak.test.js": { "kind": "rationale", "ref": "ledger-leak-cure-mutants-executed-2026-11-30" },
