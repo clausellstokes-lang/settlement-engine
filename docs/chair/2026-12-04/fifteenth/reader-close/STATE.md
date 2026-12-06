@@ -1,3 +1,49 @@
+seat: READER CLOSE 4, the security reader of the sixteenth chair (the chair: session_01ACmDYYQmmXkaPJsNmz7sMx)
+branch: lane/reader-close-2026-12-04 (only files under this folder); HEAD at start e0e1c77ed93a, fast-forwarded at 06:14 UTC to
+READER CLOSE 3's 326411abb9 (`git merge --ff-only`, nothing of mine lost). Started 2026-12-06 04:57 UTC (`date -u`).
+Each report is this seat's final message of its turn (the platform refuses a seat's message to the chair; none was tried).
+Particulars a public file must not hold (rule 13) are in that output only. Tools: scratch only (some carry a recipe).
+
+## Set-up (CONFIRMED)
+Detached worktrees outside the tree, `npm ci` in each: the figures base e32398b093 and tip 1e1fcce499 (code 709a316e7b; the
+tip adds only its STATE), DESC-EYE d0e6f50383 and its parent 0183d3bc70, PRICE-NAMES 41ae15cb18 and 1213e5b0db (code
+7d944f5c44). The package lock is one blob on all six. Pages rendered whole as a visitor: `PublicDossierView` (OutputContainer,
+every group and tab, every fold opened, text plus title, aria, data and geometry attributes), the record taken through the
+real client roads (`lib/gallery.js :: fetchPublicDossier` for the gallery share and the party link, the server's answer
+stubbed with the stored row; `atRestDossier` for the campaign map's member page), under vitest's jsdom.
+
+## R5, THE FIGURES (lane/figures-2026-12-05 at 1e1fcce499, code 709a316e7b, base e32398b093): AMEND (read 04:57 to 06:14 UTC)
+My sample, generated on both trees, byte-equal on both (digest checked): 324 births (`rc4-<tier>-<i>`, 54 per tier, thorp to
+metropolis, criminal dials 5/50/95, every fourth infiltrated: 25 births with a hidden power, 82 records with criminal income) and
+16 campaigns of three members advanced 12 months by the real world pulse (48 members, 12 events each). Each record unstamped,
+stamped by the tip (law 1) and, on the tip, stamped by the base (an older law); at rest on the three roads, and with the DM's
+criminal block opened. 23,582 tab pages on the tip (1,280 pages), 1,488 Economics and Power pages on the base.
+CONFIRMED (executed):
+- (a) Every printed family sums to 100: income bars on 1,280 of 1,280 tip Economics pages (base: 164 of 744 did not), the
+  powers' shares on every tip Power page that prints a roster (base: 104 of 744 did not); "The Powers (N)" equals the rows
+  printed on 1,265 of 1,265; the bar figure equals the row's figure on every page; no amount, total or count of sources is
+  printed; no printed count equals the all-rows count where it differs from the printed one; the three roads hand the page one
+  record at rest on 372 of 372; the mask phrase prints on 1 town (6 pages), by design.
+- (d) The law-1 stamp's income-mix sentence matches the band of the leading share its page prints on 372 of 372 pages at rest
+  and 82 of 82 with the criminal block opened; 24 of 372 towns move band base to tip, all 24 true of the tip page. An older
+  law's stamp prints no law-bound rung (income mix 0 of 372) and no other sentence of the powers' or income shares.
+- (b) The record the page is handed keeps per-row figures taken before the re-take; one of them, with the generator's public
+  law, lets a reader tell a withheld income row exists (65 of 82) and narrow its share (median two candidates, the true one
+  among them in 81 of 82); 0 false alarms in 290 towns with none. Particulars by session output only.
+- The served answer (the tree's own PGlite chain 001..215, 13 files failing only at pg_cron; get_gallery_dossier and
+  get_unlisted_dossier as anon) still lets a reader recover a withheld power's size: 25 of 25 towns, both roads. The page no
+  longer does (the lane's cure); pre-existing. Particulars by session output only.
+- Campaigns: 3 of 48 members carry a fractional power; their players' page prints no powers at all (15 pages; the base printed
+  the roster), and the law-1 stamp there says the seat has no rival. 27 of 48 rosters sum to other than 100 (re-taken to 100).
+- (c) Old shape (every power a word): hand-built on 8 modern births with two old keys, tip and base alike: every power prints
+  "0 percent" under "shares among the powers listed"; the DM's closed eye on the powers' descriptions holds (0 printed); on 1
+  of 6 hidden-power towns a hidden power's name prints on two tabs (pre-existing; particulars by session output). The museum's
+  own old bodies: the Overview cannot be displayed.
+Not read: R5's Table View and phone layout; a DM-edited figure; the players' files (READER CLOSE 5's).
+
+---
+# READER CLOSE 3, its state as it left it
+
 seat: READER CLOSE 3, the security reader of the sixteenth chair (the chair: session_01ACmDYYQmmXkaPJsNmz7sMx)
 branch: lane/reader-close-2026-12-04 (only files under this folder); HEAD at start e0e1c77ed93a (`git rev-parse HEAD`)
 started 2026-12-06 02:40 UTC (`date -u`). Each report is this seat's final message of its turn (the platform refuses a seat's
