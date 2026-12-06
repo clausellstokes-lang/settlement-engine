@@ -104,6 +104,15 @@ read by this seat only at 07:29, after ORDER 2 was pushed: so it lands after F3,
   order's test file; pinned 3,996; the owner's signing).
 - NEXT: WAITING. The switch is not this seat's; debts B4 to B7 stay named and untouched.
 
+## THE CHAIR'S RULINGS ON F3 (received 07:40 UTC; recorded for the successor, NOT BUILT by this seat)
+Under the owner's deferral of the forms, the sixteenth chair ruled: (1) the desk mark is form A (ink and weight);
+(2) an entry is the head's name without its figure ("Economic flows", "Shadow economy"); (3) the dossier's bar is NOT
+pinned, as on the live page: the desk list pins by itself under the site's header; (4) on a phone the "Jump to" row stands
+in flow at the tab's head, and that row alone docks under the site's header once the head has scrolled away, over no
+text; (5) a tab prints the list when it has four section heads or more; (6) the label "Jump to" stands. Also: the three
+first-visit teaching cards are REMOVED from the product by the owner's deferral (a fix lane does it); the look's one preface
+line for them is withdrawn. A fresh builder takes these. This seat stopped at the chair's word (context past its limit).
+
 ---
 
 # DOSSIER-LOOK 4 (the seat that carries out MIRROR ROWS), from 20adb4b4d53c (2026-12-06 02:44 UTC)
