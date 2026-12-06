@@ -53,7 +53,8 @@
  * config passes through `birthConfig` and the pipeline runs with `customContent: {}`.
  *
  * THE SPINE (the order is the contract):
- *   CORS preflight → method gate (POST) → bot guard (403) → body cap + parse (413/400)
+ *   CORS preflight → method gate (POST) → bot guard (403) → body cap (413: a declared length
+ *   past it before any read; any other body read only up to it) + parse (413/400)
  *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → version pin (409 `engine_version_retired`, carrying the served
  *   version) → OPTIONAL identity (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
@@ -74,7 +75,9 @@
  * engine_version, caller ('account' | 'ip'), caller_hash, staff }. caller_hash is a keyed
  * HMAC-SHA-256 of the account id or the IP, 16 hex: the table's contract is that an IP is never
  * stored, and `actor_id` is the pseudonymous actor spine, not an account, so it stays null. A
- * stepMeta call and a shape refusal are not logged (no account, no generation). A log failure is
+ * stepMeta call and a shape refusal are not logged (no account, no generation). A call the rate
+ * guard refuses writes at most one row per limiter key per limiter window (`firstRefusalInWindow`).
+ * A log failure is
  * logged to logError and never changes the reply. The admin dashboard line reads these rows
  * through `report_engine_generations` (migration 205).
  *
@@ -212,8 +215,10 @@ async function isStaff(admin: EngineAdmin, userId: string): Promise<boolean> {
   }
 }
 
-/** Both windows, one identity key. True only when both are under rate. */
-async function underRate(admin: EngineAdmin, identity: string): Promise<boolean> {
+type RateDial = { max: number; windowSeconds: number; prefix: string };
+
+/** Both windows, one identity key. Null when both are under rate; else the window that refused. */
+async function refusingDial(admin: EngineAdmin, identity: string): Promise<RateDial | null> {
   for (const dial of [ENGINE_GENERATE_RATE_LIMITS.perMinute, ENGINE_GENERATE_RATE_LIMITS.perDay]) {
     const ok = await checkUserIpRate(admin, {
       prefix: dial.prefix,
@@ -221,9 +226,27 @@ async function underRate(admin: EngineAdmin, identity: string): Promise<boolean>
       userMax: dial.max,
       userWindowSeconds: dial.windowSeconds,
     });
-    if (!ok) return false;
+    if (!ok) return dial;
   }
-  return true;
+  return null;
+}
+
+/**
+ * THE REFUSAL'S COST-LOG ROW IS BOUNDED (the sixteenth chair's ruling on part B, 2026-12-06): a
+ * call the rate guard refuses writes AT MOST ONE cost-log row per limiter key per limiter window.
+ * The limiter answers only under/over, so the first refusal of a window is read from the same
+ * limiter (`ingest_check_rate`, no migration) under its own key — the refusing window's prefix
+ * and `r`, the same identity, a max of one, the same window length — which is under rate exactly
+ * once per window. Any error reads as "not the first" (no row): the bound holds when the limiter
+ * fails. An allowed call never reaches this and is logged as before.
+ */
+async function firstRefusalInWindow(admin: EngineAdmin, dial: RateDial, identity: string): Promise<boolean> {
+  return await checkUserIpRate(admin, {
+    prefix: `${dial.prefix}r`,
+    userId: identity,
+    userMax: 1,
+    userWindowSeconds: dial.windowSeconds,
+  });
 }
 
 /** The cost log's outcome vocabulary (props.outcome). */
@@ -285,6 +308,39 @@ function storeVanillaContentRuntime(config: Record<string, unknown>) {
   };
 }
 
+/**
+ * THE BODY IS HELD TO ITS CAP BEFORE IT IS READ (the sixteenth chair's ruling on part C,
+ * 2026-12-06). A request whose `content-length` declares more than `cap` bytes is answered
+ * without reading its body (null). Any other request — no `content-length`, or one the body does
+ * not match — is read chunk by chunk and abandoned (null) as soon as the bytes read pass `cap`.
+ * Otherwise the bytes, exactly as sent. A read error propagates, as `req.text()`'s did.
+ */
+async function readBodyWithin(req: Request, cap: number): Promise<Uint8Array | null> {
+  const declared = (req.headers.get('content-length') ?? '').trim();
+  if (/^\d+$/.test(declared) && Number(declared) > cap) return null;
+  if (!req.body) return new Uint8Array(0);
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > cap) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return out;
+}
+
 function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
@@ -302,12 +358,15 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
 
   // ── Body: capped, parsed, shaped ───────────────────────────────────────────────────
   // The larger cap is read first (no body exceeds it); a `generate` body is then held to its
-  // own cap (MAX_BODY_BYTES) once the op is known.
-  const raw = await req.text();
+  // own cap (MAX_BODY_BYTES) once the op is known. The whole-body cap is held BEFORE and WHILE
+  // the body is read (`readBodyWithin`): a declared length past it is answered without a read,
+  // and any other body is read only up to it.
+  const tooLarge = () => json({ error: 'payload_too_large', maxBytes: MAX_DERIVE_BODY_BYTES }, 413, cors);
+  const wire = await readBodyWithin(req, MAX_DERIVE_BODY_BYTES);
+  if (wire === null) return tooLarge();
+  const raw = new TextDecoder().decode(wire);
   const rawBytes = new TextEncoder().encode(raw).length;
-  if (rawBytes > MAX_DERIVE_BODY_BYTES) {
-    return json({ error: 'payload_too_large', maxBytes: MAX_DERIVE_BODY_BYTES }, 413, cors);
-  }
+  if (rawBytes > MAX_DERIVE_BODY_BYTES) return tooLarge();
   let body: unknown;
   try {
     body = JSON.parse(raw);
@@ -395,8 +454,10 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
   // ── Rate guard (fail closed) ────────────────────────────────────────────────────────
   if (!staff) {
     const identity = userId ? `u:${userId}` : await addressIdentity(callerIp);
-    if (!(await underRate(admin, identity))) {
-      return metered(json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors), 'rate_limited');
+    const refusedBy = await refusingDial(admin, identity);
+    if (refusedBy) {
+      const refused = json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors);
+      return (await firstRefusalInWindow(admin, refusedBy, identity)) ? metered(refused, 'rate_limited') : refused;
     }
   }
 

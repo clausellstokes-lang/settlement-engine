@@ -15,6 +15,9 @@
  *     alone (a well-formed address); absent or malformed, the one shared `ip:0.0.0.0`;
  *     staff unlimited and never metered; a limiter error fails CLOSED;
  *   - every metered op holds its body outside its record and toggle bags to 32 KB;
+ *   - a call the rate guard refuses writes at most one cost-log row per limiter key per window;
+ *   - a declared length past the whole-body cap is 413 before any byte is read; any other body
+ *     is read only up to the cap;
  *   - the bot guard: 403 before any body is read or any client is made;
  *   - account_is_active for a signed-in caller: an inactive account is 403, unmetered.
  */
@@ -49,6 +52,8 @@ const BROWSER_UA = 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/120';
 const ADDR_CALLER_HASH = '75a92710625508ca';
 /** The limiter's key for an anonymous caller: the prefix, `u:ip:` and 16 hex, no address. */
 const HASHED_IP_KEY = /^eng[md]:u:ip:[0-9a-f]{16}$/;
+/** The refusal's cost-log gate key on the same limiter: the refusing window's prefix and `r`, the same identity. */
+const REFUSAL_GATE_KEY = /^eng[md]r:u:ip:[0-9a-f]{16}$/;
 
 async function sha256(s: string): Promise<string> {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -206,7 +211,11 @@ scopedEnv.test('rate: an anonymous IP gets 6 a minute, the 7th is 429 rate_limit
     await res.body?.cancel();
   }
   assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
-  assert(admin.rpcCalls.every((c) => HASHED_IP_KEY.test(String(c.p_key))), 'anonymous traffic is keyed by the hash of the address');
+  const limiterKeys = admin.rpcCalls.map((c) => String(c.p_key)).filter((k) => !REFUSAL_GATE_KEY.test(k));
+  assert(limiterKeys.every((k) => HASHED_IP_KEY.test(k)), 'anonymous traffic is keyed by the hash of the address');
+  // The one refusal asked the cost-log gate once, under the same hashed identity.
+  assertEquals(admin.rpcCalls.filter((c) => REFUSAL_GATE_KEY.test(String(c.p_key))).map((c) => [c.p_key, c.p_max, c.p_window_seconds]),
+    [[`engmr:u:ip:${ADDR_CALLER_HASH}`, 1, 60]]);
   assert(admin.rpcCalls.every((c) => !String(c.p_key).includes('203.0.113.7')), 'no key holds the address');
   assert(admin.rpcCalls.some((c) => c.p_key === `engd:u:ip:${ADDR_CALLER_HASH}` && c.p_window_seconds === 86_400 && c.p_max === 200));
 });
@@ -565,4 +574,106 @@ scopedEnv.test('COST LOG: rate_limited, refused (inactive) and failed are logged
   const ok = await handleEngineGenerate(post({ seed: cases.seeds[0], config: cases.config }), { adminClient: broken.adminClient });
   assertEquals(ok.status, 200);
   assert((await ok.json()).settlement, 'the town still answers');
+});
+
+// ── The sixteenth chair's rulings on parts B and C (2026-12-06) ─────────────────────────
+
+/** `n` derive calls from one address through one stub; their statuses. */
+async function deriveCalls(admin: ReturnType<typeof makeAdmin>, ip: string, n: number) {
+  const statuses: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const res = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: { settType: 'thorp' } }, { 'cf-connecting-ip': ip }), { adminClient: admin.adminClient });
+    statuses.push(res.status);
+    await res.body?.cancel();
+  }
+  return statuses;
+}
+const outcomesOf = (admin: ReturnType<typeof makeAdmin>) => admin.inserts.map((x) => (x.row.props as Record<string, unknown>).outcome);
+
+scopedEnv.test('COST LOG: a refused call writes at most one row per limiter key per limiter window; a second key its own; allowed calls as before', async () => {
+  const admin = makeAdmin();
+  const statuses = await deriveCalls(admin, '203.0.113.7', 26);
+  assertEquals(statuses, [...Array(6).fill(200), ...Array(20).fill(429)]);
+  assertEquals(outcomesOf(admin), [...Array(6).fill('ok'), 'rate_limited']);
+  await deriveCalls(admin, '198.51.100.23', 10);
+  const limited = admin.inserts.filter((x) => (x.row.props as Record<string, unknown>).outcome === 'rate_limited');
+  assertEquals(limited.length, 2);
+  assertEquals(new Set(limited.map((x) => (x.row.props as Record<string, unknown>).caller_hash)).size, 2);
+  assertEquals(outcomesOf(admin).filter((o) => o === 'ok').length, 12);
+});
+
+scopedEnv.test('COST LOG: a limiter that errors answers 429 every time and writes no row', async () => {
+  const admin = makeAdmin({ rateError: true });
+  assertEquals(await deriveCalls(admin, '203.0.113.7', 4), [429, 429, 429, 429]);
+  assertEquals(admin.inserts.length, 0);
+});
+
+const WHOLE_CAP = 1024 * 1024;
+const PIECE = 64 * 1024;
+
+/** A request whose body is `bytes`, served in PIECE chunks, counting what the reader pulls. */
+function streamedPost(bytes: Uint8Array, headers: Record<string, string> = {}) {
+  const seen = { pulled: 0, done: false };
+  let at = 0;
+  const body = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (at >= bytes.length) { seen.done = true; controller.close(); return; }
+      const piece = bytes.subarray(at, at + PIECE);
+      at += piece.length;
+      seen.pulled += piece.length;
+      controller.enqueue(piece);
+    },
+  }, { highWaterMark: 0 });
+  const init: RequestInit & { duplex?: string } = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'user-agent': BROWSER_UA, 'cf-connecting-ip': '203.0.113.7', ...headers },
+    body,
+    duplex: 'half',
+  };
+  return { req: new Request('https://edge.test/functions/v1/engine-generate', init), seen };
+}
+
+/** A derive body of about `size` bytes, its pins bag padded. */
+function deriveBytes(size: number): Uint8Array {
+  const head = '{"op":"derive","seed":"s","config":{"settType":"thorp"},"pins":{"pad":"';
+  const tail = '"}}';
+  return new TextEncoder().encode(head + 'x'.repeat(Math.max(0, size - head.length - tail.length)) + tail);
+}
+
+scopedEnv.test('BODY: a declared content-length past the whole-body cap is 413 before any byte is read', async () => {
+  const admin = makeAdmin();
+  const bytes = deriveBytes(2 * WHOLE_CAP);
+  const { req, seen } = streamedPost(bytes, { 'content-length': String(bytes.length) });
+  const res = await handleEngineGenerate(req, { adminClient: admin.adminClient });
+  assertEquals(res.status, 413);
+  assertEquals(await res.json(), { error: 'payload_too_large', maxBytes: WHOLE_CAP });
+  assertEquals(seen.pulled, 0);
+  assertEquals(admin.made(), 0);
+});
+
+scopedEnv.test('BODY: no content-length, or one the body does not match, is read only until the cap is passed, then 413', async () => {
+  for (const headers of [{}, { 'content-length': '1024' }]) {
+    const admin = makeAdmin();
+    const { req, seen } = streamedPost(deriveBytes(4 * WHOLE_CAP), headers);
+    const res = await handleEngineGenerate(req, { adminClient: admin.adminClient });
+    assertEquals(res.status, 413, JSON.stringify(headers));
+    assertEquals(await res.json(), { error: 'payload_too_large', maxBytes: WHOLE_CAP });
+    assert(seen.pulled <= WHOLE_CAP + PIECE, `read ${seen.pulled} bytes`);
+    assertEquals(seen.done, false);
+    assertEquals(admin.made(), 0);
+  }
+});
+
+scopedEnv.test('BODY: an honest body is served as today (a matching content-length; a streamed body under the cap)', async () => {
+  const plain = new TextEncoder().encode(JSON.stringify({ op: 'derive', seed: 's', config: { settType: 'thorp' } }));
+  const declared = streamedPost(plain, { 'content-length': String(plain.length) });
+  const first = await handleEngineGenerate(declared.req, { adminClient: makeAdmin().adminClient });
+  assertEquals(first.status, 200);
+  await first.body?.cancel();
+  const big = deriveBytes(WHOLE_CAP - 64);
+  const open = streamedPost(big);
+  const second = await handleEngineGenerate(open.req, { adminClient: makeAdmin().adminClient });
+  assertEquals(second.status, 200);
+  await second.body?.cancel();
+  assertEquals(open.seen.pulled, big.length);
 });
