@@ -510,3 +510,39 @@ to read the drift).
   table (the same answer); ASCII keeps its fast path.
 - The served row was identical across the five variants on all three records (the fold moves no answer on these records).
 - PLAUSIBLE: a heavy test run of a helper of this seat may have overlapped the last variants (the drift column reads it).
+
+## UNIT F: BUILT 977b9eb3a (CONFIRMED by execution in this seat's container unless marked; written 2026-12-06 19:51 UTC)
+- THE TABLE: ONE committed literal, the same on both sides: `publicSafe.js :: CASE_FOLD` (`{ unicode: '17.0', upper, lower }`;
+  the map built once from the two strings) and 217 :: `_gallery_fold_case` (`translate` over the same two strings; the
+  ASCII fast path kept). 1,459 entries: the 1,451 one-to-one case pairs of every plane at Unicode 17.0 and the eight named
+  one-way entries; no entry folds across a plane. Written and checked by `scripts/generate-case-fold-table.mjs` (moved from
+  `measure/`; `--check` current on both; it names node v22.23.5, ICU 78.3). 217's header names the version, the one-way
+  entries and what the fold does not reach (one-to-many foldings, the other one-way lower casings, composed against
+  decomposed forms, width forms, later versions).
+- TESTS: `tests/security/hiddenPowerAnyCase.pglite.test.js` (THE FOLD reads 217's literal back from `pg_proc` and holds it
+  entry for entry against the client's, and the two folds equal on every code point U+0001..U+10FFFF, surrogates aside;
+  arms SCRIPT (Armenian, Georgian Mtavruli, Cherokee), DESERET (beyond the first plane; the client's mask by UTF-16 unit and
+  the server's by code point compared on mixed astral texts, executed), ONE-WAY (each of the eight), on a record string,
+  the log and a row's columns, the client twin alike); NEW `tests/security/caseFoldEngineDifferences.test.js` (at the
+  named version the exact 34 differences from the running engine; on another version no pair contradicts the engine and
+  what the engine adds is printed; the generator reproduces the table), its manifest entry.
+
+| proof | result |
+|---|---|
+| the time measure | above: the largest record +14.4% at worst (1148 -> 1312.8 ms median of 25), +4.9% at the repeat: no stop |
+| red on the parent 29705f56b8, green | the chain file red 4 of 18 (THE FOLD, SCRIPT, DESERET, ONE-WAY), green 18 of 18; the engine file red 3 of 4, green 4 of 4 (its no-contradiction arm green on both: the old table came from the engine) |
+| plants (restored byte for byte, sha256 checked); chain file / engine file | an Armenian pair out of 217's literal only 3 / 0; a Deseret pair out of the client's only 2 / 3; the capital sharp s out of both 1 / 3; the client's fold by UTF-16 unit 2 / 1; a client pair changed to contradict the engine 2 / 3 |
+| 217 read back from the chain (29705f56b8 vs the cure; md5 of prosrc, proacl) | moved `_gallery_fold_case(text)` 1e636936 -> f1471cd9, ACL `{postgres=X/postgres}` before and after; nothing else of 427 moved, none added, no ACL moved |
+| the served record, before and after | the 240 (rebuilt as above; 200 births, 40 campaigns) served as anon through each tree's chain on three roads and each page cut at rest by each tree's client: byte-identical 240 of 240 on all six hashes (clock fields, the pseudonym and string ids zeroed) |
+| first paint (vendorPdfLazy's rule, fresh builds of 29705f56b8 and with the cure's client) | raw 1,219,003 -> 1,219,003; gzip 390,031 -> 389,993; Brotli 327,083 -> 326,972; `publicSafe.js` in no first-paint chunk. The ceilings (raw 1,175,492, gzip 373,999, Brotli 313,994): the base is over all three (the join's state); F moves none upward |
+| tests/security whole (977b9eb3a) | 2,621: 2,620 passed, 1 skipped, 0 red |
+| tests/lint whole (977b9eb3a) | 3,473: 22 red = the join's 22 by name and count (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3); `ledgerCitationIntegrity` fails to load (a setup fact) |
+| eslint on touched files; the generator's --check | clean; current |
+
+STORED FIGURES THAT MOVE (none re-recorded): `_gallery_fold_case` md5 1e636936 -> f1471cd9; the estate's file count +1 (the
+new test file; the sovereignty census, already red). PLAUSIBLE, not read: a figure inside an already-red lint arm (matched by
+name and count only).
+
+## Next (SERVER-VEIL 5, at its close)
+F built and pushed. Not this seat's: UNIT 3 (the served shares), the later rows named above. The time, served and pg_proc
+scripts were scratch (shapes: the sections above).
