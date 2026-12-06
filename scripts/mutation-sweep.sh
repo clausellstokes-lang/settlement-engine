@@ -117,6 +117,7 @@ MUTATED_FILES=(
   src/components/gallery/mapShareSnapshot.js
   src/components/map/MapShareEditorOverlay.jsx
   src/components/OutputContainer.jsx
+  src/domain/briefs/composers.js
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1916,6 +1917,13 @@ check_caught "share/the snapshot a map share makes prints a member's name where 
 #      player view's arm and the absolute arm); restored byte-identically => 4 passed.
 perl -0pi -e 's/\(playerView && liveSaveEntry \? playersFeedAtRest\(collectChronicle\(null, rawSettlement, liveSaveEntry\.campaignState\?\.eventLog\), \[\{ id: saveId, settlement: rawSettlement \}\]\) : collectChronicle\(liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements\)\)/collectChronicle(liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements)/' src/components/OutputContainer.jsx
 check_caught "feed-cure/the owner's player view of a save prints the players' page's chronicle" src/components/OutputContainer.jsx "npx vitest run tests/security/playerViewChronicleAtRest.test.jsx --no-file-parallelism" "THE PLAYER VIEW: the Chronicle tab prints the entries the players' page at rest prints, and none it drops"
+
+# 171. A BRIEF OR A SLICE MADE FOR PLAYERS NAMES NO POWER ITS SETTLEMENT'S RECORD HIDES (FEED-CURE (b), the sixteenth
+#      chair's seat). The brief's one helper hands the politics on past the players' feed;
+#      tests/security/playersPoliticsAtRest.test.js must red. Measured in this checkout (FEED-CURE, 2026-12-06): clean =>
+#      2 passed; planted => 2 red (the players' arm and the DM's arm); restored byte-identically => 2 passed.
+perl -0pi -e 's/  return playersFeedAtRest\(views\.filter\(\(v\) => held\.has\(String\(v\.settlementId\)\)\), records\);/  return views.filter((v) => held.has(String(v.settlementId)));/' src/domain/briefs/composers.js
+check_caught "feed-cure/a brief or a slice made for players names no power its settlement's record hides" src/domain/briefs/composers.js "npx vitest run tests/security/playersPoliticsAtRest.test.js --no-file-parallelism" "the players' briefs and slices: no hidden power, in any letter case; the blocs are kept, the names masked"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

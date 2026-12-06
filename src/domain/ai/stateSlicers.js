@@ -167,8 +167,10 @@ export function selectSlices({ question = '', worldState = null, settlements = [
           pushKindSlices(campaignSlices, kind, entry, { settlement: member, worldState, settlements: nameList, tick, audience: effective }, `@${sid}`, nm);
         }
       } else {
-        // Realm-scoped brief: one instance for the whole campaign (unchanged id/title).
-        pushKindSlices(campaignSlices, kind, entry, { settlement: null, worldState, settlements: nameList, tick, audience: effective }, '', '');
+        // Realm-scoped brief: one instance for the whole campaign (unchanged id/title). FEED-CURE (b): the campaign's
+        // member records ride along, so a players' realm read can pass the players' feed over them.
+        const records = (Array.isArray(campaignSettlements) ? campaignSettlements : []).filter((s) => s && typeof s === 'object');
+        pushKindSlices(campaignSlices, kind, entry, { settlement: null, worldState, settlements: nameList, tick, audience: effective, members: records }, '', '');
       }
     }
     const gatedCampaign = effective === 'player'

@@ -283,9 +283,12 @@ describe('a file made for players is made from the same record as the players\' 
       // The gallery's liveliness: a count of the pulse history, no line of it.
       'src/lib/galleryAliveness.js': (src) => !/pulseHistory\s*\.(map|filter|flatMap|forEach|find|reduce)|pulseHistory\[/.test(src),
       // Rumors: the realm feed is read only when a caller hands it in; these callers never do. And the realm's politics
-      // (SHARE unit 4: not proven for the players' briefs; with the chair): until they read through the players' feed or
-      // are proven, this row does not hold.
-      'src/domain/briefs/composers.js': (src) => !/\bwizardNews\b/.test(src) && !/\b(settlementBlocs|realmPolitics)\(/.test(src),
+      // (SHARE unit 4 found them unproven; FEED-CURE (b) cured them): every players' politics read passes the players' feed
+      // over the members' records, in the brief's one helper (tests/security/playersPoliticsAtRest.test.js executes it).
+      'src/domain/briefs/composers.js': (src) => !/\bwizardNews\b/.test(src)
+        && /function playersPolitics\([^)]*\) \{[^}]*return playersFeedAtRest\(/.test(src)
+        && /const blocArr = blocs \? playersPolitics\(\[blocs\], \[settlement\]\)/.test(src)
+        && /const politics = dm \? realm : playersPolitics\(realm, /.test(src),
       'src/pdf/lib/liveWorld.js': (src) => !/\bwizardNews\b/.test(src),
       // Readers of what a producer above stored: they print it as stored.
       'src/components/gallery/CampaignStatePanel.jsx': (src) => !/\b(serializeWorldSnapshotPublic|wizardNews|pulseHistory)\b/.test(src),
@@ -313,8 +316,8 @@ describe('a file made for players is made from the same record as the players\' 
     const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);
     expect(unread).toEqual([]);
     expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE))).toEqual([]);
-    // FEED-CURE (a): the owner's player view of a save (OutputContainer) joined.
-    expect(through).toEqual(['src/components/OutputContainer.jsx', 'src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
+    // FEED-CURE: the owner's player view of a save (OutputContainer, (a)) and the players' briefs (composers, (b)) joined.
+    expect(through).toEqual(['src/components/OutputContainer.jsx', 'src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/domain/briefs/composers.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
     expect(rows.length).toBe(17);
   });
 });
