@@ -33,9 +33,30 @@ Scratch measurement files live in the git-ignored `artifacts/` folder and are ne
 | what was already so | at the parent as at the tip, a player's scene is drawn from another record than the DM's (its terrain, buildings, vegetation and districts differ from the DM's on every configuration): M does not open a new difference between the DM's scene and the players', it moves the players' and the public's |
 | NOT re-recorded | the golden is the owner's to sign, once, at the join. The rows by name and the figures: the final message |
 
-## PART W2, THE WALKER COUNTS EVERY REFERENCE (IN PROGRESS)
+## PART W2, THE WALKER COUNTS EVERY REFERENCE: BUILT (CONFIRMED; written 2026-12-06 19:48 UTC)
+| item | proof |
+|---|---|
+| the guarantee | outside the definition (`publicSafe.js`) and the one function that makes the record at rest (`playersRecordAtRest.js`), the projection's name appears in code in `src` only in a listed file, as many times as listed; any other appearance fails with its file named, whatever its form: a call, the function handed as a value, a renamed destructuring, a namespace import, a re-export |
+| the arm | arm (g) of `tests/security/playerFilesAtRest.test.js`, retitled to say what it now holds: it counts every appearance of the name (comments stripped; strings kept), and counts as an appearance each namespace import of the projection's module that does not spell the name (`import * as`, `export * from`, a dynamic import or a `require` not destructured by name); an import or a destructuring that renames the projection fails in any file; the record-at-rest file holds exactly its import and its one call. Files of every script extension are walked (`.js`, `.jsx`, `.mjs`, `.cjs`, `.ts`, `.tsx`, `.mts`, `.cts`) |
+| the measure first | by scan of `src` at 90bd07a94e: each of the seven listed files holds the name twice (its import and its one call); no namespace import, dynamic import or re-export of the projection's module exists outside the two own files |
+| the listed files | the seven keep their reasons and their proving lines unchanged; each count restated 1 -> 2 as the arm now counts (the import and the one call) |
+| red first: plants #183 to #188 (new) | one planted file per form, each in `src/domain/townMap/`, in a plant worktree outside this checkout: #183 the function handed as a value (`records.map(...)`); #184 a renamed destructuring of a dynamic import; #185 a static namespace import read by a computed key; #186 a dynamic import held whole and read by a computed key; #187 a named re-export; #188 a re-export of the whole module. Each: GREEN on the arm as it stood at 90bd07a94e (unseen), RED on the new arm with the planted file named; removed, no planted file left (`git status` checked) |
+| the old forms still red | plant #180 (a bare call) on the new arm: red, the planted file named |
+| green | the new arm on the clean tree: green; `eslint` on the file: clean |
+| NAMED, owed | plants #183 to #188 are executed proofs here, not yet entries of `scripts/mutation-sweep.sh`: adding them changes that script (177 KB) and `scripts/mutation-coverage-manifest.json` (944 KB, its `meta:` claims), which this seat could not read whole inside its line (rule 1: a file changed is read whole). The six plant bodies are below, each a `check_caught_planted` entry in waiting (check: `npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism`) |
+
+The plant bodies (`src/domain/townMap/<file>`):
+- #183 `_mutsweepProjectionValue.js`: `import { toPublicSafe } from '../display/publicSafe.js'; export const plantValue = (records) => records.map(toPublicSafe);`
+- #184 `_mutsweepProjectionRenamed.js`: `export async function plantRenamed(settlement) { const { toPublicSafe: project } = await import('../display/publicSafe.js'); return project(settlement); }`
+- #185 `_mutsweepProjectionNamespace.js`: `import * as safe from '../display/publicSafe.js'; const KEY = ['toPublic', 'Safe'].join(''); export const plantNamespace = (settlement) => safe[KEY](settlement);`
+- #186 `_mutsweepProjectionLoaded.js`: `export async function plantLoaded(settlement) { const safe = await import('../display/publicSafe.js'); return safe[['toPublic', 'Safe'].join('')](settlement); }`
+- #187 `_mutsweepProjectionReexport.js`: `export { toPublicSafe } from '../display/publicSafe.js';`
+- #188 `_mutsweepProjectionStar.js`: `export * from '../display/publicSafe.js';`
+| no file under `src` changed | CONFIRMED (`git diff --stat 90bd07a94e -- src`: empty) |
 
 ## PART G, THE OWED GATES (IN PROGRESS)
 
 ## WHAT CHANGED, FILE BY FILE
+- `tests/security/playerFilesAtRest.test.js`: arm (g) (W2), its title, its count and its forms; no other arm touched.
 - `docs/chair/2026-12-05/sixteenth/feed-cure-4/STATE.md`: this file.
+- Nothing under `src`; no golden, register or stored figure re-recorded.
