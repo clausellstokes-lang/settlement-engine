@@ -48,6 +48,7 @@ import { HistoryFounding } from '../../src/pdf/sections/HistoryFounding.jsx';
 import { Traditions } from '../../src/pdf/sections/Traditions.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import * as plans from '../../src/domain/voices/voicePlan.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 afterEach(cleanup);
 
@@ -112,12 +113,13 @@ const readScreen = (root, plan, where) => {
 describe('ONE NAME: a person\'s own quote prints no byline; anyone else\'s keeps it', () => {
   it('the plan: every person card that speaks is spoken by its own person, by id, and the predicate says so', () => {
     let person = 0;
-    for (const [seed, s] of towns) {
-      for (const q of voices.voicePlanOf(s, { audience: 'owner' }).quotes.values()) {
+    const planFailures = collectSeedFailures([...towns.keys()], (seed) => {
+      for (const q of voices.voicePlanOf(towns.get(seed), { audience: 'owner' }).quotes.values()) {
         expect(plans.spokenByOwnPerson(q), `${seed} ${q.kind}:${q.id}`).toBe(ownByPlan(q));
         if (q.kind === 'person') { person += 1; expect(q.speaker.id, `${seed} ${q.id}: the plan carries the speaker's id`).toBe(q.id); }
       }
-    }
+    });
+    expectNoSeedFailures(planFailures, 'every town: the predicate is the plan\'s identity');
     expect(person, 'the towns quote people (the test has teeth)').toBeGreaterThan(3);
   });
 
@@ -187,7 +189,8 @@ describe('ONE NAME: a person\'s own quote prints no byline; anyone else\'s keeps
       ['Traditions', (/** @type {any} */ s, /** @type {any} */ vm, /** @type {any} */ v) => <Traditions settlement={s} narrativeMode={false} vm={vm} voices={v} />],
     ]);
     let own = 0; let kept = 0;
-    for (const [seed, s] of towns) {
+    const pdfFailures = collectSeedFailures([...towns.keys()], (seed) => {
+      const s = towns.get(seed);
       const vm = buildViewModel({ settlement: s, dmView: true });
       const plan = voices.voicePlanOf(s, { audience: 'owner' });
       const map = plans.printedQuotesOf(s);
@@ -206,7 +209,8 @@ describe('ONE NAME: a person\'s own quote prints no byline; anyone else\'s keeps
           }
         }
       }
-    }
+    });
+    expectNoSeedFailures(pdfFailures, 'every town, every chapter: own quotes alone, every other quote signed');
     expect(own, 'the PDF printed own quotes (the test has teeth)').toBeGreaterThan(3);
     expect(kept, 'the PDF printed other cards\' quotes (the other half has teeth)').toBeGreaterThan(5);
   });
