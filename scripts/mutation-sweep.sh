@@ -161,6 +161,7 @@ MUTATED_FILES=(
   src/components/legal/LegalPage.jsx
   src/components/gallery/GalleryList.jsx
   src/components/gallery/galleryUtils.js
+  src/components/compendium/CompendiumDashboard.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1931,6 +1932,13 @@ check_caught "site-defects-c/P11 the Gallery search box comes first in the keybo
 #      restored byte-identically => 2 passed.
 perl -0pi -e 's/  hills: \x27Rolling Hills\x27,/  hills: \x27Hills\x27,/' src/components/gallery/galleryUtils.js
 check_caught "site-defects-c/P12 a Gallery filter chip names a value as Create names it" src/components/gallery/galleryUtils.js "npx vitest run tests/design/galleryFilterNames.census.test.jsx --no-file-parallelism" "every Terrain chip reads Create’s word for the same terrain"
+
+# 153. THE COMPENDIUM HUB LAYS TWO COLUMNS ON A PHONE (SITE-DEFECTS C, P18, the sixteenth chair, 2026-12-06).
+#      The phone branch is dropped, so three 100 px columns return at 390; tests/design/compendiumHubPhone.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e 's/gridTemplateColumns: mobile \? \x27repeat\(2, minmax\(0, 1fr\)\)\x27 : /gridTemplateColumns: /' src/components/compendium/CompendiumDashboard.jsx
+check_caught "site-defects-c/P18 the Compendium hub lays two columns on a phone" src/components/compendium/CompendiumDashboard.jsx "npx vitest run tests/design/compendiumHubPhone.test.jsx --no-file-parallelism" "lays the twelve drawers in two columns at phone width"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
