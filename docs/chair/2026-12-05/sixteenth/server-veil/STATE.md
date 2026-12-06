@@ -438,3 +438,48 @@ boot), isolates the function's privilege from the table's.
 FOR THE CHAIR (G): on a chain with no default privileges at all the owner's save is refused at the TABLE (`saved_maps`
 is granted to `authenticated` by no migration); 217 cures the function's half only, as ruled. Whether the table's
 grant is stated is the chair's to rule (not built).
+
+## UNIT F (B2), THE FOLD'S TABLE: MEASURE FIRST (written 2026-12-06 18:35 UTC; CONFIRMED by execution unless marked). NOT BUILT: this seat stops at its context line
+- (i) THE PAIRS, read from node v22.23.5, ICU 78.3, `process.versions.unicode` = 17.0: every one-to-one case pair of every
+  plane (a character whose lower case is one code point that upper-cases back to it; surrogates aside): 1,451, against the
+  298 built (all 298 inside it). By block: Basic Latin 26, Latin-1 30, Latin Ext-A 62, Latin Ext-B 103, Greek and Coptic 56,
+  Cyrillic 124, Cyrillic Supplement 24, Armenian 38, Georgian 40, Cherokee 86 (with its supplement's lower cases), Cyrillic
+  Ext-C 1, Georgian Ext 46, Latin Ext Additional 123, Greek Extended 69, Letterlike 1, Number Forms 17, Enclosed
+  Alphanumerics 26, Glagolitic 48, Latin Ext-C 15, Coptic 53, Cyrillic Ext-B 37, Latin Ext-D 93, Fullwidth 26; BEYOND THE
+  FIRST PLANE 307: Deseret 40, Osage 36, Vithkuqi 35, Old Hungarian 51, Garay 22, Warang Citi 32, Medefaidrin 32,
+  U+16EA0..U+16EB8 25, Adlam 34. With the eight named one-way entries: 1,459 entries, 8,355 bytes of UTF-8.
+- UTF-16 AGAINST CODE POINT: no pair crosses a plane (0 of 1,451), so the fold keeps each character's UTF-16 length and
+  the client's mask (index by UTF-16 unit) and the server's (by code point) cut the same characters of a well-formed text
+  (ANALYTIC, from the census; the served astral arm is not yet run). The generator refuses a cross-plane entry.
+- THE ENGINE'S OWN ANSWER against the table at 17.0 (`toLowerCase` per code point): 34 differences, the exact list the
+  second test is to hold: U+0130 (engine i + U+0307), U+0131, U+03C2 (the table's one-way entries the engine answers
+  otherwise), U+03F4, U+1F88..1F8F, U+1F98..1F9F, U+1FA8..1FAF, U+1FBC, U+1FCC, U+1FFC, U+2126, U+212A, U+212B (one-way
+  lower casings the table does not reach: to be NAMED in 217's header). U+1E9E and the four digraphs agree with the engine.
+- (ii) FIRST PAINT, the project's own rule (`tests/build/vendorPdfLazy.test.js`: the entry's static closure, gzip 9,
+  Brotli 11), a fresh `npm run build` of 3650fb32b2 in a scratch worktree, before and with the plain literal in place
+  (the derivation replaced by the generated region): raw 1,219,003 -> 1,219,003; gzip 390,031 -> 389,993 (-38); Brotli
+  327,083 -> 326,972 (-111): chunk noise. `publicSafe.js` is in NO first-paint chunk (the mask phrase is in none): the
+  literal rides the lazy `galleryVeil` chunk (47,581 raw, 20,778 gzip after; its before not measured). The literal
+  alone: 8,564 raw, 6,662 gzip, 4,057 Brotli. Against the three ceilings (raw 1,175,492, gzip 373,999, Brotli 313,994):
+  the base is already over all three (the join's state, not this unit's); F moves none. BELOW THE 4,000 LINE: the plain
+  literal is the form to build, as ruled.
+- (iii) THE SERVED READ'S TIME: NOT MEASURED (PLAUSIBLE cost: `translate` scans its from-string per character of a
+  non-ASCII text; the table grows 298 -> 1,459, so a non-ASCII leaf folds about five times slower; ASCII leaves keep the
+  fast path). The successor measures it on the lane's largest records that hide a power.
+
+## FOR THE SUCCESSOR (F), written by SERVER-VEIL 4
+- KEPT IN THE TREE (measure tools, not product): `measure/generate-case-fold-table.mjs` (the table from the running
+  engine: pairs + the eight one-way entries; `--write` fills the region between `// <case-fold-table>` markers in
+  publicSafe.js and `-- <case-fold-table>` markers inside 217's `translate(t,`; `--check`; it refuses a cross-plane
+  entry). Move it to `scripts/` when the unit is built. `measure/first-paint-closure.mjs` (run in a built tree).
+- THE CLIENT'S SHAPE that was measured: `CASE_FOLD` becomes `Object.freeze({ unicode, upper, lower })` (the literal), and
+  `const FOLD_LOWER = [...CASE_FOLD.lower]; const FOLD = new Map([...CASE_FOLD.upper].map((c, i) => [c, FOLD_LOWER[i]]));`
+  (the present line spreads `lower` once per entry: quadratic at 1,459).
+- STILL TO DO, as ruled: 217's literal and header (the version, the unreached list above); the red arms (a name in a script
+  outside the built blocks in its other case: a record string, the log, a row's column; a name beyond the first plane;
+  each one-way entry) on the served road and the client twin; THE FOLD arm widened to every plane pair for pair against
+  217's literal read from `pg_proc`; the engine test (a new file, its manifest entry); the 240 served records before and
+  after (rebuild as the sections above say); (iii).
+
+## Next (SERVER-VEIL 4, at its close)
+G built and pushed. F measured (no stop by bytes: first paint does not move), not built: the seat's context line.
