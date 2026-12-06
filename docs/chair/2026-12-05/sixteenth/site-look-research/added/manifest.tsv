@@ -23,4 +23,8 @@ file	url	site	page_type	width	auth_state	note
 23-obsidian-error-390.png	https://obsidian.md/no-such-page-xyz	obsidian	error	390	public	made-up path, status 404
 24-fantasygrounds-home-1440.png	https://www.fantasygrounds.com/	fantasygrounds	home	1440	public	static.cloudflareinsights.com (analytics) failed; page rendered
 25-fantasygrounds-home-390.png	https://www.fantasygrounds.com/	fantasygrounds	home	390	public	as 24
-30-fantasygrounds-pricing-1440.png	https://www.fantasygrounds.com/home/FGUArtSub.php	fantasygrounds	pricing	1440	public	DISCARDED by the lead at 05:57 UTC on 2026-12-06: loaded after the site had refused its store, so it is not used; the picture, its viewing copy and every table row were removed; the request stays in caplog.jsonl and refused.txt
+30-fantasygrounds-pricing-1440.png	https://www.fantasygrounds.com/home/FGUArtSub.php	fantasygrounds	pricing	1440	public	taken again on the owner's word (he overruled the lead's discard); first taken after the store had refused
+32-obsidian-help-1440.png	https://obsidian.md/help/	obsidian	help	1440	public	help front, after the owner opened publish-01.obsidian.md; complete, no failed hosts; the text scrolls inside its own panel, so the picture holds one screen while the counters read the whole page
+33-obsidian-help-390.png	https://obsidian.md/help/	obsidian	help	390	public	as 32
+34-obsidian-help-1440.png	https://obsidian.md/help/link-notes	obsidian	help	1440	public	"Link notes", step 4 of the help front's Get started list; about 450 words of article (583 on the page with menus); one screen pictured, as 32
+35-obsidian-help-390.png	https://obsidian.md/help/link-notes	obsidian	help	390	public	as 34

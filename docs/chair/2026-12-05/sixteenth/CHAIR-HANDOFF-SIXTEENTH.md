@@ -769,3 +769,53 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
   BEFORE THE CURE: what is done about them (they mend when their owner next publishes; anything more is either a
   page change that withholds part of an old share until it is saved again, or a change in the hosted database,
   which is his). Rates and particulars by message.
+
+### The fifth round, continued (06:09 UTC on 2026-12-06)
+
+- **W-10 THE OWNER OVERRULED A DISCARD.** His words: "wait why is a page captured being discarded? we captured it". The
+  chair had discarded one capture of the added viewing because it was loaded after its site had refused another page.
+  That was needless: the site served the page openly, nothing was worked around to get it, and leaving it unscored
+  would have kept the rule. Told to him plainly. He re-opened the host; the page was taken again in one request
+  (status 200), saved under its old name and scored; nothing else on the site was asked for. STANDING FROM NOW:
+  nothing captured is deleted without the owner's word; a capture in doubt is kept and marked. The stopping rule
+  stays (one refusal ends the batch on a site) and the helper's loop now enforces it.
+- **W-11 W-3's TABLE CORRECTED FOR OUR OWN PAGES.** The "ours" column there was a median over unlike captures of
+  ours. Each page's own count, 1440 wide: the Guide 2,543 words (not 1,322); "What this Is", the page the About menu
+  opens, 2,896 (Founders' Hall 227, First Hundred 146; not 285); a dead address has NO page of its own (the 56 was a
+  median of four error states); Compendium overview 85, a section page 1,429, an entry 325 (not 205); Terms 1,077,
+  Privacy 887 (not 569); Gallery 224 with listings. Landing 1,175, Prices 759, Create 207 stand. The owner was given
+  the wrong Guide and dead-address figures in chat and is told the correction in the same turn.
+- **W-12 THE READERS OF WORDS: three of four have reported** (making, standing, looking-up; arriving is still
+  reading). Their files are in the study folder under `tables/cross/words-by-page/` and are NOT YET READ WHOLE by
+  the chair, so they are not filed here yet. From their reports, to be checked against the files: the Guide spends
+  about 30 words a point against 7.5 on class 1 and about 520 of its words (21%) repeat a point or carry none; "What
+  this Is" about 490 (17%); a plain "not found" line stands on 5 of 5 class 1 dead-address pages and ours says
+  nothing; 3 of 3 sites looked at keep a change log with dated entries and ours has none; our working pages carry
+  MORE literary devices than the other sites (6 against 2 on Create, 10 against 1 on the made thing), so the craft
+  rule of W-2 mostly means taking devices out of working pages; a whole town runs to about 10,200 words, about 7,460
+  of them prose. Two blocks of our About page touch the subject the owner closed: they stay as they are, unmarked.
+- **W-13 DOSSIER-LOOK 4, "F2 SHOWN" CARRIED OUT at a443d92568 (state c6371b4457): ACCEPTED.** A1 the roll's first
+  letter (158 items began in lower case, now 0). A2 the long dash in the head is the record's own string, not a
+  display join (32 of 32 on the 60-birth corpus), so the twin leaves it and the writer is named: it goes to the
+  owner's corpus list. A3 the food account reads as one account (sentence-case labels, the unit once in the head,
+  bare figures, no plus signs). B1 two mirror rows more (six in all, the owner's veto). B2 and B3 cured. B4 and B7
+  are proposals, nothing refreshed: both re-freezes belong to the look's own join and the switch, on the chair's
+  word. B5 and B6 named. Gates as the seat reports them: tests/design whole green; tests/lint the foundation's 18
+  red files by name. THE CHAIR'S OWN LOOK: the re-minted city page rendered and seen; the food account is clean. BY
+  COUNT, one city's Economics tab: today's page 2,408 words; the twin 889 as shown and 1,663 with every fold open.
+  The total line of 100 at the foot of Income sources stands on today's page and on the first proving design and is
+  GONE on the twin (the owner's order). Old and new pages were sent to the owner. UNDER THE WORD STANDARD, seen on
+  that page: the italic closing paragraphs restate the account above them; they were already named for him and now
+  have a ground to be weighed on. The switch still waits for a security reader on the players' twin and his word.
+- **W-14 THE FOURTH JOIN AT MERGE 5** (b2aea842f7; merge 60f05058d1): ACCEPTED. tests/security 0 red. Two reds by
+  name: the figures lane's manifest debt (W-7), and the reader-bytes pin, 3,235 of 3,300 surfaces, the SAME 3,235 at
+  the third join's own tip: the held stored figure the fifteenth chair's record names, not this join's.
+- **W-15 READER CLOSE 5 ENDED at d31f2d45e1; READER CLOSE 6 SEATED** (session_01ACmDYXt1azqKtJpyDTR8zN, branch
+  `lane/reader-close-c-2026-12-06`) for R9 and then the veil cure's two reports. The hand-over went by output and
+  by prompt (rule 13). One answer for the owner's decision on stored shares: nothing in a stored share tells one
+  made before the cure from one made after.
+- **W-16 FOR THE OWNER'S LIST, added.** Stored map shares: the chair's recommendation is a mark on every share made
+  from now on, and the visitor's page withholding the chronicle of an unmarked share until its owner saves it
+  again; no change in the hosted database; his decision, with a sample. The long dash inside a record string of the
+  Economics head (a corpus wording). The italic closing paragraphs under the word standard. The Guide and "What
+  this Is" as the two wordiest pages of the site.

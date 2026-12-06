@@ -8,9 +8,9 @@ Robots files were read first. Obsidian allows all. Fantasy Grounds disallows /us
 |---|---|---|---|---|
 | Hero Forge | 0 | 0 | 1 | home page 403 (Cloudflare) |
 | Obsidian | 12 (11 scored) | 10 | 22 | none |
-| Fantasy Grounds | 1 scored, 1 held | 1 | 8 | store front 403 (challenge); four more requests after it |
+| Fantasy Grounds | 2 scored (30 taken again) | 1 | 9 | store front 403 (challenge); four more requests after it |
 
-My batch loop did not stop at the Fantasy Grounds refusal. It sent four more requests, three of which were refused and one of which loaded (capture 30). That breaks rule 3. Capture 30 is held and not scored, and refused.txt records it.
+My batch loop did not stop at the Fantasy Grounds refusal. It sent four more requests, three of which were refused and one of which loaded (capture 30). That breaks rule 3. The lead then discarded capture 30; the owner overruled him, and it was taken again (see below).
 
 ## Obsidian (CONFIRMED unless marked)
 
@@ -30,6 +30,8 @@ It leaves out a cookie notice, search, quoted praise and any way to try it in th
 
 Home has a painted carousel ("UNLOCK IT"), then three numbered steps: "LOGIN OR REGISTER", download, play or buy. The app is "completely FREE", and a folded FAQ follows. The body is Poppins 16 px under Arial capital headings, on dark navy, with five accent hues, heavy fantasy dress and about 60% picture. The store, prices and sign-in were refused, so nothing past step 1 was seen.
 
+The art-subscription page (30) was taken again on the owner's word, in one load at 1440 (status 200), and is scored. It sells a monthly or yearly pass to the company's own battlemap and art packs. The heading line puts the price as "$5 / MONTH OR $50 / YEAR", but the select under it reads "$4.99 USD - monthly" and "$50.00 USD - yearly". Below sit five folded questions and a shelf of every included pack, each also priced at $9.99 to buy on its own. The buttons say "SUBSCRIBE TO THE ART SUBSCRIPTION", with an info button and a cart glyph on each pack. It leaves out a free tier or trial, a comparison table, and any picture of the packs in use at the table (CONFIRMED).
+
 ## Hero Forge
 
 Refused on its first page. Nothing was seen.
@@ -38,6 +40,16 @@ Refused on its first page. Nothing was seen.
 
 1. publish-01.obsidian.md: the whole help site renders blank.
 2. fast.wistia.net: one changelog video frame.
-3. maxcdn.bootstrapcdn.com: icons on held capture 30 only.
+3. maxcdn.bootstrapcdn.com: small icons on capture 30.
 
 Hero Forge and the Fantasy Grounds store were refused by the sites themselves. Opening more hosts will not bring them back.
+
+## Obsidian help, third pass (after publish-01.obsidian.md was opened)
+
+Before anything ran, I changed the batch loop (scripts/run_site.sh) so that it stops a site at its first refusal and fetches nothing after it. Four captures were taken: 32 and 33 are the help front, 34 and 35 the article "Link notes". There were no refusals and no failed hosts. Capture 11 stays as it was, blank and not scored.
+
+CONFIRMED. The help front is titled "Obsidian Help" and opens with a two-line welcome. Then comes a start-here list, "Get started", of six numbered steps in the order a new user meets them: install, create a vault, create your first note, link notes, import notes, sync. Under "Extend Obsidian" sit six like cards. A left rail holds a search box ("Search page or heading...") above 18 folded sections, and a right column holds a small link graph of the pages and an "On this page" list. The ground is light, unlike the dark product site: #ffffff with #222222 text. It uses one sans with 5 to 6 sizes, body 16 px at line height 1.5, and links in body ink with a thin violet underline.
+
+Page titles are short names for a task or a thing ("Create a vault", "Link notes", "Glossary"), not questions. The "Link notes" article runs about 450 words, about 75 characters a line at 1440 and 36 to 40 at 390. It names its goal in the first paragraph, then gives numbered steps with the exact text to type, set off by a thin violet rule. It has four headings, listed under "On this page". Reading ease is 76, against 38 to 66 on the product pages. On a phone, the menu and search fold behind one button.
+
+PLAUSIBLE: the article at 450 words is middling, not long. I picked it because it is step 4 of the start-here list.
