@@ -31,6 +31,7 @@ const CLAIMS_A_SERVER_RUN = /\bservers?\b|while you are away|while you're away|w
 describe('P10: the living realm is sold as the code runs it', () => {
   it('Pricing says time has passed when you come back, and names no server', () => {
     expect(pricingPage.band2.serviceLine).toBe(PRICING_LIVING);
+    // anchored: the line above holds the sentence to its exact words
     expect(pricingPage.band2.serviceLine).not.toMatch(CLAIMS_A_SERVER_RUN);
   });
 
@@ -39,6 +40,7 @@ describe('P10: the living realm is sold as the code runs it', () => {
     const autonomous = time.options.find(([value]) => value === 'autonomous');
     expect(autonomous[2]).toBe(AUTONOMOUS_LINE);
     for (const [value, , description] of time.options) {
+      // anchored: the Autonomous option is found and held exactly above
       expect(description, value).not.toMatch(CLAIMS_A_SERVER_RUN);
     }
   });

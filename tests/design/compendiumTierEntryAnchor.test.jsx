@@ -28,6 +28,7 @@ describe('P19: a tier entry lands on its own row', () => {
       expect(el, entry.id).toBeTruthy();
       expect(el.textContent, entry.id).toContain(entry.term);
       for (const other of TIER_ENTRIES) {
+        // anchored: the row is found and shown to contain its own term above
         if (other !== entry) expect(el.textContent, `${entry.id} names only its own tier`).not.toContain(`${other.term}\n`);
       }
     }

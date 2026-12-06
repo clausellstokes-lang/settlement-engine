@@ -33,6 +33,7 @@ describe('P34: the hub’s way back', () => {
     const back = await screen.findByRole('button', { name: en.gallery.backToList });
     expect(back.textContent).toBe(en.gallery.backToList);
     expect(screen.queryByText(/Full gallery/)).toBeNull();
+    // anchored: the back link is found by its words two lines above
     expect(document.body.textContent).not.toMatch(/[←→]/);
   });
 });

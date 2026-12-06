@@ -27,6 +27,7 @@ describe('P38: the Compendium says "Thorpe"', () => {
   it('the Tiers table names the smallest size "Thorpe"', () => {
     const { container } = render(<TiersTab />);
     expect(container.querySelector('#tier-thorp').textContent.startsWith(SIZE_LABEL.thorp)).toBe(true);
+    // anchored: the row is shown to start with Thorpe on the line above
     expect(container.textContent).not.toMatch(BARE);
   });
 
@@ -38,10 +39,12 @@ describe('P38: the Compendium says "Thorpe"', () => {
   it('the A–Z index and the institution cards print no bare "Thorp"', () => {
     const az = render(<AtoZIndex onNavigate={() => {}} />);
     expect(az.container.textContent).toContain('Thorpe');
+    // anchored: the index is shown to contain Thorpe on the line above
     expect(az.container.textContent).not.toMatch(BARE);
     cleanup();
     const inst = render(<InstitutionsTab config={{}} search="" />);
     expect(inst.container.textContent).toMatch(/Size:\s*Thorpe/);
+    // anchored: the cards are shown to print Size: Thorpe on the line above
     expect(inst.container.textContent).not.toMatch(BARE);
   });
 });
