@@ -57,3 +57,21 @@ The full re-cast list of the lane (DOORS 5 and DOORS 9): `tests/components/chart
 `tests/helpers/doorSites/works.js`: 11 rows, one per file under `src/` that DOORS 5 or DOORS 9 changed to ask the registry (the lane's `src/` diff from 1cdf6128 is 12 files; the twelfth, `src/copy/en.js`, asks nothing: Part 3 of DOORS 5's two words). Checked by a script that reads the table and greps `src/` — CONFIRMED:
 - Rule 1 (every row's file calls `doorClosed(` or mounts the door): 11 of 11 hold; every row's `cure` is one of the four, its `doors` registry names, its `what` non-empty; no file twice.
 - Rule 2 (every file under `src/` that asks or mounts is a row or one of DOORS 1's mounts): 16 files ask or mount on this branch (the registry and the door excluded); 11 are this table's rows, 3 are DOORS 1's mounts (`src/AppViews.jsx`, `src/components/CompendiumPanel.jsx`, `src/components/GalleryPage.jsx`), and 2 are DOORS 1's own first build (`src/App.jsx`, pinned by DOORS 1's walker; `src/hooks/useGalleryPageState.js`), which are DOORS 1's to table, not this lane's. No mark exists on this branch.
+
+## PART 5, THE PICTURES — TAKEN (2026-12-06T23:02Z)
+Local dev server (vite), signed in by the app's mock auth (its mock-auth record seeded in the browser's storage, premium tier, so the Surveyor's door shows), two towns generated and saved in the local library, one canonized. Playwright, deviceScaleFactor 2, JPEG, each under 300 KB. In `docs/chair/2026-12-05/sixteenth/doors/pictures/works/`, each at `-1440` (1440 x 900) and `-390` (390 x 844):
+
+| picture | what it shows | measured (CONFIRMED, read from the page) |
+|---|---|---|
+| `workshop-opens-build` | the workshop as the one door opens it on a Build prompt; also the Build stage's scope row | Build's tab selected; NO scope row; panel 360 px (phone 358) |
+| `content-stage` | a Content prompt lands on the custom-content door inside the panel | see below |
+| `run-stage` | a Run prompt lands on the realm door inside the panel | see below |
+| `canon-rail` | a canon town's next-action rail | leads with "Apply your first event"; no Realm step |
+| `link-neighbour-card` | the link-a-neighbour card in edit mode | no tab row (0 tablists); its "Link as Neighbour" list |
+
+THE DOOR INSIDE THE WORKSHOP'S PANEL:
+- 1440 x 900: panel 360 px wide, 326 px inside its padding; the door is 326 px wide; the lettering is 56 px and runs 364 px, so it SPILLS 54 px past the door's right edge: "development" is CLIPPED at the panel's edge and the panel SCROLLS SIDEWAYS. DOES NOT FIT.
+- 390 x 844: panel 358 px, 324 px inside; the lettering is 30 px, runs 194 px, fits, nothing scrolls. FITS.
+- Cause, measured from the source: the door sizes its lettering by the VIEWPORT (`UnderDevelopment.jsx`: `fontSize: 'clamp(30px, 7vw, 56px)'`), not by its container, and takes no size from its mount (props `door`, `page`). The cure belongs to the door component, which is not this seat's file (a container-relative size, e.g. container query units, would fit any mount). Not worked around here. FOR THE CHAIR TO RULE.
+- The opening without a named stage (Part 1) is not pictured: in the product the workshop is opened only by a routed prompt that names a stage, so that entry is reached only by its tests.
+- Seen in passing (not this seat's): on the phone the door's composer sits under the bottom navigation bar, so a tap on its send glyph at that spot lands on the bar (the picture script sent by a DOM click). PLAUSIBLE as a defect; not measured further.
