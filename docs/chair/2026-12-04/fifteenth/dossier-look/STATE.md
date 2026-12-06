@@ -23,7 +23,44 @@ as the predecessor said. presumedThings.walker alone: red on exactly the three f
   file: 31 green.
 - At the switch: the live tab's row leaves, so the pin reds by design; the switch's own commit re-reasons these rows.
 
-## Next: MIRROR ROWS 2 (the machine-made signs on the twin), then 3 (the site study), 4 (gates), the report.
+## MIRROR ROWS 2, the machine-made signs (CONFIRMED, commit 71d859f9cc), on the twin only; EconomicsTab.jsx not edited
+Each a named PENDING item in `tests/ui/economicsLedgerProves.test.jsx` (no matcher loosened); the owner may veto each.
+| Old (live tab, kept) | New (twin) | 60-birth corpus, owner / players, before -> after |
+|---|---|---|
+| "✓ Running", "✓ Productive (N)" | "Running", "Productive (N)" | ✓ 235 / 235 -> 0 / 0 |
+| "○ Operational" | "Operational" | ○ 368 / 334 -> 0 / 0 |
+| "↔ Trade with neighbours" | "Trade with neighbours" | 0 / 0 (campaign towns only) |
+| "Contributes to X - N% of income" | "Contributes to X, N% of income" | 120 / 119 lines re-punctuated |
+| "Produced locally": "Grain", "Furs And Pelts" (display capitals) | "grain", "Furs and pelts" (the catalogue's case) | 521 / 521 items |
+- The capitals were the display's: the twin, like the live tab, set `text-transform: capitalize` (`.lk-ledger-cap`); the
+  roll's items no longer carry the class. The class stays on the head's "Trade" value, Live trade flow's Inbound/Outbound
+  and the custom chains' nodes (not named in the ruling).
+- Mutants red: the dash, the capitalising class and one glyph put back each red the fixture towns' words guard
+  (`"-": live 6, ledger 8`; `"○": live 0, ledger 15`; `case: 17 roll item(s) forced to title case`); restored byte for byte.
+  The proving file whole: 13 green. organicSamples and dossierDeviceCeilings: 6 green.
+- Re-minted: `look-f2-economics-city` (103,957 -> 103,485 B) and `-players-city` (102,164 -> 101,696 B): ✓ 9 -> 0,
+  ○ 15 / 14 -> 0, the dash 2 -> 0, 17 goods in the catalogue's case. The two thorp F2 pages, the five approved and the 24
+  look pages: byte-identical (sha256 of all 36 checked).
+- No line of EconomicsLedger.jsx moved (371 lines before and after): its two proseNumerics baseline rows stay at line 213
+  (`{incomeEntry.percentage}`); the baseline is not touched.
+- NAMED, NOT CHANGED (60-birth corpus, every fold open, owner / players): the italic closing paragraph after a block
+  (`.lk-ledger-desk`): 306 / 299, on 60 of 60 pages each; the sentence saying what its section holds ("Live movement on the
+  trade roads: …", campaign only): 0 / 0; Food security: 60 / 60 pages, 179 / 179 account rows, of them "imported" 35 / 35
+  and "by … provision" 5 / 5 as lower-case labels, the bare "+ N" 40 / 40. The "✦" of "✦ Magically Sustained" (ruled
+  data mark) 19 / 19, kept.
+
+## STOP (MIRROR ROWS 2, one item): "← imported from · → exported to" -> "imported from · exported to" is HELD
+The arrows are not only in the key: each neighbour row prints them as marks ("**Partner** ← wool, salt → cloth"; live
+EconomicsTab.jsx 538-539, the twin 166-167), and the key line is their key. By the ruling's letter the key loses its
+arrows while the rows keep theirs: marks with no key, against the roadmap's device 8 ("the key printed where the mark is
+used"). Dropping the rows' arrows too leaves imports and exports untold apart unless the rows take words, and the
+roadmap's section 5 and the brief refuse any new sentence. The key line stands at today's form (only the "↔" picture went).
+The block prints on 0 of 120 corpus pages and on none of the four F2 sample pages (campaign towns only).
+To rule: (A) keep "←"/"→" as marks in the rows and in the key (device 8; the seat's recommendation); (B) the rows carry
+the key's own words in place of the marks, e.g. "**Partner**: imported from them wool, salt; exported to them cloth"
+(new words: needs the owner's veto list); (C) the letter, arrows kept in the rows with no key (refused by device 8).
+
+## Next: on the chair's ruling of the STOP, finish item 2's last line; then MIRROR ROWS 3 (the site study), 4 (gates), the report.
 
 ---
 
