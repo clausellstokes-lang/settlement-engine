@@ -37,11 +37,17 @@ import {
 import {
   criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc, criminalIncomeLabelFlags, criminalIncomeRowUnlabelled,
 } from '../../src/domain/criminalIncome.js';
+import { INCOME_ROW_KEYS_READ } from '../../src/domain/display/printedFigures.js';
 
 const json = (v) => JSON.parse(JSON.stringify(v));
 const GUILD = "Thieves' Guild Revenue";
-/** A born row as a players' page carries it: no figure but its printed share (FIGURES, the AMEND of 2026-12-06, unit 2). */
-const asPrinted = (row) => ({ ...row, weight: undefined });
+/**
+ * A born row as a players' page carries it: no figure but its printed share (FIGURES, the AMEND of 2026-12-06, unit 2), and
+ * only the keys a players' reader reads, each as born (FIGURES unit 6e: `INCOME_ROW_KEYS_READ`); every other key leaves.
+ */
+const asPrinted = (row) => Object.fromEntries(Object.entries(row).filter(([k]) => Object.hasOwn(INCOME_ROW_KEYS_READ, k)));
+/** The keys the rows carry that no players' reader reads: each must be absent from a players' page. */
+const keysLeft = (rows) => rows.flatMap((r) => Object.keys(r).filter((k) => !Object.hasOwn(INCOME_ROW_KEYS_READ, k)));
 /** A row without its figure (FIGURES: a players' page prints each row's share of the rows it prints). */
 const figureless = (row) => ({ ...asPrinted(row), percentage: undefined });
 /** The shares the players' page prints on the found towns, as measured on the figures lane (they sum to 100). */
@@ -94,6 +100,7 @@ describe('LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader\'s o
       expect(JSON.stringify(page)).not.toContain(GUILD);
       // every row left is a born row; its figure is its share of the rows the page prints (FIGURES, the fifteenth chair's ARM P)
       expect(page.economicState.incomeSources.map(figureless)).toEqual(born.economicState.incomeSources.filter(r => r.source !== GUILD).map(figureless));
+      expect(keysLeft(page.economicState.incomeSources)).toEqual([]);
       expect(page.economicState.incomeSources.map(r => r.percentage)).toEqual(SHARES_8279);
     }
   });
@@ -102,6 +109,10 @@ describe('LL-12 on the found town: r2-8279 (metropolis Eldfoss), the reader\'s o
     const page = readerPage(liveRow(born, [...openedHouses(born), BLOCK_OPEN]));
     expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources.map(asPrinted));
     expect(readerPage(snapshotRow(born, [...openedHouses(born), BLOCK_OPEN])).economicState.incomeSources).toEqual(born.economicState.incomeSources.map(asPrinted));
+    expect(keysLeft(born.economicState.incomeSources).length).toBeGreaterThan(0);
+    // anchored: the line above shows the born rows carry keys no players' reader reads; each is absent from the page
+    expect(keysLeft(page.economicState.incomeSources)).toEqual([]);
+    expect(keysLeft(readerPage(snapshotRow(born, [...openedHouses(born), BLOCK_OPEN])).economicState.incomeSources)).toEqual([]);
     // 6i (b): the houses opened and the capture reading left closed, the row stays withheld (it quotes the hidden share)
     expect(crimRow(born)?.source).toBe(GUILD);
     // anchored: the line above shows the row born in this town
@@ -242,6 +253,7 @@ describe('6i (a) on the found town: r2-11 (metropolis), the DM opens "Undergroun
       expect(JSON.stringify(page)).not.toContain('guild-organised fencing'); // anchored: the born row above holds it
       // every row left is a born row; its figure is its share of the rows the page prints (FIGURES, the fifteenth chair's ARM P)
       expect(page.economicState.incomeSources.map(figureless)).toEqual(born.economicState.incomeSources.filter(r => !r.isCriminal).map(figureless));
+      expect(keysLeft(page.economicState.incomeSources)).toEqual([]);
       expect(page.economicState.incomeSources.map(r => r.percentage)).toEqual(SHARES_R2_11);
     }
   });
@@ -249,8 +261,12 @@ describe('6i (a) on the found town: r2-11 (metropolis), the DM opens "Undergroun
   it('the guild opened beside the market: the shown houses give the row\'s label, and it is served exactly as born', () => {
     const page = readerPage(liveRow(born, [...open('underground-city', 'assassins-guild'), BLOCK_OPEN]));
     expect(page.economicState.incomeSources).toEqual(born.economicState.incomeSources.map(asPrinted));
+    expect(keysLeft(born.economicState.incomeSources).length).toBeGreaterThan(0);
+    // anchored: the line above shows the born rows carry keys no players' reader reads; each is absent from the page
+    expect(keysLeft(page.economicState.incomeSources)).toEqual([]);
     // every house and the capture reading opened: as born
     expect(readerPage(liveRow(born, [...openedHouses(born), BLOCK_OPEN])).economicState.incomeSources).toEqual(born.economicState.incomeSources.map(asPrinted));
+    expect(keysLeft(readerPage(liveRow(born, [...openedHouses(born), BLOCK_OPEN])).economicState.incomeSources)).toEqual([]);
   });
 });
 

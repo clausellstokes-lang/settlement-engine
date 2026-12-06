@@ -30,7 +30,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { atRestDossier } from '../../src/lib/gallery.js';
 import { applyVeil, CARD_KINDS, defaultVeilFor, isHideable, isVeiled, projectShareVeil, resolveVeil, toggleVeilDelta, veilChronicle, veilGroupingsOf, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { exportsAsPrinted } from '../../src/domain/display/tradeListDisplay.js';
-import { sharesOfPrinted, withPrintedFigures } from '../../src/domain/display/printedFigures.js';
+import { INCOME_ROW_KEYS_READ, sharesOfPrinted, withPrintedFigures } from '../../src/domain/display/printedFigures.js';
 import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../../src/domain/factions/powerBands.js';
 import { incomeMixPoolKey } from '../../src/domain/display/stateProse/economyStateProse.js';
 import { governingSharePoolKey } from '../../src/domain/display/stateProse/powerStateProse.js';
@@ -319,6 +319,7 @@ describe('every players\' record of the corpus', () => {
     // The powerLabel exception falls on the day births write the word after their last power write.
     const bad = [];
     let whole = 0;
+    let leaving = 0;
     for (const { seed, s } of TOWNS) { // seed-loop: collected
       const page = atRestDossier(row(seed, s, s)).settlement;
       if (incomeOf(page).length !== incomeOf(s).length || powersOf(page).length !== powersOf(s).length) continue;
@@ -328,14 +329,18 @@ describe('every players\' record of the corpus', () => {
       const strip = (rows) => rows.map(({ powerLabel, ...rest }) => rest);
       const base = projectShareVeil(toPublicSafe(s), writeShareVeil({}, []));
       // the AMEND of 2026-12-06: a players' row carries no figure but its printed share, so the stored row is read without the
-      // one figure it was born with besides it (tests/security/playersRowsCarryOnlyPrintedShare.test.js)
-      const asPrinted = (rows) => rows.map(({ weight, ...rest }) => rest);
+      // one figure it was born with besides it (tests/security/playersRowsCarryOnlyPrintedShare.test.js); and FIGURES unit 6e: it
+      // carries only the keys a players' reader reads, each as stored (`INCOME_ROW_KEYS_READ`), and every other key is absent
+      const asPrinted = (rows) => rows.map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => Object.hasOwn(INCOME_ROW_KEYS_READ, k))));
       if (JSON.stringify(incomeOf(page)) !== JSON.stringify(asPrinted(incomeOf(s).filter((r) => incomeOf(page).some((p) => p.source === r.source))))) bad.push(`${seed}: income`);
+      if (incomeOf(page).some((r) => Object.keys(r).some((k) => !Object.hasOwn(INCOME_ROW_KEYS_READ, k)))) bad.push(`${seed}: an income key no players' reader reads`);
+      if (incomeOf(s).some((r) => Object.keys(r).some((k) => !Object.hasOwn(INCOME_ROW_KEYS_READ, k)))) leaving += 1;
       if (JSON.stringify(strip(powersOf(page)).map((f) => f.power)) !== JSON.stringify(strip(powersOf(s)).map((f) => f.power))) bad.push(`${seed}: powers`);
       if (JSON.stringify({ ...base, powerStructure: { ...base.powerStructure, factions: strip(powersOf(base)) } })
         !== JSON.stringify({ ...page, powerStructure: { ...page.powerStructure, factions: strip(powersOf(page)) } })) bad.push(`${seed}: another field moved`);
     }
     expect(whole).toBeGreaterThan(10);
+    expect(leaving, 'stored records whose income rows carry a key no players\' reader reads (the absence bites on them)').toBeGreaterThan(0);
     expect(bad).toEqual([]);
   }, 600000);
 
