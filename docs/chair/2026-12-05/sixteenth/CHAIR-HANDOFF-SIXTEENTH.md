@@ -1195,3 +1195,21 @@ with the background retained? What are your thoughts?"
   painting, at 1440 and 390, with boards for him beside today's page and the sheet. The grammar's builder was told
   to keep the ground as one separable block; its other devices do not change. DECISION 6 IS NOT AMENDED AGAIN UNTIL
   HE HAS SEEN THE BOARDS: the sheet stands in the files, and samples 2 to 6 wait for his look at the ground.
+
+### The eighth round, his order on a card's repeats (08:17 UTC on 2026-12-06)
+
+His words, whole, on the picture of the one voice: "Take celer for example you have his quote and his name twice on
+his card, remove that redundancy".
+
+- **U-10 HIS ORDER.** On a person's own card the name under the quote does not print: the card's head already
+  names the speaker. This was the chair's amendment of W-44, waiting on his veto; it is now his order and waits on
+  nothing. A quote spoken by anyone else keeps its byline. DOSSIER-LOOK 6 does it first (its unit 2) and reports
+  `ONE NAME <sha>`.
+- **THE CHAIR READS A RULE IN "for example": A CARD SAYS A THING ONCE.** The same card shows a second repeat: its
+  head says "first of Merchant Guilds" and its STANDING row says "first of Merchant Guilds, the strongest power
+  here". Measured before built: DOSSIER-LOOK 6 counts every kind of repeat inside one card on every look page (city
+  and thorp), one real example each, with the smallest cure old beside new and any new word marked. The chair rules
+  on that table and shows him the result; nothing but the byline is built before that.
+- **THE LIVE PAGE.** The same seat says where the live product prints that byline on a person's own card (the
+  People tab, the Table View, the PDF and the Player Book, the export, the brief). The order is carried to the live
+  page by another lane once that table is in; the look's builder changes nothing outside the look.
