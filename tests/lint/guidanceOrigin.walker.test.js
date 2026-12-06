@@ -82,7 +82,6 @@ function hostAsksTheRoute(componentName) {
 
 /** Registered host → its file. Named rather than discovered, so a moved host reds. */
 const HOST_PATHS = {
-  FirstDossierCallouts: 'src/components/dossier/FirstDossierCallouts.jsx',
   PostGenCoach: 'src/components/PostGenCoach.jsx',
   WelcomeBackCard: 'src/components/home/WelcomeBackCard.jsx',
   HelpPopover: 'src/components/compendium/HelpPopover.jsx',
@@ -259,7 +258,9 @@ describe('the shell mounts no host that cannot say which page it is on', () => {
       asking,
       'a host began (or stopped) evaluating registry eligibility. One that evaluates MUST'
       + ' pass a route, or it is the PostGenCoach defect again under a new name.',
-    ).toEqual(['FirstDossierCallouts', 'PostGenCoach']);
+    // The first-dossier teaching band was the other one; it is removed (site defects T,
+    // 2026-12-06), so the coach is the one host left that evaluates eligibility.
+    ).toEqual(['PostGenCoach']);
   });
 
   it('the detector discriminates (executed control)', () => {

@@ -296,17 +296,13 @@ describe('PostGenCoach — the page of origin (ODQ §934.29)', () => {
     expect(container.firstChild).toBeNull();
   });
 
-  it('THE BUDGET — a signed-in newborn sees the callouts band first, the coach after', () => {
+  it('THE BUDGET — a signed-in newborn sees the coach at once: no teaching band outranks it', () => {
+    // The first-dossier teaching band that held the coach back (60 to 50) is removed (site
+    // defects T, 2026-12-06); a first dossier opens with no teaching card, so nothing on
+    // /create outranks the coach for a signed-in newborn.
     useStore.__set({ canSave: () => true, auth: { tier: 'free' }, savedSettlements: [] });
-    const blocked = render(<PostGenCoach />);
-    expect(
-      blocked.container.firstChild,
-      'the coach stacked beside the higher-priority first-dossier teaching band',
-    ).toBeNull();
-    cleanup();
-    localStorage.setItem('sf:guidance:dossier_first_callouts', '1');
-    const freed = render(<PostGenCoach />);
-    expect(freed.container.firstChild, 'the coach never arrived after the band was closed').not.toBeNull();
+    const shown = render(<PostGenCoach />);
+    expect(shown.container.firstChild, 'the coach did not arrive on a signed-in newborn\'s first dossier').not.toBeNull();
   });
 });
 
