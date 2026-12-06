@@ -11,6 +11,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({ open: null, nav: [] }));
 
@@ -46,8 +47,8 @@ afterEach(cleanup);
 describe('the Living World tab, the Realm closed', () => {
   test('the two Realm buttons are withheld, the mark stands under the head and after the rung', () => {
     const { container } = render(<LivingWorldTab />);
-    expect(buttons(container)).not.toContain('See the Realm');
-    expect(buttons(container)).not.toContain(t('valueLadder.rungs.simulates.cta'));
+    expectAbsentWithAnchor(buttons(container), 'See the Realm', t('valueLadder.rungs.tries.cta'), 'the Guide button');
+    expectAbsentWithAnchor(buttons(container), t('valueLadder.rungs.simulates.cta'), t('valueLadder.rungs.tries.cta'), 'the rung button');
     // the other rungs keep their buttons
     expect(buttons(container)).toContain(t('valueLadder.rungs.tries.cta'));
     expect(buttons(container)).toContain(t('valueLadder.rungs.saves.cta'));
@@ -70,7 +71,7 @@ describe('the Living World tab, the Realm closed', () => {
     H.open = [DOOR.REALM];
     const { container, getByText } = render(<LivingWorldTab />);
     expect(marks(container).length).toBe(0);
-    expect(container.textContent).not.toContain('Under development');
+    expectAbsentWithAnchor(container.textContent, 'Under development', 'See the Realm', 'the opened tab');
     fireEvent.click(getByText('See the Realm'));
     fireEvent.click(getByText(t('valueLadder.rungs.simulates.cta')));
     expect(H.nav).toEqual(['realm', 'realm']);

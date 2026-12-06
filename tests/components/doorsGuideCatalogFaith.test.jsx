@@ -44,11 +44,14 @@ describe('the Magic & Religion tab, the doors closed', () => {
     expect(marks(container).length).toBe(1);
   });
 
-  test.each([[[DOOR.CUSTOM_CONTENT]], [[DOOR.REALM]]])('one door opened alone (%j): the mark stays', (names) => {
-    H.open = names;
-    const { container } = render(<ArcaneTab />);
-    expect(entryP(container).textContent).toBe(`${ENTRY}${M}`);
-    expect(marks(container).length).toBe(1);
+  test('either door opened alone: the mark stays', () => {
+    for (const names of [[DOOR.CUSTOM_CONTENT], [DOOR.REALM]]) {
+      H.open = names;
+      const { container } = render(<ArcaneTab />);
+      expect(entryP(container).textContent, names[0]).toBe(`${ENTRY}${M}`);
+      expect(marks(container).length, names[0]).toBe(1);
+      cleanup();
+    }
   });
 });
 

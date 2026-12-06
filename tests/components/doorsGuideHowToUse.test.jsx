@@ -15,6 +15,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({ open: null }));
 
@@ -70,7 +71,7 @@ describe('the Guide, the doors closed', () => {
     expect(SHARE_ENTRY_SENTENCES).toContain(CANON);
     expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
     expect(shareEntry(container).querySelector('[data-under-development-mark]')).toBeNull();
-    expect(container.textContent).not.toContain('World Clock before sharing');
+    expectAbsentWithAnchor(container.textContent, 'World Clock before sharing', CANON, 'the sharing entry');
     // rows 44, 46: directly under each heading, as its own line
     for (const [tag, text] of [['h3', 'World Map'], ['h2', 'The Living World']]) {
       const m = heading(container, tag, text).nextElementSibling;
@@ -87,7 +88,7 @@ describe('the Guide, the doors opened by the double', () => {
     H.open = [DOOR.REALM, DOOR.CUSTOM_CONTENT];
     const { container } = render(<HowToUse />);
     expect(marks(container).length).toBe(0);
-    expect(container.textContent).not.toContain(M);
+    expectAbsentWithAnchor(container.textContent, M, 'My Custom Content', 'the opened Guide');
     const a = container.querySelector('a[href="/compendium?mode=custom"]');
     expect(a?.textContent).toBe('My Custom Content');
     expect(a.parentElement.textContent).toContain('presets under My Custom Content. Custom items appear');

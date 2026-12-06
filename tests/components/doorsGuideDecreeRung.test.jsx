@@ -14,6 +14,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({ open: null }));
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
@@ -68,8 +69,8 @@ describe('the edit-mode shell, the Realm closed', () => {
     expect(page).not.toBeNull();
     expect(page.querySelector('[data-testid="decree-registry-rewind"]')).not.toBeNull();
     expect(page.querySelector(RUNG)).toBeNull();
-    expect(page.textContent).not.toContain(CTA);
-    expect(page.textContent).not.toContain(HINT);
+    expectAbsentWithAnchor(page.textContent, CTA, 'Decrees', 'the rung CTA');
+    expectAbsentWithAnchor(page.textContent, HINT, 'Decrees', 'the rung hint');
   });
 });
 

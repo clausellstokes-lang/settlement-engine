@@ -17,6 +17,7 @@
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const H = vi.hoisted(() => ({ open: null, dropDisabled: false }));
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
@@ -76,7 +77,7 @@ describe('the share dialog names Mark Canon, the act its gate reads (doors close
     expect(DRAFT.phase).toBe('draft');
     const { container } = render(dialog(DRAFT));
     expect(note(container, LINE).textContent).toBe(`${LINE}${REST}`);
-    expect(container.textContent).not.toContain('World Clock');
+    expectAbsentWithAnchor(container.textContent, 'World Clock', LINE, 'the draft dialog');
     expect(container.querySelector('[data-under-development-mark]')).toBeNull();
     expect(exportButton().disabled).toBe(true);
   });
@@ -87,15 +88,14 @@ describe('the share dialog names Mark Canon, the act its gate reads (doors close
     rerender(dialog(CANON));
     expect(exportButton().disabled).toBe(false);
     expect(note(container, PUBLIC_LINE).textContent).toBe(`${PUBLIC_LINE}${REST}`);
-    expect(container.textContent).not.toContain(LINE);
+    expectAbsentWithAnchor(container.textContent, LINE, PUBLIC_LINE, 'the canon dialog');
   });
 
   test('the handler reached with the town a draft prints the Mark Canon error and publishes nothing', () => {
     H.dropDisabled = true;
     const { container } = render(dialog(DRAFT));
     fireEvent.click(exportButton());
-    expect(container.textContent).toContain(ERROR);
-    expect(container.textContent).not.toContain('World Clock');
+    expectAbsentWithAnchor(container.textContent, 'World Clock', ERROR, 'the error');
     expect(publish).not.toHaveBeenCalled();
   });
 });
