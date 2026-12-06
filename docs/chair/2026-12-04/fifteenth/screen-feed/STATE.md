@@ -24,9 +24,10 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
    - A second arm beside it, read in the realm snapshot alone ("the player export's realm snapshot names no hidden
      house and no hidden power; the owner's names each"): GREEN; with the export's call to the players' feed removed it
      reds on every hidden name of all 4 campaigns. CONFIRMED.
-   - The re-plant went in with the cure (b34e733), not in its own commit; told to the chair. The owner's-side mutant
-     for it is NOT shown: the command that planted it was refused by this session's permission check (its restore used
-     a command this repository forbids); the refusal stands, reported to the chair.
+   - The re-plant went in with the cure (b34e733), not in its own commit; told to the chair. The owner's-side mutant:
+     first refused by this session's permission check (its restore used a command this repository forbids); on the
+     chair's word (2026-12-06) shown with the restore by copy-back from a scratch copy. The snapshot keeps every line of
+     a tick but its first: both real-campaign arms red on `missing` (50 names), restored byte-identically. CONFIRMED.
 2. THE ABSOLUTE ASSERTION (`tests/security/playerFilesAtRest.test.js`, "absolute: …"): read off the owner's record,
    no house the page at rest withholds (by exact name) and no power stamped hidden (by real name) in the Player Book,
    the player export, the screen's player face or the player-safe brief; the owner's export holds each. The fixed set
@@ -42,7 +43,7 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
 
 ## Open, in order
 - THE FEED CENSUS with its count pin: written beside `(d)` as `(f)` in `tests/security/playerFilesAtRest.test.js`, NOT
-  committed: 12 rows over the players' surfaces; 3 through the leaf, 7 that read no feed text a players' audience sees
+  committed (its patch, saved: `census-f.patch` in this folder; on the chair's word it stays uncommitted until ruled): 12 rows over the players' surfaces; 3 through the leaf, 7 that read no feed text a players' audience sees
   (each with its reason checked in code), 2 not through the leaf, sent to the chair with executed plants, rulings awaited.
 - BYTES, MEASURED (2026-12-06 00:3x UTC; `vite build` at cc0d8157 and at this tree into scratch; gzip by node's
   zlib default), raw/gzip, cc0d8157 -> here. No stored budget reads any of these figures (the repository's size
@@ -64,5 +65,6 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
   | `tests/lint` | 35 red | the same 35 by name; none of their messages names a file of this lane |
   | the screen's ui tests (`tests/ui/dmScreenWizardNewsPrivacy.test.jsx`, `tests/ui/oracleRemoved.test.jsx`) | 3 passed | 3 passed |
   | the Letter's tests (`tests/domain/chroniclersLetter.test.js`, `tests/property/chroniclersLetterGolden.test.js`, `tests/components/chroniclersLetterSpanWords.test.jsx`, `tests/simulation/narrativeParity.test.js`) | 35 passed | 35 passed |
+- ROUTE (the chair, 2026-12-06): reports are this session's final output; public facts go here.
 - NEXT: the census, on the chair's rulings for its two rows; the ruling on the whole-file arm's shared-name shape; then
   `SCREEN-FEED BUILT <sha>` with the whole-file arm the only red, by name.
