@@ -60,17 +60,21 @@ function NotesPage({ n, labels, name }) {
   );
 }
 
-export default function LookNotes({ townId }) {
+export default function LookNotes({ townId, part }) {
   const town = TOWNS[townId];
   const n = notesOf(town.printed.notes);
   const labels = town.frame.labels;
   const name = town.printed.history.owner[0][0];
+  // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
+  const note = (
+    <SampleNote title={`S6 · Notes · ${name} (${townId}), the owner's page, a pipeline-born fixture town`}>
+      <p>The three sub-tabs of Notes, shown one after another on one page, each a block under its head; on the live page one shows at a time. Their words are this town's printed Notes runs. Frame words, read from the source and not from the runs: the heads “{labels.ai_notes}” and “{labels.chronicle}” (the sub-tab labels; DM Notes prints its own head, “{n.dm.label}”, the same words as its tab), and the two fields' placeholders (NotesTab.jsx; a placeholder is an attribute, so the runs do not hold it).</p>
+      <p>DM Notes: the field on feint rules, the live placeholder in it, and the hint line beneath the field, where the live page prints it. AI Notes: in slate instead of violet; its label, then the field, then the explanatory paragraph, then the hint, in the live order (the field sits between the label and the paragraph there). The Chronicle: empty on both towns, so its head and its one line; the line sits in the annals' body column, the margin beside it held open by layout only (no word is put there).</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`S6 ${townId}`}>
-      <SampleNote title={`S6 · Notes · ${name} (${townId}), the owner's page, a pipeline-born fixture town`}>
-        <p>The three sub-tabs of Notes, shown one after another on one page, each a block under its head; on the live page one shows at a time. Their words are this town's printed Notes runs. Frame words, read from the source and not from the runs: the heads “{labels.ai_notes}” and “{labels.chronicle}” (the sub-tab labels; DM Notes prints its own head, “{n.dm.label}”, the same words as its tab), and the two fields' placeholders (NotesTab.jsx; a placeholder is an attribute, so the runs do not hold it).</p>
-        <p>DM Notes: the field on feint rules, the live placeholder in it, and the hint line beneath the field, where the live page prints it. AI Notes: in slate instead of violet; its label, then the field, then the explanatory paragraph, then the hint, in the live order (the field sits between the label and the paragraph there). The Chronicle: empty on both towns, so its head and its one line; the line sits in the annals' body column, the margin beside it held open by layout only (no word is put there).</p>
-      </SampleNote>
       <NotesPage n={n} labels={labels} name={name} />
     </SampleSheet>
   );

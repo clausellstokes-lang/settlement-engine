@@ -20,22 +20,29 @@ import thorpLedger from '../towns/thorp.ledger.json';
  */
 const DIR = 'src/components/organic/samples/look';
 const sheets = (own) => Object.freeze(['src/styles/organicDevices.css', `${DIR}/look.css`, ...(own ? [`${DIR}/${own}`] : [])]);
-const look = (id, title, own, render) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact', stylesheet: sheets(own), render });
+// ORDER 1 ("no note on the page", the owner, 2026-12-06): a look page carries no note above the dossier. The note's words,
+// unchanged, are the sample's entry in the samples' index (tests/design/organicSamples.test.js :: buildIndex renders `note`).
+// `draw(part)` is the composition: part 'note' returns only the note; no part returns the page without it.
+const look = (id, title, own, draw) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact', stylesheet: sheets(own),
+  render: () => draw(), note: () => draw('note') });
 const TOWN = { city: 'the city', thorp: 'the thorp' };
 const both = (fn) => ['city', 'thorp'].map(fn);
 
 const LEDGER_TOWNS = { city: cityLedger, thorp: thorpLedger };
 const LEDGER_PROPS = { owner: { publicDossier: false, playerView: false, voices: 'owner' }, players: { publicDossier: true, playerView: true, voices: 'reader' } };
 /** An F2 page: the proving ledger as the dossier would draw it, with the sample's one note on what it changes, for the chair. */
-function F2Page({ townId, state }) {
+function F2Page({ townId, state, part }) {
   const rec = LEDGER_TOWNS[townId].states[state];
   const name = LEDGER_TOWNS[townId].states.owner.name;
   const { voices, ...props } = LEDGER_PROPS[state];
+  const note = (
+    <SampleNote title={`F2 · the proving Economics ledger · ${name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · unrouted`}>
+      <p>The ledger itself (src/components/organic/proving/EconomicsLedger.jsx), rendered from the town’s frozen record, first paint: a fold is open where the live section opens. Its words are the live tab’s less the named list in its guard (tests/ui/economicsLedgerProves.test.jsx): the fold arrows; the “%” once in the account’s head; the “*” on the imports the terrain cannot produce; the heads in sentence case; “† re-exported transit goods” for “Blue = re-exported transit goods”; the shadow share stated once; and (the chair’s MIRROR ROWS) no tick or ring beside a status word, no two-headed arrow before “Trade with neighbours”, a comma for the hyphen in “Contributes to …, N% of income”, the goods produced locally each with a capital first letter and the rest as the catalogue has it; and (the chair’s F2 SHOWN) Food security’s labels in sentence case with no colon, its unit once in the account’s head, no “+”. No total is printed under the shares.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`F2 S3 ${townId} ${state}`}>
-      <SampleNote title={`F2 · the proving Economics ledger · ${name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · unrouted`}>
-        <p>The ledger itself (src/components/organic/proving/EconomicsLedger.jsx), rendered from the town’s frozen record, first paint: a fold is open where the live section opens. Its words are the live tab’s less the named list in its guard (tests/ui/economicsLedgerProves.test.jsx): the fold arrows; the “%” once in the account’s head; the “*” on the imports the terrain cannot produce; the heads in sentence case; “† re-exported transit goods” for “Blue = re-exported transit goods”; the shadow share stated once; and (the chair’s MIRROR ROWS) no tick or ring beside a status word, no two-headed arrow before “Trade with neighbours”, a comma for the hyphen in “Contributes to …, N% of income”, the goods produced locally each with a capital first letter and the rest as the catalogue has it; and (the chair’s F2 SHOWN) Food security’s labels in sentence case with no colon, its unit once in the account’s head, no “+”. No total is printed under the shares.</p>
-      </SampleNote>
       <VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>
         <EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...props} />
       </VoicesAudience>
@@ -43,21 +50,22 @@ function F2Page({ townId, state }) {
   );
 }
 const f2 = (id, title, townId, state) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
-  stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css']), render: () => <F2Page townId={townId} state={state} /> });
+  stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css']), render: () => <F2Page townId={townId} state={state} />,
+  note: () => <F2Page townId={townId} state={state} part="note" /> });
 
 export const LOOK_SAMPLES = Object.freeze([
-  ...both((t) => look(`look-overview-${t}`, `Look S1 · the frame with Overview: ${TOWN[t]}`, null, () => <LookOverview townId={t} />)),
+  ...both((t) => look(`look-overview-${t}`, `Look S1 · the frame with Overview: ${TOWN[t]}`, null, (part) => <LookOverview townId={t} part={part} />)),
   ...both((t) => ['a', 'b', 'c'].map((f) => look(`look-institutions-${t}-${f}`, `Look S2 · Institutions, accent form ${f.toUpperCase()}: ${TOWN[t]}`,
-    'look-institutions.css', () => <LookInstitutions townId={t} form={f} />))).flat(),
-  ...both((t) => look(`look-economics-${t}`, `Look S3 · Economics, the owner's page: ${TOWN[t]}`, 'look-economics.css', () => <LookEconomics townId={t} state="owner" />)),
-  ...both((t) => look(`look-economics-players-${t}`, `Look S3 · Economics, the players' page (stamped): ${TOWN[t]}`, 'look-economics.css', () => <LookEconomics townId={t} state="players" />)),
-  ...both((t) => look(`look-history-${t}`, `Look S4 · History: ${TOWN[t]}`, 'look-history.css', () => <LookHistory townId={t} />)),
-  ...both((t) => look(`look-people-${t}`, `Look S5 · People: ${TOWN[t]}`, 'look-people.css', () => <LookPeople townId={t} />)),
-  ...both((t) => look(`look-notes-${t}`, `Look S6 · Notes: ${TOWN[t]}`, 'look-notes.css', () => <LookNotes townId={t} />)),
+    'look-institutions.css', (part) => <LookInstitutions townId={t} form={f} part={part} />))).flat(),
+  ...both((t) => look(`look-economics-${t}`, `Look S3 · Economics, the owner's page: ${TOWN[t]}`, 'look-economics.css', (part) => <LookEconomics townId={t} state="owner" part={part} />)),
+  ...both((t) => look(`look-economics-players-${t}`, `Look S3 · Economics, the players' page (stamped): ${TOWN[t]}`, 'look-economics.css', (part) => <LookEconomics townId={t} state="players" part={part} />)),
+  ...both((t) => look(`look-history-${t}`, `Look S4 · History: ${TOWN[t]}`, 'look-history.css', (part) => <LookHistory townId={t} part={part} />)),
+  ...both((t) => look(`look-people-${t}`, `Look S5 · People: ${TOWN[t]}`, 'look-people.css', (part) => <LookPeople townId={t} part={part} />)),
+  ...both((t) => look(`look-notes-${t}`, `Look S6 · Notes: ${TOWN[t]}`, 'look-notes.css', (part) => <LookNotes townId={t} part={part} />)),
   // FOUNDATION F1 (the chair's look, L1 to L4): new pages beside the ones the owner was shown, which stay as they are.
-  ...both((t) => look(`look-f1-overview-${t}`, `F1 · the frame with Overview (L4): ${TOWN[t]}`, null, () => <LookOverview townId={t} f1 />)),
-  ...both((t) => look(`look-f1-economics-${t}`, `F1 · Economics, the owner's page (L1, L2): ${TOWN[t]}`, 'look-economics.css', () => <LookEconomics townId={t} state="owner" f1 />)),
-  ...both((t) => look(`look-f1-history-${t}`, `F1 · History (L3): ${TOWN[t]}`, 'look-history.css', () => <LookHistory townId={t} f1 />)),
+  ...both((t) => look(`look-f1-overview-${t}`, `F1 · the frame with Overview (L4): ${TOWN[t]}`, null, (part) => <LookOverview townId={t} f1 part={part} />)),
+  ...both((t) => look(`look-f1-economics-${t}`, `F1 · Economics, the owner's page (L1, L2): ${TOWN[t]}`, 'look-economics.css', (part) => <LookEconomics townId={t} state="owner" f1 part={part} />)),
+  ...both((t) => look(`look-f1-history-${t}`, `F1 · History (L3): ${TOWN[t]}`, 'look-history.css', (part) => <LookHistory townId={t} f1 part={part} />)),
   // F2 (the proving Economics tab): the ledger itself, unrouted, on the frozen record of each town in each page state.
   ...both((t) => f2(`look-f2-economics-${t}`, `F2 · Economics, the proving ledger, the owner's page: ${TOWN[t]}`, t, 'owner')),
   ...both((t) => f2(`look-f2-economics-players-${t}`, `F2 · Economics, the proving ledger, the players' page (stamped): ${TOWN[t]}`, t, 'players')),

@@ -81,17 +81,21 @@ const FORM_NOTE = {
   c: 'C · a stripe kept only where the tab prints its key: on the houses with a status word, one colour, its key printed above the houses (the key repeats the status word; that repetition is the only word this form adds).',
 };
 
-export default function LookInstitutions({ townId, form = 'a' }) {
+export default function LookInstitutions({ townId, form = 'a', part }) {
   const town = TOWNS[townId];
   const t = institutionsOf(town.printed.institutions.ownerTree);
   const statuses = [...new Set([...t.houses, ...(t.fabric?.houses || [])].map((h) => h.status).filter(Boolean))];
   const n = t.houses.length + (t.fabric?.houses.length || 0);
+  // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
+  const note = (
+    <SampleNote title={`S2 · Institutions · ${town.record.name} (${townId}) · accent form ${form.toUpperCase()} of three · the owner's page`}>
+      <p>{FORM_NOTE[form]}</p>
+      <p>{n} houses, in the live order. The live tab prints one group label (“{t.fabric?.head || 'none'}”); the houses above it print none, so none is added. The forms: <a href={`./look-institutions-${townId}-a.html`}>A</a> · <a href={`./look-institutions-${townId}-b.html`}>B</a> · <a href={`./look-institutions-${townId}-c.html`}>C</a>.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`S2 ${townId} ${form}`}>
-      <SampleNote title={`S2 · Institutions · ${town.record.name} (${townId}) · accent form ${form.toUpperCase()} of three · the owner's page`}>
-        <p>{FORM_NOTE[form]}</p>
-        <p>{n} houses, in the live order. The live tab prints one group label (“{t.fabric?.head || 'none'}”); the houses above it print none, so none is added. The forms: <a href={`./look-institutions-${townId}-a.html`}>A</a> · <a href={`./look-institutions-${townId}-b.html`}>B</a> · <a href={`./look-institutions-${townId}-c.html`}>C</a>.</p>
-      </SampleNote>
       <LookPage main label={`${town.record.name}: Institutions`} className={`lk-inst lk-inst--${form}`}>
         <div className="lk-inst-head">
           {form === 'c' && statuses.length > 0 && (

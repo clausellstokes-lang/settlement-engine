@@ -153,37 +153,45 @@ export function timelineOf(strip, age) {
   return { from, to, points, legend: rest.slice(i) };
 }
 
-export default function LookHistory({ townId, f1 = false }) {
-  if (f1) return <LookHistoryF1 townId={townId} />;
+export default function LookHistory({ townId, f1 = false, part }) {
+  if (f1) return <LookHistoryF1 townId={townId} part={part} />;
   const town = TOWNS[townId];
   const h = historyOf(town.printed.history.owner, town.record.history);
   // The strip's words as it prints them: a figure and its "y" read as one label ("90y").
   const strip = (h.events?.strip || []).reduce((a, w) => (w === 'y' && a.length ? [...a.slice(0, -1), `${a[a.length - 1]}y`] : [...a, w]), []);
   const ranged = town.record.history.currentTensions.every((t) => Array.isArray(t.severity) && new Set(t.severity).size > 1);
   const hasQuote = h.tensions?.items.some((t) => t.quote);
+  // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
+  const note = (
+    <SampleNote title={`S4 · History · ${h.head.name} (${townId}), the owner's page, a pipeline-born fixture town`}>
+      <p>The page's words are this town's printed History (every fold open), in the live tab's order: the head, Current Tensions, Founding, Major Historical Events and its closing sentence. The live head is the same size as the Overview's identity band, so it is set as the sheet head.</p>
+      <p>Tensions are entries: the tension's name as the lead-in, its description one size smaller, {hasQuote ? 'the quotation and its speaker beneath, ' : ''}the parties as one comma line. {ranged ? 'No severity word prints, as on the live page (each tension holds more than one). ' : ''}Founding is a field list; its labels keep the live colon. Events are annals: the date and its era in the margin (folding in above the entry on a phone), the event's name as the head, its kind as the rubric word and its scale beside it.</p>
+      <p>Not drawn: the timeline strip above the events. Its words leave the page: {strip.map((w) => `“${w}”`).join(', ')}. The figures are those of the margin dates; the kind words are each event's rubric word; “Founded” and “Now” (the strip's two ends) have no place in the annals. The fold arrows (▲ ▼) are dropped, and the closed folds' lasting effects stay closed, as on the live page.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`S4 ${townId}`}>
-      <SampleNote title={`S4 · History · ${h.head.name} (${townId}), the owner's page, a pipeline-born fixture town`}>
-        <p>The page's words are this town's printed History (every fold open), in the live tab's order: the head, Current Tensions, Founding, Major Historical Events and its closing sentence. The live head is the same size as the Overview's identity band, so it is set as the sheet head.</p>
-        <p>Tensions are entries: the tension's name as the lead-in, its description one size smaller, {hasQuote ? 'the quotation and its speaker beneath, ' : ''}the parties as one comma line. {ranged ? 'No severity word prints, as on the live page (each tension holds more than one). ' : ''}Founding is a field list; its labels keep the live colon. Events are annals: the date and its era in the margin (folding in above the entry on a phone), the event's name as the head, its kind as the rubric word and its scale beside it.</p>
-        <p>Not drawn: the timeline strip above the events. Its words leave the page: {strip.map((w) => `“${w}”`).join(', ')}. The figures are those of the margin dates; the kind words are each event's rubric word; “Founded” and “Now” (the strip's two ends) have no place in the annals. The fold arrows (▲ ▼) are dropped, and the closed folds' lasting effects stay closed, as on the live page.</p>
-      </SampleNote>
       <HistoryPage h={h} />
     </SampleSheet>
   );
 }
 
 /** F1 · the chair's L3 on a new page beside S4 (the S4 pages stay as the owner was shown them). */
-function LookHistoryF1({ townId }) {
+function LookHistoryF1({ townId, part }) {
   const town = TOWNS[townId];
   const h = historyOf(town.printed.history.owner, town.record.history);
   const timeline = timelineOf(h.events?.strip, town.record.history.age);
+  // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
+  const note = (
+    <SampleNote title={`F1 · History · ${h.head.name} (${townId}), the owner's page, after the chair's look (L3); S4 beside it is unchanged`}>
+      <p>L3 · The live tab's timeline strip is kept, as one plain ruled line from its first word to its last with a tick and its age at each event (placed by the town's age, {town.record.history.age} years), no coloured squares. Its colour key's kind words stay beneath it as plain words until the owner rules on them.</p>
+      <p>Beside it: <a href={`./look-history-${townId}.html`}>S4 as the owner was shown it</a>.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`F1 S4 ${townId}`}>
-      <SampleNote title={`F1 · History · ${h.head.name} (${townId}), the owner's page, after the chair's look (L3); S4 beside it is unchanged`}>
-        <p>L3 · The live tab's timeline strip is kept, as one plain ruled line from its first word to its last with a tick and its age at each event (placed by the town's age, {town.record.history.age} years), no coloured squares. Its colour key's kind words stay beneath it as plain words until the owner rules on them.</p>
-        <p>Beside it: <a href={`./look-history-${townId}.html`}>S4 as the owner was shown it</a>.</p>
-      </SampleNote>
       <HistoryPage h={h} timeline={timeline} />
     </SampleSheet>
   );

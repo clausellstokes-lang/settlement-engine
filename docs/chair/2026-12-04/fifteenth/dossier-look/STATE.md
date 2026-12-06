@@ -1,3 +1,26 @@
+# DOSSIER-LOOK 5 (orders NO NOTE and THE SECTION LIST, the owner's words of 2026-12-06), from c6371b4457 (06:39 UTC)
+Reports go out as this session's final message. CONFIRMED = executed here. Sample pages only; nothing live moves.
+
+## Step 0 (CONFIRMED, 06:40-06:43 UTC, on c6371b4457)
+The proving file, the device tests, the mount walker, economyReadModelCoverage, organicLedgerTowns and organicSamples:
+6 files, 95 green (the predecessor's 5 files, 91, and organicSamples' 4). Nothing refutes the brief.
+
+## ORDER 1, NO NOTE ON THE PAGE (CONFIRMED; the commit that carries this line)
+- No look page carries the note above its dossier (S1 to S6, F1, F2: 28 pages). Each composition draws its note only as
+  `part="note"`; `samples/look/registry.jsx` gives every look sample a `note`, and `buildIndex` sets it, the same markup,
+  in that sample's entry of `docs/samples/organic-craft/index.html`, after its link. The forms' captions and labels below
+  a page (`lk-note`, `lk-note__form`) stay where they are. look.css is not touched (it is inlined in each page).
+- PROOF (`tools/no-note-proof.py c6371b4457`): 28 look pages, old bytes less the note's element equal the new bytes:
+  28 equal, 0 differ; each removed element is exactly the note in its index entry; the five approved pages identical
+  (sha256 c37a06e0..., e6804b5f..., c3fd1ed3..., 6be39afc..., f494fc3d...).
+- Tests that asserted the note: none asserted it by name (the drift guard pinned it only as bytes; the capture tool skips
+  `[data-look-note]`). NEW law in `tests/design/organicSamples.test.js`: no `lk-note` stands above a look page's dossier,
+  each look sample's note is its index entry, and the five approved screens carry none; RED FIRST on the old fixtures
+  ("look-overview-city: a note stands above the dossier"), green after the re-mint. tests/design whole: 21 files, 252
+  green (251 + 1); the proving file and its neighbours with organicPrimitives: 6 files, 98 green.
+
+---
+
 # DOSSIER-LOOK 4 (the seat that carries out MIRROR ROWS), from 20adb4b4d53c (2026-12-06 02:44 UTC)
 Reports go out as this session's final message (messages to the chair are refused). CONFIRMED = executed here.
 

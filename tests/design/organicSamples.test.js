@@ -84,14 +84,14 @@ function buildDoc(sample) {
 
 function buildIndex() {
   const rows = SAMPLES.map((s) =>
-    `    <li><a href="./${s.id}.html">${escapeHtml(s.title)}</a> <span class="reg">${s.register} register${s.field ? ' · field mode (dim)' : ''}</span></li>`,
+    `    <li><a href="./${s.id}.html">${escapeHtml(s.title)}</a> <span class="reg">${s.register} register${s.field ? ' · field mode (dim)' : ''}</span>${s.note ? renderToStaticMarkup(s.note()) : ''}</li>`,
   ).join('\n');
   return [
     '<!doctype html>',
     '<html lang="en">',
     '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
     '<title>THE ORGANIC CRAFT WAVE — sample set</title>',
-    "<style>body{font-family:Georgia,serif;background:#fbf5e6;color:#2c2210;max-width:44rem;margin:0 auto;padding:2rem 1.2rem;line-height:1.6;}h1{font-size:1.8rem;margin:0 0 .2em;}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:#6b5340;font-family:system-ui,sans-serif;}ul{list-style:none;padding:0;}li{padding:.6em 0;border-top:1px solid #e8d9b0;}a{color:#8b2e2e;font-size:1.15rem;text-decoration:underline;}.reg{display:block;font-size:.8rem;color:#6b5340;font-family:system-ui,sans-serif;}.note{font-size:.9rem;color:#6b5340;}</style>",
+    "<style>body{font-family:Georgia,serif;background:#fbf5e6;color:#2c2210;max-width:44rem;margin:0 auto;padding:2rem 1.2rem;line-height:1.6;}h1{font-size:1.8rem;margin:0 0 .2em;}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:#6b5340;font-family:system-ui,sans-serif;}ul{list-style:none;padding:0;}li{padding:.6em 0;border-top:1px solid #e8d9b0;}a{color:#8b2e2e;font-size:1.15rem;text-decoration:underline;}.reg{display:block;font-size:.8rem;color:#6b5340;font-family:system-ui,sans-serif;}.note{font-size:.9rem;color:#6b5340;}.lk-note{font-family:system-ui,sans-serif;font-size:.85rem;line-height:1.45;color:#4b5563;margin:.4em 0 0;}.lk-note p{margin:0 0 .35em;}.lk-note__title{font-weight:700;color:#1f2937;}.lk-note a{font-size:inherit;}</style>",
     '</head>',
     '<body>',
     '  <div class="eyebrow">Phase 2 · the taste-veto artifact</div>',
@@ -135,6 +135,28 @@ describe('organic craft — the phase-2 sample set', () => {
     const idx = resolve(DIR, 'index.html');
     expect(existsSync(idx)).toBe(true);
     expect(readFileSync(idx, 'utf-8')).toBe(buildIndex());
+  });
+
+  // ORDER 1, "NO NOTE ON THE PAGE" (the owner, 2026-12-06: "remove the S cards at the top of the dossiers"). A look page
+  // carries no note above its dossier (the first note on a page, if any, comes after the page: the forms' captions below
+  // it); the note's words are not lost, they are the sample's entry in the index beside its link, the same markup.
+  it("no look page carries a note above the dossier; each look sample's note is its entry in the index", () => {
+    const idx = buildIndex();
+    for (const s of SAMPLES.slice(5)) {
+      const doc = readFileSync(resolve(DIR, `${s.id}.html`), 'utf-8');
+      const body = doc.slice(doc.indexOf('<main class="oc-sample-frame">'));
+      const firstPage = body.search(/class="(?:oc-surface lk-page|lk-frame)[" ]/);
+      const firstNote = body.indexOf('<aside class="lk-note"');
+      expect(firstPage, `${s.id}: no dossier page found`).toBeGreaterThan(-1);
+      expect(firstNote === -1 || firstNote > firstPage, `${s.id}: a note stands above the dossier`).toBe(true);
+      expect(typeof s.note, `${s.id}: no note for the index`).toBe('function');
+      const note = renderToStaticMarkup(s.note());
+      expect(note.startsWith('<aside class="lk-note" data-look-note=""><p class="lk-note__title">'), `${s.id}: the note is not a titled note`).toBe(true);
+      expect(body.includes(note), `${s.id}: the note is still on the page`).toBe(false);
+      const li = idx.split('\n').find((l) => l.startsWith(`    <li><a href="./${s.id}.html">`)) || ''; // its own entry (a note may link to another)
+      expect(li.endsWith(`${note}</li>`), `${s.id}: the index entry does not carry its note`).toBe(true);
+    }
+    expect(SAMPLES.slice(0, 5).every((s) => !s.note)).toBe(true); // the five approved screens carry no note and gain none
   });
 
   it('each fixture is a self-contained doc: inlined fonts, org vars, and both stylesheets', () => {

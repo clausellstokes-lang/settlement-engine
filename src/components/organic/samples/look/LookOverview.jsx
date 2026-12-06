@@ -174,17 +174,21 @@ export function LookFrame({ town, o, children, tab = 'overview', group = 'summar
 }
 
 
-export default function LookOverview({ townId, f1 = false }) {
-  if (f1) return <LookOverviewF1 townId={townId} />;
+export default function LookOverview({ townId, f1 = false, part }) {
+  if (f1) return <LookOverviewF1 townId={townId} part={part} />;
   const town = TOWNS[townId];
   const o = overviewOf(town.printed.overview.ownerTree);
   const heads = [o.health.head, o.tensions.head, o.origin.head];
+  // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
+  const note = (
+    <SampleNote title={`S1 · The frame with Overview · ${o.name} (${townId}), the owner's page, a pipeline-born fixture town`}>
+      <p>The page's words are this town's printed Overview (the fixture's outline, every fold opened). The frame's words are read from the source at the lane's tip, not the fixture: the header bar's verbs, the search slip, the tab labels, the three first-visit notes (src/copy/en.js), and the foot's two verbs (the save verb from the house copy, src/copy/landing.js). The arrow painting above and the site's footer below are unchanged and are not drawn here.</p>
+      <p>Below the page: the sheet head in two orders, the situation register's rating in three forms, and the heads in sentence case (each vetoable). The page itself uses today's order, the word alone and today's heads.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`S1 ${townId}`}>
-      <SampleNote title={`S1 · The frame with Overview · ${o.name} (${townId}), the owner's page, a pipeline-born fixture town`}>
-        <p>The page's words are this town's printed Overview (the fixture's outline, every fold opened). The frame's words are read from the source at the lane's tip, not the fixture: the header bar's verbs, the search slip, the tab labels, the three first-visit notes (src/copy/en.js), and the foot's two verbs (the save verb from the house copy, src/copy/landing.js). The arrow painting above and the site's footer below are unchanged and are not drawn here.</p>
-        <p>Below the page: the sheet head in two orders, the situation register's rating in three forms, and the heads in sentence case (each vetoable). The page itself uses today's order, the word alone and today's heads.</p>
-      </SampleNote>
       <LookFrame town={town} o={o}><OverviewPage o={o} /></LookFrame>
       <SampleNote title="The sheet head in two orders (roadmap 6.5)" />
       <div style={{ '--lk-forms': 2 }}>
@@ -211,15 +215,19 @@ export default function LookOverview({ townId, f1 = false }) {
 }
 
 /** F1 · the chair's L4 on a new page beside S1 (the S1 pages stay as the owner was shown them). */
-function LookOverviewF1({ townId }) {
+function LookOverviewF1({ townId, part }) {
   const town = TOWNS[townId];
   const o = overviewOf(town.printed.overview.ownerTree);
+  // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
+  const note = (
+    <SampleNote title={`F1 · The frame with Overview · ${o.name} (${townId}), after the chair's look (L4); S1 beside it is unchanged`}>
+      <p>L4 · On a phone the header bar keeps its three verbs behind the live header's “⋯” button, as today; at desk width they stand in the bar. Open it on a phone to see the menu.</p>
+      <p>Beside it: <a href={`./look-overview-${townId}.html`}>S1 as the owner was shown it</a>.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`F1 S1 ${townId}`}>
-      <SampleNote title={`F1 · The frame with Overview · ${o.name} (${townId}), after the chair's look (L4); S1 beside it is unchanged`}>
-        <p>L4 · On a phone the header bar keeps its three verbs behind the live header's “⋯” button, as today; at desk width they stand in the bar. Open it on a phone to see the menu.</p>
-        <p>Beside it: <a href={`./look-overview-${townId}.html`}>S1 as the owner was shown it</a>.</p>
-      </SampleNote>
       <LookFrame town={town} o={o} f1><OverviewPage o={o} /></LookFrame>
     </SampleSheet>
   );

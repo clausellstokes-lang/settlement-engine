@@ -346,8 +346,8 @@ function EconomicsPage({ e, state, main = true, f1 = false }) {
   );
 }
 
-export default function LookEconomics({ townId, state = 'owner', f1 = false }) {
-  if (f1) return <LookEconomicsF1 townId={townId} state={state} />;
+export default function LookEconomics({ townId, state = 'owner', f1 = false, part }) {
+  if (f1) return <LookEconomicsF1 townId={townId} state={state} part={part} />;
   const e = economicsOf(townId, state);
   const income = e.blocks.find((b) => b.kind === 'income');
   const trade = e.blocks.find((b) => b.kind === 'trade');
@@ -356,21 +356,25 @@ export default function LookEconomics({ townId, state = 'owner', f1 = false }) {
   const shadow = e.blocks.some((b) => b.kind === 'shadow');
   const criminal = income?.rows.some((r) => r.word);
   const marked = !!trade?.keyLine;
+  // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
+  const note = (
+    <SampleNote title={`S3 · Economics · ${e.name} (${townId}), ${owner ? 'the owner’s page' : 'the players’ page (stamped)'}`}>
+      <p>The page’s words are this town’s printed Economics ({owner ? 'the owner’s' : 'the players’'} runs), every fold opened, in the live order of blocks. Dropped: the fold arrows{flows ? ', the ✓ and ○ glyphs before a standing word and a filter word' : ''}{shadow ? ', and the “·” between a criminal chain and its standing word' : ''}.</p>
+      <p>The head is a field list. Only “Trade” has a printed label; the prosperity word, the complexity line and the yield sentence sit in rows whose label cell is empty, and the italic sentence is a line under the list.</p>
+      {owner
+        ? <p>Income Sources is an account: the “%” printed beside each figure today is set once, as the head of the figure column;{criminal ? ' “Criminal” is a clerk’s word beside its row’s name;' : ''} under the double rule, the sum of the printed figures, the figure alone (the word “Total” is shown below as a vetoable form).</p>
+        : <p>Income Sources is an account with its unit line under the head and no total. Its shares are computed in the sample from the live figures of the rows this page prints, in whole numbers summing to 100 (largest remainder, townWords.js :: wholeShares): the live helper comes from the FIGURES lane (lane/figures-2026-12-05); this sample computes its own.</p>}
+      <p>{trade?.local ? 'Exports, imports and local produce are rolls.' : 'Exports and imports are rolls; this thorp prints no local produce, so that roll is absent.'}{marked ? ' The live tab draws the imports its terrain cannot produce in red, keyed “Terrain cannot produce”; the frozen runs do not record which imports those are, so none is marked here and the key line stands as the live tab prints it (the fixture tool can keep the mark when the owner wants it).' : ''} The live tab marks re-exported transit goods in blue with the key “Blue = re-exported transit goods”; neither sample town has transit goods, so no dagger appears in either roll. The key in both forms is shown below.</p>
+      <p>Food Security is an account, “lbs/day” once in its head, a single rule setting the need apart from what comes in.</p>
+      {flows
+        ? <p>Economic Flows is a schedule (entries on a phone), in two parts as the live tab prints them: the flows, then the “Service economy” group. A column has a head only where the runs give a label (From, Via, Outputs); a service’s “Via:” is set in the Via column. The filter words are plain-word tabs, the one shown underlined. The “Contributes to” lines and the sentences stay with their row, under its outputs.</p>
+        : <p>This thorp prints no Economic Flows: by the frame law its head is printed in the city’s words, without a count, with nothing of its own under it. The italic line under it is the one the live tab draws after the place of the flows (the craft line), kept in that order.</p>}
+      {shadow && <p>Shadow Economy keeps its blocks: the off-book share as a field row, its sentence beneath; the criminal chain a roll, its standing a clerk’s word; the closing line after it.</p>}
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`S3 ${townId} ${state}`}>
-      <SampleNote title={`S3 · Economics · ${e.name} (${townId}), ${owner ? 'the owner’s page' : 'the players’ page (stamped)'}`}>
-        <p>The page’s words are this town’s printed Economics ({owner ? 'the owner’s' : 'the players’'} runs), every fold opened, in the live order of blocks. Dropped: the fold arrows{flows ? ', the ✓ and ○ glyphs before a standing word and a filter word' : ''}{shadow ? ', and the “·” between a criminal chain and its standing word' : ''}.</p>
-        <p>The head is a field list. Only “Trade” has a printed label; the prosperity word, the complexity line and the yield sentence sit in rows whose label cell is empty, and the italic sentence is a line under the list.</p>
-        {owner
-          ? <p>Income Sources is an account: the “%” printed beside each figure today is set once, as the head of the figure column;{criminal ? ' “Criminal” is a clerk’s word beside its row’s name;' : ''} under the double rule, the sum of the printed figures, the figure alone (the word “Total” is shown below as a vetoable form).</p>
-          : <p>Income Sources is an account with its unit line under the head and no total. Its shares are computed in the sample from the live figures of the rows this page prints, in whole numbers summing to 100 (largest remainder, townWords.js :: wholeShares): the live helper comes from the FIGURES lane (lane/figures-2026-12-05); this sample computes its own.</p>}
-        <p>{trade?.local ? 'Exports, imports and local produce are rolls.' : 'Exports and imports are rolls; this thorp prints no local produce, so that roll is absent.'}{marked ? ' The live tab draws the imports its terrain cannot produce in red, keyed “Terrain cannot produce”; the frozen runs do not record which imports those are, so none is marked here and the key line stands as the live tab prints it (the fixture tool can keep the mark when the owner wants it).' : ''} The live tab marks re-exported transit goods in blue with the key “Blue = re-exported transit goods”; neither sample town has transit goods, so no dagger appears in either roll. The key in both forms is shown below.</p>
-        <p>Food Security is an account, “lbs/day” once in its head, a single rule setting the need apart from what comes in.</p>
-        {flows
-          ? <p>Economic Flows is a schedule (entries on a phone), in two parts as the live tab prints them: the flows, then the “Service economy” group. A column has a head only where the runs give a label (From, Via, Outputs); a service’s “Via:” is set in the Via column. The filter words are plain-word tabs, the one shown underlined. The “Contributes to” lines and the sentences stay with their row, under its outputs.</p>
-          : <p>This thorp prints no Economic Flows: by the frame law its head is printed in the city’s words, without a count, with nothing of its own under it. The italic line under it is the one the live tab draws after the place of the flows (the craft line), kept in that order.</p>}
-        {shadow && <p>Shadow Economy keeps its blocks: the off-book share as a field row, its sentence beneath; the criminal chain a roll, its standing a clerk’s word; the closing line after it.</p>}
-      </SampleNote>
       <EconomicsPage e={e} state={state} />
       {owner && income && (
         <>
@@ -399,18 +403,22 @@ export default function LookEconomics({ townId, state = 'owner', f1 = false }) {
 }
 
 /** F1 · the chair's L1 and L2 on a new page beside S3 (the S3 pages stay as the owner was shown them). */
-function LookEconomicsF1({ townId, state }) {
+function LookEconomicsF1({ townId, state, part }) {
   const e = economicsOf(townId, state, true);
   const marked = e.blocks.find((b) => b.kind === 'trade')?.imports?.items.filter((it) => it.mark).map((it) => it.name) || [];
+  // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
+  const note = (
+    <SampleNote title={`F1 · Economics · ${e.name} (${townId}), the owner’s page, after the chair’s look (L1, L2); S3 beside it is unchanged`}>
+      <p>L1 · The head is set flush left: the rating word at the head size, its sentence beneath, then the base and yield lines as plain lines; the field list keeps only the field the page labels (Trade). No empty label column.</p>
+      <p>L2 · {marked.length
+        ? `The imports the live tab draws in red carry a mark of their own (“${TERRAIN_MARK}”, not the dagger), keyed where it is used by the page’s own words “Terrain cannot produce”: ${marked.join(', ')} (recorded by the fixture tool from the live tab’s colours, printed.economics.importMarks).`
+        : 'This town has no import its terrain cannot produce, so no mark and no key line appear (the fixture tool records none, printed.economics.importMarks).'}</p>
+      <p>Beside it: <a href={`./look-economics-${townId}.html`}>S3 as the owner was shown it</a>.</p>
+    </SampleNote>
+  );
+  if (part === 'note') return note;
   return (
     <SampleSheet title={`F1 S3 ${townId} ${state}`}>
-      <SampleNote title={`F1 · Economics · ${e.name} (${townId}), the owner’s page, after the chair’s look (L1, L2); S3 beside it is unchanged`}>
-        <p>L1 · The head is set flush left: the rating word at the head size, its sentence beneath, then the base and yield lines as plain lines; the field list keeps only the field the page labels (Trade). No empty label column.</p>
-        <p>L2 · {marked.length
-          ? `The imports the live tab draws in red carry a mark of their own (“${TERRAIN_MARK}”, not the dagger), keyed where it is used by the page’s own words “Terrain cannot produce”: ${marked.join(', ')} (recorded by the fixture tool from the live tab’s colours, printed.economics.importMarks).`
-          : 'This town has no import its terrain cannot produce, so no mark and no key line appear (the fixture tool records none, printed.economics.importMarks).'}</p>
-        <p>Beside it: <a href={`./look-economics-${townId}.html`}>S3 as the owner was shown it</a>.</p>
-      </SampleNote>
       <EconomicsPage e={e} state={state} f1 />
     </SampleSheet>
   );
