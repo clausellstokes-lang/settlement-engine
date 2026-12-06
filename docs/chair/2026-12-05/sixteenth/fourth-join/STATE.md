@@ -204,3 +204,31 @@ migration 218). Part E once, after the last step: security, lint, domain, genera
 ## JOINER 8
 
 Seated 2026-12-06 20:07 UTC. HEAD at seating: 209acefc40 (holds 209acefc40). Steps: 11 (server veil), then 12 (share).
+
+### FOURTH JOIN STEP 11 d7cff3c6d (written 20:43Z)
+| step | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| 11 | server-veil @ b76253a2a5 (SERVER-VEIL 5 BUILT; code 977b9eb3ad; base on the join 6a1029bdb3, 28 commits; migration 217) | d7cff3c6d | none. 26 files: 25 arrive byte-equal to the lane's tip; `scripts/mutation-coverage-manifest.json` (both sides) merged clean, patch-equal to the lane's diff, parses. The push hook passed (20:09:28Z to 20:12:08Z) | below |
+
+THE PLANT MAP: the lane adds NO plant to `scripts/mutation-sweep.sh` (the file is untouched by it); its plants were executed by
+hand and restored (its STATE), and its four new test files carry `rationale` manifest rows. Nothing renumbered; the sweep's
+highest stays #153; plants 168.
+
+| run (each whole, at d7cff3c6d) | result | read by name against step 9 (041edb4d0a) |
+|---|---|---|
+| tests/security (20:12:08Z to 20:28:49Z) | 0 red of 2,627 (1 skipped: `customContentLockOrder.postgres`, as before) | the case file's 2 (`hiddenPowerAnyCaseOnHistoryTab`: "is in no string of the players' record at rest, in any letter case"; "the players' History tab prints it in no letter case") GREEN, as the lane said; nothing added |
+| tests/lint (20:28:49Z to 20:42:34Z) | 17 red in 7 files of 3,483 | THE SAME 17 in 7 by name: the third join's 14 (proseWiringCensus 9, proseCorpusBytes 2, proseComposed A0b 1, siteCoherenceRatchet C1 1, sovereigntyLightingContract 1) and figures' 3 (tuningRegister 2, writerReach 1 `incomeSources on economicState`). Green: mutationCoverageManifest (TOTALITY), migrationSearchPathPin, ledgerCitationIntegrity, observedShapeReaders, ruinFilterRoster. None added |
+
+**Stored figures the lane names, measured on the joined tree (NAMED, none re-recorded; md5 of prosrc, first 8, the chain booted by `tests/security/migrationChainPglite.js :: chainDb` through 216 and through 217 in a scratch script):**
+| figure | old -> new on the join | door |
+|---|---|---|
+| the sanitizer `_gallery_sanitize_public_json` | 359dc047 (216) -> edeb3732 (217) | logMask boots 216 and pins 359dc047 there (green); 217's own arms in `hiddenPowerAnyCase.pglite` |
+| the chronicle projection `_gallery_public_chronicle_json` | 79d2e10a -> 10e350c0 | the same chain file's arms |
+| the tile rows `_gallery_public_tile_rows` | 0ed52a46 -> e9dda7ec; `search_path=public` -> `public, pg_temp` | the chain file's B1 arm; `migrationSearchPathPin` |
+| the fold `_gallery_fold_case` | absent at 216 -> f1471cd9 (the lane's 1e636936 -> f1471cd9 is its own unit F) | THE FOLD arm (217's literal read back and held against the client's) and `caseFoldEngineDifferences` |
+| also moved / added | `_gallery_hidden_power_names` cb8a310f -> c1288e6c; `_gallery_mask_strings` 0012ecd5 -> e4b197f5; added `_gallery_mask_text` 0c554747, `_gallery_power_name` 86f20044, `_gallery_js_number_text` d37d9b00 (ACL owner only) | the chain file |
+| the log mask's pins | logMask green (boots 216; the sanitizer pin 359dc047 holds) | `tests/security/logMask.pglite.test.js` |
+| public functions on the chain | 423 at 216 -> 427 at 217 (the lane's "425 -> 427" counts from its own mid-lane 217) | the chain file's read-back; `functionGrantClasses.js` lists 427 |
+| the grants register | KEPT_OPEN 3 -> 2, USER 82 -> 83 (NOBODY 74 -> 78: the four new helpers); the checker's ACL gains `authenticated` | `hostedDefaultGrants` (its KEPT_OPEN count pin, moved by the lane), `savedMapsGuardGrant.pglite` |
+| the search-path baseline | one row out (`public._gallery_public_tile_rows`), the shrink direction | `migrationSearchPathPin` (green) |
+| the estate's file count (sovereignty census, pinned 3,996, already red) | 4,088 at step 9 -> 4,092 at step 11 | `sovereigntyLightingContract` "THE CENSUS IS AN ASSERTION, NOT A SENTENCE"; the owner's |
