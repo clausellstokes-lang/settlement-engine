@@ -83,3 +83,21 @@ database's times).
 | (b) the cost, (c) the table's reach | measured; the figures for the chair's ruling are in the final message |
 
 ## The word on R15: AMEND (what, in the final message). Context at this close: about 300k tokens; R5b not started.
+
+## R15 ADDENDUM (the chair's message of 12:37 UTC, read at 13:07 after R15's report): the builder closed at 1f0a10cdb2
+- The three commits after 3683a70af0 change no line of 217 and none of the mask, fold or house-pass functions (`git diff
+  3683a70af0 1f0a10cdb2 -- src supabase`: `PowerStrata.jsx` and one set difference in `publicSafe.js`, equal in effect to
+  the filter it replaces): R15's words for units 1, 2 and 5, the twin, (b) and (c) carry to 1f0a10cdb2 (CONFIRMED by diff).
+- UNIT 4's PAGE SIDE at 1f0a10cdb2 (CONFIRMED, my own seeds `rc9u4-<tier>-<i>`, served at 217 as anon, cut by
+  `gallery.js :: atRestDossier`, `PowerTab` rendered as the players' page): a roster of the old shape prints no figure in
+  any row, no figure in any bar's label and no "shares" tail; the same towns in the new shape print every figure (the
+  control); a hidden power's name is printed by neither. STANDS.
+- UNIT 4's NAME RULE (re-routed by the chair's ruling through `factionRefs.js :: factionDisplayNameOf`): what this seat
+  would want proved of its twin before it is read: (1) the trim, one explicit class on both sides (a script's own trim and
+  the database's default trim do not strip the same characters); (2) the fall to `.name` for every kind of `.faction`
+  (blank after the trim, null, a boolean, an object, an array, a number); (3) a number's text the same on both sides for
+  every finite number a record can hold (exponent forms, a stored decimal point, negative zero), or numbers confined;
+  (4) what the mask's substring reading does with a short or numeric name (its reach over every string of the record);
+  (5) one reader on every road (the root pass, the log's mask, the chronicle's public names, the client's twins, the page),
+  shown by a scan; (6) the twin pinned over the new, the old and a mixed roster.
+## The word on R15 stands: AMEND (as reported). Context at this close: about 330k tokens; R5b not started (a successor's).
