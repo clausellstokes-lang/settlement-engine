@@ -113,3 +113,55 @@ The walker should count a call to `customContentMayDraw(` (src/lib/customContent
 - Base HEAD: `cfa9b055bbf2fe7161dfb3a0bb65ee6e3bfdf3ce` (DOORS 3's last commit, held at start)
 - Opened: 2026-12-06 23:07 UTC
 - Plants: numbered on from M-24 (M-25, M-26, ...)
+
+### DOORS 12 — PAUSED (2026-12-06 23:35 UTC) by the owner's order relayed by the chair (weekly usage); the gate batch of part 9 was stopped mid-run
+Tip before this record: `06b8fe976` (build `b74e08b0c`, pictures `06b8fe976`). Parts 1 to 8 BUILT; part 9 (the gates) NOT DONE.
+
+#### Part 1, the mark's colour — BUILT, MEASURED (CONFIRMED in Chromium, vite preview of a fresh build; p5 = 5th percentile of the pixels behind the mark)
+- Light: new step `gold-900` **#5C461B** (gold-800's hue, 40°, HLS saturation kept) in `src/design/tokens.js`; export `GOLD_TXT_PAINTED` (tokens.js, re-exported by theme.js). Dark: `gold-400` #D9B566 (theme's `GOLD_B`). `UnderDevelopmentMark.jsx` takes both; its header says so.
+- Candidates on the hue, worst light p5 over every light site: #6A511F 3.78 · #634B1D 4.16 · #5F481C 4.37 · #5D471B 4.46 · #5C471B 4.48 · **#5C461B 4.53** · #5B451B 4.59 · #574219 4.83 · #4A3812 (the chair's estimate) 5.69. Chosen: the lightest that reaches 4.5.
+- Dark, the closer card: #C9A24C 3.94 / 3.82 → **#D9B566 4.84 / 4.69**.
+- Every site with the chosen colours (median / p5): the worst three are the comparison rows at 1440 (Map chains 4.66/4.53; Custom gods 4.83/4.57) and the service line 4.87/4.63; tier cards 4.9–5.1 / 4.8–5.0; task menu 8.6/8.6; subtitle 6.8/6.7; landing waypoint 7.8/7.5; under the heading 9.2/9.1; teaser 8.3/8.2; the dossier ladder (mounted on the dev server) 8.6/8.6. 390: the same grounds, each a little higher. The landing's below-fold stops are not rendered at 390, so there is no mark there to measure.
+- No test under tests/design lists every palette step, so none was changed. `tests/design` on the base: 1 red, `deepCraftKillList` borderRadius 83 > 82, from DOORS 1's `UnderDevelopment.jsx` (819b47fe6). Not this seat's file. The `tests/design` run after the change was NOT RUN (paused).
+
+#### Strings (old → new)
+| where | old | new |
+|---|---|---|
+| en.js pricing.tiers.cartographer.features / variant | 'import settlements from the Gallery' (×2) | 'Import settlements from the Gallery' |
+| en.js pricing.variant.tiers.cartographer.features (+ closedLines key) | 'a chronicle that writes itself' | 'A chronicle that writes itself' |
+| landing.js closer.tiers Cartographer | 'The living simulation: …gallery import. Unlimited saves and unlimited exports.' | 'Unlimited saves and unlimited exports. The living simulation: …gallery import.' (the mark ends the line) |
+
+#### Rows and cures (selling.js gains two rows, one row's words widened)
+| row | site | cure | arms |
+|---|---|---|---|
+| 40 | landing third stop: the caption 'Turns on when you do…' | withheld with See Cartographer (D1) | closed, Realm opened, all opened |
+| 30b | save meter, Cartographer: ' · the living world is unlocked.' | withheld while D1 is closed; 'Unlimited saves' stays | closed (×2), opened |
+| 36 | PricingPage.jsx: subtitle ('…Then run the region for years.') and band2.serviceLine | marked at each line's end (D1) | closed, opened |
+| 41 | closer Cartographer line | reordered; mark at the end, gold-400 | closed |
+| walker | a call to `customContentMayDraw(` counts as asking, in both rules; `src/lib/customContentDraw.js` exempt by name | — | M-27 |
+Noticed, not cured (PricingBands.jsx FAQ, same page): 'Canceling stops the living simulation service…' says the simulation runs. The chair rules.
+
+#### Plants (each red, each restored, sha256 checked)
+| plant | fault | red |
+|---|---|---|
+| M-25 | light ground back to gold-800 | mark 1 |
+| M-26 | dark ground back to gold-500 | mark 1, sites 1 |
+| M-27 | fixture file in src/lib calling the helper, in no table | walker 1 |
+| M-28 | meter clause never withheld | sites 1 |
+| M-29 | meter clause withheld under custom content too | sites 1 (Realm-opened arm) |
+| M-30 | third-stop caption not withheld | sites 1 |
+| M-31 / M-32 | subtitle / service line unmarked | row 36: 1 each |
+| M-33 | closer order reverted | sites 1 |
+| M-34 | chronicle split back to lower case | sites 4 |
+
+#### Gates
+- Mine (7 files, incl. DOORS 3's three re-casts): 54 of 54, CONFIRMED twice. Push hook (type ratchet, domain strict, lint) green at b74e08b0c, CONFIRMED.
+- NOT RUN (stopped by the pause): tests/components, tests/ui, tests/copy, tests/design (after), tests/lint, tests/security, the seo/prerender/meta-shell/sitemap files, tests/store/phantomQuota, the size gate. No first-paint figures yet. Expected to move: the eager tokens gain one `color` key and one export (PLAUSIBLE, not measured).
+- No new re-casts were needed in the files run.
+
+#### Pictures — `pictures/marks/` (replaced; JPEG, all under 300 KB)
+pricing-subtitle, tier-cards, comparison-rows, task-menu, visitor-teaser at 1440 and 390; landing-third-stop and closer-strip at 1440. At 390 the landing's below-fold is not rendered. The Cartographer save meter can't be reached as a visitor; its arms in `tests/components/sellingDoors.test.jsx` prove it.
+
+#### LEFT, and how to resume
+1. Part 9, each whole, to its own file: `sh scripts/gate-tail.sh npx vitest run tests/components` (then tests/ui, tests/copy, tests/design, tests/lint, tests/security, `tests/lib/seo.test.js tests/lib/seoCompendium.test.js tests/build/metaShell.test.js tests/build/prerenderRoutes.test.js tests/build/sitemap.test.js`, `tests/store/phantomQuota.test.js`); `npm run build` then `VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js` for the three first-paint figures against DOORS 3's tip (raw 1,219,669 · gzip 390,234 · brotli 327,052). A red is this seat's if it names a file of the build commit.
+2. The chair's ruling on the FAQ sentence (above).
