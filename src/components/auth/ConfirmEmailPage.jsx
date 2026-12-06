@@ -19,17 +19,27 @@
  * reflects the result, so there is nothing here to spoof or replay. It never
  * navigates into the app (that would race the original window's auto-login).
  */
+import { useEffect } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { SECOND, MUTED, FS, SP } from '../theme.js';
 import { AuthPageShell, Button, Alert } from './authUI.jsx';
 import { t } from '../../copy/index.js';
+import { setViewStateTitle } from '../../lib/seo.js';
 
 export default function ConfirmEmailPage() {
   const authTier = useStore(s => s.auth.tier);
   const authLoading = useStore(s => s.auth.loading);
 
   const confirmed = !authLoading && authTier !== 'anon';
+
+  // ⛔ THE TAB SAYS WHAT THE HEADING SAYS (P30, 2026-12-06): the route opens titled
+  // "Verify your email" and the page names "Email confirmed" once it is;
+  // tests/ui/routeTitleContract.test.jsx.
+  useEffect(() => {
+    setViewStateTitle('confirm-email', confirmed ? t('auth.confirm.title') : null);
+  }, [confirmed]);
+  useEffect(() => () => setViewStateTitle('confirm-email', null), []);
 
   // Best-effort tab close. Browsers only honour window.close() for windows a
   // script actually opened (not user-typed/navigated tabs), so this commonly

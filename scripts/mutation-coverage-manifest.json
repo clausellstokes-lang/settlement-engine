@@ -2241,6 +2241,7 @@
     "tests/ui/authLabelPlaceholderContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/no sign-in field repeats its label as its placeholder" },
     "tests/copy/authMailedLinkNames.test.js": { "kind": "mutation", "label": "site-defects-a/the sign-in family names each mailed link once" },
     "tests/ui/accountSubscriptionNameContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/the account page names its subscription section one way" },
+    "tests/ui/routeTitleContract.test.jsx": { "kind": "mutation", "label": "site-defects-a/create is titled by its own heading" },
     "tests/ui/dossierTabGroups.walker.test.js": {
       "kind": "uncovered"
     },

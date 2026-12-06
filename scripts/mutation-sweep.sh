@@ -164,6 +164,7 @@ MUTATED_FILES=(
   src/components/CommandPalette.jsx
   src/components/StaffOnlyPage.jsx
   src/components/auth/AuthPanel.jsx
+  src/lib/routes.js
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1994,6 +1995,15 @@ check_caught "site-defects-a/the sign-in family names each mailed link once" src
 #      restored byte-identically => 1 passed.
 perl -0pi -e "s/    subscriptionHeading:   'Subscription',/    subscriptionHeading:   'Subscription & Credits',/" src/copy/en.js
 check_caught "site-defects-a/the account page names its subscription section one way" src/copy/en.js "npx vitest run tests/ui/accountSubscriptionNameContract.test.jsx --no-file-parallelism" "its heading is the word the section list prints"
+
+# SITE-DEFECTS A, P30. CREATE AND THE SIGN-IN FAMILY ARE TITLED BY THEIR OWN HEADINGS (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). Create goes back to the bare site name, and /confirm-email stops naming its
+#      confirmed state to lib/seo.js; tests/ui/routeTitleContract.test.jsx must red on each.
+#      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's P30 row for both plants' figures.
+perl -0pi -e "s/  if \(!r\) return SITE_NAME;/  if (!r || view === DEFAULT_VIEW) return SITE_NAME;/" src/lib/routes.js
+check_caught "site-defects-a/create is titled by its own heading" src/lib/routes.js "npx vitest run tests/ui/routeTitleContract.test.jsx --no-file-parallelism" "the title is the heading Create prints"
+perl -0pi -e "s/    setViewStateTitle\('confirm-email', confirmed \? t\('auth\.confirm\.title'\) : null\);/    void confirmed;/" src/components/auth/ConfirmEmailPage.jsx
+check_caught "site-defects-a/a confirmed link is titled by its heading" src/components/auth/ConfirmEmailPage.jsx "npx vitest run tests/ui/routeTitleContract.test.jsx --no-file-parallelism" "a confirmed link is titled by its heading, \"Email confirmed\""
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
