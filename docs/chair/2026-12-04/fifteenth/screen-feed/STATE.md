@@ -41,10 +41,37 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
    a scratch copy; the sweep itself not run. `tests/lint/mutationCoverageManifest.test.js`: red on TOTALITY by five
    files outside this lane, the same five at cc0d8157; the two new files are covered.
 
-## Open, in order
-- THE FEED CENSUS with its count pin: written beside `(d)` as `(f)` in `tests/security/playerFilesAtRest.test.js`, NOT
-  committed (its patch, saved: `census-f.patch` in this folder; on the chair's word it stays uncommitted until ruled): 12 rows over the players' surfaces; 3 through the leaf, 7 that read no feed text a players' audience sees
-  (each with its reason checked in code), 2 not through the leaf, sent to the chair with executed plants, rulings awaited.
+## The chair's rulings of 2026-12-06 02:55 UTC ("A BUILT, B PINNED, NAME PER PLACE"): 2 rows ruled, one built here by the next seat, one pinned
+- ROW A, this lane's: "the chronicle a map share publishes is read through the players' feed over the campaign's member
+  records, as the player export's is; the owner's faces never read it". Built red first on the published snapshot as the
+  gallery's pages print it; the block that maps a snapshot's chronicle through the leaf lives in ONE function that the
+  export and the share both call (the export's bytes identical, by hash); the cure is at the caller, never inside
+  `serializeWorldSnapshotPublic` (the owner's export reads that too). A share stored before the cure stays as stored:
+  nothing in this lane rewrites it; stored rows on the hosted database are the owner's alone.
+- ROW B: not the realm feed but the page's own chronicle, read through the page's own veil. Pinned in the census under
+  its own reason, checked in code. Not cured in this lane; its debt belongs to the projection's cure.
+- NAME PER PLACE, a correction of the whole-file arm's reading, not a loosening: H = the names of the things hidden on any
+  member; S(i) = the exact names of the things member i's record at rest holds as SHOWN, read from structure (a house row,
+  a power row), never from a free-text string and never from "the page prints it". In member i's own dossier a string
+  holding a name of H that is in S(i) goes to a LISTED set, printed and pinned by names and count; a name of H not in S(i)
+  is a fault. Everywhere else in the file any name of H is a fault. Mutant: the namesake stamped hidden on the member that
+  shows it; the arm must red on it in that member's dossier. The arm stays RED on the house names, by name; counts before
+  and after stated. No other matcher touched.
+- The owner's-side mutant: shown; accepted.
+- SCREEN-FEED 2 handed over at its context limit; a fresh seat, SCREEN-FEED 3, carries the next steps from this tip.
+
+## Next steps, in order (SCREEN-FEED 3)
+1. Row A: red first on the published snapshot as the gallery's pages print it; the cure in one shared function that the
+   export and the share both call; its mutant; the owner's faces byte-identical (hash harness:
+   `ownerFacesHash.harness.mjs` in this folder, run at cc0d8157 and at the tip).
+2. The census `(f)` committed (`census-f.patch` in this folder, written before the rulings) with row A through the leaf and
+   row B under its own reason, checked in code; count 12.
+3. NAME PER PLACE in the whole-file arm, with its mutant and its pinned list.
+4. Gates, each whole, one at a time, reds by name against cc0d8157: `tests/security`, `tests/lint`, the Letter's tests,
+   the screen's tests.
+5. `SCREEN-FEED BUILT <sha>` with the whole-file arm the only red, by name.
+
+## Measured before the rulings
 - BYTES, MEASURED (2026-12-06 00:3x UTC; `vite build` at cc0d8157 and at this tree into scratch; gzip by node's
   zlib default), raw/gzip, cc0d8157 -> here. No stored budget reads any of these figures (the repository's size
   baseline counts lines, kept by the lint gate); none refreshed.
@@ -66,5 +93,4 @@ The screen test green 4 of 4 on the WIP tree; `tests/security/playerExportFeedAt
   | the screen's ui tests (`tests/ui/dmScreenWizardNewsPrivacy.test.jsx`, `tests/ui/oracleRemoved.test.jsx`) | 3 passed | 3 passed |
   | the Letter's tests (`tests/domain/chroniclersLetter.test.js`, `tests/property/chroniclersLetterGolden.test.js`, `tests/components/chroniclersLetterSpanWords.test.jsx`, `tests/simulation/narrativeParity.test.js`) | 35 passed | 35 passed |
 - ROUTE (the chair, 2026-12-06): reports are this session's final output; public facts go here.
-- NEXT: the census, on the chair's rulings for its two rows; the ruling on the whole-file arm's shared-name shape; then
-  `SCREEN-FEED BUILT <sha>` with the whole-file arm the only red, by name.
+- NEXT: see "Next steps, in order (SCREEN-FEED 3)" above.
