@@ -412,7 +412,7 @@ it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, r
 - NOT RE-RECORDED (named only): the golden 1c106085 -> 2add21cc and the fence c7902da3 -> c9ed50d0 are the doors' at U3.
 - NOT MINE in step 1: tests/lint (the chair: exactly the fourteen declared reds), tests/generators and tests/security whole (the chair's).
 
-## STEP 2 — REHEARSAL 4A (2026-12-05 23:47Z to 2026-12-06 01:4xZ; scratch worktree, local branch scratch/rehearsal-4a, NEVER pushed)
+## STEP 2 — REHEARSAL 4A (2026-12-05 23:47Z to 2026-12-06 01:39Z by date -u; scratch worktree, local branch scratch/rehearsal-4a, NEVER pushed)
 - ORDER (mine): on 149fd6dd72: pdf-foot 22a928ca02de (cc6c21e82b), price-names 41ae15cb18d8 (dd01870c60), log-mask e9f44b3bf3e3
   (d19db0c559) + the writer-reach door (7565206352), dossier-look 38a5a6a41317 (6c3269d07b). Display first, the migration third, the
   foundation (routes nothing; its walkers read the whole estate) last.
