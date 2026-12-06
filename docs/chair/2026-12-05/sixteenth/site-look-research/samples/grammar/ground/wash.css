@@ -64,3 +64,19 @@ main#main-content::before {
   }
   main#main-content::before { left: calc(0px - var(--wash-dl)); width: calc(100% + var(--wash-dl) + var(--wash-dr)); }
 }
+
+/* THE PHONE'S HEAD (the chair, 2026-12-06, after the Compendium's band showed a slice that did not read as a
+   picture): on a phone the painting is set WHOLE across the head of the page, sized to the screen's width, and it
+   scrolls with the page. The band then shows the picture small instead of a slice of a screen-filling one. It also
+   no longer rests on a background pinned to the screen, which phones of one maker do not honour. */
+@media (max-width: 600px) {
+  .page-painted,
+  .page-painted.scrim-busy,
+  .page-painted.scrim-dark,
+  .page-painted.scrim-calm {
+    background-size: auto, 100% auto !important;
+    background-position: 0 0, center top !important;
+    background-attachment: scroll, scroll !important;
+    background-repeat: no-repeat, no-repeat !important;
+  }
+}

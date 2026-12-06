@@ -15,3 +15,21 @@ ORDERED
 3. FOUND BY THE BUILDER, SENT TO THE DEFECTS LANE: the Realm's second paragraph names a person and an event in week twelve that the timeline card beside it does not show.
 4. The first screen is not on the wash: it stays a full painting.
 5. THE REALM'S SECOND PARAGRAPH takes the sentence the defects lane has since built (the paragraph says what its card shows): "…; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets." The paragraph's first half is unchanged. Old beside new on the words table.
+
+## The second pass, read by the chair (09:45 UTC on 2026-12-06)
+
+ACCEPTED: the phone is today's first screen with one link added ("Credit pricing" beside the free line; 27 other
+text nodes unchanged; the buttons stay 13 px and the header's "Sign In" as drawn); the restored heading; the
+Realm's second paragraph agreeing with its card. Words at 1440: 1,175 today, 1,131. Signs 51 to 18.
+RULED on the table of long paragraphs: five stand whole (Forge, Voice, the dossier's prose, the Realm's first, the
+Commons). ORDERED, a third pass:
+6. THE REALM'S SECOND PARAGRAPH BY CUTTING ONLY, 83 words to 61: "Then advance time. In its first week Cnocby
+   turned to the faith of Vael; by week three the village had gone onto a war footing; then Étaín Sullivan set out
+   to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record
+   the engine wrote, and every one carries its cause." The card beside it prints all six beats. For the owner's
+   veto as a cut.
+7. NO WORD ALONE ON A HEADING'S LAST LINE (the first stop's heading ends "them." alone at 1440): typesetting only;
+   each of a heading's two sentences starts its own line and a sentence that wraps is balanced.
+NOTED FOR THE WORD WAVE, not ordered: the first stop lists "where the road goes" among the things derived, "not
+drawn from a table"; the second stop says "the road it rolled". One of the two words is loose. Which is true is
+read from the engine before either changes.

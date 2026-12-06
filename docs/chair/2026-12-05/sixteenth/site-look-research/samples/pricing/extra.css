@@ -49,15 +49,17 @@
 .sg .pr-faq details p { margin: 0 0 var(--space-4, 16px); }
 
 /* E. The phone form (ruling 2): THE SAME TABLE. The row's label and two value columns; the tick with its key.
-   Where a value cannot fit beside the label (the locked Subscribe button with its mark; "$2.99 per settlement"),
-   the row is marked .pr-stack and its label takes its own line above the two values, which then share the width.
+   Where a value cannot fit beside the label (the locked Subscribe button with its mark needs about 150 px; a value
+   column has 88 or 108), the row is marked .pr-stack: its label takes its own line above the two values, which then
+   share the width. A value that fits by wrapping ("Not included", "$2.99 per settlement") stays in its column.
    The table's parts are laid out as grids here so a stacked row can span; the table elements and scopes stay. */
 @media (max-width: 600px) {
   .sg .pr-plans, .sg .pr-plans thead, .sg .pr-plans tbody { display: block; width: 100%; max-width: none; }
-  .sg .pr-plans tr { display: grid; grid-template-columns: minmax(0, 1fr) 112px 108px; align-items: baseline;
+  .sg .pr-plans tr { display: grid; grid-template-columns: minmax(0, 1fr) 104px 108px; align-items: baseline;
     border-bottom: 1px solid var(--oc-ink-hairline, #C8B89A); }
   .sg .pr-plans th, .sg .pr-plans td { display: block; border-bottom: 0; padding: var(--space-3, 12px) var(--space-2, 8px) var(--space-3, 12px) 0; min-width: 0; }
   .sg .pr-plans tr > :last-child { padding-right: 0; }
+  .sg .pr-plans tbody tr:not(.pr-stack) > td:nth-of-type(1), .sg .pr-plans thead th:nth-child(2) { padding-right: var(--space-4, 16px); } /* air between the two value columns, so a word and a tick never read as one */
   .sg .pr-plans thead th:first-child { width: auto; }
   .sg .pr-plans tbody th { font-size: 14px; line-height: 1.4; }
   .sg .pr-plans td { font-size: 14px; line-height: 1.4; }

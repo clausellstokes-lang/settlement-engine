@@ -7,6 +7,8 @@ const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const fs = require('fs');
 const path = require('path');
 const M = require('./mountlib.cjs');
+const W = require('./washlib.cjs');
+const washName = (route) => (route.split(/[?#]/)[0].split('/').filter(Boolean)[0] || 'home').toLowerCase();
 
 const SEED = JSON.parse(fs.readFileSync('/home/user/wt/site-look/house/scripts/seed-storage.json', 'utf8'));
 const ST = JSON.parse(SEED.dnd_settlement_saves)[0].settlement;   // Dunham, _seed mxb33m3f000g2f0fxywwypei
@@ -110,11 +112,13 @@ async function run(o) {
       if (o.css) await p.addStyleTag({ content: fs.readFileSync(o.css, 'utf8') });
       sum.mount = 'prepended';
     } else sum.mount = await mountNew(p, o);
+    if (o.ground === 'wash') { const nm = o.washName || washName(o.route); await W.applyWash(p, nm, o.veil == null ? 0.62 : o.veil); Object.assign(sum, { ground: 'wash', veil: o.veil == null ? 0.62 : o.veil, washName: nm }); } else sum.ground = 'sheet';
     if (o.footer !== false) sum.footer = await footerLine(p);
     if (o.noHeader) await p.addStyleTag({ content: 'header:not(.sg-head), nav[aria-label="Primary"], img[src*="/brand/arrow/"]{display:none !important} body{--sf-header-h:0px}' + (o.noHeaderCss || '') });
     await p.evaluate(() => window.scrollTo(0, 0));
   }
   await fonts(p);
+  if (!o.old && o.ground === 'wash') { sum.clearingWidened = await p.evaluate(W.widenClearing, await p.evaluate(W.sgBoxes)); await p.waitForTimeout(400); }
   sum.scrolledAtLoad = await p.evaluate(() => Math.round(scrollY));
   await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);
   if (o.focusClick) { await p.click(o.focusClick).catch(() => {}); await p.waitForTimeout(300); }
@@ -136,6 +140,7 @@ async function run(o) {
   sum.quality = M.GROUPS.quality.map((f) => [f, val(f)]).filter(([, x]) => x > 0);
   sum.words = an.language.words; sum.type = { body: an.type.body, sizes: an.type.sizes, measure: an.type.measure }; sum.screens = an.layout.screens; sum.firstScreenMedia = an.images.firstScreenMediaShare;
   sum.text = await p.evaluate(() => document.body.innerText);
+  if (o.measure && !o.old && o.ground === 'wash') { const bl = await p.context().newPage(); const g = await W.groundOffPaper(p, { w: o.w, dsf: a.dsf }, bl); await bl.close(); fs.writeFileSync(o.prefix + '-paper.json', JSON.stringify(g, null, 1)); sum.groundOffPaper = { pixels: g.pixels, offPaper: g.offPaper, boxesMeasured: g.boxesMeasured, of: g.boxes, boxesOffPaper: g.boxesOffPaper, worst: g.worst.slice(0, 3) }; }
   if (o.measure && !o.old) { const m = await M.measure(p, a); fs.writeFileSync(o.prefix + '-measure.json', JSON.stringify(m, null, 1)); sum.measure = { lines: m.lines, sizes: m.sizes, worstText: m.textContrast.worstFive[0], failing: m.textContrast.failing.length }; }
   sum.outside = outside.length; sum.outsideHosts = Array.from(new Set(outside.map((u) => { try { return new URL(u).host; } catch (_) { return u; } })));
   fs.writeFileSync(o.prefix + '-summary.json', JSON.stringify(sum, null, 1));

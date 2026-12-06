@@ -12,3 +12,12 @@ The first cut is kept whole in `first-cut/` (fragments, stylesheet, pictures, WO
 | 4 | No ground flag at either width |
 | 5 | The Realm's second paragraph takes the defects lane's second half (P40, 194de33b7c); first half and closing sentence unchanged; old beside new in `WORDS.md` |
 | Opening line B (`alt/`) | Retaken at 390 without the road; the 1440 B pictures are the first cut's, not retaken (rulings 1 and 5 were made for form A) |
+
+## The chair's reading of the second pass
+
+| Order | What was done |
+|---|---|
+| Ruled: phone buttons 13 px, header "Sign In" as drawn, five long paragraphs stand | Nothing changed |
+| 1 | The Realm's second paragraph cut to the chair's text, 83 to 61 words (`new-edits.js`, the two clauses removed by exact match); words table old, second pass, now |
+| 2 | Forge, Realm and closing headings: each sentence on its own line, balanced (`.lp-sent` in `extra.css`); Voice, Commons and Founding Worlds left. Lines before and after in `WORDS.md` |
+| Retaken | `new-1440-full.png`, `work/m2/crop-forge.png`, `work/m2/crop-realm.png`, `work/m2/crop-closer.png`, 1440 measures. The first screen is unchanged; the pair and the phone are not retaken |

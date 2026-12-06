@@ -1,5 +1,30 @@
 # MEASURES: sample 4, Create
 
+## Second pass (wash, veil 0.62, outline "create"; work/m2/, dsf 1)
+
+| State | Words | Signs | Screens | Failing text runs | Off paper (boxes) |
+|---|---|---|---|---|---|
+| Basic 1440 | 243 | 10 | 2.6 | 0 | 0 of 94 |
+| Basic 390 | 242 | 12 | 3.9 | 2 (see below) | 0 of 97 |
+| Advanced 1440 | 377 | 13 | 4.7 | 1 (Upgrade, 1.32: the clip-text artefact) | 0 of 202 |
+| Advanced 390 | 325 | 13 | 4.9 | 0 | 0 of 121 |
+| First, visitor 1440 / 390 (painting, no wash) | 197 / 196 | 7 / 8 | 1.3 / 2.8 | as before | n/a |
+| First, signed in 1440 / 390 | 192 / 191 | 7 / 8 | 1.4 / 2.8 | as before | n/a |
+
+Notes on the second-pass measures:
+- **Basic 390, the two failing runs.** The measure flags "Heartland is quiet…" at 1.33 and the "?" at 4.21. Screenshotted in mid-screen (work/m2/chk-chk0.png and chk-chk1.png), both read on flat paper. The flags are probably the product's floating ↑ button or the pinned bar caught while the page scrolled (PLAUSIBLE). On #FBF5E6 the gold-800 "?" computes at 6.87.
+- **The "?" mark.**
+  - Old: #8C6F32 on CARD #FFFBF5, 4.59.
+  - First cut: #8C6F32 on the paper, 4.35.
+  - Second pass: #6A511F on the paper, 6.87.
+- **The wash.**
+  - The sheet edge is not applicable on the wash.
+  - No text, control or picture sits off flat paper.
+  - The clearing was not widened.
+- **Gold actions per screen** after ruling 1: 1 on each of the first screen (visitor and signed in), Basic and Advanced.
+
+The first cut's measures follow, unchanged.
+
 All figures were taken on the live preview at localhost:4180, at dsf 1 (work/m/). Pictures were taken at dsf 2 (work/cap/).
 Requests that went off localhost: 0.
 

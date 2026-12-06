@@ -30,3 +30,28 @@ Anything that would read differently without a hard sheet edge (the wash):
 - The section's index and the roll need nothing from the edge.
 
 The sheet's edge, as the grammar found it: the hairline against the painting is 1.00 to 1.39 at worst and 1.26 to 1.62 at the median on these three routes (`*-m-*-measure.json`). Fails the 3:1 of a boundary everywhere.
+
+## Second pass (wash at 0.62; sheet in `alt-sheet/`)
+
+Through `work/mount-wash-top.cjs` (the grammar's `mount.cjs` as it now stands, with the wash, plus `--top` and `--probe`); script `work/final2.sh`; raw `work/raw2/`. Outline: the default name, `compendium`, on all three routes. Requests off localhost: 0 on every run. Side scroll: none.
+
+| | Entry 1440 | Entry 390 | Section 1440 | Section 390 | Hub 1440 | Hub 390 |
+|---|---|---|---|---|---|---|
+| Height in screens, today | 1.7 | 2.8 | 19 | 95.3 | 1.2 | 1.4 |
+| Wash 0.62 | 3.2 | 4.1 | 17 | 18.7 | 1.3 | 2.0 |
+| Sheet | 3.1 | 3.9 | 16.8 | 18.4 | 1.2 | 1.8 |
+| Content off the paper (wash, `groundOffPaper`) | 0 px, 0 of 91 boxes | 0 of 111 | 0 of 982 | 0 of 990 | 0 of 49 | 0 of 50 |
+| Worst text contrast, wash / sheet | 6.57 / 6.57 | 4.86 / 6.55 | 1.04 (c) / 6.57 | 1.01 (c) / 1.01 (b) | 7.64 / 7.64 | 7.64 / 7.64 |
+| Signs (dsf 1) | 9 | 8 | 4 | 5 | 4 | 5 |
+
+(c) The lines read are ones the tool's scroll step left half under the shell's sticky footer bar (and at 390 the floating round button): `elementFromPoint` at those lines returns the `FOOTER` (sticky) or the shell's `button.sf-btn` (`work/q2/cover-1440-probe.json`). Not text on painting: the off-paper count for the same page is 0.
+
+Ruling 1, the hub's pictures at 1440 (`work/q2/hubw-1440-probe.json`): content box 942 px, four to a row in every row, each picture 221 x 88.4 CSS px (220.5 on the sheet). Every source is 800 x 320; at scale 2 the box is 442 x 177 device px, so no picture is drawn above its own size. The first cut already measured 220.5 (`work/q2/hub-1440-probe.json`); in the pair the picture is shown at 1200/1440 of its size, about 184 px.
+
+Ruling 2, today's entry at 390 (`work/q2/oldentry-390-probe.json`; `src/components/compendium/CatalogTabs.jsx`:70, 77, 84, 91): label beside value in every row; label column 96 px for the tiers (label and figure), 110 px for routes, threat and terrain, gap 10 px; value column 184 to 198 px. Sample: 112 px label column, gap 12, value 226 px, where the label fits one line of the column (19 of 22 rows; the longest that fits, "Mountain Pass", 106 px). Safe Heartland, Active Frontier and Embattled Region (113 to 129 px in capitals at 12) sit above their values.
+
+Strengths (hub, first screen, `strengths/`): off the paper 0 at 0.50, 0.62 and 0.72, both widths (`work/raw2/hub-vm*-measure.json`). Heights and signs unchanged across the three.
+
+## Retake at 390 (the grammar's new phone head, 2026-12-06)
+
+Through `work/mount-wash-top.cjs`, raw `work/raw3/`; second-pass state remeasured with the grammar's `*.before-phone-head` files copied to `work/ground-before/` (`work/mount-wash-before.cjs`). Top of the first line of content, CSS px, today / second pass / now: entry 107 / 186 / 166 (Back), section 107 / 186 / 166 (Back), hub 93 / 170 / 150 (today the small capitals line, sample the title). Off paper now: 0 px of 489,563 (entry), 6,632,808 (section), 598,831 (hub). Entry worst text 1.11 on two right-hand values ("Isolated", "Hills"): with 0 off paper, the shell's floating round button is the likely cause, as in (b) (PLAUSIBLE). Screens unchanged: 4.1, 18.7, 2.0.

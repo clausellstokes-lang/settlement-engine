@@ -1,0 +1,4 @@
+/* wash-lighter.css: "Wash A, painting lighter". Added after wash.css: the painting outside the paper sits under ONE
+   even veil of the page tone (#FBF5E6) at 35 percent, the same from the top of the page to the foot. Today's
+   three-stop veil stays removed. The outline and the core are Wash A's. */
+.page-painted { --wash-veil: 0.35 !important; }

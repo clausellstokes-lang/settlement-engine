@@ -7,8 +7,9 @@ Machine count (the study's anatomy tool, `language.words`, run by `work/land.cjs
 | Today | 1,175 | 77 |
 | First cut, opening line A | 1,136 | 219 (with the road) |
 | First cut, opening line B (`alt/`) | 1,131 | 214 (with the road) |
-| Second pass, opening line A (in the pair) | NEW1440 | 79 |
-| Second pass, opening line B at 390 (`alt/`) | (1,440 not retaken) | NEWB390 |
+| Second pass, opening line A (in the pair) | 1,131 | 79 |
+| Second pass after the chair's order 1, opening line A | 1,109 | 79 |
+| Second pass, opening line B at 390 (`alt/`) | (1,440 not retaken) | 74 |
 
 At 390 the first cut's count rose by 142, the road's; the second pass removes the road and the count rises by 2, the pointer to prices. Block counts below are words split on spaces, so they do not sum exactly to the machine count.
 
@@ -84,3 +85,26 @@ Nothing more is cut. The chair rules.
 | Realm, first: "Canonize the draft and Cnocby becomes part of your campaign ..." | 49 | What "Make it canon" does: events, a chronicle, the map, ties of trade and grudge, the Compendium | What Cartographer buys, the stop's one account of the paid tier |
 | Realm, second: "Then advance time. ..." (after ruling 5) | 83 | Time passes and every change carries its cause, told on Cnocby | The second half of the heading ("let the world happen to it") in words; the card beside it still shows the beats |
 | Commons: "You have just read one town. Walk the Gallery ..." | 48 | The Gallery holds towns others made; you can admire, share and fork them (forking with Cartographer), Cnocby among them | The commons stop's only words on what one does there, and that forking is paid |
+
+## The chair's order 1 on the second pass: the Realm's second paragraph, by cutting only (83 words to 61)
+
+| | Words | Text |
+|---|---|---|
+| Today (the product) | 95 | Then advance time. In its first week Cnocby turned to the faith of Vael, its patron creed after a long contest of devotion; by week three the village had gone onto a war footing, and soon the split between the faiths ended, leaving its sectarian memory behind; then Uathach O'Neill set out to shield their people as crime took hold of its streets; and by week twelve its trade routes had broken down, its traders with little to sell. Every one of those is a record the engine wrote, and every one carries its cause. |
+| Second pass (ruling 5) | 83 | Then advance time. In its first week Cnocby turned to the faith of Vael, its patron creed after a long contest of devotion; by week three the village had gone onto a war footing, and soon the split between the faiths ended, leaving its sectarian memory behind; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause. |
+| Now (order 1), the cuts struck | 61 | Then advance time. In its first week Cnocby turned to the faith of Vael~~, its patron creed after a long contest of devotion~~; by week three the village had gone onto a war footing~~, and soon the split between the faiths ended, leaving its sectarian memory behind~~; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause. |
+
+CUT for the owner's veto; no new word. The card beside it prints all six beats.
+
+## The chair's order 2: no word alone on a heading's last line (1440; typesetting only, no word changed; `work/heads.cjs`)
+
+Each sentence of a two-sentence stop heading starts its own line, balanced (`.lp-sent`, `text-wrap: balance`).
+
+| Heading | Today's lines | Second pass | Now |
+|---|---|---|---|
+| 01 Forge | "A living town in one click." / "Twenty dials when you want" / "them." | the same (lone "them.") | "A living town in one click." / "Twenty dials when" / "you want them." |
+| 03 Realm | "Make it canon. Then let the" / "world happen to it." | the same | "Make it canon." / "Then let the world" / "happen to it." |
+| 05 Set out (the first cut's heading) | "The world holds together. Yours can too." (the closing heading today) | "Cnocby took one click and twelve weeks. Yours" / "can start before the kettle boils." | "Cnocby took one click and twelve weeks." / "Yours can start before the kettle boils." |
+| 02 Voice, 04 Commons, Founding Worlds | one line each | the same | left as they are |
+
+Today's page shows the same lone "them.": a fault of today's page that the sample cures.

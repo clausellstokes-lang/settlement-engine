@@ -24,9 +24,26 @@ Not used, being the dossier's alone (roadmap 3.3): its sheet head, index tabs, e
 
 Spacing: each device takes its spacing from its own rules (`.sg-block` gives 48 px between devices). None reads the sheet's edge or padding.
 
-## A replacement ground (the wash)
+## The wash
 
-Block 1 of `site-grammar.css` is the only part that frames the page and may be swapped whole. A replacement keeps the root `.sg` and provides `.sg-sheet` with flat, opaque `--sg-paper` (the page tone, #FBF5E6) under every text box; a content box at most `--sg-content-read` (552 px) wide for `.sg-sheet--reading` and `--sg-content-work` (942 px) for the working form, and an edge-to-edge content box with 20 px side margins at 600 px and under.
+The second ground, in place of block 1 (the sheet). The page keeps its own painting under one even veil of the paper's colour (#FBF5E6); along an uneven outline seeded by the page's name, that colour rises to flat opaque paper under the content, plus a margin: no card, no edge, nothing rounded, no shadow. On a phone the painting is set WHOLE across the head of the page, sized to the screen's width, and it scrolls with the page (a slice of a screen-filling picture did not read as a picture); it dissolves down into paper, and the paper runs edge to edge. Under the wash the sheet's top padding on a phone is 12 px, not 32, so a page's first line stands about 20 px higher. The header strip and the footer are not touched. The painting is never drawn with `background-attachment: fixed` (the product's own comment says iOS Safari ignores it).
+
+```
+node mount.cjs <route> <fragment|-> [page.css|-] <1440|390> <out/prefix> --ground=wash [--veil=0.62] [--wash-name=<name>] [--measure] [--scrolled]
+```
+
+- `--ground=sheet|wash`: default `sheet`, today's behaviour, unchanged. `--old` ignores it.
+- `--veil=<0..1>`: the even veil over the painting, default 0.62; read only with `--ground=wash`.
+- `--wash-name=<name>`: the outline's seed name (FNV-1a of "<name>:wash"). Default: the route's first path segment (`/gallery/dunham` gives `gallery`, `/` gives `home`, `/settlements` gives `library`). Any name works; the outline is made on demand.
+- `--scrolled`: also writes `<prefix>-scrolled.png`, the screen one viewport down (either ground).
+
+The wash injects, after `site-grammar.css` and the page's stylesheet: the page's outline, `ground/wash.css`, `ground/wash-grammar.css`, the veil. Files in `ground/`: `gen-wash.cjs` (the final outline settings; `node ground/gen-wash.cjs [names]` writes `css/` and `svg/`, pre-generated for home, terms, privacy, pricing, gallery, compendium, create, library, account, about, roadmap, covenant, bounty), `wash.css` (the veil and the paper as `main#main-content::before`), `wash-grammar.css` (the sheet keeps its box and padding, loses its paper and hairline).
+
+Two widths, as the grammar has them: a page whose every sheet is `.sg-sheet--reading` gets the paper cleared for the reading sheet's box (666 px); every other `.sg` page for the working sheet's box (1040 px). If any of `.sg`'s content (a head row, a line between two sheets) reaches beyond that at the sides, the tool widens the clearing to hold it and says so (`clearingWidened` in the summary). At 600 px and under the paper runs edge to edge and the content keeps the sheet's phone margins.
+
+With `--measure` on the wash, `-measure.json` adds `groundOffPaper`: with `.sg`'s content made invisible, every pixel under its text line boxes, controls and pictures is read on each screen while scrolling (steps of 0.6 of a viewport; boxes under the header, footer or anything fixed skipped), and counted off paper if any channel differs from #FBF5E6 by more than 2. `pixels` and `offPaper` are device pixels at the run's dsf; `worst` names the boxes off paper. Text inside a closed `details` is not counted. The sheet's edge against the painting is reported as not applicable (`edge.applicable: false`).
+
+The one rule for a builder: nothing in a page may depend on a sheet's edge. On the wash the sheet has no edge, no paper of its own and no hairline; whatever a page draws must read the same with the sheet's box invisible.
 
 ## Choices where the law is silent
 
@@ -38,6 +55,7 @@ Block 1 of `site-grammar.css` is the only part that frames the page and may be s
 | Band on a phone | 64 px (space-9) | 96, 128 | the scrim shows the painting at 2 to 7 percent there either way; 64 costs least of the first screen |
 | Sheet's end | desk: 64 px of painting, then the footer; phone: runs into the footer | a gap on the phone | on a phone the dark footer closes it; a band of cream-washed painting read as an empty strip |
 | Column and label heads | capitals, Nunito 700, 14 desk / 12 phone | Lora small capitals at 13 | the floor is 14; Lora has no true small capitals, and synthetic ones are banned (OC 4) |
+| Action row on a phone with one gold and several plain actions | the gold full width, the plain ones sharing one row (built in the Gallery sample's own stylesheet for the frame) | every button stacked full width | four stacked buttons read as a column of equals; Report is not the equal of the main action |
 | The tick | drawn with two strokes | a ✓ glyph | neither loaded face was shown to hold one; a fallback face would break "only faces the site loads" (glyph coverage not checked: PLAUSIBLE) |
 
 ## mount.cjs

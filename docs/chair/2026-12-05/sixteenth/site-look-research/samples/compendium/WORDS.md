@@ -4,8 +4,8 @@ Counts. "Page" is the study's machine count (`tools/tells.cjs` version 2, `w.wor
 
 | Page | Page count, today | Page count, sample | Content, today | Content, sample | Plan's figure |
 |---|---|---|---|---|---|
-| Entry `/compendium/tier-village` | 325 | 320 | 304 | 299 | 325, about 317 |
-| Section `/compendium/institutions` | 1,429 (a) | 1,033 (b) | 11,381 every card | 10,851 every fold | 1,429, no figure set |
+| Entry `/compendium/tier-village` | 325 | 320 (second pass 320) | 304 | 299 (second pass 301) | 325, about 317 |
+| Section `/compendium/institutions` | 1,429 (a) | 1,033 (b) (second pass 1,033) | 11,381 every card | 10,851 every fold (second pass 10,853) | 1,429, no figure set |
 | Hub `/compendium` (tiles, the pick) | 85 | 64 | 67 | 46 | 85, about 64 |
 | Hub as drawer labels (`alt/`) | 85 | 64 | 67 | 46 | the same |
 
@@ -20,7 +20,7 @@ Kinds (rule 4): (a) printed by this page today; (b) printed for the same thing b
 | Back | Back | kept (the owner's word of 2026-11-10: "There is always a back button"; `src/components/CompendiumPanel.jsx`:43-48) |
 | COMPENDIUM | Compendium / Tiers & Routes / Village (path line) | changed: "Compendium" (a); "Tiers & Routes" (a), the page's title; "Village" (a), the tier row the address names (`src/domain/compendium/searchIndex.js`:76-77, id `tier-village`) |
 | Tiers & Routes | Tiers & Routes | kept |
-| Search... (placeholder) | Search... | kept |
+| Search... (placeholder) | Search this section | second pass, ruling 4: the defects lane's words for a section's box, to the letter (also its spoken name, in place of "Search catalog"). +2 content words |
 | Tier determines the maximum institution count, population band, and available institution categories. | the same | kept |
 | Thorp / 5–30 pop. / Single institution. Subsistence only. | Thorpe / 5–30 pop. / the same | changed, kind (b): "Thorpe" is printed by Create, the Gallery and the Guide (`src/copy/en.js`:166; `src/config/tierFacts.js`:35-40; house ruling 2026-09-19) |
 | Hamlet, Town, City, Metropolis rows | the same | kept |
@@ -42,7 +42,7 @@ NEW words on the entry: none.
 | COMPENDIUM | Compendium / Institutions (path line) | changed: both (a) |
 | Institutions | Institutions | kept |
 | Every institution the simulator can generate, and what selects it. | the same, set as the page's italic deck | kept |
-| Search... | Search... | kept |
+| Search... | Search this section | second pass, ruling 4, as on the entry. +2 content words |
 | 282 institutions | 282 institutions | kept |
 | Each entry rolls a base chance shifted by the matching priority slider band; a Core entry always generates. | the same | kept |
 | (none) | index: Economy 80, Crafts 55, Religious 24, Government 20, Infrastructure 22, Defense 19, Criminal 22, Magic 11, Adventuring 6, Entertainment 16, Exotic 7 | the eleven class words (a), printed today on every card; the eleven counts NEW, each counted from the page's own cards (they sum to 282) |
@@ -62,10 +62,14 @@ NEW words on the section: none; NEW figures: the eleven class counts.
 | RULES AND DATA REFERENCE | ~~Rules and data reference~~ | cut, 4 words: says again the line under the heading (item 8) |
 | Compendium | Compendium | kept |
 | How the simulator builds and runs a settlement: the rules behind every dossier. | the same | kept |
-| Search the whole Compendium… | the same | kept |
+| Search the whole Compendium… | Search the whole Compendium | second pass, ruling 4: no trailing dots (the defects lane's words, to the letter). Same word count |
 | THE WORLD on eight tiles | The world, once, over its eight | 14 words cut |
 | HOW IT WORKS on two tiles | How it works, once, over its two | 3 words cut |
 | twelve names and seven counts | the same | kept |
 | Available at launch | the same, in words under the name (no pill) | kept |
 
 NEW words on the hub: none. The drawer-label form (`alt/`) carries the same words.
+
+## Second pass (rulings of the chair)
+
+Counts from `work/raw2/` (page count, the study's counter at 1440 on the wash) and `work/raw2/words.json` (content, `work/words2.cjs`). The page counter does not read placeholders, so ruling 4 moves only the content count. NEW words in the second pass: none. The two search lines are the defects lane's, as the chair's ruling 4 gives them; the product checkout here (`/home/user/wt/third-join/src/components/compendium/CompendiumGlobalSearch.jsx`:154) still prints "Search the whole Compendium…", so their source line is the ruling, not that file.

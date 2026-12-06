@@ -1,4 +1,4 @@
-# The sample pages: sources (a working snapshot, taken 09:40 UTC on 2026-12-06)
+# The sample pages: sources (a working snapshot, taken 10:19 UTC on 2026-12-06)
 
 The six sample pages show one page of ours old beside new before any of it is built in the product. They are
 design proposals. Nothing here ships and nothing here is wired into the app.
@@ -14,6 +14,7 @@ are not filed; they are re-made from these sources with `grammar/mount.cjs` on a
 | `grammar/` | the page grammar: thirteen devices under one root class, its specimen, the mounting tool |
 | `wash2/` | the ground the owner proposed (the wash): the outline's generator, its stylesheet, the chair's capture and measuring scripts |
 | `terms/` | sample 1, accepted |
-| `pricing/`, `compendium/`, `create/`, `gallery/`, `landing/` | samples 2 to 6: first cut ruled; second passes were in progress when this snapshot was taken, so a folder may hold a half-applied ruling. `first-cut/` inside a folder, where present, is the first cut whole |
+| `pricing/`, `compendium/`, `create/`, `gallery/`, `landing/` | samples 2 to 6: the second pass (the landing and Pricing a third), read and accepted by the chair and shown to the owner. `first-cut/` inside a folder is the first cut whole; `SECOND-PASS.md` says what the pass changed |
+| `grammar/ground/` | the wash inside the grammar's own mounting tool (`mount.cjs --ground=wash`), with the phone's head |
 
 Paths inside these files point at the chair's scratch folders as they were; they are not valid elsewhere.

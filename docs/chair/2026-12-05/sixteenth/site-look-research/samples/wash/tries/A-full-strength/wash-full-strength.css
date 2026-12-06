@@ -1,0 +1,60 @@
+/* wash.css: THE WASH. Private working material, injected by Playwright after the page's css/wash-<page>-<A|B>.css
+   (which sets the page's seeded outline as --wash-mask and its band widths) and, for Terms, after sample 1's
+   terms-new.css (type rules). Header, footer, the painting files and every word are left as they are.
+
+   1. The painting at full strength on .page-painted: today's uniform cream veil is REPLACED, not stacked.
+      A busy painting keeps one light, flat veil of the paper tone (--wash-veil, chosen by eye per painting).
+   2. main#main-content::before is the paper: flat --sem-page-bg, fully opaque over the core (the page's frame
+      plus --wash-m on every side), dissolving through the seeded SVG mask across the bands outside it.
+      Nothing rounded, no shadow, no glow, no motion.  */
+
+.page-painted,
+.page-painted.scrim-busy,
+.page-painted.scrim-dark,
+.page-painted.scrim-calm {
+  background-image:
+    linear-gradient(rgba(251, 245, 230, var(--wash-veil, 0)), rgba(251, 245, 230, var(--wash-veil, 0))),
+    var(--page-bg, none) !important;
+}
+
+main#main-content {
+  --wash-m: 36px;          /* core margin around the frame */
+  --wash-band: 22px;       /* painting left showing between the header and the head of the wash */
+  --wash-fband: 44px;      /* painting left showing between the foot of the wash and the footer */
+  --main-px: 24px;         /* main's own side padding today */
+  --main-pb: 16px;         /* main's own bottom padding today */
+  --core-half: calc(min(var(--frame-max), 100% - 2 * var(--main-px)) / 2 + var(--wash-m));
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: transparent !important;
+  padding-top: calc(var(--wash-band) + var(--wash-dt) + var(--wash-m)) !important;
+  padding-bottom: calc(var(--main-pb) + var(--wash-m) + var(--wash-db) + var(--wash-fband)) !important;
+}
+main#main-content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: var(--wash-band);
+  bottom: var(--wash-fband);
+  left: calc(50% - var(--core-half) - var(--wash-dl));
+  width: calc(2 * var(--core-half) + var(--wash-dl) + var(--wash-dr));
+  background: var(--sem-page-bg, #FBF5E6);
+  -webkit-mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+          mask: var(--wash-mask) 0 0 / 100% 100% no-repeat;
+}
+
+/* Phone: the core runs edge to edge (the side bands lie beyond the screen and are clipped); the painting shows as a
+   band at the head that dissolves down into the paper. */
+@media (max-width: 600px) {
+  main#main-content {
+    --wash-m: 16px;
+    --wash-band: 64px;
+    --wash-fband: 36px;
+    --main-px: 12px;
+    --main-pb: 24px;       /* today 100 px of bare ground; the foot band and the painting now fill that place */
+    --core-half: 50vw;
+  }
+  main#main-content::before { left: calc(0px - var(--wash-dl)); width: calc(100% + var(--wash-dl) + var(--wash-dr)); }
+}

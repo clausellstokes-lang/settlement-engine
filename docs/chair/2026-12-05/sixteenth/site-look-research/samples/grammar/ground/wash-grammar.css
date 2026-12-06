@@ -13,3 +13,8 @@ main#main-content:has(.sg-sheet--reading):not(:has(.sg-sheet:not(.sg-sheet--read
 @media (max-width: 600px) {
   .sg { padding-left: 0 !important; padding-right: 0 !important; }
 }
+/* phone, the first line: the paper's own rise is room enough above the head; the sheet's top padding is cut from
+   32 px to 12 (the chair, 2026-12-06: the first line sat about 90 px lower than today's). */
+@media (max-width: 600px) {
+  .sg-sheet, .sg-sheet--reading { padding-top: var(--space-3, 12px) !important; }
+}

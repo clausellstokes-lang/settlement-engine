@@ -1,0 +1,2 @@
+(() => { const r = (e) => { const b = e.getBoundingClientRect(); return [Math.round(b.left*10)/10, Math.round(b.top*10)/10, Math.round(b.width*10)/10, Math.round(b.height*10)/10]; };
+  return { main: r(document.querySelector('main')), frameMax: getComputedStyle(document.querySelector('main')).getPropertyValue('--frame-max'), imgs: [...document.querySelectorAll('.sg .cx-tiles img')].map(i => [i.getAttribute('src').split('/').pop(), ...r(i), i.naturalWidth, i.naturalHeight]) }; })()

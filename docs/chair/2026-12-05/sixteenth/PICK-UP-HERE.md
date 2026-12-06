@@ -25,27 +25,29 @@ Production is master (813e14228), migrations applied to 204. The release line is
 (f4d5d3e1f3c7), draft PR 75 into master. The third join (`lane/third-join-2026-12-05`, 675c51380d) is the base
 of the fourth.
 
-THE FOURTH JOIN, `lane/fourth-join-2026-12-06`, at 7087d60b70. The ruling it runs under: JOIN AS BUILT, DECLARE
-WHEN READ. In it: steps 1 to 6 (pdf-foot, price-names, log-mask with migration 216, figures, player-files,
-screen-feed), step 7 (the description eye, d40745dabc), step 8 (the houses' cure, merge 8af568f3b9), step 8b (the
-ties' guard and the share screens' sentence, merge 7087d60b70).
+THE FOURTH JOIN, `lane/fourth-join-2026-12-06`, at 6a1029bdb3 (as of 10:19 UTC on 2026-12-06). The ruling it runs under: JOIN AS
+BUILT, DECLARE WHEN READ. In it: steps 1 to 6 (pdf-foot, price-names, log-mask with migration 216, figures,
+player-files, screen-feed), step 7 (the description eye, d40745dabc), step 8 (the houses' cure, merge 8af568f3b9),
+step 8b (the ties' guard and the share screens' sentence, merge 7087d60b70, its gate and record in the join's STATE,
+the census site proven and then listed, da060252e).
 
 Owed on it, in this order:
-1. Step 8b's gate and its record in the join's STATE (the merge is pushed; the record is not yet).
-2. The census finding of W-67: a joined reader of veil marks is listed with the file arms that hold it only after a
-   mutant hiding its call has been shown to red one of them; if none reds, an arm is owed and the joiner stops.
-3. Part E: the whole directories by name against the third join, the build, the run with `VERIFY_DIST=1`.
-4. Step 9: the figures lane's amend (`lane/figures-2026-12-05`; its seat was still building at this writing, tip
-   1e9f0ff111, closing word `FIGURES AMEND BUILT <sha>` not yet given).
-5. Step 10: the walkers' debts (`lane/join-debts-2026-12-06`, 00b38d455f at this writing, not closed).
-6. THE SEAT SERVER-VEIL, cut from the join after step 9: one migration file, number 217, the thirteenth of this
-   release, with its client twins and guards that read the record as served. The chair's word to WRITE it is given;
-   APPLYING it is the owner's. Its draft prompt is in the private hand-over. One test stays red by ruling until it
-   lands: `tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx`.
-7. The security reader's reads (`lane/reader-close-e-2026-12-06`, files under
-   `docs/chair/2026-12-04/fifteenth/reader-close/e/`): R11 (the houses' cure), R12 (the ties), R5b (the figures'
-   amend), then the server passes.
-8. DECLARE only when every lane is read and `tests/security` is green, or red by ruling with a named cure.
+1. Part E, running on the step 8b tree: the whole directories by name against the third join, the build, the run
+   with `VERIFY_DIST=1`. So far `tests/security` whole: 2 red, both by ruling (the case file).
+2. Step 9: the figures lane's amend (`lane/figures-2026-12-05`; its seat still building, tip 1e9f0ff111, closing
+   word `FIGURES AMEND BUILT <sha>` not yet given). The chair sends its sha to the joiner and R5b to the reader.
+3. Step 10: the walkers' debts (`lane/join-debts-2026-12-06`). The roster's pin is moved (119 to 120, for the
+   owner's signing). The observed-shape reds are cured IN CODE, not by a re-freeze (W-70); closing word
+   `JOIN-DEBTS BUILT <sha>` or `JOIN-DEBTS STOP 2`.
+4. THE SEAT SERVER-VEIL, cut from the join after step 9: one migration file, number 217, the thirteenth of this
+   release, with its client twins and guards that read the record as served; and one client-only unit, a shown house
+   keeps its own name (R11's finding, W-70). The chair's word to WRITE the migration is given; APPLYING it is the
+   owner's. Its draft prompt is in the private hand-over (the unit added since is described in W-70). One test stays
+   red by ruling until it lands: `tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx`.
+5. The security reader's reads (`lane/reader-close-e-2026-12-06`, files under
+   `docs/chair/2026-12-04/fifteenth/reader-close/e/`): R11 read, AMEND (W-70); R12 (the ties) in progress; R5b (the
+   figures' amend) and the server passes by message.
+6. DECLARE only when every lane is read and `tests/security` is green, or red by ruling with a named cure.
 
 After the declaration: the sizes to the owner; the stored reference figures refreshed ONCE, last; the whole suite
 0 red in four shards; `lane/join-2026-11-14` moved by fast-forward; CI on PR 75; PR 75's description; the
@@ -56,18 +58,18 @@ build guard's override is not used for this release.
 
 | Lane (branch) | Tip at this writing | State | Next |
 |---|---|---|---|
-| `lane/fourth-join-2026-12-06` | 7087d60b70 | steps 1 to 8b merged | the list above |
+| `lane/fourth-join-2026-12-06` | 6a1029bdb3 | steps 1 to 8b merged and recorded; part E running | the list above |
 | `lane/figures-2026-12-05` | 1e9f0ff111 | the amend being built (units 2 to 5), gates running | its closing word; step 9; R5b |
-| `lane/join-debts-2026-12-06` | 00b38d455f | the debts laid by site; one count pin moved; a re-freeze held for the owner | its closing word; step 10 |
-| `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8 | read R11 |
+| `lane/join-debts-2026-12-06` | 00b38d455f | the debts laid by site; one count pin moved; the chair ruled a cure in code for the observed-shape reds (W-70), being built | its closing word; step 10 |
+| `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
 | `lane/desc-eye-2026-12-06` | 2e7412ad73 | joined at step 7; the reader: R6b STANDS (W-65) | none on this join |
 | `lane/reader-close-b-`, `-c-`, `-d-2026-12-06` | d31f2d45e1, 64e2bc0465, 2aab2d2542 | the reader's files so far | kept |
-| `lane/reader-close-e-2026-12-06` | not yet on the remote | the reader working on R11 | item 7 above |
-| `lane/one-name-2026-12-06` | ec172efbe3 | the owner's order on the live page: a person's own quote prints no byline; cure pushed, gates running, not closed | its closing word; a later join |
-| `lane/dossier-look-f2-2026-12-05` | 3383abce97 | the look: the section list's second cut on Economics and People, one voice, one name on a card, accepted; units 5, 6, 7 being built (W-66) | closing word `SECTION LIST 3 <sha>`; pictures to the owner. NO LIVE TAB MOVES BEFORE HIS WORD ON THE LOOK |
-| `lane/site-defects-a-2026-12-06` | e82102eb4f | eleven cures accepted; a second seat working (titles; three small rows) | closing word; a later join |
-| `lane/site-defects-b-2026-12-06` | 1b927bd29a | five cures accepted; a second seat working (the dead-address notice first) | closing word; a later join |
+| `lane/reader-close-e-2026-12-06` | b3dfcecb4f | R11 given; the reader on R12 | item 5 above |
+| `lane/one-name-2026-12-06` | f8c01cac7d | the owner's order on the live page: a person's own quote prints no byline; cure pushed, one gate running, its state file owed; the seat is past its context line | its closing word; a later join |
+| `lane/dossier-look-f2-2026-12-05` | ff98029438 | the look: the section list on Economics and People, one voice, one name on a card, one form for a label, a card says a thing once: accepted and shown to the owner; the list on Institutions and the reach line ruled and being built (W-70) | closing word `SECTION LIST 3 <sha>`. NO LIVE TAB MOVES BEFORE HIS WORD ON THE LOOK |
+| `lane/site-defects-a-2026-12-06` | f190f343d4 | eleven cures accepted; a second seat working (titles; three small rows) | closing word; a later join |
+| `lane/site-defects-b-2026-12-06` | 1f5a5a00f4 | five cures accepted; a second seat working (the dead-address notice built, then three rows more) | closing word; a later join |
 | `lane/site-defects-c-2026-12-06` | ff360fee11 | ACCEPTED AS BUILT (W-68) | a later join; its words table is on the owner's list |
 | `lane/power-words-2026-12-05` | 66388e72d0 | PARKED: the owner has not approved | nothing merges before he approves |
 | `lane/scrub-2026-12-05` | ecfdcb8932 | the video lane; not on this join (see the record, the fourth round's table) | the owner's decision on the realm video |
@@ -92,21 +94,26 @@ Where it stands:
   percent; the chair's pick 62) AND HAS NOT YET CHOSEN. Decision 6 in the owner's list, the roadmap's 3.1 and the
   plan still describe the sheet: they are amended when he picks.
 - THE SIX SAMPLE PAGES: Terms accepted. The other five (Pricing, the Compendium, Create, the Gallery with the
-  public frame, the landing) have a first cut and the chair's rulings; their second passes were started at 09:36
-  UTC on 2026-12-06. Their sources (fragments, stylesheets, tools, briefs, rulings, word and measure tables) are
-  filed under `site-look-research/samples/` as a working snapshot; their pictures are not filed and are re-made
-  from the sources with the mounting tool. Each sample is shown to the owner old beside new before any wave is
-  built.
+  public frame, the landing) are through their second pass, read and accepted by the chair, and SHOWN TO THE OWNER
+  old beside new at the wash's strength 62 (W-70). He has not yet answered. Their sources (fragments, stylesheets,
+  tools, briefs, rulings, word and measure tables) are filed under `site-look-research/samples/`; their pictures are
+  not filed and are re-made from the sources with the mounting tool (`grammar/mount.cjs --ground=wash`).
+- On a phone the wash sets the painting whole across the head of the page (W-70).
 - Nothing of the roadmap is built in the product before the owner has seen the samples and said so.
 
 ## The owner: what is with him now
 
-1. His pick of the wash's strength.
-2. Facts only he has: which build is live now; the currency he charges in and whether tax is added at checkout;
-   what the Bounty gives a reporter.
-3. Told to him or to be told (see the record's last round): Account's research row and the Privacy text disagree
+1. His pick of the wash's strength (50, 62 or 70).
+2. The five samples, shown: his word on them, and his veto on the cuts and new words named in W-70.
+3. The look, shown: the section list, the card that says a thing once, labels without a colon ("Connection" among
+   them, a label he ruled on).
+4. Facts only he has: which build is live now; the currency he charges in and whether tax is added at checkout;
+   what the Bounty gives a reporter; whether the Compendium's background on his iPhone is the painting or an
+   enlargement of it (W-70).
+5. Told to him: the account's weekly limit; a players' page finding that closes on the live site only when he
+   applies the migrations and deploys the release's client; Account's research row and the Privacy text disagree
    about the default; the picture folder on his own computer is his to move or delete.
-4. His veto on every wording a lane or a sample changed (the tables are in each lane's STATE and each sample's
+6. His veto on every wording a lane or a sample changed (the tables are in each lane's STATE and each sample's
    WORDS.md).
 
 ## What stays the owner's alone

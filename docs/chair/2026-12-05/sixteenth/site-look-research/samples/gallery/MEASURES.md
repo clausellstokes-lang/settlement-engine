@@ -1,83 +1,97 @@
-# MEASURES: sample 5
+# MEASURES: sample 5, second pass (2026-12-06)
 
-All figures from the runs in `work/out/` (`node work/runall.cjs`), Playwright Chromium, dsf 2, every request to a host other than localhost aborted (count of aborted requests: 0 on every run, so nothing tried to leave). Gallery listed, frame and players' link ran on my own copy of the configured build on port 4181 (served from `srv/`, stopped at the end), its data address rewritten to a localhost path answered from the study's own stub (house/scripts/cap.cjs figures, house/scripts/seed-storage.json town). Empty Gallery and notice ran on the shared preview on 4180, which was already running and was not touched.
+The first cut's figures are in `first-cut/MEASURES.md`. All figures here are from the runs in `work/out/` (`node work/runall.cjs`), Playwright Chromium, dsf 2. Every request to a host other than localhost was aborted, and the count of aborted requests was 0 on every run. No run scrolls sideways.
 
-## Height, words, first-screen picture share, sideways scroll
+Ground: the sample is captured on THE WASH at veil 0.62 (the pair), and again on the sheet (`alt-sheet/`, first screens only). The wash is laid by `work/washlib.cjs`, which is the grammar `mount.cjs`'s own wash code copied unchanged (outline from `ground/gen-wash.cjs`, `wash.css`, `wash-grammar.css`, the clearing widened only if content passes it: it was not widened on any page). Outline names are the route's first segment. The listed Gallery, the empty Gallery and the frame use "gallery". The players' link is also "gallery", because its route is /gallery/<unlisted slug> (GalleryDetail.jsx:145). The notice uses "no-such-page".
 
-| Page | Width | Screens old → new | Words old → new | First-screen picture share old → new | Sideways scroll |
-|---|---|---|---|---|---|
-| Gallery, listed | 1440 | 1.6 → 1.3 | 224 → 125 | 1 → 1 (painted ground fills the screen in both) | none |
-| | 390 | 3.8 → 2.0 | 169 → 112 | 0.53 → 0.51 | none |
-| Gallery, empty | 1440 | 1.6 → 1.5 | 146 → 203 | 1 → 1 | none |
-| | 390 | 1.4 → 2.7 | 91 → 196 | 0.37 → 0.46 | none |
-| Public frame | 1440 | 2.3 → 2.8 | 499 → 504 | 1 → 1 | none |
-| | 390 | 4.5 → 4.6 | 498 → 503 | 0.68 → 0.37 | none |
-| Players' link | 1440 | 1.9 → 2.4 | 467 → 471 | 1 → 1 | none |
-| | 390 | 3.5 → 3.5 | 466 → 470 | 0.37 → 0.37 | none |
-| Notice (on Create) | 1440 | 1.4 → 1.7 | 207 → 246 | 1 → 1 | none |
-| | 390 | 2.8 → 3.1 | 206 → 245 | 0.39 → 0.37 | none |
+The listed Gallery, the frame and the players' link ran on my own copy of the configured build on port 4181 (served from `srv/` and stopped at the end), with stub data. The empty Gallery and the notice ran on the shared preview on 4180, which I left alone.
 
-## Type sizes on the new side (the sample's own parts; the dossier is untouched)
+## The top of the dossier's own bar (CSS px from the top of the page; orders 2 and 3)
+
+| Page | Width | Today | First cut | Second pass, wash 0.62 | Second pass, sheet | Limit | Met (wash) |
+|---|---|---|---|---|---|---|---|
+| Public frame | 1440 | 523 | 773 | 484 | 485 | no lower than today | yes |
+| Public frame | 390 | 906 | 1211 | 857 | 800 | no lower than today | yes |
+| Players' link | 1440 | 225 | 401 | 248 | 249 | today + 24 = 249 | yes |
+| Players' link | 390 | 192 | 306 | 275 | 218 | today + 24 = 216 | no, 59 px over |
+
+At 390 the wash's paper is opaque only from 145 px down (the head band of painting, 26 px, plus its 96 px dissolve, under the 23 px header strip). The players' head starts on that line with no padding: title 28 px, then the sentence on three lines. To meet 216 the title would have to sit on the dissolving painting, which is a fault. So I did not do it. The sheet's own figure at 390 is 218, 2 px over.
+
+The first cut's "today" picture of the frame at 390 was taken scrolled 406 px down (the build scrolls on load). Every picture is now taken from the top.
+
+## Paper under the content (the wash's measure: pixels read under .sg's text, controls and pictures with them hidden, against #FBF5E6 within 2)
+
+| Page | 1440: pixels off paper / read (boxes) | 390 |
+|---|---|---|
+| Gallery, listed | 0 / 1,462,530 (59 of 59) | 0 / 843,920 (37 of 38) |
+| Gallery, empty | 0 / 1,826,668 (66) | 0 / 1,607,238 (49) |
+| Public frame, dossier included | 0 / 3,047,618 (145) | 0 / 2,717,438 (154) |
+| Players' link, dossier included | 0 / 2,811,808 (121) | 0 / 2,185,156 (131) |
+| Notice | 0 / 105,066 (5) | 0 / 153,110 (6) |
+
+The dossier lies inside `.sg`, so its boxes are among those read. The paper is opaque under the whole dossier.
+
+## Height, words, first-screen picture share
+
+| Page | Width | Screens old → first cut → second (wash) | Words old → second | Picture share of first screen, second |
+|---|---|---|---|---|
+| Gallery, listed | 1440 | 1.6 → 1.3 → 1.5 | 224 → 127 | 1 |
+| | 390 | 3.8 → 2.0 → 2.3 | 169 → 112 | 0.51 |
+| Gallery, empty | 1440 | 1.6 → 1.5 → 1.7 | 146 → 203 | 1 |
+| | 390 | 1.4 → 2.7 → 3.0 | 91 → 194 | 0.40 |
+| Public frame | 1440 | 2.3 → 2.8 → 2.7 | 499 → 500 | 1 |
+| | 390 | 4.5 → 4.6 → 4.4 | 498 → 497 | 0.49 |
+| Players' link | 1440 | 1.9 → 2.4 → 2.4 | 467 → 473 | 1 |
+| | 390 | 3.5 → 3.5 → 3.7 | 466 → 470 | 0.37 |
+| Notice (on Create) | 1440 | 1.4 → 1.7 → 1.9 | 207 → 242 | 1 |
+| | 390 | 2.8 → 3.1 → 3.4 | 206 → 239 | 0.37 |
+
+The wash adds height at the head (the dissolve) and at the foot (its foot band before the footer).
+
+## Type sizes (the sample's own parts; unchanged from the first cut except the frame's head)
 
 | Use | 1440 | 390 |
 |---|---|---|
-| Page title (h1, Lora 700) | 32 | 28 |
+| Page title h1 (Lora 700) | 32 | 28 |
 | Deck (Lora italic) | 18 | 18 |
-| Section head h2 (Lora) | 22 | 22 |
-| Card name h3 (Lora 700) | 18 | 18 |
-| Prose, field values, notice (Lora) | 16 | 16 |
+| h2 / card name h3 (Lora) | 22 / 18 | 22 / 18 |
+| Prose, players' sentence, notice (Lora) | 16 | 16 |
 | Search field, select, view switch (Nunito) | 16 | 16 |
 | Button labels (Nunito 800) | 14 | 14 |
-| Fold heads, field labels, notice rubric (Nunito caps) | 14 | 12 |
-| Card facts, figures, count, maker (Nunito) | 14 | 14 |
+| Fold heads, notice rubric (Nunito capitals) | 14 | 12 |
+| Card facts, figures, frame's Shared line (Nunito) | 14 | 14 |
 
-The dossier keeps its own sizes, down to 10 px (buttons and chips), as today.
+## Characters per line
 
-## Characters per line (prose only)
-
-| Page | 1440 | 390 |
-|---|---|---|
-| Gallery, empty (Founding Worlds lead) | 73 | 42-46 |
-| Players' link sentence | 74 | 47 |
-| Gallery listed, frame, notice | no full prose line (the counter needs two or more full lines) | same |
+Empty Gallery lead: 73 at 1440, 42-46 at 390. Players' sentence: 74 on its first line at 1440 (read from the picture; the counter now finds no prose block there).
 
 ## Worst text contrast, the sample's own text
 
-| Page | Worst | Where |
-|---|---|---|
-| Gallery listed, empty | 5.97 | card facts, ink-secondary on the card ground |
-| Notice | 7.64 | |
-| Frame, players' own text | above 4.5, no failure | |
-| Dossier (untouched) | 1.0 to 3.98, 18-21 lines fail | "?" buttons, "Tensions & Conflicts" 2.84, chevrons, "How this was simulated" 3.47 |
+Gallery 5.97 (card facts). Notice 7.64. Frame and players' own text: none failing. The dossier's own lines still fail (18-20 per page: "?" marks, "Tensions & Conflicts" 2.84 and others), as today. The counter's 1.0 on the phone's "Filters" button (listed and empty Gallery) and on two dossier lines at 390 is the shell's arrowhead. At one scroll step it overhangs the sticky header's box and lies over the line. In the first screen the button reads clear.
 
-One failure the counter reports on the sample's own text, 1.02 on the Cnocby teaser at 390, is the shell's arrow head: at one scroll step the steel point overhangs the sticky header's box and lies over the line; the counter excludes the header's box but not that overhang (seen in a check frame). Two players' link lines at 390 (1.01, 1.87) are in the dossier at a scroll step of the same kind.
+## Signs (study's tell group), old → second pass
 
-## Signs by kind (study's tell group), old → new
+| Page | 1440 wash | 1440 sheet | 390 wash | 390 sheet |
+|---|---|---|---|---|
+| Gallery listed (old 8 / 10) | 6 | 4 | 7 | 5 |
+| Gallery empty (old 9 / 8) | 6 | 4 | 5 | 5 |
+| Frame (old 37 / 35) | 37 | 35 | 35 | 35 |
+| Players' link (old 36 / 35) | 37 | 35 | 35 | 35 |
+| Notice (old 8 / 9) | 10 | 8 | 9 | 9 |
 
-| Page | 1440 | 390 |
-|---|---|---|
-| Gallery listed | 8 → 4: shadows 3→0, gradients 3→3, glass 1→0, low contrast on colour 1→1 | 10 → 7: shadows 4→2, gradients 3→3, rounded boxes 1→0, glass 1→1, low contrast 1→1 |
-| Gallery empty | 9 → 6: shadows 3→1, gradients 3→3, glass 1→1, low contrast 1→1, same primary 1→0 | 8 → 5: shadows 3→1, gradients 3→3, rounded 1→0, low contrast 1→1 |
-| Frame | 37 → 37 (nest 12, left stripes 10, gradients 9, reveal 2, shadow, glass, low contrast, arrow label: all in the dossier or shell) | 35 → 35 |
-| Players' link | 36 → 37 (nest 11→12) | 35 → 35 |
-| Notice | 8 → 10 (shadow 0→1, glass 0→1: the shell's floating button, which appears on the longer page) | 9 → 9 |
+On the wash, shadow 1 and glass 1 are added at 1440. They belong to the shell's floating scroll button, which shows on the longer page. The frame's and players' signs are the dossier's and the shell's.
 
-The remaining gradients, shadow, glass and low contrast on colour belong to the shell (header arrow, floating scroll button, footer).
+## The Gallery's painting at three strengths (strengths/)
 
-## The sheet's edge against the painting
+At 1440 the painting shows only at the two sides (about 150 px each) and across the head.
+- 0.62: the sides still read as a picture: half-timbered houses, the woman with a basket at the left, the banner at the head.
+- 0.70: still a picture, fainter. The figures can be made out.
+- 0.76: the sides read as a pale drawing. The figures are barely there. The banner at the head still reads.
 
-| Page | Hairline vs ground outside, median | Sheet ground vs ground outside, worst |
-|---|---|---|
-| Gallery listed 1440 | 1.46 | 1.05 |
-| Gallery listed 390 | 1.68 | 1.07 |
-| Frame 1440 | 1.65 | 1.06 |
-| Players' link 1440 | 1.66 | 1.06 |
-| Notice 1440 | 1.19 | 1.48 |
+At 390 the band at the head shows the banner and the shell's arrow. The three strengths differ little there.
 
-## What would read differently without a hard edge (the "wash" ruling)
+## What reads differently without a hard edge
 
-- Frame and players' link: two sheets with the dossier standing on the bare ground between them. With a wash and no edge, the first sheet, the dossier and the comments sheet would run together; what separates them would then be the dossier's own dark title bar and the 32 px gap only.
-- Phone: the second sheet's top edge is removed where it meets the dossier; the dossier's bottom edge alone ends it.
-- Notice: it is a sheet of its own above Create's sheet, with the painted ground showing between. Without an edge or the visible ground, the notice would read as the first lines of Create.
-- Gallery cards: each card's edge and the painting at its head mark it off. Without the card edge, the 132 px picture strip is what keeps two cards apart.
-- Nothing in the sample's content depends on the sheet's width or a band: the layouts are grids inside the sheet's padding.
+- The frame and players' link: on the wash, the head, the dossier and the comments run on one paper. Only the dossier's dark bar and a 20 px gap divide the head from the dossier.
+- The notice sits on the wash's reading-width paper above Create's own card. Below the notice, about 330 px of empty paper and veiled painting runs to Create's card at 1440 (read from the picture). It is the wash's foot room on `.sg`, which I may not change.
+- On the sheet (alt-sheet), the players' head has no top padding, so the title sits against the sheet's top hairline. That is the cost of order 3 on the sheet.

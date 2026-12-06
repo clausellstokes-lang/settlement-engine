@@ -32,11 +32,17 @@
   // ---- ruling 5 (second pass): the Realm's second paragraph takes the defects lane's sentence (P40, 194de33b7c);
   // its first half is unchanged
   {
+    // order 1 of the chair's reading of the second pass: by cutting only, 83 words to 61; the two clauses that go are
+    // ", its patron creed after a long contest of devotion" and ", and soon the split between the faiths ended, leaving its sectarian memory behind"
     const OLD2 = "; then Uathach O'Neill set out to shield their people as crime took hold of its streets; and by week twelve its trade routes had broken down, its traders with little to sell.";
     const NEW2 = '; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets.';
+    const CUTS = [', its patron creed after a long contest of devotion', ', and soon the split between the faiths ended, leaving its sectarian memory behind'];
     for (const p of byText('p', 'Then advance time.', false)) {
       const tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n;
-      while ((n = tw.nextNode())) if (n.nodeValue.includes(OLD2)) { n.nodeValue = n.nodeValue.replace(OLD2, NEW2); done.push('realm body2'); }
+      while ((n = tw.nextNode())) if (n.nodeValue.includes(OLD2)) {
+        let v = n.nodeValue.replace(OLD2, NEW2); for (const c of CUTS) { if (!v.includes(c)) throw new Error('cut not found: ' + c); v = v.replace(c, ''); }
+        n.nodeValue = v; done.push('realm body2');
+      }
     }
   }
 
@@ -110,5 +116,15 @@
   }
 
   // ---- 7. (first cut) the road at 390 is withdrawn: alt/road/ ----
+
+  // ---- order 2 (chair, on the second pass): no word alone on a heading's last line. Typesetting only, no word changes:
+  // in a stop's heading of two sentences that wraps badly, each sentence starts its own line, balanced (.lp-sent).
+  for (const id of ['sf-forge-title', 'sf-realm-title', 'sf-closer-title']) {
+    const h = main.querySelector('#' + id); if (!h || h.children.length) continue;
+    const parts = h.textContent.trim().split(/(?<=\.)\s+/); if (parts.length !== 2) continue;
+    h.textContent = '';
+    parts.forEach((s, i) => { if (i) h.append(' '); const sp = document.createElement('span'); sp.className = 'lp-sent'; sp.textContent = s; h.append(sp); });
+    done.push('sentences ' + id);
+  }
   return done;
 }

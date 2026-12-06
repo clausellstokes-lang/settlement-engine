@@ -12,3 +12,15 @@ The first cut was looked at by the chair at 1440 (whole page) and 390 (first fou
 8. STILL THE OWNER'S FACT, marked NEW and UNPROVEN on the words table: "Prices are in US dollars. No tax is added at checkout."
 9. NEW words for his veto, as the builder listed them: the table heads "Pack", "Each", "Task", "Estimate", "Price"; "Narrative credits included".
 10. The pictures are taken again on the ground the owner picks (the wash at his strength).
+
+## The second pass, read by the chair (09:45 UTC on 2026-12-06)
+
+ACCEPTED: two plan columns; the Charter's own section; the same table on a phone (6.7 screens against 9.0 in the
+first cut and 7.0 today), its action row in two halves; the Realm sentence under Simulation; the opening line.
+Words 759 today, 595. Signs 42 to 27, of which 16 are the protected launch skin. Nothing off the paper.
+ORDERED, a third pass:
+11. The row's label "Narrative credits every month" (the page's own words), values "Not included" and "30"; the
+    new label "Narrative credits included" is withdrawn.
+12. "Library saves": "3" and "Unlimited".
+13. The paragraph on the price at checkout moves, whole, to directly under the table, so that a phone's first
+    screen reaches the prices; the line on the engine stays at the head. Marked MOVED for the owner's veto.

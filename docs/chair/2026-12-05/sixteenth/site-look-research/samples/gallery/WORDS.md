@@ -4,24 +4,26 @@ Counts are the study's machine count (anatomy regex over `document.body.innerTex
 
 ## Totals (whole page, machine count)
 
-| Page | 1440 old | 1440 new | 390 old | 390 new | Brief target |
-|---|---|---|---|---|---|
-| Gallery, listed (filter Town on) | 224 | 125 | 169 | 112 | ~208 |
-| Gallery, empty | 146 | 203 | 91 | 196 | none |
-| Public frame (Dunham) | 499 | 504 | 498 | 503 | ~472 |
-| Public frame, maker with no public name | 499 | 502 | 498 | 501 | ~472 |
-| Players' link (picked, with header) | 467 | 471 | 466 | 470 | ~456 |
-| Players' link, plain (alt/) | 467 | 467 | 466 | 467 | ~456 |
-| Notice, product's sentence (picked) | 207 | 246 | 206 | 245 | second notice ≤30 |
-| Notice, road sentence (alt/) | 207 | 234 | 206 | 233 | second notice ≤30 |
+Second pass (2026-12-06): old / first cut / second pass. Counts are the same on the wash and on the sheet.
 
-The listed Gallery is not like for like: today's capture has six stub cards and the filter values open; the sample shows the state after choosing Town (two cards) with five of six folds closed. The footer line adds 6 words to every new page (Search, Ctrl, K, The, Portability, Covenant). The dossier is untouched; most of the frame and players' words are its own.
+| Page | 1440 old | 1440 first cut | 1440 second | 390 old | 390 first cut | 390 second | Brief target |
+|---|---|---|---|---|---|---|---|
+| Gallery, listed (filter Town on) | 224 | 125 | 127 | 169 | 112 | 112 | ~208 |
+| Gallery, empty | 146 | 203 | 203 | 91 | 196 | 194 | none |
+| Public frame (Dunham) | 499 | 504 | 500 | 498 | 503 | 497 | ~472 |
+| Public frame, maker with no public name | 499 | 502 | 496 | 498 | 501 | 493 | ~472 |
+| Players' link (picked, with header) | 467 | 471 | 473 | 466 | 470 | 470 | ~456 |
+| Players' link, plain (alt/) | 467 | 467 | 469 | 466 | 467 | 467 | ~456 |
+| Notice, product's sentence cut by four words (picked) | 207 | 246 | 242 | 206 | 245 | 239 | second notice ≤30 |
+| Notice, road sentence (alt/) | 207 | 234 | 234 | 206 | 233 | 231 | second notice ≤30 |
+
+The listed Gallery is not like for like: today's capture has six stub cards and the filter values open; the sample shows the state after choosing Town (two cards) with five of six folds closed. The footer line adds 6 words to every new page at 1440 (Search, Ctrl, K, The, Portability, Covenant) and 4 on a phone, where the shortcut is not printed (order 4). The maker's name now counts 3 words (Keeper of Maps) where the handle counted 1. The dossier is untouched; most of the frame and players' words are its own.
 
 ## The footer line (every page)
 
 | Today | Sample | Kind |
 |---|---|---|
-| | Search (Ctrl+K) | (c) NEW. The palette is opened by Ctrl/Cmd+K today (CommandPaletteHost.jsx:22), nothing prints the shortcut |
+| | Search (Ctrl+K) at 1440; Search alone at 390 (order 4) | (c) NEW, ruled on. The palette is opened by Ctrl/Cmd+K today (CommandPaletteHost.jsx:22), nothing prints the shortcut |
 | Pricing · Feedback & support · Terms · Privacy | Pricing · Feedback & support · Terms · Privacy | (a) copy/footer.js:29-44 |
 | | The Portability Covenant | (b) printed by /covenant, CovenantPage.jsx:25 |
 | Guide · Roadmap | Guide · Roadmap | (a) |
@@ -38,10 +40,10 @@ The listed Gallery is not like for like: today's capture has six stub cards and 
 | Settlements · Maps · Campaigns | same | (a) |
 | (search field, placeholder) | Search settlements · Sort settlements (field labels, read by the count) | (a) in source as placeholder and aria-label, GalleryTopbar.jsx:41,45,66 |
 | ~~Filters~~ (heading of the filter column) | | cut; on a phone "Filters" stays as the button |
-| TIER | SETTLEMENT | (b) the size heading of sample 4; Create calls the same control "Population" (ConfigurationPanel.jsx:308) |
+| TIER | SIZE | the chair's one name for the size (order 1); Create today labels the same control "Population" (ConfigurationPanel.jsx:308) |
 | Thorpe … Metropolis | same | (a) |
-| TERRAIN: Plains, Hills, Forest, Riverside, Coastal, Mountain, Desert (7 words) | TERRAIN: Plains / Farmland, Forest / Woodland, Rolling Hills, River Valley, Coastal, Mountain, Desert / Arid (12) | (b) Create's names, ConfigurationPanel.jsx:363-373 |
-| CULTURE: Germanic … Greek (13) | CULTURAL TRADITION: Germanic-inspired … Greek-inspired (11) | (b) Create, ConfigurationPanel.jsx:378; cultureProfiles.js:60-503 |
+| TERRAIN: Plains, Hills, Forest, Riverside, Coastal, Mountain, Desert (7 words) | TERRAIN: Plains / Farmland, Forest / Woodland, Rolling Hills, River Valley, Coastal, Mountain, Desert / Arid (12) | (b) Create's options as printed, ConfigurationPanel.jsx:366-372 (order 8; unchanged from the first cut) |
+| CULTURE: Germanic … Greek (13) | CULTURAL TRADITION: Germanic-inspired … Greek-inspired (11) | (b) Create, ConfigurationPanel.jsx:378, 382-384; data/cultureProfiles.js:60-503 (order 8; unchanged) |
 | MAGIC, PROSPERITY, SURFACE and values | same (folded) | (a) |
 | | Filters: Town · Clear all | (c) NEW line form. "Clear all" is in source only as an aria-label (GalleryFilterShell.jsx:90); today's printed word is "Clear" |
 | 6 public settlements | 2 public settlements | (a) form |
@@ -49,7 +51,7 @@ The listed Gallery is not like for like: today's capture has six stub cards and 
 | Dunham | Dunham | (a) |
 | Town / 2.4k Pop / River | Town · River Valley | (a)/(b) the terrain in Create's name |
 | Merchant Council · Low Magic · River Fish | Merchant Council, Low Magic, River Fish | (a) |
-| | by QuietCartographer418 | (b) "by {author_name}", GalleryCampaigns.jsx:272; the name is the form in migration 075 line 110 |
+| | by Keeper of Maps | (b) "by {author_name}", GalleryCampaigns.jsx:272. The name stands for a public name the maker has chosen (order 6); it is the name the product's own tests give a gallery author (tests/components/gallery/galleryCampaignsTab.test.jsx:97) |
 | ~~0~~ · 12 views · 0 comments | 0 votes, 12 views, 0 comments | (a) "N votes" GalleryCard.jsx:101; the bare figure gains its noun |
 | Share | Share | (a) |
 | ~~Nov 1, 2026~~ | | cut from the card (the date stays on the frame) |
@@ -72,7 +74,7 @@ The listed Gallery is not like for like: today's capture has six stub cards and 
 |---|---|---|
 | Back to gallery | same | (a) |
 | Dunham | same | (a) |
-| Town / 2.4k Population / Riverside / Shared Nov 1, 2026 | SETTLEMENT Town · POPULATION 2,392 · TERRAIN River Valley · SHARED Nov 1, 2026 by QuietCartographer418 | labels: "Settlement" (b) sample 4's heading; "Population" (b) ConfigurationPanel.jsx:308; "Terrain" (b) ConfigurationPanel.jsx:363; "Shared" (a). "2,392" (a) printed in the dossier; "by name" (b) as above |
+| ~~Town / 2.4k Population / Riverside /~~ Shared Nov 1, 2026 | Shared Nov 1, 2026 by Keeper of Maps | size, population and terrain cut (order 2: the dossier's bar prints them just below); "Shared" and the date (a); "by name" (b) as above. First cut's rows SETTLEMENT / POPULATION / TERRAIN are gone |
 | ~~No public creator description was added.~~ | | cut (6) |
 | Forge your own | same | (a) |
 | ~~0~~ (vote button, unlabeled) | Upvote | (a) in source as the button's spoken name, "Upvote (N votes)", VoteButton.jsx:9,18; not printed |
@@ -82,14 +84,14 @@ The listed Gallery is not like for like: today's capture has six stub cards and 
 | Comments ~~0~~ | Comments | (a) GalleryComments.jsx:255 |
 | Sign in to comment. Anyone can read the discussion. · No comments yet. | same | (a) GalleryComments.jsx:282 |
 
-No-name form (alt): the Shared line reads "Nov 1, 2026" alone (publicIdentity.js prints a name only with opt-in).
+No-name form (frame-noname, for a maker who has chosen none): the line reads "Shared Nov 1, 2026" alone (publicIdentity.js prints a name only with opt-in).
 
 ## Players' link
 
 | Today | Sample | Kind |
 |---|---|---|
 | Dunham | same | (a) |
-| Shared with the players by A game master. This link is private; the town is not listed in the gallery through it. (22) | Shared with the players by QuietCartographer418. This link is private; the town is not listed in the gallery through it. (20) | (a) PartyLinkView.jsx:42-43; "A game master" is the study's stub name, the sample shows a public name |
+| Shared with the players by A game master. This link is private; the town is not listed in the gallery through it. (22) | Shared with the players by Keeper of Maps. This link is private; the town is not listed in the gallery through it. (22) | (a) PartyLinkView.jsx:42-43; "A game master" is the study's stub name, the sample shows a chosen public name |
 | | Report | (b) the public frame |
 
 Plain form (alt/): header hidden; adds kicker "SettlementForge" (a, the shell's brand) and "Forge your own" (b, frame) at the end; the footer stays.
@@ -99,10 +101,10 @@ Plain form (alt/): header hidden; adds kicker "SettlementForge" (a, the shell's 
 | Today | Sample (picked) | Kind |
 |---|---|---|
 | (nothing: the Create page shows with no notice) | NO SUCH PAGE | (a) in source, en.js:550 rubric, not printed in the built site |
-| | There is no page at /no-such-page, so this is the Create page instead. The address may be mistyped, or the link that sent you here may have gone stale. (29) | (a) in source, en.js:551-553; NotFoundNotice.jsx:41-50 |
+| | There is no page at /no-such-page, so this is the Create page instead. The address may be mistyped, or the link ~~that sent you here~~ may have gone stale. (25) | (a) in source, en.js:551-553, cut by four words (order 5); NotFoundNotice.jsx:41-50 |
 | | Close | (a) en.js:47 |
 
-Notice total 33 words, over the ≤30 budget.
+Notice total 29 words (was 33), inside the ≤30 budget.
 
 Second notice (alt/), wholly NEW, 21 words:
 
@@ -114,6 +116,7 @@ Second notice (alt/), wholly NEW, 21 words:
 
 ## Every NEW word (kind c)
 
-- Footer: "Search", "(Ctrl+K)".
+- Footer: "Search", "(Ctrl+K)" (the shortcut at desk width only). Both ruled on (accepted, order 4).
+- Second pass adds no new word. "Size" is the chair's ruled name (order 1).
 - Gallery: the line form "Filters: Town" with "Clear all" (both words exist in source, not in that form, not printed).
 - Notice, alt only: "No road leads to /no-such-page. The address may be mistyped, or the link may have gone stale."

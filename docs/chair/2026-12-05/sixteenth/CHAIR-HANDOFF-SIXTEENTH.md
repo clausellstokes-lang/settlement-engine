@@ -1493,3 +1493,81 @@ background of what the text is in front of".
   part E follow, by the joiner's own message). JOIN-DEBTS has pushed its first two commits (00b38d455f: one count
   pin moved 119 to 120; a re-freeze held for the owner); not closed. FIGURES 3: its amend's gates are running.
   ONE-NAME-LIVE: gates running; the seat is past its context line and closes with this unit.
+
+### The eighth round, the five samples shown; the phone's head; four seats ruled (10:19 UTC on 2026-12-06)
+
+- **W-70 THE FIVE SAMPLES' SECOND PASSES ARE READ, ACCEPTED AND SHOWN TO THE OWNER**: fifteen pictures, old beside new,
+  at the wash's strength 62. His pick of 50, 62 or 70 is still open, and decision 6 is not amended until he picks.
+
+  | Sample | What the chair accepted | Words, today to sample | Signs of machine making |
+  |---|---|---|---|
+  | The landing (after a third pass) | at 390 today's first screen and one link, "Credit pricing" (§934.27 holds); at 1440 the journey, its headings set one sentence a line; five long paragraphs stand whole; the Realm's second paragraph 95 to 61 words by cutting only | 1,175 to 1,109 | 51 to 18 |
+  | Create | one gold action a screen; "Forge a settlement"; the label "Size"; the first screen stays a full painting | Basic 274 to 243; Advanced 396 to 377; first screen 207 to 197 | 16 to 10; 22 to 13; 8 to 7 |
+  | Pricing (after a third pass) | two plan columns in one ruled table, the same table on a phone; the Founder Charter its own section; at 390 the price row at 606 px and both buttons inside the first screen | 759 to 593 | 42 to 27 (16 of them the protected launch skin) |
+  | The Compendium | the hub at the working width, a section and an entry at the reading width; on a phone the label beside its value | hub 85 to 64; section 1,429 to 1,033; entry 325 to 320 | hub 19 to 4 |
+  | The Gallery | folded filters; the frame's head shorter than today's; the players' link; the notice; the footer's "Search (Ctrl+K)" | list 224 to 127 | 8 to 6 |
+
+  Nothing sits off the paper on any page measured. Each sample's `WORDS.md` lists its new words; the chair's readings are
+  in `site-look-research/samples/rulings/`.
+- **NAMED TO THE OWNER FOR HIS VETO.** The landing's cuts: "Every dossier answers the same question: given these
+  constraints, what must this place be?"; "The world holds together. Yours can too." (the line under it becomes the closing
+  heading); "No account needed" where it repeats the first screen; the drawn "Save to Library" button, which does nothing.
+  Create: "Create a settlement" becomes "Forge a settlement"; "Leave blank to generate automatically" becomes "Leave blank
+  for a random name". Pricing: "Generate a town in seconds" becomes "Forge a settlement in seconds"; new, shortened from
+  the Terms, "Billed monthly. Cancel at any time; access continues to the end of the period paid for."; the table heads
+  "Price", "Pack", "Each", "Task", "Estimate"; the price paragraph moved whole under the table; UNPROVEN and asked of him,
+  "Prices are in US dollars. No tax is added at checkout." The Gallery: "Clear all", "Filters: Town", "Search (Ctrl+K)".
+  The players' link: the town's name printed once.
+- **RULED, ONE STRENGTH FOR EVERY PAINTING.** Judged by eye at 62 on the dark painting (the Compendium) and on the busy one
+  (the Gallery): no painting needs its own figure. If he picks 50, the busy painting is looked at once at 50.
+- **RULED, THE PHONE'S HEAD.** On a phone the wash sets the painting WHOLE across the head of the page, sized to the
+  screen's width, scrolling with the page; a slice of a screen-filling picture did not read as a picture (the
+  Compendium's builder found it). Under the wash the sheet's top padding on a phone is 12 px, so a page's first line
+  stands 20 px higher. Both are in `samples/grammar/ground/` and in the grammar's guide. Retaken at 390 on four samples:
+  0 pixels off the paper on every page. No special short band for a page that holds a dossier: one rule for every page.
+- **THE CHAIR'S OWN TWO CHANGES TO THE GALLERY SAMPLE**, made after looking at its phone pictures. (1) The players' link
+  names the town once: the frame's own title is not drawn (it stays in the page for a reader that speaks it), where today
+  the first screen prints the name three times. The dossier's bar: at 390, today 192, now 245; at 1440, today 225, now
+  202. The chair's own limit of 216 at 390 is not met and is WITHDRAWN as a measure: with the dossier edge to edge the
+  first screen ends on the same line as today's. (2) On a phone the frame's gold action keeps the full width and its
+  three plain actions share one row; four stacked buttons read as a column of equals. The frame's bar at 390: today 906,
+  now 719.
+- **A MISREADING OF THE CHAIR'S, SAID OUT LOUD.** Ruling 1 on the Compendium's first cut ordered the hub's tiles to at
+  least 220 px a picture. They were 221 px already; the pair picture shows the page reduced. The builder changed nothing
+  and said so.
+- **A PLAUSIBLE DEFECT OF TODAY'S PAGES, NOT VERIFIED** (only Chromium is installed here). The painted ground is drawn on
+  the app's top wrapper with `background-size: cover` and `background-attachment: fixed` (`src/index.css`, `.page-painted`).
+  The product's own comment says iOS Safari ignores `fixed`. If so, an iPhone or iPad scales every page's painting to the
+  whole page's length. The owner was asked to look at the Compendium on his phone. A row for a defects seat when one is
+  next seated; in the wave the painting is never drawn with `fixed`.
+- **THE LOOK (DOSSIER-LOOK 7 at ff98029438): UNITS 5 AND 6 ACCEPTED** (one form for a label: 541 colons off capitals
+  labels on the look pages; a card says a thing once, kinds 2 to 4). The chair rendered the tip and SHOWED THE OWNER the
+  section list on People (desk and phone) and Celer's card old beside new; "Connection" losing its colon was named to
+  him first, being a label he ruled on. **LOOK STOP 7 RULED (a)**: the list on Institutions takes the roll's category
+  runs in page order and then the fabric's own printed label as its last entry. **THE REACH LINE RULED**: a head counts
+  as reached once it stands within 96 px under the band's foot (16 today), under two laws to be measured first: at every
+  step of a walk the marked entry's section has a line on the screen, and every entry is marked at some step.
+  "Inbound:" and "Outbound:" in the twin lose their colon by the same rule.
+- **R11 (READER CLOSE 8 at b3dfcecb4f): AMEND, ACCEPTED AS GIVEN.** The houses' cure holds on every road the reader
+  walked (the gallery share, the party link, the map's member page, the brief, the screen's players' side, the export,
+  the Player Book painted, the page walked whole, the search). One finding, constructed: a SHOWN house whose name holds
+  a hidden house's name whole is withheld with it. It is a withholding too wide, not a leak, and it does not stop the
+  join. ITS CURE IS NAMED: a unit of its own for the builder SERVER-VEIL (a shown house keeps its own name; inside free
+  text the longest house name at a place decides). The reader goes on to R12.
+- **JOIN-DEBTS (00b38d455f): THE TRIAGE AND THE ROSTER'S PIN (119 to 120) ACCEPTED; THE OBSERVED-SHAPE REDS: NO
+  RE-FREEZE.** One cause for all three: the players' feed hands the realm's faction-id helper a second shape, and the
+  detector then drops every read inside it. A re-freeze would delete and lower rows whose reads are still written, in
+  the helper the walker's own header calls the most-bitten class. RULED: the id's FORM is split from the helper's reads
+  (one exported function that takes a string; the feed passes the row's name; no hand copy), MEASURED FIRST that the
+  scan then reads the register exactly with no write; a twin arm that the split moved no id. Only if the scan does not
+  return does the re-freeze stay held for the owner.
+- **THE JOIN.** Part E on the step 8b tree: `tests/security` whole, 2 red, both the case file's arms that stay red by
+  ruling; 2,573 passed, 1 skipped. The other directories and the build are running. FIGURES 3 is still building (its
+  own note: `tests/lint` 37 red against 36 listed, being laid). ONE-NAME-LIVE pushed f8c01cac7d and is past its context
+  line, its state file still owed. SITE-DEFECTS A2 (f190f343d4) and B2 (1f5a5a00f4) are working.
+- **TOLD TO THE OWNER IN THIS ROUND**: the limit's facts and what the next chair starts from; that the players' page
+  finding of the seventh reader closes on the live site only when he applies the migrations and deploys the release's
+  client; that Account's research row and the Privacy text disagree about the default; the two facts Pricing needs.
+- **A LESSON, REPEATED.** Reading a seat's closing event costs about 6,000 tokens of record around a two-line message.
+  The watcher and the seat's state file come first; the event is read only when a closing message is owed and no file
+  holds it.

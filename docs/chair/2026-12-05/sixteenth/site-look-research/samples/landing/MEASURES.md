@@ -49,3 +49,30 @@ Whole-page pictures are stitched from screens: where two screens meet over the f
 ## What would read differently on the wash (ruling 0)
 
 Nothing in the sample is aligned to a sheet edge or a sheet width. On a phone the road sits on paper laid edge to edge under the painted first screen; the paper's top meets the painting in a straight line where the hero ends, not at a sheet hairline (that edge is the hero's own, today's). On the wash, that line would become the irregular edge. The road's oxblood rule runs inside the content and needs no frame. At 1440 the panels and plates are opaque paper in hairline frames over the film: they are cards, not the sheet, and do not depend on it.
+
+## Second pass (work/all2.sh; raw `work/m2/*`, pictures `work/cap2/*`; requests off localhost 0 on every run)
+
+The road is withdrawn (alt/road/); the phone's new side is today's first screen with the pointer to prices. Rulings 1 and 5 change words at 1440 only.
+
+| | Old 1440 | New 1440 | Old 390 | New 390 | B 390 (alt) |
+|---|---|---|---|---|---|
+| Words (anatomy) | 1,175 | 1,131 | 77 | 79 | 74 |
+| Sizes of text in main (px) | 17 sizes, 10 to 58 | 14 to 58 (11), as the first cut | 12, 13, 18, 34 | 12, 13, 18, 34 (unchanged) | 12, 13, 18, 34 |
+| Smallest text in main | 10 | 14 | 12 | 12 | 12 |
+| Characters a full line (median, range) | 56, 47 to 109 | 56, 36 to 88 | 40, 40 to 43 | 40, 40 to 43 | 40, 40 to 43 |
+| Height in screens | 12.1 | 12.2 | 1.3 | 1.3 | 1.3 |
+| Runs under 4.5 / worst | 32 / 1.34 | 2 / 1.32 "See Cartographer", 3.67 the Realm paragraph (ink on opaque paper by eye, as in the first cut) | 0 / 4.91 "Sign in" | 0 / 4.91 | 0 / 4.68 |
+| Signs (V2 tell group) | 51 | 18 | 5 | 5 | 6 (echoed heading: "A living town in one click." over "One click makes a town") |
+| House law apart | pills 6, tinted 6 | tinted 12 | none | none | none |
+
+On the phone the only text under 12 px on the whole page is the shell's "Sign In" in the header (10 px), today and on the sample; rule 2 keeps the shell as drawn.
+
+## After the chair's orders 1 and 2 (1440 only; `work/m2/new-1440-*`, `work/cap2/new-1440-*`)
+
+| | New 1440 |
+|---|---|
+| Words (anatomy) | 1,109 (1,131 less the 22 of order 1) |
+| Signs (V2) | 18, unchanged |
+| Characters a full line (median, range) | 56, 36 to 88 |
+| Runs under 4.5 / worst | 1 / 1.32 "See Cartographer" (the launch skin, unreadable by the method); the Realm paragraph's 3.67 no longer appears |
+| First screen | unchanged in content: 40 pixels differ, in the pinned arrow button's corner; the pair is not retaken |

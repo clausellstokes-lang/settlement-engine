@@ -20,6 +20,15 @@ for (const w of [1440, 390]) {
   jobs.push({ id: `notice-new-${w}`, port: 4180, route: '/no-such-page', w, frag: `${G}/notice-new.html`, css, prepend: true, measure: true });
   jobs.push({ id: `notice-road-new-${w}`, port: 4180, route: '/no-such-page', w, frag: `${G}/notice-road-new.html`, css, prepend: true, measure: true });
 }
+// second pass: every new picture on the wash (veil 0.62, the pair) and again on the sheet (alt-sheet/, first screens)
+const all = [];
+for (const j of jobs) {
+  if (j.old) { all.push(j); continue; }
+  all.push({ ...j, ground: 'wash', veil: 0.62 });
+  all.push({ ...j, id: j.id.replace(/-(1440|390)$/, '-sheet-$1'), ground: 'sheet', full: false, measure: false, footerShot: false });
+}
+for (const w of [1440, 390]) for (const v of [0.70, 0.76]) all.push({ id: `gallery-new-veil${Math.round(v * 100)}-${w}`, port: 4181, route: '/gallery', w, frag: `${G}/gallery-new.html`, css, wait: 4000, full: false, ground: 'wash', veil: v });
+jobs.length = 0; jobs.push(...all);
 (async () => {
   fs.mkdirSync(W, { recursive: true });
   const f = process.argv[2];

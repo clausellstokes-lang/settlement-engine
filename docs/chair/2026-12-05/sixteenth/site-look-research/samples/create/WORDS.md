@@ -1,5 +1,25 @@
 # WORDS: sample 4, Create
 
+SECOND PASS (rulings/create.md):
+- Ruling 5: "Settlement size" became "Size" in two places, the field label and the closing list's key. "Size" is kind (a), from "Pick a size" on the first screen.
+- Ruling 1 changes no words.
+- Counts for the second pass, on the wash (1440 / 390):
+  - Basic 243 / 242
+  - Advanced, fold open, 377 / 325
+  - first screen 197 / 196
+  - signed in 192 / 191
+- Where the size is labelled:
+
+| Place | Today | First cut | Second pass |
+|---|---|---|---|
+| Basic / Advanced field label | Population | Settlement size | Size |
+| Advanced closing list | Tier | Settlement size | Size |
+| The field's "?" spoken name | Help: Settlement Tier | Help: Settlement size | Help: Size |
+| First screen gauge (aria-label only, not printed) | Settlement size | Settlement size | Settlement size (product's own, not changed) |
+| Field options | Thorp (5–30) … | Thorpe (5–30) … | Thorpe (5–30) … |
+
+The tables below are the first cut's; read "Settlement size" in them as "Size".
+
 The machine counts come from tells.cjs (`w.words`) on the live preview (work/m/*-tells.json, dsf 1). The shell (header, footer) is not counted.
 Marks: **kept** means unchanged. **cut** means struck. **changed** lines carry their kind: (a) on this page today, (b) on another page today, (c) NEW.
 

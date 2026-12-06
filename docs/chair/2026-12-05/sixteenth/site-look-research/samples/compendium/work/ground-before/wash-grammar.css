@@ -1,0 +1,15 @@
+/* wash-grammar.css: THE WASH in place of the grammar's block 1 (THE SHEET). Injected by mount.cjs --ground=wash after
+   site-grammar.css, the page's own stylesheet, the page's outline (css/wash-<name>.css or made on demand) and wash.css.
+   The sheet keeps its box and padding but loses its paper and hairline: the paper is main::before, the wash.
+   The grammar zeroes main's padding, so the head and foot room sits on .sg.
+   Two widths, as the grammar has them: the working sheet's box (1040 px) for every .sg page; the reading sheet's box
+   (666 px) for a page whose every sheet is .sg-sheet--reading. mount.cjs widens the clearing further (inline
+   --frame-max on main) only if some of .sg's content lies outside it (a head row wider than the sheet, say). */
+main#main-content { --frame-max: 1040px; --wash-m: 0px; --main-px: 24px; }
+main#main-content:has(.sg-sheet--reading):not(:has(.sg-sheet:not(.sg-sheet--reading))) { --frame-max: 666px; }
+.sg { padding: calc(var(--wash-band) + var(--wash-dt)) var(--space-6, 24px) calc(var(--wash-db) + var(--wash-fband)) !important; }
+.sg-sheet, .sg-sheet--reading { background: transparent !important; border: 0 !important; }
+/* phone: the paper runs edge to edge; the content box keeps the grammar's own phone margins (the sheet's 20 px) */
+@media (max-width: 600px) {
+  .sg { padding-left: 0 !important; padding-right: 0 !important; }
+}
