@@ -48,8 +48,9 @@ Owed on it, in this order:
    lands: `tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx`.
 5. The security reader's reads (`lane/reader-close-e-2026-12-06`, files under
    `docs/chair/2026-12-04/fifteenth/reader-close/e/`): R11 read, AMEND (W-70); R12 (the ties) STANDS (W-71); R13
-   ordered (what the release's migrations would close, leave open or break if applied ahead of its client: a read for
-   the owner's decision); R5b (the figures' amend) and the server passes by message.
+   accepted in part (W-73). A NEW READER (`lane/reader-close-f-2026-12-06`) has R14: production's client on the
+   release's database, by execution. It is on the release's line: every tab left open across the deploy runs the
+   old client on the new database. Then R5b (the figures' amend) and the server passes by message.
 6. DECLARE only when every lane is read and `tests/security` is green, or red by ruling with a named cure.
 
 After the declaration: the sizes to the owner; the stored reference figures refreshed ONCE, last; the whole suite
@@ -68,10 +69,11 @@ build guard's override is not used for this release.
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
 | `lane/desc-eye-2026-12-06` | 2e7412ad73 | joined at step 7; the reader: R6b STANDS (W-65) | none on this join |
 | `lane/reader-close-b-`, `-c-`, `-d-2026-12-06` | d31f2d45e1, 64e2bc0465, 2aab2d2542 | the reader's files so far | kept |
-| `lane/reader-close-e-2026-12-06` | 77f08198e1 | R11 AMEND, R12 STANDS; the reader on R13 | item 5 above |
+| `lane/reader-close-e-2026-12-06` | 0db075c8d4 | R11 AMEND, R12 STANDS, R13 accepted in part (W-73); the seat closed at its context line | kept |
+| `lane/reader-close-f-2026-12-06` | not yet pushed | READER CLOSE 9, seated (W-73): R14, production's client on the release's database, by execution | then R5b and the server's passes by message |
 | `lane/server-veil-2026-12-06` | 8de4200155 | seated (W-71); unit 1 built; units 2, 4, 5 being built; unit 3 waits for step 9 | item 4 above |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |
-| `lane/dossier-look-f2-2026-12-05` | 1f50daf9a1 | the look: the section list on Economics and People, one voice, one name on a card, one form for a label, a card says a thing once: accepted and shown to the owner; the list on Institutions built, accepted and shown to the owner (W-72); the reach line stopped on a measurement and RULED (the foot of the page, W-72), being built | closing word `SECTION LIST 3 <sha>`. NO LIVE TAB MOVES BEFORE HIS WORD ON THE LOOK |
+| `lane/dossier-look-f2-2026-12-05` | 6594807f04 | the look: the section list on Economics and People, one voice, one name on a card, one form for a label, a card says a thing once: accepted and shown to the owner; the list on Institutions built, accepted and shown to the owner (W-72); the reach line stopped on a measurement and RULED (the foot of the page, W-72); a new seat has it and one unit more, a run prints its category once (W-73) | closing word `SECTION LIST 3 <sha>`. NO LIVE TAB MOVES BEFORE HIS WORD ON THE LOOK |
 | `lane/site-defects-a-2026-12-06` | 3676c824e5 | CLOSED (W-72): eleven cures, then a tab title for each address and three small rows, accepted; the sign-in page's tab title amended as ruled (W-71) | a later join; its words table is on the owner's list |
 | `lane/site-defects-b-2026-12-06` | 6b06d90152 | five cures accepted; a second seat working (the dead-address notice built, then four rows more and a walker) | closing word; a later join |
 | `lane/site-defects-c-2026-12-06` | ff360fee11 | ACCEPTED AS BUILT (W-68) | a later join; its words table is on the owner's list |

@@ -1672,3 +1672,37 @@ background of what the text is in front of".
   about 2,500 tokens, against about 6,000 for the result event. Still after the watcher and the state file.
 - **THE PRIVATE HAND-OVER WAS SENT TO THE OWNER AGAIN**, brought up to date (the server builder's prompt as sent;
   what the eighth reader's R12 means for the order of a deploy). It replaces the copy he held.
+
+### The eighth round, the migrations ahead of the client read; two seats closed at their limits and two seated (11:00 UTC on 2026-12-06)
+
+- **W-73 R13 (READER CLOSE 8 at 0db075c8d4): ACCEPTED IN PART.** CONFIRMED by rendering, and accepted: once
+  migrations 205 to 216 are applied, the guarantees of the players' pages hold under production's client as well as
+  under the release's: on the reader's sample the pages walked whole print none of the three kinds it looked for, and
+  throw no error. What a client cuts from the owner's own record (the files) no migration reaches; that part needs the
+  release's client. NOT HELD: the reader's line that staff calls made from the browser would be refused. THE CHAIR
+  READ IT ON BOTH TREES: the names it counted are action words the browser sends to the edge functions
+  `admin-actions` and `account-actions`, which call the database with the service key, and 212 keeps that grant; no
+  `.rpc()` name written in the browser code is among the functions 212 closes (78 names against 247, none shared);
+  212's own header states the same check. The rest of R13 was read, not run, and is PLAUSIBLE only.
+- **R14 ORDERED, of a new reader (READER CLOSE 9, `lane/reader-close-f-2026-12-06`): PRODUCTION'S CLIENT ON THE
+  RELEASE'S DATABASE, BY EXECUTION.** A save under 212's guard on server-owned columns and the narrowed profile
+  columns; the feedback and support insert; the gallery's writes and the three storage reads whose policies are
+  dropped; the surveyor for a free user (210); every call site of production's browser code by the role that makes
+  it; production's edge functions against the catalogue at the release's head; and the staff line above, withdrawn or
+  standing. **THIS READ IS ON THE RELEASE'S LINE WHATEVER THE OWNER DECIDES ABOUT THE ORDER**: the migrations go no
+  later than the client, so every browser tab left open across the deploy runs production's client on the release's
+  database. Until R14 is given, "apply the migrations first" is not advised to the owner.
+- **A PUBLIC FILE SAID MORE THAN RULE 13 ALLOWS, AND WAS RESTATED.** The reader's first push of R13 gave figures for
+  production as it stands; the chair's reminder reached it after that push; it restated the section one commit later.
+  The first wording stays in that branch's history, and one earlier section of the same file still gives such
+  figures. Nothing was rewritten: a branch's history is the owner's alone. Told to him. The new reader's brief says
+  the rule again, with what it means for this read.
+- **READER CLOSE 8 IS CLOSED** at its context line; R5b and the server's passes go to READER CLOSE 9 by message.
+- **DOSSIER-LOOK 7 IS CLOSED** at its context line (6594807f04, the ruling on the foot of the page recorded for a
+  successor, its measuring tool committed). **DOSSIER-LOOK 8 IS SEATED** on the same branch with two units. UNIT 1,
+  the mark at the foot of a page, with two rulings more: the mark's decision is one pure function of numbers, the
+  page's script and the suite run the same definition, the laws are tested on made layouts and proved once in a
+  browser (no recorded geometry is stored); and the second law said exactly: every entry has a stretch of scroll in
+  which it is the marked one, measured in 8 px steps over a page's last two screens, a stretch under 24 px stops that
+  page. UNIT 2, ORDERED (W-72 held it as intended): on Institutions a run prints its category once; the F3 city and
+  thorp pages only; the other tabs counted and reported, not built. Closing word `SECTION LIST 3 <sha>`.
