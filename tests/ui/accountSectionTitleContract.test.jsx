@@ -70,12 +70,15 @@ function AsApp({ section }) {
 }
 
 describe('the Account page is titled by the section it shows (P30)', () => {
-  test.each(['profile', 'security', 'subscription', 'messages', 'support', 'data', 'preferences'])('%s', (section) => {
-    const { container } = render(<AsApp section={section} />);
-    // The page's one content panel: the focusable landmark the section rail switches.
-    const panel = container.querySelector('section[tabindex="-1"]');
-    const heading = within(panel).getAllByRole('heading', { level: 2 })[0].textContent;
-    expect(document.title).toBe(`${heading} · Account · SettlementForge`);
+  test('each section is titled by the heading its panel prints', () => {
+    for (const section of ['profile', 'security', 'subscription', 'messages', 'support', 'data', 'preferences']) {
+      const { container } = render(<AsApp section={section} />);
+      // The page's one content panel: the focusable landmark the section rail switches.
+      const panel = container.querySelector('section[tabindex="-1"]');
+      const heading = within(panel).getAllByRole('heading', { level: 2 })[0].textContent;
+      expect(document.title, section).toBe(`${heading} · Account · SettlementForge`);
+      cleanup();
+    }
   });
 
   test('two sections are not titled alike', () => {

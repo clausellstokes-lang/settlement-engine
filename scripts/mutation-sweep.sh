@@ -2024,7 +2024,7 @@ check_caught "site-defects-a/the route's error box titles the tab" src/App.jsx "
 #      tests/ui/authSelectFocusContract.test.jsx must red.
 #      Measured in this checkout (SITE-DEFECTS A2, 2026-12-06): see STATE-A.md's note-4 row.
 perl -0pi -e "s/background: swatch\.white, color: INK,\n/background: swatch.white, color: INK, outline: 'none',\n/" src/components/auth/authUI.jsx
-check_caught "site-defects-a/the sign-up question pickers leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authSelectFocusContract.test.jsx --no-file-parallelism" "auth.security.question1 takes focus with no inline outline of its own"
+check_caught "site-defects-a/the sign-up question pickers leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authSelectFocusContract.test.jsx --no-file-parallelism" "each question picker takes focus with no inline outline of its own"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

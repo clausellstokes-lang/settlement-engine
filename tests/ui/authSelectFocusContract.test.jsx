@@ -24,14 +24,16 @@ afterEach(cleanup);
 const noop = () => {};
 
 describe('the sign-up question pickers leave the house focus ring in place', () => {
-  test.each([['auth.security.question1'], ['auth.security.question2']])('%s takes focus with no inline outline of its own', (key) => {
+  test('each question picker takes focus with no inline outline of its own', () => {
     render(
       <SecurityQuestionsFields q1="" a1="" q2="" a2="" setQ1={noop} setA1={noop} setQ2={noop} setA2={noop} />,
     );
-    const picker = screen.getByRole('combobox', { name: t(key) });
-    picker.focus();
-    expect(document.activeElement).toBe(picker);
-    expect(picker.style.outline).toBe('');
-    expect(picker.style.outlineStyle).toBe('');
+    for (const key of ['auth.security.question1', 'auth.security.question2']) {
+      const picker = screen.getByRole('combobox', { name: t(key) });
+      picker.focus();
+      expect(document.activeElement, key).toBe(picker);
+      expect(picker.style.outline, key).toBe('');
+      expect(picker.style.outlineStyle, key).toBe('');
+    }
   });
 });

@@ -48,16 +48,20 @@ function asApp(view, Page) {
 const SIGNED_OUT = { loading: false, tier: 'anon', user: null };
 
 describe('each route of the sign-in family is titled by its own heading (P30)', () => {
-  test.each([
-    ['signin', SignInPage],
-    ['register', RegisterPage],
-    ['reset-password', ResetPasswordPage],
-    ['set-new-password', SetNewPasswordPage],
-    ['verify-email', VerifyEmailPage],
-  ])('%s', (view, Page) => {
-    useStore.setState((s) => ({ auth: { ...s.auth, ...SIGNED_OUT } }));
-    const heading = asApp(view, Page);
-    expect(document.title).toBe(`${heading} · SettlementForge`);
+  test('sign in, register, reset, set a new password and verify are each titled by their heading', () => {
+    const pages = [
+      ['signin', SignInPage],
+      ['register', RegisterPage],
+      ['reset-password', ResetPasswordPage],
+      ['set-new-password', SetNewPasswordPage],
+      ['verify-email', VerifyEmailPage],
+    ];
+    for (const [view, Page] of pages) {
+      useStore.setState((s) => ({ auth: { ...s.auth, ...SIGNED_OUT } }));
+      const heading = asApp(view, Page);
+      expect(document.title, view).toBe(`${heading} · SettlementForge`);
+      cleanup();
+    }
   });
 
   test('a confirmation link still being checked is not titled confirmed', () => {
