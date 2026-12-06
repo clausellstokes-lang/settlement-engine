@@ -519,3 +519,25 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
   tables (page kind by site, the journey, what each site leaves out, the generator's controls side by side); then the
   ROADMAP, page by page, with a "take out" list beside every "add", a truthful statement of how the towns, the
   pictures and the film are made, and sample pages for the owner before anything is built.
+
+## The owner's two words (05:09 UTC on 2026-12-06)
+
+- **U-1 WEIGHT.** His words: "Give more weight, appropriately, to your measurements to the more popular, stress
+  tested, and relevant used websites and apps." The chair's first pass counted every site alike, and one small
+  project's page had 28 measured pages; for his purpose that was wrong. Carried out: every site has a class (1 large,
+  years under real load, paying customers at scale; 2 established and widely used in the hobby; 3 small, new, or scale
+  not shown) and a weight of 3, 2 or 1; relevance is judged per kind of page (the site's page does the same job as
+  ours, a near job, or another job). A provisional table is at `tables/site-weights-provisional.tsv` in the study's
+  folder; a reading pass, R7, finds a named source for each class and writes the final table. Every comparison in the
+  cross-site tables and in the roadmap gives three figures: class 1 alone, the weighted whole, and the plain count.
+  Class 1 decides what is normal and what survives load and money. A small site's choice is an idea to try on a
+  sample page, never evidence that it works. A large site's faults are still refused.
+- **U-2 "SIMPLY SAY NOTHING."** The study found that how a thing was made is a label in this market, and the chair put
+  to the owner, as his alone, what the site should say of its own pictures and film. His answer, word for word: "To
+  this: simply say nothing". So the pages say nothing on it. The roadmap proposes no statement, label, badge or
+  wording on that ground and no change of any picture on that ground. The item leaves his list (it stood there as the
+  maker's-mark wording, the missing statement of who made the painted pictures, and a provenance statement). T-7's
+  owed "truthful statement of how the towns, the pictures and the film are made" is WITHDRAWN. The chair's two limits
+  stand and need no act: no record of how something was made is removed, and no claim of hand making is added. No
+  later chair re-opens this unless he does. The viewing notes keep what was seen at the peers and now carry his
+  ruling in place of the chair's inference.

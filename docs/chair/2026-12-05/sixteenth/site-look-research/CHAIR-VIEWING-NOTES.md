@@ -294,7 +294,7 @@ All first hand, all dated 2026.
 3. **A World Anvil author** shows a "Human Made" badge in the side column of every article, linked to the badge maker's page, and credits each picture by name.
 4. **Fantasy Name Generators** credits its pictures to the people who sent them.
 
-What follows for us is for the roadmap and the owner: in this market, how a thing was made is a label customers sort by and report on. A generator that works by written rules stands on the permitted side of the line a peer has drawn, if that is what ours is and if we say so truthfully. Pictures and film made by a model stand on the other side, wherever they are shown.
+**The owner has ruled on this (05:09 UTC on 2026-12-06): the pages say nothing.** The chair had put the question to him as his alone. The roadmap proposes nothing on it, and the four entries above stay as a record of what was seen.
 
 ## Across the six sites: the counts side by side
 
