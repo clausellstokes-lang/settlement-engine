@@ -67,7 +67,7 @@ describe('the composer', () => {
     expect(composePublicProse(null)).toBeNull();
     const p = composePublicProse({ name: 'x', _seed: 's' });
     expect(p?.v).toBe(PUBLIC_PROSE_VERSION);
-    expect(Object.keys(p ?? {})).toEqual(['v', 'blocks', 'ownWords']); // the seed has no key to ride (S-D-Y1-e: `ownWords`, the DM's own words as fixed keys)
+    expect(Object.keys(p ?? {})).toEqual(['v', 'law', 'blocks', 'ownWords']); // the seed has no key to ride (S-D-Y1-e: `ownWords`, the DM's own words as fixed keys; FIGURES: `law`, the stamp's law, a number)
     expect(p?.ownWords).toEqual({}); // nothing edited: an empty list, and no seed rides in it
   });
 

@@ -529,7 +529,9 @@ export function publicVeiledRecordOf(settlement) {
       return shown === undefined ? rest : { ...rest, memberships: shown };
     });
   }
-  followRoleEditTitles(out, src); return out; // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does
+  // D-10a: the stamp's and the preview's record follow a role rewrite as the projection does; then FIGURES: every share a
+  // players' page prints is a share of its rows (the ruling "TITLES, THEN FIGURES")
+  followRoleEditTitles(out, src); return withPrintedFigures(out);
 }
 
 /**
@@ -1019,3 +1021,4 @@ export function recordWithRoleTitlesFollowed(record) {
   const npcs = record.npcs.map((card) => roleTitlesFollowed(card, card));
   return npcs.some((c, i) => c !== /** @type {unknown[]} */ (record.npcs)[i]) ? /** @type {T} */ ({ ...record, npcs }) : record;
 }
+import { withPrintedFigures } from './printedFigures.js'; // FIGURES: at the end, so no cited line moves
