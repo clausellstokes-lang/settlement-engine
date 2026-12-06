@@ -313,3 +313,48 @@ The new and moved files of this seat, in those runs: `campaignPanelPrintsNoSaveI
 - FOR THE CHAIR: the save's guard under a chain without the hosted default privileges (unit B, named); the realm-arc
   digest stored before the cure (unit A, named); the eleven lint, three components and five domain reds of the base.
 - NOT RUN: the mutation sweep whole (its two new plants were executed by hand, each restored by sha256).
+
+---
+
+# SHARE 3 — state (the seat that takes over `lane/share-2026-12-06`; the chair is session_01ACmDYYQmmXkaPJsNmz7sMx)
+
+HEAD at the take-over: 6daeb1ba3b954c11a02e43fff1d71a1110e9ddc6 (SHARE 2's close; the local branch was fast-forwarded to it from origin, checked 2026-12-06 17:59 UTC).
+CONFIRMED = executed in this seat; PLAUSIBLE otherwise. Hours from `date -u`. The particulars that reached this seat by
+message go into no pushed file (rule 13); this seat's figures of a failure are in its turn's final message only.
+
+THE GUARANTEE THIS SEAT BUILDS (the amend of guarantee 3): for any stored row, on either road a map share reaches its
+readers by, no save id is printed where a settlement is named: in the living-world panel, in every print of the stored
+realm-arc digest, in text or in any attribute a reader can see.
+
+## PART 1, MEASURE FIRST: DONE (CONFIRMED on the parent 6daeb1ba3b954c11a02e43fff1d71a1110e9ddc6; section written 2026-12-06 17:59 UTC)
+
+THE PLACES a players' road prints text the product wrote into a map row from the campaign (a scan of `src` for every
+reader of the row's world fields and digest, then the pages rendered):
+| place | the row's field | road | the product's or the sharer's |
+|---|---|---|---|
+| the living-world panel (`CampaignStatePanel.jsx`) | `gallery_world_snapshot`, `gallery_world_sections` | party link (`CampaignPlayerView`); gallery detail (`CampaignWorldView`: the War and Faith header tabs, the panel below) | the product's |
+| the realm-arc digest, the party link (`CampaignPlayerView.jsx`, from `galleryUnlisted.js :: adaptUnlistedCampaign`) | `gallery_realm_arc_summary` | party link | the product's |
+| the realm-arc digest, the campaigns list's opened detail (`GalleryCampaigns.jsx`, from `get_gallery_map` through `lib/gallery.js :: fetchGalleryMap`, which returns the payload untouched) | `gallery_realm_arc_summary` | gallery | the product's |
+| the campaigns list's card (`GalleryCampaigns.jsx`: world age, member count, aliveness, at war) | the facets (`list_gallery_maps`; the tile carries no digest) | gallery | the product's: fixed labels and numbers, no settlement named |
+| the member rail and the pins (`CampaignWorldView.jsx`) | the members' own saves (`get_gallery_map` members), not the map row | gallery | the member's own record |
+| the title, the description, the tags, the image and its text | the sharer's typed words | both | the sharer's: listed, not cured |
+A correction to the brief, by reading: `lib/gallery.js :: sanitizeDossier` (the one with `sanitizeRealmArcSummary`) is the
+SETTLEMENT dossier's read; the campaigns detail prints the `get_gallery_map` payload's digest with no client read pass.
+
+MEASURED (`tests/security/mapShareStoredRowNames.test.jsx`, then a scratch copy that counts by place and hashes the
+pages, kept out of the tree), on the lane's five seed campaigns (`mapShareSeeds.js`), each page rendered whole (the
+party link's player view; the gallery's list with its card, the detail opened, its War and Faith tabs pressed):
+| row | the panel (text and titles) | the digest, party link | the digest, gallery detail | the card |
+|---|---|---|---|---|
+| as the cured editor stores it | holds | holds; printed as stored | holds; printed as stored | holds |
+| as the editor stored it before the cure (the member view without the id: SHARE's unit 1) | holds (SHARE 2's cure) | DOES NOT HOLD | DOES NOT HOLD (the chair's reading, executed) | holds |
+| a name holding an id, no id beside it | DOES NOT HOLD, both roads | (the editor's digest) holds | holds | holds |
+| a name holding another member's id | DOES NOT HOLD, party link; holds, gallery (its members are held first) | holds | holds | holds |
+| an id in another letter case or with spaces round it (and the digest's ids so) | DOES NOT HOLD, both roads | DOES NOT HOLD | DOES NOT HOLD | holds |
+| a coalition whose names list is shorter than its ids | holds | holds | holds | holds |
+| a channel with one end no member (and one with neither) | holds | holds | holds | holds |
+| a trade war CONSTRUCTED as the pulse writes one (Part 3), the cured editor's row | holds; the buyer and winner named | holds | holds | holds |
+| the same trade war, the row before the cure | holds (fallback words) | DOES NOT HOLD | DOES NOT HOLD | holds |
+Guarantee 1 on the constructed trade war (no page names a thing a member's record hides, any letter case): holds on all
+four pages, parent. NAMED, NOT THIS UNIT: the panel's chronicle headlines and the pantheon's deity names are product text
+too; a direct row write could put an id there; the chronicle section is a later lane's, and a deity names no settlement.
