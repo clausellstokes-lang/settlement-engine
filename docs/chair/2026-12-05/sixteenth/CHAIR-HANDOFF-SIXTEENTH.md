@@ -978,3 +978,21 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
   body) is withdrawn: the footer gives it on every page. The draft holds no open place.
 - **W-30 "NO NOTE" SEEN BY THE CHAIR'S EYE at c7382471a4:** all 34 sample pages rendered at phone width; no look
   page carries a note above its dossier; the forms printed below the pages stand; the index holds the 28 notes.
+
+### The sixth round, the description eye closed and the first sample put in hand (07:23 UTC on 2026-12-06)
+
+- **W-31 DESC-EYE 2 IS BUILT at 2e7412ad73 AND ACCEPTED AS BUILT** (`lane/desc-eye-2026-12-06`: the popover's cure at
+  one leaf 447202ac77, a census of the reads e792d56f06). The guarantee now holds on three surfaces of a players'
+  page: the tab, the search, the house popover. The builder's proofs, CONFIRMED by it: red first on 66 of 66 births;
+  the mutant red; rendered pages base against cured, 0 differ except the popover lines under a closed eye, 5,902 of
+  5,902, each its header line removed; first paint unchanged at 1,238,093 B; `tests/security` 2398 passed and 1
+  skipped. It goes to the security reader as R6b (READER CLOSE 7, after R7) and to the joiner as step 7, after the
+  whole-suite reads of the six are recorded. Two roads outside the eye's reach stay with the owner, as before
+  (particulars by message).
+- **W-32 SAMPLE 1 (TERMS) IS PUT IN HAND** with a local helper, because it changes no word and waits on no answer of
+  the owner's: private, outside the product tree, old beside new at 1440 and at 390, the phone shown at 16 px and at
+  14 px (the size is his), the text proven the same character for character. Samples 2 to 6 wait for his answers to
+  the roadmap's list.
+- **W-33 THE REPORT TO THE OWNER IS GIVEN IN CHAT:** the word table page by page, by the machine count of W-28; the
+  fourteen decisions and the two questions; the teaching cards; the order of release; the sentence for the share
+  screen, for his veto; the towns' printed words in brief. Nothing in it names the closed subject.
