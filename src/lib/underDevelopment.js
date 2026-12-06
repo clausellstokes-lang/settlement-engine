@@ -31,7 +31,10 @@ export const DOOR = Object.freeze({
   SHARE_CAMPAIGN: 'share-campaign',
 });
 
-/** The doors closed today. Remove a name to reopen that page. */
+/**
+ * The doors closed today. Remove a name to reopen that page.
+ * @type {readonly string[]}
+ */
 export const CLOSED_DOORS = Object.freeze([
   DOOR.REALM,
   DOOR.CUSTOM_CONTENT,
