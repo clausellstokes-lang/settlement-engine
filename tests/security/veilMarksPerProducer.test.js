@@ -136,6 +136,10 @@ const SITES = Object.freeze({
   // which reaches it through fetchPublicDossier's miss.
   'src/lib/gallery.js :: fetchPartyLinkDossier → sanitizeDossier': 'gallery.js :: fetchPublicDossier (the party link)',
   'src/components/gallery/CampaignWorldView.jsx :: CampaignWorldView → atRestDossier': 'gallery.js :: atRestDossier',
+  // THE FOURTH JOIN (2026-12-06, the chair's ruling: the joined sites listed, each with the arm that holds it): PLAYER-FILES'
+  // players' record at rest, the file made for players. It returns `projectShareVeil(toPublicSafe(s), writeShareVeil({}, []))`
+  // unchanged, the very composition the projectShareVeil arm builds, so that arm holds it.
+  'src/domain/display/playersRecordAtRest.js :: playersRecordAtRest → projectShareVeil': 'galleryVeil.js :: projectShareVeil',
 });
 
 // ── THE TOWN AND ITS TWO RECORD STATES ─────────────────────────────────────────────────────────────────────────────
@@ -189,7 +193,7 @@ describe('C1. every producer of a players\' record under src is listed with its 
   it('the producer census (count pinned): each call site of a producer is a site listed here', () => {
     const census = callCensus(['applyVeil', 'projectShareVeil', 'sanitizeDossier', 'atRestDossier']);
     expect(census).toEqual(Object.keys(SITES).sort());
-    expect(census).toHaveLength(7);
+    expect(census).toHaveLength(8);
   });
   it('every site is held by a producer arm below, and every producer arm holds a site or is a road of one', () => {
     expect(Object.values(SITES).filter((arm) => !Object.hasOwn(PRODUCERS, arm))).toEqual([]);
