@@ -133,7 +133,8 @@ describe('6h: LL-7, LL-8, LL-11 and 6c bite on both roads', () => {
   });
   const composedTown = () => ({
     name: 'Composed', tier: 'town',
-    powerStructure: { factions: [{ faction: 'Ring', category: 'criminal', description: 'The Ring skims every cargo landed at the north quay.' }] },
+    // FIGURES: a power prints with its share, so the roster carries one (a players' page prints no power it cannot give a share)
+    powerStructure: { factions: [{ faction: 'Ring', power: 100, category: 'criminal', description: 'The Ring skims every cargo landed at the north quay.' }] },
     pressureSentence: 'Ring and Guard: the Ring skims every cargo landed at the north quay.',
   });
 
