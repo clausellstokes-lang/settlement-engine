@@ -1900,6 +1900,15 @@ check_caught "screen-feed/the player export's realm snapshot reads the feed as a
 perl -0pi -e 's/  return playersChronicleAtRest\(serializeWorldSnapshotPublic\(worldState, regionalGraph, list, sections\), list\);/  return serializeWorldSnapshotPublic(worldState, regionalGraph, list, sections);/' src/components/gallery/mapShareSnapshot.js
 check_caught "screen-feed/the chronicle a map share publishes is read through the players' feed" src/components/gallery/mapShareSnapshot.js "npx vitest run tests/security/mapShareFeedAtRest.test.jsx --no-file-parallelism" "a hidden house and a hidden power: absent from the page a share publishes, present in the owner's snapshot"
 
+# 149. THE PLAYERS' FEED TAKES THE REALM'S OWN FACTION ID (JOIN-DEBTS, the sixteenth chair's ruling of 2026-12-06: the id's
+#      FORM split from its READS in domain/dossier/realmEntityWeb.js). The feed hands the form the power's `name` instead of
+#      its own `faction`, so a hidden power's id is no longer the realm's and the feed keeps it;
+#      tests/security/playersFeedFactionIdTwin.test.js arm (2) must red.
+#      Measured by hand in a scratch tree with this perl line (JOIN-DEBTS, 2026-12-06): clean => 2 passed; planted =>
+#      1 red (arm (2), the title below), 1 passed; restored byte-identically. Not yet run through check_caught itself.
+perl -0pi -e 's/, row\.faction, index\)/, row.name, index)/' src/domain/display/playersFeedAtRest.js
+check_caught "join-debts/the players' feed takes the realm's own faction id" src/domain/display/playersFeedAtRest.js "npx vitest run tests/security/playersFeedFactionIdTwin.test.js --no-file-parallelism" "(2) for every hidden power, the feed strips the helper's id from a list and empties a field that is it"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done

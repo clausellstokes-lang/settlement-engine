@@ -117,6 +117,7 @@
     "tests/security/closeHead214.pglite.test.js": { "kind": "rationale", "ref": "close-head-214-mutants-executed-2026-12-02" },
     "tests/security/partyLiveVersion.pglite.test.js": { "kind": "rationale", "ref": "party-link-live-stamp-mutants-executed-2026-12-05" },
     "tests/security/playerBookFeedAtRest.test.js": { "kind": "mutation", "label": "player-files/the realm feed of a file made for players reads every name form of a hidden house" },
+    "tests/security/playersFeedFactionIdTwin.test.js": { "kind": "mutation", "label": "join-debts/the players' feed takes the realm's own faction id" },
     "tests/security/playerFilesAtRest.test.js": { "kind": "mutation", "label": "player-files/a file made for players is made from the same record as the players' page at rest" },
     "tests/security/mapShareFeedAtRest.test.jsx": { "kind": "mutation", "label": "screen-feed/the chronicle a map share publishes is read through the players' feed" },
     "tests/security/playerExportFeedAtRest.test.js": { "kind": "mutation", "label": "screen-feed/the player export's realm snapshot reads the feed as a file made for players does" },
