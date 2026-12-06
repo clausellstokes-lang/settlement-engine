@@ -1276,3 +1276,49 @@ background of what the text is in front of".
 - **THE CHAIR'S FIRST CUTS WERE WRONG IN ONE THING AND IT IS SAID:** the helper's brief asked for the painting at
   full strength outside the paper. Nothing in the owner's words of U-9 said so ("Retain the image"); the chair
   read "retain" as "restore". The helper's order is changed; its first cuts are kept in its tries folder.
+
+### The eighth round, one name on a card, the repeats ruled, the first two samples in (08:50 UTC on 2026-12-06)
+
+- **W-51 ONE NAME, ACCEPTED AS BUILT (DOSSIER-LOOK 6, c2a739296e; state ec25841063).** The chair rendered Celer's
+  card at 1440 and 390, old beside new: the byline under his own quote is gone, nothing else on the card moved.
+  Three bylines go on People, the city (every quoted card there is its speaker's own); seven stay (History and
+  Institutions, where another person speaks). SHOWN TO THE OWNER. The same seat built its other two units before it
+  read the chair's order of work: the first-visit cards are out of the look (389d8abdee) and the section list's
+  second cut is in (1fe2a4d021). Nothing in them contradicts the order.
+- **W-52 "A CARD SAYS A THING ONCE": THE CENSUS READ AND RULED.** Six kinds found by a script over every card of
+  every look page, each read by eye.
+  | kind | where, how many | ruled |
+  |---|---|---|
+  | 1 the byline names the card's own person | People, city 3 of 63 | built, his order |
+  | 2 the standing in the head and again in the Standing row | People, city 5 of 63, thorp 1 of 1 | NOT the builder's cure. The head keeps its standing (it is what is scanned when the card is shut); the row drops the words the head prints and keeps the rest: "Standing first of Merchant Guilds, the strongest power here" becomes "Standing the strongest power here". Nothing left, no row |
+  | 3 Temperament and Disposition print the same word | People, city 41 of 63 (all that have both) | one row, "Temperament", where they agree; both where they differ |
+  | 4 a flow's line names its own card | Economics, city 1 of 38 | "Contributes to Spellcasting Services, 3% of income" becomes "Contributes 3% of income" |
+  | 5 a house backs the power of its own name | Institutions, city 1 of 73 | stands: a fact, not a repeat |
+  | 6 a service named again in its description | Institutions, city 2 of 73 | stands |
+  Kinds 2 to 4 are NOT built until the owner has been shown them old beside new (the chair's word to him). The
+  look's builder prepares them only.
+- **W-53 THE LIVE PAGE.** The look's builder read where the live product prints the byline on a person's own card:
+  the People tab (owner's page), the Session view, the PDF (the full card and the compact grid). The players' page
+  prints no quote; the Table View, the export and the brief print none. ONE-NAME-LIVE IS SEATED,
+  session_01ACmDYY3PQDoD7aZASpg5SW, on `lane/one-name-2026-12-06` from the fourth join: it measures first (own
+  speaker against another, by the identity the plan carries), cures the three surfaces red first, names any stored
+  figure that moves, and COUNTS kinds 2 to 4 on the live card without building them.
+- **W-54 THE SECTION LIST ON THE TWO LONGEST TABS, RULED.** The rule of four section heads gave no list to
+  Institutions (12.83 screens at 1440, 16.39 at 390) or People (6.02, 8.80), the tabs his idea was for. Where a tab
+  has fewer than four section heads and prints four or more group labels, the list takes the group labels. People,
+  the city: seven. Institutions: the builder measures how the live tab groups its houses before anything is drawn;
+  no word is invented. Also ordered: one form for a capitals label on a card (some carry a colon, some none).
+- **W-55 SAMPLE 2, PRICING, FIRST CUT LOOKED AT AND RULED** (the chair's eye, 1440 whole and 390). Accepted: the
+  ruled table, the one gold action, the billing line beside Subscribe, the packs and the task menu as tables. Ordered
+  for its second pass: the Founder is not a column (a chair cannot be bought and its column says the Cartographer's
+  twice); the phone prints the same two-plan table, not a list per plan (the first cut ran nine screens); the
+  opening line is today's, once, in the house's words; the living-realm sentence sits with the rows it explains; the
+  Surveyor's prose list goes (the task menu is that list). The pictures are taken again on the ground he picks.
+- **W-56 THE DATED LIST (decision 12), DRAFTED: 13 lines in five months, 157 words.** Second pass by the chair's
+  rulings: a thing no visitor can use today has not shipped (six lines wait for launch: Instant World, the Foundry
+  export, the Realm and its map, the PDF, Campaigns, My Custom Content); a page is not a thing shipped; one sentence
+  form. November's three lines are UNCONFIRMED as live: the repository's newest named live build is of 2026-09-16,
+  and a merge to master does not deploy. WHAT IS LIVE IS THE OWNER'S FACT. Four of the Roadmap page's statuses
+  differ from the code in the careful direction (marked Building or Exploring for a thing partly there); they are
+  left as they are, for that page's own wave.
+- **SAMPLE 3, COMPENDIUM, HAS REPORTED** (entry, section, hub); not yet looked at.
