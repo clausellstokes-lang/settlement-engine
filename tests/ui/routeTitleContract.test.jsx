@@ -5,8 +5,11 @@
  * with the page's own heading, in the heading's own case (P30, the sixteenth chair's
  * site-defects lane A, 2026-12-06).
  *
- * Measured on the e2e build, signed out, 1440: /create was titled with the bare site
- * name "SettlementForge" over the heading "Create a settlement"; the sign-in family
+ * Measured on the e2e build, 1440: /create was titled with the bare site name
+ * "SettlementForge". Its first screen is headed per visitor (the landing's line signed
+ * out, "Welcome back, <name>." signed in); the heading that names the page, "Create a
+ * settlement" (generate.introTitle), prints over the configuration once a mode is
+ * chosen, and that is the title now. The sign-in family
  * was titled in Title Case words its pages do not print ("Sign In" over "Welcome
  * back", "Create Your Account" over "Create your account", "Reset Password" over
  * "Reset your password", "Set a New Password", "Verify Your Email", and "Email
