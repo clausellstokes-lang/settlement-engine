@@ -27,6 +27,7 @@ How things were measured: a local `vite build --mode e2e` served by `vite previe
 | G subscription | CONFIRMED: /account?section=subscription, a paid account, 1440: list "Subscription", heading "Subscription & Credits" | The heading takes the list's word | b28ebe3c0 | tests/ui/accountSubscriptionNameContract.test.jsx: 1 red → 1 green | 1 / 1 red, title_matches=1 / byte-identical | after 1440 and 390 |
 | G free plan | NOT ON THESE PAGES: register prints "Create a free Wanderer account" (name Wanderer, price free, as ruled); the free account's Subscription section prints neither "Free" nor another name (tip build, 1440). The "Free" name is in Pricing's table, a section C page | none | none | none | none | none |
 | P30 | LEFT, not started (see below) | | | | | |
+| P39 (the chair's message, 08:57 UTC) | CONFIRMED on the production build (`npm run build`, `vite preview`), signed out, 1440 and 390: `/no-such-page` and `/nowhere?x=1` land on /create (`/create?x=1`) with no notice (no `role=alert`). `/compendium/no-such-entry` is matched by the Compendium's own entry route and stays on the Compendium, so the router never calls it not found there. WHY (PLAUSIBLE, read, not proven by a test): `AppViews` (with `useMissedPath`'s latch inside it) renders inside App's `<Suspense>`; on a cold load both `NotFoundNotice` and `GenerateWizard` are lazy, so the first render suspends and React throws away the uncommitted subtree, the latch's `useState` included. Meanwhile App's effect (outside the boundary) has already rewritten the URL to /create, so when AppViews mounts for real, `notFound` is false and the latch starts at null. | NOT BUILT: stopped at the context limit | none | none | none | the six pictures, before only |
 
 ## The words, old to new (the owner's veto)
 
@@ -45,6 +46,7 @@ How things were measured: a local `vite build --mode e2e` served by `vite previe
 | /verify-email refusal (auth.verify.expired) | request a fresh link | request a new link | G ("a new link", as auth.setNew.requestProse says) |
 | /confirm-email refusal (auth.confirm.failed) | request a fresh one | request a new one | G |
 | Account › Subscription heading (account.subscriptionHeading) | Subscription & Credits | Subscription | G: the section list's word |
+| /no-such-page notice (refusals.pageNotFound.body), the chair's cut, NOT YET APPLIED | ...or the link that sent you here may have gone stale. | ...or the link may have gone stale. | P39, for the owner's veto; goes in with P39's cure |
 | /signin, /register field placeholders | Email address / Password / Confirm password (in the box) | (none: the label above names the field) | G: a placeholder that repeats its label goes |
 
 ## Pins that held the defects (each one assertion changed, the reason in the test)
@@ -71,6 +73,9 @@ How things were measured: a local `vite build --mode e2e` served by `vite previe
 
 ## Left, in order
 
+0. P39 (added by the chair). The likely cure lies in routing files only: keep the missed address outside the subtree that suspends, either by latching it at module level in `src/hooks/useMissedPath.js` (its header calls it "component-local, deliberately"; the cure changes that reason) or by reading it in App above the `<Suspense>`. Red first: a test that mounts the hook under a `<Suspense>` with a lazy sibling while an outer effect calls `replacePath('/create')` (the App order), expecting the notice. Then the chair's four-word cut in `refusals.pageNotFound.body`. Before building, fetch `lane/site-defects-b-2026-12-06`: section B holds P26, the same notice.
+
 1. P30, titles and descriptions. The seam it needs is built (P6's `setViewStateTitle`). What remains: a description for each of the Library, the Realm, Account, Admin, the sign-in family, checkout and the DM Screen in `VIEW_DESCRIPTIONS`; Create's title; Account's title by section (through the seam); the error box's title (through the seam); `/howto`'s description; the sign-in family's titles in sentence case from each page's heading. Every description added is first-paint bytes in the eager `seo.js` (its own comment: "a few hundred bytes of headroom"), so the byte ceiling must be read first.
 
 Last written 2026-12-06 08:45 UTC, at the tip after 525ffa172.
+Updated 2026-12-06 08:59 UTC: P39 measured and stopped at the context limit.
