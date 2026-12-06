@@ -200,3 +200,7 @@ Step 9 done (041edb4d0a); step 10 ACCEPTED (9bbc3b648). WAITING for the chair's 
 (`lane/server-veil-2026-12-06`, its unit 3 built on this step 9 tip), then a likely step 12 (`lane/share-2026-12-06`, perhaps
 migration 218). Part E once, after the last step: security, lint, domain, generators, lib, pdf, components; `npm run build` and
 `VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
+
+## JOINER 8
+
+Seated 2026-12-06 20:07 UTC. HEAD at seating: 209acefc40 (holds 209acefc40). Steps: 11 (server veil), then 12 (share).
