@@ -15,6 +15,7 @@ product: every changed wording is the owner's to veto first.
 | 2026-12-06 | "Also remove anything in there that says "not AI" while trying to describe how everything is procedurally generated. We are not lying but omitting that." | RULE B (rule 2) |
 | 2026-12-06 | "Forge a settlement in seconds. Run it for years." | his line for Pricing's opening, printed as given |
 | 2026-12-06 | "Tax will be added at checkout" | a fact; the price sentence takes "before tax" |
+| 2026-12-06 | "Then remove all promises. Let's not promise anything." | RULE C (rule 7), as the chair read it for him; his to amend |
 
 His earlier word on how the pictures and the film were made stands: the pages say nothing, and no seat raises it.
 
@@ -92,3 +93,35 @@ name. A pin is listed, never changed, by a words seat.
 - Names: the tiers, "Forge", "settlement", "dossier", "Connection", the Surveyor.
 - The owner's rulings in force on the look, the icons, the "?" pills, the launch skin and the artwork.
 - Any product file, test or pin.
+
+## 7. RULE C: no pledges
+
+The owner's order came after the chair showed him a promise on About that the product's own registry does not
+keep as worded. He asked the chair's thoughts in the same message. The chair agreed and gave this reading. It
+is his to amend, and every row written under it is his to veto.
+
+1. NO LINE PLEDGES. No page, dialog, mail, printed file, title or description promises what we will do, or
+   what the product will always or never do. These words go where they speak of us or of the product:
+   "promise", "covenant", "guarantee", "pledge", "bounty", "never", "always", "forever", "permanently",
+   "can never", "will not".
+2. THE FACT STANDS BY ITSELF. What a visitor or a buyer needs is kept as a plain statement of what the
+   product does today, in the present tense, beside the thing a reader can open where there is one (the
+   registry, the export, the replay test). It is CONFIRMED at a named file and line, or it is cut.
+3. NOTHING IS PUT IN ITS PLACE. No line says that we promise nothing. No disclaimer is added.
+4. A TERM OF A SALE IS KEPT, ONCE, AS A FACT: the price, the tax line, what a purchase gives, whether credits
+   expire, what happens to saved work when a subscription ends, what a failed run costs. A buyer needs these
+   before paying, so the pass does not delete them. Each is one plain sentence proven in the code or the
+   config.
+5. A DISCLOSURE IS NOT A PLEDGE AND STAYS: that an optional feature uses AI; that tax is added at checkout.
+6. THE LEGAL PAGES are not touched (rule 2.5 holds here too). Where one repeats a pledge that another page
+   made, the table lists it for the owner's legal review.
+7. WHAT WAS GIVEN STAYS GIVEN. New words do not take back what a person was told when they paid or were
+   given a thing (credits bought, an export bought, a founder's chair). The table names each such line FOR
+   THE OWNER.
+8. THE SURFACES WHOSE SUBJECT IS A PLEDGE (About's covenant band, the Portability Covenant page, the
+   Contradiction Bounty page, the Founders' Hall's covenant): the table gives each one's form under this
+   rule: the facts kept, and whether the band or page folds into another or is retired. A route that is
+   retired is a builder's work (a redirect, the sitemap, the prerender list): named, not done.
+9. THE TESTS THAT BIND A CLAIM TO A CAPABILITY STAY. Under this rule they are the proof of each fact kept.
+10. NOT OURS, NOT TOUCHED: the simulated world's own words. A treaty, an oath or a pledge between a town's
+    powers is the game's content.

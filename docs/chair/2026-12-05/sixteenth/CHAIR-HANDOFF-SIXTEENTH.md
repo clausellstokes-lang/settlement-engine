@@ -2383,3 +2383,40 @@ background of what the text is in front of".
   - ITS CONTEXT: about 180,000 by its own count.
   - NEXT: SITE-WORDS 3, one seat: the Guide's rest (the Living World, the Reference, the questions), then
     Account and the sign-in pages.
+- **W-99 THE OWNER'S ORDER ON PROMISES, and the chair's thoughts as he asked for them. 16:40 UTC on 2026-12-06.**
+  - HIS WORDS, in answer to the receipt finding (W-98): "Then remove all promises. Let's not promise anything.
+    What are your thoughts to that?"
+  - MEASURED BEFORE ANSWERING, on the join 209acefc40. Where the site pledges today: About's covenant band
+    (six "can never" lines, `AboutManifesto.jsx:235-260`, each with its mechanism and its receipt); the
+    Portability Covenant page (`/covenant`, `components/legal/CovenantPage.jsx`: "It will always be yours to
+    keep"); the Contradiction Bounty page (`/bounty`, `components/legal/BountyPage.jsx`: "built on one
+    promise"; it asks readers to send "a claim on any page that the product cannot actually back", and it names
+    no reward); the Founders' Hall's covenant (`components/founders/HallCovenant.jsx`: "there will never be
+    more", "permanently", "for as long as SettlementForge runs"); Pricing's copy (`src/copy/pricingPage.js:77,
+    83, 112, 125, 170, 174, 182`: credits "never expire", "never charged for a failed task", "never
+    tier-gated", "survives cancellation"); the Terms, Privacy and the refunds section.
+  - THE CHAIR'S THOUGHTS, GIVEN TO HIM: agreed. Each pledge is a debt proven again at every release and a
+    bound on what he may change later; About alone held three claims the code does not keep; the Bounty page
+    asks readers to find such a claim; the facts persuade without the pledge; the word standard is served.
+    THE LIMIT: a thing sold is a promise whatever its words, so the terms of a sale stay as plain facts.
+    THE COST, named to him: a reader who looks for a pledge will find none.
+  - RECORDED AS RULE C (`words/WORDS-RULES.md`, section 7), THE CHAIR'S READING, HIS TO AMEND: no line
+    pledges; the fact stands by itself, proven or cut; nothing is put in its place; a term of a sale is kept
+    once as a fact; a disclosure stays; the legal pages are untouched; what was given stays given; the four
+    pledge surfaces fold or retire in the tables; the tests that bind a claim to a capability stay as the
+    proof of each fact; the simulated world's own oaths and treaties are not ours.
+  - WHAT IT SETTLES: the receipt question of W-98 needs no choice from him for the words. The two receipt
+    lines are cut, and row C3-r already says only what the registry shows. Whether operations gain receipts is
+    a product question apart, owed by no page. What the Bounty gives (P33) falls away if that page is retired.
+  - NOT DONE: nothing is applied to the product. SITE-WORDS 3 is not interrupted: its brief holds a promise
+    the code does not keep in a table for the owner, which is a list this rule needs; the chair applies rule C
+    to its rows when it rules. THE CENSUS (every pledge on the site in one file, as `NOT-AI.md` did for rule
+    B) is unit 1 of SITE-WORDS 4. The rows of `RULED-1.md` and `RULED-2.md` that kept a pledge (About's C-h,
+    C-0, C1-c to C6-c, C4-m, C4-r, C5-r, X-1b; Pricing's rows) are ruled again after the census, in one file
+    for his veto.
+  - FOR THE BUILDER LATER: the pins that hold a pledge's words (`tests/components/covenantClaimsParity.test.js`,
+    `tests/components/bountyPageWords.test.jsx`, `tests/components/foundersHallPage.test.jsx`,
+    `tests/ui/aboutManifesto.test.jsx:45`); the routes `/covenant` and `/bounty` with their doors from the
+    Terms and from About.
+  - HIS ALONE STILL: the legal pages; what a person already given a thing is told; his veto on this reading
+    and on every row.

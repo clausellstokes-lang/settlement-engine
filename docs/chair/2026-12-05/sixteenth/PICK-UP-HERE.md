@@ -157,10 +157,16 @@ Where it stands:
   `site-look-research/words/RULED-1.md`: his veto on every line is awaited. SITE-WORDS 2 is CLOSED and RULED
   (W-98): About whole and the Guide to its Living World section; the file he reads is `words/RULED-2.md`. IT
   FOUND A PROMISE ON ABOUT THE REGISTRY DOES NOT KEEP AS WORDED ("No change can happen without leaving a
-  receipt": 115 of 158 operations list none); the promise is his to narrow or to keep by building. SITE-WORDS 3
-  follows, one seat at a time: the Guide's rest, then Account and the sign-in pages; then the Library, the
-  Realm, the DM Screen and the rest. A later builder applies what he passes with the pins; whether in this
-  release or the next is decided when he has seen the tables.
+  receipt": 115 of 158 operations list none). HIS ORDER IN ANSWER (W-99): "Then remove all promises. Let's not
+  promise anything." READ BY THE CHAIR AS RULE C (`words/WORDS-RULES.md`, section 7; his to amend): no line
+  pledges; what a visitor or buyer needs stays as a plain present fact proven in the code; the terms of a sale
+  stay as facts; the legal pages are untouched; what was given stays given. The receipt lines are cut, so that
+  question needs no choice. SITE-WORDS 3 follows, one seat at a time: the Guide's rest, then Account and the
+  sign-in pages. SITE-WORDS 4, unit 1: THE CENSUS OF EVERY PLEDGE ON THE SITE (About's covenant band, `/covenant`,
+  `/bounty`, the Founders' Hall's covenant, Pricing, the rest), after which the chair rules again the rows of
+  `RULED-1.md` and `RULED-2.md` that kept a pledge. Then the Library, the Realm, the DM Screen and the rest. A
+  later builder applies what he passes with the pins; whether in this release or the next is decided when he
+  has seen the tables.
 - TAX (W-92). His fact: tax is added at checkout. The sample's lines are corrected. As the code reads, the
   checkout asks the payment provider for no tax: two rows are named and not seated (the live price sentence; the
   payment function). His to check: whether his payment account adds tax by itself today.
