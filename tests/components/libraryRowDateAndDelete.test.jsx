@@ -42,6 +42,7 @@ describe('a Library row (section G)', () => {
     expect(container.querySelector('h3')?.textContent, 'anchor: the row rendered').toBe('Greenhollow');
     const text = container.textContent;
     expect(text, 'the saved-on line is gone').toMatch(/Dec 6/);
+    // anchored: the same text is proven on the line above to hold the saved-on line ("Dec 6").
     expect(text, 'a two-figure year reads as a day: "Dec 6, 26"').not.toMatch(/Dec 6, 26\b/);
     expect(text).toMatch(/Dec 6, 2026, 10:14\sAM/);
   });
