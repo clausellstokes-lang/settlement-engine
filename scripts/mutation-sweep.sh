@@ -158,6 +158,7 @@ MUTATED_FILES=(
   src/generators/npcGenerator.js
   src/generators/economy/economicState.js
   src/components/auth/authUI.jsx
+  src/components/auth/ConfirmEmailPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1924,6 +1925,14 @@ check_caught "site-defects-a/the sign-in and register cross-links are in the bod
 #      title_matches=1; restored byte-identically => 3 passed.
 perl -0pi -e "s/      goSignIn:   'Go to sign in',/      goSignIn:   'Go to Sign In',/" src/copy/en.js
 check_caught "site-defects-a/the sign-in family's ways back to sign in are one sentence-case spelling" src/copy/en.js "npx vitest run tests/ui/authLinkBackSpellingContract.test.jsx --no-file-parallelism" "verify and confirm offer the same words on the same refusal"
+
+# SITE-DEFECTS A, P7. THE CONFIRM-EMAIL HEADING FOLLOWS THE PAGE'S STATE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The heading goes back to "Email confirmed" in every state;
+#      tests/ui/confirmEmailHeadingContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 2 red, 1 passed,
+#      title_matches=1; restored byte-identically => 3 passed.
+perl -0pi -e "s/title=\{confirmed \? t\('auth\.confirm\.title'\) : t\('auth\.verify\.title'\)\}/title={t('auth.confirm.title')}/" src/components/auth/ConfirmEmailPage.jsx
+check_caught "site-defects-a/the confirm-email heading follows the page's state" src/components/auth/ConfirmEmailPage.jsx "npx vitest run tests/ui/confirmEmailHeadingContract.test.jsx --no-file-parallelism" "a link that could not be confirmed is not headed \"Email confirmed\""
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
