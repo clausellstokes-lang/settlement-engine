@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "96a8664b8bbafbec3497948ea375f11d10d52f36",
+ "frozenAtSha": "32c9de348eee9d0ea597b8498fc4141f74bd4ec9",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -24,7 +24,7 @@
  },
  "shapesDigest": "e5a7c99d4477d89fe2c9bc136237078a8f3469a85ddc3de156cd066580948b77",
  "detectorDigest": "3feed7263d20cff358cecf3a146dc8f7f5c29669abdb9874bf00884eba267cf3",
- "verdictDigest": "d6e9e06913fdd94c17aa59eae09457d7ce68bc50e111a655b228c7da982c6156",
+ "verdictDigest": "8704020d700ad2ee15e9db9dd7630b76b6e55ac4fad9f498e49e9766134797fa",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -72,7 +72,7 @@
   "json-export"
  ],
  "closureSizes": {
-  "web-display": 828,
+  "web-display": 829,
   "web-transitive": 1146,
   "dossier-pdf": 710,
   "campaign-pdf": 242,
@@ -91,15 +91,15 @@
   "knownShapes": 547
  },
  "scanStats": {
-  "files": 1975,
-  "sites": 47015,
-  "propRead": 44665,
+  "files": 1976,
+  "sites": 47034,
+  "propRead": 44684,
   "elemRead": 2,
   "destructure": 2317,
   "inOp": 31,
-  "rGrades": 8479,
-  "nGrades": 2270073,
-  "resolvedReceivers": 9373
+  "rGrades": 8484,
+  "nGrades": 2270717,
+  "resolvedReceivers": 9378
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
@@ -20224,7 +20224,7 @@
   "stressor on pulseHistory": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
   "summary on pulseHistory": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "tags on pulseHistory": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
-  "targetId on pulseHistory": "campaign-pdf=N dossier-pdf=N foundry=N news=N web-display=N web-transitive=N world-book=N",
+  "targetId on pulseHistory": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "targetSaveId on pulseHistory": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "tick on pulseHistory": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "tierChange on pulseHistory": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
