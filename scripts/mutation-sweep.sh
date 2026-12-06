@@ -157,6 +157,8 @@ MUTATED_FILES=(
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
   src/generators/economy/economicState.js
+  src/components/new/publicProseCompose.js
+  src/domain/display/printedFigures.js
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1908,6 +1910,39 @@ check_caught "screen-feed/the chronicle a map share publishes is read through th
 #      1 red (arm (2), the title below), 1 passed; restored byte-identically. Not yet run through check_caught itself.
 perl -0pi -e 's/, row\.faction, index\)/, row.name, index)/' src/domain/display/playersFeedAtRest.js
 check_caught "join-debts/the players' feed takes the realm's own faction id" src/domain/display/playersFeedAtRest.js "npx vitest run tests/security/playersFeedFactionIdTwin.test.js --no-file-parallelism" "(2) for every hidden power, the feed strips the helper's id from a list and empties a field that is it"
+
+# 150. A STAMPED PLAYERS' PAGE STATES ITS INCOME MIX FROM THE SHARES IT PRINTS (FIGURES, the sixteenth chair's ruling SENTENCE
+#      FOLLOWS THE FIGURE). The stamp's served record is taken before the players' figures are re-taken (the resting veil applied
+#      to the public projection, without the re-take), so the income-mix rung reads the born shares where the page prints the
+#      re-taken ones; tests/security/incomeMixFollowsPrintedShares.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the tree of 1e1fcce499): clean => 1 passed; planted => 1 red (15 of 600
+#      births named), title_matches=1; restored byte-identically.
+perl -0pi -e 's/import \{ projectShareVeil, writeShareVeil \} from (\x27\.\.\/\.\.\/domain\/display\/galleryVeil\.js\x27);/import { projectShareVeil, writeShareVeil, applyVeil, resolveVeil, defaultVeilFor } from $1;/; s/servedRecord: publicDossier \? null : projectShareVeil\(toPublicSafe\(settlement\), writeShareVeil\(\{\}, \[\]\)\),/servedRecord: publicDossier ? null : applyVeil(toPublicSafe(settlement), resolveVeil(defaultVeilFor(toPublicSafe(settlement)), [])),/' src/components/new/publicProseCompose.js
+check_caught "figures/the stamp's income mix follows the shares the page prints" src/components/new/publicProseCompose.js "npx vitest run tests/security/incomeMixFollowsPrintedShares.test.js --no-file-parallelism" "over 600 births: the stamp's income-mix rung is the rung of the leading share the page prints"
+
+# 151. A ROSTER WHOSE POWERS CARRY NO FIGURE PRINTS WHAT AN EMPTY ROSTER PRINTS (FIGURES F1, the sixteenth chair's ruling NAME IT,
+#      PIN IT). A row with no figure is given a default weight in the shares of the printed rows, so the roster prints rows and
+#      shares; tests/security/figurelessRosterReadsEmpty.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the tree of 1e1fcce499): clean => 3 passed; planted => 3 red, title_matches=1;
+#      restored byte-identically. Re-anchored with unit 3 (a finite figure is read) and measured again there: the same.
+perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| !Number\.isFinite\(w\) \|\| w < 0\) return null;)/    if (w === undefined) { weights.push(1); continue; }\n$1/' src/domain/display/printedFigures.js
+check_caught "figures/a figureless roster reads as empty" src/domain/display/printedFigures.js "npx vitest run tests/security/figurelessRosterReadsEmpty.test.js --no-file-parallelism" "(b) a born town with every figure removed: the unstamped page is byte for byte the empty roster's"
+
+# 152. A PLAYERS' INCOME ROW AND POWER ROW CARRY NO FIGURE BUT THE SHARE THE PAGE PRINTS (FIGURES, the AMEND of 2026-12-06, unit 2).
+#      The re-take keeps the figures a row was born with besides its printed share; tests/security/playersRowsCarryOnlyPrintedShare.test.js
+#      must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the cure on bdc9cb2705): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically.
+perl -0pi -e 's/\n    for \(const born of bornFigures\) delete out\[born\];//' src/domain/display/printedFigures.js
+check_caught "figures/a players' row carries no figure but its printed share" src/domain/display/printedFigures.js "npx vitest run tests/security/playersRowsCarryOnlyPrintedShare.test.js --no-file-parallelism" "every players' record the re-take returns, on every road: no income or power row carries a figure but its printed share"
+
+# 153. A ROSTER WITH A FRACTIONAL FIGURE STILL PRINTS (FIGURES, the AMEND of 2026-12-06, unit 3). The shares of the printed rows
+#      read only whole figures again, so a roster a campaign has left with a non-whole figure prints no power at all;
+#      tests/security/fractionalRosterPrints.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the cure on acb416271b): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically.
+perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| )!Number\.isFinite\(w\)( \|\| w < 0\) return null;)/$1!Number.isInteger(w)$2/' src/domain/display/printedFigures.js
+check_caught "figures/a roster with a fractional figure still prints" src/domain/display/printedFigures.js "npx vitest run tests/security/fractionalRosterPrints.test.js --no-file-parallelism" "(b) campaigns advanced twelve months: every member's players' page prints its powers, whole shares summing to 100, and no stamped sentence says the seat has no rival while its page reads one"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

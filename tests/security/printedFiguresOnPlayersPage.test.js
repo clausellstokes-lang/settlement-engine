@@ -92,10 +92,13 @@ describe('the helper: every share a players\' page prints is a share of the rows
     }
     expect(swapped).toEqual([]);
   });
-  test('a family it cannot read (no rows, a zero total, a figure that is not a whole number) is left as it stands', () => {
+  test('a family it cannot read (no rows, a zero total, a figure that is not a finite number of zero or more) is left as it stands', () => {
     expect(sharesOfPrinted([], 'p')).toBeNull();
     expect(sharesOfPrinted([{ p: 0 }, { p: 0 }], 'p')).toBeNull();
-    expect(sharesOfPrinted([{ p: 2.5 }, { p: 3 }], 'p')).toBeNull();
+    expect(sharesOfPrinted([{ p: Number.NaN }, { p: 3 }], 'p')).toBeNull();
+    expect(sharesOfPrinted([{ p: -1 }, { p: 3 }], 'p')).toBeNull();
+    // by the AMEND of 2026-12-06 (unit 3), a finite figure that is not whole is read by the same rule
+    expect(sharesOfPrinted([{ p: 2.5 }, { p: 3 }], 'p')).toEqual([45, 55]);
   });
   test('the band words are read off the printed shares by the births\' own ladder', () => {
     const out = withPrintedFigures({ powerStructure: { factions: [{ power: 40, powerLabel: 'Dominant' }, { power: 20, powerLabel: 'Significant' }] } });
@@ -130,19 +133,20 @@ describe('the projection\'s end keeps what the veil hid', () => {
 });
 
 describe('a family the page cannot compute is silent', () => {
-  test('an unreadable family (empty, zero, not whole) is absent from every players\' record, and the owner\'s record is untouched', () => {
+  test('an unreadable family (empty, zero, not finite, below zero) is absent from every players\' record, and the owner\'s record is untouched', () => {
     // A players' page prints a share only when it can compute it from the rows it prints; where it cannot, it prints neither
-    // the rows nor the share. Three plants per family, on a born town.
+    // the rows nor the share. Three plants per family, on a born town. (By the AMEND of 2026-12-06, unit 3, a figure that is
+    // finite and not whole is read by the same rule: tests/security/fractionalRosterPrints.test.js.)
     const base = TOWNS.find(({ s }) => incomeOf(s).length > 1 && powersOf(s).length > 1);
     expect(base).toBeTruthy();
     /** @type {Array<[string, (s: any) => void, 'income' | 'powers']>} */
     const PLANTS = [
       ['income empty', (s) => { s.economicState.incomeSources = []; }, 'income'],
       ['income zero', (s) => { for (const r of incomeOf(s)) r.percentage = 0; }, 'income'],
-      ['income not whole', (s) => { incomeOf(s)[0].percentage += 0.5; }, 'income'],
+      ['income not finite', (s) => { incomeOf(s)[0].percentage = Number.POSITIVE_INFINITY; }, 'income'],
       ['powers empty', (s) => { s.powerStructure.factions = []; }, 'powers'],
       ['powers zero', (s) => { for (const f of powersOf(s)) f.power = 0; }, 'powers'],
-      ['powers not whole', (s) => { powersOf(s)[0].power += 0.5; }, 'powers'],
+      ['powers below zero', (s) => { powersOf(s)[0].power = -1; }, 'powers'],
       ['powers a word', (s) => { powersOf(s)[0].power = 'dominant'; }, 'powers'],
     ];
     const bad = [];
@@ -173,7 +177,9 @@ describe('a family the page cannot compute is silent', () => {
     expect(isOldPowerShape(fam([60, 40]).powerStructure.factions)).toBe(false);
     expect(printed([60, 40])).toEqual([60, 40]); // all numbers and whole: read
     expect(isOldPowerShape(fam([60.5, 39.5]).powerStructure.factions)).toBe(false);
-    expect(printed([60.5, 39.5])).toEqual([]); // a fraction: silent
+    expect(printed([60.5, 39.5])).toEqual([61, 39]); // a fraction: read by the same rule, the tie to the earlier row (the AMEND, unit 3)
+    expect(isOldPowerShape(fam([60, Number.NaN]).powerStructure.factions)).toBe(false);
+    expect(printed([60, Number.NaN])).toEqual([]); // a figure not finite: silent
     expect(isOldPowerShape([])).toBe(false);
   });
 
@@ -309,7 +315,8 @@ describe('every players\' record of the corpus', () => {
 
   test('where nothing is withheld and the stored figures are whole numbers summing to 100, the printed figures are the stored ones; the standing word alone is read off the share', () => {
     // RULE A, as ruled: every field equal to the stored one EXCEPT `powerStructure.factions[].powerLabel`, which every players'
-    // record reads off its printed share. The exception falls on the day births write the word after their last power write.
+    // record reads off its printed share (and, by the AMEND of 2026-12-06, the figure a row was born with besides its share).
+    // The powerLabel exception falls on the day births write the word after their last power write.
     const bad = [];
     let whole = 0;
     for (const { seed, s } of TOWNS) { // seed-loop: collected
@@ -320,7 +327,10 @@ describe('every players\' record of the corpus', () => {
       whole += 1;
       const strip = (rows) => rows.map(({ powerLabel, ...rest }) => rest);
       const base = projectShareVeil(toPublicSafe(s), writeShareVeil({}, []));
-      if (JSON.stringify(incomeOf(page)) !== JSON.stringify(incomeOf(s).filter((r) => incomeOf(page).some((p) => p.source === r.source)))) bad.push(`${seed}: income`);
+      // the AMEND of 2026-12-06: a players' row carries no figure but its printed share, so the stored row is read without the
+      // one figure it was born with besides it (tests/security/playersRowsCarryOnlyPrintedShare.test.js)
+      const asPrinted = (rows) => rows.map(({ weight, ...rest }) => rest);
+      if (JSON.stringify(incomeOf(page)) !== JSON.stringify(asPrinted(incomeOf(s).filter((r) => incomeOf(page).some((p) => p.source === r.source))))) bad.push(`${seed}: income`);
       if (JSON.stringify(strip(powersOf(page)).map((f) => f.power)) !== JSON.stringify(strip(powersOf(s)).map((f) => f.power))) bad.push(`${seed}: powers`);
       if (JSON.stringify({ ...base, powerStructure: { ...base.powerStructure, factions: strip(powersOf(base)) } })
         !== JSON.stringify({ ...page, powerStructure: { ...page.powerStructure, factions: strip(powersOf(page)) } })) bad.push(`${seed}: another field moved`);

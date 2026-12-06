@@ -325,9 +325,10 @@ describe('saves — supabase backend round-trip (mocked)', () => {
     // RE-KEYED BY CAUSE (THE SURVEY'S JOIN, the twelfth chair's ruling of 2026-11-30 00:00 UTC; red on FINAL 6c277c089 alone):
     // SURVEY-FINAL's S-D-Y1-e (6a62f9f4f) stamps the DM's-own-words fact at every save, `ownWords`, an empty object when no listed
     // field is edited (Mock Town's ledger holds none).
+    // RE-KEYED BY CAUSE (FIGURES, the fifteenth chair's ruling ARM P): the stamp carries its law, `law` (PUBLIC_PROSE_LAW).
     expect(row.data).toEqual({
       name: 'Mock Town', neighbourNetwork: [{ id: 'n1' }],
-      publicProse: { v: 'pp-1', blocks: expect.any(Object), ownWords: {} },
+      publicProse: { v: 'pp-1', law: 1, blocks: expect.any(Object), ownWords: {} },
     });
     expect(row.neighbour_links).toEqual([{ id: 'n1' }]);  // extracted from settlement.neighbourNetwork
     expect(row.toggles).toBeDefined();
