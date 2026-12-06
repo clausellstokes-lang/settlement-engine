@@ -3,21 +3,29 @@
  * STAMPED HIDDEN, WHATEVER WROTE THE STRING.
  *
  * The record scanned is the players' record at rest: the record the players' page at rest and the players' files are
- * cut from (`lib/gallery.js :: atRestDossier`: the public projection, then the resting share veil). The towns are not as
+ * cut from (`lib/gallery.js :: atRestDossier`: the public projection, then the resting share veil), WHOLE: the
+ * settlement and the chronicle the gallery's page reads beside it (the campaign's own event log, through the veil's
+ * chronicle pass), every string of every entry. The towns are not as
  * born: each is a campaign that has RUN — the product's own events applied as the product applies them
  * (`domain/events/applyEvent.js`, as tests/security/ledgerLeakChronicle.test.js applies them: each house the page hides
  * harmed, each hidden power struck, then a riot, a plague and a raid), then a year of the product's own campaign ticks
  * (`domain/worldPulse :: simulateCampaignWorldPulse`, committed). So the record holds text the campaign wrote, beside
  * the text the birth wrote, and the scan does not ask which wrote it.
  *
- * THE SCAN walks EVERY string of the record at every depth. A string fails when it names, by its exact name (whole
- * words), a house the veil hid whole on that page (a house of the public projection the page at rest does not list) or a
- * power stamped hidden on the owner's record (its real name). A hidden name that is ALSO the name of a thing the same
- * page shows (or lies inside one) is not failed: it is listed beside the arm, until the chair rules on that shape.
+ * THE SCAN walks EVERY string at every depth. H is the names of the things hidden on any member of the campaign: a
+ * house the veil hid whole (a house of the public projection the page at rest does not list) and a power stamped hidden
+ * (its real name), each by its exact name, whole words. S is the exact names the member's own record at rest holds as
+ * SHOWN, read from structure (a house row, a power row), never from a free-text string. In the member's own record (the
+ * settlement) a string holding a name of H that is in S goes to a LISTED set, pinned by names and count (LISTED below);
+ * a name of H not in S is a fault. Anywhere else in what the page is served (the chronicle), any name of H is a fault.
  *
  * CONTROLS, so no arm is vacuous: each campaign's birth hides at least one house and at least one power; the owner's
- * record at the campaign's end names each of them; the campaign wrote strings the birth's record did not hold; and the
- * scan, over a record of the same town that is clean, finds a hidden house's name planted in one free-text string.
+ * record at the campaign's end names each of them; the campaign wrote strings the birth's record did not hold; the
+ * scan, over a record of the same town that is clean, finds a hidden house's name planted in one free-text string; and a
+ * namesake one member hides and another shows is listed on the member that shows it, and is a fault once that member
+ * stamps it hidden too.
+ *
+ * CONSTRUCTED, beside the campaigns: a hand-built town whose chronicle holds a line naming its power stamped hidden.
  *
  * THE CAMPAIGNS (seeded searches, recorded): one birth per tier, settType and seed as listed in CAMPAIGNS, each
  * `birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false,
@@ -36,6 +44,8 @@ import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 
 const NOW = '2026-01-01T00:00:00.000Z';
 const TICKS = 12;
+/** The LISTED set per campaign (a name of H that the member shows, in its own record), pinned by names and count. */
+const LISTED = Object.freeze({ village: [], town: [], city: [], metropolis: [] });
 const json = (v) => JSON.parse(JSON.stringify(v));
 
 /** One birth per tier; each hides at least one house and one power at rest (asserted below). */
@@ -66,10 +76,10 @@ function hiddenOf(s) {
   return { houses: [...new Set(houses)], powers: [...new Set(powers)] };
 }
 
-/** The names of the things the page shows: its houses, its powers, its people, and the town. */
+/** S: the exact names a member's record at rest holds as SHOWN, from structure only (its house rows, its power rows). */
 function shownNamesOf(rec) {
-  const names = [rec.name, ...(rec.institutions || []).map((h) => h?.name), ...(rec.powerStructure?.factions || []).map((f) => f?.faction), ...(rec.npcs || []).map((n) => n?.name)];
-  return [...new Set(names.filter((n) => typeof n === 'string' && n.trim()))];
+  const names = [...(rec?.institutions || []).map((h) => h?.name), ...(rec?.powerStructure?.factions || []).map((f) => f?.faction)];
+  return new Set(names.filter((n) => typeof n === 'string' && n.trim()));
 }
 
 const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -77,32 +87,36 @@ const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wordsOf = (name) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(name)}(?![\\p{L}\\p{N}])`, 'gu');
 
 /**
- * The scan: every string of `rec` that names a hidden name. A hit that lies only inside a shown name holding the hidden
- * one (or a hidden name that is itself shown) goes to `shared`, not `named`.
+ * The scan of what the page is served (`atRestDossier`'s output, whole). `named`: the faults; `listed`: a name of H that
+ * is in S, in the member's own record.
  */
-function scan(rec, hidden) {
-  const shown = shownNamesOf(rec);
+function scan(dossier, hidden) {
+  const H = [...new Set([...hidden.houses, ...hidden.powers])];
+  const S = shownNamesOf(dossier?.settlement);
   const named = [];
-  const shared = [];
-  for (const { kind, text } of stringsOf(rec)) {
-    for (const name of [...hidden.houses, ...hidden.powers]) {
+  const listed = [];
+  for (const { kind, text } of stringsOf(dossier)) {
+    const own = kind === 'settlement' || kind.startsWith('settlement.');
+    for (const name of H) {
       if (!wordsOf(name).test(text)) continue;
-      const hosts = shown.filter((n) => n === name || wordsOf(name).test(n));
-      const masked = hosts.reduce((t, host) => t.replace(wordsOf(host), '\u0000'), text);
-      (wordsOf(name).test(masked) ? named : shared).push(`${kind} :: ${name} :: ${text}`);
+      (own && S.has(name) ? listed : named).push(`${kind} :: ${name} :: ${text}`);
     }
   }
-  return { named, shared };
+  return { named, listed };
 }
+/** What the page at rest is served of a saved settlement and its chronicle. */
+const served = (s, chronicle = []) => atRestDossier({ ...rowOf(s), chronicle });
 
 /** The campaign: the product's events, then a year of the product's ticks. */
 function runCampaign(s0, hidden) {
   let live = s0;
   let applied = 0;
+  const log = [];
   const event = (type, targetId, payload = {}) => {
     const r = applyEvent({ settlement: live, systemState: null, event: { id: `${type}-${applied}`, type, targetId, payload, cause: 'world_event' }, now: NOW });
     if (r.veto) return;
     live = json(r.nextSettlement);
+    log.push({ id: `e${applied}`, ...json(r.logEntry) });
     applied += 1;
   };
   const houses = institutionTargets(live);
@@ -135,7 +149,7 @@ function runCampaign(s0, hidden) {
     if (update) { save = { ...save, settlement: json(update.settlement) }; ticked += 1; }
     campaign = { ...campaign, worldState: r.worldState, regionalGraph: r.regionalGraph || campaign.regionalGraph };
   }
-  return { owner: save.settlement, applied, ticked };
+  return { owner: save.settlement, applied, ticked, log };
 }
 
 /** @type {Record<string, any>} */
@@ -146,7 +160,7 @@ beforeAll(async () => {
     const born = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed, customContent: {} }));
     const hidden = hiddenOf(born);
     const run = runCampaign(born, hidden);
-    RUN[settType] = { born, hidden, ...run, record: atRest(run.owner), hiddenAtEnd: hiddenOf(run.owner) };
+    RUN[settType] = { born, hidden, ...run, record: atRest(run.owner), dossier: served(run.owner, run.log), hiddenAtEnd: hiddenOf(run.owner) };
   }
 }, 600000);
 
@@ -167,17 +181,18 @@ describe('a players\' record at rest names no house its page hides and no power 
         expect(stringsOf(r.record).filter((x) => !before.has(x.text)).length, 'strings the campaign wrote').toBeGreaterThan(0);
         expect(stringsOf(r.record).length).toBeGreaterThan(500);
       });
-      it('every string of the players\' record at rest is free of every hidden name', ({ annotate }) => {
+      it('every string of the players\' record at rest is free of every hidden name', () => {
         const r = RUN[settType];
-        const { named, shared } = scan(r.record, r.hiddenAtEnd);
-        if (shared.length) annotate(`${shared.length} string(s) name a hidden name that is also a shown name (listed, not failed):\n${shared.join('\n')}`);
+        expect(r.dossier.chronicle.length, 'the page is served the campaign\'s chronicle').toBeGreaterThan(0);
+        const { named, listed } = scan(r.dossier, r.hiddenAtEnd);
+        expect(listed, 'the LISTED set (pinned by names and count)').toEqual(LISTED[settType]);
         expect(named).toEqual([]);
       });
     });
   }
   it('CONTROL: over a clean record of the same town, the scan finds a hidden house\'s name planted in one free-text string', () => {
     const r = RUN.town;
-    const clean = json(atRest(r.born));
+    const clean = json(served(r.born));
     expect(scan(clean, r.hidden).named, 'the birth\'s record at rest is clean').toEqual([]);
     const planted = json(clean);
     const target = stringsOf(planted).find((x) => /\s/.test(x.text) && x.text.length > 40);
@@ -188,5 +203,40 @@ describe('a players\' record at rest names no house its page hides and no power 
       return v === target.text ? `${v} The ${r.hidden.houses[0]} keeps its books here.` : v;
     };
     expect(scan(plant(planted), r.hidden).named.length).toBeGreaterThan(0);
+  });
+  it('CONTROL: a namesake one member hides and another shows is listed on the member that shows it, and is a fault once that member stamps it hidden', () => {
+    const hider = { name: 'Quayside', tier: 'town', institutions: [{ name: 'Smuggling network', category: 'criminal', catalogId: 'inst.smuggling_network' }] };
+    const H = hiddenOf(hider);
+    expect(H.houses, 'the first member hides the house').toEqual(['Smuggling network']);
+    const shower = (stamped) => ({
+      name: 'Ferrywater', tier: 'town',
+      institutions: [stamped ? { name: 'Smuggling network', category: 'criminal', catalogId: 'inst.smuggling_network' } : { name: 'Smuggling network', category: 'economy' }, { name: 'Harbour mill', category: 'economy' }],
+      powerStructure: { factions: [{ faction: 'Town Council', category: 'civic', power: 50, isGoverning: true, desc: 'The council meets above the Smuggling network.' }] },
+    });
+    const open = scan(served(shower(false)), H);
+    expect(open.named, 'shown on this member: no fault').toEqual([]);
+    expect(open.listed.length, 'shown on this member: listed').toBeGreaterThan(0);
+    const stamped = scan(served(shower(true)), { houses: [...H.houses, ...hiddenOf(shower(true)).houses], powers: [] });
+    expect(stamped.named.length, 'stamped hidden on this member too: a fault').toBeGreaterThan(0);
+  });
+});
+
+describe('CONSTRUCTED: the chronicle the page is served names no power stamped hidden', () => {
+  it('a hand-built town whose chronicle names its power stamped hidden and a house its page hides', () => {
+    const town = {
+      name: 'Quayside', tier: 'town',
+      institutions: [{ name: 'Smuggling network', category: 'criminal', catalogId: 'inst.smuggling_network' }, { name: 'Harbour mill', category: 'economy' }],
+      powerStructure: { factions: [{ faction: 'Town Council', category: 'civic', power: 50, isGoverning: true }, { faction: 'The Quiet Hand', category: 'other', power: 15, hidden: true, desc: 'Its presence is not known.' }] },
+    };
+    const hidden = hiddenOf(town);
+    expect(hidden).toEqual({ houses: ['Smuggling network'], powers: ['The Quiet Hand'] });
+    const chronicle = [
+      { id: 'c1', appliedAt: NOW, narrativeSummary: 'The Smuggling network was damaged.' },
+      { id: 'c2', appliedAt: NOW, narrativeSummary: 'The Quiet Hand lost standing.' },
+      { id: 'c3', appliedAt: NOW, narrativeSummary: 'The Harbour mill was damaged.' },
+    ];
+    const d = served(town, chronicle);
+    expect(d.chronicle.map((e) => e.narrativeSummary), 'the control line is served').toContain('The Harbour mill was damaged.');
+    expect(scan(d, hidden).named).toEqual([]);
   });
 });
