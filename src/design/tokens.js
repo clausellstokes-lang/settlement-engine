@@ -56,6 +56,12 @@ const lightColors = Object.freeze({
   'gold-400': '#D9B566',  // CTA hover
   'gold-700': '#8C6F32',  // active/pressed gold, strong gold borders
   'gold-800': '#6A511F',  // gold TEXT on light / gold-tint surfaces (WCAG AA — gold-500 fails)
+  // gold-900: gold TEXT on PAINTED light grounds (the price page's cards and tables, the landing's
+  // panels over the film). gold-800's hue (40°) and saturation, darker: the lightest step on that
+  // hue that reads 4.5:1 at the 5th percentile of the pixels behind the under-development mark at
+  // every light site, measured in Chromium at 1440x900 and 390x844 (2026-12-06; the worst site,
+  // the price page's comparison rows, 4.53; the step one lighter, #5C471B, 4.48).
+  'gold-900': '#5C461B',
   'gold-100': '#F3E7C6',  // opaque soft-gold fill (tertiary gold button surface)
 
   // Muted — chrome-only secondary text (NEVER body copy — fails WCAG)
@@ -773,6 +779,9 @@ export const legacy = Object.freeze({
 // interactive-control border. tokens.js is the token SOURCE, so a raw hex here
 // is the canonical definition, not a fork.
 export const GOLD_TXT  = '#6A511F';  // legible gold TEXT on light / gold-tint surfaces (WCAG AA)
+// GOLD_TXT_PAINTED — gold TEXT on painted light grounds (gold-900; measured, see the step above).
+// The under-development mark's colour on every light ground.
+export const GOLD_TXT_PAINTED = '#5C461B';
 export const GOLD_SOFT = '#F3E7C6';  // opaque soft-gold fill (tertiary gold button surface)
 export const BORDER_STRONG = '#A6863C'; // interactive-control border ≥3:1 vs card + page (WCAG 1.4.11)
 

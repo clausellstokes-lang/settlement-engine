@@ -31,8 +31,9 @@ import {
 import { tl } from '../../copy/landing.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
 // the Realm and custom content, so it wears the two words while either door is closed, and its
-// "See Cartographer" control is withheld while the Realm's door is closed. The closer's
-// Cartographer line wears them at the end of the sentence that sells both.
+// "See Cartographer" control and its caption are withheld while the Realm's door is closed.
+// The closer's Cartographer line wears them at its end, after the sentence that sells both
+// (the open sentence stands first, so the mark never reads as if it named the open one).
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
@@ -674,15 +675,17 @@ export default function LandingBelowFold({ isMobile, onNavigate }) {
                 it deletes a lock instrument, and rewriting that census to match a
                 copy change is how a lock quietly stops being enforced. The chair
                 and the owner rule on it; a lane does not. See .lane-resume.md. */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
-              {!doorClosed(DOOR.REALM) && (
+            {/* The control and its caption ("Turns on when you do…") are WITHHELD together
+                while the Realm's door is closed: the caption speaks of the control. */}
+            {!doorClosed(DOOR.REALM) && (
+              <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
                 <Button variant="primary" disabled={!purchasesAreOpen} onClick={() => onNavigate('pricing')} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}>
                   {tl('realm.cta')}
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
-              )}
-              <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
-            </div>
+                <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 700, color: SECOND }}>{tl('realm.micro')}</span>
+              </div>
+            )}
           </div>
           <AdvanceTimeCard />
         </div>

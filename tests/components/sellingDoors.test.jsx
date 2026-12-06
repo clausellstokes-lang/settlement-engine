@@ -76,7 +76,7 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
       'The self-ending war layer + the living pantheon',
       'Custom content',
     ]);
-    expect(screen.getByText('import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
+    expect(screen.getByText('Import settlements from the Gallery').querySelector('[data-under-development-mark]')).toBeNull();
     cleanup();
     render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} simulationVariant />);
     expect(markedLines()).toEqual([
@@ -84,7 +84,7 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
       'Advance time and the region runs for years',
       'The self-ending war layer: sieges, coalitions, conquest',
       'The living pantheon: deities contest converts and rise',
-      'a chronicle that writes itself',
+      'A chronicle that writes itself',
       'Custom content',
     ]);
     cleanup();
@@ -96,7 +96,7 @@ describe('row 33/35 — the tier cards (PricingTierCards.jsx)', () => {
     ALL_OPEN();
     render(<TierCard tier={CARTO()} ctaLabel="Subscribe" ctaKind="purchase" onCta={() => {}} simulationVariant />);
     expect(marks()).toEqual([]);
-    expect(screen.getByText('a chronicle that writes itself')).toBeTruthy();
+    expect(screen.getByText('A chronicle that writes itself')).toBeTruthy();
   });
 });
 
@@ -156,6 +156,23 @@ describe('row 30 — the save meter (SaveQuotaMeter.jsx)', () => {
   });
 });
 
+describe("the save meter's Cartographer line (SaveQuotaMeter.jsx)", () => {
+  test("the Realm's door closed: the living-world clause is withheld; Unlimited saves stays", () => {
+    for (const open of [null, [DOOR.CUSTOM_CONTENT]]) {
+      H.open = open;
+      render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
+      expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves');
+      expect(document.body.textContent).not.toMatch(/living world/);
+      cleanup();
+    }
+  });
+  test("the Realm's door opened by the double: the clause returns", () => {
+    H.open = [DOOR.REALM];
+    render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
+    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saves · the living world is unlocked.');
+  });
+});
+
 describe('row 31 — the dossier ladder (DossierLadderModal.jsx)', () => {
   const props = { onClose: () => {}, onCreateAccount: () => {}, onCartographer: () => {}, onOneTime: () => {} };
   test('door closed: the mark stands right after "plus the living simulation."', () => {
@@ -182,10 +199,12 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     expect(marks(realm)).toHaveLength(2);
     expect(marks(realm)[1].style.display).toBe('block');
     expect(screen.queryByRole('button', { name: new RegExp(tl('realm.cta')) })).toBeNull();
+    expect(screen.queryByText(tl('realm.micro'))).toBeNull();
     const [line] = marks(closer);
     expect(marks(closer)).toHaveLength(1);
-    expect(line.style.color).toBe('rgb(201, 162, 76)');
-    expect(line.parentElement.textContent).toMatch(/gallery import\.Under development Unlimited saves/);
+    expect(line.style.color).toBe('rgb(217, 181, 102)');
+    expect(line.parentElement.textContent).toBe('Unlimited saves and unlimited exports. The living simulation: the Realm, wars that end themselves, custom content, and gallery import.Under development');
+    expect(line.nextSibling).toBeNull();
     expect(marks().length).toBe(3);
   });
   test('the Realm opened, custom content still closed: marks stay, See Cartographer returns', () => {
@@ -193,6 +212,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     render(<LandingBelowFold isMobile={false} onNavigate={() => {}} />);
     expect(marks().length).toBe(3);
     expect(screen.getByRole('button', { name: new RegExp(tl('realm.cta')) })).toBeTruthy();
+    expect(screen.getByText(tl('realm.micro'))).toBeTruthy();
   });
   test('every door opened by the double: no mark, See Cartographer as before', () => {
     ALL_OPEN();
@@ -200,6 +220,7 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     expect(marks()).toEqual([]);
     const cta = screen.getByRole('button', { name: new RegExp(tl('realm.cta')) });
+    expect(screen.getByText(tl('realm.micro'))).toBeTruthy();
     fireEvent.click(cta);
   });
 });

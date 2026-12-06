@@ -5,10 +5,11 @@
  * Every builder that cures a site behind a door lists it in ONE table under
  * tests/helpers/doorSites/ (an export `DOOR_SITES`: `{ file, doors, cure, what }`). This
  * walker reads EVERY table in that folder and holds, from the source:
- *   1. every row's file asks the registry (`doorClosed(`) or mounts the mark or the door;
+ *   1. every row's file asks the registry (`doorClosed(`, or the custom-content draw helper
+ *      `customContentMayDraw(`, which asks it) or mounts the mark or the door;
  *   2. every file under src/ that asks the registry or mounts the mark or the door is a row
  *      of some table, one of DOORS 1's mounts, or one of the two instruments (the registry
- *      itself and the mark);
+ *      itself and the mark), or the draw helper's own file;
  *   3. every row names doors the registry knows and one of the four cures, and points at a
  *      file under src/ that exists.
  */
@@ -41,8 +42,15 @@ const INSTRUMENTS = Object.freeze([
   'src/components/UnderDevelopmentMark.jsx',
 ]);
 
-/** Does this source ask the registry, or mount the mark or the door? */
-const asksOrMounts = (src) => /\bdoorClosed\(/.test(src) || /<UnderDevelopment(Mark)?\b/.test(src);
+/**
+ * The custom-content draw helper asks the registry on its callers' behalf: a call to it counts
+ * as asking. Its own file is exempt by name (it is the helper, not a site).
+ */
+const DRAW_HELPER = 'src/lib/customContentDraw.js';
+
+/** Does this source ask the registry (directly or through the draw helper), or mount the mark or the door? */
+const asksOrMounts = (src) => /\bdoorClosed\(/.test(src) || /\bcustomContentMayDraw\(/.test(src)
+  || /<UnderDevelopment(Mark)?\b/.test(src);
 
 function walk(dir, out = []) {
   for (const e of readdirSync(dir)) {
@@ -85,7 +93,7 @@ describe('the door sites walker', () => {
   });
 
   test('every file under src/ that asks the registry or mounts the mark or the door is in a table', () => {
-    const listed = new Set([...ROWS.map((r) => r.file), ...DOOR_MOUNTS, ...INSTRUMENTS]);
+    const listed = new Set([...ROWS.map((r) => r.file), ...DOOR_MOUNTS, ...INSTRUMENTS, DRAW_HELPER]);
     const asking = walk(join(ROOT, 'src')).filter((rel) => asksOrMounts(read(rel)));
     // Anti-vacuity: the mounts and the instruments are found by the same scan.
     for (const f of [...DOOR_MOUNTS, ...INSTRUMENTS]) expect(asking, f).toContain(f);

@@ -12,6 +12,8 @@
  *               account this visitor does not have yet, not about their own quota).
  *   - free    → "N of 3 saves" meter + the upgrade card naming the real product.
  *   - premium → "Unlimited saves" + a quiet "living world unlocked" line; no meter.
+ *               The clause is WITHHELD while the Realm's door is closed (lib/underDevelopment.js):
+ *               "Unlimited saves" stays.
  *
  * Pure presentational. Receives the resolved counts/tier + an onUpgrade callback
  * (routes to the canonical premium-value surface) and an onSignIn callback. No
@@ -54,6 +56,9 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
   // WITHHELD while either door is closed. The meter, its quota words and Upgrade stay:
   // the count of saves left is Upgrade's own reason (Cartographer's saves are unlimited).
   const pitchWithheld = doorClosed(DOOR.REALM) || doorClosed(DOOR.CUSTOM_CONTENT);
+  // The Cartographer's clause says the living world (the Realm) is unlocked: WITHHELD while
+  // the Realm's door is closed; "Unlimited saves" stays.
+  const livingWorldWithheld = doorClosed(DOOR.REALM);
 
   return (
     <div
@@ -82,7 +87,7 @@ export default function SaveQuotaMeter({ tier, used, max, onUpgrade, onSignIn })
           </span>
         ) : isPremium ? (
           <span data-testid="quota-label" style={{ color: BODY }}>
-            <strong style={{ color: INK }}>Unlimited saves</strong> · the living world is unlocked.
+            <strong style={{ color: INK }}>Unlimited saves</strong>{!livingWorldWithheld && ' · the living world is unlocked.'}
           </span>
         ) : (
           <span data-testid="quota-label" style={{ color: BODY }}>

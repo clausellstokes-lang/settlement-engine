@@ -27,7 +27,7 @@ export const CLOSED_LINES = Object.freeze({
   'Advance time and the region runs for years': D1,
   'The self-ending war layer: sieges, coalitions, conquest': D1,
   'The living pantheon: deities contest converts and rise': D1,
-  'a chronicle that writes itself': D1,
+  'A chronicle that writes itself': D1,
   // The pitch lines that say the realm runs (the variant's taglines; pricingPitch.*).
   'Generate a town in seconds, then run the region for years.': D1,
   'The whole living simulation, for as long as SettlementForge runs. By invitation.': D1,
