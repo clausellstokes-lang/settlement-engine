@@ -1,0 +1,58 @@
+/** @vitest-environment jsdom */
+/** SHARE unit 2 scratch: the editor's markup, the owner's export, the snapshot by section, the players' views. Env GEN_IN (comma list), PAGES_OUT. */
+import { test, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+
+const S = vi.hoisted(() => ({ state: {}, published: [] }));
+vi.mock('../../../src/store/index.js', () => { function useStore(sel) { return sel(S.state); } useStore.getState = () => S.state; useStore.subscribe = () => () => {}; return { useStore }; });
+vi.mock('../../../src/lib/gallery.js', async (orig) => ({ ...(await orig()), shareMap: async (id, opts) => { S.published.push(opts); return 'slug-1'; }, fetchCampaignGalleryFields: async () => null, updateMapGalleryMetadata: async () => undefined, unshareMap: async () => undefined }));
+vi.mock('../../../src/lib/mapThumb.js', () => ({ captureMapThumb: async () => null, captureCampaignThumb: async () => null }));
+
+import { publishMapParams } from '../../../src/lib/gallery.js';
+import { adaptUnlistedCampaign } from '../../../src/lib/galleryUnlisted.js';
+import { buildWorldExport } from '../../../src/lib/worldExport.js';
+import { hiddenPowerNamesOf } from '../../../src/domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../../../src/domain/display/playersRecordAtRest.js';
+import MapShareEditorOverlay from '../../../src/components/map/MapShareEditorOverlay.jsx';
+import CampaignPlayerView from '../../../src/components/gallery/CampaignPlayerView.jsx';
+import CampaignWorldView from '../../../src/components/gallery/CampaignWorldView.jsx';
+
+const sha = (x) => createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex').slice(0, 16);
+const SECTIONS = ['worldClock', 'chronicle', 'pantheon', 'warNetwork', 'dashboard'];
+const housesOf = (r) => (r.institutions || []).map((h) => h?.name).filter(Boolean);
+const hides = (s) => { const at = playersRecordAtRest(s); const shown = new Set(housesOf(at)); const cards = new Map((at.npcs || []).map((c) => [c.id, c]));
+  return hiddenPowerNamesOf(s).length > 0 || housesOf(s).some((n) => !shown.has(n)) || (s.npcs || []).some((c) => ['role', 'title'].some((k) => c?.[k] && !cards.get(c.id)?.[k])); };
+const textOf = (el) => { const { container } = render(el); const t = container.innerHTML; cleanup(); return t; };
+
+test('pages', async () => {
+  const out = [];
+  for (const file of process.env.GEN_IN.split(',')) {
+    for (const line of gunzipSync(readFileSync(file)).toString().split('\n')) {
+      const c = JSON.parse(line);
+      const plain = /plain/.test(file);
+      const saves = c.saves.map((s) => ({ id: s.id, name: s.name, tier: s.tier, phase: 'canon', settlement: s.settlement }));
+      const campaign = { id: `5a4e0000-0000-4000-9000-${String(c.i + (plain ? 500 : 0)).padStart(12, '0')}`, name: `camp-${c.i}`, settlementIds: saves.map((s) => s.id), shareKind: 'map_with_campaign', isPublic: false, worldState: c.worldState, regionalGraph: c.regionalGraph, wizardNews: c.wizardNews };
+      S.state = { activeCampaignId: campaign.id, campaigns: [campaign], savedSettlements: saves, auth: { tier: 'premium', role: 'user', user: { id: 'owner-1' } }, updateSavedCampaign: () => {} };
+      S.published = [];
+      const view = render(<MapShareEditorOverlay open onClose={() => {}} />);
+      const editor = view.container.innerHTML;
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Share to gallery/i })); });
+      const editorAfter = view.container.innerHTML;
+      cleanup();
+      const bag = S.published[0];
+      const p = publishMapParams({ ...bag });
+      const unlisted = adaptUnlistedCampaign({ share_kind: p.p_kind, name: 'Realm', slug: 's', world_snapshot: p.p_world_snapshot, world_sections: p.p_world_sections, realm_arc_summary: p.p_realm_arc_summary });
+      const detail = { slug: 's', name: 'Realm', kind: 'map_with_campaign', description: '', tags: [], realmArcSummary: p.p_realm_arc_summary, world: { snapshot: p.p_world_snapshot, sections: p.p_world_sections }, members: [] };
+      let worldPage = '';
+      try { worldPage = textOf(<CampaignWorldView detail={detail} />); } catch (e) { worldPage = `!THREW ${e.message}`; }
+      const ownerExport = sha(buildWorldExport({ name: campaign.name, seed: 'realm-seed', settlements: saves, worldState: c.worldState, regionalGraph: c.regionalGraph }, { variant: 'dm', generatedAt: 'T' }));
+      out.push({ i: c.i, plain, hides: saves.some((s) => hides(s.settlement)), editor: sha(editor), editorAfter: sha(editorAfter), ownerExport,
+        sections: Object.fromEntries([...SECTIONS.map((k) => [k, sha(p.p_world_snapshot?.[k] ?? null)]), ['realmArcSummary', sha(p.p_realm_arc_summary ?? null)], ['other', sha(Object.fromEntries(Object.entries(p.p_world_snapshot).filter(([k]) => !SECTIONS.includes(k))))]]),
+        playerPage: textOf(<CampaignPlayerView campaign={unlisted} />), worldPage });
+    }
+  }
+  writeFileSync(process.env.PAGES_OUT, JSON.stringify(out));
+}, 3600000);

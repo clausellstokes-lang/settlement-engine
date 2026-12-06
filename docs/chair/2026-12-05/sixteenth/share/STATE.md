@@ -70,7 +70,8 @@ chain whose bodies read `gallery_world_snapshot` or `gallery_realm_arc_summary` 
   snapshot's shape. The players' view prints one of them: `CampaignStatePanel.jsx` titles each channel chip
   "<type>: <from> to <to>" with the raw ids (PLAUSIBLE until unit 2's page proof; named, not this lane's look).
 
-## UNIT 2, THE SNAPSHOT A SHARE MAKES: BUILT 3551266022 (CONFIRMED; section written 2026-12-06 13:44 UTC)
+## UNIT 2, THE SNAPSHOT A SHARE MAKES: BUILT 3551266022 (CONFIRMED; section written 2026-12-06 13:49 UTC; an earlier copy
+said 13:44, a label written without `date -u` in the same command, corrected here)
 - THE CURE (the one cause unit 1 found): `MapShareEditorOverlay.jsx`'s member view, the list the editor makes the
   snapshot and the realm-arc digest from, now carries each member's save id (`{ id, name, tier, settlement }`). The
   snapshot maker (`mapShareSnapshot.js`) is unchanged: it cannot recover an id its caller dropped, and the member view
@@ -127,6 +128,32 @@ chain whose bodies read `gallery_world_snapshot` or `gallery_realm_arc_summary` 
   snapshot's own top-level `chronicle` key (a migration); with the server's admission, unit 3's stamp and read pass
   become real and 218 is the place.
 
+## UNIT 4, THE CENSUS LEARNS THE READERS IT MISSES: BUILT c4413eb955, RED BY FINDING (CONFIRMED; written 2026-12-06 14:02 UTC)
+- MEASURE (a scratch harness, kept outside the tree): the readers executed on SHARE's own seeds: unit 1's 40 campaigns
+  and 12 more with a spatial digest, `infoMode: 'unreliable'` and `settlementPoliticsEnabled` (81 politics blocs,
+  1,041 rumor records), and 16 criminal-dial births with the product's events and their log kept. Matched as unit 2's
+  test matches (hidden power any case; hidden house forms whole word; withheld titles whole word any case):
+  | reader | how executed | strings or renders | withheld names |
+  |---|---|---|---|
+  | `realmArcSummary.js :: realmArcLines`, `:: buildRealmArcSummary` | 52 campaigns, members with and without the id | 232 | 0 |
+  | `RumorsTab.jsx` (through `settlementRumors(`) | rendered, the player view and the public dossier, over the store's campaign | 416 renders | 0 |
+  | `OutputContainer.jsx :: collectChronicle`, the public road (`publicChronicle`, no save entry) | the at-rest chronicle of each birth | 8 entries | 0 |
+  | `OutputContainer.jsx`, the owner's player-view preview (a save entry, its log) | the same births | NOT PROVEN | a finding, sent by message (rule 13) |
+  | `politicsRead.js :: settlementBlocs`, `:: realmPolitics` in `composers.js :: playerSafeBrief`, `:: factionBrief` (player) and the player slices that compose them (`stateSlicers.js :: selectSlices`) | 52 campaigns | NOT PROVEN | a finding, sent by message (rule 13) |
+- BUILT (tests only): arm (f)'s SURFACE gains `components/OutputContainer`, `components/new/tabs/*` and
+  `domain/display/realmArcSummary`; FEED gains `buildRealmArcSummary(`, `realmArcLines(`, `settlementBlocs(`,
+  `realmPolitics(`. Rows 12 -> 17 (the count pin moved with them): the digest and its two callers (`MapShareEditor.jsx`,
+  `ShareToGallery.jsx`) and the Rumors tab LISTED in READS_NONE, each with its structural predicate and its proof in a
+  comment; `composers.js`'s row now also requires that no politics be read, which does not hold.
+- RED FIRST (scratch tree at the parent): two planted readers (a tab calling `settlementRumors` with the realm feed; a
+  gallery file calling `realmArcLines`): the parent's census 1 of 1 GREEN with both planted (unseen); the widened
+  census names both; with them removed it is green (with the two findings excused, scratch only).
+- RED BY FINDING, AT THE TIP: arm (f) reds on exactly two names: `src/domain/briefs/composers.js` (its row's predicate)
+  and `src/components/OutputContainer.jsx` (unlisted). CONFIRMED: with those two excused in a temporary copy (restored,
+  sha256 checked), arm (f) is green, rows 17, `through` unchanged. Not cured here (outside this lane's
+  brief; the particulars and where a cure would sit went by message). FOR THE CHAIR: rule whether the census stays red
+  until those readers are cured or proven, and seat the cures.
+
 ## Next
-Unit 4: the census learns the readers it misses (RumorsTab, OutputContainer, realmArcSummary's two, politicsRead's two
-in composers' two briefs), red first on a planted reader.
+The gates whole (tests/domain running from 13:50 UTC on 284bdaa9e1's tree; then tests/security, tests/lint, tests/ops),
+read by name; then the proofs table.
