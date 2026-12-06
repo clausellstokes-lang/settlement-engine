@@ -2987,3 +2987,25 @@ background of what the text is in front of".
     pages unmoved; the cost of the fail-closed reading). Its word: `R17c STANDS`, `AMEND` or `REFUSE`.
   - STILL OWED TO A READER: R16 (the server's lane, when unit F closes); the figures' unit 6 (when FIGURES 6
     closes).
+- **W-121 SITE-WORDS 6 CLOSED AT ITS LINE (`SITE-WORDS 6 STOP part 3`), AND ITS COMMIT WAS REFUSED; NOTHING OF IT IS ON ANY BRANCH (written 19:51 UTC).**
+  - WHAT IT DID, by its report: the privacy panel line by line (17 rows), the five traces owed, every line of
+    the Account page that speaks of deletion (12 rows), and the page's rest in page order as far as
+    Profile's image block, Security's recovery prose and Preferences. About 140k tokens at the stop, by its
+    own count. Left for a successor: the rest of the Account page in page order.
+  - WHAT HAPPENED: its session's permission check refused `git add` and `git commit` of its two new files
+    (`words/PAGE-account-3.md`, `words/STATE-6.md`) four times, giving a category and no particulars. The
+    chair's one message asked for the same commit with every path written out; that was refused too, and
+    the seat stopped as told. Its branch `lane/site-words-6-2026-12-06` is where the chair cut it,
+    3800ceac6c. THE CHAIR'S OWN FAULT IN THIS: its message read the first three refusals as a matter of how
+    the command was written. That was a guess, and the fourth refusal showed it wrong. A refusal is not
+    asked a second time in another spelling.
+  - WHAT THE CHAIR DID AND DID NOT DO: it read the seat's session output, which is the route every seat
+    reports by, rebuilt the two files from it outside the repository (the table's word count equals the
+    seat's own, and each of the seat's later corrections applied exactly once) and read both whole: they
+    are in the guarantee form, with thirteen rows named as ruled by message. IT DID NOT COMMIT THEM. A check
+    that refuses a seat's commit is not answered by the chair making the same commit in the seat's place.
+    WHETHER THE TWO FILES ARE FILED ON THE RECORD IS THE OWNER'S WORD, asked in chat. Until then: no
+    `RULED-6.md`, and the chair's ruling of the rows is prepared outside the repository.
+  - FROM HERE, EVERY BRIEF: a seat commits and pushes its state file within its first minutes, before any
+    work is at stake, and stops at once if that commit is refused.
+  - NOT SEATED: the next words seat (the rest of the Account page), until this is ruled.

@@ -8,10 +8,10 @@ rules on each step.
 ## How to start (any account, any model)
 
 1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then the last three rounds of
-   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-120 and after, on this
+   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-121 and after, on this
    branch, `lane/chair-2026-11-08`). Section 1 of that record holds the owner's words that govern.
 2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair, which he was sent in chat (its last
-   section is 17, ending at part 17g; ask him for the latest copy he was sent). It holds what a public file must not say (rule 13): the readers' findings by path and example,
+   section is 17, ending at part 17j; ask him for the latest copy he was sent). It holds what a public file must not say (rule 13): the readers' findings by path and example,
    the legal read's rows that go by message with the chair's ruling on each, and the prompt of the seat
    SERVER-VEIL. Do not paste it into any file that is pushed.
 3. The seats of this account are gone for you. Their work is on the branches in the table below, each with its
@@ -115,7 +115,7 @@ override is not used for this release. The order is the owner's alone.
 | `lane/site-words-3-2026-12-06` | c342fc91bf | SITE-WORDS 3 CLOSED with `SITE-WORDS 3 STOP 2` (W-100): the Guide's rest, the sign-in pages, four mails; filed on the record | THE OWNER'S VETO on `words/RULED-3.md` |
 | `lane/site-words-4-2026-12-06` | b2ada0abfb | SITE-WORDS 4 CLOSED with `SITE-WORDS 4 STOP unit 2` (W-102): the census of every pledge, and the Account page's head, errors, data section and four mails; filed on the record | THE OWNER'S VETO on `words/RULED-4.md`, the promises ruling |
 | `lane/site-words-5-2026-12-06` | ecb8c17c7f | SITE-WORDS 5 CLOSED with `SITE-WORDS 5 BUILT` (W-114): the legal read of the Terms and Privacy, accuracy only, tables only; filed on the record | THE OWNER'S VETO on `words/RULED-5.md`, and on the rows ruled by message (the private hand-over, section 17). SITE-WORDS 6 takes the Account page's rest on a branch of its own |
-| `lane/site-words-6-2026-12-06` | 3800ceac6c | SITE-WORDS 6 SEATED (W-115): the Account page's rest, the privacy panel with `words/RULED-5.md` binding, the traces owed; tables only | its closing word `SITE-WORDS 6 BUILT <sha>` or `SITE-WORDS 6 STOP <part>`; the chair rules it (`words/RULED-6.md`); then the Library, one seat at a time |
+| `lane/site-words-6-2026-12-06` | 3800ceac6c | SITE-WORDS 6 CLOSED AT ITS LINE with `SITE-WORDS 6 STOP part 3`, AND ITS COMMIT WAS REFUSED by its session's permission check (W-121): the branch is where the chair cut it and holds nothing of the seat | THE OWNER'S WORD on whether its two files (`words/PAGE-account-3.md`, `words/STATE-6.md`) are filed: the chair rebuilt them from the seat's session output, holds them outside the repository and did not commit them in the seat's place. Then the chair's ruling (`words/RULED-6.md`) and a successor for the rest of the Account page; then the Library, one seat at a time |
 | `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
@@ -173,8 +173,8 @@ Where it stands:
   back at once on the first scroll up. The chair's settings, his to veto: the clock about one second (the sample
   films half a second too); a fling that lands on the bottom stops there; the down keys do what the wheel does;
   on a phone the same clock from the finger's lift; off under reduced motion. Not on the landing, Create's first
-  screen, the Hall, the legal pages or the dossier. ONE SAMPLE on Pricing is in hand (a local helper; its files
-  are in the chair's scratch, not in a branch). It joins the roadmap as a device only after he has seen it; his
+  screen, the Hall, the legal pages or the dossier. ONE SAMPLE on Pricing is MADE (a local helper, closed; four films, three strips and its notes
+  are in the chair's scratch, not in a branch; proven in one browser only). It joins the roadmap as a device only after he has seen it; his
   iPhone is the real test of the phone's part.
 - NOTHING OF THE ROADMAP IS BUILT IN THE PRODUCT YET. The sweep is website work: it waits for the release, and for
   the owner's word on how the weekly limit is spent.
@@ -202,7 +202,10 @@ Where it stands:
   lawyer; the file he reads is `words/RULED-5.md` (eight sentences ruled in the file; the frame's banner that
   says the pages are not yet reviewed legal text STAYS; the rows where the code does a thing the Privacy page
   does not say are ruled by message, in the private hand-over's section 17; the chair's row D15 of `RULED-4.md`
-  is WITHDRAWN there). SITE-WORDS 6 IS SEATED (W-115): the Account page's rest with `RULED-5.md`'s section 5 binding. Then
+  is WITHDRAWN there). SITE-WORDS 6 CLOSED AT ITS LINE AND ITS COMMIT WAS REFUSED (W-121): the privacy panel, the traces owed, the
+  deletion lines and the page's rest as far as Preferences are tabled, on no branch; the chair holds the two
+  files outside the repository and the owner says whether they are filed. A successor takes the rest of the
+  Account page once that is ruled. FROM W-121 a seat commits and pushes its state file in its first minutes. Then
   the Library, the Realm, the DM Screen and the rest, one seat at a time. A later builder applies
   what he passes with the pins, in the next release by the chair's advice; whether a words-only cure of the
   lines that say more than the product does rides earlier is his call.
@@ -259,6 +262,7 @@ Still with him:
 10. THE MAP ON THE LIVE SITE DOES NOT START (W-117, told to him with a picture): one setting on his host holds a
    value the code refuses. The fix is his keystrokes on his host (the documented value is in `.env.example`),
    then a redeploy. The particulars are in the private hand-over (17g).
+11. THE WORDS SEAT'S TWO UNFILED FILES (W-121): whether the chair files them on the record. Asked in chat (19:51 UTC).
 
 ## Named for after the release (no seat yet)
 
