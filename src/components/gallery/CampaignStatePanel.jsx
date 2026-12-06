@@ -12,6 +12,14 @@
  *   - pantheon  → deities grouped by tier with seats + win/loss
  *   - warNetwork → siege / trade-war chips + the public channel network
  *
+ * A SETTLEMENT IS PRINTED BY ITS NAME, NEVER ITS SAVE ID (SHARE 2): wherever the snapshot holds a settlement's id
+ * (a channel's two ends, a siege's target and coalition, a trade war's buyer and winner, a chronicle tick's affected
+ * towns), the panel prints the name the page holds for that id and NOTHING where it holds none. The names a page
+ * holds (`heldNames`): the road's own members, handed in as `memberNames` (the gallery page's `get_gallery_map`
+ * members), then the id and name pairs the snapshot itself carries; a "name" that is its own id (a row stored when the
+ * share's member view carried no id) is no name. A channel's chip is titled `<type>: <from> to <to>` with both ends
+ * named, `<type>: <that name>` with one, the type alone with neither.
+ *
  * It reads from the SANITIZED snapshot only (the shape produced by
  * domain/display/worldSnapshotPublic.js: worldClock, chronicle, pantheon,
  * warNetwork, dashboard) — never a raw worldState field. When the snapshot or
@@ -39,6 +47,80 @@ const TIER_LABEL = { major: 'Major Powers', minor: 'Minor Faiths', cult: 'Cults 
 /** @param {any} value @returns {string} */
 function human(value) {
   return String(value || '').replace(/_/g, ' ');
+}
+
+/** @param {any} value @returns {any[]} */
+function listOf(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+/**
+ * The names the page holds for a settlement's id: the road's own members first, then the id and name pairs the
+ * snapshot carries. A name that is its own id is not held (the snapshot's fallback when its maker had no name).
+ * @param {Record<string, any> | null | undefined} snapshot
+ * @param {Map<string, string> | Record<string, string> | null | undefined} [memberNames]
+ * @returns {Map<string, string>}
+ */
+export function heldNames(snapshot, memberNames) {
+  /** @type {Map<string, string>} */
+  const held = new Map();
+  /** @param {any} id @param {any} name */
+  const hold = (id, name) => {
+    if (id == null || typeof name !== 'string') return;
+    const key = String(id);
+    const text = name.trim();
+    if (!text || text === key || held.has(key)) return;
+    held.set(key, text);
+  };
+  const members = memberNames instanceof Map ? [...memberNames.entries()]
+    : (memberNames && typeof memberNames === 'object' ? Object.entries(memberNames) : []);
+  for (const [id, name] of members) hold(id, name);
+  const net = snapshot?.warNetwork;
+  for (const s of listOf(net?.sieges)) {
+    hold(s?.targetId, s?.targetName);
+    listOf(s?.coalition).forEach((id, k) => hold(id, listOf(s?.coalitionNames)[k]));
+  }
+  for (const w of listOf(net?.tradeWars)) { hold(w?.buyerId, w?.buyerName); hold(w?.winnerId, w?.winnerName); }
+  for (const d of listOf(net?.dispositions)) hold(d?.id, d?.name);
+  for (const t of listOf(snapshot?.chronicle)) {
+    listOf(t?.affectedSettlementIds).forEach((id, k) => hold(id, listOf(t?.affectedSettlementNames)[k]));
+  }
+  return held;
+}
+
+/**
+ * The name to print for a settlement the snapshot names by `id` (and, beside it, by `name`): the held name, or null.
+ * A field with no id beside it prints its name as given.
+ * @param {Map<string, string>} held @param {any} id @param {any} name @returns {string | null}
+ */
+function nameFor(held, id, name) {
+  if (id != null) return held.get(String(id)) || null;
+  return typeof name === 'string' && name.trim() ? name : null;
+}
+
+/**
+ * Names for a list of ids with a parallel list of names; a list with no ids keeps its names as given.
+ * @param {Map<string, string>} held @param {any} ids @param {any} names @returns {string[]}
+ */
+function namesFor(held, ids, names) {
+  const idList = listOf(ids);
+  const nameList = listOf(names);
+  if (idList.length === 0) return nameList.filter(n => typeof n === 'string' && n.trim());
+  return /** @type {string[]} */ (idList.map((id, k) => nameFor(held, id, nameList[k])).filter(Boolean));
+}
+
+/**
+ * A public channel's chip title: `<type>: <from> to <to>` with both ends named, `<type>: <that name>` with one,
+ * the type alone with neither.
+ * @param {any} channel @param {Map<string, string>} held @returns {string}
+ */
+function channelTitle(channel, held) {
+  const type = human(channel?.type);
+  const from = nameFor(held, channel?.from, null);
+  const to = nameFor(held, channel?.to, null);
+  if (from && to) return `${type}: ${from} to ${to}`;
+  if (from || to) return `${type}: ${from || to}`;
+  return type;
 }
 
 /** A small uppercase section heading with a leading glyph (Inspector scent). */
@@ -124,10 +206,10 @@ function DashboardSection({ dashboard }) {
 }
 
 /** One chronicle tick: its headlines, with the affected settlements named. */
-function ChronicleTick({ entry }) {
+function ChronicleTick({ entry, held }) {
   const mobile = useIsMobile();
   const headlines = Array.isArray(entry?.headlines) ? entry.headlines : [];
-  const names = Array.isArray(entry?.affectedSettlementNames) ? entry.affectedSettlementNames : [];
+  const names = namesFor(held, entry?.affectedSettlementIds, entry?.affectedSettlementNames);
   if (headlines.length === 0) return null;
   return (
     <article style={{ border: `1px solid ${BORDER2}`, borderLeft: `3px solid ${GOLD}`, background: CARD_ALT, padding: '8px 10px', display: 'grid', gap: 5 }}>
@@ -160,14 +242,14 @@ function ChronicleTick({ entry }) {
  * orders ticks newest-first and caps them, so this renders them straight as a
  * read-only scrollback (no scrubber: a published snapshot is static).
  */
-function ChronicleSection({ chronicle }) {
+function ChronicleSection({ chronicle, held }) {
   const ticks = (Array.isArray(chronicle) ? chronicle : []).filter(t => Array.isArray(t?.headlines) && t.headlines.length > 0);
   if (ticks.length === 0) return null;
   return (
     <section style={{ display: 'grid', gap: SP.sm }}>
       <SectionHead>Chronicle</SectionHead>
       <div style={{ display: 'grid', gap: 6 }}>
-        {ticks.map((entry, i) => <ChronicleTick key={entry?.tick ?? i} entry={entry} />)}
+        {ticks.map((entry, i) => <ChronicleTick key={entry?.tick ?? i} entry={entry} held={held} />)}
       </div>
     </section>
   );
@@ -218,15 +300,15 @@ function PantheonSection({ pantheon }) {
 }
 
 /** The siege chips: one per besieged target, naming its coalition. */
-function SiegeRow({ siege }) {
+function SiegeRow({ siege, held }) {
   const mobile = useIsMobile();
-  const coalition = Array.isArray(siege?.coalitionNames) ? siege.coalitionNames : [];
+  const coalition = namesFor(held, siege?.coalition, siege?.coalitionNames);
   const named = coalition.length > 2
     ? `${coalition.slice(0, 2).join(', ')} +${coalition.length - 2}`
     : coalition.join(' and ');
   return (
     <div style={{ padding: '7px 10px', border: `1px solid ${BORDER2}`, borderLeft: `3px solid ${GOLD}`, background: CARD, color: INK, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.4 }}>
-      <strong>{siege?.targetName || 'A settlement'}</strong> under siege
+      <strong>{nameFor(held, siege?.targetId, siege?.targetName) || 'A settlement'}</strong> under siege
       {named ? <span style={{ color: BODY }}> by {named}</span> : null}
     </div>
   );
@@ -237,7 +319,7 @@ function SiegeRow({ siege }) {
  * public channel network as a compact chip row. Built from the sanitized
  * snapshot.warNetwork ({ sieges, tradeWars, dispositions, channels }).
  */
-function WarNetworkSection({ warNetwork }) {
+function WarNetworkSection({ warNetwork, held }) {
   const sieges = Array.isArray(warNetwork?.sieges) ? warNetwork.sieges : [];
   const tradeWars = Array.isArray(warNetwork?.tradeWars) ? warNetwork.tradeWars : [];
   const channels = Array.isArray(warNetwork?.channels) ? warNetwork.channels : [];
@@ -247,13 +329,13 @@ function WarNetworkSection({ warNetwork }) {
       <SectionHead>War and Network</SectionHead>
       {sieges.length > 0 && (
         <div style={{ display: 'grid', gap: 5 }}>
-          {sieges.map((s, i) => <SiegeRow key={s?.targetId || i} siege={s} />)}
+          {sieges.map((s, i) => <SiegeRow key={s?.targetId || i} siege={s} held={held} />)}
         </div>
       )}
       {tradeWars.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
           {tradeWars.map((w, i) => (
-            <Chip key={w?.prizeId || i} title={`${w?.winnerName || 'A power'} seized ${w?.buyerName || 'a market'}`}>
+            <Chip key={w?.prizeId || i} title={`${nameFor(held, w?.winnerId, w?.winnerName) || 'A power'} seized ${nameFor(held, w?.buyerId, w?.buyerName) || 'a market'}`}>
               {w?.commodityLabel || 'Trade war'}
             </Chip>
           ))}
@@ -262,7 +344,7 @@ function WarNetworkSection({ warNetwork }) {
       {channels.length > 0 && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs }}>
           {channels.map((c, i) => (
-            <Chip key={c?.id || i} title={`${human(c?.type)}: ${c?.from} to ${c?.to}`}>
+            <Chip key={c?.id || i} title={channelTitle(c, held)}>
               {human(c?.type)}
             </Chip>
           ))}
@@ -277,12 +359,13 @@ function WarNetworkSection({ warNetwork }) {
 // can actually drop it. Returning an element would always be truthy and defeat
 // the self-gate the panel promises (an enabled-but-dataless section then showed
 // just the "living world" header with nothing under it).
+// `held` is the names the page holds (heldNames); a renderer that prints no settlement ignores it.
 const SECTION_RENDERERS = {
   worldClock: (snapshot) => WorldClockSection({ worldClock: snapshot?.worldClock }),
   dashboard: (snapshot) => DashboardSection({ dashboard: snapshot?.dashboard }),
-  chronicle: (snapshot) => ChronicleSection({ chronicle: snapshot?.chronicle }),
+  chronicle: (snapshot, held) => ChronicleSection({ chronicle: snapshot?.chronicle, held }),
   pantheon: (snapshot) => PantheonSection({ pantheon: snapshot?.pantheon }),
-  warNetwork: (snapshot) => WarNetworkSection({ warNetwork: snapshot?.warNetwork }),
+  warNetwork: (snapshot, held) => WarNetworkSection({ warNetwork: snapshot?.warNetwork, held }),
 };
 
 /**
@@ -297,7 +380,7 @@ const SECTION_RENDERERS = {
 export function sectionHasContent(snapshot, key) {
   if (!snapshot || typeof snapshot !== 'object') return false;
   const renderer = SECTION_RENDERERS[key];
-  return !!renderer && renderer(snapshot) != null;
+  return !!renderer && renderer(snapshot, heldNames(snapshot)) != null;
 }
 
 /**
@@ -309,19 +392,23 @@ export function sectionHasContent(snapshot, key) {
  *   of worldClock / dashboard / chronicle / pantheon / warNetwork). Only these
  *   render, in the canonical Inspector order, and only when the snapshot carries
  *   their data.
+ * @param {Map<string, string> | Record<string, string> | null} [props.memberNames]  the names the road's page holds
+ *   for its member settlements, by save id (the gallery page's members). The snapshot's own id and name pairs are
+ *   read besides; the panel prints a settlement by a held name or not at all.
  */
-export default function CampaignStatePanel({ snapshot, sections }) {
+export default function CampaignStatePanel({ snapshot, sections, memberNames = null }) {
   // Render nothing when the owner did not share the living world (parent shows
   // just the realm-arc summary). A snapshot must be a real object to render.
   if (!snapshot || typeof snapshot !== 'object') return null;
 
   const enabled = new Set((Array.isArray(sections) ? sections : []).map(String));
+  const held = heldNames(snapshot, memberNames);
   // Render in the canonical Inspector order, gated to the owner's enabled set.
   // Each renderer self-gates to null when its slice of the snapshot is empty, so
   // an enabled-but-dormant section contributes nothing.
   const rendered = SECTION_KEYS
     .filter(key => enabled.has(key))
-    .map(key => ({ key, node: SECTION_RENDERERS[key](snapshot) }))
+    .map(key => ({ key, node: SECTION_RENDERERS[key](snapshot, held) }))
     .filter(item => item.node);
 
   if (rendered.length === 0) return null;

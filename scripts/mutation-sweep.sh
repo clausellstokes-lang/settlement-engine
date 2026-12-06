@@ -116,6 +116,7 @@ MUTATED_FILES=(
   src/lib/worldExport.js
   src/components/gallery/mapShareSnapshot.js
   src/components/map/MapShareEditorOverlay.jsx
+  src/components/gallery/CampaignStatePanel.jsx
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1908,6 +1909,13 @@ check_caught "screen-feed/the chronicle a map share publishes is read through th
 #      control); restored byte-identically => 4 passed.
 perl -0pi -e 's/\.map\(s => \(\{ id: s\.id, name: s\.name, tier: s\.tier, settlement: s\.settlement \}\)\);/.map(s => ({ name: s.name, tier: s.tier, settlement: s.settlement }));/' src/components/map/MapShareEditorOverlay.jsx
 check_caught "share/the snapshot a map share makes prints a member's name where a name belongs" src/components/map/MapShareEditorOverlay.jsx "npx vitest run tests/security/mapShareSnapshotWithholds.test.jsx --no-file-parallelism" "AS THE EDITOR MAKES IT: no section names a hidden power, a hidden house or a withheld title, and no name field prints a save id"
+
+# 160. THE LIVING-WORLD PANEL OF A MAP SHARE PRINTS NO SAVE ID (SHARE 2, the sixteenth chair's seat, unit A). A public
+#      channel's chip is titled with the channel's two raw ids again; tests/security/campaignPanelPrintsNoSaveId.test.jsx
+#      must red. Measured in this checkout (SHARE 2, 2026-12-06): clean => 4 passed; planted => 3 red (no save id, the
+#      chips by the ruling, the planted one-end and no-end chips); restored byte-identically => 4 passed.
+perl -0pi -e 's/title=\{channelTitle\(c, held\)\}/title={`\$\{human(c?.type)\}: \$\{c?.from\} to \$\{c?.to\}`}/' src/components/gallery/CampaignStatePanel.jsx
+check_caught "share/the living-world panel of a map share prints a name where the page holds one, and never a save id" src/components/gallery/CampaignStatePanel.jsx "npx vitest run tests/security/campaignPanelPrintsNoSaveId.test.jsx --no-file-parallelism" "NO SECTION PRINTS A SAVE ID: the party road and the gallery road (its header tabs pressed), on the snapshot as the editor makes it and as a row stored before the cure holds it"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

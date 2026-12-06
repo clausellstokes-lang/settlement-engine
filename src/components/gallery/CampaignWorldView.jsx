@@ -171,6 +171,11 @@ export default function CampaignWorldView({ detail }) {
   const mobile = useIsMobile();
   const d = detail || {};
   const members = useMemo(() => (Array.isArray(d.members) ? d.members : []), [d.members]);
+  // The names this page holds for its members, by save id: the world panel prints a settlement by
+  // its name (a channel's ends, a siege's coalition), never by the id the snapshot keys it on.
+  const memberNames = useMemo(() => new Map(members
+    .filter((m) => m && m.old_id != null && typeof m.name === 'string' && m.name)
+    .map((m) => [String(m.old_id), m.name])), [members]);
   const snapshot = d.world?.snapshot || null;
   const sections = useMemo(() => (Array.isArray(d.world?.sections) ? d.world.sections.map(String) : []), [d.world]);
 
@@ -250,12 +255,12 @@ export default function CampaignWorldView({ detail }) {
         )}
         {activeHeaderTab === 'war' && (
           <div data-testid="campaign-header-war" style={{ padding: SP.lg }}>
-            <CampaignStatePanel snapshot={snapshot} sections={['warNetwork']} />
+            <CampaignStatePanel snapshot={snapshot} sections={['warNetwork']} memberNames={memberNames} />
           </div>
         )}
         {activeHeaderTab === 'faith' && (
           <div data-testid="campaign-header-faith" style={{ padding: SP.lg }}>
-            <CampaignStatePanel snapshot={snapshot} sections={['pantheon']} />
+            <CampaignStatePanel snapshot={snapshot} sections={['pantheon']} memberNames={memberNames} />
           </div>
         )}
         {/* The settlement rail — the index in words. Always present (it is the
@@ -307,7 +312,7 @@ export default function CampaignWorldView({ detail }) {
 
       {/* The rest of the sharer's living-world sections, unchanged, minus the
           ones the map header already carries. */}
-      {snapshot && <CampaignStatePanel snapshot={snapshot} sections={belowSections} />}
+      {snapshot && <CampaignStatePanel snapshot={snapshot} sections={belowSections} memberNames={memberNames} />}
     </div>
   );
 }
