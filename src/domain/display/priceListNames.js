@@ -138,18 +138,6 @@ export function priceListKey(raw) {
 }
 
 /**
- * The string a list entry carries, read as `normalizeGood` reads it.
- * @param {unknown} value @returns {string}
- */
-function rawLabelOf(value) {
-  if (value && typeof value === 'object') {
-    const v = /** @type {Record<string, unknown>} */ (value);
-    return String(v.label || v.name || v.product || v.chain || v.output || v.exportLabel || v.id || '');
-  }
-  return String(value ?? '');
-}
-
-/**
  * A price-list row's good: the fields the read-model consults. `banded: false` marks a row that reads no band (OWN).
  * @typedef {{ id: string, label: string, kind: string, category: string, banded?: boolean }} PriceListGood
  */
@@ -170,10 +158,23 @@ function rowOf(g) {
 export function priceListGood(value) {
   const g = normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (value));
   if (!g || g.kind !== 'good') return null;
-  const raw = rawLabelOf(value);
-  const objectId = value && typeof value === 'object' ? /** @type {{ id?: unknown }} */ (value).id : undefined;
-  if (g.custom || exactGoodId(raw) === g.id || (objectId != null && String(objectId) === String(g.id))) return rowOf(g);
+  if (g.custom || namedByItsId(value)) return rowOf(g);
+  // The entry's label, as the catalogue itself read it (`normalizeGood`'s `sourceLabel`): this leaf reads no field of
+  // the entry on its own (the observed-shape register's door; the catalogue's reads are its banked ones).
+  const raw = String(g.sourceLabel);
+  if (exactGoodId(raw) === g.id) return rowOf(g);
   return guessedRow(raw, String(g.id));
+}
+
+/**
+ * Did a bag's own catalogue id name the good (the catalogue's first door, `normalizeGood`'s id hit)? The id is not a
+ * guess, so the row prints as before. The catalogue answers: the same bag with a label that names nothing ('()' is all
+ * parenthetical) resolves only where its id is a catalogue id. (No caller hands a bag today: the page hands its strings.)
+ * @param {unknown} value @returns {boolean}
+ */
+function namedByItsId(value) {
+  if (!value || typeof value !== 'object') return false;
+  return normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ ({ ...value, label: '()' })) != null;
 }
 
 /**
