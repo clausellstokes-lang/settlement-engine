@@ -232,3 +232,41 @@ highest stays #153; plants 168.
 | the grants register | KEPT_OPEN 3 -> 2, USER 82 -> 83 (NOBODY 74 -> 78: the four new helpers); the checker's ACL gains `authenticated` | `hostedDefaultGrants` (its KEPT_OPEN count pin, moved by the lane), `savedMapsGuardGrant.pglite` |
 | the search-path baseline | one row out (`public._gallery_public_tile_rows`), the shrink direction | `migrationSearchPathPin` (green) |
 | the estate's file count (sovereignty census, pinned 3,996, already red) | 4,088 at step 9 -> 4,092 at step 11 | `sovereigntyLightingContract` "THE CENSUS IS AN ASSERTION, NOT A SENTENCE"; the owner's |
+
+### FOURTH JOIN STEP 12 582b51b56 (written 22:46Z; the timeout commit fb2f7f06c)
+| step | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| 12 | share @ fdf90360b0 (SHARE 3 BUILT; code 61abc959d3; cut from the server lane at 1f0a10cdb2, so it brings its own 16 commits only) | 582b51b56 | ONE file, `scripts/mutation-sweep.sh`, one place (both sides appended plants after #148): both kept, the join's #149 to #153 unchanged, then the lane's four renumbered after #153 in the lane's order, comment headers only. The sweep's added lines equal the lane's own diff (from 1f0a10cdb2) headers apart; `bash -n` clean; 182 `check_caught` lines (+4); each of the four perl anchors applies on the joined tree (run on copies). The mutation manifest (both sides touched) merged clean, patch-equal to the lane's diff, parses. The other 21 files arrive byte-equal to the lane's tip. The push hook passed (20:46:37Z to 20:49:16Z) | below |
+
+THE PLANT MAP, the lane's number -> the join's:
+| lane's plant | where | join's |
+|---|---|---|
+| #159 the snapshot a map share makes prints a member's name where a name belongs | sweep | **#154** |
+| #160 the living-world panel prints no save id | sweep | **#155** |
+| #161 every snapshot the editor can make is stored | sweep | **#156** |
+| #162 the party link prints a settlement by a name its page holds | sweep | **#157** |
+| #163 the gallery detail's digest printed raw; #164 the predicate without the id's shape; #165 ids read without one letter case; #166 the digest printed with an id left; #167 a name with no id beside it printed as given | BY HAND (in no sweep file; executed and restored by the lane, its STATE) | no join number (rows kept here; the sweep's next free number stays #158) |
+| unnumbered, by hand: the players' feed bypassed in the snapshot maker; arm (f)'s two planted readers; the War tab without its member names; the save's column back in the patch | BY HAND | no join number |
+Plants in the sweep before: 168; after: 172; #140 to #157 each used once.
+
+| run (each whole, at 582b51b56) | result | read by name against step 11 (d7cff3c6d) / step 9 |
+|---|---|---|
+| tests/security (20:49:16Z to 21:04:32Z) | 1 red of 2,651 (1 skipped, as before) | arm (f) of `playerFilesAtRest` ("every feed a players' audience reads passes through the players' feed: the census, with its count pin"), BY RULING (the feed lane cures it at step 13). Nothing else; the snapshot arm passed (10,978 ms at the old 20,000 ms limit) |
+| tests/lint (21:04:32Z to 21:19:00Z) | 17 red in 7 files of 3,483 | THE SAME 17 by name as at step 11 (diffed title for title). None added |
+| tests/lib (21:19:00Z to 21:19:54Z) | 0 red of 1,925 | the same |
+| tests/domain, shards 1/4 to 4/4 (21:19:54Z to 21:58:21Z) | 8 red in 5 files of 21,182 (3 + 0 + 5 + 0) | THE SAME 8 in 5, the third join's: editWorldFactResources 2, mergeLadderHeldKeys 3, townCartographyCalibration 1, worldFactRederive 1, governmentNameClassifiers127 F3 (the file alone, after the runs: `institutionDescShown.js: 1 (listed 0)`, the same offender) |
+No red is new after step 12, so none needed laying on the step 11 tree.
+
+**THE TIMEOUT (the brief's one test edit), fb2f7f06c:** `mapShareSnapshotWithholds` "PLANTED: ..." set no limit and ran under the
+config's 20,000 ms. tests/security whole on the joined tree, three runs with the default lifted (no time censored): 11,886 ms
+(21:58:22Z to 22:13:36Z), 11,017 ms (to 22:28:59Z), 9,950 ms (to 22:44:12Z); each run otherwise read arm (f) alone. New limit
+**60,000 ms** (five times the largest measure; three times the old limit the arm crossed on two lanes). The file alone after:
+4 of 4; `testRatchet` and `pgliteHookTimeoutRatchet` 108 of 108.
+
+**Stored figures:** the lane names none re-recorded and none risen (its STATE). On the join: the estate's file count
+(sovereignty census, already red) 4,092 at step 11 -> 4,096 at step 12 (the lane's new files); door: that census, the owner's.
+
+## Next (JOINER 8)
+Steps 11 and 12 done. WAITING for the chair's message: step 13 (`lane/feed-cure-2026-12-06`, which cures arm (f)), step 14
+(`lane/figures-2026-12-05`), the server lane's unit 3 as its own step; then part E once (generators, build and byte ceilings,
+components, pdf).
