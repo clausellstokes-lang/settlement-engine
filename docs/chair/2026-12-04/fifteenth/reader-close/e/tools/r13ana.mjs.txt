@@ -1,0 +1,38 @@
+// RC8 R13: production's client walked: errors, empty tabs, "undefined"; hidden houses' and powers' names; tie texts with a
+// veiled end; withheld titles (the visitor's own query echo and the services placeholder set aside). node r13ana.mjs <meta> <prefix>
+import { readFileSync, readdirSync } from 'node:fs';
+const [META, P] = process.argv.slice(2);
+const meta = JSON.parse(readFileSync(META, 'utf8'));
+const D = '/tmp/claude-0/s/830978992418/scratchpad/rc8';
+const rows = readdirSync(D).filter((f) => f.startsWith(`${P}.`) && f.endsWith('.jsonl')).flatMap((f) => readFileSync(`${D}/${f}`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))).filter((r) => !r.done);
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const W = (f, fl = 'u') => new RegExp(`(?<![\\p{L}\\p{N}])${esc(f)}(?![\\p{L}\\p{N}])`, fl);
+const col = (s) => s.replace(/\s+/g, ' ').trim();
+const lessTier = (n) => n.replace(/\s*\([^)]*\)\s*$/, '');
+const echo = (l) => /^@aria-label=Search results for |^Nothing in this dossier matches |^@placeholder=Search services/.test(l);
+const R = { rows: rows.length, roads: {}, errors: 0, emptyTabs: 0, undefinedLines: 0, tabPages: 0, houses: 0, housePages: 0, powersExact: 0, powersAnyCase: 0, tieTexts: 0, tiePages: 0, titles: 0, titlePages: 0, titleBySurface: {} };
+for (const r of rows) {
+  R.roads[r.road] = (R.roads[r.road] || 0) + 1; if (r.error) { R.errors++; continue; }
+  const m = meta[r.key]; if (!m) continue;
+  const hf = [...new Set(m.houses.flatMap((h) => [h.name, h.label, lessTier(h.name)]))].map((f) => W(f));
+  const pf = m.powers.map((f) => [W(f), W(f, 'iu')]);
+  const T = [...new Set([...m.ties.flatMap((t) => [t.description, t.tension]), ...(m.lead ? [m.lead.full, m.lead.phrasing, m.lead.tension] : [])].filter((x) => typeof x === 'string' && x.trim().length >= 12).map(col))];
+  const tl = [...new Set(m.persons.flatMap((p) => [p.title, p.role]).filter(Boolean).map((t) => t.replace(/^\s*the\s+/i, '').trim()).filter((t) => (t.match(/\p{L}/gu) || []).length >= 5))].map((t) => W(t, 'iu'));
+  const surf = [...Object.entries(r.tabs || {}).map(([t, v]) => [`tab:${t}`, v]), ...Object.values(r.search || {}).map((v) => ['search', v]), ['table', r.table || '']];
+  R.tabPages += Object.keys(r.tabs || {}).length;
+  let hp = 0, tp = 0, ti = 0;
+  for (const [s, text] of surf) {
+    if (s.startsWith('tab:') && (text === '#NO-PANEL' || col(String(text)).length < 30)) R.emptyTabs++;
+    const lines = String(text).split('\n').filter((l) => !echo(l));
+    for (const l of lines) {
+      if (/\bundefined\b|\bNaN\b|\[object Object\]/.test(l)) R.undefinedLines++;
+      if (hf.some((re) => re.test(l))) { R.houses++; hp++; }
+      for (const [ex, ci] of pf) { if (ex.test(l)) R.powersExact++; else if (ci.test(l)) R.powersAnyCase++; }
+      if (tl.some((re) => re.test(l))) { R.titles++; ti++; R.titleBySurface[s] = (R.titleBySurface[s] || 0) + 1; }
+    }
+    const plain = col(lines.filter((l) => !l.startsWith('@')).join(' '));
+    for (const t of T) if (plain.includes(t)) { R.tieTexts++; tp++; }
+  }
+  if (hp) R.housePages++; if (tp) R.tiePages++; if (ti) R.titlePages++;
+}
+console.log(JSON.stringify(R));

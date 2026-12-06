@@ -1,0 +1,10 @@
+// RC8 R13: the catalogue at 204 against 216 (the join's migration folder; 001..204 = master's).
+import { writeFileSync } from 'node:fs';
+import { bootChain } from './chain2.mjs';
+import { catalogue, compare } from './chain.mjs';
+const dir = '/home/user/wt/join/supabase/migrations';
+const a = await bootChain(dir, { upTo: 204 }); const ca = await catalogue(a.db);
+const b = await bootChain(dir, { upTo: 216 }); const cb = await catalogue(b.db);
+const c = compare(ca, cb);
+writeFileSync(process.argv[2], JSON.stringify({ fails204: a.fails.map((f) => f.f), fails216: b.fails.map((f) => f.f), c, rows: { fn204: ca.functions?.filter((r) => c.functions.differ.includes(r.k) || c.functions.onlyA.includes(r.k)), fn216: cb.functions?.filter((r) => c.functions.differ.includes(r.k) || c.functions.onlyB.includes(r.k)) } }));
+for (const [k, v] of Object.entries(c)) console.log(k, JSON.stringify({ count: v.count, onlyA: v.onlyA.length, onlyB: v.onlyB.length, differ: v.differ.length }));
