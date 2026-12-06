@@ -1,3 +1,45 @@
+seat: READER CLOSE 2, the security reader of the sixteenth chair (the chair: session_01ACmDYYQmmXkaPJsNmz7sMx)
+branch: lane/reader-close-2026-12-04 (only files under this folder); HEAD at start 09cdf3fbd865 (`git rev-parse HEAD`)
+started 2026-12-06 00:56 UTC by the record's clock (set-up from 2026-12-05 23:56 UTC, `date -u`). The predecessor's private notes have
+NOT reached this seat; no verdict of the predecessor is assumed: each read below is re-earned by execution.
+
+## Messages to the chair: REFUSED by the platform
+At about 00:55 UTC `send_message` to the chair was refused (`elevated_session_untrusted_device`: this cloud session may not message a
+session that has or had its owner's computer attached). Nothing was sent. Per the brief, no other route was tried. Each report is
+given in this seat's own session output for the owner to relay; nothing a pushed file must not say is written here.
+
+## R1, THE THIRD JOIN'S CONFIRM (lane/third-join-2026-12-05, code tip c78a67ade1; branch tip c799fe2261 adds records only): STANDS
+Read RENDERED first, as a visitor: 60 births (10 per tier, thorp to metropolis; 8 cultures; two criminal priorities), each saved as the
+owner saves (the public prose stamped), each a row on the joined tree's OWN PGlite chain 001..215, read through the real client road
+(`src/lib/gallery.js`), and the WHOLE players' page rendered (PublicDossierView; every group and tab, 22 to 23; every fold opened);
+600 pages: the gallery share and the party link at rest, every default lifted, the DM's extra hides (every switch, every house card),
+"Reveal DM" (gallery) and the same share on the party link, a snapshot holding the whole owner record, and the campaign map's member
+page; plus the import road (60 copies). 00:07 to 00:50 UTC 2026-12-06. CONFIRMED (executed):
+- at rest, on every road: 0 strings the veil removed printed, 0 hidden houses named, the Defense criminal block printed 0 times
+  while hidden, 0 chronicle lines naming a hidden house; the record each road hands the page equals the veil's own projection on all
+  540 gallery and link pages, its marks intact before and after the page's role-title pass.
+- controls live: lifted, the page prints 1,427 of the strings hidden at rest and the criminal block in 36 towns; at rest the page
+  prints 9,999 strings the extra hides remove; the chronicle's control line printed in 31 of 31 towns.
+- the party link never widens: with "Reveal DM" on, the link prints what it prints at rest (0 owner-only strings).
+- owner-only strings: 20 towns print one, every one the Economics foodways line composed from the public food record (a copy the
+  owner's record also stores); not a leak.
+- the chain: 13 files fail only at `create extension pg_cron`, as before. md5(prosrc) on the joined chain:
+  `_gallery_sanitize_public_json` 359dc047d706cbcc610b43432be09e93, `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3
+  (anon may not execute), `_gallery_apply_member_overrides` 3d3152f71cc1272eae281fd8fdf21099: equal to the joiner's.
+Named limits met, not re-opened (the owner's own words): the served JSON is the public projection, the veil applying on the page
+(V-BAR (6), 2026-12-01); the import carries the public version unveiled behind the DM's switch ("A"): 0 owner-only strings in 60 copies.
+Known and outside this tree's scope: the players' files here are the pre-cure producers (the screen's player face reads the public
+projection, not the page at rest: by reading); their cure is lane/player-files and lane/screen-feed, for the fourth join.
+ONE FINDING (CONFIRMED, by rendering): a DM-chosen veil state on one tab; NOT at rest; older than the release (the same code line on
+master by reading). Its particulars are not written here; they are in this seat's session output for the chair.
+Not read: the page's search, the Table View, the phone layout, DM-edited text (births only), the live poll's timing.
+
+## Next
+R2 (price names, 41ae15cb18d8, and its trial join with c78a67ade1, made locally as an unreferenced tree, clean), then R3.
+
+---
+# READER CLOSE (the predecessor), its state as it left it
+
 seat: READER CLOSE (independent security reader) of the fifteenth chair (session_01FE9mEv3RC6AWnTvt7pqn3C)
 judged tip: lane/close-2026-12-02 at 9ef2cdc3a6aed8da40f7a829ccfc0c6bb493cd8b (checked: `git rev-parse HEAD`)
 deltas read at the chair's word: f2a243c71 (CL-2), 899ce2795 (CL-2 + CL-3), bc449d37b (PAGECURE AR-1)
