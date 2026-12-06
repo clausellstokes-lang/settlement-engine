@@ -309,7 +309,8 @@ describe('every players\' record of the corpus', () => {
 
   test('where nothing is withheld and the stored figures are whole numbers summing to 100, the printed figures are the stored ones; the standing word alone is read off the share', () => {
     // RULE A, as ruled: every field equal to the stored one EXCEPT `powerStructure.factions[].powerLabel`, which every players'
-    // record reads off its printed share. The exception falls on the day births write the word after their last power write.
+    // record reads off its printed share (and, by the AMEND of 2026-12-06, the figure a row was born with besides its share).
+    // The powerLabel exception falls on the day births write the word after their last power write.
     const bad = [];
     let whole = 0;
     for (const { seed, s } of TOWNS) { // seed-loop: collected
@@ -320,7 +321,10 @@ describe('every players\' record of the corpus', () => {
       whole += 1;
       const strip = (rows) => rows.map(({ powerLabel, ...rest }) => rest);
       const base = projectShareVeil(toPublicSafe(s), writeShareVeil({}, []));
-      if (JSON.stringify(incomeOf(page)) !== JSON.stringify(incomeOf(s).filter((r) => incomeOf(page).some((p) => p.source === r.source)))) bad.push(`${seed}: income`);
+      // the AMEND of 2026-12-06: a players' row carries no figure but its printed share, so the stored row is read without the
+      // one figure it was born with besides it (tests/security/playersRowsCarryOnlyPrintedShare.test.js)
+      const asPrinted = (rows) => rows.map(({ weight, ...rest }) => rest);
+      if (JSON.stringify(incomeOf(page)) !== JSON.stringify(asPrinted(incomeOf(s).filter((r) => incomeOf(page).some((p) => p.source === r.source))))) bad.push(`${seed}: income`);
       if (JSON.stringify(strip(powersOf(page)).map((f) => f.power)) !== JSON.stringify(strip(powersOf(s)).map((f) => f.power))) bad.push(`${seed}: powers`);
       if (JSON.stringify({ ...base, powerStructure: { ...base.powerStructure, factions: strip(powersOf(base)) } })
         !== JSON.stringify({ ...page, powerStructure: { ...page.powerStructure, factions: strip(powersOf(page)) } })) bad.push(`${seed}: another field moved`);

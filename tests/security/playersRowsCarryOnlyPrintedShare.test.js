@@ -1,0 +1,114 @@
+/**
+ * tests/security/playersRowsCarryOnlyPrintedShare.test.js — A PLAYERS' INCOME ROW AND POWER ROW CARRY NO FIGURE BUT THE SHARE
+ * THE PAGE PRINTS (FIGURES, the sixteenth chair's AMEND of 2026-12-06, unit 2).
+ *
+ * The players' projection ends in `domain/display/printedFigures.js :: withPrintedFigures` (both returns of
+ * `galleryVeil.js :: projectShareVeil`, and `publicSafe.js :: publicVeiledRecordOf`). Every record that function returns is
+ * captured here, on every road that calls it (the party link at rest, stamped and unstamped, the stamp's own composer and its
+ * desks, an unmarked share, each single reveal, the owner's opted-in full share, the veiled record), over births of all six
+ * sizes at three criminal dials, some infiltrated. On each: an income row carries no number but its printed `percentage`, and
+ * a power row no number but its printed `power`. The owner's record keeps every figure it was born with.
+ * Every loop collects its cases and asserts once.
+ */
+import { beforeAll, describe, expect, test, vi } from 'vitest';
+
+const RETURNED = vi.hoisted(() => /** @type {unknown[]} */ ([]));
+vi.mock('../../src/domain/display/printedFigures.js', async (importOriginal) => {
+  const real = /** @type {any} */ (await importOriginal());
+  return { ...real, withPrintedFigures: (/** @type {unknown} */ record) => { const out = real.withPrintedFigures(record); RETURNED.push(out); return out; } };
+});
+
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { atRestDossier } from '../../src/lib/gallery.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { publicVeiledRecordOf, toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { defaultVeilFor, projectShareVeil, toggleVeilDelta, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const CRIMINAL_DIALS = [10, 50, 90];
+/** Every birth of the sample: six sizes, three criminal dials, each with and without the infiltrated stress. */
+const CORPUS = TIERS.flatMap((tier) => CRIMINAL_DIALS.flatMap((crim) => [false, true].map((infiltrated) => ({
+  seed: `figures-rows-${tier}-${crim}${infiltrated ? '-inf' : ''}`, tier,
+  extra: { priorityCriminal: crim, ...(infiltrated ? { stressTypes: ['infiltrated'], selectedStressesRandom: false } : {}) },
+}))));
+
+const incomeOf = (rec) => (Array.isArray(rec?.economicState?.incomeSources) ? rec.economicState.incomeSources : []);
+const powersOf = (rec) => (Array.isArray(rec?.powerStructure?.factions) ? rec.powerStructure.factions : []);
+/** Every number a row carries, anywhere inside it, by path, except at the one key the page prints. */
+function figuresBesides(row, printedKey) {
+  const out = [];
+  const walk = (v, path) => {
+    if (typeof v === 'number') { if (path !== printedKey) out.push(path); return; }
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${path}[${i}]`)); return; }
+    if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, path ? `${path}.${k}` : k);
+  };
+  walk(row, '');
+  return out;
+}
+
+/** Every road that hands a players' record through the re-take, for one town. */
+function runRoads(seed, s) {
+  const row = (data, dm = false) => ({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data, gallery_share_dm: dm });
+  const stamped = withPublicProse(structuredClone(s), composePublicProse(s)); // the stamp's composer and its desks
+  atRestDossier(row(stamped));
+  atRestDossier(row(s));
+  atRestDossier(row(s, true)); // the owner's opted-in full share
+  const pub = toPublicSafe(s);
+  projectShareVeil(pub, null); // a share with no veil mark
+  for (const d of defaultVeilFor(pub)) projectShareVeil(pub, writeShareVeil({}, toggleVeilDelta([], d.address, defaultVeilFor(pub))));
+  publicVeiledRecordOf(s);
+}
+
+/** @type {Array<{ seed: string, s: any, ownerJson: string }>} */
+let TOWNS = [];
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  TOWNS = CORPUS.map(({ seed, tier, extra }) => {
+    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...extra }), null, { seed, customContent: {} });
+    return { seed, s, ownerJson: JSON.stringify(s) };
+  });
+}, 600000);
+
+describe('a players\' income row and power row carry no figure but the share the page prints', () => {
+  test('every players\' record the re-take returns, on every road: no income or power row carries a figure but its printed share', () => {
+    const bad = [];
+    let records = 0;
+    let incomeRows = 0;
+    let powerRows = 0;
+    let withheldIncome = 0;
+    for (const { seed, s } of TOWNS) {
+      RETURNED.length = 0;
+      runRoads(seed, s);
+      records += RETURNED.length;
+      if (RETURNED.some((r) => incomeOf(r).length > 0 && incomeOf(r).length < incomeOf(s).length)) withheldIncome += 1;
+      RETURNED.forEach((rec, k) => {
+        for (const r of incomeOf(rec)) { incomeRows += 1; const f = figuresBesides(r, 'percentage'); if (f.length) bad.push(`${seed} #${k} income "${r?.source}": ${f.join(', ')}`); }
+        for (const r of powersOf(rec)) { if (!r || typeof r !== 'object') continue; powerRows += 1; const f = figuresBesides(r, 'power'); if (f.length) bad.push(`${seed} #${k} power "${r.faction}": ${f.join(', ')}`); }
+      });
+    }
+    expect(records).toBeGreaterThan(TOWNS.length * 6);
+    expect(incomeRows).toBeGreaterThan(500);
+    expect(powerRows).toBeGreaterThan(500);
+    expect(withheldIncome, 'towns whose players\' page withholds an income row (the arm bites on them)').toBeGreaterThan(0);
+    expect(bad.slice(0, 20)).toEqual([]);
+  }, 1800000);
+
+  test('the owner\'s record keeps every figure it was born with, on every road', () => {
+    const changed = [];
+    let ownerIncomeFigures = 0;
+    let ownerPowerFigures = 0;
+    for (const { seed, s, ownerJson } of TOWNS) {
+      runRoads(seed, s);
+      if (JSON.stringify(s) !== ownerJson) changed.push(seed);
+      ownerIncomeFigures += incomeOf(s).filter((r) => figuresBesides(r, 'percentage').length > 0).length;
+      ownerPowerFigures += powersOf(s).filter((r) => r && typeof r === 'object' && figuresBesides(r, 'power').length > 0).length;
+    }
+    expect(changed).toEqual([]);
+    // anchored: the owner's rows do carry figures besides the printed share, so the arm above has something to remove
+    expect(ownerIncomeFigures).toBeGreaterThan(0);
+    expect(ownerPowerFigures).toBeGreaterThan(0);
+  }, 1800000);
+});

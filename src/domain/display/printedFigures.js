@@ -11,14 +11,21 @@
  *     are whole numbers summing to 100 and one row prints 100. Nothing here asks whether a row was withheld: where the stored
  *     figures already are whole numbers summing to 100 the function returns them, as a consequence, never a branch;
  *   - a power's standing word is read off the share that page prints, by the births' own ladder (`domain/factions/powerBands.js`),
- *     on every players' record.
+ *     on every players' record;
+ *   - a printed row carries no figure but the share that page prints (the AMEND of 2026-12-06): the other figures a row was
+ *     born with (`BORN_INCOME_FIGURES`, `BORN_POWER_FIGURES`) stay on the owner's record and leave the players' row.
  * The owner's record never passes here. Pure: the record handed in is not mutated; each family read is a copy.
  * @enforced-by tests/security/printedFiguresOnPlayersPage.test.js
+ * @enforced-by tests/security/playersRowsCarryOnlyPrintedShare.test.js
  */
 import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 
 /** The share every printed family sums to. */
 const WHOLE = 100;
+
+/** The figures an income row and a power row are born with besides the printed share: kept on the owner's record only. */
+const BORN_INCOME_FIGURES = Object.freeze(['weight']);
+const BORN_POWER_FIGURES = Object.freeze(['rawPower']);
 
 /**
  * The shares of the printed rows, by the largest remainder over the rows (the stored figures where they already are whole
@@ -49,14 +56,19 @@ export function sharesOfPrinted(rows, key) {
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /**
- * A list's rows with their figure taken over the list, or null where it cannot be read.
- * @param {unknown} list @param {string} key @returns {Array<Record<string, unknown>> | null}
+ * A list's rows with their figure taken over the list and no other figure the row was born with, or null where it cannot be
+ * read.
+ * @param {unknown} list @param {string} key @param {ReadonlyArray<string>} bornFigures @returns {Array<Record<string, unknown>> | null}
  */
-function rowsWithShares(list, key) {
+function rowsWithShares(list, key, bornFigures) {
   if (!Array.isArray(list)) return null;
   const shares = sharesOfPrinted(list, key);
   if (!shares) return list.length ? [] : null; // a family the page cannot compute is silent: neither its rows nor its share
-  return list.map((row, i) => ({ .../** @type {Record<string, unknown>} */ (row), [key]: shares[i] }));
+  return list.map((row, i) => {
+    const out = { .../** @type {Record<string, unknown>} */ (row), [key]: shares[i] };
+    for (const born of bornFigures) delete out[born];
+    return out;
+  });
 }
 
 /**
@@ -66,7 +78,7 @@ function rowsWithShares(list, key) {
  */
 function powersWithShares(list) {
   if (isOldPowerShape(list)) return null; // the old save shape passes as stored (an open item)
-  const rows = rowsWithShares(list, 'power');
+  const rows = rowsWithShares(list, 'power', BORN_POWER_FIGURES);
   if (!rows) return null;
   for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
   keepOneDominant(/** @type {never} */ (rows));
@@ -83,7 +95,7 @@ export function withPrintedFigures(record) {
   /** @type {Record<string, unknown>} */
   let out = record;
   const es = record.economicState;
-  const income = isRec(es) ? rowsWithShares(es.incomeSources, 'percentage') : null;
+  const income = isRec(es) ? rowsWithShares(es.incomeSources, 'percentage', BORN_INCOME_FIGURES) : null;
   if (income) out = { ...out, economicState: { .../** @type {Record<string, unknown>} */ (es), incomeSources: income } };
   const ps = record.powerStructure;
   const powers = isRec(ps) ? powersWithShares(ps.factions) : null;

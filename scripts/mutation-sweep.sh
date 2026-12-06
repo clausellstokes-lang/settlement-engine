@@ -1861,6 +1861,14 @@ check_caught "figures/the stamp's income mix follows the shares the page prints"
 perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| !Number\.isInteger\(w\) \|\| w < 0\) return null;)/    if (w === undefined) { weights.push(1); continue; }\n$1/' src/domain/display/printedFigures.js
 check_caught "figures/a figureless roster reads as empty" src/domain/display/printedFigures.js "npx vitest run tests/security/figurelessRosterReadsEmpty.test.js --no-file-parallelism" "(b) a born town with every figure removed: the unstamped page is byte for byte the empty roster's"
 
+# 145. A PLAYERS' INCOME ROW AND POWER ROW CARRY NO FIGURE BUT THE SHARE THE PAGE PRINTS (FIGURES, the AMEND of 2026-12-06, unit 2).
+#      The re-take keeps the figures a row was born with besides its printed share; tests/security/playersRowsCarryOnlyPrintedShare.test.js
+#      must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the cure on bdc9cb2705): clean => 2 passed; planted => 1 red, 1 passed,
+#      title_matches=1; restored byte-identically.
+perl -0pi -e 's/\n    for \(const born of bornFigures\) delete out\[born\];//' src/domain/display/printedFigures.js
+check_caught "figures/a players' row carries no figure but its printed share" src/domain/display/printedFigures.js "npx vitest run tests/security/playersRowsCarryOnlyPrintedShare.test.js --no-file-parallelism" "every players' record the re-take returns, on every road: no income or power row carries a figure but its printed share"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done

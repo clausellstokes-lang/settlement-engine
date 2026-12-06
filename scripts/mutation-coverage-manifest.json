@@ -102,6 +102,10 @@
       "kind": "mutation",
       "label": "figures/a figureless roster reads as empty"
     },
+    "tests/security/playersRowsCarryOnlyPrintedShare.test.js": {
+      "kind": "mutation",
+      "label": "figures/a players' row carries no figure but its printed share"
+    },
     "tests/generators/powersStrongestFirstReaders.test.js": {
       "kind": "rationale",
       "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
