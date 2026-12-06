@@ -39,6 +39,16 @@ The words live in their own small copy module, not in `src/copy/en.js` (125 KB, 
 | share campaign | 7.61, 7.61 | 1.27, 1.30 |
 No page's own ground under the lettering is dark: none could carry the lettering without the panel (all under 3 to 1). CONFIRMED.
 
+## PART D, THE PROOFS — G3 and G5 DONE; the re-casts and the gates NOT DONE
+- G3 CONFIRMED (no export or deletion code touched; the take-down only mounts beside them): 12 files, 131 of 131 green at e9b1501bf: `tests/ui/accountDataPrivacySection.test.jsx`, `tests/ui/accountPage.deleteAllCampaigns.test.jsx`, `tests/ui/accountPage.deleteAllScrub.test.jsx`, `tests/ui/accountPage.deleteAllSettlements.test.jsx`, `tests/ui/accountPage.smoke.test.jsx`, `tests/lib/accountData.test.js`, `tests/lib/accountImport.test.js`, `tests/store/accountImportSlice.test.js`, `tests/build/accountImportLazy.test.js`, `tests/edgeFunctions/accountDeletionDurableWorker.test.js`, `tests/security/accountDeletionCleanupQueue.pglite.test.js`, `tests/security/accountDeletionProcessing.pglite.test.js`.
+- G5, a visitor on the local preview of the build at 16cd433dd (desk width): at each of the four doors no request left the page's own origin, and the Maps and Campaigns tab clicks fetched nothing at all; no Realm workspace chunk was fetched. PLAUSIBLE only for "no data": this local build carries no backend address, so no data request could have been made either way. The chunks are named in the final message.
+
+## STOPPED AT THE CONTEXT LINE (2026-12-06 21:43 UTC) — what is left, in order
+1. Part C: the Account page picture with two listed party links (the e2e's configured dev server and its stubbed routes, `rpc/list_my_unlisted_maps` returning two rows).
+2. Part D: the re-casts of `tests/ui`, `tests/hooks` and elsewhere through `tests/helpers/openDoors.js` (DOORS 1's likely list: `tests/ui/compendium*`, `tests/ui/customContentRestore`, `tests/hooks/*Gallery*`; none read here); the gates whole, each to its own file (`tests/components` with `silentFamilyRenders` laid against d7cff3c6d4, `tests/ui`, `tests/hooks`, `tests/lint`, `tests/security`, the pre-commit's type and lint checks, the build with its size gate). Run here: the two pushes' hooks (typecheck ratchet, domain strict, whole lint) passed for 16cd433dd.
+3. Part E whole: the shared e2e helper (a Playwright route serving the registry with no closed door, dev server only), its test against the registry, the five specs re-cast and run.
+4. Offered, not built: the face's row in THIRD-PARTY-NOTICES.md §2 and its served page; the gallery half of the take-down (needs a read that does not exist); moving `accountShares` words into `src/copy/en.js`.
+
 # DOORS 1 — state (written 2026-12-06 21:15 UTC)
 
 - Seat: DOORS 1, a builder of the sixteenth chair. Branch `lane/doors-2026-12-06`, cut from the release join at d7cff3c6d4 (HEAD at seating d7cff3c6d42001225b5b8ef65e509c53fc7e77fc, CONFIRMED). Seated 2026-12-06 20:49 UTC.
