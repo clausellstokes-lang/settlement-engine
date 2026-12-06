@@ -107,7 +107,7 @@ function page({ form, open }) {
     ${form === 'tick' ? '<p class="sg-key pr-key-top"><span class="sg-tick" aria-hidden="true"></span>Included</p>' : ''}
     ${planTable(form)}
     <div class="sg-prose pr-after">
-      <p>The price on this page is the price at checkout. No setup fees, no seat math, no surprise renewals. Prices are in US dollars. No tax is added at checkout.</p>
+      <p>The price on this page is the price at checkout, before tax. No setup fees, no seat math, no surprise renewals. Prices are in US dollars.</p>
     </div>
   </section>
 

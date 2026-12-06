@@ -9,7 +9,7 @@ The first cut was looked at by the chair at 1440 (whole page) and 390 (first fou
 5. ONE OF THE TWO: the sentence "Every tier runs the same simulation. The engine itself is never tier-gated." stays; the row "The full deterministic engine" (a tick in every column) goes.
 6. THE SURVEYOR SECTION, by cutting only: the prose list of its tasks goes (the task menu under it is that list), and so does "It proposes; only the engine writes canon." (the page's head says it). The line on bringing your own key stays. The task menu and "What a month actually costs" stay: the budget of 564 words is a guide, and these two carry points nothing else carries.
 7. ACCEPTED AS BUILT: the discounts' two marks cut; the tick's key above the table; "Billed monthly. Cancel at any time; access continues to the end of the period paid for." beside Subscribe; "A one-time purchase." under the packs.
-8. STILL THE OWNER'S FACT, marked NEW and UNPROVEN on the words table: "Prices are in US dollars. No tax is added at checkout."
+8. STILL THE OWNER'S FACT, marked NEW and UNPROVEN on the words table: "Prices are in US dollars. No tax is added at checkout." ANSWERED IN PART BY THE OWNER, 2026-12-06: tax IS added at checkout. "No tax is added at checkout." is withdrawn; his price sentence takes "before tax" (WORDS.md, his veto); the line under it reads "Prices are in US dollars.", the currency still his to confirm. The earlier passes and the alternates under `first-cut/`, `pass2/` and `alt/` are kept as they were and carry the withdrawn line.
 9. NEW words for his veto, as the builder listed them: the table heads "Pack", "Each", "Task", "Estimate", "Price"; "Narrative credits included".
 10. The pictures are taken again on the ground the owner picks (the wash at his strength).
 

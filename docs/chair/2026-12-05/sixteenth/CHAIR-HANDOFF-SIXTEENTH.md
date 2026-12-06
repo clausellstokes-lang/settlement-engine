@@ -2178,3 +2178,26 @@ background of what the text is in front of".
     veto, no product file changed; About and the Guide first, which hold most of the words. It is the first
     site work after the release's readers close, or sooner on his word (the commitment on the weekly limit
     holds).
+- **W-92 THE OWNER'S FACT, 15:28 UTC: "Tax will be added at checkout".**
+  - THE WORDS, corrected at once (his veto on each): the Pricing sample's new line "No tax is added at
+    checkout." is WITHDRAWN. His price sentence takes two words: "The price on this page is the price at
+    checkout, before tax. No setup fees, no seat math, no surprise renewals." The line under it reads "Prices
+    are in US dollars." (the currency is still his to confirm). Tax is said once. Alternative kept in the
+    table. Changed: `samples/pricing/WORDS.md`, `new.html`, `work/gen2.cjs`, `rulings/pricing.md` item 8,
+    OWNER-LIST row 10, the roadmap's item 10 and its three mentions, SAMPLE-PAGES-PLAN row 2. The pictures are
+    not retaken; the count moves from 593 and 591 to 589 and 587 by count of the two lines.
+  - MEASURED, by reading production's tree 813e14228b and the join 209acefc40: no server function names any
+    of the payment provider's tax fields, and the checkout session is made with a mode, one price, the return
+    addresses, the buyer's email and a server-attached discount. So the code asks the provider for no tax.
+    Whether the owner's payment account adds tax by itself is not visible from here; the provider documents
+    such a default for checkout sessions, and computes tax only where the seller is registered. HIS TO CHECK.
+  - THE LIVE PAGE: the sentence stands on production's Pricing page today (`src/copy/pricingPage.js`). With
+    tax on top it is untrue for a buyer who is taxed, so the words change ships with the tax, or before it.
+  - TWO ROWS, NOT SEATED (the commitment on the weekly limit; neither is the release's line):
+    1. the defects list: the live price sentence, old beside new for his veto, with a scan of every line that
+       states an amount charged and of the pins that hold the sentence;
+    2. a builder's row on the payment function: the checkout asks the provider to add tax, the provider's
+       documents read at build time, a test that the request carries it. The prices' tax settings and the
+       registrations are settings of his account; the deploy is his.
+  - HIS, added to his list: the currency; whether tax is added today; whether tax goes on top of the price
+    (his words say so) or inside it; the Terms say nothing of tax (a pin holds them; the legal review is his).

@@ -47,7 +47,7 @@ Not among the first six: the Library, the Realm, Account and Admin. No page of t
 
 | | |
 |---|---|
-| Shows | The ruled table the law orders, plans as columns, with Free as a full first column. One gold action. "MOST POPULAR" taken off. Beside each button to buy, when the charge falls and how to stop it. One style for all three plans. A place held for one line on currency and tax, the facts his to give |
+| Shows | The ruled table the law orders, plans as columns, with Free as a full first column. One gold action. "MOST POPULAR" taken off. Beside each button to buy, when the charge falls and how to stop it. One style for all three plans. One line on the currency, the fact his to give; the tax is his word of 2026-12-06 (added at checkout) and rides the price sentence as "before tax" |
 | Made both ways | The table with the tick and its printed key, the chair's pick, which is shown; and with words in every cell, made and kept in the sample's folder (item 9) |
 | Decisions it serves | Items 7, 9 and 10 |
 | At 390 | One plan to a screen, each limit in plain values; the first screen shows a price |
