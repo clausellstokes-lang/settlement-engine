@@ -3582,3 +3582,40 @@ background of what the text is in front of".
     word: the seat's own commit was refused by its permission check and is not retried in its place; this
     filing is his act, done at his word.
   - OWED: the chair's ruling of the rows, `words/RULED-6.md`. Then the Account page's rest, by a later seat.
+- **W-149 DOORS 7 CLOSED AT ITS LINE (about 150k tokens) at 65663c3ef1, its subject `DOORS 7 PARTIAL` (not a word the watcher reads; found by the chair's list of seats). RULED, and DOORS 10 SEATED 22:40 UTC (session_01ACmDYYr6nH6oARKms5omkL) on the same lane from that commit (brief 140) (written 22:41 UTC).**
+  - ACCEPTED: rows 5, 6, 47, 45, 42, 43, 44, 46 and 48 as built (ten of twelve rows built, plants P-1 to P-21,
+    its tests and the push checks green); the two splits (no copy string changed; with every door open both read
+    as before); row 6's mark after the rung's whole text; rows 42 and 43 at the end of Step 6 and of the Realm's
+    Navigation line.
+  - ROW 20 RULED AGAIN, ON THE CHAIR'S READING OF THE GATE: the share dialog's publish gate reads the SAVE'S OWN
+    LIFECYCLE STATE, which every save starts as a draft and which "Mark Canon" on the town's own page sets to
+    canon. The World Clock is a different act, started only on the Realm. So the sentence "Start the World Clock
+    before sharing the dossier publicly." NAMES THE WRONG ACT, and does so today with every door open. The census
+    (row 20) read it as a town in a campaign that cannot be listed while the Realm is closed; THAT READING IS NOT
+    UPHELD: the Gallery's settlement side is not blocked by the doors. THE CURE: the three places print the act
+    the gate reads, the existing key `canon.markCanon` ("Mark Canon before sharing the dossier publicly."); the
+    marks DOORS 7 set there are removed. Read, not run: DOORS 10 proves it red first, or stops on the row. The
+    wording is the owner's to veto. The publish error is settled by the same cure.
+  - ROW 4 RULED AGAIN: the Decree Registry page's import pin (A10, its static imports held at four) STANDS. The
+    rung's two lines ("Send it to the Realm" and its hint) are WITHHELD while the Realm is closed, as rows 2 and 3
+    withhold the same step on the settlement's rail: the page takes one optional boolean from its one importer,
+    the edit-mode shell, which asks the registry. The shell's priced size row is measured before and after.
+  - LEFT TO DOORS 10: rows 20 and 4 as ruled, rows 50 and 51, the contrast measured in a browser, the pictures,
+    the gates whole with the build and its size gate.
+- **W-150 DOORS 6 CLOSED `DOORS STOP 3 (context line)` at d7ab90d945. RULED: THE TAKE-DOWN ON THE ACCOUNT PAGE ACCEPTED AS BUILT, and DOORS 11 SEATED 22:41 UTC (session_01ACmDYWr2WGvpQeUZJHnzyB) on the same lane from that commit (brief 141).**
+  - BUILT: the calls (`revokeMapUnlisted`, `fetchMyListedMaps`, and `fetchMyUnlistedMaps` with an option to
+    throw); the section "Shared maps and campaigns", one row per share, the act confirmed in place after the
+    Account page's own deletion pattern, Cancel calls nothing; the words as the chair gave them; plants D-18 to
+    D-30; its tests 23 of 23, the Account page's twelve files 131 of 131, `tests/security` whole green but one
+    skip, the type ratchet 167 of 167, the build exit 0. The chain read in a local database agrees with the
+    chair's ruling on every point. Its four pictures VIEWED BY THE CHAIR and accepted as shown.
+  - NOT CONFIRMED BY IT, LEFT TO DOORS 11: why the size gate skipped 14 arms (the first-paint figures are not
+    measured; the section now imports the gallery's client module); the face's row in the two notice files; two
+    stale comments; the four un-anchored negative assertions in the doors' mounts walker (DOORS 1's: the anchor
+    walker is red on them); then the inbox: the re-casts under `tests/ui` and `tests/hooks`, the end-to-end
+    helper and five specs (a spec-side route opens a door for a spec; nothing a production build could carry),
+    and the gates whole.
+  - Its by-message finds are in the private hand-over (part 17n, owed).
+- **W-151 SITE-WORDS 7 SEATED 22:37 UTC (session_01ACmDYaxou7HNTdrVmCAmcF) on a new lane `lane/site-words-7-2026-12-06` from the record's f1c589b9c3 (brief 139).** Tables only: the Library signed in,
+  the DM Screen, the Library signed out, the Library's campaign dialogs, the measure. Lines that sell or describe
+  a closed feature take the doors' census row and no new wording. On the owner's question of 22:30 UTC.

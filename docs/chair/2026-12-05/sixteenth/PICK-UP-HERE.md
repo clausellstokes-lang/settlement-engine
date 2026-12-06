@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 22:26 UTC)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 22:41 UTC)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -22,9 +22,9 @@ rules on each step.
 
 ## Where the release stands
 
-### THE STATE AT 22:26 UTC ON 2026-12-06 (W-136 to W-147). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
+### THE STATE AT 22:41 UTC ON 2026-12-06 (W-136 to W-151). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
 
-**TEN SEATS AT WORK.** Each reports by its final message and its STATE file; the watcher fires on a closing word. A
+**ELEVEN SEATS AT WORK.** Each reports by its final message and its STATE file; the watcher fires on a closing word. A
 seat reaches its line in 15 to 35 minutes: expect a close every few minutes, and split a successor's work BY FILE.
 
 | seat | session | branch | what it does | when it closes |
@@ -32,22 +32,22 @@ seat reaches its line in 15 to 35 minutes: expect a close every few minutes, and
 | JOINER 8 | session_01ACmDYZ93kfG4WoU4S8EiNm | `lane/fourth-join-2026-12-06` (582b51b569) | step 12's gates | rule the step; later steps by message, or JOINER 9 |
 | FIGURES 8 | session_01ACmDYWsYJ75YdzbV9xswNp | `lane/figures-2026-12-05` | unit 6: `kind` measured, the guard arm, the gates, plants #162 to #167 | a reader of unit 6, then step 14 |
 | DOORS 3 | session_01ACmDYXbySafKa2kaAfNySv | `lane/doors-cures-2026-12-06` | the mark (`MARK BUILT` 748421724a), the sites walker (told 22:23 that the draw's helper counts as asking), the pages that sell | view its pictures; rule the mark's look, every split bullet and wording |
-| DOORS 6 | session_01ACmDYWyPkvvgRo3zqATFyR | `lane/doors-2026-12-06` (from 0c700b19c6) | the take-down completed (W-140), the Account pictures, the face's notice | rule every string as built; then the proofs seat on this branch |
-| DOORS 7 | session_01ACmDYZtXuVpgaCJfdHk3K2 | `lane/doors-guide-2026-12-06` (from 748421724a) | the Guide's, About's and Compendium's rows (W-146) | view its pictures; rule every split |
+| DOORS 11 | session_01ACmDYWr2WGvpQeUZJHnzyB | `lane/doors-2026-12-06` (from d7ab90d945) | the doors lane's proofs (W-150): the four anchors, the size gate's skips, the stale comments, the face's notice, the re-casts under `tests/ui` and `tests/hooks`, the end-to-end helper and five specs, the gates | the doors' reader; the doors' join step |
+| DOORS 10 | session_01ACmDYYr6nH6oARKms5omkL | `lane/doors-guide-2026-12-06` (from 65663c3ef1) | row 20 and row 4 ruled again (W-149), rows 50 and 51, the contrast, the pictures, the gates | view its pictures; rule every split |
+| SITE-WORDS 7 | session_01ACmDYaxou7HNTdrVmCAmcF | `lane/site-words-7-2026-12-06` (from f1c589b9c3) | the words of the Library and the DM Screen, tables only (W-151) | rule `RULED-7.md`; then the Account page's rest |
 | DOORS 8 | session_01ACmDYZutWKby9fLExj38wq | `lane/doors-draw-2026-12-06` (from 7a0b0c124a) | the draw's rest (W-144): row 17, the closeout's picker, the re-casts, the readers' walker, the gates, the measures of B, C, D | rule B, C, D with the engine's second reader |
 | DOORS 9 | session_01ACmDYZrj1ozGJLjgzAUN1k | `lane/doors-works-2026-12-06` (from 745a704cd5) | the workshop's opening stage, the road tab, two re-casts, the pictures, the gates (W-145) | view its pictures (the door in the workshop's panel) |
 | SERVER-VEIL 6 | session_01ACmDYWWUGL2wCwDKQ3VNmL | `lane/server-veil-2026-12-06` (from b76253a2a5) | unit L (the cost of 217), then unit K (the grants) | SERVER-VEIL 7 (H, I, J), then one reader of 217 whole |
 | FEED-CURE 6 | session_01ACmDYZ1XZ75rNFyBuiHkss | `lane/feed-cure-2026-12-06` (from f6cf97155b) | H as ruled (W-143): the classifier's move, the cure in the veil, the ring measured after; S; the gates; W if its line allows | rule H3's ring; then a reader, then step 13 |
 | ENGINE-CURE 1 | session_01ACmDYb6gvCbWdemjeQoxcK | `lane/engine-cure-2026-12-06` (from d96fd003fa) | the engine function's two cures (W-147) | a join step; one check at the deploy (the owner's list) |
 
-**CLOSED SINCE 22:07 UTC:** FEED-CURE 5 (W-143: H stopped as briefed and its form ruled; the rumour's id accepted),
+**CLOSED SINCE 22:07 UTC:** DOORS 7 (W-149), DOORS 6 (W-150), FEED-CURE 5 (W-143: H stopped as briefed and its form ruled; the rumour's id accepted),
 DOORS 4 (W-144: the draw's gate accepted as built; a correction of W-138 v), DOORS 5 (W-145: the workshop's stages
 accepted; its opening on a door not accepted). Before that, since 21:23: DOORS 1 (W-136), DOORS 2 (W-140), ENGINE
 CHECK 1 (W-138), FEED-CURE 4 (W-139).
 
 **THE INBOXES (ruled, not yet seated).**
-- DOORS: (a) after DOORS 6, on its branch: the re-casts under `tests/ui` and `tests/hooks`, the end-to-end helper
-  and five specs, the gates whole; (b) a reader of all the doors, who also measures whether a closed page's code can
+- DOORS: (a) SEATED as DOORS 11 (W-150); (b) a reader of all the doors, who also measures whether a closed page's code can
   leave the build, which open pages can start an advance (the chair's read of the callers is in W-142), whether a
   plain map's party link shows the door; (c) one join step for the doors' FIVE branches (doors, doors-cures,
   doors-draw, doors-works, doors-guide), where the sites walker first reads every table.
