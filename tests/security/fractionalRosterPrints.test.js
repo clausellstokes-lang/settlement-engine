@@ -64,8 +64,8 @@ function advancedMembers({ c, tier }) {
   return saves.map((s) => ({ key: `${tier}-${c}-${s.id}`, s: s.settlement }));
 }
 
-/** @type {Array<{ key: string, s: any }>} */
-let MEMBER_RECORDS = [];
+/** The members' records, made in beforeAll from the births and the advance (not a literal). @type {Array<{ key: string, s: any }>} */
+let MEMBER_RECORDS;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   MEMBER_RECORDS = CAMPAIGNS.flatMap(advancedMembers);
