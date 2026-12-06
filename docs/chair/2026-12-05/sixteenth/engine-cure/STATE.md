@@ -83,3 +83,108 @@ NAMED FOR THE CHAIR (not mine, nothing changed): a force-all metropolis's `regen
 - Hour: 2026-12-06T23:10Z (date -u).
 - Plants: numbered on from E-13 (E-14, E-15, ...).
 - Parts, in order: A (measure the big town, build nothing), B (a refused call and the cost log), C (the body's size before it is read), D (measure only), E (gates).
+
+## ENGINE-CURE 2 — parts A, B, C, D (written 2026-12-06 23:20 UTC; code commit 11af87b30)
+
+CONFIRMED = executed in this seat (Node, vitest; the REAL handler bundled by `e2e/support/engineFunction.js`;
+the client's own callers driven with a capturing fetch). The Deno arms in `index.test.ts` are UNEXECUTED here
+(no Deno); they pass an esbuild TS parse and run in CI's `deno-tests` job.
+
+### PART A — the big town: MEASURED, NOTHING BUILT (stopped here for the chair's ruling)
+Method (CONFIRMED): the real store, every size, 10 seeds each (`measure-seed-0..9`), toggles in three states:
+none (`resetAllToggles`), exclude-all and force-all (every bulk control of the institution, service and goods
+grids pressed). `generate`: the body `runRemoteGeneration` posts for the store's own request. `regenSection`:
+`runRemoteRegenSection` as `settlementRegenAction.js :: remoteRegenParts` calls it, both sections (20 bodies a
+cell). `derive`: `settlementRederiveAction.js :: regenerateWithLayerRemote` with the stored config. "Edited": the
+record carries a DM layer setting every npc's name, status and note, every institution's name and note and every
+faction's name (notes at the 280-character limit), and a full legacy `locks` bag (every npc id); the derive is
+handed that layer. Cell: largest KB / 95th percentile KB / bodies over 1 MiB (1,048,576 B).
+
+| Op | Toggles | Town | thorp | hamlet | village | town | city | metropolis |
+|---|---|---|---|---|---|---|---|---|
+| generate | none | as made | 0.9 / 0.9 / 0 of 10 | 0.9 / 0.9 / 0 of 10 | 0.9 / 0.9 / 0 of 10 | 0.9 / 0.9 / 0 of 10 | 0.9 / 0.9 / 0 of 10 | 1.0 / 1.0 / 0 of 10 |
+| generate | exclude | as made | 231.5 / 231.5 / 0 of 10 | 231.5 / 231.5 / 0 of 10 | 231.5 / 231.5 / 0 of 10 | 231.5 / 231.5 / 0 of 10 | 231.5 / 231.5 / 0 of 10 | 231.5 / 231.5 / 0 of 10 |
+| generate | force | as made | 227.0 / 227.0 / 0 of 10 | 227.0 / 227.0 / 0 of 10 | 227.0 / 227.0 / 0 of 10 | 227.0 / 227.0 / 0 of 10 | 227.0 / 227.0 / 0 of 10 | 227.0 / 227.0 / 0 of 10 |
+| derive | none | as made | 6.1 / 6.1 / 0 of 10 | 11.0 / 11.0 / 0 of 10 | 34.5 / 34.5 / 0 of 10 | 77.0 / 77.0 / 0 of 10 | 174.9 / 174.9 / 0 of 10 | 230.2 / 230.2 / 0 of 10 |
+| derive | none | edited | 6.2 / 6.2 / 0 of 10 | 11.2 / 11.2 / 0 of 10 | 35.1 / 35.1 / 0 of 10 | 78.3 / 78.3 / 0 of 10 | 178.2 / 178.2 / 0 of 10 | 234.4 / 234.4 / 0 of 10 |
+| derive | exclude | as made | 233.8 / 233.8 / 0 of 10 | 233.8 / 233.8 / 0 of 10 | 236.9 / 236.9 / 0 of 10 | 251.1 / 251.1 / 0 of 10 | 261.2 / 261.2 / 0 of 10 | 258.7 / 258.7 / 0 of 10 |
+| derive | exclude | edited | 233.9 / 233.9 / 0 of 10 | 233.9 / 233.9 / 0 of 10 | 237.1 / 237.1 / 0 of 10 | 251.5 / 251.5 / 0 of 10 | 261.7 / 261.7 / 0 of 10 | 259.3 / 259.3 / 0 of 10 |
+| derive | force | as made | 749.5 / 749.5 / 0 of 10 | 750.9 / 750.9 / 0 of 10 | 759.6 / 759.6 / 0 of 10 | 772.3 / 772.3 / 0 of 10 | 779.4 / 779.4 / 0 of 10 | 781.4 / 781.4 / 0 of 10 |
+| derive | force | edited | 758.3 / 758.3 / 0 of 10 | 759.6 / 759.6 / 0 of 10 | 768.6 / 768.6 / 0 of 10 | 781.4 / 781.4 / 0 of 10 | 788.7 / 788.7 / 0 of 10 | 791.4 / 791.4 / 0 of 10 |
+| regenSection | none | as made | 57.5 / 57.5 / 0 of 20 | 64.6 / 64.6 / 0 of 20 | 103.3 / 103.3 / 0 of 20 | 183.9 / 183.9 / 0 of 20 | 376.7 / 376.7 / 0 of 20 | 483.4 / 483.4 / 0 of 20 |
+| regenSection | none | edited | 58.5 / 58.4 / 0 of 20 | 66.0 / 65.9 / 0 of 20 | 109.3 / 109.0 / 0 of 20 | 197.3 / 196.6 / 0 of 20 | 407.5 / 405.8 / 0 of 20 | 523.8 / 521.6 / 0 of 20 |
+| regenSection | exclude | as made | 808.1 / 808.1 / 0 of 20 | 807.0 / 807.0 / 0 of 20 | 812.1 / 812.1 / 0 of 20 | 840.5 / 840.5 / 0 of 20 | 864.3 / 864.3 / 0 of 20 | 868.2 / 868.1 / 0 of 20 |
+| regenSection | exclude | edited | 809.0 / 809.0 / 0 of 20 | 807.9 / 807.9 / 0 of 20 | 813.4 / 813.3 / 0 of 20 | 843.6 / 843.4 / 0 of 20 | 869.6 / 869.3 / 0 of 20 | 872.3 / 872.0 / 0 of 20 |
+| regenSection | force | as made | 1736.8 / 1736.8 / 20 of 20 | 1722.3 / 1722.3 / 20 of 20 | 1727.7 / 1727.7 / 20 of 20 | 1715.0 / 1715.0 / 20 of 20 | 1726.4 / 1726.4 / 20 of 20 | 1737.3 / 1737.3 / 20 of 20 |
+| regenSection | force | edited | 1830.2 / 1825.2 / 20 of 20 | 1815.7 / 1814.7 / 20 of 20 | 1821.9 / 1817.0 / 20 of 20 | 1811.3 / 1806.2 / 20 of 20 | 1823.7 / 1818.5 / 20 of 20 | 1835.6 / 1830.3 / 20 of 20 |
+
+- Over the whole-body cap: EVERY force-all `regenSection` body, at every size from thorp to metropolis
+  (1,715–1,836 KB; 240 of 240). No other body crosses it: force-all `derive` peaks at 791 KB, exclude-all
+  `regenSection` at 872 KB, every `generate` at 231 KB (its own 256 KB cap).
+- What carries the weight (a force-all regenSection body, thorp and metropolis alike): the record bag
+  `settlement` 1,487–1,602 KB, of which the record's own `config` and `_config` each carry the four toggle
+  bags again (~227 KB each), so the toggle bags ride a regenSection body THREE times (~680 KB: the top-level
+  `config` ~227 KB and the two copies inside the record); the forced roster carries the rest (thorp:
+  237 institutions, 217 npcs; `npcs` 380 KB, `generationCoherenceReceipt` 176 KB, `relationships` 143 KB,
+  `institutions` 88 KB, `structuralViolations` 86 KB, `availableServices` 77 KB). `locks` ≤ 5.2 KB; the DM layer
+  ≤ 93 KB. A force-all derive's weight is `pins` (522–564 KB) and the config's toggle bags (226 KB).
+- What the client does on a 413 (read, file :: symbol): `src/lib/engineRemote.js :: postEngine` turns any 4xx
+  but 409/429 into `engine_refused` (status 413, serverError `payload_too_large`);
+  `src/store/settlementRegenAction.js :: remoteRegenPartsSaid` records a refusal only through
+  `src/lib/engineRefusal.js :: engineRefusalOf`, whose map (`ENGINE_CODE_REASONS`) has no `engine_refused`, so
+  NO notice is set and the rejection is rethrown; the reroll buttons (`NPCsTab.jsx`, `HistoryTab.jsx`, `onClick`)
+  do not catch it, so it reaches `src/lib/errorReporter.js :: installGlobalErrorHandlers` as an unhandled
+  rejection. The user sees nothing happen. Nothing is lost: the throw comes before any write to the settlement
+  or the save; `sessionRegenCount` has been incremented and `regeneration_triggered` tracked.
+- Not done, by the brief: no cap raised, nothing compressed, no client change. The cure is the chair's ruling.
+
+### PART B — a refused call and the cost log: BUILT
+- The limiter (`_shared/rateLimit.ts :: checkUserIpRate`, RPC `ingest_check_rate`, migration 036): its reply is
+  ONE boolean (`count <= p_max` after the increment). It does NOT say which refusal of its window a call is.
+- Readers of the cost log (`analytics_events` where `event = 'engine_generate'`), each named:
+  `report_engine_generations` (migration 205; grants re-stated in 212) counts ROWS by op and outcome, so its
+  `rate_limited` line counted refused CALLS and will now count refused keys per window; it feeds
+  `admin-actions :: get_analytics_dashboard` (`engine_generations`) and
+  `src/components/admin/AdminAnalyticsPanel.jsx` (the engine line sums every outcome's rows into "today").
+  `rollup_analytics_daily` (migration 038) counts rows per event per day (`event_count`), so its
+  `engine_generate` figure moves the same way. The retention prune (198) deletes by age only.
+  `scripts/ops/migrationRehearsalCore.mjs` names the function only (no count).
+- Guaranteed now: a call the rate guard refuses writes at most one cost-log row per limiter key per limiter
+  window; a second key writes its own; an allowed call is logged as before; when the limiter errors, the call is
+  still refused 429 and writes no row. How: a second question to the same limiter under its own key (the
+  refusing window's prefix and `r`, the same identity, max 1, the same window length). No migration, no new
+  table, no new call besides that limiter's; one more limiter row per refused key per window (pruned at 2 days
+  by 039/198 like every limiter row). JUDGMENT (vetoable): that row is read as state "of the function's own
+  existing calls" (the limiter it already calls).
+- An existing Deno arm moved, not loosened: `rate: an anonymous IP gets 6 a minute` checked EVERY limiter key
+  against `^eng[md]:u:ip:<16 hex>$`; the refusal now also asks the gate key, so the arm holds the limiter keys
+  to that pattern and the gate key to exactly one call `engmr:u:ip:<the same 16 hex>`, max 1, window 60.
+
+### PART C — the body's size before it is read: BUILT
+Guaranteed now: a request whose `content-length` exceeds the whole-body cap (1 MiB) is answered 413
+`{payload_too_large, maxBytes 1048576}` (today's reply) before any byte of its body is read; with no
+`content-length`, or one its body does not match, the body is read with a byte limit and answered the same 413
+once the cap is passed (read ≤ cap + one 64 KB chunk in the arms); an honest body is served as today; the
+decoded body is still held to the cap as before (`index.ts :: readBodyWithin`).
+
+### Proofs (CONFIRMED)
+| Arm (file :: title, abridged) | Base ca1a8a913b | Cure | Plant that reds it |
+|---|---|---|---|
+| RefusalLog :: twenty refused from one key → one rate_limited row; six allowed logged | red | green | E-14, E-16 |
+| RefusalLog :: a second key writes its own one row | red | green | E-14, E-15, E-16 |
+| RefusalLog :: refusals by the day window → one row | red | green | E-14, E-16 |
+| RefusalLog :: a limiter that errors → 429, no row | red | green | E-14 |
+| BodyRead :: declared content-length past the cap → 413, 0 bytes read, no client | red | green | E-17 |
+| BodyRead :: no content-length → read ≤ cap + chunk, 413 | red | green | E-18 |
+| BodyRead :: a content-length the body does not match → same | red | green | E-18 |
+| BodyRead :: an honest body served (declared; streamed under the cap) | green | green | E-19 |
+Plants E-14 (the gate dropped), E-15 (the gate key not per identity), E-16 (the gate's max 2), E-17 (the declared
+length ignored), E-18 (the read limit dropped), E-19 (any declared length refused): each applied to the cured
+`index.ts`, the named file run, each red exactly as the table says (E-14 4 of 4, E-15 1, E-16 3, E-17 1, E-18 2,
+E-19 1), and the file restored byte for byte (sha256 2824f83d…2665 before = after, 6 of 6).
+
+### PART D — measured; the proposal is in the final message only (nothing built).
+
+### Log
+- 2026-12-06 23:10 UTC: seat started at ca1a8a913b; first STATE pushed (c47a7785).
+- 2026-12-06 23:20 UTC: parts A–D done; B and C committed 11af87b30; this section written. NEXT: part E (the gates).
