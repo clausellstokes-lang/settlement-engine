@@ -106,3 +106,10 @@ Row 36 (PricingPage.jsx, not mine). The look at three sites (above). The ladder'
 
 ### The chair's addition to PART 2 (read 2026-12-06 22:58 UTC) — LEFT
 The walker should count a call to `customContentMayDraw(` (src/lib/customContentDraw.js, on lane/doors-draw-2026-12-06) the same as asking the registry, in both rules, with that helper's own file exempt by name, and should be shown red on a file that calls the helper but is in no table (a fixture file is allowed). NOT STARTED: this seat was past its context line when the message arrived.
+
+## DOORS 12 (seat of the sixteenth chair): the mark's colour, the splits, rows 36 and 41, the third stop, the meter, the walker's addition
+- Seat: DOORS 12, builder of the sixteenth chair
+- Branch: `lane/doors-cures-2026-12-06`
+- Base HEAD: `cfa9b055bbf2fe7161dfb3a0bb65ee6e3bfdf3ce` (DOORS 3's last commit, held at start)
+- Opened: 2026-12-06 23:07 UTC
+- Plants: numbered on from M-24 (M-25, M-26, ...)
