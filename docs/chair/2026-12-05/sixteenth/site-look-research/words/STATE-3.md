@@ -1,6 +1,6 @@
 # SITE-WORDS 3: state
 
-Updated 2026-12-06T16:36Z. Branch `lane/site-words-3-2026-12-06`. Product words read at 209acefc40 (`lane/fourth-join-2026-12-06`). Nothing built, run or changed in the product.
+Updated 2026-12-06T16:39Z. Branch `lane/site-words-3-2026-12-06`. Product words read at 209acefc40 (`lane/fourth-join-2026-12-06`). Nothing built, run or changed in the product.
 
 ## Unit 1, the Guide's rest: DONE (`PAGE-guide-2.md`)
 
@@ -11,10 +11,16 @@ Updated 2026-12-06T16:36Z. Branch `lane/site-words-3-2026-12-06`. Product words 
 - Pins that hold a changed line: `tests/ui/howToUseLivingWorld.test.jsx:80, 92, 96`; `tests/copy/pricingP9.test.js:97, 111, 133-134`. None changed.
 - PLAUSIBLE: listed in `PAGE-guide-2.md` section 7.
 
-## Unit 2, Account and the sign-in pages: STARTED
+## Unit 2, Account and the sign-in pages: STOPPED by the context limit (`PAGE-account.md`)
 
-Next: list the parts (routes, `src/components/account/`, the sign-in surfaces, `src/lib/emailTemplates.js`), then the table in page order.
+- Tabled: the parts list; the sign-in family whole (sign in, register, the dialog, reset, set a new password, the link by mail, verify, confirmed; their errors); the mails welcome, the daily cap without an account, the Founder's mail and the retention notice.
+- STOPPED BEFORE: `src/components/AccountPage.jsx` and its sections in `src/components/account/` (AccountFAQ is tabled in `PAGE-guide-2.md`), signing out, deleting an account (`DeleteConfirmation.jsx`, `AccountDataPrivacySection.jsx`), and four mails line by line. The next seat starts at `AccountPage.jsx`.
+- Files read: `en.js:213-405` (the `auth` copy), `SignInPage.jsx:60-123`, `AuthPanel.jsx` round its error lines and form (`:69-173`, `:180-348`), `RegisterPage.jsx` and `ResetPasswordPage.jsx` footers, `authUI.jsx` (labels), `src/lib/auth.js:112-124`, `:250-263`, `emailTemplates.js` (its printed lines), `supabase/config.toml` (three settings), `send-email/index.ts` (searches).
+- Counts: 45 rows. Sign-in family 443 words to 430; mails 184 to 173. Peers' class "signup": 15 words a point for register (peers 24.5, 15, 12); devices 1, a name.
+- Signs before and after: RULE B 1 to 0; W4 1 to 0; W5 1 to 0; W8 1 to 0 (a wiring); W10 2 to 0; W11 8 to 0; A13 1 to 0; said twice 4 to 0.
+- Found: the cap mail promises a free account "Up to Town size" and "PDF export of any saved dossier", both against the config; the Founder's mail promises against the invitation-only tier; sign-in errors print the service's raw message while the written lines are read by nothing; 23 copy keys print nowhere; the mails are kept in two copies that have drifted. A privacy question on the recovery path, for the chair by the report only.
+- Pins that hold a changed line: `tests/copy/copy.test.js` (S15); `tests/lib/emailTemplates.test.js:118-122` (M3). None changed.
 
 ## Context
 
-About 140k tokens at the end of unit 1 (own count).
+About 190k tokens at the end (own count). Stopped under the 200k line.
