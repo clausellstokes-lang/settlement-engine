@@ -255,4 +255,49 @@ describe('a file made for players is made from the same record as the players\' 
     expect(bare).toEqual([]);
     expect(through.sort()).toEqual(['src/domain/briefs/composers.js', 'src/domain/display/dmScreen.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
   });
+
+  test('(f) every feed a players\' audience reads passes through the players\' feed: the census, with its count pin', () => {
+    /** The surfaces a players' audience reads: the producers of (d), the screen, the gallery and what it publishes. */
+    const SURFACE = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*|components\/screen\/.*|components\/map\/ChroniclersLetterPanel|components\/gallery\/.*|lib\/gallery[^/]*|components\/PublicDossierView|components\/ShareToGallery|pdf\/.*)\.jsx?$/;
+    /** A feed reached in code: the realm feed, the pulse history, the page's chronicle, or a function that reads one. */
+    const FEED = /\b(wizardNews|pulseHistory|publicChronicle)\b|\b(serializeWorldSnapshotPublic|composeChroniclersLetter|collectRealmSummary|buildChronicleGrounding|settlementWorldPulseEntries|projectWizardNewsForAudience|settlementRumors|veilChronicle|sanitizeChronicle)\(|\.chronicle\b/;
+    const walk = (dir) => readdirSync(dir).flatMap((n) => {
+      const p = join(dir, n);
+      return statSync(p).isDirectory() ? walk(p) : [p];
+    });
+    const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"\\])\/\/.*$/gm, '$1');
+    const code = (f) => strip(readFileSync(join(ROOT, f), 'utf8'));
+    const rows = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => SURFACE.test(p) && FEED.test(code(p))).sort();
+    /** Through the players' feed: a call to it; to the one function that reads a realm snapshot's chronicle through it
+     *  (`playersChronicleAtRest.js`); or to the Letter with the campaign's member records (the Letter runs it). */
+    const through = rows.filter((f) => /\bplayersFeedAtRest\(/.test(code(f)) || /\bplayersChronicleAtRest\(/.test(code(f)) || /composeChroniclersLetter\(\{[^}]*\bmembers\b/.test(code(f)));
+    expect(/\bplayersFeedAtRest\(/.test(code('src/domain/display/chroniclersLetter.js'))).toBe(true);
+    expect(/\bplayersFeedAtRest\(/.test(code('src/domain/display/playersChronicleAtRest.js'))).toBe(true);
+    /** The rows that read no feed text a players' audience sees, each for its own reason. */
+    const READS_NONE = {
+      // The campaign PDF: its one caller hands it the owner's record; it is the owner's file.
+      'src/utils/generateCampaignPDF.js': () => /printRecordOf\([^)]*audience: 'owner'/.test(code('src/components/settlements/CampaignFolder.jsx')),
+      // The gallery's liveliness: a count of the pulse history, no line of it.
+      'src/lib/galleryAliveness.js': (src) => !/pulseHistory\s*\.(map|filter|flatMap|forEach|find|reduce)|pulseHistory\[/.test(src),
+      // Rumors: the realm feed is read only when a caller hands it in; these callers never do.
+      'src/domain/briefs/composers.js': (src) => !/\bwizardNews\b/.test(src),
+      'src/pdf/lib/liveWorld.js': (src) => !/\bwizardNews\b/.test(src),
+      // Readers of what a producer above stored: they print it as stored.
+      'src/components/gallery/CampaignStatePanel.jsx': (src) => !/\b(serializeWorldSnapshotPublic|wizardNews|pulseHistory)\b/.test(src),
+      'src/components/gallery/CampaignWorldView.jsx': (src) => /atRestDossier\(/.test(src) && !/\b(wizardNews|pulseHistory)\b/.test(src),
+      'src/components/PublicDossierView.jsx': (src) => !/\b(wizardNews|pulseHistory)\b/.test(src),
+    };
+    /** The rows that read no realm feed but a page's own chronicle, through that page's own veil. */
+    const OWN_CHRONICLE = {
+      // A gallery page's chronicle is its own save's event log, read through the page's own veil; the strings it prints
+      // are held by the veil guard's string scan (VEIL-GUARD).
+      'src/lib/gallery.js': (src) => /chronicle:\s*veilChronicle\(settlement, sanitizeChronicle\(row\.chronicle\)/.test(src)
+        && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
+    };
+    const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);
+    expect(unread).toEqual([]);
+    expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE))).toEqual([]);
+    expect(through).toEqual(['src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
+    expect(rows.length).toBe(12);
+  });
 });
