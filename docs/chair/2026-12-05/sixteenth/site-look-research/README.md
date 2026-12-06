@@ -55,6 +55,21 @@ Corrections made to these files after they were written:
 
 Not filed: `house/MAKING-CLAIMS.md`, because the owner has closed that subject; the two scripts that load the product's own modules to read the generator's words; the raw measurement lines; any picture.
 
-## What is owed before the roadmap
+## Added at 07:08 UTC on 2026-12-06: words page by page, the towns' printed words, and the roadmap's first draft
 
-The added viewing of three large sites the sample missed (Hero Forge, Obsidian, Fantasy Grounds) and their rows in the cross tables; then the roadmap itself, page by page, with a take-out list at least as long as the add list on every page, the list of decisions that are the owner's, and sample pages for him before anything is built.
+The owner asked whether the words on each page had been compared with ours, and what a usual rewrite would add that the large sites leave out. He then set a goal: the fewest words that carry the point, with craft spent where it counts. Three things answer that.
+
+| File | What it is | Standing |
+|---|---|---|
+| `WORDS-BY-PAGE-BRIEF.md` | The readers' brief: what to count on each kind of page and how | As used |
+| `tables/cross/words-by-page/` (a digest, 18 files by kind of page, 4 tables) | For each kind of page: what ours says and what the others say, topic by topic, three ways; our page line by line (carries a point, repeats one, carries none); the best lines seen; four lists (cut, add, considered and left out, keep) | Written by four readers, read whole by the chair, then verified by a checker: all 249 topic rows rebuild from the sites each file lists. 27 mismatches were found; 8 were corrected at once and 19 were ruled by the chair and applied. Each file records its corrections at its foot. What could not be read is listed in each file and in the digest |
+| `house/TOWN-WORDS.md`, `house/town-words.tsv`, `house/scripts/town-words-*` | What a generated town prints in the owner's view with every tab and fold open: sixty towns, by tab and size, with repeats inside a town and across towns | Measured on the real page in jsdom. It proposes no wording: stored reference figures hold those words. The players' page was not measured |
+| `roadmap/SITE-ROADMAP-DRAFT.md` | The roadmap, first draft: every page of ours with its counterparts, three figures, four lists, its signs and its words; what is refused for the whole site; the signs of machine making and their cures; the decisions; the waves; how we would know nothing else moved | A draft for the owner. Read whole and corrected by the chair. Nothing in it is built before he has read it and seen samples |
+| `roadmap/OWNER-LIST.md` | The decisions that are his, set out to be answered line by line | Fourteen decisions with one recommendation each, two questions on rulings that stand, ten thin matters with none |
+| `roadmap/SAMPLE-PAGES-PLAN.md` | The six sample pages he would see first, and what each shows | A plan. No sample is made before his word |
+
+Not filed: any picture; any whole page text of another site (quotes are 15 words at most).
+
+## What is owed now
+
+The owner's answers to `roadmap/OWNER-LIST.md`. Then the six samples, each old beside new at two widths with its words old beside new. The plain defects of the roadmap's section 4.L go to a fix lane by the intake rule once the release line's join is closed. Still not measured: signs only an eye can judge, hover, a capture of the Realm's drawn map, the purchase modal, the time a town takes to make.

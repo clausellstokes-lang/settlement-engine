@@ -1,0 +1,128 @@
+# Sources: house/, official-a/, official-b/, worlds/, makers/, second/, added/ (anatomy.jsonl records and pictures), CHAIR-VIEWING-NOTES.md (lead's notes), reading/R5b-needs-and-page-rules-checked.md section 3, tables/site-weights.tsv (weights; relevance 1 where same_job_as_our names the kind, else 0.5). Shares: class 1 present of looked; weighted = sum(weight x relevance) present / looked; all alike = present of looked; not seen and no such page drop out. Block 2 is Table E. Account has no peer page: its rows carry ours only. Site codes in block 2: ddb D&D Beyond, r20 Roll20, fdy Foundry VTT, ink Inkarnate, lk LegendKeeper, camp Campfire, obs Obsidian (obsidian.md), ftg Fantasy Town Generator, alch Alchemy, sp StartPlaying, eig Eigengrau; onboarding "ours" is our Create first screen (house/03), which stands where an onboarding page would.
+page_kind	topic	default_would_add	class1_present	class1_looked	weighted_share	all_share	samejob_present	samejob_looked	ours	ours_words	list	note
+home	opening line names the thing	yes	3	6	0.48	11 of 19	6	14	absent	"Your players have a thousand choices. Now you have every answer." names no product	add	
+home	opening line names what the visitor gets	yes	1	6	0.27	6 of 15	3	11	present	"Now you have every answer." (as a figure)	keep	
+home	opening line tells the visitor what to do	no	2	6	0.48	8 of 14	6	11	absent		left-out	
+home	opening line is a slogan, contrast or greeting	no	1	6	0.32	5 of 12	4	11	present	a two-sentence contrast, "a thousand choices" against "every answer"	cut	
+home	a line under the heading saying what it does	yes	5	6	0.91	14 of 15	10	11	present	"One click makes a town: its economy, its people, the quarrel it is having this week."	keep	
+home	main button on the first screen	yes	5	6	0.91	14 of 15	11	12	present	"Forge your first settlement"	keep	
+home	a second button beside the main one	yes	1	5	0.42	7 of 13	6	11	present	"Sign in"	cut	class 1 mostly leave it out; the no-account path is the owner's
+home	a reassurance line by the button (free, no card, no account)	yes	3	6	0.43	4 of 10	4	10	present	"Free. No account needed to forge your first town."	keep	
+home	a strip of steps ("how it works")	yes	1	5	0.16	1 of 9	1	9	absent	numbered stations "01 FORGE", "02 THE VOICE" are sections, not steps of use	left-out	
+home	a grid of features	yes	5	6	0.90	11 of 12	10	11	absent	features told as a road of sections, not a grid	add (form the owner's)	ours tells its features as a road of sections; what the large sites add is a block a visitor can scan in one screen. Whether ours gains one is a sample for the owner.
+home	pictures or real examples of the product	yes	7	7	1.00	16 of 16	11	11	present	the Cnocby specimen card; "Visit Cnocby", "Visit Mossgate", "Visit Black Crag"	keep	
+home	quoted praise	yes	2	7	0.51	6 of 11	6	10	absent		add	bears on us only when real quotes exist
+home	counts of users or things made	yes	3	6	0.52	6 of 11	5	10	absent		not-ours	a new site has no count to show yet
+home	a row of marks, partners or awards	yes	2	6	0.39	4 of 10	4	10	absent		not-ours	nothing to show yet
+home	prices or a pointer to them on the page	yes	5	5	0.97	13 of 14	11	11	present	"CREDIT PRICING" (signed in also "FULL PRICING"); footer "Pricing"	keep	
+home	a questions list	yes	0	5	0.22	4 of 11	3	10	absent		left-out	
+home	news or recent changes	no	4	5	0.62	5 of 9	4	8	absent		not-ours	ours has a roadmap and no change log; a home news strip is the large sites' habit, not the same-job generators'
+home	a closing band that repeats the main button	yes	2	4	0.64	6 of 9	6	9	present	"The world holds together. Yours can too." with "Forge your first settlement" (record only)	keep	
+home	the maker named	no	0	5	0.08	1 of 9	1	9	absent		left-out	
+home	the audience named	yes	3	6	0.53	7 of 12	5	10	present	implied only: "Your players"; no "game master" in the opening	keep	
+home	a sale or promotion (added while reading)	no	3	5	0.40	3 of 9	3	9	absent		left-out	
+home	a promise about the visitor's data (own it, export it) (added while reading)	no	1	5	0.36	4 of 9	4	9	absent		add	LegendKeeper and Kanka, both same job, say it on the home page
+home	links to a community (Discord, forums) (added while reading)	no	2	5	0.44	4 of 9	4	9	absent		left-out	
+pricing	names of the tiers	yes	5	6	0.90	12 of 13	11	12	present	Wanderer, Cartographer, Surveyor, The Founder Charter	keep	checker: Fantasy Grounds added/30 added on the chair's word (old 0.89; 11 of 12; same job 10 of 11)
+pricing	a price per month	yes	3	4	0.84	9 of 11	9	11	present	"$5.99 per month"	keep	checker: Fantasy Grounds added/30 added on the chair's word (old 0.83; 8 of 10; same job 8 of 10)
+pricing	a yearly choice	yes	4	5	0.86	10 of 12	10	12	absent		add	4 of 5 class 1 sites offer it; Foundry sells one licence; checker: Fantasy Grounds added/30 added on the chair's word (old 0.85; 9 of 11; same job 9 of 11)
+pricing	a table comparing tiers	yes	3	5	0.48	5 of 12	5	12	present	"What each plan includes" (Free against Cartographer)	keep	checker: Fantasy Grounds added/30 added on the chair's word (old 0.52; 5 of 11; same job 5 of 11)
+pricing	a "most chosen" mark	yes	3	4	0.52	4 of 10	4	10	present	"MOST POPULAR" on Cartographer	keep	checker: Fantasy Grounds added/30 added on the chair's word (old 0.57; 4 of 9; same job 4 of 9)
+pricing	what the free tier gives, said plainly	yes	3	4	0.80	9 of 11	9	11	present	"Free forever"; "Generate any size, from hamlet to metropolis, free"	keep	checker: Fantasy Grounds added/30 added on the chair's word (old 0.87; 9 of 10; same job 9 of 10)
+pricing	a trial	yes	1	3	0.30	2 of 9	2	9	absent		left-out	ours gives a free tier instead; checker: Fantasy Grounds added/30 added on the chair's word (old 0.33; 2 of 8; same job 2 of 8)
+pricing	how to cancel or get money back	yes	2	4	0.68	7 of 11	7	11	present	"What happens to my worlds if I cancel?"; "You are never charged for a failed task."	keep	checker: Fantasy Grounds added/30 added on the chair's word (old 0.65; 6 of 10; same job 6 of 10)
+pricing	a questions list	yes	1	3	0.65	6 of 9	6	9	present	"The questions that matter", five questions	keep	checker: Fantasy Grounds added/30 added on the chair's word (old 0.61; 5 of 8; same job 5 of 8)
+pricing	quoted praise	yes	0	3	0.00	0 of 9	0	9	absent		left-out	default yes; all read leave it out; checker: Fantasy Grounds added/30 added on the chair's word (old 0.00; 0 of 8; same job 0 of 8)
+pricing	a tax or currency note	yes	4	4	0.91	8 of 10	8	10	absent		add	"All prices in USD. Taxes may apply." is the usual line; checker: Fantasy Grounds added/30 added on the chair's word (old 0.90; 7 of 9; same job 7 of 9)
+pricing	who to write to	no	2	3	0.81	6 of 7	6	7	present	footer only: "Feedback & support"	keep	moved from add: the footer counts
+pricing	limits in plain values	yes	4	5	0.76	9 of 12	9	12	present	"3 saves" against "unlimited"	keep	checker: Fantasy Grounds added/30 added on the chair's word (old 0.81; 9 of 11; same job 9 of 11)
+pricing	how the site makes money, said	no	0	3	0.40	5 of 9	5	9	present	"every month of simulation is a month of our servers doing it"; "The Hall is a place in the credits, not a revenue lane."	cut	class 1 leave it out; same-job small sites say it; checker: Fantasy Grounds added/30 added on the chair's word (old 0.44; 5 of 8; same job 5 of 8)
+pricing	one-time purchases or credit packs (added while reading)	no	2	4	0.43	4 of 10	4	10	present	"One-time purchases, no subscription required"; three credit packs; a task menu of 11 rows	cut	checker: Fantasy Grounds added/30 added on the chair's word (old 0.38; 3 of 9; same job 3 of 9)
+pricing	a sale or struck-through price (added while reading)	no	3	4	0.52	4 of 10	4	10	absent		not-ours	a sale is a passing event, not standing words; checker: Fantasy Grounds added/30 added on the chair's word (old 0.57; 4 of 9; same job 4 of 9)
+pricing	use with no account said on the prices page (added while reading)	no	0	3	0.15	2 of 9	2	9	absent	only for the bundle: "No account required."	add	Obsidian says it before any price: "No sign-up required."; checker: Fantasy Grounds added/30 added on the chair's word (old 0.17; 2 of 8; same job 2 of 8)
+signup	four fields or fewer on the sign-up form	yes	4	6	0.74	9 of 12	5	7	present	register: email, password, confirm password	keep	Paizo store asks 15, Foundry 7, Notebook.ai 5
+signup	sign-in through another service	yes	4	6	0.75	10 of 13	5	7	present	"Continue with Discord", "Continue with Google", "Email me a sign-in link" (sign-in only; the register page has none)	keep	
+signup	password rules said before the mistake	yes	2	4	0.42	4 of 10	3	6	absent		add	ink, LegendKeeper, D&D Beyond and StartPlaying ask no password at all
+signup	a line about terms	yes	4	4	0.77	7 of 10	5	7	absent		add	the lead's notes do not say whether Roll20 carries it
+signup	gains listed beside the form	yes	1	6	0.18	3 of 12	1	7	present	"Create a free Wanderer account to save your work and reach every settlement size."	cut	the only line on the form that says why to sign up; to weigh
+signup	"no card needed"	yes	1	5	0.14	1 of 10	1	6	absent		left-out	
+signup	a tick box for letters	no	1	5	0.24	3 of 11	2	7	absent		keep	
+signup	a link to the other form (have an account, no account)	yes	3	5	0.73	9 of 12	5	7	present	"Already have an account? Sign in"	keep	
+signup	"forgot password" on sign-in	yes	2	2	1.00	5 of 5	3	3	present	"Forgot password?"	keep	
+signup	"remember me"	no	1	2	0.53	2 of 5	2	3	present	"Remember me on this device", ticked by default	keep	
+signup	the no-account path named on the form	no	0	5	0.00	0 of 10	0	6	absent	the modal opens over Create, whose line "No account needed" sits behind it	left-out	
+signup	a greeting as the heading (added while reading)	no	4	6	0.46	4 of 11	3	7	present	"Welcome back"	keep	
+checkout	what is bought, named	yes	0	1	0.25	1 of 2	0	1	present	"this dossier"	keep	
+checkout	the price or total	yes	0	1	0.25	1 of 2	0	1	absent		add	
+checkout	ways to pay named	yes	1	1	0.75	1 of 2	1	1	absent	"Stripe receipt" only	not-ours	payment is taken on Stripe's own page (inferred from "Stripe receipt"; that page was not captured)
+checkout	a line on safety of payment	yes	0	1	0.00	0 of 2	0	1	absent		left-out	
+checkout	a refund or cancel line	yes	0	1	0.00	0 of 2	0	1	absent		left-out	
+checkout	what happens next, or where the thing is	yes	0	1	0.00	0 of 2	0	1	present	"send it to support so the purchase can be recovered safely"	keep	
+checkout	who to write to	yes	1	1	0.75	1 of 2	1	1	present	"Email support"	keep	
+checkout	the empty or failure state in words	yes	1	1	0.75	1 of 2	1	1	present	"We couldn't verify this dossier"	keep	
+checkout	a way back	yes	0	1	0.25	1 of 2	0	1	absent	header and footer only	add	
+onboarding	a greeting	no	1	2	0.56	2 of 3	0	0	absent	anon Create has none; signed in: "Welcome back, Wanderer."	left-out	
+onboarding	one line on what it is	yes	2	2	1.00	4 of 4	0	0	present	"Most generators roll on a table. This one simulates."	keep	
+onboarding	the visitor sorted (new, experienced, game master) (added while reading)	no	2	2	0.89	2 of 3	0	0	absent		not-ours	both class 1 sites serve players and game masters alike; ours serves the one who runs the game
+onboarding	numbered steps	yes	0	1	0.00	0 of 2	0	0	absent		left-out	
+onboarding	a first task to do now	yes	2	2	1.00	3 of 3	0	0	present	"Forge a town"	keep	
+onboarding	a way to skip	yes	1	2	0.56	2 of 3	0	0	absent	nothing to skip: Create is the page	not-ours	no tour to skip
+onboarding	a video or tour	yes	1	2	0.56	2 of 3	0	0	absent		left-out	R5b: an up-front tour as the main help is to be left out
+onboarding	links to rules or help	yes	2	2	0.91	3 of 4	0	0	present	footer only: "Guide"	add	a link to the Guide at the moment of need; the footer link alone does not meet it
+onboarding	an account asked for	no	2	2	0.89	2 of 3	0	0	present	"Free anonymous generations are capped at town size. Sign in to push further."	keep	the owner's: a town with no account
+onboarding	the limits of free use said (added while reading)	no	0	2	0.00	0 of 3	0	0	present	"No account needed. Your first dossier stays in this browser. (1 free settlement today, plus 2 rerolls)"	cut	ours only
+account	names of account sections	yes	0	0		no peer page read	0	0	present	Profile, Security, Subscription, Messages, Support, Data, Preferences	none	no peer account page was captured or seen, so no list; ours read by picture
+account	profile fields labelled	yes	0	0		no peer page read	0	0	present	"Profile image", "Upload an image", "Save profile"	none	no peer account page was captured or seen, so no list; ours read by picture
+account	the plan named, and what it gives	yes	0	0		no peer page read	0	0	present	"CURRENT TIER CARTOGRAPHER"; "SAVED SETTLEMENTS 0 / ∞"	none	no peer account page was captured or seen, so no list; ours read by picture
+account	words to manage or cancel the plan	yes	0	0		no peer page read	0	0	present	"Manage subscription"	none	no peer account page was captured or seen, so no list; ours read by picture
+account	delete account, with a confirm that says delete	yes	0	0		no peer page read	0	0	present	"Request account deletion"; "There is a short grace window during which you can contact support to cancel."	none	no peer account page was captured or seen, so no list; ours read by picture
+account	export of the visitor's data	yes	0	0		no peer page read	0	0	present	"Download JSON"; "Choose export file" (import)	none	no peer account page was captured or seen, so no list; ours read by picture
+account	privacy settings in the account	yes	0	0		no peer page read	0	0	present	"Data and privacy": four switches, each with a sentence	none	no peer account page was captured or seen, so no list; ours read by picture
+account	sign out	yes	0	0		no peer page read	0	0	present	"Sign Out" at the foot of each section; absent from the account menu	none	no peer account page was captured or seen, so no list; ours read by picture
+account	an empty state in words	yes	0	0		no peer page read	0	0	present	"No purchases yet."	none	no peer account page was captured or seen, so no list; ours read by picture
+account	a greeting	no	0	0		no peer page read	0	0	present	"Welcome back, Wanderer." (Create, signed in)	none	no peer account page was captured or seen, so no list; ours read by picture
+account	refer a friend	no	0	0		no peer page read	0	0	present	"When someone subscribes for the first time and names it, you both get a month on us."	none	no peer account page was captured or seen, so no list; ours read by picture
+account	redeem a code	no	0	0		no peer page read	0	0	present	"Enter a code and we will check it before you pick a purchase."	none	no peer account page was captured or seen, so no list; ours read by picture
+# Table E block
+page_kind	site	words_page	first_screen_chars	opening_words	points	words_per_point	devices	stock_devices	device_in_opening	device_in_heading	device_in_button_or_label	working_words_plain	working_words_dressed
+home	ours	1175	435	11	13	90	15	2	1	1	1	8	6
+home	ddb	2326	1971	3	12	194	7	2	0	1	0	5	0
+home	r20	893	805	7	14	64	5	0	1	1	0	6	0
+home	fdy	474	859	3	8	59	2	2	0	0	0	4	0
+home	paizo	331	614	3	7	47	6	1	1	1	1	3	1
+home	ink	175	313	7	9	19	5	0	0	1	1	5	1
+home	kanka	928	524	10	15	62	8	1	0	1	0	6	0
+home	lk	1393	273	5	13	107	10	2	1	1	1	4	2
+home	camp	380	116	5	7	54	3	1	1	1	0	4	0
+home	obs	941	816	3	12	78	9	1	1	1	0	3	0
+pricing	ours	759	1747	1	16	47	13	4	0	1	1	8	3
+pricing	ddb	1439	1438	3	10	144	6	2	1	1	0	5	0
+pricing	fdy	231	1292	1	6	38	0	0	0	0	0	3	0
+pricing	ink	609	918	7	6	102	4	2	1	0	1	6	1
+pricing	kanka	688	369	15	8	86	3	1	1	0	1	4	4
+pricing	lk	795	504	6	12	66	4	1	0	0	1	4	1
+pricing	ftg	400	211	1	6	67	0	0	0	0	0	1	0
+pricing	alch	not separable	298	6			5	2	1	1	0	3	1
+pricing	obs	514	215	3	11	47	3	0	1	1	0	3	0
+signup	ours	60	360	3	4	15	1	0	0	0	0	2	0
+signup	ddb	59	329	2	4	15	0	0	0	0	0	3	0
+signup	fdy	359	1651	2	6	60	0	0	0	0	0	2	0
+signup	paizo	168	1068	3	5	34	0	0	0	0	0	3	0
+signup	ink	40	469	3	4	10	1	0	1	0	0	3	0
+signup	kanka	40	253	1	6	7	0	0	0	0	0	5	0
+signup	lk	75	422	5	6	12	2	0	1	0	0	4	0
+signup	nexus	32	170	2	5	6	0	0	0	0	0	7	0
+signup	sp	40	735	0	2	20	0	0	0	0	0	3	0
+signup	obs	18	98	5	3	6	0	0	0	0	0	4	0
+checkout	ours	60	331	5	3	20	0	0	0	0	0	1	0
+checkout	paizo	180	1050	4	1	180	0	0	0	0	0	0	0
+checkout	lk	39	193	5	4	10	2	0	1	0	1	1	2
+onboarding	ours	207	1055	9	10	21	6	1	1	1	1	5	1
+onboarding	ddb	483	1393	4	7	69	6	0	1	1	1	3	1
+onboarding	r20	1515	457	3	8	189	2	0	0	0	0	5	0
+onboarding	eig	35	1035	1	2	18	1	0	0	0	1	0	3
+account	ours 29	121	pooled over three pages, not comparable	1	6	20	pooled over three pages, not comparable	pooled over three pages, not comparable	0	0	0	pooled over three pages, not comparable	pooled over three pages, not comparable
+account	ours 30	322	pooled over three pages, not comparable	3	6	54	pooled over three pages, not comparable	pooled over three pages, not comparable	0	0	0	pooled over three pages, not comparable	pooled over three pages, not comparable
+account	ours 31	210	pooled over three pages, not comparable	2	11	19	pooled over three pages, not comparable	pooled over three pages, not comparable	0	0	0	pooled over three pages, not comparable	pooled over three pages, not comparable
+# Corrected by the checker (2026-12-06). Block 1, pricing: Fantasy Grounds (added/30, class 2, weight 2, relevance 1) added on the chair's word; the weighted, all-alike and same-job figures of 16 rows moved; each row's note gives the old values. Block 2, home: opening_words ours 12 to 11, r20 8 to 7, kanka 11 to 10 (counted against the quoted lines).
+# On the lead's rulings (2026-12-06). Block 1: home "a grid of features" list left-out to "add (form the owner's)" with the lead's note; pricing "who to write to" ours absent to present (footer only), list add to keep; onboarding "links to rules or help" ours absent to present (footer only, "Guide"), list stays add; pricing "names of the tiers" gains Surveyor. Block 2: onboarding ours points 8 to 10, words a point 26 to 21, devices 5 to 6 (house/03 counted once); pricing ours points 14 to 16, words a point 54 to 47 (the Surveyor card); account: one pooled row (653; 23; 28) became three rows, 29, 30, 31.

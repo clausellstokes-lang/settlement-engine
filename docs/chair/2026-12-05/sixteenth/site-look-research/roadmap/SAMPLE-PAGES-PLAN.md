@@ -50,7 +50,7 @@ Not among the first six: the Library, the Realm, Account and Admin. No page of t
 | Shown both ways | The table with the tick and its printed key, and with words in every cell (item 9) |
 | Decisions it serves | Items 7, 9 and 10 |
 | At 390 | One plan to a screen, each limit in plain values; the first screen shows a price |
-| Words, old beside new | 759 today. About 665 after the lines that repeat are cut (94 words; words/pricing section 7). The first budget is 564; the sample says which points would have to go to reach it, and those are his. Each cut line is shown beside what stays. The opening line is shown beside one that keeps the page's own time |
+| Words, old beside new | 759 today. About 664 after the lines that repeat are cut (95 words; words/pricing section 7). The first budget is 564; the sample says which points would have to go to reach it, and those are his. Each cut line is shown beside what stays. The opening line is shown beside one that keeps the page's own time |
 | Signs today | 40 and 41 (V2, house/18): gradients 18, motion 7, echoed headings 4, "in seconds" twice |
 
 ### 3. A Compendium entry, with the hub above it
@@ -72,7 +72,7 @@ Not among the first six: the Library, the Realm, Account and Admin. No page of t
 | Shown as ideas, and marked so | One control that sets every field back to Random: on 4 of 7 sites of the same job, on 0 of 2 forms of the largest sites (words/creator). A seed field: Azgaar, Watabou and Orani only. Neither is recommended |
 | Decisions it serves | Items 4, 7 and 8; question Q1 is visible here and nothing about it is changed |
 | At 390 | The six sizes without the wrap of today (P17) |
-| Words, old beside new | The first screen 207 and about 192. Basic 274 and about 242. Advanced 396; its lines are marked for the first time on this sample (words/creator section 8) |
+| Words, old beside new | The first screen 207 and about 197. Basic 274 and about 242. Advanced 396; its lines are marked for the first time on this sample (words/creator section 8) |
 | Signs today | 8 and 9; 14 and 17; 20 and 19 (V2, house/03, 05, 06) |
 | Kept as it is | Two controls and no account for a visitor. The two honest lines under the button. "This one simulates." |
 
@@ -121,5 +121,4 @@ Not among the first six: the Library, the Realm, Account and Admin. No page of t
 ## What is owed before the samples are made
 
 - His answer to item 1.
-- The checker's table of the readers' word files (`tables/cross/words-by-page/README.md`). Each count of words above is to be read again against it.
 - A capture of the Realm's drawn map is not needed for these six.

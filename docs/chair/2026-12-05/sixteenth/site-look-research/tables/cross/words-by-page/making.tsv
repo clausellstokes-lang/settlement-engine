@@ -1,0 +1,113 @@
+# Sources: tables/anatomy-pages.tsv; <bucket>/anatomy.jsonl and pictures (house/03-06, 08-11, 52-53; makers/02, 14, 23, 32, 34, 54, 95; second/02-03, 09, 22, 25, 45, 83; official-a/43, 47, 04, 21; worlds/05, 58, 59); tables/controls-all.tsv; house/CONTROLS-INVENTORY.md; house/OWN-WORDS.md line 138; house/TOWN-WORDS.md table A1; tables/look-all.tsv; CHAIR-VIEWING-NOTES.md (lead's notes for World Anvil, DriveThruRPG, Fantasy Name Generators); reading/R5b section 3-4, R6 sections 5-7; weights from tables/site-weights.tsv (weight x relevance, relevance 1 where same_job_as_our names the kind, else 0.5). Block 1 is every Table B row; block 2 every Table E row.
+page_kind	topic	default_would_add	class1_present	class1_looked	weighted_share	all_share	samejob_present	samejob_looked	ours	ours_words	list	note
+creator	sentence above the first control	yes	1	2	29%	3 of 10	1	7	present	Pick a character and set the foundations, then generate.	left-out	
+creator	labels are plain nouns	yes	2	2	74%	7 of 10	4	7	present	POPULATION; MAGIC IN THE WORLD?	keep	
+creator	help beside fields	yes	2	2	55%	6 of 10	3	7	present	? marks and three grey lines	keep	the ? marks are the owner's
+creator	defaults shown in the field	yes	2	2	81%	8 of 10	5	7	present	Random; Grounded; Auto	keep	
+creator	choices in plain words	yes	1	2	68%	7 of 10	5	7	present	plain fields; in-world archetypes	keep	
+creator	a word for random or any among the choices	yes	1	2	61%	6 of 10	4	7	present	Random; Auto; Auto (from route)	keep	four spellings in one form
+creator	one control that randomises everything	yes	0	2	45%	6 of 11	4	7	absent		add	same job 4 of 7; fast stocking
+creator	main button names the made thing	yes	1	2	63%	6 of 9	4	6	present	Forge a town; Generate Draft	keep	
+creator	a named fold for the rest	yes	0	2	42%	5 of 10	4	7	present	Advanced; FINE-TUNE: RESOURCES AND STRESS	left-out	
+creator	presets	yes	1	2	32%	3 of 10	2	7	present	17 archetypes	cut	
+creator	a made example on the form page	no	0	2	55%	5 of 10	4	6	present	Founding Worlds	keep	same job 4 of 6
+creator	time or limits stated	no	0	2	19%	2 of 10	2	7	present	Roughly 10 to 20 seconds.	cut	
+creator	account need stated at the form	yes	2	2	32%	3 of 10	1	7	present	No account needed.	left-out	the owner's: a town with no account
+creator	seed or way to reproduce	no	0	2	26%	3 of 9	2	6	absent		none	on no list: both leave it unsaid
+creator	sizes carry numbers	yes	0	2	16%	3 of 10	2	7	present	Town 300–2,500	cut	bears on size-fit detail (R5b s4)
+creator	a reroll for one field (added while reading)	no	1	2	48%	5 of 10	3	7	absent		add	same job 3 of 7
+creator	prose about the tool on the same page (added while reading)	no	1	2	29%	3 of 10	1	7	absent		not-ours	ours explains the tool on About and in the Guide, not beside the controls.
+output	the title carries more than the name (kind, figures)	no	0	4	10%	2 of 14	1	6	present	Dunham Town · 2,392 pop.	cut	the sites whose title is the name alone leave it unsaid; restated from "title is the name alone" (4 of 4, 90%, 12 of 14, 5 of 6)
+output	kind and size beside the name	yes	0	3	21%	3 of 11	2	6	present	Dunham Town · 2,392 pop. · River · 227 years old	cut	
+output	prose opens the page	yes	1	3	35%	3 of 11	3	6	present	The place	none	on no list: split: class 1 1 of 3
+output	sections named for plain topics	yes	4	4	82%	10 of 13	5	6	present	Tensions & Conflicts; Settlement Origin	keep	
+output	sections named in the place's own story	no	1	3	24%	3 of 11	1	6	present	Active crisis Disease Outbreak	none	on no list: split: class 1 1 of 3
+output	figures as label and value	yes	3	3	68%	6 of 11	3	6	present	Food Security Pressured	none	on no list: agrees; keep line omits it
+output	figures carry units	yes	3	3	71%	8 of 11	3	6	present	pop.; years old	keep	
+output	ratings in words, not numbers	no	0	2	7%	1 of 10	1	5	present	Adequate; Critical; Pressured	cut	
+output	contents list or tabs	yes	1	3	32%	4 of 11	2	6	present	Summary; Systems; World; Notes	left-out	
+output	folds that hold the rest	yes	1	2	36%	3 of 10	2	5	present	folded sections	left-out	
+output	act: make again	yes	1	3	64%	8 of 12	6	7	present	Regenerate draft; New Draft	keep	
+output	act: save or keep	yes	0	2	42%	7 of 13	4	7	present	Saved to Library	none	on no list: split: 0 of 2, 7 of 13
+output	act: export, print or download	yes	0	2	64%	9 of 13	6	7	present	Unlock all exports for this settlement; Available at launch	keep	shut
+output	act: share	yes	0	2	11%	2 of 10	1	5	absent		left-out	
+output	act: edit	yes	0	2	50%	5 of 10	4	5	absent		add	dossier acts belong to its own programme
+output	search inside the made thing	no	0	2	18%	3 of 10	1	5	present	Search this dossier	cut	
+output	a note of caution or limits	no	0	2	12%	1 of 11	1	6	absent		none	on no list: both leave it unsaid
+output	source or author named	no	4	4	62%	7 of 13	2	6	absent		add	bears only on a shared copy
+output	place set in a chain of larger places (added while reading)	no	1	3	29%	2 of 11	2	6	absent		add	GMs ask where the place sits (R5b s4)
+output	people named in their own section (added while reading)	yes	0	2	39%	4 of 10	3	5	present	Notable connection	none	on no list: split: 0 of 2, 4 of 10
+output	hooks or secrets section (added while reading)	yes	0	2	11%	2 of 10	1	5	present	Plot Hooks	none	on no list: not weighed in output.md
+library	words of the empty state	yes	0	0	none looked at	0 of 0	0	0	present	Your shelves stand empty...	none	no peer read
+library	count of saves against a limit	yes	0	0	none looked at	0 of 0	0	0	present	2 of 3 saves left on Wanderer	none	no peer read
+library	what each row says	yes	0	0	none looked at	0 of 0	0	0	present	Dunham; Town; Draft; Vulnerable	none	no peer read
+library	acts on a row	yes	0	0	none looked at	0 of 0	0	0	present	Open; More actions; Delete Dunham	none	no peer read
+library	sort and filter words	yes	0	0	none looked at	0 of 0	0	0	present	Recent; Name; Tier (source only)	none	no peer read
+library	a button to make a new one	yes	0	0	none looked at	0 of 0	0	0	present	New settlement	none	no peer read
+library	search	yes	0	0	none looked at	0 of 0	0	0	present	Search 1 settlement…	none	no peer read
+library	an upsell line	no	0	0	none looked at	0 of 0	0	0	present	Unlock the simulation: advance time, run campaigns, create your own gods.	none	no peer read
+share	title is the thing's name	yes	2	2	100%	6 of 6	4	4	present	Dunham	keep	
+share	maker or sharer named	yes	2	2	95%	5 of 6	4	4	present	Shared with the players by A game master. (53 only)	add	absent on 52
+share	date shared or updated	yes	2	2	73%	3 of 6	3	4	present	Shared Nov 1, 2026	keep	
+share	a line describing the thing	yes	2	2	95%	5 of 6	4	4	present	No public creator description was added.	add	only the empty line
+share	counts (views, likes, followers)	no	2	2	77%	4 of 6	3	4	present	12 views; 0 comments	keep	
+share	reactions or rating	no	2	2	77%	4 of 6	3	4	present	vote and six reaction words	keep	
+share	comments or reviews	no	2	2	73%	3 of 6	3	4	present	Comments; No comments yet.	none	on no list: agrees; keep line omits it
+share	a button to make your own	yes	0	1	0%	0 of 5	0	3	present	Forge your own	cut	bears on a generator: weigh, do not count alone
+share	share or embed act	yes	1	1	44%	2 of 5	1	3	present	Share	none	on no list: agrees; keep line omits it
+share	report act	no	0	0	40%	1 of 4	1	2	present	Report	none	on no list: no class 1 page looked
+share	says who can see it	no	0	0	0%	0 of 4	0	2	present	This link is private; the town is not listed in the gallery through it. (53)	cut	
+share	export, print or download	yes	0	0	18%	2 of 5	0	2	absent		left-out	
+share	facts as label and value near the top	yes	2	2	73%	3 of 6	3	4	present	Town / 2.4k Population / Riverside	keep	
+share	way back to the list	yes	2	2	73%	3 of 6	3	4	present	Back to gallery	keep	
+share	prompt to sign up or in	yes	0	0	80%	2 of 4	2	2	present	Sign in to comment.	none	on no list: no class 1 page looked
+share	tags or kind chips (added while reading)	no	0	0	50%	2 of 4	1	2	present	Disease Outbreak	cut	
+map	map titled with the world's or town's name	yes	0	0	60%	2 of 3	1	2	absent		add	ALL SETTLEMENTS heads the list
+map	scale with units	yes	0	0	80%	2 of 3	2	2	not seen		none	not seen: terrain did not draw; on no list: ours not seen
+map	compass	no	0	0	40%	1 of 3	1	2	not seen		none	not seen; on no list: ours not seen
+map	legend in words	yes	0	0	0%	0 of 3	0	2	present	Legend	cut	
+map	place names on the map	yes	0	0	100%	3 of 3	2	2	not seen		none	not seen; on no list: ours not seen
+map	tools named in words	yes	0	0	80%	2 of 3	2	2	present	View; Terrain; Annotate; Routes	keep	
+map	help reachable on the map page	yes	0	0	40%	1 of 3	1	2	present	Help; ?	left-out	the ? mark is the owner's
+map	empty state that says how to start	yes	0	0	0%	0 of 3	0	2	present	Start a campaign to place settlements	cut	
+map	count of things placed	no	0	0	20%	1 of 3	0	2	absent		none	on no list: both leave it unsaid
+map	search for places	yes	0	0	40%	1 of 3	1	2	present	Search…	left-out	
+map	save or export	yes	0	0	80%	2 of 3	2	2	absent		add	More menu not opened
+
+# Block 2: Table E rows. devices_in = opening/heading/button-or-label, 1 = a device there.
+page_kind	page	class	weight_x_relevance	words	first_screen_chars	opening_words	points	words_per_point	devices	device_in_opening	device_in_heading	device_in_button_or_label	working_plain	working_dressed
+creator	ours (house/03)	ours	0	207	1055	9	10	21	6	1	1	1	5	1
+creator	ours Basic (house/05)	ours	0	274	811	3	11	25	4	0	1	1	12	1
+creator	D&D Beyond (official-a/43, 56)	1a	2	245	488	5	7	35	5	1	1	1	3	0
+creator	Roll20 (official-a/47)	1a	2	490	326	3	9	54	3	0	1	0	12	0
+creator	donjon (makers/02)	2	2	427	645	3	16	27	1	0	0	0	13	0
+creator	Azgaar (makers/23)	2	2	868	2559	5	30	29	0	0	0	0	30	0
+creator	Watabou (makers/14)	2	2	0 measured	0	none	10	not measured	2	0	0	1	7	2
+creator	Fantasy Town Generator (makers/32)	3	1	209	638	3	19	11	0	0	0	0	18	0
+creator	Eigengrau (second/22)	3	1	345	474	4	25	14	3	0	0	1	4	10
+creator	Chartopia (second/02, 03)	3	1	412	2651	4	6	69	1	0	1	0	5	0
+creator	Orani (makers/95)	3	0.5	189	681	2	17	11	2	0	0	1	15	1
+output	ours (house/08)	ours	0	525	1469	8	22	24	10	0	1	1	14	2
+output	D&D Beyond (official-a/04)	1a	2	1396	1971	1	16	87	1	0	0	0	6	0
+output	Roll20 (official-a/21)	1a	2	343	1006	4	14	24	2	0	1	0	8	0
+output	donjon (makers/02, 06)	2	2	448	645	3	16	28	2	0	0	0	13	0
+output	Kanka (worlds/58)	2	2	151	941	2	6	25	0	0	0	0	10	0
+output	Watabou (makers/14, 15)	2	2	0 measured	0	1	4	not measured	1	0	0	1	0	0
+output	Azgaar (makers/23, 24)	2	1	160	979	none	8	20	0	0	0	0	8	0
+output	Eigengrau (second/25)	3	1	335	1794	4	14	24	3	0	0	1	8	1
+output	Fantasy Town Generator (makers/34)	3	1	10	69	1	6	2	0	0	0	0	9	0
+output	Orani (makers/54)	3	0.5	107	683	1	11	10	2	0	0	1	6	3
+output	Chartopia (second/03)	3	0.5	602	3762	6	8	75	2	0	1	0	2	0
+library	ours (house/09)	ours	0	78	492	1	10	8	1	0	0	0	9	1
+library	ours anon (house/10)	ours	0	224	907	1	8	28	4	0	1	0	5	1
+share	ours (house/52)	ours	0	499	889	1	14	36	7	0	0	1	3	7
+share	ours party link (house/53)	ours	0	467	1496	1	9	52	0	0	0	0	2	0
+share	Kanka (worlds/05)	2	2	867	2057	1	8	108	0	0	0	0	6	0
+share	StartPlaying (second/83)	2	2	1508	713	7	20	75	1	1	0	0	9	0
+share	The Homebrewery (second/45)	3	0.5	246	1372	6	6	41	1	1	0	0	8	0
+share	Chartopia (second/09)	3	0.5	332	1010	6	24	14	0	0	0	0	22	0
+map	ours (house/11)	ours	0	237	1322	5	14	17	3	0	1	0	12	1
+map	Kanka (worlds/59)	2	1	23	61	1	3	8	0	0	0	0	0	0
+map	Azgaar (makers/23)	2	2	868	2559	none	30	29	0	0	0	0	30	0
+map	Watabou (makers/14)	2	2	0 measured	0	1	4	not measured	1	0	0	1	7	2
+# On the lead's rulings (2026-12-06). Block 1: creator "prose about the tool" note now gives the lead's reason; output row 20 restated as "the title carries more than the name (kind, figures)" (old: title is the name alone, yes, 4 of 4, 90%, 12 of 14, 5 of 6, absent; new: no, 0 of 4, 10%, 2 of 14, 1 of 6, present); 24 empty list cells filled from the .md lists ("none" with a reason where the .md puts the topic on no list; the 8 library rows: no peer page read); share: StartPlaying relevance 0.5 to 1, all 16 rows moved in weighted share or same job (old and new in share.md's foot). Block 2: creator ours (house/03) working words 2/4 to 5/1; share StartPlaying weight x relevance 1 to 2.

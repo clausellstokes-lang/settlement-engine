@@ -1,0 +1,120 @@
+# words-by-page, group "standing" (about, legal, error, other). Sources: tables/site-weights.tsv; tables/anatomy-pages.tsv; <bucket>/anatomy.jsonl and manifest.tsv; the pictures in each bucket; CHAIR-VIEWING-NOTES.md; reading/R5b section 3; our page text from house/dist/assets. Block 1: every Table B row. Block 2: every Table E row. Shares as in tables/cross/README.md. Written 2026-12-06.
+page_kind	topic	default_would_add	class1_present	class1_looked	weighted_share	all_share	samejob_present	samejob_looked	ours	ours_words	list	note
+about	The maker named	yes	1	1	82%	78%	0	0	absent	Built and run by one person.	add	whether to name himself is the owner's
+about	When it began	yes	1	1	60%	50%	0	0	absent		add	
+about	A story of how it began	yes	1	1	60%	50%	0	0	absent		add	
+about	Why it exists, the problem it answers	yes	1	1	67%	62%	0	0	present	What if the town remembered?	keep	
+about	The team with roles	yes	1	1	65%	56%	0	0	absent	one person	not-ours	one person runs it
+about	Photographs of the makers	yes	0	1	40%	38%	0	0	absent		left-out	
+about	Promises or principles	yes	1	1	47%	38%	0	0	present	The covenant	keep	
+about	How the product works	no	0	1	20%	25%	0	0	present	One tick, in dependency order	cut	about 690 words in nine parts
+about	Counts of users or things made	yes	0	1	13%	12%	0	0	absent		left-out	
+about	A way to write, in the page body	yes	1	1	46%	43%	0	0	present	footer only: Feedback & support	keep	moved from add: the footer counts
+about	A main button to the product	yes	1	1	47%	38%	0	0	present	Forge this exact town	keep	
+about	Community or contributors thanked	no	1	1	67%	62%	0	0	present	These are ours. (First Hundred)	keep	
+about	A comparison with rivals	no	0	1	0%	0%	0	0	present	How SettlementForge compares	cut	rivals compared on pages of their own elsewhere
+about	How it is paid for, or independence	no	0	1	33%	38%	0	0	present	The economics that keep that promise keepable are laid out plainly	cut	one line of 22 words
+about	Hiring	no	0	1	13%	12%	0	0	absent		not-ours	one person
+about	A light personal touch on the team (added while reading)	no	0	1	40%	38%	0	0	absent		keep	both leave it out
+about	What comes next (added while reading)	no	0	1	46%	43%	0	0	absent	separate Roadmap page	keep	
+error	Says plainly the page is not there	yes	5	5	88%	84%	0	0	absent		add	no notice at all; known fault
+error	Shows the number 404	yes	4	5	70%	71%	0	0	absent		add	R5b lists 404 to leave out
+error	An apology	yes	1	5	13%	11%	0	0	absent		left-out	
+error	A joke in the game's or product's voice	yes	4	6	54%	47%	0	0	absent		add	R5b lists puns in error text to leave out
+error	Prints the address that failed	no	1	4	11%	12%	0	0	absent		keep	
+error	A link home in the notice	yes	4	6	53%	55%	0	0	absent		add	
+error	A search box on the page	yes	1	5	24%	22%	0	0	absent		left-out	
+error	Site menu kept	yes	3	5	55%	50%	0	0	present	the Create page menu	keep	
+error	A way to report the broken link	yes	0	4	9%	12%	0	0	present	footer only: Feedback & support, on the Create page it lands on	left-out	
+error	A picture	yes	4	6	51%	47%	0	0	present	the Create page pictures	keep	not a notice picture
+error	Lands silently on another page	no	1	7	10%	9%	0	0	present	lands on Create	cut	the fault itself; Paizo and Nexus do the same
+error	Puts the fault on the visitor	no	1	4	11%	6%	0	0	absent		keep	
+error	Host's or framework's stock page (added while reading)	no	0	6	24%	32%	0	0	absent		keep	
+legal	T: plain summary at the top	yes	1	3	50%	40%	1	1	absent		add	
+legal	T: date last changed or in force	yes	2	2	100%	100%	0	0	present	Last updated 2026-08-02	keep	only site writing year-month-day
+legal	T: version number (added while reading)	no	1	2	30%	25%	0	0	present	v2	cut	weigh; Foundry also
+legal	T: contents list	yes	0	2	0%	0%	0	0	absent		left-out	
+legal	T: headings in capitals	no	1	2	60%	50%	0	0	absent		keep	R5b: no all-capital text
+legal	T: what the service is	yes	2	2	100%	100%	0	0	present	The service	keep	
+legal	T: accounts	yes	1	1	100%	100%	0	0	present	Your account	keep	
+legal	T: age or legal capacity	no	0	0	100%	100%	0	0	absent		add	topic only
+legal	T: acceptable use, what is forbidden	yes	1	1	100%	100%	0	0	present	Acceptable use	keep	
+legal	T: who owns what the user makes	yes	1	1	100%	100%	0	0	present	Your content	keep	
+legal	T: licence to use the service or software	no	2	2	100%	100%	0	0	absent		add	topic only
+legal	T: payments and refunds	yes	2	2	92%	67%	1	1	present	Refunds and cancellation	keep	
+legal	T: ending an account by the site	no	1	1	100%	100%	0	0	absent		add	topic only
+legal	T: changes to the terms	yes	0	0	100%	100%	0	0	present	Availability and changes	keep	
+legal	T: no warranty	no	1	1	100%	100%	0	0	present	without warranties of any kind	keep	
+legal	T: limit of liability	no	0	0	100%	100%	0	0	present	Disclaimer and liability	keep	
+legal	T: indemnity	no	0	0	100%	100%	0	0	absent		add	topic only
+legal	T: disputes and which law governs	no	0	0	100%	100%	0	0	absent		add	topic only
+legal	T: copyright complaints	no	0	0	100%	100%	0	0	absent		add	topic only
+legal	T: events beyond control	no	0	0	100%	100%	0	0	absent		add	topic only
+legal	T: links to other sites	no	0	0	100%	100%	0	0	absent		add	topic only
+legal	T: who to write to	yes	0	0	100%	100%	0	0	present	our support inbox	keep	
+legal	P: plain summary at the top	yes	1	2	63%	60%	1	2	absent	one subline	add	
+legal	P: date last changed or in force	yes	1	1	100%	100%	1	1	present	Last updated 2026-08-02	keep	
+legal	P: contents list	yes	0	1	18%	25%	0	1	absent		left-out	
+legal	P: what is collected	yes	1	1	100%	100%	1	1	present	What we collect	keep	
+legal	P: what is never collected	no	0	1	36%	50%	0	1	present	What we never collect	cut	weigh; Obsidian and LegendKeeper also
+legal	P: how it is used	yes	1	1	100%	100%	1	1	present	inside What we collect	keep	
+legal	P: who it is shared with, by name or kind	yes	1	1	100%	100%	1	1	present	processed by Stripe	keep	
+legal	P: a statement on selling data	no	0	0	100%	100%	0	0	present	We do not sell your personal data	keep	
+legal	P: cookies and local storage	yes	1	1	100%	100%	1	1	present	Cookies and local storage	keep	
+legal	P: analytics	no	0	0	100%	100%	0	0	present	cookieless usage signals	keep	
+legal	P: how long it is kept	yes	0	0	100%	100%	0	0	present	three-month retention window	keep	
+legal	P: how it is kept safe	yes	0	0	100%	100%	0	0	absent		add	topic only
+legal	P: the user's rights and controls	yes	1	1	100%	100%	1	1	present	Your consent and control	keep	
+legal	P: deleting data	yes	0	0	100%	100%	0	0	present	Deleting your data	keep	
+legal	P: children	no	1	1	100%	100%	1	1	absent		add	topic only
+legal	P: transfers abroad	no	0	0	100%	100%	0	0	absent		add	topic only
+legal	P: notice of a breach	no	0	0	100%	100%	0	0	absent		add	topic only
+legal	P: changes to the policy	yes	1	1	100%	100%	1	1	present	Changes	keep	
+legal	P: who to write to	yes	1	1	100%	100%	1	1	present	our support inbox	keep	
+roadmap and change log	Dated entries	yes	3	3	100%	100%	2	2	absent	no change log	add	
+roadmap and change log	A label for each entry's kind	yes	3	3	90%	67%	2	2	absent		add	
+roadmap and change log	Version numbers	yes	1	1	90%	75%	1	1	absent		add	
+roadmap and change log	Plans grouped by status	yes	1	2	38%	40%	0	1	present	Available now / Building / Exploring	keep	
+roadmap and change log	Dates promised for plans	no	0	1	0%	0%	0	1	absent	no promised dates	keep	
+roadmap and change log	A line saying what the page is not	no	1	2	44%	20%	1	2	present	Honest status, no promised dates.	keep	Roll20 same job
+roadmap and change log	Who writes it	no	1	2	38%	60%	0	1	absent		keep	split
+roadmap and change log	A search box	no	2	2	69%	40%	1	1	absent		add	with a change log
+roadmap and change log	A way to ask for a feature or give feedback	yes	1	2	38%	40%	0	1	present	footer only: Feedback & support	left-out	split
+roadmap and change log	Roadmap and change log linked	yes	1	2	38%	40%	0	1	absent	no change log	add	
+roadmap and change log	A way to follow (RSS, social)	yes	0	1	30%	50%	0	1	absent		left-out	
+roadmap and change log	A short lead per entry	yes	1	2	46%	60%	0	1	present	one line per item	keep	
+roadmap and change log	Older entries split by version, year or page	no	2	3	80%	60%	2	2	absent		add	with a change log
+roadmap and change log	A button to the product	yes	0	1	0%	0%	0	1	present	Forge a settlement	cut	
+
+page_kind	site	class	words	first_screen_chars	opening_words	points	words_per_point	devices	device_in_opening	device_in_heading	device_in_button_or_label	working_plain	working_dressed	how_read
+about	ours What this Is	house	2896	1374	10	27	97	20	yes	yes	yes	2	5	record, picture, page text
+about	ours Founders Hall	house	227	1235	3	6	38	4	no	no	yes	1	1	record and picture
+about	Kanka	2	720	428	8	8	90	5	no	no	yes	3	2	record and picture
+about	Obsidian	2	395	769	1	7	56	6	no	yes	yes	1	0	record and picture
+about	StartPlaying	2	1040	182	2	8	130	5	no	yes	no	2	0	picture to 2600 px
+about	Chartopia	3	669	2008	1	11	61	11	no	yes	no	0	0	record and picture
+about	Watabou	2	180	428	4	12	15	0	no	no	no	1	0	record and picture
+error	D&D Beyond	1a	391	1278	3	2	20	3	no	no	no	0	0	record and picture
+error	Roll20	1a	233	1481	3	2	10	0	no	no	no	0	0	record and picture
+error	Foundry	1b	128	818	3	3	13	4	no	yes	yes	0	1	record and picture
+error	Inkarnate	1b	79	408	1	2	4.5	0	no	no	no	1	0	record and picture
+error	Archives of Nethys	2	25	124	3	2	10	1	no	no	no	1	0	record and picture
+error	Obsidian	2	87	246	5	4	8	1	yes	yes	no	2	0	record and picture
+error	StartPlaying	2	70	339	4	2	15	2	yes	yes	no	1	0	record and picture
+error	Chartopia	3	11	69	1	3	4	1	no	no	no	2	0	record and picture
+legal	ours Terms	house	1077	2410	3	11	98	2	no	yes	no	1	0	record and picture
+legal	ours Privacy	house	887	2889	2	9	99	2	no	yes	no	1	0	record and picture
+legal	D&D Beyond	1a	9065	3406	5	not countable	not countable	1	no	no	no	0	0	picture top only
+legal	Paizo	1b	2613	3128	4	9	290	0	no	no	no	1	0	headings and picture top
+legal	Foundry	1b	1164	3483	2	14	83	0	no	no	no	0	0	headings and picture to 1250 px
+legal	Kanka	2	1602	1129	3	11	146	0	no	no	no	0	0	headings and picture top
+legal	LegendKeeper	2	1125	1045	2	14	80	0	no	no	no	2	0	headings and picture top
+legal	Obsidian	2	2260	984	1	19	119	0	no	no	no	0	0	headings and picture top
+legal	Chartopia	3	1264	1717	3	18	70	1	no	no	no	0	0	headings and picture top
+roadmap and change log	ours Roadmap	house	343	1613	5	10	34	9	yes	yes	yes	3	1	record and picture
+roadmap and change log	Foundry	1b	824	820	2	40	20	0	no	no	no	7	0	picture top
+roadmap and change log	Obsidian roadmap	2	1468	580	1	36	40	1	no	no	no	3	0	picture to 6000 px
+roadmap and change log	Obsidian changelog	2	8685	708	1	many	not countable	1	no	no	yes	plain	0	picture to 6000 px
+roadmap and change log	The Homebrewery	3	not counted	763	1	many	not countable	0	no	no	no	plain	0	picture
+roadmap and change log	Orani	3	923	1285	1	9	100	2	no	yes	no	1	0	picture top
+# On the lead's rulings (2026-12-06). Footer links count as present, footer only, for a contact topic: about "A way to write, in the page body" ours absent to present, list add to keep; roadmap "A way to ask for a feature or give feedback" ours absent to present, list stays left-out; error "A way to report the broken link" ours absent to present, list stays left-out.

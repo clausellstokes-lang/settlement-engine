@@ -1,0 +1,93 @@
+# Sources: tables/anatomy-pages.tsv (page_type help, reference, browse); <bucket>/anatomy.jsonl and manifest.tsv; the pictures read under /tmp/claude-0/s/272501939186/scratchpad/words/looking-up/; added/32 and 34 (Obsidian help); CHAIR-VIEWING-NOTES.md lines 70-80, 112-117, 196, 240, 244, 256-261, 267-274 (lead's notes); tables/site-weights.tsv for class, weight and same job; reading/R5b section 3 and R6 sections 5-7 for the topic lists. Weighted share = sum of weight x relevance where present over the same sum where looked; not seen and no such page are left out. Block 1 is Table B of help.md, reference.md, browse.md; block 2 is Table E.
+page_kind	topic	default_would_add	class1_present	class1_looked	weighted_share	all_share	samejob_present	samejob_looked	ours	ours_words	list	note
+help	opening line asks how it can help	yes	5	7	47%	40%	0	1	absent	absent; h1 "The Keeper's Handbook"	not-ours	unlike things: the Guide is one manual page, theirs are help fronts; same job: Obsidian alone
+help	a line under the heading saying what the pages hold	yes	2	3	65%	62%	1	1	present	"How to keep a world, day to day: the plain working of the engine."	keep	same job: Obsidian alone
+help	search box	yes	7	7	95%	93%	1	1	absent	absent on the Guide; the Compendium has "Search the whole Compendium…"	add	bears: about 2,400 words and over 60 named items on one page; same job: Obsidian alone
+help	topics grouped in named sections or cards	yes	7	7	94%	92%	1	1	present	five cards: Quick Start, Power User, The Living World, Reference, Frequently asked questions	keep	same job: Obsidian alone
+help	count of articles per topic	no	5	6	67%	60%	0	0	absent	absent	not-ours	one page; a count per topic serves a centre of many articles; same job: Obsidian alone
+help	start-here group placed first	yes	3	6	61%	64%	1	1	present	"Quick Start" first, "First settlement in 60 seconds"	keep	class 1 split 3 of 6; same job: Obsidian alone
+help	questions list, questions as headings	yes	6	6	96%	91%	0	0	present	six questions, folded, set in capitals ("CAN I CANCEL MY SUBSCRIPTION?")	keep	ours fold the answers; see Table C; same job: Obsidian alone
+help	titles as tasks (create, managing, how to)	yes	4	5	74%	70%	1	1	present	"Linking Settlements as Neighbours", "Managing Saved Settlements & Campaigns"	keep	same job: Obsidian alone
+help	titles as plain nouns	no	6	6	94%	92%	1	1	present	"Reference", "Navigation", "World Map"	keep	same job: Obsidian alone
+help	a way to write to someone	yes	6	6	97%	92%	0	0	present	"Still stuck? Reach Customer Support from your Account page."; footer "Feedback & support"	keep	ours points away to another page; same job: Obsidian alone
+help	account, billing and plans topic	yes	5	5	100%	100%	1	1	present	"Three rungs, one engine"; FAQ on cancelling and refunds	keep	same job: Obsidian alone
+help	troubleshooting topic	yes	3	4	60%	50%	0	0	absent	absent	add	bears: export, saving and sign-in are where a generator's users get stuck; the FAQ has no fault question; same job: Obsidian alone
+help	change log or updates reached from help	no	2	4	55%	50%	0	0	absent	absent; the site has a roadmap and no change log	not-ours	a missing kind of page, not a missing line; same job: Obsidian alone
+help	status page or reply-time notice	no	1	4	30%	25%	0	0	absent	absent	keep	ours and the large sites agree; same job: Obsidian alone
+help	date the page was updated	yes	4	4	74%	57%	0	0	absent	absent	add	bears: the Guide names prices ($2.99) and features that change; same job: Obsidian alone
+help	"was this helpful?"	yes	3	4	58%	50%	0	0	absent	absent	add	weak: 3 of 4 class 1 seen; cheap to carry; same job: Obsidian alone
+help	contents list on a long page	yes	4	5	68%	60%	1	1	present	the five cards at the top act as contents	keep	they scroll away; see the side list row; same job: Obsidian alone
+help	numbered steps	yes	1	2	44%	29%	1	1	present	six numbered steps under "First settlement in 60 seconds"	left-out	ours carries it; class 1 1 of 2 seen; Obsidian (same job) carries it; same job: Obsidian alone
+help	pictures of the product or its output	yes	2	4	50%	44%	1	1	present	the painted "Settlement Progression" chart; a sample pantheon	keep	class 1 split 2 of 4; same job carries it; same job: Obsidian alone
+help	video	no	1	5	17%	11%	0	0	absent	absent	keep	agree; same job: Obsidian alone
+help	plans or prices sold on the help page	no	1	4	15%	12%	0	0	present	"Three rungs, one engine": three tiers, $2.99, three buttons	cut	class 1 1 of 4 (Inkarnate's FAQ ends in its plan table); same job: Obsidian alone
+help	chat bubble	no	2	6	26%	20%	0	0	absent	absent	keep	agree; a floating feedback button is ours, not a chat; same job: Obsidian alone
+help	link to a community (forum, Discord)	no	2	4	74%	80%	0	0	absent	absent	not-ours	the inventory names no forum or Discord of ours; same job: Obsidian alone
+help	how the thing works underneath	no	1	3	38%	43%	0	0	present	"Why it works this way" box, about 180 words	cut	class 1 1 of 3 (Foundry FAQ); FTG, Watabou carry it; same job: Obsidian alone
+help	glossary of terms	no	1	3	35%	25%	1	1	absent	absent	keep	agree with class 1; Obsidian (same job) has a Glossary; same job: Obsidian alone
+help	tour of the product part by part	yes	2	3	76%	78%	1	1	present	"Settlement Detail Tabs: Summary", "Systems", "World", "Notes"	keep	same job: Obsidian alone
+help	topic list kept at the side (added while reading)	added	4	6	61%	55%	1	1	absent	absent	add	bears: about 2,400 words, five sections; added while reading; same job: Obsidian alone
+reference	title is a plain noun naming the thing	yes	3	3	100%	100%	3	3	present	"Institutions", "Tiers & Routes"	keep	
+reference	path showing where the entry sits	yes	2	3	87%	80%	3	3	present	eyebrow "COMPENDIUM" and "Back" (one step only)	keep	theirs give two to six steps
+reference	source book or edition cited	no	1	3	52%	60%	2	3	absent	absent	not-ours	our rules come from our own engine, not a book
+reference	opening line says what the page covers	yes	3	3	100%	100%	3	3	present	"Every institution the simulator can generate, and what selects it." (house/13); none under "Tiers & Routes" (house/14)	keep	
+reference	a narrative or in-world sentence	no	1	3	35%	40%	1	3	present	"The whole settlement smells of fresh sawdust and pine resin." (house/13 card)	cut	same job 1 of 3; the owner's new goal weighs for it
+reference	contents list on the page	yes	2	3	63%	50%	1	2	absent	absent	add	bears: a section page of 282 entries (house/13); Roll20 and D&D Beyond carry it
+reference	search box	yes	2	3	88%	83%	3	3	present	"Search..."; "Search the whole Compendium…"	keep	
+reference	cross-references linked in the text	yes	2	3	87%	80%	3	3	absent	absent: "Flows into: Honey and beeswax" is plain text	add	same job 3 of 3
+reference	facts as label and value	yes	0	3	35%	40%	2	3	present	"Size: Thorp", "Priority slider: Economy", "Backing: Noble, Government"	left-out	same job 2 of 3 carry it; ours carries it already and it stays
+reference	tags or trait chips	no	0	3	35%	40%	2	3	present	"ECONOMY", "CORE"	cut	same job 2 of 3 carry it; weigh against cutting
+reference	tables	yes	1	3	35%	40%	1	3	present	tier, route, threat and terrain rows (house/14)	cut	same job 1 of 3; the rows are the page
+reference	worked examples ("for example")	no	1	3	42%	50%	1	2	absent	absent	add	bears: a slider's effect is easier read in one example; same job 1 of 2
+reference	what the thing does in play	yes	1	3	52%	60%	2	3	present	"Monsters are rumor. Civilian institutions dominate and the militia is law enforcement."	keep	
+reference	figures with units	yes	1	3	52%	60%	2	3	present	"5–30 pop.", "15,000+ pop."	keep	
+reference	count of entries	no	0	3	0%	0%	0	2	present	"282 institutions"; tile counts 6, 30, 282, 158	cut	no peer seen counts entries
+reference	previous and next links	no	0	3	21%	25%	1	2	absent	absent	keep	agree
+reference	picture of the thing	no	2	3	65%	60%	2	3	present	painted tiles on the hub (house/12); none on entries	keep	
+reference	selling or sign-up on the page	no	1	3	35%	40%	1	3	present	"My Custom Content" "Available at launch"; "See Cartographer" (house/15)	cut	
+reference	edition or version choice	no	1	3	35%	40%	1	3	absent	absent	keep	agree
+reference	index of all entries	yes	3	3	100%	100%	3	3	present	twelve tiles and "A–Z Index" (house/12)	keep	
+browse	a line of introduction	yes	4	4	89%	83%	0	1	present	"Settlements other DMs have shared. Browse for inspiration; click a tile to read the full dossier."	keep	
+browse	search box	yes	5	5	94%	92%	2	2	present	"Search settlements"	keep	
+browse	named filters	yes	6	6	100%	100%	2	2	present	TIER, TERRAIN, MAGIC, CULTURE, PROSPERITY, SURFACE	keep	
+browse	applied filters shown, with a way to clear them	yes	2	3	64%	60%	0	1	absent	absent: no "clear" seen with 35 values	add	bears: six groups of chips; same job 0 of 1 (Chartopia)
+browse	sort choice	yes	5	6	82%	78%	1	2	present	"Most relevant" and nine more	keep	
+browse	count of results or pages	yes	3	4	70%	71%	0	1	present	"6 public settlements"	keep	
+browse	tabs or tiles by kind of thing	no	5	5	92%	86%	2	2	present	"Settlements", "Maps", "Campaigns"	keep	
+browse	card names the maker	yes	3	5	68%	67%	2	2	absent	absent: no maker on the card	add	same job 2 of 2 (World Anvil "by <author>", Chartopia "added by …")
+browse	card says kind, size or type	yes	4	5	79%	71%	1	2	present	"Town / 2.4k Pop / River" and three tags	keep	
+browse	card carries a one-line description	yes	0	4	12%	20%	1	1	absent	absent	left-out	agree with class 1; Chartopia alone carries it
+browse	card shows votes, views or likes	no	0	4	22%	33%	1	1	present	"0 votes" (twice a card), "12 views 0 comments"	cut	same job 1 of 1 (Chartopia hearts); weigh
+browse	card shows a date	no	0	4	11%	17%	0	1	present	"Nov 1, 2026"	cut	
+browse	price on the card	no	4	5	74%	67%	0	1	absent	absent	not-ours	ours sells nothing in the gallery
+browse	an act on each card (share, add, roll, follow)	no	2	4	65%	71%	1	1	present	"Share"	keep	
+browse	featured or spotlight band	yes	4	6	76%	73%	1	2	absent	absent as a band; a "Featured only" box exists	add	same job 1 of 2 (World Anvil "Featured" tab)
+browse	button to make your own	yes	1	4	25%	20%	0	1	present	"Forge your own" (twice when empty)	cut	D&D Beyond (1a) carries it; default would add
+browse	pages or "load more"	yes	3	4	83%	83%	1	1	absent	absent	add	bears once there is more than a page; same job 1 of 1
+browse	links to other collections	no	4	4	78%	67%	0	1	present	"MORE COLLECTIONS": "Plains Settlements" and 13 more (house/55)	keep	
+browse	words for an empty result	yes	0	0	none looked	none looked	0	0	present	"Be the first to publish one. Every shared dossier becomes a permanent page anyone can find." (house/17)	keep	no peer empty state was captured
+
+# Block 2: Table E, economy and craft, one row for each site read by picture. words and first_screen_chars from the record; points and devices counted from the picture.
+page_kind	site	class	capture	words	first_screen_chars	opening_words	points	words_per_point	devices	stock_devices	device_in_opening	device_in_heading	device_in_button_or_label	working_plain	working_dressed	note
+help	OURS SettlementForge	house	house/35	2543	3863	3	about 84	30	16	5	yes	yes	yes	4	4	record count includes the six folded answers
+help	Paizo	1b	official-b/58	361	831	3	about 48	7.5	1	0	no	yes	no	3	0	
+help	Foundry VTT	1b	official-a/30	301	883	2	about 75	4	0	0	no	no	no	3	0	FAQ official-a/34 also read
+help	Inkarnate	1b	makers/93	182	989	5	about 24	7.6	1	0	yes	no	no	6	0	FAQ makers/44 also read
+help	Kanka	2	worlds/09	366	321	3	about 39	9.4	1	0	no	yes	no	5	0	
+help	Campfire	2	worlds/43	808	301	3	about 75	10.8	1	0	no	yes	no	6	0	
+help	Watabou	2	makers/18	296	1160	1	about 9	33	2	0	no	yes	no	0	0	
+help	Obsidian	2	added/32	315	1320	2	not counted	not counted	1 on the first screen	0	no	no	no	2	0	same job; text scrolls in its own pane: first screen and record only; article added/34 read the same way
+help	Fantasy Town Generator	3	makers/90	84	519	1	about 7	12	1	1	yes	no	no	2	0	article makers/91 also read
+reference	OURS SettlementForge	house	house/14	325	1046	3	about 25	13	2	0	no	no	no	10	3	house/12 and house/13 also read
+reference	D&D Beyond	1a	official-a/03	1412	1967	4	about 330	4.3	1	1	no	no	no	3	0	an index page
+reference	Roll20	1a	official-a/22	7386	35024	1	about 60	123	6	0	no	no	no	3	0	first two bands of 6,000 px read
+reference	Paizo	1b	official-b/21	2014	4784	5	about 14	144	1	1	no	no	no	1	0	a downloads list; descriptions folded
+reference	Archives of Nethys	2	official-b/02	2312	3957	2	about 23	100	0	0	no	no	no	8	0	same job
+reference	Demiplane Nexus	2	official-b/38	2869	429	1	not counted	not counted	2 on the first screen	0	no	no	no	2	0	same job; picture holds the first screen only
+browse	OURS SettlementForge	house	house/51	224	892	1	about 20	11	1	0	no	no	yes	12	3	house/17 and house/55 also read
+browse	D&D Beyond	1a	official-a/12	530	1732	1	about 16	33	0	0	no	no	no	16	0	official-a/44 also read
+browse	Roll20	1a	official-a/45	1849	855	3	about 62	30	2	1	yes	no	no	4	0	
+browse	Paizo	1b	official-b/53	493	1535	7	about 24	20	3	2	no	no	no	5	0	
+browse	Foundry VTT	1b	official-a/31	787	764	4	about 225	3.5	0	0	no	no	no	3	0	
+browse	Chartopia	3	second/04	395	809	2	about 40	10	2	0	no	no	no	2	0	same job
+# On the lead's rulings (2026-12-06). Block 1: reference "facts as label and value" list cut to left-out (ours carries it already and it stays). Block 2: help ours devices 17 to 16, stock 6 to 5 (a row withdrawn on the lead's word). Browse: StartPlaying relevance set to 1; no row moves (see browse.md's foot).

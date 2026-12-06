@@ -953,3 +953,28 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
   section list's forms (the desk mark, the phone form, the label "Jump to", which tabs print it); the one quote
   form in the look; the ORDER OF RELEASE of W-21 (i); V-BAR's sentence on the share screen; the one migration
   question on powers, when the veil seat's particulars are read; the old save shape's two further gaps.
+
+### The sixth round, continued (07:13 UTC on 2026-12-06)
+
+- **W-27 THE WORD TABLES ARE VERIFIED AND FILED** (`site-look-research/tables/cross/words-by-page/`: a digest, 18
+  files by kind of page, 4 tables). The checker applied the chair's eighteen rulings and re-ran its test: every topic
+  row still rebuilds from the sites each file lists. Figures that moved: Prices can go about 95 words (13%), its third
+  card "Surveyor" now counted; the sign-in family 15 of 193 (8%); Create's first screen 10 (5%), read once for both
+  files; the Realm 30; Account given page by page (121, 322, 210 words); sixteen shares on the shared page when
+  StartPlaying counted in full; the Guide's devices 16. Four plain defects more confirmed by picture or record. RULED
+  AFTER ITS PASS: the six words that set up the contrast in Create's opening are a device, the owner's to keep or cut
+  (can go 10, or 16 without it). Three names of private persons quoted from other sites' pages were taken out before
+  filing. The folder names the closed subject nowhere.
+- **W-28 TWO COUNTS OF THE OTHER SITES' WORDS, NOT TO BE MIXED.** The roadmap's budgets use the machine count of every
+  captured page of a kind, each site once, the same counter that counted ours; the readers' digest gives their own
+  count of the pages they read. They differ for six kinds (Prices 564 and 609; sign-up 279 and 114; browse 1,150 and
+  659; help 377 and 301; a bad address 233 and 181; the made thing 1,396 and 870). Both files now say so. What goes
+  to the owner uses the machine count, like for like with ours.
+- **W-29 THE ROADMAP'S WORD FIGURES READ AGAIN AGAINST THE VERIFIED TABLES:** 36 figures corrected in the roadmap and
+  the sample plan, about 300 checked and left; the total that can go without losing a point is 1,579 words on the
+  pages read, legal text apart (1,590 with the party link), 1,010 of them on About and the Guide. One figure had no
+  source in the word tables and was recomputed by the chair from the measured captures: headings on class 1
+  reference pages, 24 at the median of three sites (24, 40, 1) against our 1. An add on About (a way to write, in the
+  body) is withdrawn: the footer gives it on every page. The draft holds no open place.
+- **W-30 "NO NOTE" SEEN BY THE CHAIR'S EYE at c7382471a4:** all 34 sample pages rendered at phone width; no look
+  page carries a note above its dossier; the forms printed below the pages stand; the index holds the 28 notes.
