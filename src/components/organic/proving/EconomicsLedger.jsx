@@ -283,7 +283,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
   const drawnFoodLine = drawnAtMount(FOOD_SECURITY_MOUNT, deskProse.foodSecurityRung);
   const drawnFoodGlance = drawnAtMount('economics.foodTile', deskProse.foodTile);
   const ordinary = econOrdinaryTimesLine(s, eco);
-  const off = revenuesOffTheLists(s);
+  // MIRROR ROWS (the chair's ruling, 2026-12-06): the strip below spells the live tab's own receiver, revenuesOffTheLists(s).
   const name = s?.name; const tier = s?.tier;
   const sh = v.shadow;
 
@@ -302,7 +302,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
               const shownDesc = incomeDescShown(s, src, ordinaryIncomeLineOf);
               return { name: <>{src.isCriminal && <><ClerksWord>Criminal</ClerksWord> </>}{incomeDisplayName(src)}</>, note: shownDesc || null, figure: String(src.percentage) };
             })}
-            closing={off.length > 0 ? <>Also earned, with no share recorded: {off.map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
+            closing={revenuesOffTheLists(s).length > 0 ? <>Also earned, with no share recorded: {revenuesOffTheLists(s).map((r, i) => <span key={r.text}>{i > 0 ? ' ' : ''}<strong>{r.text}</strong>, {r.desc}</span>)}</> : null} />
         </SectionFold>
       )}
       <LedgerLines mount="economics.commercialProfile" settlementName={name} tier={tier} rungs={[deskProse.incomeMix, deskProse.criminalLine, deskProse.incomeWeight, deskProse.criticalImport]} />

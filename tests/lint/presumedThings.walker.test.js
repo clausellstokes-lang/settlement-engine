@@ -436,6 +436,52 @@ describe('the register', () => {
     const rows = Object.entries(widened.arm1).flatMap(([f, rs]) => rs.flatMap((r) => rowKeys(f, r)));
     expect(rows.length).toBe(new Set(rows).size);
   });
+
+  /**
+   * MIRROR ROWS (the sixteenth chair's ruling of 2026-12-06 on DOSSIER-LOOK 3's STOP): the `after-base: look-twin` reason
+   * banks the proving twin's mirror of a row the live tab holds banked, and nothing else. A look-twin row stands only
+   * under the proving directory, only while its live twin (the files its own `PROVING_TWIN` names) holds the same row: an
+   * arm-1 row the same thing and hash under `family`, a strip row the same receiver under `not-a-draw`. Four rows at the
+   * ruling (three arm-1 rows of economicsView.js, one strip of EconomicsLedger.jsx); the count never rises. Red first on
+   * a planted row with no live counterpart.
+   */
+  test('⛔ MIRROR ROWS: every look-twin row has its live tab\'s own row beside it, and there are at most the ruled four', () => {
+    const LOOK_TWIN = 'after-base: look-twin';
+    const PROVING = 'src/components/organic/proving/';
+    /** the live files a proving file declares as its twin (its `PROVING_TWIN` literal), or none */
+    const twinsOf = (file) => {
+      if (!file.startsWith(PROVING)) return [];
+      let src; try { src = readFileSync(join(ROOT, file), 'utf8'); } catch { return []; }
+      const m = src.match(/export const PROVING_TWIN = Object\.freeze\(\[([^\]]*)\]\)/);
+      return m ? [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]) : [];
+    };
+    const hashes = (r) => [r[3]].flat();
+    /** @param {any} reg */
+    const orphans = (reg) => [
+      ...Object.entries(reg.arm1).flatMap(([f, rows]) => rows.filter((r) => r[1] === LOOK_TWIN)
+        .filter((r) => !twinsOf(f).some((lf) => (reg.arm1[lf] || []).some((x) => x[1] === 'family' && x[0] === r[0]
+          && JSON.stringify(hashes(x)) === JSON.stringify(hashes(r)))))
+        .map((r) => `arm1 ${f} ${r[0]} ${hashes(r).join(',')}`)),
+      ...(reg.strips || []).filter((s) => s[2] === LOOK_TWIN)
+        .filter((s) => !twinsOf(s[0]).some((lf) => reg.strips.some((x) => x[0] === lf && x[1] === s[1] && x[2] === 'not-a-draw')))
+        .map((s) => `strips ${s[0]} ${s[1]}`),
+    ];
+    const count = (reg) => Object.values(reg.arm1).flat().filter((r) => r[1] === LOOK_TWIN).length
+      + (reg.strips || []).filter((s) => s[2] === LOOK_TWIN).length;
+    expect(Object.hasOwn(widened.reasons, LOOK_TWIN)).toBe(true);
+    // the real register
+    expect(orphans(widened), 'a look-twin row mirrors a row its live tab holds banked; nothing else is banked under it').toEqual([]);
+    expect(count(widened)).toBeGreaterThan(0);
+    expect(count(widened)).toBeLessThanOrEqual(4);
+    // planted: a look-twin row whose live tab holds no such row, and a strip whose receiver the live tab does not bank
+    const V = `${PROVING}economicsView.js`, L = `${PROVING}EconomicsLedger.jsx`;
+    const planted = { arm1: { ...widened.arm1, [V]: [...(widened.arm1[V] || []), ['famineToCome', LOOK_TWIN, 'A planted line with no live row.', '0123456789abcdef']] },
+      strips: [...widened.strips, [L, 'plantedReceiver(s)', LOOK_TWIN]] };
+    expect(orphans(planted)).toEqual([`arm1 ${V} famineToCome 0123456789abcdef`, `strips ${L} plantedReceiver(s)`]);
+    expect(count(planted)).toBeGreaterThan(4);
+    // planted: a look-twin row outside the proving directory has no twin, so it is an orphan
+    expect(orphans({ arm1: { 'src/data/planted.js': [['famineToCome', LOOK_TWIN, 'x', 'cfea0dc4b97b3d2c']] }, strips: [] })).toEqual(['arm1 src/data/planted.js famineToCome cfea0dc4b97b3d2c']);
+  });
 });
 
 describe('ARM 1 — the source', () => {
