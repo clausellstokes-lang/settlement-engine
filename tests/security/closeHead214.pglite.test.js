@@ -143,7 +143,24 @@ async function bootWithTown(through) {
 
 it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the tie-role carry', () => {
   expect(HEAD, '214 on disk').toBeTruthy();
-  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(HEAD);
+  // SERVER-VEIL (217): the sanitizer's net-current definer is 217, which re-states 214's body with exactly two lines of
+  // its root changed (the hidden names by 216's helper, each leaf by the any-case text mask); every other line is 214's
+  const sanitizerOf = (f) => (/^create or replace function public\._gallery_sanitize_public_json\([\s\S]*?^\$\$;/m.exec(readFileSync(join(MIGRATIONS_DIR, f), 'utf8')) || [''])[0].split('\n');
+  const RESTATER = files.find((f) => f.startsWith('217_'));
+  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(RESTATER);
+  const [at214, at217] = [sanitizerOf(HEAD), sanitizerOf(RESTATER)];
+  expect(at214.length, 'anchored: 214 defines the body').toBeGreaterThan(300);
+  const kept = at217.filter((l) => at214.includes(l));
+  const added = at217.filter((l) => !at214.includes(l)).map((l) => l.trim());
+  expect(added).toEqual([
+    "-- 217 (SERVER-VEIL): the names by the one helper the log's mask reads (216's, re-created below: a row's `faction`,",
+    '-- else its `name`; a string that is not blank), so the record and the log mask the same names',
+    'hidden_names := public._gallery_hidden_power_names(value);',
+    '-- 217 (SERVER-VEIL): each name in ANY LETTER CASE, by the one text mask (_gallery_mask_text)',
+    'masked := public._gallery_mask_text(leaf_text, hidden_names);',
+  ]);
+  expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the two changes' old lines").toBe(12);
+  expect(kept.length).toBe(at217.length - added.length);
   expect(lastDefiner('_gallery_carry_tie_role')).toBe(HEAD);
   // master's 204 stands byte for byte under its own number
   expect(files.filter((f) => f.startsWith('204_'))).toEqual(['204_bare_user_edit_ledgers_public.sql']);
