@@ -754,3 +754,22 @@ chains in this container (4 cores), never of the live site. CONFIRMED = executed
 `_gallery_dm_full_json(jsonb)`, `_gallery_map_backdrop(jsonb)`, `_gallery_npc_key(jsonb)`: each a plain SQL function, immutable,
 not a definer; each body reads no table and calls only built-in functions (JSON operators and builders, coalesce, nullif,
 lower, trim, regexp_replace; one names a CTE over its argument, no table). EACH IS PURE: nothing changes.
+
+## SERVER-VEIL 8 PAUSED BY THE OWNER'S ORDER (relayed by the chair; written 2026-12-06 23:36 UTC). Runs killed; nothing started after.
+DONE AND PROVEN (CONFIRMED): step 3 (the comment, 0e9294d9f; the lint's arms; its plant; the tool's option, ab294e03b, shown)
+and step 5 (the three helpers are pure), both in the sections above.
+NOT FINISHED, NOTHING READ FROM THEM (each a run that was killed or not started):
+1. STEP 1 (L's byte identity, b76253a2a5 against the tip, both chains, the lane's 240 and the reader's 570) and STEP 2 (K's,
+   a8ed2e4f5e against the tip): of the 174 hash jobs, 21 ended (the tip, hosted defaults: the lane's 240 per record and at
+   full size, the reader's records 0..359 per record); none of b76253a2a5 or a8ed2e4f5e ran; NO COUNT IS RECORDED.
+2. STEP 4 (the medians after the cure; b76253a2a5's 570 roads left; the listing's measure): not started.
+3. STEP 6: `tests/lint` whole was started and killed (not read); `tests/security` whole not started; eslint on the touched
+   file (roads.mjs) ran clean in the commit hook.
+TO RESUME (the tools are committed under `measure/`, each names its scratch dir S at its head): `npm ci`; worktrees outside the
+tree: `git worktree add --detach $S/p0 b76253a2a5`, `$S/p1 a8ed2e4f5e`, `$S/tip <tip>`, each with `node_modules` linked;
+records: `node --import measure/env-register.mjs measure/gen-records.mjs $S/rec-lane lane` and `... $S/rec-reader reader`;
+then `sh measure/jobs.sh tip p0 p1` (3 at a time, each job bounded at an hour; a finished job is skipped on a rerun),
+`python3 measure/compare.py p0 tip` and `python3 measure/compare.py p1 tip` (same/differ per road, per chain, per set);
+then `sh measure/medians.sh` ALONE on a quiet machine (216 and the tip at 64; 216, the tip and b76253a2a5 at 570); then
+`sh scripts/gate-tail.sh npx vitest run tests/security` and `... tests/lint`. The tip's worktree may be 2690347eb: its
+catalogue equals the tip's (step 3).
