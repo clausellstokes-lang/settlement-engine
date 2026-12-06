@@ -1,0 +1,65 @@
+// RC11 generator (scratch only): births and campaigns on my own seeds, cached as JSON. Adapted from RC10's gen.
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../src/generators/generateSettlementPipeline.js';
+import { advanceCampaignWorld } from '../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../src/domain/region/index.js';
+export const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const OUT = process.env.RC11_OUT;
+const j = (v) => JSON.parse(JSON.stringify(v));
+export function birthPlan(perTier) {
+  const plan = [];
+  if (process.env.RC11_HPLAN) { for (const tier of TIERS.slice(1)) for (let i = 0; i < 16; i += 1) plan.push({ seed: `rc11h-${tier}-${i}`, tier, crim: [20, 60, 95, 99][i % 4], inf: true }); return plan; }
+  for (const tier of TIERS) for (let i = 0; i < perTier; i += 1) {
+    const crim = [15, 55, 92, 97][i % 4]; const inf = i % 4 !== 0;
+    plan.push({ seed: `rc11-${tier}-${i}`, tier, crim, inf });
+  }
+  return plan;
+}
+export function birth({ seed, tier, crim, inf }) {
+  const extra = { priorityCriminal: crim, ...(inf ? { selectedStresses: ['infiltrated'], selectedStressesRandom: false } : {}) };
+  return j(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...extra }), null, { seed, customContent: {} }));
+}
+export function campaign(c, months) {
+  const tier = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis', 'town', 'city', 'village'][c % 9];
+  const ids = ['m1', 'm2', 'm3'];
+  let saves = ids.map((id, k) => {
+    const extra = { priorityCriminal: 86 + (c % 4) * 4, ...(k !== 2 && (c + k) % 2 === 0 ? { selectedStresses: ['infiltrated'], selectedStressesRandom: false } : {}) };
+    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...extra }), null, { seed: `rc11-camp-${c}-${k}`, customContent: {} });
+    return { id, name: s.name, phase: 'canon', settlement: j(s), campaignState: { phase: 'canon', eventLog: [], locks: {} } };
+  });
+  let camp = {
+    id: `rc11-camp-${c}`, name: 'RC11 Realm', settlementIds: ids,
+    worldState: { rngSeed: `rc11-camp-${c}`, tick: 0, stressors: [] },
+    regionalGraph: ensureRegionalGraph({ channels: [
+      { type: 'trade_route', from: 'm1', to: 'm2', status: 'confirmed' }, { type: 'trade_route', from: 'm2', to: 'm3', status: 'confirmed' },
+    ] }),
+    wizardNews: { currentTick: 0, entries: [] },
+  };
+  for (let m = 0; m < months; m += 1) {
+    const r = advanceCampaignWorld({ campaign: camp, saves, interval: 'one_month', now: `2026-05-01T00:00:${String(m).padStart(2, '0')}.000Z` });
+    camp = { ...camp, worldState: r.worldState, regionalGraph: r.regionalGraph, wizardNews: r.wizardNews };
+    saves = saves.map((s) => { const u = r.settlementUpdates.find((x) => String(x.saveId) === String(s.id)); return u ? { ...s, settlement: j(u.settlement) } : s; });
+  }
+  return { c, tier, camp: j(camp), saves: j(saves) };
+}
+export async function runShard(k, n, perTier, nCamps, months) {
+  await loadGenerationLawPayloads();
+  mkdirSync(`${OUT}/births`, { recursive: true }); mkdirSync(`${OUT}/camps`, { recursive: true });
+  const t0 = Date.now(); let nb = 0; let nc = 0;
+  for (const [i, p] of birthPlan(perTier).entries()) {
+    if (i % n !== k) continue; const f = `${OUT}/births/${p.seed}.json`; if (existsSync(f)) continue;
+    writeFileSync(f, JSON.stringify({ ...p, s: birth(p) })); nb += 1;
+  }
+  const tb = Date.now();
+  for (let c = 0; c < nCamps; c += 1) {
+    if (c % n !== k) continue; const f = `${OUT}/camps/rc11-camp-${c}.json`; if (existsSync(f)) continue;
+    writeFileSync(f, JSON.stringify(campaign(c, months))); nc += 1;
+  }
+  return `shard ${k}: births ${nb} in ${(tb - t0) / 1000}s, campaigns ${nc} in ${(Date.now() - tb) / 1000}s`;
+}
+if (process.argv[2] === 'run') {
+  const [k, n, perTier, nCamps, months] = process.argv.slice(3).map(Number);
+  runShard(k, n, perTier, nCamps, months).then((m) => { console.log(m); }, (e) => { console.error('FAIL', e && e.stack || e); process.exit(1); });
+}
