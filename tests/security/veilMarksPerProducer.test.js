@@ -132,6 +132,9 @@ const SITES = Object.freeze({
   'src/components/new/publicProseCompose.js :: composePublicProse → projectShareVeil': 'publicProseCompose.js :: composePublicProse (the served record)',
   'src/lib/gallery.js :: atRestDossier → sanitizeDossier': 'gallery.js :: atRestDossier',
   'src/lib/gallery.js :: fetchPublicDossier → sanitizeDossier': 'gallery.js :: fetchPublicDossier (a gallery share)',
+  // The party link's read (the first open, by fetchPublicDossier's miss, and every live refresh): held by the party-link arm,
+  // which reaches it through fetchPublicDossier's miss.
+  'src/lib/gallery.js :: fetchPartyLinkDossier → sanitizeDossier': 'gallery.js :: fetchPublicDossier (the party link)',
   'src/components/gallery/CampaignWorldView.jsx :: CampaignWorldView → atRestDossier': 'gallery.js :: atRestDossier',
 });
 
@@ -186,7 +189,7 @@ describe('C1. every producer of a players\' record under src is listed with its 
   it('the producer census (count pinned): each call site of a producer is a site listed here', () => {
     const census = callCensus(['applyVeil', 'projectShareVeil', 'sanitizeDossier', 'atRestDossier']);
     expect(census).toEqual(Object.keys(SITES).sort());
-    expect(census).toHaveLength(6);
+    expect(census).toHaveLength(7);
   });
   it('every site is held by a producer arm below, and every producer arm holds a site or is a road of one', () => {
     expect(Object.values(SITES).filter((arm) => !Object.hasOwn(PRODUCERS, arm))).toEqual([]);
