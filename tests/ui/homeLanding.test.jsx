@@ -34,6 +34,7 @@ import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, screen, within } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import HomeLanding from '../../src/components/HomeLanding.jsx';
+import { NAV } from '../../src/lib/routes.js';
 import { landing, tl } from '../../src/copy/landing.js';
 import { fixture } from '../../src/components/home/landingFixture.js';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
@@ -211,6 +212,34 @@ describe('HomeLanding — scrollable landing', () => {
     expect(hero).toBeTruthy();
     const cta = within(hero).getByRole('button', { name: landing.hero.cta });
     expect(cta.tagName).toBe('BUTTON');
+  });
+
+  // ⛔ P29 (SITE-DEFECTS B, the sixteenth chair, measured 2026-12-06): a free account at
+  // `/` and `/home`, 1440 and 390, met the first-visit hero with "Forge your first
+  // settlement" and nothing that led to what it had already kept. The hero now carries ONE
+  // way to the Library, in the slot Sign in holds for a visitor, named as the header's
+  // station names it. Both widths, because on a phone the hero is the whole page.
+  for (const isMobile of [false, true]) {
+    test(`signed in, ${isMobile ? 'phone' : 'desktop'}: the hero offers one way to the Library (P29)`, () => {
+      const library = NAV.find(n => n.id === 'settlements').label;
+      const onNavigate = vi.fn();
+      const { container } = renderLanding({ signedIn: true, isMobile, onNavigate });
+      const hero = container.querySelector('section[aria-labelledby="sf-hero-title"]');
+      const doors = within(hero).queryAllByRole('button', { name: library });
+      expect(doors, 'a signed-in account meets the first-visit hero with no way to its Library (P29)').toHaveLength(1);
+      doors[0].click();
+      expect(onNavigate).toHaveBeenCalledWith('settlements');
+      // anchored on the same hero: Sign in is not offered to an account that is signed in.
+      expect(within(hero).queryByRole('button', { name: landing.hero.signin })).toBeNull();
+    });
+  }
+
+  test('signed out: the hero keeps Sign in and offers no Library door (P29 control)', () => {
+    const library = NAV.find(n => n.id === 'settlements').label;
+    const { container } = renderLanding({ signedIn: false });
+    const hero = container.querySelector('section[aria-labelledby="sf-hero-title"]');
+    expect(within(hero).getByRole('button', { name: landing.hero.signin })).toBeTruthy();
+    expect(within(hero).queryByRole('button', { name: library })).toBeNull();
   });
 
   // ── W-L2/1 + W-L2/5 — the frozen fixture's shape contract ─────────────────
