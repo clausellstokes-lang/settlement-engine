@@ -34,7 +34,7 @@ import { ordinaryIncomeLineOf } from '../../../generators/economy/incomeLineSibl
 import { incomeDisplayName } from '../../../domain/display/incomeDisplayName.js';
 import {
   economicsViewOf, flowFiltersOf, isTerrainCritical, isNecessity, isTransit, neededNamesOf, tradeLinksByPartner, marketPricesOf,
-  FLOW_STATUS_WORDS,
+  FLOW_STATUS_WORDS, FOOD_UNIT, upperFirst,
 } from './economicsView.js';
 
 /**
@@ -172,7 +172,7 @@ function LedgerTrade({ v, s, eco, posture }) {
       )}
       {v.shownLocal.length > 0 && (
         <div className="lk-ledger-part">
-          <Roll label="Produced locally" items={v.shownLocal.map((p) => <span key={p}>{p.replace(/_/g, ' ')}</span>)} />
+          <Roll label="Produced locally" items={v.shownLocal.map((p) => <span key={p}>{upperFirst(p.replace(/_/g, ' '))}</span>)} />
         </div>
       )}
     </>
@@ -318,7 +318,7 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
 
       {v.food && (
         <SectionFold head="Food Security">
-          <Account rows={v.food.rows.map((r) => ({ name: r.need ? <span className="lk-ledger-need">{r.name}</span> : r.name, figure: r.plus ? <><span>{r.plus}</span> <span>{r.figure}</span></> : r.figure }))} />
+          <Account unit={FOOD_UNIT} rows={v.food.rows.map((r) => ({ name: r.need ? <span className="lk-ledger-need">{r.name}</span> : r.name, figure: r.figure }))} />
           <p className="lk-ledger-line">{v.food.sentence}</p>
           {drawnFoodGlance?.sentence && <p className="lk-ledger-line lk-i">{drawnFoodGlance.sentence}</p>}
           {v.storesLine && <p id="dossier-stores-economy-food-stores" className="lk-ledger-line">{v.storesLine}</p>}

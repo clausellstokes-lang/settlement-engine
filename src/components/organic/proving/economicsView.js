@@ -52,6 +52,14 @@ export const FLOW_STATUS_WORDS = Object.freeze({
   impaired: 'Impaired', vulnerable: 'Vulnerable', running: 'Running', entrepot: 'Entrepôt',
   magically_sustained: '✦ Magically Sustained', operational: 'Operational',
 });
+/** F2 SHOWN A3: the food account's unit, printed once in its head (as Income sources prints "%"). */
+export const FOOD_UNIT = 'lbs/day';
+/**
+ * F2 SHOWN A1 (the chair's ruling of 2026-12-06): a roll item's first letter in upper case, the rest exactly as the
+ * catalogue has it ("furs and pelts" -> "Furs and pelts"); never `capitalize`, which raised every word.
+ * @param {string} t
+ */
+export const upperFirst = (t) => (typeof t === 'string' && t.length > 0 ? t[0].toUpperCase() + t.slice(1) : t);
 /** EconomicsTab :: the export pill's `transit` test. @param {string} e */
 export const isTransit = (e) => e.includes('(transit)');
 
@@ -210,11 +218,13 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
   const foodDeficit = fb?.deficit > 0;
   const food = fb ? {
     rows: [
-      { name: 'Production:', figure: `${formatCount(fb.dailyProduction)} lbs/day` },
-      ...(fb.importCoverage > 0 ? [{ plus: '+', figure: formatCount(fb.importCoverage), name: 'imported' }] : []),
-      ...(fb.magicFoodOffset > 0 ? [{ plus: '+', figure: formatCount(fb.magicFoodOffset), name: `by ${foodBar.magicChannel} provision` }] : []),
-      { name: 'Need:', figure: `${formatCount(fb.dailyNeed)} lbs/day`, need: true },
-      ...(fb.deficit > 0 ? [{ name: 'Short:', figure: `${formatCount(fb.deficit)} lbs/day` }] : []),
+      // F2 SHOWN A3 (L7, the chair's ruling of 2026-12-06, the owner may veto): each label in sentence case with no colon,
+      // the unit once in the account's head ("lbs/day", FOOD_UNIT), bare figures, no "+"; the same labels, figures and order.
+      { name: 'Production', figure: formatCount(fb.dailyProduction) },
+      ...(fb.importCoverage > 0 ? [{ figure: formatCount(fb.importCoverage), name: 'Imported' }] : []),
+      ...(fb.magicFoodOffset > 0 ? [{ figure: formatCount(fb.magicFoodOffset), name: upperFirst(`by ${foodBar.magicChannel} provision`) }] : []),
+      { name: 'Need', figure: formatCount(fb.dailyNeed), need: true },
+      ...(fb.deficit > 0 ? [{ name: 'Short', figure: formatCount(fb.deficit) }] : []),
     ],
     sentence: foodSentenceOf(s, eco, fb, fbal, foodBar, foodDeficit, foodSurplus),
   } : null;

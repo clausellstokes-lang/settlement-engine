@@ -135,10 +135,21 @@ const PENDING = [
     apply: (live, rec, ledger, ctx) => { const n = ctx.contributes || 0; if (n > 0) { live.set('-', live.get('-') - n); live.set(',', (live.get(',') || 0) + n); } },
   },
   {
-    what: '"Produced locally" prints each good in its catalogue\'s case ("grain", "Furs and pelts"), not forced to title case ("Grain", "Furs And Pelts")',
-    why: 'the capitals were the display\'s (text-transform: capitalize), not the words\'; the characters are the same, so this item moves no count: the case is held by the check in wordsOf (no capitalising class in the ledger\'s rolls)',
+    what: '"Produced locally" (F2 SHOWN A1, the chair\'s ruling corrected): each good with its first letter in upper case and the rest as the catalogue has it ("grain" -> "Grain", "Furs and pelts" kept), where the live tab forces every word ("Grain", "Furs And Pelts") by display',
+    why: 'the roll read half lower case, half capitalised, beside sentence-case exports; the live tab\'s capitals were the display\'s (text-transform: capitalize), the twin\'s are the characters\' own, on the first letter only: one lower-case first letter of the live text becomes its capital, per item',
     waits: 'the owner\'s veto on wordings (roadmap 6.4); the live tab keeps its display case until the switch',
-    apply: () => {},
+    apply: (live, rec, ledger, ctx) => { for (const ch of ctx.facts.localLower) { live.set(ch, live.get(ch) - 1); const up = ch.toUpperCase(); live.set(up, (live.get(up) || 0) + 1); } },
+  },
+  {
+    what: 'Food security\'s account (F2 SHOWN A3, L7, the chair\'s ruling; the owner may veto): "Production: N lbs/day", "+ N imported", "+ N by X provision", "Need: N lbs/day", "Short: N lbs/day" -> the labels "Production", "Imported", "By X provision", "Need", "Short" in sentence case with no colon, the unit "lbs/day" once in the account\'s head, bare figures, no "+"',
+    why: 'as printed it read as a broken table (three labels with a colon, two in lower case with none; two or three figures with the unit, the rest bare; a bare "+"); the same labels, the same figures, the same order, the rule before "Need" kept: no new word',
+    waits: 'the owner\'s veto (L7 was his pending item; the chair ruled it on the F2 pages)',
+    apply: (live, rec, ledger, ctx) => {
+      const f = ctx.facts.food;
+      const take = (str, n) => { for (let k = 0; k < n; k++) for (const ch of str.replace(/\s/g, '')) live.set(ch, live.get(ch) - 1); };
+      take(':', f.colon); take('+', f.plus); if (f.colon > 1) take('lbs/day', f.colon - 1);
+      for (const [lo, n] of [['i', f.imported], ['b', f.byProv]]) if (n > 0) { take(lo, n); live.set(lo.toUpperCase(), (live.get(lo.toUpperCase()) || 0) + n); }
+    },
   },
 ];
 
@@ -147,6 +158,24 @@ const CONTRIBUTES = /^Contributes to .+ - \d+% of income$/;
 const isContributes = (el) => CONTRIBUTES.test(el.textContent.replace(/\s+/g, ' ').trim());
 const contributesOf = (container, visibleOnly) => [...container.querySelectorAll('div, p')]
   .filter((el) => isContributes(el) && ![...el.querySelectorAll('div, p')].some(isContributes) && (!visibleOnly || seen(el, container))).length;
+/** What the live tab prints that F2 SHOWN re-sets, read from its own page, seen or all: the Contributes lines, the
+ * lower-case first letters of its "Produced locally" goods, and the food stat line's pieces. */
+function liveFactsOf(container, visibleOnly) {
+  const ok = (el) => !visibleOnly || seen(el, container);
+  const label = [...container.querySelectorAll('div')].find((d) => d.textContent === 'Produced locally');
+  const goods = label?.nextElementSibling ? [...label.nextElementSibling.querySelectorAll('span')].filter(ok) : [];
+  const spans = [...container.querySelectorAll('span')].filter((el) => el.children.length === 0 && ok(el)).map((el) => el.textContent.replace(/\s+/g, ' ').trim());
+  return {
+    contributes: contributesOf(container, visibleOnly),
+    localLower: goods.map((g) => g.textContent.trim()[0]).filter((ch) => /[a-z]/.test(ch || '')),
+    food: {
+      colon: spans.filter((t) => /^(Production|Need|Short): [\d,]+ lbs\/day$/.test(t)).length,
+      plus: spans.filter((t) => /^\+ [\d,]+ (imported|by \w+ provision)$/.test(t)).length,
+      imported: spans.filter((t) => /^\+ [\d,]+ imported$/.test(t)).length,
+      byProv: spans.filter((t) => /^\+ [\d,]+ by \w+ provision$/.test(t)).length,
+    },
+  };
+}
 
 /** The heads the ledger spells by the head case (its SectionFolds); MarketPricesSection is the live component, drawn as is. */
 const LEDGER_HEADS = /^(Income Sources|Trade Profile|Food Security|Economic Flows|Shadow Economy|Custom Supply Chains|Live Trade Flow)/;
@@ -220,19 +249,19 @@ async function wordsOf(T, state) {
   for (const [side, El] of [['live', EconomicsTab], ['ledger', EconomicsLedger]]) {
     const view = await mount(<El settlement={rec} narrativeNote={null} saveId={null} {...props} />, rec, voices);
     const visible = chars(view.container, true);
-    const contributesSeen = side === 'live' ? contributesOf(view.container, true) : null;
+    const factsSeen = side === 'live' ? liveFactsOf(view.container, true) : null;
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), inked: side === 'live' ? terrainInked(view.container) : null,
       heads: side === 'live' ? liveHeadsOf(view.container) : null,
       marks: [...view.container.querySelectorAll('.lk-mark')].filter((m) => m.textContent === '*').length,
-      contributes: side === 'live' ? { visible: contributesSeen, all: contributesOf(view.container, false) } : null,
+      facts: side === 'live' ? { visible: factsSeen, all: liveFactsOf(view.container, false) } : null,
       capitalised: side === 'ledger' ? view.container.querySelectorAll('.lk-roll .lk-ledger-cap').length : null };
     cleanup();
   }
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads, contributes: out.live.contributes[pin] });
+    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads, contributes: out.live.facts[pin].contributes, facts: out.live.facts[pin] });
     for (const d of differ(live, out.ledger[pin])) faults.push(`${pin}: ${d}`);
   }
   // L2: one "*" per import the live tab inks as the terrain's, and one in the key where there is any.
