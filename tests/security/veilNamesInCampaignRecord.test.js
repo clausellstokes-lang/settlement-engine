@@ -13,11 +13,15 @@
  * the text the birth wrote, and the scan does not ask which wrote it.
  *
  * THE SCAN walks EVERY string at every depth. H is the names of the things hidden on any member of the campaign: a
- * house the veil hid whole (a house of the public projection the page at rest does not list) and a power stamped hidden
- * (its real name), each by its exact name, whole words. S is the exact names the member's own record at rest holds as
+ * house the veil hid whole (a house of the public projection the page at rest does not list) and a power stamped hidden,
+ * each in EVERY FORM the product can print for it, taken from the product's own functions: its stored name, its display
+ * name and its label (`domain/display/institutionDisplayName.js`, `domain/factionRefs.js`), and the label the event
+ * registry prints for its target id (`domain/events/registry.js`'s own narration); whole words. A house's form is matched
+ * exactly; a hidden POWER's form in ANY LETTER CASE. S is the same forms of what the member's own record at rest holds as
  * SHOWN, read from structure (a house row, a power row), never from a free-text string. In the member's own record (the
- * settlement) a string holding a name of H that is in S goes to a LISTED set, pinned by names and count (LISTED below);
- * a name of H not in S is a fault. Anywhere else in what the page is served (the chronicle), any name of H is a fault.
+ * settlement) a string holding a name of H that is in S goes to a LISTED set, pinned by names and count (LISTED below),
+ * unless it ALSO names another member town of the campaign (NAME PER PLACE): then it is a fault; a name of H not in S is
+ * a fault. Anywhere else in what the page is served (the chronicle), any name of H is a fault.
  *
  * CONTROLS, so no arm is vacuous: each campaign's birth hides at least one house and at least one power; the owner's
  * record at the campaign's end names each of them; the campaign wrote strings the birth's record did not hold; the
@@ -41,6 +45,9 @@ import { applyEvent } from '../../src/domain/events/applyEvent.js';
 import { buildTargetOptions, institutionTargets } from '../../src/domain/events/targetRosters.js';
 import { simulateCampaignWorldPulse } from '../../src/domain/worldPulse/index.js';
 import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { institutionDisplayName, institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { factionDisplayNameOf } from '../../src/domain/factionRefs.js';
+import { EVENT_REGISTRY } from '../../src/domain/events/registry.js';
 
 const NOW = '2026-01-01T00:00:00.000Z';
 const TICKS = 12;
@@ -76,33 +83,52 @@ function hiddenOf(s) {
   return { houses: [...new Set(houses)], powers: [...new Set(powers)] };
 }
 
-/** S: the exact names a member's record at rest holds as SHOWN, from structure only (its house rows, its power rows). */
+/** The label the event registry prints for a target id: its own narration of a target, the sentence's frame removed. */
+const ADD_FRAME = /^A new (.*) was established\.$/;
+const registryLabelOf = (targetId) => ADD_FRAME.exec(EVENT_REGISTRY.ADD_INSTITUTION.narrate({ type: 'ADD_INSTITUTION', targetId }))?.[1] ?? '';
+const formsList = (xs) => [...new Set(xs.filter((n) => typeof n === 'string' && n.trim()))];
+/** Every form the product prints for a house row: its stored name, its display name, its label, its registry label. */
+const houseFormsOf = (h) => formsList([h?.name, institutionDisplayName(h), institutionHouseLabel(h), registryLabelOf(h?.id || h?.name)]);
+/** Every form the product prints for a power row: its stored name, its display name, its registry label. */
+const powerFormsOf = (f) => formsList([f?.faction, factionDisplayNameOf(f), registryLabelOf(f?.id || f?.faction || f?.name)]);
+
+/** H in every printed form: the forms of each house the page at rest hides and of each power stamped hidden. */
+function hiddenFormsOf(s) {
+  const hidden = hiddenOf(s);
+  const houses = (toPublicSafe(s).institutions || []).filter((h) => hidden.houses.includes(h?.name)).flatMap(houseFormsOf);
+  const powers = (s.powerStructure?.factions || []).filter((f) => f && f.hidden === true && hidden.powers.includes(f.faction)).flatMap(powerFormsOf);
+  return { houses: formsList([...hidden.houses, ...houses]), powers: formsList([...hidden.powers, ...powers]) };
+}
+
+/** S: every printed form of what a member's record at rest holds as SHOWN, from structure only (its house rows, its power rows). */
 function shownNamesOf(rec) {
-  const names = [...(rec?.institutions || []).map((h) => h?.name), ...(rec?.powerStructure?.factions || []).map((f) => f?.faction)];
-  return new Set(names.filter((n) => typeof n === 'string' && n.trim()));
+  return new Set([...(rec?.institutions || []).flatMap(houseFormsOf), ...(rec?.powerStructure?.factions || []).flatMap(powerFormsOf)]);
 }
 
 const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** A whole-word, exact-name matcher (no letter or digit on either side). */
 const wordsOf = (name) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(name)}(?![\\p{L}\\p{N}])`, 'gu');
+/** The same, in any letter case (a hidden power's name). */
+const anyCaseOf = (name) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(name)}(?![\\p{L}\\p{N}])`, 'giu');
 
 /**
  * The scan of what the page is served (`atRestDossier`'s output, whole). `named`: the faults; `listed`: a name of H that
- * is in S, in the member's own record.
+ * is in S, in the member's own record, in a string that names no other member town of the campaign (`otherTowns`).
  */
-function scan(dossier, hidden) {
-  const H = [...new Set([...hidden.houses, ...hidden.powers])];
+function scan(dossier, hidden, otherTowns = []) {
+  const H = [...hidden.houses.map((name) => [name, wordsOf]), ...hidden.powers.map((name) => [name, anyCaseOf])];
   const S = shownNamesOf(dossier?.settlement);
-  const named = [];
+  const faults = [];
   const listed = [];
   for (const { kind, text } of stringsOf(dossier)) {
     const own = kind === 'settlement' || kind.startsWith('settlement.');
-    for (const name of H) {
-      if (!wordsOf(name).test(text)) continue;
-      (own && S.has(name) ? listed : named).push(`${kind} :: ${name} :: ${text}`);
+    for (const [name, matcher] of H) {
+      if (!matcher(name).test(text)) continue;
+      const elsewhere = otherTowns.some((town) => wordsOf(town).test(text));
+      (own && S.has(name) && !elsewhere ? listed : faults).push(`${kind} :: ${name} :: ${text}`);
     }
   }
-  return { named, listed };
+  return { named: faults, listed };
 }
 /** What the page at rest is served of a saved settlement and its chronicle. */
 const served = (s, chronicle = []) => atRestDossier({ ...rowOf(s), chronicle });
@@ -160,7 +186,7 @@ beforeAll(async () => {
     const born = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed, customContent: {} }));
     const hidden = hiddenOf(born);
     const run = runCampaign(born, hidden);
-    RUN[settType] = { born, hidden, ...run, record: atRest(run.owner), dossier: served(run.owner, run.log), hiddenAtEnd: hiddenOf(run.owner) };
+    RUN[settType] = { born, hidden, ...run, record: atRest(run.owner), dossier: served(run.owner, run.log), hiddenAtEnd: hiddenOf(run.owner), formsAtEnd: hiddenFormsOf(run.owner) };
   }
 }, 600000);
 
@@ -184,7 +210,7 @@ describe('a players\' record at rest names no house its page hides and no power 
       it('every string of the players\' record at rest is free of every hidden name', () => {
         const r = RUN[settType];
         expect(r.dossier.chronicle.length, 'the page is served the campaign\'s chronicle').toBeGreaterThan(0);
-        const { named, listed } = scan(r.dossier, r.hiddenAtEnd);
+        const { named, listed } = scan(r.dossier, r.formsAtEnd);
         expect(listed, 'the LISTED set (pinned by names and count)').toEqual(LISTED[settType]);
         expect(named).toEqual([]);
       });
@@ -218,6 +244,39 @@ describe('a players\' record at rest names no house its page hides and no power 
     expect(open.listed.length, 'shown on this member: listed').toBeGreaterThan(0);
     const stamped = scan(served(shower(true)), { houses: [...H.houses, ...hiddenOf(shower(true)).houses], powers: [] });
     expect(stamped.named.length, 'stamped hidden on this member too: a fault').toBeGreaterThan(0);
+  });
+  it('CONTROL, NAME PER PLACE: a string listed on the member that shows the name is a fault once it also names another member town', () => {
+    const H = hiddenOf({ name: 'Quayside', tier: 'town', institutions: [{ name: 'Smuggling network', category: 'criminal', catalogId: 'inst.smuggling_network' }] });
+    const shower = (desc) => ({
+      name: 'Ferrywater', tier: 'town',
+      institutions: [{ name: 'Smuggling network', category: 'economy' }, { name: 'Harbour mill', category: 'economy' }],
+      powerStructure: { factions: [{ faction: 'Town Council', category: 'civic', power: 50, isGoverning: true, desc }] },
+    });
+    const here = scan(served(shower('The council meets above the Smuggling network.')), H, ['Quayside']);
+    expect(here.named, 'it names this member\'s own house alone: no fault').toEqual([]);
+    expect(here.listed, 'the house row\'s own name and the sentence: listed').toEqual([
+      'settlement.institutions[].name :: Smuggling network :: Smuggling network',
+      'settlement.powerStructure.factions[].desc :: Smuggling network :: The council meets above the Smuggling network.',
+    ]);
+    const there = scan(served(shower('The council meets above the Smuggling network of Quayside.')), H, ['Quayside']);
+    expect(there.listed, 'the house row\'s own name stays listed').toEqual(['settlement.institutions[].name :: Smuggling network :: Smuggling network']);
+    expect(there.named).toEqual(['settlement.powerStructure.factions[].desc :: Smuggling network :: The council meets above the Smuggling network of Quayside.']);
+  });
+  it('CONTROL, EVERY PRINTED FORM: a hidden house\'s display name and its registry label, and a hidden power\'s name in another letter case, are found', () => {
+    const town = {
+      name: 'Quayside', tier: 'town',
+      institutions: [{ id: 'inst.back_room', name: 'Multiple criminal factions', category: 'criminal' }, { name: 'Harbour mill', category: 'economy' }],
+      powerStructure: { factions: [{ faction: 'Town Council', category: 'civic', power: 50, isGoverning: true }, { faction: 'The Quiet Hand', category: 'other', power: 15, hidden: true }] },
+    };
+    const forms = hiddenFormsOf(town);
+    expect(forms.houses, 'the stored name, the display name and the registry label').toEqual(['Multiple criminal factions', 'Rival gangs', 'Back room']);
+    const clean = json(served(town));
+    expect(scan(clean, forms).named, 'the record at rest of the town is clean').toEqual([]);
+    for (const plant of ['The Rival gangs keep their books here.', 'The Back room keeps its books here.', 'the quiet hand keeps its books here.']) {
+      const planted = json(clean);
+      planted.settlement.history = { ...(planted.settlement.history || {}), historicalCharacter: plant };
+      expect(scan(planted, forms).named, plant).toHaveLength(1);
+    }
   });
 });
 

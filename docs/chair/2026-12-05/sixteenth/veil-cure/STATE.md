@@ -29,5 +29,34 @@ The particulars of what a reader could see are reported to the chair in the seat
   fetchPublicDossier's miss; the census count 6 -> 7. The producer file whole: 28 of 28, C2 green on that arm in both
   record states (no finding).
 
+## STEP 1, THE GUARDS MADE WHOLE (tests only): CONFIRMED (05:17–05:30 UTC)
+- `tests/security/veilNamesInCampaignRecord.test.js`:
+  a. NAME PER PLACE, amended: a string LISTED on the member that shows the name is a fault once it also names another
+     member town of the campaign (`scan(dossier, hidden, otherTowns)`); a new CONTROL arm pins it by names (the house
+     row's own name stays listed; the sentence naming the other town is the one fault). LISTED stays pinned by names and
+     count: empty on all four campaigns.
+  b. EVERY PRINTED FORM: H holds, per hidden house, its stored name, `institutionDisplayName`, `institutionHouseLabel` and
+     the label the event registry prints for its target id (read off `EVENT_REGISTRY.ADD_INSTITUTION.narrate`); per hidden
+     power, its stored name, `factionDisplayNameOf` and the registry label. S holds the same forms of the shown rows.
+  c. CASE: a hidden power's form matches in any letter case; a house's, exactly. New file
+     `tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx`: a game master's other-case form of a hidden power's name in
+     a custom history event is in no string of the record at rest and not printed by the players' History tab.
+- RED FIRST, each control with its amendment removed (restored byte for byte): name per place off reds the NAME PER PLACE
+  control; the forms off and the case-blind match off each red the EVERY PRINTED FORM control (1 of 13 each).
+- On the base: the four campaigns' faults are unchanged by the new forms and the case (2, 8, 48, 2); the CONSTRUCTED arm
+  1; the new case file red 2 of 3 (4 of 4 births in each), its NOT VACUOUS arm green.
+- The manifest: rationale `veil-cure-guards-red-first-2026-12-06` and the new file's invariants entry.
+  `tests/lint/mutationCoverageManifest.test.js` TOTALITY stays red on two FIGURES files only (not this seat's).
+
+## STEP 1d, MEASURED (not asserted; the chair rules)
+| record | records | with a house hidden | exact-form strings | case-blind strings | extra by case-blind |
+|---|---|---|---|---|---|
+| the scan's four campaigns (at rest, with the chronicle) | 4 | 4 | 52 | 52 | 0 |
+| 120 births (at rest) | 120 | 62 | 0 | 17 | 17 (6 births) |
+- Every one of the 17 is a SHOWN power whose name is a hidden house's name in another letter case (the power's own row,
+  its conflicts, its stakes, its tensions): a case-blind house match would withhold a shown power. Exact form kept.
+- Ids and keys spelled from a hidden thing's name (an id, catalogue id or key holding the name's words joined by `_`, `-`
+  or nothing): 16 on the campaigns, 225 on the births; strings at rest holding one: 0 and 0.
+
 ## Next
-STEP 1 (the guards made whole, tests only, red first), then STEP 2 (the cure).
+STEP 2 (the cure).
