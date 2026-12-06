@@ -120,6 +120,8 @@ function namingTiesOf(owner, players) {
 
 /** @type {Array<{ label: string, owner: any, players: any }>} */
 const RECORDS = [];
+/** @type {Record<string, number>} the product's events each town run forward applied */
+const APPLIED = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const owners = [];
@@ -132,7 +134,7 @@ beforeAll(async () => {
   for (const [settType, seed] of RUNS) {
     const born = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed, customContent: {} }));
     const { owner, applied } = runForward(born);
-    expect(applied, `${seed}: the product's events applied`).toBeGreaterThan(0);
+    APPLIED[seed] = applied;
     owners.push({ seed, owner });
   }
   for (const { seed, owner } of owners) {
@@ -166,6 +168,8 @@ describe('a tie\'s text on the players\' record at rest names no role or title t
 
   it('NOT VACUOUS: the owners\' ties name a withheld title of their own end, on births and on a town run forward, and those ties are served', () => {
     const naming = RECORDS.filter((r) => r.label.endsWith('(unstamped)')).map((r) => ({ label: r.label, ties: namingTiesOf(r.owner, r.players).filter((x) => x.row) }));
+    expect(Object.entries(APPLIED).filter(([, n]) => !(n > 0)), 'every town run forward applied the product\'s events').toEqual([]);
+    expect(Object.keys(APPLIED).sort()).toEqual(RUNS.map(([, seed]) => seed).sort());
     const total = naming.reduce((n, r) => n + r.ties.length, 0);
     expect(total).toBeGreaterThanOrEqual(10);
     expect(naming.filter((r) => r.ties.length > 0).length).toBeGreaterThanOrEqual(3);
