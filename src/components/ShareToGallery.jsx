@@ -47,6 +47,8 @@ import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
 import { BORDER, BORDER2, CARD, CARD_ALT, sans, SP, FS, GREEN, RED, INK, BODY, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+import { DOOR } from '../lib/underDevelopment.js';
+import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
 
 const MUTED = swatch['#6B5340'];
 const _BODY  = swatch['#4A3B22'];
@@ -701,7 +703,8 @@ export default function ShareToGallery({
       }}>
         {canonReady
           ? "Public dossiers appear in the gallery. Your name and email stay private. Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page."
-          : `${t('canon.startWorldClock')} before sharing the dossier publicly.`}{' '}An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A town can be listed in the gallery and have an unlisted link at the same time.
+          // The World Clock is started on the closed Realm (lib/underDevelopment.js): the mark at the sentence's end.
+          : <>{`${t('canon.startWorldClock')} before sharing the dossier publicly.`}<UnderDevelopmentMark doors={DOOR.REALM} /></>}{' '}An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A town can be listed in the gallery and have an unlisted link at the same time.
       </span>
       {aiOverlayNote}
       {detailsForm}

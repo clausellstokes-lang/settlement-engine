@@ -20,4 +20,6 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'marked', what: 'Reference World Map heading (row 44)' },
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'marked', what: 'The Living World heading (row 46)' },
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'marked', what: 'World Clock sentence in the sharing entry (row 20)' },
+  { file: 'src/components/ShareToGallery.jsx', doors: ['realm'], cure: 'marked', what: 'World Clock sentence in the share note (row 20)' },
+  { file: 'src/components/howto/AboutManifesto.jsx', doors: ['custom-content'], cure: 'marked', what: 'own institutions and gods sentence (row 48)' },
 ]);
