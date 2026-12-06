@@ -1857,8 +1857,8 @@ check_caught "figures/the stamp's income mix follows the shares the page prints"
 #      PIN IT). A row with no figure is given a default weight in the shares of the printed rows, so the roster prints rows and
 #      shares; tests/security/figurelessRosterReadsEmpty.test.js must red.
 #      Measured in this checkout (FIGURES 3, 2026-12-06, the tree of 1e1fcce499): clean => 3 passed; planted => 3 red, title_matches=1;
-#      restored byte-identically.
-perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| !Number\.isInteger\(w\) \|\| w < 0\) return null;)/    if (w === undefined) { weights.push(1); continue; }\n$1/' src/domain/display/printedFigures.js
+#      restored byte-identically. Re-anchored with unit 3 (a finite figure is read) and measured again there: the same.
+perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| !Number\.isFinite\(w\) \|\| w < 0\) return null;)/    if (w === undefined) { weights.push(1); continue; }\n$1/' src/domain/display/printedFigures.js
 check_caught "figures/a figureless roster reads as empty" src/domain/display/printedFigures.js "npx vitest run tests/security/figurelessRosterReadsEmpty.test.js --no-file-parallelism" "(b) a born town with every figure removed: the unstamped page is byte for byte the empty roster's"
 
 # 145. A PLAYERS' INCOME ROW AND POWER ROW CARRY NO FIGURE BUT THE SHARE THE PAGE PRINTS (FIGURES, the AMEND of 2026-12-06, unit 2).
@@ -1868,6 +1868,14 @@ check_caught "figures/a figureless roster reads as empty" src/domain/display/pri
 #      title_matches=1; restored byte-identically.
 perl -0pi -e 's/\n    for \(const born of bornFigures\) delete out\[born\];//' src/domain/display/printedFigures.js
 check_caught "figures/a players' row carries no figure but its printed share" src/domain/display/printedFigures.js "npx vitest run tests/security/playersRowsCarryOnlyPrintedShare.test.js --no-file-parallelism" "every players' record the re-take returns, on every road: no income or power row carries a figure but its printed share"
+
+# 146. A ROSTER WITH A FRACTIONAL FIGURE STILL PRINTS (FIGURES, the AMEND of 2026-12-06, unit 3). The shares of the printed rows
+#      read only whole figures again, so a roster a campaign has left with a non-whole figure prints no power at all;
+#      tests/security/fractionalRosterPrints.test.js must red.
+#      Measured in this checkout (FIGURES 3, 2026-12-06, the cure on acb416271b): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically.
+perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| )!Number\.isFinite\(w\)( \|\| w < 0\) return null;)/$1!Number.isInteger(w)$2/' src/domain/display/printedFigures.js
+check_caught "figures/a roster with a fractional figure still prints" src/domain/display/printedFigures.js "npx vitest run tests/security/fractionalRosterPrints.test.js --no-file-parallelism" "(b) campaigns advanced twelve months: every member's players' page prints its powers, whole shares summing to 100, and no stamped sentence says the seat has no rival while its page reads one"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

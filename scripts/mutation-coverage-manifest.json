@@ -106,6 +106,10 @@
       "kind": "mutation",
       "label": "figures/a players' row carries no figure but its printed share"
     },
+    "tests/security/fractionalRosterPrints.test.js": {
+      "kind": "mutation",
+      "label": "figures/a roster with a fractional figure still prints"
+    },
     "tests/generators/powersStrongestFirstReaders.test.js": {
       "kind": "rationale",
       "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
