@@ -1,3 +1,43 @@
+seat: READER CLOSE 3, the security reader of the sixteenth chair (the chair: session_01ACmDYYQmmXkaPJsNmz7sMx)
+branch: lane/reader-close-2026-12-04 (only files under this folder); HEAD at start e0e1c77ed93a (`git rev-parse HEAD`)
+started 2026-12-06 02:40 UTC (`date -u`). Each report is this seat's final message of its turn (the platform refuses a seat's
+message to the chair; none was tried). Particulars a public file must not hold (rule 13) are in that output only.
+
+## R4, TOWNS THAT CAMPAIGN EVENTS HAVE WRITTEN INTO: AMEND (read 02:45 to 03:40 UTC 2026-12-06)
+The sample: each tree's own births and its own pulse (campaigns made as the screen-feed lane's test makes them; every save's
+public prose re-stamped as each save stamps it). The third join's code tip c78a67ade1: 64 campaigns of five members (320 members,
+thorp to metropolis, three criminal dials, an infiltrated metropolis in each), 12 or 24 monthly ticks (1,020 run), 7,518 events
+of nine kinds under eleven seeded stressor types and four channel shapes. The screen-feed lane 39ef5a437c: 16 campaigns (80
+members). The release line f4d5d3e1f3c7 and production 813e14228: 4 campaigns each (local trees only).
+CONFIRMED (executed):
+- RENDERED as a visitor on the third join: 240 players' pages (80 members; the gallery share at rest, the party link, the
+  campaign map's member page; 18 to 19 tabs, every group, tab and fold opened): 0 hidden houses and 0 hidden powers printed, in
+  any case. The record each road hands the page equals the projection at rest on all 160 gallery and party pages. Control live:
+  an unmarked share prints 255 hidden names in 19 of 19 members. Production: 9 pages, 0.
+- The record at rest, both twins (the client's projection; the server's sanitizer on the tree's own PGlite chain 001..215,
+  md5 359dc047d706cbcc610b43432be09e93, 13 files failing only at pg_cron; the resting veil over each answer gives the same
+  strings): hidden houses' names stand in it after events, in ONE event-written field, on every line read (third join 60 of 64
+  campaigns, screen-feed lane 16 of 16, release line 4 of 4, production 3 of 4); 0 at birth. Hidden powers: 0 (the root pass).
+- The players' page prints that field nowhere (a marker planted in it reaches the page record and prints 0 times).
+- A players' file made from the record at rest carries it (the files lanes). The Player Book (its model and 16 painted books on
+  the screen-feed lane) and the screen's player face (160 rendered faces, both trees) print 0 of it.
+- On the third join, the release line and production the players' files are still the pre-cure producers: they carry hidden
+  houses whole (by execution on the third join; the cure is lane/player-files, for the fourth join).
+- Inside or beyond V-BAR (6): inside it on the wire (the served JSON is the public projection); beyond it in the record at rest
+  and every file made from it.
+Finding (by session output only): the field, the class of event-written fields with their cover, the second shape, the cure's
+place and the guarantee. Not read: the event log (R3), the page's search, the Table View, the phone layout, VEIL-GUARD 2's guard
+(no sha received). Tools: scratch only this time (they carry the recipe).
+
+## READ CASE (03:39 to 03:43 UTC 2026-12-06): a proposal sent by session output
+CONFIRMED (executed, the third join): 200 records (120 infiltrated births, 80 campaign members; 60 with a hidden power): the exact
+form masked on every road; the product writes another case of a hidden power's name in the owner's record (6 strings) and none
+of it at rest; a DM-typed other-case form reaches the record at rest and is printed by the players' page (4 of 4) and carried by a
+players' file. What a case-blind match would also catch, measured. The ruling is the chair's.
+
+---
+# READER CLOSE 2, its state as it left it
+
 seat: READER CLOSE 2, the security reader of the sixteenth chair (the chair: session_01ACmDYYQmmXkaPJsNmz7sMx)
 branch: lane/reader-close-2026-12-04 (only files under this folder); HEAD at start 09cdf3fbd865 (`git rev-parse HEAD`)
 started 2026-12-06 00:56 UTC by the record's clock (set-up from 2026-12-05 23:56 UTC, `date -u`). The predecessor's private notes have
