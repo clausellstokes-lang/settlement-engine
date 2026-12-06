@@ -412,4 +412,33 @@ it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, r
 - NOT RE-RECORDED (named only): the golden 1c106085 -> 2add21cc and the fence c7902da3 -> c9ed50d0 are the doors' at U3.
 - NOT MINE in step 1: tests/lint (the chair: exactly the fourteen declared reds), tests/generators and tests/security whole (the chair's).
 
-## NEXT: STEP 2, REHEARSAL 4A in scratch (local branch, never pushed): pdf-foot, price-names, log-mask, dossier-look.
+## STEP 2 — REHEARSAL 4A (2026-12-05 23:47Z to 2026-12-06 01:4xZ; scratch worktree, local branch scratch/rehearsal-4a, NEVER pushed)
+- ORDER (mine): on 149fd6dd72: pdf-foot 22a928ca02de (cc6c21e82b), price-names 41ae15cb18d8 (dd01870c60), log-mask e9f44b3bf3e3
+  (d19db0c559) + the writer-reach door (7565206352), dossier-look 38a5a6a41317 (6c3269d07b). Display first, the migration third, the
+  foundation (routes nothing; its walkers read the whole estate) last.
+- CONFLICTS: ONE. log-mask, scripts/.writer-reach-baseline.json (adjacent rows: the join's "tags on pulseHistory" +json-export
+  against log-mask's "targetId on pulseHistory" +json-export). Resolved by the ruled precedent: the join's side, then the door
+  (`node scripts/check-writer-reach.mjs --write`): cohort 1366 -> 1366, 0 stale, 0 lit; its diff = log-mask's ten targetId rows
+  + ONE row from price-names (`exportLabel on institutionalServices` gains web-display=N; src/domain/display/priceListNames.js:147).
+  pdf-foot, price-names, dossier-look merge textually clean.
+- GATES, each at its merge commit, red by name against the merge's own first parent (one run at a time, gate-tail, json names):
+  | lane | gate | at the merge | against the base |
+  |---|---|---|---|
+  | pdf-foot | tests/pdf whole (cardGridFoot inside) | 710/710, exit 0 | no red |
+  | price-names | tests/domain whole | 8 red in 5 files of 21,180 | the same 8 names on 149fd6dd72: NO NEW RED (one of them, governmentNameClassifiers127 F3, `institutionDescShown.js: 1 (listed 0)`, is the third join's, CL-3a) |
+  | log-mask | md5-214 on the chain 205..216 | 359dc047 / 380c4460 / 3d3152f7 | EQUAL to the third join's: 216 calls the sanitizer, never re-creates it |
+  | log-mask | tests/security whole | 2,435 passed, 1 skipped, 1 red | base 0 red (the chair's run): NEW 1 = logMask "216 re-creates each reader…": its pin wants the sanitizer 2c19b94a (live's 214) at 215 and the head; the joined chain carries 359dc047 at both. A RULING (re-key the pin by measurement) |
+  | log-mask | tests/lint whole | 17 red in 7 files | the declared 14 + 3 NEW, all price-names' (not log-mask's): negativeAssertionAnchor (priceListNames.test.js:129); observedShapeReaders 2 (priceListNames.js: 7 NEW identities on `imports`, files 446 -> 447, identities 1552 -> 1559, reads 2197 -> 2205; growth, the door refuses) |
+  | log-mask | tests/build whole | 8 red (the edge-bundle rows) | the same 8 names on 149fd6dd72: no new red |
+  | dossier-look | tests/design whole + tests/ui words hold + twins | 2 red | twins 2/2, sample towns 2/2, the five approved pages byte-identical (organicSamples 4/4); dossierDeviceCeilings FELL (look-city, players stamped at rest, relationships: boxes 239 -> 227, stripes 119 -> 113: bank by its door); dossierWordsHold 75 cells in 10 towns (relationships 27, institutions 24, economics 12 (word counts equal: price-names' labels, PLAUSIBLE), defense 6, overview 6; the owner's page 9) against its record taken at e32398b0 |
+  | dossier-look | tests/lint whole | 24 red in 10 files | the log-mask merge's 17 + 7: mutationCoverageManifest (dossierDeviceCeilings, organicSampleTowns: no entry), observedShapeReaders 2 (sample-town input drift; UNREVIEWED-UI cohort 49 -> 52 files, 129 -> 133 identities, 190 -> 197), proseNumerics 3 (src/components/organic/Devices.jsx, 182 -> 184 rows), samenessCensus E13d (14 sample-town captions). ALL 7 red at the lane's own tip 38a5a6a413 (run there): the lane's debts carried in |
+- WHAT WOULD MOVE, NAMED ONLY: writer reach (above, by its door); the lighting census LAST: estate 4061 (the join) -> 4064 (after
+  log-mask) -> 4069 (after dossier-look), stored 3996; proseCorpusBytes' rows (already the join's declared reds); the logMask pin;
+  dossierDeviceCeilings' fall; dossierWordsHold's record (its hand-over: re-take only after the figures lane merges).
+- MIGRATIONS: twelve files 205..216 (216_event_log_public_mask.sql); supabase/applied-head.json appliedHead 204, unmoved (the
+  owner's; the deploy order would stamp 216). docs/DEPLOY.md moves with log-mask.
+- NOT DONE in 4A: pdf-foot's census over its 60 towns and the safetyReaderBytes map (its hand-over step 2); tests/pdf after the
+  later merges; dossier-look's first-paint bytes (no build run).
+- My slip, repaired: a `git stash` / `stash pop` in a scratch worktree (wt-149fd6dd72) while measuring; the stash list is empty after it.
+
+## NEXT: the chair's rulings on 4A; STEP 3 only on "FOURTH JOIN LIST".
