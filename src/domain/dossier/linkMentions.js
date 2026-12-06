@@ -28,14 +28,16 @@
  *   - SELF: a mention of the card's own entity (`selfId`) is text, never a door to itself.
  *   - AUDIENCE (X-20 (d)): a mention links only when the viewer may open its object: the
  *     owning tab is one the viewer has, and, in a player or public view, the object survives
- *     the public projection (`toPublicSafe`, the gallery's own projection mirrored client
- *     side, which the dossier search reads too).
+ *     the projection the dossier search reads too: on a players' page, which is handed the
+ *     record it serves, the public projection (`toPublicSafe`); in the owner's player view,
+ *     which is handed the owner's record, the players' record at rest (`playersRecordAtRest`).
  *
  * Pure: no React, no store. The compiled matcher is cached per (index, scope) pair, so a page
  * of prose compiles its pattern once.
  */
 import { buildDossierEntityIndex } from './entityLinks.js';
 import { toPublicSafe } from '../display/publicSafe.js';
+import { playersRecordAtRest } from '../display/playersRecordAtRest.js';
 
 /**
  * @typedef {{ id: string, type: string, tab?: string, currentName?: string, identity?: { interactive?: boolean } }} MentionEntry
@@ -88,7 +90,7 @@ export function mentionScopeFor(settlement, viewer = {}) {
   /** @type {Set<string> | null} */
   let allow = null;
   if (viewer.playerView || viewer.publicDossier) {
-    const projected = buildDossierEntityIndex(toPublicSafe(settlement || {}));
+    const projected = buildDossierEntityIndex(viewer.publicDossier ? toPublicSafe(settlement || {}) : playersRecordAtRest(settlement));
     allow = new Set(indexEntries(projected).map((entry) => scopeKey(entry.type, String(entry.id))));
   }
   return { tabs, allow };

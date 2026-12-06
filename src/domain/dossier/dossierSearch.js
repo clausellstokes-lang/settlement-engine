@@ -26,10 +26,10 @@
  * best object, and a tie runs in SEARCH_TAB_ORDER (the strip's own tab order, X-25c).
  *
  * AUDIENCE (X-19: "no DM secret in a public or player-view result"):
- *   playerView     the whole settlement is projected through `toPublicSafe` before anything
- *                  is enumerated, so a secret, a goal or a hook is not in the objects at all
- *                  (the server's own gallery projection, mirrored client-side), and the plot
- *                  hooks family is not enumerated.
+ *   playerView     the whole settlement is projected before anything is enumerated (the owner's
+ *                  record, handed in the owner's player view, to the players' record at rest; a
+ *                  players' page's served record by `toPublicSafe`), so a secret, a goal or a hook
+ *                  is not in the objects at all, and the plot hooks family is not enumerated.
  *   publicDossier  the owner chose what the payload carries, and the objects render as their
  *                  tabs render them; a person's secret, goal, constraint and whereabouts are
  *                  never MATCHED, so a query can never surface a card by its secret.
@@ -240,9 +240,9 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   const dmFieldsSearchable = !playerView && viewer.publicDossier !== true;
   const source = asRecord(settlement);
   if (!source) return { settlement: {}, objects: [] };
-  // THE PLAYER GATE: the projection is the payload a player view is served, so nothing the
-  // projection strips can be found, and nothing found can carry it into a rendered card.
-  const view = playerView ? toPublicSafe(source) : source;
+  // THE PLAYER GATE: the record a player view is served (the owner's: at rest; a players' page's: projected), so nothing
+  // the page withholds can be found, nothing found can carry it into a rendered card, and results rank by printed figures.
+  const view = !playerView ? source : viewer.publicDossier === true ? toPublicSafe(source) : playersRecordAtRest(source);
   const index = buildDossierEntityIndex(view);
   // An event's index id: the entry that wraps this very record (an authored id), else the
   // name key the index gives a generated, id-less event.
@@ -595,3 +595,4 @@ import { isVeiledPower } from '../people/cardVeil.js'; // AR-4 (A''); at the end
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 /** FAITH-CURE D-3b: the goal halves the door withholds on this card (the index's Goal trait reads the record). @param {unknown} view @param {unknown} npc @returns {string[]} */
 const goalWithheld = (view, npc) => { const g = asRecord(asRecord(npc)?.goal) || {}; const shown = asRecord(asRecord(npcGoalShownOf(view, npc))?.goal) || {}; return ['short', 'long'].filter((k) => g[k] && shown[k] !== g[k]).map((k) => String(g[k])); };
+import { playersRecordAtRest } from '../display/playersRecordAtRest.js'; // FEED-CURE 3 (P): the owner's player view reads the players' record at rest; at the end, so no cited line moves
