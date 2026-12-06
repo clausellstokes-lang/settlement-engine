@@ -40,3 +40,15 @@ Each planted, run, restored, sha256 equal — CONFIRMED.
 
 Each planted, run, restored, sha256 equal — CONFIRMED. With `tests/ui/settlementdetail.smoke.test.jsx` (the card's mount): 20/20; eslint exit 0.
 - Table: the card's row added to `tests/helpers/doorSites/works.js`.
+
+## PART 3, THE RE-CASTS — BUILT (2026-12-06T22:37Z)
+Both files were red on the lane's tip (745a704cd5 plus Parts 1-2): one test each — CONFIRMED. Each read whole, opened with the one helper, every assertion held.
+
+| file | what was red | the re-cast | result |
+|---|---|---|---|
+| `tests/components/postGenCoach.test.jsx` | "renders each forward move (save/export/refine/place) as its own step" | a file-level double opening the realm door only (`openDoors(actual, ['realm'])`) | 40/40 |
+| `tests/components/launchLock.upsells.test.jsx` | "FaithSection: the free-tier teaser \"Awaken the pantheon\" CTA" | a per-test switch on the helper's double: the realm door opened for that one test only (reset by `onTestFinished`); every other test reads the registry as it stands, so the other builder's re-casts in that file are untouched | 8/8 |
+
+Together 48/48 — CONFIRMED; eslint exit 0. Seam named: the other builder adding its own double of the registry to `launchLock.upsells.test.jsx` will meet this one at the join (the two must become one double; `DOORS_OPEN.names` takes any doors).
+
+The full re-cast list of the lane (DOORS 5 and DOORS 9): `tests/components/charterRoadCard.test.jsx`, `tests/ui/CommandPalette.test.jsx`, `tests/ui/accountPreferencesSection.test.jsx`, `tests/components/wizardNextSteps.test.js`, `tests/components/postGenCoach.test.jsx`, `tests/components/launchLock.upsells.test.jsx` (one test).
