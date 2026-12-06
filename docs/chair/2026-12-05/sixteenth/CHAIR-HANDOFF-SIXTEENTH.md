@@ -1213,3 +1213,28 @@ his card, remove that redundancy".
 - **THE LIVE PAGE.** The same seat says where the live product prints that byline on a person's own card (the
   People tab, the Table View, the PDF and the Player Book, the export, the brief). The order is carried to the live
   page by another lane once that table is in; the look's builder changes nothing outside the look.
+
+### The eighth round, the page grammar ruled and the five samples put in hand (08:32 UTC on 2026-12-06)
+
+- **W-48 THE SITE GRAMMAR, READ BY THE CHAIR'S EYE AND ACCEPTED** (the specimen on the Pricing shell at 1440, on
+  the Compendium shell at 390, and the two pictures with today's cream veil taken off). Thirteen devices: the
+  ground; the page's head; reading prose; the hairline rule and section head; the ruled table; the field list; the
+  action row; the form field; folded filters; the plate; the card at tone +1; the ruled list with its index; the
+  notice. Rulings on its open points:
+  - reading line 552 px (69 to 76 characters at desk width, 45 on a phone), working content 942 px: accepted;
+  - column and label heads are capitals at 14 px (12 on a phone). The roadmap's 3.3 said small capitals; the house
+    serif has no true ones and the law bans made ones. The roadmap's wording is corrected at its next amendment;
+  - the tick is drawn, with its key "Included" printed once: accepted;
+  - the button keeps the product's drawing, corner included. Its label is 13 px in the product and 14 px in the
+    samples, under decision 5's floor. The size is the owner's to sign with the wave;
+  - the "?" mark stays exactly as the product draws it (X-42). It is the one sign the grammar carries, by ruling;
+  - in a table, one meaning has one form down a column: a tick, a figure or words; never an empty cell or a cross.
+  NOT RULED HERE: the ground. The builder measured what the sheet costs on today's veil: the sheet's hairline edge
+  fails 3:1 on every painting (paper against the veiled painting 1.04 to 1.36), and on a phone the band of painting
+  shows at 2 to 7 percent. With the veil off the painting is strong at the sides and the sheet is a hard rectangle
+  on it. Both facts argue for the owner's wash; the boards decide.
+- **W-49 SAMPLES 2 TO 6 ARE IN HAND, AND A CORRECTION OF WHAT THE CHAIR WROTE AND TOLD THE OWNER.** The last entry
+  and the chair's message to him said the five samples wait until he has seen the ground's boards. They do not
+  wait: five local builders started on the parts that no ground changes (the words old beside new, the devices,
+  the order of the page). Their brief says the ground may change and forbids anything that leans on the sheet's
+  edge, width or band; the chair takes the pictures again on the ground he picks. He is told so in chat.
