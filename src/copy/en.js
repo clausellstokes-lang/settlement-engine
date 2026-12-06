@@ -1018,7 +1018,7 @@ export const en = Object.freeze({
   // ── Account page ─────────────────────────────────────────────────────────
   account: {
     setDisplayName:        'Set display name',
-    subscriptionHeading:   'Subscription & Credits',
+    subscriptionHeading:   'Subscription',
     profileHeading:        'Profile',
     cardCurrentTier:       'Current Tier',
     cardCredits:           'Narrative Credits',

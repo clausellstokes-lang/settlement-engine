@@ -1987,6 +1987,14 @@ check_caught "site-defects-a/no sign-in field repeats its label as its placehold
 perl -0pi -e "s/We will email you a reset link to set a new password\./We will email you a secure link to set a new password./" src/copy/en.js
 check_caught "site-defects-a/the sign-in family names each mailed link once" src/copy/en.js "npx vitest run tests/copy/authMailedLinkNames.test.js --no-file-parallelism" "every \"<kind> link\" in the auth copy is one of the three names"
 
+# SITE-DEFECTS A, SECTION G. THE ACCOUNT PAGE NAMES ITS SUBSCRIPTION SECTION ONE WAY (the sixteenth chair's site-defects
+#      lane A, 2026-12-06). The section heading goes back to "Subscription & Credits" under the list's "Subscription";
+#      tests/ui/accountSubscriptionNameContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
+#      restored byte-identically => 1 passed.
+perl -0pi -e "s/    subscriptionHeading:   'Subscription',/    subscriptionHeading:   'Subscription & Credits',/" src/copy/en.js
+check_caught "site-defects-a/the account page names its subscription section one way" src/copy/en.js "npx vitest run tests/ui/accountSubscriptionNameContract.test.jsx --no-file-parallelism" "its heading is the word the section list prints"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
