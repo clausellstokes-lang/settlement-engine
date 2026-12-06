@@ -30,6 +30,7 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
+import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const SEEDS = SIZES.flatMap((size) => Array.from({ length: 100 }, (_, i) => ({ size, seed: `${size}-${i}` })));
@@ -124,9 +125,12 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
           const got = resolveGood(raw);
           expect(got?.label ?? null, `${b.seed}: "${raw}" (guessed "${guess}")`).toBe(want?.label ?? null);
           expect(got?.label, `${b.seed}: "${raw}" prints the guess`).not.toBe(guess);
-          // the page: the guess's name is printed only where another printed entry names that good exactly
+          // the page: the guess's name is printed only where another printed entry names that good exactly. Anchored by
+          // the read before the table (the catalogue's own name for each printed entry, as arm d reads it): the guess was
+          // there, so its absence from the page's rows is the table's doing, not a list that drifted away.
           const named = printed(b.lists).some((r) => keyOf(r) !== key && (resolveGood(r)?.label === guess));
-          if (!named) expect(rows.map((q) => q.label), `${b.seed}: the page prints "${guess}" for "${raw}"`).not.toContain(guess);
+          const before = printed(b.lists).map((r) => normalizeGood(r)).filter((g) => g?.kind === 'good').map((g) => String(g?.label));
+          if (!named) expectPresentThenAbsent(before, rows.map((q) => q.label), guess, `${b.seed}: the page prints "${guess}" for "${raw}"`);
         }
       }
     });
