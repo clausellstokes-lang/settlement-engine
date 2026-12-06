@@ -154,6 +154,28 @@ said 13:44, a label written without `date -u` in the same command, corrected her
   brief; the particulars and where a cure would sit went by message). FOR THE CHAIR: rule whether the census stays red
   until those readers are cured or proven, and seat the cures.
 
+## THE SEAT CLOSES (the chair's order, read 2026-12-06 ~14:26 UTC; context past its line)
+- BUILT: unit 1 (measured, 16c4517e5d); unit 2 (3551266022, its STATE 284bdaa9e1); unit 4 (c4413eb955, red by finding;
+  its STATE 608176e264). Unit 3: STOPPED on the measurement (no migration, no stamp, no sentence).
+- NOT BUILT, for the successor (the chair's two rulings reached this seat with the close and were NOT started): the
+  channel chips on the party road (unit 2's STOP part); unit 3 as re-ruled, client only: the chronicle's row leaves
+  the editor.
+- GATES: `tests/domain` whole was started at 13:50 UTC on 284bdaa9e1's tree and STOPPED by the close before it
+  finished: no result. NOT RUN: `tests/security` whole, `tests/lint` whole, `tests/ops`, the chain's suite. RUN, by
+  name: `mapShareSnapshotWithholds` 4 of 4; `mapShareFeedAtRest` and `mapIdNormalization` green with it (10 of 10);
+  `playerFilesAtRest` arm (f) red on exactly two names by finding (above); `mutationCoverageManifest` (TOTALITY red on
+  figures' two files only, the join's ruled red), `negativeAssertionAnchor.walker`, `seedLoopTotality.walker` green;
+  eslint on the touched files clean. The push hook (typecheck ratchet, strict domain, lint) passed on each push.
+- PLANTS: #159 in `scripts/mutation-sweep.sh` (the overlay's member id dropped; `MUTATED_FILES` gains the overlay);
+  unnumbered, executed and restored (sha256): the players' feed bypassed in `mapShareSnapshot.js`; arm (f)'s two
+  planted readers (planted files, scratch tree only).
+- HARNESSES KEPT (`tools/*.txt`; drop the suffix, copy into `tests/security/zz/` of a SCRATCH worktree with
+  `node_modules` linked; never collected in the tree): `gen.scratch.test.js` (env GEN_OUT, GEN_FROM, GEN_TO; GEN_PLAIN=1
+  births with no dial; GEN_U4=1 a spatial digest, unreliable news and settlement politics), about 10 s a campaign;
+  `scan.scratch.test.js` (env GEN_IN, SCAN_OUT, SCAN_SERVE=1 serves through the chain as anon), about 10 min for 40;
+  `pages.scratch.test.jsx` (env GEN_IN comma list, PAGES_OUT; run on the parent and the cure, compare by hash), about 6
+  min for 52. The reader harness of unit 4 is not kept in the tree (rule 13).
+
 ## Next
-The gates whole (tests/domain running from 13:50 UTC on 284bdaa9e1's tree; then tests/security, tests/lint, tests/ops),
-read by name; then the proofs table.
+The successor: the chair's two rulings; then the gates whole (none finished here), read by name against the server's
+lane's lists.
