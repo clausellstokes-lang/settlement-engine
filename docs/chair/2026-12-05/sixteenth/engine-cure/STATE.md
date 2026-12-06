@@ -74,3 +74,12 @@ NAMED FOR THE CHAIR (not mine, nothing changed): a force-all metropolis's `regen
 - 2026-12-06 22:19 UTC: seat started; first STATE pushed (224fa365).
 - 2026-12-06 23:04 UTC: both cures built and proven; code committed 08c52c152; this section written.
 - LEFT: tests/security whole; ledgerCitationIntegrity re-run with the ledger fetched; the Deno suite (CI).
+
+## ENGINE-CURE 2 — seat started
+
+- Seat: ENGINE-CURE 2, a builder of the sixteenth chair.
+- Branch: `lane/engine-cure-2026-12-06` (pushes only this branch; no pull request).
+- Base HEAD: ca1a8a913bbb318e19a17b4861ff4b77541c0898 (ENGINE-CURE 1's last commit; checked).
+- Hour: 2026-12-06T23:10Z (date -u).
+- Plants: numbered on from E-13 (E-14, E-15, ...).
+- Parts, in order: A (measure the big town, build nothing), B (a refused call and the cost log), C (the body's size before it is read), D (measure only), E (gates).
