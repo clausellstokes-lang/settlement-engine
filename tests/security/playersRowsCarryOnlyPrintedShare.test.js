@@ -14,6 +14,9 @@
  * (6b, the chair's CHOICE A; births whose ruler carries each printable family's identifier join the sample), and a row carries
  * only the keys a players' reader of the record reads, pinned here by name apart from the module's own lists (6e): every
  * other key leaves, a key a row gains tomorrow leaves too, and the owner's opted-in full share keeps the hidden mark.
+ * The keys a DM's edit writes are held by records the DM has edited (the draft's add, a share given, a rename of an added and
+ * of a born power): a key a players' reader reads stays (the renamed power's kind; the added power's stored id, which the link
+ * index resolves to its card), and the rest leave as every unread key does.
  * Every loop collects its cases and asserts once.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
@@ -39,6 +42,12 @@ import { governingModifierWordsOf, modifierFamilyOf } from '../../src/domain/dis
 import { governingFactionOf } from '../../src/domain/rulingPower.js';
 import { INCOME_ROW_KEYS_READ, POWER_ROW_KEYS_READ } from '../../src/domain/display/printedFigures.js';
 import { isVeiledPower } from '../../src/domain/people/cardVeil.js';
+import { applyEvent } from '../../src/domain/events/applyEvent.js';
+import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
+import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+import { renormalizeFactionPower } from '../../src/generators/power/renormalizeFactionPower.js';
+import { powerKindOf } from '../../src/domain/facts/powerKind.js';
+import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CRIMINAL_DIALS = [10, 50, 90];
@@ -63,7 +72,7 @@ CORPUS.push(...TIERS.flatMap((tier) => FAMILY_DIALS.map((dial) => ({ seed: `figu
  * apart from the module's own lists, so a key added to a list without a ruling reds this file.
  */
 const INCOME_KEYS = ['source', 'desc', 'percentage', 'isCriminal'];
-const POWER_KEYS = ['faction', 'name', 'category', 'desc', 'power', 'powerLabel', 'isGoverning', 'legitimacyCrisis', 'crisisNote', 'modifiers', 'modifier', 'contestsNiche', 'hidden'];
+const POWER_KEYS = ['faction', 'name', 'category', 'desc', 'power', 'powerLabel', 'isGoverning', 'legitimacyCrisis', 'crisisNote', 'modifiers', 'modifier', 'contestsNiche', 'hidden', 'kind', 'id'];
 
 /** The campaigns: three members each, the criminal dial high, advanced month by month (the pulse writes onto the rows). */
 const CAMPAIGNS = ['village', 'town', 'city', 'metropolis', 'town', 'city', 'metropolis', 'hamlet'].map((tier, c) => ({ c, tier }));
@@ -273,6 +282,44 @@ describe('a players\' income row and power row carry no figure but the share the
     expect(Object.keys(INCOME_ROW_KEYS_READ ?? {}).sort()).toEqual([...INCOME_KEYS].sort());
     expect(Object.keys(POWER_ROW_KEYS_READ ?? {}).sort()).toEqual([...POWER_KEYS].sort());
     for (const reader of [...Object.values(INCOME_ROW_KEYS_READ), ...Object.values(POWER_ROW_KEYS_READ)]) expect(typeof reader === 'string' && reader.length > 0).toBe(true);
+  }, 1800000);
+
+  test('a key a DM\'s edit writes and a players\' reader reads stays: a renamed power keeps its kind, a power the DM added resolves to its card by its stored id (unit 6e, the DM\'s edits)', () => {
+    const bad = [];
+    let kinds = 0;
+    let resolved = 0;
+    // the kind as it travels: every key but the owner-only verdicts (`dm…`, which the public roads strip)
+    const travelling = (kind) => (kind ? Object.fromEntries(Object.entries(kind).filter(([key]) => !key.startsWith('dm'))) : null);
+    for (const { seed, s } of TOWNS.filter((t) => !t.seed.includes('-camp-')).filter((_, i) => i % 6 === 3)) {
+      // the DM adds a power in the draft, gives it a share, and renames it; and renames a power the birth made
+      const added = applyEvent({ settlement: structuredClone(s), systemState: deriveSystemState(s), now: '2026-06-01T00:00:00.000Z',
+        event: { id: `evt-${seed}-add`, type: 'ADD_FACTION', targetId: 'faction.Added_Power', payload: {}, description: '' } }).nextSettlement;
+      const row = powersOf(added).find((f) => f?.faction === 'Added Power');
+      if (!row || typeof row.id !== 'string') { bad.push(`${seed}: the add wrote no id`); continue; }
+      row.power = 10;
+      added.powerStructure.factions = renormalizeFactionPower(powersOf(added));
+      applyFactionRenameToSettlement(added, 'Added Power', 'The Renamed Power', { storeKind: true });
+      const born = powersOf(added).find((f) => f && !f.isGoverning && f.faction !== 'The Renamed Power');
+      if (born) applyFactionRenameToSettlement(added, born.faction, 'The Renamed Birth', { storeKind: true });
+      const storedId = powersOf(added).find((f) => f?.faction === 'The Renamed Power').id;
+      const ownerKind = powerKindOf(powersOf(added).find((f) => f?.faction === 'The Renamed Birth'));
+      RETURNED.length = 0;
+      runRoads(`${seed}-dm`, added);
+      RETURNED.forEach((rec, k) => {
+        const birthRow = powersOf(rec).find((f) => f?.faction === 'The Renamed Birth');
+        if (birthRow && ownerKind) {
+          kinds += 1;
+          if (JSON.stringify(travelling(powerKindOf(birthRow))) !== JSON.stringify(travelling(ownerKind))) bad.push(`${seed} #${k}: the renamed power's kind`);
+        }
+        if (powersOf(rec).some((f) => f?.faction === 'The Renamed Power')) {
+          resolved += 1;
+          if (buildDossierEntityIndex(rec).resolve(storedId)?.label !== 'The Renamed Power') bad.push(`${seed} #${k}: the added power's stored id`);
+        }
+      });
+    }
+    expect(kinds, 'players\' records that print a power the DM renamed').toBeGreaterThan(0);
+    expect(resolved, 'players\' records that print a power the DM added').toBeGreaterThan(0);
+    expect(bad.slice(0, 20)).toEqual([]);
   }, 1800000);
 
   test('the owner\'s record keeps every figure it was born with, on every road', () => {

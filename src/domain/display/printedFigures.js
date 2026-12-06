@@ -47,10 +47,10 @@ const WHOLE = 100;
  * @type {Readonly<Record<string, string>>}
  */
 export const INCOME_ROW_KEYS_READ = Object.freeze({
-  source: 'the Economics tab; the PDF (EconomicsTrade.jsx); economyStateProse.js',
-  desc: 'the Economics tab (incomeDescShown); the PDF (EconomicsTrade.jsx)',
-  percentage: 'the printed share: the Economics tab; the PDF (EconomicsTrade.jsx)',
-  isCriminal: 'the Economics tab (its mark); the PDF (EconomicsTrade.jsx, its tone); economyStateProse.js',
+  'source': 'the Economics tab; the PDF (EconomicsTrade.jsx); economyStateProse.js',
+  'desc': 'the Economics tab (incomeDescShown); the PDF (EconomicsTrade.jsx)',
+  'percentage': 'the printed share: the Economics tab; the PDF (EconomicsTrade.jsx)',
+  'isCriminal': 'the Economics tab (its mark); the PDF (EconomicsTrade.jsx, its tone); economyStateProse.js',
 });
 
 /**
@@ -58,19 +58,21 @@ export const INCOME_ROW_KEYS_READ = Object.freeze({
  * @type {Readonly<Record<string, string>>}
  */
 export const POWER_ROW_KEYS_READ = Object.freeze({
-  faction: 'rulingPower.js :: nameOf; the Power tab and every tab that names a power; the PDF; dossierSearch.js',
-  name: 'rulingPower.js :: nameOf (where faction is missing): the Power tab, the governing chip',
-  category: 'the Services, Power and Faith tabs; the PDF (PowerStructure.jsx); cardVeil.js :: isVeiledPower',
-  desc: 'the Power tab (PowerStrata.jsx); the PDF; dossierSearch.js (the search index)',
-  power: 'the printed share: the Power tab; the PDF',
-  powerLabel: 'the standing word: the Power tab; the PDF',
-  isGoverning: 'rulingPower.js :: governingFactionOf; the Power and Faith tabs; the PDF (PowerStructure.jsx)',
-  legitimacyCrisis: 'the Power tab (PowerStrata.jsx)',
-  crisisNote: 'powerStrata.js :: crisisNoteFor (the Power tab; the PDF view model); dossierSearch.js',
-  modifiers: 'the Institutions and Power tabs; the PDF (PowerStructure.jsx)',
-  modifier: 'governingModifierWords.js :: governingModifierWordsOf (the governing chip: the Power tab, the PDF)',
-  contestsNiche: 'stressPowerFaces.js :: stressPowerRowOf (the Power tab, by leaderlessLineOf)',
-  hidden: 'cardVeil.js :: isVeiledPower (the opted-in full share, the one road that keeps a hidden power)',
+  'faction': 'rulingPower.js :: nameOf; the Power tab and every tab that names a power; the PDF; dossierSearch.js',
+  'name': 'rulingPower.js :: nameOf (where faction is missing): the Power tab, the governing chip',
+  'category': 'the Services, Power and Faith tabs; the PDF (PowerStructure.jsx); cardVeil.js :: isVeiledPower',
+  'desc': 'the Power tab (PowerStrata.jsx); the PDF; dossierSearch.js (the search index)',
+  'power': 'the printed share: the Power tab; the PDF',
+  'powerLabel': 'the standing word: the Power tab; the PDF',
+  'isGoverning': 'rulingPower.js :: governingFactionOf; the Power and Faith tabs; the PDF (PowerStructure.jsx)',
+  'legitimacyCrisis': 'the Power tab (PowerStrata.jsx)',
+  'crisisNote': 'powerStrata.js :: crisisNoteFor (the Power tab; the PDF view model); dossierSearch.js',
+  'modifiers': 'the Institutions and Power tabs; the PDF (PowerStructure.jsx)',
+  'modifier': 'governingModifierWords.js :: governingModifierWordsOf (the governing chip: the Power tab, the PDF)',
+  'contestsNiche': 'stressPowerFaces.js :: stressPowerRowOf (the Power tab, by leaderlessLineOf)',
+  'hidden': 'cardVeil.js :: isVeiledPower (the opted-in full share, the one road that keeps a hidden power)',
+  'kind': 'facts/powerKind.js :: powerKindOf (the tabs read a power the DM renamed by the kind its old name read as)',
+  'id': 'entityLinks.js :: buildDossierEntityIndex (a power added by the DM: its stored id resolves to its card; the link index of the players\' page, its search and its mention scope)',
 });
 
 /**
