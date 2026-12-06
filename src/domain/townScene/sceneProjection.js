@@ -7,7 +7,7 @@
  * prevents hidden facts from influencing player-visible semantics/provenance.
  */
 
-import { toPublicSafe } from '../display/publicSafe.js';
+import { playersRecordAtRest } from '../display/playersRecordAtRest.js';
 import {
   normalizeMapEdits,
   readMapEdits,
@@ -76,7 +76,8 @@ export function projectSettlementForScene(settlement, explicitMapEdits, requeste
     ? readMapEdits(source)
     : explicitMapEdits;
   const mapEdits = projectMapEditsForScene(rawEdits, audience);
-  const projectedBase = audience === 'dm' ? source : toPublicSafe(source);
+  // A player or public scene reads the players' record at rest: the record the players' page at rest prints.
+  const projectedBase = audience === 'dm' ? source : playersRecordAtRest(source);
   // The projected copy is a compiler-local read model. It is never persisted;
   // attaching the validated subset lets resolveMapDress honor a safe season pin.
   const projected = { ...projectedBase };

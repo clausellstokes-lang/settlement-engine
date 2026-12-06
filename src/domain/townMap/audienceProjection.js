@@ -13,7 +13,7 @@
  * and content outside the player projection.
  */
 
-import { toPublicSafe } from '../display/publicSafe.js';
+import { playersRecordAtRest } from '../display/playersRecordAtRest.js';
 import {
   normalizeMapEdits,
   readAnnotations,
@@ -56,8 +56,9 @@ export function projectMapEditsForAudience(edits, audience) {
 
 /**
  * Build the settlement object that an audience-specific map derivation is
- * allowed to read. Player/public paths begin at `toPublicSafe`; only the
- * separately validated cosmetic map container is reintroduced.
+ * allowed to read. Player/public paths begin at the players' record at rest
+ * (`playersRecordAtRest`: the record the players' page at rest prints); only
+ * the separately validated cosmetic map container is reintroduced.
  *
  * @param {unknown} settlement
  * @param {TownMapAudience} audience
@@ -73,7 +74,7 @@ export function projectSettlementForTownMapAudience(settlement, audience = 'dm')
   const source = settlement && typeof settlement === 'object'
     ? /** @type {Record<string, unknown>} */ (settlement)
     : {};
-  const projected = toPublicSafe(source);
+  const projected = playersRecordAtRest(source);
   const safeEdits = projectMapEditsForAudience(
     /** @type {import('./mapEdits.js').MapEdits|null|undefined} */ (source.mapEdits),
     audience,

@@ -119,6 +119,8 @@ MUTATED_FILES=(
   src/components/OutputContainer.jsx
   src/domain/display/playersPoliticsAtRest.js
   src/components/new/powerDeskRead.js
+  src/domain/townMap/audienceProjection.js
+  src/domain/townScene/sceneProjection.js
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1958,6 +1960,15 @@ check_caught_planted "feed-cure-2/the census sees a reader through a namespace a
   src/components/new/tabs/_mutsweepNamespaceRead.jsx \
   "export { realmPolitics as politicsOfRealm } from '../../../domain/display/politicsRead.js'; import * as realm from './_mutsweepNamespaceRead.jsx'; export const plantNs = (worldState) => realm.politicsOfRealm({ worldState });" \
   "npx vitest run tests/security/playerFilesAtRest.test.js -t census --no-file-parallelism"
+
+# 178, 179. A MAKER OF A PLAYERS' THING OUTSIDE A PAGE TAKES THE PLAYERS' RECORD AT REST (FEED-CURE 3, part M). The
+#      town map's and the town scene's audience projections take the bare public projection again for a players' or a
+#      public audience; tests/security/playersMakersAtRest.test.js must red (the byte-for-byte arm and the absolute arm).
+#      Measured (FEED-CURE 3, 2026-12-06): each planted => 2 red of 4; restored byte-identically => 4 passed.
+perl -0pi -e "s/  const projected = playersRecordAtRest\(source\);/  const projected = toPublicSafe(source);/; s/^(import \{ playersRecordAtRest \} from '..\/display\/playersRecordAtRest.js';)/import { toPublicSafe } from '..\/display\/publicSafe.js';\n\$1/m" src/domain/townMap/audienceProjection.js
+check_caught "feed-cure-3/the town map's players' audience takes the record at rest" src/domain/townMap/audienceProjection.js "npx vitest run tests/security/playersMakersAtRest.test.js --no-file-parallelism" "for a players' or a public audience each maker hands on the record the players' page at rest prints, byte for byte"
+perl -0pi -e "s/  const projectedBase = audience === 'dm' \? source : playersRecordAtRest\(source\);/  const projectedBase = audience === 'dm' ? source : toPublicSafe(source);/; s/^(import \{ playersRecordAtRest \} from '..\/display\/playersRecordAtRest.js';)/import { toPublicSafe } from '..\/display\/publicSafe.js';\n\$1/m" src/domain/townScene/sceneProjection.js
+check_caught "feed-cure-3/the town scene's players' audience takes the record at rest" src/domain/townScene/sceneProjection.js "npx vitest run tests/security/playersMakersAtRest.test.js --no-file-parallelism" "for a players' or a public audience each maker hands on the record the players' page at rest prints, byte for byte"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
