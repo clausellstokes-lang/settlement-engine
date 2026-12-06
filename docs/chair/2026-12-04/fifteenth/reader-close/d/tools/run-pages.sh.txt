@@ -1,0 +1,16 @@
+#!/bin/sh
+# RC7: the page renders, one heavy run at a time: tip then base; core bands on all births, ledger bands on every third.
+O=/tmp/claude-0/s/988769755199/scratchpad/rc7/out
+L=/tmp/claude-0/s/988769755199/scratchpad/logs
+for t in tip base; do
+  cd /home/user/wt/pn-$t
+  REC=""; [ "$t" = tip ] && REC="$O/page-records.jsonl"
+  date -u > $L/pages-$t-core.log
+  RC7_BIRTHS=$O/births-$t.json RC7_SERVED=$O/served.json RC7_OUT=$O/pages-$t-core.jsonl RC7_RECORDS=$REC RC7_BANDS=shortage,surplus \
+    sh scripts/gate-tail.sh npx vitest run tests/__rc7/prices.test.jsx >> $L/pages-$t-core.log 2>&1
+  echo "exit $?" >> $L/pages-$t-core.log; date -u >> $L/pages-$t-core.log
+  date -u > $L/pages-$t-ledger.log
+  RC7_BIRTHS=$O/births-$t.json RC7_SERVED=$O/served.json RC7_OUT=$O/pages-$t-ledger.jsonl RC7_BANDS=ledger-short,ledger-surplus RC7_STEP=3 \
+    sh scripts/gate-tail.sh npx vitest run tests/__rc7/prices.test.jsx >> $L/pages-$t-ledger.log 2>&1
+  echo "exit $?" >> $L/pages-$t-ledger.log; date -u >> $L/pages-$t-ledger.log
+done

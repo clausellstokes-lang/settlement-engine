@@ -1,0 +1,56 @@
+// RC7 R6b: the served answers as anon for four share states per birth (at rest; the Descriptions eye closed; every
+// house's own eye closed; the eye closed with one house spared). node serve-veil.mjs <ROOT> <births.json> <OUT.json>
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { bootChain } from './chain2.mjs';
+
+const [ROOT, BIRTHS, OUT] = process.argv.slice(2);
+const { records } = JSON.parse(readFileSync(BIRTHS, 'utf8'));
+const t0 = Date.now();
+const { db, fails } = await bootChain(join(ROOT, 'supabase/migrations'));
+console.log(`chain ${(Date.now() - t0) / 1000}s; failing ${fails.length}: ${[...new Set(fails.flatMap((f) => f.errs))].join(' | ').slice(0, 120)}`);
+const fp = (await db.query(`select p.proname, md5(p.prosrc) m from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in ('_gallery_sanitize_public_json','_gallery_carry_tie_role','_gallery_apply_member_overrides') order by 1`)).rows;
+console.log('fingerprints', JSON.stringify(fp));
+const gv = await import(`${ROOT}/src/domain/display/galleryVeil.js`);
+const idOf = (i) => gv.CARD_KINDS.institution.idOf(i);
+const CRIM = /criminal|clandestine|thieves|smuggl|black market|fence|assassin/i;
+const answers = {};
+let k = 0;
+for (const r of records) {
+  const s = r.record;
+  const houses = (s.institutions || []).filter((i) => i && i.name);
+  const providers = new Set(Object.values(s.availableServices || {}).flat().map((v) => (v && typeof v === 'object' ? v.institution : null)).filter(Boolean));
+  const spared = houses.find((i) => typeof i.desc === 'string' && i.desc.trim() && providers.has(i.name) && !CRIM.test(`${i.category} ${i.name}`)) || houses.find((i) => typeof i.desc === 'string' && i.desc.trim());
+  const states = {
+    rest: [],
+    eye: [{ address: 'class:institution:description', hidden: true }],
+    each: houses.map((i) => ({ address: `field:institution:${idOf(i)}:description`, hidden: true })),
+    spare: [{ address: 'class:institution:description', hidden: true }, ...(spared ? [{ address: `field:institution:${idOf(spared)}:description`, hidden: false }] : [])],
+  };
+  for (const [st, deltas] of Object.entries(states)) {
+    k++;
+    const uid = `00000000-0000-0000-0000-${String(100000000000 + k)}`;
+    await db.query(`insert into auth.users(id) values ($1)`, [uid]);
+    await db.query(`insert into public.profiles(id) values ($1) on conflict do nothing`, [uid]);
+    const ov = gv.writeShareVeil({}, deltas);
+    const pub = `rc7e${k}p`, unl = `rc7e${k}u`;
+    await db.query(`insert into public.settlements(user_id,name,tier,data,is_public,public_slug,unlisted_slug,visibility,gallery_importable,gallery_member_overrides)
+      values ($1,$2,$3,$4::jsonb,true,$5,$6,'unlisted',true,$7::jsonb)`, [uid, s.name || `Town ${k}`, r.tier, JSON.stringify(s), pub, unl, JSON.stringify(ov)]);
+    answers[`${r.seed}|${st}`] = { pub, unl, spared: st === 'spare' && spared ? spared.name : null, deltas: deltas.length };
+  }
+}
+async function anon(sql, args) {
+  await db.exec(`set rc.uid = ''`); await db.exec('set role anon');
+  try { return (await db.query(sql, args)).rows; } finally { await db.exec('reset role'); }
+}
+let errors = 0, ok = 0;
+for (const a of Object.values(answers)) {
+  try {
+    a.gallery = await anon(`select * from public.get_gallery_dossier(dossier_slug => $1)`, [a.pub]);
+    a.galleryMiss = await anon(`select * from public.get_gallery_dossier(dossier_slug => $1)`, [a.unl]);
+    a.unlisted = (await anon(`select public.get_unlisted_dossier(p_slug => $1) as v`, [a.unl]))[0]?.v ?? null;
+    if (a.gallery?.length === 1 && a.galleryMiss?.length === 0 && a.unlisted) ok++;
+  } catch (e) { errors++; a.error = String(e.message).slice(0, 200); }
+}
+writeFileSync(OUT, JSON.stringify({ root: ROOT, answers }));
+console.log(`rows ${Object.keys(answers).length} ok ${ok} errors ${errors} ${(Date.now() - t0) / 1000}s`);

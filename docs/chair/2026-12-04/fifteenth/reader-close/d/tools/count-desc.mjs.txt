@@ -1,0 +1,100 @@
+// RC7 R6b: count every hidden house's description and identity one-liner on every walked surface, per state; and base
+// against tip, tab by tab, with the lines that moved. node --import ./register2.mjs count-desc.mjs <ROOT> <births> <served> <tip.jsonl> [base.jsonl]
+import { readFileSync, createReadStream } from 'node:fs';
+import { createInterface } from 'node:readline';
+const [ROOT, BIRTHS, SERVED, TIP, BASE] = process.argv.slice(2);
+const voc = await import(`${ROOT}/src/domain/display/institutionVocabulary.js`);
+const gv = await import(`${ROOT}/src/domain/display/galleryVeil.js`);
+const ps = await import(`${ROOT}/src/domain/display/publicSafe.js`);
+const ids = await import(`${ROOT}/src/domain/display/institutionDescShown.js`);
+const owners = new Map(JSON.parse(readFileSync(BIRTHS, 'utf8')).records.map((r) => [r.seed, r.record]));
+const { answers } = JSON.parse(readFileSync(SERVED, 'utf8'));
+const norm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const count = (hay, needle) => { if (!needle) return 0; let n = 0, i = 0; while ((i = hay.indexOf(needle, i)) >= 0) { n++; i += needle.length; } return n; };
+async function load(path) {
+  const m = new Map();
+  if (!path) return m;
+  for await (const line of createInterface({ input: createReadStream(path) })) { if (!line.trim()) continue; const r = JSON.parse(line); if (!r.done) m.set(`${r.seed}|${r.st}`, r); }
+  return m;
+}
+// the record the gallery road hands the page, as the client projects the served row (fetchPublicDossier's gallery branch)
+function pageRecord(a) {
+  const row = a.gallery[0];
+  const ov = row.gallery_member_overrides && typeof row.gallery_member_overrides === 'object' ? row.gallery_member_overrides : null;
+  return gv.projectShareVeil(ps.toPublicSafe(row.data, { full: false, memberOverrides: ov }), row.gallery_member_overrides);
+}
+const tip = await load(TIP), base = await load(BASE);
+const T = {}; const ex = {}; const pos = { shownDescOnInstitutions: [0, 0], sparedDesc: [0, 0], sparedOneLinerInPopover: [0, 0] };
+const add = (k, n = 1) => { T[k] = (T[k] || 0) + n; };
+for (const [key, row] of tip) {
+  const [seed, st] = key.split('|');
+  if (st === 'owner' || row.error) { if (row.error) add(`ERROR ${st}`); continue; }
+  const O = owners.get(seed);
+  const P = pageRecord(answers[key]);
+  const pDesc = new Map((P.institutions || []).map((i) => [i.name, typeof i.desc === 'string' ? i.desc.trim() : '']));
+  const pInst = new Map((P.institutions || []).map((i) => [i.name, i]));
+  const houses = (O.institutions || []).filter((i) => i && i.name).map((i) => ({ name: i.name, desc: norm(i.desc), one: norm(voc.identityForInstitution(i) || ''),
+    ownerLine: norm(ids.institutionDescShown(i, O, { audience: 'owner' }) || ''),
+    readerLine: pInst.get(i.name) ? norm(ids.institutionDescShown(pInst.get(i.name), P, { audience: 'reader' }) || '') : '' }));
+  const hidden = houses.filter((h) => h.desc && !pDesc.get(h.name));
+  const shown = houses.filter((h) => h.desc && pDesc.get(h.name));
+  const shownStrings = new Set(shown.flatMap((h) => [h.desc, h.one]).filter(Boolean));
+  add(`${st}: pages`); add(`${st}: hidden houses`, hidden.length);
+  const surfaces = { ...Object.fromEntries(Object.entries(row.tabs || {}).map(([k, v]) => [`tab:${k}`, v])), ...Object.fromEntries(Object.entries(row.search || {}).map(([q, v]) => [`search`, (row.search ? Object.values(row.search).join('\n') : '')])), table: row.table || '' };
+  let pageHit = 0;
+  for (const [surf, text] of Object.entries(surfaces)) {
+    const hay = norm(text);
+    for (const h of hidden) {
+      if (h.desc && !shownStrings.has(h.desc)) { const n = count(hay, h.desc); if (n) { add(`${st}: HIDDEN DESC on ${surf}`, n); pageHit++; (ex[`${st}|desc|${surf}`] ||= []).push(`${seed}: ${h.name}`); } }
+      if (h.ownerLine && h.ownerLine !== h.desc && !shownStrings.has(h.ownerLine)) { const n = count(hay, h.ownerLine); if (n) { add(`${st}: HIDDEN OWNER-LINE on ${surf}`, n); pageHit++; (ex[`${st}|ownerline|${surf}`] ||= []).push(`${seed}: ${h.name}`); } }
+      if (h.one && h.one.length >= 12 && !shownStrings.has(h.one)) { const n = count(hay, h.one); if (n) { add(`${st}: HIDDEN ONE-LINER on ${surf}`, n); pageHit++; (ex[`${st}|one|${surf}`] ||= []).push(`${seed}: ${h.name}`); } }
+    }
+  }
+  if (pageHit) add(`${st}: pages with a hit`);
+  // the other half: a shown description still prints its own line (Institutions tab); the spared house too
+  const inst = norm(row.tabs?.institutions || '');
+  for (const h of shown) { pos.shownDescOnInstitutions[0]++; if (inst.includes(h.readerLine || h.desc)) pos.shownDescOnInstitutions[1]++; else (ex[`${st}|shown-not-printed`] ||= []).push(`${seed}: ${h.name} [${(h.readerLine || '').slice(0, 50)}]`); }
+  const spared = answers[key].spared;
+  if (st === 'spare' && spared) {
+    const h = houses.find((x) => x.name === spared);
+    pos.sparedDesc[0]++; if (h && inst.includes(h.readerLine || h.desc)) pos.sparedDesc[1]++;
+    const svc = norm(row.tabs?.services || '');
+    if (h?.one && svc.includes(`${h.name}`)) { pos.sparedOneLinerInPopover[0]++; if (svc.includes(h.one)) pos.sparedOneLinerInPopover[1]++; }
+  }
+}
+console.log(JSON.stringify({ T, pos }, null, 1));
+for (const [k, v] of Object.entries(ex)) console.log('EX', k, v.length, v.slice(0, 4).join(' | '));
+// base against tip
+if (BASE) {
+  const D = {}; const moved = {}; const dAdd = (k, n = 1) => { D[k] = (D[k] || 0) + n; };
+  for (const [key, b] of base) {
+    const t = tip.get(key); if (!t) continue;
+    const st = key.split('|')[1];
+    dAdd(`${st}: pages compared`);
+    for (const tab of new Set([...Object.keys(b.tabs || {}), ...Object.keys(t.tabs || {})])) {
+      const x = b.tabs?.[tab] ?? '#ABSENT', y = t.tabs?.[tab] ?? '#ABSENT';
+      if (x === y) continue;
+      dAdd(`${st}: tab ${tab} differs`);
+      const bl = x.split('\n'), tl = y.split('\n');
+      const cnt = (arr) => arr.reduce((m, l) => m.set(l, (m.get(l) || 0) + 1), new Map());
+      const bc = cnt(bl), tc = cnt(tl);
+      for (const [l, n] of bc) { const d = n - (tc.get(l) || 0); if (d > 0) { const k = `${st}|${tab}|- ${l.slice(0, 90)}`; moved[k] = (moved[k] || 0) + d; } }
+      for (const [l, n] of tc) { const d = n - (bc.get(l) || 0); if (d > 0) { const k = `${st}|${tab}|+ ${l.slice(0, 90)}`; moved[k] = (moved[k] || 0) + d; } }
+    }
+    const sx = JSON.stringify(b.search || {}), sy = JSON.stringify(t.search || {});
+    if (sx !== sy) dAdd(`${st}: search differs`);
+    if ((b.table || '') !== (t.table || '')) dAdd(`${st}: table differs`);
+  }
+  console.log('BASE-VS-TIP', JSON.stringify(D, null, 1));
+  // classify removed lines: is each one a house's identity one-liner (the popover's header line)?
+  const allOnes = new Set(); for (const O of owners.values()) for (const i of O.institutions || []) { const o = norm(voc.identityForInstitution(i) || ''); if (o) allOnes.add(o); }
+  const cls = {};
+  for (const [k, n] of Object.entries(moved)) {
+    const [st, tab, line] = k.split('|');
+    const sign = line.slice(0, 1); const text = norm(line.slice(2));
+    const isOne = [...allOnes].some((o) => o.startsWith(text) || text === o);
+    const c = `${st} ${tab} ${sign} ${isOne ? 'one-liner' : 'OTHER'}`; cls[c] = (cls[c] || 0) + n;
+  }
+  console.log('MOVED-LINES', JSON.stringify(cls, null, 1));
+  for (const [k, n] of Object.entries(moved)) { const t = k.split('|'); const text = norm(t[2].slice(2)); if (![...allOnes].some((o) => o.startsWith(text) || text === o)) console.log('OTHER', n, k.slice(0, 160)); }
+}

@@ -1,0 +1,37 @@
+// RC7: births on a tree, stamped as the owner saves (withPublicProse(structuredClone(s), composePublicProse(s))).
+// node --import ./register2.mjs births.mjs <ROOT> <OUT.json> [n per tier]
+import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const [ROOT, OUT, NPER = "26", PREFIX = "rc7", EXTRA = "{}"] = process.argv.slice(2);
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+const gen = await import(`${ROOT}/src/generators/generateSettlementPipeline.js`);
+const dens = await import(`${ROOT}/src/domain/density/densityCreateBoundary.js`);
+const cfgm = await import(`${ROOT}/src/store/configSlice.js`);
+if (dens.loadGenerationLawPayloads) await dens.loadGenerationLawPayloads();
+const { composePublicProse } = await import(`${ROOT}/src/components/new/publicProseCompose.js`);
+const { withPublicProse } = await import(`${ROOT}/src/domain/display/publicProse.js`);
+
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const CRIM = [5, 50, 95], ECON = [50, 95, 5], MAGIC = [50, 5, 95];
+const records = [];
+const digests = [];
+const t0 = Date.now();
+for (const tier of TIERS) {
+  for (let i = 0; i < +NPER; i++) {
+    const seed = `${PREFIX}-${tier}-${i}`;
+    const cfg = { ...JSON.parse(EXTRA), settType: tier, priorityCriminal: CRIM[i % 3], priorityEconomy: ECON[Math.floor(i / 3) % 3], priorityMagic: MAGIC[Math.floor(i / 9) % 3] };
+    const s = JSON.parse(JSON.stringify(gen.generateSettlementPipeline(dens.birthConfig({ ...cfgm.DEFAULT_CONFIG, ...cfg }), null, { seed, customContent: {} })));
+    const birthJson = JSON.stringify(s);
+    let stamped;
+    try { stamped = JSON.parse(JSON.stringify(withPublicProse(structuredClone(s), composePublicProse(s)))); }
+    catch (e) { stamped = null; digests.push({ seed, stampError: String(e.message).slice(0, 200) }); }
+    const stampedJson = JSON.stringify(stamped);
+    digests.push({ seed, tier, birth: md5(birthJson), stamped: md5(stampedJson) });
+    records.push({ seed, tier, cfg, record: stamped });
+  }
+}
+writeFileSync(OUT, JSON.stringify({ root: ROOT, records }));
+writeFileSync(OUT.replace(/\.json$/, '.digests.json'), JSON.stringify(digests));
+const all = md5(digests.map((d) => `${d.seed}:${d.birth}:${d.stamped}`).join('\n'));
+console.log(`births ${records.length} stampErrors ${digests.filter((d) => d.stampError).length} all ${all} ${(Date.now() - t0) / 1000}s`);

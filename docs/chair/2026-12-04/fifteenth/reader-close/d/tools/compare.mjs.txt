@@ -1,0 +1,49 @@
+// RC7: tip against base, per (seed, road, band): the Market Prices section and the whole Economics panel.
+// node compare.mjs <tip.jsonl> <base.jsonl>
+import { createReadStream } from 'node:fs';
+import { createInterface } from 'node:readline';
+
+async function load(path) {
+  const m = new Map(); let done = null;
+  for await (const line of createInterface({ input: createReadStream(path) })) {
+    if (!line.trim()) continue;
+    const r = JSON.parse(line);
+    if (r.done) { done = r; continue; }
+    m.set(`${r.seed}|${r.road}|${r.band}`, { seed: r.seed, road: r.road, band: r.band, error: r.error || null, section: !!r.section,
+      secMd5: r.secMd5, panelMd5: r.panelMd5, panelTextMd5: r.panelTextMd5, rows: r.rows || [], secText: r.secText });
+  }
+  return { m, done };
+}
+const [TIP, BASE] = process.argv.slice(2);
+const tip = await load(TIP), base = await load(BASE);
+const keys = [...new Set([...tip.m.keys(), ...base.m.keys()])];
+const tally = {};
+const T = (k) => (tally[k] ||= { pages: 0, errors: 0, sections: 0, rows: 0, crier: 0, chips: 0, secDiffer: 0, panelDiffer: 0, steadyFolds: 0, usualRows: 0, panelTextDiffer: 0, rowsDiffer: 0, missing: 0, births: new Set(), birthsWithSection: new Set() });
+const diffs = [];
+for (const k of keys) {
+  const a = tip.m.get(k), b = base.m.get(k);
+  const t = T(`${(a || b).road}|${(a || b).band}`);
+  if (!a || !b) { t.missing++; continue; }
+  t.pages++; t.births.add(a.seed);
+  if (a.error || b.error) { t.errors++; diffs.push({ k, error: [a.error, b.error].map((e) => (e || '').slice(0, 120)) }); continue; }
+  if (a.section) { t.sections++; t.birthsWithSection.add(a.seed); }
+  const movedRows = a.rows.filter((r) => r.label != null);
+  t.steadyFolds += a.rows.filter((r) => r.steady).length; t.usualRows += movedRows.filter((r) => /^its usual price$/.test(r.phrase || '')).length;
+  t.rows += movedRows.length; t.crier += a.rows.filter((r) => r.crier).length; t.chips += movedRows.filter((r) => r.chip).length;
+  if (a.secMd5 !== b.secMd5 || a.section !== b.section) { t.secDiffer++; diffs.push({ k, what: 'section', tip: a.secText?.slice(0, 300), base: b.secText?.slice(0, 300) }); }
+  if (a.panelMd5 !== b.panelMd5) { t.panelDiffer++; if (a.secMd5 === b.secMd5) diffs.push({ k, what: 'panel only' }); }
+  if (a.panelTextMd5 !== b.panelTextMd5) t.panelTextDiffer++;
+  if (JSON.stringify(a.rows) !== JSON.stringify(b.rows)) t.rowsDiffer++;
+}
+const out = Object.fromEntries(Object.entries(tally).map(([k, v]) => [k, { ...v, births: v.births.size, birthsWithSection: v.birthsWithSection.size }]));
+console.log(JSON.stringify({ tipDone: tip.done, baseDone: base.done, keys: keys.length, tally: out }, null, 1));
+// across roads on the tip: the gallery share against the party link, and the owner's page against the players'
+let gp = 0, gpSame = 0, op = 0, opSame = 0;
+for (const [k, a] of tip.m) {
+  if (a.road !== 'gallery') continue;
+  const p = tip.m.get(`${a.seed}|party|${a.band}`); if (p) { gp++; if (p.secMd5 === a.secMd5 && p.panelMd5 === a.panelMd5) gpSame++; }
+  const o = tip.m.get(`${a.seed}|owner|${a.band}`); if (o) { op++; if (o.secMd5 === a.secMd5) opSame++; }
+}
+console.log('ROADS gallery=party (section and panel)', gpSame, 'of', gp, '; owner section = gallery section', opSame, 'of', op);
+console.log('DIFFS', diffs.length);
+for (const d of diffs.slice(0, 20)) console.log(JSON.stringify(d).slice(0, 700));

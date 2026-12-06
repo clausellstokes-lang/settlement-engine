@@ -1,0 +1,185 @@
+/** @vitest-environment jsdom */
+// RC7 (scratch, never committed): the Market Prices section and the whole Economics panel, rendered as served.
+// Env: RC7_BIRTHS, RC7_SERVED, RC7_OUT (jsonl), RC7_BANDS (comma), RC7_ROADS (comma), RC7_FROM, RC7_TO, RC7_RECORDS (jsonl, optional)
+import { test, vi } from 'vitest';
+import React from 'react';
+import { render, cleanup, act, fireEvent } from '@testing-library/react';
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+vi.mock('../../src/lib/supabase.js', () => {
+  const chain = () => {
+    const p = Promise.resolve({ data: null, error: null });
+    const h = new Proxy(function stub() {}, {
+      get(_t, k) { if (k === 'then') return p.then.bind(p); if (k === 'catch') return p.catch.bind(p); if (k === 'finally') return p.finally.bind(p); return () => h; },
+      apply() { return h; },
+    });
+    return h;
+  };
+  const supabase = {
+    rpc: async (name, args) => globalThis.__RC7_RPC__(name, args || {}),
+    from: () => chain(), channel: () => chain(), removeChannel: () => {}, storage: { from: () => chain() },
+    functions: { invoke: async () => ({ data: null, error: null }) },
+    auth: { getSession: async () => ({ data: { session: null } }), getUser: async () => ({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
+  };
+  return { supabase, isConfigured: true, default: supabase };
+});
+vi.mock('../../src/components/new/deskHostArgs.js', async (importOriginal) => {
+  const orig = await importOriginal();
+  return { ...orig, flowDriftOf: (args) => (globalThis.__RC7_DRIFT__ !== undefined ? globalThis.__RC7_DRIFT__ : orig.flowDriftOf(args)) };
+});
+vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+const ENV = process.env;
+const normIds = (html) => html.replace(/:r[0-9a-z]+:|«r[0-9a-z]+»|_r_[0-9a-z]+_/g, '#ID#');
+
+function stubWindow() {
+  window.matchMedia = (q) => ({ matches: false, media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return false; } });
+  window.scrollTo = () => {};
+  Element.prototype.scrollIntoView = () => {};
+  globalThis.ResizeObserver = globalThis.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} };
+  globalThis.IntersectionObserver = globalThis.IntersectionObserver || class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+}
+
+async function tick(ms = 15) { await act(async () => { await new Promise((r) => setTimeout(r, ms)); }); }
+async function until(pred, limit = 4000) { const t = Date.now(); while (Date.now() - t < limit) { const v = pred(); if (v) return v; await tick(); } return pred(); }
+
+function readText(root) {
+  const out = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let n = w.currentNode;
+  while (n) {
+    if (n.nodeType === 3) { const t = n.nodeValue; if (t && t.trim()) out.push(t); }
+    else if (n.nodeType === 1) {
+      for (const a of n.attributes) if (/^(title|alt|placeholder|aria-label|aria-description)$|^data-/.test(a.name) && a.value.trim()) out.push(`@${a.name}=${a.value}`);
+    }
+    n = w.nextNode();
+  }
+  return out.join('\n');
+}
+
+async function openEconomics(container) {
+  let tab = container.querySelector('#sf-tab-economics');
+  if (!tab) {
+    for (const g of [...container.querySelectorAll('[id^="sf-group-"]')]) {
+      await act(async () => { fireEvent.click(g); });
+      await tick(5);
+      tab = container.querySelector('#sf-tab-economics');
+      if (tab) break;
+    }
+  }
+  if (!tab) return null;
+  await act(async () => { fireEvent.click(tab); });
+  const panel = await until(() => { const p = container.querySelector('#sf-panel-economics'); return p && (p.textContent || '').length > 200 && !/Loading\.\.\./.test(p.textContent) ? p : null; }, 8000);
+  if (!panel) return null;
+  for (let round = 0; round < 14; round++) {
+    const closed = [...panel.querySelectorAll('[aria-expanded="false"]')].filter((el) => !(el.id || '').startsWith('sf-'));
+    if (!closed.length) break;
+    for (const el of closed) { await act(async () => { fireEvent.click(el); }); }
+    await tick(5);
+  }
+  for (const d of panel.querySelectorAll('details')) d.open = true;
+  await tick(5);
+  return container.querySelector('#sf-panel-economics');
+}
+
+function priceSection(panel) {
+  const btn = [...panel.querySelectorAll('button[aria-expanded]')].find((b) => (b.textContent || '').trim().startsWith('Market Prices'));
+  if (!btn) return null;
+  return btn.closest('div');
+}
+
+function rowsOf(section) {
+  const rows = [];
+  if (!section) return rows;
+  const body = section.querySelector(':scope > div');
+  if (!body) return rows;
+  for (const col of body.querySelectorAll(':scope > div > div')) {
+    const heading = col.querySelector(':scope > div')?.textContent || '';
+    for (const r of col.querySelectorAll(':scope > div')) {
+      if (r === col.querySelector(':scope > div')) continue;
+      const spans = [...r.querySelectorAll(':scope > span')];
+      if (spans.length >= 2 && !/At their usual prices/.test(r.textContent)) rows.push({ col: heading, label: spans[0].textContent, phrase: spans[1].textContent, chip: spans[2]?.textContent || null });
+      else if (/At their usual prices/.test(r.textContent)) rows.push({ col: heading, steady: r.textContent });
+    }
+  }
+  const crier = body.querySelector(':scope > p');
+  if (crier && /“/.test(crier.textContent || '')) rows.push({ crier: crier.textContent });
+  return rows;
+}
+
+test('RC7 prices as served', async () => {
+  stubWindow();
+  const { records } = JSON.parse(readFileSync(ENV.RC7_BIRTHS, 'utf8'));
+  const { answers } = JSON.parse(readFileSync(ENV.RC7_SERVED, 'utf8'));
+  const bands = (ENV.RC7_BANDS || 'shortage,surplus').split(',');
+  const roads = (ENV.RC7_ROADS || 'gallery,party,owner').split(',');
+  const from = +(ENV.RC7_FROM || 0), to = +(ENV.RC7_TO || records.length);
+  const { fetchPublicDossier } = await import('../../src/lib/gallery.js');
+  const PublicDossierView = (await import('../../src/components/PublicDossierView.jsx')).default;
+  const OutputContainer = (await import('../../src/components/OutputContainer.jsx')).default;
+  const { useStore } = await import('../../src/store/index.js');
+  const { preloadCampaignRuntimeForStore } = await import('../../src/store/campaignRuntimeBridge.js');
+  await preloadCampaignRuntimeForStore(useStore); // as the owner's saved view has it (loadCampaignRuntimeView)
+  const { GOOD_CATALOG } = await import('../../src/domain/region/goodsCatalog.js');
+  const ids = Object.keys(GOOD_CATALOG);
+  writeFileSync(ENV.RC7_OUT, '');
+  if (ENV.RC7_RECORDS) writeFileSync(ENV.RC7_RECORDS, '');
+  globalThis.__RC7_RPC__ = async (name, args) => {
+    const cur = globalThis.__RC7_CUR__;
+    if (name === 'get_gallery_dossier') return { data: args.dossier_slug === cur.pub ? cur.gallery : cur.galleryMiss, error: null };
+    if (name === 'get_unlisted_dossier') return { data: args.p_slug === cur.unl ? cur.unlisted : null, error: null };
+    return { data: null, error: null };
+  };
+  const t0 = Date.now();
+  const step = +(ENV.RC7_STEP || 1);
+  for (let k = from; k < to; k += step) {
+    const r = records[k];
+    const a = answers[r.seed];
+    globalThis.__RC7_CUR__ = a;
+    const pages = {};
+    for (const road of roads) {
+      if (road === 'owner') pages.owner = { settlement: r.record, saveId: `rc7-save-${k}` };
+      else {
+        const d = await fetchPublicDossier(road === 'gallery' ? a.pub : a.unl);
+        pages[road] = { dossier: d };
+        if (ENV.RC7_RECORDS) appendFileSync(ENV.RC7_RECORDS, JSON.stringify({ seed: r.seed, road, unlisted: d?.unlisted === true, settlement: d?.settlement ?? null }) + '\n');
+      }
+    }
+    for (const band of bands) {
+      for (const road of roads) {
+        const ledger = band.startsWith('ledger-');
+        const drift = ledger ? (band === 'ledger-short' ? 'shortage' : 'surplus') : band;
+        globalThis.__RC7_DRIFT__ = drift === 'none' ? null : { band: drift };
+        const sid = road === 'owner' ? pages.owner.saveId : String(pages[road].dossier?.settlement?.id ?? '');
+        if (ledger) {
+          const stocks = Object.fromEntries(ids.map((id) => [id, band === 'ledger-short' ? 0 : 100]));
+          useStore.setState({ campaigns: [{ id: 'rc7c', name: 'rc7', settlementIds: [sid], worldState: { spatialLedgers: { commodityStocks: { [sid]: stocks } } } }] });
+        } else useStore.setState({ campaigns: [] });
+        let row = { seed: r.seed, k, road, band };
+        try {
+          const el = road === 'owner'
+            ? <OutputContainer settlement={pages.owner.settlement} readOnly saveId={pages.owner.saveId} />
+            : <PublicDossierView dossier={pages[road].dossier} showHeader={false} />;
+          const { container } = render(el);
+          await until(() => container.querySelector('[role="tabpanel"]'), 8000);
+          const panel = await openEconomics(container);
+          if (!panel) row.error = 'no economics panel';
+          else {
+            const sec = priceSection(panel);
+            const panelHtml = normIds(panel.outerHTML);
+            const secHtml = sec ? normIds(sec.outerHTML) : null;
+            row = { ...row, panelMd5: md5(panelHtml), panelTextMd5: md5(readText(panel)), panelHtml, panelText: readText(panel),
+              section: !!sec, secMd5: secHtml ? md5(secHtml) : null, secHtml, secText: sec ? readText(sec) : null, rows: rowsOf(sec) };
+          }
+        } catch (e) { row.error = String(e?.stack || e).slice(0, 600); }
+        cleanup();
+        appendFileSync(ENV.RC7_OUT, JSON.stringify(row) + '\n');
+      }
+    }
+  }
+  globalThis.__RC7_DRIFT__ = undefined;
+  appendFileSync(ENV.RC7_OUT, JSON.stringify({ done: true, seconds: (Date.now() - t0) / 1000 }) + '\n');
+}, 3_600_000);

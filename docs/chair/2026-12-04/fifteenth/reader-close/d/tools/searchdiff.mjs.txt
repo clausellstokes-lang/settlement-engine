@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs';
+const [ROOT, BIRTHS, TIP, BASE] = process.argv.slice(2);
+const voc = await import(`${ROOT}/src/domain/display/institutionVocabulary.js`);
+const norm = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+const ones = new Set(); for (const r of JSON.parse(readFileSync(BIRTHS, 'utf8')).records) for (const i of r.record.institutions || []) { const o = norm(voc.identityForInstitution(i) || ''); if (o) ones.add(o); }
+const load = (f) => new Map(readFileSync(f, 'utf8').trim().split('\n').map(JSON.parse).filter((r) => !r.done).map((r) => [`${r.seed}|${r.st}`, r]));
+const tip = load(TIP), base = load(BASE); const cls = {}; const other = [];
+for (const [k, b] of base) { const t = tip.get(k); if (!t) continue; const st = k.split('|')[1];
+  for (const q of Object.keys(b.search || {})) { const bl = (b.search[q] || '').split('\n'), tl = (t.search?.[q] || '').split('\n');
+    const c = (a) => a.reduce((m, l) => m.set(l, (m.get(l) || 0) + 1), new Map()); const bc = c(bl), tc = c(tl);
+    for (const [l, n] of bc) { const d = n - (tc.get(l) || 0); if (d > 0) { const isOne = ones.has(norm(l)); cls[`${st} - ${isOne ? 'one-liner' : 'OTHER'}`] = (cls[`${st} - ${isOne ? 'one-liner' : 'OTHER'}`] || 0) + d; if (!isOne) other.push(l.slice(0, 100)); } }
+    for (const [l, n] of tc) { const d = n - (bc.get(l) || 0); if (d > 0) { cls[`${st} + added`] = (cls[`${st} + added`] || 0) + d; other.push('+ ' + l.slice(0, 100)); } } } }
+console.log(JSON.stringify(cls), other.length, other.slice(0, 5));

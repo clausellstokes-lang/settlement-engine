@@ -1,0 +1,113 @@
+// RC7: where each price row's name comes from, on the players' record the page was handed (and the owner's).
+// node --import ./register2.mjs prov.mjs <ROOT> <births.json> <page-records.jsonl> <pages-core.jsonl> <OUT.json>
+import { readFileSync, writeFileSync, createReadStream } from 'node:fs';
+import { createInterface } from 'node:readline';
+
+const [ROOT, BIRTHS, PAGEREC, PAGES, OUT] = process.argv.slice(2);
+const tl = await import(`${ROOT}/src/domain/display/tradeListDisplay.js`);
+const pn = await import(`${ROOT}/src/domain/display/priceListNames.js`);
+const gc = await import(`${ROOT}/src/domain/region/goodsCatalog.js`);
+const mp = await import(`${ROOT}/src/domain/display/marketPrices.js`);
+
+const owners = new Map(JSON.parse(readFileSync(BIRTHS, 'utf8')).records.map((r) => [r.seed, r.record]));
+const rendered = new Map();
+for await (const line of createInterface({ input: createReadStream(PAGES) })) {
+  if (!line.trim()) continue; const r = JSON.parse(line); if (r.done || r.band !== 'shortage') continue;
+  rendered.set(`${r.seed}|${r.road}`, (r.rows || []).filter((x) => x.label != null).map((x) => `${x.col.startsWith('Sells') ? 'E' : 'I'}:${x.label}`));
+}
+function classOf(entry) {
+  const g = gc.normalizeGood(entry);
+  if (!g) return 'none';
+  if (g.kind !== 'good') return 'service';
+  if (g.custom) return 'custom';
+  if (gc.exactGoodId(String(g.sourceLabel)) === g.id) return 'exact';
+  const n = pn.PRICE_LIST_NAMES[pn.priceListKey(String(g.sourceLabel))];
+  if (!n) return 'unlisted→own';
+  if (n.cls === 'keep' && n.id !== g.id) return 'keep-moved→own';
+  return n.cls;
+}
+function strings(v, out = new Set()) {
+  if (typeof v === 'string') out.add(v);
+  else if (Array.isArray(v)) v.forEach((x) => strings(x, out));
+  else if (v && typeof v === 'object') Object.values(v).forEach((x) => strings(x, out));
+  return out;
+}
+const FIELDS = ['primaryExports', 'primaryImports', 'transit', 'localProduction', 'necessityImports'];
+const labelOf = (x) => (typeof x === 'string' ? x : x && typeof x === 'object' ? String(x.label ?? x.name ?? x.good ?? '') : '');
+function originOf(entry, eco) {
+  const want = tl.tradeMarkOf(entry).label.trim().toLowerCase();
+  const hits = [];
+  for (const f of FIELDS) {
+    const list = Array.isArray(eco?.[f]) ? eco[f] : [];
+    if (list.some((x) => labelOf(x) === entry || tl.tradeMarkOf(labelOf(x)).label.trim().toLowerCase() === want)) hits.push(f);
+  }
+  return hits.length ? hits.join('+') : 'NONE';
+}
+function priceRows(rec, audience) {
+  const lists = tl.tradeListsAsPrinted({ ...rec, economicState: rec.economicState }, { audience });
+  const m = mp.deriveMarketPrices({ economicState: rec.economicState, worldState: null, settlementId: rec.id ?? 'x', flowDrift: { band: 'shortage' }, exportsShown: lists.exports, importsShown: lists.imports });
+  return { lists, rows: [...m.exports.map((q) => `E:${q.label}`), ...m.imports.map((q) => `I:${q.label}`)] };
+}
+const T = { pages: 0, renderedEqual: 0, renderedDiffer: [], entries: 0, nonString: 0, classes: {}, origins: {}, originNone: [], printedRows: 0,
+  veilTouchedTradeFields: 0, veilTouchedSeeds: [], rowNamesHiddenHouse: [], rowNamesHiddenPower: [], entryNamesHiddenHouse: [], entryNamesHiddenPower: [], rowEqualsRemovedString: [],
+  controlOwnerListsPlayerAudienceEqual: 0, controlDiffer: [], ownerPages: 0, ownerRenderedEqual: 0, ownerDiffer: [], hiddenHouseTowns: 0, hiddenPowerTowns: 0, rowEntryOnPageList: 0, rowEntryNotOnPageList: [], crimeWordEntries: {}, crimeWordRows: {}, distinctRowNames: 0 };
+const CRIME = /contraband|smuggl|stolen|black.?market|forg|poison|thie|fence|illicit|slave|drug|narcot|launder|bribe|extort|guild of|syndicate|cartel/i;
+const rowNames = new Set();
+const seenTown = new Set();
+for await (const line of createInterface({ input: createReadStream(PAGEREC) })) {
+  if (!line.trim()) continue;
+  const pr = JSON.parse(line);
+  const P = pr.settlement, O = owners.get(pr.seed);
+  if (!P || !O) continue;
+  T.pages++;
+  const { lists, rows } = priceRows(P, 'player');
+  const want = rendered.get(`${pr.seed}|${pr.road}`);
+  if (want && JSON.stringify(want) === JSON.stringify(rows)) T.renderedEqual++; else T.renderedDiffer.push({ seed: pr.seed, road: pr.road, want: want?.slice(0, 8), got: rows.slice(0, 8) });
+  // the veil's reach into the trade fields
+  const touched = FIELDS.filter((f) => JSON.stringify(O.economicState?.[f] ?? null) !== JSON.stringify(P.economicState?.[f] ?? null));
+  if (touched.length) { T.veilTouchedTradeFields++; T.veilTouchedSeeds.push({ seed: pr.seed, road: pr.road, touched }); }
+  // hidden houses and powers: in the owner's record, not in the page's
+  const pHouses = new Set((P.institutions || []).map((i) => String(i?.name || '')));
+  const hiddenHouses = [...new Set((O.institutions || []).map((i) => String(i?.name || '')).filter((n) => n && !pHouses.has(n)))];
+  const pPowers = new Set((P.powerStructure?.factions || []).map((f) => String(f?.faction || f?.name || '')));
+  const hiddenPowers = [...new Set((O.powerStructure?.factions || []).map((f) => String(f?.faction || f?.name || '')).filter((n) => n && !pPowers.has(n)))];
+  if (!seenTown.has(pr.seed)) { seenTown.add(pr.seed); if (hiddenHouses.length) T.hiddenHouseTowns++; if (hiddenPowers.length) T.hiddenPowerTowns++; }
+  const pStrings = strings(P);
+  const removed = new Set([...strings(O)].filter((s) => !pStrings.has(s)));
+  const pageEntries = new Set([...lists.exports, ...lists.imports]);
+  for (const side of ['exports', 'imports']) {
+    for (const entry of lists[side]) {
+      T.entries++;
+      if (typeof entry !== 'string') T.nonString++;
+      const c = classOf(entry); T.classes[c] = (T.classes[c] || 0) + 1;
+      if (CRIME.test(entry)) T.crimeWordEntries[`${entry} [${c}]`] = (T.crimeWordEntries[`${entry} [${c}]`] || 0) + 1;
+      const o = originOf(entry, P.economicState); T.origins[`${side}:${o}`] = (T.origins[`${side}:${o}`] || 0) + 1;
+      if (o === 'NONE') T.originNone.push({ seed: pr.seed, side, entry });
+      const row = pn.priceListGood(entry);
+      if (!row) continue;
+      T.printedRows++; rowNames.add(row.label);
+      if (CRIME.test(row.label)) T.crimeWordRows[row.label] = (T.crimeWordRows[row.label] || 0) + 1;
+      if (pageEntries.has(entry)) T.rowEntryOnPageList++; else T.rowEntryNotOnPageList.push({ seed: pr.seed, entry });
+      const low = (s) => String(s).toLowerCase();
+      for (const h of hiddenHouses) { if (low(row.label).includes(low(h))) T.rowNamesHiddenHouse.push({ seed: pr.seed, row: row.label }); if (low(entry).includes(low(h))) T.entryNamesHiddenHouse.push({ seed: pr.seed, entry }); }
+      for (const h of hiddenPowers) { if (low(row.label).includes(low(h))) T.rowNamesHiddenPower.push({ seed: pr.seed, row: row.label }); if (low(entry).includes(low(h))) T.entryNamesHiddenPower.push({ seed: pr.seed, entry }); }
+      if (removed.has(row.label) || removed.has(entry)) T.rowEqualsRemovedString.push({ seed: pr.seed, row: row.label, entry });
+    }
+  }
+  // control: the owner's own record through the players' audience
+  const ctl = priceRows({ ...O, id: P.id }, 'player');
+  if (JSON.stringify(ctl.rows) === JSON.stringify(rows)) T.controlOwnerListsPlayerAudienceEqual++; else T.controlDiffer.push({ seed: pr.seed, road: pr.road, p: rows.length, o: ctl.rows.length, onlyO: ctl.rows.filter((x) => !rows.includes(x)).slice(0, 6), onlyP: rows.filter((x) => !ctl.rows.includes(x)).slice(0, 6) });
+}
+// the owner's page: its own record, the owner's audience
+for (const [seed, O] of owners) {
+  const want = rendered.get(`${seed}|owner`);
+  if (!want) continue;
+  T.ownerPages++;
+  const { rows } = priceRows({ ...O, id: 'save' }, 'owner');
+  if (JSON.stringify(want) === JSON.stringify(rows)) T.ownerRenderedEqual++; else T.ownerDiffer.push({ seed, want: want.slice(0, 6), got: rows.slice(0, 6) });
+}
+T.distinctRowNames = rowNames.size;
+writeFileSync(OUT, JSON.stringify(T, null, 1));
+const brief = { ...T };
+for (const k of Object.keys(brief)) if (Array.isArray(brief[k])) brief[k] = `${brief[k].length} ${JSON.stringify(brief[k].slice(0, 3)).slice(0, 400)}`;
+console.log(JSON.stringify(brief, null, 1));

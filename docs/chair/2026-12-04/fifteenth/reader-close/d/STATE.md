@@ -67,6 +67,47 @@ DM-edited trade list.
 
 ## The word on R7: STANDS (nothing printed moves, confirmed on my own seeds and every road); one naming note for the chair.
 
+## R6b, THE DESCRIPTION EYE'S SECOND HALF (lane/desc-eye-2026-12-06 at 2e7412ad73: the popover's cure 447202ac77 and
+## the census e792d56f06, against d0e6f50383) — taken at 07:57 UTC, after R7 was reported
+Set-up (CONFIRMED): detached worktrees of both, `npm ci` (the lock one blob); the migration folder one tree object on both
+(001..215; the chain's three pinned functions keep the third join's md5s, `_gallery_sanitize_public_json`
+359dc047d706cbcc610b43432be09e93); no generator file differs. My births: 72 (`rc7e-<size>-<i>`, 12 per size; the criminal,
+economy and magic dials varied), byte-equal on both trees. Four share states per birth, each its own row on the chain, served
+as anon on both roads: at rest; the Descriptions eye closed (the class switch); every house's own eye closed; the eye closed
+with one house spared (a provider of a service, so its popover opens too). The players' page rendered whole as a visitor
+(`PublicDossierView` through `fetchPublicDossier`): every group and tab, every fold and every house popover opened, every
+text node with title, aria, alt, placeholder and data attributes; the search for six of each town's houses with every result's
+popover opened; the Table View; the party link's record checked equal to the gallery's. The owner's saved page walked the same
+way. Strings counted per house: its stored description, the line its page prints, and its authored identity one-liner.
+CONFIRMED (executed):
+- The guarantee, at the tip, 72 births x 4 states: 6,888 tab pages, 1,728 searches (every result's popover open), 288 Table
+  Views, every text node and title, aria, alt, placeholder and data attribute: a house whose description the share hides
+  prints its description 0 times, its page's line 0 times and its one-liner 0 times, on every tab (Defense, Overview,
+  relationships and chronicle among them), in the search and in the Table View (hidden houses: 113 at rest, the default
+  veil's; 2,658 with the eye closed; 2,658 with every house's own eye closed; 2,586 with one spared). The phone layout, 12
+  births, the eye closed and one spared: 440 tab pages, 0.
+- The other half: a shown description prints its own line on the Institutions tab, 2,617 of 2,617 (at rest and the spared
+  card); the spared house's line 72 of 72 and its one-liner in its popover 71 of 71 (the 72nd provides no service).
+- The party link hands the page the gallery's record, 288 of 288. No PDF or Player Book is made from the players' page (0
+  export controls on 288 pages; by reading, the Player Book is the owner's export from the campaign folder).
+- Base against tip (every second birth, 36): at rest, the owner's page (every tab and its search) and the Table View, 0
+  differ. With the eye closed the only lines that move are removed one-liners, each a house's authored identity line: Services
+  2,000, Power 114, search 272 (with one card spared 1,950, 102, 226), 0 other lines. The control is live: the base prints
+  those hidden one-liners on 36 of 36 pages in each closed state.
+- The two roads already with the owner were not re-proved (the campaign map's member page, the world export's player
+  variant); nothing here contradicts the builder's counts.
+- By reading, a belt and not the guarantee: the census holds the readers by name, and a bare read under another name, or
+  outside the page and document code, would escape it.
+
+## The word on R6b: STANDS (the guarantee holds on every surface walked; the builder's figures hold on my seeds).
+
+## Left, and where this seat stopped
+Stopped at the end of R6b near this seat's context limit, with this file written and pushed. LEFT for a fresh reader: R11
+(the houses' cure, lane/veil-cure-2026-12-06; its brief reached this seat by message and is the chair's to resend) and R5b
+(FIGURES 3, not yet received). The harnesses of R7 and R6b, which carry no recipe, are kept as `.txt` under `tools/` here
+(they run beside READER CLOSE's `chain2.mjs` and `register2.mjs` in `../tools/`, with `createRequire` and the PGlite imports
+pointed at a tree that has `node_modules`).
+
 ## Slips, said
 - About 07:53 UTC my first commit (dbb74a479) was made with `-c core.hooksPath=.husky`, which pointed git past the configured
   hooks and so skipped the pre-commit hook (lint-staged). Re-run afterwards over that commit's diff (`npx lint-staged
@@ -75,4 +116,5 @@ DM-edited trade list.
   string; corrected and painted again through the same road.
 
 Hours (date -u): 06:53 start; 06:59-07:01 births; 07:01-07:05 the chain; 07:06-07:37 the renders (tip, then base); 07:37-07:44
-the infiltrated set, the control, the paint; 07:44-07:50 the paint repaired; 07:52 this file.
+the infiltrated set, the control, the paint; 07:44-07:50 the paint repaired; 07:52 this file; 07:56 R7 pushed and reported.
+R6b: 07:57 taken; 07:58-08:10 trees, births, the chain's four states; 08:12-09:11 the walks (tip, base, phone); 09:11 counts.

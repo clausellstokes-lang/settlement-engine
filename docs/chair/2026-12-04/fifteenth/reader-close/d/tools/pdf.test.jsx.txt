@@ -1,0 +1,53 @@
+// RC7 (scratch, never committed): the owner's PDF painted through the real export (generateSettlementPDF, main-thread road).
+// Env: RC7_BIRTHS, RC7_SEEDS (comma), RC7_PDFDIR
+import { test, vi } from 'vitest';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { Font } from '@react-pdf/renderer';
+
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+vi.mock('../../src/lib/researchCapture.js', () => ({ captureFingerprint: vi.fn() }));
+
+// the on-disk TTFs first (fontkit cannot open the Vite URLs in Node; first-registered source wins), as tests/pdf do
+const FONT_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../public/fonts');
+Font.register({ family: 'Lora', fonts: [
+  { src: join(FONT_DIR, 'Lora-Regular.ttf'), fontWeight: 400 }, { src: join(FONT_DIR, 'Lora-Bold.ttf'), fontWeight: 700 },
+  { src: join(FONT_DIR, 'Lora-Italic.ttf'), fontWeight: 400, fontStyle: 'italic' }, { src: join(FONT_DIR, 'Lora-BoldItalic.ttf'), fontWeight: 700, fontStyle: 'italic' } ] });
+Font.register({ family: 'Nunito', fonts: [
+  { src: join(FONT_DIR, 'Nunito-Regular.ttf'), fontWeight: 400 }, { src: join(FONT_DIR, 'Nunito-Bold.ttf'), fontWeight: 700 },
+  { src: join(FONT_DIR, 'Nunito-ExtraBold.ttf'), fontWeight: 800 }, { src: join(FONT_DIR, 'Nunito-Italic.ttf'), fontWeight: 400, fontStyle: 'italic' } ] });
+
+test('RC7 paint the owner PDF', async () => {
+  const ENV = process.env;
+  const { records } = JSON.parse(readFileSync(ENV.RC7_BIRTHS, 'utf8'));
+  const want = new Set(ENV.RC7_SEEDS.split(','));
+  mkdirSync(ENV.RC7_PDFDIR, { recursive: true });
+  let captured = null;
+  globalThis.document = { createElement: () => ({ click() {} }), body: { appendChild() {}, removeChild() {} } };
+  URL.createObjectURL = (b) => { captured = b; return 'blob:rc7'; };
+  URL.revokeObjectURL = () => {};
+  const errs = [];
+  const oe = console.error; console.error = (...a) => { errs.push(a.map((x) => String(x?.stack || x)).join(' ').slice(0, 1500)); };
+  globalThis.reportError = (e) => { errs.push('reportError ' + String(e?.stack || e).slice(0, 1500)); };
+  process.on('uncaughtException', (e) => errs.push('uncaught ' + String(e?.stack || e).slice(0, 1500)));
+  const { generateSettlementPDF } = await import('../../src/utils/generateSettlementPDF.js');
+  const log = [];
+  for (const r of records) {
+    if (!want.has(r.seed)) continue;
+    captured = null;
+    const t = Date.now();
+    try {
+      await generateSettlementPDF(r.record, { now: 'December 6, 2026', creationDate: new Date('2026-12-06T00:00:00Z') });
+      const buf = Buffer.from(await captured.arrayBuffer());
+      writeFileSync(join(ENV.RC7_PDFDIR, `${r.seed}.pdf`), buf);
+      log.push({ seed: r.seed, bytes: buf.length, s: (Date.now() - t) / 1000 });
+    } catch (e) {
+      if (captured) { const buf = Buffer.from(await captured.arrayBuffer()); writeFileSync(join(ENV.RC7_PDFDIR, `${r.seed}.pdf`), buf); log.push({ seed: r.seed, bytes: buf.length, s: (Date.now() - t) / 1000, after: String(e?.message || e).slice(0, 80) }); }
+      else log.push({ seed: r.seed, error: String(e?.stack || e).slice(0, 500) });
+    }
+  }
+  console.error = oe;
+  writeFileSync(join(ENV.RC7_PDFDIR, 'log.json'), JSON.stringify(log, null, 1));
+  writeFileSync(join(ENV.RC7_PDFDIR, 'errs.json'), JSON.stringify(errs.slice(0, 20), null, 1));
+}, 3_600_000);

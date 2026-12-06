@@ -1,0 +1,170 @@
+/** @vitest-environment jsdom */
+// RC7 R6b (scratch, never committed): the players' page of a share, every tab walked with every fold and popover open,
+// the search for a town's houses, the Table View; the owner's saved page beside it.
+// Env: RC7_BIRTHS, RC7_SERVED, RC7_OUT (jsonl), RC7_STATES, RC7_FROM, RC7_TO, RC7_STEP, RC7_OWNER, RC7_SEARCH, RC7_TABLE, RC7_PHONE
+import { test, vi } from 'vitest';
+import React from 'react';
+import { render, cleanup, act, fireEvent } from '@testing-library/react';
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+vi.mock('../../src/lib/supabase.js', () => {
+  const chain = () => {
+    const p = Promise.resolve({ data: null, error: null });
+    const h = new Proxy(function stub() {}, {
+      get(_t, k) { if (k === 'then') return p.then.bind(p); if (k === 'catch') return p.catch.bind(p); if (k === 'finally') return p.finally.bind(p); return () => h; },
+      apply() { return h; },
+    });
+    return h;
+  };
+  const supabase = {
+    rpc: async (name, args) => globalThis.__RC7_RPC__(name, args || {}),
+    from: () => chain(), channel: () => chain(), removeChannel: () => {}, storage: { from: () => chain() },
+    functions: { invoke: async () => ({ data: null, error: null }) },
+    auth: { getSession: async () => ({ data: { session: null } }), getUser: async () => ({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
+  };
+  return { supabase, isConfigured: true, default: supabase };
+});
+vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+const ENV = process.env;
+const MOBILE = { on: false, listeners: new Set() };
+
+function stubWindow() {
+  window.matchMedia = (q) => {
+    const mq = { get matches() { return MOBILE.on && /max-width/.test(q); }, media: q, onchange: null,
+      addEventListener(_e, f) { MOBILE.listeners.add(f); }, removeEventListener(_e, f) { MOBILE.listeners.delete(f); },
+      addListener(f) { MOBILE.listeners.add(f); }, removeListener(f) { MOBILE.listeners.delete(f); }, dispatchEvent() { return false; } };
+    return mq;
+  };
+  window.scrollTo = () => {};
+  Element.prototype.scrollIntoView = () => {};
+  globalThis.ResizeObserver = globalThis.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} };
+  globalThis.IntersectionObserver = globalThis.IntersectionObserver || class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+}
+async function tick(ms = 10) { await act(async () => { await new Promise((r) => setTimeout(r, ms)); }); }
+async function until(pred, limit = 6000) { const t = Date.now(); while (Date.now() - t < limit) { const v = pred(); if (v) return v; await tick(); } return pred(); }
+
+function readText(root) {
+  const out = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let n = w.currentNode;
+  while (n) {
+    if (n.nodeType === 3) { const t = n.nodeValue; if (t && t.trim()) out.push(t); }
+    else if (n.nodeType === 1) for (const a of n.attributes) if (/^(title|alt|placeholder|aria-label|aria-description|aria-valuetext)$|^data-/.test(a.name) && a.value.trim()) out.push(`@${a.name}=${a.value}`);
+    n = w.nextNode();
+  }
+  return out.join('\n');
+}
+async function openAll(root) {
+  for (let round = 0; round < 14; round++) {
+    const closed = [...root.querySelectorAll('[aria-expanded="false"]')].filter((el) => !(el.id || '').startsWith('sf-'));
+    if (!closed.length) break;
+    for (const el of closed) { await act(async () => { fireEvent.click(el); }); }
+    await tick(5);
+  }
+  for (const d of root.querySelectorAll('details')) d.open = true;
+  await tick(5);
+}
+async function walkAll(container) {
+  const tabs = {};
+  const groups = [...container.querySelectorAll('[id^="sf-group-"]')];
+  for (const g of (groups.length ? groups : [null])) {
+    if (g) { await act(async () => { fireEvent.click(g); }); await tick(5); }
+    for (const t of [...container.querySelectorAll('[id^="sf-tab-"]')]) {
+      const id = t.id.slice(7);
+      if (id in tabs) continue;
+      await act(async () => { fireEvent.click(t); });
+      const panel = await until(() => container.querySelector(`#sf-panel-${id}`), 8000);
+      if (!panel) { tabs[id] = '#NO-PANEL'; continue; }
+      await until(() => { const t = (container.querySelector(`#sf-panel-${id}`)?.textContent || '').trim(); return t.length > 20 && !/^Loading/.test(t); }, 1500);
+      await tick(10);
+      await openAll(panel);
+      tabs[id] = readText(container.querySelector(`#sf-panel-${id}`));
+    }
+  }
+  return tabs;
+}
+async function searchFor(container, q) {
+  const box = container.querySelector('input[aria-label="Search this dossier"]');
+  if (!box) return '#NO-SEARCH';
+  await act(async () => { fireEvent.change(box, { target: { value: q } }); });
+  const res = await until(() => container.querySelector('#sf-search-results'), 3000);
+  if (!res) return '#NO-RESULTS';
+  await tick(20);
+  await openAll(container.querySelector('#sf-search-results'));
+  const text = readText(container.querySelector('#sf-search-results'));
+  await act(async () => { fireEvent.change(box, { target: { value: '' } }); });
+  await tick(5);
+  return text;
+}
+
+test('RC7 R6b walk', async () => {
+  stubWindow();
+  const { records } = JSON.parse(readFileSync(ENV.RC7_BIRTHS, 'utf8'));
+  const { answers } = JSON.parse(readFileSync(ENV.RC7_SERVED, 'utf8'));
+  const states = (ENV.RC7_STATES || 'rest,eye,each,spare').split(',').filter(Boolean);
+  const from = +(ENV.RC7_FROM || 0), to = +(ENV.RC7_TO || records.length), step = +(ENV.RC7_STEP || 1);
+  const nSearch = +(ENV.RC7_SEARCH || 6);
+  MOBILE.on = ENV.RC7_PHONE === '1';
+  const { fetchPublicDossier } = await import('../../src/lib/gallery.js');
+  const PublicDossierView = (await import('../../src/components/PublicDossierView.jsx')).default;
+  const OutputContainer = (await import('../../src/components/OutputContainer.jsx')).default;
+  const { useStore } = await import('../../src/store/index.js');
+  const { preloadCampaignRuntimeForStore } = await import('../../src/store/campaignRuntimeBridge.js');
+  await preloadCampaignRuntimeForStore(useStore);
+  writeFileSync(ENV.RC7_OUT, '');
+  globalThis.__RC7_RPC__ = async (name, args) => {
+    const cur = globalThis.__RC7_CUR__;
+    if (name === 'get_gallery_dossier') return { data: args.dossier_slug === cur.pub ? cur.gallery : cur.galleryMiss, error: null };
+    if (name === 'get_unlisted_dossier') return { data: args.p_slug === cur.unl ? cur.unlisted : null, error: null };
+    return { data: null, error: null };
+  };
+  const t0 = Date.now();
+  for (let k = from; k < to; k += step) {
+    const r = records[k];
+    const houses = (r.record.institutions || []).filter((i) => i && i.name && typeof i.desc === 'string' && i.desc.trim()).map((i) => i.name);
+    const queries = [...new Set(houses)].slice(0, nSearch);
+    for (const st of states) {
+      const a = answers[`${r.seed}|${st}`];
+      globalThis.__RC7_CUR__ = a;
+      const row = { seed: r.seed, k, st, road: 'gallery', phone: MOBILE.on };
+      try {
+        const dG = await fetchPublicDossier(a.pub);
+        const dP = await fetchPublicDossier(a.unl);
+        row.recordMd5 = md5(JSON.stringify(dG?.settlement ?? null));
+        row.partySame = row.recordMd5 === md5(JSON.stringify(dP?.settlement ?? null));
+        row.partyUnlisted = dP?.unlisted === true;
+        const { container } = render(<PublicDossierView dossier={dG} showHeader={false} />);
+        await until(() => container.querySelector('[role="tabpanel"]'), 8000);
+        row.tabs = await walkAll(container);
+        row.search = {};
+        for (const q of queries) row.search[q] = await searchFor(container, q);
+        if (ENV.RC7_TABLE === '1') {
+          await act(async () => { useStore.getState().setUserPref('tableViewOpen', true); });
+          const dlg = await until(() => [...document.querySelectorAll('[role="dialog"]')].find((d) => (d.getAttribute('aria-label') || '').endsWith(`: ${dG.settlement?.name}`)), 4000);
+          if (dlg) { await openAll(dlg); row.table = readText(dlg); } else row.table = '#NO-TABLE';
+          await act(async () => { useStore.getState().setUserPref('tableViewOpen', false); });
+        }
+        row.chrome = readText(container).match(/PDF|Player Book|Download|Export/gi)?.length || 0;
+      } catch (e) { row.error = String(e?.stack || e).slice(0, 600); }
+      cleanup();
+      appendFileSync(ENV.RC7_OUT, JSON.stringify(row) + '\n');
+    }
+    if (ENV.RC7_OWNER === '1') {
+      const row = { seed: r.seed, k, st: 'owner', road: 'owner', phone: MOBILE.on };
+      try {
+        const { container } = render(<OutputContainer settlement={r.record} readOnly saveId={`rc7e-save-${k}`} />);
+        await until(() => container.querySelector('[role="tabpanel"]'), 8000);
+        row.tabs = await walkAll(container);
+        row.search = {};
+        for (const q of queries.slice(0, 2)) row.search[q] = await searchFor(container, q);
+      } catch (e) { row.error = String(e?.stack || e).slice(0, 600); }
+      cleanup();
+      appendFileSync(ENV.RC7_OUT, JSON.stringify(row) + '\n');
+    }
+  }
+  appendFileSync(ENV.RC7_OUT, JSON.stringify({ done: true, seconds: (Date.now() - t0) / 1000 }) + '\n');
+}, 7_200_000);

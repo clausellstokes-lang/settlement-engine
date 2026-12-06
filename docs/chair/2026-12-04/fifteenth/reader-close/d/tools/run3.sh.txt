@@ -1,0 +1,15 @@
+#!/bin/sh
+# RC7 R6b: the walks, one heavy run at a time: tip (72 births), base (every second birth), phone on the tip (every sixth).
+O=/tmp/claude-0/s/988769755199/scratchpad/rc7/out
+L=/tmp/claude-0/s/988769755199/scratchpad/logs
+echo "start $(date -u)"
+cd /home/user/wt/de-tip
+RC7_BIRTHS=$O/de-births-tip.json RC7_SERVED=$O/de-served.json RC7_OUT=$O/de-walk-tip.jsonl RC7_OWNER=1 RC7_TABLE=1 RC7_SEARCH=6 \
+  sh scripts/gate-tail.sh npx vitest run tests/__rc7/walk.test.jsx > $L/de-walk-tip.log 2>&1; echo "walk-tip exit $? $(date -u)"
+cd /home/user/wt/de-base
+RC7_BIRTHS=$O/de-births-base.json RC7_SERVED=$O/de-served.json RC7_OUT=$O/de-walk-base.jsonl RC7_OWNER=1 RC7_TABLE=1 RC7_SEARCH=6 RC7_STEP=2 \
+  sh scripts/gate-tail.sh npx vitest run tests/__rc7/walk.test.jsx > $L/de-walk-base.log 2>&1; echo "walk-base exit $? $(date -u)"
+cd /home/user/wt/de-tip
+RC7_BIRTHS=$O/de-births-tip.json RC7_SERVED=$O/de-served.json RC7_OUT=$O/de-walk-phone.jsonl RC7_STATES=eye,spare RC7_SEARCH=3 RC7_STEP=6 RC7_PHONE=1 \
+  sh scripts/gate-tail.sh npx vitest run tests/__rc7/walk.test.jsx > $L/de-walk-phone.log 2>&1; echo "walk-phone exit $? $(date -u)"
+echo "end $(date -u)"

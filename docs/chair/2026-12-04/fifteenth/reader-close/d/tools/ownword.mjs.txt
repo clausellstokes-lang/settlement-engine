@@ -1,0 +1,26 @@
+// RC7: does each price row print the words the same tab's chip prints (less the parenthetical)? by class, over all births.
+import { readFileSync } from 'node:fs';
+const [ROOT, ...FILES] = process.argv.slice(2);
+const tl = await import(`${ROOT}/src/domain/display/tradeListDisplay.js`);
+const tw = await import(`${ROOT}/src/domain/display/tradePillWord.js`);
+const pn = await import(`${ROOT}/src/domain/display/priceListNames.js`);
+const gc = await import(`${ROOT}/src/domain/region/goodsCatalog.js`);
+function classOf(entry) {
+  const g = gc.normalizeGood(entry);
+  if (!g) return 'none'; if (g.kind !== 'good') return 'service'; if (g.custom) return 'custom';
+  if (gc.exactGoodId(String(g.sourceLabel)) === g.id) return 'exact';
+  const n = pn.PRICE_LIST_NAMES[pn.priceListKey(String(g.sourceLabel))];
+  return !n ? 'unlisted→own' : n.cls === 'keep' && n.id !== g.id ? 'keep-moved→own' : n.cls;
+}
+const T = {}; const ex = {}; const towns = new Set();
+for (const f of FILES) for (const { seed, record: r } of JSON.parse(readFileSync(f, 'utf8')).records) {
+  const l = tl.tradeListsAsPrinted(r, { audience: 'player' });
+  for (const [dir, list] of [['exports', l.exports], ['imports', l.imports]]) for (const e of list) {
+    const row = pn.priceListGood(e); if (!row) continue;
+    const c = classOf(e); const chip = pn.lessParenthetical(tw.tradePillWord(e, dir));
+    const same = chip.toLowerCase() === String(row.label).toLowerCase();
+    const t = (T[c] ||= { rows: 0, sameAsChip: 0 }); t.rows++; if (same) t.sameAsChip++;
+    if (!same && (c === 'own' || c === 'unlisted→own' || c === 'custom')) { towns.add(seed); const k = `${c}: "${row.label}" beside the chip "${chip}"`; ex[k] = (ex[k] || 0) + 1; }
+  }
+}
+console.log(JSON.stringify({ T, ownOrCustomRowsNotTheChipsWords: ex, towns: towns.size }, null, 1));

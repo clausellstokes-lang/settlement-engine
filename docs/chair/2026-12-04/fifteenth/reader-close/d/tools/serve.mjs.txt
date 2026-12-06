@@ -1,0 +1,48 @@
+// RC7: the served answers, as anon, from the tree's own PGlite chain (both RPCs), for each stamped record.
+// node serve.mjs <ROOT> <births.json> <OUT.json>
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { bootChain } from './chain2.mjs';
+
+const [ROOT, BIRTHS, OUT] = process.argv.slice(2);
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+const { records } = JSON.parse(readFileSync(BIRTHS, 'utf8'));
+const t0 = Date.now();
+const { db, fails } = await bootChain(join(ROOT, 'supabase/migrations'));
+console.log(`chain booted ${(Date.now() - t0) / 1000}s; files failing: ${fails.length} (${fails.map((f) => f.f.slice(0, 3)).join(',')}); errs: ${[...new Set(fails.flatMap((f) => f.errs))].join(' | ').slice(0, 300)}`);
+const fp = (await db.query(`select p.proname, md5(p.prosrc) m from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in ('_gallery_sanitize_public_json','_gallery_carry_tie_role','_gallery_apply_member_overrides') order by 1`)).rows;
+console.log('fingerprints', JSON.stringify(fp));
+const gv = await import(`${ROOT}/src/domain/display/galleryVeil.js`);
+
+const OWNER = (i) => `00000000-0000-0000-0000-${String(100000000000 + i)}`;
+const answers = {};
+let k = 0;
+for (const r of records) {
+  k++;
+  const uid = OWNER(k);
+  await db.query(`insert into auth.users(id) values ($1)`, [uid]);
+  await db.query(`insert into public.profiles(id) values ($1) on conflict do nothing`, [uid]);
+  const ov = gv.writeShareVeil({}, []);
+  const pub = `rc7p${k}`, unl = `rc7u${k}`;
+  await db.query(`insert into public.settlements(user_id,name,tier,data,is_public,public_slug,unlisted_slug,visibility,gallery_importable,gallery_member_overrides)
+    values ($1,$2,$3,$4::jsonb,true,$5,$6,'unlisted',true,$7::jsonb)`, [uid, r.record.name || `Town ${k}`, r.tier, JSON.stringify(r.record), pub, unl, JSON.stringify(ov)]);
+  answers[r.seed] = { pub, unl };
+}
+async function anon(sql, args) {
+  await db.exec(`set rc.uid = ''`);
+  await db.exec('set role anon');
+  try { return (await db.query(sql, args)).rows; } finally { await db.exec('reset role'); }
+}
+let errors = 0;
+for (const r of records) {
+  const a = answers[r.seed];
+  try {
+    a.gallery = await anon(`select * from public.get_gallery_dossier(dossier_slug => $1)`, [a.pub]);
+    a.galleryMiss = await anon(`select * from public.get_gallery_dossier(dossier_slug => $1)`, [a.unl]);
+    a.unlisted = (await anon(`select public.get_unlisted_dossier(p_slug => $1) as v`, [a.unl]))[0]?.v ?? null;
+  } catch (e) { errors++; a.error = String(e.message).slice(0, 200); }
+}
+const summary = Object.entries(answers).map(([seed, a]) => ({ seed, g: a.gallery?.length ?? -1, miss: a.galleryMiss?.length ?? -1, u: a.unlisted ? 1 : 0, gm: md5(JSON.stringify(a.gallery?.[0]?.data ?? null)), um: md5(JSON.stringify(a.unlisted?.dossier ?? null)) }));
+writeFileSync(OUT, JSON.stringify({ root: ROOT, answers }));
+console.log(`rows ${records.length} errors ${errors} gallery1 ${summary.filter((s) => s.g === 1).length} miss0 ${summary.filter((s) => s.miss === 0).length} unlisted ${summary.filter((s) => s.u).length} sameDataBothRoads ${summary.filter((s) => s.gm === s.um).length} ${(Date.now() - t0) / 1000}s`);

@@ -1,0 +1,67 @@
+// RC7: the names the painted owner's PDF prints against the names the screens print (the price rows and the trade words).
+// node --import ./register2.mjs pdfnames.mjs <ROOT> <births.json> <pdfdir> <pages-core.jsonl>
+import { readFileSync, existsSync, createReadStream } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createInterface } from 'node:readline';
+const [ROOT, BIRTHS, PDFDIR, PAGES] = process.argv.slice(2);
+const tl = await import(`${ROOT}/src/domain/display/tradeListDisplay.js`);
+const tw = await import(`${ROOT}/src/domain/display/tradePillWord.js`);
+const fm = await import(`${ROOT}/src/pdf/lib/format.js`);
+const pn = await import(`${ROOT}/src/domain/display/priceListNames.js`);
+const gc = await import(`${ROOT}/src/domain/region/goodsCatalog.js`);
+const pr = await import(`${ROOT}/src/domain/display/printRecord.js`);
+const ns = await import(`${ROOT}/src/domain/normalizeSettlement.js`);
+const owners = new Map(JSON.parse(readFileSync(BIRTHS, 'utf8')).records.map((r) => [r.seed, r.record]));
+const pages = new Map();
+for await (const line of createInterface({ input: createReadStream(PAGES) })) {
+  if (!line.trim()) continue; const r = JSON.parse(line); if (r.done || r.band !== 'shortage') continue;
+  pages.set(`${r.seed}|${r.road}`, { rows: (r.rows || []).filter((x) => x.label != null), text: r.panelText || '' });
+}
+const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+function classOf(entry) {
+  const g = gc.normalizeGood(entry);
+  if (!g) return 'none'; if (g.kind !== 'good') return 'service'; if (g.custom) return 'custom';
+  if (gc.exactGoodId(String(g.sourceLabel)) === g.id) return 'exact';
+  const n = pn.PRICE_LIST_NAMES[pn.priceListKey(String(g.sourceLabel))];
+  return !n ? 'unlisted→own' : n.cls === 'keep' && n.id !== g.id ? 'keep-moved→own' : n.cls;
+}
+const T = { painted: 0, movementPhrasesInPdf: 0, marketPricesInPdf: 0, byClass: {}, playersRowNamesInPdf: [0, 0], ownerRowNamesInPdf: [0, 0],
+  pdfWordsInPdf: [0, 0], pdfWordsNotFound: [], pdfWordsOnOwnerScreen: [0, 0], screenWordsInPdf: [0, 0], screenWordsNotInPdf: [], rowNamesNotInPdf: {} };
+for (const [seed, O] of owners) {
+  const f = `${PDFDIR}/${seed}.pdf`;
+  if (!existsSync(f)) continue;
+  T.painted++;
+  const text = norm(execFileSync('pdftotext', ['-raw', f, '-'], { encoding: 'utf8', maxBuffer: 1 << 26 }));
+  T.movementPhrasesInPdf += (text.match(/usual price|nearly double|a shade (above|under)|a third under/gi) || []).length;
+  T.marketPricesInPdf += (text.match(/Market Prices/gi) || []).length;
+  // the class of each price-row name, from the owner's lists
+  const lists = tl.tradeListsAsPrinted(O, { audience: 'owner' });
+  const cls = new Map();
+  for (const e of [...lists.exports, ...lists.imports]) { const row = pn.priceListGood(e); if (row) cls.set(row.label, classOf(e)); }
+  for (const [road, tally] of [['owner', T.ownerRowNamesInPdf], ['gallery', T.playersRowNamesInPdf]]) {
+    for (const r of pages.get(`${seed}|${road}`)?.rows || []) {
+      const inPdf = text.includes(norm(r.label));
+      tally[0]++; if (inPdf) tally[1]++;
+      const c = cls.get(r.label) || '?';
+      const b = (T.byClass[`${road}:${c}`] ||= [0, 0]); b[0]++; if (inPdf) b[1]++;
+      if (!inPdf && road === 'owner') (T.rowNamesNotInPdf[c] ||= []).push(`${seed}: ${r.label}`);
+    }
+  }
+  // the PDF's trade words (EconomicsTrade: label(tradePillWord(item, dir)) on the print record's lists), and the screen's chips
+  const P = pr.printRecordOf(ns.normalizeSettlement(structuredClone(O)), { audience: 'owner' });
+  const pl = tl.tradeListsAsPrinted(P);
+  const ownerText = norm(pages.get(`${seed}|owner`)?.text || '');
+  for (const [dir, list] of [['exports', pl.exports], ['imports', pl.imports]]) for (const item of list) {
+    const w = norm(fm.label(tw.tradePillWord(item, dir)));
+    T.pdfWordsInPdf[0]++; if (text.includes(w)) T.pdfWordsInPdf[1]++; else T.pdfWordsNotFound.push(`${seed}: ${w}`);
+    T.pdfWordsOnOwnerScreen[0]++; if (ownerText.includes(w)) T.pdfWordsOnOwnerScreen[1]++;
+  }
+  for (const [dir, list] of [['exports', lists.exports], ['imports', lists.imports]]) for (const item of list) {
+    const w = norm(tw.tradePillWord(item, dir));
+    T.screenWordsInPdf[0]++; if (text.includes(w)) T.screenWordsInPdf[1]++; else T.screenWordsNotInPdf.push(`${seed}: ${w}`);
+  }
+}
+for (const k of Object.keys(T.rowNamesNotInPdf)) T.rowNamesNotInPdf[k] = `${T.rowNamesNotInPdf[k].length}: ${T.rowNamesNotInPdf[k].slice(0, 6).join(' | ')}`;
+T.pdfWordsNotFound = `${T.pdfWordsNotFound.length}: ${T.pdfWordsNotFound.slice(0, 6).join(' | ')}`;
+T.screenWordsNotInPdf = `${T.screenWordsNotInPdf.length}: ${T.screenWordsNotInPdf.slice(0, 6).join(' | ')}`;
+console.log(JSON.stringify(T, null, 1));

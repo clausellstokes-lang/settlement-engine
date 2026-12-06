@@ -1,0 +1,36 @@
+// RC7: the leaf itself, base against tip, over every entry my births meet (and bag forms of each, and constructed shapes).
+// node --import ./register2.mjs leafeq.mjs <BASE_ROOT> <TIP_ROOT> <births.json>
+import { readFileSync } from 'node:fs';
+const [BASE, TIP, BIRTHS] = process.argv.slice(2);
+const A = await import(`${BASE}/src/domain/display/priceListNames.js`);
+const B = await import(`${TIP}/src/domain/display/priceListNames.js`);
+const tl = await import(`${TIP}/src/domain/display/tradeListDisplay.js`);
+const gc = await import(`${TIP}/src/domain/region/goodsCatalog.js`);
+const { records } = JSON.parse(readFileSync(BIRTHS, 'utf8'));
+const inputs = new Set();
+const FIELDS = ['primaryExports', 'primaryImports', 'transit', 'localProduction', 'necessityImports'];
+for (const { record: r } of records) {
+  for (const f of FIELDS) for (const x of (Array.isArray(r.economicState?.[f]) ? r.economicState[f] : [])) inputs.add(typeof x === 'string' ? x : JSON.stringify(x));
+  for (const aud of ['owner', 'player']) { const l = tl.tradeListsAsPrinted(r, { audience: aud }); for (const k of ['exports', 'imports', 'arriving', 'needed', 'local']) for (const x of l[k]) inputs.add(x); }
+}
+const strs = [...inputs];
+const ids = Object.keys(gc.GOOD_CATALOG);
+const shapes = [];
+for (const s of strs) {
+  shapes.push(s, { label: s }, { name: s }, { product: s }, { id: s }, { label: s, id: gc.normalizeGood(s)?.id }, { label: '', name: s }, { label: s, id: 'not_an_id' });
+}
+for (const id of ids) shapes.push({ id }, { id, label: 'Smoked seafood' }, { id, name: 'Paper materials' }, { id, label: '()' });
+shapes.push(null, undefined, '', '()', '&', 0, 5, [], ['iron'], { label: 5 }, { label: { x: 1 } }, { id: 'constructor' }, { id: '__proto__', label: 'Iron' }, { id: 'toString', label: 'Salt' });
+const show = (v) => JSON.stringify(v ?? null);
+let differ = 0; const ex = [];
+for (const v of shapes) {
+  let a, b;
+  try { a = show(A.priceListGood(v)); } catch (e) { a = 'THROW ' + e.message; }
+  try { b = show(B.priceListGood(v)); } catch (e) { b = 'THROW ' + e.message; }
+  if (a !== b) { differ++; if (ex.length < 5) ex.push({ v, a, b }); }
+}
+// constructed: an id the object does not own (a prototype getter), which no parsed record can carry
+class Bag { constructor(label) { this.label = label; } get id() { return 'iron'; } }
+const proto = [new Bag('Smoked seafood'), Object.defineProperty({ label: 'Smoked seafood' }, 'id', { value: 'iron', enumerable: false })];
+const protoRows = proto.map((v) => ({ base: show(A.priceListGood(v)), tip: show(B.priceListGood(v)) }));
+console.log(JSON.stringify({ strings: strs.length, shapes: shapes.length, differ, ex, constructedNonOwnId: protoRows }, null, 1));
