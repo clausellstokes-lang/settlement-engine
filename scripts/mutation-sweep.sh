@@ -78,6 +78,8 @@ MUTATED_FILES=(
   scripts/mutation-coverage-manifest.json
   src/domain/display/chroniclersLetter.js
   src/domain/simulationSpine.js
+  src/utils/generateWorldBook.js
+  src/domain/display/playersFeedAtRest.js
   src/generators/generateSettlementPipeline.js
   src/design/townGlyphs/medieval.js
   src/lib/flagRegistry.js
@@ -1850,6 +1852,22 @@ check_caught "names/a crisis stake's verb takes its power's number" src/generato
 #      title_matches=1; restored byte-identically => 4 passed.
 perl -0pi -e 's/list\.splice\(0, list\.length, \.\.\.strikeExcludedGood\(list, key, val\)\);/list.splice(0, list.length, ...list);/' src/generators/economy/economicState.js
 check_caught "toggles/a good the goods panel excludes is not sold abroad" src/generators/economy/economicState.js "npx vitest run tests/generators/goodsExcludeHolds.test.js --no-file-parallelism" "every birth"
+
+# 144. A FILE MADE FOR PLAYERS IS MADE FROM THE SAME RECORD AS THE PLAYERS' PAGE AT REST (PLAYER-FILES, the fifteenth
+#      chair's ruling of 2026-12-05). The Player Book's call to the end is dropped; tests/security/playerFilesAtRest.test.js
+#      must red.
+#      Measured in this checkout (PLAYER-FILES, 2026-12-05): clean => 6 passed; planted => 2 red, 4 passed,
+#      title_matches=1; restored byte-identically => 6 passed.
+perl -0pi -e 's/const projected = player \? playersRecordAtRest\(save\.settlement \|\| \{\}\) :/const projected = player ? (save.settlement || {}) :/' src/utils/generateWorldBook.js
+check_caught "player-files/a file made for players is made from the same record as the players' page at rest" src/utils/generateWorldBook.js "npx vitest run tests/security/playerFilesAtRest.test.js --no-file-parallelism" "(a) the Player Book"
+
+# 145. A FILE MADE FOR PLAYERS IS MADE FROM THE SAME RECORD AS THE PLAYERS' PAGE AT REST: ITS REALM FEED (PLAYER-FILES, the
+#      fifteenth chair's ruling (B) of 2026-12-05). The house's display and label forms are no longer read;
+#      tests/security/playerBookFeedAtRest.test.js must red.
+#      Measured in a scratch worktree (PLAYER-FILES, 2026-12-05): clean => 5 passed; planted => 1 red, 4 passed,
+#      title_matches=1; restored byte-identically => 5 passed.
+perl -0pi -e 's/ \|\| namesForm\(line\)//' src/domain/display/playersFeedAtRest.js
+check_caught "player-files/the realm feed of a file made for players reads every name form of a hidden house" src/domain/display/playersFeedAtRest.js "npx vitest run tests/security/playerBookFeedAtRest.test.js --no-file-parallelism" "the houses: every name form, any case, dropped whole in both places"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

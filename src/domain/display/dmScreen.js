@@ -7,9 +7,10 @@
  * value-level covert:true drop), so the player face FAILS CLOSED by construction:
  * a new DM-private field on a settlement leaks nothing, because it is not on the
  * allowlist and never reaches the player projection. This is the same machinery
- * the gallery/player-export uses (the V-11 pin), not a parallel redaction.
+ * the gallery/player-export uses (the V-11 pin), not a parallel redaction, taken
+ * through playersRecordAtRest (the players' page at rest).
  */
-import { toPublicSafe } from './publicSafe.js';
+import { playersRecordAtRest } from './playersRecordAtRest.js';
 
 /** The two faces of the screen. */
 export const SCREEN_AUDIENCES = Object.freeze(['dm', 'player']);
@@ -24,7 +25,8 @@ export const SCREEN_AUDIENCES = Object.freeze(['dm', 'player']);
  */
 export function toScreenView(settlement, audience) {
   if (audience === 'dm') return settlement || {};
-  return toPublicSafe(settlement, { full: false });
+  // A file made for players is made from the same record as the players' page at rest.
+  return playersRecordAtRest(settlement);
 }
 
 /** True iff the audience is the DM (the only face that may see secrets).

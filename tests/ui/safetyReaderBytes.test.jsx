@@ -38,6 +38,22 @@ import { SIZES } from '../components/pageCensusWalk.shared.mjs';
 const PINNED = join(dirname(fileURLToPath(import.meta.url)), 'safetyReaderBytes.base.json');
 const RECORD = process.env.SAFETY_READER_BYTES_RECORD === '1';
 const sha = (s) => createHash('sha256').update(s).digest('hex');
+/*
+ * WHAT ELSE ON THESE SURFACES COULD READ THE HOST (read on 2026-12-05 over the static imports of the eleven surfaces' entry
+ * modules; a base recorded in a container is expected to hold in CI, whose Node comes from `.nvmrc`):
+ *   - `src/pdf/sections/Cover.jsx :: Cover`: `toLocaleDateString('en-US')`, the clock; seamed here through `now`;
+ *   - `src/pdf/lib/headlines.js`: `toLocaleString('en-US')` on a population, a fixed locale's digit grouping;
+ *   - Unicode-property classes (`\p{L}`, `\p{Lu}`, `\p{M}`) in `src/domain/powerNameMatch.js` (WORD_STARTS, WORD_ENDS),
+ *     `src/domain/display/stateProse/*` (generalStateProse, powerStateProse, defenseStateProse, stressorsStateProse,
+ *     stateProseKernel, weaveBlock), `src/domain/display/criticalImportRow.js`, `src/domain/display/tradeListDisplay.js`:
+ *     they follow the engine's Unicode version, so only a newly assigned codepoint could read differently;
+ *   - reachable but not on these hashes: `src/lib/campaignSync.js` (localeCompare, no locale),
+ *     `src/lib/importReconciliationShared.js` (toLocaleLowerCase), `src/domain/dossier/dossierSearch.js :: foldSearchText`
+ *     (normalize('NFKD')). No Intl formatter is reachable; `src/domain/formatNumber.js` groups digits by hand.
+ * If the hashes move in CI and nowhere else, the surface that moved names its cause from this list.
+ */
+/** The cover's date through its own seam (`Cover`'s `now`): a fixed label, so the hash holds on every day and in every zone. */
+const COVER_DATE = 'December 5, 2026';
 
 /** The PDF's text leaves (the goldenViewModel idiom: the sections are plain hook-free functions). */
 function collectText(node, out = []) {
@@ -70,7 +86,7 @@ function readerHashes(s) {
   }
   const vm = buildViewModel({ settlement: s });
   out['pdf.vm'] = sha(JSON.stringify(vm));
-  out['pdf.cover'] = sha(collectText(Cover({ settlement: s, vm })).join('\n'));
+  out['pdf.cover'] = sha(collectText(Cover({ settlement: s, vm, now: COVER_DATE })).join('\n'));
   out['pdf.overview'] = sha(collectText(Overview({ settlement: s, vm })).join('\n'));
   out['pdf.defense'] = sha(collectText(DefenseSecurity({ settlement: s, vm })).join('\n'));
   out.foundry = sha(JSON.stringify(buildJournalPages(vm, { settlement: s }).map((p) => [p.name, p.markdown])));

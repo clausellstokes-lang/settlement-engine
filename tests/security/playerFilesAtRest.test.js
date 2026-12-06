@@ -1,0 +1,220 @@
+/**
+ * tests/security/playerFilesAtRest.test.js — A FILE MADE FOR PLAYERS IS MADE FROM THE SAME RECORD AS THE PLAYERS' PAGE AT REST.
+ *
+ * The files: the Player Book (`utils/generateWorldBook.js`, mode 'player') and the world export's 'player' variant
+ * (`lib/worldExport.js`). The page: `lib/gallery.js :: atRestDossier`, computed in the same run as each file. The end:
+ * `domain/display/playersRecordAtRest.js`. (a) the Player Book; (b) the player export; (c) the owner's files; (d) every
+ * producer; (e) the screen's player face and the player-safe brief; and a share's own deltas. Every loop collects its cases and asserts once.
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { defaultVeilFor, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { deriveDefenseVulnerabilities } from '../../src/domain/display/defenseDisplay.js';
+import { printRecordOf } from '../../src/domain/display/printRecord.js';
+import { atRestDossier } from '../../src/lib/gallery.js';
+import { toScreenView } from '../../src/domain/display/dmScreen.js';
+import { playerSafeBrief } from '../../src/domain/briefs/composers.js';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const LEAF = '../../src/domain/display/playersRecordAtRest.js';
+const BOOK = '../../src/utils/generateWorldBook.js';
+const EXPORT = '../../src/lib/worldExport.js';
+
+/** The fixed set: one town of each size at the store's default dials, and six at the criminal dial. */
+const TOWNS = Object.freeze([
+  { seed: 'pf-thorp-33', tier: 'thorp', priorityCriminal: 50 },
+  { seed: 'pf-hamlet-4', tier: 'hamlet', priorityCriminal: 50 },
+  { seed: 'pf-village-32', tier: 'village', priorityCriminal: 50 },
+  { seed: 'pf-town-4', tier: 'town', priorityCriminal: 50 },
+  { seed: 'pf-city-1', tier: 'city', priorityCriminal: 50 },
+  { seed: 'pf-metropolis-2', tier: 'metropolis', priorityCriminal: 50 },
+  { seed: 'pf-crim-1', tier: 'hamlet', priorityCriminal: 67 },
+  { seed: 'pf-crim-4', tier: 'city', priorityCriminal: 88 },
+  { seed: 'pf-crim-5', tier: 'metropolis', priorityCriminal: 95 },
+  { seed: 'pf-crim-9', tier: 'town', priorityCriminal: 82 },
+  { seed: 'pf-crim-15', tier: 'town', priorityCriminal: 83 },
+  { seed: 'pf-crim-17', tier: 'metropolis', priorityCriminal: 97 },
+]);
+
+const isRec = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
+const arr = (v) => (Array.isArray(v) ? v : []);
+/** The record as a save stores it: its public stamp written (lib/saves.js :: publicProseForRow). */
+const saved = (s) => withPublicProse(s, composePublicProse(s));
+/** The players' page at rest, by its own door. */
+const pageAtRest = (sv) => atRestDossier({ name: sv.name, tier: sv.tier, data: sv }).settlement;
+/** Every string at any depth. */
+function stringsOf(v, out = []) {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) for (const x of v) stringsOf(x, out);
+  else if (isRec(v)) for (const x of Object.values(v)) stringsOf(x, out);
+  return out;
+}
+const HOOK_KEY = /hook/i;
+function hookValues(v, out = []) {
+  if (Array.isArray(v)) for (const x of v) hookValues(x, out);
+  else if (isRec(v)) for (const [k, x] of Object.entries(v)) (HOOK_KEY.test(k) ? out.push(x) : hookValues(x, out));
+  return out;
+}
+
+/** The classes, by the record's keys. */
+const CLASSES = Object.freeze({
+  institutions: (r) => [...arr(r.institutions), ...Object.values(r.defenseProfile?.institutions || {}).flatMap(arr)].map((i) => i?.name),
+  availableServices: (r) => Object.values(r.availableServices || {}).flatMap(arr),
+  'economicState.safetyProfile.criminalInstitutions': (r) => r.economicState?.safetyProfile?.criminalInstitutions,
+  'economicState.safetyProfile.crimeTypes': (r) => r.economicState?.safetyProfile?.crimeTypes,
+  'powerStructure.criminalCaptureState': (r) => [r.powerStructure?.criminalCaptureState,
+    ...arr(r.powerStructure?.factions).map((f) => f?.captureState), ...arr(r.powerStructure?.factionRelationships).map((p) => p?.captureState)],
+  'publicProse.blocks': (r) => r.publicProse?.blocks,
+  structuralViolations: (r) => deriveDefenseVulnerabilities({ structuralViolations: arr(r.structuralViolations) }),
+  plotHooks: (r) => hookValues(r),
+  housekeeping: (r) => ['structuralViolations', 'structuralSuggestions', 'coherenceNotes', 'generationCoherenceReceipt', 'decrees', 'dmLayer'].map((k) => r[k]),
+  'economicState.incomeSources': (r) => r.economicState?.incomeSources,
+  'economicState.activeChains': (r) => r.economicState?.activeChains,
+});
+/** A class's words in the public projection that the page at rest does not print. */
+function withheldWords(pub, page, select) {
+  const onPage = JSON.stringify(page);
+  return [...new Set(stringsOf(select(pub)).filter((w) => w.length >= 8 && !onPage.includes(w)))];
+}
+
+/** @type {Array<{ seed: string, id: string, sv: any, pub: any, page: any }>} */
+let BORN = [];
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  BORN = TOWNS.map(({ seed, tier, priorityCriminal }) => {
+    const sv = saved(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, priorityCriminal }), null, { seed }));
+    return { seed, id: `save-${seed}`, sv, pub: toPublicSafe(sv), page: pageAtRest(sv) };
+  });
+}, 600000);
+
+const campaignOf = (t) => ({ settlementIds: [t.id], name: 'Realm' });
+/** The campaign folder's saves: each record gated for the owner's print (CampaignFolder.jsx). */
+const folderSaves = (t, extra = {}) => [{ id: t.id, name: t.sv.name, settlement: printRecordOf(t.sv, { audience: 'owner' }), ...extra }];
+const worldOf = (t, extra = {}) => ({ name: 'Realm', seed: t.seed, settlements: [{ id: t.id, name: t.sv.name, settlement: t.sv, ...extra }] });
+
+describe('a file made for players is made from the same record as the players\' page at rest', () => {
+  test('the fixed set is not vacuous: every class the page withholds is held by some town', () => {
+    const empty = Object.entries(CLASSES)
+      // Classes this set holds as no words of eight letters; (b) holds them whole.
+      .filter(([key]) => !['structuralViolations', 'plotHooks', 'powerStructure.criminalCaptureState'].includes(key))
+      .filter(([, select]) => !BORN.some(({ pub, page }) => withheldWords(pub, page, select).length > 0))
+      .map(([key]) => key);
+    expect(empty).toEqual([]);
+  });
+
+  test('(a) the Player Book', async () => {
+    const { collectWorldBook } = await import(BOOK);
+    const found = [];
+    for (const t of BORN) { // seed-loop: collected
+      const book = collectWorldBook(campaignOf(t), folderSaves(t), { mode: 'player' });
+      const printed = JSON.stringify(book);
+      for (const [key, select] of Object.entries(CLASSES)) {
+        for (const w of withheldWords(t.pub, t.page, select)) if (printed.includes(w)) found.push(`${t.seed} ${key}: ${w.slice(0, 60)}`);
+      }
+      const shown = new Set(CLASSES.institutions(t.page));
+      for (const name of arr(book.dossiers[0]?.institutions)) if (!shown.has(name)) found.push(`${t.seed} institutions: ${name}`);
+    }
+    expect(found).toEqual([]);
+  });
+
+  test('(b) the player export', async () => {
+    const { buildWorldExport } = await import(EXPORT);
+    const apart = [];
+    for (const t of BORN) { // seed-loop: collected
+      const dossier = buildWorldExport(worldOf(t), { variant: 'player', generatedAt: 'T' }).settlements[0].dossier;
+      if (JSON.stringify(dossier) !== JSON.stringify(t.page)) apart.push(t.seed);
+    }
+    expect(apart).toEqual([]);
+    const t = BORN[BORN.length - 1];
+    expect(buildWorldExport(worldOf(t), { variant: 'player', generatedAt: 'T' }).settlements[0].dossier).toEqual(t.page);
+  });
+
+  test('a share\'s own deltas never reach a file: the resting veil, whatever a share reveals', async () => {
+    const { collectWorldBook } = await import(BOOK);
+    const { buildWorldExport } = await import(EXPORT);
+    const moved = [];
+    let revealing = 0;
+    for (const t of BORN) { // seed-loop: collected
+      const overrides = writeShareVeil({}, defaultVeilFor(t.pub).map((d) => ({ address: d.address, hidden: false })));
+      if (JSON.stringify(projectShareVeil(t.pub, overrides)) !== JSON.stringify(projectShareVeil(t.pub, writeShareVeil({}, [])))) revealing += 1;
+      const share = { gallery_member_overrides: overrides, gallery_share_dm: true };
+      const book = (extra) => JSON.stringify(collectWorldBook(campaignOf(t), folderSaves(t, extra), { mode: 'player' }));
+      const file = (extra) => JSON.stringify(buildWorldExport(worldOf(t, extra), { variant: 'player', generatedAt: 'T' }));
+      if (book(share) !== book({})) moved.push(`${t.seed} book`);
+      if (file(share) !== file({})) moved.push(`${t.seed} export`);
+    }
+    expect(revealing).toBe(BORN.length);
+    expect(moved).toEqual([]);
+  });
+
+  test('(c) the owner\'s book and export never read the players\' end', async () => {
+    const run = async () => {
+      const { collectWorldBook } = await import(BOOK);
+      const { buildWorldExport } = await import(EXPORT);
+      return BORN.map((t) => ({
+        owner: JSON.stringify([
+          collectWorldBook(campaignOf(t), folderSaves(t), { mode: 'dm', faithUnlocked: true }),
+          collectWorldBook(campaignOf(t), folderSaves(t), { mode: 'dm' }),
+          buildWorldExport(worldOf(t), { variant: 'dm', generatedAt: 'T' }),
+        ]),
+        player: JSON.stringify([
+          collectWorldBook(campaignOf(t), folderSaves(t), { mode: 'player' }),
+          buildWorldExport(worldOf(t), { variant: 'player', generatedAt: 'T' }),
+        ]),
+      }));
+    };
+    const before = await run();
+    vi.resetModules();
+    vi.doMock(LEAF, () => ({ playersRecordAtRest: () => ({ name: 'end' }) }));
+    const after = await run();
+    vi.doUnmock(LEAF);
+    vi.resetModules();
+    // Replacing the end moves every player file …
+    expect(BORN.filter((_, i) => before[i].player === after[i].player).map((t) => t.seed)).toEqual([]);
+    // … and no owner's file.
+    expect(BORN.filter((_, i) => before[i].owner !== after[i].owner).map((t) => t.seed)).toEqual([]);
+  });
+
+  test('(e) the screen\'s player face and the player-safe brief', () => {
+    const apart = [];
+    for (const t of BORN) { // seed-loop: collected
+      const shown = JSON.stringify(CLASSES.institutions(t.page));
+      const screen = toScreenView(t.sv, 'player');
+      const brief = playerSafeBrief({ settlement: t.sv }).sections.find((s) => s.id === 'settlement')?.items[0]?.public;
+      if (JSON.stringify(CLASSES.institutions(screen)) !== shown) apart.push(`${t.seed} screen`);
+      if (JSON.stringify(CLASSES.institutions(brief || {})) !== shown) apart.push(`${t.seed} brief`);
+    }
+    expect(apart).toEqual([]);
+  });
+
+  test('(d) every producer of a file made for players passes through the one end', () => {
+    /** The producers: the bound books, the exports, the Foundry builders, the screen's faces and the briefs. */
+    const PRODUCER = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*)\.jsx?$/;
+    const walk = (dir) => readdirSync(dir).flatMap((n) => {
+      const p = join(dir, n);
+      return statSync(p).isDirectory() ? walk(p) : [p];
+    });
+    const files = walk(join(ROOT, 'src')).map((p) => relative(ROOT, p).split('\\').join('/')).filter((p) => PRODUCER.test(p));
+    const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"\\])\/\/.*$/gm, '$1');
+    const bare = [];
+    const through = [];
+    for (const f of files) {
+      const src = strip(readFileSync(join(ROOT, f), 'utf8'));
+      const end = /\bplayersRecordAtRest\(/.test(src);
+      if (end) through.push(f);
+      // A producer's own projection call is the owner's copy (it carries `full`) beside a players' road through the end.
+      for (const m of src.matchAll(/toPublicSafe\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g)) if (!end || !/\bfull\b/.test(m[1])) bare.push(`${f}: ${m[0]}`);
+    }
+    expect(files.length).toBeGreaterThan(3);
+    expect(bare).toEqual([]);
+    expect(through.sort()).toEqual(['src/domain/briefs/composers.js', 'src/domain/display/dmScreen.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
+  });
+});
