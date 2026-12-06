@@ -179,3 +179,49 @@ said 13:44, a label written without `date -u` in the same command, corrected her
 ## Next
 The successor: the chair's two rulings; then the gates whole (none finished here), read by name against the server's
 lane's lists.
+
+---
+
+# SHARE 2 — state (the seat that takes over `lane/share-2026-12-06`; the chair is session_01ACmDYYQmmXkaPJsNmz7sMx)
+
+HEAD at the take-over: b7f1455620 (SHARE's close; `git merge-base --is-ancestor b7f1455620 HEAD` held, checked
+2026-12-06 14:42 UTC). CONFIRMED = executed in this seat; PLAUSIBLE otherwise. Hours from `date -u`.
+
+## UNIT A, THE CHANNEL CHIPS: BUILT 1019cead3e (CONFIRMED; section written 2026-12-06 15:04 UTC)
+
+WHERE EACH ROAD'S PAGE GETS ITS NAMES (read in the code, then executed):
+| road | payload | names the page holds | how they reach the panel |
+|---|---|---|---|
+| gallery page (`CampaignWorldView`) | `get_gallery_map`: `members[]` (`old_id` = the save id, `name`), `world` | each member's `name` by `old_id`; then the snapshot's own pairs | `memberNames` (a Map built from `members`), on all three panel mounts (War tab, Faith tab, the panel below) |
+| party link (`CampaignPlayerView` over `adaptUnlistedCampaign`) | `get_unlisted_map` (migration 168): name, description, cover, world snapshot, sections, digest; NO members | the snapshot's own pairs only | none handed: the panel reads the pairs from the snapshot it is given |
+The snapshot's pairs (`CampaignStatePanel.jsx :: heldNames`): a siege's `targetId`/`targetName` and `coalition[k]`/
+`coalitionNames[k]`, a trade war's buyer and winner, a disposition's `id`/`name`, a chronicle tick's
+`affectedSettlementIds[k]`/`affectedSettlementNames[k]`. A "name" equal to its own id is not held (a row stored while
+the editor's member view carried no id has the id in every name field). No stored shape changed.
+
+BUILT: the channel chip by the ruling (`channelTitle`): both ends named `<type>: <from> to <to>`, one `<type>: <name>`,
+neither the type alone. MY JUDGMENT, VETOABLE: the same rule applied to every place the panel prints a settlement the
+snapshot keys by id (the siege row's target and coalition, the trade war chip's title, the chronicle tick's affected
+towns), so a row stored before SHARE's unit 2 cure prints names or the existing fallbacks ("A settlement", "A power", "a market"), never an id. No word added.
+
+| proof | parent b7f1455620 | cure 1019cead3e |
+|---|---|---|
+| `tests/security/campaignPanelPrintsNoSaveId.test.jsx` (5 campaigns: SHARE's 3 + SHARE 2's 2, `mapShareSeeds.js`) | 3 of 4 red (no save id; the chips by the ruling; the planted chips) | 4 of 4 green |
+| save ids printed inside the panels, the editor's snapshot, party / gallery (tabs pressed), 5 campaigns | 76 / 76 | 0 / 0 |
+| the same, a row stored before the cure (member view without the id, five sections) | 227 / 491 | 0 / 0 |
+| plant #160 (sweep): the chip titled with the raw ids | 3 red (expected title: one FAIL line) | restored, sha256 OK |
+| plant, by hand (not in the sweep: its labels must be unique, one per file): the War tab mounted without `memberNames` | 1 red (the chips by the ruling) | restored, sha256 OK |
+| neighbours: `mapShareSnapshotWithholds`, `galleryCampaignsTab`, `ledgerLeakPartyAndCampaign`, `ledgerLeakCriminalIncomeRoads`, `ledgerLeakChronicleRoads`, `mapShareFeedAtRest`, `veilMarksPerProducer`, `guidanceRegistry.walker` | | 8 files, 88 green |
+| `mutationCoverageManifest` | | 9 of 10; TOTALITY red on the figures lane's two files only (known, the join's ruling) |
+| eslint on the touched files | | clean |
+Files: `src/components/gallery/CampaignStatePanel.jsx` (heldNames, nameFor, namesFor, channelTitle; the `memberNames`
+prop), `src/components/gallery/CampaignWorldView.jsx` (hands `memberNames`), `tests/security/campaignPanelPrintsNoSaveId.test.jsx`
+(new), `tests/security/mapShareSeeds.js` (new: SHARE's seeds moved verbatim, plus `MORE_CAMPAIGNS`),
+`tests/security/mapShareSnapshotWithholds.test.jsx` (imports the seeds; no assertion changed), the sweep (#160,
+`MUTATED_FILES` gains the panel), the manifest (one entry).
+NAMED, NOT THE PANEL: the realm-arc digest line the party link prints above the panel (`CampaignPlayerView`) is stored
+text; on a row stored before the cure it carries "The War of <id>" (SHARE unit 1's 37 of 37); the cured editor writes
+names. Not changed here (a stored string, outside the panel).
+
+## Next
+Unit B (the share publishes), then unit C (the gates).
