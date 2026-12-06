@@ -165,6 +165,7 @@ MUTATED_FILES=(
   src/domain/compendium/searchIndex.js
   src/components/gallery/GalleryHubPage.jsx
   src/components/CompendiumPanel.jsx
+  src/components/founders/HallCovenant.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1970,6 +1971,13 @@ check_caught "site-defects-c/P34 a Gallery hub reads Back to gallery with no arr
 #      restored byte-identically => 2 passed.
 perl -0pi -e 's/searchBar\(\x27Search this section\x27, \x27Search this section\x27\)/searchBar(\x27Search catalog\x27, \x27Search...\x27)/' src/components/CompendiumPanel.jsx
 check_caught "site-defects-c/P35 each Compendium search box says what it searches" src/components/CompendiumPanel.jsx "npx vitest run tests/design/compendiumSearchWords.test.jsx --no-file-parallelism" "a section page’s box reads \"Search this section\", its name and its words alike"
+
+# 158. ONE NAME FOR ONE COVENANT (SITE-DEFECTS C, P36, the sixteenth chair, 2026-12-06).
+#      The Hall heads its clauses The covenant again; tests/design/covenantNames.census.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 3 passed; planted => 1 red, 2 passed, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e 's/        The Founders’ Covenant\n      <\/h2>/        The covenant\n      <\/h2>/' src/components/founders/HallCovenant.jsx
+check_caught "site-defects-c/P36 one name for one covenant" src/components/founders/HallCovenant.jsx "npx vitest run tests/design/covenantNames.census.test.jsx --no-file-parallelism" "the Hall’s clauses are \"The Founders’ Covenant\""
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

@@ -225,7 +225,7 @@ export default function AboutManifesto() {
       </Band>
 
       {/* ── BAND 3 · THE COVENANT ──────────────────────────────────────────── */}
-      <Band id={anchorFor('covenant')} eyebrow="Structural promises" title="The covenant">
+      <Band id={anchorFor('covenant')} eyebrow="Structural promises" title="The Portability Covenant">
         <p style={{ ...PROSE, margin: '0 0 18px' }}>
           These are not intentions. They are things the architecture cannot do, each with the
           mechanism that forbids it and a receipt you can open. Where a promise is structural, no

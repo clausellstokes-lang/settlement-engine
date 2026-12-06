@@ -67,7 +67,7 @@ export const ABOUT_UNITS = Object.freeze(/** @type {ReadonlyArray<AboutUnit>} */
   { id: 'table', source: 'added', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'for-everyone-at-the-table', heading: 'A canvas to build on. A world to explore.' },
   { id: 'covenant', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
-    anchor: 'the-covenant', heading: 'The covenant' },
+    anchor: 'the-covenant', heading: 'The Portability Covenant' },
   { id: 'mechanism', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,
     anchor: 'how-it-works', heading: 'One tick, in dependency order' },
   { id: 'ai', source: 'manifesto', legacyTab: '', view: ABOUT_WHAT_VIEW,

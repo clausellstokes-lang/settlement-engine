@@ -58,7 +58,8 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
     await renderHall([]);
     expect(screen.getByRole('heading', { name: /The Founders’ Hall/ })).toBeTruthy();
     expect(screen.getByText(`${HALL_CHAIR_COUNT} chairs stand ready`)).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'The covenant' })).toBeTruthy();
+    // One name for one covenant (P36, 2026-12-06): this pinned the Hall's third "covenant".
+    expect(screen.getByRole('heading', { name: 'The Founders’ Covenant' })).toBeTruthy();
   });
 
   test('ZERO UNFILLED CHAIRS reach the DOM — no vacant pedestals, ever', async () => {

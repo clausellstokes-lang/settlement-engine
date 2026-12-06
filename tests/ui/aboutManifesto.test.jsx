@@ -42,7 +42,8 @@ describe('About manifesto — the trust page', () => {
     const text = container.textContent;
     // The hero headline now renders through the shared PageHeader (design §2/§3).
     expect(text).toContain('A settlement that remembers what your players did to it.');
-    expect(text).toContain('The covenant');
+    // One name for one covenant (P36, 2026-12-06): this pinned About's third "covenant".
+    expect(text).toContain('The Portability Covenant');
     expect(text.toLowerCase()).toContain('one tick, in dependency order');
     expect(text).toContain('Caged by mechanism, not by promise');
     expect(text).toContain('Examine it thoroughly');
