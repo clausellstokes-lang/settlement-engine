@@ -1235,14 +1235,17 @@ function sanitizeRealmArcSummary(value) {
   return value.replace(/[<>]/g, '').trim().slice(0, REALM_ARC_SUMMARY_LIMIT);
 }
 
-// The five realm-share reveal sections. These keys MUST match exactly the option
-// keys serializeWorldSnapshotPublic (src/domain/display/worldSnapshotPublic.js)
-// gates each section on, and the Realm Inspector sections the editor toggles map
-// to. A section the editor enables only reaches the public snapshot if BOTH this
-// input allowlist and the serializer honour the same key — kept in lockstep.
-const WORLD_SECTION_KEYS = Object.freeze([
+// The four realm-share reveal sections the server stores. These keys MUST match
+// option keys serializeWorldSnapshotPublic (src/domain/display/worldSnapshotPublic.js)
+// gates each section on, and the sections the editor offers (WorldSectionToggles.jsx
+// :: WORLD_SECTIONS). A section the editor enables only reaches the public snapshot if
+// BOTH this input allowlist and the serializer honour the same key — kept in lockstep
+// (tests/security/mapShareStoredSections.test.jsx, the twin pin). The serializer's
+// chronicle option is not here: the server refuses a snapshot holding the chronicle's
+// key at publish and at save, so a section list naming it is written without it
+// (SHARE 2, the chair's ruling for this release; a later lane makes the server take it).
+export const WORLD_SECTION_KEYS = Object.freeze([
   'worldClock',
-  'chronicle',
   'pantheon',
   'warNetwork',
   'dashboard',
@@ -1275,7 +1278,9 @@ function galleryMapMetadataPatch(metadata = {}) {
     gallery_description: description || null,
     gallery_image_alt: imageAlt || null,
     gallery_tags: clampTags(metadata.tags),
-    gallery_updated_at: new Date().toISOString(),
+    // No gallery_updated_at: saved_maps has no such column (migration 019 added it to
+    // settlements alone), so naming it failed every save. The row's own updated_at
+    // moves on each save (its set_updated_at_saved_maps trigger).
   };
   // PRESERVE-ON-OMIT: only set gallery_image_url when a non-empty value is
   // provided, so a mis-seed can never null an existing cover.

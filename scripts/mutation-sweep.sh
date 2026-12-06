@@ -115,6 +115,10 @@ MUTATED_FILES=(
   supabase/migrations/087_review_money_hardening.sql
   src/lib/worldExport.js
   src/components/gallery/mapShareSnapshot.js
+  src/components/map/MapShareEditorOverlay.jsx
+  src/components/gallery/CampaignStatePanel.jsx
+  src/components/gallery/CampaignPlayerView.jsx
+  src/components/gallery/WorldSectionToggles.jsx
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1943,6 +1947,36 @@ check_caught "figures/a players' row carries no figure but its printed share" sr
 #      restored byte-identically.
 perl -0pi -e 's/(    if \(typeof w !== \x27number\x27 \|\| )!Number\.isFinite\(w\)( \|\| w < 0\) return null;)/$1!Number.isInteger(w)$2/' src/domain/display/printedFigures.js
 check_caught "figures/a roster with a fractional figure still prints" src/domain/display/printedFigures.js "npx vitest run tests/security/fractionalRosterPrints.test.js --no-file-parallelism" "(b) campaigns advanced twelve months: every member's players' page prints its powers, whole shares summing to 100, and no stamped sentence says the seat has no rival while its page reads one"
+
+# 154. THE SNAPSHOT A MAP SHARE MAKES PRINTS A MEMBER'S NAME WHERE A NAME BELONGS (SHARE, the sixteenth chair's seat,
+#      unit 2). The share overlay's member view drops the save id, so every name lookup of the snapshot and of the
+#      realm-arc digest falls back to the raw id; tests/security/mapShareSnapshotWithholds.test.jsx must red.
+#      Measured in this checkout (SHARE, 2026-12-06): clean => 4 passed; planted => 2 red (the editor's arm and the
+#      control); restored byte-identically => 4 passed.
+perl -0pi -e 's/\.map\(s => \(\{ id: s\.id, name: s\.name, tier: s\.tier, settlement: s\.settlement \}\)\);/.map(s => ({ name: s.name, tier: s.tier, settlement: s.settlement }));/' src/components/map/MapShareEditorOverlay.jsx
+check_caught "share/the snapshot a map share makes prints a member's name where a name belongs" src/components/map/MapShareEditorOverlay.jsx "npx vitest run tests/security/mapShareSnapshotWithholds.test.jsx --no-file-parallelism" "AS THE EDITOR MAKES IT: no section names a hidden power, a hidden house or a withheld title, and no name field prints a save id"
+
+# 155. THE LIVING-WORLD PANEL OF A MAP SHARE PRINTS NO SAVE ID (SHARE 2, the sixteenth chair's seat, unit A). A public
+#      channel's chip is titled with the channel's two raw ids again; tests/security/campaignPanelPrintsNoSaveId.test.jsx
+#      must red. Measured in this checkout (SHARE 2, 2026-12-06): clean => 4 passed; planted => 3 red (no save id, the
+#      chips by the ruling, the planted one-end and no-end chips); restored byte-identically => 4 passed.
+perl -0pi -e 's/title=\{channelTitle\(c, held\)\}/title={`\$\{human(c?.type)\}: \$\{c?.from\} to \$\{c?.to\}`}/' src/components/gallery/CampaignStatePanel.jsx
+check_caught "share/the living-world panel of a map share prints a name where the page holds one, and never a save id" src/components/gallery/CampaignStatePanel.jsx "npx vitest run tests/security/campaignPanelPrintsNoSaveId.test.jsx --no-file-parallelism" "NO SECTION PRINTS A SAVE ID: the party road and the gallery road (its header tabs pressed), on the snapshot as the editor makes it and as a row stored before the cure holds it"
+
+# 156. EVERY SNAPSHOT THE MAP SHARE EDITOR CAN MAKE IS STORED (SHARE 2, the sixteenth chair's seat, unit B). The
+#      chronicle's row is put back into the sections the editor offers; tests/security/mapShareStoredSections.test.jsx
+#      (the twin pin: every offered key is stored by the chain's own check) must red. Measured in this checkout (SHARE 2,
+#      2026-12-06): clean => 5 passed; planted => 4 red (at publish, at save, the persisted list, the twin pin);
+#      restored byte-identically => 5 passed.
+perl -0pi -e 's/(  \[\x27worldClock\x27, \x27World clock\x27, [^\n]*\n)/$1  [\x27chronicle\x27, \x27Chronicle\x27, \x27The headline log of what happened each tick across the realm.\x27],\n/' src/components/gallery/WorldSectionToggles.jsx
+check_caught "share/every snapshot the map share editor can make is stored, at publish and at save" src/components/gallery/WorldSectionToggles.jsx "npx vitest run tests/security/mapShareStoredSections.test.jsx --no-file-parallelism" "THE TWIN PIN: every key the editor offers and every key the client admits is stored by the chain's own check, a snapshot holding that section alone"
+
+# 157. A MAP SHARE'S PLAYERS' PAGES PRINT A SETTLEMENT BY A NAME THEY HOLD, OR NOT AT ALL, FOR ANY STORED ROW (SHARE 3,
+#      the sixteenth chair's seat). The party link's player view prints the stored realm-arc digest raw again, past the
+#      helper; tests/security/mapShareStoredRowNames.test.jsx must red. Measured in this checkout (SHARE 3, 2026-12-06):
+#      see the lane's STATE, SHARE 3's plants; restored byte-identically => 11 passed.
+perl -0pi -e 's/\{digest && <div style=\{\{ fontSize: FS\.sm, color: INK, fontStyle: \x27italic\x27, lineHeight: 1\.5 \}\}>\{digest\}<\/div>\}/{realmArcSummary && <div style={{ fontSize: FS.sm, color: INK, fontStyle: \x27italic\x27, lineHeight: 1.5 }}>{realmArcSummary}<\/div>}/' src/components/gallery/CampaignPlayerView.jsx
+check_caught "share/a map share prints a settlement by a name its page holds, or not at all, for any stored row" src/components/gallery/CampaignPlayerView.jsx "npx vitest run tests/security/mapShareStoredRowNames.test.jsx --no-file-parallelism" "A ROW STORED BEFORE THE CURE: no save id on the party link or on the gallery (the card, the opened detail, its header tabs), the panel and the stored digest each place it is printed"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

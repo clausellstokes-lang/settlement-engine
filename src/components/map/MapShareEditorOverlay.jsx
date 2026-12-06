@@ -51,15 +51,18 @@ export default function MapShareEditorOverlay({ open, onClose, bridgeRef = null 
   );
 
   // The member view the editor reads: the campaign's member settlements shaped
-  // as { name, tier, settlement }. A save row already carries name/tier and the
-  // settlement payload, so the shape is a straight projection. Canon-only so the
-  // member list matches what the campaign map actually deploys.
+  // as { id, name, tier, settlement }. A save row already carries id/name/tier and
+  // the settlement payload, so the shape is a straight projection. The save id is
+  // what the living world keys every town by, so the snapshot and the realm-arc
+  // digest a share publishes print a member's NAME where a name belongs, never its
+  // id (SHARE unit 2; tests/security/mapShareSnapshotWithholds.test.jsx). Canon-only
+  // so the member list matches what the campaign map actually deploys.
   const members = useMemo(() => {
     if (!activeCampaign) return [];
     const ids = new Set((activeCampaign.settlementIds || []).map(String));
     return (saves || [])
       .filter(s => ids.has(String(s.id)) && isCanonSave(s))
-      .map(s => ({ name: s.name, tier: s.tier, settlement: s.settlement }));
+      .map(s => ({ id: s.id, name: s.name, tier: s.tier, settlement: s.settlement }));
   }, [activeCampaign, saves]);
 
   // Back the aria-modal="true" promise with real focus management. Hook runs

@@ -26,6 +26,7 @@ import { t } from '../../copy/index.js';
 import { fetchGalleryMaps, fetchGalleryMap } from '../../lib/gallery.js';
 import AlivenessBadge from './AlivenessBadge.jsx';
 import CampaignWorldView from './CampaignWorldView.jsx';
+import { heldDigest, heldNames, memberNamesOf } from './CampaignStatePanel.jsx';
 import Button from '../primitives/Button.jsx';
 import EmptyState from '../primitives/EmptyState.jsx';
 import { GALLERY_RESPONSIVE_CSS } from './galleryUtils.js';
@@ -181,6 +182,8 @@ export default function GalleryCampaigns({ onNavigate }) {
              shape; this branch keeps the identity block + Import. ── */}
       {viewingSlug && (() => {
         const d = detail || {};
+        // The stored digest by the names this page holds (its members, the snapshot's pairs), or not at all (SHARE 3).
+        const digest = heldDigest(d.realmArcSummary, heldNames(d.world?.snapshot, memberNamesOf(d.members)));
         return (
           <div>
             <Button variant="ghost" size="sm" onClick={() => setViewingSlug(null)} style={{ marginBottom: SP.md }}>← Back to campaigns</Button>
@@ -190,8 +193,8 @@ export default function GalleryCampaigns({ onNavigate }) {
               <div style={{ display: 'grid', gap: SP.md }}>
                 <div style={{ border: `1px solid ${BORDER}`, background: CARD, padding: SP.lg, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
                   <div style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 700, color: INK_DEEP }}>{d.name || 'Untitled campaign'}</div>
-                  {d.realmArcSummary && (
-                    <div style={{ fontSize: FS.sm, color: INK, fontStyle: 'italic', lineHeight: 1.5 }}>{d.realmArcSummary}</div>
+                  {digest && (
+                    <div style={{ fontSize: FS.sm, color: INK, fontStyle: 'italic', lineHeight: 1.5 }}>{digest}</div>
                   )}
                   {d.description && <div style={{ fontSize: FS.sm, color: SECOND, lineHeight: 1.5 }}>{d.description}</div>}
                   <Button variant="gold" size="md" onClick={() => handleImport(d.slug)} busy={importingSlug === d.slug}

@@ -258,9 +258,12 @@ describe('a file made for players is made from the same record as the players\' 
 
   test('(f) every feed a players\' audience reads passes through the players\' feed: the census, with its count pin', () => {
     /** The surfaces a players' audience reads: the producers of (d), the screen, the gallery and what it publishes. */
-    const SURFACE = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*|components\/screen\/.*|components\/map\/ChroniclersLetterPanel|components\/gallery\/.*|lib\/gallery[^/]*|components\/PublicDossierView|components\/ShareToGallery|pdf\/.*)\.jsx?$/;
+    // SHARE (unit 4) widened it to the readers a players' page mounts (the page's own tabs, its container) and the realm-arc
+    // digest every share prints.
+    const SURFACE = /^src\/(utils\/generate[^/]*|lib\/[^/]*[Ee]xport[^/]*|foundry\/.*|domain\/display\/dmScreen|domain\/briefs\/[^/]*|components\/screen\/.*|components\/map\/ChroniclersLetterPanel|components\/gallery\/.*|lib\/gallery[^/]*|components\/PublicDossierView|components\/ShareToGallery|components\/OutputContainer|components\/new\/tabs\/.*|domain\/display\/realmArcSummary|pdf\/.*)\.jsx?$/;
     /** A feed reached in code: the realm feed, the pulse history, the page's chronicle, or a function that reads one. */
-    const FEED = /\b(wizardNews|pulseHistory|publicChronicle)\b|\b(serializeWorldSnapshotPublic|composeChroniclersLetter|collectRealmSummary|buildChronicleGrounding|settlementWorldPulseEntries|projectWizardNewsForAudience|settlementRumors|veilChronicle|sanitizeChronicle)\(|\.chronicle\b/;
+    // SHARE (unit 4) added the realm-arc digest's two readers and the realm's politics' two.
+    const FEED = /\b(wizardNews|pulseHistory|publicChronicle)\b|\b(serializeWorldSnapshotPublic|composeChroniclersLetter|collectRealmSummary|buildChronicleGrounding|settlementWorldPulseEntries|projectWizardNewsForAudience|settlementRumors|veilChronicle|sanitizeChronicle|buildRealmArcSummary|realmArcLines|settlementBlocs|realmPolitics)\(|\.chronicle\b/;
     const walk = (dir) => readdirSync(dir).flatMap((n) => {
       const p = join(dir, n);
       return statSync(p).isDirectory() ? walk(p) : [p];
@@ -279,13 +282,26 @@ describe('a file made for players is made from the same record as the players\' 
       'src/utils/generateCampaignPDF.js': () => /printRecordOf\([^)]*audience: 'owner'/.test(code('src/components/settlements/CampaignFolder.jsx')),
       // The gallery's liveliness: a count of the pulse history, no line of it.
       'src/lib/galleryAliveness.js': (src) => !/pulseHistory\s*\.(map|filter|flatMap|forEach|find|reduce)|pulseHistory\[/.test(src),
-      // Rumors: the realm feed is read only when a caller hands it in; these callers never do.
-      'src/domain/briefs/composers.js': (src) => !/\bwizardNews\b/.test(src),
+      // Rumors: the realm feed is read only when a caller hands it in; these callers never do. And the realm's politics
+      // (SHARE unit 4: not proven for the players' briefs; with the chair): until they read through the players' feed or
+      // are proven, this row does not hold.
+      'src/domain/briefs/composers.js': (src) => !/\bwizardNews\b/.test(src) && !/\b(settlementBlocs|realmPolitics)\(/.test(src),
       'src/pdf/lib/liveWorld.js': (src) => !/\bwizardNews\b/.test(src),
       // Readers of what a producer above stored: they print it as stored.
       'src/components/gallery/CampaignStatePanel.jsx': (src) => !/\b(serializeWorldSnapshotPublic|wizardNews|pulseHistory)\b/.test(src),
       'src/components/gallery/CampaignWorldView.jsx': (src) => /atRestDossier\(/.test(src) && !/\b(wizardNews|pulseHistory)\b/.test(src),
       'src/components/PublicDossierView.jsx': (src) => !/\b(wizardNews|pulseHistory)\b/.test(src),
+      // The realm-arc digest (SHARE unit 4): deity, member and commodity names from the pantheon and the war ledgers; no line
+      // of any feed. Executed on SHARE's own seeds (52 campaigns, with and without the members' ids): 0 of 232 arc strings
+      // name a hidden power, a hidden house or a withheld title. Its two callers print the digest alone.
+      'src/domain/display/realmArcSummary.js': (src) => !/\b(wizardNews|pulseHistory|chronicle)\b/.test(src),
+      'src/components/gallery/MapShareEditor.jsx': (src) => /\bbuildRealmArcSummary\(/.test(src) && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
+      'src/components/ShareToGallery.jsx': (src) => /\bbuildRealmArcSummary\(/.test(src) && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
+      // The Rumors tab (SHARE unit 4): a players' audience reads the player whitelist (settlement and deity names); the
+      // realm feed only on the owner's face. Executed on SHARE's own seeds (12 campaigns with rumor ledgers, 1,041 records;
+      // 416 renders, the player view and the public dossier): 0 name a hidden power, a hidden house or a withheld title.
+      'src/components/new/tabs/RumorsTab.jsx': (src) => /const includeGroundTruth = !playerView && !publicDossier;/.test(src)
+        && /wizardNews: includeGroundTruth \? campaign\.wizardNews : null,/.test(src),
     };
     /** The rows that read no realm feed but a page's own chronicle, through that page's own veil. */
     const OWN_CHRONICLE = {
@@ -298,6 +314,6 @@ describe('a file made for players is made from the same record as the players\' 
     expect(unread).toEqual([]);
     expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE))).toEqual([]);
     expect(through).toEqual(['src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
-    expect(rows.length).toBe(12);
+    expect(rows.length).toBe(17);
   });
 });
