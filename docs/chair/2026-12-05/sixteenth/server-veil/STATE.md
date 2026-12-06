@@ -662,3 +662,34 @@ The chain through b76253a2a5's 217 at 570 rows was stopped by the platform's bac
 5. FOR THE CHAIR: the listing masks each filtered row that hides a power (point 5 above): bounding it to the page re-creates
    list_gallery_dossiers and pins its path (owner-gated by the lint's ledger). The tile rows' definer bit is dropped (closed to
    clients as before; it runs inside the definer readers as their owner): a posture attribute moves, no ACL.
+
+
+# SERVER-VEIL 7 (the seat that takes this branch over at 59ea51fbf4; HEAD at the take-over 59ea51fbf4, CONFIRMED: `git merge --ff-only` from b76253a2a5 to the pushed tip, `git rev-parse HEAD`)
+
+The sections above stand as written. This seat's units are L (the proofs SERVER-VEIL 6 left) and K (the grants). Times are
+of LOCAL PGlite chains in this container (4 cores), never of the live site. Hours from `date -u`.
+
+## UNIT L, THE PROOFS (written 2026-12-06 23:07 UTC; CONFIRMED by execution here unless marked)
+- SET-UP: `npm ci`; the parent b76253a2a5 and the cure 59ea51fbf4 each in a detached worktree outside the tree; the records by
+  `measure/gen-records.mjs` (lane 240: 200 births, 40 campaigns; reader shape 570: 71 hide a power); `measure/roads.mjs hash`.
+- A TOOL FACT, read: `roads.mjs hash` zeroes the clock keys but not `author_name`, the pseudonym drawn per boot (SERVER-VEIL 3
+  zeroed it). Unzeroed, every raw dossier and party-link row, the listing, the owner's list and the creator's works differ
+  between ANY two boots, while every page at rest, map and import is identical. Run again with `author_name` zeroed (a scratch
+  copy of the tool; the committed tool is not changed): no difference. A slice holding no record that hides a power makes the
+  tool raise (`hiding` undefined): a tool limit, not an answer.
+
+| (1) byte identity, b76253a2a5's 217 against a8ed2e4f5e's, hosted defaults, as a visitor and as a signed-in reader | same / differ |
+|---|---|
+| per record (the lane's records sv5-birth-0..29, each public in a slice of 30): dossier row, party link, import, page at rest, link page at rest | 60 / 0 on each of the five |
+| the set readers at 240 public rows: 12 maps (map, import, members' pages) | 48 / 0 on each of the three |
+| the listing, newest and relevant, every page of 60 | 24 / 0 |
+| the owner's list (three owners), the creator's other works (every twentieth record) | 12 / 0; 30 / 0 |
+| NOT RUN at the context line: the lane's records 30..239 per record; the 570 per record and at full size; the chain without defaults | (left) |
+
+- (3) THE TILE FUNCTION'S CALLERS (my catalogue scan, every function body naming it, with views, rules, defaults and constraints;
+  both chains of both trees): get_gallery_dossier, list_gallery_dossiers, list_gallery_more_by_creator, list_my_gallery_dossiers;
+  every one SECURITY DEFINER, owned by the migrating role, so the inlined body reads `settlements` and the three gallery
+  tables and calls the names helper and the mask under the owner's privileges, as before. No view, rule, default or
+  constraint names it. A client role executes it on neither chain (anon false, authenticated false, hosted and without; the
+  service role holds it by the hosted default only, as at the parent). The other four served readers do not call it.
+- (2) THE TABLE AFTER THE CURE and (4) tests/security whole, tests/lint whole: NOT RUN at the context line (left).
