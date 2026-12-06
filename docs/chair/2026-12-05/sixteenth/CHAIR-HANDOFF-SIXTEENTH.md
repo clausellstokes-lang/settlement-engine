@@ -1861,3 +1861,84 @@ background of what the text is in front of".
     serves a snapshot as stored, this is migration 218, the fourteenth of the release: the chair's word to WRITE it
     is given in the seat's brief; APPLYING it is the owner's. TOLD TO THE OWNER in plain words: after the release, a
     campaign map shared before it shows no chronicle until its DM saves the share again.
+
+### The eighth round, the server reader's amends ruled; the map share's chronicle found refused at the server and a ruling withdrawn; step 10 in (13:25 UTC on 2026-12-06)
+
+- **W-77 R15, GIVEN BY READER CLOSE 9 at 0c652bc934: AMEND. RULED.** The reader read the server's passes at
+  1f0a10cdb2 by execution on its own seeds through the chain with 217 at its head. STANDING: unit 1 (the guards read
+  what is served), unit 4 on the served road and on the page, unit 5, and the twin (every string of its sample the
+  same on both sides, and the fold the same on every code point). TWO AMENDS, both into 217, both sent to
+  SERVER-VEIL 2 by message with the particulars:
+  - THE COLUMNS OF A SERVED ROW. THE GUARANTEE: no column of a served row names a hidden power of its record, in any
+    letter case. The columns pass the one mask inside the function that cuts them, so every reader of a row is
+    covered in one place. The builder measures first, and lists every other function that cuts a field of the raw
+    record beside the sanitizer: each passes the mask or is shown to hold no free text.
+  - THE FOLD'S TABLE. THE COST, measured by the reader: on the largest records that hide a power a served read takes
+    a fifth to a quarter longer than at 216; on a record that hides nothing, no difference; a table over every plane
+    costs the same as the built one. RULED: the table holds every one-to-one case pair of every plane as of one
+    named Unicode version, and these one-way entries: final sigma to sigma; the dotted capital I and the dotless i
+    to i; the capital sharp s to sharp s; each titlecase digraph to its lower case. It is ONE COMMITTED TABLE, the
+    same literal on both sides: the client no longer derives it from the engine it runs on, because a browser's and
+    a CI machine's Unicode versions differ and the rule must be the code's own. One test holds the client's table
+    against 217's as read back from the chain, pair for pair; a second names every difference from the running
+    engine's own answer. What the fold does not reach is named in the migration's header. The first paint's bytes
+    are measured before and after and named for the owner, not re-recorded.
+  - LATER ROWS, each a withholding too wide and none a leak, none met on generated seeds: a shown power whose own
+    name holds a hidden power's name whole; the mask's reading of a short common word inside a longer one; the
+    economy's and the roles' passes on a shown house's longer name.
+  - SIX PROOFS OF THE NAME RULE'S TWIN (W-76), asked by the reader and sent to SERVER-VEIL 2 with its task A: the
+    trim by one explicit character class on both sides; the fall to `name` for every kind of `faction`; a number's
+    text on both sides, proved equal or confined; what a short or a numeric name does to the mask's reach; one
+    reader on every road; the twin held over a new, an old and a mixed roster.
+  - READER CLOSE 9 is at its context line and takes nothing more. R5b (the figures' amend) and the reads of
+    SERVER-VEIL 2's and SHARE's work go to a successor reader on its own branch.
+- **W-78 SHARE, UNIT 1 MEASURED at 16c4517e5d AND ACCEPTED.** On its own 40 campaigns (four members each; every
+  campaign hides a power, a house and a veiled person), the snapshot made as the editor makes it, every section on,
+  with and without the members' ids, read string by string in any letter case: NO section names a hidden power, a
+  hidden house or a withheld title. By construction the four sections beside the chronicle read no power, no house
+  and no person (pinned by a test in unit 2, not cured). ONE THING TO CURE: the editor's member view carries no
+  save id, so a name's place prints the id; with the id on each entry, none.
+  - **THE SERVER REFUSES THE CHRONICLE SECTION AT WRITE, AND HAS SINCE MIGRATION 089.** The snapshot's key check
+    refuses any key that holds the word, the snapshot's own section key among them; `publish_map` and the save
+    trigger raise on it; the editor offers the section and turns it on by default. So a campaign share with its
+    living world left as offered is refused at publish and at save, and no share written under the check holds a
+    chronicle. THE CHAIR'S OWN EXECUTION: the check's body from migration 203, which is inside production's applied
+    range, passes the four other section keys and refuses that one, empty or not; production's tree makes the same
+    snapshot with the same default (read, not run). No test publishes a client-made snapshot through the chain,
+    which is how the two sides parted unseen.
+  - **CORRECTION, OUT LOUD: W-76's RULING ON A STORED SHARE IS WITHDRAWN** (the stamp, the withholding at read,
+    migration 218, the sentence to the DM), and with it what the owner was told at about 12:39: that a campaign map
+    shared
+    before the release would show no chronicle until its DM saved it again, and that a fourteenth migration might
+    come. The stored case of R8's second finding has no object where 089 stands: it was read on snapshots as the
+    client makes them, never on a stored row. THE RELEASE STAYS AT THIRTEEN MIGRATIONS (205 to 217). The chair's
+    word to write 218 is taken back.
+  - **RULED UNDER THE OWNER'S DELEGATION, VETOABLE BY HIM: FOR THIS RELEASE THE CLIENT OFFERS AND SENDS ONLY THE
+    SECTIONS THE SERVER STORES.** The chronicle's row leaves the share editor (one row of words removed, nothing
+    added). THE GUARANTEE: every snapshot the editor can make, for every combination of its sections, is accepted by
+    the server at publish and at save, proved through the chain, red first on the default. One test holds the
+    client's section list against the server's check, key for key, so a section the server refuses cannot be
+    offered again. The serializer's option, the players' feed at rest and the pages' panel are NOT removed: they
+    stay guarded for the day the server takes the section.
+  - WHY NOT THE OTHER WAY NOW. Making the server take the chronicle opens a public surface that has never been
+    served. It needs a mark that tells the release's client from an older one (only the release's client makes the
+    section by the release's rules), a re-stated publish function and trigger, and a reader of its own. That is a lane
+    after this release, if the owner wants the realm's chronicle on a shared map: his choice, on his list.
+  - A DEFECT IN PRODUCTION, NAMED FOR THE OWNER (confirmed on the code production runs; not observed on the live
+    site): a DM who shares a campaign with its map and leaves the living world's sections as offered is refused
+    with the server's error. The release's client cures it by the ruling above.
+  - UNIT 2 as the seat plans it; its note on the players' view (a channel chip's title made of ids) is its own to
+    cure if its page proof confirms it: a name, or nothing. UNIT 4 (the feed census learns the readers it does not
+    see) as briefed.
+- **W-79 THE JOIN: STEP 10 ACCEPTED at 9bbc3b648d** (the walkers' debts). The lint directory 18 red in 8 files, the
+  expected 18 by name; the security directory its 2 by ruling. The join's tip is a190d50579.
+  - CORRECTION, OUT LOUD: W-75's order to the joiner to cure "the sweep script's doubled block for plants 147 and
+    148" had no object. JOINER 7 read five trees: no plant occurs twice (163 `check_caught` lines, 164 with the
+    debts lane's plant 149). Withdrawn by message.
+  - PART E's last two rows on the step 8b tree, from JOINER 6's closing and now in the join's STATE: the generators
+    directory 11 red in 8 files of 3,489, the same 11 by name as on the third join; the build exit 0 with 313
+    prerendered routes; `VERIFY_DIST=1` on the build directory 13 red in 5 files of 634, the third join's file for
+    file.
+  - FIGURES 3 ran past its context line (about 366,000 tokens) and was told to close with what it has, naming any
+    directory it did not run. Step 9 waits on its closing word; JOINER 7 is idle for it; SERVER-VEIL 2's unit 3
+    waits on step 9.

@@ -25,31 +25,38 @@ Production is master (813e14228), migrations applied to 204. The release line is
 (f4d5d3e1f3c7), draft PR 75 into master. The third join (`lane/third-join-2026-12-05`, 675c51380d) is the base
 of the fourth.
 
-THE FOURTH JOIN, `lane/fourth-join-2026-12-06`, at 8c8780c560 (as of 12:11 UTC on 2026-12-06), JOINER 7 seated on it
-(W-75). The ruling it runs under: JOIN AS BUILT, DECLARE WHEN READ. In it: steps 1 to 6 (pdf-foot, price-names,
-log-mask with migration 216, figures, player-files, screen-feed), step 7 (the description eye, d40745dabc), step 8
-(the houses' cure, merge 8af568f3b9), step 8b (the ties' guard and the share screens' sentence, merge 7087d60b70),
-and part E's rows on the step 8b tree, by name in the join's STATE (the security directory 2 red, both by ruling).
+THE FOURTH JOIN, `lane/fourth-join-2026-12-06`, at a190d50579 (as of 13:25 UTC on 2026-12-06), JOINER 7 seated on it
+(W-75) and idle for the chair's next message. The ruling it runs under: JOIN AS BUILT, DECLARE WHEN READ. In it:
+steps 1 to 6 (pdf-foot, price-names, log-mask with migration 216, figures, player-files, screen-feed), step 7 (the
+description eye, d40745dabc), step 8 (the houses' cure, merge 8af568f3b9), step 8b (the ties' guard and the share
+screens' sentence, merge 7087d60b70), step 10 (the walkers' debts, merge 9bbc3b648d, W-79), and part E's rows on
+the step 8b tree, by name in the join's STATE (the security directory 2 red, both by ruling).
 
 Owed on it, in this order:
-1. Step 10, being merged now by JOINER 7: the walkers' debts (`lane/join-debts-2026-12-06` at 9bd1232d67,
-   ACCEPTED AS BUILT, W-75).
-2. Step 9: the figures lane's amend (`lane/figures-2026-12-05`; its seat running its whole-directory gates, tip
-   1e9f0ff111, closing word `FIGURES AMEND BUILT <sha>` not yet given). The chair sends its sha to the joiner and
-   R5b to the reader.
-3. THE SERVER'S LANE (`lane/server-veil-2026-12-06`, 1f0a10cdb2): migration 217, the thirteenth of this
+1. Step 9: the figures lane's amend (`lane/figures-2026-12-05`, tip 1e9f0ff111; its seat past its context line and
+   told to close with what it has; closing word `FIGURES AMEND BUILT <sha>` or `FIGURES STOP <unit>` not yet given
+   at this writing). On that word the chair sends its sha to the joiner and R5b to a reader. If the seat does not
+   close, send it "your seat is closed: push nothing more" and seat a successor on the branch.
+2. THE SERVER'S LANE (`lane/server-veil-2026-12-06`, 1f0a10cdb2): migration 217, the thirteenth and last of this
    release, with its client twins and guards that read the record as served. Units 1, 2, 4 and 5 are built; the
-   first seat closed there (W-76). SERVER-VEIL 2 is seated on the branch: unit 4 re-routed through the estate's one
-   reader, as ruled (W-76), now; R15's amends on the chair's message; UNIT 3 (the served shares) on the chair's
-   message naming the join's tip after step 9. Then step 11: the joiner merges the lane, and
+   first seat closed there (W-76). SERVER-VEIL 2 is seated on the branch with three tasks: A, unit 4 re-routed
+   through the estate's one reader (W-76) with the reader's six proofs of the twin (W-77), now; B, R15's two amends
+   as ruled (W-77: the columns of a served row; the fold's one committed table), sent; C, UNIT 3 (the served shares)
+   on the chair's message naming the join's tip after step 9. Then step 11: the joiner merges the lane, and
    `hiddenPowerAnyCaseOnHistoryTab` turns green. The chair's word to WRITE the migration is given; APPLYING it is
-   the owner's. Both seats' prompts are in the private hand-over.
-4. The security reader (READER CLOSE 9, `lane/reader-close-f-2026-12-06`, a977ebea70): R14 given and accepted
-   (W-75; the deploy's order, below). R15 is ordered and running (W-76): the server's passes at 1f0a10cdb2, with the
-   fold's cost on a served read and its table's reach. Owed to it by message: R5b when the figures' amend is built.
-4b. THE SEAT SHARE (`lane/share-2026-12-06`, cut from the server's lane at 1f0a10cdb2; W-76): a campaign map
-   share's snapshot tells nothing the members' players' pages withhold. It measures first. It may write migration
-   218 (a stored share's unstamped snapshot is withheld at read); then step 12 of the join, and its own reader.
+   the owner's. The seats' prompts and messages are in the private hand-over.
+3. THE SECURITY READER. READER CLOSE 9 (`lane/reader-close-f-2026-12-06`, 0c652bc934) gave R14 (accepted, W-75)
+   and R15 (AMEND, ruled, W-77) and is at its context line: it takes nothing more. A SUCCESSOR READER IS TO BE
+   SEATED on its own branch when there is something to read: R5b (the figures' amend), SERVER-VEIL 2's tasks A, B
+   and C, and the SHARE lane.
+4. THE SEAT SHARE (`lane/share-2026-12-06`, 16c4517e5d, cut from the server's lane at 1f0a10cdb2): unit 1 measured
+   and accepted (W-78): no section of a map share's snapshot names a hidden thing; the server has refused the
+   chronicle section at write since migration 089, so no share written under the check holds a chronicle. W-76's
+   ruling on a stored share is WITHDRAWN; the lane writes NO migration. Owed by it: unit 2 (the member view carries
+   the save id; the zero pinned), the new unit 3 (for this release the client offers and sends only the sections
+   the server stores: the chronicle's row leaves the share editor; every snapshot the editor can make is accepted
+   at publish and at save), unit 4 (the feed census learns the readers it does not see). Then step 12 of the join,
+   and its reader.
 5. Part E once, at the end. DECLARE only when every lane is read and `tests/security` is green, or red by ruling
    with a named cure.
 
@@ -57,7 +64,7 @@ After the declaration: the sizes to the owner; the stored reference figures refr
 0 red in four shards; `lane/join-2026-11-14` moved by fast-forward; CI on PR 75; PR 75's description; the
 owner's deploy order.
 
-THE DEPLOY'S ORDER, AS READ (W-71, W-73, W-75): the migrations (205 to 217, and 218 if the seat SHARE writes it) and the release's client go live in ONE
+THE DEPLOY'S ORDER, AS READ (W-71, W-73, W-75): the thirteen migrations (205 to 217) and the release's client go live in ONE
 SITTING, the migrations first by minutes. The set cannot be split (215 is built on 209), and 209 must not stand ahead
 of the client. The owner reads the apply's output for 213's warning about the three image buckets. The build guard's
 override is not used for this release. The order is the owner's alone.
@@ -66,17 +73,17 @@ override is not used for this release. The order is the owner's alone.
 
 | Lane (branch) | Tip at this writing | State | Next |
 |---|---|---|---|
-| `lane/fourth-join-2026-12-06` | 8c8780c560 | steps 1 to 8b merged and recorded, part E's rows on that tree by name; JOINER 7 seated (W-75) | the list above |
-| `lane/figures-2026-12-05` | 1e9f0ff111 | the amend being built (units 2 to 5), gates running | its closing word; step 9; R5b |
-| `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75): one writer for a power's id, a twin test; lint 22 red to 18 | step 10, being merged |
+| `lane/fourth-join-2026-12-06` | a190d50579 | steps 1 to 8b and step 10 merged and recorded, part E's rows on the step 8b tree by name; JOINER 7 seated (W-75), idle for step 9's sha | the list above |
+| `lane/figures-2026-12-05` | 1e9f0ff111 | the amend built (units 2 to 5), its last whole-directory runs going; the seat is past its context line and told to close (W-79) | its closing word; step 9; R5b |
+| `lane/join-debts-2026-12-06` | 9bd1232d67 | ACCEPTED AS BUILT (W-75) and JOINED at step 10 (W-79): one writer for a power's id, a twin test; lint 22 red to 18 | none |
 | `lane/veil-cure-2026-12-06` | 9d13a030fb | joined at step 8; R11: AMEND, one finding whose cure goes to SERVER-VEIL (W-70) | none on this join |
 | `lane/veil-cure-2-2026-12-06` | 985bb55ee4 | ACCEPTED AS BUILT (W-64); joined at step 8b | read R12 |
 | `lane/desc-eye-2026-12-06` | 2e7412ad73 | joined at step 7; the reader: R6b STANDS (W-65) | none on this join |
 | `lane/reader-close-b-`, `-c-`, `-d-2026-12-06` | d31f2d45e1, 64e2bc0465, 2aab2d2542 | the reader's files so far | kept |
 | `lane/reader-close-e-2026-12-06` | 0db075c8d4 | R11 AMEND, R12 STANDS, R13 accepted in part (W-73); the seat closed at its context line | kept |
-| `lane/reader-close-f-2026-12-06` | a977ebea70 | R14 given and accepted: AMEND, the deploy's order (W-75) | R5b and R15 by message |
-| `lane/server-veil-2026-12-06` | 1f0a10cdb2 | units 1, 2, 4 and 5 built (W-75, W-76); SERVER-VEIL 2 seated: unit 4 by the estate's one reader, then R15's amends, then unit 3 after step 9 | item 3 above |
-| `lane/share-2026-12-06` | not yet pushed | SHARE, seated (W-76): the map share's snapshot; measures first; may write migration 218 | item 4b above |
+| `lane/reader-close-f-2026-12-06` | 0c652bc934 | R14 given and accepted (W-75); R15 given: AMEND, ruled (W-77); the seat closed at its context line | kept; a successor reader on its own branch |
+| `lane/server-veil-2026-12-06` | 1f0a10cdb2 | units 1, 2, 4 and 5 built (W-75, W-76); SERVER-VEIL 2 seated: unit 4 by the estate's one reader with six proofs, then R15's two amends as ruled (W-77), then unit 3 after step 9 | item 2 above |
+| `lane/share-2026-12-06` | 16c4517e5d | SHARE: unit 1 measured and accepted (W-78); the stored-share ruling withdrawn; writes no migration; units 2, 3 (the share publishes) and 4 owed | item 4 above |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |
 | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | the look: the section list on Economics, People, Overview and Institutions, one voice, one name on a card, one form for a label, a card says a thing once; the list marks the last section at a page's end and a run prints its category once (SECTION LIST 3, W-75): all accepted and shown to the owner | his word on what he was shown; the switch on a live tab is not built |
 | `lane/site-defects-a-2026-12-06` | 3676c824e5 | CLOSED (W-72): eleven cures, then a tab title for each address and three small rows, accepted; the sign-in page's tab title amended as ruled (W-71) | a later join; its words table is on the owner's list |
@@ -128,7 +135,11 @@ Where it stands:
    WORDS.md).
 7. The Surveyor's door on a phone (P16, W-74): the chair's recommendation is no floating tab under 600 px and the
    door reached by its name from the phone's bottom bar; whether a sixth name fits that bar is not measured.
-8. The order of the deploy (W-75): one sitting, the migrations first by minutes. His alone.
+8. The order of the deploy (W-75): one sitting, the thirteen migrations first by minutes. His alone.
+9. Told to him (W-78): in production a campaign share with its living world left as offered is refused, because the
+   server refuses the chronicle section; the release's client no longer offers that section. His veto on that
+   ruling, and his choice whether a later lane makes the server take the chronicle. What he was told earlier about a
+   stored share and a fourteenth migration is withdrawn.
 
 ## What stays the owner's alone
 
