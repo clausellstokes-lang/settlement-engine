@@ -4,7 +4,7 @@
  * opt-out and silent), what is never collected, and how to control or delete
  * your data. Not yet reviewed legal text (see the under-review banner).
  */
-import LegalPage, { LegalSection, LegalP, LegalList } from './LegalPage.jsx';
+import LegalPage, { LegalSection, LegalP, LegalList, LegalLink } from './LegalPage.jsx';
 import { supportMailto } from '../../copy/support.js';
 
 export default function PrivacyPage() {
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
       <LegalSection heading="Contact" id="privacy-contact">
         <LegalP>
           Questions about your privacy or a deletion request? Reach us at{' '}
-          <a href={supportMailto('Privacy question')}>our support inbox</a>.
+          <LegalLink href={supportMailto('Privacy question')}>our support inbox</LegalLink>.
         </LegalP>
       </LegalSection>
     </LegalPage>

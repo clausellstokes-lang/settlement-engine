@@ -158,6 +158,7 @@ MUTATED_FILES=(
   src/generators/npcGenerator.js
   src/generators/economy/economicState.js
   src/copy/pricingPage.js
+  src/components/legal/LegalPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1907,6 +1908,13 @@ check_caught "screen-feed/the chronicle a map share publishes is read through th
 #      restored byte-identically => 3 passed.
 perl -0pi -e 's/when you come back after a week or a season the time has passed/every month of simulation is a month of our servers doing it/' src/copy/pricingPage.js
 check_caught "site-defects-c/P10 Pricing sells the living realm as the code runs it" src/copy/pricingPage.js "npx vitest run tests/copy/livingWorldClaim.test.js --no-file-parallelism" "Pricing says time has passed when you come back, and names no server"
+
+# 150. LINKS ON TERMS AND PRIVACY ARE THE BODY INK, UNDERLINED (SITE-DEFECTS C, P1, the sixteenth chair, 2026-12-06).
+#      The legal link loses its colour and draws in the browser blue again; tests/design/legalLinkInk.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 4 passed; planted => 2 red, 2 passed, title_matches=1;
+#      restored byte-identically => 4 passed.
+perl -0pi -e 's/<a href=\{href\} style=\{\{ color: BODY, /<a href={href} style={{ /' src/components/legal/LegalPage.jsx
+check_caught "site-defects-c/P1 links on Terms and Privacy are the body ink, underlined" src/components/legal/LegalPage.jsx "npx vitest run tests/design/legalLinkInk.test.jsx --no-file-parallelism" "Terms: every link draws in the body ink with an underline"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
