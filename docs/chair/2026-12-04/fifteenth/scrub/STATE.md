@@ -101,11 +101,11 @@ The item-1 cure changes nothing a pressed-at-once slow line shows (ink never ris
 see item 3). L's patch stays saved; the rule stays 60 of 60.
 
 ## Item 6 — SCRUB BUILT 131784c3 (superseded: the code tip is now 8fabcf34, see the cover guarantee)
-For the owner, what a visitor sees behind the "Forging…" card on the tip, cold unless named (all measured here):
+For the owner, what a visitor sees behind the "Forging…" card on the tip 8fabcf34, cold unless named (all measured here; fast and 25 Mbps rows re-measured on 8fabcf34):
 | line | what a visitor sees |
 |---|---|
-| fast (localhost), warm or cold | stills at once (first picture med 38–41 ms); the film from second 0.5 (med 484 / 501 ms), moving, median 42 fps |
-| 25 Mbps | stills at once (25 of 30 at the first sample, worst 69 ms); in 22 of 30 the film's FIRST FRAME, frozen, from second 6.6 (med); it never moves |
+| fast (localhost), warm or cold | stills at once (first picture med 38–41 ms); the film from second 0.5 (med 483 ms on 8fabcf34), moving, median 42 fps |
+| 25 Mbps | stills at once (27 of 30 at the first sample, worst 78 ms); stills to the end, no blank; the film never shows (0 of 30 at once, 0 of 30 after 8 s on Create; 8fabcf34) |
 | 10 Mbps | stills at once (28 of 30, worst 52 ms); stills only (film 0 of 30, with or without 8 s on Create) |
 | fast 3G | stills at once (15 of 15); stills only |
 | 1.5 Mbps, pressed at once | no picture until second 3.7 (med 3743 ms, worst 3816), then stills only |
@@ -154,5 +154,11 @@ First paint: static closure 1,216,562 B = base (0 B raw); gzip 388,887 (base 388
 326,422): hash strings only. Chunks: ProgressJourneyOverlay 4,823 / 2,163 gz (base 3,690 / 1,774), PipelineReveal
 3,504 / 1,836, JourneyFilm 2,902 / 1,367. Entry index.js 486,859 B raw = base.
 
+## The chair's ruling "THE HAND-OVER STANDS" (2026-12-06 05:27 UTC)
+SCRUB BUILT 8fabcf34 accepted. The bisect accepted (item 2's −2.9 was between sessions; fps is now judged by the
+slow-mode count and the fast-mode median against two halves of one build, over two sessions). The hand-over stall
+(+15 ms median, +42 ms p90 against P at 4x, first 400 ms only; passes against after) STANDS as a named exception.
+The cover guarantee accepted. The lane stays off the fourth join; the film and its 20,715,193 B asset stay the owner's.
+
 ## Next
-For the chair: whether the hand-over stall (+15 ms median, +42 ms p90 against P, in the first 400 ms only) stands.
+Nothing asked of this seat. A reader reads this lane before it joins anything.
