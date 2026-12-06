@@ -2,13 +2,14 @@
 /**
  * doorsGuideHowToUse.test.jsx — the Guide (/about/guide) while the Realm and the custom
  * content page are closed (src/lib/underDevelopment.js, the owner's order of 2026-12-06;
- * the census rows 20, 42, 43, 44, 45, 46).
+ * the census rows 42, 43, 44, 45, 46; row 20 as the chair ruled it again).
  *
  * Guaranteed, doors closed: the link to My Custom Content is not rendered (its words stay in
  * the sentence as plain text) and the mark stands at that sentence's end; the mark stands at
  * the end of the Library's map-placement sentence, of Step 6 "World Map", of the Navigation
- * line on the world map and of the World Clock sentence, and as its own line under the
- * "World Map" and "The Living World" headings. Doors opened by the registry's module double
+ * line on the world map, and as its own line under the "World Map" and "The Living World"
+ * headings; the sharing entry names Mark Canon, the act the share dialog's gate reads, and
+ * carries no mark. Doors opened by the registry's module double
  * (tests/helpers/openDoors.js): the link returns and no mark is rendered, and the sharing
  * entry reads as the share panel's sentences joined.
  */
@@ -41,7 +42,8 @@ function markAfter(c, tail) {
   return marks(c).find((m) => (m.previousSibling?.textContent || '').endsWith(tail)) || null;
 }
 const heading = (c, tag, text) => [...c.querySelectorAll(tag)].find((h) => h.textContent === text);
-const CLOCK = `${t('canon.startWorldClock')} before sharing the dossier publicly.`;
+const CANON = `${t('canon.markCanon')} before sharing the dossier publicly.`;
+const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share to Gallery').nextElementSibling;
 
 beforeEach(() => { H.open = null; });
 afterEach(cleanup);
@@ -64,20 +66,19 @@ describe('the Guide, the doors closed', () => {
     expect(markAfter(container, 'Toggle relationships and supply-chain overlays from the map toolbar.')?.parentElement.tagName).toBe('P');
     // row 43: the Navigation line on the world map
     expect(markAfter(container, NAV_DESCRIPTIONS.realm)).toBeTruthy();
-    // row 20: the World Clock sentence, the sharing entry split at its end and nothing changed
-    const clock = markAfter(container, CLOCK);
-    expect(clock).toBeTruthy();
-    const i = SHARE_ENTRY_SENTENCES.indexOf(CLOCK);
-    expect(clock.parentElement.textContent).toBe(
-      `${SHARE_ENTRY_SENTENCES.slice(0, i + 1).join(' ')}${M} ${SHARE_ENTRY_SENTENCES.slice(i + 1).join(' ')}`);
+    // row 20 (ruled again): the sharing entry names Mark Canon, whole, with no mark
+    expect(SHARE_ENTRY_SENTENCES).toContain(CANON);
+    expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
+    expect(shareEntry(container).querySelector('[data-under-development-mark]')).toBeNull();
+    expect(container.textContent).not.toContain('World Clock before sharing');
     // rows 44, 46: directly under each heading, as its own line
     for (const [tag, text] of [['h3', 'World Map'], ['h2', 'The Living World']]) {
       const m = heading(container, tag, text).nextElementSibling;
       expect(m?.getAttribute('data-under-development-mark'), text).toBe('');
       expect(m.style.display).toBe('block');
     }
-    // six of the Realm, one of custom content, two of the Living World tab (its own test)
-    expect(marks(container).length).toBe(9);
+    // five of the Realm, one of custom content, two of the Living World tab (its own test)
+    expect(marks(container).length).toBe(8);
   });
 });
 
@@ -90,14 +91,13 @@ describe('the Guide, the doors opened by the double', () => {
     const a = container.querySelector('a[href="/compendium?mode=custom"]');
     expect(a?.textContent).toBe('My Custom Content');
     expect(a.parentElement.textContent).toContain('presets under My Custom Content. Custom items appear');
-    const share = [...container.querySelectorAll('span')].find((s) => s.textContent === 'Share to Gallery');
-    expect(share.nextElementSibling.textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
+    expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
   });
 
   test('custom content opened alone: its link returns while the Realm\'s marks stay', () => {
     H.open = [DOOR.CUSTOM_CONTENT];
     const { container } = render(<HowToUse />);
     expect(container.querySelector('a[href="/compendium?mode=custom"]')).toBeTruthy();
-    expect(marks(container).length).toBe(8);
+    expect(marks(container).length).toBe(7);
   });
 });

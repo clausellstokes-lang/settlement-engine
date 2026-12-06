@@ -434,17 +434,12 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
 export const SHARE_ENTRY_SENTENCES = Object.freeze([
   'Public dossiers appear in the gallery.',
   'Your name and email stay private.',
-  `${t('canon.startWorldClock')} before sharing the dossier publicly.`,
+  `${t('canon.markCanon')} before sharing the dossier publicly.`,
   'An unlisted link is for your players.',
   'It stays the same for as long as this settlement exists, and it always shows your latest changes.',
   'A town can be listed in the gallery and have an unlisted link at the same time.',
 ]);
-// The World Clock's sentence names the closed Realm (lib/underDevelopment.js): the entry is
-// printed in two strings split at that sentence's end, the mark between them.
-const SHARE_CLOCK_AT = SHARE_ENTRY_SENTENCES.indexOf(`${t('canon.startWorldClock')} before sharing the dossier publicly.`);
-const SHARE_ENTRY_HEAD = SHARE_ENTRY_SENTENCES.slice(0, SHARE_CLOCK_AT + 1).join(' ');
-const SHARE_ENTRY_TAIL = ` ${SHARE_ENTRY_SENTENCES.slice(SHARE_CLOCK_AT + 1).join(' ')}`;
-const SHARE_ENTRY = <>{SHARE_ENTRY_HEAD}<UnderDevelopmentMark doors={DOOR.REALM} />{SHARE_ENTRY_TAIL}</>;
+const SHARE_ENTRY = SHARE_ENTRY_SENTENCES.join(' ');
 
 const DOSSIER_TAB_SECTIONS = DOSSIER_TAB_GROUPS.map((g) => ({
   heading: `Settlement Detail Tabs: ${g.label}`,
