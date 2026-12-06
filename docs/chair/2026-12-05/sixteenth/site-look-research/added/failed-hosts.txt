@@ -1,0 +1,9 @@
+host	page	kind	what it broke
+publish-01.obsidian.md	11-obsidian-help-1440.png (https://obsidian.md/help/)	style sheet and page content of the help site	the whole help page: it rendered blank white with only "Powered by Obsidian Publish"; the long help article was not fetched for the same reason
+fast.wistia.net	07-obsidian-other-1440.png, 18-obsidian-other-390.png (changelog)	video embed	one video frame in a changelog entry; the page otherwise rendered
+js.stripe.com	12-obsidian-signup-1440.png, 22-obsidian-signup-390.png (sign-in and sign-up)	payment script	nothing visible; the forms rendered
+api.obsidian.md	12-obsidian-signup-1440.png, 22-obsidian-signup-390.png	account data call	nothing visible
+static.cloudflareinsights.com	24, 25 (fantasygrounds home), 30	analytics script	nothing visible
+maxcdn.bootstrapcdn.com	30-fantasygrounds-pricing-1440.png	Font Awesome 4.5 icon font style	small icons on the art subscription page (held capture)
+www.paypalobjects.com	30-fantasygrounds-pricing-1440.png	tracking pixel	nothing visible
+# first pass, earlier on 2026-12-06, before the owner opened the hosts: heroforge.com, obsidian.md, help.obsidian.md, fantasygrounds.com, www.fantasygrounds.com, dungeonalchemist.com, www.dungeonalchemist.com were all refused by the environment proxy (CONNECT 403). Superseded for all but Dungeon Alchemist, which the chair then dropped; nothing was fetched from it.

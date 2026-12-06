@@ -1,0 +1,26 @@
+file	url	site	page_type	width	auth_state	note
+02-obsidian-home-1440.png	https://obsidian.md/	obsidian	home	1440	public	complete; no failed hosts; nothing to dismiss
+03-obsidian-pricing-1440.png	https://obsidian.md/pricing	obsidian	pricing	1440	public	complete
+04-obsidian-other-1440.png	https://obsidian.md/download	obsidian	other	1440	public	complete; the page is the download list (page_type other)
+05-obsidian-pricing-1440.png	https://obsidian.md/sync	obsidian	pricing	1440	public	Sync product page with its price; complete
+06-obsidian-pricing-1440.png	https://obsidian.md/publish	obsidian	pricing	1440	public	Publish product page with its price; complete
+07-obsidian-other-1440.png	https://obsidian.md/changelog/	obsidian	other	1440	public	changelog (page_type other); only fast.wistia.net (video embed) failed
+08-obsidian-other-1440.png	https://obsidian.md/roadmap/	obsidian	other	1440	public	roadmap (page_type other); complete
+09-obsidian-about-1440.png	https://obsidian.md/about	obsidian	about	1440	public	complete
+10-obsidian-legal-1440.png	https://obsidian.md/privacy	obsidian	legal	1440	public	privacy policy; complete
+11-obsidian-help-1440.png	https://obsidian.md/help/	obsidian	help	1440	public	INCOMPLETE, NOT SCORED: blank white page; publish-01.obsidian.md (style and content host) blocked; the long help article was not fetched because it rides on the same host
+12-obsidian-signup-1440.png	https://obsidian.md/auth?returnto=%2Faccount%2F	obsidian	signup	1440	public	sign-in page, looked at only; /account redirects to /auth; js.stripe.com and api.obsidian.md failed, page rendered
+13-obsidian-error-1440.png	https://obsidian.md/no-such-page-xyz	obsidian	error	1440	public	made-up path, status 404
+14-obsidian-home-390.png	https://obsidian.md/	obsidian	home	390	public	complete
+15-obsidian-pricing-390.png	https://obsidian.md/pricing	obsidian	pricing	390	public	complete
+16-obsidian-pricing-390.png	https://obsidian.md/sync	obsidian	pricing	390	public	complete
+17-obsidian-pricing-390.png	https://obsidian.md/publish	obsidian	pricing	390	public	complete
+18-obsidian-other-390.png	https://obsidian.md/changelog/	obsidian	other	390	public	only fast.wistia.net failed
+19-obsidian-other-390.png	https://obsidian.md/roadmap/	obsidian	other	390	public	complete
+20-obsidian-about-390.png	https://obsidian.md/about	obsidian	about	390	public	complete
+21-obsidian-legal-390.png	https://obsidian.md/privacy	obsidian	legal	390	public	complete
+22-obsidian-signup-390.png	https://obsidian.md/auth?returnto=%2Faccount%2F#signup	obsidian	signup	390	public	state: pressed the page own "Create an account" link to see the sign-up form; nothing typed, nothing sent; js.stripe.com and api.obsidian.md failed, page rendered
+23-obsidian-error-390.png	https://obsidian.md/no-such-page-xyz	obsidian	error	390	public	made-up path, status 404
+24-fantasygrounds-home-1440.png	https://www.fantasygrounds.com/	fantasygrounds	home	1440	public	static.cloudflareinsights.com (analytics) failed; page rendered
+25-fantasygrounds-home-390.png	https://www.fantasygrounds.com/	fantasygrounds	home	390	public	as 24
+30-fantasygrounds-pricing-1440.png	https://www.fantasygrounds.com/home/FGUArtSub.php	fantasygrounds	pricing	1440	public	DISCARDED by the lead at 05:57 UTC on 2026-12-06: loaded after the site had refused its store, so it is not used; the picture, its viewing copy and every table row were removed; the request stays in caplog.jsonl and refused.txt

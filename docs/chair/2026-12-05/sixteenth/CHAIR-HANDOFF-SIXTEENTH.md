@@ -660,3 +660,112 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
   put to him with samples: body size; icons (every class 1 site uses them; ours none, by a ratified law); the share
   of the first screen given to pictures; one verb for making and one name for the thing made; where prices are
   reached from.
+
+## The fifth round: the owner's questions on words and on what is left out, and the reader's R8 (06:00 UTC on 2026-12-06)
+
+- **W-1 THE OWNER'S WORDS, in order, and what was answered.**
+  1. "How do you expect it to look after all of this in terms of what a user experiences?" Answered: the same place,
+     quieter and easier to use: larger type, fewer decorations, a faster arrival, one name for each thing; a town
+     still comes first, with no account. Given as a table by moment (arriving, making a town, reading it, keeping it,
+     the other pages, prices, phone, when something goes wrong), then what stays, what a visitor stops noticing, and
+     four things that are his (icons; one verb and one name; the landing film; body type on the working pages).
+  2. "and you also took note of what was ommitted that you would have suggested and also removing tells of AI
+     construction of the website?" Answered yes to both, with the gaps named. The left-out table (34 features) is used
+     in two directions (not added though a redesign would propose it; taken out or questioned because we have it and
+     the large sites do not). Every page of the roadmap gains a fourth list, "considered and left out", with counts.
+     The signs list is in its second version, counted on 103 states of our pages (1,350 candidates; 377 breaches of
+     house law and 1,130 quality faults counted apart). Gaps told to him: signs only an eye can judge are re-marked
+     as each page goes to sample; hover is not measured; the second counter has run on our pages only.
+  3. "have you also taken look at what content/words/language was used per each page to compare to what is in ours
+     as well as what was ommitted that you would have suggested? all of this as relevant and appropriate to us?"
+     Answered: PARTLY. The words of every page are stored and counted, and sites are compared as wholes; the content
+     of each kind of page had NOT been laid beside ours, and the left-out table covered features, not content. Four
+     readers were seated on it at once (W-3).
+  4. "and a new goal, the mininum amount of words to get the point accross balancing and blending appropriately
+     (emulating from our peers) precision, narrative impact, resonance, literary devices, etc etc tec." Taken as a
+     rule for every page (W-2).
+- **W-2 THE WORD STANDARD (U-3), as told to the owner.** The fewest words that carry the point, with craft spent only
+  where it earns its place. Five parts. (a) A word budget for each kind of page, set from the large sites' medians,
+  each of our pages measured against it. (b) One test for every line: what point does it carry; a line that repeats a
+  point or carries none goes. (c) Precision where the visitor acts: buttons, labels, prices, limits, figures and error
+  lines stay plain; one name for each thing, one verb for each act. (d) Craft where the visitor feels: a page's
+  opening line, the names of things, the moment a town appears, an empty shelf, a dead address; one device to a line
+  at most, drawn from our own subject. (e) The other sites emulated by measure: where a device sits, which device,
+  how long opening lines run. Three limits. Stock rhetoric stays out (lists of three made for rhythm, "not this, but
+  that" turns, stock praise words). Every changed wording goes to him old beside new with the count; his veto on
+  wordings stands. MY READING OF THE SCOPE: the site's own pages; the towns' generated text is measured against the
+  same goal and brought to him apart, because stored reference figures hold those words. He may amend any of it.
+- **W-3 THE READING OF WORDS, ONE KIND OF PAGE AT A TIME.** The brief is `site-look-research/WORDS-BY-PAGE-BRIEF.md`.
+  Four local readers, by group: arriving (home, pricing, signup, checkout, onboarding, account); making (creator,
+  output, library, share, map); looking-up (help, reference, browse); standing (about, legal, error, other). For each
+  kind of page: what each site's page says; topic by topic with the three figures; the small words (labels, choices,
+  the word for "random", empty states, error lines); one thing under several words; economy and craft (opening
+  line's length, points and words for each point, devices named and placed, plain or dressed working words); and for
+  ours four lists (cut, add, considered and left out, keep), a line-by-line marking (carries a point, repeats one,
+  carries none) and the best lines seen. Files land in `tables/cross/words-by-page/`. NOT YET READ by the chair.
+  First measures, 1440 wide, each site once; "class 1" here is the five of seven measured by machine (World Anvil
+  and DriveThruRPG were viewed by hand and are not in these medians):
+
+| Kind of page | Class 1, words | All sites | Ours |
+|---|---|---|---|
+| home | 474 | 548 | 1,175 |
+| pricing | 564 | 795 | 759 |
+| creator | 255 | 171 | 207 |
+| signup | 279 | 75 | 60 |
+| browse | 1,150 | 568 | 172 |
+| reference | 2,014 | 1,324 | 205 |
+| error | 233 | 63 | 56 |
+| help (unlike things: theirs a help centre's front, ours one long guide) | 377 | 317 | 1,322 |
+| about (class 1: one site) | 895 | 720 | 285 |
+| legal | 2,613 | 1,433 | 569 |
+| output | 1,396 | 345 | 525 |
+
+  "You" in each 1,000 words on creator pages: class 1 23.9, all 4.8, ours 3.6. The home page's opening line, in
+  words: Roll20 7, Inkarnate 7, Foundry 3 (its name), Kanka 10, LegendKeeper 5, Campfire 5; ours 11 in two sentences.
+  D&D Beyond and Paizo hold no opening line in words in the record and are read by eye.
+- **W-4 THE SIGNS, SITE AGAINST SITE** (`tables/cross/signs-by-site.md`, a helper's table, read by the chair). On
+  the signs counted by one rule in both versions of the counter, at the median 1440 page: gradients, class 1 one,
+  ours three (all 52 of our pages carry 2 to 11); callouts and tinted boxes, class 1 none, ours two; low contrast,
+  class 1 0%, ours 23%. Ours is BELOW class 1 on shadows (0 against 2), rounded boxes (0 against 5) and capitalised
+  headings (0% against 45%). Not counted: DriveThruRPG, World Anvil, Fantasy Name Generators, Notebook.ai, Obsidian
+  Portal. A LABEL CORRECTED: the helper's table called the rows taken from the added viewing "Obsidian Portal"; they
+  are Obsidian (obsidian.md, a notes app), a different site. No figure changes (same class and weight).
+- **W-5 THE ADDED VIEWING, ENDED BUT FOR ONE PAGE.** Obsidian read in full (22 loads, no refusal). Fantasy Grounds:
+  its home page only; its store refused. Hero Forge: refused at its first page, and its robots file names this
+  reader's maker among those it shuts out. RULED: Hero Forge is OUT by any means; Fantasy Grounds is ENDED at its home
+  page; one capture taken after the store's refusal (a fault of the helper's batch loop, four requests more than the
+  rule allows) is DISCARDED and removed, picture and rows; the requests stay in the log as made. Weights: Obsidian
+  and Fantasy Grounds added at class 2. The environment: the owner approved opening `publish-01.obsidian.md` (it
+  left Obsidian's help pages blank) and closing `www.heroforge.com`, `heroforge.com`, `www.fantasygrounds.com`.
+  The helper is back for Obsidian's help pages only.
+- **W-6 READER CLOSE 5, R8 (the players' files, the players' feed, the map share), at 164fddb5b6: ACCEPTED.** Sample:
+  18 campaigns of five members, three criminal dials, an infiltrated metropolis in each, 216 ticks, 1,761 outcomes,
+  1,955 feed lines; 175 houses and 22 powers hidden; the owner's export holds all 197 (the measure is live). The
+  Player Book (18 painted), the screen's player face and the Letter (90 rendered), and the map share built by the
+  lane's code (144 renders, 1,477 real lines): 0 hidden names. The export and the brief: the known field only, and
+  three name-per-place entries, none naming another member town. WORD: the files and the feed STAND with named
+  limits; the census is AMENDED; TWO FINDINGS, both older than the lanes, particulars by message only (rule 13).
+  FINDING A goes to VEIL-CURE as its step 3, a new clause of its guarantee, red first, measured for over-reach.
+  FINDING B is about map shares stored before the cure: it CORRECTS the chair's own earlier measure, which was too
+  small to see it, and goes to the owner (W-9). The share's parts that do not pass through a players' read hold
+  today only because their inputs carry nothing hidden: a builder is seated on that after the six lanes are in. The
+  census: VEIL-CURE widens both patterns on its tree (tests only); the joiner lists the joined sites by name.
+  The seat is PAST ITS LIMIT (about 500k tokens against a reader's 350k): it was told to hand over by its last
+  message and stop. R9 and the read of VEIL-CURE need a fresh reader.
+- **W-7 THE FOURTH JOIN AT MERGE 4** (1f3b857fd6; code 41fc12c4ba): ACCEPTED. Figures merged with four conflicts,
+  each by its ruling; tests/security 0 red. Four lint reds, all the figures lane's: the tuning ceiling (541 to 543,
+  the owner's signing, stays red and named); one lit writer-reach identity (named for the owner; the door is not
+  the join's act there); and the mutation manifest's totality for two of the lane's test files, a debt its own tip
+  hid behind five reds the third join has since cured. That debt is NOT the join's to cure: FIGURES 2 was asked for
+  the two entries on its own branch, each with a proven plant; it blocks DECLARED and not the next merges.
+- **W-8 SEATS at 06:00 UTC.** JOINER 5 at step 5. VEIL-CURE in step 2, with step 3 and the census to follow. DESC-EYE 2
+  at 447202ac77, gates running. DOSSIER-LOOK 4 at 81a27194ad (A1 to A3 done), debts in hand. READER CLOSE 4 running.
+  READER CLOSE 5 ending. FIGURES 2 woken for one debt. Local: the roadmap drafter (told of both new requests), four
+  readers of words, one viewing helper.
+- **W-9 ADDITIONS TO THE OWNER'S LIST.** The word standard itself (he may amend it). The landing's opening line (11
+  words today; a sample). The towns' generated text against the goal (apart; his stored figures). The "?" help marks:
+  7 of 7 class 1 sites carry none beside fields; ours beside 7 of 8 labels on Create; he ruled they stay, so it is a
+  question and nothing is proposed. The header pinned on every page (4 of 7 class 1 leave it out). MAP SHARES STORED
+  BEFORE THE CURE: what is done about them (they mend when their owner next publishes; anything more is either a
+  page change that withholds part of an old share until it is saved again, or a change in the hosted database,
+  which is his). Rates and particulars by message.
