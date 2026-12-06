@@ -1,3 +1,31 @@
+# FOR THE SUCCESSOR: THE CHAIR'S RULING ON LOOK STOP 4 (received 10:51 UTC), NOT BUILT: this seat stopped at its context line
+DOSSIER-LOOK 7 ended at 1f50daf9a1's tree plus this note (the chair: "If you are past 250k now, build nothing: write the
+state, say so, and stop"). Accepted as built: section 2 (Inbound, Outbound) and unit 7 to ruling (a). Noted, NOT this
+lane's to cure: the 14 houses reached by their run's address on the sample pages (at the live tab a house keeps its own
+address and the run gets its own: a row for that builder); no players' Institutions look page (R2 on runs untested; a
+later row).
+THE RULING, THE FOOT OF THE PAGE. R is 96. No room is added at the page's foot; no page changes its length.
+(1) THE LINE COMES DOWN TO THE HEADS: while a full screen of page remains below, the line stands at the band's foot + 96
+    (on a phone the docked row's foot). Within the last screen of scroll it moves down evenly, and stands at the screen's
+    foot when the page ends: every head is crossed, in page order; at the end the last entry is marked.
+(2) THE READER'S PICK IS MARKED: an entry picked in the list (desk) or in the phone's Jump to is marked at once and stays
+    marked while the page stands where the jump left it; the first scroll after returns the mark to (1). No timer.
+MEASURE FIRST, then build: the six listed F3 pages (Economics city and players' city, Overview city and thorp, People
+city, Institutions city), 1440 and 390, the Economics flows fold shut AND open, walked top to end in 40 px steps and back
+up. LAWS: (i) at every step the marked entry's section has a line on the screen under the band's foot; (ii) every entry is
+marked at some step; (iii) walking down the mark never moves backwards, walking up never forwards; (iv) at the top of the
+page what is marked today is marked (name it); (v) after a pick of each entry in turn, both widths, that entry is marked
+and the phone's docked row names it, and one scroll step later (1) decides again; (vi) nothing else moves: each page
+differs from its parent by the script and its figures alone. A law that cannot hold: STOP with the table. Red first;
+plants named; stored figures named, not re-recorded. Close `SECTION LIST 3 <sha>`, the table, the context used.
+WHERE TO START: the page script is `LookSectionList.jsx :: SECTION_LIST_SCRIPT` (`current()` holds the edge: today
+`… + 16`; `chosen` holds a pick until a wheel/touch/key event, which (2) replaces with "the first scroll after"). The
+measuring tool this seat used is committed beside this file: `tools/reach.cjs` (serve docs/samples/organic-craft with
+public/fonts at /fonts on 127.0.0.1:8765; `node tools/reach.cjs` for the line rule, `end` for the end rule; it does not yet
+walk back up, open the flows fold, or pick) and `tools/diffpages.mjs <rev>` (bytes and the removals-only text check).
+NOTE for (i): the current page script's R4 test (tests/design/organicSectionList.test.jsx) stubs places in jsdom; the
+layout laws need Chromium, which the vitest suite does not run: say how the laws are held as tests before building.
+
 # DOSSIER-LOOK 7, SECOND PASS: THE CHAIR'S RULINGS ON ff98029438 (received 10:14 UTC by message; acted on in order)
 1. Units 5 and 6 ACCEPTED as built. 3. LOOK STOP 7 ruled (a). 2, 4 below. 5. No pictures owed (the chair renders).
 
