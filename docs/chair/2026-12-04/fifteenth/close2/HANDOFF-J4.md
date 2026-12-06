@@ -57,5 +57,23 @@ On 7565206352: figures 3660f07f71, veil-guard 53b277e5c3, player-files cc0d8157b
   `playersRecordAtRest.js :: playersRecordAtRest → projectShareVeil`, player-files', and `gallery.js :: fetchPartyLinkDossier →
   sanitizeDossier`, the third join's live link).
 
-## 7. The 4A leftovers
-FILLED BELOW.
+## 7. The 4A leftovers (CONFIRMED, executed 02:52Z to 03:29Z, 2026-12-06, one run at a time)
+- tests/pdf whole after price-names and log-mask (7565206352): 97 files, 710/710, exit 0 (as at the pdf-foot merge).
+- pdf-foot's census (`tools/j4-pdfFootCensus.scratch.test.jsx.txt`: drop the `.txt`, copy into `tests/pdf/` of a SCRATCH tree, set
+  CENSUS_OUT; 60 towns `pdffoot-<size>-<1..10>` x 4 variants, the whole SettlementPDF laid out, cardGridFoot's walk; about 8 min a
+  tree). Squeezed TEXTS (the hand-over counted cards) canon / draft / timeline / campaign:
+  e32398b093 (control, before the cure) 929 / 929 / 0 / 21; pdf-foot's tip 22a928ca02 0 / 0 / 0 / 0; joined 7565206352 0 / 0 / 0 / 0.
+  Pages: e32398 -> pdf-foot's tip, 10 of 240 rows +1 page, exactly the hand-over's five towns (town-7, city-6, metropolis-6, -8,
+  -9) in canon and draft: the harness reproduces the lane's figures. pdf-foot's tip -> joined: 0 of 240 differ (5,146 pages each).
+- The safetyReaderBytes map (`tools/j4-safetyReaderMap.scratch.test.jsx.txt`, into `tests/ui/` of a scratch tree, READER_MAP_OUT):
+  149fd6dd72 -> cc6c21e82b (pdf-foot) 0 of 3,300 surfaces moved; cc6c21e82b -> 7565206352 (price-names, log-mask) 0 of 3,300.
+- `tools/j4-census-cmp.py` compares both; `tools/j4-gate-run.sh` / `j4-scratch-run.sh` / `j4-red-names.py` run a gate with a
+  json reporter in a scratch worktree and list its reds by name (paths in them are this container's scratch: edit `S=`).
+
+## 8. Without being told, a fresh joiner would get these wrong
+1. The census and reader-map harnesses are `.txt` on purpose: in the tree they would be collected and fail. Run them only in scratch.
+2. `SettlementPDF` takes `now: null` (a Date crashes the cover); call it as a function to reach its Document's `onRender`.
+3. The third join's keep-both tool refuses a row only one side changed; use the three-way one.
+4. `md5-214.mjs` reads whatever chain the tree holds: run it on the JOINED tree, 216 does not move the sanitizer.
+5. Price-names' writer-reach row appears only when the door runs after price-names is merged.
+6. `git stash` is shared by every worktree of the clone: never use it in scratch either.

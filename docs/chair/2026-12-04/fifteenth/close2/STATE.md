@@ -441,4 +441,21 @@ it). publicSafe.js :: publicVeiledRecordOf is lent to PAGE-CURE: do not touch, r
   later merges; dossier-look's first-paint bytes (no build run).
 - My slip, repaired: a `git stash` / `stash pop` in a scratch worktree (wt-149fd6dd72) while measuring; the stash list is empty after it.
 
-## NEXT: the chair's rulings on 4A; STEP 3 only on "FOURTH JOIN LIST".
+## 4A RULED (the chair, 2026-12-06 02:38Z) — the logMask pin re-keyed AT THE JOIN to 359dc047 (its own commit); price-names'
+three lint debts to its lane (PRICE-NAMES 2); THE LOOK LEAVES the fourth join (ruling D-2); the list not closed; reports go in
+the session's final message (the message route is refused: the owner's computer is attached to the chair's session).
+
+## 4A LEFTOVERS — DONE (CONFIRMED): tests/pdf at 7565206352 710/710; pdf-foot's census 0 squeezed in all four variants on the
+joined tree, pages equal to its tip (0 of 240), control at e32398 929/929/0/21 and its tip's page moves reproduced; the
+safetyReaderBytes map 0 of 3,300 at each step. Detail: HANDOFF-J4.md section 7.
+
+## REHEARSAL 4B — a SHAPE check only (run before the chair's 03:03Z order arrived; the tips were NOT BUILT; re-run whole)
+On 7565206352: figures 3660f07f71 (2 conflicts: publicSafe.js :: publicVeiledRecordOf's end, a RULING, composed provisionally;
+the mutation manifest, kept both three-way), veil-guard 53b277e5c3 (the manifest), player-files cc0d8157b1 (the manifest;
+mutation-sweep.sh #143 both sides), screen-feed 39ef5a437c (clean). tests/security at 7a18b6728b: 2,528 passed, 5 red:
+playerExportFeedAtRest (screen-feed's whole-file arm, by ruling), the logMask pin (ruled), and three FINDINGS: veil-guard's
+censuses miss playersFeedAtRest -> veilChronicle (reader; A and D) and playersRecordAtRest -> projectShareVeil and
+gallery.js :: fetchPartyLinkDossier -> sanitizeDossier (producers; C1). My error, repaired in scratch: the figures merge commit
+carried the manifest's markers after the old tool refused; a three-way keep-both commit followed (scratch only, never pushed).
+
+## HANDED (the chair's order of 03:03Z): HANDOFF-J4.md beside this file is the next joiner's start; harnesses in tools/j4-*.
