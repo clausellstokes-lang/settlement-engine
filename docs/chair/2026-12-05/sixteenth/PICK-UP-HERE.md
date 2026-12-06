@@ -143,14 +143,16 @@ Where it stands:
   rulings, word and measure tables) are filed under `site-look-research/samples/`; their pictures are not filed
   and are re-made from the sources with the mounting tool (`grammar/mount.cjs --ground=wash`).
 - On a phone the wash sets the painting whole across the head of the page (W-70).
-- THE REVEAL AT A PAGE'S FOOT (the owner's idea, W-108; his clarification, W-110: "The reveal is between the
-  footer and the arrow at top"): past the end of a painted page the reader sees the painting at full strength,
-  and the page returns to its true bottom. THE ARROW AND THE FOOTER NEVER MOVE; the reveal is only in the window
-  between them, and no scroll length is added. At a desk the painting rises until its lower edge sits on the
-  whole footer, and it holds past halfway; on a phone the whole painting fades in as a band in that window and
-  the page returns on release. A named control, "See the painting", is the last line of the page's own content
-  (not in the footer: his footer order stands). Not on the landing, Create's first screen, the Hall, the legal
-  pages or the dossier. ONE SAMPLE FILM on Pricing is in hand (a local helper with the changed spec; its files
+- THE REVEAL AT A PAGE'S FOOT (the owner's idea, W-108; his rulings on it, W-110 and W-111): past the end of a
+  painted page the reader keeps scrolling and sees the painting at full strength; when the scrolling stops, a
+  short clock runs and the page returns to its true bottom. THE ARROW AND THE FOOTER NEVER MOVE ("The reveal is
+  between the footer and the arrow at top"); no scroll length is added; at a desk the painting rises until its
+  lower edge sits on the whole footer. NO NAMED CONTROL (his "No", W-111): nothing is added to a page or the
+  footer. AT A DESK IT SNAPS BACK BY ITSELF: open while the reader keeps scrolling down, back after the clock,
+  back at once on the first scroll up. The chair's settings, his to veto: the clock about one second (the sample
+  films half a second too); a fling that lands on the bottom stops there; the down keys do what the wheel does;
+  on a phone the same clock from the finger's lift; off under reduced motion. Not on the landing, Create's first
+  screen, the Hall, the legal pages or the dossier. ONE SAMPLE on Pricing is in hand (a local helper; its files
   are in the chair's scratch, not in a branch). It joins the roadmap as a device only after he has seen it; his
   iPhone is the real test of the phone's part.
 - NOTHING OF THE ROADMAP IS BUILT IN THE PRODUCT YET. The sweep is website work: it waits for the release, and for

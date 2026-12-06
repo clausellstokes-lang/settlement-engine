@@ -2707,3 +2707,25 @@ background of what the text is in front of".
   - IN HAND: the helper has the changed spec by message (sent by 18:29 UTC). It also measures, at 1440 by 900 and at
     390 by 844: the header's height, the footer's heights, the window's size, how much of the painting the header
     and the footer hide at rest, and the travel. The chair checks its stills, films and figures before he is shown.
+
+- **W-111 U-14, THE OWNER RULES THE REVEAL TWICE MORE (18:35 UTC, verbatim). He quotes the chair's own lines and answers them: "No: A named control at the true bottom, "See the painting", which does the same for everyone. Opening art on purpose in a viewer is what the big sites already do. I saw the pull itself on none of the sites I studied, though I did not test for it." And: "Also I'm on desktop still do the snap back. But instead give it a frame delay about half a second or whatever is appropriate of no activity then before snapping back. They can keep it at the bottom by then continuously scrolling down. caveat when scrolling back up it automatically snaps at first scroll up (on desktop) back of pushed to the bottom edge. Thoughts?"** Recorded 18:38 UTC.
+  - HIS ORDERS: (1) NO NAMED CONTROL. Nothing is added to a page or to the footer for the reveal. (2) AT A DESK IT
+    SNAPS BACK BY ITSELF, with no hold: it stays open while the reader keeps scrolling down; after a short time of
+    no activity ("about half a second or whatever is appropriate") the page returns to its bottom edge; the first
+    scroll up returns it at once. These replace W-108's hold past halfway and W-110's control.
+  - THE CHAIR'S THOUGHTS, GIVEN TO HIM: agreed on both. With no control, a reader whose system asks for reduced
+    motion never sees the painting uncovered; that is acceptable, because the painting is decoration and the page is
+    whole without it. The down keys do what the wheel does, so a keyboard is not shut out, and that adds nothing
+    visible.
+  - THREE THINGS THE CHAIR SETS, EACH HIS TO VETO: (a) THE CLOCK. Half a second is a glimpse on a mouse wheel, which
+    stops dead; the chair would set about one second, and the sample films both so he chooses by eye. (b) A FLING
+    THAT LANDS ON THE BOTTOM STOPS THERE; the next scroll opens the painting. Without this every reader who flicks
+    down to the footer's links trips the reveal. (c) ON A PHONE THE SAME CLOCK, started when the finger lifts: a held
+    finger holds the painting, and a quick flick still shows it for a moment. The first scroll up at a desk does not
+    also move the page. Under reduced motion the whole behaviour is off.
+  - STANDS FROM W-110: the arrow and the footer never move; the reveal is only in the window between them; no scroll
+    length is added; at a desk the painting rises until its lower edge sits on the footer. Not on the landing,
+    Create's first screen, the Hall, the legal pages or the dossier.
+  - IN HAND: the helper has both changes by message (the second sent by 18:37 UTC). It films the desk at 500 ms and
+    at 1,000 ms, a fling that stops at the bottom, and the phone; it measures the wheel travel and how long the
+    painting stands whole in each film.
