@@ -1909,6 +1909,14 @@ check_caught "screen-feed/the chronicle a map share publishes is read through th
 perl -0pi -e "s/        background: swatch\.white,\n        boxSizing: 'border-box',\n      }}\n    \/>/        background: swatch.white, outline: 'none',\n        boxSizing: 'border-box',\n      }}\n    \/>/" src/components/auth/authUI.jsx
 check_caught "site-defects-a/the sign-in family's typed fields leave the house focus ring in place" src/components/auth/authUI.jsx "npx vitest run tests/ui/authFieldFocusContract.test.jsx --no-file-parallelism" "the email field sets no inline outline of its own"
 
+# SITE-DEFECTS A, P3. ONE LINK EACH WAY BETWEEN SIGN IN AND REGISTER, IN THE BODY'S INK, UNDERLINED (the sixteenth chair's
+#      site-defects lane A, 2026-12-06). FooterLink goes back to GOLD with no underline;
+#      tests/ui/authCrossLinkContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 3 passed; planted => 3 red, title_matches=1;
+#      restored byte-identically => 3 passed.
+perl -0pi -e "s/        color: 'inherit', fontWeight: 600, textDecoration: 'underline', fontFamily: sans,/        color: GOLD, fontWeight: 600, textDecoration: 'none', fontFamily: sans,/" src/components/auth/authUI.jsx
+check_caught "site-defects-a/the sign-in and register cross-links are in the body ink and underlined" src/components/auth/authUI.jsx "npx vitest run tests/ui/authCrossLinkContract.test.jsx --no-file-parallelism" "a footer link takes the body ink and is underlined"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
