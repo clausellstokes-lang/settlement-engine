@@ -16,7 +16,9 @@
  * description read from the Phase 5 vocabulary side-car (./institutionVocabulary.js)
  * by canonical name. It is UI-only content, never generation output. Custom /
  * DM institutions with no authored identity resolve to null, and the card
- * honestly omits that row rather than inventing copy.
+ * honestly omits that row rather than inventing copy. It is read through the one
+ * leaf that answers what line a page prints for a house (./houseDescriptionLine.js,
+ * DESC-EYE): on a reader's page a house whose description the share hides has none.
  */
 
 import { institutionHasAnyTag } from '../../lib/entities.js';
@@ -24,7 +26,7 @@ import { RESOURCE_CHAINS } from '../../data/goods/chains.js';
 import { INSTITUTION_SERVICES } from '../../data/institutionServices.js';
 import { LOCALE_SERVICE_OVERRIDES } from '../../data/servicesData.js';
 import { GOODS_MODIFIERS_BY_TIER } from '../../data/goods/chains.js';
-import { identityForInstitution } from './institutionVocabulary.js';
+import { houseDescriptionLine } from './houseDescriptionLine.js';
 import { institutionHouseLabel } from './institutionDisplayName.js';
 // The backing relation lives in a leaf module so the generator's reader (castPowers via
 // powerSupport) does not drag this display module into the engine-shared, first-paint graph.
@@ -216,9 +218,10 @@ export function resolveInstitutionByName(name, settlement) {
  *
  * @param {InstitutionLike|null|undefined} institution
  * @param {any} [settlement]  The settlement the institution belongs to.
+ * @param {{ audience?: 'owner' | 'reader' }} [options] whose page prints the card (S-A-4: none stated prints as before)
  * @returns {InstitutionProfile}
  */
-export function deriveInstitutionProfile(institution, settlement = {}) {
+export function deriveInstitutionProfile(institution, settlement = {}, options = {}) {
   const inst = institution || {};
   const name = inst.name || 'Institution';
   /** @type {InstitutionContribution[]} */
@@ -274,7 +277,7 @@ export function deriveInstitutionProfile(institution, settlement = {}) {
   return {
     // ROUND THREE, ruling (a): the profile's heading is the house's label (the one display leaf).
     name: institutionHouseLabel(inst) || name,
-    oneLiner: identityForInstitution(inst),
+    oneLiner: houseDescriptionLine(inst, settlement, { audience: options.audience, line: 'identity' }),
     contributions,
   };
 }

@@ -52,8 +52,7 @@ import { computeChainSets } from '../tabHelpers';
 // the same freshness note (economyReadModelCoverage: COVERED; chair ruling 5, 2026-10-30).
 import EconomyFreshnessNote from '../EconomyFreshnessNote.jsx';
 import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
-import { identityForInstitution } from '../../../domain/display/institutionVocabulary.js';
-import { institutionDescShown } from '../../../domain/display/institutionDescShown.js';
+import { houseDescriptionLine } from '../../../domain/display/houseDescriptionLine.js';
 import { institutionProvenanceOf } from '../../../domain/provenance/rosterProvenance.js';
 import { isFabricInstitution } from '../../../data/institutionalCatalog.js';
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../../domain/dossier/entityLinks.js';
@@ -215,16 +214,14 @@ export function houseStatus(services, sets) {
  * description honestly prints no line). SURVEY S-A: the stored line as the FINAL record admits it
  * (`institutionDescShown.js`; the shared page's rule is the leaf's), when the card is handed the record.
  * DESC-EYE (the sixteenth chair, 2026-12-06): a READER's page prints the house's own line or none; the one-liner is the
- * owner's page's alone.
+ * owner's page's alone. The rule is the one leaf's (`houseDescriptionLine.js`), which the house popover asks too.
  * @param {{ desc?: unknown, name?: string }} inst
  * @param {object | null} [settlement] the record the page reads
  * @param {{ audience?: 'owner' | 'reader' }} [options] whose page (S-A-4: none stated prints the stored line)
  * @returns {string|null}
  */
 export function institutionDescription(inst, settlement = null, options = {}) {
-  const own = settlement ? institutionDescShown(inst, settlement, options) : (typeof inst?.desc === 'string' ? inst.desc.trim() : '');
-  if (options.audience === 'reader') return own || null;
-  return own || identityForInstitution(inst) || null;
+  return houseDescriptionLine(inst, settlement, { audience: options.audience, line: 'description' });
 }
 
 /** The roster's power names, in the roster's order (the choices the backs editor offers). */

@@ -12,10 +12,14 @@
  *
  * Rendered as the page renders it: the record through `toPublicSafe` and the share's veil (`projectShareVeil`), the tab and
  * the search mounted with `publicDossier`. 66 births, eleven of each tier, thorp to metropolis.
+ *
+ * THE POPOVER TOO, ONE RULE (the sixteenth chair's ruling, 2026-12-06): the house popover the Services and Power tabs open
+ * (`InstitutionLink` -> `InstitutionCard`) holds the same guarantee. Under a closed eye no popover prints a description line;
+ * at rest and with the eye open each prints the line it printed before (the house's authored identity one-liner).
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, fireEvent } from '@testing-library/react';
 import TOWNS from '../fixtures/surveyFinalTowns.json';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -27,6 +31,9 @@ import { entityAnchor } from '../../src/domain/dossier/entityLinks.js';
 import { rowMarkText, rowShortOf, rowStoppedBy, stoppingCrisesOf } from '../../src/domain/display/crisisStoppedRow.js';
 import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import DossierSearchResults from '../../src/components/dossier/DossierSearchResults.jsx';
+import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
+import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
+import { identityForInstitution } from '../../src/domain/display/institutionVocabulary.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const EYE = 'class:institution:description';
@@ -63,6 +70,39 @@ const searchLines = (page, query) => {
   unmount();
   return { cards, lines };
 };
+
+/** Open one trigger's popover, read its heading and its description line (null where it prints none), close it. */
+const openPopover = (trigger) => {
+  fireEvent.click(trigger);
+  const dialog = trigger.nextElementSibling?.querySelector('[role="dialog"]');
+  if (!dialog) throw new Error(`no popover opened for ${trigger.textContent}`);
+  const read = { house: dialog.querySelector('h2')?.textContent ?? '', line: dialog.querySelector('header p')?.textContent ?? null };
+  fireEvent.click(dialog.querySelector('button[aria-label="Close"]'));
+  return read;
+};
+const triggersIn = (el) => [...el.querySelectorAll('button[aria-haspopup="dialog"]')];
+/** Every house popover the players' Services tab opens, in page order. */
+const servicesPopovers = (page) => {
+  const { container, unmount } = render(<ServicesTab services={page.availableServices} settlement={page} narrativeNote={null} publicDossier />);
+  const out = triggersIn(container).map((t) => ({ name: t.textContent, ...openPopover(t) }));
+  unmount();
+  return out;
+};
+/** Every house popover the players' Power tab opens: the roster's rows, then each power's houses, its card opened in turn. */
+const powerPopovers = (page) => {
+  const { container, unmount } = render(<PowerTab powerStructure={page.powerStructure} settlement={page} narrativeNote={null} publicDossier />);
+  const out = triggersIn(container).map((t) => ({ name: t.textContent, ...openPopover(t) }));
+  const cards = [...container.querySelectorAll('[role="button"][aria-label$=" power details"]')];
+  for (const card of cards) {
+    fireEvent.click(card);
+    const detail = container.querySelector(`#${card.getAttribute('aria-controls')}`);
+    if (!detail) throw new Error(`${card.getAttribute('aria-label')}: no detail opened`);
+    out.push(...triggersIn(detail).map((t) => ({ name: t.textContent, ...openPopover(t) })));
+  }
+  unmount();
+  return out;
+};
+const popoversOf = (page) => [...servicesPopovers(page), ...powerPopovers(page)];
 
 afterEach(() => cleanup());
 
@@ -125,4 +165,32 @@ describe('the Descriptions eye, closed, on the players\' page', () => {
     expectNoSeedFailures(failures, 'a shown description prints its own line');
     expect(spared).toBe(births.length);
   }, 600000);
+
+  it('on a players\' page, a house whose description the share hides prints no description line in its popover', () => {
+    let opened = 0;
+    const failures = collectSeedFailures(births.map((b) => b.seed), (seed, k) => {
+      const closed = playersPage(births[k].record, [{ address: EYE, hidden: true }]);
+      const popovers = popoversOf(closed);
+      opened += popovers.length;
+      expect(popovers.filter((p) => p.line !== null).map((p) => `${p.house}: ${p.line}`), `${seed}, the Services and Power popovers`).toEqual([]);
+    });
+    expectNoSeedFailures(failures, 'a closed Descriptions eye leaves no description line in any house popover');
+    expect(opened).toBeGreaterThan(1000); // NOT VACUOUS: the two tabs opened popovers on every tier
+  }, 900000);
+
+  it('at rest and with the eye open, a house popover prints the line it printed before: the house\'s identity one-liner', () => {
+    let lines = 0;
+    const failures = collectSeedFailures(births.map((b) => b.seed), (seed, k) => {
+      const { record } = births[k];
+      const restPage = playersPage(record, []);
+      const rest = popoversOf(restPage);
+      // anchored: each line a popover prints is a house's authored identity one-liner, as before the ruling
+      const identities = new Set((restPage.institutions || []).map((i) => identityForInstitution(i)).filter(Boolean));
+      expect(rest.filter((p) => p.line !== null && !identities.has(p.line)).map((p) => `${p.house}: ${p.line}`), `${seed} at rest`).toEqual([]);
+      lines += rest.filter((p) => p.line !== null).length;
+      expect(popoversOf(playersPage(record, [{ address: EYE, hidden: false }])), `${seed} with the eye open`).toEqual(rest);
+    });
+    expectNoSeedFailures(failures, 'a shown description leaves each popover its line');
+    expect(lines).toBeGreaterThan(1000);
+  }, 900000);
 });

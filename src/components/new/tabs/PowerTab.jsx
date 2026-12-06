@@ -401,7 +401,7 @@ export function PowerTab({ powerStructure:r, settlement:s, narrativeNote, public
         setExpandedFaction={setExpandedFaction}
         focusIndex={focusIndex}
         focusedRowRef={focusedRowRef}
-        showCoupChip={!coupRiskSpoken} shownOnTab={[]} reader={publicDossier || playerView}
+        showCoupChip={!coupRiskSpoken} shownOnTab={[]} reader={publicDossier || playerView} audience={publicDossier ? 'reader' : 'owner'}
       />
 
       {/* ── RULING STRUCTURE (DS-POW-5) ──────────────────────────────────────

@@ -93,6 +93,7 @@ const RENDERERS = Object.freeze({
         tradeDeps: ctx.sets.tradeDeps, impaired: ctx.sets.impaired, degraded: ctx.sets.degraded,
         vulnerable: ctx.sets.vulnerable, depReasons: ctx.sets.depReasons,
         settlement: ctx.settlement, chainDepth: ctx.chainDepth.get(host),
+        audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
       };
     },
   },
@@ -106,6 +107,7 @@ const RENDERERS = Object.freeze({
         settlement: ctx.settlement, r, i, last: true,
         isExp: ui.open, onToggle: ui.toggle,
         onJumpToPower: (name) => ctx.navigateToEntity(factionIdFromName(name)),
+        audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
       };
     },
   },
