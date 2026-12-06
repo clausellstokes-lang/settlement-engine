@@ -87,6 +87,8 @@ MUTATED_FILES=(
   src/domain/realm/heraldRouting.js
   src/domain/townMap/audienceProjection.js
   src/domain/townScene/sceneProjection.js
+  src/domain/dossier/dossierSearch.js
+  src/domain/dossier/linkMentions.js
   supabase/migrations/182_operational_obligation_health.sql
   supabase/migrations/183_application_command_journal.sql
   supabase/migrations/184_import_reconciliation_commands.sql
@@ -1969,6 +1971,23 @@ perl -0pi -e "s/  const projected = playersRecordAtRest\(source\);/  const proje
 check_caught "feed-cure-3/the town map's players' audience takes the record at rest" src/domain/townMap/audienceProjection.js "npx vitest run tests/security/playersMakersAtRest.test.js --no-file-parallelism" "for a players' or a public audience each maker hands on the record the players' page at rest prints, byte for byte"
 perl -0pi -e "s/  const projectedBase = audience === 'dm' \? source : playersRecordAtRest\(source\);/  const projectedBase = audience === 'dm' ? source : toPublicSafe(source);/; s/^(import \{ playersRecordAtRest \} from '..\/display\/playersRecordAtRest.js';)/import { toPublicSafe } from '..\/display\/publicSafe.js';\n\$1/m" src/domain/townScene/sceneProjection.js
 check_caught "feed-cure-3/the town scene's players' audience takes the record at rest" src/domain/townScene/sceneProjection.js "npx vitest run tests/security/playersMakersAtRest.test.js --no-file-parallelism" "for a players' or a public audience each maker hands on the record the players' page at rest prints, byte for byte"
+
+# 181, 182. THE OWNER'S PLAYER VIEW SEARCHES AND LINKS WHAT A PLAYER WOULD (FEED-CURE 3, part P). The search, then the
+#      mention index, take the bare public projection of the owner's record again in the owner's player view;
+#      tests/security/playerViewSearchAtRest.test.js must red (the search's arm; the mentions' arm). Measured (FEED-CURE 3,
+#      2026-12-06): each planted => 1 red of 4; restored byte-identically => 4 passed.
+perl -0pi -e 's/  const view = !playerView \? source : viewer\.publicDossier === true \? toPublicSafe\(source\) : playersRecordAtRest\(source\);/  const view = playerView ? toPublicSafe(source) : source;/' src/domain/dossier/dossierSearch.js
+check_caught "feed-cure-3/the owner's player view searches what a player would" src/domain/dossier/dossierSearch.js "npx vitest run tests/security/playerViewSearchAtRest.test.js --no-file-parallelism" "the search's results and their order are those made from the page's record at rest"
+perl -0pi -e 's/buildDossierEntityIndex\(viewer\.publicDossier \? toPublicSafe\(settlement \|\| \{\}\) : playersRecordAtRest\(settlement\)\)/buildDossierEntityIndex(toPublicSafe(settlement || {}))/' src/domain/dossier/linkMentions.js
+check_caught "feed-cure-3/the owner's player view links what a player would" src/domain/dossier/linkMentions.js "npx vitest run tests/security/playerViewSearchAtRest.test.js --no-file-parallelism" "the mention index opens what the page holds, and no other"
+
+# 180. A THIRD MAKER CANNOT BE BORN ON THE BARE PROJECTION (FEED-CURE 3, part W; tests/security/playerFilesAtRest.test.js
+#      arm (g)). A planted maker takes the public projection bare; the arm must red, naming the planted file. Measured
+#      (FEED-CURE 3, 2026-12-06): planted => red, the file named; removed => green.
+check_caught_planted "feed-cure-3/a third maker on the bare projection is named" \
+  src/domain/townMap/_mutsweepBareMaker.js \
+  "import { toPublicSafe } from '../display/publicSafe.js'; export const plantMaker = (settlement) => toPublicSafe(settlement);" \
+  "npx vitest run tests/security/playerFilesAtRest.test.js -t listed --no-file-parallelism"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
