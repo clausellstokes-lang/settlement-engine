@@ -26,6 +26,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { advanceCampaignWorld } from '../../src/domain/worldPulse/index.js';
 import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 import { atRestDossier } from '../../src/lib/gallery.js';
+import { corpusKinds } from '../helpers/figuresCorpusKinds.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { publicVeiledRecordOf, toPublicSafe } from '../../src/domain/display/publicSafe.js';
@@ -35,10 +36,14 @@ import { isVeiledPower } from '../../src/domain/people/cardVeil.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CRIMINAL_DIALS = [10, 50, 90];
-/** Every birth of the sample: six sizes, three criminal dials, each with and without the infiltrated stress. */
+/**
+ * Every birth of the sample: six sizes, three criminal dials, each with and without the infiltrated stress. The stress is
+ * selected by `selectedStresses` with `selectedStressesRandom: false` (the generator's forced pool); it is what makes a hidden
+ * power, which the players' page does not print.
+ */
 const CORPUS = TIERS.flatMap((tier) => CRIMINAL_DIALS.flatMap((crim) => [false, true].map((infiltrated) => ({
   seed: `figures-rows-${tier}-${crim}${infiltrated ? '-inf' : ''}`, tier,
-  extra: { priorityCriminal: crim, ...(infiltrated ? { stressTypes: ['infiltrated'], selectedStressesRandom: false } : {}) },
+  extra: { priorityCriminal: crim, ...(infiltrated ? { selectedStresses: ['infiltrated'], selectedStressesRandom: false } : {}) },
 }))));
 
 /** The campaigns: three members each, the criminal dial high, advanced month by month (the pulse writes onto the rows). */
@@ -108,6 +113,13 @@ beforeAll(async () => {
 }, 600000);
 
 describe('a players\' income row and power row carry no figure but the share the page prints', () => {
+  test('the corpus holds every kind it guards: records that hide a power, records a campaign has run, rosters with a fractional figure', () => {
+    const kinds = corpusKinds(TOWNS);
+    expect(kinds.hiddenPower, 'records that hide a power').toBeGreaterThan(0);
+    expect(kinds.campaignRun, 'records a campaign has run').toBeGreaterThan(0);
+    expect(kinds.fractional, 'rosters with a fractional figure').toBeGreaterThan(0);
+  }, 600000);
+
   test('every players\' record the re-take returns, on every road: no income or power row carries a figure but its printed share', () => {
     const bad = [];
     let records = 0;

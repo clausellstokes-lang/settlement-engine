@@ -27,10 +27,14 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { powerDeskReadings } from '../../src/components/new/powerDeskRead.js';
 import { sharesOfPrinted } from '../../src/domain/display/printedFigures.js';
 import { DOSSIER_STATE_PROSE_POWER } from '../../src/data/dossierStateProse/power.generated.js';
+import { corpusKinds } from '../helpers/figuresCorpusKinds.js';
 
 const MEMBERS = ['a', 'b', 'c'];
 const MONTHS = 12;
-/** The campaigns: sixteen at the store's own size draw, sixteen of metropolises. */
+/**
+ * The campaigns: sixteen at the store's own size draw, sixteen of metropolises. The first member of each is born under the
+ * infiltrated stress (`selectedStresses` with `selectedStressesRandom: false`), so the corpus holds records that hide a power.
+ */
 const CAMPAIGNS = [
   ...Array.from({ length: 16 }, (_, c) => ({ c, tier: DEFAULT_CONFIG.settType })),
   ...Array.from({ length: 16 }, (_, c) => ({ c, tier: 'metropolis' })),
@@ -45,7 +49,8 @@ const powersOf = (rec) => (Array.isArray(rec?.powerStructure?.factions) ? rec.po
 /** One campaign of three births, advanced month by month; the members' records at the end. */
 function advancedMembers({ c, tier }) {
   let saves = MEMBERS.map((id, j) => {
-    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier }), null, { seed: `rc4-camp-${c}-${j}`, customContent: {} });
+    const stress = j === 0 ? { selectedStresses: ['infiltrated'], selectedStressesRandom: false } : {};
+    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...stress }), null, { seed: `rc4-camp-${c}-${j}`, customContent: {} });
     return { id, name: s.name, phase: 'canon', settlement: s, campaignState: { phase: 'canon', eventLog: [], locks: {} } };
   });
   let campaign = {
@@ -78,6 +83,13 @@ beforeAll(async () => {
 const bornForC = () => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }), null, { seed: 'figures-unit6d-city', customContent: {} });
 
 describe('a roster with a fractional figure still prints', () => {
+  test('the corpus holds every kind it guards: records that hide a power, records a campaign has run, rosters with a fractional figure', () => {
+    const kinds = corpusKinds(MEMBER_RECORDS.map(({ key, s }) => ({ seed: key, s })));
+    expect(kinds.hiddenPower, 'records that hide a power').toBeGreaterThan(0);
+    expect(kinds.campaignRun, 'records a campaign has run').toBeGreaterThan(0);
+    expect(kinds.fractional, 'rosters with a fractional figure').toBeGreaterThan(0);
+  }, 600000);
+
   test('(a) the helper: six powers holding non-whole figures take whole shares summing to 100, by the largest remainder', () => {
     const roster = [54.313649367057714, 46, 18, 0, 34, 54.313649367057714].map((power) => ({ power }));
     expect(sharesOfPrinted(roster, 'power')).toEqual([26, 22, 9, 0, 17, 26]);
