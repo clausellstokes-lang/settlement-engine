@@ -78,3 +78,6 @@ P-20 and P-21 were red on row 4's arms before row 4 was withdrawn.
 
 ### Left, exactly
 Rows 50 and 51; row 4 on the chair's ruling; the in-browser contrast table; the pictures; tests/components, tests/copy, tests/lint whole; the build with its size gate.
+
+## DOORS 10 (seat of the sixteenth chair) — opened 2026-12-06T22:41Z
+- Branch: lane/doors-guide-2026-12-06. Base HEAD: 65663c3ef16649efb83a41392d274c19cee35a84 (DOORS 7's last commit). Plants number on from P-22.
