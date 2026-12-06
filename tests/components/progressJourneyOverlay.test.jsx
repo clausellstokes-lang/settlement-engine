@@ -106,6 +106,24 @@ describe('ProgressJourneyOverlay — dormant-safe socket', () => {
     expect(container.querySelector('video')).not.toBeNull();
   });
 
+  it('NEVER BLANK: no ink while the first frame fades in — the fallback shows through until the video covers it', async () => {
+    // Measured at 25 Mbps (2026-12-05): ink painted the instant `loadeddata` fired, while the
+    // video was still at opacity 0, so the loaded still under it vanished into a flat ink frame.
+    enableMotion();
+    const { container } = render(
+      <ProgressJourneyOverlay progress={0.4} probe={present} fallback={<div data-testid="fb">still</div>} />,
+    );
+    await waitFor(() => expect(container.querySelector('video')).not.toBeNull());
+    fireEvent(container.querySelector('video'), new Event('loadeddata'));
+    const root = () => container.querySelector('[data-progress-journey]');
+    // The fade has begun: the fallback is still mounted and nothing opaque sits above it.
+    expect(container.querySelector('[data-testid="fb"]')).not.toBeNull();
+    expect(root().style.background).toBe('transparent');
+    // Once the fade has run the fallback is released and the ink backs the video.
+    await waitFor(() => expect(container.querySelector('[data-testid="fb"]')).toBeNull());
+    expect(root().style.background).not.toBe('transparent');
+  });
+
   it('no fallback given → the overlay covers with ink from the first paint (the realm cover is unchanged)', async () => {
     enableMotion();
     const { container } = render(<ProgressJourneyOverlay progress={0.4} probe={present} />);

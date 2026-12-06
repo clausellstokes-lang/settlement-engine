@@ -37,9 +37,10 @@
  * sometimes doesn't show"): until the video has DECODED its first frame (`loadeddata`
  * — `loadedmetadata` is only the header), the `fallback` stays mounted UNDER the
  * overlay and the overlay paints no ink of its own, so a line too slow to deliver a
- * frame inside the wait shows the fallback (the stills) from start to end. Once the
- * first frame is up and its fade has run, the fallback is released (no decode under
- * a covered layer). With no fallback the overlay covers with ink from the first paint,
+ * frame inside the wait shows the fallback (the stills) from start to end. The first
+ * frame fades in over the fallback with no ink between them; once that fade has run,
+ * the fallback is released (no decode under a covered layer) and only then does the
+ * ink back the video. With no fallback the overlay covers with ink from the first paint,
  * exactly as before (the realm map's cover over the booting iframe).
  *
  * a11y: decorative (aria-hidden). The a11y wait floor is the surface's own status
@@ -204,7 +205,7 @@ export default function ProgressJourneyOverlay({
   const [videoFailed, setVideoFailed] = useState(false);
   const [phase, setPhase] = useState('scrub'); // 'scrub' | 'fading' | 'gone'
   // NEVER BLANK: framed = the video decoded its first frame; covered = its fade-in has
-  // run, so the fallback under it can be released.
+  // run, so the fallback under it can be released and the ink may back the video.
   const [framed, setFramed] = useState(false);
   const [covered, setCovered] = useState(false);
   useEffect(() => {
@@ -250,8 +251,10 @@ export default function ProgressJourneyOverlay({
       {fallback}
     </div>
   ) : null;
-  // Ink only once a frame exists — or from the first paint when there is no fallback to show.
-  const ink = framed || !fallback;
+  // Ink only once the first frame has FADED IN over the fallback (`covered`) — or from the
+  // first paint when there is no fallback to show. Ink at `loadeddata` itself put a flat ink
+  // frame over a loaded still while the video was still at opacity 0 (measured at 25 Mbps).
+  const ink = covered || !fallback;
 
   return (
     <>
