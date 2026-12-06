@@ -6,6 +6,13 @@ executed in this seat; UNVERIFIED otherwise. Every gate below was read through `
 ## FIGURES 3: the AMEND (READER CLOSE 4's word), from 1e1fcce499 on 2026-12-06 (written 2026-12-06 13:33 UTC)
 **FIGURES AMEND BUILT.** Next: the joiner merges this lane after the fourth join; the stored figures below go to the owner's signing.
 
+**NOT DONE: UNIT 5 (the chair's message of 08:36 UTC, read at 13:37 UTC after the seat passed its context line; not started).**
+Another seat takes it: 5a `tests/components/pdfCureIncomeMixServed` (2 red at 1e1fcce499: the owner's-view rung arm, measure
+(A) owner's face moved against (B) the arm's comparison stale; THE STANDING ARM's witnesses), 5b
+`tests/components/dossierPhoneFloorAllViews` (2 red: MOBILE Systems/Power prose 32 -> 33, DESKTOP 33 -> 34; name the one line).
+`tests/components` was NOT RUN whole in this seat. (The owner's DM face and player-view preview over the 19 tabs were measured
+identical before against the tip, below; that render does not cover the PDF.)
+
 The seat FIGURES 3 took the lane over at 1e1fcce499 (FIGURES 2's scratch is lost). Each unit is its own commit; each test was
 shown red on its parent and green on its commit; each plant was planted alone, shown red, and restored byte for byte. All
 CONFIRMED (executed in this seat) unless marked PLAUSIBLE.
