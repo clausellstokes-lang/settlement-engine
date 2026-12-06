@@ -157,6 +157,7 @@ MUTATED_FILES=(
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
   src/generators/economy/economicState.js
+  src/domain/voices/voicePlan.js
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1899,6 +1900,15 @@ check_caught "screen-feed/the player export's realm snapshot reads the feed as a
 #      restored byte-identically => 3 passed.
 perl -0pi -e 's/  return playersChronicleAtRest\(serializeWorldSnapshotPublic\(worldState, regionalGraph, list, sections\), list\);/  return serializeWorldSnapshotPublic(worldState, regionalGraph, list, sections);/' src/components/gallery/mapShareSnapshot.js
 check_caught "screen-feed/the chronicle a map share publishes is read through the players' feed" src/components/gallery/mapShareSnapshot.js "npx vitest run tests/security/mapShareFeedAtRest.test.jsx --no-file-parallelism" "a hidden house and a hidden power: absent from the page a share publishes, present in the owner's snapshot"
+
+# 149. ONE NAME ON A PERSON'S OWN CARD (ONE-NAME-LIVE, the sixteenth chair's seat of 2026-12-06; the owner: "you have his
+#      quote and his name twice on his card, remove that redundancy"). The plan's one predicate stops naming a quote its
+#      own card's person's, so every person's own quote prints its byline again on the People tab, the session view and
+#      the PDF; tests/components/cardVoiceOwnName.test.jsx must red.
+#      Measured in this checkout (ONE-NAME-LIVE, 2026-12-06): clean => 5 passed; planted => 4 red, 1 passed,
+#      title_matches=1; restored byte-identically (sha256) => 5 passed.
+perl -0pi -e 's/&& quote\.speaker\.id === quote\.id;/&& quote.speaker.id === quote.id && false;/' src/domain/voices/voicePlan.js
+check_caught "one-name/a person's own quote prints no byline; anyone else's keeps it" src/domain/voices/voicePlan.js "npx vitest run tests/components/cardVoiceOwnName.test.jsx --no-file-parallelism" "the People tab (the owner's page): own quotes print the line alone; the other tabs keep every byline"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

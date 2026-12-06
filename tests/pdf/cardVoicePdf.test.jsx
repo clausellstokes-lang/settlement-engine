@@ -76,7 +76,7 @@ describe('the print twin carries the screen\'s quote, card for card', () => {
           const got = printedQuoteOf(quotes, kind, id);
           if (want && !want.liar) {
             printed += 1;
-            expect(got, `${seed} ${name} ${kind}:${id}`).toEqual({ text: want.text, name: want.speaker.name, role: want.speaker.role });
+            expect(got, `${seed} ${name} ${kind}:${id}`).toEqual({ text: want.text, name: want.speaker.name, role: want.speaker.role, ...(want.kind === 'person' && want.speaker.id === want.id ? { own: true } : {}) }); // ONE NAME
           } else {
             expect(got, `${seed} ${name} ${kind}:${id}`).toBeNull();
           }
@@ -120,7 +120,7 @@ describe('the quotes handed to the worker (G1-5: the PDF worker carries no lines
     const parityFailures = collectSeedFailures([...towns.keys()], (seed) => {
       const s = towns.get(seed);
       const plan = voicePlanOf(s, { audience: 'owner' });
-      const want = Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
+      const want = Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role, ...(q.kind === 'person' && q.speaker.id === q.id ? { own: true } : {}) }]));
       const got = printedQuotesOf(s);
       expect(got, seed).toEqual(want);
       expect(JSON.stringify(got), `${seed}: no DM note`).not.toMatch(/inTruth|liar/); // anchored: got equals the screen's quotes (above)
@@ -141,7 +141,7 @@ describe('the quotes handed to the worker (G1-5: the PDF worker carries no lines
 describe('one plan on every surface: the PDF plans with the screen\'s custom traditions (V-4 (F))', () => {
   const CUSTOM = [{ id: 'lantern-night', name: 'Lantern Night', motifElement: 'harvest', motifAct: 'feast' }];
   /** The screen's quotes, as the map holds them. @param {any} plan */
-  const asMap = (plan) => Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
+  const asMap = (plan) => Object.fromEntries([...plan.quotes.values()].filter((q) => !q.liar).map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role, ...(q.kind === 'person' && q.speaker.id === q.id ? { own: true } : {}) }]));
   // V-4 (F)'s premise RE-POINTED at the join with the line (READER VOICES 3 FINAL (2), the chair's 00:10 UTC 2026-11-30): the
   // line's K1b founds each town's rites keyed on its id, so dp-city-59's added rite is no longer drawn (the plan is the same with
   // and without it); on C dp-city-4 the DM's rite still moves the plan because its OWN card draws a quote

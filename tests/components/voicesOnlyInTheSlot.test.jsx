@@ -94,7 +94,12 @@ describe('a said line prints only inside the slot, signed', () => {
             seen += 1;
             const slot = /** @type {Element} */ (n.parentElement).closest('[data-testid="card-voice"]');
             expect(slot, `${seed}: "${t}" printed outside the quote slot`).not.toBeNull();
-            expect(slot?.querySelector('[data-testid="card-voice-by"]'), `${seed}: "${t}" printed unsigned`).not.toBeNull();
+            // ONE NAME (the owner, 2026-12-06: "remove that redundancy"): a person's OWN quote (the plan's ids) is signed by its own
+            // card's head, which prints the speaker's name outside the slot; every other quote by its byline, as before
+            const q = quotes.find((x) => x.kind === slot?.getAttribute('data-voice-kind') && x.lineId === slot?.getAttribute('data-voice-line'));
+            const ownCard = q && q.kind === 'person' && q.speaker.id === q.id ? slot?.closest('[id^="dossier-npc-"]') : null;
+            const headSigns = !!ownCard && [...ownCard.querySelectorAll('span')].some((sp) => !slot?.contains(sp) && sp.textContent === q?.speaker.name);
+            expect(slot?.querySelector('[data-testid="card-voice-by"]') || (headSigns ? ownCard : null), `${seed}: "${t}" printed unsigned`).not.toBeNull();
           }
         } catch (e) {
           failures.push(`${seed} ${tab}: ${String(/** @type {Error} */ (e)?.message).split('\n')[0]}`);

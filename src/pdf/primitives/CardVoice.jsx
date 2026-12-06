@@ -22,7 +22,7 @@
 import { Text, View } from '@react-pdf/renderer';
 import { palette, type, pt } from '../theme.js';
 
-/** @typedef {Record<string, { text: string, name: string, role: string }>} PrintedQuotes */
+/** @typedef {Record<string, { text: string, name: string, role: string, own?: boolean }>} PrintedQuotes */
 
 /**
  * The quote a printed card carries, or null (silent, no map).
@@ -44,8 +44,8 @@ export default function CardVoice({ quotes, kind, id }) {
   return (
     <View style={{ marginTop: 2 }}>
       <Text style={{ ...type.body, fontSize: pt['8.5'], color: palette.second, lineHeight: 1.35, fontStyle: 'italic' }}>{`“${q.text}”`}</Text>
-      {/* R3-8: the attribution is a BYLINE on its own line, `Name, role`, no dash; the screen's slot says the same words */}
-      <Text style={type.caption}>{q.role ? `${q.name}, ${q.role}` : q.name}</Text>
+      {/* R3-8: the attribution is a BYLINE on its own line, `Name, role`, no dash; the screen's slot says the same words. ONE NAME: none where `own` */}
+      {!q.own && <Text style={type.caption}>{q.role ? `${q.name}, ${q.role}` : q.name}</Text>}
     </View>
   );
 }

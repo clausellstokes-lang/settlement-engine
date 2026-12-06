@@ -251,13 +251,13 @@ export function quoteFor(plan, kind, id) {
  * print cannot keep the DM's mark from the table (ruling 11). ONE PLAN ON EVERY SURFACE (V-4 (F)): the caller hands it the
  * same custom traditions the screen's plan reads (the store's `customContent.traditions`), so a card prints what it shows.
  * @param {Record<string, unknown> | null | undefined} settlement @param {{ customTraditions?: unknown }} [options]
- * @returns {Record<string, { text: string, name: string, role: string }>}
+ * @returns {Record<string, { text: string, name: string, role: string, own?: boolean }>} `own`: the card's own person speaks (ONE NAME)
  */
 export function printedQuotesOf(settlement, options = {}) {
-  /** @type {Record<string, { text: string, name: string, role: string }>} */ const out = {};
+  /** @type {Record<string, { text: string, name: string, role: string, own?: boolean }>} */ const out = {};
   if (!settlement || typeof settlement !== 'object') return out;
   for (const q of voicePlanOf(settlement, { audience: OWNER_AUDIENCE, customTraditions: options.customTraditions }).quotes.values()) {
-    if (!q.liar) out[`${q.kind}:${q.id}`] = { text: q.text, name: q.speaker.name, role: q.speaker.role };
+    if (!q.liar) out[`${q.kind}:${q.id}`] = { text: q.text, name: q.speaker.name, role: q.speaker.role, ...(spokenByOwnPerson(q) ? { own: true } : {}) };
   }
   return out;
 }
@@ -477,3 +477,16 @@ function composePlan(s, options) {
   return { quotes, outcome, speakers, order, cards };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+/**
+ * ONE NAME (the owner, 2026-12-06, of a person's card: "you have his quote and his name twice on his card, remove that
+ * redundancy"; the sixteenth chair's rule): whether a quote is spoken by its own card's person, so its byline would repeat
+ * the name the card's head prints. BY THE PLAN'S IDENTITY, never a name: a person card (its id `cardIds.js ::
+ * personCardId`, the person's id) whose speaker's id is that id. A quote spoken by anyone else, on any card, keeps its
+ * byline. The screen's slot (`components/primitives/CardVoice.jsx`) and the print twin (through `printedQuotesOf`'s `own`)
+ * both read it. At the end of the file, so no cited line moves.
+ * @param {Quote | null | undefined} quote @returns {boolean}
+ * @enforced-by tests/components/cardVoiceOwnName.test.jsx
+ */
+export function spokenByOwnPerson(quote) {
+  return !!quote && quote.kind === 'person' && !!quote.speaker?.id && quote.speaker.id === quote.id;
+}

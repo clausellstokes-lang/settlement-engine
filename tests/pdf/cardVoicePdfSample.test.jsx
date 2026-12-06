@@ -77,7 +77,7 @@ describe('the PDF prints the screen\'s quotes on every town of the owner\'s samp
         const settType = seed.split('-')[1];
         const s = pipe.generateSettlementPipeline(dens.birthConfig({ ...extra, settType }), null, { seed, customContent: {} });
         const screen = Object.fromEntries([...voicePlanOf(s, { audience: 'owner' }).quotes.values()].filter((q) => !q.liar)
-          .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
+          .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role, ...(q.kind === 'person' && q.speaker.id === q.id ? { own: true } : {}) }])); // ONE NAME: `own` where a person's own card
         renderedElements.length = 0;
         await generateSettlementPDF(s);
         expect(renderedElements, `${seed}: one document rendered`).toHaveLength(1);
@@ -103,7 +103,7 @@ describe('R3-5 (a): the live export plans its quotes with the DM\'s rites, as th
     const s = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-4', customContent: {} });
     /** the screen's quotes as the document's map holds them @param {Record<string, unknown>} opts */
     const screenOf = (opts) => Object.fromEntries([...voicePlanOf(s, { audience: 'owner', ...opts }).quotes.values()].filter((q) => !q.liar)
-      .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role }]));
+      .map((q) => [`${q.kind}:${q.id}`, { text: q.text, name: q.speaker.name, role: q.speaker.role, ...(q.kind === 'person' && q.speaker.id === q.id ? { own: true } : {}) }])); // ONE NAME: `own` where a person's own card
     const screenWith = screenOf({ customTraditions: CUSTOM });
     const screenWithout = screenOf({});
     // THE CASE BITES: the rite moves this town's printed page, because its own card speaks

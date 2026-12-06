@@ -61,15 +61,24 @@ describe('CardVoice', () => {
     const map = printedQuotesOf(town);
     const keys = Object.keys(map);
     expect(keys.length, 'the town prints quotes').toBeGreaterThan(0);
+    let owned = 0;
     for (const key of keys) {
       const [kind, ...rest] = key.split(':');
       const id = rest.join(':');
       const { unmount } = mount(<CardVoice settlement={town} kind={kind} id={id} />);
-      const screenBy = (await screen.findByTestId('card-voice-by')).textContent;
+      await screen.findByTestId('card-voice');
+      // ONE NAME (the owner, 2026-12-06: "remove that redundancy"): a person's OWN quote (the plan's ids) is signed by its card's
+      // head, so neither surface prints a byline there; every other quote's byline is the same words on both, as before
+      const own = kind === 'person' && voices.quoteFor(voices.voicePlanOf(town, { audience: 'owner' }), kind, id)?.speaker.id === id;
+      const screenBy = screen.queryByTestId('card-voice-by')?.textContent;
       unmount();
       const print = textsOf(CardVoicePdf({ quotes: map, kind, id }));
+      if (own) { owned += 1; expect(screenBy, key).toBeUndefined(); expect(print, key).toEqual([`“${map[key].text}”`]); continue; }
+      expect(screenBy, key).toBe(map[key].role ? `${map[key].name}, ${map[key].role}` : map[key].name);
       expect(print, key).toEqual([`“${map[key].text}”`, screenBy]);
     }
+    expect(owned, 'the town quotes a person on their own card (ONE NAME has teeth)').toBeGreaterThan(0);
+    expect(owned, 'and other cards (the byline half has teeth)').toBeLessThan(keys.length);
     expect(textsOf(CardVoicePdf({ quotes: { 'person:x': { text: 'Hm.', name: 'Ada', role: '' } }, kind: 'person', id: 'x' }))).toEqual(['“Hm.”', 'Ada']);
   });
 
