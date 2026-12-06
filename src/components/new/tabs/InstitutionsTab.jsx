@@ -7,8 +7,8 @@
  * how the services tab does things."
  *
  * So every institution of the settlement leads with WHAT IT IS — the catalogue's own
- * description of the house (`inst.desc`, the tier's variant the engine chose), else the
- * authored identity one-liner (institutionVocabulary.js) — and beneath it, as a subtitle, the
+ * description of the house (`inst.desc`, the tier's variant the engine chose), else, on the
+ * owner's page, the authored identity one-liner (institutionVocabulary.js) — and beneath it, as a subtitle, the
  * services it renders as DOORS: each name an EntityLink to the Services tab, where the row
  * itself (its description, its chain chip, its reasons) lives. The join is the same as before —
  * the `availableServices` rows the Services tab renders, on the row's own `institution` field
@@ -214,6 +214,8 @@ export function houseStatus(services, sets) {
  * engine wrote one, else the authored identity one-liner, else nothing (a custom house with no
  * description honestly prints no line). SURVEY S-A: the stored line as the FINAL record admits it
  * (`institutionDescShown.js`; the shared page's rule is the leaf's), when the card is handed the record.
+ * DESC-EYE (the sixteenth chair, 2026-12-06): a READER's page prints the house's own line or none; the one-liner is the
+ * owner's page's alone.
  * @param {{ desc?: unknown, name?: string }} inst
  * @param {object | null} [settlement] the record the page reads
  * @param {{ audience?: 'owner' | 'reader' }} [options] whose page (S-A-4: none stated prints the stored line)
@@ -221,6 +223,7 @@ export function houseStatus(services, sets) {
  */
 export function institutionDescription(inst, settlement = null, options = {}) {
   const own = settlement ? institutionDescShown(inst, settlement, options) : (typeof inst?.desc === 'string' ? inst.desc.trim() : '');
+  if (options.audience === 'reader') return own || null;
   return own || identityForInstitution(inst) || null;
 }
 

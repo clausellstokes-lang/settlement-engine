@@ -5016,6 +5016,10 @@
       "kind": "rationale",
       "ref": "guard-line-mutants-executed-2026-12-05"
     },
+    "tests/security/houseDescEyeClosed.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by the sixteenth chair's seat DESC-EYE (lane/desc-eye-2026-12-06): on a players' page, a house whose description the share hides prints no description line (the Institutions tab and the search's house card, 66 births thorp to metropolis). Its catching power is EXECUTED in the lane: red (both cases) on the base tip's src/components/new/tabs/InstitutionsTab.jsx, green with the cure; the mutant (the cure's one line removed, the file restored byte for byte by sha256) reds both cases. Recorded in docs/chair/2026-12-05/sixteenth/desc-eye/STATE.md. WHY RATIONALE, NOT kind:'mutation': a sweep plant is validated by executing scripts/mutation-sweep.sh, whose revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21)."
+    },
     "tests/lint/samenessHideablePublicWave.test.js": {
       "kind": "rationale",
       "ref": "survey-final-wave-public-proof-2026-11-29"
