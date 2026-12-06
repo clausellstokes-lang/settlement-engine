@@ -159,7 +159,7 @@ export const ROUTES = Object.freeze([
   { view: 'set-new-password',      path: '/set-new-password',      title: 'Set a New Password',  feedback: false },
   { view: 'verify-email',          path: '/verify-email',          title: 'Verify Your Email',   feedback: false },
   { view: 'confirm-email',         path: '/confirm-email',         title: 'Email Confirmed',     feedback: false },
-  { view: 'dossier-success',       path: '/checkout/success',      title: 'Purchase Complete',   feedback: false },
+  { view: 'dossier-success',       path: '/checkout/success',      title: 'Confirming your purchase', feedback: false },
 ]);
 
 // Param routes — matched after exact paths, IN ORDER. Each declares a matcher

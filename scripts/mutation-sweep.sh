@@ -159,6 +159,7 @@ MUTATED_FILES=(
   src/generators/economy/economicState.js
   src/components/auth/authUI.jsx
   src/components/auth/ConfirmEmailPage.jsx
+  src/components/SingleDossierSuccessPage.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1933,6 +1934,14 @@ check_caught "site-defects-a/the sign-in family's ways back to sign in are one s
 #      title_matches=1; restored byte-identically => 3 passed.
 perl -0pi -e "s/title=\{confirmed \? t\('auth\.confirm\.title'\) : t\('auth\.verify\.title'\)\}/title={t('auth.confirm.title')}/" src/components/auth/ConfirmEmailPage.jsx
 check_caught "site-defects-a/the confirm-email heading follows the page's state" src/components/auth/ConfirmEmailPage.jsx "npx vitest run tests/ui/confirmEmailHeadingContract.test.jsx --no-file-parallelism" "a link that could not be confirmed is not headed \"Email confirmed\""
+
+# SITE-DEFECTS A, P6. THE PAGE AFTER CHECKOUT TITLES ITSELF BY ITS STATE (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The page no longer names its state to lib/seo.js, so the tab keeps the routing table's word;
+#      tests/ui/checkoutTitleContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/    setViewStateTitle\('dossier-success', stateTitle\);/    void stateTitle;/" src/components/SingleDossierSuccessPage.jsx
+check_caught "site-defects-a/the page after checkout titles itself by its state" src/components/SingleDossierSuccessPage.jsx "npx vitest run tests/ui/checkoutTitleContract.test.jsx --no-file-parallelism" "a purchase that could not be verified is not titled complete"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
