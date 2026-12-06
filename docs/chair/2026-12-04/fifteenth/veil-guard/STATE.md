@@ -3,9 +3,11 @@
 **The guarantee:** a players' page at rest prints no block the veil hid, whichever path made its record.
 Brief: `HANDOFF.md` beside this file. Hours below are from `date -u`.
 
-## Where it stands (2026-12-05 23:46 UTC)
-- Start tip 36a565a12f06. Merge of the figures lane's cure commit a02bfc4f8b: b278248a90. Pushed through 5609e1d11b.
-- Steps 0, 1 and 2 done. Next: step 3, `tests/security` whole, then `tests/lint` whole, reds by name.
+## Where it stands (2026-12-06 00:20 UTC)
+- Start tip 36a565a12f06. Merge of the figures lane's cure commit a02bfc4f8b: b278248a90. Step 2 pushed at 8498e3b822.
+- Steps 0 to 3 done: VEIL-GUARD READY. Next: wait for the chair's FIGURES BUILT <sha>; merge it; re-run both guard files
+  and the four mutants once; `tests/security` whole on the merge must equal BY NAME the set FIGURES BUILT declares (a
+  name outside it is a stop); report VEIL-GUARD BUILT.
 
 ## Proven (CONFIRMED = executed)
 - **Step 0, CONFIRMED** (the start tip, 23:30 UTC): both guard files, 20 red and 26 green. The reds are exactly the
@@ -49,7 +51,23 @@ STOPPED there and sent to the chair (23:31 UTC).
   pdf/headlinesStanding.walker). All five are present at the lane root e32398b093 and at the start tip, so the red is on
   the base; step 3 states it by name.
 
+- **Step 3, CONFIRMED** (on 8498e3b822, 23:44–00:20 UTC), each directory whole through gate-tail, reds by name. Every
+  red is classed against the lane root e32398b093 (the chair's PDFTIP names, and for tests/security my own run of the
+  red files there, green), the lane tip before the cure 6761973cb and the cure commit alone a02bfc4f8b (detached
+  worktrees outside the tree). NONE IS THIS LANE'S: every red of my tip is red on a02bfc4f8b, which carries none of
+  this lane's commits.
+
+| directory | red on my tip | on the root | the figures lane's, red before the cure and on it | new with the cure |
+|---|---|---|---|---|
+| tests/security (2,402) | 7 | 0 | 5: ledgerLeakCriminalIncome 6i(a), 6i(b) J2, LL-12; ledgerLeakCriminalIncomeRoads 6i(b) on both roads | 2: ledgerLeakPartyAndCampaign 6h on both roads |
+| tests/lint (3,476) | 39 | 35, every PDFTIP lint name | 4: noLegacyFactionReaders (printedFigures.js:91); proseNumerics "a regenerated exact baseline…"; tuningRegister P2 (printedFigures.js, publicProse.js 0 -> 1) and "the six ceilings never rise" (541 -> 543) | 0 |
+
+  The predecessor's partial run: ledgerLeakCriminalIncome (3) is the figures lane's and NOT cured by the merge;
+  ledgerLeakChronicle (1) and printedFiguresOnPlayersPage (1) are red on 6761973cb and CURED by the merge.
+  The 7 tests/security reds are forwarded by the chair to the figures lane ("SEVEN FORWARDED"); this lane changes none.
+  The stored figures these reds name (the tuning inventory, the prose-numerics ceilings, the FPZ list) are named here,
+  not refreshed: they are not this lane's to move.
+
 ## Open, in order
-1. `tests/security`, then `tests/lint`, each whole; reds by name against the tip without this lane's commits.
-2. Report VEIL-GUARD READY; wait for FIGURES BUILT, then merge it, re-run both files and the mutants once, and report
-   VEIL-GUARD BUILT.
+1. Wait for FIGURES BUILT <sha>; merge it; re-run both guard files and the four mutants once; `tests/security` whole,
+   by name, must equal the set FIGURES BUILT declares; report VEIL-GUARD BUILT.
