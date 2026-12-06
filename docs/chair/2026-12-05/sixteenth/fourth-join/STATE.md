@@ -101,7 +101,17 @@ Every other site of both censuses is as veil-cure left it (the producer census's
 FINDING); veilMarksPerProducer C1 (LISTED at f96ca304b: green); mutationCoverageManifest TOTALITY (figures' two files, ruled).
 After the listing: 5 red.
 
+### The chair's rulings to JOINER 6 (sent 08:37Z, read 09:21Z)
+1. Figures' four in tests/components are FIGURES 3's (its amend's unit 5: it measures whether the owner's view moved; no
+   re-record); they come inside step 9.
+2. Player-files' four in tests/lint go to a new builder, JOIN-DEBTS (`lane/join-debts-2026-12-06`, cut from this tip): the
+   erosion row triaged first, only what each walker's own door opens, any re-freeze of a stored hash left for the owner's
+   signature. The joiner re-keys and re-freezes nothing. Its sha comes later: step 10, after figures' amend.
+3. None of the eight blocks a step.
+4. After step 8, part E's whole-directory runs on the step 8 tree, so steps 9 and 10 are read against a fresh floor:
+   started 09:21Z in a scratch worktree at 17ed3c69f2 (step 8 + the census listing + JOINER 5's close).
+
 ## Next
-Step 9: merge `lane/figures-2026-12-05` at the sha the chair sends (FIGURES 3's amend, four units; the fourth cures
+E on the step 8 tree (running). Step 9: merge `lane/figures-2026-12-05` at the sha the chair sends (FIGURES 3's amend, four units; the fourth cures
 saves.smoke). Then E: each directory whole, by name, against the third join and the table at 120720d772; `npm run build` and
 `VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
