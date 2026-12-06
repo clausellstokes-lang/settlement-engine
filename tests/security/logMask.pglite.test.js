@@ -207,7 +207,7 @@ describe('216 on the whole chain', () => {
   let base;
   let head;
   beforeAll(async () => { base = await boot(215); }, PGLITE_BOOT_TIMEOUT_MS);
-  beforeAll(async () => { head = await boot(Infinity); H.rpc = rpcOn(head); }, PGLITE_BOOT_TIMEOUT_MS);
+  beforeAll(async () => { head = await boot(216); H.rpc = rpcOn(head); }, PGLITE_BOOT_TIMEOUT_MS); // 216 itself (217, SERVER-VEIL, re-states the sanitizer and three of 216's helpers)
 
   it('the gallery dossier serves each line with the hidden name masked, as the record is', async () => {
     const [was, now] = [await base.dossier('lm-hidden'), await head.dossier('lm-hidden')];

@@ -307,6 +307,28 @@ function publicCard(npc) {
 // the SQL's root branch in _gallery_sanitize_public_json (207); the mask phrase is pinned.
 export const HIDDEN_POWER_MASK = 'an unseen interest';
 
+/**
+ * THE CASE FOLD (SERVER-VEIL, 217 twin: `_gallery_fold_case`): a hidden power's name is masked in ANY LETTER CASE, so a
+ * name and a text are compared folded. A letter folds to its lower case one code point to one code point, over the blocks
+ * a name is written in (Basic Latin, Latin-1, Latin Extended-A, Greek and Coptic, Cyrillic): each capital whose lower case
+ * is one code point that upper-cases back to it. Every other character is itself. 217's table is this one, pinned equal.
+ */
+export const CASE_FOLD = (() => {
+  let upper = '';
+  let lower = '';
+  for (const [from, to] of [[0x41, 0x5a], [0xc0, 0xde], [0x100, 0x17f], [0x370, 0x3ff], [0x400, 0x4ff]]) {
+    for (let c = from; c <= to; c += 1) {
+      const ch = String.fromCodePoint(c);
+      const lo = ch.toLowerCase();
+      if (lo !== ch && [...lo].length === 1 && lo.toUpperCase() === ch) { upper += ch; lower += lo; }
+    }
+  }
+  return Object.freeze({ upper, lower });
+})();
+const FOLD = new Map([...CASE_FOLD.upper].map((c, i) => [c, [...CASE_FOLD.lower][i]]));
+/** A text folded (one UTF-16 unit to one: every folded letter is in the Basic Multilingual Plane). @param {string} text */
+export const foldCase = (text) => { let out = ''; for (const c of text) out += FOLD.get(c) ?? c; return out; };
+
 /** @param {unknown} v @returns {unknown[]} */
 const arrayOf = (v) => (Array.isArray(v) ? v : []);
 
@@ -314,7 +336,7 @@ const arrayOf = (v) => (Array.isArray(v) ? v : []);
 const NON_BLANK_NAME = /[^ \t\n\r\f\v\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]/;
 
 /**
- * The names of the record's hidden powers (each row's `faction`), from its own stamp.
+ * The names of the record's hidden powers (each row's `faction`, else its `name`), from its own stamp.
  * @param {Record<string, unknown>} settlement @returns {string[]}
  */
 export function hiddenPowerNamesOf(settlement) {
@@ -326,8 +348,10 @@ export function hiddenPowerNamesOf(settlement) {
     const power = /** @type {Record<string, unknown>} */ (row);
     if (power.hidden !== true) continue;
     // R5/R11 (2026-11-10): a blank name masks nothing. Blank is ONE explicit class, character for
-    // character the SQL's (a no-break space is blank on both sides).
-    if (typeof power.faction === 'string' && NON_BLANK_NAME.test(power.faction)) names.add(power.faction);
+    // character the SQL's (a no-break space is blank on both sides). SERVER-VEIL (unit 4): a row's name is its `faction`,
+    // or its `name` where it has no `faction` (the old save shape keys its roster `name`); 217's twin reads the same.
+    const name = power.faction ?? power.name;
+    if (typeof name === 'string' && NON_BLANK_NAME.test(name)) names.add(name);
   }
   return [...names];
 }
@@ -344,8 +368,25 @@ function veiledCardIdsOf(settlement) {
     .map(String);
 }
 
-/** @param {string} text @param {string[]} names @returns {string} */
-export const maskText = (text, names) => names.reduce((t, name) => t.split(name).join(HIDDEN_POWER_MASK), text);
+/**
+ * A text with each name masked IN ANY LETTER CASE (SERVER-VEIL, 217 twin: `_gallery_mask_text`): the names longest first,
+ * then by code point, each replaced by the phrase wherever the folded text holds the folded name (left to right, never
+ * overlapping), the text's other characters as they were. An empty name masks nothing.
+ * @param {string} text @param {string[]} names @returns {string}
+ */
+export const maskText = (text, names) => names.filter((n) => typeof n === 'string' && n !== '').sort(longestFirst)
+  .reduce((t, name) => maskAnyCase(t, name), text);
+
+/** @param {string} text @param {string} name @returns {string} */
+function maskAnyCase(text, name) {
+  const [hay, needle] = [foldCase(text), foldCase(name)];
+  let at = hay.indexOf(needle);
+  if (at < 0) return text;
+  let out = '';
+  let from = 0;
+  while (at >= 0) { out += text.slice(from, at) + HIDDEN_POWER_MASK; from = at + needle.length; at = hay.indexOf(needle, from); }
+  return out + text.slice(from);
+}
 
 /**
  * Every string VALUE, at any depth, with each hidden name masked — never a key, and never the
@@ -423,9 +464,10 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
   const hidden = hiddenPowerNamesOf(record);
   const ps = record.powerStructure;
+  const nameOf = (/** @type {Record<string, unknown>} */ f) => f.faction ?? f.name; // SERVER-VEIL (unit 4): 217's twin
   const publicNames = new Set(arrayOf(isPlainRow(ps) ? ps.factions : null)
-    .filter((f) => isPlainRow(f) && typeof f.faction === 'string' && f.hidden !== true && !hidden.includes(f.faction))
-    .map((f) => /** @type {Record<string, unknown>} */ (f).faction));
+    .filter((f) => isPlainRow(f) && typeof nameOf(f) === 'string' && f.hidden !== true && !hidden.includes(/** @type {string} */ (nameOf(f))))
+    .map((f) => nameOf(/** @type {Record<string, unknown>} */ (f))));
   const global = maskForms(hidden);
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
   return chronicle.map((entry, i) => {

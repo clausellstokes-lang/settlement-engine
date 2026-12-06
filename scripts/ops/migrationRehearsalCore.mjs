@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 216;
+export const MIGRATION_TRAIN_REPO_HEAD = 217;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1046,6 +1046,37 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'function', name: '_gallery_public_chronicle_json' }),
       Object.freeze({ kind: 'function', name: 'get_gallery_dossier' }),
       Object.freeze({ kind: 'function', name: 'get_gallery_map' }),
+    ]),
+  }),
+  // SERVER-VEIL (2026-12-06): 217, a hidden power's name masked in any letter case; an old save's roster read by its name.
+  Object.freeze({
+    id: 'hidden-power-any-case',
+    from: 217,
+    to: 217,
+    purpose: '217 — no string of the served record or of the served chronicle names a hidden power in any letter case, '
+      + 'and a hidden power\'s name is a row\'s faction, else its name (the old save shape). Two helpers closed to every '
+      + 'client role (the case fold, the one text mask), three of 216\'s helpers re-stated with one change each (the '
+      + 'hidden names, the string mask, the masked projection), and the public sanitizer re-stated from 214\'s body with '
+      + 'two lines of its root changed (the hidden names by the helper, each leaf by the text mask). Read projections '
+      + 'only: no table, no column, no policy, no row and no stored data; create or replace keeps every grant. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'Its own @rollback annotation spells the whole reversal: re-apply 214\'s body of _gallery_sanitize_public_json and '
+        + '216\'s bodies of its three helpers verbatim, then drop the two new helpers — which is why 217 classifies as '
+        + 'documented-manual-reversal rather than taking the wave policy. Nothing is destroyed on reversal: no function '
+        + 'holds state and no row was written.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'function', name: '_gallery_fold_case' }),
+      Object.freeze({ kind: 'function', name: '_gallery_mask_text' }),
+      Object.freeze({ kind: 'function', name: '_gallery_hidden_power_names' }),
+      Object.freeze({ kind: 'function', name: '_gallery_mask_strings' }),
+      Object.freeze({ kind: 'function', name: '_gallery_public_chronicle_json' }),
+      Object.freeze({ kind: 'function', name: '_gallery_sanitize_public_json' }),
     ]),
   }),
 ]);

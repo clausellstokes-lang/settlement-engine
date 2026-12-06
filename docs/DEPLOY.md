@@ -274,7 +274,7 @@ remembered number.** Migration numbers grow every release, so this guide
 deliberately does NOT pin a "latest" number that would rot and cause an operator
 to under-apply.
 
-**Current migration head: `216_event_log_public_mask.sql`** (this
+**Current migration head: `217_hidden_power_any_case.sql`** (this
 filename is kept current by a freshness pin — `tests/docs/deployRunbookFreshness.test.js`
 derives the head from `supabase/migrations/` and fails the gate if this line drifts).
 <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
@@ -346,6 +346,12 @@ functions no client may call and re-states `get_gallery_dossier` and `get_galler
 replace, their grants kept; a shared map serves a member's log only when the member is canon by
 105's own condition). Read projections only; no table, column, rule, row or stored data. Push it
 after 205..215.
+
+`217_hidden_power_any_case.sql` (SERVER-VEIL) masks a hidden power's name in any letter case, in the
+served record and in the served event log alike, and reads a hidden power's name from a save of the
+old roster shape (keyed `name`). It adds two helper functions no client may call and re-states the
+public sanitizer and three of 216's helpers (create or replace, their grants kept). Read projections
+only; no table, column, rule, row or stored data. Push it after 205..216.
 
 **Read these preambles before the push, whatever the head number says.** Most
 migrations are additive and need no separate reading; these are the pending ones whose

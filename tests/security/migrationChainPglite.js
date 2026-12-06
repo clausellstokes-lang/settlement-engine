@@ -85,13 +85,21 @@ export const LEDGER_CURE_HELPERS = Object.freeze([
 ]);
 
 /**
+ * Every helper the net-current sanitizer's root calls: 204's (above), and since 217 (SERVER-VEIL) the hidden names
+ * (216's helper, re-created by 217) and the one text mask that masks them in any letter case, with its fold.
+ */
+export const SANITIZER_HELPERS = Object.freeze([
+  ...LEDGER_CURE_HELPERS, '_gallery_fold_case', '_gallery_mask_text', '_gallery_hidden_power_names',
+]);
+
+/**
  * The net-current (latest-wins) `create or replace function public.<name>` statement of each
  * name, joined in the given order: what a test that executes the net-current sanitizer alone
- * must load first, since 204's sanitizer ends its root call in these helpers.
+ * must load first, since its root call ends in these helpers (204's; 217's).
  * @param {ReadonlyArray<string>} [names]
  * @returns {string}
  */
-export function netCurrentFunctionsSql(names = LEDGER_CURE_HELPERS) {
+export function netCurrentFunctionsSql(names = SANITIZER_HELPERS) {
   const files = readdirSync(MIGRATIONS_DIR).filter(f => /^\d+.*\.sql$/.test(f)).sort();
   return names.map((name) => {
     const re = new RegExp(`^create\\s+or\\s+replace\\s+function\\s+public\\.${name}\\b[\\s\\S]*?\\$\\$;`, 'igm');
