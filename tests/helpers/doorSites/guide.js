@@ -21,4 +21,6 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/HowToUse.jsx', doors: ['realm'], cure: 'marked', what: 'The Living World heading (row 46)' },
   { file: 'src/components/howto/AboutManifesto.jsx', doors: ['custom-content'], cure: 'marked', what: 'own institutions and gods sentence (row 48)' },
   { file: 'src/components/edit/EditModeShell.jsx', doors: ['realm'], cure: 'withheld', what: 'decree page Realm rung, both lines (row 4)' },
+  { file: 'src/components/compendium/RegistryHubs.jsx', doors: ['realm'], cure: 'marked', what: 'living world runs the region sentence (row 50)' },
+  { file: 'src/components/compendium/CatalogTabs.jsx', doors: ['custom-content', 'realm'], cure: 'marked', what: 'deity authorship entry (row 51)' },
 ]);
