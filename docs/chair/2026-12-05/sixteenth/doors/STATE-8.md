@@ -32,4 +32,18 @@ Each opens the door by the shared helper (a hoisted switch over `tests/helpers/o
 ### Noted, not this lane's
 `tests/components/phoneChromeFloor.census.test.js` reds with the SAME seven drift rows at the parent 7a0b0c124a and at the tip (CONFIRMED both): the base's own; not re-recorded.
 
-### Next: Part 6 (the gates).
+### PART 6 — THE GATES: IN PART (written 2026-12-06 23:07 UTC; code tip 28a86f5feb)
+| gate | tip | parent 7a0b0c124a |
+|---|---|---|
+| this lane's tests + re-cast files (10 files) | 73/73 green (CONFIRMED) | — |
+| `tests/components` whole (run on the tip before the re-cast commit) | 6 files red, 8 tests: `phoneChromeFloor.census` 1, `dossierPhoneFloorAllViews` 2, `pdfCureIncomeMixServed` 2, `silentFamilyRenders` 1 (all four red the same at the parent: the base's own); `eventComposerApplyFlow` 1 and `placeInRegionCard` 1 (this lane's, re-cast since: green in the row above) | the same 6 base reds (CONFIRMED by name) |
+| the push hook (typecheck ratchet, domain strict, lint) | green at 28a86f5f (CONFIRMED) | — |
+| `tests/store`, `tests/ui`, `tests/lint`, `tests/security`, the two pin files, the build with its size readers | NOT READ: queued sequentially at this hour; this seat stops at its context line before they end | — |
+
+### PART 7 — THE MEASURES: NOT RUN (context line).
+
+### LEFT
+1. Read the queued gates (`tests/store`, `tests/ui`, `tests/lint`, `tests/security`; `tests/build/engineServiceStoreParity.test.js` + `engineGenerateBodyCap.test.js` at tip and parent — PLAUSIBLY the two pin files DOORS 4 meant, it did not name them; `npm run build` then the size readers) and name any first-paint movement.
+2. A closed arm for row 12 (`ConfigurationPanel.jsx`'s switch).
+3. The walker's manifest row (a file this lane does not hold) if the chair renames the walker.
+4. Measures B, C, D.
