@@ -1,0 +1,25 @@
+import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { test } from 'vitest';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { publicVeiledRecordOf } from '../../src/domain/display/publicSafe.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { atRestDossier } from '../../src/lib/gallery.js';
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const h = (x) => createHash('sha256').update(JSON.stringify(x) ?? 'undefined').digest('hex');
+const row = (seed, s, data) => ({ id: seed, public_slug: seed, name: s.name, tier: s.tier, data, gallery_share_dm: false });
+test('order', async () => {
+  await loadGenerationLawPayloads();
+  const lines = [];
+  for (let i = 0; i < 120; i++) {
+    const seed = `veil-cure-order-${i}`;
+    const extra = i % 2 ? { priorityCriminal: 60 + (i * 7) % 41 } : {};
+    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: TIERS[i % 6], ...extra }), null, { seed, customContent: {} });
+    const st = withPublicProse(s, composePublicProse(s));
+    lines.push([seed, h(atRestDossier(row(seed, s, st)).settlement), h(atRestDossier(row(seed, s, s)).settlement), h(publicVeiledRecordOf(s)), h(publicVeiledRecordOf(st))].join('\t'));
+  }
+  writeFileSync(process.env.ORDER_OUT, lines.join('\n') + '\n');
+}, 1800000);

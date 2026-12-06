@@ -134,3 +134,22 @@ The particulars of what a reader could see are reported to the chair in the seat
 1. POWERS (the chronicle's hidden power names, and any letter case): STOPPED, owed to a migration (the owner's).
    Seven arms stay red until then: the scan's four whole-scan arms and its CONSTRUCTED chronicle arm, the case file's two.
 2. The case file (step 1c) was pushed red at 74a4f0af98 and stays red under the STOP: the chair rules whether it stays.
+
+## THE SEAT CLOSES (07:30 UTC, the chair's order of 06:51 UTC): HAND-OVER
+- The chair's rulings received (read 07:29 UTC, after the proofs): step 1d as built (houses exact, powers any case, no id
+  work); the prose-numerics fall accepted; step 3 (FINDING A) and the census amendment go to a FRESH builder; POWERS stays
+  STOPPED. NOT STARTED here: step 3 and the census amendment.
+- Not read by this seat: migration 216 (this tree's chain ends at 215), so the chair reader's word that 216 closes the
+  served chronicle is not checked here; the screen-feed and player-files lanes beyond the scratch trial of proof 5.
+- The harnesses, as `.txt` so the suite does not collect them (drop the suffix, copy into `tests/security/` of a SCRATCH
+  tree): `tools/pages.scratch.test.jsx.txt` (proofs 3 and 4; env PAGES_OUT, PAGES_N), `tools/records.scratch.test.jsx.txt`
+  (the record-level diff, 44 campaigns and 120 births), `tools/measure.scratch.test.js.txt` (step 1d; env MEASURE_OUT),
+  `tools/order.scratch.test.js.txt` (the order proof; env ORDER_OUT), `tools/pages-cmp.py <base.gz> <cure.gz>`.
+  About 13 to 15 minutes a tree for the page census; seconds for the others.
+- Seeds: the scan's four campaigns (`veil-scan-village-0`, `-town-18`, `-city`, `-metropolis`); 120 births
+  `veil-cure-order-<i>` (tier `i % 6`, the criminal dial on odd i); 40 page campaigns `veil-cure-pages-<i>` (village to
+  metropolis, criminal dial 80, the infiltrated stress).
+- How step 3 would be built, red first: measure with `records.scratch` on the base (count every string of the record at
+  rest by field and form); a new scan arm (a withheld title in a tie's text is a fault, any letter case) red on the base at
+  those counts; the cure at the leaf that withholds the role fields; a control arm pinning a shown person's title by name;
+  the over-reach proof by the record-level diff (only the ties' fields move) and the owner's faces by hash.
