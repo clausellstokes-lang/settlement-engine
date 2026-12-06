@@ -7,7 +7,7 @@
  * while the players' page (the party link at its resting share veil) prints the rows of the SERVED record, which leave out
  * a hidden house's row: the stamp described a living the page's own rows contradict. The composer now hands the economy
  * sites the served record's rows (`incomeFrom: ctx.servedRecord`); the lens keys on the leader's share as each row prints
- * it (the veil filters rows, it never re-weighs them), and no wording of the lens states a remainder. Measured: 104 of 600
+ * it (the veil filters rows, it never re-weighs them), and no wording of the lens states a remainder. Measured: 14 of 600
  * births at the criminal dial, 31 of 600 at the defaults, each the one unit `economy:economics :: incomeMix`; the owner's
  * desk 0 moved. A share whose veil the owner moves after the save prints by its own veil until the next save.
  *
@@ -61,15 +61,16 @@ const servedOf = (owner) => projectShareVeil(toPublicSafe(owner), writeShareVeil
 /** @param {any} page */
 const stampedMix = (page) => /** @type {any} */ (publicProseOf(page, 'economy:economics'))?.incomeMix?.sentence ?? null;
 
+const ONE = 'INCOME MIX: one source carries the town';
 const TWO = 'INCOME MIX: two or three sources between them';
 const BROAD = 'INCOME MIX: a broad spread, no leader';
 /** One income-mix variant as the desk prints it (the annex row by its stable id; the tier noun spoken). @param {string} poolKey @param {number} vid @param {any} town */
 const mixLine = (poolKey, vid, town) => speakTierNoun(variantByVid({ leaf: 'economy', blockId: 'DS-ECO-12', poolKey, vid, slots: { settlement: town.name } }), tierNounFor(town.tier));
-// [index, the stamp's line before (pool, vid), the line now (pool, vid)]: Cnocleigh, Yekegol, Mahapeth
+// [index, the owner's line (pool, vid), the page's line (pool, vid)]: Dunwell, Altburg, Uaxachuitz
 const MOVED = /** @type {Array<[number, [string, number], [string, number]]>} */ ([
-  [5, [TWO, 1], [BROAD, 1]],
-  [16, [TWO, 2], [BROAD, 3]],
-  [35, [TWO, 1], [BROAD, 2]],
+  [21, [TWO, 2], [BROAD, 3]],
+  [51, [TWO, 1], [BROAD, 2]],
+  [146, [TWO, 1], [ONE, 4]],
 ]);
 
 describe('D-13b: the players\' page counts its income mix from the rows it shows', () => {
@@ -78,7 +79,7 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
     window.matchMedia = window.matchMedia || (() => /** @type {any} */ ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
   });
 
-  test('Cnocleigh, Yekegol, Mahapeth: the stamp reads the page\'s rows; the owner\'s own view is as before', () => {
+  test('Dunwell, Altburg, Uaxachuitz: the stamp reads the page\'s rows; the owner\'s own view is as before', () => {
     const failures = collectSeedFailures(MOVED, ([i, was, now]) => {
       const owner = crim(i);
       const before = mixLine(was[0], was[1], owner), after = mixLine(now[0], now[1], owner);
