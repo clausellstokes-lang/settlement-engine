@@ -164,6 +164,7 @@ MUTATED_FILES=(
   src/components/compendium/CompendiumDashboard.jsx
   src/domain/compendium/searchIndex.js
   src/components/gallery/GalleryHubPage.jsx
+  src/components/CompendiumPanel.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1962,6 +1963,13 @@ check_caught "site-defects-c/P24 the Gallery gives a population in one form and 
 #      restored byte-identically => 1 passed.
 perl -0pi -e 's/\{t\(\x27gallery\.backToList\x27\)\}(\n\s+<\/Button>\n\s+<h1)/← Full gallery$1/' src/components/gallery/GalleryHubPage.jsx
 check_caught "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" src/components/gallery/GalleryHubPage.jsx "npx vitest run tests/design/galleryHubBackLink.test.jsx --no-file-parallelism" "reads \"Back to gallery\", as the dossier does, with no arrow sign"
+
+# 157. EACH COMPENDIUM SEARCH BOX SAYS WHAT IT SEARCHES (SITE-DEFECTS C, P35, the sixteenth chair, 2026-12-06).
+#      The section page box reads Search... again; tests/design/compendiumSearchWords.test.jsx must red.
+#      Measured in this checkout (2026-12-06): clean => 2 passed; planted => 1 red, 1 passed, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e 's/searchBar\(\x27Search this section\x27, \x27Search this section\x27\)/searchBar(\x27Search catalog\x27, \x27Search...\x27)/' src/components/CompendiumPanel.jsx
+check_caught "site-defects-c/P35 each Compendium search box says what it searches" src/components/CompendiumPanel.jsx "npx vitest run tests/design/compendiumSearchWords.test.jsx --no-file-parallelism" "a section page’s box reads \"Search this section\", its name and its words alike"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
