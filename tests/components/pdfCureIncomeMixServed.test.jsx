@@ -91,7 +91,9 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
   }, 180000);
 
   test('THE STANDING ARM: over the corpus, every stamp is the draw on the page\'s rows, its pool the rows\' own', () => {
-    const ids = Array.from({ length: 30 }, (_, k) => k).concat([5, 16, 35]);
+    // + 51, 99, 146, 597 (FIGURES 4): births whose page rows still give another rung than the owner's once each printed share is
+    // taken over the printed rows (two or three -> broad, two or three -> one, broad -> two or three); with 21, the witnesses
+    const ids = Array.from({ length: 30 }, (_, k) => k).concat([5, 16, 35, 51, 99, 146, 597]);
     let moved = 0;
     const failures = collectSeedFailures(ids, (i) => {
       const owner = crim(i);
