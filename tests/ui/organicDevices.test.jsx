@@ -6,7 +6,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs'; import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 import { resolve } from 'node:path';
 import {
   SheetHead, SectionHead, InfoPill, GroupLabel, Entry, ClerksWord, FieldList, Account, Schedule, Roll, CommaLine, MarkKey,
@@ -94,8 +94,8 @@ describe('3 · the entry, 9 · the clerk’s word, 10 · the margin key, and the
     expect(html(<Entry {...house} accent="a" />)).toContain('style="--lk-stripe:rgb(1, 2, 3)"');
     expect(html(<Entry {...house} />)).toBe(html(<Entry {...house} accent="b" />)); // the chair's choice, form B
     expect(html(<Entry {...house} accent="b" />)).toContain('<div class="lk-entry__key">Crafts</div>');
-    expect(html(<Entry {...house} accent="b" />)).not.toContain('lk-entry--striped');
-    expect(html(<Entry {...house} accent="c" />)).not.toContain('lk-entry--striped');
+    expectPresentThenAbsent(html(<Entry {...house} accent="a" />), html(<Entry {...house} accent="b" />), 'lk-entry--striped', 'form A stripes the entry, form B does not');
+    expectPresentThenAbsent(html(<Entry {...house} accent="a" />), html(<Entry {...house} accent="c" />), 'lk-entry--striped', 'form A stripes the entry, form C does not');
     expect(html(<Entry {...house} accent="c" word="Vulnerable" />)).toContain('style="--lk-stripe:var(--k)"');
     expect(accentOf({ kind: 'K', todayStripe: 's' }, 'a')).toEqual({ particulars: 'K', margin: null, stripe: 's' });
     expect(accentOf({ kind: 'K', todayStripe: 's' })).toEqual({ particulars: null, margin: 'K', stripe: null }); // form B
@@ -112,19 +112,19 @@ describe('4 · the field list', () => {
 describe('5 · the account', () => {
   const rows = [{ name: 'Tolls', figure: '60' }, { name: 'Rents', figure: '40' }];
   it('figures at the line’s end, the unit once in the head, the total under a double rule', () => {
-    expect(html(<Account unit="%" rows={rows} total="100" />)).not.toContain('tfoot'); // the chair's choice, NO HUNDRED
+    expectPresentThenAbsent(html(<Account unit="%" rows={rows} total="100" totalForm="word" />), html(<Account unit="%" rows={rows} total="100" />), 'tfoot', 'the chair\'s choice, NO HUNDRED: a total prints only in a form that prints one');
     const out = html(<Account unit="%" rows={rows} total="100" totalForm="figure" />);
     expect(out).toContain('<th class="lk-account__unit" colSpan="2" scope="col">%</th>');
     expect(out).toContain('lk-account__fig--total">100</td>');
     expect(CSS).toMatch(/\.lk-account__fig--total \{ border-top: 3px double/);
   });
   it('"Total" is the owner’s choice, printed only where a total still prints (no total by default: NO HUNDRED); a players’ page passes no total', () => {
-    expect(text(<Account rows={rows} total="100" totalForm="figure" />)).not.toContain(TOTAL_WORD);
+    expectPresentThenAbsent(text(<Account rows={rows} total="100" totalForm="word" />), text(<Account rows={rows} total="100" totalForm="figure" />), TOTAL_WORD, 'the word form prints the word, the figure form does not');
     expect(text(<Account rows={rows} total="100" totalForm="word" />)).toContain(`${TOTAL_WORD} 100`);
-    expect(html(<Account rows={rows} />)).not.toContain('tfoot');
+    expectPresentThenAbsent(html(<Account rows={rows} total="100" totalForm="word" />), html(<Account rows={rows} />), 'tfoot', 'no total handed, no foot');
     // 'none' (F2: today's live Economics tab prints no total): no total, whatever the account is handed.
     expect(TOTALS).toContain('none');
-    expect(html(<Account rows={rows} total="100" totalForm="none" />)).not.toContain('tfoot');
+    expectPresentThenAbsent(html(<Account rows={rows} total="100" totalForm="word" />), html(<Account rows={rows} total="100" totalForm="none" />), 'tfoot', 'the form none prints no total, whatever it is handed');
   });
 });
 
@@ -162,7 +162,7 @@ describe('13 · the index tabs', () => {
     expect(out).toContain('class="lk-tabs__group is-on"');
     expect(out).toContain('class="lk-tabs__sub is-crisis"');
     expect(out).toContain('class="lk-tabs__sub is-launch"');
-    expect(out).not.toMatch(/<svg|<img/);
+    expect(out).not.toMatch(/<svg|<img/); // anchored: the same `out` is pinned to carry its group and its sub-tabs on the lines above
   });
 });
 
@@ -173,7 +173,7 @@ describe('14 · the rating and its measure; the situation register', () => {
     expect(html(<Rating word="Strong" />)).toBe('<span class="lk-rating"><span class="lk-rating__word">Strong</span></span>');
     expect(html(<Rating word="Strong" level={68} measure="boxes" />).match(/lk-track__box is-full/g)).toHaveLength(3);
     expect(html(<Rating word="Strong" level={68} measure="rule" />)).toContain('style="--lk-level:68%"');
-    expect(html(<Rating word="Strong" measure="rule" />)).not.toContain('lk-scale');
+    expectPresentThenAbsent(html(<Rating word="Strong" level={68} measure="rule" />), html(<Rating word="Strong" measure="rule" />), 'lk-scale', 'the rule is drawn only where a level is given');
   });
   it('the register prints label, rating and sentence per row', () => {
     expect(text(<SituationRegister rows={[{ label: 'Safety', word: 'Dangerous', note: 'By night.' }]} />)).toBe('Safety Dangerous By night.');
@@ -184,7 +184,7 @@ describe('the quotation, the feint field, the fold and the verb', () => {
   it('the quotation is indented italic lines with no rule at its left', () => {
     expect(html(<Quotation lines={['One.', 'Two.']} />)).toBe('<blockquote class="lk-quote"><p>One.</p><p>Two.</p></blockquote>');
     expect(CSS).toMatch(/\.lk-quote \{[^}]*font-style: italic/);
-    expect(CSS).not.toMatch(/\.lk-quote \{[^}]*border-left/);
+    expect(CSS).not.toMatch(/\.lk-quote \{[^}]*border-left/); // anchored: the same `.lk-quote` block is matched for its italic on the line above
   });
   it('the feint field writes on ruled lines, its hint the placeholder', () => {
     expect(html(<FeintField labelledBy="h" placeholder="Type freely." />)).toBe('<textarea class="lk-feint" aria-labelledby="h" placeholder="Type freely." rows="8"></textarea>');
@@ -203,11 +203,13 @@ describe('the section fold (F2)', () => {
     const pilled = html(<SectionFold head="Flows" pill="How the goods move.">x</SectionFold>);
     expect(pilled).toContain('class="lk-pill__q"');
     expect(text(<SectionFold head="Systems Health" headCase="sentence">x</SectionFold>)).toBe('Systems health x');
+    // anchored: the whole text of the same render is pinned on the next line, so this cannot pass on an empty render
     expect(text(<SectionFold head="Flows">x</SectionFold>)).not.toMatch(/[▲▼▴▾]/);
+    expect(text(<SectionFold head="Flows">x</SectionFold>)).toBe('Flows x');
     // Its marker is drawn by its first adopter's sheet (src/styles/organicEconomicsLedger.css), not this kit's sheet: the
     // look pages inline organicDevices.css whole and are held byte-identical, so the kit's sheet takes no new rule until
     // they are re-minted on purpose.
-    expect(CSS).not.toContain('lk-secfold');
+    expectPresentThenAbsent(readFileSync(resolve(process.cwd(), 'src/styles/organicEconomicsLedger.css'), 'utf8'), CSS, 'lk-secfold', 'the fold\'s marker is its first adopter\'s rule, not the kit\'s');
   });
 });
 
@@ -217,7 +219,7 @@ describe('the timeline (the chair’s L3)', () => {
     expect(out).toContain('<span class="lk-timeline__tick" style="--lk-at:12.6%">90y</span>');
     expect(text(<Timeline from="Founded" to="Now" points={[{ at: 0.5, label: '40y' }]} legend={['Political']} />)).toBe('Founded 40y Now Political');
     expect(CSS).toMatch(/\.lk-timeline__track::before \{[^}]*border-top: 1px solid/);
-    expect(CSS).not.toMatch(/\.lk-timeline[^{]*\{[^}]*background/);
+    expect(CSS).not.toMatch(/\.lk-timeline[^{]*\{[^}]*background/); // anchored: a `.lk-timeline` rule block is matched on the line above
   });
 });
 
