@@ -18,7 +18,7 @@ Scratch measurement files live in the git-ignored `artifacts/` folder and are ne
 | the guarantee measured | no road the lane's two tests read (the players' briefs, the player slices, the player view's Chronicle) carries a house its record hides, in any letter case or any form an identifier gives the name (`tests/fixtures/hiddenNameForms.js`) |
 | the births | 8 of the 12 births hide at least one house (each road read on every birth and campaign that has one); none needed constructing |
 | the roads | `playerSafeBrief` (a save and a record), `factionBrief` for the player, `selectSlices` in both scopes on four questions, and the Chronicle tab of `OutputContainer.jsx` in the player view on the 8 births that hide a house |
-| the measure | the guarantee does NOT hold on one road: a hidden house is found there in a form the exact matcher does not see. The particulars (the road, the form, where it sits, and whether the page at rest carries it too) went to the chair in this seat's final message only |
+| the measure | the guarantee does NOT hold on one road: a hidden house is found there in a form the exact matcher does not see. The particulars went to the chair in this seat's final message only |
 | what this seat did | STOPPED H, as the brief rules: no product file changed, and the two tests keep their matcher for houses until the chair rules the cure |
 
 ## PART D, THE SCENE'S GOLDEN: ONE CAUSE, PROVEN (CONFIRMED; written 2026-12-06 19:40 UTC)
@@ -54,7 +54,21 @@ The plant bodies (`src/domain/townMap/<file>`):
 - #188 `_mutsweepProjectionStar.js`: `export * from '../display/publicSafe.js';`
 | no file under `src` changed | CONFIRMED (`git diff --stat 90bd07a94e -- src`: empty) |
 
-## PART G, THE OWED GATES (IN PROGRESS)
+## PART G, THE OWED GATES (CONFIRMED; written 2026-12-06 21:20 UTC)
+| gate | the parent 1f38496603 | the tip |
+|---|---|---|
+| `tests/domain` whole, in four shards (`--shard=k/4`, each through `gate-tail.sh` and the gate mutex, each its own file; started 19:32, the last ended 20:27; the tree moved during the runs only in `tests/security` and this file) | the eight red tests below, run there by file in the parent's worktree: the SAME eight, title for title (8 red of 59 in the five files) | 1,455 files: shard 1, 3 red files (3 tests) of 364; shard 2, 364 green; shard 3, 2 red files (5 tests) of 364; shard 4, 363 green. Red by name: `editWorldFactResources` (A2, A6), `governmentNameClassifiers127` (127-31 F3), `mergeLadderHeldKeys` (A2, A5, A6), `townCartographyCalibration` (W2, the frozen measurement re-measured live), `worldFactRederive` (A7). NONE IS THIS LANE'S: each is red on the parent |
+| the build and its byte ceilings (`npm run build`, the flagged dist the ratchet builds, then `tests/build/` with `VERIFY_DIST=1 VERIFY_ENGINE_REMOTE_DIST=1`) | 13 red of 634 in 5 files | the SAME 13 by title: `engineBundleReplay` (3), `engineServiceCore` (1), `engineServiceStoreParity` (4), `generationWorkerLazy` (the worker's ceiling), `vendorPdfLazy` (the first paint's raw, gzip and Brotli ceilings; the engine chunk's bound). The figures of each red ceiling, parent beside tip: the final message |
+| what the lane's code moved in the build | | every emitted file but two keeps its raw bytes; two chunks grow: the save view's (`OutputContainer`) and the dossier search's. The town scene's and the map's chunks keep their raw bytes. The first paint's raw bytes are EQUAL; its gzip and Brotli figures move by tens of bytes (PLAUSIBLE cause, not traced: the content hashes in the names of lazy chunks it imports change at an equal length). Every ceiling green at the parent is green at the tip; the four ceilings red at the parent are red at the tip. NAMED, NOT RE-RECORDED |
+| `tests/lint` whole | 23 red in 12 files, by name with its count: `chainPrintSites.walker` (1), `ledgerCitationIntegrity` (1), `mutationCoverageManifest` (1), `observedShapeReaders.walker` (3), `proseComposed.walker` (1), `proseCorpusBytes` (2), `proseWiringCensus.walker` (9), `ruinFilterRoster.walker` (1), `siteCoherenceRatchet` (1), `sovereigntyLightingContract.walker` (1), `tuningRegister.walker` (2), `writerReach.walker` (1) | the SAME 23 red in the SAME 12 files, title for title (compared): none is this lane's; `mutationCoverageManifest`'s one red is the parent's (this seat added no sweep label) |
+| `tests/security` whole (after the last change to code or test) | | 206 files: 205 green, 1 skipped; 2,611 passed, 1 skipped; no red (the map share's planted arm passed under the directory's load this time) |
+| `mapShareSnapshotWithholds` alone | | 4 of 4 green alone (unchanged, as ruled) |
+
+## NEXT
+- H: the chair rules the cure on this seat's measure (the final message); then the two tests take the wider matcher for houses, red first by a planted house.
+- D: the golden's 28 player and public rows are the owner's to sign, once, at the join (one cause: part M).
+- W2: plants #183 to #188 owed as entries of `scripts/mutation-sweep.sh` with their `meta:` claims (bodies above).
+- G: nothing owed by this lane; the reds above are the parent's.
 
 ## WHAT CHANGED, FILE BY FILE
 - `tests/security/playerFilesAtRest.test.js`: arm (g) (W2), its title, its count and its forms; no other arm touched.
