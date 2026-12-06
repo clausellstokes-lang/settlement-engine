@@ -67,7 +67,16 @@ export function runIdsOf(houses, label = null) {
     : (i === 0 || houses[i - 1].kind !== h.kind ? `institutions-run-${slug(h.kind)}` : null)));
 }
 
-function House({ h, form, runId = null }) {
+/**
+ * UNIT 2 of SECTION LIST 3 (the chair's, for the owner's veto, 2026-12-06): A RUN PRINTS ITS CATEGORY ONCE. Within one roll,
+ * a house whose category is the house above's prints none: the element is absent, not hidden (the list, or the docked row,
+ * already names the run). The fabric's roll follows the same rule (its label and houses otherwise as today). F3 alone asks
+ * for it (`once`); S2's pages A, B and C stay as the owner saw them. A repeat's card keeps its body where it stands on a
+ * desk: the kit's own run class (`lk-keyed-run`, organicDevices.css) pads it by the margin key's column and its gap.
+ */
+export const repeatsOf = (houses) => houses.map((h, i) => i > 0 && houses[i - 1].kind === h.kind);
+
+function House({ h, form, runId = null, repeat = false }) {
   const id = runId || `dossier-institution-${slug(h.name)}`;
   const lines = [];
   if (h.face) lines.push({ label: h.face.label, value: <><a href={`#${slug(h.face.person)}`}>{h.face.person}</a>{h.face.rest && ` ${h.face.rest}`}</> });
@@ -75,8 +84,8 @@ function House({ h, form, runId = null }) {
   if (h.services) lines.push({ label: h.services.label, value: <Links names={h.services.names} /> });
   return (
     <Entry id={id} name={h.name} href={`#${id}`}
-      kind={h.kind} accent={form} todayStripe={h.stripe} keyed="var(--lk-inst-keyed)" word={h.status} lines={lines}
-      className={form === 'b' ? 'lk-inst--b' : undefined}>
+      kind={repeat ? null : h.kind} accent={form} todayStripe={h.stripe} keyed="var(--lk-inst-keyed)" word={h.status} lines={lines}
+      className={[form === 'b' && 'lk-inst--b', repeat && form === 'b' && 'lk-keyed-run'].filter(Boolean).join(' ') || undefined}>
       {h.about && <p>{h.about}</p>}
       {h.voice && (
         <Voice words={h.voice.quote} by={h.voice.by} dm={h.voice.dm} />
@@ -92,9 +101,11 @@ const FORM_NOTE = {
 };
 
 /** The Institutions page itself (the S2 composition's page; F3 draws form B, the device's default accent). */
-export function InstitutionsPage({ town, t, form, statuses }) {
+export function InstitutionsPage({ town, t, form, statuses, once = false }) {
   const roll = runIdsOf(t.houses);
   const fabric = t.fabric ? runIdsOf(t.fabric.houses, t.fabric.head) : [];
+  const rollRepeats = once ? repeatsOf(t.houses) : [];
+  const fabricRepeats = once && t.fabric ? repeatsOf(t.fabric.houses) : [];
   return (
     <LookPage main label={`${town.record.name}: Institutions`} className={`lk-inst lk-inst--${form}`}>
       <div className="lk-inst-head">
@@ -103,11 +114,11 @@ export function InstitutionsPage({ town, t, form, statuses }) {
         )}
         {t.pill && <InfoPill text={t.pill} />}
       </div>
-      <div className="lk-inst-roll">{t.houses.map((h, i) => <House key={i} h={h} form={form} runId={roll[i]} />)}</div>
+      <div className="lk-inst-roll">{t.houses.map((h, i) => <House key={i} h={h} form={form} runId={roll[i]} repeat={!!rollRepeats[i]} />)}</div>
       {t.fabric && (
         <>
           <GroupLabel>{t.fabric.head}</GroupLabel>
-          <div className="lk-inst-roll">{t.fabric.houses.map((h, i) => <House key={i} h={h} form={form} runId={fabric[i]} />)}</div>
+          <div className="lk-inst-roll">{t.fabric.houses.map((h, i) => <House key={i} h={h} form={form} runId={fabric[i]} repeat={!!fabricRepeats[i]} />)}</div>
         </>
       )}
     </LookPage>

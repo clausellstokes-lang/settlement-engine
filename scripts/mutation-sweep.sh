@@ -1935,6 +1935,13 @@ check_caught "look-f3/the list on Institutions takes its runs and the fabric's l
 perl -0pi -e 's/  if \(t > 0\) line \+= /  if (false) line += /' src/components/organic/samples/look/LookSectionList.jsx
 check_caught "look-f3/the line comes down to the heads at the foot of the page" src/components/organic/samples/look/LookSectionList.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R13 · the mark at the foot of the page: one pure function the page's script carries verbatim; laws (i) to (v) over made layouts"
 
+# 154. A RUN PRINTS ITS CATEGORY ONCE (SECTION LIST 3, unit 2, the sixteenth chair's, for the owner's veto, 2026-12-06).
+#      The F3 Institutions roll stops asking for it, so every house of a run prints its category again (the fabric's roll
+#      still once); tests/design/organicSectionList.test.jsx must red on R14.
+#      Measured in this checkout (DOSSIER-LOOK 8, 2026-12-06): see the manifest entry meta:look-f3-run-category-once.
+perl -0pi -e 's/const rollRepeats = once \? repeatsOf/const rollRepeats = false ? repeatsOf/' src/components/organic/samples/look/LookInstitutions.jsx
+check_caught "look-f3/a run prints its category once" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R14 · a run prints its category once: the first house of a run prints it, the houses after it none; nothing else moves"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done

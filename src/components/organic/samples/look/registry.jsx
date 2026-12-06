@@ -85,8 +85,9 @@ const F3_TABS = {
     name={ownRuns(nodeOf(TOWNS[townId].printed.overview.ownerTree, 'overview-identity-row'))[0]?.[0] || townId} />), names: null, sheets: ['look-people.css'] },
   // UNIT 7 (the chair, ruled (a), 2026-12-06): Institutions prints no head; where it holds four or more categories and twelve
   // or more houses, the list takes its category runs and the fabric's label. Form B, the device's default accent.
+  // SECTION LIST 3, unit 2 (the chair's, for the owner's veto): within a run only its first house prints the category (`once`).
   institutions: { group: 'systems', column: (townId) => { const t = institutionsOf(TOWNS[townId].printed.institutions.ownerTree);
-    return renderToStaticMarkup(<InstitutionsPage town={TOWNS[townId]} t={t} form="b" statuses={statusesOf(t)} />); }, names: null, sheets: ['look-institutions.css'] },
+    return renderToStaticMarkup(<InstitutionsPage town={TOWNS[townId]} t={t} form="b" statuses={statusesOf(t)} once />); }, names: null, sheets: ['look-institutions.css'] },
 };
 const f3 = (id, title, tab, townId, state) => {
   const t = F3_TABS[tab];

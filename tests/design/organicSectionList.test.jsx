@@ -25,6 +25,11 @@
  *     stays marked until a scroll by hand (wheel, touch, key)" -> "the pick is marked at once and stays marked while the page
  *     stands where the jump left it; the first scroll after returns the mark to the line". New: R13, the laws (i) to (v) on
  *     that function over made layouts (no geometry recorded from a browser; Chromium proves them once, tools/reach.cjs).
+ *  SECTION LIST 3, unit 2 (the chair's, for the owner's veto, 2026-12-06): A RUN PRINTS ITS CATEGORY ONCE on the F3
+ *     Institutions pages. R2 "Institutions' column is S2's form-B page byte for byte" -> "… less, within a roll, the category
+ *     word of each house whose category is the house above's (its element absent) and with the kit's run class on that
+ *     card, nothing else"; R12 "every card of a category run prints that category" -> "a run's first card prints it, no later
+ *     card of the run does". New: R14, the rule itself.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -44,6 +49,25 @@ const F3 = ['look-f3-economics-city', 'look-f3-economics-thorp', 'look-f3-econom
 const LISTED = ['look-f3-economics-city', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp', 'look-f3-people-city', 'look-f3-institutions-city'];
 /** The look page whose main page each F3 column is, byte for byte. */
 const SOURCE = { 'look-f3-economics-city': 'look-f2-economics-city', 'look-f3-economics-thorp': 'look-f2-economics-thorp', 'look-f3-economics-players-city': 'look-f2-economics-players-city', 'look-f3-overview-city': 'look-overview-city', 'look-f3-overview-thorp': 'look-overview-thorp', 'look-f3-people-city': 'look-people-city', 'look-f3-people-thorp': 'look-people-thorp', 'look-f3-institutions-city': 'look-institutions-city-b', 'look-f3-institutions-thorp': 'look-institutions-thorp-b' };
+
+/**
+ * SECTION LIST 3, unit 2: S2's form-B page as the F3 page prints it. Within a roll, a house whose category word (its margin
+ * key) is the house above's loses that word's element and takes the kit's run class (its body stays in its column);
+ * nothing else changes. Returns the page's markup and the count of words taken away.
+ */
+function onceOf(main) {
+  let taken = 0;
+  for (const roll of main.querySelectorAll('.lk-inst-roll')) {
+    let above = null;
+    for (const card of roll.querySelectorAll(':scope > section.lk-entry')) {
+      const key = card.querySelector(':scope > .lk-entry__key');
+      const word = key ? key.textContent : null;
+      if (word != null && word === above) { key.remove(); card.className = 'lk-entry lk-inst--b lk-keyed-run'; taken += 1; }
+      above = word;
+    }
+  }
+  return { html: main.outerHTML, taken };
+}
 
 /** The page's parts, read from its markup with a DOM (no script run). */
 function partsOf(id) {
@@ -141,7 +165,9 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
       expect(headsOf(column.innerHTML).map((h) => h.id)).toEqual(partsOf(id).heads.map((h) => h.id));
       expect(groupsOf(column.innerHTML).map((g) => g.id)).toEqual(partsOf(id).groups.map((g) => g.id));
       expect(runsOf(column.innerHTML).runs).toEqual(partsOf(id).runs);
-      const src = new JSDOM(page(SOURCE[id])).window.document.querySelector('.lk-ledger-page, [data-look-page="main"]').outerHTML;
+      const main = new JSDOM(page(SOURCE[id])).window.document.querySelector('.lk-ledger-page, [data-look-page="main"]');
+      // Institutions (SECTION LIST 3, unit 2): S2's form-B page less each repeated category word, and nothing else.
+      const src = id.startsWith('look-f3-institutions') ? onceOf(main).html : main.outerHTML;
       expect(column.innerHTML, `${id}: the column is not ${SOURCE[id]}'s page`).toBe(src);
     }
   });
@@ -440,17 +466,22 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
 
   it('R12 · Institutions lists its category runs in page order, then the fabric\'s own label; nothing new in the body; four categories and twelve houses', () => {
     const { doc, column, entries, runs } = partsOf('look-f3-institutions-city');
-    // Each entry lands on the first card of its run; every card of a category run prints that category, in one run.
+    // Each entry lands on the first card of its run; every card of a category run is of that category (its word as S2's
+    // form-B page prints it on every card), in one run; the run's first card prints the word, no later card does (unit 2).
     const cards = [...column.querySelectorAll('section.lk-entry')];
+    const kinds = [...new JSDOM(page('look-institutions-city-b')).window.document.querySelectorAll('[data-look-page="main"] section.lk-entry')].map((c) => c.querySelector('.lk-entry__key').textContent);
+    expect(kinds).toHaveLength(cards.length);
     const start = new Set(runs.map((r) => r.id));
     let cur = null;
     const seen = new Set();
-    for (const c of cards) {
+    cards.forEach((c, i) => {
       if (start.has(c.id)) { cur = runs.find((r) => r.id === c.id); expect(seen.has(cur.words), `${cur.words} has two runs`).toBe(false); seen.add(cur.words); }
       const inFabric = cur.words === 'The fabric of the place';
-      if (!inFabric) expect(c.querySelector('.lk-entry__key').textContent, c.id).toBe(cur.words);
-      else expect(c.closest('.lk-inst-roll').previousElementSibling.textContent).toBe('The fabric of the place');
-    }
+      if (!inFabric) {
+        expect(kinds[i], c.id).toBe(cur.words);
+        expect(c.querySelector('.lk-entry__key')?.textContent ?? null, c.id).toBe(c.id === cur.id ? cur.words : null);
+      } else expect(c.closest('.lk-inst-roll').previousElementSibling.textContent).toBe('The fabric of the place');
+    });
     expect(entries.map((e) => e.href)).toEqual(runs.map((r) => `#${r.id}`));
     expect(cards[0].id).toBe(runs[0].id);
     // Nothing new printed in the body: the column is the S2 form-B page byte for byte (R2), and no head was added.
@@ -460,5 +491,55 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     expect(doc.querySelectorAll('nav.lk-f3-list a').length).toBe(11);
     // The thorp: four categories, six houses: no list.
     expect(partsOf('look-f3-institutions-thorp').doc.querySelectorAll('nav.lk-f3-list, .lk-f3-jump').length).toBe(0);
+  });
+
+  it('R14 · a run prints its category once: the first house of a run prints it, the houses after it none; nothing else moves', () => {
+    const COUNTS = {}; // houses, category words printed, words taken away
+    for (const town of ['city', 'thorp']) {
+      const { doc, column, entries } = partsOf(`look-f3-institutions-${town}`);
+      const s2 = new JSDOM(page(`look-institutions-${town}-b`)).window.document.querySelector('[data-look-page="main"]');
+      const was = [...s2.querySelectorAll('section.lk-entry')];
+      const now = [...column.querySelectorAll('section.lk-entry')];
+      expect(now.map((c) => c.id), town).toEqual(was.map((c) => c.id));
+      // Every card: its text is S2's less its category word where the house above, in the same roll, prints the same word.
+      let printed = 0, taken = 0;
+      now.forEach((c, i) => {
+        const above = i > 0 && was[i - 1].parentElement === was[i].parentElement ? was[i - 1].querySelector('.lk-entry__key').textContent : null;
+        const word = was[i].querySelector('.lk-entry__key').textContent;
+        const key = c.querySelectorAll('.lk-entry__key');
+        if (word === above) {
+          taken += 1;
+          expect(key.length, `${town} ${c.id}: the repeated word is absent, not hidden`).toBe(0);
+          expect(c.textContent, c.id).toBe(was[i].textContent.slice(word.length));
+          expect(c.className, c.id).toBe('lk-entry lk-inst--b lk-keyed-run'); // its body held in its column (below)
+        } else {
+          printed += 1;
+          expect([key.length, key[0].textContent, c.textContent, c.className], c.id).toEqual([1, word, was[i].textContent, was[i].className]);
+        }
+      });
+      COUNTS[town] = [now.length, printed, taken];
+      // Every category S2 printed is printed once per run: the words, read in page order, are S2's with each run said once.
+      const runsOf2 = (cards) => cards.map((c, i) => [c.parentElement, c.querySelector('.lk-entry__key')?.textContent]).filter(([p, w], i, a) => w != null && !(i > 0 && a[i - 1][0] === p && a[i - 1][1] === w)).map(([, w]) => w);
+      expect([...column.querySelectorAll('.lk-entry__key')].map((k) => k.textContent), town).toEqual(runsOf2(was));
+      // Nothing else in the body: the column is S2's page less those words (R2's law, by the same transformation).
+      expect(onceOf(s2).taken, town).toBe(taken);
+      expect(column.querySelectorAll('[hidden], [style*="display"]').length, town).toBe(0);
+      // The list's entries and their addresses are what S2's own page gives (R12), word for word.
+      expect(entries.map((e) => [e.href, e.words]), town).toEqual(entriesOf(s2.outerHTML).length >= LIST_MIN ? entriesOf(s2.outerHTML).map((r) => [`#${r.id}`, r.words]) : []);
+      expect(doc.querySelectorAll('[id^="dossier-institution-"], [id^="institutions-run-"]').length, town).toBe(now.length);
+    }
+    expect(COUNTS).toEqual({ city: [73, 11, 62], thorp: [6, 4, 2] });
+    // S2's pages A, B and C stay as the owner saw them: every house prints its category (the margin word, or run in).
+    for (const town of ['city', 'thorp']) for (const f of ['a', 'b', 'c']) {
+      const cards = [...new JSDOM(page(`look-institutions-${town}-${f}`)).window.document.querySelectorAll('[data-look-page="main"] section.lk-entry')];
+      expect(cards.filter((c) => c.querySelector('.lk-entry__key, .lk-entry__parts')).length, `${town} ${f}`).toBe(town === 'city' ? 73 : 6);
+    }
+    // On a desk the body stands where it stood: the kit pads a run's card by the margin key's column and its gap, in the
+    // same container query that sets the keyed card's grid (organicDevices.css; neither sheet is touched by this unit).
+    const kit = readFileSync(resolve(process.cwd(), 'src/styles/organicDevices.css'), 'utf-8');
+    const at = kit.indexOf('@container lkpage (min-width: 44rem) {');
+    const q = kit.slice(at, kit.indexOf('}\n}', at) + 3); // the first such query, whole: the entry's
+    expect(q).toContain('.lk-entry--keyed { display: grid; grid-template-columns: var(--lk-key) minmax(0, 1fr); column-gap: 1.25rem; }');
+    expect(q).toContain('.lk-keyed-run { padding-left: calc(var(--lk-key) + 1.25rem); }');
   });
 });

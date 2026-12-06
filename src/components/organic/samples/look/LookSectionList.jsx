@@ -284,7 +284,7 @@ export function F3Note({ townId, state, name, tab, heads, groups = 0, runs = nul
       <SampleNote title={`F3 · the section list (second cut) · ${tab} · ${name} (${townId}) · the owner’s page · a sample, unrouted`}>
         <p>{byRuns
           ? `This tab prints no section head; its ${runs.houses} houses run by category (${runs.categories} categories) and then stand under one group label, so the list takes the category words, exactly as the cards print them, in the page's order, and the group label last: at desk width in the sheet's left margin, pinned under the site's header; narrower, one row labelled “${JUMP_LABEL}” at the head of the tab. Each entry jumps to the first house of its run, which carries the run's address; nothing new is printed in the body; the current entry is in the names' ink, bold. Accent form B.`
-          : `This tab prints no section head; its ${n(runs.houses, 'house')} in ${n(runs.categories, 'category')} are fewer than twelve, so it prints no list and no row. Accent form B.`} The dossier's bar is not pinned, as on the live page.</p>
+          : `This tab prints no section head; its ${n(runs.houses, 'house')} in ${n(runs.categories, 'category')} are fewer than twelve, so it prints no list and no row. Accent form B.`} Within a run only its first house prints the category word; the houses after it print none. The dossier's bar is not pinned, as on the live page.</p>
       </SampleNote>
     );
   }
