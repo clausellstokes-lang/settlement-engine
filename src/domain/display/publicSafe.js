@@ -357,6 +357,14 @@ export function hiddenPowerNamesOf(settlement) {
 }
 
 /**
+ * A REFERENCE TO A POWER read as a name is (SERVER-VEIL 3, B0): a conflict's party, a stake's `factionId`, an event's target,
+ * by the estate's one reader of a power's name, so a reference compares with a name read the same way (217 reads it by
+ * `_gallery_power_name` alike).
+ * @param {unknown} ref @returns {string}
+ */
+const powerRefName = (ref) => factionDisplayNameOf({ faction: ref });
+
+/**
  * The ids of the record's veiled faces: a house record stamped true or not stamped.
  * @param {Record<string, unknown>} settlement @returns {string[]}
  */
@@ -473,8 +481,8 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
   return chronicle.map((entry, i) => {
     const ev = isPlainRow(raws[i]) && isPlainRow(raws[i].event) ? /** @type {Record<string, unknown>} */ (raws[i].event) : null;
-    const target = ev && typeof ev.type === 'string' && POWER_EVENT_TYPES.includes(ev.type) && typeof ev.targetId === 'string' && !publicNames.has(ev.targetId)
-      ? ev.targetId : null;
+    const ref = ev && typeof ev.type === 'string' && POWER_EVENT_TYPES.includes(ev.type) ? powerRefName(ev.targetId) : ''; // B0: the target read as a name is
+    const target = ref && !publicNames.has(ref) ? ref : null;
     const forms = target === null ? global : maskForms([...hidden, target]);
     return forms.length ? maskHiddenNames(entry, forms) : entry;
   });
@@ -519,13 +527,13 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   }
   if (!hiddenNames.length) return pub;
   /** @param {unknown[]} list a conflicts array of the public JSON (the caller checked Array.isArray) */
-  const dropConflicts = (list) => list.filter((c) => !(isRow(c) && Array.isArray(c.parties) && c.parties.some((p) => hidden.has(p))));
+  const dropConflicts = (list) => list.filter((c) => !(isRow(c) && Array.isArray(c.parties) && c.parties.some((p) => hidden.has(powerRefName(p)))));
   if (Array.isArray(pub.conflicts)) pub.conflicts = dropConflicts(pub.conflicts);
   if (isRow(ps) && Array.isArray(ps.conflicts)) ps.conflicts = dropConflicts(ps.conflicts);
   /** @param {unknown} entry a stress entry of the public JSON (`isRow` below refuses any other shape) */
   const dropStakes = (entry) => {
     if (!(isRow(entry) && isRow(entry.cast) && Array.isArray(entry.cast.stakes))) return entry;
-    return { ...entry, cast: { ...entry.cast, stakes: entry.cast.stakes.filter((st) => !(isRow(st) && hidden.has(st.factionId))) } };
+    return { ...entry, cast: { ...entry.cast, stakes: entry.cast.stakes.filter((st) => !(isRow(st) && hidden.has(powerRefName(st.factionId)))) } };
   };
   for (const key of ['stress', 'stressors']) {
     if (Array.isArray(pub[key])) pub[key] = pub[key].map(dropStakes);

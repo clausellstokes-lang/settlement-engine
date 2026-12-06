@@ -304,4 +304,53 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       }
     }
   });
+
+  /**
+   * SERVER-VEIL 3, B0: a town whose references to its powers are stored as its rows are (a hidden power and a shown one
+   * stored padded, a hidden power named by a number): its conflicts at both homes, its crisis's stakes and its log.
+   */
+  const REFS = () => ({
+    name: 'Refby', tier: 'town',
+    powerStructure: {
+      factions: [
+        { faction: 'Town Council', category: 'civic', power: 60, isGoverning: true, desc: 'The council keeps the peace.' },
+        { faction: '\u00a0Black Hand ', category: 'criminal', power: 20, hidden: true },
+        { faction: 'Mill Guild ', category: 'economic', power: 15 },
+        { faction: 1234.5, power: 5, hidden: true },
+      ],
+      conflicts: [{ parties: ['\u00a0Black Hand ', 'Town Council'], issue: 'tolls' }, { parties: ['Mill Guild ', 'Town Council'], issue: 'grain' }],
+    },
+    conflicts: [{ parties: ['Town Council', '\u00a0Black Hand '], issue: 'docks' }, { parties: [1234.5, 'Mill Guild '], issue: 'debt' }, { parties: ['Mill Guild ', 'Town Council'], issue: 'flour' }],
+    stress: { type: 'infiltrated', cast: { stakes: [{ factionId: '\u00a0Black Hand ', want: 'cover' }, { factionId: 'Mill Guild ', want: 'grain' }, { factionId: 1234.5, want: 'coin' }] } },
+    stressors: [{ type: 'siege', cast: { stakes: [{ factionId: 'Mill Guild ', want: 'bread' }, { factionId: 'Black Hand\u3000', want: 'walls' }] } }],
+  });
+  const REFS_LOG = [
+    { id: 'f1', appliedAt: NOW, narrativeSummary: 'Mill Guild recovered.', event: { id: 'f1', type: 'RESTORE_FACTION', targetId: 'Mill Guild ' } },
+    { id: 'f2', appliedAt: NOW, narrativeSummary: 'Black Hand was impaired.', event: { id: 'f2', type: 'IMPAIR_FACTION', targetId: '\u00a0Black Hand ' } },
+    { id: 'f3', appliedAt: NOW, narrativeSummary: 'Power 77 fell.', event: { id: 'f3', type: 'IMPAIR_FACTION', targetId: 77 } },
+  ];
+
+  it('A REFERENCE IS READ AS A NAME IS (B0): a conflict or a stake naming a hidden power leaves, and a shown power\'s line stays, as its row is stored; the client twin alike', async () => {
+    const pick = (e) => JSON.parse(JSON.stringify({ id: e.id, appliedAt: e.appliedAt, narrativeSummary: e.narrativeSummary, cause: e.cause, event: e.event && { id: e.event.id, type: e.event.type, cause: e.event.cause } }));
+    const town = REFS();
+    const served = await head.roads(town, REFS_LOG);
+    expect(hiddenPowerNamesOf(town).sort(), 'anchored: the hidden names, by the one reader').toEqual(['1234.5', 'Black Hand']);
+    for (const [road, rec] of [['gallery', served.gallery.data], ['member', served.member.settlement], ['link', served.link.dossier]]) {
+      expect(rec.conflicts.map((c) => c.issue), `${road}: the conflicts`).toEqual(['flour']);
+      expect(rec.powerStructure.conflicts.map((c) => c.issue), `${road}: the powers' conflicts`).toEqual(['grain']);
+      expect(rec.stress.cast.stakes.map((s) => s.want), `${road}: the crisis's stakes`).toEqual(['grain']);
+      expect(rec.stressors[0].cast.stakes.map((s) => s.want), `${road}: the crises' stakes`).toEqual(['bread']);
+    }
+    for (const chronicle of [served.gallery.chronicle, served.member.chronicle]) {
+      expect(chronicle.map((e) => e.narrativeSummary), 'the log: a shown power\'s line stays; a target no shown power names is masked')
+        .toEqual(['Mill Guild recovered.', `${MASK} was impaired.`, `Power ${MASK} fell.`]);
+    }
+    expect(JSON.parse(JSON.stringify(toPublicSafe(town))), 'the client\'s twin of the record').toEqual(served.gallery.data);
+    expect(maskChronicleHiddenNames(REFS_LOG.map(pick), town, REFS_LOG), 'the client\'s twin of the log').toEqual(served.gallery.chronicle.map(pick));
+    for (const road of ['gallery', 'member', 'link']) {
+      const page = atRestOfRoad(road, served[road]);
+      expect(stringsOf(page).filter((t) => anyCase(t, 'Black Hand')), `the page on the ${road} road`).toEqual([]);
+      expect(JSON.stringify(page), `anchored: the page on the ${road} road shows the shown power`).toContain('Mill Guild');
+    }
+  });
 });

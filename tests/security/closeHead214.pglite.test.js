@@ -143,9 +143,10 @@ async function bootWithTown(through) {
 
 it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the tie-role carry', () => {
   expect(HEAD, '214 on disk').toBeTruthy();
-  // SERVER-VEIL (217): the sanitizer's net-current definer is 217, which re-states 214's body with exactly three lines of
+  // SERVER-VEIL (217): the sanitizer's net-current definer is 217, which re-states 214's body with exactly these lines of
   // its root changed (the hidden names by 216's helper, a row dropped by its name by the one rule (SERVER-VEIL 2), each leaf
-  // by the any-case text mask); every other line is 214's
+  // by the any-case text mask; SERVER-VEIL 3 (B0): a conflict's party and a stake's power read by the same rule); every
+  // other line is 214's
   const sanitizerOf = (f) => (/^create or replace function public\._gallery_sanitize_public_json\([\s\S]*?^\$\$;/m.exec(readFileSync(join(MIGRATIONS_DIR, f), 'utf8')) || [''])[0].split('\n');
   const RESTATER = files.find((f) => f.startsWith('217_'));
   expect(lastDefiner('_gallery_sanitize_public_json')).toBe(RESTATER);
@@ -158,10 +159,16 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     '-- name by _gallery_power_name; an empty name masks nothing), so the record and the log mask the same names',
     'hidden_names := public._gallery_hidden_power_names(value);',
     "or public._gallery_power_name(f) = any(hidden_names)), false))); -- 217 (SERVER-VEIL 2): a row's name by the one rule",
+    "-- SERVER-VEIL 3 (B0): a party is read as a power's name is (_gallery_power_name)",
+    "and exists (select 1 from jsonb_array_elements(c -> 'parties') as p(party)",
+    "where public._gallery_power_name(jsonb_build_object('faction', p.party)) = any(hidden_names)), false)));",
+    "-- SERVER-VEIL 3 (B0): a stake's power is read as a power's name is (_gallery_power_name)",
+    "where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)));",
+    "where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)))",
     '-- 217 (SERVER-VEIL): each name in ANY LETTER CASE, by the one text mask (_gallery_mask_text)',
     'masked := public._gallery_mask_text(leaf_text, hidden_names);',
   ]);
-  expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the three changes' old lines").toBe(13);
+  expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the changes' old lines").toBe(17);
   expect(kept.length).toBe(at217.length - added.length);
   expect(lastDefiner('_gallery_carry_tie_role')).toBe(HEAD);
   // master's 204 stands byte for byte under its own number

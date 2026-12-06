@@ -9,6 +9,10 @@
 --     reader's (src/domain/factionRefs.js :: factionDisplayNameOf): the row's `faction` trimmed, and where that is empty its
 --     `name` trimmed (a save of the old shape keys its roster `name`); a finite number reads as its text; anything else is
 --     no name; an empty name masks nothing. On the record and in the log alike.
+--   (B0; SERVER-VEIL 3, the chair's ruling) A REFERENCE IS READ AS A NAME IS: wherever a pass compares a reference to a
+--     power with a power's name (a conflict's party to drop the conflict, a stake's `factionId` to drop the stake, a power
+--     event's `targetId` to keep a public power's line or to mask the target), the reference is read by the same rule as
+--     the name before it is compared, on the record and in the log alike.
 --   THE TRIM is JavaScript's String.prototype.trim, every character it strips, by an explicit list (never the database's
 --     default trim): U+0009..U+000D, U+0020, U+00A0, U+1680, U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000,
 --     U+FEFF, at either end; a character inside a name is kept.
@@ -28,13 +32,15 @@
 --   (2b) public._gallery_power_name(jsonb): a power row's name by the rule above (factionDisplayNameOf's twin). NEW.
 --   (3) public._gallery_hidden_power_names(jsonb): 216's body but for the name it reads: (2b).
 --   (4) public._gallery_mask_strings(jsonb, text[]): 216's body but for its one mask line, now (2).
---   (5) public._gallery_public_chronicle_json(jsonb, jsonb): 216's body but for the public powers' names it reads: (2b).
+--   (5) public._gallery_public_chronicle_json(jsonb, jsonb): 216's body but for the public powers' names it reads: (2b),
+--       and the event's target it compares and masks: (2b) of the target (B0).
 --   (6) public._gallery_sanitize_public_json: 214's body (the net-current) but for three lines of its root: the hidden
---       names are (3)'s, the hidden name a row is dropped by is (2b)'s, and each string leaf is masked by (2).
+--       names are (3)'s, the hidden name a row is dropped by is (2b)'s, and each string leaf is masked by (2); and (B0)
+--       the reference a conflict's party and a stake's power are compared by: (2b) of the reference.
 --   (1) to (5) are closed to every client role (they run inside SECURITY DEFINER readers); (6) keeps 214's posture.
 --   The client twin: src/domain/display/publicSafe.js :: CASE_FOLD, foldCase, maskText, hiddenPowerNamesOf,
 --   maskChronicleHiddenNames, publicVeilPass (the same table, the same order, the same phrase), each power's name by
---   src/domain/factionRefs.js :: factionDisplayNameOf.
+--   src/domain/factionRefs.js :: factionDisplayNameOf, and each reference to a power by the same (powerRefName).
 -- NOTHING ELSE: no table, column, policy, row or stored data; every reader of the sanitizer and the log's
 --   projection stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -331,11 +337,14 @@ begin
   return coalesce((
     select jsonb_agg(public._gallery_mask_strings(public._gallery_chronicle_entry(elem.value),
              case when (elem.value #>> '{event,type}') = any(power_types)
-                       and jsonb_typeof(elem.value #> '{event,targetId}') = 'string'
-                       and not ((elem.value #>> '{event,targetId}') = any(public_names))
-                  then public._gallery_mask_forms(hidden_names || (elem.value #>> '{event,targetId}'))
+                       and ref.nm <> ''
+                       and not (ref.nm = any(public_names))
+                  then public._gallery_mask_forms(hidden_names || ref.nm)
                   else global_forms end) order by elem.ord)
       from jsonb_array_elements(entries) with ordinality as elem(value, ord)
+           -- SERVER-VEIL 3 (B0): the event's target is read as a power's name is (_gallery_power_name)
+           cross join lateral (values (public._gallery_power_name(jsonb_build_object('faction', elem.value #> '{event,targetId}'))))
+             as ref(nm)
      where elem.ord > jsonb_array_length(entries) - 50
        and jsonb_typeof(elem.value) = 'object'
   ), '[]'::jsonb);
@@ -621,8 +630,9 @@ begin
                 from jsonb_array_elements(out #> string_to_array(key, '.')) with ordinality as t(c, ord)
                where not coalesce(jsonb_typeof(c) = 'object'
                           and jsonb_typeof(c -> 'parties') = 'array'
-                          and exists (select 1 from jsonb_array_elements_text(c -> 'parties') as p(party)
-                                       where p.party = any(hidden_names)), false)));
+                          -- SERVER-VEIL 3 (B0): a party is read as a power's name is (_gallery_power_name)
+                          and exists (select 1 from jsonb_array_elements(c -> 'parties') as p(party)
+                                       where public._gallery_power_name(jsonb_build_object('faction', p.party)) = any(hidden_names)), false)));
           end if;
         end loop;
         -- the crisis cast's stakes naming a hidden power, at both stress homes (one entry, or an array)
@@ -631,7 +641,8 @@ begin
             out := jsonb_set(out, array[key, 'cast', 'stakes'], (
               select coalesce(jsonb_agg(st order by ord), '[]'::jsonb)
                 from jsonb_array_elements(out -> key -> 'cast' -> 'stakes') with ordinality as t(st, ord)
-               where not coalesce(jsonb_typeof(st) = 'object' and (st ->> 'factionId') = any(hidden_names), false)));
+               -- SERVER-VEIL 3 (B0): a stake's power is read as a power's name is (_gallery_power_name)
+               where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)));
           elsif jsonb_typeof(out -> key) = 'array' then
             out := jsonb_set(out, array[key], (
               select coalesce(jsonb_agg(
@@ -639,7 +650,7 @@ begin
                          jsonb_set(e, '{cast,stakes}', (
                            select coalesce(jsonb_agg(st order by so), '[]'::jsonb)
                              from jsonb_array_elements(e -> 'cast' -> 'stakes') with ordinality as s2(st, so)
-                            where not coalesce(jsonb_typeof(st) = 'object' and (st ->> 'factionId') = any(hidden_names), false)))
+                            where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)))
                        else e end
                        order by eo), '[]'::jsonb)
                 from jsonb_array_elements(out -> key) with ordinality as t(e, eo)));
