@@ -601,3 +601,64 @@ seat's LOCAL PGlite chains, in this container (4 cores), never of the live site.
 
   The visitor's calls of the two import readers return nothing (a signed-in premium caller only) and are left out. The map and its
   import read no tile row: their move at 64 is the sanitizer's own mask on the hiding members (unit L leaves that body as it is).
+
+## UNIT L1, THE CURE: BUILT a8ed2e4f5 (CONFIRMED by execution here unless marked; written 2026-12-06 22:38 UTC)
+THE STRUCTURE, in 217 (7) in place; no other function moves, no ACL moves, no function added:
+1. the tile rows read the record's hidden names in a fenced lateral (`offset 0`): one evaluation per row, never once per column;
+2. only where a power row is stamped hidden (`factions @> [{"hidden": true}]`, the helper's own test): a record that hides
+   nothing reads no names and calls no mask (`case when cardinality(names) = 0 then the column else the mask`);
+3. the tile rows are a plain SQL function (no SECURITY DEFINER, no SET clause; every name schema-qualified), so the planner
+   inlines the body into each reader's query: the dossier's read computes its one row, the creator's works the rows the reader
+   keeps, the owner's list the rows it returns;
+4. still closed to every client role (the same revoke; ACL unchanged); it runs only inside the definer readers, as their owner;
+5. THE LISTING (named, for the chair): list_gallery_dossiers counts every row its filters keep (a window) before it pages, so it
+   masks each FILTERED row that hides a power, not only the rows it returns. Bounding it to the returned page means re-creating
+   that reader, which would pin its search path: the lint's ledger (migrationSearchPathPin, POST_CONVENTION_BARE) records that
+   pin as an owner-gated posture change. Not done.
+
+| proof | result |
+|---|---|
+| the structure test, NEW `tests/security/servedReadCost.pglite.test.js` (manifest: `pglite-executed`) | red on the parent b76253a2a5 4 of 4 (a plain dossier at 8 public rows: 72 mask calls; a hiding dossier: 72 names calls), green 4 of 4 |
+| plants (each restored, sha256 equal) | the names fence out: 3 of 4 red; the tile rows a definer again (not inlined): 3 of 4; the hidden test out: 3 of 4 |
+| calls, one read (structure.mjs, 6 plain + 6 hiding public rows) | plain dossier: 0 masks, 1 names; hiding dossier: its own row's masks, names 3 or fewer; party link plain: 0 masks; creator's works keeping 1: 9 masks; owner's list: 9 per hiding row returned; listing: 9 per hiding filtered row |
+| functions (both chains, md5 of prosrc; 216 / b76253a2a5 / this) | 423 / 427 / 427, none added or gone; ONE moves: `_gallery_public_tile_rows()` e9dda7ec87f0bdf9f79f9200436b0889 -> 61456f6c6ba781a234a9f86ee4b7d2ff, prosecdef true -> false, proconfig `{"search_path=public, pg_temp"}` -> none; no ACL moves (hosted and no-defaults chains alike) |
+
+## L0, THE MEDIANS (median of 21 after 3 warm reads, ms; `roads.mjs median`; 216 and b76253a2a5's 217; CONFIRMED as run; the four
+runs shared this container's four cores with each other and with a push hook's checks, so read the ratios, not the figures)
+
+| road | role | 216 @64 | 217 @64 | ratio | 216 @570 | 217 @570 | ratio |
+|---|---|---|---|---|---|---|---|
+| tile_rows(definer) | postgres | 691 | 1592 | 2.30 | 6131 | 14624.4 | 2.39 |
+| dossier.plain | anon | 742 | 2309 | 3.11 | 5916 | 15981.7 | 2.70 |
+| dossier.plain | authenticated | 693 | 2248 | 3.25 | 5918 | 10813.8 | 1.83 |
+| dossier.hiding | anon | 945 | 2423 | 2.56 | 6521 | 10196.6 | 1.56 |
+| dossier.hiding | authenticated | 1074 | 2130 | 1.98 | 6598 | 10440.6 | 1.58 |
+| link.plain | anon | 185 | 126 | 0.68 | 192 | 107 | 0.56 |
+| link.plain | authenticated | 207 | 126 | 0.61 | 182 | 103 | 0.57 |
+| link.hiding | anon | 218 | 244 | 1.12 | 216 | 158.9 | 0.74 |
+| link.hiding | authenticated | 246 | 258 | 1.05 | 216 | 162.6 | 0.75 |
+| listing | anon | 898 | 1968 | 2.19 | 5321 | (not run) | - |
+| listing | authenticated | 838 | 2020 | 2.41 | 4218 | (not run) | - |
+| more_by_creator | anon | 946 | 1623 | 1.72 | 3991 | (not run) | - |
+| more_by_creator | authenticated | 818 | 2280 | 2.79 | 4271 | (not run) | - |
+| list_mine | anon | 861 | 2154 | 2.50 | 4001 | (not run) | - |
+| list_mine | authenticated | 777 | 2184 | 2.81 | 4213 | (not run) | - |
+| map | anon | 2192 | 3664 | 1.67 | 927 | (not run) | - |
+| map | authenticated | 2257 | 3374 | 1.49 | 1097 | (not run) | - |
+| import_map | authenticated | 2002 | 3473 | 1.73 | 979 | (not run) | - |
+| import_dossier.plain | authenticated | 61 | 92 | 1.51 | 59 | (not run) | - |
+| import_dossier.hiding | authenticated | 93 | 159 | 1.71 | 72 | (not run) | - |
+
+The chain through b76253a2a5's 217 at 570 rows was stopped by the platform's background limit after 9 of its 23 roads.
+
+## SERVER-VEIL 6 STOPS HERE, AT ITS CONTEXT LINE (written 2026-12-06 22:38 UTC). LEFT, exactly:
+1. PROOF (2), the table after the cure: `roads.mjs median` from this tree at 64 and 570 (and the 570 run of b76253a2a5's 217
+   above, its 14 roads left). No ratio after the cure is recorded.
+2. PROOF (1), byte identity: `roads.mjs hash` of the lane's 240 and the reader-shape 570 through b76253a2a5's 217 (a detached
+   worktree) and through this tree, the per-record roads in slices (`<rows>` as `a:b`) and the set readers at full size
+   (`SKIP_PER=1`), compared line for line. STARTED, NOT READ: no count is recorded.
+3. PROOF (5): `tests/security` whole on a8ed2e4f5 STARTED, NOT READ; `tests/lint` whole NOT RUN; eslint on the touched files: clean.
+4. UNIT K, NOT STARTED.
+5. FOR THE CHAIR: the listing masks each filtered row that hides a power (point 5 above): bounding it to the page re-creates
+   list_gallery_dossiers and pins its path (owner-gated by the lint's ledger). The tile rows' definer bit is dropped (closed to
+   clients as before; it runs inside the definer readers as their owner): a posture attribute moves, no ACL.
