@@ -1571,3 +1571,65 @@ background of what the text is in front of".
 - **A LESSON, REPEATED.** Reading a seat's closing event costs about 6,000 tokens of record around a two-line message.
   The watcher and the seat's state file come first; the event is read only when a closing message is owed and no file
   holds it.
+
+### The eighth round, the ties read; the server's builder seated early; two seats ruled (10:47 UTC on 2026-12-06)
+
+- **W-71 R12 (READER CLOSE 8 at 77f08198e1): STANDS.** The ties' guard (VEIL-CURE 2, step 8b) holds on every road of
+  the release line the reader walked: the text of a tie with a veiled end prints 0 times in the records (the gallery
+  share, the party link, the map's member page, the brief, the screen's players' side, the export, the Player Book),
+  on the pages walked whole and in the books painted; the cards of such ties keep the two names, the kind and a role
+  line with the veiled end's role dropped, with no dangling mark. FOR THE OWNER'S DEPLOY ORDER, from the reader's (d):
+  on the served roads (the gallery share, the party link, the map's member page) the release's guarantee rests on the
+  server's pass of migration 214; on the roads cut from the owner's own record (the files) it rests on the client
+  twin. Neither carries it alone: the migrations and the client go together, the migrations no later. This is the rule
+  already kept, now measured.
+- **R13 ORDERED of the same reader: THE MIGRATIONS AHEAD OF THE CLIENT.** If the owner applied the release's
+  migrations (205 to 216) while production's client stays as it is: what closes, what stays open, what could break.
+  By reading each migration against production's tree, and by rendering production's client on the chain at its head
+  beside production's head. It is a read for the owner's decision; applying anything is his alone (rule 17).
+- **THE BUILDER SERVER-VEIL IS SEATED, EARLIER THAN PLANNED** (branch `lane/server-veil-2026-12-06`, cut from the
+  fourth join at 6a1029bdb3). The plan was to seat it after step 9. Only one of its units (the served shares) reads
+  the figures lane's amend; the others do not, and waiting cost hours for nothing. RULED: units 1, 2, 4 and 5 now;
+  unit 3 waits for the chair's message naming the join's tip after step 9, and the seat then merges that tip plainly.
+  One migration file, number 217, holds units 2 and 4 now and unit 3 later. Unit 1 is BUILT at 8de4200155: the
+  standing guards read the players' record as the server serves it (a helper over the tree's own chain, read back as
+  anon on three roads), 21 of 21 green there; the case file is red 2 of 3 on the served road, not vacuously, which is
+  unit 2's red as ruled. Its plants are in its STATE.
+- **ONE-NAME-LIVE (e510c3b680; the cure ec172efbe3, a seed-loop fix f8c01cac7d): ACCEPTED AS BUILT, ONE MEASUREMENT
+  OWED BEFORE IT JOINS.** The owner's order (a person's own card does not print the name again under the quote) is
+  carried to the live page on People, the session view and the PDF; anyone else's quote keeps its byline. Measured by
+  the seat: every quote on a person's card is the card's own person's (People 160, session 97, the PDF 127), so on
+  those cards the byline is gone whole. THE SEAT'S FINDING, RULED: the byline also carried a role ("the senior
+  craft-guild master"), and on 107 of the 160 People cards that phrase is printed nowhere else on the card's face (92
+  not even in the opened fold); the session view 1 of 97; the PDF 0 of 127. Where the card has a house, its head
+  prints the house and the house's honorific ("Guildmaster", "Captain", "Mine-Master"), which says the office in the
+  card's own words; the look's card, which the owner has seen twice, prints no more than that. So the byline's role is
+  a second saying and goes with the name. OWED, before the lane joins: for each of the 22 roles the seat tabled, what
+  the card's head prints; a role whose office the head does not say in any words comes back to the chair, which then
+  rules where it prints. The one session card whose office differs from the card's own word (a "mine captain" whose
+  card prints "Elder") is a row of its own, later. Told to the owner, being words that leave a page.
+  The seat is past its context line and gets no further message; a successor is seated only for that measurement.
+- **SITE-DEFECTS A2 (45cb26627f): ACCEPTED AS BUILT, ONE SMALL AMEND.** Accepted: each address has its own tab title
+  (three units: the routes, Account by section, the error box); the focus mark on the sign-up pickers; the rewritten
+  tests. ITS TWO STOPS ACCEPTED AS MEASURED: no description is written for a page search engines are told not to
+  index (every indexable address already has its own; ten more would cost about 1.2 KB of first paint for no reader);
+  the account menu's "Manage subscription & credits" stays (a paid account lands where its subscription is managed).
+  The free plan's two names are not this lane's and go to the Pricing wave. THE AMEND: the rule was that a tab's
+  title takes the page's heading, and on the sign-in page the heading is a greeting ("Welcome back"), which in a tab,
+  a history list or a bookmark names nothing. There the title names the function: "Sign in". The heading is not
+  touched. Closing word `SITE-DEFECTS A2 CLOSED <sha>`.
+  For the owner's list from this lane: the tab titles (the table in its STATE; "/create" is titled "Create a
+  settlement", and follows the page's heading if he takes the Create sample's "Forge a settlement"); the first-paint
+  figures it names against the stored ceilings (raw 1,219,330 against 1,175,492; gzip 390,138 against 373,999;
+  Brotli 327,130 against 313,994), for his signing with the others; `src/App.jsx` stands at 598 of its 600 counted
+  lines, so the join has two lines of room there. Named on its base too, for the join's lists: two reds in
+  `tests/docs/architectureFreshness.test.js` (the written count of migrations is one behind the folder). That count
+  is refreshed once, after 217.
+- **THE LOOK (DOSSIER-LOOK 7 at 16817829f1).** Built since the last round: "Inbound" and "Outbound" without a colon
+  (9e03707f60); the section list on Institutions with its category runs and the fabric's label last (unit 7). The
+  reach line is being built under its two laws; closing word `SECTION LIST 3 <sha>`.
+- **WAITING, at this writing**: the figures lane's amend (1e9f0ff111, no closing word yet); the walkers' debts
+  (00b38d455f, the cure in code being built); the join's part E on the step 8b tree (6a1029bdb3); SITE-DEFECTS B2
+  (6b06d90152).
+- **STILL WITH THE OWNER, unanswered**: the wash's strength (50, 62 or 70); the five samples and their words; the
+  look as shown; the four facts only he has; how the weekly limit is spent.
