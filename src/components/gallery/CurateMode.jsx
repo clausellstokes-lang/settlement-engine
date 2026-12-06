@@ -23,6 +23,7 @@ import { curateModelFor, toggleVeilDelta } from '../../domain/display/galleryVei
 import { BORDER2, CARD, CARD_ALT, INK, BODY, MUTED, RED, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { t } from '../../copy/index.js';
 
 /** The words an eye's state reads as. */
 function stateWords(hidden, defaultHidden) {
@@ -149,6 +150,9 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
       </div>
       <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
         Names, roles and categories always show. A criminal or clandestine house is the exception: it can be hidden whole.
+      </p>
+      <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
+        {t('gallery.hidingIsNotProtection')}
       </p>
       {model.sections.map(sec => (
         <SectionBlock key={sec.id} section={sec} preview={preview} onToggle={toggle} mobile={mobile} />

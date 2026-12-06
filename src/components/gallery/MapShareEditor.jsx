@@ -35,6 +35,7 @@ import {
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { t } from '../../copy/index.js';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -434,6 +435,9 @@ export default function MapShareEditor({
       {shareCampaign && (
         <WorldSectionToggles enabled={enabledSections} onToggle={setEnabledSections} />
       )}
+      <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
+        {t('gallery.hidingIsNotProtection')}
+      </p>
       <Field label="Public description">
         <GalleryDescriptionEditor value={description} onChange={setDescription} />
       </Field>
