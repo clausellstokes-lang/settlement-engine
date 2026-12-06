@@ -60,7 +60,17 @@ To rule: (A) keep "←"/"→" as marks in the rows and in the key (device 8; the
 the key's own words in place of the marks, e.g. "**Partner**: imported from them wool, salt; exported to them cloth"
 (new words: needs the owner's veto list); (C) the letter, arrows kept in the rows with no key (refused by device 8).
 
-## Next: on the chair's ruling of the STOP, finish item 2's last line; then MIRROR ROWS 3 (the site study), 4 (gates), the report.
+## The chair's ruling on the STOP: "(A), THE KEY STAYS WHOLE" (received 2026-12-06 04:47 UTC)
+1. The neighbours' block keeps "←" and "→" as marks in the rows and in the key, exactly as the live tab prints them; the
+   earlier line ("… -> imported from · exported to") is WITHDRAWN. Reasons: a mark printed with its key where the mark is
+   used is a device (the roadmap's device 8), not a decoration; the block prints on 0 of 120 corpus pages and on none of
+   the four F2 pages; taking the marks off needs words in the rows, and those are the owner's. The "↔" stays gone.
+2. ON THE OWNER'S LIST, A CANDIDATE, NOTHING BUILT: "the neighbours' rows: marks with a key (today), or the key's words in
+   the rows and no key line". Shown to him on a campaign-town sample page when one exists; none is made by this seat.
+3. The twin's strip spelled `revenuesOffTheLists(s).map` (MIRROR ROWS 1): ACCEPTED. The pin stays in the walker's file.
+So MIRROR ROWS 2 is complete as built at 71d859f9cc; nothing further changes for it.
+
+## Next: MIRROR ROWS 3 (the site study, measured in Chromium on the four F2 pages), 4 (gates), the report.
 
 ---
 
