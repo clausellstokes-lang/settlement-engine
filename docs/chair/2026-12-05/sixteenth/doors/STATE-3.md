@@ -45,3 +45,61 @@
 | M-22 | seo: clause always withheld | sites 1 (opened arm) |
 | M-23 | seo: clause never withheld | sites 1 |
 | M-24 | closedLines loses a keyed line | sites 2 (drift arm, tier cards) |
+
+## CLOSE (2026-12-06 22:54 UTC) — DOORS STOP PART 1 (the look's contrast), every row built
+### The mark's contrast, MEASURED in Chromium on the local preview (dominant ground = median pixel behind the mark; worst = 5th percentile)
+| site | ground (token) | 1440 median / p5 | 390 median / p5 | 4.5:1 |
+|---|---|---|---|---|
+| tier cards: tagline, lead, bullets (6 marks) | light, GOLD_TXT #6A511F | 3.62–4.82 / 3.32–4.26 | 3.66–4.83 / 3.48–4.26 | FAILS |
+| comparison rows (3) | light | 6.87 / 6.87 | 6.87 / 6.87 | passes |
+| task menu (2) and the third row of the cards' list | light | 3.37–4.62 / 3.22–3.82 | 3.55–4.25 / 3.43–4.15 | FAILS |
+| landing waypoint | light | 5.98 / 5.77 | (no below-fold on the phone) | passes |
+| landing, under the heading | light | 7.08 / 7.02 | — | passes |
+| closer, Cartographer line | dark, GOLD #C9A24C | 4.00 / 3.87 | — | FAILS |
+| visitor's teaser (2) | light | 6.41 / 6.35 | 6.35 / 6.30 | passes |
+| dossier ladder | light (CARD) | NOT MEASURED in a browser | | PLAUSIBLE |
+The price page's grounds and the closer's card sit darker than parchment; the chair's two golds do not reach 4.5:1 there. A third ground or token is the chair's.
+Face/size CONFIRMED in the browser: the line's own face, italic, nowrap, one line box each; phone sizes 14 px (prose) and 12 px (table and waypoint, chrome).
+
+### Rows and cures
+| row | site | cure |
+|---|---|---|
+| 33 | tier bullets (D1: advance time, war layer + pantheon, the variant's pantheon, chronicle; D2: custom content) | marked |
+| 35 | pitch lines (variant taglines; pricingPitch cartographer x3, founder worldbuilder) | marked at the line's end |
+| 36 | `band2.serviceLine` | NOT CURED: rendered in `src/components/PricingPage.jsx`, not this seat's file (also the page subtitle there) |
+| 37 | comparison rows custom-content (D2), living-realm, map-chains (D1) | marked, beside the row's name |
+| 38 | tasks customContent (D2), constructRealm (D1) | marked |
+| 34 | teaser bullets 1 and 2 (bullet 3, Campaigns, is open) | marked |
+| 30 | save meter: the pitch WITHHELD while either door is closed; Upgrade STAYS (the meter's own words "N of 3 saves left" give its reason) | withheld |
+| 31 | ladder: the mark after "plus the living simulation." | marked |
+| 40 | waypoint (D1+D2), under the heading (D1+D2); See Cartographer WITHHELD (D1) | marked, withheld |
+| 41 | closer: the mark after the Cartographer line's first sentence ("…gallery import."), not after "Unlimited saves and unlimited exports." | marked |
+| 39 | seo pricing description asks the registry | withheld |
+
+### Strings for the chair's ruling (old → new)
+- Split (en.js `pricing.tiers.cartographer.features` and `pricing.variant.tiers.cartographer.features`): 'Custom content + import settlements from the Gallery' → 'Custom content' (marked) + 'import settlements from the Gallery'.
+- Split (variant only): 'Campaigns + a chronicle that writes itself' → 'Campaigns' + 'a chronicle that writes itself' (marked). The joiner "+" is dropped, no word changed; the second lines start lower-case.
+- Withheld: 'Unlock the simulation: advance time, run campaigns, create your own gods.'
+- seo.js pricing, while D1 is closed: 'SettlementForge pricing. Generate and save settlements for free, or unlock the Realm, AI narration, and cross-settlement simulation.' → 'SettlementForge pricing. Generate and save settlements for free, or unlock AI narration.' (removes the Realm and the cross-settlement simulation; adds nothing; 88 characters).
+- Noticed, not cured (not this seat's row): SaveQuotaMeter's premium line '· the living world is unlocked.'; the landing's 'Turns on when you do. The free tier keeps working.' stands alone once See Cartographer is withheld; 'Campaigns: link settlements into one living world' left unmarked (campaign folders work).
+
+### First paint (the size gate's three figures, budgets set aside in a scratch copy; nothing re-recorded)
+| figure | base 1cdf6128 | this tip | move | ceiling |
+|---|---|---|---|---|
+| raw | 1,219,476 | 1,219,669 | +193 | 1,175,492 (base already over) |
+| gzip | 390,211 | 390,234 | +23 | 373,999 (base already over) |
+| brotli | 327,004 | 327,052 | +48 | 313,994 (base already over) |
+Cause: the teaser (eager in HomeHero) now carries the mark and the closed-lines map; seo.js asks the registry. Under VERIFY_DIST unset the size file is 41 green, 14 skipped; with VERIFY_DIST=1 its three ceilings are red on the base and here alike. Reported, not raised.
+
+### Gates (each whole, to its own file)
+- mine: mark 7/7, walker 4/4, sites 17/17, re-casts 22/22 — CONFIRMED.
+- tests/components: 10 red in 7 files before re-cast; 3 files mine (re-cast since); 4 the base's (dossierPhoneFloorAllViews 2, pdfCureIncomeMixServed 2, phoneChromeFloor.census 1 — the same deltas measured on the base — silentFamilyRenders 1).
+- tests/lint: 20 red in 10 files; mine was mutationCoverageManifest (the walker's row, added: 10/10). The rest name no file of mine (CONFIRMED by search of the full log); ledgerCitationIntegrity needs the ledger ref fetched.
+- tests/security: 2626 passed, 1 skipped.
+- build: exit 0. Pre-commit: eslint on staged files at every commit. Type ratchet / domain strict / lint ran in the push hook.
+- Re-cast (opened by the helper, every assertion held): `tests/components/launchLock.libraryHeaderLanding.test.jsx`, `tests/components/saveQuotaMeter.test.jsx`, `tests/components/welcomeJourney.test.jsx`.
+- NOT RUN: tests/ui, tests/copy, tests/lib/seo*.test.js, tests/build/prerenderRoutes|metaShell|sitemap, tests/design/deepCraftKillList, tests/store/phantomQuota (all read files I touched).
+- Deviation, said plainly: `src/copy/en.js` and `src/lib/seo.js` were read in the sections changed, not whole (context).
+
+### Left
+Row 36 (PricingPage.jsx, not mine). The look at three sites (above). The ladder's in-browser contrast. The NOT RUN suites.
