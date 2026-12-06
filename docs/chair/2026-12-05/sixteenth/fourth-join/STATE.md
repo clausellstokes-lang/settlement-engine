@@ -111,7 +111,30 @@ After the listing: 5 red.
 4. After step 8, part E's whole-directory runs on the step 8 tree, so steps 9 and 10 are read against a fresh floor:
    started 09:21Z in a scratch worktree at 17ed3c69f2 (step 8 + the census listing + JOINER 5's close).
 
+### FOURTH JOIN STEP 8b 7087d60b70 (written 09:45Z; the reader census listing da060252e)
+The chair's word (09:22Z): step 8 ACCEPTED; JOINER 5's close read, its figures stand as named; the reader census's site
+LISTED with player-files' file arms once a mutant proves it; the case file stays red by ruling (its cure is SERVER-VEIL's
+unit 2, after step 9); step 8b now; part E on the tree with 8b in (the E run started at 09:21Z on the step 8 tree was stopped
+at 09:26Z, before any directory finished, and is superseded).
+| step | lane @ sha | merge commit | conflicts | gate at the merge |
+|---|---|---|---|---|
+| 8b | veil-cure-2 @ 985bb55ee4 (VEIL-CURE 2, accepted as built; a descendant of 9d13a030fb) | 7087d60b70 | none; its seven files arrive patch-equal to the lane's own diff (9d13a030fb..985bb55ee4), each checked | tests/security whole + mutationCoverageManifest + `tests/components/gallery/shareHidingSaidPlainly.test.jsx` (09:26:27Z to 09:40:34Z): 2,583 passed, 1 skipped, 5 red, no timeout (the push hook ran 09:26:56Z to 09:30:50Z beside it): the case file 2 (by ruling), veilMarksOnPlayersPage A and D (the site, listed below), mutationCoverageManifest TOTALITY (figures'). Its new guard `tieTextNamesNoWithheldTitle` and the components file green |
+
+**Births across the merge (CONFIRMED, scratch harness, never committed):** 12 births (`j6-birth-<i>`, thorp to metropolis,
+the criminal dial 80 on odd i) and a realm of all twelve: the players' record at rest of each and both export variants
+(`buildWorldExport`, dm and player), hashed at the parent 37e727e790 and at 7087d60b70: 14 of 14 identical.
+
+**The reader census's joined site, PROVEN THEN LISTED (da060252e):** `src/domain/display/playersFeedAtRest.js ::
+playersFeedAtRest → veilChronicle`, with that one call hidden (the drop left to its display-form matcher alone), in scratch at
+7087d60b70: `playerBookFeedAtRest` 3 red ("accepted: a line whose words are a hidden house's name is dropped ...", "real
+campaigns: the lines a players' book drops are the accepted ones", "the houses: every name form, any case, dropped whole in
+both places"); `playerExportFeedAtRest` 4 red (all its arms); restored, sha256 equal. Listed as a FILE_ARMS row naming both
+files; A's count 2 -> 3; D follows (ARMS plus FILE_ARMS equal the census; the one file-held reader named); a new arm checks each
+named file exists and reads the module. The file 20 of 20; the call hidden again reds A and D.
+
+**tests/security after 8b and the listing, by name: 3 red** (the case file 2, by ruling; TOTALITY, figures', ruled).
+
 ## Next
-E on the step 8 tree (running). Step 9: merge `lane/figures-2026-12-05` at the sha the chair sends (FIGURES 3's amend, four units; the fourth cures
+E on the step 8b tree (running). Step 9: merge `lane/figures-2026-12-05` at the sha the chair sends (FIGURES 3's amend, four units; the fourth cures
 saves.smoke). Then E: each directory whole, by name, against the third join and the table at 120720d772; `npm run build` and
 `VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
