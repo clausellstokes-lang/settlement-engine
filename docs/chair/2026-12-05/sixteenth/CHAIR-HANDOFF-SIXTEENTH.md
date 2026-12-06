@@ -278,3 +278,40 @@ The chair's reading: the third join carries no red of its own in these three run
 - **A LIMIT, said to the owner.** R2 and R5 read NO page: the hosts of the sources they needed are not open to this
   container, so every finding of theirs is a search excerpt or memory, marked so. The chair decides whether to ask
   for a list of reading hosts when R1, R3 and R4 have reported what they could not reach.
+
+## The owner widens the study, and his own computer shows the refused sites
+
+Written 2026-12-06 01:25 UTC (read from the clock in the command that wrote this).
+
+The owner's words, with the times the session's log gives them (all 2026-12-06, UTC):
+
+- 00:47:59 "try to use this system's browser now"
+- 00:51:04 "i think i gave permission now"
+- 00:58:21 "i give you all permissions required now and in the future"
+- 01:05:03 "look at fonts, color, iconography, images, graphics, etc. in all of your research as well, as well as use of language, dropdown selections and others,"
+- 01:05:33 "overall be holistic and comprehensive taking the best of what our peers are doing and reconciling it with the themes that we have already built in."
+- 01:06:21 "and what is ommited is also important as well so we don't give too much detail which wuold be noise"
+
+**O-4, ANATOMY.** Every page in the study, theirs and ours, is measured a second time for what it is made of: type, colour, icons, pictures, graphics, wording, dropdowns and the other controls. The tool is `site-look-research/tools/anatomy.cjs.txt`. It sits beside the counter and follows the same rule: a measure is where the eye starts, not a verdict. Each inspector goes back over its sites with it, opens each dropdown once to read its choices (nothing is chosen, nothing is sent), and writes one row per control and one row per site of what the eye sees.
+
+**O-5, LEFT OUT.** What a peer leaves out is a finding of its own. The tool records, page by page, which pieces of common furniture are present, so the table across sites shows what each does without. The roadmap carries, for each of our pages, a list of what to take out, with the peer evidence beside it. The owner's reason, in his words: so that we do not give too much detail, which would be noise.
+
+**O-6, RECONCILE.** The roadmap takes the best of what the peers do and fits it to the themes the site already has. It does not replace the house style with a peer's.
+
+**My reading of "all permissions".** I take it as covering what the viewing on his computer needs: the prompts there and the system permissions it uses. I do not take it as moving anything the operating standard keeps as his: merging, deploys, migrations, the hosted database, credentials, signings. Rule 17 stands: each of those is announced and confirmed when it comes up. He may tell me I read it too narrowly.
+
+**What happened on his computer.**
+
+- The first two trials showed only the desktop: the shell had no permission to see the screen. After he granted it, the third trial showed the page.
+- I open one ordinary Chrome window in a clean profile kept in a temporary folder: none of his sign-ins, nothing signed in to, no form filled, nothing on a page pressed. His own browsing is never addressed.
+- CORRECTION to the terms recorded above. I wrote that no driven browser would be used there. That was too broad for the work, and I say so out loud. What I do now: the window is his real Chrome, started in the ordinary way with no automation flag and no debugging port; I then scroll it and read the page it has already loaded, through the system's own scripting bridge. What I still do not do there: no headless browser, no automation framework, nothing that hides what the browser is, no human-check pressed, no sign-in, no request sent by a script.
+- The pace is a person's: one page at a time, some tens of pages for a site.
+- The pictures stay on his computer in a temporary folder. I look at them from there. None is copied into the repository.
+- One slip of mine, corrected: with two clean windows open at once the scripting bridge spoke to the first one whichever I named, and one row came back wrong. The row was dropped. The viewer now runs one window at a time and stops if any other Chrome is open.
+
+**Two limits I keep.**
+
+- Kassoon is left out of the viewing. Its own pages carry text telling automated readers to stay away (reading pass R2). It stays at second hand, and the roadmap will say so.
+- A host that this environment's allowlist blocks is not fetched from his computer. Such a host goes on a list for him to approve, or stays marked as not seen. This covers Campfire's pages that crash here, Azgaar's wiki and Alchemy's pictures.
+
+**First result,** seen first-hand at 01:06 UTC: World Anvil's home page, logged out, 1440 wide, 15,621 pixels tall, whole. The rest of its public pages follow, then the other sites that refused the automated browser.
