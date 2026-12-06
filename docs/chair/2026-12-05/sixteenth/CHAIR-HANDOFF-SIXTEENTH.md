@@ -2356,3 +2356,30 @@ background of what the text is in front of".
     name; the census's widening; the preview's cap), then FEED-CURE 3 (W-96's amend: the two makers and the
     preview's two readers take the record at rest; the walker on that rule; `tests/domain` and the build's
     sizes), then the reader.
+- **W-98 SITE-WORDS 2 CLOSED at b2aec2e5a0 with `SITE-WORDS 2 STOP guide` (About whole; the Guide to the first line of "The Living World"). RULED, 16:23 UTC. Every line is the owner's to veto.**
+  - WHAT IT WROTE (tables only): `words/PAGE-about.md` (92 rows, every printed line of About in page order,
+    each band's point, the measure against the peers, the devices kept, the pins) and `words/PAGE-guide.md` (the
+    Guide's head, menu, quick start, the voiced coda, the power-user blocks; the plain form kept in step). Filed
+    on the record unchanged, read whole by the chair. THE RULING IS `words/RULED-2.md`: the file the owner reads.
+  - THE MEASURE: About 2,869 words today, 1,996 after; words to a point 106 to 77 (the peers 61, on thin
+    evidence); devices about 20 to 6 (the peers 5). The Guide's tabled rows 1,227 to 885. No point is lost
+    but the comparison RULE B removes.
+  - ITS FINDING, CONFIRMED BY THE CHAIR'S OWN COUNT on the join: About's covenant says "No change can happen
+    without leaving a receipt" and "Each operation carries a receipt reference". The operation registry lists
+    158 operations; 115 carry none, and the registry page itself prints "no receipt" beside them: 2 of the 6
+    canon-class ones, 11 macro, 102 mechanical. A PROMISE IS THE OWNER'S: the five lines are not reworded;
+    his to choose whether the promise narrows to what the registry shows or the registry gains its receipts.
+  - TWO MORE FACTS IT CORRECTED IN THE WORDS: "the only coherent settlement those conditions would produce"
+    (the seed is an input apart from the conditions, and the page offers a reroll); "no wall-clock input ...
+    a world cannot drift behind your back between sessions" (a living realm runs the weeks away on reopening).
+  - CONFIRMED BY THE CHAIR: the Guide names three controls that print nowhere else in the product
+    ("Institution Configuration", "Link Neighbour", "Set as Neighbour"). The price the Guide types by hand
+    matches the pricing config today (the seat had marked it unproven); a builder prints it from the config.
+  - AN OMISSION IT FOUND AND FILLED: with RULE B's cut applied, the Guide never said the Narrative Layer is
+    AI. The landing's own disclosure is written in.
+  - CHANGED BY THE CHAIR: one word in About's band on the AI ("limits" for "fixes"). Everything else is
+    accepted as written, for his veto.
+  - LISTED FOR HIM, NOT CHANGED: three lines that say who made the site.
+  - ITS CONTEXT: about 180,000 by its own count.
+  - NEXT: SITE-WORDS 3, one seat: the Guide's rest (the Living World, the Reference, the questions), then
+    Account and the sign-in pages.
