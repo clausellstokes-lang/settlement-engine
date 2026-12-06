@@ -59,16 +59,16 @@ CHECK 1 (W-138), FEED-CURE 4 (W-139).
 - THE SERVER: SERVER-VEIL 7, the reader of 217, unit 3 after step 14, and the served record's twin of the feed's
   flags cure (its form waits on FEED-CURE 6's H2 as built).
 
-**OWED BY THE CHAIR:** private part 17m is NOT YET WRITTEN (FEED-CURE 5's counts; DOORS 4's and DOORS 5's
-by-message finds; the engine cure's lookup and the check owed at the deploy), and the owner's updated private
-file (he holds it through 17l). The mark's pictures are not yet made (DOORS 3); when they are, the chair views
+**OWED BY THE CHAIR:** nothing on the private file: part 17m is written and the owner holds the file through 17m
+(sent about 22:27 UTC). The mark's pictures are not yet made (DOORS 3); when they are, the chair views
 them and rules the mark's look.
 
 **WITH THE OWNER (W-142, W-144):** told at about 22:08 UTC: the doors as built, with three pictures; the two costs
 of the engine order; the census's rules; the take-down's section. CORRECTED at 22:26 UTC: with the custom content
 page closed, a build made with the switch on does make a town inside a campaign; the neighbour's refusal stands.
 ASKED, ONE QUESTION, NOT YET ANSWERED: whether his "Available at launch" pill stays now that the pages promise
-nothing (until he says, it stays). STILL OPEN FROM BEFORE: his one word "file" for the words seat's two files.
+nothing (until he says, it stays). ANSWERED at about 22:35 UTC, his word "File": the words seat's two files are filed
+(W-148).
 
 ### THE STATE AT 21:23 UTC ON 2026-12-06 (W-127 to W-135), KEPT FOR ITS DETAIL; THE BLOCK ABOVE HOLDS WHERE THEY DIFFER.
 
@@ -95,7 +95,7 @@ nothing (until he says, it stays). STILL OPEN FROM BEFORE: his one word "file" f
   strings, a reader, a builder for the ruled cures, a join step); step 13 (the feed: FEED-CURE 5 after 4 closes, then a
   reader); step 14 (the figures: FIGURES 8, then a reader of unit 6); the server lane (SERVER-VEIL 6 and 7, their
   reader, unit 3); whatever E1 amends; the edge bundles; part E once, on both builds; then the declaration.
-- WITH THE OWNER: the word "file" (W-127); his veto on the doors' reading and its seven rulings, on the lettering, on
+- WITH THE OWNER: his veto on the doors' reading and its seven rulings, on the lettering, on
   the ruling about the prose and the tables; whether the paid tier is sold while its main features are closed; the
   repository's visibility (his alone; advised private). The private hand-over file holds what no pushed file may.
 - THE WATCHER'S LIST now holds the doors' lane and the engine reader's lane; the readers' branches l and m are closed.
@@ -128,8 +128,9 @@ nothing (until he says, it stays). STILL OPEN FROM BEFORE: his one word "file" f
   FIGURES 7 IS SEATED (20:23 UTC): the commit picked back, the keys a DM's edit writes, the five pins re-cast with
   their strength kept, the gates. Its closing word is `FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`. Then a
   reader on unit 6, then step 14, then the server lane's unit 3.
-- THE WORDS: SITE-WORDS 6 closed at its line and its commit was refused (W-121); its two files are held outside the
-  repository and the owner's word is asked on filing them. No words seat is seated until that is ruled.
+- THE WORDS: SITE-WORDS 6's two files are FILED on the owner's word (W-148). The chair's ruling of their rows,
+  `words/RULED-6.md`, is OWED. Next: SITE-WORDS 7 (the Library and the DM Screen), then the Account page's rest,
+  then the site's frame (menus, error pages, empty pages), one seat at a time.
 - THE WATCHER'S LIST must hold the readers' branches l and m by hand (its own pattern does not add them).
 
 THE LIVE BUILD was made from 8faa616da5 (the merge of PR 78), an ancestor of master's tip 813e14228b; master's

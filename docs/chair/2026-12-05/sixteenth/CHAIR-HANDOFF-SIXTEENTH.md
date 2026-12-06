@@ -3565,3 +3565,20 @@ background of what the text is in front of".
     function. The platform does not document its header handling itself; the deployed check settles it.
   - Deno is not on a seat's machine: the arms are executed in Node through the repository's own loader, and the
     function's own test file is re-cast unexecuted, to run in CI.
+- **W-148 THE OWNER'S WORD "File" (about 22:35 UTC, in chat, after the chair said what the question was): SITE-WORDS 6's TWO FILES ARE FILED (written 22:36 UTC).**
+  - WHAT THE OWNER ASKED FIRST (about 22:30 UTC): "Hey did you not refine every page on the website? How come?"
+    ANSWERED IN FULL: tabled line by line, for his veto: the five sample pages, About, the whole Guide, the
+    sign-in pages, the mails, the Account page as far as Preferences, and the Terms and Privacy for accuracy.
+    NOT YET: the Account page's rest, the Library, the DM Screen, the site's frame (menus, error pages, empty
+    pages); the Realm is left while it shows "Under development". NONE OF IT IS IN THE PRODUCT. WHY, as told:
+    one words seat at a time, each stopping partway through a page; the pause on new work when the weekly
+    usage warning came; his orders of the day took the seats; and the chair held the next words seat behind
+    this word. THE CHAIR'S OWN FAULT, said to him: that hold was wider than it needed to be. Only the Account
+    page's rest depended on the word; the other pages never did.
+  - WHAT WAS FILED: `site-look-research/words/PAGE-account-3.md` and `words/STATE-6.md`, as the chair rebuilt
+    them from the seat's session output (W-121), byte for byte (the table's sha256 begins 7afc9110eeb2). Read
+    whole by the chair again before this commit: the guarantee form holds; thirteen rows are named as ruled by
+    message, and their particulars are in the private hand-over only. Committed by the chair on the owner's
+    word: the seat's own commit was refused by its permission check and is not retried in its place; this
+    filing is his act, done at his word.
+  - OWED: the chair's ruling of the rows, `words/RULED-6.md`. Then the Account page's rest, by a later seat.
