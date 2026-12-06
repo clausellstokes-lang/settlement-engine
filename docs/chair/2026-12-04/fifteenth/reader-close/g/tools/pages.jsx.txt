@@ -1,0 +1,100 @@
+// RC10 page reader (scratch only): every players' road's page, the Power and Economics tabs as a reader sees them.
+import React, { act } from 'react';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { fetchPublicDossier, atRestDossier } from '../../src/lib/gallery.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { defaultVeilFor, toggleVeilDelta, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { VoicesAudience } from '../../src/components/primitives/CardVoice.jsx';
+import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
+import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
+const G = (globalThis.__rc10Rows ??= { listed: null, unlisted: null });
+const READER = { publicDossier: true, playerView: true };
+async function openAll(c) { const seen = new Set(); for (let r = 0; r < 12; r++) { const closed = [...c.querySelectorAll('[aria-expanded="false"]')].filter((e) => !seen.has(e)); if (!closed.length) break; for (const e of closed) { seen.add(e); await act(async () => { fireEvent.click(e); }); } } for (const d of c.querySelectorAll('details')) d.open = true; }
+function entries(c) { const out = []; const w = c.ownerDocument.createTreeWalker(c, 4); for (let n = w.nextNode(); n; n = w.nextNode()) { const t = (n.nodeValue || '').replace(/\s+/g, ' ').trim(); if (t) out.push(t); } for (const el of c.querySelectorAll('[title], [aria-label], [alt]')) for (const a of ['title', 'aria-label', 'alt']) { const v = el.getAttribute(a); if (v) out.push(`@${a}=${v}`); } return out; }
+async function page(rec, tab) {
+  const el = tab === 'power' ? <PowerTab powerStructure={rec.powerStructure} settlement={rec} narrativeNote={null} {...READER} /> : <EconomicsTab settlement={rec} narrativeNote={null} saveId={null} {...READER} />;
+  let v; try { await act(async () => { v = render(<VoicesAudience value={{ audience: 'reader', settlement: rec, customTraditions: [] }}>{el}</VoicesAudience>); }); await openAll(v.container); return entries(v.container); }
+  catch (e) { return ['THREW ' + String(e && e.message || e).slice(0, 120)]; } finally { cleanup(); }
+}
+const isNum = (t) => /^\d+$/.test(t);
+/** The bar list's printed shares: "The Powers (N): shares among the powers listed", then N figures. */
+function barShares(E) {
+  const i = E.findIndex((t) => /^The Powers \(\d+\)/.test(t)); if (i < 0) return null;
+  const n = Number(/\((\d+)\)/.exec(E[i])[1]); const out = [];
+  for (let j = i + 1; j < E.length && out.length < n; j += 1) { if (E[j] === '▲' || E[j] === '▼') continue; if (!isNum(E[j])) break; out.push(Number(E[j])); }
+  return { n, shares: out };
+}
+function runOf(E, want) { if (!want.length) return -1; for (let i = 0; i + want.length <= E.length; i += 1) if (want.every((w, k) => E[i + k] === String(w))) return i; return -1; }
+const zeros = (E) => E.filter((t) => t === '0' || t === '0%' || /(^|\D)0%/.test(t)).length;
+
+export async function runPages(k, n, OUT, TAG) {
+  const files = [...readdirSync(`${OUT}/births`).map((f) => `births/${f}`), ...readdirSync(`${OUT}/camps`).map((f) => `camps/${f}`)].sort();
+  const C = { pages: 0, threw: 0, powerPages: 0, powerWhole100: 0, powerBad: [], powerPrintedMatchesRecord: 0, powerMismatch: [], incomePages: 0, incomeWhole100: 0, incomeBad: [], incomeRunFound: 0, incomeRunMissing: [], emptyRoster: 0,
+    built: { fig_missing: [0, 0], fig_null: [0, 0], fig_negative: [0, 0], fig_word: [0, 0], income_missing: [0, 0], income_fraction: [0, 0], fracMembers: 0 }, builtBad: [] };
+  const note = (arr, s) => { if (arr.length < 12) arr.push(s); };
+  let idx = 0;
+  for (const [i, f] of files.entries()) {
+    if (i % n !== k) continue;
+    const J = JSON.parse(readFileSync(`${OUT}/${f}`, 'utf8'));
+    const items = f.startsWith('births/') ? [{ key: J.seed, S: J.s }] : J.saves.map((sv) => ({ key: `${J.camp.id}-${sv.id}`, S: sv.settlement }));
+    for (const { key, S } of items) {
+      idx += 1;
+      const frac = (S.powerStructure?.factions || []).some((r) => typeof r?.power === 'number' && !Number.isInteger(r.power)); if (frac) C.built.fracMembers += 1;
+      const stamped = withPublicProse(structuredClone(S), composePublicProse(S));
+      const defs = defaultVeilFor(toPublicSafe(S)); const under = defs.find((d) => d.address === 'block:power.criminalUnderside');
+      let all = []; for (const d of defs) all = toggleVeilDelta(all, d.address, defs);
+      const listed = (data, ov) => ({ id: key, public_slug: key, name: S.name, tier: S.tier, data, gallery_member_overrides: ov, gallery_share_dm: false, chronicle: [] });
+      const share = async (data, ov) => { G.listed = listed(data, ov); G.unlisted = null; return (await fetchPublicDossier(key))?.settlement; };
+      const party = async (data) => { G.listed = null; G.unlisted = { id: key, name: S.name, tier: S.tier, slug: key, dossier: data, author_name: 'rc10', gallery_member_overrides: {}, is_owner: false }; return (await fetchPublicDossier(key))?.settlement; };
+      const recs = { member: atRestDossier({ name: S.name, tier: S.tier, data: S, chronicle: [] }).settlement, 'member:stamped': atRestDossier({ name: S.name, tier: S.tier, data: stamped, chronicle: [] }).settlement, party: await party(S) };
+      if (under) recs['share:undersideOpen'] = await share(S, writeShareVeil({}, toggleVeilDelta([], under.address, defs)));
+      recs['share:allRevealed'] = await share(S, writeShareVeil({}, all));
+      for (const [road, R] of Object.entries(recs)) {
+        if (!R) continue;
+        const rows = R.powerStructure?.factions || []; const inc = R.economicState?.incomeSources || [];
+        const P = await page(R, 'power'); const E = await page(R, 'economics'); C.pages += 2;
+        if (P[0]?.startsWith('THREW') || E[0]?.startsWith('THREW')) { C.threw += 1; note(C.powerBad, `${key} ${road} threw ${P[0]} ${E[0]}`); continue; }
+        if (rows.length) {
+          C.powerPages += 1; const b = barShares(P); const rec = rows.map((r) => r.power);
+          const ok = b && b.n === rows.length && b.shares.length === rows.length && b.shares.every(Number.isInteger) && b.shares.reduce((a, x) => a + x, 0) === 100;
+          if (ok) C.powerWhole100 += 1; else note(C.powerBad, `${key} ${road} bar ${JSON.stringify(b)} record ${JSON.stringify(rec)}`);
+          if (b && JSON.stringify(b.shares) === JSON.stringify(rec)) C.powerPrintedMatchesRecord += 1; else note(C.powerMismatch, `${key} ${road} ${JSON.stringify(b)} vs ${JSON.stringify(rec)}`);
+        } else C.emptyRoster += 1;
+        if (inc.length) {
+          C.incomePages += 1; const want = inc.map((r) => r.percentage);
+          const whole = want.every(Number.isInteger) && want.reduce((a, x) => a + x, 0) === 100; if (whole) C.incomeWhole100 += 1; else note(C.incomeBad, `${key} ${road} ${JSON.stringify(want)}`);
+          if (runOf(E, want) >= 0) C.incomeRunFound += 1; else note(C.incomeRunMissing, `${key} ${road} ${JSON.stringify(want)}`);
+        }
+      }
+      // constructed rosters, on every fourth record: each against the same town with the family removed whole
+      if (idx % 4 !== 0) continue;
+      const atRest = (s) => atRestDossier({ name: s.name, tier: s.tier, data: s, chronicle: [] }).settlement;
+      const F = S.powerStructure?.factions || []; const I = S.economicState?.incomeSources || [];
+      if (F.length >= 2) {
+        const emptyP = await page(atRest({ ...S, powerStructure: { ...S.powerStructure, factions: [] } }), 'power');
+        const shown = F.findIndex((r) => r && r.hidden !== true);
+        for (const [kind, mut] of [['fig_missing', (r) => { const o = { ...r }; delete o.power; return o; }], ['fig_null', (r) => ({ ...r, power: null })], ['fig_negative', (r) => ({ ...r, power: -5 })], ['fig_word', (r) => ({ ...r, power: 'strong' })]]) {
+          const S2 = { ...S, powerStructure: { ...S.powerStructure, factions: F.map((r, j) => (j === shown ? mut(r) : r)) } };
+          const R2 = atRest(S2); const P2 = await page(R2, 'power'); C.built[kind][0] += 1;
+          const same = JSON.stringify(P2) === JSON.stringify(emptyP) && (R2.powerStructure?.factions || []).length === 0;
+          if (same) C.built[kind][1] += 1; else note(C.builtBad, `${key} ${kind}: rows ${(R2.powerStructure?.factions || []).length}, zeros ${zeros(P2)} vs ${zeros(emptyP)}, entries ${P2.length} vs ${emptyP.length}`);
+        }
+      }
+      if (I.length >= 2) {
+        const emptyE = await page(atRest({ ...S, economicState: { ...S.economicState, incomeSources: [] } }), 'economics');
+        const S3 = { ...S, economicState: { ...S.economicState, incomeSources: I.map((r, j) => { if (j !== 0) return r; const o = { ...r }; delete o.percentage; return o; }) } };
+        const R3 = atRest(S3); const E3 = await page(R3, 'economics'); C.built.income_missing[0] += 1;
+        if (JSON.stringify(E3) === JSON.stringify(emptyE) && (R3.economicState?.incomeSources || []).length === 0) C.built.income_missing[1] += 1; else note(C.builtBad, `${key} income_missing: rows ${(R3.economicState?.incomeSources || []).length}, zeros ${zeros(E3)} vs ${zeros(emptyE)}`);
+        const S4 = { ...S, economicState: { ...S.economicState, incomeSources: I.map((r) => (typeof r.percentage === 'number' ? { ...r, percentage: r.percentage * 1.37 + 0.013 } : r)) } };
+        const R4 = atRest(S4); const E4 = await page(R4, 'economics'); C.built.income_fraction[0] += 1;
+        const want = (R4.economicState?.incomeSources || []).map((r) => r.percentage);
+        if (want.length && want.every(Number.isInteger) && want.reduce((a, x) => a + x, 0) === 100 && runOf(E4, want) >= 0) C.built.income_fraction[1] += 1; else note(C.builtBad, `${key} income_fraction: ${JSON.stringify(want)}`);
+      }
+    }
+  }
+  writeFileSync(`${OUT}/pages-${TAG}-${k}.json`, JSON.stringify(C));
+  return C.pages;
+}

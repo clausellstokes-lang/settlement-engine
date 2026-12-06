@@ -1,0 +1,70 @@
+// RC10 (scratch): the owner's two faces (the DM's face; the player-view preview) on the owner's own record, every tab,
+// every fold opened; a hash per page and the entries kept (gzip) so a moved page can be read.
+import React, { act } from 'react';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { VoicesAudience } from '../../src/components/primitives/CardVoice.jsx';
+import OverviewTab from '../../src/components/new/tabs/OverviewTab.jsx';
+import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
+import PlotHooksTab from '../../src/components/new/tabs/PlotHooksTab.jsx';
+import InstitutionsTab from '../../src/components/new/tabs/InstitutionsTab.jsx';
+import ServicesTab from '../../src/components/new/tabs/ServicesTab.jsx';
+import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
+import ResourcesTab from '../../src/components/new/tabs/ResourcesTab.jsx';
+import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
+import DefenseTab from '../../src/components/new/tabs/DefenseTab.jsx';
+import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
+import ViabilityTab from '../../src/components/new/tabs/ViabilityTab.jsx';
+import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
+import RelationshipsTab from '../../src/components/new/tabs/RelationshipsTab.jsx';
+import DailyLifeTab from '../../src/components/new/tabs/DailyLifeTab.jsx';
+import TraditionsTab from '../../src/components/new/tabs/TraditionsTab.jsx';
+import HistoryTab from '../../src/components/new/tabs/HistoryTab.jsx';
+import RumorsTab from '../../src/components/new/tabs/RumorsTab.jsx';
+import WarTab from '../../src/components/new/tabs/WarTab.jsx';
+import FaithTab from '../../src/components/new/tabs/FaithTab.jsx';
+const TABS = {
+  overview: (s, F) => <OverviewTab settlement={s} narrativeNote={null} {...F} />,
+  substrate: (s, F) => <SubstrateTab settlement={s} reader={F.playerView} />,
+  plot_hooks: (s, F) => <PlotHooksTab settlement={s} {...F} />,
+  institutions: (s, F) => <InstitutionsTab settlement={s} canAuthor={false} {...F} />,
+  services: (s, F) => <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} {...F} />,
+  economics: (s, F) => <EconomicsTab settlement={s} narrativeNote={null} saveId={null} {...F} />,
+  resources: (s, F) => <ResourcesTab settlement={s} narrativeNote={null} {...F} />,
+  power: (s, F) => <PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} {...F} />,
+  defense: (s, F) => <DefenseTab settlement={s} narrativeNote={null} {...F} />,
+  magic: (s, F) => <MagicTab settlement={s} {...F} />,
+  viability: (s, F) => <ViabilityTab settlement={s} narrativeNote={null} {...F} />,
+  npcs: (s, F) => <NPCsTab npcs={s.npcs} settlement={s} narrativeNote={null} saveId={null} {...F} />,
+  relationships: (s, F) => <RelationshipsTab settlement={s} narrativeNote={null} saveId={null} {...F} />,
+  daily_life: (s, F) => <DailyLifeTab settlement={s} aiSettlement={s} {...F} />,
+  traditions: (s, F) => <TraditionsTab settlement={s} saveId={null} {...F} />,
+  history: (s, F) => <HistoryTab settlement={s} narrativeNote={null} recentEvents={[]} onReroll={null} {...F} />,
+  rumors: (s, F) => <RumorsTab settlement={s} saveId={null} {...F} />,
+  war: (s, F) => <WarTab settlement={s} saveId={null} {...F} />,
+  faith: (s, F) => <FaithTab settlement={s} saveId={null} {...F} />,
+};
+const FACES = { dm: { publicDossier: false, playerView: false }, preview: { publicDossier: false, playerView: true } };
+async function openAll(c) { const seen = new Set(); for (let r = 0; r < 12; r++) { const closed = [...c.querySelectorAll('[aria-expanded="false"]')].filter((e) => !seen.has(e)); if (!closed.length) break; for (const e of closed) { seen.add(e); await act(async () => { fireEvent.click(e); }); } } for (const d of c.querySelectorAll('details')) d.open = true; }
+function entries(c) { const out = []; const w = c.ownerDocument.createTreeWalker(c, 4); for (let n = w.nextNode(); n; n = w.nextNode()) { const t = (n.nodeValue || '').replace(/\s+/g, ' ').trim(); if (t) out.push(t); } for (const el of c.querySelectorAll('[title], [aria-label], [alt]')) for (const a of ['title', 'aria-label', 'alt']) { const v = el.getAttribute(a); if (v) out.push(`@${a}=${v}`); } return out; }
+export async function runFaces(k, n, OUT, TAG) {
+  const files = [...readdirSync(`${OUT}/births`).filter((f, i) => i % 2 === 0).map((f) => `births/${f}`), ...readdirSync(`${OUT}/camps`).map((f) => `camps/${f}`)].sort();
+  const lines = []; const keep = {}; let threw = 0;
+  for (const [i, f] of files.entries()) {
+    if (i % n !== k) continue;
+    const J = JSON.parse(readFileSync(`${OUT}/${f}`, 'utf8'));
+    const items = f.startsWith('births/') ? [{ key: J.seed, S: J.s }] : J.saves.map((sv) => ({ key: `${J.camp.id}-${sv.id}`, S: sv.settlement }));
+    for (const { key, S } of items) for (const [face, F] of Object.entries(FACES)) for (const [tab, mk] of Object.entries(TABS)) {
+      let E; let v;
+      try { await act(async () => { v = render(<VoicesAudience value={{ audience: F.playerView ? 'reader' : 'owner', settlement: S, customTraditions: [] }}>{mk(S, F)}</VoicesAudience>); }); await openAll(v.container); E = entries(v.container); }
+      catch (e) { E = ['THREW ' + String(e && e.message || e).slice(0, 160)]; threw += 1; } finally { cleanup(); }
+      const h = createHash('sha1').update(E.join('\n')).digest('hex').slice(0, 16);
+      lines.push(`${key}\t${face}\t${tab}\t${h}\t${E.length}`); keep[`${key}|${face}|${tab}`] = E;
+    }
+  }
+  writeFileSync(`${OUT}/faces-${TAG}-${k}.tsv`, lines.join('\n') + '\n');
+  writeFileSync(`${OUT}/faces-${TAG}-${k}.json.gz`, gzipSync(JSON.stringify(keep)));
+  return `${lines.length} pages, ${threw} threw`;
+}

@@ -1,0 +1,14 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const [dir] = process.argv.slice(2);
+const load = (tag) => { const m = new Map(); for (let k = 0; k < 4; k++) for (const l of readFileSync(`${dir}/faces-${tag}-${k}.tsv`, 'utf8').trim().split('\n')) { const [key, face, tab, h, n] = l.split('\t'); m.set(`${key}|${face}|${tab}`, h); } return m; };
+const A = load('before'); const B = load('tip');
+const moved = {}; let compared = 0; const movedKeys = []; let threw = 0;
+for (const [k, h] of A) { if (!B.has(k)) continue; compared += 1; if (B.get(k) !== h) { const [key, face, tab] = k.split('|'); moved[`${face}|${tab}`] = (moved[`${face}|${tab}`] || 0) + 1; movedKeys.push(k); } }
+const E = (tag) => { const o = {}; for (let k = 0; k < 4; k++) Object.assign(o, JSON.parse(gunzipSync(readFileSync(`${dir}/faces-${tag}-${k}.json.gz`)).toString())); return o; };
+let samples = [];
+if (movedKeys.length) { const EA = E('before'); const EB = E('tip'); for (const k of movedKeys.slice(0, 40)) { const a = EA[k] || []; const b = EB[k] || []; const sa = new Set(a); const sb = new Set(b); samples.push({ k, gone: a.filter((x) => !sb.has(x)).slice(0, 6), added: b.filter((x) => !sa.has(x)).slice(0, 6) }); } }
+for (const m of [A, B]) for (const [k] of m) if (k.includes('THREW')) threw += 1;
+const fracMembers = new Set(movedKeys.map((k) => k.split('|')[0]));
+writeFileSync(`${dir}/facediff.json`, JSON.stringify({ compared, onlyBefore: [...A.keys()].filter((k) => !B.has(k)).length, onlyTip: [...B.keys()].filter((k) => !A.has(k)).length, moved, movedRecords: [...fracMembers], samples }, null, 1));
+console.log(JSON.stringify({ compared, moved, movedRecords: fracMembers.size }));
