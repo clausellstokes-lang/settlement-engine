@@ -2126,3 +2126,34 @@ background of what the text is in front of".
     041edb4d0a, by execution (W-86); R17 later by message.
   - A NOTE ON THE LINES: a seat's own count of its context runs about 90,000 tokens under the platform's (the
     fixed prompt and tools). The lines in the briefs are read as the seat's own count.
+- **W-90 THE OWNER ASKS, 15:17 UTC: "Does how the dossier displayed in the gallery need to match our redesign as well?" ANSWERED AND RULED (the chair's; his veto stands).**
+  - MEASURED on the look's lane a4d91908b3, which holds the release line. Three places show a town to someone
+    who did not make it: the Gallery's town page (`gallery/GalleryDetail.jsx`), the players' link
+    (`PartyLinkView.jsx`) and a shared campaign's member page (`gallery/CampaignWorldView.jsx`). Each mounts
+    `PublicDossierView.jsx`, and that mounts the owner's own container (`OutputContainer`) read-only, in the
+    player view unless the Gallery's maker chose to show the DM's content (the players' link and the campaign
+    page never do). The Gallery has no layout of the dossier of its own.
+  - RULED: THE DOSSIER IS ONE THING WHEREVER IT IS SHOWN. A tab switched to the look is switched on every face
+    in the same change; no second layout is built for the Gallery, the players' link or a campaign's page. The
+    frame round it (the title, the maker's line, Import, votes, comments, report) is the site's look, not the
+    dossier's (roadmap 4.F2; sample 5), as his order of 2026-12-05 keeps the two distinct.
+  - ALREADY HOLDING IN THE LOOK: the section list reads what the page prints, so a withheld section has no
+    entry and no address (its law R2); the rule of four; a card's voice has a reader's audience beside the
+    owner's.
+  - OWED BEFORE A TAB IS SWITCHED, added to the switch's conditions:
+    1. THE TAB'S PLAYERS' PAGE IS DRAWN AND SHOWN beside the owner's. Drawn so far for Economics alone (both
+       towns; the section list on the city). Overview, Institutions, History and People are drawn from the
+       owner's page only. A withheld thing leaves no empty head, no stray label and no count.
+    2. THE BAR'S READ-ONLY FORM: a visitor has none of the owner's verbs; the title is printed once between the
+       frame and the bar (his rule of 2026-12-06 on a name said twice).
+    3. THE LIST'S DESK FORM FOLLOWS THE DOSSIER'S OWN WIDTH, NOT THE WINDOW'S. The Gallery's page gives the
+       dossier a narrower column beside its comments above 860 px, and the list's rule today is the window's
+       60rem. PLAUSIBLE by arithmetic; measured on sample 5.
+    4. THE "JUMP TO" ROW DOCKS UNDER WHATEVER HEADER THE PAGE HAS (the look's one property, R10), on the players'
+       link too, whose header sample 5 settles.
+    5. THE PLAYERS' FACE OF EACH SWITCHED TAB IS READ BY A SECURITY READER BEFORE IT IS LIVE: a new page over
+       the players' record is a new reader of it, and joins the census of players' readers.
+  - AMENDED: SAMPLE-PAGES-PLAN row 5, "Kept as it is": the sample changes nothing of the dossier and shows it
+    in the dossier's own look, so the seam between the site's frame and the dossier is judged.
+  - NOT STARTED: no seat is seated for this (the commitment on the weekly limit); the conditions bind the seat
+    that makes the switch.

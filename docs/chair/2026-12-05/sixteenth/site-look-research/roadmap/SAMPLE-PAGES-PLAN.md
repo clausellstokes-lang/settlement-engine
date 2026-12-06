@@ -88,7 +88,7 @@ Not among the first six: the Library, the Realm, Account and Admin. No page of t
 | At 390 | Filters behind one button. The frame's facts box above the dossier |
 | Words, old beside new | The Gallery 224 and about 208. The public frame 499 and about 472; the players' link 467 and about 456. The notice is new: 30 words at most, and it is marked as new (words/browse, words/share, words/error) |
 | Signs today | The Gallery 6 and 8; the public frame 35 and 37; the players' link 34 and 35 (V2, house/51 to 53) |
-| Kept as it is | The dossier inside the frame, untouched. "Forge your own" as the one gold action |
+| Kept as it is | The dossier inside the frame: the sample changes nothing of it and shows it in the dossier's own look, so the seam between the site's frame and the dossier is judged (the chair's record, W-90). "Forge your own" as the one gold action |
 
 ### 6. The landing, at phone width first
 
