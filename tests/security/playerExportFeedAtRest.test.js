@@ -90,11 +90,13 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
       }
       const hiddenH = [...new Set(saves.flatMap((s) => hiddenHouses(s.settlement)))];
       const hiddenP = [...new Set(saves.flatMap((s) => hiddenPowerNamesOf(s.settlement)))];
-      // The arm is not vacuous: one planted outcome per hidden name, on top of the campaign's own pulse history.
+      // The arm is not vacuous: one planted outcome per hidden name, on top of the campaign's own pulse history, each on
+      // its own tick after the campaign's (the snapshot keeps at most twelve lines a tick, the newest ticks first).
       const pulses = Array.isArray(campaign.worldState.pulseHistory) ? campaign.worldState.pulseHistory : [];
       const tick = Number(campaign.worldState.tick) || 1;
-      const planted = { tick, selectedOutcomes: [...hiddenH.map((n) => `Word spreads of the ${n} at the river gate.`), ...hiddenP.map((n) => `${n} buys favour at the fairs.`)].map((h, i) => outcome(`p${i}`, h)) };
-      const worldState = { ...campaign.worldState, canonizedAt: '2026-01-01T00:00:00.000Z', pulseHistory: [...pulses, planted] };
+      const planted = [...hiddenH.map((n) => `Word spreads of the ${n} at the river gate.`), ...hiddenP.map((n) => `${n} buys favour at the fairs.`)]
+        .map((h, i) => ({ tick: tick + 1 + i, selectedOutcomes: [outcome(`p${i}`, h)] }));
+      const worldState = { ...campaign.worldState, canonizedAt: '2026-01-01T00:00:00.000Z', pulseHistory: [...pulses, ...planted] };
       campaigns += 1;
       powers += hiddenP.length;
       lines += pulses.reduce((n, p) => n + (Array.isArray(p?.selectedOutcomes) ? p.selectedOutcomes.length : 0), 0);
