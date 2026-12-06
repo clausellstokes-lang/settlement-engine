@@ -128,6 +128,44 @@ export function readRequestMeta(req: Request): RequestMeta {
   return { ip, ua, isObviousBot, isAllowedBot };
 }
 
+/** The one shared address for a caller whose edge-set address is absent or malformed. */
+export const UNKNOWN_CLIENT_IP = '0.0.0.0';
+
+const IPV4_SHAPE = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
+const IPV6_GROUP = /^[0-9a-fA-F]{1,4}$/;
+
+/** True when `value` has the shape of an IPv6 address (an embedded IPv4 tail allowed; no zone). */
+function hasIpv6Shape(value: string): boolean {
+  if (value.length < 2 || value.length > 45 || !value.includes(':')) return false;
+  let text = value;
+  const tail = value.slice(value.lastIndexOf(':') + 1);
+  if (tail.includes('.')) {
+    if (!IPV4_SHAPE.test(tail)) return false;
+    text = `${value.slice(0, value.lastIndexOf(':') + 1)}0:0`; // the IPv4 tail fills two groups
+  }
+  const halves = text.split('::');
+  if (halves.length > 2) return false;
+  const groups = (half: string) => (half === '' ? [] : half.split(':'));
+  if (halves.length === 2) {
+    const all = [...groups(halves[0]), ...groups(halves[1])];
+    return all.length <= 7 && all.every((g) => IPV6_GROUP.test(g));
+  }
+  const all = text.split(':');
+  return all.length === 8 && all.every((g) => IPV6_GROUP.test(g));
+}
+
+/**
+ * The caller's address as the platform's edge sets it: `cf-connecting-ip` and nothing else, and
+ * only when the value has the shape of an IPv4 or IPv6 address; otherwise UNKNOWN_CLIENT_IP.
+ * Unlike `readRequestMeta`'s `ip`, it never reads `x-forwarded-for` or `x-real-ip`, which a caller
+ * can send, so a function that counts callers by address can key on it without a caller choosing
+ * its own key. Absent or malformed, every such caller gets the one shared value.
+ */
+export function edgeClientIp(req: Request): string {
+  const value = req.headers.get('cf-connecting-ip') || '';
+  return IPV4_SHAPE.test(value) || hasIpv6Shape(value) ? value : UNKNOWN_CLIENT_IP;
+}
+
 /**
  * Build a 403 Response for an obvious-bot request. Caller decides
  * whether to invoke based on the function's policy (e.g. stripe-

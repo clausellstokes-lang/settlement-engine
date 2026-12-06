@@ -11,7 +11,10 @@
  *   - the version pin: a version the server does not serve is 409 engine_version_retired
  *     carrying the served version, and generates nothing;
  *   - the rate guard: anonymous per IP and signed-in per account, 6 a minute, the 7th 429;
+ *     an anonymous caller's key is `ip:` and the keyed hash of the edge-set `cf-connecting-ip`
+ *     alone (a well-formed address); absent or malformed, the one shared `ip:0.0.0.0`;
  *     staff unlimited and never metered; a limiter error fails CLOSED;
+ *   - every metered op holds its body outside its record and toggle bags to 32 KB;
  *   - the bot guard: 403 before any body is read or any client is made;
  *   - account_is_active for a signed-in caller: an inactive account is 403, unmetered.
  */
@@ -39,6 +42,13 @@ const { handleEngineGenerate, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS } = aw
 scopedEnv.release();
 
 const BROWSER_UA = 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/120';
+/**
+ * The cost log's caller_hash for '203.0.113.7' under the stub service key, read from the handler at
+ * the base the bucket cure was cut from (d96fd003fa): unchanged, so the admin line still joins.
+ */
+const ADDR_CALLER_HASH = '75a92710625508ca';
+/** The limiter's key for an anonymous caller: the prefix, `u:ip:` and 16 hex, no address. */
+const HASHED_IP_KEY = /^eng[md]:u:ip:[0-9a-f]{16}$/;
 
 async function sha256(s: string): Promise<string> {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -196,8 +206,9 @@ scopedEnv.test('rate: an anonymous IP gets 6 a minute, the 7th is 429 rate_limit
     await res.body?.cancel();
   }
   assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
-  assert(admin.rpcCalls.every((c) => String(c.p_key).includes(':ip:203.0.113.7')), 'anonymous traffic is keyed by IP');
-  assert(admin.rpcCalls.some((c) => c.p_key === 'engd:u:ip:203.0.113.7' && c.p_window_seconds === 86_400 && c.p_max === 200));
+  assert(admin.rpcCalls.every((c) => HASHED_IP_KEY.test(String(c.p_key))), 'anonymous traffic is keyed by the hash of the address');
+  assert(admin.rpcCalls.every((c) => !String(c.p_key).includes('203.0.113.7')), 'no key holds the address');
+  assert(admin.rpcCalls.some((c) => c.p_key === `engd:u:ip:${ADDR_CALLER_HASH}` && c.p_window_seconds === 86_400 && c.p_max === 200));
 });
 
 scopedEnv.test('rate: a signed-in caller is metered per account, not per IP', async () => {
@@ -249,7 +260,68 @@ scopedEnv.test('rate: a limiter error fails CLOSED (429), and a bad JWT is simpl
   );
   assertEquals(res.status, 429);
   assertEquals((await res.json()).error, 'rate_limited');
-  assert(String(admin.rpcCalls[0]?.p_key).includes(':ip:'), 'the unresolved JWT fell back to the IP key');
+  assert(/^engm:u:ip:[0-9a-f]{16}$/.test(String(admin.rpcCalls[0]?.p_key)), 'the unresolved JWT fell back to the address key');
+});
+
+/** Seven anonymous calls, each with its own headers over post()'s; the statuses and the per-minute keys. */
+async function sevenCalls(headersFor: (i: number) => Record<string, string>) {
+  const admin = makeAdmin();
+  const statuses: number[] = [];
+  for (let i = 0; i < 7; i++) {
+    const res = await handleEngineGenerate(post({ seed: `bucket-${i}`, config: { settType: 'thorp' } }, headersFor(i)), { adminClient: admin.adminClient });
+    statuses.push(res.status);
+    await res.body?.cancel();
+  }
+  const keys = [...new Set(admin.rpcCalls.map((c) => String(c.p_key)).filter((k) => k.startsWith('engm:')))];
+  return { admin, statuses, keys };
+}
+
+scopedEnv.test('rate: the same cf-connecting-ip with a different x-forwarded-for and x-real-ip on every call is refused at the limit', async () => {
+  const { statuses, keys } = await sevenCalls((i) => ({ 'x-forwarded-for': `198.51.100.${i + 1}`, 'x-real-ip': `192.0.2.${i + 1}` }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, [`engm:u:ip:${ADDR_CALLER_HASH}`]);
+});
+
+scopedEnv.test('rate: no cf-connecting-ip, x-forwarded-for and x-real-ip varied on every call, is ONE bucket and is refused at the limit', async () => {
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': '', 'x-forwarded-for': `198.51.100.${i + 1}, 10.0.0.1`, 'x-real-ip': `192.0.2.${i + 1}` }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, ['engm:u:ip:0.0.0.0']);
+});
+
+scopedEnv.test('rate: a malformed cf-connecting-ip falls to the shared bucket, and the cost log counts it there', async () => {
+  const malformed = ['203.0.113.300', 'not-an-address', '203.0.113.7, 198.51.100.1', '2001:db8::g', '1.2.3', '2001:db8:::7', '203.0.113.7x'];
+  const { admin, statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': malformed[i], 'x-forwarded-for': `198.51.100.${i + 1}` }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, ['engm:u:ip:0.0.0.0']);
+  assertEquals(new Set(admin.inserts.map((x) => (x.row.props as Record<string, unknown>).caller_hash)).size, 1);
+});
+
+scopedEnv.test('rate: no limiter key holds the address (IPv4 and IPv6); two addresses get two keys', async () => {
+  const admin = makeAdmin();
+  for (const addr of ['203.0.113.7', '2001:db8::7', '198.51.100.23']) {
+    const res = await handleEngineGenerate(post({ seed: 'two', config: { settType: 'thorp' } }, { 'cf-connecting-ip': addr }), { adminClient: admin.adminClient });
+    assertEquals(res.status, 200);
+    await res.body?.cancel();
+  }
+  for (const c of admin.rpcCalls) {
+    const key = String(c.p_key);
+    assert(HASHED_IP_KEY.test(key), key);
+    for (const addr of ['203.0.113.7', '2001:db8::7', '198.51.100.23']) assert(!key.includes(addr), key);
+  }
+  const perMinute = [...new Set(admin.rpcCalls.map((c) => String(c.p_key)).filter((k) => k.startsWith('engm:')))];
+  assertEquals(perMinute.length, 3);
+  assertEquals(perMinute[0], `engm:u:ip:${ADDR_CALLER_HASH}`);
+});
+
+scopedEnv.test('rate: the signed-in key is as it was, whatever the address headers say', async () => {
+  const admin = makeAdmin({ users: { 'jwt-u1': 'user-1' }, roles: { 'user-1': 'user' } });
+  const res = await handleEngineGenerate(
+    post({ seed: 'acct-hdr', config: { settType: 'thorp' } }, { Authorization: 'Bearer jwt-u1', 'x-forwarded-for': '198.51.100.9' }),
+    { adminClient: admin.adminClient },
+  );
+  assertEquals(res.status, 200);
+  await res.body?.cancel();
+  assertEquals(admin.rpcCalls.map((c) => c.p_key), ['engm:u:u:user-1', 'engd:u:u:user-1']);
 });
 
 scopedEnv.test('bot guard: an obvious bot UA is 403 before any client is made', async () => {
@@ -330,6 +402,28 @@ scopedEnv.test('GENERATE: past 32 KB, only the four toggle bags are admitted —
   assertEquals(res.status, 413);
   assertEquals((await res.json()).maxBytes, 32 * 1024);
   assertEquals(admin.made(), 0);
+});
+
+scopedEnv.test('DERIVE and REGEN: past 32 KB outside the record and toggle bags is 413 before any client; the bags keep the 1 MiB cap', async () => {
+  const nearbyResources: string[] = [];
+  while (JSON.stringify(nearbyResources).length < 40_000) nearbyResources.push(`resource-${nearbyResources.length}`);
+  const bodies = [
+    { op: 'derive', seed: 's', config: { settType: 'city', nearbyResources } },
+    { op: 'derive', seed: 's', config: { settType: 'city' }, pins: {}, extra: nearbyResources },
+    { op: 'regenSection', section: 'npcs', settlement: {}, config: { nearbyResources } },
+    { op: 'regenSection', section: 'history', settlement: {}, locks: {}, config: {}, extra: nearbyResources },
+  ];
+  for (const body of bodies) {
+    const admin = makeAdmin();
+    const res = await handleEngineGenerate(post(body), { adminClient: admin.adminClient });
+    assertEquals(res.status, 413, JSON.stringify(Object.keys(body)));
+    assertEquals(await res.json(), { error: 'payload_too_large', maxBytes: 32 * 1024 });
+    assertEquals(admin.made(), 0);
+  }
+  const pad = 'x'.repeat(300 * 1024);
+  const bagged = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { institutions: 5, pad }, locks: { pad }, config: {} }), { adminClient: makeAdmin().adminClient });
+  assertEquals(bagged.status, 422, 'past the caps and the meter; the pass refuses the record');
+  await bagged.body?.cancel();
 });
 
 scopedEnv.test('OPS: an unknown op and a non-object pins bag are refused 400', async () => {

@@ -54,7 +54,7 @@
  *
  * THE SPINE (the order is the contract):
  *   CORS preflight → method gate (POST) → bot guard (403) → body cap + parse (413/400)
- *   → shape (400) → a `generate` body's rest without its toggle bags (413 over 32 KB) → version pin (409 `engine_version_retired`, carrying the served
+ *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → version pin (409 `engine_version_retired`, carrying the served
  *   version) → OPTIONAL identity (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
@@ -62,8 +62,10 @@
  *
  * Anonymous callers are served (verify_jwt = false in supabase/config.toml): generation
  * spends no credits and touches no account row, so the rate guard is its only ceiling,
- * keyed per account when signed in and per IP otherwise. The guard FAILS CLOSED (a
- * limiter error is a 429), per `_shared/rateLimit.ts`.
+ * keyed per account when signed in and otherwise by `ip:` and the keyed hash of the edge-set
+ * address (`_shared/requestMeta.ts :: edgeClientIp`); a caller with no such address shares the
+ * one literal `ip:0.0.0.0` bucket. The guard FAILS CLOSED (a limiter error is a 429), per
+ * `_shared/rateLimit.ts`.
  *
  * THE COST LOG (ENGINE-5 unit 4). Every METERED call — generate, derive, regenSection, from
  * the identity step on — writes one `engine_generate` row to `analytics_events` (the registry's
@@ -83,7 +85,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { botGuard } from '../_shared/requestMeta.ts';
+import { botGuard, edgeClientIp, UNKNOWN_CLIENT_IP } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 import { checkUserIpRate } from '../_shared/rateLimit.ts';
@@ -133,6 +135,9 @@ const MAX_BODY_BYTES = 256 * 1024;
  * serialised without them, is held to the old 32 KB. Checked on bytes, before any account read or
  * generation. A real shape validator for `config` is the durable cure (the lane's record, the first
  * hardening item after the deploy).
+ * THE SAME RULE HOLDS EVERY METERED OP (the sixteenth chair's cure 2, 2026-12-06): a `derive` or
+ * `regenSection` body, serialised without its record bags (RECORD_BAGS) and its config's toggle
+ * bags, is held to the same 32 KB with the same reply; the record bags keep the 1 MiB cap.
  */
 const GENERATE_TOGGLE_BAGS: ReadonlyArray<string> = Object.freeze([
   '_institutionToggles', '_categoryToggles', '_goodsToggles', '_servicesToggles',
@@ -146,6 +151,12 @@ const MAX_DERIVE_BODY_BYTES = 1024 * 1024;
 const OPS: ReadonlyArray<string> = Object.freeze(['generate', 'derive', 'stepMeta', 'regenSection']);
 /** The ops a whole settlement record may ride (the 1 MiB cap). */
 const RECORD_OPS: ReadonlyArray<string> = Object.freeze(['derive', 'regenSection']);
+/** Each metered op's record bags: outside the 32 KB rule, inside the whole-body cap. */
+const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.freeze({
+  generate: Object.freeze([]),
+  derive: Object.freeze(['pins']),
+  regenSection: Object.freeze(['settlement', 'locks']),
+});
 const REGEN_SECTIONS: ReadonlyArray<string> = Object.freeze(['npcs', 'history']);
 const MAX_SEED_CHARS = 256;
 
@@ -226,6 +237,15 @@ async function callerHash(identity: string): Promise<string> {
   return Array.from(new Uint8Array(mac)).slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * The rate guard's identity for a caller with no account: `ip:` and the keyed hash of the
+ * edge-set address (the same 16 hex the cost log writes as caller_hash), so the limiter's key
+ * holds no address. The shared sentinel stays the literal `ip:0.0.0.0`: one bucket.
+ */
+async function addressIdentity(ip: string): Promise<string> {
+  return ip === UNKNOWN_CLIENT_IP ? `ip:${UNKNOWN_CLIENT_IP}` : `ip:${await callerHash(`ip:${ip}`)}`;
+}
+
 /** One cost-log row. Never throws and never changes the reply. */
 async function logGeneration(admin: EngineAdmin, row: {
   op: string; outcome: GenerationOutcome; startedAt: number; userId: string | null; ip: string; staff: boolean;
@@ -277,6 +297,8 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
 
   const guard = botGuard(req, FN);
   if (guard.reject) return guard.reject;
+  /** The edge-set address alone, for the rate guard and the cost log (never a caller's own header). */
+  const callerIp = edgeClientIp(req);
 
   // ── Body: capped, parsed, shaped ───────────────────────────────────────────────────
   // The larger cap is read first (no body exceeds it); a `generate` body is then held to its
@@ -307,10 +329,12 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     }
     if (!isPlainObject(config)) return json({ error: 'invalid_config' }, 400, cors);
   }
-  if (op === 'generate') {
+  if (op !== 'stepMeta') {
     const rest: Record<string, unknown> = { ...(config as Record<string, unknown>) };
     for (const bag of GENERATE_TOGGLE_BAGS) delete rest[bag];
-    const restBytes = new TextEncoder().encode(JSON.stringify({ ...body, config: rest })).length;
+    const outer: Record<string, unknown> = { ...body, config: rest };
+    for (const bag of RECORD_BAGS[op]) delete outer[bag];
+    const restBytes = new TextEncoder().encode(JSON.stringify(outer)).length;
     if (restBytes > MAX_GENERATE_REST_BYTES) {
       return json({ error: 'payload_too_large', maxBytes: MAX_GENERATE_REST_BYTES }, 413, cors);
     }
@@ -354,7 +378,7 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
   let staff = false;
   /** The metered reply, logged once (the cost log). */
   const metered = async (response: Response, outcome: GenerationOutcome): Promise<Response> => {
-    await logGeneration(admin, { op, outcome, startedAt, userId, ip: guard.meta.ip, staff });
+    await logGeneration(admin, { op, outcome, startedAt, userId, ip: callerIp, staff });
     return response;
   };
   if (userId && await isSessionSuperseded(admin, userId, authHeader, deviceLabelFromRequest(req))) {
@@ -370,7 +394,7 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
 
   // ── Rate guard (fail closed) ────────────────────────────────────────────────────────
   if (!staff) {
-    const identity = userId ? `u:${userId}` : `ip:${guard.meta.ip}`;
+    const identity = userId ? `u:${userId}` : await addressIdentity(callerIp);
     if (!(await underRate(admin, identity))) {
       return metered(json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors), 'rate_limited');
     }
