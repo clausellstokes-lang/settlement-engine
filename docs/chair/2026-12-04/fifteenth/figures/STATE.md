@@ -3,6 +3,90 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 6: UNIT 6, PARTS 6b (THE REST) AND 6e, from a4db7ce592 on 2026-12-06 (written 2026-12-06 19:54 UTC)
+**FIGURES STOP 6e** (written 2026-12-06 20:12 UTC). 6b and 6e were built together in 2e49c8a96 (red on the parent, green,
+plants, pages unmoved: the tables below) and REVERTED in the next commit, so this tip's code is a4db7ce592's: `tests/security`
+whole on 2e49c8a96 read 7 red of 2,369 (3 files), each 6e's own by its cause (the file was not re-run on the parent here).
+HEAD taken: a4db7ce592 (the checkout stood at 1e1fcce499, an ancestor; fast-forwarded). My commits: 2e49c8a96, its revert, this STATE.
+CONFIRMED means executed in this seat; PLAUSIBLE is said where it stands:
+| file | red | cause |
+|---|---|---|
+| `powerDmKindNeverServed.pglite` | "a DM share cannot hide a power whole ..." | THE STOP: the rename writes `kind` on a power row (`factionRename.js`), the tabs read it (`facts/powerKind.js :: powerKindOf`); my births rename nothing, so the measurement missed it. It STAYS by name. The rename also writes `id`; its reader on a players' record is NOT settled here, so by the brief it STAYS too |
+| `ledgerLeakCriminalIncome` (4) | the rows served "exactly as born" | the pins compare a served income row to its birth with a key that now leaves; re-cast to the lists, strength kept |
+| `printedFiguresOnPlayersPage` | "where nothing is withheld ... the printed figures are the stored ones" | the same comparison, read on every record (PLAUSIBLE: not read past its first lines) |
+| `printedFiguresOnPlayersPage` | "nothing on the players' path writes a share or a band word outside the helper" | the reader map's bare keys `percentage`, `power`, `powerLabel` read as writes; quote them |
+- THE NEXT STEP (the successor): cherry-pick 2e49c8a96 (`git cherry-pick -x`), add `kind` and `id` to `POWER_ROW_KEYS_READ` and
+  the test's pinned list, quote the map's keys, re-cast the two pins, then re-measure the edit-written keys (every writer
+  of a power row in `src/domain/edit`, `src/domain/events` and `factionRename.js`, with records that rename and edit) before
+  calling the list whole; re-run `tests/security`, `tests/components`, `tests/domain`, the size test. 6b is ready inside it.
+- NOT RUN (the chain was stopped at the STOP): `tests/components`, `tests/domain`, the build and the size test.
+
+MY RECORDS (scratch, seeds of my own, the pin's shape): 60 births (six sizes at three criminal dials, half infiltrated; and
+each size with the magic, military, religion and economy dial at 90, so the ruler is written an identifier of each family a
+page can print) and the members of 8 campaigns of three, run twelve months at the criminal dial 92. Roads per record: the
+party link at rest, stamped and unstamped; the owner's opted-in full share; an unmarked share; every single reveal; the
+owner's player-view preview (`publicVeiledRecordOf`).
+
+### 6e, THE MEASUREMENT (guarantee form; every key a players' row carries on any road, and who reads it)
+Read on this tree and on the tip of `lane/feed-cure-2026-12-06` (d373a01bed, read by sha, nothing merged): the 19 tabs (the
+predecessor's executed knock-out), the PDF and its view model, the briefs (`settlementQuickGuide`, `tonightSheet`,
+`tonightAtTheTable`), the slices (`personaSlicer`, `stateSlicers`), the dossier search's player view and the mention index
+(`dossierSearch`, `entityLinks`, `linkMentions`), the gallery's card and detail and the map share's panel, every export,
+the owner's player-view preview, and the helpers they call (`rulingPower.js :: nameOf, governingFactionOf`,
+`cardVeil.js :: isVeiledPower`, `stressPowerFaces.js`, `powerStrata.js :: crisisNoteFor`, `entities/status.js`,
+`tableLedger.js`, `deriveSystemState.js`).
+| row | key | stays? | its reader (on a players' record) |
+|---|---|---|---|
+| income | `source`, `desc`, `percentage` | stays | the Economics tab; the PDF section `EconomicsTrade.jsx` |
+| income | `isCriminal` | stays | the Economics tab (its mark), `EconomicsTrade.jsx` (its tone), `economyStateProse.js` |
+| income | every other key | LEAVES | none reads it on an income row (named to the chair by message) |
+| power | `faction`, `category`, `desc`, `power`, `powerLabel`, `isGoverning`, `legitimacyCrisis`, `modifiers` | stays | the tabs (the knock-out), the PDF, the search index, `isVeiledPower`, `governingFactionOf` |
+| power | `name` | stays | `rulingPower.js :: nameOf` (read where `faction` is missing) |
+| power | `crisisNote` | stays | `powerStrata.js :: crisisNoteFor` (the Power tab, the PDF view model); `dossierSearch.js` |
+| power | `contestsNiche` | stays | `stressPowerFaces.js :: stressPowerRowOf`, by `leaderlessLineOf` on the Power tab |
+| power | `modifier` | stays, by 6b's rule | `governingModifierWordsOf` (the governing chip); `SummaryTab.jsx` reads it on a governing row |
+| power | `hidden` | stays | `cardVeil.js :: isVeiledPower`; carried only by the owner's opted-in full share, whose page keeps a hidden power |
+| power | every other key | LEAVES | none on a players' record: their readers are the world's pulse and the DM's own tools, on the owner's record (named to the chair by message) |
+- THE OPTED-IN FULL SHARE keeps every key its page reads (the list above), the hidden mark included; nothing it reads leaves.
+- Settled for every key; none stays for want of a reader that could not be read.
+- NAMED (not mine): on this tree the world export's player file is made by `toPublicSafe` and `veilPublicPayload`, not from
+  the players' record at rest, so this rule does not reach it here; on the feed lane's tip it is made from
+  `playersRecordAtRest`, which ends in this rule.
+- The server's twin (not built here): `public._gallery_sanitize_public_json` (latest in migration 214), and the functions that
+  serve rows through it: `public._gallery_public_tile_rows` (212), `public.share_settlement_unlisted` (209),
+  `public.share_map_unlisted` (168).
+
+### Proofs, per part
+| part | proof | result | word |
+|---|---|---|---|
+| 6b | the arm on the parent a4db7ce592 | red: an arcane identifier rides a thorp's ruler where no page prints its word | CONFIRMED |
+| 6e | the arm on the parent | red: on campaign records, power rows and income rows carry words no players' reader reads | CONFIRMED |
+| both | the file here | 6 of 6 | CONFIRMED |
+| 6b | plant #158: the identifier kept wherever it is not crime or veiled | red (the 6b arm); restored, sha256 equal | CONFIRMED |
+| 6e | plant #159: the list's filter removed | red on campaign records; restored | CONFIRMED |
+| 6e | plant #160: a new key put on every power row | red, the key named; restored | CONFIRMED |
+| 6e | plant #161: a key listed with no reader the chair ruled | red on campaign records; restored | CONFIRMED |
+| 6e | a key a row gains tomorrow (a constructed witness on six records, every road) | leaves | CONFIRMED |
+
+### Pages, files and faces, the parent (a4db7ce592) against this tree, 84 records, six roads each
+| surface | compared | moved | threw |
+|---|---|---|---|
+| the 19 players' tabs, every fold open: unstamped, stamped, full share, unmarked share, the owner's player-view preview | 7,980 | 0 | 0 |
+| the DM's face (the owner's record, 19 tabs) | 1,596 | 0 | 0 |
+| the briefs (quick guide, tonight sheet, tonight at the table) and the faction slices, on all six roads | 2,016 | 0 | 0 |
+| the PDF view model, the search enumeration, the mention index, on the five players' roads | 1,260 | 1,260 in JSON only | 0 |
+- The 1,260: every difference is a leaving key absent from a row the structure carries whole (`.active`, `.raw`, the entity
+  index's raw rows), or 6b's identifier read as null; no field a section, a search result or a mention reads moved
+  (CONFIRMED by a path diff). No PDF is printed from a players' record today (`pdf/variants.js`: every variant is the
+  owner's), so no players' PDF exists to compare; on the DM's road the view model is unmoved.
+- The gallery's card and the map share's panel: read, not rendered (PLAUSIBLE): neither reads a leaving key.
+
+### What changed, file by file
+- `src/domain/display/printedFigures.js`: `INCOME_ROW_KEYS_READ`, `POWER_ROW_KEYS_READ` (each key with its reader), the
+  filter in `rowsWithShares`, `keepModifierWherePrinted` (6b), the header.
+- `tests/security/playersRowsCarryOnlyPrintedShare.test.js`: the family-dial births, the 6b arm, the 6e arm (keys pinned
+  by name apart from the module's lists, the full share's hidden mark, the tomorrow witness).
+
 ## FIGURES 5: UNIT 6, from 3e4d60e69e on 2026-12-06 (written 2026-12-06 18:36 UTC)
 **FIGURES STOP 6b** (the look's-rule part waits on the chair's choice below); 6-zero, 6a, 6c, 6d and 6b's withheld part BUILT.
 HEAD taken: 3e4d60e69e (the checkout stood at 1e1fcce499, an ancestor; fast-forwarded to the pushed 3e4d60e69e). Tip:
