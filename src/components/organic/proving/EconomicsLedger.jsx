@@ -159,7 +159,7 @@ function LedgerTrade({ v, s, eco, posture }) {
       {posture}
       {links.length > 0 && (
         <div className="lk-ledger-part">
-          <p className="lk-roll__label">↔ Trade with neighbours</p>
+          <p className="lk-roll__label">Trade with neighbours</p>
           {links.map(([partner, g]) => (
             <p key={partner} className="lk-ledger-line">
               <strong>{partner}</strong>
@@ -172,7 +172,7 @@ function LedgerTrade({ v, s, eco, posture }) {
       )}
       {v.shownLocal.length > 0 && (
         <div className="lk-ledger-part">
-          <Roll label="Produced locally" items={v.shownLocal.map((p) => <span key={p} className="lk-ledger-cap">{p.replace(/_/g, ' ')}</span>)} />
+          <Roll label="Produced locally" items={v.shownLocal.map((p) => <span key={p}>{p.replace(/_/g, ' ')}</span>)} />
         </div>
       )}
     </>
@@ -210,7 +210,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
           needLine && <p key="n">{needLine}</p>,
           chain.entrepot && chain.entrepotNote && !chain.dependency && <p key="e" className="lk-i">{chain.entrepotNote}</p>,
           chain.magicNote && <p key="m"><em>{chain.magicNote}</em></p>,
-          incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes to <strong>{incomeDisplayName(incomeEntry)}</strong> - {incomeEntry.percentage}% of income</p>,
+          incomeEntry && !f.crisisMarks.incomeStopped(incomeEntry) && <p key="i">Contributes to <strong>{incomeDisplayName(incomeEntry)}</strong>, {incomeEntry.percentage}% of income</p>,
         ].filter(Boolean);
         return (
           <Entry key={i} className="lk-ledger-flow" lines={lines}
@@ -229,7 +229,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
             return (
               <Entry key={i} className="lk-ledger-flow" name={svc.label}
                 kind={<>Service{svc.exportable && <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span>}</>}
-                word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : '○ Operational'}
+                word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : FLOW_STATUS_WORDS.operational}
                 lines={[{ label: 'Via:', value: svc.institutions.map(institutionHouseLabel).join(' · ') }]}>
                 {svc.output}
               </Entry>

@@ -47,10 +47,10 @@ import { chainCardUnderSiege, flowCrisisMarks, serviceCardShown } from '../../..
 /** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
 export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/EconomicsGlance.jsx']);
 
-/** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour). */
+/** EconomicsTab :: FLOW_STATUS, its words only (the ledger draws no colour), less the glyphs "✓" and "○" (MIRROR ROWS 2). */
 export const FLOW_STATUS_WORDS = Object.freeze({
-  impaired: 'Impaired', vulnerable: 'Vulnerable', running: '✓ Running', entrepot: 'Entrepôt',
-  magically_sustained: '✦ Magically Sustained', operational: '○ Operational',
+  impaired: 'Impaired', vulnerable: 'Vulnerable', running: 'Running', entrepot: 'Entrepôt',
+  magically_sustained: '✦ Magically Sustained', operational: 'Operational',
 });
 /** EconomicsTab :: the export pill's `transit` test. @param {string} e */
 export const isTransit = (e) => e.includes('(transit)');
@@ -136,7 +136,7 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
   const filters = [
     { key: 'all', label: `All (${chains.length + institutionalServices.length})` },
     impairedCount + vulnerableCount > 0 && { key: 'impaired', label: `Issues (${impairedCount + vulnerableCount})` },
-    runningCount > 0 && { key: 'productive', label: `✓ Productive (${runningCount})` },
+    runningCount > 0 && { key: 'productive', label: `Productive (${runningCount})` },
     entrepotCount > 0 && { key: 'entrepot', label: `Entrepôt (${entrepotCount})` },
     institutionalServices.length > 0 && { key: 'services', label: `Services (${institutionalServices.length})` },
   ].filter(Boolean);

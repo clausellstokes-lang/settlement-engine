@@ -115,7 +115,38 @@ const PENDING = [
       for (const ch of `${sh.bmc}%Off-book`) live.set(ch, live.get(ch) - 1);
     },
   },
+  // MIRROR ROWS 2 (the sixteenth chair's ruling of 2026-12-06): the machine-made signs, on the twin only.
+  {
+    what: 'the status glyphs: "✓ Running" -> "Running", "○ Operational" -> "Operational", the filter "✓ Productive (N)" -> "Productive (N)"',
+    why: 'a glyph beside a status word says the word twice in a picture (the chair\'s ruling MIRROR ROWS 2); the word stays, so the ledger prints neither glyph anywhere',
+    waits: 'the owner\'s veto on wordings (roadmap 6.4); the live tab keeps its glyphs until the switch',
+    apply: (live) => { live.delete('✓'); live.delete('○'); },
+  },
+  {
+    what: 'the arrow as a picture: "↔ Trade with neighbours" -> "Trade with neighbours"',
+    why: 'the arrow before the label is a picture, keyed by nothing (the chair\'s ruling MIRROR ROWS 2); the label\'s words stay',
+    waits: 'the owner\'s veto on wordings (roadmap 6.4); the live tab keeps it until the switch',
+    apply: (live) => { live.delete('↔'); },
+  },
+  {
+    what: 'the hyphen standing for a dash: "Contributes to X - N% of income" -> "Contributes to X, N% of income", one per such line the live tab prints',
+    why: 'a hyphen between spaces stands in for a dash; the clause takes a comma (the chair\'s ruling MIRROR ROWS 2), no long dash in its place',
+    waits: 'the owner\'s veto on wordings (roadmap 6.4)',
+    apply: (live, rec, ledger, ctx) => { const n = ctx.contributes || 0; if (n > 0) { live.set('-', live.get('-') - n); live.set(',', (live.get(',') || 0) + n); } },
+  },
+  {
+    what: '"Produced locally" prints each good in its catalogue\'s case ("grain", "Furs and pelts"), not forced to title case ("Grain", "Furs And Pelts")',
+    why: 'the capitals were the display\'s (text-transform: capitalize), not the words\'; the characters are the same, so this item moves no count: the case is held by the check in wordsOf (no capitalising class in the ledger\'s rolls)',
+    waits: 'the owner\'s veto on wordings (roadmap 6.4); the live tab keeps its display case until the switch',
+    apply: () => {},
+  },
 ];
+
+/** The live tab's "Contributes to X - N% of income" lines (the ones MIRROR ROWS 2 re-punctuates), seen or all. */
+const CONTRIBUTES = /^Contributes to .+ - \d+% of income$/;
+const isContributes = (el) => CONTRIBUTES.test(el.textContent.replace(/\s+/g, ' ').trim());
+const contributesOf = (container, visibleOnly) => [...container.querySelectorAll('div, p')]
+  .filter((el) => isContributes(el) && ![...el.querySelectorAll('div, p')].some(isContributes) && (!visibleOnly || seen(el, container))).length;
 
 /** The heads the ledger spells by the head case (its SectionFolds); MarketPricesSection is the live component, drawn as is. */
 const LEDGER_HEADS = /^(Income Sources|Trade Profile|Food Security|Economic Flows|Shadow Economy|Custom Supply Chains|Live Trade Flow)/;
@@ -189,21 +220,26 @@ async function wordsOf(T, state) {
   for (const [side, El] of [['live', EconomicsTab], ['ledger', EconomicsLedger]]) {
     const view = await mount(<El settlement={rec} narrativeNote={null} saveId={null} {...props} />, rec, voices);
     const visible = chars(view.container, true);
+    const contributesSeen = side === 'live' ? contributesOf(view.container, true) : null;
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), inked: side === 'live' ? terrainInked(view.container) : null,
       heads: side === 'live' ? liveHeadsOf(view.container) : null,
-      marks: [...view.container.querySelectorAll('.lk-mark')].filter((m) => m.textContent === '*').length };
+      marks: [...view.container.querySelectorAll('.lk-mark')].filter((m) => m.textContent === '*').length,
+      contributes: side === 'live' ? { visible: contributesSeen, all: contributesOf(view.container, false) } : null,
+      capitalised: side === 'ledger' ? view.container.querySelectorAll('.lk-roll .lk-ledger-cap').length : null };
     cleanup();
   }
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads });
+    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads, contributes: out.live.contributes[pin] });
     for (const d of differ(live, out.ledger[pin])) faults.push(`${pin}: ${d}`);
   }
   // L2: one "*" per import the live tab inks as the terrain's, and one in the key where there is any.
   const want = out.live.inked + (out.live.inked > 0 ? 1 : 0);
   if (out.ledger.marks !== want) faults.push(`L2: the ledger prints ${out.ledger.marks} "*", the live tab inks ${out.live.inked} terrain import(s)`);
+  // MIRROR ROWS 2: the rolls print their goods in the catalogue's case (no capitalising class inside a roll)
+  if (out.ledger.capitalised > 0) faults.push(`case: ${out.ledger.capitalised} roll item(s) forced to title case`);
   const total = (m) => [...m.values()].reduce((a, b) => a + b, 0);
   return { faults, inked: out.live.inked, size: { visible: total(out.ledger.visible), all: total(out.ledger.all) } };
 }
