@@ -1147,3 +1147,24 @@ database, credentials, signings) is not moved by a deferral and is still announc
   its figure; the dossier's bar not pinned and the list pinned by itself; on a phone the row in flow that docks
   alone; four heads or more; the rule on every tab that has a look page; "Jump to"), the amendment to the voice, and
   anything of the first-visit cards taken out of the look. It reports `SECTION LIST 2 <sha>`.
+
+### The seventh round, the join read at its tip and a new joiner seated (08:12 UTC on 2026-12-06)
+
+- **W-46 THE FOURTH JOIN AT 120720d772, READ AND ACCEPTED** (JOINER 5, which ends at its limit). The census row
+  is in (0f23108562, the chair's Ruling 1, with two mutants shown red). The six directories at the tip, by name
+  against the third join: `tests/lint` 22 red in 10 files (the third join's declared 14; the figures lane's 4, ruled;
+  ruinFilterRoster 1, PLAUSIBLE as the players' files' new reader against a pin of 119; observedShapeReaders 3, green
+  at merge 2, to be laid); `tests/domain` 8 red in 5 files, all the third join's; `tests/generators` 11 red in 8, all
+  on the lists before the join; `tests/lib` 1 red, `saves.smoke`, CONFIRMED the figures lane's (the saved public prose
+  now carries the stamp's law figure; that lane's gates never ran `tests/lib`); `tests/pdf` 0 red of 710;
+  `tests/components` 4 red in 2 files (dossierPhoneFloorAllViews 2; pdfCureIncomeMixServed 2), to be laid.
+- **THE FIGURES LANE'S DEBT IN `tests/lib` went to FIGURES 3 as its unit 4**: confirm the one cause; the pinned
+  shape gains the one key the lane's own ruling added, named as a pinned shape that moved; anything more is a stop.
+- **W-47 JOINER 6 IS SEATED**, session_01ACmDYYFXQDqapuqg1A8tP3, on the join from 120720d772. Its order: the open
+  reds laid to their lanes before any merge; step 7, DESC-EYE 2 at 2e7412ad73; step 8, VEIL-CURE at 9d13a030fb, with
+  the power arms read by name on a tree that has 216, the export arm that was red by ruling now required to read
+  zero, the veil guard's two censuses listed by name and count, and its sha written first, because SERVER-VEIL is
+  cut after the join's step 9; step 9, the figures amend when the chair sends its sha; then every directory once more,
+  whole and by name, and the build. A join changes no behaviour of its own, and it declares nothing.
+- **SERVER-VEIL waits for step 9, not step 8** (its unit on the served shares mirrors the figures amend's law to the
+  letter). Its prompt is drafted. The feed census's amendment leaves it and goes to the SHARE lane's builder.
