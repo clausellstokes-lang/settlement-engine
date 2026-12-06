@@ -161,7 +161,7 @@ Noticed while measuring (not built): at 1440 on /create the door cannot be click
 
 ## Gates (this seat), each read by name
 
-| Gate | Branch (at 510dcf3b4, before this file) | Lane base fcc2894aa (scratch worktree) | Reds only on the branch |
+| Gate | Branch (run at 6b06d9015; its one branch-only red cured in 510dcf3b4) | Lane base fcc2894aa (scratch worktree) | Reds only on the branch |
 |---|---|---|---|
 | `tests/lint` whole (vitest JSON reporter) | 3,473 tests, 23 red, plus `ledgerCitationIntegrity` failing to run | 3,473 tests, 22 red, the same file failing to run the same way | one at the first run, `negativeAssertionAnchor.walker` (this seat's new G arm, un-anchored on its line), cured in 510dcf3b4 and green after (`tests/lint/negativeAssertionAnchor.walker.test.js` run alone). Every other red is the base's own, the same names as the first seat lists above. The first seat's four branch-only lint reds are gone: three moved by their doors, one cured |
 | `tests/design` whole | 243 tests, 0 red | | none |
