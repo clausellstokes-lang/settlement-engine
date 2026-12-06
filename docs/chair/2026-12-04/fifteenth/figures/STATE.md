@@ -3,6 +3,70 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 4: UNIT 5, from 2d8ba9c4ad on 2026-12-06 (written 2026-12-06 15:27 UTC)
+**FIGURES STOP 5a**: 5a(i) is (B), a stale expectation, not a regression; it waits on the chair's ruling (the change is written
+out below and is NOT applied). 5a(ii) is cured, 5b is measured and named, and a fifth red that 5a's run found is cured.
+HEAD taken: 2d8ba9c4ad (the checkout stood at 1e1fcce499; fast-forwarded to the pushed 2d8ba9c4ad). Tip: 7149d1b89 (the last code commit); this STATE commit on top.
+CONFIRMED means executed in this seat. Scratch tools (outside the tree): a per-birth measure of the owner's faces and the
+players' rows on base e32398b093 and on 2d8ba9c4ad, and a dump of the phone walk's measured lines on both trees.
+
+| item | result | word |
+|---|---|---|
+| the four reds at 2d8ba9c4ad | all 4 red (the two files run alone: 4 failed, 3 passed) | CONFIRMED |
+| 5a(i) owner's face, 600 births (`rc-d13-0..599`, the criminal dial, the arm's own corpus), base e32398b093 against 2d8ba9c4ad | the owner's Economics tab (owner record, owner face, whole text) 0 moved; the owner's PDF prose (`buildPrintProse` on the owner's print record, whole) 0; the PDF view model (`buildViewModel`, `dmView`, whole) 0; the owner's desk income-mix sentence (DM and player view) 0; the owner's income rung 0 | **(B)**, CONFIRMED |
+| 5a(i) what moved | the PLAYERS' page rows' rung: 94 of 600 (93 broad -> two or three, 1 two or three -> one source); the stamp follows the page in all 94. The arm's first check reads `incomeMixPoolKey(page.economicState.incomeSources)`; the page is `projectShareVeil`, which now ends in `withPrintedFigures` (the ruled re-take, ARM P), so the page's leading row prints its share over the printed rows and reaches the owner's rung (20 or more) on these three towns | CONFIRMED |
+| 5a(ii) witnesses | births whose page rows give another rung than the owner's: 104 of 600 at base, 14 of 600 now; in the arm's corpus (0..29, 5, 16, 35) 1 (21 Dunwell). Cured in 13dbca557: + 51 Altburg, 99 Velikogorod, 146 Uaxachuitz, 597 Divoburg (three directions), 5 witnesses. Red on the parent, green; a mutant drawing the stamp's mix from the owner's rows reds all 5; restored byte for byte | CONFIRMED |
+| 5b the one line | `PowerStrata.jsx :: TheFactions`, the Section title on a players' page: "The Powers (9): shares among the powers listed" (46 characters; "The Powers (9)" was under the 45-character bound and not measured). A SPAN at 15px (`FS.lg`) at the walk's phone width (375px) and at desk, classed prose: clears the 14px floor at both. No other measured line was added or removed on any tab: Economics' changed lines ("% of the income listed") replace their own lines, the count unmoved; "Income Sources: shares of the income listed" is 43 characters, not measured. One cause | CONFIRMED |
+| `tests/components` whole at 7149d1b89 | 3 red of 3,597 (489 files): MOBILE_BASELINE, DESKTOP_BASELINE (5b's figures), and 5a(i)'s arm (held for the ruling). Against the joiner's list: its 4 less THE STANDING ARM (cured); none new | CONFIRMED |
+| a fifth red, not on the joiner's list | `silentFamilyRenders` "income silent, and powers silent ...": green at acb416271b, red from 4f7e366398 (unit 3: a fractional figure now prints, so its +0.5 plant silenced nothing). Cured in 7149d1b89: the plants become not finite on every income row and below zero on every power, as unit 3 amended the parallel plants. Red on the parent, green; a mutant printing an unreadable family's rows reds it; restored | CONFIRMED |
+| `tests/lint` whole | 36 red at 7149d1b89 and 36 at 2d8ba9c4ad (a worktree), the same 36 by name (17 files of 239): my two test edits move no walker | CONFIRMED |
+| changed | `tests/components/pdfCureIncomeMixServed.test.jsx` (THE STANDING ARM's corpus, 13dbca557); `tests/components/silentFamilyRenders.test.jsx` (two plant lines, 7149d1b89); this file. No file under `src`: `tests/security` and the 600-birth comparison not re-run (not owed) | |
+
+### 5a(i): the three towns, base e32398b093 against 2d8ba9c4ad (owner's view = the owner's own desk, DM and player view alike)
+| town | owner's view, base = now | players' page stamp at base | players' page stamp now |
+|---|---|---|---|
+| Cnocleigh (5) | "Cnocleigh's biggest trade earns a real portion of its living, but none of its trades could carry the place alone." | "Cnocleigh lives on many trades, and no one of them carries the metropolis." | the owner's sentence, word for word |
+| Yekegol (16) | "Ask what Yekegol lives on and you will hear more than one trade named." | "Yekegol would hardly notice losing one trade, but could not stand losing several at once." | the owner's sentence, word for word |
+| Mahapeth (35) | "Mahapeth's biggest trade earns a real portion of its living, but none of its trades could carry the place alone." | "Mahapeth is not known for any one trade; it lives on many small ones." | the owner's sentence, word for word |
+
+Why the arm is stale: its three checks are (1) the owner's rows and the page's rows give different rungs (non-vacuity), (2) the
+stamp is the broad-spread draw, (3) the owner's player view is the two-or-three draw. (3) holds. (1) and (2) pin the page's
+rows as the veil left them before the ruled re-take; the re-take gives these three pages the owner's rung, so the stamp is the
+owner's sentence (the ruled consequence SENTENCE FOLLOWS THE FIGURE, here on the criminal-dial corpus).
+
+THE SMALLEST HONEST CHANGE (for the chair's ruling; NOT applied): re-seat the arm on three births where the page's rows still
+give another rung. Old:
+```
+// [index, the stamp's line before (pool, vid), the line now (pool, vid)]: Cnocleigh, Yekegol, Mahapeth
+  [5, [TWO, 1], [BROAD, 1]],
+  [16, [TWO, 2], [BROAD, 3]],
+  [35, [TWO, 1], [BROAD, 2]],
+  test('Cnocleigh, Yekegol, Mahapeth: the stamp reads the page\'s rows; the owner\'s own view is as before', () => {
+```
+New (and `const ONE = 'INCOME MIX: one source carries the town';` beside TWO and BROAD):
+```
+// [index, the owner's line (pool, vid), the page's line (pool, vid)]: Dunwell, Altburg, Uaxachuitz
+  [21, [TWO, 2], [BROAD, 3]],
+  [51, [TWO, 1], [BROAD, 2]],
+  [146, [TWO, 1], [ONE, 4]],
+  test('Dunwell, Altburg, Uaxachuitz: the stamp reads the page\'s rows; the owner\'s own view is as before', () => {
+```
+The body is unchanged. Why it still guards what it guarded: on each new birth the page's rows (as printed now) give another rung
+than the owner's (non-vacuity, measured), the stamp is pinned to the page's draw by its annex id and the owner's player view to
+the owner's draw by its id (each id matched to its sentence by a scratch run); a composer that counts the owner's rows reds all
+three. Run in a scratch worktree whose `src` equals this tip's: green; with that mutant: red; CONFIRMED. The file's header
+figure "104 of 600 births at the criminal dial" is base's; at this tip it is 14 of 600 (named, for the same ruling).
+
+### Stored figures for the owner's signing (NAMED, not re-recorded), one cause: the 5b line
+- `tests/components/dossierPhoneFloorAllViews.test.jsx :: MOBILE_BASELINE` "Systems/Power": prose 32 -> 33 (chrome 1, sub14 0,
+  sub12 0 unmoved).
+- `... :: DESKTOP_BASELINE` "Systems/Power": measured 33 -> 34 (sub14 32 unmoved).
+
+### Noted, not a surface
+- An Economics tab rendered from the OWNER's record with `playerView` set prints the lane's players' words ("Income Sources:
+  shares of the income listed", "% of the income listed") on 600 of 600. No caller renders that: the one caller passing
+  `playerView` to the dossier is `PublicDossierView.jsx`, with the served record (PLAUSIBLE, by grep of the callers).
+
 ## FIGURES 3: the AMEND (READER CLOSE 4's word), from 1e1fcce499 on 2026-12-06 (written 2026-12-06 13:33 UTC)
 **FIGURES AMEND BUILT.** Next: the joiner merges this lane after the fourth join; the stored figures below go to the owner's signing.
 
