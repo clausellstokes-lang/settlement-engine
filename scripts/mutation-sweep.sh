@@ -117,7 +117,6 @@ MUTATED_FILES=(
   src/components/gallery/mapShareSnapshot.js
   src/components/map/MapShareEditorOverlay.jsx
   src/components/OutputContainer.jsx
-  src/domain/briefs/composers.js
   src/domain/display/playersPoliticsAtRest.js
   src/components/new/powerDeskRead.js
   src/generators/narrative/settlementOriginProse.js

@@ -53,5 +53,23 @@ and on this tree.
 | plants, after | each RED, the planted file named; removed, no planted file left; the census green. #177 also executed in its sweep form (the tab re-exports the reader itself and imports its own namespace): red, named. In `scripts/mutation-sweep.sh` as three `check_caught_planted` entries |
 | the census's rows | before 17, after 24 (+ `powerDeskRead.js`, + the six readers of a save's own log). `through` 6 -> 7 (+ `powerDeskRead.js`). The count pin RISES 17 -> 24: NAMED for the chair; it is the census widened by C3's ruling, set in the test so the arm reads green; if the chair reads the pin as a figure to be signed, the pin is one line and the rest stands |
 
-## NEXT
-C4 (the preview's cap).
+## GATES (CONFIRMED; written 2026-12-06 17:37 UTC)
+- `tests/security` whole: 203 files, 2,602 passed, 1 skipped, 0 red.
+- `tests/lint` whole: 24 red in 11 files. MINE, CURED: `mutationCoverageManifest` LABEL JOIN (the five new sweep labels gain `meta:` claims) and DIRTY-GUARD TOTALITY (`composers.js` leaves `MUTATED_FILES`: no plant targets it now); after: TOTALITY alone, the figures lane's two files, KNOWN and red on the parent. RED ON 3657fb82b2 TOO, run there by name, failure diffs compared line for line: `observedShapeReaders.walker` (3, identical), `writerReach.walker` (1), `proseWiringCensus.walker` (9), `ruinFilterRoster.walker` (1), `siteCoherenceRatchet` (1), `tuningRegister.walker` (2), `proseComposed.walker` (1), `proseCorpusBytes` (2): identical; `sovereigntyLightingContract.walker` (1): the estate's file count, pinned 3,996, reads 4,090 on both trees (NOT re-recorded); `ledgerCitationIntegrity` fails before its assertions (the ledger branch ref absent in this checkout), as FEED-CURE recorded.
+- Named: every test file importing a changed module by scan (`briefs/composers`, `briefs` index, `ai/stateSlicers`, `new/powerDeskRead`, `display/playersPoliticsAtRest`, `publicProseCompose`, `tabs/PowerTab`, the new fixture): 116 files; outside `tests/security` and `tests/lint`, 83 named, 80 run: 5 red in 3 files, the same 5 titles red on 3657fb82b2: `dossierPhoneFloorAllViews` (2), `pdfCureIncomeMixServed` (2), `saves.smoke` (1). Not mine.
+- ESLint on every touched file: clean. NOT RUN (the next seat's): `tests/domain` whole; the build and its byte ceilings (C1 and C2 add `playersPoliticsAtRest.js` to the briefs' chunk and the Power tab's; no size figure read; a rise is the owner's to sign).
+- NAMED, NOT SIGNED: census arm (f)'s row pin 17 -> 24 (C3).
+
+## WHAT CHANGED, FILE BY FILE
+- `src/domain/display/playersPoliticsAtRest.js` (new): `PLAYERS_BLOC_FIELDS`, `playersPolitics` (moved from `composers.js`), `memberRecordOf`, `playersBloc`, `playersView`.
+- `src/domain/briefs/composers.js`: the helper and its two private helpers leave; one import.
+- `src/components/new/powerDeskRead.js`: `powerDeskReadings` holds the players' politics in the player view; one import.
+- `tests/fixtures/hiddenNameForms.js` (new); `tests/security/playersPoliticsAtRest.test.js` (the wider matcher; two new arms); `tests/security/playerViewChronicleAtRest.test.jsx` (the wider matcher); `tests/security/playerFilesAtRest.test.js` (arm (f): the helper's move, `eventLog`, `OWNERS_LOG`, the binding scan, the desk module, the pins).
+- `scripts/mutation-sweep.sh` (#171 re-anchored, #174, #175, #173a, #176, #177; `MUTATED_FILES`), `scripts/mutation-coverage-manifest.json` (five `meta:` claims).
+
+## NEXT: C4 IS NOT BUILT (this seat stopped at its context line)
+C4, the preview prints no entry the page does not. Measured by reading only (PLAUSIBLE until executed): the page caps the raw
+log in `lib/gallery.js :: sanitizeChronicle` by the module-private `CHRONICLE_LIMIT` before its veil; the preview's
+`OutputContainer.jsx :: collectChronicle` takes the newest 60 after. The cure must take the cap from the page's own code (an
+export of the constant or of the sanitizer), red first on a constructed save whose log passes the cap, and keep
+`OutputContainer.jsx` under its line ceiling (read the file whole first). Then the gates not run (above).
