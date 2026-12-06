@@ -40,7 +40,6 @@ import ExportDraftButton from './generate/ExportDraftButton.jsx';
 import { ClerkNote, ClerkNoteStrong } from './generate/ClerkNote.jsx';
 import { readDraft, clearDraft } from '../lib/pendingSaveDraft.js';
 import { flag } from '../lib/flags.js';
-import { prefetchFirstStill } from './loadingJourney/journeyManifest.js';
 
 // Lazy-load OutputContainer — 457 kB chunk deferred until settlement is generated
 const OutputContainer = lazy(() => import('./OutputContainer'));
@@ -104,8 +103,18 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
   const pipelineRevealActive = useStore(s => s.pipelineRevealActive);
   const dismissPipelineReveal = useStore(s => s.dismissPipelineReveal);
   // Warm the reveal's first journey still once, when this page is idle, so a slow
-  // line opens the generation on a picture rather than an empty frame.
-  useEffect(() => (flag('loadingJourneyFilm') ? prefetchFirstStill() : undefined), []);
+  // line opens the generation on a picture rather than an empty frame. The manifest is
+  // reached by a dynamic import: a static one made it a shared chunk named in the
+  // entry's preload table (first paint +41 B; tests/build/loadingJourneyLazy.test.js).
+  useEffect(() => {
+    if (!flag('loadingJourneyFilm')) return undefined;
+    let gone = false;
+    let cancel = null;
+    import('./loadingJourney/journeyManifest.js')
+      .then((m) => { if (!gone) cancel = m.prefetchFirstStill(); })
+      .catch(() => { /* the warm is a nicety; the reveal fetches its own still */ });
+    return () => { gone = true; cancel?.(); };
+  }, []);
 
   // Local state for back navigation
   const [showOutput, setShowOutput] = useState(true);

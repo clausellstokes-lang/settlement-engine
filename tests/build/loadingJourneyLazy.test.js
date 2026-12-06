@@ -86,3 +86,25 @@ describe.runIf(distExists)('C2L — the loading journeys stay off first paint', 
     });
   }
 });
+
+// THE ENTRY'S PRELOAD TABLE IS FIRST-PAINT BYTES (2026-12-06). Every chunk a lazy import
+// will preload is named, as a string, in the entry's own dependency table. When the Create
+// page imported the journey manifest statically (to warm the first still), the manifest
+// became a shared chunk and its name entered that table: +41 B raw on first paint with no
+// journey code in the closure. The Create page reaches the journey only lazily, so no chunk
+// the entry's table names may carry a journey fingerprint.
+function entryPreloadTable() {
+  const code = readFileSync(join(assetsDir, findEntryChunk()), 'utf-8');
+  const m = code.match(/m\.f=(\[[^\]]*\])/);
+  return m ? JSON.parse(m[1]) : [];
+}
+
+describe.runIf(distExists)('C2L — the entry names no loading-journey chunk', () => {
+  it('no chunk in the entry\'s preload table carries a journey fingerprint (first paint moves 0 B)', () => {
+    const table = distExists ? entryPreloadTable() : [];
+    expect(table.length, 'the entry\'s preload table was not found — the scan would be green on nothing').toBeGreaterThan(0);
+    const named = table.filter((f) => f.endsWith('.js') && existsSync(join(distDir, f))
+      && JOURNEY_FINGERPRINTS.some((fp) => readFileSync(join(distDir, f), 'utf-8').includes(fp)));
+    expect(named, `the entry names a loading-journey chunk: ${named.join(', ')}`).toHaveLength(0);
+  });
+});
