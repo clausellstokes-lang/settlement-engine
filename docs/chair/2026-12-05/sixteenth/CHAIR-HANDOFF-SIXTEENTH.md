@@ -2420,3 +2420,35 @@ background of what the text is in front of".
     Terms and from About.
   - HIS ALONE STILL: the legal pages; what a person already given a thing is told; his veto on this reading
     and on every row.
+- **W-100 SITE-WORDS 3 CLOSED at c342fc91bf with `SITE-WORDS 3 STOP 2` (the Guide's rest whole; the sign-in pages and four mails; the Account page not reached). RULED, 16:47 UTC, the first ruling under RULE C. Every line is the owner's to veto.**
+  - WHAT IT WROTE (tables only): `words/PAGE-guide-2.md` (74 rows: the Living World, the Reference, the
+    questions, the whole Guide's measure) and `words/PAGE-account.md` (45 rows: the sign-in family with its
+    errors; the welcome mail, the cap mail, the Founder's mail, the retention notice). Filed on the record
+    unchanged, read whole by the chair. THE RULING IS `words/RULED-3.md`: the file the owner reads.
+  - THE MEASURE: the whole Guide 2,702 words to 2,138; words to a point about 23 to 19; devices about 21 to 4
+    (the peers 1). The sign-in pages 443 to 430; the mails 184 to 173.
+  - CONFIRMED BY THE CHAIR on the join, each at its file and line (in the ruling): the cap mail and the
+    Founder's mail say what the pricing config does not, AND NO CODE SENDS EITHER (no caller of their two
+    helpers; no server function names the Founder's mail but the one that holds its text); a failed sign-in
+    prints the sign-in service's own message while the site's written lines are read by no component; the
+    Living World tab said "a month at a time" (the control offers four steps) and "each one off until you
+    turn it on" (two switches exist); the map's two switches are printed "Relationships" and "Supply chains",
+    not "Relations" and "Chains"; the sample pantheon's "dark cult" against its own labels; the saves table's
+    rule lets an account read its own rows.
+  - THE FIVE PROMISES IT HELD, RULED UNDER RULE C: the two mails are CUT WHOLE in both copies with their
+    helpers (a builder's work; the server's copy is a deploy, his). The answer on privacy becomes "A saved
+    settlement is private until you share it." The Founder's answer loses "for as long as SettlementForge
+    runs" and "have never been for sale" for "with no renewal" and "are not for sale" (what a founder
+    already seated was told stays, rule C.7: his). The refunds answer points at the Account page. The
+    cancellation answer rests on his payment account's setting: a fact only he has.
+  - CHANGED BY THE CHAIR: SY0 "when time advances" (a Living realm advances when reopened); VL5's order of
+    words; the heading RF16 "In the Library". Everything else accepted as written.
+  - THE RECOVERY PATH: the seat held its first lines for the owner as a question of privacy. The code's own
+    note above those lines records how the path answers as a choice already made. Not opened again.
+  - FOR THE BUILDER, NAMED: the sign-in errors' wiring; 23 copy keys that print nowhere; the mails kept in
+    two copies that have drifted once; the pins in the ruling's section 4.
+  - TRACES OWED BY THE NEXT SEAT: whether a deleted save frees its place ("first three saves"); the code that
+    removes retained settlements after the notice's date.
+  - ITS CONTEXT: about 190,000 by its own count; 308,000 as the platform counts it.
+  - NEXT: SITE-WORDS 4, one seat: unit 1 THE CENSUS OF EVERY PLEDGE (rule C); unit 2 the Account page from
+    `src/components/AccountPage.jsx`, signing out, deleting an account, and the four mails left.
