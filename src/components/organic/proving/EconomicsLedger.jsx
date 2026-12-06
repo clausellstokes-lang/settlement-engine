@@ -68,8 +68,8 @@ export const LEDGER_CHOICES = Object.freeze({ total: DEVICE_CHOICES.total, trans
  * box (its border, rounding, ground, size, weight, colour, padding) is unset here so the ledger's sheet draws them as words
  * with a drawn underline (.lk-ledger-filter). A box round a word is a pill (the device counter).
  */
-const AS_WORDS = Object.freeze({ border: undefined, borderRadius: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
-  fontWeight: undefined, fontFamily: undefined, color: undefined, boxShadow: undefined, transition: undefined });
+const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined, // the ghost's shadow is none
+  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined }); // and its rounding draws nothing without a border
 
 /** The two positions the page draws twice (a rung and its lenses), spelled once each, as the live tab spells them. */
 const FOOD_SECURITY_MOUNT = 'economics.foodSecurity';

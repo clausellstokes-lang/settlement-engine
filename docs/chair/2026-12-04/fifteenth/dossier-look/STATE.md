@@ -1,0 +1,114 @@
+# DOSSIER-LOOK 3: STATE (F2, the proving Economics tab)
+
+Branch `lane/dossier-look-f2-2026-12-05`; started at c0dc748a5d73 (2026-12-05 23:56 UTC). The live `EconomicsTab.jsx`
+is not edited: it is the oracle. Nothing is routed; no live tab moves. CONFIRMED = executed here; UNVERIFIED otherwise.
+
+## Step 0: the predecessor's unrun work, re-run (CONFIRMED, 2026-12-06 00:00 UTC)
+The mount walker, the device tests and the begun proving test, on c0dc748a5: 3 files, 71 tests, all GREEN. Nothing red.
+Its guards were stronger than "begun": (a) words on both towns and the 60-birth corpus, (b) twins, (c) arithmetic,
+(d) counter were all written and passing; what was missing was the census rows, the choices, the sample pages, bytes.
+
+## What is built (commits on this branch)
+| Commit | What |
+|---|---|
+| a94b4e23b | F2.3 the chair's choices in DEVICE_CHOICES (own commit); the look pages pin the forms they were drawn with |
+| 22fbd12ef | F2.4 the ledger takes the choices and loses its tells; the six census walkers' rows |
+| 352d7a519 | F2.5 the four F2 sample pages, rendered from frozen trimmed records of the two fixture towns |
+
+## The chair's choices, as set (`src/design/organic/deviceChoices.js :: DEVICE_CHOICES`)
+accent 'b' · measure 'rule' (drawn only where a level is given) · headCase 'sentence' · headOrder 'today' ·
+terrainPlace 'particulars' (new; L5; no device reads it yet: the sheet head's adopter will) · total 'none' · transitKey 'dagger'.
+The 24 look pages and the five approved pages stay byte-identical: `samples/look/LookPrimitives.jsx` pins the moved
+devices to the forms the pages were drawn with (CONFIRMED: re-minted, no byte moved).
+
+## Every changed wording, old -> new (the owner's veto list; on the twin only)
+1. Heads in sentence case: "Income Sources" -> "Income sources"; "Trade Profile" -> "Trade profile"; "Food Security" ->
+   "Food security"; "Economic Flows (…)" -> "Economic flows (…)"; "Shadow Economy: N% of trade unrecorded" -> "Shadow
+   economy: N% of trade unrecorded"; "Custom Supply Chains (…)" -> "Custom supply chains (…)"; "Live Trade Flow" -> "Live trade flow".
+2. "Blue = re-exported transit goods" -> "† re-exported transit goods", and a "†" after each re-exported transit good.
+3. A level stated once: the Shadow Economy fold's "N%" over "Off-book" is not printed (the head states the share).
+4. Kept from F1/F2 (already named in the guard): the fold arrows "▲/▼" (drawn by the sheet); "%" once in the account's
+   head instead of after each share; "*" on each import the terrain cannot produce, keyed "Terrain cannot produce".
+5. "Total": prints nowhere on Economics now (no total). One preface line for the first-visit callouts: not on this tab
+   (the frame's callouts); nothing changed. The rating's graduated rule: Economics has no rating bar (its bars are the
+   income shares and the food bar, which became accounts), so no rule is drawn.
+Owner-pending at today's form: Food Security's labels and colons (L7); the timeline's kind words.
+
+## NO HUNDRED (the owner's order, the chair's ruling)
+MEASURED: the live Economics tab prints NO total of the shares on any page state (EconomicsTab.jsx 413-458: each share in
+its bar, no sum line). The "100" the owner saw is the look samples' account total (look-economics-*, look-f1-economics-*:
+"Total 100" / "100" under the double rule), frozen as shown. On a one-source town the live tab's single share itself reads
+"100%" (look-thorp: one income source); that is a share, kept by ruling 1. The twin prints no total (DEVICE_CHOICES.total
+'none'), so no pending entry is needed: live and twin agree. Totals 100 by construction in Economics: Income Sources only.
+Not 100 by construction, kept as ruled: Food Security's "Short: N lbs/day" (need less what comes in). Outside Economics,
+named only: Power's ruling share bar (76/24 on the audited village; LOOK-AUDIT item 4); not walked further.
+
+## TELLS (the device counter on the twin, the live tab's record beside it), CONFIRMED by the guard (d)
+| Town / state | boxes | stripes | pills | bars | sizes | pictographs | shadow/rounded | feigned caps |
+|---|---|---|---|---|---|---|---|---|
+| city / owner | 0 (live 68) | 0 (42) | 0 (215) | 0 (2) | 1 inline (9) | 0 | 0 / 0 | 0 |
+| city / players | 0 (63) | 0 (40) | 0 (206) | 0 (2) | 1 (7) | 0 | 0 / 0 | 0 |
+| thorp / owner | 0 (9) | 0 (3) | 0 (6) | 0 (1) | 1 (7) | 0 | 0 / 0 | 0 |
+| thorp / players | 0 (9) | 0 (3) | 0 (6) | 0 (1) | 1 (7) | 0 | 0 / 0 | 0 |
+The "?" pill (ruled) and the "✦" custom mark (ruled) are counted apart. The four sample pages render this same ledger;
+measured in Chromium: four sizes of writing (12.5/15/18/27 at 1440; 12.0/14.0/16.1/21.2 at 390), no sideways scroll at
+390, prose at 14 px or more on the phone, labels and the "?" at 12.0 px (the chrome floor).
+No sentence under a head saying what the section holds, EXCEPT the live tab's own (named below). No closing summary line.
+
+## Read as machine-made, NOT on the TELLS list: named, not cured
+- The status glyphs "✓ Running", "○ Operational", the filter "✓ Productive (N)" (live words; the corpus prints ✓ 95, ○ 138).
+- "↔ Trade with neighbours" and "← imported from · → exported to" (arrows as icons; campaign towns only).
+- Food security's rows: "imported" and "by arcane provision" as lower-case bold labels, figures "+ 6,638" with no unit
+  beside "10,766 lbs/day" (the live stat line's pieces set as account rows).
+- "Produced locally": the live tab's forced title case ("Furs And Pelts"), repeating exports (LOOK-AUDIT item 10).
+- An italic closing paragraph after nearly every block (the desk lines; LOOK-AUDIT item 8).
+- "Live movement on the trade roads: a drift on top of …": a sentence saying what its section holds (campaign only).
+- "Contributes to X - N% of income": a hyphen standing for a dash (live words).
+
+## The census rows (the chair's authorisation; the live tab's classification for the same read)
+chainPrintSites: PRINT_SITES += the ledger. economyReadModelCoverage: COVERED += the ledger (renders the note leaf);
+FROZEN_DEFERRED += economicsView.js (renders nothing). houseDescReader: the ledger { r: 1, a revenue row }.
+proseNumerics: baseline += the ledger's 2 rows (`{incomeEntry.percentage}`, line 213, floatInterpolation and
+percentToken). institutionLabelSeam and resourceLabelSeam: no row needed (green as they stand).
+
+## Stored figures this work moves (NAMED, not refreshed)
+- `tests/lint/.prose-numerics-baseline.json`: +2 rows (above). The file is red on the foundation already (its own
+  EconomicsTab rows sit 3 lines off; 3 tests red), and stays red by exactly those.
+- `dossierDeviceCeilings.base.json`: untouched (the twin is unrouted; banked only at routing).
+- New frozen records: `samples/towns/city.ledger.json` (195,414 B), `thorp.ledger.json` (31,310 B).
+
+## STOP: a seventh walker, `tests/lint/presumedThings.walker.test.js` (awaiting the chair's ruling)
+Outside the chair's six, and the twin reds it (the foundation does not). ARM 1: the three food sentences mirrored from
+EconomicsTab.jsx :: shortWords into proving/economicsView.js ("A few households still go short, and a bad season would
+leave more of them hungry.", "Some households …", "Many households go short, and a bad season would bring real hunger.").
+ARM 3: one strip, EconomicsLedger.jsx :: off (the live tab's `revenuesOffTheLists(s).map`). The live tab passes because
+the same lines are BANKED rows in `presumedThings.widened.register.json`; the walker's message says "declare the thing on
+the line … never add a row". To rule: (A) 4 rows for the twin in the widened register (the live tab's classification;
+a shrink-only register grows) or (B) declarations on the line in the twin (a form its oracle does not carry). Neither
+done. The STOP message to the chair was REFUSED by the platform at 01:2x UTC ("elevated_session_untrusted_device": this
+cloud session may not message a session that has had the owner's computer attached); per the brief the refusal stands
+and nothing was tried in its place. This file carries it.
+
+## Gates (CONFIRMED, 2026-12-06, through scripts/gate-tail.sh, one at a time)
+- Build: the foundation 38a5a6a41 and this tip built to scratch (`vite build`, no prebuild): 1,192 files each,
+  byte-identical (sha256), first paint 0 B. (The hand-over's 1,504 counted another way; not re-measured.)
+- tests/design whole: 21 files; the first run red by the kill-list (borderRadius/boxShadow mentions in the ledger's
+  unset list: cured, the list no longer names them; the TELLS check now counts rounding only where an edge or ground
+  draws it) and then by organicSamples (the F2 pages re-minted for that cure: only the two city F2 pages moved); after
+  both: 20 files green on the whole re-run, organicSamples green on its re-run.
+- tests/ui whole: 186 files, 1 red: safetyReaderBytes (3,233 surfaces: Overview, Defense, PDF, Foundry). RED ON THE
+  FOUNDATION TOO, same 3,233 (run there, 01:2x UTC): not this work's.
+- tests/lint whole: 20 red files = the foundation's 18 (measured here; the hand-over says 19) + economyReadModelCoverage
+  (its taxonomy docblock: cured, `economyFreshness.js` names the ledger; the file re-run green) + presumedThings (the
+  STOP above). So the tip stands at the foundation's 18 + presumedThings.
+- The proving file, the device tests, the mount walker and economyReadModelCoverage after the last edit: 87 tests green.
+  The foundation's 18: domainAnyCastBaseline, factLayers, mutationCoverageManifest, negativeAssertionAnchor,
+  observedShapeReaders, proseComposed, proseCorpusBytes, proseNumerics, proseWiringCensus, ruinFilterRoster,
+  samenessCensus, siteCoherenceRatchet, sovereigntyLightingContract, stablePickIds, tradeListWriters, tuningRegister,
+  wiringCensusDeclared, writerReach.
+- Named: the filter words are the house's Button; in the app its hover floor (a11y.css, `--sf-btn-bg`) may paint a
+  faint fill with the primitive's 4 px rounding under the pointer. Not seen on the sample pages (that sheet is not inlined).
+
+## Next
+WAIT for the chair's ruling on presumedThings (A or B); then cure, re-run tests/lint whole, report `F2 PROVEN <sha>`.
+The switch (one line in the lazy-tab table) is not mine. After F2, on the chair's word only: the other tabs.

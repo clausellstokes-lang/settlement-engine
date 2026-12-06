@@ -453,7 +453,8 @@ function devicesOf(root) {
 /**
  * THE TELLS the counter does not count (the chair's ruling TELLS, 2026-12-05, on the owner's "make sure to avoid and remove
  * any of the tell tell signs of being constructed by AI"): emoji and pictographs (the "✦" mark of a custom endpoint is the
- * owner's legend-backed data mark, kept by the icon sweep, and counted apart), an inline shadow or rounding (the "?" pill's
+ * owner's legend-backed data mark, kept by the icon sweep, and counted apart), an inline shadow, or a rounding drawn on an
+ * edge or a ground (the "?" pill's
  * painted circle, ruled by the owner, is counted apart), and the classes the ledger renders that its sheets set as feigned
  * small capitals (capitals and spacing at the small size) without the ledger's sheet setting them back to the plain word.
  */
@@ -468,7 +469,8 @@ function tellsOf(root) {
   for (const el of root.querySelectorAll('*')) {
     if (el.closest('.lk-pill')) continue;
     const r = el.style?.borderRadius; const s = el.style?.boxShadow;
-    if (r && !/^0(px)?$/.test(r)) rounded++;
+    // A rounded CARD: rounding is drawn only on an element with a drawn edge or a ground (the counter's own tests).
+    if (r && !/^0(px)?$/.test(r) && (framed(el.style) || filled(el.style) || ['top', 'right', 'bottom', 'left'].some((w) => drawn(side(el.style, w))))) rounded++;
     if (s && s !== 'none') shadowed++;
   }
   const feigned = FEIGNED_CAPS.filter((c) => root.querySelector(`.${c}`) && !PLAIN_HERE.includes(c));
