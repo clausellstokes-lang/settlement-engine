@@ -3,6 +3,21 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 5: UNIT 6, from 3e4d60e69e on 2026-12-06 (written 2026-12-06 15:58 UTC)
+HEAD taken: 3e4d60e69e (the checkout stood at 1e1fcce499, an ancestor; fast-forwarded to the pushed 3e4d60e69e).
+CONFIRMED means executed in this seat; PLAUSIBLE is said where it stands. Gates read through `sh scripts/gate-tail.sh`.
+
+### Part 6-zero (UNIT 5a(i), as ruled): DONE, 1d351c456
+| proof | result | word |
+|---|---|---|
+| the arm on the parent 3e4d60e69e | red (1 failed, 4 skipped; "Cnocleigh, Yekegol, Mahapeth ...") | CONFIRMED |
+| the change, as FIGURES 4 wrote it | the arm re-seated on Dunwell (21), Altburg (51), Uaxachuitz (146); `ONE` beside TWO and BROAD; the header's "104 of 600" made this tip's 14; body unchanged; nothing else of the file | CONFIRMED |
+| green | 1 passed | CONFIRMED |
+| mutant: the economics site composes from the owner's rows (`incomeFrom` dropped in `publicProseCompose.js`) | red on all three (Dunwell, Altburg, Uaxachuitz); restored, sha256 equal | CONFIRMED |
+| the file whole | 5 of 5 | CONFIRMED |
+| `tests/components` whole at 1d351c456 | 2 red of 3,597 (489 files), both `dossierPhoneFloorAllViews`: MOBILE_BASELINE and DESKTOP_BASELINE, the two FIGURES 4 named for the owner; stay red, not re-recorded | CONFIRMED |
+- Named, not measured: the header's other figure, "31 of 600 at the defaults", is the base's; its corpus is not named in the file, so it was not re-measured here.
+
 ## FIGURES 4: UNIT 5, from 2d8ba9c4ad on 2026-12-06 (written 2026-12-06 15:27 UTC)
 **FIGURES STOP 5a**: 5a(i) is (B), a stale expectation, not a regression; it waits on the chair's ruling (the change is written
 out below and is NOT applied). 5a(ii) is cured, 5b is measured and named, and a fifth red that 5a's run found is cured.
