@@ -188,3 +188,25 @@ E-19 1), and the file restored byte for byte (sha256 2824f83d…2665 before = af
 ### Log
 - 2026-12-06 23:10 UTC: seat started at ca1a8a913b; first STATE pushed (c47a7785).
 - 2026-12-06 23:20 UTC: parts A–D done; B and C committed 11af87b30; this section written. NEXT: part E (the gates).
+- 2026-12-06 23:35 UTC: PAUSED by the owner's order (relayed by the chair: weekly usage at 95%). The `tests/security` run
+  (started 23:26 UTC) was stopped before its summary; no figure from it is claimed. Nothing uncommitted is held.
+
+### ENGINE-CURE 2 — PAUSED: done, proven, left
+- DONE AND PROVEN (CONFIRMED): part A measured and stopped for the ruling (table above); parts B and C built,
+  red first on the base, plants E-14..E-19, restored byte for byte (11af87b30); part D measured (its proposal
+  goes to the chair by the final message only). Pushed: the lane's tip carries all of it. The pre-push hook on
+  bf0aa105: typecheck ratchet 167/167, strict domain 1113/1113, lint 0 errors (warnings only).
+- Gates green here: `tests/build/engineGenerate*` + `tests/lib/engineRemote*` (10 files, 66 tests).
+- LEFT (part E), each with its command, one heavy run at a time:
+  1. `sh scripts/gate-tail.sh npx vitest run tests/security` (alone, in the background, no time limit
+     under about 2 hours; read the "Test Files" / "Tests" summary lines by name).
+  2. `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08` (fetched in this seat) then
+     `sh scripts/gate-tail.sh npx vitest run tests/lint/ledgerCitationIntegrity.test.js`.
+  3. `sh scripts/gate-tail.sh npx vitest run tests/edgeFunctions` (a red on the reader's committed-bundle list
+     is not this lane's: name it and go on).
+  4. `sh scripts/gate-tail.sh npm run validate:edge`.
+  5. `sh scripts/gate-tail.sh npx vitest run tests/lint` (the lighting walker's test-file count: ENGINE-CURE 1
+     named 3,996 recorded, 4,099 measured; this seat adds 2 test files, so expect 4,101 by arithmetic,
+     PLAUSIBLE until run; name it, do not re-record).
+  6. The Deno suite `supabase/functions/engine-generate/index.test.ts` (CI's `deno-tests`): its new arms
+     (COST LOG x2, BODY x3) and the amended `rate: an anonymous IP gets 6 a minute` arm are unexecuted here.
