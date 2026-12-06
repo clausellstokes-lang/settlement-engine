@@ -49,9 +49,27 @@ Read on its trial join with the third join's code tip (c78a67ade1 + 41ae15cb18d8
   on both): 0 hidden strings, 0 hidden houses, 0 criminal blocks while hidden; the controls equal the third join's for the same towns.
 Not read: a quote moved by a real campaign on the owner's preview (an owner's surface, not a players' road).
 
-## Next
-R3 (the event log's mask, lane/log-mask-2026-12-05 at e9f44b3bf3e3, code cb8f40a7), on its own tree and on its trial join with
-c78a67ade1 (one conflict, in a register baseline only: `scripts/.writer-reach-baseline.json`).
+## R3, THE EVENT LOG'S MASK (lane/log-mask-2026-12-05 at e9f44b3bf3e3, code cb8f40a7, migration 216): STANDS
+Read on its own tree AND on its trial join with the third join's code tip (c78a67ade1 + e9f44b3bf3e3 by `git merge-tree`, an
+unreferenced tree; one conflict, in a register baseline only, no marker in src or supabase), each on its own PGlite chain (001..216),
+01:11 to 01:17 UTC 2026-12-06. 8 births per tree (village to metropolis), one power stamped hidden in each, an event log naming it in
+free text, by a power event's target (the registry's printed form), by a former name, in another case, beside a control line naming
+a shown power. CONFIRMED (executed), the same on both trees:
+- the gallery dossier as anon and as a signed-in non-owner, a canon member of a shared map, the client's page record, and the players'
+  page RENDERED (its Chronicle tab, on the gallery road and on every member page of the map): the hidden name, its printed form and
+  its former name served 0 times; the record's phrase stands in their place (3 per town); the control line printed 8 of 8.
+- a draft member: an empty log. The party link, the import and the tiles: 0 log lines. "Reveal DM": the log unmasked as the record is.
+- on the joined chain 001..216 the three pinned functions keep the third join's md5 (`_gallery_sanitize_public_json`
+  359dc047d706cbcc610b43432be09e93, `_gallery_carry_tie_role` 380c4460cd4815f24c832f015e2fc5d3, `_gallery_apply_member_overrides`
+  3d3152f71cc1272eae281fd8fdf21099); `get_gallery_dossier` and `get_gallery_map` move, as 216 says; 13 files fail only at pg_cron.
+- ONE CORRECTION to the lane's words: its named limit (3), a name typed in another case, is NOT on the safe side: that form is served
+  and printed (8 of 8). It is the RECORD's own limit, older than the lane: the record's mask also keeps a hidden power's name typed in
+  another case (8 of 8 lower, 8 of 8 upper; the exact form masked 8 of 8). The log is masked as the record is; the chair rules on the
+  shared limit.
+
+## Where this seat stopped (01:2x UTC 2026-12-06)
+R1, R2 and R3 are read. The LATER reads wait for the chair's word with the tip named; no word can reach this seat's report by message
+(the refusal above). This seat's context is near its limit; a fresh reader takes the LATER list from this file.
 
 ---
 # READER CLOSE (the predecessor), its state as it left it
