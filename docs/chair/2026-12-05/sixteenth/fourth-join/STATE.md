@@ -74,8 +74,34 @@ No red here is a slip of a merge: each is red by the same name at its lane's own
 |---|---|---|---|---|
 | 7 | desc-eye @ 2e7412ad73 (DESC-EYE 2 BUILT) | d40745dabc | none | tests/security whole + mutationCoverageManifest (08:34:06Z to 08:49:34Z): 2,507 passed, 1 skipped, 2 red: (1) `playerExportFeedAtRest` whole-file arm, BY RULING 2 (owed to veil-cure): 9 campaign-name pairs on 4 campaigns, the same as at step 6; (2) mutationCoverageManifest TOTALITY, figures' two files (ruled). Its own two files (`houseDescEyeClosed`, `houseDescReadCensus`) green; `playerFilesAtRest` (f) green (Ruling 1). tests/security itself: 1 red, the ruled arm |
 
+### FOURTH JOIN STEP 8 8af568f3b9 (written 09:13Z; the census listing f96ca304b; a builder may be cut from 8af568f3b9 or after)
+| step | lane @ sha | merge commit | conflicts, and how each was resolved | gate at the merge |
+|---|---|---|---|---|
+| 8 | veil-cure @ 9d13a030fb (VEIL-CURE; the veil guard with it) | 8af568f3b9 | EIGHT, all a criss-cross's (three merge bases): `docs/DEPLOY.md`, `scripts/.writer-reach-baseline.json`, `scripts/mutation-coverage-manifest.json`, `scripts/mutation-sweep.sh`, `scripts/ops/migrationRehearsalCore.mjs`, `src/domain/display/galleryVeil.js`, `tests/ops/migrationRehearsal.test.js`, `tests/security/functionGrantClasses.js`: each the three-way of this tree's file onto veil-cure's base merge 2845463c89 (step 4's method), all clean; ALL 76 files either side touches equal that three-way byte for byte (checked again after the commit's lint-staged pass). The chain's head stays 216; the manifest and the register parse; the sweep passes `bash -n` | tests/security whole + mutationCoverageManifest (08:53:44Z to 09:07:14Z): 2,574 passed, 1 skipped, 6 red, every one by name below |
+
+**The export arm (Ruling 2): ZERO.** `playerExportFeedAtRest` 4 of 4 green. CONFIRMED cause: in scratch, the cure's one call
+(`galleryVeil.js :: applyVeil` → `withholdStringsNamingHiddenHouses`) put out of play brings back exactly the 9 pairs; restored
+(sha256 equal).
+
+**Veil-cure's seven power arms (red on its own tip 9d13a030fb, run here: 7 of 24), on the join:**
+| arm | on the join | cause (CONFIRMED in scratch: LOG-MASK 3's door mask, `src/lib/gallery.js :: sanitizeDossier`'s `maskChronicleHiddenNames` call, replaced by the bare chronicle: the same 7 red on the join; restored, sha256 equal) |
+|---|---|---|
+| veilNamesInCampaignRecord: village (veil-scan-village-0), town (veil-scan-town-18), city (veil-scan-city), metropolis (veil-scan-metropolis) whole-scan arms | GREEN (4) | the chronicle the page is served is masked by log-mask's client defence (the twin of 216) |
+| veilNamesInCampaignRecord: CONSTRUCTED "a hand-built town whose chronicle names its power stamped hidden ..." | GREEN | the same |
+| hiddenPowerAnyCaseOnHistoryTab: "is in no string of the players' record at rest, in any letter case"; "the players' History tab prints it in no letter case" | RED (2), 4 of 4 campaigns each | log-mask's mask matches the exact form; an other-case form is not masked. Veil-cure's POWERS STOP (owed to a migration, the owner's); the chair rules whether the case file stays red |
+
+**The veil guard's censuses meet the join's lanes (the joined sites, by name and count):**
+| census | joined site | lane | held by | state |
+|---|---|---|---|---|
+| veilMarksPerProducer C1 (count 7 -> 8) | `src/domain/display/playersRecordAtRest.js :: playersRecordAtRest → projectShareVeil` | player-files | the arm `galleryVeil.js :: projectShareVeil` (the site returns that arm's own composition unchanged) | LISTED, f96ca304b: the file 28 of 28; a mutant hiding the call reds the count arm |
+| veilMarksOnPlayersPage A (count 2 -> 3) and D | `src/domain/display/playersFeedAtRest.js :: playersFeedAtRest → veilChronicle` | player-files | NO ARM OF THE CENSUS: its arms render the players' page; this reader drops lines of the Player Book's realm feed, a file. Player-files' own `playerBookFeedAtRest` and `playerExportFeedAtRest` hold the feed's guarantee, not this census's | **FINDING**: not listed; A and D stay red (2) until the chair rules (an arm of the census's shape, or a ruling that the file arms hold it) |
+Every other site of both censuses is as veil-cure left it (the producer census's other 7; the reader census's 2).
+
+**tests/security at step 8, by name (6 red):** the case file's 2 (the POWER STOP); veilMarksOnPlayersPage A and D (the
+FINDING); veilMarksPerProducer C1 (LISTED at f96ca304b: green); mutationCoverageManifest TOTALITY (figures' two files, ruled).
+After the listing: 5 red.
+
 ## Next
-Step 7: merge `lane/desc-eye-2026-12-06` at 2e7412ad73 (merge-tree: clean); its own tests and tests/security whole. Step 8:
-`lane/veil-cure-2026-12-06` at 9d13a030fb: `git merge` reports 8 conflicted files (criss-cross: three merge bases), each
-resolved to the three-way of this tree's file onto veil-cure's base merge 2845463c89 (the method of step 4): all 8 clean
-that way (measured in scratch, 08:18Z).
+Step 9: merge `lane/figures-2026-12-05` at the sha the chair sends (FIGURES 3's amend, four units; the fourth cures
+saves.smoke). Then E: each directory whole, by name, against the third join and the table at 120720d772; `npm run build` and
+`VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
