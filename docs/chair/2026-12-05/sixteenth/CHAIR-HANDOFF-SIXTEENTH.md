@@ -819,3 +819,137 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
   again; no change in the hosted database; his decision, with a sample. The long dash inside a record string of the
   Economics head (a corpus wording). The italic closing paragraphs under the word standard. The Guide and "What
   this Is" as the two wordiest pages of the site.
+
+## The sixth round: the owner's executive decision, the section list, the voices, and three readers' closes (06:57 UTC on 2026-12-06)
+
+- **U-4 THE OWNER'S EXECUTIVE DECISION (06:22 UTC, his words, verbatim):** "executive decision, remove the S cards at
+  the top of the dossiers." READ FROM WHAT HE HAD BEEN SHOWN, not guessed: the pictures sent to him at 06:08 UTC open
+  with the builders' grey note card headed "S3 · Economics…" and "F2 · …"; he reads on a phone, where the F2 card
+  filled the first screen. ORDER 1 to the look's seat, "NO NOTE ON THE PAGE": no look page carries a note above its
+  dossier; the note's words move unchanged to the samples' index, one entry beside each sample's link; the forms
+  printed BELOW a page stay; the five approved pages byte-identical. CARRIED OUT at c7382471a4 (39 files; not yet seen
+  by the chair's eye). CORRECTED OUT LOUD to him: the picture the chair had captioned "today's page" was sample S3
+  (today's full words set in the new style, every fold open), not the live tab.
+- **FOR HIS LIST, found while reading his words:** on production's line a new account's first dossier opens with three
+  teaching cards that print ONE FIXED EXAMPLE on every town (a captain, a salt road, eleven days), whatever the town
+  holds (`src/components/dossier/FirstDossierCallouts.jsx`; the words are static in `src/copy/en.js`; the guidance
+  registry shows them to a signed-in account with no saved town). The chair recommends removing them; nothing is
+  ordered; his decision.
+- **U-5 HIS THOUGHT ON A BOOKMARK (the same message, verbatim):** "also to balance out how long the dossier is per
+  tab, why don't we have a idk bookmark (like D&D beyond if you look at their 2024 player handbook which is free) on
+  the left hand side corresponding to the subsections? Maybe a jump to dropdown for the phone that is floating? just
+  for your thoughts?" THE CHAIR'S ANSWER: yes at desk width; on the phone a jump list that does NOT float.
+  MEASURED the same hour, D&D Beyond's free rules reader (robots.txt read first, 21 disallow lines, none on the
+  path; one chapter loaded at two widths; nothing pressed; captures private): at 1440 a list 300 px wide pinned
+  beside an 850 px article, 13 top entries, 130 same-page links in three folding levels, the current branch marked;
+  the page 11,442 words and 39.8 screens. At 390 the list is not shown: in the page's flow at the top stands one
+  native select, "Jump to...", 14 options, NOT pinned; the page is 70.7 screens. A fixed round back-to-top button at
+  both widths. OUR OWN TABS, by source: named sections stand on Overview, Outlook, Economics, Resources, Power,
+  Defense, Relationships, History and the compass; the four longest tabs after Economics (Institutions, Services,
+  NPCs, Plot Hooks) have none. The saved dossier page already pins a rail at the right, and the dossier's dark bar
+  is pinned under the header.
+- **ORDER 2 to the look's seat, "THE SECTION LIST" (sample family F3; nothing live changes):** three pages on the
+  Economics twin (city, thorp, a players' city). The entries are the tab's printed heads in page order, in the heads'
+  own words, one level, built from what the page prints (a withheld section has no entry and no anchor on a players'
+  page, with a mutant shown red). Desk: in the sheet's left margin, pinned under the dossier's bar; the reading column
+  keeps its measure and its place with or without a list. The current section marked in two forms for his veto: ink
+  and weight alone, or a short rule from the entry to the sheet's edge. No stripe, pill, icon, rounded corner, shadow
+  or new colour. Phone and narrow widths: NOTHING FLOATS; one native select at the head of the tab in the page's
+  flow, or the same select carried in the dossier's own pinned bar once the head has scrolled away; the label "Jump
+  to" is a NEW WORDING for his veto. Real links, the fold opened, focus moved, no animation under reduced motion,
+  works without script, not printed, not in the PDF. One table of measures. Report "F3 SHOWN", then wait.
+- **U-6 HIS QUESTION (about 06:39 UTC, verbatim):** "and have you integrated the qoute idea into the dossiers?"
+  ANSWERED: the idea is THE VOICES (the eleventh chair's charter, his messages of 2026-11-28; landed 2026-11-30, row
+  126b): one quote slot a card, in one of its own people's words, on the owner's page only. On the release line it
+  stands on six kinds of card on the screen (History, Traditions, Institutions, Power, Crisis, a person) and in five
+  PDF sections; production's line has none, so it is live only when PR 75 merges. In the look's samples, measured at
+  1440: People 3, History 3, Institutions 1 (a liar's, with the DM note), Economics none (no Economics card has a
+  quote slot); three families draw the quote three ways. **ORDER 3, "THE VOICE IS ONE DEVICE":** one primitive draws
+  a card's quote on every look page, same offset, measure, face, size and ink, the byline on its own line, the DM
+  note in one owner-only form; no word changes; a test with a mutant; report which product tabs with a quote slot
+  have no look page yet.
+- **DOSSIER-LOOK 4 relieved at about 399k tokens of context; DOSSIER-LOOK 5 SEATED** (session_01ACmDYZvKoDY4piQ5Rd21vw,
+  branch `lane/dossier-look-f2-2026-12-05` from c6371b4457) with the three orders.
+- **W-17 WORDS BY PAGE: all four readers reported; the chair read all 18 files; a checker verified them.** All 249
+  topic rows reproduce from the sites each file lists; the `.md` agree with the `.tsv`; every class 1 claim at the
+  head of a cut or add list held by picture or record. 27 mismatches: 8 corrected in place, 19 judgements ruled by the
+  chair in this round (eighteen rulings, being applied; among them: StartPlaying counts in full on share and browse
+  by the brief's own rule; the "?" mark comes off a cut list, it is ruled and stays; house/03 is read once for both
+  files; no median over unlike pages of ours; the two lines a local build prints are not page words; nothing in the
+  folder names the subject the owner closed). The folder is filed when the rulings are applied and re-read.
+- **W-18 THREE PLAIN DEFECTS CONFIRMED IN SOURCE:** the route's title 'Purchase Complete' over the failure heading
+  (`src/lib/routes.js` line 162); "1 votes" (`src/components/gallery/GalleryCard.jsx` line 101); "Thorp" against
+  the ruled "Thorpe" (`src/copy/en.js` lines 852 and 921). NOT a defect, CONFIRMED in source: "Payments are not
+  available in local mode." and "Running in local mode. No backend configured." print only where no backend is
+  configured (`PricingPage.jsx` line 516, `AuthPanel.jsx` line 341).
+- **W-19 READER CLOSE 4 ENDED** (about 555k tokens, past its limit; interrupted when it began R7 against the order; its
+  last state ec5e2a6eb1). **R5, the figures at 1e1fcce499: AMEND, ACCEPTED.** On the page the lane's guarantee HOLDS:
+  every printed family of shares sums to 100 on 1,280 of 1,280 tip pages (on the base 164 of 744 income pages and 104
+  of 744 power pages did not); the income-mix sentence matches the leading printed share on 372 of 372 stamped pages;
+  24 towns change band and all 24 new sentences are true of their page. OWED, each CONFIRMED by rendering, particulars
+  by message: (1) a players' row should carry no figure but its printed share: not yet held on 65 of 82 towns with a
+  withheld income row; (2) a roster holding a non-whole figure prints NO powers on the players' page and the stamp
+  then speaks of a seat with no rival: 3 of 48 campaign members, 15 pages; (3) the served answer (a migration, the
+  owner's; already on his list): 25 of 25; (4) the old save shape: two more gaps, for his open item. **R6, the
+  description eye at d0e6f50383: STANDS:** with the eye closed the Institutions tab prints 0 hidden descriptions and 0
+  stand-in lines on 2,687 houses (desktop) and 657 (phone), where the parent printed the stand-in on 2,579 and 632;
+  the search card 0 of 1,170; Table View 0. One surface is still owed and is DESC-EYE 2's to build; two roads outside
+  the eye's reach are named for the owner (particulars by message). **R7 NOT READ.**
+- **W-20 FIGURES 3 SEATED** (session_01ACmDYazEye7SchFpebhJUd, `lane/figures-2026-12-05` from 1e1fcce499), three units,
+  red first, each its own commit: the manifest debt (two test files with no entry, plants re-proved); a players' row
+  carries no figure but its printed share (the 600-birth comparison must be byte-identical; a players' reader that
+  uses a cut key STOPS the unit); a roster with a non-whole figure is re-taken by the lane's own rule (the law for a
+  row with NO figure unchanged). Not its work: the served answer, the old save shape, anything that needs the SQL
+  twin. Report "FIGURES AMEND BUILT".
+- **W-21 READER CLOSE 6: R9 = AMEND, ACCEPTED** (state 64e2bc0465; 24 campaigns, 120 members, 288 monthly ticks,
+  1,607 lines, 606 pages rendered). With the chain through 216 and the release's client the page's chronicle prints 0
+  strings naming a hidden power and 0 naming a hidden house, on the gallery page and the map's member page; the
+  controls are live. RULINGS: (i) **ORDER OF RELEASE, for the owner's deploy steps: the twelve migrations go in
+  whole, 216 included, and NO LATER than the release's client; the client is never deployed onto a database that
+  stopped short of 216.** The measurement behind it is held by message. (ii) No client-side cure is built for powers
+  on the chronicle: 216 closes it, and a client cure adds nothing there. (iii) The guard's chronicle arm must read
+  the record the SERVER serves, not the owner's record: owed to the veil lane's next builder. (iv) V-BAR's sixth
+  test (a plain sentence on the share screen that the veil hides things on the page and is not protection against
+  someone who inspects the data) IS NOT BUILT: the chair's own search of the third join's tree finds no such
+  sentence. A new wording: on the owner's list with a proposed line. READER CLOSE 6 stands at about 431k tokens and is
+  relieved; the veil cure's reads go to READER CLOSE 7.
+- **W-22 VEIL-CURE at 97f12dd071: HOUSES BUILT, POWERS STOPPED** (its word: a power pass would have to be twinned in
+  SQL, a migration, the owner's). Proofs 3 to 5 CONFIRMED: 328 records, 668 strings withheld per state in 26 of 44
+  campaigns and 0 on births, every other byte equal; 240 of 240 players' pages byte-identical; 1,600 of 1,600 owner's
+  faces identical; the export test's whole-file arm green on a trial merge with screen-feed. The seat is past its
+  limit: told to finish proofs 6 and 7, build nothing for powers, and end with one final message (the built sha, the
+  powers particulars so the one migration question can be put to the owner whole, the hand-over). Its step 3 goes to
+  a fresh builder, with the guard's harness of W-21 (iii).
+- **W-23 READER CLOSE 7 SEATED** (session_01ACmDYX3S6txBERwjURyQ6h, branch `lane/reader-close-d-2026-12-06`): R7 the
+  price names' cure now; then, each by message with its sha: the description eye's second half, the houses' cure,
+  the figures' amendments.
+- **W-24 THE FOURTH JOIN, SIX IN at 0063326b9f** (state fcc2894aa7): pdf-foot, price-names, log-mask (216), figures,
+  player-files, screen-feed. tests/security whole: 2,492 passed, 1 skipped, 2 red. (1) The player export's
+  whole-file arm, RED BY RULING until the houses' cure is in. (2) The census row for the page's chronicle line,
+  whose pinned text log-mask rewrote: RULED "THE CENSUS ROW", one commit by the joiner that re-keys that row to the
+  line as it now stands, its other half untouched, no matcher loosened. The whole-suite reads against the third
+  join are running.
+- **W-25 THE TOWNS' PRINTED WORDS, MEASURED** (`site-look-research/house/TOWN-WORDS.md`, read whole by the chair;
+  sixty towns, the owner's view, every tab and fold open, the real page in jsdom; 638,813 words in 41,000 sentences).
+  Median words a town: thorp 3,004; hamlet 3,535; village 4,968; town 9,265; city 18,724; metropolis 24,041. In a
+  city five tabs of 22 (NPCs, Relationships, Institutions, Services, Plot Hooks) hold 74% of the words and 8 tabs
+  print under 100 words each; a thorp's longest tab is Defense at 464. Copies of a sentence already printed in the
+  same town: 14,070 words, a median 2.5% of a town (4.9% in a thorp). Sentences that thirty towns or more print word
+  for word: 2.7% of all words, 7.2% in a thorp; 63% of those words are the page's own fixed help and label lines,
+  not town text (PLAUSIBLE, by source search). Not measured: the players' page; the help popups (8,127 words). It
+  proposes no wording: stored reference figures hold those words. To the owner apart.
+- **W-26 THE SITE ROADMAP'S FIRST DRAFT IS WRITTEN WHOLE AND READ WHOLE BY THE CHAIR** (`site-look-research/roadmap/`:
+  the roadmap, 1,523 lines, every page of ours with its counterparts, three figures, and four lists (keep, add, take
+  out, considered and left out), its signs and its words; `OWNER-LIST.md`, fourteen decisions each with one
+  recommendation, two questions on rulings that stand, ten thin matters with none; `SAMPLE-PAGES-PLAN.md`, six
+  samples: Terms, Pricing, a Compendium entry with its hub, Create, the Gallery with a public frame, the landing).
+  THE CHAIR'S CORRECTIONS: nothing in it speaks of the subject the owner closed; class 2 names Obsidian and Fantasy
+  Grounds; Fantasy Grounds is its home page and one price page; a town's length is the new measure by size; the
+  back-to-top count says "on the pages captured" and names D&D Beyond's rules reader as the exception; the two
+  local-build lines are not defects (38 plain defects, not 39); the dossier's section list and its one quote form
+  stay the dossier's own and are copied to no other page. STILL OWED before it goes to him: every words figure read
+  again against the checker's final digest.
+- **FOR THE OWNER'S LIST, added this round:** the three first-visit teaching cards (recommended: remove); the
+  section list's forms (the desk mark, the phone form, the label "Jump to", which tabs print it); the one quote
+  form in the look; the ORDER OF RELEASE of W-21 (i); V-BAR's sentence on the share screen; the one migration
+  question on powers, when the veil seat's particulars are read; the old save shape's two further gaps.
