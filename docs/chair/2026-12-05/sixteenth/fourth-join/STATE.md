@@ -52,6 +52,25 @@ its second half, the count pin (12) and the through list unmoved. CONFIRMED in s
 | tests/pdf (to 07:52:12Z) | 0 red: 97 files, 710 of 710 | - |
 | tests/components (to 08:06:55Z) | 4 red in 2 files of 3,628 | dossierPhoneFloorAllViews 2 (MOBILE_BASELINE, DESKTOP_BASELINE) and pdfCureIncomeMixServed 2 (D-13b: the stamp's income-mix rung): being laid by runs at the base and the merge steps |
 
+## JOINER 6 (took the branch at 120720d772; JOINER 5 reached its limit, its scratch lost)
+
+### A. THE OPEN REDS, LAID (CONFIRMED; runs of the four files alone in a scratch worktree, 08:13Z to 08:30Z; written 08:31Z)
+The four files (`tests/components/dossierPhoneFloorAllViews`, `tests/components/pdfCureIncomeMixServed`,
+`tests/lint/observedShapeReaders.walker`, `tests/lint/ruinFilterRoster.walker`) at each step: 675c51380d (the base) 66 of 66;
+step 1 751fd78062, step 2 edbf44c45f, step 3 cd5b45e41f: 66 of 66 each; step 4 41fc12c4ba: 4 red; step 5 60f05058d1 and
+step 6 0063326b9f: 8 red; the tip 120720d772: the same 8 by name. Then each lane's own tip and base.
+| red (by name) | first red at | at the lane's own tip | kind |
+|---|---|---|---|
+| dossierPhoneFloorAllViews MOBILE_BASELINE ("every line in every tab clears its floor") | step 4 (figures) | red, the same row (1e1fcce499) | A STORED FIGURE, figures': Systems/Power prose 32 -> 33 (sub14, sub12 still 0); door: re-measure and re-record in the same car with its cause named (the file's own law). Not re-recorded |
+| dossierPhoneFloorAllViews DESKTOP_BASELINE ("desktop is untouched") | step 4 | red, the same row | A STORED FIGURE, figures': Systems/Power measured 33 -> 34 (sub14 32 unmoved); same door. Not re-recorded |
+| pdfCureIncomeMixServed "Cnocleigh, Yekegol, Mahapeth: the stamp reads the page's rows; the owner's own view is as before" | step 4 | red, the same 3 of 3 cases | A LANE'S DEBT, figures': its income-mix rework moves the owner's-view rung this D-13b arm pins (5, 16, 35 rows; "two or three sources" against "a broad spread"); figures' gates did not run tests/components. Whether the pin re-records or the stamp yields is figures' and the chair's |
+| pdfCureIncomeMixServed "THE STANDING ARM ..." | step 4 | red, the same | A LANE'S DEBT, figures': its non-vacuity floor (towns whose rows the veil changes) reads 1, needs more than 2. Not a figure to re-record: the arm lost its witnesses |
+| observedShapeReaders SHRINK-ONLY (stale 4), THE ERASURE GUARD (1 row), A1/A7 (reads 2197 -> 2193, identities 1552 -> 1551) | step 5 (player-files) | player-files' own BASE e32398b093 is red on these arms already (stale 1, the EconomicsTrade erosion row, identities 1554 against 1553); its tip adds stale +4, reads -4, identities -1 and the erosion row `src/domain/dossier/realmEntityWeb.js / faction on raw` (INSTRUMENT EROSION) | A LANE'S DEBT, player-files': the same deltas it makes at its own tip; its base was red on the arms, so its own gate could not see them. It owes the erosion row's triage against its site (the guard's own text: a class-(a) identity among them is a STOP) BEFORE any `--write` re-freeze, then the register by its door. Not re-frozen here |
+| ruinFilterRoster "the scan reads CODE ..." (120 against 119) | step 5 | its base e32398b093: 119 against its pin 118 (red); its tip 120 against 118 | A LANE'S DEBT, player-files', now CONFIRMED (was PLAUSIBLE): the readers listed by the file's own `discoverReaders` at step 4 and at the tip (a scratch dump) differ by ONE, `src/domain/display/playersFeedAtRest.js` (its EXEMPT row merged clean); the count pin owes 119 -> 120 with that row's note. Not re-keyed (no ruling names it) |
+No red here is a slip of a merge: each is red by the same name at its lane's own tip. tests/lib's saves.smoke: figures', cured by step 9.
+
 ## Next
-Lay tests/components' 4 and lint's observedShapeReaders 3 / ruinFilterRoster 1 by runs at the steps (scratch); `npm run build` +
-`VERIFY_DIST=1` tests/build; vite build at 675c51380d; the reader map and the pdf-foot census (scratch); push at each record.
+Step 7: merge `lane/desc-eye-2026-12-06` at 2e7412ad73 (merge-tree: clean); its own tests and tests/security whole. Step 8:
+`lane/veil-cure-2026-12-06` at 9d13a030fb: `git merge` reports 8 conflicted files (criss-cross: three merge bases), each
+resolved to the three-way of this tree's file onto veil-cure's base merge 2845463c89 (the method of step 4): all 8 clean
+that way (measured in scratch, 08:18Z).
