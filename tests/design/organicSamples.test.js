@@ -32,6 +32,7 @@ const LOOK_IDS = [
   'look-history-city', 'look-history-thorp', 'look-people-city', 'look-people-thorp', 'look-notes-city', 'look-notes-thorp',
   'look-f1-overview-city', 'look-f1-overview-thorp', 'look-f1-economics-city', 'look-f1-economics-thorp',
   'look-f1-history-city', 'look-f1-history-thorp',
+  'look-f2-economics-city', 'look-f2-economics-thorp', 'look-f2-economics-players-city', 'look-f2-economics-players-thorp',
 ];
 const DIR = resolve(process.cwd(), 'docs', 'samples', 'organic-craft');
 const ORGANIC_CSS = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');

@@ -4,6 +4,13 @@ import LookEconomics from './LookEconomics.jsx';
 import LookHistory from './LookHistory.jsx';
 import LookPeople from './LookPeople.jsx';
 import LookNotes from './LookNotes.jsx';
+import { SampleSheet, SampleNote } from './LookPrimitives.jsx';
+import { VoicesAudience } from '../../../primitives/CardVoice.jsx';
+// THE PROVING TWIN (F2): this registry is the one file outside src/components/organic/proving/ that may import from it (the
+// mount walker's PROVING TWIN arm); the F2 pages render the ledger itself from the frozen records (samples/towns/*.ledger.json).
+import EconomicsLedger from '../../proving/EconomicsLedger.jsx';
+import cityLedger from '../towns/city.ledger.json';
+import thorpLedger from '../towns/thorp.ledger.json';
 
 /**
  * samples/look/registry.jsx — the LOOK SAMPLES' entries in the sample set (samples/registry.jsx :: SAMPLES spreads them
@@ -16,6 +23,27 @@ const sheets = (own) => Object.freeze(['src/styles/organicDevices.css', `${DIR}/
 const look = (id, title, own, render) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact', stylesheet: sheets(own), render });
 const TOWN = { city: 'the city', thorp: 'the thorp' };
 const both = (fn) => ['city', 'thorp'].map(fn);
+
+const LEDGER_TOWNS = { city: cityLedger, thorp: thorpLedger };
+const LEDGER_PROPS = { owner: { publicDossier: false, playerView: false, voices: 'owner' }, players: { publicDossier: true, playerView: true, voices: 'reader' } };
+/** An F2 page: the proving ledger as the dossier would draw it, with the sample's one note on what it changes, for the chair. */
+function F2Page({ townId, state }) {
+  const rec = LEDGER_TOWNS[townId].states[state];
+  const name = LEDGER_TOWNS[townId].states.owner.name;
+  const { voices, ...props } = LEDGER_PROPS[state];
+  return (
+    <SampleSheet title={`F2 S3 ${townId} ${state}`}>
+      <SampleNote title={`F2 · the proving Economics ledger · ${name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · unrouted`}>
+        <p>The ledger itself (src/components/organic/proving/EconomicsLedger.jsx), rendered from the town’s frozen record, first paint: a fold is open where the live section opens. Its words are the live tab’s less the named list in its guard (tests/ui/economicsLedgerProves.test.jsx): the fold arrows; the “%” once in the account’s head; the “*” on the imports the terrain cannot produce; the heads in sentence case; “† re-exported transit goods” for “Blue = re-exported transit goods”; the shadow share stated once. No total is printed under the shares.</p>
+      </SampleNote>
+      <VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}>
+        <EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...props} />
+      </VoicesAudience>
+    </SampleSheet>
+  );
+}
+const f2 = (id, title, townId, state) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
+  stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css']), render: () => <F2Page townId={townId} state={state} /> });
 
 export const LOOK_SAMPLES = Object.freeze([
   ...both((t) => look(`look-overview-${t}`, `Look S1 · the frame with Overview: ${TOWN[t]}`, null, () => <LookOverview townId={t} />)),
@@ -30,4 +58,7 @@ export const LOOK_SAMPLES = Object.freeze([
   ...both((t) => look(`look-f1-overview-${t}`, `F1 · the frame with Overview (L4): ${TOWN[t]}`, null, () => <LookOverview townId={t} f1 />)),
   ...both((t) => look(`look-f1-economics-${t}`, `F1 · Economics, the owner's page (L1, L2): ${TOWN[t]}`, 'look-economics.css', () => <LookEconomics townId={t} state="owner" f1 />)),
   ...both((t) => look(`look-f1-history-${t}`, `F1 · History (L3): ${TOWN[t]}`, 'look-history.css', () => <LookHistory townId={t} f1 />)),
+  // F2 (the proving Economics tab): the ledger itself, unrouted, on the frozen record of each town in each page state.
+  ...both((t) => f2(`look-f2-economics-${t}`, `F2 · Economics, the proving ledger, the owner's page: ${TOWN[t]}`, t, 'owner')),
+  ...both((t) => f2(`look-f2-economics-players-${t}`, `F2 · Economics, the proving ledger, the players' page (stamped): ${TOWN[t]}`, t, 'players')),
 ]);
