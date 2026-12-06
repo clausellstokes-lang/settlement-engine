@@ -85,7 +85,7 @@ ARM 3: one strip, EconomicsLedger.jsx :: off (the live tab's `revenuesOffTheList
 the same lines are BANKED rows in `presumedThings.widened.register.json`; the walker's message says "declare the thing on
 the line … never add a row". To rule: (A) 4 rows for the twin in the widened register (the live tab's classification;
 a shrink-only register grows) or (B) declarations on the line in the twin (a form its oracle does not carry). Neither
-done. The STOP message to the chair was REFUSED by the platform at 01:2x UTC ("elevated_session_untrusted_device": this
+done. The STOP message to the chair was REFUSED by the platform before 01:16 UTC ("elevated_session_untrusted_device": this
 cloud session may not message a session that has had the owner's computer attached); per the brief the refusal stands
 and nothing was tried in its place. This file carries it.
 
@@ -97,7 +97,7 @@ and nothing was tried in its place. This file carries it.
   draws it) and then by organicSamples (the F2 pages re-minted for that cure: only the two city F2 pages moved); after
   both: 20 files green on the whole re-run, organicSamples green on its re-run.
 - tests/ui whole: 186 files, 1 red: safetyReaderBytes (3,233 surfaces: Overview, Defense, PDF, Foundry). RED ON THE
-  FOUNDATION TOO, same 3,233 (run there, 01:2x UTC): not this work's.
+  FOUNDATION TOO, same 3,233 (run there, before 01:16 UTC): not this work's.
 - tests/lint whole: 20 red files = the foundation's 18 (measured here; the hand-over says 19) + economyReadModelCoverage
   (its taxonomy docblock: cured, `economyFreshness.js` names the ledger; the file re-run green) + presumedThings (the
   STOP above). So the tip stands at the foundation's 18 + presumedThings.
