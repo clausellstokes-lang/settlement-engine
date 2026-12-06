@@ -494,8 +494,8 @@ export const en = Object.freeze({
     // "Use my custom content" switch. lib/engineRefusal.js picks the KEYS in this order (neighbour,
     // content, campaign); RefusalNotice resolves them and joins them with `join`.
     engineUnsupported: {
-      rubric: 'Not in this build yet',
-      body:   'This build’s forge cannot yet make a settlement {what}, so no settlement was made.',
+      rubric: 'Not in this build',
+      body:   'This build’s forge cannot make a settlement {what}, so no settlement was made.',
       join:   ' and ',
       what: {
         neighbour: 'with a neighbour active',

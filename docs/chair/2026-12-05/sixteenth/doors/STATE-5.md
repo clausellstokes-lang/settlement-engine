@@ -56,4 +56,17 @@ Each row WITHHELD while the realm door is closed; each asks the registry and not
 - Governing suites of the eight files (43 files): before the re-casts 16 red, of which the three files above are base or named, and the re-casts and the two left account for the rest.
 - END-TO-END: a search of `e2e/` for every withheld control's words and ids finds no spec that clicks one (nothing under `e2e/` changed).
 
-NEXT: Part 3.
+
+## PART 3, TWO WORDS — BUILT (2026-12-06 22:15 UTC, its own commit)
+- `src/copy/en.js` `refusals.engineUnsupported`: rubric 'Not in this build yet' → 'Not in this build'; body 'cannot yet make' → 'cannot make'. Nothing else. The copy file (2066 lines) was NOT read whole: only its `engineUnsupported` block, by the chair's scope of two strings.
+- Pins moved to the new words and to nothing else: `tests/components/refusalNotice.test.jsx` (its three verbatim sentences). No test pinned the rubric.
+- `tests/components/refusalNotice.test.jsx` + `tests/copy`: 197 of 198; the one red, `tests/copy/landingProseGrounding.test.js` ("the realm body narrates the advance timeline the fixture carries"), is red on the base worktree too — not this seat's.
+
+## GATES READ
+- The push hook's `typecheck:ratchet`, `typecheck:domain:strict` and `lint` ran green on each push (5ca736f3, fc2cd77b) — CONFIRMED; eslint on every touched file exit 0 — CONFIRMED.
+- This seat's tests: doorsWorksSurveyor 11/11, doorsWorksRows 16/16 — CONFIRMED.
+
+## LEFT (this seat stopped at its context line)
+1. The two re-casts named under Part 2 (`postGenCoach.test.jsx`, `launchLock.upsells.test.jsx`): the same four-line helper double, after a whole read of each.
+2. THE PICTURES: none taken (the workshop's Content and Run stages, the Build scope row, a canon town's rail; 1440x900 and 390x844). The door's fit in the workshop's panel (about 330 px inside) is NOT pictured: UNVERIFIED.
+3. THE GATES NOT RUN WHOLE: `tests/components`, `tests/store`, `tests/lint`, `tests/security`, the build with its size gate (first-paint figures unread). The governing files of every changed module were run (Parts 1 and 2 above).
