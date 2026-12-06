@@ -37,5 +37,18 @@ The ink flash was on the fast lines too (every run). Medians do not move. A stea
 (from the first second to the last) appeared in P 2+1+4 = 7 of 90 runs and the cure 8+4+6 = 18 of 90:
 PLAUSIBLE that the cure raises its rate (no mechanism shown), NOT CONFIRMED; sent to the chair.
 
+## Item 2 — the interleaved CPU rerun under the chair's rule (RUN; the tip FAILS on fps)
+after = e106cc2d, tip = P + the item-1 cure (52b5095b); warm, interleaved, 60 runs per build per throttle,
+2026-12-06 00:43–01:27 UTC (CONFIRMED). Spread = the larger between-halves spread of the stall median.
+| throttle | after fps / stall med / p90 | tip fps / stall med / p90 | spread | rule |
+|---|---|---|---|---|
+| 4x | 40.1 / 91 / 300 | 37.2 / 98 / 325 | 67 ms | fps −2.9: FAIL; stall +7, p90 +25: pass |
+| 6x | 35.1 / 385 / 772 | 32.5 / 388 / 803 | 49 ms | fps −2.6: FAIL; stall +3, p90 +32: pass |
+fps per run is bimodal (a steady ~30 Hz or ~40 Hz cadence from the first second): runs under 35 fps were
+17 → 20 (4x) and 29 → 34 (6x). At 4x the loss runs through the whole scrub (seconds 1–3: 32.6 vs 30.3
+frames/s), not inside the 250 ms first-frame fade the item-1 cure touches. Cause UNKNOWN; not bisected.
+The report to the chair was REFUSED by the platform (send_message: elevated_session_untrusted_device); the
+text was given to the owner in this session. Open for the chair: does the tip stand; bisect P vs tip?
+
 ## Next
-Item 2: the interleaved CPU rerun (e106cc2d vs the tip, 4x and 6x, 60 runs each) under the chair's rule.
+Item 3: 10 and 25 Mbps — does the film itself show again, and when. Then item 4, the gates.
