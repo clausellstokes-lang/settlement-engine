@@ -32,6 +32,7 @@ describe('the palette offers what the visitor can open (P15)', () => {
   test('a signed-out visitor is not offered Account', () => {
     const offered = pagesOffered({ loading: false, tier: 'anon', user: null });
     expect(offered).toContain('Create');
+    // anchored: `offered` holds Create (asserted on the line above), so the list is live.
     expect(offered).not.toContain('Account');
   });
 

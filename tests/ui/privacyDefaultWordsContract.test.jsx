@@ -25,7 +25,9 @@ describe('the Data section states each default as the switch holds it (P9)', () 
     const { container } = render(<PrivacySettings bare />);
     const research = screen.getByRole('switch', { name: /You're helping improve the generator/i });
     expect(research.getAttribute('aria-checked')).toBe('false');
+    // anchored: the section rendered (its research switch was found above).
     expect(container.textContent).not.toMatch(/research is on by default/i);
+    // anchored: the same rendered section.
     expect(container.textContent).not.toMatch(/it's on by default/i);
   });
 

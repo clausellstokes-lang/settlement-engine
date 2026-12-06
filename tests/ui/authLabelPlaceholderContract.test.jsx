@@ -28,11 +28,13 @@ function fields(mode) {
 }
 
 describe('a label is not said again as its placeholder (section g)', () => {
-  test.each(['signin', 'signup'])('the %s form names each field once', (mode) => {
+  function namedOnce(mode) {
     const found = fields(mode);
     expect(found.length).toBeGreaterThan(1);
     for (const { label, input } of found) {
       expect(input.getAttribute('placeholder'), `${label} repeats its label`).toBeNull();
     }
-  });
+  }
+  test('the signin form names each field once', () => namedOnce('signin'));
+  test('the signup form names each field once', () => namedOnce('signup'));
 });

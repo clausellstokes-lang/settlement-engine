@@ -24,14 +24,13 @@ import { Input } from '../../src/components/auth/authUI.jsx';
 afterEach(cleanup);
 
 describe('the sign-in family fields leave the house focus ring in place (P2)', () => {
-  test.each([
-    ['email', 'Email address'],
-    ['password', 'Password'],
-  ])('the %s field sets no inline outline of its own', (type, label) => {
+  function fieldOf(type, label) {
     render(<Input type={type} placeholder={label} label={label} value="" onChange={() => {}} />);
     const field = screen.getAllByLabelText(label).find((el) => el.tagName === 'INPUT');
     expect(field).toBeTruthy();
     expect(field.style.outline).toBe('');
     expect(field.style.outlineStyle).toBe('');
-  });
+  }
+  test('the email field sets no inline outline of its own', () => fieldOf('email', 'Email address'));
+  test('the password field sets no inline outline of its own', () => fieldOf('password', 'Password'));
 });

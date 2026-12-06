@@ -504,12 +504,11 @@ export const en = Object.freeze({
       },
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
-    // upgrade prompt. It says whose page it is, and `door` is its one way onward, to
-    // the Create page, in that page's own call (the chair's ruling on P27, 2026-12-06).
+    // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
+    // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
       rubric: 'Not this account',
       body:   'The developer admin panel is open to the team only. Nothing is missing from your account; this page simply is not part of it.',
-      door:   'Forge a settlement',
     },
     // ⛔ THE PRE-GENERATION OPTIONS ARE AN ACCOUNT'S (the owner, §934.34: "only hamlet,
     // village, and town can be accessed without signing in and only with everything on

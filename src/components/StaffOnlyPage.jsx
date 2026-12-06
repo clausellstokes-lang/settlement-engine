@@ -16,7 +16,7 @@
  *
  * ⚠ IT SELLS NOTHING. A staff role cannot be bought, so nothing here offers a
  * price or an upgrade. It ends in ONE link onward, to the Create page, in that
- * page's own call: before, the notice said whose page it was and stopped, and a
+ * page's own call (`valueLadder.rungs.tries.cta`): before, the notice said whose page it was and stopped, and a
  * visitor's only ways out were the header and Back (P27, the sixteenth chair's
  * ruling, 2026-12-06; tests/ui/staffRefusalOnwardContract.test.jsx).
  *
@@ -51,7 +51,9 @@ export default function StaffOnlyPage() {
             onClick={(e) => { e.preventDefault(); navigate('generate'); }}
             style={{ color: 'inherit', textDecoration: 'underline' }}
           >
-            {t('refusals.staffOnly.door')}
+            {/* The Create page's own call, printed by the value ladder; a refusal's
+                words stay RefusalNotice's to render (refusalNoticeCoverage). */}
+            {t('valueLadder.rungs.tries.cta')}
           </a>
         )}
       />
