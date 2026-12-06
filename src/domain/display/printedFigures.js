@@ -14,8 +14,11 @@
  *     roster with a fractional figure still prints;
  *   - a power's standing word is read off the share that page prints, by the births' own ladder (`domain/factions/powerBands.js`),
  *     on every players' record;
- *   - a printed row carries no figure but the share that page prints (the AMEND of 2026-12-06): the other figures a row was
- *     born with (`BORN_INCOME_FIGURES`, `BORN_POWER_FIGURES`) stay on the owner's record and leave the players' row.
+ *   - a printed row carries no number, at any depth, but the share that page prints (the AMEND of 2026-12-06, and FIGURES
+ *     unit 6 of the same day): BY RULE, not by list, so the figures a row was born with (an income row's weight, a power's
+ *     raw figure) and those the world's pulse writes onto it later stay on the owner's record and leave the players' row, and
+ *     a number a row gains tomorrow leaves too. No players' page prints a number from a row but its share (measured by
+ *     execution, every players' tab: no other number a row carries moves a page).
  * The owner's record never passes here. Pure: the record handed in is not mutated; each family read is a copy.
  * @enforced-by tests/security/printedFiguresOnPlayersPage.test.js
  * @enforced-by tests/security/playersRowsCarryOnlyPrintedShare.test.js
@@ -26,9 +29,19 @@ import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powe
 /** The share every printed family sums to. */
 const WHOLE = 100;
 
-/** The figures an income row and a power row are born with besides the printed share: kept on the owner's record only. */
-const BORN_INCOME_FIGURES = Object.freeze(['weight']);
-const BORN_POWER_FIGURES = Object.freeze(['rawPower']);
+/**
+ * A copy of a value with every number in it left out, at any depth (an object keeps its other keys, an array its other
+ * items); the value handed in is not mutated.
+ * @param {unknown} v @returns {unknown}
+ */
+function withoutNumbers(v) {
+  if (Array.isArray(v)) return v.filter((x) => typeof x !== 'number').map(withoutNumbers);
+  if (!v || typeof v !== 'object') return v;
+  /** @type {Record<string, unknown>} */
+  const out = {};
+  for (const [k, x] of Object.entries(v)) if (typeof x !== 'number') out[k] = withoutNumbers(x);
+  return out;
+}
 
 /**
  * The shares of the printed rows, by the largest remainder over the rows (the stored figures where they already are whole
@@ -59,17 +72,20 @@ export function sharesOfPrinted(rows, key) {
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /**
- * A list's rows with their figure taken over the list and no other figure the row was born with, or null where it cannot be
- * read.
- * @param {unknown} list @param {string} key @param {ReadonlyArray<string>} bornFigures @returns {Array<Record<string, unknown>> | null}
+ * A list's rows with their figure taken over the list and no other number, at any depth, or null where it cannot be read.
+ * @param {unknown} list @param {string} key @returns {Array<Record<string, unknown>> | null}
  */
-function rowsWithShares(list, key, bornFigures) {
+function rowsWithShares(list, key) {
   if (!Array.isArray(list)) return null;
   const shares = sharesOfPrinted(list, key);
   if (!shares) return list.length ? [] : null; // a family the page cannot compute is silent: neither its rows nor its share
   return list.map((row, i) => {
-    const out = { .../** @type {Record<string, unknown>} */ (row), [key]: shares[i] };
-    for (const born of bornFigures) delete out[born];
+    /** @type {Record<string, unknown>} */
+    const out = {};
+    for (const [k, x] of Object.entries(/** @type {Record<string, unknown>} */ (row))) {
+      if (k === key) out[k] = shares[i];
+      else if (typeof x !== 'number') out[k] = withoutNumbers(x);
+    }
     return out;
   });
 }
@@ -81,7 +97,7 @@ function rowsWithShares(list, key, bornFigures) {
  */
 function powersWithShares(list) {
   if (isOldPowerShape(list)) return null; // the old save shape passes as stored (an open item)
-  const rows = rowsWithShares(list, 'power', BORN_POWER_FIGURES);
+  const rows = rowsWithShares(list, 'power');
   if (!rows) return null;
   for (const row of rows) row.powerLabel = powerLabelOf(/** @type {number} */ (row.power));
   keepOneDominant(/** @type {never} */ (rows));
@@ -98,7 +114,7 @@ export function withPrintedFigures(record) {
   /** @type {Record<string, unknown>} */
   let out = record;
   const es = record.economicState;
-  const income = isRec(es) ? rowsWithShares(es.incomeSources, 'percentage', BORN_INCOME_FIGURES) : null;
+  const income = isRec(es) ? rowsWithShares(es.incomeSources, 'percentage') : null;
   if (income) out = { ...out, economicState: { .../** @type {Record<string, unknown>} */ (es), incomeSources: income } };
   const ps = record.powerStructure;
   const powers = isRec(ps) ? powersWithShares(ps.factions) : null;

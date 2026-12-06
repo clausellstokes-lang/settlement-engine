@@ -6,8 +6,10 @@
  * `galleryVeil.js :: projectShareVeil`, and `publicSafe.js :: publicVeiledRecordOf`). Every record that function returns is
  * captured here, on every road that calls it (the party link at rest, stamped and unstamped, the stamp's own composer and its
  * desks, an unmarked share, each single reveal, the owner's opted-in full share, the veiled record), over births of all six
- * sizes at three criminal dials, some infiltrated. On each: an income row carries no number but its printed `percentage`, and
- * a power row no number but its printed `power`. The owner's record keeps every figure it was born with.
+ * sizes at three criminal dials, some infiltrated, and over the members of campaigns run twelve months at a high criminal dial
+ * (the world's pulse writes figures onto a power row). On each: an income row carries no number, at any depth, but its printed
+ * `percentage`, and a power row no number but its printed `power`, by rule: a number a row gains tomorrow leaves too. The
+ * owner's record keeps every figure it was born with.
  * Every loop collects its cases and asserts once.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
@@ -21,6 +23,8 @@ vi.mock('../../src/domain/display/printedFigures.js', async (importOriginal) => 
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { advanceCampaignWorld } from '../../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 import { atRestDossier } from '../../src/lib/gallery.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
@@ -34,6 +38,35 @@ const CORPUS = TIERS.flatMap((tier) => CRIMINAL_DIALS.flatMap((crim) => [false, 
   seed: `figures-rows-${tier}-${crim}${infiltrated ? '-inf' : ''}`, tier,
   extra: { priorityCriminal: crim, ...(infiltrated ? { stressTypes: ['infiltrated'], selectedStressesRandom: false } : {}) },
 }))));
+
+/** The campaigns: three members each, the criminal dial high, advanced month by month (the pulse writes onto the rows). */
+const CAMPAIGNS = ['village', 'town', 'city', 'metropolis', 'town', 'city', 'metropolis', 'hamlet'].map((tier, c) => ({ c, tier }));
+const MEMBERS = ['a', 'b', 'c'];
+const MONTHS = 12;
+/** @param {{ c: number, tier: string }} campaign @returns {Array<{ seed: string, s: any }>} */
+function advancedMembers({ c, tier }) {
+  let saves = MEMBERS.map((id, k) => {
+    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, priorityCriminal: 92 }), null, { seed: `figures-rows-camp-${c}-${k}`, customContent: {} });
+    return { id, name: s.name, phase: 'canon', settlement: s, campaignState: { phase: 'canon', eventLog: [], locks: {} } };
+  });
+  let campaign = {
+    id: `figures-rows-camp-${c}`, name: 'Figures Rows Region', settlementIds: MEMBERS,
+    worldState: { rngSeed: `figures-rows-camp-${c}`, tick: 0, stressors: [] },
+    regionalGraph: ensureRegionalGraph({ channels: [
+      { type: 'trade_route', from: 'a', to: 'b', status: 'confirmed' }, { type: 'trade_route', from: 'b', to: 'c', status: 'confirmed' },
+    ] }),
+    wizardNews: { currentTick: 0, entries: [] },
+  };
+  for (let m = 0; m < MONTHS; m += 1) {
+    const result = advanceCampaignWorld({ campaign, saves, interval: 'one_month', now: `2026-06-01T00:00:${String(m).padStart(2, '0')}.000Z` });
+    campaign = { ...campaign, worldState: result.worldState, regionalGraph: result.regionalGraph, wizardNews: result.wizardNews };
+    saves = saves.map((sv) => {
+      const u = result.settlementUpdates.find((x) => String(x.saveId) === String(sv.id));
+      return u ? { ...sv, settlement: u.settlement } : sv;
+    });
+  }
+  return saves.map((sv) => ({ seed: `figures-rows-camp-${c}-${sv.id}`, s: sv.settlement }));
+}
 
 const incomeOf = (rec) => (Array.isArray(rec?.economicState?.incomeSources) ? rec.economicState.incomeSources : []);
 const powersOf = (rec) => (Array.isArray(rec?.powerStructure?.factions) ? rec.powerStructure.factions : []);
@@ -69,7 +102,7 @@ beforeAll(async () => {
   TOWNS = CORPUS.map(({ seed, tier, extra }) => {
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...extra }), null, { seed, customContent: {} });
     return { seed, s, ownerJson: JSON.stringify(s) };
-  });
+  }).concat(CAMPAIGNS.flatMap(advancedMembers).map(({ seed, s }) => ({ seed, s, ownerJson: JSON.stringify(s) })));
 }, 600000);
 
 describe('a players\' income row and power row carry no figure but the share the page prints', () => {
