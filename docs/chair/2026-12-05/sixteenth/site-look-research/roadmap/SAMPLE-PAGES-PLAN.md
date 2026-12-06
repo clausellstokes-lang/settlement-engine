@@ -1,5 +1,7 @@
 # Sample pages: which come first, and what each shows
 
+AMENDED 2026-12-06 (the record, W-107): the ground is the wash, the veil at 62, and the six samples pass. Where this plan says "sheet", read the paper the wash clears.
+
 First draft, 2026-12-06. It goes with `SITE-ROADMAP-DRAFT.md` and answers item 1 of `OWNER-LIST.md`. Citations are as in the roadmap.
 
 ## What a sample is

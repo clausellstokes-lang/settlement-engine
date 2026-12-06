@@ -2473,3 +2473,182 @@ background of what the text is in front of".
     list, not seated.
   - UNCHANGED: W-100's ruling that the Founder's mail is cut from the code, since nothing sends it. Its text
     stays on the record (`words/PAGE-account.md`, row M8) as what a receiver was told.
+
+### The eighth round, four seats closed and ruled, three successors seated; the owner defers five questions and each is ruled (18:06 UTC on 2026-12-06)
+
+- **W-102 SITE-WORDS 4 CLOSED at b2ada0abfb with `SITE-WORDS 4 STOP unit 2` (17:03 UTC, by the session's own stamp). RULED: `words/RULED-4.md`, the promises ruling. Every line is the owner's to veto.**
+  - WHAT IT WROTE (tables only), filed on the record unchanged and read whole by the chair: `words/PLEDGES.md` (the
+    census of every pledge on the site under rule C, 104 rows by its count), `words/PAGE-account-2.md` (the Account
+    page's head, its own errors, "Data and privacy", the delete dialog, four mails, two traces), `words/STATE-4.md`.
+  - THE RULING IN SHORT. About's band "The covenant" goes, and three proven facts join the band on the tick. The
+    Portability Covenant page and the Contradiction Bounty page are retired, their addresses kept as redirects. The
+    Founders' Hall keeps its covenant in the present tense with no price. The terms of a sale are each said once
+    (six rows). What was given stays given (nine rows, rule C.7). THE MEASURE: About 2,869 words to 1,589; the two
+    retired pages about 570 to 0; the Hall's covenant 196 to 72.
+  - FOUND BY THE CHAIR while ruling, each read in the code on the join: a founder's Account page says seats can
+    change hands while the Hall and the Terms say a chair does not (row T-1); the Hall's line that no chair is taken
+    prints whenever its list is empty, with or without an answer from the server (HC4); Pricing says monthly credits
+    arrive and not that they end with their period (PR2); three more of the Surveyor's notes say a realm runs while
+    closed (RN1); the registry page's legend says of six canon operations what holds of four, and of two (CP3: four
+    leave a receipt, two can be undone, by a count of the registry).
+  - LINES THAT SAY MORE THAN THE PRODUCT DOES are tabled first in the ruling (section 1.1), several of them on
+    master. Whether a words-only cure rides before the next release is the owner's call.
+  - CORRECTED OUT LOUD, three things. (1) THE WATCHER MISSED THIS CLOSE. It cut a commit's subject at 110
+    characters before matching the closing word, and the chair found the close at 17:10 UTC through the session
+    list. The script is fixed. Every brief since orders the closing word at the START of the last commit's subject,
+    and at each restart the chair reads every running lane's tip and the session list. (2) THE RULING'S FIRST DRAFT
+    CITED FROM THE CHAIR'S MEMORY OF ITS READ. Every file and line was then read on the join: twelve citations or
+    forms were wrong (line numbers; two rows that said a reader sees what only "Show keys" shows; the footer's
+    label; a count of words) and were corrected before the file was filed. A ruling's every citation is read in the
+    code before it is committed. (3) ROW G9 WAS FIRST WRITTEN AS A QUESTION FOR THE OWNER. His order of 2026-08-02
+    already rules it (W-107).
+  - PAST ITS CONTEXT LINE: the seat takes nothing more.
+- **W-103 SHARE 2 CLOSED at 6daeb1ba3b with `SHARE 2 BUILT` (17:22 UTC). RULED. READER CLOSE 12 seated on the lane (17:26 UTC).**
+  - ACCEPTED AS BUILT, subject to the reader: unit A (1019cead3e), the names rule on every place the panel prints a
+    settlement: a held name, or nothing; unit B (69c4a7b49d), THE SHARE PUBLISHES: the client offers and sends only
+    the sections the server stores, every snapshot the editor can make is accepted at publish and at a details
+    save, and the save's patch names only columns the table has; the anchor (fe16966c04).
+  - THE SAVE'S GUARD. The builder found that the guard on a map row runs as the saving user and reaches its checker
+    through a privilege no migration states. ACCEPTED AS BUILT on the lane (it fails closed). THE EXPLICIT GRANT
+    GOES TO THE SERVER'S LANE (W-104, unit G). This lane writes no migration.
+  - THE STORED DIGEST of a row the cured editor did not make: the reader's question (W-106).
+  - WORDS REMOVED BY THE LANE, the owner's veto: the share editor's "Chronicle" row with its helper line, and
+    "the chronicle, " in the share kind's helper line (the section is not offered in this release, W-78).
+  - ITS GATES: the reds left are the base's (1f0a10cdb2), by name in its STATE; `playerFilesAtRest` arm (f) is red
+    on this lane by the finding the feed lane cures.
+  - THE JOINER takes the lane as step 12, after SHARE 3 (W-106) closes and is read.
+- **W-104 SERVER-VEIL 3 CLOSED at 3650fb32b2 with `SERVER-VEIL 3 BUILT` (17:35 UTC). RULED. SERVER-VEIL 4 seated on the branch (17:41 UTC).**
+  - ACCEPTED AS BUILT, subject to their reader (R16): B0 (a8f365044; manifest b40cfed4e), a reference to a power is
+    read as a name is, on the client and in 217; B1 (bfae84c41), no column of a served gallery row names a hidden
+    power in any letter case: the one function every listing reads masks its columns by the row's own record. READ
+    BY THE CHAIR: the diff of that function against its last body (147) shows the mask and nothing else, and a row
+    with no hidden power is returned as stored.
+  - THE SEARCH-PATH PIN ON THAT FUNCTION STANDS. The walker orders it for any definer function re-created after
+    131; every relation and function in the body is schema-qualified, so behaviour does not change (read, not
+    executed); both registers shrink by the row. LISTED FOR THE OWNER as a posture row, because the walker's header
+    names him. A veto of the pin would be a veto of the mask, since the walker forbids the bare form.
+  - A numeric event target read as its text on both sides STANDS (the ruled rule through the one reader;
+    hand-built records only; it fails closed).
+  - ITS GATES: `tests/security` 2,599 passed, 0 red; `tests/lint` 22 red, the join's 22 by name. HASHES MOVED, for
+    the signing list: the sanitizer 139bc05e to edeb3732; the chronicle projection 5d114ab8 to 10e350c0; the tile
+    rows 0ed52a46 to e9dda7ec. 427 public functions, none added.
+  - THE CHAIR'S QUESTIONS FOR R16. Every served reader that reaches the sanitizer is executed as a visitor and as a
+    signed-in user on the chain through 217: the sanitizer runs as its caller while 217 closes its helpers to every
+    client role, and by reading every caller is a definer function of a migration, so no user path is expected to
+    break (PLAUSIBLE until executed). And the listing's time on a few hundred public rows before and after the mask
+    (the cost per row is PLAUSIBLE, not measured).
+  - SERVER-VEIL 4, TWO UNITS. UNIT G, first: 217 states by name the grant of the save guard's checker to a
+    signed-in user (W-103), with a rollback line that says none; measured on a chain with the hosted defaults and
+    on one without; and a list for the chair of every trigger function that is not a definer, with what it calls.
+    UNIT F: the fold's table as W-77 ruled it (every one-to-one case pair of every plane at one named Unicode
+    version, the named one-way entries, one committed literal on both sides, a committed script that regenerates
+    it, two tests). It stops with `SERVER-VEIL 4 STOP F` if the first paint's gzipped bytes rise by more than
+    4,000, with the measure of a runs form beside it: the chair then rules which form ships.
+  - CORRECTED OUT LOUD: the chair had formed that the grant should name two functions, the checker and the
+    sanitizer. Reading the checker's body (130) showed it calls only itself: the grant is for the checker alone.
+  - NEXT ON THE BRANCH: a seat for UNIT 3 (the served shares) on the join's tip that holds the figures lane's unit
+    6. No migration 218.
+- **W-105 FEED-CURE 2 CLOSED at 1f38496603 with `FEED-CURE 2 STOP C4` (17:41 UTC). RULED. FEED-CURE 3 seated on the branch (17:44 UTC).**
+  - ACCEPTED AS BUILT, subject to their reader (R17b): C0 to C3. A players' view of the politics names no hidden
+    member in any form: a players' bloc carries six listed fields and no other
+    (`src/domain/display/playersPoliticsAtRest.js`, one helper for the briefs and for the Power tab's desk); the
+    lane's matcher reads a hidden power's name in any form
+    (`tests/fixtures/hiddenNameForms.js`); the census of players' readers sees a reader of a save's own log and a
+    reader under any import name.
+  - THE CENSUS'S COUNT, arm (f) of `tests/security/playerFilesAtRest.test.js`, MOVED FROM 17 TO 24 and stands as
+    set: it counts rows each listed by name with its proof, so it is no ceiling on a debt, and a census left red
+    would hide a later regression in the same arm. NAMED FOR THE OWNER on the signing list.
+  - ITS GATES: `tests/security` 2,602 passed, 0 red; `tests/lint` 24 red in 11 files, each red on its parent too
+    once its two manifest entries were added. NOT RUN: `tests/domain` whole and the build's byte ceilings (it moved
+    one module into two bundles and read no size).
+  - FEED-CURE 3, IN ORDER. Part M (W-96's amend): every maker of a players' thing outside a page, wired or not,
+    takes the players' record at rest; first a proof that the record at rest of a record at rest is itself. Part W:
+    a walker over every call of the one projection outside the one function that makes the record at rest. Part C4:
+    the owner's player view prints the entries the players' page prints, in the same order, and no other, the cap
+    taken from the page's own code. Part P: the owner's preview of the search and of the mentions reads what a
+    player would. The gates: `tests/security`, `tests/lint`, `tests/domain` whole, the build's ceilings by name.
+    Part H last: a hidden house in any form, measured; it stops if anything is found.
+- **W-106 READER CLOSE 12 CLOSED R17a at 7b7ec0973a (17:43 UTC): ON THE MAP SHARE'S LANE AT 6daeb1ba3b, GUARANTEES 1 AND 2 STAND; GUARANTEE 3 AMEND. RULED. SHARE 3 seated on the lane (17:48 UTC).**
+  - BY EXECUTION on its own 34 campaigns (119 members, run fourteen months). 1 STANDS: the snapshot and the digest,
+    as made and as both read functions serve them, tell nothing the members' players' pages withhold (0 of 4,326
+    strings; served equals stored, 34 of 34). 2 STANDS: every combination the editor offers is accepted and stored
+    as chosen at publish and at a details save (544 of 544), the patch names only columns the table has, and a
+    persisted list naming the section no longer offered is inert (102 of 102).
+  - 3, AMEND, ACCEPTED: a players' page of a map share prints a settlement by a name the page holds, or not at
+    all. It holds for every row the cured editor makes. THE AMEND'S GUARANTEE: for any stored row, on either road,
+    no save id is printed where a settlement is named, in text or in any attribute a reader can see. The
+    particulars are by message.
+  - THE CURE IS SHARE 3's, one unit in three parts: a measure of every place a players' road prints text the
+    product wrote into a map row; ONE predicate, "this text is an id, not a name", refused wherever a name is held
+    or looked up; ONE helper for the stored digest, through which every print reads, held by a scan (each id
+    replaced by the name the page holds, and the digest not printed if any is left: the chair's choice over the
+    reader's, which was to drop the sentence); and a constructed trade war as a pin, since none arose on the
+    reader's campaigns.
+  - THE GUARD'S DEPENDENCY, the chair's question, answered by execution: every direct write a signed-in user makes
+    to a map row runs the guard as that user. The cure is unit G of the server's lane (W-104). A read-only check
+    for the owner's sitting is in the private hand-over.
+  - RULED BY DESIGN, not opened: a campaign share serves its members' players' records under the sharer's own
+    choice of kind (046, 088); a name the stored snapshot's own pairs carry for a settlement outside the road's
+    members is printed.
+  - THE READER IS PAST ITS LINE after one read (its requests read 278,616 as the platform counts): it takes nothing
+    more. A READER DOES ABOUT ONE READ. Owed to a fresh reader, READER CLOSE 13: R17b (the feed lane, after
+    FEED-CURE 3) and the re-read of SHARE 3's amend. Owed to another: R16 (the server's lane, with the chair's
+    questions of W-104).
+- **W-107 U-12, THE OWNER DEFERS FIVE QUESTIONS (17:55 UTC, verbatim): "I defer to you: The wash's strength: A, B or C (my pick is B), and your word on the samples. And these: The Founders' Hall's server part. The Surveyor's door on a phone. Legal review of the Terms and Privacy. The picture folder on your Mac: move it or delete it." EACH IS RULED, each open to his veto. What rule 17 keeps as his is unchanged.**
+  - HOW IT IS READ: the lines are the chair's own, from its list of what waited on him, quoted back ("my pick is
+    B" is the chair's pick). He defers the five decisions; he gives no push, merge, deploy, migration or signing.
+  - (1) THE WASH IS B, THE VEIL AT 62. DECISION 6 IS AMENDED in `roadmap/OWNER-LIST.md` and
+    `roadmap/SITE-ROADMAP-DRAFT.md` to his own rulings U-9 and U-11 at that strength. THE FIVE SAMPLES PASS as
+    shown at that strength (W-70). Their words are whatever the words tables rule: `words/RULED-1.md` to
+    `RULED-4.md` supersede each sample's `WORDS.md`. This is the word he kept before any sweep, given by the chair
+    on his deferral. NOTHING IS SWEPT YET: the sweep is website work, after the release, and how the weekly limit
+    is spent is still his.
+  - (2) THE FOUNDERS' HALL'S SERVER PART IS THE FIRST LANE AFTER THIS RELEASE, NOT IN IT. The release stays at
+    thirteen migrations, and no reader's pass of this release is spent on a new public surface. MEASURED on the
+    join: the Hall's page reads a projection of held chairs and writes a bio through server names that no migration
+    in the tree defines (`src/lib/foundersHall.js:206`; `src/components/account/FounderChairBio.jsx:67, :86`). The
+    tree does hold a numbered seat ledger with a public projection (137) and a founder's opt-in to be named (170).
+    A chair given by hand has no number: the admin's grant sets the flag and claims no seat
+    (`supabase/functions/admin-actions/index.ts:234-238`), and the seat's one claimer is the purchase path
+    (`supabase/functions/stripe-webhook/index.ts:2937`), which sells nothing now.
+  - THE LANE, in order. Which stored flag is the founder's one consent (137's or 170's) is measured first and ruled
+    before anything is built. A chair given by hand takes a numbered seat through the ledger's own primitive, and
+    chairs already given are numbered in the order the records show (asked of the owner once if they do not show
+    it). The Hall lists held chairs, a name and a bio only under the founder's one opt-in (the design's sections 2
+    and 6). The bio's column and its writer, guard-checked and bounded. HC4's condition (W-102). ITS OWN MIGRATION
+    AND ITS OWN SECURITY READ, since it is a public list of people; applying it is the owner's. NOT IN THE LANE:
+    the invitation machinery of the design's section 4 (letters, two-key issue, acceptance, the removal verb),
+    which waits until giving chairs by hand stops being enough.
+  - FOUND WHILE MEASURING, AND CORRECTED OUT LOUD: THE OWNER ORDERED THE FOUNDER TRANSFER MACHINERY RETIRED ON
+    2026-08-02, AND IT NEVER WAS. "TRANSFERS ARE ABOLISHED (owner order)"; the machinery "is RETIRED ENTIRELY"
+    (`docs/DESIGN_FOUNDERS_HALL.md:164-173`, `:263-264`). The panel, its client, its server function and its two
+    switches are still in the tree (`src/components/account/AccountSeatTransferPanel.jsx`,
+    `src/lib/founderTransferClient.js`, `src/lib/founderLineage.js`, `supabase/functions/founder-transfer/`). The
+    chair had written this as a question for him (`words/RULED-4.md`, row G9). It is an order unfulfilled, and the
+    row is corrected. THE RETIREMENT JOINS THE HALL'S LANE as its own commit, by the checklist that design names.
+    The tables of migrations 160 to 164 are production's and stay until a later ruling.
+  - (3) THE SURVEYOR'S DOOR ON A PHONE (P16, W-74). Under 640 px, the width at which the bottom bar drops to five
+    seats (`src/components/footer/LegalRibbonRow.jsx:95-96`), the floating tab is not drawn. An account that has
+    the door gets a named seat, "Surveyor", in the bottom bar, which opens the same composer; the composer sits
+    wholly above the bar at 360 and 390. An account without the door sees no change (his ruling of 2026-07-19: no
+    tease, no placeholder). On a desk his ruling of the door stands untouched. MEASURE FIRST: whether six seats
+    hold their labels at 360 px at the phone's floor for chrome (12 px, §934.24). If they do not, the builder stops
+    and brings the measure. A ROW FOR THE DEFECTS SEAT after the release. (W-74's recommendation said 600 px; 640
+    is the bar's own line.)
+  - (4) THE LEGAL REVIEW. THE CHAIR IS NO LAWYER and has told him so: this read makes the pages true to the product
+    and to each other, and it does not say they are sufficient in law. RULED: the next words seat, SITE-WORDS 5,
+    reads every sentence of the Terms and of the Privacy page against the code and against each other, and proposes
+    wording only where a sentence says what the product does not do, or cites a thing being retired (rows L1 to L9
+    of `words/PLEDGES.md`, section 9; L1 first, since the Portability Covenant page cannot be retired until the
+    Terms' paragraph that cites it moves). Liability, warranty, governing law and disputes are not touched. This
+    amends rule C's "the legal pages are untouched" by his deferral, to that extent and no further. The Account
+    page's rest moves to the seat after.
+  - (5) THE PICTURE FOLDER ON HIS COMPUTER IS KEPT. It is moved out of the temporary area into his home folder,
+    where a restart does not clear it; the browser's working cache inside it is removed (no pictures in it). His
+    computer's own safety rule allowed the move, and the removal at his prompt. Nothing else there was touched. The
+    standing order holds: nothing captured is deleted without his word.
+  - STILL HIS, UNCHANGED: how the weekly limit is spent; his veto on the four words rulings and on rule C; the three
+    lines that say who made the site; the facts only he has (the currency; whether his payment account adds tax;
+    the iPhone's Compendium background; which build is live; whether the hosted database runs the retention job);
+    whether a words-only cure of the lines of `RULED-4.md`, section 1.1, rides before the next release; the signing
+    list; the merge; the deploy.
