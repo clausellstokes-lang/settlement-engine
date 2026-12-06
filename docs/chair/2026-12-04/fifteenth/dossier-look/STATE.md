@@ -1,3 +1,151 @@
+# DOSSIER-LOOK 8 · SECTION LIST 3 (from 6594807f04, 10:57 UTC; units 1 and 2 built; written 11:44 UTC, gates below)
+Reports go out as this session's final message (messages to the chair are not tried). CONFIRMED = executed here. Sample
+pages only; no live tab moves. Commits: 26f659c9d0 (unit 1), e0cb731a21 (unit 2), then this STATE.
+
+## Step 0, MEASURE FIRST (CONFIRMED, 11:00-11:08 UTC, Chromium, on 6594807f04's pages)
+- Unit 1: the ruled line (R 96, coming down within the last screen) simulated on today's six listed pages, 1440 and 390,
+  the flows fold shut and open, 40 / 8 px steps down and up: laws (i) to (iv) 0 failures, every entry marked, the shortest
+  stretch 72 px (Economics city, flows, fold shut, 1440). Does not refute. (A scratch copy of the rule did this once; it is
+  not kept: the committed tool reads the definition from the page.)
+- Unit 2 (look-f3-institutions-city at 6594807f04): 73 houses, 11 runs, 62 repeats; phone 14,189 px, of it the repeated
+  words 1,116.6 px; desk 11,840 px; thorp 6 / 4 / 2, phone 1,429 (36.0 px of words), desk 1,293. The chair's figures, to
+  the pixel. Does not refute.
+
+## UNIT 1, THE MARK AT THE FOOT OF THE PAGE (CONFIRMED, 26f659c9d0)
+- ONE pure function, `LookSectionList.jsx :: MARK_SOURCE` (a string: the definition itself). The page's script carries it
+  verbatim (`var markOf = <MARK_SOURCE>;`); the suite runs those very characters (`new Function` over MARK_SOURCE, in the
+  test only). Inputs: the scroll's place, the screen's height, the page's length, the heads' places on the page, the
+  band's foot (the docked row's foot on a phone while it shows), the pick. A pick is marked; a page that does not scroll
+  marks its first entry; else the line stands at foot + 96 while a full screen of page remains below, comes down evenly
+  within the last screen of scroll (all of it, on a page shorter than two screens) and stands at the screen's foot at the
+  end; the last head at or above it is marked.
+- (2) in the script: a pick is marked at once and holds while the page stands where the jump left it: through the jump's
+  own motion (from its start toward the head's place), at the head's place (its target: the head's place less its scroll
+  margin, within the page), or where the browser ends the motion short (`scrollend`); the first scroll after returns the
+  mark to (1). No timer. The wheel / touch / key release is gone. Choosing the entry whose address is already the page's
+  moves the page to it (the address alone would not).
+- LAWS (tests/design/organicSectionList.test.jsx), old -> new by the ruling: R4 "the last head at or above the band's foot
+  + 16" -> "MARK_SOURCE, R 96" (a case at 130 / 137 / 138 px under a 41 px band); R6 "held until a scroll by hand (wheel,
+  touch, key)" -> "held while the page stands where the jump left it; the first scroll after returns it to the line" (the
+  wheel/touch/key case now KEEPS the pick); NEW R13: laws (i) to (v) on the function over eight made layouts (a long page,
+  the same on a phone with the row in the flow until it docks, a short last section, two short sections at the end on a
+  desk and a phone, a page shorter than two screens on both, a page that does not scroll), 40 px steps and 8 px within the
+  last two screens, down and up; R 96 read exactly at five layouts (96 px under the foot marked, 97 not); the script
+  carries the definition once and every listed page carries the script. No recorded-geometry fixture.
+- RED on 6594807f04 (a worktree, the new test file): R4 ("at 130: flows, not shadow"), R6 ("flows, not food": the wheel
+  released the pick), R13 ("var markOf = undefined"): 3 of 14. Green 14.
+- PLANT 153 (`if (t > 0)` -> `if (false)`: the line stops coming down): 1 red, R13 once ("a short last section: expected
+  2 to be 3"), 13 passed; restored by sha256 (d8a462e25947d573); clean 14. Manifest `meta:look-f3-mark-foot`.
+- THE TOOL FOUND, AND I FIXED, ONE FAULT: under smooth motion on a desk, a pick of the entry second from the end (Overview
+  city "Tensions & Conflicts", Institutions "Religious") ended with the last entry marked. Measured frame by frame: the
+  motion reached 1614 (|1614 - 1614.64| < 1, taken as the resting place), then 1615, which counted as the reader's scroll.
+  Cure: the resting place is the jump's target, not the first frame near it. Red first in R6 (a head at 2,200.6, the next
+  99 px below: at 2,201 the old script released to the next head), green after; re-minted; re-proved.
+
+### THE CHROMIUM TABLE (tools/reach.cjs, extended: the walk back up, the flows fold opened, each entry picked; the page's
+OWN mark, read at every step against the definition lifted from the page's own script). CONFIRMED 11:22-11:37 UTC on
+e0cb731a21's pages, reduced motion; the smooth-motion pass (Overview city, Institutions city, both widths) on 26f659c9d0's.
+Every row: (i) 0 failures, (iii) 0 down and 0 up, the page's mark = the definition at every step (0 disagreements),
+(ii) every entry marked, (iv) the top marks the first entry, as today's +16 rule does; (v) every pick marked and named by
+the select (on a phone the row docked for every pick), and one 40 px step later the mark = the line's.
+| Page (steps 1440 / 390) | Shortest section, its stretch 1440 / 390 | Least stretch, 1440 / 390 | Top | Picks |
+|---|---|---|---|---|
+| Economics city, fold shut (255 / 276) | Economic flows 150 px: 72 / 169 px: 88 | the same | Income sources | 5 / 5 |
+| Economics city, fold open (380 / 424) | Shadow economy 309: 247 / 349: 266 | the same | Income sources | 5 / 5 |
+| Economics players' city, shut (244 / 262) | Economic flows 162: 165 / 181: 167 | the same | Income sources | 4 / 4 |
+| Economics players' city, open (367 / 403) | Food security 711: 680 / 783: 720 | the same | Income sources | 4 / 4 |
+| Overview city (214 / 226) | Settlement Origin 214: 197 / 244: 207 | the same | The place | 4 / 4 |
+| Overview thorp (149 / 206) | Settlement Origin 158: 161 / 194: 176 | Tensions & Conflicts 128 / 128 | The place | 4 / 4 |
+| People city (302 / 340) | Merchant Guild Council 381: 360 / In no power 432: 306 | In no power 301 / 306 | Merchant Guilds | 7 / 7 |
+| Institutions city (453 / 502 at unit 1; 453 / 474 at unit 2) | The fabric of the place 129: 148 / 163: 157 | the same | Adventuring | 11 / 11 |
+A stretch is the first to the last marked step on the walk down (a lower bound). None under 24 px: no page stops.
+Smooth motion, after the cure: 4 / 4 and 11 / 11 picks held at every frame of the motion (8 to 45 frames) at both widths.
+(vi) The six pages differ from 6594807f04 by the script's text alone (checked: the bytes before and after the script equal).
+
+## UNIT 2, A RUN PRINTS ITS CATEGORY ONCE (CONFIRMED, e0cb731a21; the chair's, for the owner's veto)
+- `LookInstitutions.jsx :: repeatsOf`; `InstitutionsPage` takes `once`, which the F3 registry entry alone passes. Within a
+  roll, a house whose category is the house above's prints none: the margin key's element is ABSENT (73 -> 11 key
+  elements); the card takes the kit's own run class `lk-keyed-run` (organicDevices.css, untouched: padding = the key's
+  column + its gap, in the same container query as the keyed grid), so its body stands where it stood. The run's first
+  house prints the word. Nothing new in the body; the fabric's label and houses as today, its roll by the same rule.
+- READING, VETOABLE: the thorp's fabric holds Dwellings then Water source, both Infrastructure: Water source's word goes
+  (the chair's "2 of 6" counts it). Had "the fabric's houses as today" meant its words too, the thorp would be 1 of 6.
+- COUNTS AFTER (Chromium): city 73 houses, 11 words printed, 62 gone; thorp 6, 4, 2. Phone 390: city 14,189 -> 13,073 px
+  (-1,116, 7.9 percent), thorp 1,429 -> 1,393 (-36). Desk 1440: 11,840 and 1,293, unchanged. EVERY house name's left
+  edge, before and after: 0 px moved at 1440 (572) and at 390 (28); every card body likewise.
+- LAWS, old -> new by the chair's unit 2: R2 "Institutions' column is S2's form-B page byte for byte" -> "… less, within a
+  roll, each repeated category word (its element) and with the run class on that card; nothing else" (the test applies
+  that one transformation to S2's page and compares bytes); R12 "every card of a run prints the category" -> "every card
+  is of it (S2's word); the first prints it, no later card does"; NEW R14: per card, text = S2's less the word where the
+  house above prints it, else S2's text and class exactly; the words read in page order = S2's with each run said once;
+  nothing hidden; the list's entries and addresses = what S2's own page gives; [houses, printed, gone] = city [73, 11, 62],
+  thorp [6, 4, 2]; S2 A, B, C still print the word on every house (73, 6); the kit's two rules read.
+- RED on 26f659c9d0: R2, R12, R14 (3 of 15); green 15. PLANT 154 (the main roll stops asking): 3 red (R2, R12, R14), the
+  R14 title once, 12 passed; restored by sha256 (910f94892422b473); clean 15. Manifest `meta:look-f3-run-category-once`.
+
+### EVERY LOOK PAGE THAT PRINTS A WORD ON EACH CARD (measured on every minted look page; reported, not built)
+| Page | Cards | The word | Runs | Repeats |
+|---|---|---|---|---|
+| Institutions S2 A, C (run in) and B (margin), city | 73 | the category (10 words) | 11 | 62 (stay: as the owner saw them) |
+| Institutions S2 A, B, C, thorp | 6 | the category (4) | 4 | 2 (stay) |
+| F3 Institutions city / thorp, after unit 2 | 73 / 6 | 11 / 4 printed | 11 / 4 | 0 |
+| F2 and F3 Economics, owner's city (the flows fold, margin) | 38 | the flow's category (11 words) | 19 | 19; the cards are not sorted by category, so a word comes back in later runs and no list names them |
+| F2 and F3 Economics, players' city | 37 | the same (10 words) | 18 | 19 |
+| History S4 and F1, city | 6 | the margin key on 3 (each a different time: 0 repeats); the run-in severity on 3 ("major", "major", "catastrophic") | 3 / 2 | 0 / 1 (a severity, not a category) |
+| History S4 and F1, thorp | 2 | the margin key on 1 | 1 | 0 |
+| People, Overview, Notes, the Economics thorp pages | 63 / 1, 4 / 1, 0, 0 | none | | |
+| Services, Resources, any other tab | no look page | | | |
+
+## PAGES, BYTES (CONFIRMED, sha256; old at 6594807f04 -> unit 1 -> unit 2)
+look-f3-economics-city 113,929 -> 115,394; -players-city 111,986 -> 113,451; look-f3-overview-city 78,524 -> 79,989;
+-thorp 76,625 -> 78,090; look-f3-people-city 160,352 -> 161,817 (each +1,465 B: the script alone);
+look-f3-institutions-city 144,133 -> 145,598 -> 142,897 (text 14,131 -> 13,662 characters, removals only); -thorp 73,235
+-> 73,235 -> 73,142 (905 -> 884, removals only); index.html 44,319 -> 44,319 -> 44,503. BYTE-IDENTICAL: the other 35
+(the five approved, S2's A, B and C, every other look page).
+
+## PICTURES (CONFIRMED, Chromium, the app's fonts, 1440 and 390; scratch, not kept), LOOKED AT
+- The end, Overview thorp 1440: "Settlement Origin" marked at the page's end. Institutions city 390: the row docked,
+  "The fabric of the place" named, its one house below. A pick second from the end: Overview thorp "Tensions & Conflicts"
+  marked at the page's end (the page cannot bring the head higher); Institutions city 390 "Religious": the run's first
+  card prints RELIGIOUS, the three after it print none, the row names "Religious".
+- A long run on a phone, Crafts (20 houses), before and after: before, CRAFTS above every name; after, above the first
+  only; names, bodies and hairlines in place. Desk 1440 after: the bodies at x 572 under the run's one word; the margin
+  clear below it.
+- MY EYE FOUND: (1) the smooth-motion fault above: FIXED. (2) On a phone, a run's first card prints its category just
+  under the docked row naming the same word ("Jump to Crafts", then CRAFTS): the ruling's own form (the first house
+  prints), NOT CHANGED; the chair's. (3) Nothing else.
+
+## THE WORDS, OLD -> NEW (for the owner's veto)
+| Where | Old | New | Count |
+|---|---|---|---|
+| F3 Institutions, a house's category word where the house above, in its roll, is of the same category | printed ("CRAFTS" over each) | not printed | city 62 of 73, thorp 2 of 6 |
+| The samples' index, the two F3 Institutions entries | (none) | "Within a run only its first house prints the category word; the houses after it print none." | 2 |
+Unit 1 changes no word.
+
+## GATES (CONFIRMED, through scripts/gate-tail.sh, one heavy run at a time)
+- tests/design whole (11:36-11:44 UTC, at e0cb731a21): 24 files, 278 green.
+- organicSectionList, organicSamples, organicVoice, organicOneForm at e0cb731a21: 4 files, 31 green.
+- tests/lint whole (11:44-11:59 UTC, at e0cb731a21): 239 files, 18 red, 221 green; 38 red tests, 3,446 green. THE 18 ARE
+  THE FOUNDATION'S 18 BY NAME (domainAnyCastBaseline, factLayers, mutationCoverageManifest, negativeAssertionAnchor,
+  observedShapeReaders, proseComposed, proseCorpusBytes, proseNumerics, proseWiringCensus, ruinFilterRoster,
+  samenessCensus, siteCoherenceRatchet, sovereigntyLightingContract, stablePickIds, tradeListWriters, tuningRegister,
+  wiringCensusDeclared, writerReach); 38 red tests as at the start (matched by count and file). No file of this seat's is
+  named in any red (searched the log for LookSectionList, LookInstitutions, registry.jsx, organicSectionList, look-f3);
+  the estate count reads 4,047 against 3,996, as before.
+
+## STORED FIGURES (NAMED, NOT RE-RECORDED)
+- The estate file count stays 4,047 (no new test file: unit 1's and unit 2's laws are in organicSectionList); pinned 3,996;
+  it goes to the owner's signing at the look's join (B6), where every page of the look is counted.
+- The sweep's comments for plants 144 and 152 record "clean => 13 passed": the file now holds 15 tests (dated records,
+  left as written). MUTATED_FILES unchanged (both targets were listed). The manifest gains two `meta:` entries.
+- No golden, ceiling, register or baseline moved.
+
+## NOT THIS SEAT'S, untouched
+The switch; the houses' own addresses on a live tab; a players' Institutions look page; debts B4 to B7; the players'
+twin's security reading; every signing. Economics' repeated flow categories (table above): reported, not built.
+
+---
+
 # FOR THE SUCCESSOR: THE CHAIR'S RULING ON LOOK STOP 4 (received 10:51 UTC), NOT BUILT: this seat stopped at its context line
 DOSSIER-LOOK 7 ended at 1f50daf9a1's tree plus this note (the chair: "If you are past 250k now, build nothing: write the
 state, say so, and stop"). Accepted as built: section 2 (Inbound, Outbound) and unit 7 to ruling (a). Noted, NOT this
