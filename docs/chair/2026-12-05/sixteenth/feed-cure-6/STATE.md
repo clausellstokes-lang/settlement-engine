@@ -66,3 +66,30 @@ message (rule 13). Scratch lives in the git-ignored `artifacts/fc6/` and the ses
 - Hour: 2026-12-06 23:30 UTC.
 - Plants numbered on from #194.
 - Order: H4, the registers (moved rows), the gates parent `f6cf97155b` beside tip.
+
+## PAUSED (2026-12-06 23:32 UTC, on the owner's order relayed by the chair: weekly usage at 95%)
+
+### Done
+- Seat taken at `267f969bba` (fast-forward of the local branch to the lane's tip; no other change), STATE heading pushed (d94597fb).
+- Set-up: `npm ci` green here (no dependency changed).
+- H4, THE MAKERS READ (by reading the source; the classification is CONFIRMED by the cited lines, nothing executed):
+  the five values the chair named by message are all made by `src/generators/safetyProfile.js :: generateSafetyProfile`
+  (four) and its `flags: stress` from `src/generators/priorityHelpers.js :: getStressFlags` (the fifth's pair). Each
+  maker reads the influence figures of `getInstFlags` (which weigh every house), so by the ruling's form NO value is
+  changed and each joins the figures' named limit (a town's condition reflects every house in it). The lines that read
+  them: `const safetyRatio = flags.militaryEffective / Math.max(8, flags.criminalEffective);`;
+  `const baseShadowPercent = Math.round(Math.max(0, (flags.criminalEffective - 25) / 3));`;
+  `const arcaneCond = flags.magicInfluence >= 52 && flags.criminalEffective >= 58;`; the guard line's branches on
+  `flags.militaryEffective`. Which value is which, and one nuance for the chair to rule, are in the final message only.
+- No source, test or register changed by this seat. Nothing staged.
+
+### Left (exactly)
+1. H4: measure whether the guard line's maker reproduces its stored value over the births (the measurement the chair
+   asked for; the class is already the named limit by the line above). Since no value is cured, proofs (i)-(v) and plants
+   from #194 have nothing to bite: the chair rules whether H4 closes as "all named limit" or wants an arm.
+2. THE REGISTERS: move the rows of `tests/lint/{defenceFactReaders,factLayers,presumedThings}.walker.test.js` from
+   `src/generators/priorityHelpers.js` to `src/domain/facts/institutionFlags.js`, same counts; STOP on any rise.
+   Resume: `sh scripts/gate-tail.sh npx vitest run tests/lint/defenceFactReaders.walker.test.js` (and the other two), red
+   at the tip; move; green.
+3. THE GATES, parent `f6cf97155b` beside tip, each to its own file: `tests/security`, `tests/domain` (four shards,
+   background), `tests/generators`, `tests/lint`, `tests/components`, the build with its size gate. None run.
