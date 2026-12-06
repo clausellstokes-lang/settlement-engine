@@ -730,3 +730,27 @@ rows (a chain before 217). PLAUSIBLE, not read: the reader's class counts (its o
 3. L (4): tests/security whole, tests/lint whole on the tip. K's byte identity on both chains (only K's direct and served arms ran).
 
 ## SERVER-VEIL 8 (seat of the sixteenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over 23fa1d8239, SERVER-VEIL 7's close, held; opened 2026-12-06 23:16 UTC)
+
+The sections above stand as written. This seat's work is the chair's six steps for units L and K. Times are of LOCAL PGlite
+chains in this container (4 cores), never of the live site. CONFIRMED = executed here; PLAUSIBLE otherwise.
+
+## STEP 3, THE COMMENT AND THE TOOL (written 2026-12-06 23:26 UTC; CONFIRMED)
+- 217's comment on the tile rows (between its signature and its body) now says the function runs with its caller's rights in
+  words that hold no definer's mark for the lint; no word of SQL changes (0e9294d9f). The catalogue of each chain read back
+  (every public function's body md5, privileges, definer bit and settings; 427 functions; with the hosted defaults and
+  without), 2690347eb against the tree with the comment: identical on both chains.
+- `migrationSearchPathPin`: red 2 of 5 on 2690347eb (the code of 23fa1d8239), green 5 of 5 after. The lint is not changed.
+  PLANT: a real definer in 217 without its pin (`_gallery_mask_text`'s SET clause replaced by `security definer`): red 2 of 5,
+  naming that function; restored byte for byte (sha256 equal).
+- THE TOOL (`measure/roads.mjs`, ab294e03b): `BLANK_PSEUDONYM=1` blanks `author_name` (the pseudonym drawn on every boot) and
+  no other field; a hash slice that holds no record hiding a power no longer raises (the single-record roads of probe and
+  median are built in those modes only). SHOWN, on the lane's records 0..29 at the tip, hosted defaults, both roles (100
+  answers): two boots with the blank, 100 of 100 equal; the same boots without it differ on every dossier row and party
+  link (60), the listing (4), the owner's lists (3) and the creator's works (6), as SERVER-VEIL 7 read; with the blank and
+  ONE planted change of another field (one record's name): that record differs on all five of its roads, and the sets that
+  hold it (its map, the listing, its owner's list, the creator's works) differ; every other answer equal.
+
+## STEP 5, THE THREE PURE HELPERS (written 2026-12-06 23:26 UTC; CONFIRMED by reading each body in the catalogue of the chain at the tip)
+`_gallery_dm_full_json(jsonb)`, `_gallery_map_backdrop(jsonb)`, `_gallery_npc_key(jsonb)`: each a plain SQL function, immutable,
+not a definer; each body reads no table and calls only built-in functions (JSON operators and builders, coalesce, nullif,
+lower, trim, regexp_replace; one names a CTE over its argument, no table). EACH IS PURE: nothing changes.
