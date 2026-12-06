@@ -5,6 +5,11 @@ CONFIRMED = executed in this seat; PLAUSIBLE otherwise. Hours from `date -u`. Ga
 Scratch: archives and worktrees outside the repository; the scan-dump tool (`osr-dump.mjs`, the walker's own five-stage
 chain + `compare` + the erasure classifier, run on any tree) lives only in scratch.
 
+> **SUPERSEDED IN PART (2026-12-06, the chair's ruling on 00b38d455f, received 10:16Z):** units 1 and the ruin pin ACCEPTED;
+> the observed-shape re-freeze below is WITHDRAWN (no re-freeze: it would delete and lower rows whose reads still stand).
+> The cure is in code, built in UNIT 4 at the end of this file; the three observed-shape arms are GREEN with the register
+> byte-identical. Units 1-3 are kept as written, as the record of the measurement.
+
 ## UNIT 1 — THE TRIAGE (CONFIRMED)
 Red first, at 4fcae2b914 (08:38:33Z to 08:40:40Z), the two files alone: 4 red by name — observedShapeReaders SHRINK-ONLY
 (`{violations: 0, stale: 4}`), THE ERASURE GUARD (`realmEntityWeb.js / faction on raw — INSTRUMENT EROSION`), A1/A7
@@ -102,3 +107,47 @@ Made red: NONE (the after list minus the before list is empty).
    by reverting that one call in a scratch archive (the rows must come back exactly).
 6. Then the plain `--write` in a scratch worktree (unshallowed clone), the walker run against it, and the command + figures
    handed to the owner; the arms stay red by name until signed.
+
+## UNIT 4 — THE CHAIR'S CURE IN CODE (the ruling of 10:16Z): THE FORM SPLIT FROM THE READS — 856f7d99d4, c5e423230e
+- `src/domain/dossier/realmEntityWeb.js :: realmFactionPulseIdOfName(saveId, name, index)`: the id's ONE writer (no object
+  read), appended at the file's end so no line above it moves (`noLegacyFactionReaders.core.mjs` keys `:163` and `:233`).
+  `realmFactionPulseId` keeps its four reads (id, faction, name, label) in the same function and calls the form.
+  `src/domain/display/playersFeedAtRest.js :: playersFeedAtRest` hands the form the power's own `faction`.
+- MEASURED FIRST (a scratch archive of 00b38d455f with the split, 10:17:07Z to 10:17:56Z): the scan reads the register
+  EXACTLY: 2197 / 1552 / 446, stale 0, erosion 0, violations 0; `realmEntityWeb.js` {faction 1, id 2, label 2, name 2 on
+  raw} as frozen; `playersFeedAtRest.js` carries no row; the register file byte-identical. No `--write`.
+- (a) RED FIRST: SHRINK-ONLY, THE ERASURE GUARD, A1/A7 red at 4fcae2b914 (08:40Z; 00b38d455f's src is the same). After
+  (the real tree, 10:21:49Z to 10:23:57Z): all three green; `scripts/.observed-shape-readers-baseline.json` untouched.
+- (b) THE TWIN ARM, `tests/security/playersFeedFactionIdTwin.test.js` (6 births, 4 of them criminal-heavy, + 16 towns of
+  four campaigns pulsed six months; 22 members as the feed reads them, the owner's print record; 119 powers rows):
+  (1) for every row, `realmFactionPulseIdOfName(id, row.faction, i)` equals `realmFactionPulseId(id, row, i)`;
+  (2) for every hidden power, the feed strips the helper's id from a list and nulls a field that is it. Green (split tree
+  10:19Z; real tree 10:23Z). Manifest entry `kind: mutation`, label "join-debts/the players' feed takes the realm's own
+  faction id"; sweep plant #149 (`, row.faction, index)` -> `, row.name, index)` in the feed): run by hand in scratch,
+  arm (2) RED naming the kept ids (e.g. `birth-pf-crim-53:the_independent_bloc`), arm (1) green; the leaf restored byte
+  for byte. Not yet run through the sweep's own `check_caught` (its restore is a `git checkout --` in the live tree).
+- (c) BYTE-IDENTICAL on that sample (a scratch test run at HEAD 00b38d455f and at the split, 10:21Z): the players' feed over
+  119 entries carrying every row's id and name: 38,929 bytes, sha256 f13d47981d90bfa4…, the same both sides; the realm
+  entity web (every settlement, every faction by id and by name, every npc; 1,269 resolutions): 572,893 bytes, sha256
+  2f5181620b11aa77…, the same both sides.
+- (d) WHOLE DIRECTORIES:
+  tests/lint whole at c5e423230e (11:21:46Z to 11:43:51Z): 18 red in 8 files, 3,465 passed of 3,483. Against the
+  BEFORE list (unit 2's after, 21 in 9 at 95f1981763): THREE FEWER, by name, the observedShapeReaders SHRINK-ONLY, THE
+  ERASURE GUARD, A1/A7; none added. The 18 are the third join's 14 (proseComposed 1, proseCorpusBytes 2, siteCoherence C1
+  1, sovereigntyLighting 1, proseWiringCensus 9) and figures' 4 (tuningRegister 2, writerReach 1, mutationCoverageManifest
+  TOTALITY 1: its same two figures files; the twin's entry is in). Against the joiner's 22 at 4fcae2b914: four fewer.
+  tests/security whole: BEFORE (a clean worktree at 4fcae2b914, 10:24:25Z to 10:42:49Z) 1 red of 2,495: the
+  playerExportFeedAtRest whole-file arm (red by the chair's ruling, owed to veil-cure); AFTER (856f7d99d4, 10:42:49Z to
+  10:57:47Z) the same one red by name, 2,497 tests (the twin's 2 added, green). c5e423230e changed only how the twin's
+  sample is bound (its arms green, 11:20:49Z); tests/security whole was not re-run at it.
+- A RED OF MY OWN, FOUND AND CURED: tests/lint whole at 856f7d99d4 named both twin titles under
+  `contractTestAntiVacuity.walker` Rule 2 (`const MEMBERS = []`, filled in beforeAll, read as a pinned literal). The set
+  is the producers', so it is now built and returned by `sampleOf()` (c5e423230e); no exemption row. After: that walker
+  and the twin 17 of 17 (11:20:49Z); plant #149 re-run in scratch on the new file: arm (2) red, leaf restored (11:21Z).
+- Figures: the observed-shape register moves NOTHING (2197 / 1552 / 446; bank 85 / 58). The ruin pin 119 -> 120 stands
+  (95f1981763). The mutation manifest +1 entry (mutation kind); the sweep +1 plant (#149).
+- LATER ROWS, NAMED, NOT MINE: `src/domain/worldPulse/warSeatBooks.js` keeps an older hand copy of the id's form (its own
+  docblock says "byte-identical to realmFactionPulseId"): a later seat may point it at `realmFactionPulseIdOfName`.
+  `scripts/mutation-sweep.sh` carries the #147 worldExport plant and the #148 block TWICE (a merge artifact of the joined
+  lanes, before this lane; the duplicate check runs the same plant twice): for the joiner or the sweep's owner.
+  The ruin roster's manifest entry stays `uncovered` (its standing plant named, not done, by ruling 3).
