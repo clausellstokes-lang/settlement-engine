@@ -10,6 +10,32 @@ CONFIRMED = executed here; UNVERIFIED otherwise.
 - Taken off by a `git revert` commit; `src/` and `tests/` on the tip are byte-identical to P
   (5b8e1eb3) — CONFIRMED (`git diff 5b8e1eb -- src tests` empty).
 
+## Item 1 — the 25 Mbps blank after the first picture (BUILT, 52b5095b)
+Measure first (P = 5b8e1eb3, cold, throttled from page load, 30 runs, every blank sample classified by
+what the page held — CONFIRMED): 58 of 58 blank samples after the first picture, in 26 of 30 runs, had
+the overlay's ink up, the realm video at opacity <= 0.5 (its 200 ms fade-in) and a loaded still (opacity 1)
+hidden under the ink. Screenshots from the instant the ink rose: ink-flat (stdev < 3) in 8 of 8 runs,
+rising as the video faded in. The hand-over's PLAUSIBLE cause is CONFIRMED.
+Cure: the ink waits for `covered` (fade run, fallback released), not `framed`. Red first: the new test in
+tests/components/progressJourneyOverlay.test.jsx reds on P; a never-ink mutant reds it too.
+
+| line (30 cold runs, from page load) | P: picture at first sample / blank after first picture | cure |
+|---|---|---|
+| 25 Mbps, pressed at once | 26/30 / 26 | 25/30 / 0 |
+| 25 Mbps, 8 s think | 28/30 / 21 | 29/30 / 0 |
+Misses at the first sample: worst 58 ms (P) / 69 ms (cure), sampling before first paint (PLAUSIBLE).
+Pixels on the cure at the instant the ink rose: never flat (stdev 5.2–20.3, 4 of 4 runs that rose; 4 kept
+stills to the end).
+
+Fast lines, P vs cure, INTERLEAVED (fps median / longest-stall median, p90 / blank after first picture):
+| set | P | cure |
+|---|---|---|
+| warm 30 | 41.7 / 50, 77 / 30 of 30 | 41.7 / 50, 86 / 0 of 30 |
+| cold 30 | 42.0 / 50, 60 / 30 of 30 | 42.0 / 51, 81 / 0 of 30 |
+| warm 30 (replication) | 41.7 / 50, 77 / 30 of 30 | 41.8 / 50, 70 / 0 of 30 |
+The ink flash was on the fast lines too (every run). Medians do not move. A steady ~30 Hz scrub cadence
+(from the first second to the last) appeared in P 2+1+4 = 7 of 90 runs and the cure 8+4+6 = 18 of 90:
+PLAUSIBLE that the cure raises its rate (no mechanism shown), NOT CONFIRMED; sent to the chair.
+
 ## Next
-Item 1: one instrumented run set at 25 Mbps that confirms or refutes the PLAUSIBLE cause of the
-blank sample after the first picture.
+Item 2: the interleaved CPU rerun (e106cc2d vs the tip, 4x and 6x, 60 runs each) under the chair's rule.
