@@ -1339,3 +1339,21 @@ background of what the text is in front of".
   sliders; the gauge on one row at 390. Ordered: one gold action on the first screen too (the three "Visit" actions
   take the plain face); the "?" keeps Create's own drawing and takes an ink that passes on paper.
 - The chair's rulings on each sample are kept beside the samples for their second pass, which waits for the ground.
+
+### The eighth round, the Gallery's sample ruled and one defect added (08:57 UTC on 2026-12-06)
+
+- **W-60 SAMPLE 5, THE GALLERY, FIRST CUT LOOKED AT AND RULED.** Accepted: search then sort; the filters folded
+  at the left in the product's own six groups; the line of filters now applied; cards with one line of facts and
+  one of counts; the players' link with the site's header; the footer's line with "Search" and "The Portability
+  Covenant". Ordered: the public frame's head and the players' link's head must not start the dossier lower than
+  today (the first cut starts it about 240 px lower at 1440, and its facts repeat the dossier's own bar); the
+  shortcut beside "Search" prints at desk width only; the notice for a dead address is the product's own sentence
+  cut by four words.
+- **ONE NAME FOR THE SIZE, ACROSS THE SAMPLES:** the label is "Size" (the Gallery's filter group, the frame's
+  facts, Create's field, the Compendium's column). The first cuts used three.
+- **A DEFECT FOUND BY THE SAMPLE'S BUILDER, P39 (PLAUSIBLE):** the source holds a notice for a dead address and
+  the built site shows Create with none. The roadmap called that notice the one text wholly new; it is not new, it
+  is unshown. Sent to SITE-DEFECTS A to confirm by rendering before anything is touched.
+- **THE MAKER'S NAME:** the sample shows a handle of the form an old migration gives. A handle the system gives is
+  not a name the maker chose (decision 14); what that handle is and where it already prints is checked before the
+  wave.
