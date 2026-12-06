@@ -223,5 +223,75 @@ NAMED, NOT THE PANEL: the realm-arc digest line the party link prints above the 
 text; on a row stored before the cure it carries "The War of <id>" (SHARE unit 1's 37 of 37); the cured editor writes
 names. Not changed here (a stored string, outside the panel).
 
+## UNIT B, THE SHARE PUBLISHES: BUILT 69c4a7b49d (CONFIRMED unless marked; section written 2026-12-06 15:46 UTC)
+
+THE SAVE AS THE CLIENT MAKES IT, MEASURED FIRST (the chain booted in PGlite; `saved_maps`'s columns at the head read
+from `information_schema`): `galleryMapMetadataPatch` names gallery_description, gallery_image_alt, gallery_tags,
+gallery_updated_at, and when given gallery_image_url, gallery_importable, gallery_realm_arc_summary,
+gallery_facet_member_band, gallery_facet_dominant_culture, gallery_facet_tier_spread, gallery_facet_at_war,
+gallery_facet_aliveness, gallery_facet_world_age, gallery_share_world, gallery_world_sections, gallery_world_snapshot.
+| column the patch names | on `saved_maps` at the head | the server-owned-columns guard (`_guard_server_owned_columns`) |
+|---|---|---|
+| gallery_updated_at | ABSENT (`settlements` has it, migration 019) | n/a |
+| every other column above | present | not guarded (the guard holds moderation, featured, view and import counts, retention) |
+The reader's finding STANDS (executed): every details save of a published map was refused, whatever its snapshot:
+`column "gallery_updated_at" of relation "saved_maps" does not exist`. Cured on the client (the patch stops naming it;
+no migration). THE "UPDATED" TIME: no map share page prints one (the tiles and `get_gallery_map` carry `published_at`;
+the three-column fallback `updated_at || gallery_updated_at || published_at` is the settlements dossier's, in
+`sanitizeTile`/`sanitizeDossier`). On a save `saved_maps.updated_at` moves (its trigger `set_updated_at_saved_maps`;
+executed: 2026-01-01 -> the save's hour) and `published_at` does not.
+A SECOND GUARD READ, NAMED: on the chain WITHOUT the hosted default privileges (`chainDb`), the cured save is refused
+`permission denied for function _gallery_world_snapshot_is_safe` (the guard is a SECURITY INVOKER trigger; 089 revokes
+the check from public). Under the hosted defaults (`hostedDefaultHarness.js :: bootHostedChain`) every save is accepted,
+and migration 212 records the check as LEFT OPEN to users by name. The proof runs under the hosted defaults. That the
+live database holds those defaults is PLAUSIBLE (212's own record), not executed here.
+THE SERVER'S ALLOWLIST FOR THE SECTIONS COLUMN: there is none by name. `publish_map` and the trigger run the forbidden-
+key scan over `gallery_world_sections`; it reads object KEYS, and a list of strings has none, so any names pass
+(executed: a list naming every section, and `['chronicle']`, both pass). The snapshot's own `chronicle` key is refused
+(the scan's `.*chronicle.*`).
+
+| proof | parent d60aa0a877 (+ the one export line) | cure 69c4a7b49d |
+|---|---|---|
+| `tests/security/mapShareStoredSections.test.jsx` | 5 of 5 red | 5 of 5 green |
+| the default share (5 campaigns), publish / save | 5 refused ("World snapshot contains a forbidden private key and cannot be shared") / 5 refused (the column) | 5 / 5 accepted |
+| at publish, every combination x 5 campaigns | 32 offered combinations: 160 publishes, the 80 holding the chronicle refused | 16 combinations: 80 of 80 accepted, stored as chosen |
+| at save, the same | 160 of 160 refused (the column) | 80 of 80 accepted, stored as chosen |
+| a persisted list naming the chronicle | refused (the column); five toggles shown | accepted; four toggles; written back as the four |
+| the twin pin (offered keys and `WORLD_SECTION_KEYS`, each section alone, the chain's check and the trigger) | `chronicle` refused by both | every key stored; the two lists equal |
+| plant #161 (sweep): the chronicle's row back in `WORLD_SECTIONS` | 4 red (the twin pin's FAIL line once) | restored, sha256 OK |
+| plant by hand (one label per file): `gallery_updated_at` back in the patch | 3 red | restored, sha256 OK |
+| neighbours: `mapShareSnapshotWithholds`, `galleryPublishMapContract`, `mapShareGalleryFields`, `mapShareEditorPreserveOnOmit`, `mapShareEditorCachedShareKind`, `mapShareFeedAtRest`, `campaignPanelPrintsNoSaveId`, `unlistedCampaignAdapter`, `editTravel`, `pgliteHookTimeoutRatchet` | | green |
+| `mutationCoverageManifest` | | TOTALITY red on the figures lane's two files only (known) |
+
+THE PLACES THAT LIST THE SECTIONS (a scan of `src` for the five keys together and for `'chronicle'`):
+| place | holds | done |
+|---|---|---|
+| `WorldSectionToggles.jsx :: WORLD_SECTIONS` | the offered rows | chronicle's row out; comments say four |
+| `lib/gallery.js :: WORLD_SECTION_KEYS` | the client's allowlist (publish and save) | chronicle out; exported (the twin pin reads it); comment says four |
+| `MapShareEditor.jsx :: buildShareOpts`, `ALL_SECTION_KEYS` (from WORLD_SECTIONS) | the maker's options; the enabled keys written | chronicle option out; a persisted key not offered is inert (every write reads the keys through ALL_SECTION_KEYS); comment says four |
+| `galleryMapsUtils.js :: KIND_OPTIONS` | the share kind's helper line | the phrase out |
+| `mapShareSnapshot.js` (JSDoc options), `worldSnapshotPublic.js` (options) | the maker's five options | KEPT (the later lane's client half) |
+| `CampaignStatePanel.jsx :: SECTION_KEYS`, `GalleryCampaigns.jsx` header comment | the panel's five sections | KEPT (the panel's Chronicle section stays) |
+| `worldExport.js` | the player export's snapshot | not the share's; unchanged |
+| the server: `publish_map`, `_saved_maps_world_snapshot_guard` | the forbidden-key scan, no names | not changed (above) |
+
+THE WORDS (the owner has a veto on each; nothing added):
+| where | old | new |
+|---|---|---|
+| the toggles, a row | label "Chronicle" (checkbox "Share Chronicle"); helper "The headline log of what happened each tick across the realm." | (the row is gone) |
+| the share kind's helper line | "The map populated with its settlements, plus the living world you choose to reveal: the in-world clock, the chronicle, the pantheon, its wars and settlement network, and the dashboard." | "The map populated with its settlements, plus the living world you choose to reveal: the in-world clock, the pantheon, its wars and settlement network, and the dashboard." |
+
+EXPECTATIONS MOVED WITH THE RULING (old -> new): `galleryPublishMapContract` "a full share-opts bag…": sections
+`['worldClock','chronicle']` -> `['worldClock']`; `mapShareSnapshotWithholds` NOT VACUOUS: the editor's snapshot holds
+the four (was five), and the chronicle's counts and the hidden-name scan now read the maker's own five-section snapshot
+beside it (the PLANTED arm too, with a floor on its printed lines), so no check left the chronicle; `mapShareFeedAtRest`
+`pagePrints`: the page is handed the five sections a row holding a chronicle serves (was the sections through
+`publishMapParams`, which now drops it), its assertions unchanged.
+FILES: `src/lib/gallery.js`, `src/components/gallery/{WorldSectionToggles,MapShareEditor}.jsx`,
+`src/components/gallery/galleryMapsUtils.js`, `tests/security/mapShareStoredSections.test.jsx` (new),
+`tests/security/{mapShareSnapshotWithholds,mapShareFeedAtRest}.test.jsx`, `tests/lib/galleryPublishMapContract.test.js`,
+the sweep (#161; `MUTATED_FILES` gains the toggles), the manifest (one entry).
+
 ## Next
-Unit B (the share publishes), then unit C (the gates).
+Unit C (the gates), started 15:46 UTC: tests/lint, ops, components, security (holds the chain's suite: its 125
+`*.pglite.test.*` files), domain, one after another, each to its own log.
