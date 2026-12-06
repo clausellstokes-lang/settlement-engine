@@ -728,3 +728,5 @@ rows (a chain before 217). PLAUSIBLE, not read: the reader's class counts (its o
    defaults; zero `author_name` (a scratch copy did: one ZERO key added); slices must each hold a record that hides a power.
 2. L (2): the medians after the cure at 64 and 570, and b76253a2a5's 570 roads left; the listing's measure.
 3. L (4): tests/security whole, tests/lint whole on the tip. K's byte identity on both chains (only K's direct and served arms ran).
+
+## SERVER-VEIL 8 (seat of the sixteenth chair; branch lane/server-veil-2026-12-06; HEAD at take-over 23fa1d8239, SERVER-VEIL 7's close, held; opened 2026-12-06 23:16 UTC)
