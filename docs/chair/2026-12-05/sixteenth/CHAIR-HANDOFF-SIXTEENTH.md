@@ -1128,3 +1128,22 @@ database, credentials, signings) is not moved by a deferral and is still announc
   as one question for the owner's veto: where a page shows the promise kept the line stays; elsewhere it is weighed
   like any other line. Sample 4 (Create) shows no seed field and no row of ideas: the field's removal is his own
   decision of four days ago, and a thing not recommended is noise on a sample.
+
+### The seventh round, the voice accepted and the look's next builder seated (08:05 UTC on 2026-12-06)
+
+- **W-44 ONE VOICE BUILT at 5a2652f39c, ACCEPTED AS BUILT** (DOSSIER-LOOK 5; the branch's tip is 27edb72ae0, a
+  state-only commit that ends the seat). One primitive, `LookPrimitives.jsx :: Voice`, and one sheet,
+  `look-voice.css`, draw a card's quote on every look page that prints one (People, History S4 and F1, Institutions
+  A, B and C); guard `tests/design/organicVoice.test.jsx`, plant 145. The chair rendered People, History and
+  Institutions A and B at 1440 and 390 and read them: Lora italic at 15 px (14 on a phone) in the body ink, 510 px
+  wide, the byline upright on its own line, no dash, the DM's note in one form. No word changed. Shown to the owner
+  (one picture, three tabs, desk and phone). Named, not refreshed: the estate file count 4,045 to 4,046 against the
+  pinned 3,996. Quote slots with no look page yet: Power, Traditions, Crisis.
+- **THE CHAIR'S AMENDMENT TO THE VOICE:** on a person's own card the byline repeats the name the card's head prints
+  one line above it, so there it does not print; a quote spoken by anyone else keeps its byline. Old to new goes on
+  the owner's veto list.
+- **W-45 DOSSIER-LOOK 6 IS SEATED**, session_01ACmDYa6uJ5NaYCHuuhkunA, on `lane/dossier-look-f2-2026-12-05` from
+  27edb72ae0: the section list's second cut by the rulings of W-36 (the desk mark in form A alone; an entry without
+  its figure; the dossier's bar not pinned and the list pinned by itself; on a phone the row in flow that docks
+  alone; four heads or more; the rule on every tab that has a look page; "Jump to"), the amendment to the voice, and
+  anything of the first-visit cards taken out of the look. It reports `SECTION LIST 2 <sha>`.
