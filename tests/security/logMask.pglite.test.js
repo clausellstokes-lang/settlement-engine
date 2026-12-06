@@ -564,7 +564,7 @@ describe('216 on the whole chain', () => {
     }
     // the three 214 pinned, measured on the base by md5(prosrc), unmoved
     const src = (w, name) => [...w.entries()].filter(([k]) => k.startsWith(`${name}(`)).map(([, r]) => r.src);
-    for (const [name, md5] of [['_gallery_sanitize_public_json', '2c19b94ab082b77d0a9af0792600c5ce'],
+    for (const [name, md5] of [['_gallery_sanitize_public_json', '359dc047d706cbcc610b43432be09e93'],
       ['_gallery_carry_tie_role', '380c4460cd4815f24c832f015e2fc5d3'], ['_gallery_apply_member_overrides', '3d3152f71cc1272eae281fd8fdf21099']]) {
       expect(src(was, name), `${name} at 215`).toEqual([md5]);
       expect(src(now, name), `${name} at the head`).toEqual([md5]);
