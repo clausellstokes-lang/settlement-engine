@@ -3,6 +3,9 @@
 The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predecessor's scratch is lost). CONFIRMED means
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
+## FIGURES 7: UNIT 6, PARTS 1-5 (THE KEYS A DM'S EDIT WRITES), from 71d10e28a8 on 2026-12-06 (opened 2026-12-06 20:24 UTC)
+HEAD taken: 71d10e28a8 (the lane's tip, FIGURES 6's STOP). In progress.
+
 ## FIGURES 6: UNIT 6, PARTS 6b (THE REST) AND 6e, from a4db7ce592 on 2026-12-06 (written 2026-12-06 19:54 UTC)
 **FIGURES STOP 6e** (written 2026-12-06 20:12 UTC). 6b and 6e were built together in 2e49c8a96 (red on the parent, green,
 plants, pages unmoved: the tables below) and REVERTED in the next commit, so this tip's code is a4db7ce592's: `tests/security`
