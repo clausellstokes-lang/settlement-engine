@@ -2,7 +2,7 @@
 
 Seat: SITE-DEFECTS C of the sixteenth chair. Branch `lane/site-defects-c-2026-12-06`, cut from the fourth join at
 `fcc2894a`. Brief: `docs/chair/2026-12-05/sixteenth/site-defects/COMMON-SITE-DEFECTS.md` on `lane/chair-2026-11-08`,
-section C. Written 2026-12-06T08:41Z (the proofs below are still running at this hour).
+section C. Written 2026-12-06T09:22Z.
 
 **Outcome.** Thirteen defects built (P40 added by the chair), one commit each, red first, each with its plant. One stops (P33: the owner's fact is
 needed). Two do not reproduce and are left unchanged (P37, G). Sections A and B were not touched; in the shared copy
@@ -34,7 +34,7 @@ None is committed. `scrollWidth <= clientWidth` held on every page at both width
 | P35 | /compendium and /compendium/institutions, signed out, 1440, 390: "Search the whole Compendium…" and "Search..." | 2 of 2 | 2 of 2 | #157, `CompendiumPanel.jsx` | looked at | "Search this section"; no trailing dots | f145c037d9 |
 | P36 | /covenant, /founders, /about/what-this-is, signed out, 1440, 390: three headings "covenant" | 2 of 3 | 3 of 3 | #158, `founders/HallCovenant.jsx` | looked at | the two names in full | bc60ea96bc |
 | P37 | /gallery/dunham and /gallery/party-dunham, 1440 and 390, motion on and reduced: NOT REPRODUCED (below) | | | | | left unchanged | |
-| P38 | /compendium/tier-thorp and /compendium/institutions, signed out, 1440, 390: "Thorp" (table, "Size:", the entry and its head, the A–Z, the search) | 3 of 3 | 3 of 3 | #159, `domain/compendium/searchIndex.js` | looked at; head reads "Thorpe · SettlementForge Compendium" | the Compendium draws SIZE_LABEL | 36d7e35789 |
+| P38 | /compendium/tier-thorp and /compendium/institutions, signed out, 1440, 390: "Thorp" (table, "Size:", the entry and its head, the A–Z, the search) | 3 of 3 | 3 of 3 | #159, `domain/compendium/searchIndex.js` | looked at; head reads "Thorpe · SettlementForge Compendium" | the Compendium draws SIZE_LABEL | 36d7e35789, 3e3b0faa26 (its lookup typed: the hook refused domain-strict +1) |
 | G | /gallery/party-dunham: NOT REPRODUCED in the product (below) | | | | | left unchanged | |
 | P40 (added by the chair, 09:02Z) | / (the landing's Realm stop), signed out, 1440: the paragraph names Uathach O'Neill and broken trade routes by week twelve; the card beside it shows Étaín Sullivan at week 11 and crime at week 12 | the existing `tests/copy/landingProseGrounding.test.js` red on the base | 13 of 13 | here, not in the sweep (the file has its manifest entry): the old name restored reds the narration arm alone, restored byte for byte | looked at | the name and week twelve's beat | 194de33b7c |
 
@@ -143,11 +143,68 @@ held after the cure); the `/covenant` page's own title; the hub's anchor `#the-c
 - `tests/copy/tierWord.census.test.js`, the register ceiling `rows.length <= 2`: one row is left; a ceiling of 1 would hold
   it at full strength. Not changed.
 - No golden, corpus count, byte baseline or generated artifact moved: `compendiumData.generated.js` is untouched
-  (its label stays `Thorp`; the display reads `SIZE_LABEL`). The build and its first-paint bytes: running at this hour, recorded at the next push.
+  (its label stays `Thorp`; the display reads `SIZE_LABEL`). The first-paint figures that move are below, in Proofs; none is re-recorded.
 
 ## Proofs
 
-Running at this hour (tests/lint whole on the base and on this tip, tests/design whole, the tests that name a touched file, the two builds). Recorded at the next push.
+All runs in this container, this checkout at the tip named in the report, the base `fcc2894a` in a scratch worktree.
+
+- **`tests/lint` whole.** Base: 22 failed, 3,451 passed (3,473). Tip: the same 22 by name, after one red of this lane's
+  own was cured. The tip's first run read 23: `negativeAssertionAnchor.walker` ("no NEW un-anchored negative
+  assertion") over ten negatives in five of this lane's new test files. Each now carries the walker's one-line
+  `// anchored:` marker naming the positive assertion beside it (e00b0c6caa); the walker is green. The base's 22 reds
+  (not this lane's, not repaired) include `mutationCoverageManifest` TOTALITY (two `tests/security` files with no entry),
+  `observedShapeReaders.walker` ×3 and `sovereigntyLightingContract.walker` ("every stated figure is executed").
+  The base's reds by name (the same on the tip; one line here is a whole file that fails to load):
+    - `ledgerCitationIntegrity.test.js [ ledgerCitationIntegrity.test.js ]`
+    - `mutationCoverageManifest.test.js > mutation-coverage manifest — the totality contract (E-A) > TOTALITY: every enumerated invariant file has a manifest entry`
+    - `observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > A1/A7: schema-7 filters narrow ordinary noise while explained writers stay …`
+    - `observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > SHRINK-ONLY: no file exceeds its frozen ceiling, and no row has vanished`
+    - `observedShapeReaders.walker.test.js > reader-with-no-writer ratchet: the live scan > THE ERASURE GUARD: no frozen row has vanished from the DETECTOR while its r…`
+    - `proseComposed.walker.test.js > A0b — the text claims every declared field and no other > ⭐ THE SHIPPED CORPUS READING, printed and held SHRINK-ONLY`
+    - `proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > GZIP sits inside the 1 % band around its committed figure`
+    - `proseCorpusBytes.test.js > the prose byte ratchet — the roster and the measurement (ARCH §10) > RAW is EXACT: above fails, below demands the row be lowered`
+    - `proseWiringCensus.walker.test.js > SEAM car 5b — THE HOLDER CENSUS: the source of each construction (SITTING §Q) > the `stateOrgan` column names the rows a capt…`
+    - `proseWiringCensus.walker.test.js > SEAM car 5b — THE HOLDER CENSUS: the source of each construction (SITTING §Q) > ⭐ THE DRY READ: both modes, and the one that …`
+    - `proseWiringCensus.walker.test.js > SEAM car 5b — THE HOLDER CENSUS: the source of each construction (SITTING §Q) > ⭐ THE RECORD-SERVICE LISTS ARE THE SHIPPED RO…`
+    - `proseWiringCensus.walker.test.js > THE MAP READ THE OTHER WAY — fact → text, and the three tiers > the tiers name the block, the field, the reading function and…`
+    - `proseWiringCensus.walker.test.js > car 0 — mounts per fact, custom reachability, and the relation table > ⭐ NOT ONE RELATION ROW JOINS TWO FIELDS A DESK READS, …`
+    - `proseWiringCensus.walker.test.js > car 0 — the committed JSON and its interlock > the committed census is byte-identical to a fresh build, and the stamp is live`
+    - `proseWiringCensus.walker.test.js > car 0f — the ALIAS DRAFT: measured, nothing ratified, no leaf written > the draft over the SHIPPED endpoints and read paths, …`
+    - `proseWiringCensus.walker.test.js > the census printed BESIDE the composed-fill census (report-only) > one table, and the join between them is total`
+    - `proseWiringCensus.walker.test.js > ⭐⭐ REWRITE car 8a-6 — THE FIELD-SYNONYM TABLE, a REPORT column ratified like an alias > the COMMITTED census carries the colu…`
+    - `ruinFilterRoster.walker.test.js > ruin-filter roster ratchet (structural-prevention Pattern 2) > the scan reads CODE — a `.institutions` in a comment or a quote…`
+    - `siteCoherenceRatchet.test.js > site-coherence contradiction ratchet (Wave 0 — inventory freezing, never correctness) > C1 — the live row set equals the frozen b…`
+    - `sovereigntyLightingContract.walker.test.js > the sovereignty lighting condition — a marker is EVIDENCE only in a live title > THE CENSUS IS AN ASSERTION, NOT A …`
+    - `tuningRegister.walker.test.js > tuning register — the inventory is frozen and honest > no file carries more unregistered named constants than the inventory bank…`
+    - `tuningRegister.walker.test.js > tuning register — the inventory is frozen and honest > the six ceilings never rise`
+    - `writerReach.walker.test.js > writer-with-no-reader ratchet: the frozen register > the surfaceReach grammar round-trips: parse(format(reach)) equals reach for ev…`
+- **`tests/design` whole.** Base: 243 passed. Tip: 268 passed (the lane's new files included). No red on either.
+- **The tests that name a file this lane touched** (108 files found by basename; those outside `tests/lint` and
+  `tests/design` run together): tip 737 passed, 10 skipped; the base's same set 734 passed, 10 skipped. Two named
+  outside that set: `tests/docs/docCounts.test.js` ("ARCHITECTURE.md states the real migration count") is red on the base
+  and the tip alike, not this lane's; `tests/copy/landingProseGrounding.test.js` was red on the base and is green here
+  (P40).
+- **`npm run build`**: exit 0 on the base and the tip. The tree is clean after it.
+- **`verify:dist`'s dist checks** (`VERIFY_DIST=1`: `vendorPdfLazy`, `firstPaintNonJs`, `bootSmoke`, `prerenderRoutes`,
+  `sitemap`): the base and the tip each read 4 failed, 90 passed, 2 skipped. The same four `vendorPdfLazy` arms are red
+  on both, over budgets the base already exceeds: "the engine chunk still exists (lazy) and remains large" and the
+  three first-paint budgets. `firstPaintNonJs` is green on both.
+
+**First-paint bytes, base → tip (the test's own closure):**
+
+| Measure | Budget (stored) | Base `fcc2894a` | Tip | Moved by this lane |
+|---|---|---|---|---|
+| Raw | 1,175,492 | 1,219,003 | 1,219,024 | +21 |
+| gzip | 373,999 | 390,013 | 390,021 | +8 |
+| Brotli | 313,994 | 327,035 | 327,104 | +69 |
+
+All 21 bytes are in the entry chunk (`index-*.js`: 487,688 → 487,709); every other closure file is byte-equal. Twelve
+of them are `lib/aboutMapping.js`'s heading for the About band ("The covenant" → "The Portability Covenant", P36),
+which rides the eager route table (CONFIRMED by its presence in the entry chunk); the other nine are PLAUSIBLY the
+eager share of P38's `SIZE_LABEL` reads. The three budgets are NAMED here and not re-recorded: the base is over each
+before this lane, and signing them is the owner's.
+
 
 ## Next
 
