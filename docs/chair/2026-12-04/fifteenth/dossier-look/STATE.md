@@ -269,3 +269,31 @@ The route: reports to the chair are this session's final output (messages are re
 
 ## Next
 A fresh seat carries out MIRROR ROWS 1 to 4 above, in that order. The switch stays on the chair's word; no live tab moves.
+
+## The chair's ruling "F2 SHOWN" (received 2026-12-06 05:27 UTC): NOT YET CARRIED OUT (items are struck through below as done)
+MIRROR ROWS 3 and 4 accepted as measured. On the twin only, each a declared difference in the words guard, red first, a
+mutant run and restored, an "old, new" line here for the owner's veto:
+- A1 THE ROLL'S CASE (the chair's ruling corrected): every "Produced locally" item with its first letter upper case and the
+  rest as the catalogue has it (not `capitalize`): live "Grain", "Furs And Pelts" -> twin "Grain", "Furs and pelts". Any other
+  roll or list on the twin printing catalogue names that begin in lower case: the same rule, each named.
+- A2 THE LONG DASH IN THE HEAD ("Diversified — broad institutional economic base"): a display join -> a colon; a record
+  string -> nothing changed, the writer named. Count long dashes on the 60-birth corpus, every fold open, both states, split
+  into display joins and record strings.
+- A3 FOOD SECURITY'S ACCOUNT (L7, the chair's, the owner may veto): every row label in sentence case with no colon
+  ("Production", "Imported", "By arcane provision", "Need", "Short", any other by the same rule); the unit once in the head;
+  bare figures; no "+"; no new word, no figure changed, same order, the rule before "Need" kept. Every label the corpus prints
+  there, with its count, here.
+- B1 factLayers: MIRROR ROWS on MIRROR ROWS 1's terms (the twin's `crime` and `magic` reads banked beside the live rows, a
+  reason naming the twin and this ruling; a pin: each twin row has the live row with the same layer and read, at most 2; red
+  first; own commit). On the owner's list: six mirror rows.
+- B2 mutationCoverageManifest: the entry for tests/design/organicLedgerTowns.test.jsx, a mutant run red and restored; own commit.
+- B3 negativeAssertionAnchor: anchor all twelve negatives in tests/ui/organicDevices.test.jsx; no baseline raised; one that
+  cannot be anchored without new behaviour is named and left.
+- B4 observedShapeReaders: measure and propose (why it counts the two frozen records; what door it gives one). Refresh nothing.
+- B5 proseNumerics: named; say only whether the lint has a declared form for a figure in an account's cell.
+- B6 sovereigntyLightingContract: named (the owner's signing, at the look's join).
+- B7 tuningRegister: measure and propose (which arm, which row, why F2 moved WANT_MAX_WORDS's dependents). Refresh nothing.
+- C named for the owner: "Black market · Operational" (status after a middle dot; distinct status words there, counts); the
+  italic closing paragraphs (306 / 299).
+- D re-mint the F2 pages (5 approved + 24 look byte-identical); tests/design whole; the proving file and its neighbours;
+  tests/lint whole against the 18 by name, saying by how many red tests the count inside them falls. Report `F2 SHOWN <sha>`.
