@@ -369,6 +369,31 @@ describe('CONSTRUCTED: a string naming a house the page hides is withheld whole,
     expect(descOf(rec)).toEqual({ 'Town Council': undefined, 'Dock Guild': 'The Rival gangs tax the docks.', 'Ferry Ward': undefined, 'Net Makers': undefined, 'Harbour Watch': 'The Fences of the old quay are mended.' });
     expect(rec.history.historicalEvents[0].lastingEffects).toEqual(['Harbour tolls doubled', 'The Rival gangs still collect']);
   });
+  /** SERVER-VEIL unit 5: a hidden house's name stands inside a shown house's own longer name. */
+  const bazaar = (shown) => ({
+    name: 'Quayside', tier: 'town',
+    institutions: [{ name: 'Black market', category: 'criminal' }, { name: shown, category: 'economy' }, { name: 'Harbour mill', category: 'economy' }],
+    powerStructure: { factions: [
+      { faction: 'Town Council', category: 'civic', power: 40, isGoverning: true, desc: 'The council taxes the Black market bazaar.' },
+      { faction: 'Dock Guild', category: 'economy', power: 30, desc: 'The Black market buys stolen nets.' },
+      { faction: 'Ferry Ward', category: 'civic', power: 30, desc: 'The Black market bazaar and the Black market trade at night.' },
+    ] },
+  });
+  it('A SHOWN HOUSE KEEPS ITS OWN NAME: a hidden name inside a shown house\'s longer name withholds nothing; on its own it is withheld', async () => {
+    const town = bazaar('Black market bazaar');
+    expect((await hiddenOf(town)).houses, 'the page hides the one house').toEqual(['Black market']);
+    const rec = (await served(town)).settlement;
+    expect(rec.institutions.map((h) => h.name), 'the shown house keeps its own name and its row').toEqual(['Black market bazaar', 'Harbour mill']);
+    expect(descOf(rec), 'the shown house\'s name stays; a sentence that names the hidden house on its own is withheld whole').toEqual({
+      'Town Council': 'The council taxes the Black market bazaar.', 'Dock Guild': undefined, 'Ferry Ward': undefined,
+    });
+    expect(scan(await served(town), await hiddenFormsOf(town)).named.filter((f) => !f.includes('Black market bazaar')), 'no string names the hidden house on its own').toEqual([]);
+  });
+  it('CONTROL: with no shown house of the longer name, every string naming the hidden house is withheld', async () => {
+    const rec = (await served(bazaar('Fish market'))).settlement;
+    expect(rec.institutions.map((h) => h.name)).toEqual(['Fish market', 'Harbour mill']);
+    expect(descOf(rec)).toEqual({ 'Town Council': undefined, 'Dock Guild': undefined, 'Ferry Ward': undefined });
+  });
   it('CONTROL: the same town with nothing hidden serves every sentence', async () => {
     const open = quay('Harbour mill');
     open.institutions = open.institutions.slice(2);
