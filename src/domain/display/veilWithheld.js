@@ -304,3 +304,34 @@ export function withholdRolesAndLevers(s, hidden, people) {
     for (const lever of recordsOf(cast.levers)) if (names(lever.institution)) delete lever.institution;
   }
 }
+
+/**
+ * VEIL-CURE, THE LINE'S RULE OVER THE WHOLE RECORD: a string of the record that names a house the veil hid whole, in any
+ * form the product prints for it (`forms`: its stored name, its label, the label the event registry
+ * prints for its id), whole words and the exact form, is WITHHELD WHOLE, whatever wrote it, as the page's chronicle
+ * already withholds a line (`galleryVeil.js :: veilChronicle`). Never a mask word inside a sentence. A form a shown house
+ * also carries is the page's own, and is not one of them (`shownForms`). The row that held the string stays: a record's
+ * key is withheld by its absence; a list of strings keeps its other entries.
+ * Pure over a projection the caller owns (it mutates that copy and nothing else).
+ * @param {Rec} s @param {ReadonlyArray<string>} forms @param {ReadonlyArray<string>} shownForms
+ */
+export function withholdStringsNamingHiddenHouses(s, forms, shownForms) {
+  const shown = new Set(shownForms);
+  const list = [...new Set(forms.filter(f => typeof f === 'string' && f.trim() && !shown.has(f)))];
+  if (!list.length) return;
+  const names = new RegExp(`(?<![\\p{L}\\p{N}])(?:${list.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'u');
+  /** @param {unknown} v */
+  const walk = (v) => {
+    if (Array.isArray(v)) {
+      for (let i = v.length - 1; i >= 0; i--) {
+        if (typeof v[i] === 'string') { if (names.test(v[i])) v.splice(i, 1); } else walk(v[i]);
+      }
+    } else if (isRec(v)) {
+      for (const [k, child] of Object.entries(v)) {
+        if (typeof child !== 'string') walk(child);
+        else if (names.test(child)) delete v[k];
+      }
+    }
+  };
+  walk(s);
+}
