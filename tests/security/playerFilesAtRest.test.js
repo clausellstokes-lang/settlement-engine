@@ -291,7 +291,7 @@ describe('a file made for players is made from the same record as the players\' 
     const OWN_CHRONICLE = {
       // A gallery page's chronicle is its own save's event log, read through the page's own veil; the strings it prints
       // are held by the veil guard's string scan (VEIL-GUARD).
-      'src/lib/gallery.js': (src) => /chronicle:\s*veilChronicle\(settlement, sanitizeChronicle\(row\.chronicle\)/.test(src)
+      'src/lib/gallery.js': (src) => /chronicle:\s*veilChronicle\(settlement,\s*\(dmFull \? sanitizeChronicle\(row\.chronicle\) : maskChronicleHiddenNames\(sanitizeChronicle\(row\.chronicle\), source\)\)/.test(src)
         && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
     };
     const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);
