@@ -1,3 +1,66 @@
+# DOSSIER-LOOK 7, SECOND PASS: THE CHAIR'S RULINGS ON ff98029438 (received 10:14 UTC by message; acted on in order)
+1. Units 5 and 6 ACCEPTED as built. 3. LOOK STOP 7 ruled (a). 2, 4 below. 5. No pictures owed (the chair renders).
+
+## 2 · "Inbound" / "Outbound" (CONFIRMED, 9e03707f60)
+The twin's Live trade flow field list (campaign towns only): "Inbound:" / "Outbound:" -> "Inbound", "Outbound", line 257
+in place, with a named PENDING item in the guard (13 passed). It prints on no look page, so the law reads the twin's own
+label literals (organicOneForm.test.jsx): RED on ff98029438 (["Inbound:", "Outbound:"]); green; plant 151 ("Inbound"
+given its colon back) 1 red, the title once, restored by sha256, clean 5. No page moved. For the owner's veto table:
+"Inbound:" -> "Inbound", "Outbound:" -> "Outbound" (0 pages: campaign towns only).
+
+## 3 · UNIT 7 BUILT TO RULING (a) (CONFIRMED, 16817829f1)
+- The list takes the roll's category runs in page order, then the fabric's own label. CITY: 11 entries, Adventuring,
+  Crafts, Criminal, Defense, Economy, Entertainment, Government, Infrastructure, Magic, Religious, The fabric of the place
+  (every one a word the page prints). THORP: no list (4 categories, 6 houses; RUN_MIN_CATEGORIES 4, RUN_MIN_HOUSES 12).
+- NOTHING NEW IN THE BODY. Each run's first card carries `institutions-run-<slug>` IN THE PLACE OF its own house address
+  (`dossier-institution-<slug>`): one element holds one id and no element is added; its name link points at the new id.
+  11 city cards and 3 thorp cards on each of S2's A/B/C pages; their text is unchanged (checked); no look page links to a
+  `dossier-institution-` address. NAMED: those 14 houses are reached by their run's address on the sample pages.
+- Over a fabric house the mark names "The fabric of the place" (its first card is the fabric's head for the script).
+- Code: `LookInstitutions.jsx :: InstitutionsPage, runIdsOf, statusesOf` (exported); `LookSectionList.jsx :: runsOf`
+  (read from the page's markup, R2) and the rule's two figures; registry F3_TABS.institutions (form B, the device's
+  default accent); new pages look-f3-institutions-city (144,133 B) and -thorp (73,235 B); index 42,725 -> 44,319.
+  S2 pages: city-a 134,439 -> 134,269, -b 132,103 -> 131,933, -c 131,167 -> 130,997; thorp-a 65,496 -> 65,450, -b 65,304
+  -> 65,258, -c 65,166 -> 65,120 (addresses alone). Every other page byte-identical.
+- Laws: R12 new (the runs in page order, one run per category, each card under its entry, the fabric last, nothing new in
+  the body, no count in an entry, the thorp none); R1, R2, R5-R7, R9 and R11 extended to the two pages; R9 and R11 GROW
+  BY THE RULING (old: "a tab lists its heads, else four or more group labels" -> new: "… else its category runs where it
+  holds four or more categories and twelve or more houses"; R11's listed tabs gain institutions-city). RED on 9e03707f60
+  (R11 on its own law: 0 entries where 11 are owed; the rest on the absent pages); green 13. Plant 152 (the fabric's
+  address taken away): 4 red (R1, R9, R11, R12), the R12 title once; restored by sha256; clean 13. organicVoice's page
+  table gains the new page's one quote and its byline (quotes read 15 -> 16: a count named, the law unchanged).
+- NO PLAYERS' INSTITUTIONS LOOK PAGE exists (the fixture holds the owner's outline only): R2 on runs is untested there.
+- tests/design whole (10:27 UTC, at 16817829f1): 24 files, 276 green.
+
+## 4 · THE REACH LINE: LOOK STOP 4 (measured in Chromium, nothing built)
+Every look page with a list (F3 Economics city and players' city, Overview city and thorp, People city, Institutions
+city), at 1440 x 900 and 390 x 844, from the top to the page's end in 40 px steps (the end itself included), first paint,
+the edge = the band's foot (the docked row's foot on a phone, when shown) + R. (i) fails at a step when the marked entry's
+section has no line box on the screen under that foot; (ii) fails for an entry never marked.
+| Page (steps 1440 / 390) | R 16: (i) steps failing, 1440 / 390 | R 16: (ii) entries never marked | R 96: (i) | R 96: (ii), the page's end marking the last entry |
+|---|---|---|---|---|
+| Economics city (79 / 109) | 2 / 2 (Income sources, Trade profile marked over the next section) | Economic flows, Shadow economy (1 with the end rule: flows) | 0 / 0 | ECONOMIC FLOWS, both widths |
+| Economics players' city (68 / 95) | 1 / 1 | Economic flows (0 with the end rule) | 0 / 0 | 0 |
+| Overview city (44 / 58) | 2 / 0 | Settlement Origin (0 with the end rule) | 0 / 0 | 0 |
+| Overview thorp (31 / 42) | 1 / 0 | Tensions & Conflicts, Settlement Origin (1 with the end rule) | 0 / 0 | TENSIONS & CONFLICTS, both widths |
+| People city (124 / 172) | 0 / 0 | In no power (0 with the end rule) | 0 / 0 | 0 |
+| Institutions city (275 / 335) | 0 / 0 | The fabric of the place (0 with the end rule) | 0 / 0 | 0 |
+At 96, law (i) holds everywhere; law (ii) CANNOT HOLD on two pages: a section second from the end whose head never
+reaches the line before the page ends (Economics city's flows fold is shut on first paint, so the flows section is a
+head and its desk line; the thorp's Overview ends on two short sections). The page's end can mark only the last. By the
+ruling's own terms: STOP, nothing built on the reach line; R4's 16 stands. For the chair: (ii) would need a rule for the
+foot of the page (e.g. the last screen's sections marked in turn by the scroll that remains, or the page given room at
+its foot), each a new behaviour, the chair's to rule. Script: scratch `reach.cjs` (not kept).
+
+## GATES, SECOND PASS (CONFIRMED, through scripts/gate-tail.sh, one heavy run at a time)
+- tests/design whole at 16817829f1: 24 files, 276 green. The twin's guard at 9e03707f60's tree: 13 passed.
+- tests/lint whole (10:28-10:46 UTC, at 16817829f1): 18 red files, THE SAME 18 BY NAME as the first pass and the
+  foundation's; 38 red tests, 3,446 green; no file of this seat's named in a red (the ledger's two proseNumerics rows still
+  match on line 213). Stored figures: the estate file count stays 4,047 (no new test file in this pass; pinned 3,996).
+- NOT DONE: law (ii)'s foot-of-page rule (LOOK STOP 4, the chair's); the owner's veto on the words; everything named
+  NOT THIS SEAT'S in the first pass.
+
+
 # DOSSIER-LOOK 7 (UNITS 5 AND 6 BUILT · UNIT 7 STOPPED BY ITS OWN RULE), from 3383abce97 (09:23 UTC)
 Reports go out as this session's final message (messages to the chair are not tried). CONFIRMED = executed here.
 Sample pages and the twin only; no live component moves. Commits: 38c9046c6c (unit 5), 70fa49e452 (unit 6).
