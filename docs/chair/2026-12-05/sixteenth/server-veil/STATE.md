@@ -124,6 +124,60 @@ thirteenth of the release), applied nowhere but this tree's local PGlite chain; 
    side in its own (6f14f4018, 134606fe2); a drop of either rewrites 217.
 3. The fold's blocks (Latin, Greek, Cyrillic): a letter outside them matches in its own case only (named limit).
 
-## Next
-Unit 3 when the chair names the join's tip after step 9 (merge it plainly, read the figures lane's state as joined,
-build unit 3's pass into 217).
+# SERVER-VEIL 2 (the seat that takes this branch over at 1f0a10cdb2; HEAD at the take-over 1f0a10cdb2, CONFIRMED by `git rev-parse`)
+
+The predecessor's sections above stand as written. This seat's sections follow. Hours from `date -u`.
+
+## UNIT 4 AS RULED, CHOICE (b): BUILT 9f3b6fc6f, its falling register fe4ff1996 (CONFIRMED; written 14:04 UTC)
+- THE RULE, ONE ON BOTH SIDES: a power's name is what `src/domain/factionRefs.js :: factionDisplayNameOf` answers for
+  its row (`faction` trimmed, else `name` trimmed; a finite number as its text; anything else no name); an empty answer
+  masks nothing. Client: `publicSafe.js :: hiddenPowerNamesOf`, `maskChronicleHiddenNames` (the log's public names) and
+  `publicVeilPass` (the row dropped by a hidden name) call it; publicSafe.js reads `name` on no power's row. Server: 217
+  gains `_gallery_power_name(jsonb)` (NOBODY): JavaScript's trim by an explicit list of its 25 characters (never the
+  database's default trim), the fall-through, a number's text; `_gallery_hidden_power_names`, the log's public names and
+  the sanitizer root's row drop read it (the root's changed lines are three, pinned in `closeHead214` PRESENCE).
+- NAMED LIMIT, in 217's header in guarantee form: a number's text is one text on both sides for every form JSON.stringify
+  writes for a finite number of size 1e-6 up to (not including) 1e21; outside it the client writes an exponent.
+- MEASURE FIRST (the predecessor's seeds, rebuilt: sv5 200 births + 40 campaigns; sv2 200 births + 200 dial births + 40
+  campaigns; births tier i mod 6 with the criminal dial and the infiltrated stress on odd i; dial births and campaigns
+  village to metropolis, i mod 4; campaigns run forward with events on each hidden power and on three houses, then twelve
+  ticks): 680 owner's records, 3,017 power rows, 111 records hide a power (the predecessor's 30 + 22 + 8 + 51), 131
+  hidden names. The new rule reads 0 of 131 differently from `faction ?? name`; the row drop, the log's public names, a
+  conflict's party and a stake's power move on 0. NO STOP.
+
+| proof | result |
+|---|---|
+| red on the parent 1f0a10cdb2 | the walker: SHRINK-ONLY carries 1 violation, `publicSafe.js / name on factions` (beside the join's 4 stale); the chain file 4 of 11 red (the two road arms by the leak itself: a padded hidden name, an empty or blank `faction` beside a `name`; the two twin arms because the parent has no such reader), 7 green |
+| green at 9f3b6fc6f | the chain file 11 of 11; the walker: violations 0, stale 4 (the join's count), live reads 2193 and identities 1551 = the base 6a1029bdb3's (its three reds are the join's three, as on the base); `powerKindNameReads` 3 of 3 |
+| plants (each restored byte for byte, sha256 checked) | client names back to `faction ?? name`: 2 red; client row drop reading `faction`: 1; client log public names `faction ?? name`: 1; 217's trim the database's default: 3; 217's number as no name: 3; 217 with no fall-through: 5; 217's row drop reading `faction`: 2; 217's log public names reading `faction`: 4 |
+| the twin by execution | strings: every character of U+0001..U+FFFF (surrogates out; a database text holds no U+0000) at either end and inside a name, each blank at both ends of `faction` beside a `name`, empty, blank, both, neither, blanks only, non-strings: 0 differ. Numbers: 19,553 numbers in range (13,947 distinct texts) (whole and fractional, 1 to 17 significant digits, negative, zero, 2^53 neighbours): 0 differ; outside the range the limit is pinned (1e21, 1e-7 differ) |
+| 217 read back from the chain (parent 1f0a10cdb2 vs 9f3b6fc6f, md5 of prosrc) | added `_gallery_power_name` 702bfa89 (ACL owner only); moved `_gallery_hidden_power_names` 49a2c34b -> c1288e6c, `_gallery_public_chronicle_json` 0b59c1cc -> 5d114ab8, `_gallery_sanitize_public_json` e694b797 -> 139bc05e; every ACL unchanged; nothing else of 425 moved |
+| the served record, before and after | the 240 (sv5) served as anon through each tree's own chain on the three roads, and each road's page cut at rest by each tree's own client: byte-identical 240 of 240 on all eight columns (clock fields zeroed: a first pass hashed a served `updatedAt` and differed by the clock alone, read). 30 hide a power |
+| the players' page | its record at rest is byte-identical (above); renders not run (PLAUSIBLE: `PowerStrata.jsx` not touched) |
+| 216's twin test (`logMask`) | its "JavaScript twin and the SQL agree" arm compared today's client with 216's SQL and reds on 216's case `f(42)` (a number is a name by the ruling, not by 216); it now reads the net-current chain: 41 of 41 |
+| tests/security whole | 2,595: 2,594 passed, 1 skipped, 0 red (logMask 41 of 41, closeHead214, hostedDefaultGrants, oldRosterShapeOnPlayersPage, hiddenPowerAnyCaseOnHistoryTab among them) |
+| tests/lint whole | 3,473: 22 red = the join's 22 by name (proseComposed 1, proseCorpusBytes 2, siteCoherence 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3); the predecessor's proseNumerics and negativeAssertionAnchor green; `ledgerCitationIntegrity` fails to load (no ledger ref here: a setup fact) |
+| typecheck ratchet, strict domain, eslint on touched files | 167 = ceiling; 1113 = ceiling; clean |
+
+## STORED FIGURES THAT MOVE, NAMED (none re-recorded)
+| figure | old -> new | cause |
+|---|---|---|
+| the sanitizer's md5 at the chain head | e694b797 -> 139bc05e | 217's root drop line reads the one rule (logMask's pin reads 216 and holds) |
+| observed-shape readers (live) | reads 2195 -> 2193, identities 1552 -> 1551 (the base's); the register untouched | the NEW row is gone |
+| `powerKindNameReads` listed count, publicSafe.js | 2 -> 0, the row removed (fe4ff1996, its own commit) | a FALL: both reads go through the one reader |
+| public functions on the chain | 425 -> 426 | `_gallery_power_name` |
+
+## FOR THE CHAIR (unit 4)
+1. A finding on how a reference to a power (outside a roster row) is compared with a name read by the one rule is
+   sent to the chair in this seat's report (rule 13). Constructed only: 0 on 680 records. Not built.
+2. Outside publicSafe.js the veil still reads a power's `.name` itself: `galleryVeil.js` (the faction card's id and
+   label) and `people/cardVeil.js` (a membership's power): rows of the base register, not this seat's; not touched.
+3. `powerKindNameReads` spells no `factionDisplayNameOf`: a name read through the one reader is not seen by it (its
+   header names that scope already).
+4. By the rule a hidden power named by a number masks that number's text in every string (constructed only).
+
+## Next (SERVER-VEIL 2)
+B: on the chair's message, what the security reader's read (R15) of units 1, 2, 4 and 5 brings; the fold changes on
+nothing before it. C: on the chair's message naming the join's tip after step 9, merge it plainly (no rebase), read the
+figures lane's state as joined, build UNIT 3 (the served shares re-taken over the served rows) into 217.
+
