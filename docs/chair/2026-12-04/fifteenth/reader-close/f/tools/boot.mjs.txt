@@ -1,0 +1,15 @@
+// RC9: boot the join's chain (cwd = the join worktree) under the hosted defaults to a head; dump the data dir.
+// node boot.mjs <upTo> <out.tgz>
+import { writeFileSync } from 'node:fs';
+const [UPTO, OUT] = process.argv.slice(2);
+const H = await import('/home/user/wt/join/tests/security/hostedDefaultHarness.js');
+const t0 = Date.now();
+const { db, files, failures } = await H.bootHostedChain({ upTo: +UPTO });
+const env = failures.filter((f) => !H.ENVIRONMENTAL_FAILURE.test(f.err));
+const head = files.at(-1);
+console.log(`head ${head} files ${files.length} failures ${failures.length} non-environmental ${env.length} ${(Date.now() - t0) / 1000}s`);
+for (const f of env) console.log('NONENV', f.file, f.err.slice(0, 120), '|', f.stmt.slice(0, 100));
+const blob = await db.dumpDataDir('gzip');
+writeFileSync(OUT, Buffer.from(await blob.arrayBuffer()));
+console.log('dumped', OUT);
+await db.close();

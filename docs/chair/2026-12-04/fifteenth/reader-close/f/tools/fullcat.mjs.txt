@@ -1,0 +1,27 @@
+// RC9: every public function (arg names, defaults, privileges) and every public table's columns at a head. node fullcat.mjs <dump> <out>
+import { readFileSync, writeFileSync } from 'node:fs';
+import { PGlite } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/index.js';
+import { pgcrypto } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/pgcrypto.js';
+import { uuid_ossp } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/uuid_ossp.js';
+import { citext } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/citext.js';
+import { pg_trgm } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/pg_trgm.js';
+import { unaccent } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/unaccent.js';
+const [DUMP, OUT] = process.argv.slice(2);
+const db = await PGlite.create({ loadDataDir: new Blob([readFileSync(DUMP)]), extensions: { pgcrypto, uuid_ossp, citext, pg_trgm, unaccent } });
+const fns = (await db.query(`select p.proname name, p.oid::regprocedure::text sig, coalesce(p.proargnames, '{}') argnames, p.proargmodes argmodes, p.pronargs nargs, p.pronargdefaults ndef,
+  (select array_agg(format_type(t, null)) from unnest(p.proargtypes) t) argtypes, p.prosecdef definer, p.proretset retset, format_type(p.prorettype, null) ret, md5(p.prosrc) src,
+  has_function_privilege('anon', p.oid, 'execute') anon, has_function_privilege('authenticated', p.oid, 'execute') authd, has_function_privilege('service_role', p.oid, 'execute') svc
+  from pg_proc p where p.pronamespace = 'public'::regnamespace order by 1, 2`)).rows;
+const cols = (await db.query(`select c.relname tbl, c.relkind kind, a.attname col, format_type(a.atttypid, a.atttypmod) type,
+  has_column_privilege('authenticated', c.oid, a.attname, 'select') u_sel, has_column_privilege('authenticated', c.oid, a.attname, 'insert') u_ins, has_column_privilege('authenticated', c.oid, a.attname, 'update') u_upd,
+  has_column_privilege('anon', c.oid, a.attname, 'select') a_sel, has_column_privilege('anon', c.oid, a.attname, 'insert') a_ins, has_column_privilege('anon', c.oid, a.attname, 'update') a_upd,
+  has_column_privilege('service_role', c.oid, a.attname, 'select') s_sel, has_column_privilege('service_role', c.oid, a.attname, 'insert') s_ins, has_column_privilege('service_role', c.oid, a.attname, 'update') s_upd
+  from pg_class c join pg_attribute a on a.attrelid = c.oid where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','v','m','p') and a.attnum > 0 and not a.attisdropped order by 1, a.attnum`)).rows;
+const rels = (await db.query(`select c.relname tbl, c.relrowsecurity rls, c.relforcerowsecurity force,
+  has_table_privilege('service_role', c.oid, 'select') s_sel, has_table_privilege('service_role', c.oid, 'insert') s_ins, has_table_privilege('service_role', c.oid, 'update') s_upd, has_table_privilege('service_role', c.oid, 'delete') s_del,
+  has_table_privilege('authenticated', c.oid, 'delete') u_del, has_table_privilege('anon', c.oid, 'delete') a_del
+  from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','v','m','p') order by 1`)).rows;
+const pols = (await db.query(`select schemaname, tablename, policyname, cmd, roles::text roles, qual, with_check from pg_policies order by 1,2,3`)).rows;
+writeFileSync(OUT, JSON.stringify({ fns, cols, rels, pols }));
+console.log(DUMP, 'fns', fns.length, 'cols', cols.length, 'rels', rels.length, 'pols', pols.length);
+await db.close();

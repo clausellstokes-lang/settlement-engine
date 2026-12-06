@@ -1,0 +1,87 @@
+// RC9 (f): every .rpc( and .from( site in production's supabase/functions (tests excluded), checked against both heads' catalogues.
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+const ROOT = '/home/user/wt/prod/supabase/functions';
+const D = '/tmp/claude-0/s/809221820895/scratchpad/rc9';
+const A = JSON.parse(readFileSync(`${D}/full204.json`)), B = JSON.parse(readFileSync(`${D}/full216.json`));
+const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : /\.ts$/.test(f) && !/\.test\.ts$/.test(f) ? [p] : []; });
+function matchParen(s, i) { // s[i] === '(' ; return index of matching ')', skipping strings/templates/comments
+  let depth = 0, q = null;
+  for (let j = i; j < s.length; j++) {
+    const c = s[j];
+    if (q) { if (c === '\\') { j++; continue; } if (c === q) q = null; continue; }
+    if (c === '"' || c === "'" || c === '`') { q = c; continue; }
+    if (c === '/' && s[j + 1] === '/') { j = s.indexOf('\n', j); if (j < 0) return -1; continue; }
+    if (c === '/' && s[j + 1] === '*') { j = s.indexOf('*/', j + 2) + 1; continue; }
+    if (c === '(' || c === '{' || c === '[') depth++;
+    else if (c === ')' || c === '}' || c === ']') { depth--; if (depth === 0) return j; }
+  }
+  return -1;
+}
+function topKeys(obj) { // keys of a top-level object literal text '{ ... }'
+  const keys = []; let depth = 0, q = null, tok = '';
+  for (let j = 0; j < obj.length; j++) {
+    const c = obj[j];
+    if (q) { if (c === '\\') { j++; continue; } if (c === q) q = null; continue; }
+    if (c === '"' || c === "'" || c === '`') { q = c; if (depth === 1) tok += c; continue; }
+    if (c === '{' || c === '(' || c === '[') { depth++; if (depth === 1) { tok = ''; } continue; }
+    if (c === '}' || c === ')' || c === ']') { if (depth === 1) { const k = tok.trim(); if (k) keys.push(k); tok = ''; } depth--; continue; }
+    if (depth === 1) { if (c === ',') { const k = tok.trim(); if (k) keys.push(k); tok = ''; } else tok += c; }
+  }
+  return keys.map((k) => { if (k.startsWith('...')) return k; const m = /^['"]?([A-Za-z_$][\w$]*)['"]?\s*(:|$)/.exec(k); return m ? m[1] : `?${k.slice(0, 30)}`; });
+}
+const fnBy = (C) => { const m = {}; for (const f of C.fns) (m[f.name] ||= []).push(f); return m; };
+const FA = fnBy(A), FB = fnBy(B);
+const colsBy = (C) => { const m = {}; for (const c of C.cols) (m[c.tbl] ||= new Set()).add(c.col); return m; };
+const CA = colsBy(A), CB = colsBy(B);
+function resolve(F, name, keys) {
+  const cands = F[name] || [];
+  if (!cands.length) return { ok: false, why: 'no function' };
+  if (keys == null) return { ok: true, f: cands.length === 1 ? cands[0] : null, why: cands.length > 1 ? `overloads ${cands.length}, args unknown` : 'args unknown' };
+  const named = keys.filter((k) => !k.startsWith('...') && !k.startsWith('?'));
+  const fits = cands.filter((f) => { const an = (f.argnames || []).slice(0, f.nargs); const required = an.slice(0, f.nargs - f.ndef); return named.every((k) => an.includes(k)) && (keys.some((k) => k.startsWith('...')) || required.every((r) => named.includes(r))); });
+  if (fits.length === 1) return { ok: true, f: fits[0] };
+  if (fits.length > 1) return { ok: false, why: `ambiguous ${fits.length}` };
+  return { ok: false, why: `no overload fits keys [${named.join(',')}] of ${cands.map((f) => f.sig).join(' | ')}` };
+}
+const rows = [];
+for (const file of walk(ROOT)) {
+  const s = readFileSync(file, 'utf8'); const rel = relative(ROOT, file);
+  for (const m of s.matchAll(/([\w$.()\]\[]*?)\s*\.rpc\(/g)) {
+    const i = m.index + m[0].length - 1; const j = matchParen(s, i); const inner = s.slice(i + 1, j);
+    const line = s.slice(0, m.index).split('\n').length;
+    const nm = /^\s*(['"`])([\w]+)\1/.exec(inner);
+    let keys = null;
+    if (nm) { const rest = inner.slice(nm[0].length).replace(/^\s*,\s*/, ''); if (rest.startsWith('{')) keys = topKeys(rest.slice(0, matchParen(rest, 0) + 1)); else if (!rest.trim()) keys = []; }
+    rows.push({ kind: 'rpc', file: rel, line, recv: m[1].trim().slice(-40), name: nm ? nm[2] : `?${inner.slice(0, 40)}`, keys });
+  }
+  for (const m of s.matchAll(/([\w$.()]*?)\s*\.from\(\s*(['"`])([\w-]+)\2\s*\)/g)) {
+    const line = s.slice(0, m.index).split('\n').length;
+    const tail = s.slice(m.index + m[0].length, m.index + m[0].length + 600).split(/;\s*\n/)[0];
+    const ops = [...tail.matchAll(/\.(select|insert|update|upsert|delete|eq|neq|in|is|gt|gte|lt|lte|order|filter|match|or|contains)\(\s*(['"`]?)([^'"`,)]*)/g)].map((o) => `${o[1]}:${o[3].slice(0, 120)}`);
+    rows.push({ kind: 'from', file: rel, line, recv: m[1].trim().slice(-40), name: m[3], ops });
+  }
+}
+let out = [];
+for (const r of rows) {
+  if (r.kind === 'rpc') {
+    const a = resolve(FA, r.name, r.keys), b = resolve(FB, r.name, r.keys);
+    const priv = (x) => x.f ? `a${+x.f.anon}u${+x.f.authd}s${+x.f.svc}` : '';
+    const same = a.ok === b.ok && priv(a) === priv(b) && (a.f?.sig || '') === (b.f?.sig || '');
+    r.a = `${a.ok ? 'ok' : 'NO'} ${a.f?.sig || ''} ${priv(a)} ${a.why || ''}`.trim(); r.b = `${b.ok ? 'ok' : 'NO'} ${b.f?.sig || ''} ${priv(b)} ${b.why || ''}`.trim();
+    r.changed = !same;
+  } else {
+    const ta = CA[r.name], tb = CB[r.name];
+    const colsUsed = r.ops.filter((o) => /^(select|eq|neq|in|is|gt|gte|lt|lte|order)/.test(o)).flatMap((o) => o.split(':')[1].split(',')).map((c) => c.trim().replace(/^\*$/, '').split(/[\s(!:]/)[0]).filter((c) => /^[a-z_][a-z0-9_]*$/.test(c));
+    const missA = ta ? colsUsed.filter((c) => !ta.has(c)) : ['<no table>'], missB = tb ? colsUsed.filter((c) => !tb.has(c)) : ['<no table>'];
+    r.a = missA.length ? `missing ${missA.join(',')}` : 'ok'; r.b = missB.length ? `missing ${missB.join(',')}` : 'ok'; r.changed = r.a !== r.b;
+  }
+  out.push(r);
+}
+writeFileSync(`${D}/edgescan.json`, JSON.stringify(out, null, 1));
+const rpc = out.filter((r) => r.kind === 'rpc'), frm = out.filter((r) => r.kind === 'from');
+console.log('rpc sites', rpc.length, 'names', new Set(rpc.map((r) => r.name)).size, 'from sites', frm.length, 'tables', new Set(frm.map((r) => r.name)).size);
+console.log('rpc sites changed 204->216:', rpc.filter((r) => r.changed).length, '; failing at 216:', rpc.filter((r) => r.b.startsWith('NO')).length, '; failing at 204:', rpc.filter((r) => r.a.startsWith('NO')).length);
+for (const r of rpc.filter((r) => r.changed || r.b.startsWith('NO'))) console.log(`RPC ${r.file}:${r.line} recv=${r.recv} ${r.name} keys=${JSON.stringify(r.keys)}\n    204 ${r.a}\n    216 ${r.b}`);
+console.log('from sites changed:', frm.filter((r) => r.changed).length, '; missing at 216:', frm.filter((r) => r.b !== 'ok').length);
+for (const r of frm.filter((r) => r.changed || r.b !== 'ok')) console.log(`FROM ${r.file}:${r.line} recv=${r.recv} ${r.name} ${r.ops.join(' ')}\n    204 ${r.a} | 216 ${r.b}`);

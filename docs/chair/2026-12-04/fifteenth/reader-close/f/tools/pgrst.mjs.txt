@@ -1,0 +1,261 @@
+// RC9: a PostgREST / GoTrue / Storage / Functions stand-in over PGlite, as a fetch implementation, so production's own
+// supabase-js client (src/lib/supabase.js at 813e14228) runs its real requests against the chain as the role the token
+// names (anon key -> anon; a user's JWT -> authenticated with request.jwt.claim.sub). Scratch only; never committed.
+import { readFileSync } from 'node:fs';
+import { Blob as NodeBlob } from 'node:buffer';
+import { PGlite } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/index.js';
+import { pgcrypto } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/pgcrypto.js';
+import { uuid_ossp } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/uuid_ossp.js';
+import { citext } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/citext.js';
+import { pg_trgm } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/pg_trgm.js';
+import { unaccent } from '/home/user/wt/prod/node_modules/@electric-sql/pglite/dist/contrib/unaccent.js';
+
+export const ANON_KEY = 'rc9-anon-key';
+export const SERVICE_KEY = 'rc9-service-key';
+const b64u = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+export function jwtFor(user, role = 'authenticated') {
+  return `${b64u({ alg: 'HS256', typ: 'JWT' })}.${b64u({ sub: user.id, role, email: user.email, aud: 'authenticated', exp: 4102444800, iat: 1700000000, user_metadata: user.user_metadata || {}, app_metadata: {} })}.sig`;
+}
+export function sessionFor(user) {
+  const access_token = jwtFor(user);
+  return { access_token, token_type: 'bearer', expires_in: 3600 * 24 * 365, expires_at: 4102444800, refresh_token: `r-${user.id}`, user: userJson(user) };
+}
+function userJson(u) { return { id: u.id, aud: 'authenticated', role: 'authenticated', email: u.email, user_metadata: u.user_metadata || {}, app_metadata: { provider: 'email' }, created_at: '2026-01-01T00:00:00Z', identities: [] }; }
+
+export async function bootDb(dump) {
+  return PGlite.create({ loadDataDir: new NodeBlob([readFileSync(dump)]), extensions: { pgcrypto, uuid_ossp, citext, pg_trgm, unaccent } });
+}
+
+const qi = (s) => `"${String(s).replace(/"/g, '""')}"`;
+const pgErr = (e) => ({ code: e.code || 'XX000', message: e.message, details: e.detail || null, hint: e.hint || null });
+function statusFor(code, role) {
+  if (code === '42501') return role === 'anon' ? 401 : 403;
+  if (code === '23505' || code === '23503') return 409;
+  if (/^(23|22|P0)/.test(code)) return 400;
+  if (code === '42883' || code === '42P01' || code === 'PGRST202') return 404;
+  if (code === 'PGRST116') return 406;
+  return 400;
+}
+
+export function makeEmulator(db, { users = {}, log = [] } = {}) {
+  const meta = { cols: new Map(), fns: new Map() };
+  async function colsOf(t) {
+    if (!meta.cols.has(t)) {
+      const r = await db.query(`select a.attname, format_type(a.atttypid, a.atttypmod) t from pg_attribute a where a.attrelid = to_regclass($1) and a.attnum > 0 and not a.attisdropped order by a.attnum`, [`public.${t}`]);
+      meta.cols.set(t, new Map(r.rows.map((x) => [x.attname, x.t])));
+    }
+    return meta.cols.get(t);
+  }
+  async function fnsOf(n) {
+    if (!meta.fns.has(n)) {
+      const r = await db.query(`select p.oid, p.pronargs n, p.pronargdefaults d, coalesce(p.proargnames, '{}') names, p.proretset retset, p.prorettype::regtype::text ret,
+        (select array_agg(format_type(t, null) order by i) from unnest(p.proargtypes) with ordinality u(t, i)) types,
+        (select typtype from pg_type where oid = p.prorettype) rettyp
+        from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = $1`, [n]);
+      meta.fns.set(n, r.rows);
+    }
+    return meta.fns.get(n);
+  }
+  function who(headers) {
+    const auth = headers.get('authorization') || '';
+    const tok = auth.replace(/^Bearer\s+/i, '');
+    if (!tok || tok === ANON_KEY) return { role: 'anon', sub: '', claims: { role: 'anon' } };
+    if (tok === SERVICE_KEY) return { role: 'service_role', sub: '', claims: { role: 'service_role' } };
+    const p = JSON.parse(Buffer.from(tok.split('.')[1], 'base64url').toString());
+    return { role: p.role || 'authenticated', sub: p.sub, claims: p };
+  }
+  async function asRole(w, fn) {
+    return db.transaction(async (tx) => {
+      await tx.query(`select set_config('request.jwt.claim.sub', $1, true), set_config('request.jwt.claim.role', $2, true), set_config('request.jwt.claims', $3, true)`, [w.sub || '', w.role, JSON.stringify(w.claims)]);
+      await tx.exec(`set local role ${w.role}`);
+      return fn(tx);
+    });
+  }
+  function parseFilters(params, cols, alias = 't0') {
+    const where = []; const args = [];
+    const add = (v) => { args.push(v); return `$${args.length}`; };
+    for (const [k, raw] of params) {
+      if (['select', 'order', 'limit', 'offset', 'on_conflict', 'columns'].includes(k)) continue;
+      if (k === 'or' || k === 'and') throw Object.assign(new Error(`rc9: logic filter ${k} unsupported`), { code: 'RC9' });
+      if (!cols.has(k)) throw Object.assign(new Error(`column ${k} does not exist`), { code: '42703' });
+      let v = raw; let neg = false;
+      if (v.startsWith('not.')) { neg = true; v = v.slice(4); }
+      const dot = v.indexOf('.'); const op = v.slice(0, dot); const val = v.slice(dot + 1);
+      const c = `${alias}.${qi(k)}`;
+      let expr;
+      switch (op) {
+        case 'eq': expr = `${c} = ${add(val)}`; break;
+        case 'neq': expr = `${c} <> ${add(val)}`; break;
+        case 'gt': expr = `${c} > ${add(val)}`; break;
+        case 'gte': expr = `${c} >= ${add(val)}`; break;
+        case 'lt': expr = `${c} < ${add(val)}`; break;
+        case 'lte': expr = `${c} <= ${add(val)}`; break;
+        case 'like': expr = `${c}::text like ${add(val.replace(/\*/g, '%'))}`; break;
+        case 'ilike': expr = `${c}::text ilike ${add(val.replace(/\*/g, '%'))}`; break;
+        case 'is': expr = `${c} is ${({ null: 'null', true: 'true', false: 'false' })[val]}`; break;
+        case 'in': { const items = val.replace(/^\(|\)$/g, '').split(',').map((s) => s.replace(/^"|"$/g, '')); expr = items.length ? `${c}::text = any(${add(items)}::text[])` : 'false'; break; }
+        default: throw Object.assign(new Error(`rc9: filter op ${op} unsupported`), { code: 'RC9' });
+      }
+      where.push(neg ? `not (${expr})` : expr);
+    }
+    return { where: where.length ? `where ${where.join(' and ')}` : '', args };
+  }
+  function selList(sel, cols, alias) {
+    if (!sel || sel === '*') return `${alias}.*`;
+    return sel.split(',').map((s) => s.trim()).filter(Boolean).map((s) => {
+      if (/\(/.test(s)) throw Object.assign(new Error(`rc9: embedded select ${s} unsupported`), { code: 'RC9' });
+      const [a, b] = s.includes(':') ? s.split(':') : [null, s];
+      const col = b.split('::')[0];
+      if (col !== '*' && !cols.has(col)) throw Object.assign(new Error(`column ${col} does not exist`), { code: '42703' });
+      return col === '*' ? `${alias}.*` : `${alias}.${qi(col)}${a ? ` as ${qi(a)}` : ''}`;
+    }).join(', ');
+  }
+  function orderBy(o) {
+    if (!o) return '';
+    return `order by ${o.split(',').map((p) => { const [c, d, n] = p.split('.'); return `${qi(c)} ${d === 'desc' ? 'desc' : 'asc'}${n === 'nullsfirst' ? ' nulls first' : n === 'nullslast' ? ' nulls last' : ''}`; }).join(', ')}`;
+  }
+  const json = (status, body, extra = {}) => new Response(body === undefined ? null : JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...extra } });
+
+  async function rest(method, path, params, headers, body, w) {
+    const accept = headers.get('accept') || '';
+    const prefer = headers.get('prefer') || '';
+    const single = /vnd\.pgrst\.object/.test(accept);
+    if (path.startsWith('rpc/')) {
+      const name = path.slice(4);
+      const args = method === 'GET' ? Object.fromEntries(params) : (body || {});
+      const keys = Object.keys(args);
+      const cands = (await fnsOf(name)).filter((f) => { const an = f.names.slice(0, f.n); const req = an.slice(0, f.n - f.d); return keys.every((k) => an.includes(k)) && req.every((r) => keys.includes(r)); });
+      if (cands.length !== 1) {
+        const e = { code: 'PGRST202', message: `Could not find the function public.${name}(${keys.join(', ')}) in the schema cache`, details: `candidates ${cands.length}`, hint: null };
+        log.push({ kind: 'rpc', name, role: w.role, status: 404, error: e.message });
+        return json(404, e);
+      }
+      const f = cands[0]; const an = f.names.slice(0, f.n);
+      const parts = []; const vals = [];
+      for (const k of keys) {
+        const t = f.types[an.indexOf(k)]; const v = args[k];
+        vals.push(v === null || v === undefined ? null : (/json/.test(t) ? JSON.stringify(v) : Array.isArray(v) ? `{${v.map((x) => `"${String(x).replace(/["\\]/g, '\\$&')}"`).join(',')}}` : typeof v === 'object' ? JSON.stringify(v) : (typeof v === 'boolean' && t === 'boolean') || (typeof v === 'number' && /^(integer|smallint|bigint|numeric|real|double precision)$/.test(t)) ? v : String(v)));
+        parts.push(`${qi(k)} => $${vals.length}::${t}`);
+      }
+      const call = `public.${qi(name)}(${parts.join(', ')})`;
+      const sql = f.retset || f.rettyp === 'c'
+        ? (f.rettyp === 'c' || f.retset && f.rettyp !== 'b' ? `select coalesce(jsonb_agg(to_jsonb(r)), '[]'::jsonb) v from ${call} r` : `select coalesce(jsonb_agg(r), '[]'::jsonb) v from ${call} r`)
+        : `select to_jsonb(${call}) v`;
+      try {
+        const r = await asRole(w, (tx) => tx.query(sql, vals));
+        let v = r.rows[0]?.v ?? null;
+        if (!f.retset && f.rettyp === 'c') v = Array.isArray(v) ? v[0] ?? null : v;
+        log.push({ kind: 'rpc', name, role: w.role, status: 200 });
+        return json(200, f.ret === 'void' ? null : v);
+      } catch (e) {
+        const st = statusFor(e.code, w.role); log.push({ kind: 'rpc', name, role: w.role, status: st, error: e.message, code: e.code });
+        return json(st, pgErr(e));
+      }
+    }
+    const table = path; const cols = await colsOf(table);
+    if (!cols.size) { const e = { code: '42P01', message: `relation "public.${table}" does not exist` }; log.push({ kind: method, table, role: w.role, status: 404, error: e.message }); return json(404, e); }
+    try {
+      const { where, args } = parseFilters([...params], cols);
+      const sel = params.get('select');
+      let sql; let vals = args;
+      const ret = /return=representation/.test(prefer) || sel;
+      if (method === 'GET' || method === 'HEAD') {
+        const lim = params.get('limit') ? `limit ${+params.get('limit')}` : ''; const off = params.get('offset') ? `offset ${+params.get('offset')}` : '';
+        sql = `select coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) v, (select count(*) from public.${qi(table)} t0 ${where}) n from (select ${selList(sel, cols, 't0')} from public.${qi(table)} t0 ${where} ${orderBy(params.get('order'))} ${lim} ${off}) x`;
+      } else if (method === 'POST') {
+        const rows = Array.isArray(body) ? body : [body];
+        const keys = params.get('columns') ? params.get('columns').split(',') : [...new Set(rows.flatMap((r) => Object.keys(r)))];
+        for (const k of keys) if (!cols.has(k)) throw Object.assign(new Error(`Could not find the '${k}' column of '${table}' in the schema cache`), { code: 'PGRST204' });
+        const kl = keys.map(qi).join(', ');
+        let conflict = '';
+        if (/resolution=merge-duplicates/.test(prefer)) { const oc = (params.get('on_conflict') || 'id').split(',').map(qi).join(', '); const upd = keys.filter((k) => !(params.get('on_conflict') || 'id').split(',').includes(k)); conflict = `on conflict (${oc}) do ${upd.length ? `update set ${upd.map((k) => `${qi(k)} = excluded.${qi(k)}`).join(', ')}` : 'nothing'}`; }
+        else if (/resolution=ignore-duplicates/.test(prefer)) conflict = `on conflict do nothing`;
+        vals = [JSON.stringify(rows)];
+        sql = `with t0 as (insert into public.${qi(table)} (${kl}) select ${kl} from jsonb_populate_recordset(null::public.${qi(table)}, $1::jsonb) ${conflict} ${ret ? 'returning *' : 'returning 1 as one'}) select ${ret ? `coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb)` : `'[]'::jsonb`} v, (select count(*) from t0) n from (select ${ret ? selList(sel, cols, 't0') : '1'} from t0) x`;
+      } else if (method === 'PATCH') {
+        const keys = Object.keys(body || {});
+        for (const k of keys) if (!cols.has(k)) throw Object.assign(new Error(`Could not find the '${k}' column of '${table}' in the schema cache`), { code: 'PGRST204' });
+        const { where: w2, args: a2 } = parseFilters([...params], cols, 't0');
+        vals = [...a2, JSON.stringify(body)];
+        const p = `$${vals.length}`;
+        sql = `with u as (update public.${qi(table)} t0 set ${keys.map((k) => `${qi(k)} = r.${qi(k)}`).join(', ')} from jsonb_populate_record(null::public.${qi(table)}, ${p}::jsonb) r ${w2} returning t0.*) select coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) v, (select count(*) from u) n from (select ${ret ? selList(sel, cols, 'u') : '1'} from u) x`;
+      } else if (method === 'DELETE') {
+        sql = `with d as (delete from public.${qi(table)} t0 ${where} returning t0.*) select coalesce(jsonb_agg(to_jsonb(x)), '[]'::jsonb) v, (select count(*) from d) n from (select ${ret ? selList(sel, cols, 'd') : '1'} from d) x`;
+      } else throw Object.assign(new Error(`rc9: method ${method}`), { code: 'RC9' });
+      const r = await asRole(w, (tx) => tx.query(sql, vals));
+      let v = r.rows[0].v; const n = +r.rows[0].n;
+      log.push({ kind: method, table, role: w.role, status: 200, n });
+      const range = { 'content-range': `0-${Math.max(n - 1, 0)}/${/count=/.test(prefer) ? n : '*'}` };
+      if (method === 'HEAD') return new Response(null, { status: 200, headers: range });
+      if (!ret && method !== 'GET') return new Response(null, { status: method === 'POST' ? 201 : 204, headers: range });
+      if (single) {
+        if (v.length !== 1) { const e = { code: 'PGRST116', message: 'JSON object requested, multiple (or no) rows returned', details: `The result contains ${v.length} rows`, hint: null }; log.at(-1).status = 406; return json(406, e); }
+        v = v[0];
+      }
+      return json(method === 'POST' ? 201 : 200, v, range);
+    } catch (e) {
+      const st = e.code === 'PGRST204' ? 400 : statusFor(e.code, w.role);
+      log.push({ kind: method, table, role: w.role, status: st, error: e.message, code: e.code });
+      return json(st, pgErr(e));
+    }
+  }
+
+  async function storage(method, path, headers, body, w) {
+    // object/<bucket>/<path> (upload, POST/PUT); object/<bucket> DELETE {prefixes}; object/public/... read (no RLS: served by the storage server)
+    const m = /^object\/(public\/)?([^/]+)\/?(.*)$/.exec(path);
+    if (!m) return json(400, { message: 'rc9: storage path' });
+    const [, pub, bucket, name] = m;
+    try {
+      if (pub) { log.push({ kind: 'storage-public-read', bucket, name, role: w.role, status: 200 }); return new Response('img', { status: 200 }); }
+      if (method === 'DELETE') {
+        const prefixes = body?.prefixes || [];
+        const r = await asRole(w, async (tx) => { const s = await tx.query(`select name from storage.objects where bucket_id = $1 and name = any($2)`, [bucket, prefixes]); const d = await tx.query(`delete from storage.objects where bucket_id = $1 and name = any($2) returning name`, [bucket, s.rows.map((x) => x.name)]); return d.rows; });
+        log.push({ kind: 'storage-remove', bucket, role: w.role, status: 200, n: r.length });
+        return json(200, r.map((x) => ({ name: x.name, bucket_id: bucket })));
+      }
+      const upsert = /true/i.test(headers.get('x-upsert') || '');
+      await asRole(w, async (tx) => {
+        const ex = await tx.query(`select id from storage.objects where bucket_id = $1 and name = $2`, [bucket, name]);
+        if (ex.rows.length && upsert) await tx.query(`update storage.objects set updated_at = now(), owner = $3::uuid where bucket_id = $1 and name = $2`, [bucket, name, w.sub || null]);
+        else if (ex.rows.length) throw Object.assign(new Error('The resource already exists'), { code: '23505' });
+        else await tx.query(`insert into storage.objects (bucket_id, name, owner, owner_id) values ($1, $2, $3::uuid, $4::text)`, [bucket, name, w.sub || null, w.sub || null]);
+      });
+      log.push({ kind: 'storage-upload', bucket, name, role: w.role, status: 200 });
+      return json(200, { Key: `${bucket}/${name}`, Id: name });
+    } catch (e) {
+      log.push({ kind: 'storage', bucket, role: w.role, status: 400, error: e.message, code: e.code });
+      return json(400, { statusCode: '403', error: 'Unauthorized', message: e.message });
+    }
+  }
+
+  return async function fetchImpl(input, init = {}) {
+    const url = new URL(typeof input === 'string' ? input : input.url);
+    const method = (init.method || (typeof input !== 'string' && input.method) || 'GET').toUpperCase();
+    const headers = new Headers(init.headers || (typeof input !== 'string' ? input.headers : undefined));
+    let body = init.body;
+    if (typeof body === 'string' && body.length) { try { body = JSON.parse(body); } catch { /* raw */ } }
+    const w = who(headers);
+    const p = url.pathname;
+    if (p.startsWith('/rest/v1/')) return rest(method, decodeURIComponent(p.slice(9)), url.searchParams, headers, body, w);
+    if (p.startsWith('/auth/v1/')) {
+      const ap = p.slice(9);
+      if (ap === 'user') {
+        const u = users[w.sub];
+        if (!u) return json(401, { code: 401, msg: 'invalid JWT', message: 'invalid JWT' });
+        if (method === 'PUT') { u.user_metadata = { ...(u.user_metadata || {}), ...(body?.data || {}) }; log.push({ kind: 'auth-update-user', role: w.role, status: 200 }); }
+        return json(200, userJson(u));
+      }
+      if (ap.startsWith('token')) { const u = Object.values(users)[0]; return json(200, sessionFor(u)); }
+      if (ap === 'logout') return new Response(null, { status: 204 });
+      return json(200, {});
+    }
+    if (p.startsWith('/storage/v1/')) return storage(method, decodeURIComponent(p.slice(12)), headers, body && typeof body === 'object' && !ArrayBuffer.isView(body) && typeof body.arrayBuffer !== 'function' && typeof body.append !== 'function' ? body : null, w);
+    if (p.startsWith('/functions/v1/')) {
+      const name = p.slice(14);
+      const fail = globalThis.__RC9_FAIL_INVOKE === true;
+      log.push({ kind: 'invoke', name, action: body?.action ?? null, role: w.role, status: fail ? 500 : 200 });
+      return fail ? json(500, { error: 'rc9: edge stand-in made to fail' }) : json(200, { success: true, rc9: 'edge stand-in (not executed)' });
+    }
+    return json(404, { message: `rc9: no route ${p}` });
+  };
+}
