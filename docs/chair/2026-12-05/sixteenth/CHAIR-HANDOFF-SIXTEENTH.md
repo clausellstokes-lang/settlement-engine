@@ -996,3 +996,81 @@ The owner's words, with the times the session's log gives them (all 2026-12-06, 
 - **W-33 THE REPORT TO THE OWNER IS GIVEN IN CHAT:** the word table page by page, by the machine count of W-28; the
   fourteen decisions and the two questions; the teaching cards; the order of release; the sentence for the share
   screen, for his veto; the towns' printed words in brief. Nothing in it names the closed subject.
+
+## The seventh round: the owner defers the roadmap's questions; his question on the paintings (07:40 UTC on 2026-12-06)
+
+**The owner, verbatim (about 07:25 UTC):** "Regarding the questions to me I defer all of them to you". The questions
+were those of the chair's report: the roadmap's fourteen decisions, Q1 and Q2, the three first-visit teaching cards,
+the sentence for the share screen, the picture folder on his computer. Each decision below is the chair's and is
+VETOABLE by him. What rule 17 keeps as his acts (a merge of PR 75, a deploy, a migration applied, the hosted
+database, credentials, signings) is not moved by a deferral and is still announced and confirmed in chat.
+
+- **U-7 THE SIXTEEN DECISIONS, each as the chair had recommended, with what was added in deciding:**
+  1. Six samples are made and shown to him. Where the plan said "shown both ways", the chair picks one and shows it;
+     the other is kept in the sample's folder.
+  2. The word standard is adopted as written.
+  3. The landing's opening line is shown beside one shorter line from the page's own words on the landing's sample;
+     the chair picks; his veto on wordings stands.
+  4. "Forge" for the act; "Settlement", then the size's own word; "Dossier" for the record; "Draft" before it is saved.
+  5. The floor is 14 px for working text and 16 px for reading text. DECIDED ON SAMPLE 1: reading text on a phone is
+     16 px too (at 390 wide 16 px gives 40 to 43 characters a line and 14 px gives 48; the phone floor of §934.24
+     stays the floor for working prose).
+  6. Where the paintings sit: AMENDED THE SAME HOUR by U-8 below.
+  7. One meaning for each hue: gold the one main action; oxblood structure and danger; slate the AI register; purple
+     what is paid and launch; green success.
+  8. The small capitals line stays where it names the book or part and goes where it repeats the title.
+  9. One icon is allowed: the tick in the pricing table, with its key printed.
+  10. Pricing: "MOST POPULAR" off until there are buyers; Free as a full first column. The line on currency and tax
+      states only what the repository proves, and the disagreement over "A world that runs while you are away"
+      (P10) is settled by what the code does: a fact-finder is reading both.
+  11. The footer gains "Search" and the Portability Covenant.
+  12. A dated list of what shipped goes on the Roadmap page, drafted from the repository's own record, each line with
+      its source (the same fact-finder).
+  13. The towns' generated text is measured against the word goal and brought to him apart, after the six samples.
+  14. A shared town names its maker only where a public name was chosen; the players' link is decided on sample 5.
+  - **Q1, the "?" marks: THE RULING STANDS (X-42).** The marks hold detail back until it is asked for, which serves his
+    own rule that detail not asked for is noise; a phone has no hover, so a visible mark is the honest form; the
+    largest sites' forms carry fields that need no gloss.
+  - **Q2, the header STAYS PINNED on every page.** 3 of the 7 largest pin theirs, so the count does not decide; it is
+    his painting and the site's one navigation; one element keeps one behaviour.
+- **THE TEACHING CARDS ARE REMOVED** (the three first-visit cards, `src/components/dossier/FirstDossierCallouts.jsx`):
+  to a fix lane; the look's one preface line for them is withdrawn with them.
+- **THE SENTENCE FOR THE SHARE SCREEN IS ADOPTED:** "Hiding keeps a thing off the page your players read. It does not
+  protect it from someone who inspects the data." To the veil lane's next builder (the share veil's bar, test (6)).
+- **THE PICTURE FOLDER ON HIS COMPUTER:** the chair's decision was to keep the captures through the sample stage (they
+  are the largest sites' pages) and to remove only the browser's working profile. HIS COMPUTER'S OWN SAFETY RULE
+  REFUSED both the removal and a move to a lasting folder. Nothing there was changed; it was not tried again; he is told.
+
+- **U-8 HIS QUESTION ON THE PAINTINGS (verbatim, about 07:36 UTC):** "But is there no place for the background pictures
+  that we originally had?" READ FROM WHAT HE HAD BEEN SHOWN: decision 6 in the chair's report (a band at most on
+  working and reading pages; none on legal pages). **DECISION 6 IS AMENDED: every page keeps its own painting as its
+  ground, as today; only the text moves.** Text sits on a sheet laid over the painting (the page tone, a hairline
+  edge, no shadow: the law's "plate"), so no letter lies on texture. On a desk the painting shows at both sides of
+  the sheet and above it; on a phone the sheet runs edge to edge under a band of painting at the head. The landing,
+  Create's first screen and the Hall stay full paintings. Terms and Privacy keep theirs; the sheet there carries type
+  only. The roadmap's section 3.1 (Pictures), its entries and its list are to be corrected to this.
+  SHOWN TO HIM: Terms three ways at 1440 and at 390 (today; on a sheet with the painting kept; on a plain ground).
+- **W-34 SAMPLE 1 (TERMS) IS MADE AND SEEN BY THE CHAIR'S EYE.** By one stylesheet laid on the served page, with no
+  change to its markup. The text is proven the same on every version (innerText sha256 257c7b05…; its 63 text nodes
+  9e4ccb93…; 1,077 words). The old page reproduces the roadmap's figures; one differs by method and is named (132
+  characters a line by rendered lines, 115 by the anatomy tool). On the sheet: contrast 9.95 on the paper against 3.28
+  at the worst spot today at 390; 70 characters a line at 1440. The page prints one date, "Last updated 2026-08-02";
+  none was added. Plain defects of today's page, named: 13 px sans under the phone's floor; links in the browser's
+  blue; the note drawn as a box with a gold left stripe.
+- **W-35 VEIL-CURE IS BUILT at baa8a5e2a8 (the cure bf70d9ce25), HOUSES ONLY, AND ACCEPTED AS BUILT; "POWERS STOPPED"
+  IS ACCEPTED.** 14 mutants red; 240 players' pages byte-identical (no page printed a withheld string); the owner's
+  faces 1,600 of 1,600; the export's whole-file arm green in a scratch join. It goes to the joiner as step 8 and to
+  the security reader as R11. The red case file it pushed stays: it is the red-first test of the server-side cure,
+  red by ruling. NEXT BUILDERS: VEIL-CURE 2 on the lane (the ties' text, the census amendment, the share screen's
+  sentence); SERVER-VEIL cut from the join after step 8 (the guard's arms read the record as served; the power mask in
+  any letter case; the served shares re-taken; the old save shape's second key; each with its twin on the client).
+  **THE CHAIR'S WORD IS GIVEN TO WRITE ONE MORE MIGRATION FILE, the thirteenth; applying it is the owner's, with the
+  twelve, and the order of release of W-21 (i) covers it.**
+- **W-36 "F3 SHOWN" at 012f39dc14 IS SEEN BY THE CHAIR'S EYE** (three pages, desk and phone, both forms, the app's
+  fonts) **AND SHOWN TO THE OWNER** as a first cut (three pictures). THE CHAIR'S RULINGS ON ITS FORMS, under the
+  deferral: the desk mark is form A (the entry in the names' ink, bold); an entry is the head's name without its
+  figure ("Economic flows", "Shadow economy"); the dossier's bar is NOT pinned (as on the live page), so the desk
+  list pins by itself under the site's header; on a phone the "Jump to" row stands in flow at the tab's head and
+  that row alone docks under the site's header once the head has scrolled away, over no text; a tab prints the list
+  when it has four section heads or more; the label "Jump to" stands. To the look's next builder.
+- **W-37 DOSSIER-LOOK 5 is past its limit** (382k tokens): it finishes ONE VOICE and ends.
