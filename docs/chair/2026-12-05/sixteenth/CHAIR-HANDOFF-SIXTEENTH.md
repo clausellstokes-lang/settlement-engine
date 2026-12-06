@@ -2314,3 +2314,45 @@ background of what the text is in front of".
   - SEATS AT THIS HOUR: FIGURES 5 (unit 6-zero applied as ruled, ca2c0be119; part 6a running); SERVER-VEIL 3
     (B0 and B1 pushed, proofs running); SHARE 2 (unit B built, 2fd4919dc7; its gates running); FEED-CURE
     (running); SITE-WORDS 2 (seated 16:05 UTC, About and the Guide); JOINER 7 idle, waiting for step 11.
+- **W-97 FEED-CURE CLOSED at 3657fb82b2 with `FEED-CURE BUILT with one STOP part (b)`. RULED, 16:17 UTC.**
+  - READ BY THE CHAIR: its final message, its state file whole, and the three product files' changes whole
+    (`OutputContainer.jsx`, `briefs/composers.js`, `ai/stateSlicers.js`).
+  - ACCEPTED AS BUILT:
+    - (a) THE OWNER'S PLAYER VIEW OF A SAVE PRINTS THE PLAYERS' PAGE'S CHRONICLE (5ac55d9d76). Measured on 16
+      births of its own: the same entries in the same order as the page at rest, 16 of 16. Red first (2 of 4
+      on the parent), green, plant #170. The owner's own view runs the parent's expression unchanged.
+    - (b) A BRIEF OR A SLICE MADE FOR PLAYERS NAMES NO POWER ITS SETTLEMENT'S RECORD HIDES (468b3c0e1e). One
+      helper passes the politics through the players' feed over the members' records; both players' composers
+      call it, and the slices are made by those two. Measured on 12 campaigns: none on the three roads. THE
+      DM'S FACES ARE IDENTICAL BY HASH, 12 of 12. Red first (2 of 2), green, plant #171 (its run after the
+      last edit is PLAUSIBLE: the next seat runs it again).
+  - THE STOPPED PART, RULED. One field of a players' bloc does not hold the guarantee under the estate's one
+    rule. THE GUARANTEE: in a players' view of the politics no field of a bloc names a hidden member in any
+    form, an identifier built from a name included. THE CURE, BY RULE: a players' bloc carries only the fields
+    named in one list, each with the reader that needs it; where a reader needs a key, the key is not built
+    from names; a reader that resolves the field against the store stops the part, named. NO NEW FORM OF THE
+    MASK and no change on the server's side. THE TESTS' MATCHER WIDENS so the class is held: a hidden name is
+    searched in the forms an identifier gives it as well as in any letter case.
+  - FAIL CLOSED, ACCEPTED (the owner may veto): a settlement whose record is not in hand keeps no bloc on a
+    players' face, so in one town's scope a players' realm brief lists that town's blocs only. The other way
+    (the panels hand every member's record) is a later row.
+  - THE CENSUS WIDENS, RULED: a reader of a save's own event log is seen (the two that exist are the owner's:
+    each is listed by name with the line that proves its audience); a reader is seen under any import name
+    (the one found holds a projection the players' feed has not passed, though its printed prose named no
+    hidden power on the seeds: it reads through the lane's one helper).
+  - A NAMED LIMIT, RULED INTO THE NEXT UNIT: on a long log the preview's cap is the page's own, so the preview
+    prints no entry the page does not.
+  - GATES, as it ran them: `tests/lint` whole, its one red cured, eleven files red on its parent too, by
+    name; `tests/security` whole, one load timeout that is green alone on both trees; the named run of 71
+    files, 4 red, the same 4 by title on its parent. NOT RUN: the whole suite, `tests/domain`, the build's
+    byte ceilings (the two cures add one module to two chunks; a size that rises is the owner's to sign).
+  - RULE 13: its first pushed state file (ba3edf44c9) carried one line saying how an identifier is built. The
+    seat withdrew the line from the file; it stays in that commit. The line says what the public source says
+    and names no road. NAMED FOR THE OWNER beside the earlier item of the same kind (a branch's history is
+    his). The chair's advice: no rewrite.
+  - ITS CONTEXT at the close: about 394,000 as the platform counts it (215,000 by its own count). It takes
+    no further unit. A BUILDER'S LINE IS NOW 150,000 BY ITS OWN COUNT.
+  - NEXT ON THIS LANE, one seat at a time: FEED-CURE 2 (the stopped part's cure; the reader under another
+    name; the census's widening; the preview's cap), then FEED-CURE 3 (W-96's amend: the two makers and the
+    preview's two readers take the record at rest; the walker on that rule; `tests/domain` and the build's
+    sizes), then the reader.

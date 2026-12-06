@@ -76,7 +76,13 @@ Owed on it, in this order:
    editor can make is accepted at publish and at save, the save's patch names only columns the table has; then the
    lane's gates whole, none of which was finished); FEED-CURE on `lane/feed-cure-2026-12-06`, cut from b7f1455620
    (the census's two readers cured: the owner's player view reads what a player would; a brief or a slice made for
-   players names no power its settlement's record hides). Then steps 12 and 13 of the join, and the reader (R17).
+   players names no power its settlement's record hides). FEED-CURE CLOSED at 3657fb82b2 with both cures ACCEPTED
+   and one part stopped, RULED (W-97). ON THAT BRANCH NOW, one seat at a time: FEED-CURE 2 (a players' bloc names
+   no hidden member in any form; the Power tab's desk holds the players' politics; the census sees a reader of a
+   save's own log and a reader under any import name; the preview prints no entry the page does not), then
+   FEED-CURE 3 (W-96's amend: every maker of a players' thing outside a page, wired or not, takes the record at
+   rest, with a walker; the preview's two readers; `tests/domain` and the build's sizes). Then steps 12 and 13 of
+   the join, and the reader (R17, a fresh one: READER CLOSE 12; the share lane's part can be read first).
 5. Part E once, at the end. DECLARE only when every lane is read and `tests/security` is green, or red by ruling
    with a named cure.
 
@@ -107,7 +113,7 @@ override is not used for this release. The order is the owner's alone.
 | `lane/server-veil-2026-12-06` | c4ccd047d1 | units 1, 2, 4 and 5 built; unit 4 by the estate's one reader with six proofs, ACCEPTED AS BUILT, that seat closed (W-88); SERVER-VEIL 3 seated (W-89): a reference read as a name is, the columns of a served row; then the fold's table, then unit 3, each to a fresh seat | item 2 above |
 | `lane/reader-close-h-2026-12-06` | 5bff30eef2 | READER CLOSE 11 CLOSED R5c (W-96): 1 and 2 STAND, 3 AMEND (two makers no surface reaches). Past its context line: it takes no further read | item 3 above; READER CLOSE 12 starts from this branch for R17 |
 | `lane/share-2026-12-06` | b7f1455620 | the first seat CLOSED (W-83): units 1, 2 and 4 built and accepted, the census red by finding on two readers; writes no migration; SHARE 2 seated (W-84): the channel chips, the share publishes, the lane's gates | item 4 above |
-| `lane/feed-cure-2026-12-06` | not yet pushed (cut from b7f1455620) | FEED-CURE seated (W-84): the census's two readers cured, the census green and whole | item 4 above |
+| `lane/feed-cure-2026-12-06` | 3657fb82b2 | FEED-CURE CLOSED, both cures accepted, one part stopped and ruled (W-97). FEED-CURE 2 takes the branch over | its closing word `FEED-CURE 2 BUILT <sha>`; then FEED-CURE 3; then the reader; item 4 above |
 | `lane/one-name-2026-12-06` | e510c3b680 | the owner's order on the live page: a person's own quote prints no byline. ACCEPTED AS BUILT, one measurement owed before it joins (W-71): what the card's head prints for each of the 22 roles the byline carried. The seat is past its context line | a successor for that measurement; a later join |
 | `lane/dossier-look-f2-2026-12-05` | a4d91908b3 | the look: the section list on Economics, People, Overview and Institutions, one voice, one name on a card, one form for a label, a card says a thing once; the list marks the last section at a page's end and a run prints its category once (SECTION LIST 3, W-75): all accepted and shown to the owner | his word on what he was shown; the switch on a live tab is not built |
 | `lane/site-defects-a-2026-12-06` | 3676c824e5 | CLOSED (W-72): eleven cures, then a tab title for each address and three small rows, accepted; the sign-in page's tab title amended as ruled (W-71) | a later join; its words table is on the owner's list |
