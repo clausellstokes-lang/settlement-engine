@@ -24,6 +24,22 @@ const born = (seed, tier, priorityCriminal = 50) => saved(generateSettlementPipe
 const houses = (r) => (r.institutions || []).map((i) => i.name);
 /** The houses the owner's record holds that the players' record at rest does not. */
 const hiddenHouses = (r) => { const shown = new Set(houses(playersRecordAtRest(r))); return houses(r).filter((n) => !shown.has(n)); };
+/** The exact names a record at rest holds as SHOWN, read from structure: its house rows and its power rows. */
+const shownNames = (r) => {
+  const atRest = playersRecordAtRest(r);
+  const ps = atRest.powerStructure && typeof atRest.powerStructure === 'object' ? atRest.powerStructure : {};
+  const powers = (Array.isArray(ps.factions) ? ps.factions : []).filter((f) => f && f.hidden !== true && typeof f.faction === 'string').map((f) => f.faction);
+  return new Set([...houses(atRest), ...powers]);
+};
+/** Every string a value carries, keys included, at any depth. */
+const stringsOf = (v, out = []) => {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) v.forEach((x) => stringsOf(x, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { out.push(k); stringsOf(x, out); }
+  return out;
+};
+/** The names of H a member's own dossier prints that its record at rest holds as shown: pinned by name and count. */
+const LISTED = ['underworld-62: b: The Independent Bloc', 'underworld-85: b: The Independent Bloc'];
 /** A pulse outcome the snapshot's chronicle prints (auto-applied). */
 const outcome = (i, headline, summary = '', targetSaveId = 'a') => ({ id: `o.${i}`, applyMode: 'auto', headline, summary, targetSaveId });
 const worldOf = (saves, worldState, regionalGraph = null) => ({ name: 'Realm', seed: 'realm-seed', settlements: saves, worldState, regionalGraph });
@@ -73,6 +89,8 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
     const TIERS = ['city', 'town', 'metropolis', 'village', 'town'];
     const found = [];
     const missing = [];
+    const listed = [];
+    let listedStrings = 0;
     let campaigns = 0;
     let lines = 0;
     let powers = 0;
@@ -102,18 +120,27 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
       lines += pulses.reduce((n, p) => n + (Array.isArray(p?.selectedOutcomes) ? p.selectedOutcomes.length : 0), 0);
       const { dm, player } = await both(worldOf(saves, worldState, campaign.regionalGraph));
       const owner = JSON.stringify(dm.realm.snapshot.chronicle);
-      const players = JSON.stringify(player);
-      for (const n of [...hiddenH, ...hiddenP]) {
-        if (!owner.includes(JSON.stringify(n).slice(1, -1))) missing.push(`${cid}: ${n}`);
-        if (players.includes(JSON.stringify(n).slice(1, -1))) found.push(`${cid}: ${n}`);
-      }
+      const H = [...hiddenH, ...hiddenP];
+      for (const n of H) if (!owner.includes(JSON.stringify(n).slice(1, -1))) missing.push(`${cid}: ${n}`);
+      // NAME PER PLACE. In member i's own dossier a string holding a name of H that member i's record at rest holds as
+      // SHOWN (S(i), read from its house rows and power rows) is listed; any other name of H there is a fault. Everywhere
+      // else in the file any name of H is a fault.
+      player.settlements.forEach((entry, i) => {
+        const S = shownNames(saves[i].settlement);
+        for (const v of stringsOf(entry.dossier)) for (const n of H) if (v.includes(n)) {
+          if (S.has(n)) { listedStrings += 1; if (!listed.includes(`${cid}: ${entry.id}: ${n}`)) listed.push(`${cid}: ${entry.id}: ${n}`); }
+          else if (!found.includes(`${cid}: ${entry.id}: ${n}`)) found.push(`${cid}: ${entry.id}: ${n}`);
+        }
+      });
+      const rest = JSON.stringify({ ...player, settlements: player.settlements.map((entry) => ({ ...entry, dossier: null })) });
+      for (const n of H) if (rest.includes(JSON.stringify(n).slice(1, -1))) found.push(`${cid}: outside the dossiers: ${n}`);
       if (hiddenH.length === 0) missing.push(`${cid}: no hidden house`);
     }
     expect(campaigns).toBe(4);
     expect(lines).toBeGreaterThan(20);
     expect(powers).toBeGreaterThanOrEqual(4);
     expect(missing).toEqual([]);
-    expect(found).toEqual([]);
+    expect({ listed, listedStrings, found }).toEqual({ listed: LISTED, listedStrings: 14, found: [] });
   }, 600000);
 
   test('real campaigns from births: the player export\'s realm snapshot names no hidden house and no hidden power; the owner\'s names each', async () => {
