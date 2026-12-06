@@ -1,0 +1,88 @@
+/** @vitest-environment jsdom */
+// RC8 (scratch, never committed): my own sample. Births (6 tiers x 6; criminal 5/50/95; infiltrated on i>=3) and
+// two-town campaigns (6 tiers x 4) run forward 3..12 months with the product's events on hidden AND shown houses.
+// Env: RC8_OUT (jsonl.gz)
+import { test, vi } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { atRestDossier } from '../../src/lib/gallery.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { applyEvent } from '../../src/domain/events/applyEvent.js';
+import { buildTargetOptions, institutionTargets } from '../../src/domain/events/targetRosters.js';
+import { simulateCampaignWorldPulse } from '../../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+
+const NOW = '2026-03-01T00:00:00.000Z';
+const json = (v) => JSON.parse(JSON.stringify(v));
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const born = (seed, tier, cfg) => json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...cfg }), null, { seed, customContent: {} }));
+const stamp = (s) => json(withPublicProse(structuredClone(s), composePublicProse(s)));
+
+function hiddenOf(s0) {
+  const shown = new Set((atRestDossier({ name: s0.name, tier: s0.tier, data: s0 }).settlement.institutions || []).map((h) => h?.name));
+  const all = (toPublicSafe(s0).institutions || []).map((h) => h?.name).filter((n) => typeof n === 'string' && n.trim());
+  return { hidden: all.filter((n) => !shown.has(n)), shown: all.filter((n) => shown.has(n)) };
+}
+function events(s0, k) {
+  let live = s0; let applied = 0; const log = [];
+  const ev = (type, targetId, payload = {}) => {
+    const r = applyEvent({ settlement: live, systemState: null, event: { id: `rc8-${k}-${type}-${applied}`, type, targetId, payload, cause: 'world_event' }, now: NOW });
+    if (r.veto) return;
+    live = json(r.nextSettlement); log.push({ id: `rc8e${k}-${applied}`, ...json(r.logEntry) }); applied += 1;
+  };
+  const { hidden, shown } = hiddenOf(s0);
+  const houses = institutionTargets(live); const powers = buildTargetOptions(live, 'factions');
+  for (const name of hidden) { const id = houses.find((o) => o.name === name)?.id || name; ev('IMPAIR_INSTITUTION', id); if (k % 2 === 0) ev('DAMAGE_INSTITUTION', id); }
+  for (const name of shown.slice(0, 2 + (k % 3))) { const id = houses.find((o) => o.name === name)?.id || name; ev('IMPAIR_INSTITUTION', id); }
+  for (const p of powers.slice(0, 3)) { ev('IMPAIR_FACTION', p.id, { severity: 0.5 }); if (k % 3 === 1) ev('EXPOSE_CORRUPTION', p.id); }
+  const hp = (s0.powerStructure?.factions || []).filter((f) => f?.hidden === true && typeof f.faction === 'string').map((f) => f.faction);
+  for (const name of hp) { const id = powers.find((o) => o.name === name)?.id || name; ev('IMPAIR_FACTION', id, { severity: 0.7 }); }
+  ev('STARTED_RIOT', ''); if (k % 2) ev('PLAGUE', ''); else ev('RAID_OR_MONSTER_ATTACK', '');
+  return { live, log, hidden, shown };
+}
+
+test('RC8 gen', async () => {
+  await loadGenerationLawPayloads();
+  const out = []; const digests = [];
+  const t0 = Date.now();
+  for (const tier of TIERS) for (let i = 0; i < 6; i++) {
+    const seed = `rc8b-${tier}-${i}`;
+    const cfg = { priorityCriminal: [5, 50, 95][i % 3], ...(i >= 3 ? { selectedStressesRandom: false, selectedStresses: ['infiltrated'] } : {}) };
+    const s = born(seed, tier, cfg);
+    const st = stamp(s);
+    digests.push(`${seed}:${md5(JSON.stringify(s))}:${md5(JSON.stringify(st))}`);
+    out.push(JSON.stringify({ kind: 'birth', seed, tier, cfg, members: [{ id: seed, owner: s, stamped: st, log: [] }] }));
+  }
+  const MONTHS = [3, 6, 12, 9];
+  for (const tier of TIERS) for (let i = 0; i < 4; i++) {
+    const k = TIERS.indexOf(tier) * 4 + i;
+    const cfg = { priorityCriminal: [50, 95, 80, 95][i], ...(i % 2 ? { selectedStressesRandom: false, selectedStresses: ['infiltrated'] } : {}) };
+    const seedA = `rc8c-${tier}-${i}`, seedB = `rc8n-${tier}-${i}`;
+    const a = events(born(seedA, tier, cfg), k * 2), b = events(born(seedB, tier, { priorityCriminal: 70 }), k * 2 + 1);
+    let campaign = { id: `rc8camp-${k}`, name: `Realm ${k}`, settlementIds: ['A', 'B'], worldState: { rngSeed: seedA, tick: 1, simulationRules: { infoMode: 'full' }, calendar: { elapsedWeeks: 30 } }, regionalGraph: ensureRegionalGraph({ updatedAt: NOW, edges: [] }, { now: NOW }), wizardNews: { currentTick: 1, entries: [] } };
+    let saves = [{ id: 'A', name: a.live.name, phase: 'canon', settlement: a.live, campaignState: { phase: 'canon', eventLog: [], locks: {} } },
+      { id: 'B', name: b.live.name, phase: 'canon', settlement: b.live, campaignState: { phase: 'canon', eventLog: [], locks: {} } }];
+    let err = null;
+    for (let t = 0; t < MONTHS[i]; t++) {
+      try {
+        const r = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', now: NOW, commit: true });
+        saves = saves.map((sv) => { const u = (r.settlementUpdates || []).find((x) => String(x.saveId) === sv.id); return u ? { ...sv, settlement: json(u.settlement) } : sv; });
+        campaign = { ...campaign, worldState: r.worldState, regionalGraph: r.regionalGraph || campaign.regionalGraph, wizardNews: r.wizardNews || campaign.wizardNews };
+      } catch (e) { err = String(e?.message || e).slice(0, 200); break; }
+    }
+    const members = saves.map((sv, j) => ({ id: sv.id, owner: sv.settlement, stamped: stamp(sv.settlement), log: j ? b.log : a.log }));
+    for (const m of members) digests.push(`${seedA}/${m.id}:${md5(JSON.stringify(m.owner))}:${md5(JSON.stringify(m.stamped))}`);
+    out.push(JSON.stringify({ kind: 'camp', seed: seedA, tier, cfg, months: MONTHS[i], err, campaign: json(campaign), members }));
+  }
+  writeFileSync(process.env.RC8_OUT, gzipSync(out.join('\n')));
+  writeFileSync(process.env.RC8_OUT.replace(/\.jsonl\.gz$/, '.digests.txt'), digests.join('\n') + '\n');
+  console.log(`RC8GEN records ${out.length} all ${md5(digests.join('\n'))} ${(Date.now() - t0) / 1000}s`);
+}, 7_200_000);

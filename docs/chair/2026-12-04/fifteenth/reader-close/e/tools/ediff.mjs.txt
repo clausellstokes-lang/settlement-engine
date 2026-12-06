@@ -1,0 +1,24 @@
+// RC8 (e): what the houses' pass took per key and state (with-cure against without), and anything else that moved.
+// node ediff.mjs <with.gz> <without.gz> <OUT.json>
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const [A, B, OUT] = process.argv.slice(2);
+const load = (f) => new Map(gunzipSync(readFileSync(f)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((r) => [r.key, r.obj]));
+const MA = load(A), MB = load(B);
+function leaves(o, p = '', out = new Map()) { if (Array.isArray(o)) o.forEach((v, i) => leaves(v, `${p}[${i}]`, out)); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) leaves(v, `${p}.${k}`, out); } else out.set(p, o); return out; }
+const took = {}; const other = {}; let keys = 0;
+for (const [k, b] of MB) {
+  const a = MA.get(k); keys++;
+  const LA = leaves(a), LB = leaves(b);
+  for (const [p, v] of LB) {
+    if (LA.has(p) && LA.get(p) === v) continue;
+    if (!LA.has(p) && typeof v === 'string') (took[k] ||= []).push(`${p.replace(/\[\d+\]/g, '[]')}\t${v}`);
+    else other[`${k} ${p}`] = 1;
+  }
+  for (const p of LA.keys()) if (!LB.has(p)) other[`${k} +${p}`] = 1;
+}
+for (const k of Object.keys(took)) took[k].sort();
+const n = Object.values(took).reduce((s, l) => s + l.length, 0);
+const fields = {}; for (const l of Object.values(took)) for (const x of l) { const f = x.split('\t')[0]; fields[f] = (fields[f] || 0) + 1; }
+writeFileSync(OUT, JSON.stringify({ keys, took, other: Object.keys(other) }));
+console.log(`keys ${keys} took ${n} in ${Object.keys(took).length} keys; other ${Object.keys(other).length}; fields ${JSON.stringify(fields)}`);

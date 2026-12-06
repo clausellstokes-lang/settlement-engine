@@ -1,0 +1,77 @@
+// RC8 R11 analysis (scratch): hits of hidden houses' forms on every road; the cure's withheld set (join vs join-nc).
+// node ana.mjs <rec-with.jsonl.gz> <rec-without.jsonl.gz> <OUT.json>
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const [A, B, OUT] = process.argv.slice(2);
+const load = (f) => gunzipSync(readFileSync(f)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const J = load(A), N = load(B);
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const lessTier = (n) => n.replace(/\s*\([^)]*\)\s*$/, '');
+const W = (f, fl = 'u') => new RegExp(`(?<![\\p{L}\\p{N}])${esc(f)}(?![\\p{L}\\p{N}])`, fl);
+function leaves(o, p = '', out = new Map()) {
+  if (Array.isArray(o)) o.forEach((v, i) => leaves(v, `${p}[${i}]`, out));
+  else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { out.set(`${p}.{key:${k}}`, k); leaves(v, `${p}.${k}`, out); }
+  else out.set(p, o);
+  return out;
+}
+const norm = (p) => p.replace(/\[\d+\]/g, '[]');
+const meta = new Map();
+for (const r of J) if (r.road === 'meta') meta.set(r.key, r.obj);
+function hiddenFor(key) {
+  const [seed, mid, st] = key.split('|');
+  const ms = mid === '*' ? [...meta.entries()].filter(([k]) => k.startsWith(`${seed}|`) && k.endsWith('|rest')).map(([, v]) => v) : [meta.get(key)];
+  const hidden = ms.flatMap((m) => m?.hidden || []); const shown = ms.flatMap((m) => m?.shown || []); const powers = ms.flatMap((m) => m?.powers || []);
+  return { hidden, shown, powers };
+}
+const R = { roads: {}, withheld: {}, other: {}, namesake: [], perKey: {}, ciOnly: {}, keyHits: {} };
+const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
+for (let i = 0; i < J.length; i++) {
+  const a = J[i], b = N[i];
+  if (a.key !== b.key || a.road !== b.road) throw new Error(`misaligned ${i}`);
+  if (a.road === 'meta') continue;
+  const { hidden, shown, powers } = hiddenFor(a.key);
+  const shownForms = new Set(shown.flatMap((h) => [h.name, h.label, lessTier(h.name)]));
+  const forms = [...new Set(hidden.flatMap((h) => [h.name, h.label, lessTier(h.name)]).filter((f) => f && f.trim()))];
+  const own = forms.filter((f) => !shownForms.has(f)); const ambiguous = forms.filter((f) => shownForms.has(f));
+  const LA = leaves(a.obj), LB = leaves(b.obj);
+  const road = R.roads[a.road] ||= { records: 0, withHidden: 0, strings: 0, hitsExact: 0, hitRecords: 0, hitsAmbiguous: 0, hitsAnyCaseOnly: 0, hitsNoCure: 0, hitRecordsNoCure: 0, keysExact: 0, samples: [] };
+  road.records++; if (forms.length) road.withHidden++;
+  let hit = 0, hitNC = 0;
+  const rx = own.map((f) => [f, W(f), W(f, 'iu')]); const rxA = ambiguous.map((f) => [f, W(f)]);
+  for (const [p, v] of LA) {
+    if (typeof v !== 'string') continue;
+    road.strings++;
+    const isKey = p.endsWith('}') && p.includes('.{key:');
+    for (const [f, re, ci] of rx) {
+      if (re.test(v)) { if (isKey) road.keysExact++; else road.hitsExact++; hit++; if (road.samples.length < 6) road.samples.push(`${a.key} ${norm(p)} :: ${v.slice(0, 160)}`); }
+      else if (ci.test(v) && !isKey) road.hitsAnyCaseOnly++;
+    }
+    for (const [, re] of rxA) if (re.test(v)) road.hitsAmbiguous++;
+  }
+  for (const [p, v] of LB) if (typeof v === 'string') for (const [, re] of rx) if (re.test(v)) hitNC++;
+  road.hitsNoCure += hitNC; if (hit) road.hitRecords++; if (hitNC) road.hitRecordsNoCure++;
+  // the diff: what the cure took (in B not in A), and anything else
+  for (const [p, v] of LB) {
+    if (LA.has(p) && LA.get(p) === v) continue;
+    if (!LA.has(p)) {
+      if (typeof v === 'string' && !p.endsWith('}')) {
+        const w = R.withheld[`${a.road} ${norm(p)}`] ||= { n: 0, keys: new Set(), namesOnlyShown: 0, ex: [] };
+        w.n++; w.keys.add(a.key.split('|')[0]);
+        const namesHidden = rx.some(([, re]) => re.test(v));
+        // namesake: strip every shown house/power name that contains a hidden form, then re-test
+        const longer = [...shownForms, ...powers.filter((x) => !x.hidden && x.name).map((x) => x.name)].filter(Boolean).sort((x, y) => y.length - x.length);
+        let stripped = v; for (const L2 of longer) if (own.some((f) => L2 !== f && L2.includes(f))) stripped = stripped.split(L2).join(' ');
+        const still = rx.some(([, re]) => re.test(stripped));
+        if (!namesHidden || !still) { w.namesOnlyShown++; R.namesake.push(`${a.key} ${norm(p)} :: ${v.slice(0, 200)}`); }
+        if (w.ex.length < 3) w.ex.push(v.slice(0, 200));
+      } else if (!p.endsWith('}')) bump(R.other, `${a.road} REMOVED-NONSTRING ${norm(p)}`);
+    } else bump(R.other, `${a.road} CHANGED ${norm(p)}`);
+  }
+  for (const [p] of LA) if (!LB.has(p)) bump(R.other, `${a.road} ADDED ${norm(p)}`);
+}
+for (const w of Object.values(R.withheld)) w.keys = w.keys.size;
+writeFileSync(OUT, JSON.stringify(R, null, 1));
+for (const [k, v] of Object.entries(R.roads)) console.log(k, JSON.stringify({ ...v, samples: v.samples.length }));
+console.log('withheld', JSON.stringify(Object.fromEntries(Object.entries(R.withheld).map(([k, v]) => [k, { n: v.n, campaigns: v.keys, namesOnlyShown: v.namesOnlyShown }]))));
+console.log('other diffs', Object.keys(R.other).length, JSON.stringify(Object.entries(R.other).slice(0, 12)));
+console.log('namesake', R.namesake.length);

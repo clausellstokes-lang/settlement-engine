@@ -1,0 +1,39 @@
+/** @vitest-environment jsdom */
+// RC8 (e): the gallery road's record (fetchPublicDossier over the chain's own answer) under four share states, the veil's
+// deltas set on the answer's overrides (the server applies no veil): rest, spare, eye (Descriptions closed), eyespare.
+// Env: RC8_GEN, RC8_SERVED, RC8_OUT (jsonl.gz)
+import { test, vi } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gzipSync, gunzipSync } from 'node:zlib';
+vi.mock('../../src/lib/supabase.js', () => {
+  const chain = () => { const p = Promise.resolve({ data: null, error: null }); const h = new Proxy(function stub() {}, { get(_t, k) { if (k === 'then') return p.then.bind(p); if (k === 'catch') return p.catch.bind(p); if (k === 'finally') return p.finally.bind(p); return () => h; }, apply() { return h; } }); return h; };
+  const supabase = { rpc: async (name, args) => globalThis.__RC8_RPC__(name, args || {}), from: () => chain(), channel: () => chain(), removeChannel: () => {}, storage: { from: () => chain() }, functions: { invoke: async () => ({ data: null, error: null }) },
+    auth: { getSession: async () => ({ data: { session: null } }), getUser: async () => ({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } };
+  return { supabase, isConfigured: true, default: supabase };
+});
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+import { fetchPublicDossier } from '../../src/lib/gallery.js';
+import { CARD_KINDS, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+test('RC8 rece', async () => {
+  const E = process.env;
+  const lines = gunzipSync(readFileSync(E.RC8_GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const { answers } = JSON.parse(readFileSync(E.RC8_SERVED, 'utf8'));
+  globalThis.__RC8_RPC__ = async (name, args) => { const a = globalThis.__RC8_CUR__; if (name === 'get_gallery_dossier') return { data: args.dossier_slug === a.pub ? a.gallery : [], error: null }; return { data: null, error: null }; };
+  const out = [];
+  for (const L of lines) for (const m of L.members) {
+    const a = answers[`${L.seed}|${m.id}|rest`]; if (!a) continue;
+    const sp = answers[`${L.seed}|${m.id}|spare`];
+    const spareDelta = sp ? JSON.parse(JSON.stringify(sp.ov)) : null;
+    const eye = [{ address: 'class:institution:description', hidden: true }];
+    const states = { rest: writeShareVeil({}, []), eye: writeShareVeil({}, eye) };
+    if (sp) { states.spare = sp.ov; const d = (toPublicSafe(m.stamped).institutions || []).find((h) => h?.name === sp.spared); if (d) states.eyespare = writeShareVeil({}, [...eye, { address: `card:institution:${CARD_KINDS.institution.idOf(d)}`, hidden: false }]); }
+    for (const [st, ov] of Object.entries(states)) {
+      const row = { ...a.gallery[0], gallery_member_overrides: ov };
+      globalThis.__RC8_CUR__ = { pub: a.pub, gallery: [row] };
+      const g = await fetchPublicDossier(a.pub);
+      out.push(JSON.stringify({ key: `${L.seed}|${m.id}|${st}`, road: 'gallery', obj: JSON.parse(JSON.stringify(g?.settlement ?? null)) }));
+    }
+  }
+  writeFileSync(E.RC8_OUT, gzipSync(out.join('\n')));
+}, 7_200_000);

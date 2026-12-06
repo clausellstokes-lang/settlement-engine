@@ -1,0 +1,55 @@
+// RC8: the served answers as anon (the tree's own PGlite chain) for each member record (stamped, as the owner saves),
+// two share states: at rest (the default veil) and one hidden house spared. node --import ./register2.mjs serve8.mjs <ROOT> <gen.jsonl.gz> <OUT.json> [upTo]
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { join } from 'node:path';
+import { bootChain } from './chain2.mjs';
+
+const [ROOT, GEN, OUT, UPTO = 'Infinity'] = process.argv.slice(2);
+const lines = gunzipSync(readFileSync(GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const t0 = Date.now();
+const { db, fails } = await bootChain(join(ROOT, 'supabase/migrations'), { upTo: +UPTO });
+console.log(`chain ${(Date.now() - t0) / 1000}s; failing ${fails.length}: ${[...new Set(fails.map((f) => f.f))].join(' ')}`);
+const head = (await db.query(`select max(version) v from supabase_migrations.schema_migrations`).catch(() => ({ rows: [{ v: '?' }] }))).rows[0]?.v;
+const fp = (await db.query(`select p.proname, md5(p.prosrc) m from pg_proc p where p.pronamespace='public'::regnamespace and p.proname in ('_gallery_sanitize_public_json','_gallery_carry_tie_role','_gallery_apply_member_overrides','_gallery_public_chronicle_json') order by 1`)).rows;
+console.log('head', head, 'fingerprints', JSON.stringify(fp));
+const gv = await import(`${ROOT}/src/domain/display/galleryVeil.js`);
+const ps = await import(`${ROOT}/src/domain/display/publicSafe.js`);
+const idOf = (i) => gv.CARD_KINDS.institution.idOf(i);
+const answers = {};
+let k = 0;
+for (const L of lines) for (const m of L.members) {
+  const s = m.stamped;
+  const pub0 = ps.toPublicSafe(s);
+  const shownRest = new Set((gv.projectShareVeil(pub0, gv.writeShareVeil({}, [])).institutions || []).map((h) => h?.name));
+  const hiddenRest = (pub0.institutions || []).filter((h) => h?.name && !shownRest.has(h.name));
+  const states = { rest: [] };
+  if (hiddenRest.length) states.spare = [{ address: `card:institution:${idOf(hiddenRest[0])}`, hidden: false }];
+  for (const [st, deltas] of Object.entries(states)) {
+    k++;
+    const uid = `00000000-0000-0000-0000-${String(200000000000 + k)}`;
+    await db.query(`insert into auth.users(id) values ($1)`, [uid]);
+    await db.query(`insert into public.profiles(id) values ($1) on conflict do nothing`, [uid]);
+    const ov = gv.writeShareVeil({}, deltas);
+    const pub = `rc8x${k}p`, unl = `rc8x${k}u`;
+    const cs = { phase: 'canon', eventLog: m.log, locks: {} };
+    await db.query(`insert into public.settlements(user_id,name,tier,data,is_public,public_slug,unlisted_slug,visibility,gallery_importable,gallery_member_overrides,campaign_state)
+      values ($1,$2,$3,$4::jsonb,true,$5,$6,'unlisted',true,$7::jsonb,$8::jsonb)`, [uid, s.name || `Town ${k}`, L.tier, JSON.stringify(s), pub, unl, JSON.stringify(ov), JSON.stringify(cs)]);
+    answers[`${L.seed}|${m.id}|${st}`] = { pub, unl, st, spared: st === 'spare' ? hiddenRest[0].name : null, ov };
+  }
+}
+async function anon(sql, args) {
+  await db.exec(`set rc.uid = ''`); await db.exec('set role anon');
+  try { return (await db.query(sql, args)).rows; } finally { await db.exec('reset role'); }
+}
+let errors = 0, ok = 0;
+for (const a of Object.values(answers)) {
+  try {
+    a.gallery = await anon(`select * from public.get_gallery_dossier(dossier_slug => $1)`, [a.pub]);
+    a.galleryMiss = await anon(`select * from public.get_gallery_dossier(dossier_slug => $1)`, [a.unl]);
+    a.unlisted = (await anon(`select public.get_unlisted_dossier(p_slug => $1) as v`, [a.unl]))[0]?.v ?? null;
+    if (a.gallery?.length === 1 && a.galleryMiss?.length === 0 && a.unlisted) ok++;
+  } catch (e) { errors++; a.error = String(e.message).slice(0, 200); }
+}
+writeFileSync(OUT, JSON.stringify({ root: ROOT, upTo: UPTO, head, fp, answers }));
+console.log(`rows ${Object.keys(answers).length} ok ${ok} errors ${errors} ${(Date.now() - t0) / 1000}s`);

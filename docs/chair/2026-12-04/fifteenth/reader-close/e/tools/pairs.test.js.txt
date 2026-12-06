@@ -1,0 +1,22 @@
+// RC8: per tier, catalogue names in which a hideable house's printed form stands whole (a hidden name inside another name).
+import { test } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { institutionalCatalog } from '../../src/data/institutionalCatalog.js';
+import { isHideableHouse } from '../../src/domain/people/cardVeil.js';
+import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+test('pairs', () => {
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const W = (f) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(f)}(?![\\p{L}\\p{N}])`, 'u');
+  const out = []; const hidAll = new Set(); let n = 0;
+  for (const [tier, cats] of Object.entries(institutionalCatalog)) {
+    const rows = []; for (const [category, names] of Object.entries(cats)) for (const [name, row] of Object.entries(names)) rows.push({ ...row, name, category });
+    n += rows.length;
+    const hid = rows.filter((r) => isHideableHouse(r));
+    for (const h of hid) {
+      hidAll.add(h.name);
+      const forms = [...new Set([h.name, institutionHouseLabel(h)])];
+      for (const o of rows) if (o.name !== h.name && forms.some((f) => W(f).test(o.name))) out.push(`${tier}: hideable ${JSON.stringify(h.name)} [${forms.join(' | ')}] stands in ${JSON.stringify(o.name)} (${o.category}; hideable ${isHideableHouse(o)})`);
+    }
+  }
+  writeFileSync(process.env.RC8_OUT, JSON.stringify({ rows: n, hideable: [...hidAll], pairs: out }, null, 1));
+});

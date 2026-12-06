@@ -1,0 +1,77 @@
+/** @vitest-environment jsdom */
+// RC8 (scratch, never committed): every players' record and file of my sample, by road, written whole for the readers.
+// Env: RC8_GEN, RC8_SERVED, RC8_OUT (jsonl.gz)
+import { test, vi } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gzipSync, gunzipSync } from 'node:zlib';
+vi.mock('../../src/lib/supabase.js', () => {
+  const chain = () => { const p = Promise.resolve({ data: null, error: null }); const h = new Proxy(function stub() {}, { get(_t, k) { if (k === 'then') return p.then.bind(p); if (k === 'catch') return p.catch.bind(p); if (k === 'finally') return p.finally.bind(p); return () => h; }, apply() { return h; } }); return h; };
+  const supabase = { rpc: async (name, args) => globalThis.__RC8_RPC__(name, args || {}), from: () => chain(), channel: () => chain(), removeChannel: () => {}, storage: { from: () => chain() }, functions: { invoke: async () => ({ data: null, error: null }) },
+    auth: { getSession: async () => ({ data: { session: null } }), getUser: async () => ({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } };
+  return { supabase, isConfigured: true, default: supabase };
+});
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+import { atRestDossier, fetchPublicDossier } from '../../src/lib/gallery.js';
+import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { buildWorldExport } from '../../src/lib/worldExport.js';
+import { playerSafeBrief } from '../../src/domain/briefs/composers.js';
+import { collectWorldBook } from '../../src/utils/generateWorldBook.js';
+import { toScreenView } from '../../src/domain/display/dmScreen.js';
+import { composeChroniclersLetter } from '../../src/domain/display/chroniclersLetter.js';
+
+const json = (v) => JSON.parse(JSON.stringify(v ?? null));
+test('RC8 rec', async () => {
+  const E = process.env;
+  const lines = gunzipSync(readFileSync(E.RC8_GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const { answers } = JSON.parse(readFileSync(E.RC8_SERVED, 'utf8'));
+  globalThis.__RC8_RPC__ = async (name, args) => {
+    const a = globalThis.__RC8_CUR__;
+    if (name === 'get_gallery_dossier') return { data: args.dossier_slug === a.pub ? a.gallery : a.galleryMiss, error: null };
+    if (name === 'get_unlisted_dossier') return { data: args.p_slug === a.unl ? a.unlisted : null, error: null };
+    return { data: null, error: null };
+  };
+  const out = []; const errs = [];
+  const put = (key, road, obj) => out.push(JSON.stringify({ key, road, obj: json(obj) }));
+  for (const L of lines) {
+    const saves = L.members.map((m) => ({ id: m.id, name: m.stamped?.name, phase: 'canon', settlement: m.stamped, campaignState: { phase: 'canon', eventLog: m.log, locks: {} } }));
+    for (const m of L.members) {
+      const s = m.stamped;
+      const pub0 = toPublicSafe(s);
+      for (const st of ['rest', 'spare']) {
+        const a = answers[`${L.seed}|${m.id}|${st}`];
+        if (!a) continue;
+        const key = `${L.seed}|${m.id}|${st}`;
+        const shown = new Set((projectShareVeil(pub0, a.ov).institutions || []).map((h) => h?.name));
+        const hidden = (pub0.institutions || []).filter((h) => h?.name && !shown.has(h.name)).map((h) => ({ name: h.name, label: institutionHouseLabel(h), id: h.id ?? null }));
+        const shownH = (pub0.institutions || []).filter((h) => h?.name && shown.has(h.name)).map((h) => ({ name: h.name, label: institutionHouseLabel(h) }));
+        const powers = (s.powerStructure?.factions || []).map((f) => ({ name: f?.faction ?? f?.name ?? null, hidden: f?.hidden === true, category: f?.category ?? null }));
+        put(key, 'meta', { hidden, shown: shownH, powers, spared: a.spared, tier: L.tier, kind: L.kind });
+        try {
+          globalThis.__RC8_CUR__ = a;
+          const g = await fetchPublicDossier(a.pub); put(key, 'gallery', { settlement: g?.settlement, chronicle: g?.chronicle, realmArcSummary: g?.realmArcSummary, description: g?.description, name: g?.name });
+          const p = await fetchPublicDossier(a.unl); put(key, 'party', { settlement: p?.settlement, chronicle: p?.chronicle, name: p?.name, unlisted: p?.unlisted });
+          put(key, 'served', { gallery: a.gallery, unlisted: a.unlisted });
+          if (st === 'rest') {
+            const d = atRestDossier({ name: s.name, tier: s.tier, data: s, chronicle: m.log });
+            put(key, 'map', { settlement: d.settlement, chronicle: d.chronicle });
+            put(key, 'brief', playerSafeBrief({ settlement: s, worldState: L.campaign?.worldState ?? null, tick: L.campaign?.worldState?.tick ?? 0 }));
+            put(key, 'screen', toScreenView(s, 'player'));
+            put(key, 'owner', s);
+          }
+        } catch (e) { errs.push(`${key} ${String(e?.stack || e).slice(0, 300)}`); }
+      }
+    }
+    const key = `${L.seed}|*|rest`;
+    try {
+      const c = L.campaign || { id: `c-${L.seed}`, name: `Realm ${L.seed}`, settlementIds: saves.map((x) => x.id), worldState: null, regionalGraph: null, wizardNews: { entries: [] } };
+      put(key, 'export', buildWorldExport({ name: c.name, settlements: saves, worldState: c.worldState, regionalGraph: c.regionalGraph }, { variant: 'player', generatedAt: '2026-12-06' }));
+      put(key, 'book', collectWorldBook({ ...c, settlementIds: saves.map((x) => x.id) }, saves, { mode: 'player' }));
+      put(key, 'letter', composeChroniclersLetter({ wizardNews: c.wizardNews, lastReadTick: 0, simulationRules: c.worldState?.simulationRules ?? null, audience: 'player', members: saves }));
+    } catch (e) { errs.push(`${key} ${String(e?.stack || e).slice(0, 300)}`); }
+  }
+  writeFileSync(E.RC8_OUT, gzipSync(out.join('\n')));
+  writeFileSync(E.RC8_OUT.replace(/\.jsonl\.gz$/, '.errs.json'), JSON.stringify(errs, null, 1));
+  console.log(`RC8REC lines ${out.length} errs ${errs.length}`);
+}, 7_200_000);

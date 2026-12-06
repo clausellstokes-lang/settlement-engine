@@ -1,0 +1,12 @@
+// RC8 (c): impairment rows on the players' records and files: with/without a description, what keys remain.
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const [A] = process.argv.slice(2);
+const J = gunzipSync(readFileSync(A)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const c = {}; const shapes = {};
+function find(o, cb, p = '') { if (Array.isArray(o)) o.forEach((v) => find(v, cb, `${p}[]`)); else if (o && typeof o === 'object') { if (Array.isArray(o.impairments) && (o.faction || o.name)) cb(o, p); for (const [k, v] of Object.entries(o)) find(v, cb, `${p}.${k}`); } }
+for (const r of J) {
+  if (!['gallery', 'party', 'map', 'export', 'brief', 'screen', 'book', 'letter'].includes(r.road)) continue;
+  find(r.obj, (o, p) => { if (!/factions/.test(p) && !/powerStructure/.test(p)) return; for (const i of o.impairments) { const k = `${r.road} ${'description' in i ? 'with' : 'WITHOUT'}`; c[k] = (c[k] || 0) + 1; if (!('description' in i)) { const s = Object.keys(i).sort().join(','); shapes[s] = (shapes[s] || 0) + 1; } } });
+}
+console.log(JSON.stringify(c)); console.log('rows without a description keep:', JSON.stringify(shapes));

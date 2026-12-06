@@ -1,0 +1,59 @@
+// RC8 (scratch): the houses' pass at its edges, on the leaf itself (veilWithheld.js :: withholdStringsNamingHiddenHouses).
+import { test } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { withholdStringsNamingHiddenHouses } from '../../src/domain/display/veilWithheld.js';
+const CASES = [
+  // [hidden form, shown forms, string, expected taken?, note]
+  ["Thieves' guild", [], 'Propagated from institution "Thieves\' guild" (operational → political, hop 1)', true, 'quoted'],
+  ["Thieves' guild", [], "the Thieves' guild's men", true, "possessive 's"],
+  ["Thieves' guild", [], "the Thieves' guilds of the coast", false, 'plural: a letter follows'],
+  ["Thieves' guild", [], "the Thieves' guildhall", false, 'inside a longer word'],
+  ["Thieves' guild", [], "Thieves' guild-house", true, 'hyphen after'],
+  ["Thieves' guild", [], 'thieves\' guild', false, 'other case'],
+  ["Thieves' guild", [], "Thieves’ guild", false, 'curly apostrophe (another character)'],
+  ["Thieves' guild", [], "Thieves'  guild", false, 'two spaces'],
+  ["Black market", ['Black market bazaar'], 'The Black market bazaar opens at dusk', true, 'a SHOWN house holding the hidden name whole'],
+  ["Black market", ['Black market bazaar'], 'Black market bazaar', true, "the shown house's own name"],
+  ["Dock-Ward Crew", [], "the Dock-Ward Crew's ledger", true, 'hyphen inside the name'],
+  ["Crew", [], 'Dock-Ward Crew', true, 'a hyphen is a boundary'],
+  ["St. Ivo's Ring", [], "St. Ivo's Ring meets", true, 'full stop escaped'],
+  ["St. Ivo's Ring", [], "StX Ivo's Ring meets", false, 'full stop is literal'],
+  ['The Hands', [], 'The Handsome Few', false, "ends in 's' + letters"],
+  ['The Hands', [], 'The Hands.', true, 'full stop after'],
+  ['Rats (old)', [], 'the Rats (old) den', true, 'brackets'],
+  ['Rats (old)', [], 'the Rats old den', false, 'brackets are literal'],
+  ['C++ Syndicate', [], 'C++ Syndicate', true, 'plus signs'],
+  ['A|B', [], 'A', false, 'pipe literal'],
+  ['A|B', [], 'A|B lives', true, 'pipe literal (whole)'],
+  ['[Black] Hand', [], '[Black] Hand', true, 'square brackets'],
+  ['Ring$', [], 'Ring$ x', true, 'dollar'],
+  ['Hand{2}', [], 'Hand{2}', true, 'braces'],
+  ['Hand{2}', [], 'Handd', false, 'braces literal'],
+  ['back\\slash', [], 'a back\\slash b', true, 'backslash'],
+  ['Ünder Ring', [], 'xÜnder Ring', false, 'unicode letter before'],
+  ['Ring 7', [], 'Ring 77', false, 'digit after'],
+  ['Ring', [], 'Ring_7', true, 'underscore is a boundary'],
+  ['Fence', [], 'Fence', true, 'a common word, whole'],
+  ['Fence', [], 'the fence by the well', false, 'common word, lower case'],
+  ['Fence', [], 'Fence Street', true, 'common word at a street name'],
+  [' Ring', [], 'a Ring', true, 'leading space in a form'],
+  ['Ring', ['Ring'], 'the Ring', false, 'a form a shown house carries'],
+  ['', [], 'anything', false, 'empty form'],
+  ['   ', [], 'a   b', false, 'blank form'],
+];
+test('edges', () => {
+  const rows = [];
+  for (const [form, shown, str, want, note] of CASES) {
+    const rec = { a: str, list: [str, 'keep'], nested: { deep: [{ s: str }] } };
+    let err = null;
+    try { withholdStringsNamingHiddenHouses(rec, [form], shown); } catch (e) { err = String(e.message); }
+    const taken = !('a' in rec);
+    const listOk = taken ? rec.list.length === 1 && rec.list[0] === 'keep' : rec.list.length === 2;
+    const deepOk = taken ? !('s' in rec.nested.deep[0]) : rec.nested.deep[0].s === str;
+    rows.push({ form, str, want, taken, ok: !err && taken === want && listOk && deepOk, err, note });
+  }
+  // a key naming the house: keys are not read
+  const k = { "Thieves' guild": 1, x: { "Thieves' guild": 'v' } }; withholdStringsNamingHiddenHouses(k, ["Thieves' guild"], []);
+  rows.push({ form: "Thieves' guild", str: '(a key)', want: 'kept by the pass (keys are not read)', taken: !("Thieves' guild" in k), ok: true, note: 'object key' });
+  writeFileSync(process.env.RC8_OUT, JSON.stringify(rows, null, 1));
+});

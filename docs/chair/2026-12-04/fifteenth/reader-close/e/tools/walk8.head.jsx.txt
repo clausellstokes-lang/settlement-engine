@@ -1,0 +1,188 @@
+/** @vitest-environment jsdom */
+// RC7 R6b (scratch, never committed): the players' page of a share, every tab walked with every fold and popover open,
+// the search for a town's houses, the Table View; the owner's saved page beside it.
+// Env: RC7_BIRTHS, RC7_SERVED, RC7_OUT (jsonl), RC7_STATES, RC7_FROM, RC7_TO, RC7_STEP, RC7_OWNER, RC7_SEARCH, RC7_TABLE, RC7_PHONE
+import { test, vi } from 'vitest';
+import React from 'react';
+import { render, cleanup, act, fireEvent } from '@testing-library/react';
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+vi.mock('../../src/lib/supabase.js', () => {
+  const chain = () => {
+    const p = Promise.resolve({ data: null, error: null });
+    const h = new Proxy(function stub() {}, {
+      get(_t, k) { if (k === 'then') return p.then.bind(p); if (k === 'catch') return p.catch.bind(p); if (k === 'finally') return p.finally.bind(p); return () => h; },
+      apply() { return h; },
+    });
+    return h;
+  };
+  const supabase = {
+    rpc: async (name, args) => globalThis.__RC8_RPC__(name, args || {}),
+    from: () => chain(), channel: () => chain(), removeChannel: () => {}, storage: { from: () => chain() },
+    functions: { invoke: async () => ({ data: null, error: null }) },
+    auth: { getSession: async () => ({ data: { session: null } }), getUser: async () => ({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
+  };
+  return { supabase, isConfigured: true, default: supabase };
+});
+vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+const ENV = process.env;
+const MOBILE = { on: false, listeners: new Set() };
+
+function stubWindow() {
+  window.matchMedia = (q) => {
+    const mq = { get matches() { return MOBILE.on && /max-width/.test(q); }, media: q, onchange: null,
+      addEventListener(_e, f) { MOBILE.listeners.add(f); }, removeEventListener(_e, f) { MOBILE.listeners.delete(f); },
+      addListener(f) { MOBILE.listeners.add(f); }, removeListener(f) { MOBILE.listeners.delete(f); }, dispatchEvent() { return false; } };
+    return mq;
+  };
+  window.scrollTo = () => {};
+  Element.prototype.scrollIntoView = () => {};
+  globalThis.ResizeObserver = globalThis.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} };
+  globalThis.IntersectionObserver = globalThis.IntersectionObserver || class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+}
+async function tick(ms = 10) { await act(async () => { await new Promise((r) => setTimeout(r, ms)); }); }
+async function until(pred, limit = 6000) { const t = Date.now(); while (Date.now() - t < limit) { const v = pred(); if (v) return v; await tick(); } return pred(); }
+
+function readText(root) {
+  const out = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let n = w.currentNode;
+  while (n) {
+    if (n.nodeType === 3) { const t = n.nodeValue; if (t && t.trim()) out.push(t); }
+    else if (n.nodeType === 1) for (const a of n.attributes) if (/^(title|alt|placeholder|aria-label|aria-description|aria-valuetext)$|^data-/.test(a.name) && a.value.trim()) out.push(`@${a.name}=${a.value}`);
+    n = w.nextNode();
+  }
+  return out.join('\n');
+}
+async function openAll(root) {
+  for (let round = 0; round < 14; round++) {
+    const closed = [...root.querySelectorAll('[aria-expanded="false"]')].filter((el) => !(el.id || '').startsWith('sf-'));
+    if (!closed.length) break;
+    for (const el of closed) { await act(async () => { fireEvent.click(el); }); }
+    await tick(5);
+  }
+  for (const d of root.querySelectorAll('details')) d.open = true;
+  await tick(5);
+}
+async function walkAll(container) {
+  const tabs = {};
+  const groups = [...container.querySelectorAll('[id^="sf-group-"]')];
+  for (const g of (groups.length ? groups : [null])) {
+    if (g) { await act(async () => { fireEvent.click(g); }); await tick(5); }
+    for (const t of [...container.querySelectorAll('[id^="sf-tab-"]')]) {
+      const id = t.id.slice(7);
+      if (id in tabs) continue;
+      await act(async () => { fireEvent.click(t); });
+      const panel = await until(() => container.querySelector(`#sf-panel-${id}`), 8000);
+      if (!panel) { tabs[id] = '#NO-PANEL'; continue; }
+      await until(() => { const t = (container.querySelector(`#sf-panel-${id}`)?.textContent || '').trim(); return t.length > 20 && !/^Loading/.test(t); }, 1500);
+      await tick(10);
+      await openAll(panel);
+      tabs[id] = readText(container.querySelector(`#sf-panel-${id}`));
+    }
+  }
+  return tabs;
+}
+async function searchFor(container, q) {
+  const box = container.querySelector('input[aria-label="Search this dossier"]');
+  if (!box) return '#NO-SEARCH';
+  await act(async () => { fireEvent.change(box, { target: { value: q } }); });
+  const res = await until(() => container.querySelector('#sf-search-results'), 3000);
+  if (!res) return '#NO-RESULTS';
+  await tick(20);
+  await openAll(container.querySelector('#sf-search-results'));
+  const text = readText(container.querySelector('#sf-search-results'));
+  await act(async () => { fireEvent.change(box, { target: { value: '' } }); });
+  await tick(5);
+  return text;
+}
+
+const SHARD = +(globalThis.__RC8_SHARD__ ?? 0), OF = 3;
+test(`RC8 walk ${SHARD}`, async () => {
+  stubWindow();
+  const { gunzipSync } = await import('node:zlib');
+  const lines = gunzipSync(readFileSync(ENV.RC8_GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const { answers } = JSON.parse(readFileSync(ENV.RC8_SERVED, 'utf8'));
+  MOBILE.on = ENV.RC8_PHONE === '1';
+  const { fetchPublicDossier, atRestDossier } = await import('../../src/lib/gallery.js');
+  const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
+  const { projectShareVeil } = await import('../../src/domain/display/galleryVeil.js');
+  const { institutionHouseLabel } = await import('../../src/domain/display/institutionDisplayName.js');
+  const PublicDossierView = (await import('../../src/components/PublicDossierView.jsx')).default;
+  const OutputContainer = (await import('../../src/components/OutputContainer.jsx')).default;
+  const { useStore } = await import('../../src/store/index.js');
+  const { preloadCampaignRuntimeForStore } = await import('../../src/store/campaignRuntimeBridge.js');
+  await preloadCampaignRuntimeForStore(useStore);
+  const OUT = ENV.RC8_OUT.replace('.jsonl', `.${SHARD}.jsonl`);
+  writeFileSync(OUT, '');
+  globalThis.__RC8_RPC__ = async (name, args) => {
+    const cur = globalThis.__RC8_CUR__;
+    if (name === 'get_gallery_dossier') return { data: args.dossier_slug === cur.pub ? cur.gallery : cur.galleryMiss, error: null };
+    if (name === 'get_unlisted_dossier') return { data: args.p_slug === cur.unl ? cur.unlisted : null, error: null };
+    return { data: null, error: null };
+  };
+  const jobs = [];
+  for (const L of lines) for (const m of L.members) for (const st of ['rest', 'spare']) {
+    const key = `${L.seed}|${m.id}|${st}`; const a = answers[key]; if (!a) continue;
+    jobs.push({ L, m, st, key, a });
+  }
+  // every key with a hidden house, plus a control of keys with none (every 6th)
+  const pub0 = (m) => toPublicSafe(m.stamped);
+  const sel = jobs.filter((j, i) => { const p = pub0(j.m); const shown = new Set((projectShareVeil(p, j.a.ov).institutions || []).map((h) => h?.name)); j.hidden = (p.institutions || []).filter((h) => h?.name && !shown.has(h.name)); j.shown = (p.institutions || []).filter((h) => h?.name && shown.has(h.name)); return j.hidden.length || i % 6 === 0; })
+    .filter((j, i) => (ENV.RC8_ONLY ? ENV.RC8_ONLY.split(',').includes(j.key) : i % OF === SHARD));
+  const t0 = Date.now();
+  for (const j of sel) {
+    const { L, m, st, key, a } = j;
+    const queries = [...new Set([...j.hidden.flatMap((h) => [h.name, institutionHouseLabel(h)]), ...j.shown.slice(0, 2).map((h) => h.name)])].filter(Boolean).slice(0, 6);
+    globalThis.__RC8_CUR__ = a;
+    const roads = [];
+    const dG = await fetchPublicDossier(a.pub);
+    const dP = await fetchPublicDossier(a.unl);
+    const gMd5 = md5(JSON.stringify(dG?.settlement ?? null));
+    roads.push(['gallery', dG]);
+    if (md5(JSON.stringify(dP?.settlement ?? null)) !== gMd5) roads.push(['party', dP]);
+    let mapSame = null;
+    if (st === 'rest') {
+      const served = a.gallery?.[0]?.data;
+      const dM = atRestDossier({ name: m.stamped.name, tier: m.stamped.tier, data: served, chronicle: a.gallery?.[0]?.chronicle });
+      mapSame = md5(JSON.stringify(dM?.settlement ?? null)) === gMd5;
+      if (!mapSame) roads.push(['map', dM]);
+    }
+    for (const [road, d] of roads) {
+      const row = { key, st, road, phone: MOBILE.on, partySame: road === 'gallery' ? roads.every(([r]) => r !== 'party') : undefined, mapSame, hidden: j.hidden.map((h) => h.name), queries };
+      try {
+        const { container } = render(<PublicDossierView dossier={d} showHeader={false} />);
+        await until(() => container.querySelector('[role="tabpanel"]'), 8000);
+        row.tabs = await walkAll(container);
+        row.search = {};
+        if (!MOBILE.on) for (const q of queries) row.search[q] = await searchFor(container, q);
+        if (!MOBILE.on) {
+          await act(async () => { useStore.getState().setUserPref('tableViewOpen', true); });
+          const dlg = await until(() => [...document.querySelectorAll('[role="dialog"]')].find((x) => (x.getAttribute('aria-label') || '').endsWith(`: ${d.settlement?.name}`)), 4000);
+          if (dlg) { await openAll(dlg); row.table = readText(dlg); } else row.table = '#NO-TABLE';
+          await act(async () => { useStore.getState().setUserPref('tableViewOpen', false); });
+        }
+        row.chrome = readText(container).match(/PDF|Player Book|Download|Export/gi)?.length || 0;
+      } catch (e) { row.error = String(e?.stack || e).slice(0, 600); }
+      cleanup();
+      appendFileSync(OUT, JSON.stringify(row) + '\n');
+    }
+    if (st === 'rest' && ENV.RC8_OWNER === '1') {
+      const row = { key, st: 'owner', road: 'owner', phone: MOBILE.on };
+      try {
+        const { container } = render(<OutputContainer settlement={m.stamped} readOnly saveId={`rc8-save-${key}`} />);
+        await until(() => container.querySelector('[role="tabpanel"]'), 8000);
+        row.tabs = await walkAll(container);
+        row.search = {};
+        for (const q of queries.slice(0, 2)) row.search[q] = await searchFor(container, q);
+      } catch (e) { row.error = String(e?.stack || e).slice(0, 600); }
+      cleanup();
+      appendFileSync(OUT, JSON.stringify(row) + '\n');
+    }
+  }
+  appendFileSync(OUT, JSON.stringify({ done: true, n: sel.length, seconds: (Date.now() - t0) / 1000 }) + '\n');
+}, 7_200_000);

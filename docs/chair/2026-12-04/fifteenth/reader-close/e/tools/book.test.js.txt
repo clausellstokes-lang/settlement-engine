@@ -1,0 +1,24 @@
+// RC8 (scratch): the Player Book painted through its own road (CampaignFolder: each save through printRecordOf(owner), then
+// generateWorldBook mode 'player'); one per birth (a one-town campaign) and per campaign. Env: RC8_GEN, RC8_PDFDIR
+import { test, vi } from 'vitest';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { join } from 'node:path';
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+import { generateWorldBook } from '../../src/utils/generateWorldBook.js';
+import { printRecordOf } from '../../src/domain/display/printRecord.js';
+import { loadBookFace } from '../helpers/bookFaceLoader.js';
+test('RC8 book', async () => {
+  const E = process.env;
+  const lines = gunzipSync(readFileSync(E.RC8_GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const log = []; const home = process.cwd();
+  for (const L of lines) {
+    const saves = L.members.map((m) => ({ id: m.id, name: m.stamped?.name, phase: 'canon', settlement: printRecordOf(m.stamped, { audience: 'owner' }) }));
+    const c = L.campaign || { id: `c-${L.seed}`, name: `Realm ${L.seed}`, worldState: null, regionalGraph: null, wizardNews: { currentTick: 1, entries: [] } };
+    const dir = join(E.RC8_PDFDIR, L.seed); mkdirSync(dir, { recursive: true });
+    try { process.chdir(dir); await generateWorldBook({ ...c, settlementIds: saves.map((x) => x.id) }, saves, { mode: 'player', now: 'December 6, 2026', loadFace: loadBookFace }); log.push({ seed: L.seed, ok: true }); }
+    catch (e) { log.push({ seed: L.seed, error: String(e?.stack || e).slice(0, 400) }); }
+    finally { process.chdir(home); }
+  }
+  writeFileSync(join(E.RC8_PDFDIR, 'log.json'), JSON.stringify(log, null, 1));
+}, 3_600_000);

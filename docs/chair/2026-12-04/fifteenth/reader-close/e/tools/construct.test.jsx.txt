@@ -1,0 +1,141 @@
+/** @vitest-environment jsdom */
+// RC7 R6b (scratch, never committed): the players' page of a share, every tab walked with every fold and popover open,
+// the search for a town's houses, the Table View; the owner's saved page beside it.
+// Env: RC7_BIRTHS, RC7_SERVED, RC7_OUT (jsonl), RC7_STATES, RC7_FROM, RC7_TO, RC7_STEP, RC7_OWNER, RC7_SEARCH, RC7_TABLE, RC7_PHONE
+import { test, vi } from 'vitest';
+import React from 'react';
+import { render, cleanup, act, fireEvent } from '@testing-library/react';
+import { readFileSync, appendFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+vi.mock('../../src/lib/supabase.js', () => {
+  const chain = () => {
+    const p = Promise.resolve({ data: null, error: null });
+    const h = new Proxy(function stub() {}, {
+      get(_t, k) { if (k === 'then') return p.then.bind(p); if (k === 'catch') return p.catch.bind(p); if (k === 'finally') return p.finally.bind(p); return () => h; },
+      apply() { return h; },
+    });
+    return h;
+  };
+  const supabase = {
+    rpc: async (name, args) => globalThis.__RC8_RPC__(name, args || {}),
+    from: () => chain(), channel: () => chain(), removeChannel: () => {}, storage: { from: () => chain() },
+    functions: { invoke: async () => ({ data: null, error: null }) },
+    auth: { getSession: async () => ({ data: { session: null } }), getUser: async () => ({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
+  };
+  return { supabase, isConfigured: true, default: supabase };
+});
+vi.mock('../../src/generators/aiLayer', () => ({ runTemplateNarrative: vi.fn() }));
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+const ENV = process.env;
+const MOBILE = { on: false, listeners: new Set() };
+
+function stubWindow() {
+  window.matchMedia = (q) => {
+    const mq = { get matches() { return MOBILE.on && /max-width/.test(q); }, media: q, onchange: null,
+      addEventListener(_e, f) { MOBILE.listeners.add(f); }, removeEventListener(_e, f) { MOBILE.listeners.delete(f); },
+      addListener(f) { MOBILE.listeners.add(f); }, removeListener(f) { MOBILE.listeners.delete(f); }, dispatchEvent() { return false; } };
+    return mq;
+  };
+  window.scrollTo = () => {};
+  Element.prototype.scrollIntoView = () => {};
+  globalThis.ResizeObserver = globalThis.ResizeObserver || class { observe() {} unobserve() {} disconnect() {} };
+  globalThis.IntersectionObserver = globalThis.IntersectionObserver || class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+}
+async function tick(ms = 10) { await act(async () => { await new Promise((r) => setTimeout(r, ms)); }); }
+async function until(pred, limit = 6000) { const t = Date.now(); while (Date.now() - t < limit) { const v = pred(); if (v) return v; await tick(); } return pred(); }
+
+function readText(root) {
+  const out = [];
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let n = w.currentNode;
+  while (n) {
+    if (n.nodeType === 3) { const t = n.nodeValue; if (t && t.trim()) out.push(t); }
+    else if (n.nodeType === 1) for (const a of n.attributes) if (/^(title|alt|placeholder|aria-label|aria-description|aria-valuetext)$|^data-/.test(a.name) && a.value.trim()) out.push(`@${a.name}=${a.value}`);
+    n = w.nextNode();
+  }
+  return out.join('\n');
+}
+async function openAll(root) {
+  for (let round = 0; round < 14; round++) {
+    const closed = [...root.querySelectorAll('[aria-expanded="false"]')].filter((el) => !(el.id || '').startsWith('sf-'));
+    if (!closed.length) break;
+    for (const el of closed) { await act(async () => { fireEvent.click(el); }); }
+    await tick(5);
+  }
+  for (const d of root.querySelectorAll('details')) d.open = true;
+  await tick(5);
+}
+async function walkAll(container) {
+  const tabs = {};
+  const groups = [...container.querySelectorAll('[id^="sf-group-"]')];
+  for (const g of (groups.length ? groups : [null])) {
+    if (g) { await act(async () => { fireEvent.click(g); }); await tick(5); }
+    for (const t of [...container.querySelectorAll('[id^="sf-tab-"]')]) {
+      const id = t.id.slice(7);
+      if (id in tabs) continue;
+      await act(async () => { fireEvent.click(t); });
+      const panel = await until(() => container.querySelector(`#sf-panel-${id}`), 8000);
+      if (!panel) { tabs[id] = '#NO-PANEL'; continue; }
+      await until(() => { const t = (container.querySelector(`#sf-panel-${id}`)?.textContent || '').trim(); return t.length > 20 && !/^Loading/.test(t); }, 1500);
+      await tick(10);
+      await openAll(panel);
+      tabs[id] = readText(container.querySelector(`#sf-panel-${id}`));
+    }
+  }
+  return tabs;
+}
+async function searchFor(container, q) {
+  const box = container.querySelector('input[aria-label="Search this dossier"]');
+  if (!box) return '#NO-SEARCH';
+  await act(async () => { fireEvent.change(box, { target: { value: q } }); });
+  const res = await until(() => container.querySelector('#sf-search-results'), 3000);
+  if (!res) return '#NO-RESULTS';
+  await tick(20);
+  await openAll(container.querySelector('#sf-search-results'));
+  const text = readText(container.querySelector('#sf-search-results'));
+  await act(async () => { fireEvent.change(box, { target: { value: '' } }); });
+  await tick(5);
+  return text;
+}
+
+// RC8 (b) constructed: a metropolis of my sample with "Black market bazaar"; a criminal house "Black market" added beside it
+// (the catalogue's city name; a town grown from a city, or a DM's own house); the share spares the bazaar. Env: RC8_GEN, RC8_OUT
+test('RC8 construct', async () => {
+  stubWindow();
+  const { gunzipSync } = await import('node:zlib');
+  const lines = gunzipSync(readFileSync(ENV.RC8_GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const { fetchPublicDossier } = await import('../../src/lib/gallery.js');
+  const { CARD_KINDS, writeShareVeil } = await import('../../src/domain/display/galleryVeil.js');
+  const { toPublicSafe } = await import('../../src/domain/display/publicSafe.js');
+  const PublicDossierView = (await import('../../src/components/PublicDossierView.jsx')).default;
+  const { useStore } = await import('../../src/store/index.js');
+  const { preloadCampaignRuntimeForStore } = await import('../../src/store/campaignRuntimeBridge.js');
+  await preloadCampaignRuntimeForStore(useStore);
+  const out = [];
+  for (const L of lines) for (const m of L.members) {
+    const s = structuredClone(m.stamped);
+    const baz = (s.institutions || []).find((h) => h?.name === 'Black market bazaar');
+    if (!baz || out.length >= 2) continue;
+    const bm = { ...structuredClone(baz), name: 'Black market', id: undefined };
+    delete bm.id;
+    s.institutions.push(bm);
+    const pub = toPublicSafe(s);
+    const bazPub = pub.institutions.find((h) => h.name === 'Black market bazaar');
+    const ov = writeShareVeil({}, [{ address: `card:institution:${CARD_KINDS.institution.idOf(bazPub)}`, hidden: false }]);
+    globalThis.__RC8_RPC__ = async (name, args) => (name === 'get_gallery_dossier' && args.dossier_slug === 'rc8k' ? { data: [{ id: 'k', name: s.name, tier: s.tier, public_slug: 'rc8k', data: s, gallery_member_overrides: ov }], error: null } : { data: null, error: null });
+    const d = await fetchPublicDossier('rc8k');
+    const rec = d.settlement;
+    const insts = (rec.institutions || []).map((h) => h.name ?? '#NO-NAME');
+    const nameless = (rec.institutions || []).filter((h) => !('name' in h)).map((h) => Object.keys(h).sort().join(','));
+    const { container } = render(<PublicDossierView dossier={d} showHeader={false} />);
+    await until(() => container.querySelector('[role="tabpanel"]'), 8000);
+    const tabs = await walkAll(container);
+    const search = { bazaar: await searchFor(container, 'Black market bazaar'), bm: await searchFor(container, 'Black market') };
+    cleanup();
+    out.push({ seed: `${L.seed}|${m.id}`, bazaarInRecord: insts.includes('Black market bazaar'), blackMarketInRecord: insts.includes('Black market'), nameless, institutions: insts.length, tabs, search });
+  }
+  writeFileSync(ENV.RC8_OUT, JSON.stringify(out));
+}, 1_800_000);

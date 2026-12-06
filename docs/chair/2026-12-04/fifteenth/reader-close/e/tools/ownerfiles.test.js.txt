@@ -1,0 +1,19 @@
+// RC8 (d): the owner's files by hash (buildWorldExport variant dm; collectWorldBook mode dm), per line of my sample.
+import { test, vi } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), Funnel: { track: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
+import { buildWorldExport } from '../../src/lib/worldExport.js';
+import { collectWorldBook } from '../../src/utils/generateWorldBook.js';
+import { printRecordOf } from '../../src/domain/display/printRecord.js';
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+test('RC8 owner files', () => {
+  const E = process.env; const out = [];
+  for (const L of gunzipSync(readFileSync(E.RC8_GEN)).toString('utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))) {
+    const saves = L.members.map((m) => ({ id: m.id, name: m.stamped?.name, phase: 'canon', settlement: m.stamped }));
+    const c = L.campaign || { id: `c-${L.seed}`, name: `Realm ${L.seed}`, worldState: null, regionalGraph: null, wizardNews: { currentTick: 1, entries: [] } };
+    out.push(`${L.seed} ${md5(JSON.stringify(buildWorldExport({ name: c.name, settlements: saves, worldState: c.worldState, regionalGraph: c.regionalGraph, seed: L.seed }, { variant: 'dm', generatedAt: '2026-12-06' })))} ${md5(JSON.stringify(collectWorldBook({ ...c, settlementIds: saves.map((x) => x.id) }, saves.map((v) => ({ ...v, settlement: printRecordOf(v.settlement, { audience: 'owner' }) })), { mode: 'dm' })))}`);
+  }
+  writeFileSync(E.RC8_OUT, out.join('\n') + '\n');
+}, 1_800_000);

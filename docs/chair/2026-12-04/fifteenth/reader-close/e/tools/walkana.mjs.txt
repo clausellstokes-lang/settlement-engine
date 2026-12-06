@@ -1,0 +1,42 @@
+// RC8: the walked pages: hidden forms printed (by road and surface), join against join-nc (byte-identical?), the spared control.
+import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const [DIR, A, B] = process.argv.slice(2); // DIR scratch; A,B prefixes (walk-join, walk-joinnc)
+const md5 = (s) => createHash('md5').update(s).digest('hex');
+const load = (p) => readdirSync(DIR).filter((f) => f.startsWith(`${p}.`) && f.endsWith('.jsonl')).flatMap((f) => readFileSync(`${DIR}/${f}`, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)));
+const RA = load(A), RB = load(B);
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const lessTier = (n) => n.replace(/\s*\([^)]*\)\s*$/, '');
+const W = (f) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(f)}(?![\\p{L}\\p{N}])`, 'u');
+const norm = (s) => String(s).replace(/:r[0-9a-z]+:/g, ':r:').replace(/\b(radix|headlessui)-[\w-]+/g, 'id');
+const idx = (R) => new Map(R.filter((r) => !r.done).map((r) => [`${r.key}#${r.road}`, r]));
+const IA = idx(RA), IB = idx(RB);
+const res = { rows: IA.size, rowsB: IB.size, errors: [...IA.values()].filter((r) => r.error).length, errorsB: [...IB.values()].filter((r) => r.error).length, tabs: 0, searches: 0, tables: 0, hits: {}, hitEx: [], same: 0, differ: 0, tabDiffs: {}, diffEx: [], spare: { rows: 0, sparedPrinted: 0 }, partySame: 0, mapSame: 0, chrome: 0, noPanel: 0, searchNoResults: 0 };
+const forms = (r) => [...new Set((r.hidden || []).flatMap((n) => [n, lessTier(n)]))];
+for (const [k, a] of IA) {
+  const fs = a.road === 'owner' ? [] : forms(a).map((f) => [f, W(f)]);
+  const surf = [...Object.entries(a.tabs || {}).map(([t, v]) => [`tab:${t}`, v]), ...Object.entries(a.search || {}).map(([q, v]) => ['search', v]), ['table', a.table || '']];
+  if (a.road !== 'owner') { res.tabs += Object.keys(a.tabs || {}).length; res.searches += Object.keys(a.search || {}).length; if (a.table) res.tables++; res.chrome += a.chrome || 0; }
+  for (const [s, text] of surf) { if (text === '#NO-PANEL') res.noPanel++; for (const [f, re] of fs) if (re.test(text)) { res.hits[`${a.road} ${s.split(':')[0]}`] = (res.hits[`${a.road} ${s.split(':')[0]}`] || 0) + 1; if (res.hitEx.length < 8) res.hitEx.push(`${k} ${s} "${f}"`); } }
+  for (const v of Object.values(a.search || {})) if (/no (results|matches)|nothing/i.test(v.slice(0, 400)) || v === '#NO-RESULTS') res.searchNoResults++;
+  if (a.road === 'gallery' && a.partySame) res.partySame++;
+  if (a.road === 'gallery' && a.mapSame) res.mapSame++;
+  if (a.st === 'spare') { res.spare.rows++; }
+  const b = IB.get(k);
+  if (!b) { res.diffEx.push(`missing in B ${k}`); continue; }
+  const ja = md5(norm(JSON.stringify([a.tabs, a.search, a.table]))), jb = md5(norm(JSON.stringify([b.tabs, b.search, b.table])));
+  if (ja === jb) res.same++; else {
+    res.differ++;
+    for (const t of new Set([...Object.keys(a.tabs || {}), ...Object.keys(b.tabs || {})])) {
+      if (norm(a.tabs?.[t]) === norm(b.tabs?.[t])) continue;
+      res.tabDiffs[`${a.road} ${t}`] = (res.tabDiffs[`${a.road} ${t}`] || 0) + 1;
+      const la = new Set(norm(a.tabs?.[t] || '').split('\n')), lb = new Set(norm(b.tabs?.[t] || '').split('\n'));
+      const onlyA = [...la].filter((x) => !lb.has(x)), onlyB = [...lb].filter((x) => !la.has(x));
+      if (res.diffEx.length < 10) res.diffEx.push(`${k} ${t} -${onlyB.length} +${onlyA.length} :: ${onlyB.slice(0, 2).join(' | ').slice(0, 200)} >> ${onlyA.slice(0, 2).join(' | ').slice(0, 200)}`);
+    }
+  }
+}
+// the spared control: the spared house's name prints on the spare page (its name is not among r.hidden there)
+const served = JSON.parse(readFileSync(`${DIR}/served-join.json`, 'utf8')).answers;
+for (const [k, a] of IA) if (a.st === 'spare' && a.road === 'gallery') { const sp = served[a.key]?.spared; const txt = Object.values(a.tabs || {}).join('\n'); if (sp && W(sp).test(txt)) res.spare.sparedPrinted++; }
+console.log(JSON.stringify(res, null, 1));
