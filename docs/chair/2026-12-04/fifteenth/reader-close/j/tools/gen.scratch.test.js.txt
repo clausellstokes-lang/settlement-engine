@@ -1,0 +1,99 @@
+/** RC13 generator (scratch only): births and campaigns on my own seeds (rc13-*). Env RC13_OUT, RC13_KIND (births|camps), RC13_FROM, RC13_TO. */
+import { test } from 'vitest';
+import { writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { withPublicProse } from '../../src/domain/display/publicProse.js';
+import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
+import { hiddenPowerNamesOf } from '../../src/domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
+import { institutionDisplayName, institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { applyEvent } from '../../src/domain/events/applyEvent.js';
+import { buildTargetOptions, institutionTargets } from '../../src/domain/events/targetRosters.js';
+import { advanceCampaignWorld } from '../../src/domain/worldPulse/index.js';
+import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { buildSpatialDigest } from '../../src/domain/spatial/index.js';
+import { makeGridPack, placeSettlements } from '../fixtures/spatialPackFixtures.js';
+import { SIMULATION_RULE_PRESETS } from '../../src/domain/worldPulse/simulationRules.js';
+const god = (ref, name, a, l, r) => ({ _deityRef: ref, name, alignmentAxis: a, lawAxis: l, rankAxis: r });
+const GODS = [god('custom:rc13_lantern', 'The Lantern Widow', 'good', 'lawful', 'major'), god('custom:rc13_maw', "Saint Orrin's Maw", 'evil', 'chaotic', 'major'), god('custom:rc13_reed', 'Reedmother', 'neutral', 'neutral', 'minor'), god('custom:rc13_coin', 'The Coin-Eater', 'evil', 'lawful', 'minor')];
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const NOW = '2026-02-01T00:00:00.000Z';
+const json = (v) => JSON.parse(JSON.stringify(v));
+export const uuidOf = (seed) => { const h = createHash('sha256').update(`rc13:${seed}`).digest('hex'); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${'89ab'[parseInt(h[16], 16) % 4]}${h.slice(17, 20)}-${h.slice(20, 32)}`; };
+const isRec = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
+const housesOf = (r) => { const dp = isRec(r.defenseProfile) && isRec(r.defenseProfile.institutions) ? r.defenseProfile.institutions : {}; return [...(r.institutions || []), ...Object.values(dp).flatMap((x) => (Array.isArray(x) ? x : []))].filter(isRec); };
+export function hiddenOf(s) {
+  const at = playersRecordAtRest(s);
+  const shownH = new Set(housesOf(at).flatMap((h) => [h.name, h.displayName, h.label]).filter(Boolean));
+  const shownF = new Set((at.factions || []).map((f) => f?.name).filter(Boolean));
+  const powers = [...new Set([...hiddenPowerNamesOf(s), ...(s.factions || []).map((f) => f?.name).filter((n) => typeof n === 'string' && n && !shownF.has(n))])];
+  const hidH = housesOf(s).filter((h) => h.name && !shownH.has(h.name));
+  const houses = [...new Set(hidH.map((h) => h.name))];
+  const houseForms = [...new Set(hidH.flatMap((h) => { try { return [institutionDisplayName(h), institutionHouseLabel(h)]; } catch { return []; } }).filter((f) => typeof f === 'string' && f.trim() && !houses.includes(f)))];
+  const cards = new Map((at.npcs || []).map((c) => [c.id, c]));
+  const veiled = []; const titles = [];
+  for (const c of s.npcs || []) { const r = c?.id && cards.get(c.id); if (!r) continue; const w = ['role', 'title'].filter((k) => typeof c[k] === 'string' && c[k].trim() && !r[k]); if (w.length) { veiled.push(c.name); for (const k of w) titles.push(c[k]); } }
+  return { powers, houses, houseForms, veiled: [...new Set(veiled.filter(Boolean))], titles: [...new Set(titles)] };
+}
+function bear(seed, tier, crim, k, dial) {
+  const cfg = { ...(crim ? { priorityCriminal: dial, selectedStressesRandom: false, selectedStresses: ['infiltrated'] } : { priorityCriminal: dial }), primaryDeityRef: GODS[k % 2]._deityRef, primaryDeitySnapshot: GODS[k % 2], cultDeitySnapshots: [GODS[2 + ((k + 1) % 2)]] };
+  const s = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...cfg }), null, { seed, customContent: {} }));
+  return withPublicProse(s, composePublicProse(s));
+}
+function events(s0, tag) {
+  const h = hiddenOf(s0); let live = s0; let n = 0; const log = [];
+  const ev = (type, targetId, payload = {}) => { const event = { id: `rc13-${tag}-${type}-${n}`, type, targetId, payload, cause: 'world_event' }; const r = applyEvent({ settlement: live, systemState: null, event, now: NOW }); if (r.veto) return; live = json(r.nextSettlement); n += 1; log.push(r.logEntry || r.entry || null); };
+  const hs = institutionTargets(live); const ps = buildTargetOptions(live, 'factions');
+  for (const name of h.powers) { const id = ps.find((o) => o.name === name)?.id || name; ev('EXPOSE_CORRUPTION', id); ev('IMPAIR_FACTION', id, { severity: 0.5 }); }
+  for (const name of h.houses.slice(0, 3)) { const id = hs.find((o) => o.name === name)?.id || name; ev('IMPAIR_INSTITUTION', id); }
+  ev('PLAGUE', ''); ev('STARTED_RIOT', '');
+  return { s: live, n, log: log.filter(Boolean) };
+}
+test('rc13 gen', async () => {
+  await loadGenerationLawPayloads();
+  const kind = process.env.RC13_KIND; const from = Number(process.env.RC13_FROM || 0); const to = Number(process.env.RC13_TO || 1); const out = [];
+  if (kind === 'births') {
+    const DIALS = [18, 52, 79, 96];
+    for (let i = from; i < to; i++) {
+      const tier = TIERS[i % 6]; const dial = DIALS[(i >> 1) % 4]; const crim = i % 3 !== 2;
+      const s = bear(`rc13-birth-${i}`, tier, crim, i, dial); const e = events(s, `b${i}`);
+      out.push(JSON.stringify({ i, id: uuidOf(`birth-${i}`), tier: e.s.tier, dial, crim, evs: e.n, settlement: e.s, eventLog: e.log, hidden: hiddenOf(e.s) }));
+    }
+  } else {
+    for (let i = from; i < to; i++) {
+      const keys = i % 2 ? ['p', 'q', 'r', 's'] : ['p', 'q', 'r']; const hider = keys[(i + 1) % keys.length];
+      const saves = []; let tries = 0;
+      for (const [k, key] of keys.entries()) {
+        const tier = key === hider ? ['village', 'town', 'city', 'metropolis'][i % 4] : TIERS[(i + k * 3 + 1) % 6];
+        let s; let t = 0;
+        for (;;) { s = bear(`rc13-camp-${i}-${key}${t ? `-${t}` : ''}`, tier, key === hider || i % 4 === 1, k, key === hider ? 91 : 61); const h = hiddenOf(s); if (key !== hider || (h.powers.length && h.houses.length && h.titles.length) || t >= 60) break; t += 1; }
+        if (key === hider) tries = t;
+        const e = events(s, `c${i}${key}`); saves.push({ id: uuidOf(`${i}-${key}`), key, name: e.s.name, tier: e.s.tier, settlement: e.s, eventLog: e.log });
+      }
+      const id = Object.fromEntries(saves.map((s) => [s.key, s.id]));
+      const chs = [['trade_route', 'p', 'q'], ['war_front', 'q', 'r'], ['political_authority', 'p', 'r'], ['trade_dependency', 'r', 'q']];
+      if (keys.length === 4) chs.push(['military_protection', 's', 'p'], ['trade_dependency', 's', 'r'], ['war_front', 'q', 's']);
+      const sts = i % 2 ? [{ type: 'famine', severity: 0.6, k: ['q'] }, { type: 'war', severity: 0.8, k: ['q', 'r'] }] : [{ type: 'racket', severity: 0.7, k: ['r'] }, { type: 'war', severity: 0.7, k: ['p', 'q'] }];
+      const rules = i % 3 === 0 ? { ...SIMULATION_RULE_PRESETS.dramatic_campaign.rules } : { ...SIMULATION_RULE_PRESETS.realistic_regional.rules, faithSpreadEnabled: true, religionDynamicsEnabled: true };
+      const pack = makeGridPack({ cols: 22, rows: 16 });
+      const placements = placeSettlements(pack, saves.length).map((p, j) => ({ id: saves[j].id, cellId: p.cellId }));
+      let campaign = { id: uuidOf(`camp-${i}`), name: `RC13 Realm ${i}`, settlementIds: saves.map((s) => s.id),
+        worldState: { rngSeed: `rc13-camp-${i}`, tick: 0, spatialCanonVersion: 1, spatialDigest: buildSpatialDigest({ pack, placements }), simulationRules: { ...rules, settlementPoliticsEnabled: true, factionCompetitionEnabled: true, infoMode: i % 2 ? 'unreliable' : 'full' }, stressors: sts.map((x, j) => ({ id: `ws.${x.type}.${j}`, type: x.type, severity: x.severity, affectedSettlementIds: x.k.map((q) => id[q]) })) },
+        regionalGraph: ensureRegionalGraph({ channels: chs.map(([type, f, tt]) => ({ type, from: id[f], to: id[tt], status: 'confirmed' })) }), wizardNews: { currentTick: 0, entries: [] } };
+      let ticks = 0; let cur = saves;
+      for (let t = 0; t < 13; t++) {
+        const r = advanceCampaignWorld({ campaign, saves: cur.map((s) => ({ ...s, phase: 'canon', campaignState: { phase: 'canon', eventLog: s.eventLog || [], locks: {} } })), interval: 'one_month', now: `2026-05-01T00:${String(t).padStart(2, '0')}:00.000Z` });
+        if (!r) break; ticks += 1;
+        campaign = { ...campaign, worldState: r.worldState, regionalGraph: r.regionalGraph, wizardNews: r.wizardNews };
+        cur = cur.map((x) => { const u = r.settlementUpdates.find((y) => String(y.saveId) === String(x.id)); return u ? { ...x, settlement: json(u.settlement), eventLog: [...(x.eventLog || []), ...((u.events || u.logEntries || []))] } : x; });
+      }
+      const hidden = Object.fromEntries(cur.map((s) => [s.id, hiddenOf(s.settlement)]));
+      out.push(JSON.stringify({ i, hider, tries, ticks, campaign: json(campaign), saves: cur, hidden }));
+      console.log(`rc13 camp ${i} ticks ${ticks} tries ${tries} hidden ${JSON.stringify(Object.values(hidden).map((h) => [h.powers.length, h.houses.length, h.titles.length]))}`);
+    }
+  }
+  writeFileSync(process.env.RC13_OUT, out.join('\n'));
+}, 7200000);
