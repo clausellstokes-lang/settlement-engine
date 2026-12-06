@@ -28,3 +28,15 @@ MEASURED (every entry to the workshop): the workshop is mounted from one place o
 Each planted, run, restored, sha256 equal — CONFIRMED.
 - Governing tests of the changed file (7 files: the workshop's, the door's, the router's, the lazy-panel build test, the route gate, the bottom-chrome walker, the sites table): 105 passed, 2 skipped — CONFIRMED. eslint on both files exit 0.
 - NOT MINE, NAMED: comments in `src/domain/intent/doorRouter.js` and `tests/domain/doorRouter.test.js` still say the workshop falls back to `STAGES[0]`; true with every door open, not while one is closed. No assertion depends on it.
+
+## PART 2, THE "CHARTER A ROAD" TAB — BUILT (2026-12-06T22:33Z)
+- `src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx`: while the realm door is closed the "Charter a road" tab is not rendered and the road body cannot mount (its only setter is that tab; the body's render also asks the door). With one tab left there is nothing to switch, so THE CARD SHOWS NO TAB ROW: it shows its own "Link as Neighbour" heading, the list of saves to link and, on a choice, the relationship and Confirm, exactly the link body it showed before. No new words. With no other save to link it shows its existing "No other saved settlements to link." line, as before. Asks the registry and nothing else; nothing stored is touched.
+- Tests: `tests/components/doorsWorksRows.test.jsx` 18/18 (two arms added: closed, opened by the helper) — CONFIRMED. Closed arm red on the base — CONFIRMED.
+
+| plant | fault | red |
+|---|---|---|
+| K-18 | the tab row shown regardless of the door | 1 of 18 |
+| K-19 | the road tab withheld regardless of the door (opened arm bites) | 1 of 18 |
+
+Each planted, run, restored, sha256 equal — CONFIRMED. With `tests/ui/settlementdetail.smoke.test.jsx` (the card's mount): 20/20; eslint exit 0.
+- Table: the card's row added to `tests/helpers/doorSites/works.js`.

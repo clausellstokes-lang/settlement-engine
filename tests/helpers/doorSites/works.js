@@ -25,6 +25,7 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/generate/nextSteps.js', doors: ['realm'], cure: 'withheld', what: 'the post-generate map step' },
   { file: 'src/components/settlement/FaithSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the living pantheon upsell and its control' },
   { file: 'src/components/settlementDetail/CharterRoadCard.jsx', doors: ['realm'], cure: 'withheld', what: 'the charter-road card' },
+  { file: 'src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx', doors: ['realm'], cure: 'withheld', what: 'the "Charter a road" tab of the link-a-neighbour card' },
   { file: 'src/components/account/AccountPreferencesSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the campaign map auto-save control' },
   { file: 'src/store/settlementRegenAction.js', doors: ['realm'], cure: 'withheld', what: 'the regen burst pricing moment' },
 ]);

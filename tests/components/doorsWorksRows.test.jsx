@@ -7,7 +7,9 @@
  * step and its next rung is primary; the rail's handlers carry no way into the Realm; the
  * command palette offers no map lens command (its Realm page entry stays); the post-generate
  * checklist offers no map step; the dossier's faith upsell and its control are not rendered
- * and its pricing moment does not fire; the charter-road card renders nothing; the account's
+ * and its pricing moment does not fire; the charter-road card renders nothing, and the
+ * link-a-neighbour card offers no "Charter a road" tab (it shows its link list with no tab
+ * row, since one tab switches nothing); the account's
  * campaign-map auto-save control is not rendered and nothing is written; the fifth
  * regeneration's pricing moment does not fire. With the door opened by the one helper
  * (tests/helpers/openDoors.js), each returns as before.
@@ -49,6 +51,7 @@ import CommandPalette from '../../src/components/CommandPalette.jsx';
 import { buildNextSteps } from '../../src/components/generate/nextSteps.js';
 import FaithSection from '../../src/components/settlement/FaithSection.jsx';
 import CharterRoadCard from '../../src/components/settlementDetail/CharterRoadCard.jsx';
+import LinkNeighbourCard from '../../src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
 import AccountPreferencesSection from '../../src/components/account/AccountPreferencesSection.jsx';
 import { regenSectionAction } from '../../src/store/settlementRegenAction.js';
 
@@ -82,6 +85,13 @@ const charter = () => render(
   <CharterRoadCard
     currentSave={{ saveData: { id: 'a' }, settlement: { name: 'Ashford', config: {} } }}
     allSaves={[{ id: 'a', name: 'Ashford' }, { id: 'b', name: 'Brookmere', settlement: { name: 'Brookmere' } }]}
+  />,
+);
+const linkCard = () => render(
+  <LinkNeighbourCard
+    currentSave={{ saveData: { id: 'a' }, settlement: { name: 'Ashford', config: {}, neighbourNetwork: [] } }}
+    allSaves={[{ id: 'a', name: 'Ashford' }, { id: 'b', name: 'Brookmere', tier: 'town', settlement: { name: 'Brookmere' } }]}
+    onLink={vi.fn()}
   />,
 );
 /** A store double that writes a fresh snapshot, as the store's immer `set` does. */
@@ -139,6 +149,15 @@ describe('closed: the Realm is offered nowhere as a next step', () => {
     expect(container.textContent).toBe('');
     expect(screen.queryByRole('button')).toBeNull();
     expect(H.store.charterUserRoute).not.toHaveBeenCalled();
+  });
+
+  test('row 19: the link-a-neighbour card offers no "Charter a road" tab; it shows its link list with no tab row', () => {
+    const { container } = linkCard();
+    expect(screen.queryByRole('tablist')).toBeNull();
+    expect(screen.queryByRole('tab')).toBeNull();
+    expect(container.textContent).not.toMatch(/Charter a road/);
+    expect(container.textContent).toContain('Link as Neighbour');
+    expect(screen.getByRole('button', { name: /Brookmere/ })).toBeTruthy();
   });
 
   test('row 23: the campaign-map auto-save control is not rendered; nothing is written', () => {
@@ -208,6 +227,13 @@ describe('opened by the helper: each returns as before', () => {
     charter();
     expect(screen.getByText('Charter a road')).toBeTruthy();
     expect(screen.getByLabelText(/Where should the road run/)).toBeTruthy();
+  });
+
+  test('row 19: the link-a-neighbour card offers both tabs, and "Charter a road" opens the charter chooser', async () => {
+    linkCard();
+    expect(screen.getAllByRole('tab').map((n) => n.textContent)).toEqual(['Link as neighbour', 'Charter a road']);
+    fireEvent.click(screen.getByRole('tab', { name: 'Charter a road' }));
+    expect(await screen.findByLabelText(/Where should the road run/)).toBeTruthy();
   });
 
   test('row 23: the campaign-map auto-save control renders and writes its value', () => {
