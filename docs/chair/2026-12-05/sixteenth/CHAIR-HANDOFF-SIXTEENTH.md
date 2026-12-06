@@ -2157,3 +2157,24 @@ background of what the text is in front of".
     in the dossier's own look, so the seam between the site's frame and the dossier is judged.
   - NOT STARTED: no seat is seated for this (the commitment on the weekly limit); the conditions bind the seat
     that makes the switch.
+- **W-91 THE OWNER ASKS, 15:23 UTC: was "the actual text and content for each page (each sentence and paragraph)" refined? ANSWERED: NOT FOR EVERY PAGE.**
+  - LINE BY LINE (each line marked kept, cut, changed, moved or NEW, with its reason and the measure it follows;
+    read and ruled by the chair; the pictures shown to him): the five sample pages: the landing, Create (first
+    screen, Basic, Advanced), Pricing, the Compendium (the hub, a section, an entry) and the Gallery (listed,
+    empty, the public frame, the players' link, the notice for a dead address, the footer's line). The tables
+    are `site-look-research/samples/<page>/WORDS.md`; sent to him as one file with this answer.
+  - NO WORD CHANGED: Terms and Privacy (a pin holds every character; the legal review is his).
+  - AN EDIT LIST, NOT THE TEXT: every other page of the roadmap's section 4 has today's count, a budget, the
+    peers' figures and the named lines to cut, add or weigh. About a dozen entries say outright that their
+    line reading waits (the wait, the DM Screen, custom content, the Hall, the Covenant and the Bounty, the
+    account, the palette and the form, the banners, the error box among them).
+  - NOT REWRITTEN AS TEXT: the dossier's own generated sentences (measured on sixty towns; the look changes
+    named words only) and the Compendium's reference entries.
+  - HOW THE FIVE WERE DONE, said to him plainly: a line that works is kept; what is said twice is cut; a line
+    moves to where its reader needs it; a rewording is made only where a line is wrong, unclear or not in the
+    house's words; his own lines are flagged for him and no rewrite is offered; every new sentence is marked
+    NEW. A page rewritten sentence by sentence would add the signs his order of 2026-12-05 takes out.
+  - QUEUED (the chair's; his veto): THE WORDS PASS on the remaining pages, as tables old beside new for his
+    veto, no product file changed; About and the Guide first, which hold most of the words. It is the first
+    site work after the release's readers close, or sooner on his word (the commitment on the weekly limit
+    holds).
