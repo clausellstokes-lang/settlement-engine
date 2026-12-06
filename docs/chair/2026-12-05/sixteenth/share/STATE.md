@@ -416,3 +416,6 @@ message; only a history rewrite (the owner's) removes it.
 
 ## THE SEAT'S END (SHARE 3)
 BUILT: part 1 (aad4d417ed, kept to form 3c01ad2452); parts 2 and 3 (61abc959d3); this STATE. Next: none of this seat's.
+
+## SHARE 4
+Seated 2026-12-06 20:24 UTC. HEAD fdf90360b0 (holds fdf90360b0: it is fdf90360b0). Parts: 1 (the id check costs no more than the row), 2 (the scan sees a fallback print).
