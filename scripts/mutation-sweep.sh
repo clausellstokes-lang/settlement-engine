@@ -160,6 +160,7 @@ MUTATED_FILES=(
   src/components/auth/authUI.jsx
   src/components/auth/ConfirmEmailPage.jsx
   src/components/SingleDossierSuccessPage.jsx
+  src/components/PrivacySettings.jsx
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1942,6 +1943,14 @@ check_caught "site-defects-a/the confirm-email heading follows the page's state"
 #      restored byte-identically => 2 passed.
 perl -0pi -e "s/    setViewStateTitle\('dossier-success', stateTitle\);/    void stateTitle;/" src/components/SingleDossierSuccessPage.jsx
 check_caught "site-defects-a/the page after checkout titles itself by its state" src/components/SingleDossierSuccessPage.jsx "npx vitest run tests/ui/checkoutTitleContract.test.jsx --no-file-parallelism" "a purchase that could not be verified is not titled complete"
+
+# SITE-DEFECTS A, P9. ACCOUNT › DATA STATES EACH DEFAULT AS THE SWITCH HOLDS IT (the sixteenth chair's site-defects lane A,
+#      2026-12-06). The research row says "It's on by default" again beside the switch v3 draws off;
+#      tests/ui/privacyDefaultWordsContract.test.jsx must red.
+#      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 2 red, title_matches=1;
+#      restored byte-identically => 2 passed.
+perl -0pi -e "s/It's off by default; you can turn it on or off here at any time\./It's on by default; you can turn it off here at any time./" src/components/PrivacySettings.jsx
+check_caught "site-defects-a/account data states each default as the switch holds it" src/components/PrivacySettings.jsx "npx vitest run tests/ui/privacyDefaultWordsContract.test.jsx --no-file-parallelism" "research is off when untouched, and no line says it is on by default"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

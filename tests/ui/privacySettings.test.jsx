@@ -75,7 +75,10 @@ describe('PrivacySettings — the silent research disclosure', () => {
     expect(screen.getByText(/You're helping improve the generator/i)).toBeTruthy();
     expect(screen.getByText(/studies the anonymous structure of settlements/i)).toBeTruthy();
     expect(screen.getByText(/Never your names, prose, or secrets/i)).toBeTruthy();
-    expect(screen.getByText(/turn it off here at any time/i)).toBeTruthy();
+    // P9 (2026-12-06): the row said "It's on by default; you can turn it off here at
+    // any time." beside a switch that v3 draws off; this line pinned those words. It
+    // now reads the default as stored (tests/ui/privacyDefaultWordsContract.test.jsx).
+    expect(screen.getByText(/turn it on or off here at any time/i)).toBeTruthy();
   });
 
   // RE-POINTED for consent model v3 (§359.6): research is person-adjacent, so it
