@@ -52,7 +52,8 @@ function withoutNumbers(v) {
 /**
  * The shares of the printed rows, by the largest remainder over the rows (the stored figures where they already are whole
  * numbers summing to 100: a consequence of the arithmetic). A row whose figure is not a finite number ≥ 0 (a row with no
- * figure among them), or rows that sum to zero, make the family unreadable here, and it is returned unchanged (null).
+ * figure among them), rows that sum to zero, and figures whose sum or share of the whole is not finite make the family
+ * unreadable here, and it is returned unchanged (null).
  * @param {ReadonlyArray<unknown>} rows the printed rows, in printed order @param {string} key the figure's field
  * @returns {number[] | null} the figure of each row, or null where the family cannot be read
  */
@@ -66,7 +67,8 @@ export function sharesOfPrinted(rows, key) {
     weights.push(w);
   }
   const total = weights.reduce((a, b) => a + b, 0);
-  if (total === 0) return null;
+  // a family whose figures are each finite but whose sum, or a figure's share of the whole, is not reads as unreadable (6d)
+  if (total === 0 || !Number.isFinite(total) || weights.some((w) => !Number.isFinite(w * WHOLE))) return null;
   const shares = weights.map((w) => Math.floor((w * WHOLE) / total));
   const order = weights.map((w, i) => i).sort((a, b) => ((weights[b] * WHOLE) % total) - ((weights[a] * WHOLE) % total) || a - b);
   let left = WHOLE - shares.reduce((a, b) => a + b, 0);

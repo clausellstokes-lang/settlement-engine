@@ -9,7 +9,10 @@
  *   (a) the helper on a six-power roster holding non-whole figures;
  *   (b) campaigns of three members advanced twelve months (the world state threaded as
  *       `tests/domain/dossier/settlementWorldChronicle.test.js` threads it): every member's players' page prints its powers,
- *       whole shares summing to 100, and no stamped sentence says the seat has no rival while the page's own powers read one.
+ *       whole shares summing to 100, and no stamped sentence says the seat has no rival while the page's own powers read one;
+ *   (c) a roster whose figures are each finite but whose sum, or a figure's share of the whole, is not (FIGURES unit 6d) prints
+ *       no figure and no zero, as a roster with a missing figure does: the helper reads it as unreadable, and a born town so
+ *       planted gives the players' page of a town whose figure is missing, byte for byte.
  * Every loop collects its cases and asserts once.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -71,6 +74,9 @@ beforeAll(async () => {
   MEMBER_RECORDS = CAMPAIGNS.flatMap(advancedMembers);
 }, 1800000);
 
+/** A born town for (c), at the store's defaults. */
+const bornForC = () => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }), null, { seed: 'figures-unit6d-city', customContent: {} });
+
 describe('a roster with a fractional figure still prints', () => {
   test('(a) the helper: six powers holding non-whole figures take whole shares summing to 100, by the largest remainder', () => {
     const roster = [54.313649367057714, 46, 18, 0, 34, 54.313649367057714].map((power) => ({ power }));
@@ -97,4 +103,28 @@ describe('a roster with a fractional figure still prints', () => {
     expect(fractional, 'members whose roster holds a non-whole figure (the arm bites on them)').toBeGreaterThan(0);
     expect(bad).toEqual([]);
   }, 1800000);
+
+  test('(c) a roster whose figures are finite but whose sum or share is not prints no figure and no zero, as a roster with a missing figure does', () => {
+    const big = Number.MAX_VALUE;
+    // each figure finite: the sum is not (two), the product by the whole is not (one)
+    expect(sharesOfPrinted([{ power: big }, { power: big }], 'power')).toBeNull();
+    expect(sharesOfPrinted([{ power: big }, { power: 1 }], 'power')).toBeNull();
+    expect(sharesOfPrinted([{ percentage: big / 2 }, { percentage: big / 4 }], 'percentage')).toBeNull();
+    // each figure's share of the whole finite, their sum not
+    expect(sharesOfPrinted(Array.from({ length: 200 }, () => ({ power: big / 101 })), 'power')).toBeNull();
+    // the page: a born town whose every power, and every income row, carries such figures reads as the town with a missing figure
+    const pageOf = (/** @type {any} */ s) => JSON.stringify(atRestDossier({ id: 'u6d', public_slug: 'u6d', name: s.name, tier: s.tier, data: s, gallery_share_dm: false }).settlement);
+    const planted = bornForC();
+    const missing = bornForC();
+    expect(powersOf(planted).length, 'the town has a roster (non-vacuity)').toBeGreaterThan(1);
+    expect(planted.economicState.incomeSources.length, 'the town has income rows (non-vacuity)').toBeGreaterThan(1);
+    for (const f of powersOf(planted)) f.power = big;
+    for (const r of planted.economicState.incomeSources) r.percentage = big;
+    for (const f of powersOf(missing)) f.power = big; delete powersOf(missing)[0].power;
+    for (const r of missing.economicState.incomeSources) r.percentage = big; delete missing.economicState.incomeSources[0].percentage;
+    const plantedPage = pageOf(planted);
+    expect(JSON.parse(plantedPage).powerStructure.factions, 'no power prints').toEqual([]);
+    expect(JSON.parse(plantedPage).economicState.incomeSources, 'no income row prints').toEqual([]);
+    expect(plantedPage).toBe(pageOf(missing));
+  }, 600000);
 });
