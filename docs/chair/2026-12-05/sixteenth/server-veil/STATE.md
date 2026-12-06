@@ -693,3 +693,38 @@ of LOCAL PGlite chains in this container (4 cores), never of the live site. Hour
   constraint names it. A client role executes it on neither chain (anon false, authenticated false, hosted and without; the
   service role holds it by the hosted default only, as at the parent). The other four served readers do not call it.
 - (2) THE TABLE AFTER THE CURE and (4) tests/security whole, tests/lint whole: NOT RUN at the context line (left).
+
+## UNIT K, THE GRANTS: BUILT 0beb4218c (CONFIRMED by execution here unless marked; written 2026-12-06 23:08 UTC)
+THE GUARANTEE (217's header, K): neither a visitor nor a signed-in user executes the public sanitizer or the per-member reveal;
+a visitor does not execute the save's checker; a signed-in owner's save still reaches its guard; every served reader answers,
+with the hosted defaults and without. THE SCAN (every caller, upward to a definer): the per-member reveal is called by
+get_gallery_dossier and import_gallery_dossier (definers) and by two invoker helpers called only by get_gallery_dossier,
+get_unlisted_dossier and the definer trigger _party_live_stamp; no view, rule, default or trigger names it. No road needs the caller's privilege.
+
+| proof | result |
+|---|---|
+| NEW `tests/security/servedVeilHelperGrants.pglite.test.js` (manifest: `pglite-executed`), both chains, both roles | red on the parent 59ea51fbf4 7 of 36 (the sanitizer on the hosted chain, both roles; the reveal on both chains, both roles; the visitor's checker on the hosted chain), green 36 of 36: the direct calls refused, the signed-in checker allowed, the dossier, party link, map, listing, creator's works and the premium import answering for both roles on both chains, the hidden name in no case |
+| plants (each restored, sha256 equal) | the sanitizer revoked from public only: 2 red; the reveal's revoke out: 4; the checker's revoke out: 1; the checker revoked from authenticated too: 15 (with savedMapsGuardGrant) |
+| the owner's saves (savedMapsGuardGrant) | 15 of 15: the allowed writes pass, the refused snapshot (insert, update) and sections refused by the guard's own messages, both chains |
+| the register, its two pre-217 standing-check lists | hostedDefaultGrants red on the parent with the new register: 33 arms (the check returns the three); green with the cure; with migration213AccessClosures and the two above 155 of 155 |
+| tests/ops/migrationRehearsal; mutationCoverageManifest; migrationSearchPathPin | green; TOTALITY red on figures' two files only (as before); migrationSearchPathPin 2 red, IDENTICALLY at 59ea51fbf4 (unit L's, below) |
+| eslint on touched files | clean |
+
+STORED FIGURES THAT MOVE (named, none signed): register KEPT_OPEN 2 -> 1 (the sanitizer, its reason out), ANYONE -1 and NOBODY +2
+(the reveal; the sanitizer), USER unchanged (the checker), SIGNED_IN_ONLY 3 -> 4; hostedDefaultGrants' KEPT_OPEN pin 2 -> 1 and
+SIGNED_IN_ONLY pin 3 -> 4; the before-213 lists in hostedDefaultGrants and migration213AccessClosures each gain the same three
+rows (a chain before 217). PLAUSIBLE, not read: the reader's class counts (its own grouping).
+
+## FOR THE CHAIR
+1. `migrationSearchPathPin` (2 arms) reds on L's a8ed2e4f5: it reads the header text before `as $$`, and the tile function's
+   comment says "NOT security definer", which its pattern takes for a definer with no pin. It asks for `set search_path`;
+   a SET clause would stop the inlining L built. The function is not a definer (catalogue). Not changed: the chair rules
+   (rewording the comment in 217 ends the red without touching the lint).
+2. Three gallery helpers stay open to clients on both chains by their register class ANYONE: _gallery_dm_full_json,
+   _gallery_map_backdrop, _gallery_npc_key (pure; not in K's ruling). Named only.
+
+## SERVER-VEIL 7 STOPS HERE, AT ITS CONTEXT LINE. LEFT, exactly:
+1. L (1): byte identity on the lane's records 30..239 per record, the 570 per record and at full size, and on the chain without
+   defaults; zero `author_name` (a scratch copy did: one ZERO key added); slices must each hold a record that hides a power.
+2. L (2): the medians after the cure at 64 and 570, and b76253a2a5's 570 roads left; the listing's measure.
+3. L (4): tests/security whole, tests/lint whole on the tip. K's byte identity on both chains (only K's direct and served arms ran).
