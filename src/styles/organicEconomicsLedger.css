@@ -49,3 +49,9 @@
 .lk-ledger-flow .lk-entry__parts { margin-left: 0.5em; color: var(--_ink-secondary); font-size: var(--lk-t4); }
 .lk-ledger-flow .lk-entry__desc p + p { margin-top: 0.25rem; }
 .lk-ledger-flow .lk-comma { display: inline; font-size: inherit; }
+
+/* No faux small capitals on this page (the chair's TELLS, 2026-12-05). Lora and Nunito carry no true small capitals, so
+   the kit's labels set in capitals and spaced out are capitals feigned at a small size. Here every such label is the
+   plain word as printed, bold, at the small size: the same words, no capitals the page did not write. */
+.lk-ledger-page :is(.lk-head__label, .lk-group, .lk-entry__label, .lk-word, .lk-entry__key, .lk-fields__label,
+  .lk-account__unit, .lk-schedule__th, .lk-roll__label, .lk-comma__label) { text-transform: none; letter-spacing: normal; }

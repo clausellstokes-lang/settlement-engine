@@ -56,10 +56,20 @@ import {
 export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/EconomicsGlance.jsx']);
 
 /**
- * The owner's choices as this page takes them, PENDING his word (each default is today's form): the account's total
- * ('none': the live tab prints none) and the transit key (DEVICE_CHOICES.transitKey, 'blue': today's words).
+ * The choices as this page takes them, from the one place (DEVICE_CHOICES, the chair's choices of 2026-12-05, vetoable by
+ * the owner): the account's total ('none': NO HUNDRED, the owner's "remove the 100% in economics"; the live tab prints none
+ * either) and the transit key ('dagger': "† re-exported transit goods" for "Blue = re-exported transit goods"). The heads
+ * are in sentence case and an entry's kind is a word in the margin by the devices' own defaults (headCase, accent).
  */
-export const LEDGER_CHOICES = Object.freeze({ total: 'none', transitKey: DEVICE_CHOICES.transitKey });
+export const LEDGER_CHOICES = Object.freeze({ total: DEVICE_CHOICES.total, transitKey: DEVICE_CHOICES.transitKey });
+
+/**
+ * The flows' filter words are real buttons (the house's Button), set as plain words: every inline mark of the primitive's
+ * box (its border, rounding, ground, size, weight, colour, padding) is unset here so the ledger's sheet draws them as words
+ * with a drawn underline (.lk-ledger-filter). A box round a word is a pill (the device counter).
+ */
+const AS_WORDS = Object.freeze({ border: undefined, borderRadius: undefined, padding: undefined, minHeight: undefined, fontSize: undefined,
+  fontWeight: undefined, fontFamily: undefined, color: undefined, boxShadow: undefined, transition: undefined });
 
 /** The two positions the page draws twice (a rung and its lenses), spelled once each, as the live tab spells them. */
 const FOOD_SECURITY_MOUNT = 'economics.foodSecurity';
@@ -179,7 +189,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
     <SectionFold head={`Economic Flows${f.flowCount.words}`} open={f.impairedCount > 0} pill={SECTION_HELP.supplyChains}>
       <p className="lk-ledger-filters">
         {f.filters.map((x) => (
-          <Button key={x.key} type="button" className="lk-ledger-filter" aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
+          <Button key={x.key} type="button" variant="ghost" className="lk-ledger-filter" style={AS_WORDS} aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
         ))}
       </p>
       {f.filtered.map((chain, i) => {
@@ -206,7 +216,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
           <Entry key={i} className="lk-ledger-flow" lines={lines}
             name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}{shown.label}{chain.needIcon && <span> {chain.needIcon}</span>}</>}
             word={chain.status !== '' ? (FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational) : null}
-            particulars={tokenCase(chain.needLabel)}>
+            kind={tokenCase(chain.needLabel)}>
             {notes.length > 0 ? notes : null}
           </Entry>
         );
@@ -218,7 +228,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
             const card = serviceCardShown(town, svc, serviceStateShown(svc.institutions, f.impairedHouses));
             return (
               <Entry key={i} className="lk-ledger-flow" name={svc.label}
-                particulars={<>Service{svc.exportable && <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span>}</>}
+                kind={<>Service{svc.exportable && <span> {card.exportStopped ? EXPORT_STOPPED_TAG : 'Export'}</span>}</>}
                 word={card.state === 'impaired' ? FLOW_STATUS_WORDS.impaired : '○ Operational'}
                 lines={[{ label: 'Via:', value: svc.institutions.map(institutionHouseLabel).join(' · ') }]}>
                 {svc.output}
@@ -325,7 +335,9 @@ export function EconomicsLedger({ economicState, settlement, narrativeNote, save
       {sh && (
         <>
           <SectionFold head={`Shadow Economy: ${sh.bmc}% of trade unrecorded`} open={sh.bmc >= 15}>
-            <FieldList rows={[{ label: 'Off-book', value: `${sh.bmc}%`, note: sh.dragDesc || null }]} />
+            {/* A LEVEL STATED ONCE (roadmap 6.4, the chair's choice): the share off the books is the head's; the live block's
+                second statement of it ("N%" over "Off-book") is not printed again here. */}
+            {sh.dragDesc && <p className="lk-ledger-line lk-i">{sh.dragDesc}</p>}
             {sh.crimChains.length > 0 && (
               <Roll label="Criminal supply chains" items={sh.crimChains.map((c) => `${tokenCase(humanizeToken(c.chainId))} · ${displayLabel('supplyChainStatus', c.status)}`)} />
             )}

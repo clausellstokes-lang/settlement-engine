@@ -43,8 +43,8 @@ import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galle
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
 import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
-import { economicsViewOf, isTransit } from '../../src/components/organic/proving/economicsView.js';
-import { TRANSIT_KEYS } from '../../src/design/organic/deviceChoices.js';
+import { economicsViewOf, isTransit, shadowOf } from '../../src/components/organic/proving/economicsView.js';
+import { TRANSIT_KEYS, sentenceCase } from '../../src/design/organic/deviceChoices.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
@@ -83,7 +83,44 @@ const PENDING = [
     waits: 'the chair\'s L2 (FOUNDATION-NOTES, "the chair\'s look"); counted against the live tab\'s own terrain ink below',
     apply: (live, rec, ledger) => { if (ledger.has('*')) live.set('*', (live.get('*') || 0) + ledger.get('*')); },
   },
+  {
+    what: 'the section heads in sentence case: "Income Sources" -> "Income sources", "Trade Profile" -> "Trade profile", "Food Security" -> "Food security", "Economic Flows (…)" -> "Economic flows (…)", "Shadow Economy: …" -> "Shadow economy: …", "Custom Supply Chains (…)" -> "Custom supply chains (…)", "Live Trade Flow" -> "Live trade flow"',
+    why: 'the device\'s head is spelled by DEVICE_CHOICES.headCase, the chair\'s choice "sentence" (roadmap 6.4); each capital that opens a later word is lowered, no other character moves',
+    waits: 'the owner\'s veto on wordings (roadmap 6.4, "sentence-case heads"); the list goes to him in the STATE',
+    apply: (live, rec, ledger, ctx) => {
+      for (const head of ctx.liveHeads) {
+        if (!LEDGER_HEADS.test(head)) continue;
+        const now = sentenceCase(head);
+        for (let i = 0; i < head.length; i++) if (head[i] !== now[i]) { live.set(head[i], live.get(head[i]) - 1); live.set(now[i], (live.get(now[i]) || 0) + 1); }
+      }
+    },
+  },
+  {
+    what: 'the transit key "Blue = re-exported transit goods" -> "† re-exported transit goods", and a "†" on each re-exported transit good',
+    why: 'the key\'s form is DEVICE_CHOICES.transitKey, the chair\'s choice "dagger" (roadmap 6.4): the goods are told apart by a mark, not by ink',
+    waits: 'the owner\'s veto on wordings (roadmap 6.4)',
+    apply: (live, rec, ledger) => {
+      if (!ledger.has('†')) return;
+      for (const ch of 'Blue=') live.set(ch, live.get(ch) - 1);
+      live.set('†', (live.get('†') || 0) + ledger.get('†'));
+    },
+  },
+  {
+    what: 'a level stated once: the Shadow Economy block\'s "N%" over "Off-book" (the head already says "N% of trade unrecorded")',
+    why: 'the chair\'s choice "a level stated once" (roadmap 6.4); the share is the head\'s and is not printed a second time inside the fold',
+    waits: 'the owner\'s veto on wordings (roadmap 6.4)',
+    apply: (live, rec, ledger, ctx) => {
+      const sh = shadowOf(rec);
+      if (!sh || (ctx.pin === 'visible' && !(sh.bmc >= 15))) return; // the live fold prints its body only while open
+      for (const ch of `${sh.bmc}%Off-book`) live.set(ch, live.get(ch) - 1);
+    },
+  },
 ];
+
+/** The heads the ledger spells by the head case (its SectionFolds); MarketPricesSection is the live component, drawn as is. */
+const LEDGER_HEADS = /^(Income Sources|Trade Profile|Food Security|Economic Flows|Shadow Economy|Custom Supply Chains|Live Trade Flow)/;
+/** The live Section primitive's heads: the title span in each fold's header button (src/components/new/Primitives.jsx). */
+const liveHeadsOf = (container) => [...container.querySelectorAll('button[aria-expanded] > span:first-child')].map((el) => el.textContent);
 
 const shim = () => {
   if (typeof window !== 'undefined' && !window.matchMedia) {
@@ -154,13 +191,14 @@ async function wordsOf(T, state) {
     const visible = chars(view.container, true);
     await openEverything(view.container);
     out[side] = { visible, all: chars(view.container, false), inked: side === 'live' ? terrainInked(view.container) : null,
+      heads: side === 'live' ? liveHeadsOf(view.container) : null,
       marks: [...view.container.querySelectorAll('.lk-mark')].filter((m) => m.textContent === '*').length };
     cleanup();
   }
   const faults = [];
   for (const pin of ['visible', 'all']) {
     const live = new Map(out.live[pin]);
-    for (const p of PENDING) p.apply(live, rec, out.ledger[pin]);
+    for (const p of PENDING) p.apply(live, rec, out.ledger[pin], { pin, liveHeads: out.live.heads });
     for (const d of differ(live, out.ledger[pin])) faults.push(`${pin}: ${d}`);
   }
   // L2: one "*" per import the live tab inks as the terrain's, and one in the key where there is any.
@@ -290,11 +328,11 @@ async function arithmeticOf(rec, props, voices) {
   await openEverything(view.container);
   const c = view.container;
   // The shares: Income Sources' figures, in order, are the record's.
-  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => td.closest('details')?.querySelector('summary')?.textContent === 'Income Sources').map((td) => td.textContent);
+  const shares = [...c.querySelectorAll('.lk-account__fig')].filter((td) => td.closest('details')?.querySelector('summary')?.textContent === 'Income sources').map((td) => td.textContent);
   const record = (rec.economicState?.incomeSources || []).map((src) => String(src.percentage));
   if (JSON.stringify(shares) !== JSON.stringify(record)) misses.push(`shares ${shares.join(',')} are not the record's ${record.join(',')}`);
   // The flows: the head's count and every filter word against the entries it shows.
-  const flows = [...c.querySelectorAll('details')].find((d) => /^Economic Flows/.test(d.querySelector('summary')?.textContent || ''));
+  const flows = [...c.querySelectorAll('details')].find((d) => /^Economic flows/.test(d.querySelector('summary')?.textContent || ''));
   if (flows) {
     const entries = () => [...flows.querySelectorAll('.lk-ledger-flow')];
     const wordOf = (e) => e.querySelector('.lk-word')?.textContent || null;
@@ -303,12 +341,12 @@ async function arithmeticOf(rec, props, voices) {
     const active = all.filter((e) => wordOf(e) && wordOf(e) !== 'Impaired').length;
     const head = flows.querySelector('summary h2').textContent;
     const want = active > 0 ? ` (${active} active${impaired > 0 ? ` · ${impaired} impaired` : ''})` : impaired > 0 ? ` (${impaired} impaired)` : '';
-    if (head !== `Economic Flows${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
+    if (head !== `Economic flows${want}`) misses.push(`flows head "${head}" over ${active} active, ${impaired} impaired`);
     for (const button of [...flows.querySelectorAll('.lk-ledger-filter')]) {
       const m = /^(.*) \((\d+)\)$/.exec(button.textContent);
       await act(async () => { fireEvent.click(button); });
       const shown = entries();
-      const services = shown.filter((e) => e.previousElementSibling?.classList.contains('lk-group') || e.querySelector('.lk-entry__parts')?.textContent.startsWith('Service')).length;
+      const services = shown.filter((e) => e.previousElementSibling?.classList.contains('lk-group') || e.querySelector('.lk-entry__key')?.textContent.startsWith('Service')).length;
       const n = /Services/.test(m[1]) ? services : /^All/.test(m[1]) ? shown.length : shown.length - (/^All/.test(m[1]) ? 0 : services);
       if (Number(m[2]) === n) continue;
       // KNOWN, the live tab's own (EconomicsTab :: EconomicFlowsSection): "✓ Productive (N)" counts the RUNNING cards
@@ -412,8 +450,34 @@ function devicesOf(root) {
   return [boxes, stripes, colours.size, pills, bars, [...sizes]];
 }
 
+/**
+ * THE TELLS the counter does not count (the chair's ruling TELLS, 2026-12-05, on the owner's "make sure to avoid and remove
+ * any of the tell tell signs of being constructed by AI"): emoji and pictographs (the "✦" mark of a custom endpoint is the
+ * owner's legend-backed data mark, kept by the icon sweep, and counted apart), an inline shadow or rounding (the "?" pill's
+ * painted circle, ruled by the owner, is counted apart), and the classes the ledger renders that its sheets set as feigned
+ * small capitals (capitals and spacing at the small size) without the ledger's sheet setting them back to the plain word.
+ */
+const SHEETS = ['src/styles/organicDevices.css', 'src/styles/organicEconomicsLedger.css'].map((f) => readFileSync(join(HERE, '..', '..', f), 'utf8'));
+const FEIGNED_CAPS = [...SHEETS[0].matchAll(/(\.lk-[a-z_-]+)\s*\{[^}]*text-transform:\s*uppercase/g)].map((m) => m[1].slice(1));
+const PLAIN_HERE = (/\.lk-ledger-page :is\(([^)]*)\)\s*\{\s*text-transform: none; letter-spacing: normal; \}/.exec(SHEETS[1])?.[1] || '').split(',').map((s) => s.trim().slice(1));
+function tellsOf(root) {
+  const text = root.textContent || '';
+  const pictographs = [...text].filter((ch) => /\p{Extended_Pictographic}/u.test(ch) && ch !== '✦').length;
+  const ruledMarks = [...text].filter((ch) => ch === '✦').length;
+  let rounded = 0; let shadowed = 0;
+  for (const el of root.querySelectorAll('*')) {
+    if (el.closest('.lk-pill')) continue;
+    const r = el.style?.borderRadius; const s = el.style?.boxShadow;
+    if (r && !/^0(px)?$/.test(r)) rounded++;
+    if (s && s !== 'none') shadowed++;
+  }
+  const feigned = FEIGNED_CAPS.filter((c) => root.querySelector(`.${c}`) && !PLAIN_HERE.includes(c));
+  return { pictographs, ruledMarks, rounded, shadowed, feigned };
+}
+
 describe('(d) THE COUNTER: the ledger\'s devices at or below the live Economics tab\'s record, per fixture town and state', () => {
   const now = {};
+  const tells = {};
   const record = JSON.parse(readFileSync(join(HERE, '..', 'design', 'dossierDeviceCeilings.base.json'), 'utf8'));
   beforeAll(async () => {
     shim();
@@ -426,6 +490,7 @@ describe('(d) THE COUNTER: the ledger\'s devices at or below the live Economics 
         const view = await mount(<EconomicsLedger settlement={rec} narrativeNote={null} saveId={null} {...props} />, rec, voices);
         await openEverything(view.container);
         now[`${t.seed} / ${state}`] = devicesOf(view.container);
+        tells[`${t.seed} / ${state}`] = tellsOf(view.container);
         cleanup();
       }
     }
@@ -441,6 +506,20 @@ describe('(d) THE COUNTER: the ledger\'s devices at or below the live Economics 
     console.log(`F2 COUNTER: ${JSON.stringify(now)}`);
     expect(Object.keys(now)).toHaveLength(4);
     expect(rose).toEqual([]);
+  });
+  test('THE TELLS: no box round an entry, no pill, no bar, no stripe, no pictograph, no shadow or rounding, no feigned small capitals', () => {
+    const left = [];
+    for (const [at, cell] of Object.entries(now)) {
+      const [town, state] = at.split(' / ');
+      const live = record[town][state].economics;
+      console.log(`F2 TELLS ${at}: boxes ${cell[0]} (live ${live[0]}), stripes ${cell[1]} (live ${live[1]}), pills ${cell[3]} (live ${live[3]}), bars ${cell[4]} (live ${live[4]}), sizes ${cell[5].length} (live ${live[5].length}); ${JSON.stringify(tells[at])}`);
+      ['boxes', 'stripes', 'stripe colours', 'pills', 'bars'].forEach((name, i) => { if (cell[i] !== 0) left.push(`${at}: ${name} ${cell[i]}`); });
+      const k = tells[at];
+      if (k.pictographs || k.rounded || k.shadowed || k.feigned.length) left.push(`${at}: ${JSON.stringify(k)}`);
+    }
+    // NON-VACUITY: the scan sees the kit's feigned capitals (the field list's label, the clerk's word) on the city's page.
+    expect(FEIGNED_CAPS).toEqual(expect.arrayContaining(['lk-fields__label', 'lk-word', 'lk-entry__key']));
+    expect(left).toEqual([]);
   });
 });
 

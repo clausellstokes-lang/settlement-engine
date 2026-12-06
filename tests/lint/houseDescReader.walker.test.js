@@ -140,6 +140,8 @@ const audienceOf = (span) => {
     'src/components/new/serviceComponents.jsx': { svc: [1, 'a service row'] },
     'src/components/new/tabs/DefenseTab.jsx': { ct: [1, 'a crime type'], i: [2, 'a force card\'s house: the presence test and the margin; the line prints through institutionDescShown'] },
     'src/components/new/tabs/EconomicsTab.jsx': { r: [1, 'a revenue row'] },
+    // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the live tab's classification for the same read).
+    'src/components/organic/proving/EconomicsLedger.jsx': { r: [1, 'a revenue row (EconomicsTab.jsx\'s read, in its proving twin)'] },
     'src/components/new/tabs/InstitutionsTab.jsx': { inst: [3, 'the reader\'s own fallback (no record) and the card\'s presence tests; the line prints through institutionDescShown'] },
     'src/components/new/tabs/ServicesTab.jsx': { svc: [2, 'a service row'] },
     'src/components/new/tabs/power/PowerStrata.jsx': { f: [3, 'a power'] },
