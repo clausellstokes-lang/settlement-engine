@@ -483,3 +483,30 @@ grant is stated is the chair's to rule (not built).
 
 ## Next (SERVER-VEIL 4, at its close)
 G built and pushed. F measured (no stop by bytes: first paint does not move), not built: the seat's context line.
+
+
+# SERVER-VEIL 5 (the seat that takes this branch over at 29705f56b8; HEAD at the take-over 29705f56b8, CONFIRMED: `git merge --ff-only` from 1f0a10cdb2 to the pushed tip, `git rev-parse HEAD`)
+
+The sections above stand as written. This seat's one unit is F (the fold's table, built as measured). Hours from `date -u`.
+
+## UNIT F, THE SERVED READ'S TIME: MEASURE FIRST (written 2026-12-06 18:58 UTC; CONFIRMED by execution)
+The lane's 240 records rebuilt (`sv5-birth-<i>` i < 200, tier `TIER_ORDER[i % 6]`, the dial and the infiltrated stress on odd
+i; `sv5-camp-<i>` i < 40, village..metropolis by i % 4, at the dial, run forward: events on three houses and on each hidden
+power, twelve ticks). The three LARGEST that hide a power (record and log, JSON characters), each written once to the whole
+chain at 29705f56b8 and read as anon by `get_gallery_dossier`: 3 warm reads, then the MEDIAN OF 25, per variant, the
+variants in turn on one chain by `create or replace` of `_gallery_fold_case` alone (the before twice, the literal twice,
+to read the drift).
+
+| record (chars) | before (298) | the literal (1,459) | the guard named below | before, again | literal, again |
+|---|---|---|---|---|---|
+| sv5-camp-15, metropolis (1,001,836) | 1148 ms | 1312.8 ms | 1229.4 ms | 1155.5 ms | 1211.8 ms |
+| sv5-camp-23, metropolis (928,475) | 981.1 | 923.9 | 1004.5 | 929.6 | 996.8 |
+| sv5-camp-22, city (751,900) | 860.2 | 784.1 | 784.4 | 831.6 | 811.6 |
+
+- THE LARGEST RECORD: at worst +14.4% (1148 -> 1312.8), at the repeat +4.9% (1155.5 -> 1211.8); the run-to-run drift of the
+  same variant is up to 8%. BELOW THE QUARTER LINE: NO STOP. Built as ruled (the plain literal, no guard).
+- THE GUARD MEASURED BESIDE IT (not built): a leaf is folded through the long table only if it holds a character outside
+  ASCII and the old built blocks (U+0080..U+017F, U+0370..U+04FF); a leaf inside them takes those blocks' 275 entries of the
+  table (the same answer); ASCII keeps its fast path.
+- The served row was identical across the five variants on all three records (the fold moves no answer on these records).
+- PLAUSIBLE: a heavy test run of a helper of this seat may have overlapped the last variants (the drift column reads it).
