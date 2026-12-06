@@ -153,6 +153,7 @@ MUTATED_FILES=(
   src/data/institutionDescVariants.js
   src/generators/servicesGenerator.js
   src/generators/npcGenerator.js
+  src/components/organic/samples/towns/thorp.ledger.json
 )
 if [ "${MUTATION_SWEEP_ALLOW_DIRTY:-}" != "1" ]; then
   dirty="$(git status --porcelain -- "${MUTATED_FILES[@]}" 2>/dev/null)"
@@ -1841,6 +1842,14 @@ check_caught "faults-watch/the holding cells hold pending trial only where a cou
 #      restored byte-identically => 18 passed.
 perl -0pi -e 's/fillAgreement\(effect\.stakes, \{ power: govFaction \}\)/fillAgreement(effect.stakes, { faction: govFaction })/' src/generators/npcGenerator.js
 check_caught "names/a crisis stake's verb takes its power's number" src/generators/npcGenerator.js "npx vitest run tests/data/powerNumberAgreement.test.js --no-file-parallelism" "NAMES-4: the secrets as generateCrimeLevel deals them (its own \`{has}\`), in both numbers, differ only by number, the right way round"
+
+# 143. THE F2 SAMPLE PAGES' FROZEN TOWNS NAME THEIR SEED (F2 SHOWN B2, the sixteenth chair's ruling of 2026-12-06). The thorp's
+#      frozen record (the one the F2 sample pages render the proving ledger from) is re-labelled with another seed, so a record
+#      no longer says which birth it froze; tests/design/organicLedgerTowns.test.jsx must red on the thorp's own test.
+#      Measured in this checkout (DOSSIER-LOOK 4, 2026-12-06): clean => 4 passed; planted => 1 red, 3 passed, title_matches=1;
+#      restored byte-identically => 4 passed.
+perl -0pi -e 's/"seed":"look-thorp"/"seed":"look-thorp-planted"/' src/components/organic/samples/towns/thorp.ledger.json
+check_caught "look-f2/a frozen sample town names the birth it froze" src/components/organic/samples/towns/thorp.ledger.json "npx vitest run tests/design/organicLedgerTowns.test.jsx --no-file-parallelism" "the thorp record exists, names its town and states, stays under its size bound, and still prints a page"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

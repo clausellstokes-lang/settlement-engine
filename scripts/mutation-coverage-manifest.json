@@ -713,6 +713,10 @@
     "tests/design/organicOrnament.test.js": {
       "kind": "uncovered"
     },
+    "tests/design/organicLedgerTowns.test.jsx": {
+      "kind": "mutation",
+      "label": "look-f2/a frozen sample town names the birth it froze"
+    },
     "tests/design/organicPosture.test.js": {
       "kind": "uncovered"
     },
