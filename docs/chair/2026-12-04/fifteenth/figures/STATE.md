@@ -4,6 +4,7 @@ The seat FIGURES 2 took the lane over at ecd1c64994d7 on 2026-12-05 (the predece
 executed in this seat; UNVERIFIED otherwise. Every gate below was read through `sh scripts/gate-tail.sh`.
 
 ## FIGURES 8: UNIT 6, PARTS 1-4 (`kind` MEASURED; THE GUARD'S ARM; THE GATES; THE PLANTS), from 5d927449cb on 2026-12-06 (opened 2026-12-06 21:17 UTC)
+**FIGURES UNIT 6 BUILT** (written 2026-12-06 23:13 UTC): parts 1-4 done; no code changed by this seat.
 HEAD taken: 5d927449cb6c (the lane's tip, FIGURES 7's STOP 6e-id), fast-forwarded from the local 71d10e28a8.
 
 ### Part 1, `kind` MEASURED (guarantee form; written 2026-12-06 21:23 UTC, before any change)
@@ -34,6 +35,56 @@ on this HEAD and on a4db7ce592, each the whole corpus; each row compared by name
 | plant #168: the reader map's `'power'` key written unquoted (`power: 'the printed share ...'`) | red, the arm names the line (`printedFigures.js: power: 'the printed share: ...'`); restored, sha256 equal | CONFIRMED |
 - The guard's own rule (its path, its allowed lines, its pattern) is unchanged. The map names its keys as quoted strings, which
   the pattern does not read as a write; the plant shows an unquoted key is read as one.
+
+### Part 3, THE GATES (each whole, each to its own file through `scripts/gate-tail.sh`; written 2026-12-06 23:13 UTC)
+| gate | this HEAD | the reds, by name | red on a4db7ce592 too? | word |
+|---|---|---|---|---|
+| `tests/security` | 184 files passed, 1 skipped; 2369 tests passed | none | | CONFIRMED |
+| `tests/components` | 1 file red, 2 tests | `dossierPhoneFloorAllViews.test.jsx`: "desktop is untouched ... DESKTOP_BASELINE" and "every line in every tab clears its floor ... at phone width" (the two phone-floor baselines) | yes, the same 2 | CONFIRMED |
+| every test file importing `printedFigures.js` (scan: `silentFamilyRenders`, `fractionalRosterPrints`, `ledgerLeakCriminalIncome`, `playersRowsCarryOnlyPrintedShare`, `printedFiguresOnPlayersPage`) | 5 files, 61 tests passed | none | | CONFIRMED |
+| `tests/domain` shard 1/4 | 2 files red | `townCartographyCalibration.test.js` (its drift arm); `worldFactRederive.test.js` ("A7 - THE GOLDENS CANNOT SEE ANY OF IT ...") | yes, the same count each | CONFIRMED |
+| `tests/domain` shard 2/4 | 1 file red | `personRenameReachesSentences.test.js` ("K12-S1: A NEW NAME THAT HOLDS THE OLD ONE ...") | yes, the same count | CONFIRMED |
+| `tests/domain` shard 3/4 | 3 files red, 8 tests | `editWorldFactResources.test.js` (2), `faithObservationFloorWf0.test.js` (2), `mergeLadderHeldKeys.test.js` (4) | yes, the same count each | CONFIRMED |
+| `tests/domain` shard 4/4 | 363 files passed | none | | CONFIRMED |
+| `npm run build` | built | none | | CONFIRMED |
+| `tests/build/vendorPdfLazy.test.js` (as the gate ran it, no `VERIFY_DIST`) | 41 passed, 14 skipped | none | | CONFIRMED |
+| the same with `VERIFY_DIST=1` (each tree on its own build) | 4 red | "the engine chunk still exists (lazy) and remains large"; the three first-paint budgets (raw, gzip, Brotli) | yes, the same 4 | CONFIRMED |
+- None of the red files imports `printedFigures.js`; each is red on the parent with the same count. The cause of each is not
+  this lane's and was not chased.
+- THE THREE FIRST-PAINT FIGURES, NAMED, NOT RE-RECORDED (each tree's own build): raw 1,217,051 on a4db7ce592 and 1,217,051 here;
+  gzip 389,127 and 389,131; Brotli 326,530 and 326,488. `printedFigures.js` rides the lazy `publicSafe` chunk, not first paint
+  (its reader strings are found there alone), so the raw figure does not move; the compressed figures' small moves are
+  PLAUSIBLY the chunk names' hashes. All three stand above their signed budgets on the parent as here.
+
+### Part 4, THE PLANTS FOR THE SWEEP (each planted, run, restored; sha256 of every planted file equal before and after)
+| plant | what | the run | result | word |
+|---|---|---|---|---|
+| #162 | `id` taken off `POWER_ROW_KEYS_READ` | `playersRowsCarryOnlyPrintedShare` "a key a DM's edit writes ..." | red ("the added power's stored id"); restored | CONFIRMED |
+| #163 | `kind` taken off `POWER_ROW_KEYS_READ` | the same arm | red ("the renamed power's kind"); restored | CONFIRMED |
+| #164 | the criminal row never withheld (`galleryVeil.js`'s and `veilWithheld.js`'s removers off) | `ledgerLeakCriminalIncome` whole | red, 12 of 24 tests; restored | CONFIRMED |
+| #165 | no record of a plant #165 on the lane (STATE or commits) | | the number is unused | CONFIRMED |
+| #166 | a kept key not as born (`desc` emptied in `rowsWithShares`) | `ledgerLeakCriminalIncome` whole | red, 6 of 24; restored | CONFIRMED |
+| #167 | a stored figure not returned (a point moved in `sharesOfPrinted`) | `printedFiguresOnPlayersPage` "where nothing is withheld ..." | red; restored | CONFIRMED |
+| #168 | the reader map's `'power'` key unquoted | the guard's arm (part 2) | red, the line named; restored | CONFIRMED |
+
+### PROOFS: the pages unmoved, parent against this HEAD
+The FIGURES render harness (`harness/`, its scratch variant with DM edits and campaigns), every players' tab (19), every fold
+opened, on three roads (the page at rest unstamped, stamped, and the opted-in full share), each tree run whole:
+| records | a4db7ce592 against this HEAD | word |
+|---|---|---|
+| births: 10 a size, six sizes, half under a forced stress of the faces table | every page's entries equal | CONFIRMED |
+| the same births as a DM has edited them (generated powers renamed with `storeKind`, a power added, given a share, renamed) | every page's entries equal | CONFIRMED |
+| campaign records (two campaigns, three members, six months, the criminal dial high) | every page's entries equal | CONFIRMED |
+| no page threw on either tree; the owner's records equal between trees | | CONFIRMED |
+- The faces (`kind`, `powerKindOf`, the faces row, the leaderless line) unmoved: part 1. The PDF files were not rendered here
+  (PLAUSIBLE: they read the same players' record).
+
+### What changed, file by file
+- This seat changed no source and no test. `docs/chair/2026-12-04/fifteenth/figures/STATE.md` alone.
+
+### THE NEXT STEP
+The chair: the comparison of `kind` against the tree before the number rule (by message); the server's twin copies the row's
+rule (in the final message). Nothing is owed on this lane by this seat.
 
 ## FIGURES 7: UNIT 6, PARTS 1-5 (THE KEYS A DM'S EDIT WRITES), from 71d10e28a8 on 2026-12-06 (opened 2026-12-06 20:24 UTC)
 **FIGURES STOP 6e-id** (written 2026-12-06 20:46 UTC). HEAD taken: 71d10e28a8 (the lane's tip, FIGURES 6's STOP). The id of a power the DM
