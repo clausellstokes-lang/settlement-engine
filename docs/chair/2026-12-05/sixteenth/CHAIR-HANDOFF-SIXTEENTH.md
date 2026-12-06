@@ -1101,3 +1101,30 @@ database, credentials, signings) is not moved by a deferral and is still announc
   session_01ACmDYZvKoDY4piQ5Rd21vw (finishing ONE VOICE). VEIL-CURE 2 session_01ACmDYYidpJZDHi1nkHRQ7z, to
   `lane/veil-cure-2-2026-12-06`. Not yet seated: SERVER-VEIL (cut from the join after its step 8), DOSSIER-LOOK 6
   (the section list by the rulings of W-36), a later security reader for VEIL-CURE 2 and SERVER-VEIL, the SHARE lane.
+
+### The seventh round, the price names read and the seed's promise measured (07:59 UTC on 2026-12-06)
+
+- **W-42 R7 STANDS** (READER CLOSE 7, `lane/reader-close-d-2026-12-06` at 95e124edbe; state file
+  `docs/chair/2026-12-04/fifteenth/reader-close/d/STATE.md`). The price names' cure at 1213e5b0db (code 7d944f5c44)
+  against the read that stood at 41ae15cb18, by rendering on the reader's own 156 births and 30 infiltrated ones,
+  every quote forced to move: the Market Prices section and the whole Economics panel differ on 0 of 936 pages, 0 of
+  312 in the ledger pass and 0 of 180 infiltrated pages; the gallery share, the party link and the owner's page print
+  the same section; no price row's name comes from a field the players' record should not carry (5,716 entries, each
+  one printed by the same page's trade list); the control on the pre-cure tree is live (30 of 39 and 31 of 39 pages
+  differ, in that section alone). ACCEPTED. One naming note, not a veil matter and the same at 41ae15cb18: a price
+  row prints "Precious metals" where the same tab's chip and the PDF print "Precious metal veins" (25 rows in 186
+  towns; the other 260 own-label rows print their chip's words). It stays on the owner's list as a wording; the
+  chair's recommendation is that the row keeps "Precious metals", because a price belongs to a good and a vein is a
+  deposit, and that the table's rule says so. The reader's own slip, said by it: one state commit made past the
+  configured hooks; the hook re-run over that diff matched no file. Noted; no fault of substance.
+- **W-43 THE SEED'S PROMISE, MEASURED** (a fact-finder on the release line, each claim with its path and line; the
+  URL parameters by search only; the PDF not read). The engine builds the same settlement from the same seed and
+  choices. Since the owner's change of 2026-12-02 (7bcc35f124, pull request 77) no control takes a seed and no page,
+  share card or export shows one; a new town draws a fresh seed. A visitor can see the promise kept in two places
+  only, the landing's and About's "Forge this exact town", which replay a seed built into the page. Seven lines on
+  visitor-facing pages speak of the seed: the Roadmap's "Same seed, same world, forever" (available now), the
+  landing, About twice, About's demonstration, the comparison, the dossier's drawer, and a Compendium line. RULED:
+  none of them is false, so none is a defect and no lane changes them. They go to the word wave of the About family
+  as one question for the owner's veto: where a page shows the promise kept the line stays; elsewhere it is weighed
+  like any other line. Sample 4 (Create) shows no seed field and no row of ideas: the field's removal is his own
+  decision of four days ago, and a thing not recommended is noise on a sample.
