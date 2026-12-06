@@ -1380,3 +1380,94 @@ background of what the text is in front of".
   the paragraph may say only what the card shows.
 - **ALL FIVE SAMPLES HAVE REPORTED THEIR FIRST CUT; the chair has looked at each and written its rulings.** Their
   second pass waits for the ground (the owner's pick of the wash's strength).
+
+### The eighth round, the wash re-cut and shown; four seats closed at their limits and four seated (09:26 UTC on 2026-12-06)
+
+- **W-63 THE WASH, RE-CUT BY THE CHAIR AND SHOWN TO THE OWNER.** The helper's boards were read. Three faults by the
+  chair's eye: the clearing too wide and lopsided (up to 340 px of bare paper beside the text on one side, 75 on
+  the other); stray blots inside the paper; on a 1,200 px page at 1440 the paper took the whole width. The helper
+  was at its context limit and reported the same faults, so the chair re-cut the outline itself in a copy
+  (`samples/wash2/` in the chair's scratch): four settings tried, the fourth kept (side band 185 to 215 px, slope
+  1.7, amplitude 1.25, two octaves, base frequency 0.0028; the helper's were 300 to 360, 2.0, 2.6, three, 0.0022).
+  On Terms at 1440 the clearing now stands 70 to 185 px from the text on either side and no blot was seen.
+  MEASURED ON THE FINAL OUTLINE (the helper's own measuring script, CONFIRMED): Terms at 1440 and at 390,
+  1,357,612 and 1,346,451 pixels read under every text, control and picture box, 0 off paper; the worst text
+  contrast 9.95 at both (today 3.42 and 3.27); the words' hash unchanged.
+- **A CORRECTION, THE CHAIR'S ERROR: "MUTED AS TODAY, 62 PERCENT" WAS WRONG.** The chair gave the helper 62 from
+  the first block of the stylesheet. No page uses that block's figure: every painted page carries a profile
+  (`src/config/pageBackgrounds.js :: SCRIM_PROFILES`, the default calm). Today's veil runs 98, 86, 70 on the calm
+  paintings (Terms, Privacy, Pricing, Account, the About family), 98, 88, 74 on the busy ones (the Library, the
+  Gallery) and 95, 72, 52 on the dark one (the Compendium), each from the top of the screen to its foot. The
+  boards shown to the owner carry A 50, B 62, C 70, with C labelled "as muted as today is at the foot of the
+  screen". The wrong label reached no one but the chair.
+- **SHOWN TO HIM:** three boards: Terms at desk width (today, A, B, C), the same on a phone, and the Gallery (a wide
+  working page on the busiest painting; the sample's first cut on the wash, beside today, desk and phone). THE
+  CHAIR'S PICK: B. HE WAS TOLD THREE LIMITS: on a wide working page at laptop width the painting shows as a strip
+  at each side and across the head; on a phone it can only be a band at the head, and the first line of text sits
+  about 90 px lower than today; the Gallery board uses the sample's first cut only to show the ground. DECISION 6
+  IS NOT AMENDED AGAIN UNTIL HE PICKS.
+- **STILL THE CHAIR'S TO SETTLE AFTER HIS PICK, AND NOT BLIND:** whether each painting keeps its own offset from
+  today's art direction (the dark painting stronger, the busy ones fainter). It is looked at on the Compendium's
+  and the Library's samples. The wash's costs as the helper measured them: about 990 bytes of compressed CSS a
+  page and no picture file; the wash must be its own layer (without that, 324 of 327 frames dropped under a
+  fourfold slowdown; with it 1 to 27 against today's 0 to 14); the outline scrolls with the page.
+- **W-64 VEIL-CURE 2 ACCEPTED AS BUILT (985bb55ee4).** Unit 1's stop is accepted: on the release's line a tie's text
+  on the players' record names no title that record withholds from its own people (328 records of its own seeds,
+  whole words, 0 in the person's own ties and 0 anywhere), because a pass already on that line and its SQL twin
+  serve a tie with a veiled end without its text. A guard is added
+  (`tests/security/tieTextNamesNoWithheldTitle.test.jsx`, with its plant). RULED: the pass keeps its width (a
+  narrower rule would rest on matching a title's words and would need a migration for no gain in safety); the
+  naming of the pass in the lane's files stands (it names what holds a guarantee, which the public code shows).
+  Unit 2: the sentence on hiding prints once on "Curate for visitors" and once in the map share editor's details;
+  left off the per-member toggles (one print a panel). What this means for the order of the release is told to
+  the owner in chat. It joins as step 8b.
+- **W-65 READER CLOSE 7, R6b: STANDS (2aab2d2542).** The description eye's second half, read by rendering on 72 of
+  its own births in four share states: 6,888 tab pages, 1,728 searches and 288 Table Views; a house whose
+  description the share hides prints its description, its page's line and its one-liner 0 times; a shown
+  description prints, 2,617 of 2,617; the owner's page and the page at rest do not differ between base and tip.
+  The seat closed at its limit. R11 (the houses' cure) and R5b pass to READER CLOSE 8, with R12 (the ties: the
+  guard of W-64 on the reader's own seeds, every road a tie's text prints on, and what the page prints where a
+  text is gone).
+- **W-66 THE LOOK.** Unit 4 ACCEPTED (143b8f1bc6): People's list takes its seven group labels in the city; the thorp
+  has one group and no list. RULED, for the next seat:
+  UNIT 5, ONE FORM FOR A LABEL: no colon after a capitals label anywhere on a look page (the measure: with a colon
+  about 230 labels, without about 400). "Connection" is the owner's own word and keeps the word; its colon goes
+  with the rest and is listed alone, first, for his veto.
+  UNIT 6, THE WORD IS GIVEN (he was shown the three repeats old beside new and has not objected): the standing row
+  drops the words the head prints; one row where Temperament and Disposition agree; a flow line drops the name of
+  its own card (built in the look's twin; the live tab is another lane's).
+  UNIT 7, THE LIST ON INSTITUTIONS: the live tab prints one group heading and sorts its houses by category, each
+  card printing its category word. Nothing new is printed in the body. The list and the phone's row take the
+  category words as the cards print them, each entry jumping to the first house of its run, where the tab holds
+  four or more categories and twelve or more houses (the city: ten categories, 73 houses; the thorp: none).
+  DOSSIER-LOOK 6 closed at its limit; DOSSIER-LOOK 7 is seated on the same branch (session_01ACmDYaNrVT41H2eoA1hghP).
+- **W-67 THE FOURTH JOIN, STEP 8 ACCEPTED (merge 8af568f3b9, state 17ed3c69f2).** The houses' cure is in: eight
+  conflicts of a criss-cross, each the three-way onto the lane's base merge; the export arm at zero, its cause
+  shown; five of the lane's seven power arms green on the join by the chronicle's client mask; the case file's two
+  stay red by ruling until the server pass. RULED on its finding (a joined reader of veil marks that no arm of
+  the census holds): the site is listed with the file arms that hold it, after a mutant hiding the call has been
+  shown to red one of them; if none reds, an arm is owed and the joiner stops. JOINER 5's close is read
+  (JOINER5-CLOSE.md): first paint 1,218,371 to 1,219,003 raw, 389,757 to 390,013 gzip, over the stored ceilings
+  at both joins; the D-4 births unmoved; 0 of 3,300 reader surfaces moved; named, nothing re-recorded.
+- **W-68 THE SITE'S DEFECTS.** A: eleven cures, two stops accepted (P4 is not a defect by the code; P8 does not
+  reproduce on the configured build); closed at its limit. B: five cures (the teaching cards out, P5, P13, P14,
+  P28); closed at its limit. C: thirteen built with P40 (the landing's Realm paragraph now tells what its card
+  shows; an existing test, red since the third join re-made the fixture, is re-grounded and green); P33 stops on
+  the owner's fact; P37 and section G's row do not reproduce; its closing proofs are still running. "P39" was B's
+  P26 under another number: seat A confirmed it and read its likely cause, and it goes to B's successor. SEATED:
+  SITE-DEFECTS A2 (session_01ACmDYYfpu6vmJzhi4TPnQN; P30 narrowed to titles, a description only for a page
+  reachable without an account, the bytes read first) and SITE-DEFECTS B2 (session_01ACmDYXstez7GyBuhWLhjV7; P26
+  first, then the rest of B). RULED on B's four lint reds: two shrink-only pins move down to the measured figure
+  by their own doors; the numerics baseline is re-read for moved and removed rows only; a register row is not
+  deleted to get green, the walker must see the sentence again.
+- **NEW ON THE OWNER'S LIST, FROM SEAT A'S READING:** Account's research row is headed "You're helping improve the
+  generator" beside a switch that is off by default; and the Privacy text calls research "on by default
+  (opt-out)" while the stored default is off. The text and the product disagree; which is right is his and his
+  reviewer's.
+- **THE MAKER'S NAME, FROM SEAT C'S READING:** a public name is either chosen or given by the system as an
+  adjective, a noun and three digits (migration 075). Decision 14 names the maker only where the name was chosen,
+  so the Gallery's wave must first find whether the record tells the two apart.
+- **SEATED OR CLOSED SINCE THE LAST ENTRY:** READER CLOSE 8 (session_01ACmDYapanwWJpxKCBKgdU2, branch
+  `lane/reader-close-e-2026-12-06`). Closed: VEIL-CURE 2, DOSSIER-LOOK 6, READER CLOSE 7, SITE-DEFECTS A and B,
+  JOINER 5. Working: JOINER 6 (step 8b, then part E), FIGURES 3, JOIN-DEBTS, ONE-NAME-LIVE (its cure is pushed at
+  ec172efbe3; its closing word is awaited), SITE-DEFECTS C.
