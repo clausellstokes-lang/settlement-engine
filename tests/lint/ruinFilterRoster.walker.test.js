@@ -568,7 +568,11 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // CLOSE 2's JOIN-1 (2026-12-05, the fifteenth chair's four cure branches merged): 118 -> 119, PDF-CURE AR-14b's
     // src/domain/display/chainHouses.js (a chain does not run through an abandoned house), COMPLIANT (liveInstitutions),
     // measured by this file's own scan on the joined tree (the 118 at 1c6a7ec6f plus that one, no other).
-    expect(readers.length).toBe(119);
+    // THE FOURTH JOIN's player-files merge (2026-12-06, 60f05058d1; lane JOIN-DEBTS, by the sixteenth chair's ruling): 119 -> 120,
+    // src/domain/display/playersFeedAtRest.js :: playersFeedAtRest's roster read (housesOf: the owner's houses, ruined or standing,
+    // for the withholding lookup), EXEMPT above (its row came with the lane at 4715add8d; the lane's base was already red on this
+    // pin, so its own gate could not see the move). Read from this arm's own failure message ("expected 120 to be 119").
+    expect(readers.length).toBe(120);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {
