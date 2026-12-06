@@ -127,36 +127,28 @@ three ways and the people; 10:22-10:32 the walks (216, 204, the control at 204);
 10:34 the books; 10:36 this file.
 THE CHAIR'S RULING (by message, read 10:40 UTC): R12 STANDS, accepted; (d) goes to the owner. R13 ordered before R5b.
 
-## R13, THE MIGRATIONS AHEAD OF THE CLIENT (205..216 on production with production's client, master 813e14228), 10:40-11:00 UTC
-Set-up (CONFIRMED): 001..204 are byte-identical on master and the join; 205..216 are additions (12 files). A worktree of
-813e14228, `npm ci` (the lock the same blob, f410f19479). My R11/R12 sample, served by the chain at 216 and at 204.
+## R13, THE MIGRATIONS AHEAD OF THE CLIENT (205..216 applied with production's client, master 813e14228), 10:40-11:00 UTC
+(Corrected at 10:56 UTC to the chair's rule-13 line, read at 10:54: this section says what the migrations guarantee once applied
+and what the release still needs; the particulars are in this seat's final message. Nothing earlier was rewritten.)
+Set-up (CONFIRMED): 001..204 are byte-identical on master and the join; 205..216 are additions (12 files); a worktree of
+813e14228 with its own install; my R11/R12 sample served by the chain at 216.
 (1) BY READING, measured on the chain's own catalogue (204 against 216): functions 421 -> 434 (1 dropped, 14 new, 147 changed:
 136 by their grants, 14 by their bodies, 2 comments), policies 79 -> 68 (14 dropped, 3 new, 1 changed), one new table, three
-changed, four new triggers. Against production's `src` and `supabase/functions` (202 RPC names, 42 tables):
-- the dropped function `claim_ai_request(uuid,text,integer)` is re-made with two defaulted arguments; production's edge call
-  names the first two through the service-role client: no break (by reading).
-- grants: 136 functions lose anon and authenticated (or public) execute; 7 of them are called by production's BROWSER code as
-  the signed-in user (the support queue's five, the account switch, the tuning market floors): a staff console that would be
-  refused. The release's client keeps five of those browser calls unchanged (for the chair). The other 23 flagged call sites
-  are edge functions; 31 edge entry points build their client with the service key: PLAUSIBLE unaffected.
-- the 14 dropped policies (the gallery's votes, reactions, comments, reports; the founder seat; a support update; three public
-  storage reads): production's `src` writes none of those tables directly (0 sites); the storage reads not traced (PLAUSIBLE).
-- the support insert policy now requires the writer's own id: production's feedback widget may insert with none (PLAUSIBLE).
-- the 212 column guard on settlements and saved maps refuses a page's payload that names a server-owned column: production's
-  save payloads not read (PLAUSIBLE risk). 210 makes the surveyor premium-only at once (a paid surface: the owner's).
-(2) BY RENDERING (CONFIRMED), production's client, 32 records (every record with a hidden house or a veiled face), the gallery
-share walked whole (592 tab pages, searches, Table View; the party link and the member page hand it the same record):
-| head | errors | "undefined" | hidden house names | hidden power names | tie texts, veiled end | withheld titles |
-|---|---|---|---|---|---|---|
-| 216 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 204 (live today) | 0 | 0 | 0 | 20 | 505 (32 pages) | 562 (32 pages) |
-13 short tabs at both heads are "No chronicle yet." (births with no events).
-(3) WHAT STAYS OPEN at 216 with production's client (records CONFIRMED): the files production's client cuts from the owner's
-record, which no migration reaches: the export (hidden house strings 961 in 24 of 24, tie texts 515, titles 391), the brief and
-the screen's players' side (959; 515; 391), the Player Book model (159; titles 163); the letter 0. The served record production's
-page holds still carries 549 hidden-house strings in 27 records (printed 0 on the pages walked). Only the release's client cures
-these (0 on R11 and R12). Stored text no migration re-makes (stamped prose, frozen snapshot copies): named, not measured.
-The particulars are in this seat's final message (rule 13).
+changed, four new triggers. Against production's `src` and `supabase/functions`:
+- `claim_ai_request` is re-made with two defaulted arguments; production's service-role call still resolves: no break.
+- BREAK (CONFIRMED by the catalogue, not executed): 7 functions that production's browser code calls as the signed-in user
+  become service-role only (the support queue's five, the account switch, the tuning market floors). The release's client keeps
+  five of those browser calls unchanged (for the chair). The flagged edge-function calls use service-role clients (PLAUSIBLE).
+- Dropped write policies: production writes none of those tables directly. PLAUSIBLE risks, not read through: a signed-out
+  feedback insert (the policy now needs the writer's id); a save payload naming a server-owned column (212's guard); storage
+  reads of others' images (the public-read policies go); 210 makes the surveyor premium-only at once (a paid surface).
+(2) ONCE APPLIED, BY RENDERING (CONFIRMED): production's client on the chain at 216, 32 records (every one with a hidden house or
+a veiled face), the gallery share walked whole (592 tab pages, searches, Table View; the party link and the member page hand it
+the same record): every tab renders, 0 errors, 0 "undefined"; a hidden house's or power's name, a tie's text with a veiled end
+and a withheld title print 0 times. (The 13 short tabs are "No chronicle yet.", births with no events.)
+(3) WHAT THE RELEASE STILL NEEDS: the files a client cuts from the owner's record (the export, the brief, the screen's players'
+side, the Player Book) are reached by no migration; the release's client cures them (0 on R11 and R12). The houses' cure of
+R11 is client-side too. Stored text no migration re-makes (stamped prose, frozen snapshot copies): named, not measured.
 
 ## The word on R13: 216 closes the page's three leaks for production's client with no page break; staff browser calls break;
 ## the files stay open until the release's client ships.
