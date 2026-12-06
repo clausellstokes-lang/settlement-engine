@@ -117,6 +117,7 @@ MUTATED_FILES=(
   src/components/gallery/mapShareSnapshot.js
   src/components/map/MapShareEditorOverlay.jsx
   src/components/gallery/CampaignStatePanel.jsx
+  src/components/gallery/WorldSectionToggles.jsx
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1916,6 +1917,14 @@ check_caught "share/the snapshot a map share makes prints a member's name where 
 #      chips by the ruling, the planted one-end and no-end chips); restored byte-identically => 4 passed.
 perl -0pi -e 's/title=\{channelTitle\(c, held\)\}/title={`\$\{human(c?.type)\}: \$\{c?.from\} to \$\{c?.to\}`}/' src/components/gallery/CampaignStatePanel.jsx
 check_caught "share/the living-world panel of a map share prints a name where the page holds one, and never a save id" src/components/gallery/CampaignStatePanel.jsx "npx vitest run tests/security/campaignPanelPrintsNoSaveId.test.jsx --no-file-parallelism" "NO SECTION PRINTS A SAVE ID: the party road and the gallery road (its header tabs pressed), on the snapshot as the editor makes it and as a row stored before the cure holds it"
+
+# 161. EVERY SNAPSHOT THE MAP SHARE EDITOR CAN MAKE IS STORED (SHARE 2, the sixteenth chair's seat, unit B). The
+#      chronicle's row is put back into the sections the editor offers; tests/security/mapShareStoredSections.test.jsx
+#      (the twin pin: every offered key is stored by the chain's own check) must red. Measured in this checkout (SHARE 2,
+#      2026-12-06): clean => 5 passed; planted => 4 red (at publish, at save, the persisted list, the twin pin);
+#      restored byte-identically => 5 passed.
+perl -0pi -e 's/(  \[\x27worldClock\x27, \x27World clock\x27, [^\n]*\n)/$1  [\x27chronicle\x27, \x27Chronicle\x27, \x27The headline log of what happened each tick across the realm.\x27],\n/' src/components/gallery/WorldSectionToggles.jsx
+check_caught "share/every snapshot the map share editor can make is stored, at publish and at save" src/components/gallery/WorldSectionToggles.jsx "npx vitest run tests/security/mapShareStoredSections.test.jsx --no-file-parallelism" "THE TWIN PIN: every key the editor offers and every key the client admits is stored by the chain's own check, a snapshot holding that section alone"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

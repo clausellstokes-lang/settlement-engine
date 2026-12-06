@@ -43,6 +43,7 @@ vi.mock('../../src/lib/mapThumb.js', () => ({ captureMapThumb: async () => null,
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { foldCase } from '../../src/domain/display/publicSafe.js';
 import { CAMPAIGNS, campaignOf, isRec, listOf, wholeWord, withheldOf } from './mapShareSeeds.js';
+import { mapShareWorldSnapshot } from '../../src/components/gallery/mapShareSnapshot.js';
 import MapShareEditorOverlay from '../../src/components/map/MapShareEditorOverlay.jsx';
 
 afterEach(() => { cleanup(); });
@@ -65,21 +66,30 @@ function* stringsOf(v, path) {
 /** A field where a name belongs (a field the page prints as a town's name or in a sentence). */
 const NAME_FIELD = /(^|\.)(targetName|coalitionNames\[\]|buyerName|winnerName|affectedSettlementNames\[\]|realmArcLines\[\]|headline|summary)$|^warNetwork\.dispositions\[\]\.name$|^realmArcSummary$/;
 
-/** @type {Array<{ label: string, campaign: any, saves: any[], bag: any }>} */
+/**
+ * Every section the snapshot maker can make, the chronicle included. Since SHARE 2 the editor offers four (the server
+ * stores no chronicle); the maker's chronicle (`mapShareSnapshot.js`, read through the players' feed) is the client half
+ * a later lane serves, so this file reads it on the maker's own five-section snapshot, over the editor's member view.
+ */
+const ALL_FIVE = Object.freeze({ worldClock: true, chronicle: true, pantheon: true, warNetwork: true, dashboard: true });
+const makerOf = ({ campaign, saves }) => mapShareWorldSnapshot(campaign.worldState, campaign.regionalGraph,
+  saves.map((s) => ({ id: s.id, name: s.name, tier: s.tier, settlement: s.settlement })), ALL_FIVE);
+
+/** @type {Array<{ label: string, campaign: any, saves: any[], bag: any, full: any }>} */
 const RUNS = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const spec of CAMPAIGNS) { // seed-loop: collected
     const run = campaignOf(spec);
-    RUNS.push({ label: run.campaign.name, ...run, bag: await publishedBy(run) });
+    RUNS.push({ label: run.campaign.name, ...run, bag: await publishedBy(run), full: makerOf(run) });
   }
 }, 900000);
 
 describe('the snapshot a map share makes tells nothing its members\' players\' pages withhold', () => {
   test('AS THE EDITOR MAKES IT: no section names a hidden power, a hidden house or a withheld title, and no name field prints a save id', () => {
     const faults = [];
-    for (const { label, saves, bag } of RUNS) {
-      const all = [...stringsOf(bag.worldSnapshot, ''), ['realmArcSummary', bag.realmArcSummary || '']];
+    for (const { label, saves, bag, full } of RUNS) {
+      const all = [...stringsOf(bag.worldSnapshot, ''), ...stringsOf(full, ''), ['realmArcSummary', bag.realmArcSummary || '']];
       const withheld = saves.map((s) => withheldOf(s.settlement));
       const ids = saves.map((s) => s.id);
       for (const [path, text] of all) {
@@ -97,10 +107,11 @@ describe('the snapshot a map share makes tells nothing its members\' players\' p
   test('NOT VACUOUS: each campaign hides a power, a house and a title; every section and the digest are written; the name fields are filled', () => {
     const seen = { sieges: 0, tradeWars: 0, dispositions: 0, pantheon: 0, chronicle: 0, arcs: 0, digest: 0, nameFields: 0 };
     const hides = [];
-    for (const { label, saves, bag } of RUNS) {
+    for (const { label, saves, bag, full } of RUNS) {
       const w = saves.map((s) => withheldOf(s.settlement));
       hides.push(`${label}: ${[w.some((x) => x.powers.length), w.some((x) => x.houses.length), w.some((x) => x.titles.length)].join(' ')}`);
-      const snap = bag.worldSnapshot;
+      expect(Object.keys(bag.worldSnapshot).filter((k) => !/schemaVersion/i.test(k)).sort()).toEqual(['dashboard', 'pantheon', 'warNetwork', 'worldClock']);
+      const snap = full;
       expect(Object.keys(snap).filter((k) => !/schemaVersion/i.test(k)).sort()).toEqual(['chronicle', 'dashboard', 'pantheon', 'warNetwork', 'worldClock']);
       seen.sieges += snap.warNetwork.sieges.length; seen.tradeWars += snap.warNetwork.tradeWars.length; seen.dispositions += snap.warNetwork.dispositions.length;
       seen.pantheon += snap.pantheon.length; seen.chronicle += snap.chronicle.length; seen.arcs += snap.dashboard.realmArcLines.length;
@@ -111,7 +122,7 @@ describe('the snapshot a map share makes tells nothing its members\' players\' p
     expect(Object.entries(seen).filter(([, n]) => n === 0)).toEqual([]);
   });
 
-  test('PLANTED: a chronicle line naming each hidden power (in another letter case too) and each hidden house reaches the snapshot the editor publishes as none of them', async () => {
+  test('PLANTED: a chronicle line naming each hidden power (in another letter case too) and each hidden house reaches neither the snapshot the editor publishes nor the maker\'s chronicle as any of them', async () => {
     const { campaign, saves, label } = RUNS[0];
     const withheld = saves.map((s) => withheldOf(s.settlement));
     const powers = [...new Set(withheld.flatMap((w) => w.powers))];
@@ -119,8 +130,11 @@ describe('the snapshot a map share makes tells nothing its members\' players\' p
     const lines = [...powers.map((n) => `${n} buys favour at the fairs.`), ...powers.map((n) => `${n.toUpperCase()} WINS THE TOLL.`), ...houses.map((n) => `Word spreads of the ${n} at the river gate.`)];
     const tick = Number(campaign.worldState.tick) || 1;
     const pulseHistory = [...listOf(campaign.worldState.pulseHistory), ...lines.map((headline, k) => ({ tick: tick + 1 + k, selectedOutcomes: [{ id: `planted.${k}`, applyMode: 'auto', headline, summary: '', targetSaveId: saves[2].id }] }))];
-    const bag = await publishedBy({ campaign: { ...campaign, worldState: { ...campaign.worldState, pulseHistory } }, saves });
-    const text = JSON.stringify(bag.worldSnapshot);
+    const planted = { campaign: { ...campaign, worldState: { ...campaign.worldState, pulseHistory } }, saves };
+    const bag = await publishedBy(planted);
+    const full = makerOf(planted);
+    expect(full.chronicle.flatMap((slot) => slot.headlines).length).toBeGreaterThanOrEqual(2 * powers.length);
+    const text = JSON.stringify([bag.worldSnapshot, full]);
     const named = [...powers.filter((n) => foldCase(text).includes(foldCase(n))), ...houses.filter((n) => wholeWord(n, 'u').test(text))];
     expect([powers.length > 0, houses.length > 0, label]).toEqual([true, true, label]);
     expect(named).toEqual([]);
@@ -129,7 +143,7 @@ describe('the snapshot a map share makes tells nothing its members\' players\' p
   test('CONTROL: a member\'s name prints where its id is held (each siege\'s target, each trade war\'s buyer and winner, each disposition)', () => {
     const wrong = [];
     let pairs = 0;
-    for (const { label, saves, bag } of RUNS) {
+    for (const { label, saves, bag } of RUNS) { // the editor's own snapshot
       const nameOf = new Map(saves.map((s) => [s.id, s.name]));
       const net = bag.worldSnapshot.warNetwork;
       const check = (id, name) => { if (!nameOf.has(id)) return; pairs += 1; if (name !== nameOf.get(id)) wrong.push(`${label}: ${id} printed as "${name}"`); };
