@@ -27,6 +27,14 @@ on this HEAD and on a4db7ce592, each the whole corpus; each row compared by name
   key every number leaves but the share, on the parent and here alike. A comparison against the tree before the number rule,
   and what it would take to change it, went to the chair by message (the guard's own rule is not this seat's to change).
 
+### Part 2, THE GUARD'S ARM (written 2026-12-06 21:31 UTC)
+| proof | result | word |
+|---|---|---|
+| `printedFiguresOnPlayersPage` "nothing on the players' path writes a share or a band word outside the helper", this HEAD | green (1 passed) | CONFIRMED |
+| plant #168: the reader map's `'power'` key written unquoted (`power: 'the printed share ...'`) | red, the arm names the line (`printedFigures.js: power: 'the printed share: ...'`); restored, sha256 equal | CONFIRMED |
+- The guard's own rule (its path, its allowed lines, its pattern) is unchanged. The map names its keys as quoted strings, which
+  the pattern does not read as a write; the plant shows an unquoted key is read as one.
+
 ## FIGURES 7: UNIT 6, PARTS 1-5 (THE KEYS A DM'S EDIT WRITES), from 71d10e28a8 on 2026-12-06 (opened 2026-12-06 20:24 UTC)
 **FIGURES STOP 6e-id** (written 2026-12-06 20:46 UTC). HEAD taken: 71d10e28a8 (the lane's tip, FIGURES 6's STOP). The id of a power the DM
 adds has a players' reader, so by the rule it STAYS by name; what it holds after a rename went to the chair by message, and no
