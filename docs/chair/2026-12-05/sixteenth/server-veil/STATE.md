@@ -81,5 +81,49 @@ thirteenth of the release), applied nowhere but this tree's local PGlite chain; 
 - NOT TOUCHED, named: LL-7's economy sweep and LL-11's roles read hidden house names any case, whole words, with no
   reading of a shown longer name; on these seeds they move nothing either (the 240 records above).
 
+## LATER COMMITS (same guarantees)
+- 3683a70af..: \`closeHead214\` PRESENCE re-pointed (the commit after 3683a70af: the sanitizer's net-current definer is 217, pinned line by line
+  to 214's body but for the two root changes; 12 of 12). 134606fe2: unit 4's page cure re-shaped so no line the
+  prose-numerics baseline keys moves, and two negatives anchored (\`proseNumerics\`, \`negativeAssertionAnchor\` green;
+  three plants red). ac085bfc6: the log's public names drop the hidden ones by a set difference, so
+  \`powerKindNameReads\`'s listed count for \`publicSafe.js\` holds at 2.
+
+## PROOFS (CONFIRMED unless marked; written 2026-12-06 12:27 UTC)
+| proof | result |
+|---|---|
+| unit 1 | served-road scan 21 of 21 green at 6a1029bdb3; plants: 216's log mask out reds 5, 214's root mask out reds 1 |
+| unit 2 | chain test red 6 of 7 on the parent 8de420015, green 7 of 7; History-tab file red 2 of 3 on the served road, green 3 of 3; 6 plants red |
+| unit 4 | page test red 2 of 4 on the parent, green 4 of 4; the chain test's unit 4 arm and twin arm; 5 plants red |
+| unit 5 | constructed arm red on the parent, green; control green on both; 1 plant red |
+| 217 read back from the chain (216 head vs 217 head, md5 of prosrc) | added: \`_gallery_fold_case\` 1e636936, \`_gallery_mask_text\` 0c554747 (ACL owner only); moved: \`_gallery_hidden_power_names\` cb8a310f -> 49a2c34b, \`_gallery_mask_strings\` 0012ecd5 -> e4b197f5, \`_gallery_public_chronicle_json\` 79d2e10a -> 0b59c1cc, \`_gallery_sanitize_public_json\` 359dc047 -> e694b797; every ACL unchanged; nothing else of 423 functions moved |
+| the record served, before and after | 240 served players' records at rest (200 births, 40 campaigns; 102 + 11 hide nothing, 118 hide a house, 30 a power), parent 8de420015 vs the cure (55b1cd4b3..d4ca4d9a5): byte-identical 240 of 240. So the players' page, built from that record, moves on no tab on these seeds (PLAUSIBLE for the page: renders not run; the one render-side change, PowerStrata, acts only on a row with no figure, which no birth carries) |
+| the owner's faces | PLAUSIBLE, not executed: the owner's tabs read the owner's record, which no change here touches; PowerStrata's cure acts only on a row with no figure |
+| tests/security whole (3683a70af) | 2,591: 2,589 passed, 1 skipped, 1 red, \`closeHead214\` PRESENCE (mine: cured the commit after 3683a70af, 12 of 12). The case file's 2 by-ruling reds: GREEN |
+| tests/lint whole (closeHead fix) | 3,473: 26 red = the join's 22 by name (proseComposed A0b 1, proseCorpusBytes 2, siteCoherence C1 1, sovereigntyLighting 1, proseWiringCensus 9, tuningRegister 2, writerReach 1, mutationCoverageManifest TOTALITY 1 (figures' two files only), ruinFilterRoster 1, observedShapeReaders 3) + 4 mine: proseNumerics 3 and negativeAssertionAnchor 1, both cured in 134606fe2 (green there). \`ledgerCitationIntegrity\` fails to load (no ledger ref here; a setup fact) |
+| observedShapeReaders at the tip vs 6a1029bdb3 | SHRINK-ONLY: parent stale 4 (the join's), tip stale 4 + violations 1: NEW \`name on factions\` in \`src/domain/display/publicSafe.js\` (2 reads: unit 4's \`faction ?? name\`); A1/A7 reads 2193 -> 2195, identities 1551 -> 1552. FOR THE CHAIR, below |
+| governing suites outside security and lint (135 files naming a changed module, 134606fe2) | 2,358: 7 red: the join's 4 by name (dossierPhoneFloorAllViews 2, pdfCureIncomeMixServed 2); \`phoneChromeFloor.census\` 1, red identically at 6a1029bdb3 (floored +1 on five routes: the join's, not on its step-6 list); \`powerKindNameReads\` 2, mine, cured in ac085bfc6 |
+| tests/ops rehearsal, tests/docs freshness | 30 of 30 |
+| typecheck ratchet, strict domain, eslint on touched files | 167 = ceiling; 1113 = ceiling; clean |
+
+## STORED FIGURES THAT MOVE, NAMED (none re-recorded)
+| figure | old -> new | cause |
+|---|---|---|
+| the sanitizer's md5 at the chain head | 359dc047 -> e694b797 | 217 re-states it. logMask's pin reads 216 itself (its head boot moved to 216, as 216 moved partyLiveVersion's to 215) and holds 359dc047 there |
+| observed-shape readers register | identities 1551 -> 1552, reads 2193 -> 2195; one NEW row \`publicSafe.js / name on factions\` 2 | unit 4's twin reads the old shape's key, which no current writer writes. The walker forbids a new identity; nothing re-frozen |
+| the estate's file count (sovereignty census, already red) | 4,085 -> 4,087 at 6a1029bdb3 vs the tip | this lane's new files |
+| first-paint bytes | not measured (no build run); \`publicSafe.js\` gains the fold table's derivation and the text mask (PLAUSIBLE: a few hundred bytes raw) |
+
+## FOR THE CHAIR
+1. UNIT 4 against the observed-shape walker: the brief's cure (\`faction ?? name\`, client and SQL) is a read of a key no
+   current writer writes, and the walker reds it as a NEW identity. Choices: (a) the owner signs the register's growth
+   (one row, \`publicSafe.js / name on factions\` 2); (b) read the name through \`factionRefs.js ::
+   factionDisplayNameOf\` (the estate's alias reader; it trims and turns a number to text, so 217's twin would change to
+   that rule); (c) take unit 4's twin out (the page side stands alone). Built as the brief said; no reading of it routed
+   around the walker.
+2. Units 2 and 4's server passes share 217 and one SQL helper, so they are one commit (55b1cd4b3) with unit 4's page
+   side in its own (6f14f4018, 134606fe2); a drop of either rewrites 217.
+3. The fold's blocks (Latin, Greek, Cyrillic): a letter outside them matches in its own case only (named limit).
+
 ## Next
-Whole directories at the tip; then unit 3 when the chair names the join's tip after step 9.
+Unit 3 when the chair names the join's tip after step 9 (merge it plainly, read the figures lane's state as joined,
+build unit 3's pass into 217).
