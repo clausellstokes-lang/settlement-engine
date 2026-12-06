@@ -100,7 +100,7 @@ paint moves 0 B raw; gzip −5 / Brotli +62 are hash entropy only. The first-pai
 The item-1 cure changes nothing a pressed-at-once slow line shows (ink never rises at fast 3G or 1.5 Mbps;
 see item 3). L's patch stays saved; the rule stays 60 of 60.
 
-## Item 6 — SCRUB BUILT 131784c3 (the code tip; this file rides on top of it)
+## Item 6 — SCRUB BUILT 131784c3 (superseded: the code tip is now 8fabcf34, see the cover guarantee)
 For the owner, what a visitor sees behind the "Forging…" card on the tip, cold unless named (all measured here):
 | line | what a visitor sees |
 |---|---|
@@ -116,5 +116,43 @@ Open for the chair: item 2 (the tip fails the CPU rule on fps, −2.9 at 4x and 
 the 25 Mbps frozen first frame; the ~30 Hz tail (7 of 90 runs on P vs 18 of 90 on the cure). The asset stays the
 owner's (20,715,193 B; any re-encode breaks its C2PA manifest).
 
+## The chair's ruling "BISECT FIRST" (received 2026-12-06 03:35 UTC) — the bisect (CONFIRMED)
+Interleaved, warm, CPU 4x, 60 runs a build, same harness. Mode = the first second's frame-callback interval:
+~33 ms (every other display refresh, "~30 Hz") or ~17 ms ("~40 Hz").
+| pair | fps med | ~30 Hz runs (halves) | fast-mode med (halves) | stall med / p90 | spread |
+|---|---|---|---|---|---|
+| after e106cc2d vs tip (item 2) | 40.1 vs 37.2 | 21 (8/13) vs 24 (12/12) | 42.2 (41.8/44.0) vs 39.9 (38.9/41.0) | 91/300 vs 98/325 | 67 |
+| (a) P 5b8e1eb3 vs tip 131784c3 | 39.3 vs 39.0 | 11 (7/4) vs 13 (3/10) | 40.3 (40.5/40.0) vs 39.8 (39.4/40.9) | 56/217 vs 71/259 | 11 |
+| (c) after vs P | 38.2 vs 38.7 | 20 (7/13) vs 19 (8/11) | 39.2 (39.4/39.0) vs 39.5 (39.7/39.5) | 85/269 vs 64/266 | 29 |
+- The cure is NEUTRAL on fps (−0.3; mix 11 vs 13, inside one build's halves, which differ by up to 7).
+- P is NEUTRAL against after (+0.5). Neither half of the bisect reproduces item 2's −2.9: the same "after" build's
+  fast-mode median was 42.2 in one session and 39.2 in another, so a ~3 fps swing arises between sessions even when
+  interleaved. 17 vs 20 (by fps) or 21 vs 24 (by interval) of 60 is inside what two halves of one build differ by.
+- What the cure DOES cost (CONFIRMED): the hand-over, not the scrub. The longest stall falls in the first 400 ms after
+  the film appears; worst gap there med 53 ms (P) vs 71 ms (tip); after 400 ms both 50 ms. Under the rule's letter
+  against P's narrow spread (11 ms) the stall median (+15) and p90 (+42) fail; against after (item 2) they pass.
+- (d) What clocks a frame: the scrub loop runs on requestAnimationFrame (the display refresh) and only sets
+  playbackRate / play / an occasional seek; the video's own media clock advances the frames and the compositor
+  presents one per refresh or one per two (the frame callback measures that). A run's mode is fixed in its first
+  second; neither the first-frame time (loadeddata 280–355 ms in both modes), the playback rate (4.2–4.6 in both)
+  nor seeks (0) separate the modes; slow-mode runs show their first frame ~100 ms later (668–731 vs 585–648 ms).
+  PLAUSIBLE: the browser's video renderer picks a two-refresh cadence when the first frames arrive late under CPU load.
+
+## The cover guarantee (8fabcf34) — built red-first, re-measured (CONFIRMED)
+One condition at the cover step: a frame covers the stills only when the video is not seeking and its time is
+within one chase SNAP (the chase's existing 1.5 s line) of the place reached; a landed seek can now cover. The new
+test reds on 131784c3; mutants without the seeking check and without the seeked trigger each red.
+| line (30 cold runs) | before (131784c3): film covers the stills | after (8fabcf34) |
+|---|---|---|
+| 25 Mbps at once | 22/30, its first frame frozen from ~6.6 s | 0/30, stills to the end, no blank |
+| 25 Mbps 8 s think | 18/30, likewise | 0/30, stills to the end, no blank |
+| 10 Mbps at once | 0/30 | 0/30 |
+| fast, cold | 30/30 from 501 ms, moving, 42.0 fps, stall 51/81 | 30/30 from 483 ms, moving, 42.0 fps, stall 50/67 |
+Gates on 8fabcf34, whole, one at a time (2026-12-06 04:41–05:12 UTC): tests/components 3584/3584 exit 0;
+tests/lint 11 red, IDENTICAL by name to base; VERIFY_DIST=1 tests/build 13 red, IDENTICAL by name to base.
+First paint: static closure 1,216,562 B = base (0 B raw); gzip 388,887 (base 388,885), Brotli 326,336 (base
+326,422): hash strings only. Chunks: ProgressJourneyOverlay 4,823 / 2,163 gz (base 3,690 / 1,774), PipelineReveal
+3,504 / 1,836, JourneyFilm 2,902 / 1,367. Entry index.js 486,859 B raw = base.
+
 ## Next
-Item 6: the report (SCRUB BUILT), below; the chair's rulings on item 2 (the tip fails the CPU rule on fps).
+For the chair: whether the hand-over stall (+15 ms median, +42 ms p90 against P, in the first 400 ms only) stands.
