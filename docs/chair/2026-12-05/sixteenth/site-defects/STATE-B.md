@@ -98,3 +98,88 @@ THE FOUR BRANCH-ONLY LINT REDS. Each is a shrink-only register that this lane's 
 ## Next
 
 The next seat takes P17, then P26, P25, P29, P31, P16, P21, P22 and G, in that order (the reproduced ones first). This seat's branch is pushed with the five built defects above.
+
+---
+
+# SITE-DEFECTS B2 (the second seat on this lane), from 1b927bd29a
+
+Written Sun Dec  6 11:02:32 UTC 2026 (from `date -u`). Took over at 1b927bd29a; the first seat's scratch was lost and everything below was measured again here. Same method as above: Chromium driven by Playwright against a production build of each state served by `vite preview` on localhost (signed in through the e2e mock-auth seam, which the production build honours when no hosted project is configured), every request that was not localhost aborted, pictures in this seat's scratch folder only. CONFIRMED means executed here. The list, in the chair's order: P26, P17, P25, P29, P31, P16, P21, P22, then section G.
+
+## The defects built by this seat
+
+| No. | Reproduced (route, state, width) | Red on the parent | Green | Plant (red, restored, sha256 checked) | Pictures looked at | Commit |
+|---|---|---|---|---|---|---|
+| P26 | CONFIRMED: `/no-such-page` and `/nowhere?x=1`, signed out, 1440 and 390: lands on /create (and /create?x=1), no element of role alert | `tests/components/notFoundNotice.test.jsx`, new arm "THE COLD LOAD": the hook under a `<Suspense>` beside a lazy view, App's rewrite effect outside the boundary, a fresh module graph; red (no miss after the view arrived). Its CONTROL arm (the same order, nothing to suspend on) is green on the parent: THE CAUSE IS PROVED, it is the suspension | yes | the module's boot read of the address removed: red | after, 1440 and 390: "NO SUCH PAGE / There is no page at /no-such-page, so this is the Create page instead. The address may be mistyped, or the link may have gone stale." with Close; Tab reaches Close (focus ring 3px), Enter closes it, the Create page stays; closed, then away and back to /create: it does not return; `/create`, `/pricing`, `/`, `/compendium/no-such-entry` show no notice; no sideways scroll | 4b35bf4f2 |
+| P17 | CONFIRMED: /create, a free account, 390: Thorpe, Hamlet, Village, Town on row one, City and Metropolis on row two (group 324 px; each station a 76 px floor plus 4 px a side: 504 px asked) | `tests/ui/homeHeroGaugeOneRow.test.jsx`: the stations' declared floors against the 324 px row; red (504) | yes | the phone station's min width set back to 76: red | after: one row at 390, 375 and 360 (measured), no station's text wider than its station; 1440 unchanged (85 px stations); focus ring on a station visible at 390 | 886b4900f |
+| P25 | CONFIRMED: /realm, a paid and a free account, nothing open, 390: the notice and no control | `tests/components/realmPhoneNotice.test.jsx`, new arm (one door, "Library", navigating to settlements); red (no control) | yes | the door's navigation pointed at Create: red | after, 390: the notice ends in one button, "Library"; it lands on /settlements; focus ring 3px; with a settlement open the door is still the relationship web alone (new arm) | fed833366 |
+| P29 | CONFIRMED: `/` and `/home`, a free account, 1440 and 390: the first-visit hero, "Forge your first settlement" and nothing leading to the Library (measured with nothing saved; the study's case had one saved town) | `tests/ui/homeLanding.test.jsx`, new arms at both widths; red | yes | the control's navigation pointed at Create: red | after, 1440 and 390: "Forge your first settlement" beside "Library" in the slot Sign in holds for a visitor; it lands on /settlements; focus ring 3px; a visitor still sees Sign in (control arm) | 1c70e6505 |
+| P31 | CONFIRMED: /home, signed out, 1440, a fine pointer, no scroll: `leg-1-desk-to-thorp.mp4` (6,387 KB on disk) and `leg-2-thorp-to-hamlet.mp4` (6,100 KB) requested; 12,524 KB transferred counting repeated ranges. At 390 no film is fetched (the phone mounts none). The study counted three files and 4,378 KB; here two files were seen | `tests/components/welcomeFilmNearing.test.jsx`; red (two films mounted at the top) | yes | the gate removed (`&& neared`): red | after, 1440: no film before a scroll; on the first scroll leg 1 and leg 2 arrive, leg 3 when the visitor reaches it; leg 1 plays at full opacity inside the first leg (picture); no sideways scroll | 670d29934 |
+| P21 | CONFIRMED: /create, a free account, 1440 and 390, during the wait: steps to come drew `#5a4530` at 0.4, measured 1.17 to 1.24 to 1 against the ground sampled from the rendered card (lightest rgb(65,51,31)); the step list named "JetBrains Mono" (the mono token named JetBrains Mono, Fira Code, Consolas); the page loaded two faces, Nunito and Crimson Text | `tests/components/pipelineRevealSteps.test.jsx`; red on all three claims (contrast over the lightest ground the card can show, rgb(75,66,52); a token leading with a face the site never loads; the list's private stack) | yes | the old brown restored: red | after, 1440 and 390: steps to come 6.45 to 7.93 to 1 measured, in `ui-monospace, monospace`; readable in the picture | 1f5a5a00f |
+| P22 | CONFIRMED: /create, a paid account, 1440 and 390: "Basic Generate" and "Advanced Generate" (the mode cards) are buttons in Arial; the Surveyor composer's send button too (390). The content studio itself was not reached by script here (PLAUSIBLE: the same cause, any button no rule names) | `tests/components/buttonHouseFace.test.js` (the global sheet's button rule names the body's face); red | yes | the button's face set to Arial: red | after, 1440 and 390: no button on /create in Arial; the cards' lines in Nunito (picture) | f7c4c19e4 |
+| G | CONFIRMED: /settlements, a free account with one saved town, 1440 and 390: "Dec 6, 26, 10:14 AM"; delete a bin with no word | `tests/components/libraryRowDateAndDelete.test.jsx`; both arms red | yes | the year back to two figures: red | after, 1440 and 390: "Dec 6, 2026, 10:17 AM" and "Delete" in the danger ink; focus ring 3px; no sideways scroll | c43bf23be |
+
+No new test file of this seat falls under the manifest's enumeration rule (`tests/lint/mutationCoverage.shared.mjs`: tests/lint, tests/design, tests/docs, tests/data, … or a name like census, walker, pin), so none takes a manifest entry; an entry made for `tests/ui/homeHeroGaugeOneRow.test.jsx` was refused by the manifest's own "no stale entries" arm and removed. The plants were applied by hand and restored by copy, each checked by sha256.
+
+The cures, in six words each: P26, the miss carried past the suspension. P17, phone stations claim only their content. P25, no dossier open: the Library door. P29, signed in: Library where Sign in was. P31, the film arms on first scroll. P21, steps to come in overlay ink. P22, unstyled buttons take the body's face. G, full year; Delete said in words.
+
+## SITE-DEFECTS B STOP P16
+
+Measured: /realm, /create, /compendium, /about, a paid account (the door shows for it in this build), 390: the door is a fixed 44 by 44 tab at x 0, y 400, background rgb(228,233,238), its label at opacity 0 (a phone has no hover), its name only in the aria-label "Ask the Surveyor". On /about at 390 it lies over the line "SettlementForge is a deterministic world…"; on /create it overlaps the plate's left edge. At 1440 it is 44 by 32 (its sheet asks a 96 px tab; the Button's own size wins).
+
+Why it stops: the brief's cure (it covers no text and carries its name) and the owner's ruling for the door ("one floating slate tab on the LEFT edge of the page … no text until hover/focus", `SurveyorDoor.jsx` header; the roadmap's 4.J4: "Its cure stays inside his ruling; if it cannot, it comes back to him") cannot both hold at phone width. Showing the name without hover is text before hover; a fixed tab at the left edge of a scrolling page, at the 44 px hit floor its sheet pins, lies over the 16 px gutter and 28 px of the reading column at some scroll position whatever its height. The cure needs his word: where the door goes on a phone, and whether it may show its name there.
+
+Noticed while measuring (not built): at 1440 on /create the door cannot be clicked at all; the page's `<main>` takes the pointer over it (Playwright: "main … intercepts pointer events"); it opens by keyboard. The composer, opened at 390, sits partly under the bottom bar.
+
+## The words, old to new (this seat)
+
+| Where | Old | New | Why |
+|---|---|---|---|
+| The dead address's notice (P26), `src/copy/en.js` `refusals.pageNotFound.body` | "There is no page at {path}, so this is the Create page instead. The address may be mistyped, or the link that sent you here may have gone stale." | "There is no page at {path}, so this is the Create page instead. The address may be mistyped, or the link may have gone stale." | the chair's cut of four words, for the owner's veto; nothing else changes |
+| The Realm's phone notice with nothing open (P25) | no control | the button "Library" | the header's station's name for the place (`NAV` in `src/lib/routes.js`), read from there, not typed |
+| The landing's hero, signed in (P29) | no control (Sign in hidden) | the button "Library" | the same name, the same source |
+| The Library row (G) | "Dec 6, 26, 10:14 AM" | "Dec 6, 2026, 10:14 AM" | the date form the Gallery and the purchase ledger print, the row's time kept |
+| The Library row (G) | a bin (aria-label "Delete {name}") | "Delete" (aria-label unchanged) | the act named by its word |
+| P17, P31, P21, P22 | none | none | no word changes |
+
+## Behaviour shifts and noticed items (this seat, for the chair)
+
+7. P26: the miss is carried in module scope from the address the modules were evaluated at (a cold load). A miss reached by an in-app navigation while the notice's chunk is not yet loaded is not carried (PLAUSIBLE unreachable: every in-app link goes to a known route and the rewrite replaces the history entry). The comment in `AppViews.jsx` that calls the hook "two effects" was already stale and is untouched.
+8. P26: the notice draws the refusal primitive's coloured left rule and a rounded Close; both are the primitive's, not this cure's (the house laws bind what a cure adds).
+9. P17: below about 350 px the six stations wrap again (the group keeps `flex-wrap`, so a narrower phone wraps rather than scrolls sideways).
+10. P21: the mono token now renders `ui-monospace` (SF Mono on Apple systems) or the browser's monospace elsewhere, on every surface that reads it (the wait's step list, two landing chips). Steps already done still read 2.4 to 1 (`#a08060` at 0.7); the ruling named the steps to come only. The step marks "▸" and "✓" are glyphs the house law may count as icons; untouched.
+11. G: the row's "More actions" is a chevron drawn alone (a second icon standing alone on the same row) and the date carries a clock glyph; untouched (the brief's G row names the bin only).
+12. Created here on this lane's work and not in the chair's rulings: `tests/components/phoneChromeFloor.census.test.js` is red on 1b927bd29a and green on the lane base fcc2894aa: `/create floored 625 -> 624`, `/settlements 870 -> 869`, `/gallery 670 -> 669`. Cause: row T removed `FirstDossierCallouts.jsx`, which carried one floored line (`chromeFontSize(FS.micro, mobile)`). A stored figure that moved down by a removal; NAMED, not re-recorded (the census's door re-records the rows; the chair's ruling covered the four lint reds only).
+
+## The chair's rulings on the four lint reds, done
+
+| Test | Ruling | Done | Commit |
+|---|---|---|---|
+| `loadingNarrationRatchet` `NULL_FALLBACK_PIN` | to the measured figure by the test's own door, its own commit | 37 -> 36 (measured 36) | f5d51f56d |
+| `rawColorLiteral` `BUDGET` | the same | 1,198 -> 1,194 (measured 1,194: T's three, 1,198 -> 1,195; P21's one, -> 1,194) | 8ddfce6ae |
+| `proseNumerics` baseline | rows that only moved or left, by the baseline's own door; a new row stops | 181 rows before, 181 after; ONE row re-addressed (`OutputContainer.jsx` 995 -> 989, floatInterpolation, `{displayProgress || 'Regenerating…'}`); none left, none came. The first seat's "the cards' 11 days row leaves" was PLAUSIBLE and is not so: no such row was in the baseline. Regenerated by `scanProseNumericsSource` over src/ (the chair's tool `docs/chair/2026-11-20/content/page/build/OUTPUT/proseNumerics.regen.mjs`, the test's own walk) | a3e85cf3a |
+| `presumedThings` "no stale row" (the DM Screen sentence) | the row is not deleted; the walker sees the sentence again, red first, by a house pattern | the house pattern found and named: `src/components/edit/FreeField.jsx:116`, `t('edit.field.uncovered').split('{chars}')`, one string split around its slot to place an element. The DM Screen's sentence is one literal again, byte for byte the registered one, split around the link's own words "your library". Red on the parent (the stale row), green after; a plant that edits the literal reds the walker; the register is untouched; P28's own test stays green | 6b06d9015 |
+
+## Gates (this seat), each read by name
+
+| Gate | Branch (at 510dcf3b4, before this file) | Lane base fcc2894aa (scratch worktree) | Reds only on the branch |
+|---|---|---|---|
+| `tests/lint` whole (vitest JSON reporter) | 3,473 tests, 23 red, plus `ledgerCitationIntegrity` failing to run | 3,473 tests, 22 red, the same file failing to run the same way | one at the first run, `negativeAssertionAnchor.walker` (this seat's new G arm, un-anchored on its line), cured in 510dcf3b4 and green after (`tests/lint/negativeAssertionAnchor.walker.test.js` run alone). Every other red is the base's own, the same names as the first seat lists above. The first seat's four branch-only lint reds are gone: three moved by their doors, one cured |
+| `tests/design` whole | 243 tests, 0 red | | none |
+| `tests/docs/docCounts.test.js` | red (ARCHITECTURE.md's migration count, 215 against 216) | red the same way | none |
+| `tests/components/phoneChromeFloor.census.test.js` | red, the three rows of item 12 | green | the three rows, row T's (item 12), named and not re-recorded |
+| `npm run build` | EXIT 0 | | |
+| The test files naming each touched file | run per defect (P26: the 158 files naming the route hook, the notice or the refusal copy, every red the base's or another lane's; P17: the 48 naming HomeHero or the manifest; P25 and P29: the 12 naming RealmPhoneNotice or HomeLanding; P31: the journey and film files and the media register; P21: the 30 naming PipelineReveal or the tokens; P22: the 11 naming index.css; G: the 20 naming SettlementCard; the walker cure: the DM Screen's 9) | | none but the census rows above; not the whole list of files naming `src/copy/en.js` (PLAUSIBLE beyond those batches) |
+
+First paint (`VERIFY_DIST=1 npx vitest run tests/build/vendorPdfLazy.test.js` on the build at 510dcf3b4; the same four tests are red on the base):
+
+| Figure | Base fcc2894aa | First seat's branch | This branch | Cause of this seat's part |
+|---|---|---|---|---|
+| Entry closure raw (budget 1,175,492) | 1,219,003 | 1,219,758 | 1,220,038 (+280) | eager files: `useMissedPath.js` (P26), `index.css` (P22), `tokens.js` (P21) |
+| Gzip (budget 373,999) | 390,013 | 390,300 | 390,381 (+81) | the same |
+| Brotli (budget 313,994) | 327,035 | 327,248 | 327,170 (−78) | the same |
+| Engine chunk (ceiling 909,928) | 939,443 | 939,443 | 939,443 | unchanged |
+
+## Next
+
+This seat's list is in: P26, P17, P25, P29, P31, P21, P22 and G built and proved; P16 stopped (above) for the owner's word on the door at phone width. Nothing of section B is left to build. Open for the chair: P16's ruling; item 12's census rows (the census's own door); the noticed items 7 to 11.
+
