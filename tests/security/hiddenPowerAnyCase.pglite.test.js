@@ -14,10 +14,18 @@
  *     trim, else `name` trimmed; a finite number as its text; an empty answer masks nothing. Pinned by execution: every
  *     character of the Basic Multilingual Plane at either end of a name, the empty and blank `faction` beside a `name`,
  *     and every form JSON.stringify writes for a finite number of size 1e-6 up to (not including) 1e21 on a sample.
+ *   (unit F, SERVER-VEIL 5) the client's fold and the server's are THE SAME FUNCTION ON EVERY CODE POINT OF EVERY PLANE:
+ *     the table is one committed literal at a named Unicode version (`publicSafe.js :: CASE_FOLD`, 217 ::
+ *     `_gallery_fold_case`, both written by scripts/generate-case-fold-table.mjs): every one-to-one case pair of every
+ *     plane and the named one-way entries. The client does not derive it from the engine it runs on, so its answer does
+ *     not depend on the machine. A hidden power's name written in any script the table reaches (beyond Latin, Greek and
+ *     Cyrillic; beyond the first plane) is masked in its other letter case in the record, the log and a row's columns,
+ *     and each one-way entry masks the name it folds to; the client's mask and the server's cut the same characters.
  * Pinned here on the WHOLE chain (216, the base, beside the head), as anon, through the roads a players' page reads
- * (`servedRecordPglite.js`): the gallery dossier and a shared map's member; the fold table equal on both sides over the
- * Basic Multilingual Plane; the text mask equal on both sides over a case set; a town with nothing hidden byte-equal to
- * 216 on every road; the owner's "Reveal DM" share served as before.
+ * (`servedRecordPglite.js`): the gallery dossier and a shared map's member; the table as the chain holds it equal to the
+ * client's, entry for entry, and the two folds equal on U+0001..U+10FFFF (the surrogates aside); the text mask equal on
+ * both sides over a case set and over astral text; a town with nothing hidden byte-equal to 216 on every road; the
+ * owner's "Reveal DM" share served as before.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readdirSync } from 'node:fs';
@@ -105,13 +113,40 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     expect(files.find((f) => f.startsWith('217_'))).toBeTruthy();
   });
 
-  it('THE FOLD: the server\'s table is the client\'s, letter for letter, over the Basic Multilingual Plane', async () => {
-    expect(CASE_FOLD.upper.length, 'anchored: the table holds the Latin, Greek and Cyrillic capitals').toBeGreaterThan(250);
-    const plane = Array.from({ length: 0xd800 - 0x20 }, (_, i) => String.fromCodePoint(0x20 + i)).join('');
-    const sql = (await head.q('select public._gallery_fold_case($1) as f', [plane]))[0].f;
-    expect(sql === foldCase(plane), 'the fold of every character U+0020..U+D7FF').toBe(true);
-    expect(foldCase('ÆØÅ ĆIRKEL ΣΟΦΙΑ МОСТ'), 'anchored: the table folds beyond ASCII').toBe('æøå ćirkel σοφια мост');
-  });
+  it('THE FOLD (unit F): the chain\'s table is the client\'s, entry for entry, and the two folds are one function on every code point of every plane', async () => {
+    // (i) the table as the chain holds it: the two literals of the fold's translate, read back from the function's body
+    const [{ src }] = await head.q("select p.prosrc as src from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.oid = 'public._gallery_fold_case(text)'::regprocedure");
+    const [open, close] = [src.indexOf('-- <case-fold-table>'), src.indexOf('-- </case-fold-table>')];
+    expect(open >= 0 && close > open, 'the chain\'s fold holds the committed table between its markers').toBe(true);
+    const region = src.slice(open, close);
+    const literals = [...region.matchAll(/'((?:[^']|'')*)'/g)].map((m) => m[1].replace(/''/g, '\''));
+    expect(literals.length, 'two literals: the sources and the targets').toBe(2);
+    const [upper, lower] = literals;
+    expect(region, 'the chain\'s table names the client\'s Unicode version').toContain(`Unicode ${CASE_FOLD.unicode} `);
+    expect([[...upper].length, [...lower].length, [...CASE_FOLD.upper].length, [...CASE_FOLD.lower].length], 'anchored: 1,459 entries on each side').toEqual([1459, 1459, 1459, 1459]);
+    const [cu, cl] = [[...CASE_FOLD.upper], [...CASE_FOLD.lower]];
+    const pairsDiffer = [...upper].map((u, i) => (u === cu[i] && [...lower][i] === cl[i] ? null : i)).filter((i) => i !== null);
+    expect(pairsDiffer.slice(0, 5), 'the chain\'s pairs are the client\'s, in order').toEqual([]);
+    expect([upper === CASE_FOLD.upper, lower === CASE_FOLD.lower], 'the two literals are the client\'s strings').toEqual([true, true]);
+    // (ii) the two folds, executed on every code point U+0001..U+10FFFF but the surrogates (a database text holds no U+0000)
+    let seen = 0;
+    for (let from = 0; from <= 0x10ffff; from += 0x10000) {
+      let chunk = '';
+      for (let c = Math.max(from, 1); c < from + 0x10000; c += 1) if (c < 0xd800 || c > 0xdfff) { chunk += String.fromCodePoint(c); seen += 1; }
+      const sql = (await head.q('select public._gallery_fold_case($1) as f', [chunk]))[0].f;
+      const js = foldCase(chunk);
+      if (sql !== js) {
+        const [a, b] = [[...sql], [...js]];
+        const at = b.findIndex((ch, i) => ch !== a[i]);
+        expect({ plane: from >> 16, at: [...chunk][at]?.codePointAt(0).toString(16), sql: a[at], js: b[at], lengths: [a.length, b.length] }, 'the first code point the two folds part on').toBeNull();
+      }
+    }
+    expect(seen, 'anchored: every code point but U+0000 and the 2,048 surrogates').toBe(0x10ffff - 2048);
+    // (iii) anchors: the table reaches beyond the old blocks (Latin, Greek, Cyrillic) and beyond the first plane
+    expect(foldCase('ÆØÅ ĆIRKEL ΣΟΦΙΑ МОСТ'), 'anchored: Latin, Greek, Cyrillic').toBe('æøå ćirkel σοφια мост');
+    expect(foldCase('ՄՈՒԹ ՁԵՌՔ ᲨᲐᲕᲘ ᏣᎳᎩ Ɓ'), 'anchored: Armenian, Georgian Mtavruli, Cherokee, Latin Extended-B').toBe('մութ ձեռք შავი ꮳꮃꭹ ɓ');
+    expect(foldCase('\u{10412}\u{10413}\u{10417}\u{10400} \u{104B0}'), 'anchored: Deseret and Osage, beyond the first plane').toBe('\u{1043A}\u{1043B}\u{1043F}\u{10428} \u{104D8}');
+  }, 120_000);
 
   it('THE TEXT MASK: the server\'s and the client\'s apply one rule, on a case set', async () => {
     const CASES = [
@@ -401,5 +436,161 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     const [plainWas, plainNow] = [await rowsOf(base, TILED(false)), await rowsOf(head, TILED(false))];
     expect(plainNow).toEqual(plainWas);
     expect(plainNow.dossier.government_type, 'anchored: a shown power\'s name stays').toBe('The Quiet Hand');
+  });
+
+  /**
+   * SERVER-VEIL 5, unit F: names the old built blocks (Latin, Greek, Cyrillic to U+04FF) never reached. A town hiding three
+   * powers named in Armenian, Georgian (Mkhedruli, its capitals Mtavruli) and Cherokee, each named in its OTHER letter case
+   * in a string of the record, in a line of the log and in a column a gallery row cuts from the record.
+   */
+  const SCRIPT_NAMES = { armenian: 'Մութ Ձեռք', georgian: 'შავი ხელი', cherokee: 'ᏣᎳᎩ' };
+  /** The other letter case of each, as the record, the log and the row write it. */
+  const SCRIPT_FORMS = { armenian: 'ՄՈՒԹ ՁԵՌՔ', georgian: 'ᲨᲐᲕᲘ ᲮᲔᲚᲘ', cherokee: 'ꮳꮃꭹ' };
+  const SCRIPTS = () => ({
+    name: 'Scriptmere', tier: 'town', population: 2400,
+    config: { terrainType: `${SCRIPT_FORMS.armenian} fen`, culture: SCRIPT_FORMS.cherokee },
+    powerStructure: {
+      government: SCRIPT_FORMS.georgian, stability: `Tense: ${SCRIPT_FORMS.cherokee} holds the seat`,
+      factions: [
+        { faction: 'Town Council', category: 'civic', power: 55, isGoverning: true, desc: `The council fears ${SCRIPT_FORMS.armenian}.` },
+        { faction: SCRIPT_NAMES.armenian, category: 'other', power: 20, hidden: true },
+        { faction: SCRIPT_NAMES.georgian, category: 'other', power: 15, hidden: true },
+        { faction: SCRIPT_NAMES.cherokee, category: 'other', power: 10, hidden: true },
+      ],
+    },
+    history: { historicalEvents: [
+      { type: 'political', name: 'A bargain', description: `Coin from ${SCRIPT_FORMS.georgian}.`, yearsAgo: 2, severity: 'minor' },
+      { type: 'political', name: 'A vow', description: `A vow to ${SCRIPT_FORMS.cherokee}.`, yearsAgo: 1, severity: 'minor' },
+    ] },
+  });
+  const SCRIPTS_LOG = [line('s1', `${SCRIPT_FORMS.armenian} lost standing.`), line('s2', `${SCRIPT_FORMS.georgian} was seen.`), line('s3', `${SCRIPT_FORMS.cherokee} paid.`)];
+  /** A hidden power named BEYOND THE FIRST PLANE (Deseret: its capitals U+10400.., its small letters U+10428..). */
+  const DES_NAME = '\u{10412}\u{1043B}\u{1043F}\u{10428} \u{1040E}\u{10428}\u{10444}';
+  const DES_UPPER = '\u{10412}\u{10413}\u{10417}\u{10400} \u{1040E}\u{10400}\u{1041C}';
+  const DES_LOWER = '\u{1043A}\u{1043B}\u{1043F}\u{10428} \u{10436}\u{10428}\u{10444}';
+  const DESERET = () => ({
+    name: 'Desmere', tier: 'town', population: 2400,
+    config: { terrainType: `${DES_UPPER} fen` },
+    powerStructure: {
+      government: DES_LOWER, stability: `Tense: ${DES_UPPER} holds the seat`,
+      factions: [
+        { faction: 'Town Council', category: 'civic', power: 60, isGoverning: true, desc: `The council fears ${DES_UPPER}.` },
+        { faction: DES_NAME, category: 'other', power: 40, hidden: true },
+      ],
+    },
+    history: { historicalEvents: [{ type: 'political', name: 'A bargain', description: `Coin from ${DES_LOWER}.`, yearsAgo: 2, severity: 'minor' }] },
+  });
+  const DESERET_LOG = [line('e1', `${DES_LOWER} lost standing.`), line('e2', `\u{10400}${DES_UPPER}\u{10428} met.`)];
+  /** The strings of every road: the record and the log on the gallery and on the map's member, and the party link's record. */
+  const servedStrings = (served) => stringsOf([served.gallery.data, served.gallery.chronicle, served.member.settlement, served.member.chronicle, served.link.dossier]);
+  /** The client's twin: the record it projects is the server's, and the log it masks is the server's. */
+  const expectTwin = (town, log, served) => {
+    const pick = (e) => JSON.parse(JSON.stringify({ id: e.id, appliedAt: e.appliedAt, narrativeSummary: e.narrativeSummary, cause: e.cause, event: e.event && { id: e.event.id, type: e.event.type, cause: e.event.cause } }));
+    expect(JSON.parse(JSON.stringify(toPublicSafe(town))), `${town.name}: the client's twin of the record`).toEqual(served.gallery.data);
+    expect(maskChronicleHiddenNames(log.map(pick), town, log), `${town.name}: the client's twin of the log`).toEqual(served.gallery.chronicle.map(pick));
+  };
+  /** The columns a gallery row cuts from the record, as anon: the dossier's own, and the listing's. */
+  const columnsOf = async (w, town, gallery) => {
+    const listing = await w.anon(async () => w.q("select * from public.list_gallery_dossiers(0, 24, 'relevant', $1, '{}'::jsonb, false)", [town.name]));
+    const pick = (r) => Object.fromEntries(TILE_COLUMNS.filter((k) => r && k in r).map((k) => [k, r[k]]));
+    return { dossier: pick(gallery), listing: pick(listing.find((r) => r.public_slug === gallery.public_slug)) };
+  };
+
+  it('A NAME IN ANY SCRIPT THE TABLE REACHES (unit F): a hidden power named in Armenian, Georgian or Cherokee is masked in its other letter case in the record, the log and a row\'s columns; the client twin alike', async () => {
+    const town = SCRIPTS();
+    const now = await head.roads(town, SCRIPTS_LOG);
+    const strings = servedStrings(now);
+    for (const form of [...Object.values(SCRIPT_FORMS), ...Object.values(SCRIPT_NAMES)]) {
+      expect(strings.filter((t) => t.includes(form)), `no served string holds ${JSON.stringify(form)}`).toEqual([]);
+    }
+    expect(now.gallery.data.powerStructure.factions.map((f) => f.faction), 'the hidden rows leave').toEqual(['Town Council']);
+    expect(now.gallery.data.powerStructure.factions[0].desc, '(i) a string of the record').toBe(`The council fears ${MASK}.`);
+    expect(now.gallery.data.history.historicalEvents.map((e) => e.description), '(i) the record\'s history').toEqual([`Coin from ${MASK}.`, `A vow to ${MASK}.`]);
+    for (const chronicle of [now.gallery.chronicle, now.member.chronicle]) {
+      expect(chronicle.map((e) => e.narrativeSummary), '(ii) the lines of the log').toEqual([`${MASK} lost standing.`, `${MASK} was seen.`, `${MASK} paid.`]);
+    }
+    const cols = await columnsOf(head, town, now.gallery);
+    expect(cols.listing, '(iii) the columns of the listing\'s row').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: `Tense: ${MASK} holds the seat`, culture: MASK });
+    expect(cols.dossier, '(iii) the dossier\'s row reads the one cut').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: `Tense: ${MASK} holds the seat` });
+    for (const road of ['gallery', 'member', 'link']) {
+      expect(stringsOf(atRestOfRoad(road, now[road])).filter((t) => Object.values(SCRIPT_FORMS).some((f) => t.includes(f))), `the page on the ${road} road`).toEqual([]);
+    }
+    expectTwin(town, SCRIPTS_LOG, now);
+  });
+
+  it('A NAME BEYOND THE FIRST PLANE (unit F): a hidden power named in Deseret is masked in its other letter case in the record, the log and a row\'s columns; the client\'s mask (by UTF-16 unit) and the server\'s (by code point) cut the same characters', async () => {
+    const town = DESERET();
+    const now = await head.roads(town, DESERET_LOG);
+    const strings = servedStrings(now);
+    for (const form of [DES_UPPER, DES_LOWER, DES_NAME]) {
+      expect(strings.filter((t) => t.includes(form)), `no served string holds the form ${[...form].map((c) => c.codePointAt(0).toString(16)).join(' ')}`).toEqual([]);
+    }
+    expect(now.gallery.data.powerStructure.factions[0].desc, '(i) a string of the record').toBe(`The council fears ${MASK}.`);
+    expect(now.gallery.data.history.historicalEvents[0].description, '(i) the record\'s history').toBe(`Coin from ${MASK}.`);
+    for (const chronicle of [now.gallery.chronicle, now.member.chronicle]) {
+      expect(chronicle.map((e) => e.narrativeSummary), '(ii) the lines of the log, an astral letter kept on each side of the name').toEqual([`${MASK} lost standing.`, `\u{10400}${MASK}\u{10428} met.`]);
+    }
+    const cols = await columnsOf(head, town, now.gallery);
+    expect(cols.listing, '(iii) the columns of the listing\'s row').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: `Tense: ${MASK} holds the seat` });
+    expect(cols.dossier, '(iii) the dossier\'s row reads the one cut').toMatchObject({ terrain: `${MASK} fen`, government_type: MASK, stability: `Tense: ${MASK} holds the seat` });
+    expectTwin(town, DESERET_LOG, now);
+    // the two masks, executed on texts mixing astral letters (cased and not) before, inside and after the names
+    const ASTRAL = [
+      [`\u{1F600}\u{10400}x${DES_UPPER}\u{10428}\u{1F600} and ${DES_LOWER}!${DES_NAME}`, [DES_NAME]],
+      [`\u{10400}\u{10400}${DES_LOWER}${DES_LOWER}\u{10428}`, [DES_UPPER]],
+      [`\u{1D400} ${SCRIPT_FORMS.armenian} \u{10428}\u{1F600}${SCRIPT_FORMS.cherokee}\u{104B0}`, [SCRIPT_NAMES.armenian, SCRIPT_NAMES.cherokee]],
+      [`\u{104B0}\u{104D8} ${DES_UPPER} \u{10412}\u{10413}`, [DES_NAME, '\u{104D8}', '\u{1043A}\u{1043B}']],
+      [`${[...DES_UPPER].slice(0, 3).join('')}${DES_LOWER}\u{10412}`, [[...DES_LOWER].slice(0, 2).join('')]],
+    ];
+    for (const [text, names] of ASTRAL) {
+      const sql = (await head.q('select public._gallery_mask_text($1, $2::text[]) as m', [text, names]))[0].m;
+      expect(sql, JSON.stringify([text, names])).toBe(maskText(text, names));
+    }
+    expect(maskText(ASTRAL[0][0], ASTRAL[0][1]), 'anchored: every form masked, the astral letters around each kept')
+      .toBe(`\u{1F600}\u{10400}x${MASK}\u{10428}\u{1F600} and ${MASK}!${MASK}`);
+    expect(maskText(ASTRAL[3][0], ASTRAL[3][1]), 'anchored: a one-letter astral name and a two-letter one, in either case')
+      .toBe(`${MASK}${MASK} ${MASK} ${MASK}`);
+    expect(maskText(ASTRAL[4][0], ASTRAL[4][1]), 'anchored: a name of two astral letters, cut where it begins the text and inside it')
+      .toBe(`${MASK}\u{10417}${MASK}\u{1043F}\u{10428} \u{10436}\u{10428}\u{10444}\u{10412}`);
+  });
+
+  /** The eight ONE-WAY entries of the table: each text form, and the hidden name it folds to. */
+  const ONE_WAY_PROBES = [
+    ['final sigma U+03C2 to sigma', 'ΚΟΣΜΟΣ', 'κοσμος'],
+    ['dotted capital I U+0130 to i', 'Iron Gate', 'İRON GATE'],
+    ['dotless i U+0131 to i', 'Silent Mill', 'sılent mıll'],
+    ['capital sharp s U+1E9E to sharp s', 'Große Hand', 'GROẞE HAND'],
+    ['titlecase U+01C5 to U+01C6', 'ǆungla Ring', 'ǅungla ring'],
+    ['titlecase U+01C8 to U+01C9', 'ǉubav Guild', 'ǈubav guild'],
+    ['titlecase U+01CB to U+01CC', 'ǌiva Pact', 'ǋiva pact'],
+    ['titlecase U+01F2 to U+01F3', 'ǳvon Order', 'ǲvon order'],
+  ];
+  const ONE_WAY_TOWN = () => ({
+    name: 'Onewayby', tier: 'town',
+    powerStructure: { factions: [
+      { faction: 'Town Council', category: 'civic', power: 60, isGoverning: true, desc: 'The council keeps the peace.' },
+      ...ONE_WAY_PROBES.map(([, name]) => ({ faction: name, category: 'other', power: 5, hidden: true })),
+    ] },
+    history: { historicalEvents: ONE_WAY_PROBES.map(([, , form], i) => ({ type: 'political', name: `A toll ${i}`, description: `The toll went to ${form}.`, yearsAgo: 1, severity: 'minor' })) },
+  });
+  const ONE_WAY_LOG = ONE_WAY_PROBES.map(([, , form], i) => line(`w${i}`, `${form} was seen.`));
+
+  it('THE ONE-WAY ENTRIES (unit F): each of the eight masks the hidden name it folds to, in a string of the record and in a line of the log; the client twin alike', async () => {
+    const town = ONE_WAY_TOWN();
+    const now = await head.roads(town, ONE_WAY_LOG);
+    const strings = servedStrings(now);
+    for (const [entry, name, form] of ONE_WAY_PROBES) {
+      expect(strings.filter((t) => t.includes(form) || t.includes(name)), `${entry}: no served string holds ${JSON.stringify(form)} or ${JSON.stringify(name)}`).toEqual([]);
+    }
+    expect(now.gallery.data.history.historicalEvents.map((e) => e.description), 'each in a string of the record').toEqual(ONE_WAY_PROBES.map(() => `The toll went to ${MASK}.`));
+    for (const chronicle of [now.gallery.chronicle, now.member.chronicle]) {
+      expect(chronicle.map((e) => e.narrativeSummary), 'each in a line of the log').toEqual(ONE_WAY_PROBES.map(() => `${MASK} was seen.`));
+    }
+    expect(now.gallery.data.powerStructure.factions.map((f) => f.faction), 'the hidden rows leave').toEqual(['Town Council']);
+    expectTwin(town, ONE_WAY_LOG, now);
+    for (const [entry, name, form] of ONE_WAY_PROBES) {
+      const sql = (await head.q('select public._gallery_mask_text($1, $2::text[]) as m', [`[${form}]`, [name]]))[0].m;
+      expect([sql, maskText(`[${form}]`, [name])], `${entry}: the two masks, alone`).toEqual([`[${MASK}]`, `[${MASK}]`]);
+    }
   });
 });
