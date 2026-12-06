@@ -151,7 +151,8 @@ export const ROUTES = Object.freeze([
   { view: 'compare-chatgpt',       path: '/compare/chatgpt',       title: 'About' },
   { view: 'compare-worldographer', path: '/compare/worldographer', title: 'About' },
   { view: 'compare-kanka',         path: '/compare/kanka',         title: 'About' },
-  { view: 'signin',                path: '/signin',                title: 'Welcome back',        feedback: false },
+  // Titled by its function: its heading, "Welcome back", is a greeting, not a name (P30).
+  { view: 'signin',                path: '/signin',                title: 'Sign in',             feedback: false },
   { view: 'register',              path: '/register',              title: 'Create your account', feedback: false },
   { view: 'reset-password',        path: '/reset-password',        title: 'Reset your password', feedback: false },
   // The recovery-link landing: completes a forgot-password reset. The auth-
