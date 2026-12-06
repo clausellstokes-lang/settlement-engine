@@ -107,3 +107,22 @@ as given.
 
 Sentences changed by this file: four in the Terms, three in the Privacy page, one search description. Sentences
 added by this file: one, the last of L7h.
+
+## 9. Added after the owner's answers of 2026-12-06 (the record, W-116 and W-117)
+
+He answered the eight facts of the seat's table (`PAGE-legal.md`, 2.4). Against this file's rows:
+
+| Fact | His answer | What follows here |
+|---|---|---|
+| The mail sender's open tracking (T7; P7) | not readable; the chair's item was two sentences, which is the chair's fault | CONFIRMED in the code meanwhile: every mail the product's own functions send is plain text (`supabase/functions/_shared/mailAdapter.ts`), and a plain-text mail carries no opens tracker. His sending domain's own setting is asked again as one question. Both sentences stay as they are until he answers |
+| He does not sell personal data (the clause of L6d; Privacy :35-38) | "No only aggregate use data" | The sentence stands as written if the aggregates come only from people who opt in (the market tier is off by default, `src/lib/consent.js:80`). Asked. If they come from everyone, the sentence says so |
+| The records his tax duties make him keep (L7f; Privacy :113-115) | blank | Nothing is needed from him. The sentence is general and holds. What he must keep is a lawyer's word, with the deletion lane's questions |
+| Partial months (R8; Terms :182-183) | "None" | HOLDS by his word. No change |
+| A Founder chair sold (L5; Terms :186-189) | "None right now" | L5's present tense stands |
+| The hosted database runs the purge and the deletion jobs (Privacy :110-112, :120-123) | "Yes" | The retention sentence holds live by his word. The rows of section 4 that rest on those jobs are about the live site as much as the code. Asked: whether the warning mail before a purge is switched on (it ships off until configured; no printed line pledges it) |
+| The optional services in the live build | blank | Read by the chair from the live site's public script, once; by message. One row of section 4 changes its cure with it: a small cure in the code and one line on the page, where the chair had advised words alone. The guarantee: what the page says a browser's signal switches off, it switches off. His to veto; the first lane after the release |
+| Who runs the site (Terms :207-208) | "Can you elaborate" | Answered in chat. The line is one of four that say who is behind the site (`src/lib/seo.js:83` and `:85`; `AboutManifesto.jsx:265`, `:381-382`). Each is his. The chair's advice: the Terms' line is left alone; About keeps its closing line; the search description loses "Why SettlementForge can be trusted:" (rule A) and keeps "built by one person" |
+
+The measure of section 8 does not move: no sentence is changed by this section. Section 8's column "THE OWNER'S FACT"
+reads, after his answers: R8 holds; L5 as ruled; L7f stands as a general sentence; T7 and P7, and the clause of
+L6d, wait on the two questions asked.

@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 18:55 UTC)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 19:24 UTC)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -8,10 +8,10 @@ rules on each step.
 ## How to start (any account, any model)
 
 1. Read `docs/OPERATING_STANDARD.md` on master, then this file, then the last three rounds of
-   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-115 and after, on this
+   `docs/chair/2026-12-05/sixteenth/CHAIR-HANDOFF-SIXTEENTH.md` (every ruling, W-1 to W-117 and after, on this
    branch, `lane/chair-2026-11-08`). Section 1 of that record holds the owner's words that govern.
 2. Ask the owner for the PRIVATE hand-over file of the sixteenth chair, which he was sent in chat (its last
-   section is 17). It holds what a public file must not say (rule 13): the readers' findings by path and example,
+   section is 17, ending at part 17g; ask him for the latest copy he was sent). It holds what a public file must not say (rule 13): the readers' findings by path and example,
    the legal read's rows that go by message with the chair's ruling on each, and the prompt of the seat
    SERVER-VEIL. Do not paste it into any file that is pushed.
 3. The seats of this account are gone for you. Their work is on the branches in the table below, each with its
@@ -22,7 +22,9 @@ rules on each step.
 
 ## Where the release stands
 
-Production is master (813e14228), migrations applied to 204. The release line is `lane/join-2026-11-14`
+THE LIVE BUILD was made from 8faa616da5 (the merge of PR 78), an ancestor of master's tip 813e14228b; master's
+two later commits change notes only, so the live client's content is master's (read from the live site, W-117;
+corrected from "production is master (813e14228)"). Migrations are applied to 204. The release line is `lane/join-2026-11-14`
 (f4d5d3e1f3c7), draft PR 75 into master. The third join (`lane/third-join-2026-12-05`, 675c51380d) is the base
 of the fourth.
 
@@ -214,14 +216,19 @@ Still with him:
    `RULED-4.md`, section 1.1: whether a words-only cure of the lines that say more than the product does rides
    before the next release. THE LEGAL READ (W-114), told to him in chat: the rows ruled by message, each his to
    word (the private hand-over, section 17); one of them is a cure in the code, and the chair's advice is that
-   he takes a lawyer's view of that row before the pages are called reviewed.
+   he takes a lawyer's view of that row before the pages are called reviewed. HE ANSWERED THE EIGHT FACTS
+   (W-116; `words/RULED-5.md`, section 9). FROM HIS ANSWERS, STILL HIS: three questions asked one at a time (is
+   open tracking for his sending domain on or off; do the aggregates come only from people who opt in; is the
+   warning mail before a purge switched on); his veto on a second small cure in the code, advised by the chair
+   in place of words alone (what the Privacy page says a browser's signal switches off, it switches off); his
+   choice on the four printed lines that say who is behind the site (the chair's advice is in W-116).
 3. The look, shown: the section list (Economics, People, Institutions), the card that says a thing once, labels
    without a colon ("Connection" among them, a label he ruled on).
-4. Facts only he has: which build is live now; the currency he charges in; whether his payment account adds tax
-   today, and on top of the price or inside it; whether the Compendium's background on his iPhone is the painting
-   or an enlargement of it (W-70); whether the hosted database runs the retention job, and its notice's sender;
-   the legal read's eight (`words/PAGE-legal.md`, 2.4), his mail sender's setting, his refund practice and
-   which optional services the live build has switched on among them.
+4. Facts only he has: the currency he charges in; whether his payment account adds tax today, and on top of the
+   price or inside it; whether the Compendium's background on his iPhone is the painting or an enlargement of it
+   (W-70); the three questions of item 2. ANSWERED OR READ SINCE: which build is live (read, W-117); the hosted
+   database runs the purge and the deletion jobs (his word, W-116); his refund practice (W-116); the optional
+   services of the live build (read, by message, W-117).
 5. Told to him: a players' page finding that closes on the live site only when he applies the migrations and
    deploys the release's client; the Account page and the Privacy page both say the research tier is on by default
    and the code has it off (W-114, corrected from "the two disagree"); on the
@@ -238,6 +245,9 @@ Still with him:
    stored share and a fourteenth migration is withdrawn.
 9. The signing list, brought once when the join is declared: the sizes, the stored figures, the hashes that moved
    (W-104), the census's rows 17 to 24 (W-105), the grants register's two counts (W-112).
+10. THE MAP ON THE LIVE SITE DOES NOT START (W-117, told to him with a picture): one setting on his host holds a
+   value the code refuses. The fix is his keystrokes on his host (the documented value is in `.env.example`),
+   then a redeploy. The particulars are in the private hand-over (17g).
 
 ## Named for after the release (no seat yet)
 
@@ -246,8 +256,11 @@ Still with him:
 - THE DELETION LANE (W-114): what the Privacy page says an account's deletion removes, the deletion removes. A
   server lane with its own migration and security read; the owner's decisions come first and are listed in the
   private hand-over (17d). Until it is applied the words say what the product does.
+- THE LEGAL READ'S SECOND CURE IN THE CODE (W-116), if he does not veto it: what the Privacy page says
+  a browser's signal switches off, it switches off. A few lines in the client; particulars by message (17g).
 - THE DEFECTS SEAT'S ROWS: the Surveyor's door on a phone as ruled (W-107), the card that offers the free first
-  narration (W-114), and the rows kept at the end of the record's rounds.
+  narration (W-114), the public script carries only the settings the client reads (W-117, by message), and the
+  rows kept at the end of the record's rounds.
 - THE WORDS BUILDER: applies the rows he passes, with the pins (each ruling's builder list).
 - THE SWEEP OF THE LOOK onto the product, page family by page family, each shown.
 

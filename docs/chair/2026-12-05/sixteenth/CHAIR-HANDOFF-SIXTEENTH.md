@@ -2834,3 +2834,59 @@ background of what the text is in front of".
   `words/STATE-6.md`). A row where the code keeps a thing a printed line says is removed, or collects a thing a line
   does not say, comes back by message and not in the pushed table. Its closing word: `SITE-WORDS 6 BUILT <sha>` or
   `SITE-WORDS 6 STOP <part>`.
+
+### The ninth round: the owner answers the legal read's eight facts; the live site read once, with one correction out loud (19:23 UTC on 2026-12-06)
+
+- **W-116 THE OWNER ANSWERS THE LEGAL READ'S EIGHT FACTS (about 19:08 UTC, verbatim; the eight lines are the chair's own list as sent to him, his answers in brackets): "1. Whether your mail sender tracks opens. The pages say it does not. (Yes) 2. That you do not sell personal data. (No only aggregate use data) 3. What records your tax duties make you keep. 4. Your practice on partial-month refunds. (None) 5. Whether a Founder chair was ever sold.  The old Terms described one with a price; my line holds either way. (None right now) 6. Whether the hosted database runs the purge and deletion jobs. (Yes) 7. Which optional services are switched on in the live build (crash reports, Plausible). 8. The Terms' sentence that says who runs the site. It joins the three other lines of that kind that are yours. (Can you elaborate)"** Recorded 19:23 UTC.
+  - THE CHAIR'S READING OF EACH, given to him in chat (the rows are `words/PAGE-legal.md`, 2.4):
+    1. MAIL OPENS: NOT READABLE, AND THE FAULT IS THE CHAIR'S. The item was two sentences, so "Yes" answers
+       either. What the code settles, CONFIRMED: every mail the product's own functions send is plain text
+       (`supabase/functions/_shared/mailAdapter.ts`), and a plain-text mail carries no opens tracker. What only he
+       has: his sending domain's own setting at his mail provider. ASKED AGAIN as one question: is open tracking
+       for that domain on or off.
+    2. PERSONAL DATA: recorded. Read as confirming the Privacy page's sentence as it stands: aggregate statistics
+       only, and only from people who opt in to the market tier, which is off by default in the code
+       (`src/lib/consent.js:80`). ASKED: whether "aggregate use data" comes only from people who opt in. If it
+       comes from everyone, the sentence must say so.
+    3. TAX RECORDS: blank, and nothing is needed from him. The page's sentence is general and holds. What he must
+       keep is a lawyer's word, and it joins the deletion lane's questions.
+    4. PARTIAL MONTHS: "None". The Terms' sentence holds. No change.
+    5. A CHAIR SOLD: "None right now". None was sold. L5's present tense stands.
+    6. THE JOBS: "Yes". By his word the hosted database runs the purge and the deletion jobs. The Privacy page's
+       retention sentence holds live, and the rows that rest on those jobs are about the live site as much as
+       the code (by message). ASKED: whether the warning mail before a purge is switched on; it ships switched off
+       until an operator configures it (`supabase/migrations/166_retention_warning_cron.sql:33-37`), and no
+       printed line pledges it.
+    7. THE OPTIONAL SERVICES: blank. READ BY THE CHAIR from the live site's own public script, once (W-117); the
+       answer is by message. ONE BY-MESSAGE ROW'S CURE CHANGES WITH IT: where the chair had advised words alone,
+       it now advises a small cure in the code with one line on the page. The guarantee: what the Privacy page
+       says a browser's signal switches off, it switches off. The first lane after the release, beside the
+       deletion lane. HIS TO VETO: if he says no, the words-only form stands.
+    8. WHO RUNS THE SITE: "Can you elaborate". Answered. Four printed lines say who is behind the site:
+       `src/lib/seo.js:83` (the same words at `:85`), `src/components/howto/AboutManifesto.jsx:265` and
+       `:381-382`, and `src/components/legal/TermsPage.jsx:207-208`. Each is a statement about him that no code
+       can prove, so each is his: whether the site says it, and where. AS THINGS STAND: the first About line goes
+       with the covenant band (`words/RULED-4.md`) unless he keeps it; the other three stay. THE CHAIR'S ADVICE:
+       About's closing line is the one place About says it; the Terms' line is left alone; the search description
+       keeps "built by one person" and loses its opening "Why SettlementForge can be trusted:" (rule A).
+  - STILL WITH HIM FROM THIS: the three questions (his sending domain's open tracking; whether the aggregates
+    come only from people who opt in; whether the warning mail is switched on); his veto on the cure in the code;
+    his choice on the four lines.
+  - `words/RULED-5.md` gains section 9, his answers against its rows. Nothing is applied.
+- **W-117 THE LIVE SITE READ ONCE, AND ONE CORRECTION OUT LOUD (in this round, after his answers and before 19:18 UTC).**
+  - HOW. The chair's container refused the site's host, and the chair did not work round it. The owner approved,
+    in the platform's own prompt, adding that one host to this account's environment. The approval covers that
+    host and nothing else: the map's host and the database's host were not reached.
+  - CORRECTED OUT LOUD. This record and the pick-up file said "production is master (813e14228b)". THE LIVE BUILD
+    WAS MADE FROM 8faa616da5 (the merge of PR 78, 2026-12-02), an ancestor of master's tip. Master's two later
+    commits change only `docs/CURRENT_STATE.md` and `supabase/applied-head.json` (CONFIRMED by the diff of the two
+    commits), so the live client's content is that of master's tip, and every comparison the chair has given him
+    between production's tree and the join holds.
+  - FOUND AND TOLD TO HIM: THE MAP ON THE LIVE SITE DOES NOT START. The Realm page shows a visitor the map's own
+    configuration error. The cause is one setting on his host whose value the code refuses, and the code is right
+    to refuse it (`src/lib/mapRuntimeConfig.js`; the documented value is in `.env.example`). EXECUTED by the chair:
+    the resolver with the live value, with the bare address and with the documented value (only the last is
+    accepted); the live page rendered as a visitor, the picture sent to him. THE FIX IS HIS KEYSTROKES on his
+    host, then a redeploy. The particulars are by message.
+  - FACT 7 OF W-116 is answered by this read (by message).
+  - NAMED FOR THE DEFECTS SEAT, by message: the public script carries only the settings the client reads.
