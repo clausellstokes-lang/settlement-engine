@@ -56,13 +56,25 @@ export function institutionsOf(tree) {
 
 const Links = ({ names }) => names.map((n, i) => <span key={i} className="lk-inst-link"><a href={`#${slug(n)}`}>{n}</a></span>);
 
-function House({ h, form }) {
+/**
+ * UNIT 7 (the sixteenth chair, ruled (a) on DOSSIER-LOOK 7's LOOK STOP 7, 2026-12-06): the houses run by category (the live
+ * order: by category, then by name; the fabric's houses apart under their own label). Each run's FIRST CARD carries the
+ * run's address, `institutions-run-<slug>` (the category word its cards print; for the fabric, its printed label), in the
+ * place of its own house address (one element holds one id; no element is added). The section list reads these addresses.
+ */
+export function runIdsOf(houses, label = null) {
+  return houses.map((h, i) => (label != null ? (i === 0 ? `institutions-run-${slug(label)}` : null)
+    : (i === 0 || houses[i - 1].kind !== h.kind ? `institutions-run-${slug(h.kind)}` : null)));
+}
+
+function House({ h, form, runId = null }) {
+  const id = runId || `dossier-institution-${slug(h.name)}`;
   const lines = [];
   if (h.face) lines.push({ label: h.face.label, value: <><a href={`#${slug(h.face.person)}`}>{h.face.person}</a>{h.face.rest && ` ${h.face.rest}`}</> });
   if (h.backs) lines.push({ label: h.backs.label, value: <Links names={h.backs.names} /> });
   if (h.services) lines.push({ label: h.services.label, value: <Links names={h.services.names} /> });
   return (
-    <Entry id={`dossier-institution-${slug(h.name)}`} name={h.name} href={`#dossier-institution-${slug(h.name)}`}
+    <Entry id={id} name={h.name} href={`#${id}`}
       kind={h.kind} accent={form} todayStripe={h.stripe} keyed="var(--lk-inst-keyed)" word={h.status} lines={lines}
       className={form === 'b' ? 'lk-inst--b' : undefined}>
       {h.about && <p>{h.about}</p>}
@@ -79,10 +91,36 @@ const FORM_NOTE = {
   c: 'C · a stripe kept only where the tab prints its key: on the houses with a status word, one colour, its key printed above the houses (the key repeats the status word; that repetition is the only word this form adds).',
 };
 
+/** The Institutions page itself (the S2 composition's page; F3 draws form B, the device's default accent). */
+export function InstitutionsPage({ town, t, form, statuses }) {
+  const roll = runIdsOf(t.houses);
+  const fabric = t.fabric ? runIdsOf(t.fabric.houses, t.fabric.head) : [];
+  return (
+    <LookPage main label={`${town.record.name}: Institutions`} className={`lk-inst lk-inst--${form}`}>
+      <div className="lk-inst-head">
+        {form === 'c' && statuses.length > 0 && (
+          <div className="lk-inst-key">{statuses.map((s) => <MarkKey key={s} marks={[[<span className="lk-swatch" style={{ '--lk-stripe': 'var(--lk-inst-keyed)' }} />, s]]} />)}</div>
+        )}
+        {t.pill && <InfoPill text={t.pill} />}
+      </div>
+      <div className="lk-inst-roll">{t.houses.map((h, i) => <House key={i} h={h} form={form} runId={roll[i]} />)}</div>
+      {t.fabric && (
+        <>
+          <GroupLabel>{t.fabric.head}</GroupLabel>
+          <div className="lk-inst-roll">{t.fabric.houses.map((h, i) => <House key={i} h={h} form={form} runId={fabric[i]} />)}</div>
+        </>
+      )}
+    </LookPage>
+  );
+}
+
+/** The houses' status words, for form C's key. */
+export const statusesOf = (t) => [...new Set([...t.houses, ...(t.fabric?.houses || [])].map((h) => h.status).filter(Boolean))];
+
 export default function LookInstitutions({ townId, form = 'a', part }) {
   const town = TOWNS[townId];
   const t = institutionsOf(town.printed.institutions.ownerTree);
-  const statuses = [...new Set([...t.houses, ...(t.fabric?.houses || [])].map((h) => h.status).filter(Boolean))];
+  const statuses = statusesOf(t);
   const n = t.houses.length + (t.fabric?.houses.length || 0);
   // ORDER 1 ("no note on the page", 2026-12-06): the note is the samples' index's entry (registry `note`), not the page's.
   const note = (
@@ -94,21 +132,7 @@ export default function LookInstitutions({ townId, form = 'a', part }) {
   if (part === 'note') return note;
   return (
     <SampleSheet title={`S2 ${townId} ${form}`}>
-      <LookPage main label={`${town.record.name}: Institutions`} className={`lk-inst lk-inst--${form}`}>
-        <div className="lk-inst-head">
-          {form === 'c' && statuses.length > 0 && (
-            <div className="lk-inst-key">{statuses.map((s) => <MarkKey key={s} marks={[[<span className="lk-swatch" style={{ '--lk-stripe': 'var(--lk-inst-keyed)' }} />, s]]} />)}</div>
-          )}
-          {t.pill && <InfoPill text={t.pill} />}
-        </div>
-        <div className="lk-inst-roll">{t.houses.map((h, i) => <House key={i} h={h} form={form} />)}</div>
-        {t.fabric && (
-          <>
-            <GroupLabel>{t.fabric.head}</GroupLabel>
-            <div className="lk-inst-roll">{t.fabric.houses.map((h, i) => <House key={i} h={h} form={form} />)}</div>
-          </>
-        )}
-      </LookPage>
+      <InstitutionsPage town={town} t={t} form={form} statuses={statuses} />
     </SampleSheet>
   );
 }

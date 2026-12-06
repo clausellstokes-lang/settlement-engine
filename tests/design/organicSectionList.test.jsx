@@ -16,6 +16,9 @@
  *     heads or more" (ruling e).
  *  New: R10 the site's header in one custom property (ruling c); R11 the rule is general, over every look tab (ruling f).
  *  R9 GROWS (the chair's unit 4, 2026-12-06): a tab with fewer than four heads and four or more GROUP LABELS lists the labels.
+ *  R9 GROWS AGAIN, R12 NEW (the chair's unit 7, ruled (a) on DOSSIER-LOOK 7's LOOK STOP 7, 2026-12-06): a tab with neither
+ *     lists its houses' CATEGORY RUNS when it holds four or more categories and twelve or more houses: the roll's runs in
+ *     page order, then the fabric's own printed label; nothing new printed in the body. R11's table grows by Institutions.
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -23,7 +26,7 @@ import { resolve, join } from 'node:path';
 import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
-import { headsOf, groupsOf, entriesOf, JUMP_LABEL, LIST_MIN } from '../../src/components/organic/samples/look/LookSectionList.jsx';
+import { headsOf, groupsOf, runsOf, entriesOf, JUMP_LABEL, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES } from '../../src/components/organic/samples/look/LookSectionList.jsx';
 import { LEDGER_HEADS } from '../../src/components/organic/proving/EconomicsLedger.jsx';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
@@ -31,10 +34,10 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 const CSS = readFileSync(resolve(process.cwd(), 'src/components/organic/samples/look/look-f3.css'), 'utf-8');
 // Each page rendered fresh from the registry (the committed fixture is held byte-equal to this render by organicSamples).
 const page = (id) => `<!doctype html><html lang="en"><body>${renderToStaticMarkup(LOOK_SAMPLES.find((s) => s.id === id).render())}</body></html>`;
-const F3 = ['look-f3-economics-city', 'look-f3-economics-thorp', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp', 'look-f3-people-city', 'look-f3-people-thorp'];
-const LISTED = ['look-f3-economics-city', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp', 'look-f3-people-city'];
+const F3 = ['look-f3-economics-city', 'look-f3-economics-thorp', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp', 'look-f3-people-city', 'look-f3-people-thorp', 'look-f3-institutions-city', 'look-f3-institutions-thorp'];
+const LISTED = ['look-f3-economics-city', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp', 'look-f3-people-city', 'look-f3-institutions-city'];
 /** The look page whose main page each F3 column is, byte for byte. */
-const SOURCE = { 'look-f3-economics-city': 'look-f2-economics-city', 'look-f3-economics-thorp': 'look-f2-economics-thorp', 'look-f3-economics-players-city': 'look-f2-economics-players-city', 'look-f3-overview-city': 'look-overview-city', 'look-f3-overview-thorp': 'look-overview-thorp', 'look-f3-people-city': 'look-people-city', 'look-f3-people-thorp': 'look-people-thorp' };
+const SOURCE = { 'look-f3-economics-city': 'look-f2-economics-city', 'look-f3-economics-thorp': 'look-f2-economics-thorp', 'look-f3-economics-players-city': 'look-f2-economics-players-city', 'look-f3-overview-city': 'look-overview-city', 'look-f3-overview-thorp': 'look-overview-thorp', 'look-f3-people-city': 'look-people-city', 'look-f3-people-thorp': 'look-people-thorp', 'look-f3-institutions-city': 'look-institutions-city-b', 'look-f3-institutions-thorp': 'look-institutions-thorp-b' };
 
 /** The page's parts, read from its markup with a DOM (no script run). */
 function partsOf(id) {
@@ -42,10 +45,17 @@ function partsOf(id) {
   const column = doc.querySelector('.lk-f3-column');
   const heads = [...column.querySelectorAll('h2.lk-sechead__text')].map((h) => ({ id: h.id, words: h.textContent }));
   const groups = [...column.querySelectorAll('[id] > h3.lk-group')].map((g) => ({ id: g.parentElement.id, words: g.textContent }));
-  // What the list may take (R9): the heads; with fewer than four heads and four or more group labels, the group labels.
-  const printed = heads.length < LIST_MIN && groups.length >= LIST_MIN ? groups : heads;
+  // R12: a run's first card carries its address; its word is the category its cards print, or the label it stands under.
+  const runs = [...column.querySelectorAll('section[id^="institutions-run-"]')].map((c) => {
+    const label = c.parentElement.previousElementSibling;
+    return { id: c.id, words: c.parentElement.firstElementChild === c && label?.matches('h3.lk-group') ? label.textContent : c.querySelector('.lk-entry__key, .lk-entry__parts').textContent };
+  });
+  const houses = column.querySelectorAll('section.lk-entry[id]').length;
+  // What the list may take (R9): the heads; with fewer than four heads and four or more group labels, the group labels;
+  // with neither, the category runs where the tab holds four or more categories and twelve or more houses (R12).
+  const printed = heads.length >= LIST_MIN ? heads : groups.length >= LIST_MIN ? groups : runs.length ? runs : heads;
   const entries = [...doc.querySelectorAll('nav.lk-f3-list a')].map((a) => ({ href: a.getAttribute('href'), words: a.textContent, current: a.getAttribute('aria-current') }));
-  return { doc, column, printed, entries, heads, groups };
+  return { doc, column, printed, entries, heads, groups, runs, houses };
 }
 
 /** The page run with its own script; `places` stubs each head's top (by id); the site's band is 41 px tall. */
@@ -65,7 +75,7 @@ const frame = (window) => new Promise((r) => window.requestAnimationFrame(() => 
 const block = (sel) => { const m = CSS.match(new RegExp(`(^|\\n)\\s*${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`)); return m ? m[2] : null; };
 
 describe('F3 · the section list, second cut (sample pages only)', () => {
-  it('the seven F3 pages are registered, each with its stylesheet and its index note', () => {
+  it('the nine F3 pages are registered, each with its stylesheet and its index note', () => {
     const f3 = LOOK_SAMPLES.filter((s) => s.id.startsWith('look-f3-'));
     expect(f3.map((s) => s.id)).toEqual(F3);
     for (const s of f3) {
@@ -77,6 +87,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
   it('R1 · an entry is the head\'s name without its figure, from the code\'s own name where it holds one; page order, one level', () => {
     expect(partsOf('look-f3-economics-city').entries.map((e) => e.words)).toEqual(['Income sources', 'Trade profile', 'Food security', 'Economic flows', 'Shadow economy']);
     expect(partsOf('look-f3-overview-city').entries.map((e) => e.words)).toEqual(['The place', 'Systems Health', 'Tensions & Conflicts', 'Settlement Origin']);
+    expect(partsOf('look-f3-institutions-city').entries.map((e) => e.words)).toEqual(['Adventuring', 'Crafts', 'Criminal', 'Defense', 'Economy', 'Entertainment', 'Government', 'Infrastructure', 'Magic', 'Religious', 'The fabric of the place']);
     expect(partsOf('look-f3-people-city').entries.map((e) => e.words)).toEqual(['Merchant Guilds', 'Religious Authorities', 'Thieves\' Guild', 'Merchant Guild Council', 'The Commercial Circle', 'Unranked members', 'In no power']);
     for (const id of LISTED) {
       const { doc, printed, entries } = partsOf(id);
@@ -113,6 +124,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
       // The list is read from the page's own markup (headsOf), and the column is the tab's own look page, byte for byte.
       expect(headsOf(column.innerHTML).map((h) => h.id)).toEqual(partsOf(id).heads.map((h) => h.id));
       expect(groupsOf(column.innerHTML).map((g) => g.id)).toEqual(partsOf(id).groups.map((g) => g.id));
+      expect(runsOf(column.innerHTML).runs).toEqual(partsOf(id).runs);
       const src = new JSDOM(page(SOURCE[id])).window.document.querySelector('.lk-ledger-page, [data-look-page="main"]').outerHTML;
       expect(column.innerHTML, `${id}: the column is not ${SOURCE[id]}'s page`).toBe(src);
     }
@@ -174,7 +186,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
   });
 
   it('R6 · each entry is a link to the head; it opens a shut fold and moves focus there; the select jumps; no animation under reduced motion', async () => {
-    for (const id of LISTED) for (const a of partsOf(id).doc.querySelectorAll('nav.lk-f3-list a')) expect(a.getAttribute('href')).toMatch(/^#(economics|overview|people-group)-[a-z-]+$/);
+    for (const id of LISTED) for (const a of partsOf(id).doc.querySelectorAll('nav.lk-f3-list a')) expect(a.getAttribute('href')).toMatch(/^#(economics|overview|people-group|institutions-run)-[a-z-]+$/);
     const dom = run('look-f3-economics-city');
     const { window } = dom; const doc = window.document;
     const flows = doc.getElementById('economics-flows');
@@ -207,7 +219,7 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
   it('R7 · a named nav, aria-current on one entry, the select labelled; chrome at 12 px or more, the select at 16 px', () => {
     for (const id of LISTED) {
       const { doc, entries } = partsOf(id);
-      expect(doc.querySelector('nav.lk-f3-list').getAttribute('aria-label')).toBe(id.includes('overview') ? 'Overview' : id.includes('people') ? 'NPCs' : 'Economics');
+      expect(doc.querySelector('nav.lk-f3-list').getAttribute('aria-label')).toBe(id.includes('overview') ? 'Overview' : id.includes('people') ? 'NPCs' : id.includes('institutions') ? 'Institutions' : 'Economics');
       expect(entries.filter((e) => e.current === 'location')).toHaveLength(1);
       const s = doc.querySelector('select.lk-f3-select');
       const label = doc.querySelector(`label[for="${s.id}"]`);
@@ -245,6 +257,10 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     // People: one head; its group labels (the city 7, the thorp 1) are what the list may take.
     const pc = partsOf('look-f3-people-city'); const pt = partsOf('look-f3-people-thorp');
     expect([pc.heads.length, pc.groups.length, pc.entries.length, pt.heads.length, pt.groups.length, pt.entries.length]).toEqual([1, 7, 7, 1, 1, 0]);
+    // Institutions: no head, one group label; the city's 73 houses in 10 categories list 11 runs, the thorp's 6 in 4 none.
+    const ic = partsOf('look-f3-institutions-city'); const it6 = partsOf('look-f3-institutions-thorp');
+    expect([ic.heads.length, ic.groups.length, ic.houses, ic.runs.length, ic.entries.length, it6.houses, it6.runs.length, it6.entries.length]).toEqual([0, 0, 73, 11, 11, 6, 3, 0]);
+    expect([RUN_MIN_CATEGORIES, RUN_MIN_HOUSES]).toEqual([4, 12]);
   });
 
   it('R10 · the site\'s header is ONE custom property; the sample keeps an empty band there', () => {
@@ -274,6 +290,8 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
     };
     // The group labels each page prints (unit 4): People's carry addresses; Institutions prints one, "The fabric of the place".
     const GROUPS = { 'look-people-city': 7, 'look-people-thorp': 1, 'look-institutions-city-b': 1, 'look-institutions-thorp-b': 1 };
+    // R12 (unit 7): Institutions' category runs, each first card addressed; the city lists them, the thorp does not.
+    const RUNS = { 'look-institutions-city-a': 11, 'look-institutions-city-b': 11, 'look-institutions-city-c': 11, 'look-institutions-thorp-a': 0, 'look-institutions-thorp-b': 0, 'look-institutions-thorp-c': 0 };
     for (const [id, n] of Object.entries(TABLE)) {
       const main = new JSDOM(page(id)).window.document.querySelector('.lk-ledger-page, [data-look-page="main"]');
       const heads = [...main.querySelectorAll('h2.lk-sechead__text')];
@@ -282,15 +300,39 @@ describe('F3 · the section list, second cut (sample pages only)', () => {
       const groups = main.querySelectorAll('h3.lk-group').length;
       if (GROUPS[id] != null) expect(groups, id).toBe(GROUPS[id]);
       if (id.startsWith('look-people')) for (const g of main.querySelectorAll('h3.lk-group')) expect(g.parentElement.id, `${id}: a group has no address`).toMatch(/^people-group-[a-z-]+$/);
-      expect(entriesOf(main.outerHTML).length, id).toBe(n >= LIST_MIN ? n : groups >= LIST_MIN ? groups : n);
-      TABLE[id] = n >= LIST_MIN ? n : Math.max(n, groups); // what the rule counts
+      const runs = RUNS[id] ?? 0;
+      expect(entriesOf(main.outerHTML).length, id).toBe(n >= LIST_MIN ? n : groups >= LIST_MIN ? groups : runs || n);
+      TABLE[id] = n >= LIST_MIN ? n : Math.max(n, groups, runs); // what the rule counts
     }
     // People's one head is its name and a figure: the entry would be the name alone (if the tab ever printed four).
     const people = new JSDOM(page('look-people-city')).window.document.getElementById('people-figures');
     expect([people.textContent, people.querySelector('.lk-people-count').textContent]).toEqual(['63 Key Figures', '63']);
     // Where a tab prints four or more, an F3 page draws it with its list; no F3 page lists a tab that prints fewer.
     const listedTabs = Object.entries(TABLE).filter(([, n]) => n >= LIST_MIN).map(([id]) => id.replace(/^look-(f1-|f2-)?/, '')).sort();
-    expect([...new Set(listedTabs)]).toEqual(['economics-city', 'economics-players-city', 'overview-city', 'overview-thorp', 'people-city']);
-    expect(LISTED.map((id) => id.replace('look-f3-', '')).sort()).toEqual([...new Set(listedTabs)]);
+    expect([...new Set(listedTabs)]).toEqual(['economics-city', 'economics-players-city', 'institutions-city-a', 'institutions-city-b', 'institutions-city-c', 'overview-city', 'overview-thorp', 'people-city']);
+    expect(LISTED.map((id) => id.replace('look-f3-', '')).sort()).toEqual([...new Set(listedTabs)].map((t) => t.replace(/-[abc]$/, '')).filter((t, i, a) => a.indexOf(t) === i)); // Institutions' F3 page draws form B
+  });
+  it('R12 · Institutions lists its category runs in page order, then the fabric\'s own label; nothing new in the body; four categories and twelve houses', () => {
+    const { doc, column, entries, runs } = partsOf('look-f3-institutions-city');
+    // Each entry lands on the first card of its run; every card of a category run prints that category, in one run.
+    const cards = [...column.querySelectorAll('section.lk-entry')];
+    const start = new Set(runs.map((r) => r.id));
+    let cur = null;
+    const seen = new Set();
+    for (const c of cards) {
+      if (start.has(c.id)) { cur = runs.find((r) => r.id === c.id); expect(seen.has(cur.words), `${cur.words} has two runs`).toBe(false); seen.add(cur.words); }
+      const inFabric = cur.words === 'The fabric of the place';
+      if (!inFabric) expect(c.querySelector('.lk-entry__key').textContent, c.id).toBe(cur.words);
+      else expect(c.closest('.lk-inst-roll').previousElementSibling.textContent).toBe('The fabric of the place');
+    }
+    expect(entries.map((e) => e.href)).toEqual(runs.map((r) => `#${r.id}`));
+    expect(cards[0].id).toBe(runs[0].id);
+    // Nothing new printed in the body: the column is the S2 form-B page byte for byte (R2), and no head was added.
+    expect(column.querySelectorAll('h2, h3.lk-group').length).toBe(1);
+    // An entry never counts houses.
+    for (const e of entries) expect(e.words, e.words).not.toMatch(/\d/); // anchored: eleven entries asserted by name in R1
+    expect(doc.querySelectorAll('nav.lk-f3-list a').length).toBe(11);
+    // The thorp: four categories, six houses: no list.
+    expect(partsOf('look-f3-institutions-thorp').doc.querySelectorAll('nav.lk-f3-list, .lk-f3-jump').length).toBe(0);
   });
 });

@@ -25,6 +25,10 @@ import { Surface } from '../../Manuscript.jsx';
  *  R9 THE RULE OF FOUR: a tab prints the list (and the row) only when it prints four section heads or more; where it has
  *     fewer heads and prints FOUR OR MORE GROUP LABELS, the list takes the group labels (the chair's unit 4, 2026-12-06),
  *     each entry the label's own words without its count, read from the page's markup as the heads are (R2).
+ *     Where a tab has neither, and holds FOUR OR MORE CATEGORIES and TWELVE OR MORE HOUSES, the list takes its houses'
+ *     CATEGORY RUNS (R12, the chair's unit 7, ruled (a), 2026-12-06): the roll's runs in page order (each the category word
+ *     its cards print), then the fabric's own printed label; each entry jumps to its run's first card, which carries the
+ *     run's address (`institutions-run-<slug>`); nothing new is printed in the body.
  *  R10 the site's header is held in ONE custom property, --lk-site-header (look-f3.css), which the product sets to its
  *     header's height (--sf-header-h, written by components/nav/ArrowHeader.jsx); the sample keeps an empty band there.
  */
@@ -49,15 +53,41 @@ export function groupsOf(html) {
   return out;
 }
 
+/** R12 · a tab lists its category runs only with this many categories and this many houses or more. */
+export const RUN_MIN_CATEGORIES = 4;
+export const RUN_MIN_HOUSES = 12;
+
 /**
- * R1, R9 · the entries: each printed head's own name where the code holds one (`names`, by address), else its printed
+ * R12 · the category runs the page prints, read from its own markup: every card that carries a run's address, in page
+ * order, its words the category its cards print (the margin word, or the kind beside the name), or, for the first card
+ * under a group label, that label; with the page's count of houses and of the categories its cards print.
+ */
+export function runsOf(html) {
+  const runs = [];
+  const words = new Set();
+  let houses = 0;
+  const cards = /(<h3 class="lk-group"><span class="lk-group__text">([^<]*)<\/span><\/h3><div class="lk-inst-roll">)?<section id="([^"]+)" class="lk-entry[^"]*"[^>]*>(?:<div class="lk-entry__key">([^<]*)<\/div>)?<div class="lk-entry__body"><p class="lk-entry__lead">.*?(?:<span class="lk-entry__parts">([^<]*)<\/span>)?<\/p>/g;
+  for (const m of html.matchAll(cards)) {
+    if (!/^(dossier-institution|institutions-run)-/.test(m[3])) continue;
+    houses += 1;
+    const kind = unescapeText(m[4] ?? m[5] ?? '');
+    if (kind) words.add(kind);
+    if (m[3].startsWith('institutions-run-')) runs.push({ id: m[3], words: unescapeText(m[2] ?? kind) });
+  }
+  return { runs, houses, categories: words.size };
+}
+
+/**
+ * R1, R9, R12 · the entries: each printed head's own name where the code holds one (`names`, by address), else its printed
  * words; where the page prints fewer than four heads and four or more group labels, the group labels instead.
  */
 export function entriesOf(html, names = null) {
   const heads = headsOf(html).map((h) => ({ id: h.id, words: names?.[h.id] ?? h.words }));
   if (heads.length >= LIST_MIN) return heads;
   const groups = groupsOf(html);
-  return groups.length >= LIST_MIN ? groups : heads;
+  if (groups.length >= LIST_MIN) return groups;
+  const r = runsOf(html);
+  return r.categories >= RUN_MIN_CATEGORIES && r.houses >= RUN_MIN_HOUSES ? r.runs : heads;
 }
 
 /** The head's printed words as text (the renderer escapes them again, the same way, where the list prints them). */
@@ -186,10 +216,20 @@ export function F3Page({ townId, title, tab, group, columnHtml, names = null }) 
 }
 
 /** The F3 page's words for the owner: the samples' index entry (no note on the page). */
-export function F3Note({ townId, state, name, tab, heads, groups = 0 }) {
+export function F3Note({ townId, state, name, tab, heads, groups = 0, runs = null }) {
   const n = (k, one) => `${k} ${one}${k === 1 ? '' : 's'}`;
   const byGroups = heads < LIST_MIN && groups >= LIST_MIN;
-  const listed = heads >= LIST_MIN || byGroups;
+  const byRuns = !byGroups && heads < LIST_MIN && runs != null && runs.categories >= RUN_MIN_CATEGORIES && runs.houses >= RUN_MIN_HOUSES;
+  const listed = heads >= LIST_MIN || byGroups || byRuns;
+  if (runs != null) {
+    return (
+      <SampleNote title={`F3 · the section list (second cut) · ${tab} · ${name} (${townId}) · the owner’s page · a sample, unrouted`}>
+        <p>{byRuns
+          ? `This tab prints no section head; its ${runs.houses} houses run by category (${runs.categories} categories) and then stand under one group label, so the list takes the category words, exactly as the cards print them, in the page's order, and the group label last: at desk width in the sheet's left margin, pinned under the site's header; narrower, one row labelled “${JUMP_LABEL}” at the head of the tab. Each entry jumps to the first house of its run, which carries the run's address; nothing new is printed in the body; the current entry is in the names' ink, bold. Accent form B.`
+          : `This tab prints no section head; its ${n(runs.houses, 'house')} in ${n(runs.categories, 'category')} are fewer than twelve, so it prints no list and no row. Accent form B.`} The dossier's bar is not pinned, as on the live page.</p>
+      </SampleNote>
+    );
+  }
   return (
     <SampleNote title={`F3 · the section list (second cut) · ${tab} · ${name} (${townId}) · ${state === 'owner' ? 'the owner’s page' : 'the players’ page (stamped, at rest)'} · a sample, unrouted`}>
       <p>{listed

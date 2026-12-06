@@ -30,7 +30,7 @@ const DRAWS = /^(margin|padding|text-indent|max-width|width|font|color|line-heig
 /** The quotes each page prints (the fixture towns: the city's three people, three tensions and one house speak; the thorp's none). */
 const EXPECTED = {
   'look-people-city': 3, 'look-f3-people-city': 3, 'look-history-city': 3, 'look-f1-history-city': 3,
-  'look-institutions-city-a': 1, 'look-institutions-city-b': 1, 'look-institutions-city-c': 1,
+  'look-institutions-city-a': 1, 'look-institutions-city-b': 1, 'look-institutions-city-c': 1, 'look-f3-institutions-city': 1, // unit 7: F3 draws form B
 };
 const PROPS = ['margin-left', 'padding-left', 'text-indent', 'max-width', 'font-family', 'font-size', 'font-style', 'line-height', 'color'];
 const styleOf = (w, el) => { const cs = w.getComputedStyle(el); return Object.fromEntries(PROPS.map((p) => [p, cs.getPropertyValue(p)])); };
@@ -55,7 +55,7 @@ describe('the one voice: a card\'s quote is one device on every look page', () =
   // the byline's person is the card's own person; a quote spoken by anyone else keeps its byline (History's tensions,
   // Institutions' houses and every other tab unchanged).
   it('a byline never names its own card\'s person; a quote spoken by anyone else keeps its byline', () => {
-    const BYLINES = { 'look-history-city': 3, 'look-f1-history-city': 3, 'look-institutions-city-a': 1, 'look-institutions-city-b': 1, 'look-institutions-city-c': 1 };
+    const BYLINES = { 'look-history-city': 3, 'look-f1-history-city': 3, 'look-institutions-city-a': 1, 'look-institutions-city-b': 1, 'look-institutions-city-c': 1, 'look-f3-institutions-city': 1 };
     const repeats = [];
     let quotes = 0;
     for (const s of LOOK_SAMPLES.filter((x) => EXPECTED[x.id])) {
@@ -73,7 +73,7 @@ describe('the one voice: a card\'s quote is one device on every look page', () =
       expect(bylines, s.id).toBe(BYLINES[s.id] || 0);
     }
     expect(repeats).toEqual([]);
-    expect(quotes).toBe(15); // the walk read every quote: People 3 + F3 People 3 (each on its speaker's own card), History 3 + 3, Institutions 3
+    expect(quotes).toBe(16); // the walk read every quote: People 3 + F3 People 3 (each on its speaker's own card), History 3 + 3, Institutions 3 + F3 Institutions 1 (unit 7: 15 -> 16)
   });
 
   it('no sheet but the voice\'s own draws a quote (no per-tab class names it)', () => {

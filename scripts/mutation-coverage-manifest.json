@@ -5223,6 +5223,11 @@
       "label": "look-one-form/the twin spells no label with a colon",
       "what": "UNIT 5's rule carried to the twin's campaign-only field list (the sixteenth chair's ruling of 2026-12-06): Live trade flow's \"Inbound:\" / \"Outbound:\" -> \"Inbound\", \"Outbound\". They print on no look page and on none of the 120 corpus pages, so tests/design/organicOneForm.test.jsx reads the twin's own label literals. WHY THIS LIVES IN 'meta': the file's one invariants entry is spent on plant #147. The standing plant (sweep #151) gives \"Inbound\" its colon back. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 5 passed; planted => 1 red, 4 passed, the title once; restored byte-identically (sha256) => 5 passed. Mutation target src/components/organic/proving/EconomicsLedger.jsx is named in MUTATED_FILES."
     },
+    "meta:look-f3-institutions-runs": {
+      "kind": "mutation",
+      "label": "look-f3/the list on Institutions takes its runs and the fabric's label",
+      "what": "UNIT 7 (the sixteenth chair's ruling (a) on DOSSIER-LOOK 7's LOOK STOP 7, 2026-12-06): Institutions prints no section head; where it holds four or more categories and twelve or more houses, the section list takes the roll's category runs in page order (the category words the cards print) and then the fabric's own printed label; each run's first card carries the run's address; nothing new is printed in the body. Proved by tests/design/organicSectionList.test.jsx's R12 (with R1, R9, R11). WHY THIS LIVES IN 'meta': that file's one invariants entry is spent on plant #144. The standing plant (sweep #152) takes the fabric's address away. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 13 passed; planted => 4 red, 9 passed, the R12 title once; restored byte-identically (sha256) => 13 passed. Mutation target src/components/organic/samples/look/LookInstitutions.jsx is named in MUTATED_FILES."
+    },
     "meta:look-once-standing": {
       "kind": "mutation",
       "label": "look-once/the standing row keeps only what the head does not print",

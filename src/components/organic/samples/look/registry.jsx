@@ -5,9 +5,10 @@ import LookHistory from './LookHistory.jsx';
 import LookPeople from './LookPeople.jsx';
 import LookNotes from './LookNotes.jsx';
 import { SampleSheet, SampleNote } from './LookPrimitives.jsx';
-import { F3Page, F3Note, headsOf, groupsOf } from './LookSectionList.jsx';
+import { F3Page, F3Note, headsOf, groupsOf, runsOf } from './LookSectionList.jsx';
 import { OverviewPage, overviewOf } from './LookOverview.jsx';
 import { PeoplePage, peopleOf } from './LookPeople.jsx';
+import { InstitutionsPage, institutionsOf, statusesOf } from './LookInstitutions.jsx';
 import { TOWNS, nodeOf, ownRuns } from './townWords.js';
 import { headIn } from '../../../../design/organic/deviceChoices.js';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -82,6 +83,10 @@ const F3_TABS = {
   // UNIT 4 (the chair, 2026-12-06): People prints one head and its groups; where it prints four or more, the list takes them.
   npcs: { group: 'world', column: (townId) => renderToStaticMarkup(<PeoplePage t={peopleOf(TOWNS[townId].printed.people.ownerTree)}
     name={ownRuns(nodeOf(TOWNS[townId].printed.overview.ownerTree, 'overview-identity-row'))[0]?.[0] || townId} />), names: null, sheets: ['look-people.css'] },
+  // UNIT 7 (the chair, ruled (a), 2026-12-06): Institutions prints no head; where it holds four or more categories and twelve
+  // or more houses, the list takes its category runs and the fabric's label. Form B, the device's default accent.
+  institutions: { group: 'systems', column: (townId) => { const t = institutionsOf(TOWNS[townId].printed.institutions.ownerTree);
+    return renderToStaticMarkup(<InstitutionsPage town={TOWNS[townId]} t={t} form="b" statuses={statusesOf(t)} />); }, names: null, sheets: ['look-institutions.css'] },
 };
 const f3 = (id, title, tab, townId, state) => {
   const t = F3_TABS[tab];
@@ -90,7 +95,7 @@ const f3 = (id, title, tab, townId, state) => {
     stylesheet: Object.freeze([...sheets(t.sheets || null), ...(tab === 'economics' ? ['src/styles/organicEconomicsLedger.css'] : []),
       ...(column().includes('data-look-voice') ? [`${DIR}/look-voice.css`] : []), `${DIR}/look-f3.css`]),
     render: () => <F3Page townId={townId} title={`F3 ${tab} ${townId} ${state}`} tab={tab} group={t.group} columnHtml={column()} names={t.names} />,
-    note: () => <F3Note townId={townId} state={state} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels[tab]} heads={headsOf(column()).length} groups={groupsOf(column()).length} /> });
+    note: () => <F3Note townId={townId} state={state} name={TOWNS[townId].record.name} tab={TOWNS[townId].frame.labels[tab]} heads={headsOf(column()).length} groups={groupsOf(column()).length} runs={tab === 'institutions' ? runsOf(column()) : null} /> });
 };
 const f2 = (id, title, townId, state) => Object.freeze({ id, title, field: false, posture: 'desk', register: 'artifact',
   stylesheet: Object.freeze([...sheets(null), 'src/styles/organicEconomicsLedger.css']), render: () => <F2Page townId={townId} state={state} />,
@@ -119,4 +124,5 @@ export const LOOK_SAMPLES = Object.freeze([
   f3('look-f3-economics-players-city', 'F3 · Economics with the section list, the players\' page (stamped): the city', 'economics', 'city', 'players'),
   ...both((t) => f3(`look-f3-overview-${t}`, `F3 · Overview with the section list, the owner's page: ${TOWN[t]}`, 'overview', t, 'owner')),
   ...both((t) => f3(`look-f3-people-${t}`, `F3 · People, the list of its groups, the owner's page: ${TOWN[t]}`, 'npcs', t, 'owner')),
+  ...both((t) => f3(`look-f3-institutions-${t}`, `F3 · Institutions, the list of its category runs, the owner's page: ${TOWN[t]}`, 'institutions', t, 'owner')),
 ]);

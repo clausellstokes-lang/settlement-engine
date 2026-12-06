@@ -1919,6 +1919,14 @@ check_caught "look-once/a flow line never names its own card" src/components/org
 perl -0pi -e "s/\{ label: 'Inbound', value:/{ label: 'Inbound:', value:/" src/components/organic/proving/EconomicsLedger.jsx
 check_caught "look-one-form/the twin spells no label with a colon" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)"
 
+# 152. THE LIST ON INSTITUTIONS TAKES ITS CATEGORY RUNS AND THE FABRIC'S LABEL (UNIT 7, the sixteenth chair's ruling (a) on
+#      DOSSIER-LOOK 7's LOOK STOP 7, 2026-12-06). The fabric's first house loses its run's address, so the city's list
+#      drops "The fabric of the place" and a fabric house falls under "Religious"; tests/design/organicSectionList.test.jsx
+#      must red on R12. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 13 passed; planted => 4 red (R1,
+#      R9, R11, R12), 9 passed, the R12 title once; restored byte-identically (sha256) => 13 passed.
+perl -0pi -e 's/return houses\.map\(\(h, i\) => \(label != null \? \(i === 0 \?/return houses.map((h, i) => (label != null ? (false ?/' src/components/organic/samples/look/LookInstitutions.jsx
+check_caught "look-f3/the list on Institutions takes its runs and the fabric's label" src/components/organic/samples/look/LookInstitutions.jsx "npx vitest run tests/design/organicSectionList.test.jsx --no-file-parallelism" "R12 · Institutions lists its category runs in page order, then the fabric's own label; nothing new in the body; four categories and twelve houses"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done
