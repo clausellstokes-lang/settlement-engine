@@ -2689,3 +2689,21 @@ background of what the text is in front of".
   does a thing the Privacy page does not say goes by message, never in a pushed file. The frame's own banner says the
   pages are under review; this read does not lift it. Its closing word: `SITE-WORDS 5 BUILT <sha>` or
   `SITE-WORDS 5 STOP <part>`.
+
+- **W-110 THE OWNER'S CLARIFICATION OF THE REVEAL (18:23 UTC, verbatim): "The reveal is between the footer and the arrow at top. If that makes sense."** Recorded 18:31 UTC.
+  - THE CHAIR'S READING, CHANGED TO HIS AND TOLD TO HIM: the arrow at the top and the footer never move or change.
+    The reveal happens only in the window between the header's lower edge and the footer's upper edge. AT A DESK the
+    whole footer stays as it stands at maximum scroll; the page's tail leaves the window; the painting comes back to
+    full strength and, laid whole at the window's width, rises until its lower edge sits on the footer; no scroll
+    length is added. ON A PHONE the same window, between the compact arrow and the footer with the bottom bar: the
+    whole painting fades in there as a band, and on release the page returns. THE NAMED CONTROL, "See the painting",
+    is the last quiet line of the page's own content, above the footer; when the reveal is open, "Back to the page"
+    sits at the window's lower edge.
+  - CORRECTED OUT LOUD, TWO PLACES OF W-108. (1) On a phone the chair had the painting appear below the footer, in
+    the pulled space. His reading keeps the footer the last thing on the page, and it is the better one. (2) The
+    helper's first brief put the control in the footer and let the footer sink to its links row while the reveal is
+    open. By his order of 2026-09-16 ("On the footer, keep it the same") the footer stays whole and the control is
+    the page's.
+  - IN HAND: the helper has the changed spec by message (sent by 18:29 UTC). It also measures, at 1440 by 900 and at
+    390 by 844: the header's height, the footer's heights, the window's size, how much of the painting the header
+    and the footer hide at rest, and the travel. The chair checks its stills, films and figures before he is shown.

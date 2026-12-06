@@ -143,12 +143,16 @@ Where it stands:
   rulings, word and measure tables) are filed under `site-look-research/samples/`; their pictures are not filed
   and are re-made from the sources with the mounting tool (`grammar/mount.cjs --ground=wash`).
 - On a phone the wash sets the painting whole across the head of the page (W-70).
-- THE REVEAL AT A PAGE'S FOOT (the owner's idea, W-108): past the end of a painted page the reader sees the
-  painting at full strength, and the page returns to its true bottom. The chair's reading: on a phone as he said;
-  at a desk it holds past halfway; a named control, "See the painting", for every reader; not on the landing,
-  Create's first screen, the Hall, the legal pages or the dossier; his footer order stands. ONE SAMPLE FILM on
-  Pricing is in hand (a local helper; its files are in the chair's scratch, not in a branch). It joins the roadmap
-  as a device only after he has seen it; his iPhone is the phone pull's real test.
+- THE REVEAL AT A PAGE'S FOOT (the owner's idea, W-108; his clarification, W-110: "The reveal is between the
+  footer and the arrow at top"): past the end of a painted page the reader sees the painting at full strength,
+  and the page returns to its true bottom. THE ARROW AND THE FOOTER NEVER MOVE; the reveal is only in the window
+  between them, and no scroll length is added. At a desk the painting rises until its lower edge sits on the
+  whole footer, and it holds past halfway; on a phone the whole painting fades in as a band in that window and
+  the page returns on release. A named control, "See the painting", is the last line of the page's own content
+  (not in the footer: his footer order stands). Not on the landing, Create's first screen, the Hall, the legal
+  pages or the dossier. ONE SAMPLE FILM on Pricing is in hand (a local helper with the changed spec; its files
+  are in the chair's scratch, not in a branch). It joins the roadmap as a device only after he has seen it; his
+  iPhone is the real test of the phone's part.
 - NOTHING OF THE ROADMAP IS BUILT IN THE PRODUCT YET. The sweep is website work: it waits for the release, and for
   the owner's word on how the weekly limit is spent.
 - THE WORDS (W-91, W-93). Line by line, old beside new, only the five sample pages were done; the other pages
