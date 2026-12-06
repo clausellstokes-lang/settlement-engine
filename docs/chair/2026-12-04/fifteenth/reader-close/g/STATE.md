@@ -23,13 +23,13 @@ stamped and unstamped), the party link (the same reader's unlisted branch), the 
 the export's player variant, the players' brief, the screen's player audience, the Player Book's player mode, the PDF's
 view model (no players' caller builds one: every caller passes the owner's record).
 
-## R5b, THE FIGURES' AMEND (lane/figures-2026-12-05 at dbc24f982f; code 36f3b98969), 13:39-14:xx UTC
+## R5b, THE FIGURES' AMEND (lane/figures-2026-12-05 at dbc24f982f; code 36f3b98969), 13:39-14:42 UTC
 
 | guarantee | on the players' pages (the three roads) | on the players' files | the word |
 |---|---|---|---|
 | 1. a players' row carries no figure but its printed share | an income row carries its printed share alone (CONFIRMED, every road, 456 records); no taking of a withheld row's share succeeded from any number on any page road's rows (CONFIRMED, executed); on records a campaign has run, a power row carries other numbers written by the world pulse, none of them a share (named in the final message) | does not hold on every file (named in the final message) | AMEND |
 | 2. a roster with a fractional figure still prints | every fractional member's roster prints whole shares summing to 100 on every page road (30 of 30, CONFIRMED); the born fractional figure is carried by no page road's record, as a number or in any text (CONFIRMED, exact-value search); a figure missing, null or below zero leaves the page byte for byte the empty-roster page (88 of 88 each, CONFIRMED); a not-finite figure cannot survive the stored JSON and reads silent in the helper (CONFIRMED) | does not hold on every file (the same cause as 1) | AMEND (the same cure as 1) |
-| 3. the owner's faces do not move | PENDING (both faces, 19 tabs, both trees, my records) | - | PENDING |
+| 3. the owner's faces do not move | the DM's face: no page moved (5,472 pages: 168 births and 120 members, 19 tabs, every fold open; CONFIRMED); the player-view preview: no birth's page moved, and it moves on every member holding a non-whole figure and on no other record (two tabs; CONFIRMED): the base read those rosters as empty, the tip reads them (the cure of 2 reaching the preview) | - | AMEND: the guarantee as worded is refuted on campaign records; it holds as "the DM's face does not move; the preview moves only where a roster holds a non-whole figure" |
 
 THE WORD (the governing modifier): drawn from the priority dials, never from any power figure (by reading the writer,
 `generators/power/rulingStructure.js`); it cannot give a withheld row's share. What else it tells: in the final message.
@@ -44,3 +44,14 @@ PAGE PARSE NOTE (my tool's limit, not the page's): the Power tab's bar labels on
 each share as "N %" beside its source; read per card and per row on two births (`tools/pages.jsx.txt` counts the bar).
 THE LANE'S PINS' REACH (read and executed): the two new pins' corpora are births only, and their stress key selects no
 stress, so they hold no withheld power and no campaign record; what that leaves unpinned is in the final message.
+
+THE WIRE: seen on this tree's own chain (head 214, served as anon to three of my births); one line in the final message;
+nothing ruled (the server's figures are R16's).
+
+## The word on R5b: AMEND (guarantees 1 and 2: one cure for the files and one for the row's cut, both named in the final
+## message; guarantee 3: restated as above). CONFIRMED means executed here on my own records; PLAUSIBLE is said where it stands.
+Hours (date -u): 13:39 start, the binding files read; 13:41 trees, `npm ci`; 13:48-13:53 births and campaigns (a stress key
+corrected and regenerated once); 13:53-14:04 the roads and files analysed; 14:07-14:20 the fraction scan and 4,560 pages;
+14:20-14:40 the faces at both trees (10,944 pages compared); 14:41 the wire; 14:42 this file.
+Context at this close: about 275k tokens.
+LEFT (each by message with its sha): R16 (lane/server-veil-2026-12-06 after its second builder); R17 (lane/share-2026-12-06).
