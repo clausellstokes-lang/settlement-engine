@@ -1,5 +1,7 @@
 # THE FOURTH JOIN — state (JOINER 5, a seat of the sixteenth chair; branch `lane/fourth-join-2026-12-06`)
 
+**THE LATEST STEP: FOURTH JOIN STEP 10 9bbc3b648** (join-debts; tests/lint 18 red in 8 as expected; tests/security 2, the case file, by ruling).
+
 Base: the third join's tip `675c51380d` (code tip `c78a67ade1`). The chair's ruling: JOIN AS BUILT, DECLARE WHEN READ. One lane
 at a time, each `git merge --no-ff <sha>` its own commit, pushed. CONFIRMED = executed in this seat; PLAUSIBLE otherwise. Every
 hour from `date -u`. Every gate read through `sh scripts/gate-tail.sh`.
@@ -146,7 +148,30 @@ named file exists and reads the module. The file 20 of 20; the call hidden again
 | tests/generators | running (restarted 11:48Z: the first run was stopped by the background time limit before any file reported) | - |
 | `npm run build` + `VERIFY_DIST=1` tests/build | after generators | JOINER 5 at 120720d772: 13 red in 5 files, the same 13 at the third join (JOINER5-CLOSE.md) |
 
+## JOINER 7 (took the branch at 8c8780c560; JOINER 6 reached its limit, its scratch lost)
+
+### FOURTH JOIN STEP 10 9bbc3b648 (written 12:36Z; step 10 is merged before step 9 by the chair's word; the steps keep their names)
+| step | lane @ sha | merge commit | conflicts | gate at the merge |
+|---|---|---|---|---|
+| 10 | join-debts @ 9bd1232d67 (JOIN-DEBTS, accepted as built; cut from 4fcae2b914) | 9bbc3b648 | none. The lane's seven files: five arrive byte-equal to the lane's own (the join had not touched them since 4fcae2b914); `scripts/mutation-coverage-manifest.json` (both sides touched) patch-equal to the lane's diff; the manifest parses; the sweep passes `bash -n` with 164 `check_caught` lines, #149 the lane's | below |
+
+| run (each whole, at 9bbc3b648) | result | read by name |
+|---|---|---|
+| tests/lint (11:58:48Z to 12:16:45Z) | 18 red in 8 files of 3,483 | THE EXPECTED 18: the third join's 14 (proseWiringCensus 9, proseCorpusBytes 2, proseComposed A0b 1, siteCoherenceRatchet C1 1, sovereigntyLightingContract 1) and figures' 4 (tuningRegister 2, writerReach 1 `incomeSources on economicState`, mutationCoverageManifest TOTALITY 1: `figurelessRosterReadsEmpty`, `incomeMixFollowsPrintedShares`). GONE, as the lane says: observedShapeReaders SHRINK-ONLY, THE ERASURE GUARD, A1/A7, and ruinFilterRoster (120 = its pin). None added. (This seat's run also named `ledgerCitationIntegrity` at file level: the ledger ref `review-fixes-2026-07-08` was not yet fetched in this new container, a setup omission of mine; fetched, the file alone 10 of 10, 12:17:43Z) |
+| `tests/security/playersFeedFactionIdTwin.test.js` (to 12:18:05Z) | 2 of 2 | green |
+| tests/security (12:18:08Z to 12:36:00Z) | 2 red of 2,578 (1 skipped) | the case file 2 (`hiddenPowerAnyCaseOnHistoryTab`: "is in no string of the players' record at rest, in any letter case"; "the players' History tab prints it in no letter case"), BY RULING (SERVER-VEIL, step 11). Nothing else |
+
+**THE SWEEP'S #147/#148 "TWICE" (the chair's ruling, from the debts seat's note): NOT FOUND, so NO COMMIT.** Read on
+8c8780c560 (this branch at take-over), 4fcae2b914 (the debts lane's base), 9bd1232d67 (its tip), 8af568f3b9 and
+7087d60b70: `scripts/mutation-sweep.sh` carries 163 `check_caught` lines (164 at the debts tip and at 9bbc3b648, the +1
+being #149); no `check_caught` line and no `perl` plant line occurs twice; the headers #140 to #149 each occur once; the
+worldExport plant (#147) and the map-share plant (#148) once each. Plants before: 163; after: 163 + #149 = 164; each number
+#140 to #149 used once. (Low numbered headers that repeat, e.g. `# 1.`, `# 37.`, are numbered lists inside older comment
+blocks, not plants: untouched.) CONFIRMED by grep on each tree. The ruling's act has no object here; the chair rules
+whether the debts seat read another tree.
+
 ## Next
-E on the step 8b tree (running). Step 9: merge `lane/figures-2026-12-05` at the sha the chair sends (FIGURES 3's amend, four units; the fourth cures
-saves.smoke). Then E: each directory whole, by name, against the third join and the table at 120720d772; `npm run build` and
-`VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
+Step 10 done (9bbc3b648). WAITING for the chair's message with step 9's sha (`lane/figures-2026-12-05`, FIGURES 3's amend),
+then step 11's (`lane/server-veil-2026-12-06`). Part E on the step 8b tree: the generators row and the build row come by the
+chair's message. Part E once more after the last step: security, lint, domain, generators, lib, pdf, components; `npm run
+build` and `VERIFY_DIST=1` tests/build; the reader map and the pdf-foot census.
