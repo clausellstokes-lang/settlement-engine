@@ -158,6 +158,12 @@ const PENDING = [
     waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colon until the switch',
     apply: (live, rec, ledger, ctx) => { const n = ctx.facts.via; if (n > 0) live.set(':', live.get(':') - n); },
   },
+  {
+    what: 'Live trade flow\'s labels "Inbound:" and "Outbound:" -> "Inbound", "Outbound" (no colon after a capitals label; campaign towns only, so none of the fixture or corpus pages prints them)',
+    why: 'the same rule as "Via" (the chair\'s ruling of 2026-12-06 on DOSSIER-LOOK 7\'s named item): the label\'s capitals part it from its value',
+    waits: 'the owner\'s veto on wordings (the chair\'s table of unit 5); the live tab keeps its colons until the switch',
+    apply: (live, rec, ledger, ctx) => { const n = ctx.facts.drift; if (n > 0) live.set(':', live.get(':') - n); },
+  },
   // UNIT 6, A CARD SAYS A THING ONCE, KIND 4 (the sixteenth chair's word of 2026-12-06), on the twin only.
   {
     what: 'a flow line that names its own card: "Contributes to X - N% of income" (the twin\'s "Contributes to X, N% of income") -> "Contributes N% of income" where X is the card\'s own name; a line naming another card\'s income keeps the name',
@@ -190,6 +196,7 @@ function liveFactsOf(container, visibleOnly) {
   return {
     contributes: contributesOf(container, visibleOnly),
     via: spans.filter((t) => t === 'Via:').length,
+    drift: spans.filter((t) => t === 'Inbound:' || t === 'Outbound:').length,
     contributesOwn: contributesOwnOf(container, visibleOnly),
     localLower: goods.map((g) => g.textContent.trim()[0]).filter((ch) => /[a-z]/.test(ch || '')),
     food: {

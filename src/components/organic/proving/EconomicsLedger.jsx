@@ -254,7 +254,7 @@ function LedgerCampaign({ flowDrift, tradeFlowRung, granary, treasury, seasonRun
         <SectionFold head={LEDGER_HEADS['economics-live-trade']} id="economics-live-trade">
           <p className="lk-ledger-line"><strong>{flowDrift.label}</strong> <span className="lk-secondary">measured now</span></p>
           <p className="lk-ledger-line">{drawnAtMount('economics.tradeFlow', tradeFlowRung)?.sentence || flowDrift.headline}</p>
-          <FieldList rows={[{ label: 'Inbound:', value: <span className="lk-ledger-cap">{flowDrift.inbound}</span> }, { label: 'Outbound:', value: <span className="lk-ledger-cap">{flowDrift.outbound}</span> }]} />
+          <FieldList rows={[{ label: 'Inbound', value: <span className="lk-ledger-cap">{flowDrift.inbound}</span> }, { label: 'Outbound', value: <span className="lk-ledger-cap">{flowDrift.outbound}</span> }]} />
           <p className="lk-ledger-line lk-i">Live movement on the trade roads: a drift on top of the settlement&apos;s founding trade profile, not a replacement for it.</p>
         </SectionFold>
       )}

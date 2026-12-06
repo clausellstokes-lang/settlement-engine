@@ -1912,6 +1912,13 @@ check_caught "look-once/two traits print once only where they carry one word" sr
 perl -0pi -e 's/incomeDisplayName\(incomeEntry\) === shown\.label \? null :/false ? null :/' src/components/organic/proving/EconomicsLedger.jsx
 check_caught "look-once/a flow line never names its own card" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "KIND 4 · a flow line does not name its own card; a line naming another card's income keeps the name"
 
+# 151. ONE FORM FOR A LABEL, THE TWIN'S CAMPAIGN FIELD LIST (the chair's ruling of 2026-12-06 on DOSSIER-LOOK 7's named
+#      item). Live trade flow's "Inbound" gets its colon back; it prints on no look page, so tests/design/organicOneForm.test.jsx
+#      must red on its source arm. Measured in this checkout (DOSSIER-LOOK 7, 2026-12-06): clean => 5 passed; planted =>
+#      1 red, 4 passed, the title once; restored byte-identically (sha256) => 5 passed.
+perl -0pi -e "s/\{ label: 'Inbound', value:/{ label: 'Inbound:', value:/" src/components/organic/proving/EconomicsLedger.jsx
+check_caught "look-one-form/the twin spells no label with a colon" src/components/organic/proving/EconomicsLedger.jsx "npx vitest run tests/design/organicOneForm.test.jsx --no-file-parallelism" "the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)"
+
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"
 for r in "${results[@]}"; do echo "  $r"; done

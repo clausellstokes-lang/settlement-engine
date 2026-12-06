@@ -85,6 +85,15 @@ describe('UNIT 5 · one form for a label: no colon after a capitals label on any
     }
     expect(colons).toEqual([]);
   });
+
+  it('the twin spells no label with a colon, its campaign-only field list included (it prints on no look page)', () => {
+    // The chair's ruling of 2026-12-06 on the twin's "Inbound:" / "Outbound:" (Live trade flow, campaign towns only: on
+    // no look page and on none of the 120 corpus pages), so the walk above cannot reach them: read the twin's own source.
+    const src = readFileSync(resolve(ROOT, 'src/components/organic/proving/EconomicsLedger.jsx'), 'utf-8');
+    const labels = [...src.matchAll(/label: '([^']*)'/g)].map((m) => m[1]);
+    expect(labels).toEqual(expect.arrayContaining(['Trade', 'From', 'Via', 'Season', 'Treasury'])); // the walk is live
+    expect(labels.filter((l) => /:\s*$/.test(l))).toEqual([]);
+  });
 });
 
 /** Each person's name, and the value of each of the card's rows by label, on a People page. */
