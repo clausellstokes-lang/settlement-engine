@@ -70,6 +70,9 @@ a shown power. CONFIRMED (executed), the same on both trees:
 ## Where this seat stopped (01:2x UTC 2026-12-06)
 R1, R2 and R3 are read. The LATER reads wait for the chair's word with the tip named; no word can reach this seat's report by message
 (the refusal above). This seat's context is near its limit; a fresh reader takes the LATER list from this file.
+At 01:20 UTC this seat read a message of the chair's queued at 00:09 UTC: a new read, R4, ahead of R2 and R3. It came after R1 to R3
+were done, it could not be acknowledged (the refusal above), and it is NOT taken by this seat (context). Its particulars are by message
+only. R1's sample was births only: text that campaign events write into a record was not in it.
 
 ---
 # READER CLOSE (the predecessor), its state as it left it
