@@ -31,6 +31,8 @@ import TemperamentPicker from '../temperament/TemperamentPicker.jsx';
 import ChroniclersLetterPanel from '../map/ChroniclersLetterPanel.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { navigate } from '../../hooks/useRoute.js';
+import { viewToPath } from '../../lib/routes.js';
 import { proseFontSize } from '../../design/proseScale.js';
 
 const AUDIENCE_OPTIONS = [
@@ -87,9 +89,23 @@ export default function DmScreen() {
 
       {!settlement && (
         <Card title="Open a settlement" kicker="Nothing on the table yet">
+          {/* ONE LINK (site defects B, P28, 2026-12-06): the card named the library and gave
+              no way there. "your library" is the link, no word added, in the paragraph's own
+              ink and underlined; a plain click navigates in place. */}
           <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: 0 }}>
-            Open a settlement from your library to set the table: its dossier, its ledger, and
-            its auspices will gather here.
+            Open a settlement from{' '}
+            <a
+              href={viewToPath('settlements')}
+              onClick={(e) => {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                navigate('settlements');
+              }}
+              style={{ color: 'inherit', textDecoration: 'underline' }}
+            >
+              your library
+            </a>{' '}
+            to set the table: its dossier, its ledger, and its auspices will gather here.
           </p>
         </Card>
       )}
