@@ -70,7 +70,62 @@ the key's own words in place of the marks, e.g. "**Partner**: imported from them
 3. The twin's strip spelled `revenuesOffTheLists(s).map` (MIRROR ROWS 1): ACCEPTED. The pin stays in the walker's file.
 So MIRROR ROWS 2 is complete as built at 71d859f9cc; nothing further changes for it.
 
-## Next: MIRROR ROWS 3 (the site study, measured in Chromium on the four F2 pages), 4 (gates), the report.
+## MIRROR ROWS 3, the site study (CONFIRMED: measured in Chromium, 2026-12-06 04:50 UTC, on the four F2 pages at 57e8ffa161)
+Served with the app's own font files (`public/fonts` at `/fonts`); faces read per text node from the browser's own report
+of the font it drew (web face or the reader's own); colours, sizes and controls from computed styles. First paint unless
+"open" (every fold open). City = the owner's page; the players' city and both thorp pages in brackets where they differ.
+| What | Measured |
+|---|---|
+| Faces drawn | the ledger: Lora, a web face, 4,235 glyphs of 4,310 (98%); Nunito and Nunito ExtraBold, web faces, 75 (the rubric labels, the marks, the clerk's word). The reader's own face: 0 glyphs in the ledger, 0 in the sample's frame (the frame's note had drawn 3 in a system face while it quoted the removed glyphs: reworded, 57e8ffa161) |
+| Sizes | four, the same on all four pages: 27 / 18 / 15 / 12.5 px at 1440; 21.2 / 16.1 / 14.0 / 12.0 at 390; no sideways scroll at 390 |
+| Colours, and what each means | ground #FBF5E6 (cream): the page. Ink #4A3B22: running words and notes (one job). #1B1408: names (heads, account and entry names, the rating word) (one job). #2C2210: the figures, and the section and sum rules (two jobs, both the account's). Rubric #8B2E2E: the labels (roll, field, group), the clerk's status word, the "*" and its key, the pressed filter's underline (FOUR jobs: fails one meaning per colour). #6B5340: an entry's kind line and its labels, the filter words, the key's words, the unit "%", the "?" and its ring, the fold markers (the quieter hand: SEVERAL jobs, fails). Hairline #C8B89A: rules between rows (one job) |
+| Glyphs and pictures left | "*" 3 (two marks and their key), "+" 2 (Food security's bare "+ N"), "·" 1 (21 open); drawn by the sheet: a fold marker "▴"/"▾" on each fold (5; thorp 3), the "?" ring 1 (thorp 0). Pictures (img, svg): 0 on all four pages |
+| Native controls | 5 disclosures (summary) and 5 buttons (the filter words, inside the shut flows fold) [players' city 4 + 5; thorp 3 + 0] |
+| Verbs on controls | none: every control is named by a noun. The folds by their heads ("Income sources", "Trade profile", "Food security", "Economic flows (38 active)", "Shadow economy: 31% of trade unrecorded"); the filters by "All (38)", "Issues (14)", "Productive (8)", "Entrepôt (9)", "Services (7)" |
+
+The six counts (city owner, first paint / every fold open; the players' city the same; both thorp pages 0 / 0 on all six):
+A1 small capitals over a heading 0 / 0 · A3 a row of big numbers 0 / 0 (the one text at 24 px or more is the rating
+word) · A6 an accented word in a headline 0 / 0 · A8 template chrome: "→" on links 0, "A · B · C" lines 0 / 5 (the flows'
+"Via Wizard's tower · Enchanter's shop · Scroll scribe"), 01/02/03 markers 0 · A10 a heading echoed by the line under it
+0 / 0 · A16 a bold label ending in a colon opening a paragraph 0 / 7 (the service economy's "Via: …", where the chains'
+own lines say "Via" with no colon); and, in the Food security account, 3 row labels ending in a colon ("Production:",
+"Need:", "Short:"; thorp 2): L7, owner-pending.
+
+A17: the town's own material on these pages is its figures (19 on the city's first paint, 3 on the thorp's), its
+seed-born words (the rating "Moderate", the insurgency line, the goods in their catalogue's case, the houses in the Via
+lines, the desk sentences) and its uneven weight (3,725 characters and five folds on the city, 1,148 and three on the
+thorp, the clerk's word "Criminal" once on the city's first paint and none on the thorp's); everything else (the cream ground, Lora at four sizes,
+hairlines and square edges, the rubric labels, the fold markers, the "?") is frame, identical on all four pages, so the
+pages vary only in how much the town has to say, not in how it is set.
+
+## MIRROR ROWS 4, the gates (CONFIRMED, 2026-12-06 04:52-05:14 UTC, through scripts/gate-tail.sh, one heavy run at a time)
+| Gate | At 57e8ffa161 |
+|---|---|
+| tests/lint whole | 239 files: 18 red, 221 green; 38 red tests. The 18 are the foundation's 18 BY NAME, and the 38 red tests are the foundation's 38 by name (the 18 run on 38a5a6a41 in a worktree: 18 files, 38 tests). presumedThings and economyReadModelCoverage green |
+| tests/design whole | 21 files, 251 green |
+| the proving file, the device tests, the mount walker, economyReadModelCoverage, organicLedgerTowns | 5 files, 91 green |
+| presumedThings.walker alone (MIRROR ROWS 1) | 44 green |
+
+NAMED, NOT CURED (the chair's to rule; no row or figure refreshed): BY CONTENT the F2 branch adds debt inside seven of the
+foundation's red files. Each diffed against 38a5a6a41 and against this seat's start, 20adb4b4d53c: ALL SEVEN WERE ALREADY
+THERE at 20adb4b4d (F2.1 to F2.6, before this seat); none is this seat's.
+1. factLayers READERS: `proving/economicsView.js` reads `crime` (`crimChains … needKey === 'criminal_economy'`) and `magic`
+   (`flowFilter === 'magic' ? …`), mirrored from EconomicsTab.jsx, whose same reads are banked in factLayers.register.json.
+   A census walker outside the chair's six, like presumedThings (it hid because the file was already red).
+2. mutationCoverageManifest: `tests/design/organicLedgerTowns.test.jsx` has no manifest entry.
+3. negativeAssertionAnchor: `tests/ui/organicDevices.test.jsx` un-anchored negatives 8 -> 12 (lines 97, 98, 115, 122, 124,
+   127, 165, 176, 187, 206, 210, 220).
+4. observedShapeReaders: violations 5 -> 6; the frozen records `samples/towns/city.ledger.json`, `thorp.ledger.json` flagged
+   (files 450 -> 451, 53 -> 54; reads 2,206 -> 2,208; identities 1,558 -> 1,560, 134 -> 136; counts 198 -> 200).
+5. proseNumerics: the ledger's 2 baseline rows (already named), total 186 -> 188 over the reviewed 183, percentToken now
+   44 over 43; the ledger's rows themselves match at line 213.
+6. sovereigntyLightingContract: the estate's file count 4,042 -> 4,044 (pinned 3,996).
+7. tuningRegister: `tonightSheet.js#WANT_MAX_WORDS` dependents moved (SEAT_CIRCUMSTANCE_TUNING's move is the foundation's).
+
+The F2 pages' note (the sample frame, not the ledger) names MIRROR ROWS 2's changes in words (5c550da0f9, 57e8ffa161).
+
+## Next: the chair looks at the four F2 pages; the security reader reads the twin on a players' page; the chair rules
+the seven named debts above. The switch (one line in the lazy-tab table) is the chair's word, not this seat's. WAITING.
 
 ---
 
