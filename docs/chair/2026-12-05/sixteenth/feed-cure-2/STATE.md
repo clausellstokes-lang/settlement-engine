@@ -32,5 +32,16 @@ and on this tree.
 | the DM's faces (G3) | by hash, parent against cure, on the 12 campaigns: `settlementBrief`, `dramaticIronyBrief`, `sessionPrep` and the dm slices of six questions per member; `factionBrief` dm, `weeklyDigest`, `regionalBrief` and the campaign-scope dm slices per campaign: 60 of 60 identical. The owner's Power tab desk (readings and prose): 48 of 48 identical |
 | census arm (f) | the composers row follows the moved helper at equal strength: composers imports it and defines none; the module's `playersPolitics` returns the players' feed of views mapped to players' blocs; `through` admits a call of `playersPolitics(`. Green; rows 17, through 6 (unchanged) |
 
+## C2, THE POWER TAB'S DESK HOLDS THE PLAYERS' POLITICS: BUILT (CONFIRMED; written 2026-12-06 16:35 UTC)
+| item | proof |
+|---|---|
+| measure first | on the 12 campaigns, the desk in the player view (\`components/new/powerDeskRead.js :: powerDeskReadings\`, the Power tab's derivation) does NOT hold C2's guarantee on the parent and on C1's tree; its printed prose names no hidden power (it routes pool keys); the figures: the final message |
+| the cure | \`powerDeskReadings\`, player view: the desk holds \`playersPolitics([view], [{ id, settlement }])[0]\`, the players' composers' one helper over this record (imported from \`display/playersPoliticsAtRest.js\`; one function, no copy). The owner's view holds its own projection, unchanged. The public composer passes no world: null, as before |
+| red on C1's tree | new arm "the Power tab's desk in the player view holds the politics the players' composers hold, and no other" (on what it HOLDS: the desk's blocs equal \`playerSafeBrief\`'s for the same record, and name no hidden power in any form): with HEAD's \`powerDeskRead.js\` put back, 1 red of 4, on its assertions; restored by copy, sha256 checked |
+| green | 4 of 4 |
+| plant #175 (new) | the desk's player branch holds the view past the helper: executed by its perl anchor: 1 red of 4 (the desk's arm); restored, sha256 df9fd01198fc… checked. \`MUTATED_FILES\` gains \`powerDeskRead.js\` |
+| on the seeds after | the desk holds 0 hidden names in any form; its blocs carry exactly the listed fields; its bloc count unchanged (the same blocs, masked) |
+| the owner's own Power tab | by hash, the desk's readings and prose with the player view off, parent against cure: 48 of 48 members identical. The DM's faces: 60 of 60 identical |
+
 ## NEXT
-C2 (the Power tab's desk reads the helper), C3 (the census sees a save's own log and any import name), C4 (the preview's cap).
+C3 (the census sees a save's own log and any import name), C4 (the preview's cap).

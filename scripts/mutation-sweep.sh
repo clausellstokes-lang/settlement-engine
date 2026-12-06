@@ -119,6 +119,7 @@ MUTATED_FILES=(
   src/components/OutputContainer.jsx
   src/domain/briefs/composers.js
   src/domain/display/playersPoliticsAtRest.js
+  src/components/new/powerDeskRead.js
   src/generators/narrative/settlementOriginProse.js
   tests/lint/.coupling-inclusion-baseline.json
   src/domain/certification/couplingRegistryWar.js
@@ -1930,9 +1931,16 @@ check_caught "feed-cure/a brief or a slice made for players names no power its s
 
 # 174. A PLAYERS' BLOC NAMES NO HIDDEN MEMBER IN ANY FORM (FEED-CURE 2, part C1). The helper hands every field of a bloc
 #      on, past its one list; tests/security/playersPoliticsAtRest.test.js must red (the players' arm, by a form an
-#      identifier gives a hidden name, and the list's arm). Measured: see the seat's STATE.
+#      identifier gives a hidden name, and the list's arm). Measured (FEED-CURE 2, 2026-12-06): planted => 2 red of 3;
+#      restored byte-identically => 3 passed.
 perl -0pi -e 's/\.map\(playersBloc\) \}\);/ });/' src/domain/display/playersPoliticsAtRest.js
 check_caught "feed-cure-2/a players' bloc names no hidden member in any form" src/domain/display/playersPoliticsAtRest.js "npx vitest run tests/security/playersPoliticsAtRest.test.js --no-file-parallelism" "a players' bloc carries only the fields its one list names: a field a bloc gains tomorrow does not ride"
+
+# 175. THE POWER TAB'S DESK HOLDS THE PLAYERS' POLITICS (FEED-CURE 2, part C2). In the player view the desk holds the
+#      politics past the players' one helper; tests/security/playersPoliticsAtRest.test.js must red (the desk's arm, on what
+#      it HOLDS). Measured (FEED-CURE 2, 2026-12-06): planted => 1 red of 4; restored byte-identically => 4 passed.
+perl -0pi -e 's/politics: opts\.playerView \? \(playersPolitics\(politics \? \[politics\] : \[\], \[\{ id: settlementId, settlement \}\]\)\[0\] \?\? null\) : politics,/politics,/' src/components/new/powerDeskRead.js
+check_caught "feed-cure-2/the Power tab's desk holds the players' politics" src/components/new/powerDeskRead.js "npx vitest run tests/security/playersPoliticsAtRest.test.js --no-file-parallelism" "the Power tab's desk in the player view holds the politics the players' composers hold, and no other"
 
 echo ""
 echo "── Mutation sweep results ──────────────────────────────"

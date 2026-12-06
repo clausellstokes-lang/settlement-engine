@@ -27,6 +27,7 @@ import { publicVeiledRecordOf } from '../../domain/display/publicSafe.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { seatLensOf } from '../../domain/spatial/cohesionWeave.js'; // SW-7 (STYLE-2 B7): DS-POW-5 reads the seat
 import { settlementBlocs as politicsBlocsOf } from '../../domain/display/politicsRead.js';
+import { playersPolitics } from '../../domain/display/playersPoliticsAtRest.js';
 import { governanceAccountOf, governanceStressTypesOf } from '../../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../../generators/stressPriority.js';
 import { ladderRungsOf, ladderInstabilityOf, ladderFactionKeyOf } from '../../domain/townMap/ladderRead.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
@@ -122,15 +123,19 @@ function publicLadderRung(settlement, factionName) {
  */
 export function powerDeskReadings(settlement, opts = {}) {
   const contenders = coupContenders(settlement);
+  const settlementId = opts.settlementId ?? settlement?.id;
+  const politics = politicsBlocsOf({
+    worldState: opts.worldState ?? null,
+    settlementId,
+    includeGroundTruth: !opts.playerView,
+    includeCovert: !opts.playerView,
+  });
   return {
     ...(contenders ? { contenders, riskLabel: coupRiskLabel(contenders) } : {}),
     structuralLens: seatLensOf(settlement),
-    politics: politicsBlocsOf({
-      worldState: opts.worldState ?? null,
-      settlementId: opts.settlementId ?? settlement?.id,
-      includeGroundTruth: !opts.playerView,
-      includeCovert: !opts.playerView,
-    }),
+    // FEED-CURE 2 (C2): in the player view the desk holds the politics the players' composers hold, read through their one
+    // helper over this record (`display/playersPoliticsAtRest.js :: playersPolitics`); the owner's view holds its own.
+    politics: opts.playerView ? (playersPolitics(politics ? [politics] : [], [{ id: settlementId, settlement }])[0] ?? null) : politics,
   };
 }
 

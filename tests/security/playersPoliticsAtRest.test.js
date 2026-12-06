@@ -5,7 +5,8 @@
  * open bloc can hold a power the settlement's record stamps hidden. Every players' read of the politics
  * (`domain/briefs/composers.js :: playerSafeBrief`, `:: factionBrief` for the player, and the player slices of
  * `domain/ai/stateSlicers.js :: selectSlices`, which the analyst, the interview and the Surveyor's write send) passes the
- * players' feed over the members' records (`domain/display/playersFeedAtRest.js`): a hidden power's name, in any letter
+ * players' feed over the members' records (`domain/display/playersFeedAtRest.js`), and so does the Power tab's desk in the player view
+ * (`components/new/powerDeskRead.js :: powerDeskReadings`): a hidden power's name, in any letter
  * case, reads as the record's own phrase; a settlement whose record is not in hand keeps no bloc on a players' face. The
  * DM's briefs and slices do not read the players' feed. A players' bloc carries only the fields one list names
  * (`domain/display/playersPoliticsAtRest.js :: PLAYERS_BLOC_FIELDS`); a hidden name is searched in any letter case and in
@@ -131,5 +132,21 @@ describe('a brief or a slice made for players names no power its settlement\'s r
     // Not vacuous: the players' blocs are there, and the DM's still carry what a bloc gains.
     expect(players.length).toBeGreaterThan(0);
     expect(dm.filter((b) => 'tomorrow' in b && 'id' in b).length).toBe(dm.length);
+  }, 120000);
+
+  test('the Power tab\'s desk in the player view holds the politics the players\' composers hold, and no other', async () => {
+    const { playerSafeBrief } = await import(COMPOSERS);
+    const { powerDeskReadings } = await import('../../src/components/new/powerDeskRead.js');
+    const apart = [];
+    for (const m of [A, B]) { // member-loop: collected
+      const held = powerDeskReadings(m.settlement, { playerView: true, worldState, settlementId: m.id }).politics;
+      const composed = playerSafeBrief({ settlement: m, worldState, tick: 6 }).sections.filter((s) => s.id === 'blocs').flatMap((s) => s.items);
+      if (JSON.stringify(held?.blocs ?? []) !== JSON.stringify(composed)) apart.push(`${m.id}: the desk holds other blocs than the players' brief`);
+      for (const n of namesIn(JSON.stringify(held), hidden)) apart.push(`${m.id}: ${n}`);
+    }
+    expect(apart).toEqual([]);
+    // Not vacuous: the desk holds blocs in the player view, and the owner's own desk still holds its whole projection.
+    expect(powerDeskReadings(A.settlement, { playerView: true, worldState, settlementId: A.id }).politics.blocs.length).toBeGreaterThan(0);
+    expect(namesIn(JSON.stringify(powerDeskReadings(A.settlement, { worldState, settlementId: A.id }).politics), hidden)).toEqual([hidden[0]]);
   }, 120000);
 });
