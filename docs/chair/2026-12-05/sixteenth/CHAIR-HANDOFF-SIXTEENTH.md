@@ -3681,3 +3681,44 @@ background of what the text is in front of".
   Library is named for after the release. The Surveyor's note (V4) is the owner's to weigh; the chair picks the
   shorter form. The rows ruled by message are ruled in the private hand-over, part 17q. Left for the next words seat:
   part 4, the regional summary, two Session Ledger lines (`:133`, `:146-149`).
+- **W-157 DOORS 3 CLOSED `DOORS STOP PART 1` at e5c86e1d38 (one more state commit in flight). RULED (written 23:01 UTC).**
+  The chair read STATE-3 whole and viewed its pictures (the tier cards, the closer strip, the landing's third stop).
+  - ACCEPTED AS BUILT, for the owner's veto: the mark's form; the sites walker; rows 33, 34, 35, 37, 38, 39 (the search
+    description "SettlementForge pricing. Generate and save settlements for free, or unlock AI narration."), 30 (the
+    pitch withheld as the chair's brief ruled; Upgrade stays), 31, 40; the three re-casts.
+  - THE MARK'S CONTRAST, RULED: under 4.5 to 1 on the price page's cards, the task menu and the closer card (DOORS 3's
+    measures). ONE colour per ground, so the two words look alike everywhere: dark takes the palette's `gold-400`; light
+    takes a new step `gold-900` on gold-800's hue, the lightest that reaches 4.5 at the 5th percentile at every light
+    site, by measure (the chair's arithmetic from the seat's figures: about #4A3812 and about 4.7 for gold-400 on the
+    closer, both PLAUSIBLE until measured). A look ruling, the owner's to veto.
+  - THE CHAIR'S AMENDMENTS (old and new in the next seat's STATE): the split bullets' second lines take a capital first
+    letter ("Import settlements from the Gallery", "A chronicle that writes itself"); the closer's Cartographer line puts
+    "Unlimited saves and unlimited exports." first, so the mark ends the line and no longer reads as if that sentence
+    were under development; the landing's caption "Turns on when you do. The free tier keeps working." is withheld with
+    the control it captions; the save meter's Cartographer clause "· the living world is unlocked." is withheld while
+    the Realm is closed (SITE-WORDS 7's H4, so it leaves the doors' reader's list).
+  - LEFT, to DOORS 12 on the same lane: the colours by measure, the amendments, row 36 (the price page's service line,
+    in a file DOORS 3 did not hold), the walker's count of the draw's helper, the pictures again, the suites DOORS 3 did
+    not run (`tests/ui`, `tests/copy`, `tests/design`, the seo, prerender, meta-shell and sitemap tests, the phantom quota
+    test).
+  - FIRST PAINT, NAMED: +193 raw, +23 gzip, +48 Brotli against the base (1,219,669; 390,234; 327,052). The stored
+    ceilings were already exceeded on the base; that is on the owner's signing list (the first-paint figures, named since W-71's round).
+  - The footer line "Simulated, not AI-generated." seen in the landing picture is ruled already (RULED-1, row F); a
+    words builder applies it after the owner's veto.
+- **W-158 AN INCIDENT ON THE RECORD'S OWN WORKTREE, THE CHAIR'S FAULT, REPAIRED (written 23:05 UTC).** The seventh chair's
+  hazard (its record, 2026-11-20) met again. (1) The chair committed W-156 while W-155's push was in its hook, against
+  that record's rule; the push carried W-156 too (origin held 70b7b11b9b while the push's own report named bbdc3e0f0f).
+  (2) W-156's own push then had nothing to send, so `.husky/pre-push` took its whole-check path. (3) That suite runs in
+  git's hook environment, and the packet tool's fixture tests (`tests/scripts/implementationPackets.test.js`,
+  `tests/scripts/implementationSession.test.js`) wrote into the real repository: four commits by "Fixture" on the
+  record's local branch (each a tree of six fixture files), and in the SHARED config `core.bare = true`, the fixture
+  identity and `commit.gpgsign = false`. (4) The chair's W-157 commit was then made on that index (0e06a8e2b9, a tree
+  that deletes every file). NOTHING REACHED ORIGIN: the W-157 push was killed in its hook; origin stayed 70b7b11b9b,
+  whose four files are the chair's own. THE REPAIR: both pushes and their hooks killed; the config copied to the
+  scratchpad, then `core.bare` set false and the three fixture keys removed; the local branch put back on 70b7b11b9b
+  by `update-ref` with the old value checked, and the index read from it (working files untouched; the only change
+  left is W-157); the main checkout answers as a work tree again; the three other worktrees and every local ref
+  read: the only "Fixture" commits on any ref are the four of 2026-11-22 already in the pushed history of this branch
+  and three others (history, not rewritten). THE RULE STANDS AND THE CHAIR KEEPS IT: one push of the record at a
+  time; no commit on the record while its push is in flight; `git ls-remote` before every push, and a push only when
+  the remote differs from the local tip.
