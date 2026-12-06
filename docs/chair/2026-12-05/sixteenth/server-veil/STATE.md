@@ -356,3 +356,59 @@ Both units built and pushed. Not this seat's: THE FOLD'S TABLE (`_gallery_fold_c
 (the served shares), the map share, the feed census. The scripts this seat ran (the generator, the serve-and-hash, the
 comparison, the plant runner, the chain scan) were scratch: rebuild them as the predecessor's section says; `author_name`
 is a pseudonym drawn per boot and is zeroed with the clock fields.
+
+
+# SERVER-VEIL 4 (the seat that takes this branch over at 3650fb32b2; HEAD at the take-over 3650fb32b2, CONFIRMED: `git merge --ff-only` from 1f0a10cdb2 to the pushed tip, `git rev-parse HEAD`)
+
+The sections above stand as written. This seat's two units are G (the save's guard granted by name) and F (the fold's
+table, B2 above). Hours from `date -u`. Particulars that reached this seat by message go into no pushed file (rule 13).
+
+## UNIT G, MEASURE FIRST (written 2026-12-06 17:45 UTC, before any change; CONFIRMED by execution)
+`tests/security/hostedDefaultHarness.js :: bootHostedChain`, the chain through 217 at 3650fb32b2 (no failure but pg_cron's),
+an authenticated owner (premium profile, own row) writing `saved_maps`; a snapshot the checker accepts and one it refuses.
+A third chain, NO DEFAULTS BUT THE TABLE'S (`grant select, insert, update on public.saved_maps to authenticated` after the
+boot), isolates the function's privilege from the table's.
+
+| write, as the owner | no defaults | no defaults, the table granted | hosted defaults |
+|---|---|---|---|
+| insert, a snapshot the checker accepts | refused: permission denied for TABLE saved_maps | refused: permission denied for FUNCTION _gallery_world_snapshot_is_safe | written |
+| insert, no snapshot | refused (table) | refused (function): the sections column is read on every write | written |
+| update of the snapshot | refused (table) | refused (function) | written |
+| update of another column (the row holds a snapshot) | refused (table) | refused (function): the guard fires on every update | written |
+| insert, a snapshot the checker refuses | refused (table) | refused (function) | refused by the guard's own message |
+| insert, sections the checker refuses | refused (table) | refused (function) | refused by the guard's own message |
+
+| `has_function_privilege` on the checker | anon | authenticated | service_role | proacl |
+|---|---|---|---|---|
+| no defaults | false | false | false | `{postgres=X/postgres}` |
+| hosted defaults | true | true | true | `{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}` |
+
+- A MISMATCH WITH THE BRIEF'S FACT, named: on a chain with no defaults at all the owner's write is refused at the TABLE
+  first (no migration grants `saved_maps` to `authenticated`; the hosted table default does). The checker's refusal
+  shows only once the table is granted. The ruled grant cures the function's half; the table's half is not this
+  unit's (the ruling grants nothing else). So the guarantee is built and proven on the hosted chain and on the chain
+  with no function default (the table granted); on a chain with no default at all the table still refuses: FOR THE CHAIR.
+- THE LIST (not cured): the chain's trigger functions that are not SECURITY DEFINER: 12. The public functions their
+  bodies call, and which are open to the writing role by the hosted default alone:
+
+| invoker trigger function | on | public functions it calls (no defaults / hosted, anon/authenticated) |
+|---|---|---|
+| `_saved_maps_world_snapshot_guard()` | saved_maps | `_gallery_world_snapshot_is_safe(jsonb)` 0/0 / 1/1: OPEN BY THE DEFAULT ALONE (the one) |
+| `support_ticket_assign_number()` | support_messages | `format_ticket_number(bigint)` 1/1 / 1/1 (PUBLIC) |
+| `update_updated_at()` | profiles, settlements, saved_maps | none |
+| `touch_custom_content_updated_at()` | custom_content | none |
+| `enforce_moderation_ban()` | settlements, saved_maps | none |
+| `enforce_version_history_cap()` | settlements | none |
+| `support_ticket_touch()` | support_messages | none |
+| `guard_inactive_profile_billing()` | profiles | none |
+| `_custom_content_head_valid()` | custom_content_definitions | none |
+| `_content_pack_active_valid()` | content_packs | none |
+| `_custom_content_reviewed_lifecycle_guard()` | custom_content_definitions | none |
+| `_guard_server_owned_columns()` | settlements, saved_maps | none |
+
+  (Read from each body: every `name(` that names a function of schema public; `auth.*` and built-ins left out. The
+  tables those bodies read are not in this list: a function's privilege only.)
+- THE REGISTER: `functionGrantClasses.js` classes the checker KEPT_OPEN ("server-only by grant, but a user path needs
+  it"). Once 217 grants it to `authenticated` by name, its grants say USER (the register's instruction: "add the row by
+  hand with the class its grants say"); the KEPT_OPEN reason leaves with it (the test holds reasons to KEPT_OPEN rows
+  only). Moves: KEPT_OPEN 3 -> 2, USER 82 -> 83. The standing check reads USER and KEPT_OPEN alike: no row moves there.
