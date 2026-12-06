@@ -4,7 +4,7 @@ Seat of the sixteenth chair (session_01ACmDYYQmmXkaPJsNmz7sMx). Branch `lane/sit
 
 - Started on HEAD 2912cf00a8 (the chair's record; CONFIRMED by `git merge-base --is-ancestor 2912cf00a8 HEAD` at 2026-12-06T15:38Z).
 - The product's words read at 209acefc40 (`lane/fourth-join-2026-12-06`), by `git show` and `git grep` only.
-- Updated: 2026-12-06T15:45Z.
+- Updated: 2026-12-06T15:48Z.
 
 ## Unit 1, RULE B: `NOT-AI.md`. DONE
 
@@ -38,8 +38,26 @@ Pins that hold the old words (none changed): `tests/components/pinnedFooter.test
 
 PLAUSIBLE: the footer at 390 breaks where today's does (not drawn); the sitemap list at `generate-sitemap.mjs:57` is an exclusion list; `covenantClaimsParity.test.js` does not read the receipt line (not opened); no test pins the Terms sentence by text (none found by grep).
 
-## Unit 2, RULE A on the five samples: see below when written
+## Unit 2, RULE A on the five samples. DONE
+
+Files: `SIGNS-landing.md` (11 rows), `SIGNS-create.md` (4), `SIGNS-pricing.md` (7), `SIGNS-compendium.md` (1), `SIGNS-gallery.md` (6), `KILL-LIST.md` (8 rule B patterns, 13 rule A patterns, 6 lists the tree has).
+
+| Page | Devices today | After the rows (by hand, PLAUSIBLE) | Peers: class 1; weighted; all alike |
+|---|---|---|---|
+| Landing (home) | 15 | about 6 | 5; 6; 6 |
+| Create (creator, house/03) | 6 | about 3 | 4; 2; 2 |
+| Pricing | 13 | about 5 (4 and the owner's line) | 4; 4; 3.5 |
+| Compendium (reference, house/14) | 2 | 1 to 2 | 1; 1; 1 |
+| Gallery listed / public frame | 1 / 7 | 0 / about 2 | 1; 2; 2 / none; 0; 0.5 |
+
+The owner's lines of 2026-12-06 on Pricing are unchanged; the one sign in them (W9, "in seconds") is named once. NEW words: "Your settings" (Create), "Questions" (Pricing), five reaction names (Gallery). Every other cure re-uses words a page prints today, named in its row.
+
+PLAUSIBLE in unit 2: the device counts after (by hand, not by the counter); "Twenty dials" has no source found; pins on the unit 2 lines were not searched line by line (named per file where found).
 
 ## Context use
 
-At unit 1's end about 125k tokens by my own count.
+About 125k tokens at unit 1's end; about 175k at unit 2's end, by my own count.
+
+## Next step
+
+None for this seat: both units are done. The chair rules the borderline rows (NOT-AI.md section 2) and the owner vetoes line by line.
