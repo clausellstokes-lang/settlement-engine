@@ -243,3 +243,34 @@ shown house's longer name.
 B: B1, then B2, as the chair ruled them (above), for the successor seat. C: on the chair's message naming the join's tip after step 9, merge it plainly (no rebase), read the
 figures lane's state as joined, build UNIT 3 (the served shares re-taken over the served rows) into 217.
 
+
+# SERVER-VEIL 3 (the seat that takes this branch over at c4ccd047d1; HEAD at the take-over c4ccd047d1, CONFIRMED: `git merge --ff-only` from 1f0a10cdb2 to the pushed tip, `git rev-parse`)
+
+The sections above stand as written. This seat's two units follow. Hours from `date -u`. The particulars of both findings
+reached this seat by message and go into no pushed file (rule 13).
+
+## B0, A REFERENCE IS READ AS A NAME IS: MEASURE FIRST (written 2026-12-06 15:14 UTC; CONFIRMED by reading the sources and the chain)
+Every site that compares a reference to a power with a power's name. Client: `src/domain/display/publicSafe.js` at
+c4ccd047d1. Server: 217 read back from the booted chain at c4ccd047d1 (427 public functions; a scan of every body for
+`parties`, `factionId`, `targetId`, `hidden_names`: three functions, and `apply_cut_trade_route_command`'s
+`targetId` is a trade route's, no power's).
+
+| site (client :: server) | compares by | the name read | the reference read (parent) |
+|---|---|---|---|
+| `publicVeilPass` row drop :: sanitizer root, the powers' drop | equality | the one reader | (the row's own name: the one reader) |
+| `publicVeilPass` `dropConflicts` (both homes) :: sanitizer root, `parties` | equality | the one reader | AS STORED (client: the value; server: `jsonb_array_elements_text`, a number by the database's text) |
+| `publicVeilPass` `dropStakes` (`stress`, `stressors`) :: sanitizer root, `factionId` | equality | the one reader | AS STORED (client: the value; server: `->>`, a number by the database's text) |
+| `maskChronicleHiddenNames` the log's public names :: `_gallery_public_chronicle_json` `public_names` | equality | the one reader | AS STORED, a string only (`targetId`) |
+| the same, a target named by no public power masks its forms :: the same, `_gallery_mask_forms(hidden_names \|\| targetId)` | the mask's substring reading | — | AS STORED |
+| `maskText` over the record and the log :: `_gallery_mask_text` | the mask's substring reading (folded) | the one reader | — (no reference) |
+
+- `galleryVeil.js` compares no reference with a POWER's name: it hides houses (`veilWithheld.js ::
+  withholdStringsNamingHiddenHouses` by a house's forms; the log's house veil), and a power's card is never hidden whole
+  (its floor keeps its name). `people/cardVeil.js :: isVeiledPower` reads a row's own stamp and category, no name.
+  `playersFeedAtRest.js` (another lane's feed) compares pulse ids, not names: not touched.
+- A TWIN DRIFT ON THE PARENT, constructed: a party or a stake's `factionId` stored as a number is read by the server as
+  the database's text and by the client as a number (never equal to a name): the two passes disagree. The ruling's one
+  reader on both sides ends it.
+- THE CURE'S SHAPE: a reference is read as `factionDisplayNameOf({ faction: ref })` on the client and
+  `_gallery_power_name(jsonb_build_object('faction', ref))` on the server: the one reader and its twin, applied to the
+  reference, so no new reader and no new function.
