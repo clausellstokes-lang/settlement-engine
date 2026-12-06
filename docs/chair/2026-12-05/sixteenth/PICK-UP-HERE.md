@@ -1,4 +1,4 @@
-# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 22:53 UTC)
+# Pick up here: the sixteenth chair (kept current while working; written 09:38 UTC on 2026-12-06; last brought up to date 22:56 UTC)
 
 This is not a stop order. It was written because this account's seven-day usage limit showed a warning at
 09:35 UTC on 2026-12-06 (it resets at 23:00 UTC on 2026-12-12). If the limit stops the account before the work
@@ -22,7 +22,7 @@ rules on each step.
 
 ## Where the release stands
 
-### THE STATE AT 22:53 UTC ON 2026-12-06 (W-136 to W-155). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
+### THE STATE AT 22:56 UTC ON 2026-12-06 (W-136 to W-156). WHERE THIS BLOCK AND ANYTHING BELOW DIFFER, THIS BLOCK HOLDS.
 
 **ELEVEN SEATS AT WORK.** Each reports by its final message and its STATE file; the watcher fires on a closing word. A
 seat reaches its line in 15 to 35 minutes: expect a close every few minutes, and split a successor's work BY FILE.
@@ -41,7 +41,7 @@ seat reaches its line in 15 to 35 minutes: expect a close every few minutes, and
 | FEED-CURE 6 | session_01ACmDYZ1XZ75rNFyBuiHkss | `lane/feed-cure-2026-12-06` (from f6cf97155b) | H as ruled (W-143): the classifier's move, the cure in the veil, the ring measured after; S; the gates; W if its line allows | rule H3's ring; then a reader, then step 13 |
 | ENGINE-CURE 1 | session_01ACmDYb6gvCbWdemjeQoxcK | `lane/engine-cure-2026-12-06` (from d96fd003fa) | the engine function's two cures (W-147) | a join step; one check at the deploy (the owner's list) |
 
-**CLOSED SINCE 22:07 UTC:** SITE-WORDS 7 (W-153: `STOP 4`, its table ruled; `RULED-7.md` owed), JOINER 8's step 12 (W-154, accepted), SERVER-VEIL 6 (W-152), DOORS 7 (W-149), DOORS 6 (W-150), FEED-CURE 5 (W-143: H stopped as briefed and its form ruled; the rumour's id accepted),
+**CLOSED SINCE 22:07 UTC:** SITE-WORDS 7 (W-153: `STOP 4`; ruled in `RULED-7.md`, W-156), JOINER 8's step 12 (W-154, accepted), SERVER-VEIL 6 (W-152), DOORS 7 (W-149), DOORS 6 (W-150), FEED-CURE 5 (W-143: H stopped as briefed and its form ruled; the rumour's id accepted),
 DOORS 4 (W-144: the draw's gate accepted as built; a correction of W-138 v), DOORS 5 (W-145: the workshop's stages
 accepted; its opening on a door not accepted). Before that, since 21:23: DOORS 1 (W-136), DOORS 2 (W-140), ENGINE
 CHECK 1 (W-138), FEED-CURE 4 (W-139).
@@ -63,8 +63,8 @@ CHECK 1 (W-138), FEED-CURE 4 (W-139).
 - THE SERVER: SERVER-VEIL 7, the reader of 217, unit 3 after step 14, and the served record's twin of the feed's
   flags cure (its form waits on FEED-CURE 6's H2 as built).
 
-**OWED BY THE CHAIR:** `words/RULED-7.md` (the Library's table, W-153). The private file: parts 17n, 17o and 17p are
-written and the owner holds the file through 17p (sent about 22:53 UTC). `words/RULED-6.md` is WRITTEN. The mark's pictures are not yet made (DOORS 3); when they are, the chair views
+**OWED BY THE CHAIR:** nothing on the words rulings: `words/RULED-6.md` and `words/RULED-7.md` are WRITTEN (W-156). The
+private file: part 17q (this table's by-message rows) is written and NOT YET SENT; the owner holds the file through 17p (sent about 22:53 UTC). The mark's pictures are not yet made (DOORS 3); when they are, the chair views
 them and rules the mark's look.
 
 **WITH THE OWNER (W-142, W-144):** told at about 22:08 UTC: the doors as built, with three pictures; the two costs
@@ -133,7 +133,7 @@ nothing (until he says, it stays). ANSWERED at about 22:35 UTC, his word "File":
   their strength kept, the gates. Its closing word is `FIGURES UNIT 6 BUILT <sha>` or `FIGURES STOP 6<part>`. Then a
   reader on unit 6, then step 14, then the server lane's unit 3.
 - THE WORDS: SITE-WORDS 6's two files are FILED on the owner's word (W-148) and ruled (`words/RULED-6.md`). SITE-WORDS 7
-  (the Library and the DM Screen) closed at `STOP 4` and is ruled (W-153; `RULED-7.md` owed). SITE-WORDS 8 (the
+  (the Library and the DM Screen) closed at `STOP 4` and is ruled (W-153; `RULED-7.md`, W-156). SITE-WORDS 8 (the
   Account page's rest) is seated (W-155). Then the campaign dialogs and the site's frame, one seat at a time.
 - THE WATCHER'S LIST must hold the readers' branches l and m by hand (its own pattern does not add them).
 

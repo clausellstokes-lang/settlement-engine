@@ -3673,3 +3673,11 @@ background of what the text is in front of".
   (the traces of ID7 and the preference save error; then Profile's rest, the Security section's component, Subscription,
   Messages, Support, the rest of Data, AI and keys beyond AC4, referral and redeem, sign-out; then the measure). Table
   `words/PAGE-account-4.md`, state `words/STATE-8.md`. One words seat at a time: no other is seated while it works.
+- **W-156 `words/RULED-7.md` WRITTEN (written 22:56 UTC).** The chair's ruling of SITE-WORDS 7's table, for the owner's veto. Every
+  citation it relies on was read at 582b51b569. Accepted as tabled, with ONE AMENDMENT: S5 reads "Your 3 active slots
+  are in use. Free one, then try again." so S4 and S5 name the slot alike. L10 TRACED: the button applies the queued
+  entries through the edit queue's commit, so "Apply them" holds. NOT ACCEPTED IN THIS RELEASE: N3, the page's address
+  (a route moves bookmarks, the sitemap, the prerender list and their tests). The empty DM Screen's control to the
+  Library is named for after the release. The Surveyor's note (V4) is the owner's to weigh; the chair picks the
+  shorter form. The rows ruled by message are ruled in the private hand-over, part 17q. Left for the next words seat:
+  part 4, the regional summary, two Session Ledger lines (`:133`, `:146-149`).
